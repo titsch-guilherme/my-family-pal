@@ -133,7 +133,7 @@ export const PT_BR = {
     confirmedNoMatch: 'Seu e-mail está confirmado, mas a senha não confere. Peça um código para criar uma nova senha.',
   },
   sheet: {
-    discardTitle: 'Descartar o que você digitou?',
+    discardTitle: 'Descartar o que você mudou?',
     keepEditing: 'Continuar editando',
     discard: 'Descartar',
   },
@@ -273,7 +273,7 @@ export const EN_US: Texts = {
     confirmedNoMatch: 'Your e-mail is confirmed, but the password does not match. Ask for a code to create a new password.',
   },
   sheet: {
-    discardTitle: 'Discard what you typed?',
+    discardTitle: 'Discard what you changed?',
     keepEditing: 'Keep editing',
     discard: 'Discard',
   },

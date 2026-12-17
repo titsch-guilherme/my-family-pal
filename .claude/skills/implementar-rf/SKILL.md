@@ -62,11 +62,11 @@ Junta numa ordem só o que as threads do módulo 01 fizeram em quatro rodadas. O
 ## Fechar
 
 1. Registro de validação: `auditoria_dev.py ligar <modulo>` mostra cada cenário × componente sem linha e o teste executado que o prova; `ligar <modulo> --aplicar --evidencia "PR <repo>#<n>"` escreve as linhas e a execução com o SHA. O que sobra (cenário sem teste, `N/A`, status do registro) segue por `/validar-requisito`.
-2. `auditoria_dev.py gate <modulo> --base origin/<base> --publicar <worktree>/06-qualidade/auditorias-de-desenvolvimento/<modulo>/_local/relatorio-publicado`. O gate bloqueia cenário sem teste ligado nos componentes que o diff toca e sempre diz quantos RFs do módulo estão completos: G0 verde no PR não é módulo completo.
+2. `auditoria_dev.py gate --base origin/<base> --publicar <worktree>/06-qualidade/auditorias-de-desenvolvimento/_local/relatorio-publicado`, uma vez por PR (ADR-0081). O gate acha os RFs citados nas linhas que o código muda; some com `--rfs` o que ele não achou e copie as capacidades para a linha `Capacidades:` do PR. Ele cobra esses RFs nos componentes que o PR muda e diz, por capacidade, quantos RFs estão completos e quantos itens faltam: G0 verde no PR não é capacidade completa. RF a revalidar: `validacao.py revalidar <RF> --execucao E<n> --componentes <componente>` fecha só a sua plataforma.
 3. Base atualizada com `/merge-seguro`; commit e push na branch da thread (regra 15).
 4. PR com o template do componente (`.github/PULL_REQUEST_TEMPLATE/<componente>.md`) e o relatório do gate como evidência. Spec `implementada` só com o código na base: `auditoria_dev.py specs <modulo>` lista as que o registro já prova, e `--aplicar` marca.
 5. Resposta ao responsável: antes e depois por tela, o resultado do G0, `X de Y` RFs completos, o que ainda bloqueia e por quê, e o caminho absoluto do relatório (`/preparar-revisao`).
 
-## Fechar o módulo
+## Fechar a capacidade e o módulo
 
-Quando a última plataforma do módulo entra, rode `auditoria_dev.py gate <modulo> --base origin/<base> --fechamento`. Ele cobra o módulo inteiro (todos os RFs, componentes e plataformas) e só passa com cada RF completo ou adiado com `DEC`. Módulo que passa vai para a `main` antes de o próximo começar (`AGENTS.md`, seção 7, regra 18).
+Quando a última plataforma de uma capacidade entra, rode `auditoria_dev.py gate <modulo>/<capacidade> --fechamento`. Ele cobra a capacidade inteira (todos os RFs, componentes e plataformas, E2E incluído) e só passa com cada RF completo ou adiado com `DEC`. Com só o módulo, confere todas as capacidades dele. Módulo que passa em todas vai para a `main` antes de o próximo começar (`AGENTS.md`, seção 7, regra 18).

@@ -91,6 +91,8 @@ export function SetsSheet(props: { readonly workout: Workout | null; readonly in
   const restSeconds = parseClock(rest) ?? source.restSeconds;
   const edited: WorkoutExercise = { ...source, sets: apply ? applyLoadToNext(sets, 0) : sets, restSeconds };
   const minutes = editedMinutes(props.workout, props.exercises.map((e, i) => (i === props.index ? edited : e)));
+  // A set added or removed has no field left to compare, so the sheet cannot tell by itself.
+  const changed = apply || rest !== clock(source.restSeconds) || sets.length !== source.sets.length || sets.some((s, i) => !sameSet(s, source.sets[i]!));
   const set = (i: number, patch: Partial<SetTarget>) => setSets((s) => s.map((x, j) => (j === i ? { ...x, ...patch } : x)));
   const later = sets.length > 1 ? list(sets.slice(1).map((_, i) => num(i + 2))) : '';
   return (
@@ -98,6 +100,7 @@ export function SetsSheet(props: { readonly workout: Workout | null; readonly in
       open
       title={t.workouts.setsTitle(source.exerciseName)}
       onClose={props.onClose}
+      unsaved={changed}
       closeLabel={t.common.close}
       actions={
         <button type="button" className="mfp-button mfp-button--primary mfp-button--block" onClick={() => props.onDone({ ...edited, sets: edited.sets.map(clean) })}>
@@ -143,6 +146,8 @@ export function SetsSheet(props: { readonly workout: Workout | null; readonly in
     </Sheet>
   );
 }
+
+const sameSet = (a: SetTarget, b: SetTarget) => a.loadKg === b.loadKg && a.reps === b.reps && a.durationSeconds === b.durationSeconds;
 
 const clean = (s: SetTarget): SetTarget => Object.fromEntries(Object.entries(s).filter(([, v]) => v !== undefined)) as SetTarget;
 

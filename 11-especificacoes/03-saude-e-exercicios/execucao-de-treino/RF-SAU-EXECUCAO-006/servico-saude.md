@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-006-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-006
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 90481c754c42ae1a
-atualizado: 2026-12-12
+base: 39daef453eac2b95
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-EXECUCAO-006 · servico-saude — Anotações da sessão
@@ -83,8 +83,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Nota do exercício` | `26a02dc452945b4f` |
 | Cenário | `Nota geral` | `5ad4fadc740b0946` |
 | RN | `RN-SAU-EXECUCAO-009` | `8e81664a5076b792` |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `55a1f0952935f458` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `9cb2d86809a6ae76` |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `66b64dc0544dc057` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -101,3 +101,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (bfbb90bc→28681171) |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (28681171→55a1f095) |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (55a1f095→eabaee72); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (9cb2d868→1dff4c5f) |
+| 2026-12-16 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (eabaee72→66b64dc0); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (1dff4c5f→fb45a089) |

@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 4990c048bf63abaf
-atualizado: 2026-12-16
+base: 3987811ec15959cd
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-EXECUCAO-005 · app-ios — Navegar, trocar, adicionar e pular exercícios durante a sessão
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r23 (2026-12-16) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ExecucaoTreino |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
@@ -52,7 +52,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
+| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca`, `naoIniciado`, `pausado`, `descansoPausado`, `descansoAjustado`, `sugestaoCarga`, `ultimo` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -60,7 +60,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|---|---|
 | ExecucaoTreino | compact | sem navegação | 1 | — | — | o próprio |
 | ExecucaoTreino | medium | NavigationRail | 1 | — | — | o próprio |
-| ExecucaoTreino | expanded | NavigationRail (3 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
+| ExecucaoTreino | expanded | NavigationRail (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
 | ExecucaoTreino | large | rail expandido (gaveta) | 1 | 2 colunas | — | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
@@ -93,7 +93,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ExecucaoTreino | `mfp-icon-button` | `lg`, `outline` | `MfpIconButton` | ✓ |
 | ExecucaoTreino | `mfp-list-item` | — | `MfpListItem` | ✓ |
 | ExecucaoTreino | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
-| ExecucaoTreino | `mfp-rest-timer` | `done` | `MfpRestTimer` | ✓ |
+| ExecucaoTreino | `mfp-rest-timer` | `done`, `paused` | `MfpRestTimer` | ✓ |
 | ExecucaoTreino | `mfp-set-row` | `current`, `done` | `MfpSetRow` | ✓ |
 | ExecucaoTreino | `mfp-set-table` | `reps` | `MfpSetTable` | falta |
 | ExecucaoTreino | `mfp-sheet` | `contained` | `MfpSheet` | falta |
@@ -106,6 +106,14 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - ExecucaoTreino: `.ex-top`: gap 8px · padding 8px 16px 0
 - ExecucaoTreino: `.ex-top__title`: min-width 0 · margin 0 · font 600 14px/1.3 "DM Sans"
 - ExecucaoTreino: `.ex-top__title strong`: font-size 15px
+- ExecucaoTreino: `.ex-clock`: gap 6px · min-height 44px · padding 0 12px · border-radius 999px · font 600 14px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-clock svg`: width 16px · height 16px
+- ExecucaoTreino: `.ex-nav`: gap 4px
+- ExecucaoTreino: `.ex-nav .mfp-step-progress__label`: margin 0
+- ExecucaoTreino: `.ex-tip`: gap 10px · margin 8px 16px · padding 10px 12px · border-radius 12px · font 400 13px/1.4 "DM Sans"
+- ExecucaoTreino: `.ex-tip strong`: font-size 14px
+- ExecucaoTreino: `.ex-tip svg`: width 20px · height 20px
+- ExecucaoTreino: `.ex-tip a`: min-height 44px · padding 0 8px
 - ExecucaoTreino: `.ex-progress`: padding 4px 16px 0
 - ExecucaoTreino: `.ex-head`: gap 14px · padding 8px 16px 0
 - ExecucaoTreino: `.ex-art`: width 72px · height 72px · border-radius 16px
@@ -148,6 +156,8 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `execucao-treino-serie` | ExecucaoTreino `serie` | compact | — |
+| `execucao-treino-superset` | ExecucaoTreino `superset` | compact | — |
 | `execucao-treino-menu` | ExecucaoTreino `menu` | compact | — |
 | `execucao-treino-trocar-na-hora` | ExecucaoTreino `trocarNaHora` | compact | — |
 | `execucao-treino-adicionar-na-hora` | ExecucaoTreino `adicionarNaHora` | compact | — |
@@ -179,7 +189,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXECUCAO-006` | **Mudanças na hora** (trocar, adicionar, pular, reordenar exercício; adicionar ou remover série) valem **só para a sessão**. Ao salvar, duas opções desmarcadas por padrão: "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo". Em treino livre, a opção é "Salvar como treino novo". |
+| `RN-SAU-EXECUCAO-006` | **Mudanças na hora** (trocar, adicionar, pular, reordenar exercício; adicionar ou remover série; mudar o descanso; criar ou desfazer superset) valem **na hora e só para a sessão**. Ao salvar, duas opções desmarcadas por padrão: "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo". As duas só aparecem quando há o que levar; mudança de superset e de descanso entra na lista do que muda. Em treino livre, a opção é "Salvar como treino novo". |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -195,7 +205,11 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C01 Ir para outro exercício | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` |
 | C02 Trocar na hora | provável N/A | Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` |
 | C03 Adicionar exercício na hora | provável N/A | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` |
-| C04 Pular exercício | provável N/A | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` |
+| C04 Pular exercício | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` |
+| C05 Deslizar entre exercícios | provável N/A | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` |
+| C06 Exercício com registro e não concluído | cobre | Unitário, Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` |
+| C07 Mudar o superset na sessão | cobre | Unitário, Mockado, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` |
+| C08 Ver o detalhe do exercício | cobre | Mockado, E2E | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-005] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-005 codigo/` achar todos.
 
@@ -211,27 +225,31 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-EXECUCAO-005` | `bba4fbf0bbd009a6` |
+| RF | `RF-SAU-EXECUCAO-005` | `915f8b12d6c6db8f` |
 | Cenário | `Adicionar exercício na hora` | `c453e6a012e31502` |
+| Cenário | `Deslizar entre exercícios` | `75ae0813fde8a34b` |
+| Cenário | `Exercício com registro e não concluído` | `e41b8386af8a975a` |
 | Cenário | `Ir para outro exercício` | `502eb6abeab6167e` |
-| Cenário | `Pular exercício` | `8e6bf54a6fedcba6` |
+| Cenário | `Mudar o superset na sessão` | `64668f9a523f4534` |
+| Cenário | `Pular exercício` | `a52fe29ab2332601` |
 | Cenário | `Trocar na hora` | `bf023e9f50a8b423` |
-| RN | `RN-SAU-EXECUCAO-006` | `2e982da600ef8ba7` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `9cb2d86809a6ae76` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `d6f1473123284210` |
+| Cenário | `Ver o detalhe do exercício` | `ebe3a1b57aac84c5` |
+| RN | `RN-SAU-EXECUCAO-006` | `7d9bb3ead426ed4d` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `a8eae146f18e86ca` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Chip` | `e8dd6477845bc4e8` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
-| Componente | `RestTimer` | `14d6d0372f28a999` |
-| Componente | `SetRow` | `9b27b89f868bc0ca` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `RestTimer` | `863e1849bde4e57a` |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `StepProgress` | `84ba4408cd950179` |
+| Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `b75e6d900e4aae70` |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -248,4 +266,8 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Tela `saude-e-exercicios/ExecucaoTreino` (d9a164d5→4af4ba6a) |
 | 2026-12-12 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (4af4ba6a→d6f14731) |
 | 2026-12-13 | status a fazer → implementada |  |
-| 2026-12-16 | base alterada; status implementada → a atualizar | Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/ExecucaoTreino` (d6f14731→c76bdd42) |
+| 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Deslizar entre exercícios` (novo); Cenário `Exercício com registro e não concluído` (novo); Cenário `Mudar o superset na sessão` (novo); Cenário `Pular exercício` (8e6bf54a→a52fe29a); Cenário `Ver o detalhe do exercício` (novo); Componente `RestTimer` (14d6d037→863e1849); Componente `SetRow` (9b27b89f→7ca14cad); Componente `StepProgress` (84ba4408→31f51219); Fluxo `saude-e-exercicios/02-fazer-treino-guiado` (b75e6d90→7c5fc2e9); RF `RF-SAU-EXECUCAO-005` (bba4fbf0→915f8b12); RN `RN-SAU-EXECUCAO-006` (2e982da6→7d9bb3ea); Tela `saude-e-exercicios/ExecucaoTreino` (c76bdd42→a8eae146) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (9cb2d868→fb45a089) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |

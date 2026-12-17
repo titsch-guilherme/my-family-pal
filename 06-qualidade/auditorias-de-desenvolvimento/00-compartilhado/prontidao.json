@@ -1,7 +1,7 @@
 {
   "modulo": "00-compartilhado",
-  "sha": "b479a945d",
-  "data": "2026-12-16T22:08:26",
+  "sha": "cd9ad74c7",
+  "data": "2026-12-17T10:26:55",
   "pronto": true,
   "bloqueios": 0,
   "secoes": [
@@ -17,7 +17,7 @@
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "124 renderizações em 3 telas"
+      "resumo": "128 renderizações em 3 telas"
     },
     {
       "chave": "consistencia",
@@ -26,7 +26,7 @@
       "avisos": [
         "NavegacaoPrincipal [parcial] `mfp-list-item` \"Ana Convite expirado · gere um novo\": saiu em NavegacaoPrincipal: padrao@compact, padrao@expanded, padrao@large, padrao@medium, salvo@compact, salvo@expanded (+2); continua como era em DadosEConexao: acaoIndisponivel@compact, acaoIndisponivel@expanded, acaoIndisponivel@large, acaoIndisponivel@medium, atualizado@compact, atualizado@expanded (+30); NavegacaoPrincipal: selo@compact, selo@expanded, selo@large, selo@medium"
       ],
-      "resumo": "124 células em 3 telas"
+      "resumo": "128 células em 3 telas"
     },
     {
       "chave": "textos",
@@ -48,7 +48,7 @@
         "RF-APP-DADOS-005: cita regras ou requisitos de SAU (telas: NavegacaoPrincipal); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-APP-NAV-008: cita regras ou requisitos de IDF (telas: NavegacaoPrincipal); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "86 de 86 cenários ligados a um estado"
+      "resumo": "88 de 88 cenários ligados a um estado"
     },
     {
       "chave": "dados",

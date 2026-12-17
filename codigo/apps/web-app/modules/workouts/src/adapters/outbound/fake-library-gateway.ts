@@ -4,6 +4,8 @@
 // Guilherme. A prototype state (`?state=`) seeds its variant. Synthetic data only.
 
 import type { CopyResult, LibraryGateway, PlanInput, WorkoutInput } from '../../domain/library-gateway.ts';
+import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
+import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
 import { catalogExercises, personalRecords, searchLibrary, sessionOneRepMax, sessionVolume, type Locale } from '../../domain/exercises.ts';
 import { blankLoads, estimateMinutes, nextInCycle, nextInWeek, weekdayOf } from '../../domain/plan.ts';
 import type { DoneSet, Exercise, ExerciseHistoryItem, ExerciseSummary, Plan, PlanView, Workout, WorkoutExercise, WorkoutSummary } from '../../domain/workouts.ts';
@@ -363,14 +365,18 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
       const list = searchLibrary(
         all(search.memberId, search.locale ?? state.locale),
         {
-          ...(search.text ? { text: search.text } : {}),
           ...(search.muscle ? { muscles: [search.muscle] } : {}),
           ...(search.equipment ? { equipment: [search.equipment] } : {}),
           ...(source ? { similarTo: source } : {}),
         },
         search.locale ?? state.locale,
+        rankSwaps,
       );
-      return list
+      // Typed text: the same relevance search as the real app (ADR-0076), over what the filters left.
+      const ranked = search.text?.trim()
+        ? searchExercises(list.map((e) => ({ ...e, synonyms: e.synonyms ?? [] })), search.text, { used: new Set(list.filter((e) => e.lastUsedAt).map((e) => e.exerciseId)), locale: search.locale ?? state.locale })
+        : list;
+      return ranked
         .filter((e) => e.exerciseId !== search.similarTo)
         .map((e): ExerciseSummary => ({ exerciseId: e.exerciseId, origin: e.origin, name: e.name, primaryMuscles: e.primaryMuscles, secondaryMuscles: e.secondaryMuscles, equipment: e.equipment, logType: e.logType, lastUsedAt: e.lastUsedAt }));
     },

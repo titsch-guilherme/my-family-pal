@@ -1,0 +1,58 @@
+{
+  "$comment": "RN-SAU-TREINO-014: trocas de referência. Cada implementação da ordem (TypeScript em @mfp/contracts/health/exercise-swap.ts, Kotlin no app-android, Swift no app-ios) ordena catalogo-de-exercicios.json (exercícios ativos; curado = sem campo source) para trocar `source` e exige `expected` nas primeiras posições, nesta ordem.",
+  "cases": [
+    {
+      "locale": "pt-BR",
+      "source": "barbell-bench-press",
+      "expected": [
+        "push-up",
+        "incline-dumbbell-press",
+        "dumbbell-fly"
+      ]
+    },
+    {
+      "locale": "pt-BR",
+      "source": "pull-up",
+      "expected": [
+        "lat-pulldown",
+        "seated-cable-row",
+        "barbell-bent-over-row"
+      ]
+    },
+    {
+      "locale": "pt-BR",
+      "source": "lat-pulldown",
+      "expected": [
+        "seated-cable-row",
+        "pull-up",
+        "barbell-bent-over-row"
+      ]
+    },
+    {
+      "locale": "pt-BR",
+      "source": "dumbbell-pullover",
+      "expected": [
+        "bent-arm-barbell-pullover",
+        "straight-arm-dumbbell-pullover",
+        "wide-grip-decline-barbell-pullover"
+      ]
+    },
+    {
+      "locale": "pt-BR",
+      "source": "leg-press-45",
+      "expected": [
+        "back-squat",
+        "walking-lunge",
+        "goblet-squat"
+      ]
+    },
+    {
+      "locale": "pt-BR",
+      "source": "barbell-curl",
+      "expected": [
+        "dumbbell-curl",
+        "hammer-curl"
+      ]
+    }
+  ]
+}

@@ -22,9 +22,9 @@ Princípio: **um único design que se reorganiza**, não telas diferentes por ap
 
 1. **Padrão: seguir o sistema.** Android (`isSystemInDarkTheme()`), iOS (`colorScheme`) e web (`prefers-color-scheme`). Na web dá para forçar com `data-theme="light"|"dark"` em `<html>` ou em qualquer trecho da página (o `tokens.css` aceita tema em subárvore, usado nas prévias).
 2. **Só papéis semânticos.** O tema escuro funciona trocando o valor dos papéis (`bg-app`, `text-primary`, `action-primary-bg`…). Componente que usa primitivo (`abeto-600`) quebra no escuro.
-3. **Nada de preto puro nem branco puro em grandes áreas.** Fundo do app no escuro é `neutro-950` (`#14140F`, grafite quente); texto é `neutro-50` (creme), não `#FFFFFF`.
+3. **Nada de preto puro nem branco puro em grandes áreas.** Fundo do app no escuro é `neutro-850` (`#282820`, grafite quente; ADR-0079); texto é `neutro-50` (creme), não `#FFFFFF`.
 4. **As funções de cor não mudam:** ações continuam abeto (no escuro, `abeto-300` com texto `abeto-900`), marca continua sálvia, rosé só acento, latão só atenção, cereja só erro.
-5. **Tons claros viram tons escuros nos pares fundo/texto:** os pares `*-bg`/`*-fg` (sucesso, aviso, erro, informação, módulos, avatares) invertem a rampa (`50/100` ↔ `800/900`). Todos os pares passam 4,5:1 nos dois temas (tabela no [`README.md`](README.md#contraste-wcag-22)).
+5. **Tons claros viram tons escuros nos pares fundo/texto:** os pares `*-bg`/`*-fg` (sucesso, aviso, erro, informação, módulos, avatares) invertem a rampa (`50/100` ↔ `700/800`; erro usa `cereja-850` e os tons abeto usam `abeto-750` ou `700`, ADR-0079). Todos os pares passam 4,5:1 nos dois temas (tabela no [`README.md`](README.md#contraste-wcag-22)).
 6. **Hover clareia no escuro.** No claro, o hover do primário escurece (`abeto-700`); no escuro, clareia (`abeto-200`). As camadas genéricas `state-hover`/`state-pressed` já trazem a cor certa para cada tema.
 7. **Seletor de tema no app:** proposto "Sistema" (padrão), "Claro" e "Escuro" em Configurações. É pergunta em aberto (seção 8).
 
@@ -34,14 +34,14 @@ No claro, a elevação é dada por **sombra**. No escuro, sombra quase não apar
 
 | Nível | Uso | Claro | Escuro |
 |---|---|---|---|
-| 0 | Fundo do app | `bg-app` = `neutro-50` | `bg-app` = `neutro-950` |
-| 1 | Cartões, listas, barras de navegação | `bg-surface` = branco + `border-default` | `bg-surface` = `neutro-900` + `border-default` (`neutro-700`) |
-| 2 | Cartão elevado, FAB, Snackbar | `bg-surface-raised` = branco + `shadow-raised` | `bg-surface-raised` = `neutro-800` + `shadow-raised` (preto 48 %) |
-| 3 | Sheet, Dialog, menus | `bg-surface-raised` + `shadow-overlay` + `scrim` (48 %) | `bg-surface-raised` = `neutro-800` + `shadow-overlay` + `scrim` (64 %) |
+| 0 | Fundo do app | `bg-app` = `neutro-50` | `bg-app` = `neutro-850` |
+| 1 | Cartões, listas, barras de navegação | `bg-surface` = branco + `border-default` | `bg-surface` = `neutro-775` + `border-default` (`neutro-625`) |
+| 2 | Cartão elevado, FAB, Snackbar | `bg-surface-raised` = branco + `shadow-raised` | `bg-surface-raised` = `neutro-725` + `shadow-raised` (preto 48 %) |
+| 3 | Sheet, Dialog, menus | `bg-surface-raised` + `shadow-overlay` + `scrim` (48 %) | `bg-surface-raised` = `neutro-725` + `shadow-overlay` + `scrim` (64 %) |
 
 Consequências:
-- Dentro de uma superfície nível 3 no escuro, **não use `bg-subtle`** como preenchimento (é o mesmo `neutro-800`); separe com `border-default`.
-- Bordas (`border-default`) são obrigatórias nos cartões de nível 1, porque a diferença entre `neutro-900` e `neutro-950` é pequena (1,12:1). A borda é o que desenha o cartão.
+- Dentro de uma superfície nível 3 no escuro, **não use `bg-subtle`** como preenchimento (é o mesmo `neutro-725`); separe com `border-default`.
+- Bordas (`border-default`) são obrigatórias nos cartões de nível 1, porque a diferença entre `neutro-775` e `neutro-850` é pequena (1,17:1). A borda é o que desenha o cartão.
 - No Android, não use o *tonal elevation* do Material 3 (tingimento por `surfaceTint`): mapeie `surfaceContainer*` direto para os tokens (ver [`plataformas.md`](plataformas.md#22-material-3-sem-cor-dinâmica)).
 
 ### 1.3 Imagens, ilustrações e marca

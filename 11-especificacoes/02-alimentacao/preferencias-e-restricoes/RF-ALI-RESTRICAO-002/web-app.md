@@ -7,8 +7,8 @@ rf: RF-ALI-RESTRICAO-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 1770c175f34ffeab
-atualizado: 2026-12-16
+base: 696af880085e94d4
+atualizado: 2026-12-17
 ---
 
 # RF-ALI-RESTRICAO-002 · web-app — Definir alergias e intolerâncias do membro
@@ -232,7 +232,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
 | Componente | `Chip` | `e8dd6477845bc4e8` |
 | Componente | `IconButton` | `9f61e15a74322502` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -255,3 +255,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Tela `alimentacao/Restricoes` (311a96b6→fe4279c2) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

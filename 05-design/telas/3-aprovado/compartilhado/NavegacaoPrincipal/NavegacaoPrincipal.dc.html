@@ -10,14 +10,14 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&amp;family=Fraunces:wght@600&amp;display=swap">
 <link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
 <link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
 <link rel="stylesheet" href="../../../_compartilhado/proto.css">
 <style>
-.nav-sections { display: flex; flex-direction: column; gap: 2px; padding-inline-start: 44px; }
-.nav-sections a { display: block; padding: 8px 12px; border-radius: var(--mfp-radius-full); color: var(--mfp-text-secondary); text-decoration: none; font: 500 14px/1.3 var(--mfp-font-sans); }
-.nav-sections a[aria-current="page"] { color: var(--mfp-text-primary); background: var(--mfp-surface-sunken, rgba(0,0,0,.05)); }
+/* Snackbar acima da ação principal, nunca por cima (DEC-630) */
+.proto-snackbar.nav-snack { bottom: 156px; }
+@container proto (min-width: 600px) { .proto-snackbar.nav-snack { bottom: 92px; } }
 .nav-reorder { display: flex; align-items: center; gap: 4px; }
 /* Família como no 01: lista; a partir de 840 px, lista e detalhe lado a lado (FamiliaAdaptativa) */
 .nav-ld { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-layout-pane-gap, 24px); align-items: start; }
@@ -26,6 +26,68 @@
   .nav-ld { grid-template-columns: var(--mfp-size-list-pane, 360px) minmax(0, 1fr); }
   .nav-ld__detail { display: block; }
 }
+/* Conteúdo real dos destinos nos estados com seções: cópia de TreinosPlano (`visaoGeral`) e Cardapio (`semana`), que são os donos */
+.proto-shell__body > *, .tp-pane > * { flex-shrink: 0; }
+.proto-shell__body > *, .tp-pane > * { flex-shrink: 0; }
+.tp-section { width: 100%; }
+.tp-members { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
+.tp-plan { display: flex; align-items: center; gap: 12px; padding: var(--mfp-space-4); border-radius: var(--mfp-radius-xl); background: var(--mfp-module-saude-bg); color: var(--mfp-text-primary); }
+.tp-plan__icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); color: var(--mfp-module-saude-fg); }
+.tp-plan__icon svg { width: 26px; height: 26px; }
+.tp-plan__text { flex: 1; min-width: 0; }
+.tp-plan__name { margin: 0; font: 600 20px/1.2 var(--mfp-font-display); }
+.tp-plan__meta { margin: 2px 0 0; font: 400 13px/1.35 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.tp-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-6); }
+.tp-pane { display: flex; flex-direction: column; gap: var(--mfp-space-3); min-width: 0; }
+.tp-pane[hidden] { display: none; }
+@container proto (min-width: 840px) {
+  .tp-split { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); }
+  .tp-pane[hidden] { display: flex; }
+  .tp-only-compact { display: none !important; }
+}
+.tp-days { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.tp-day { display: grid; grid-template-columns: 20px 56px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 12px 12px 12px 6px; border: 1.5px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); color: inherit; text-decoration: none; }
+.tp-day[aria-current="true"] { border-color: var(--mfp-action-primary-bg); box-shadow: inset 0 0 0 1px var(--mfp-action-primary-bg); }
+.tp-handle { color: var(--mfp-text-disabled); width: 20px; height: 20px; }
+.tp-num { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--mfp-radius-md); background: var(--mfp-module-saude-bg); color: var(--mfp-module-saude-fg); text-align: center; }
+.tp-num small { display: block; font: 600 10px/1 var(--mfp-font-sans); letter-spacing: .08em; text-transform: uppercase; }
+.tp-num strong { display: block; font: 600 24px/1 var(--mfp-font-display); }
+.tp-day__name { margin: 0; font: 700 16px/1.25 var(--mfp-font-sans); }
+.tp-day__meta { margin: 2px 0 0; font: 400 13px/1.35 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.tp-day__right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font: 400 12px/1.2 var(--mfp-font-sans); color: var(--mfp-text-secondary); white-space: nowrap; }
+.tp-dayhead { display: flex; align-items: flex-start; gap: 12px; }
+.tp-dayhead__text { flex: 1; min-width: 0; }
+.tp-dayhead h2 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.tp-ex { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.tp-ex__item { display: grid; grid-template-columns: 20px 52px minmax(0, 1fr) 44px; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--mfp-border-default); }
+.tp-ex__art { display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--mfp-radius-md); background: var(--mfp-bg-subtle); color: var(--mfp-text-secondary); }
+.tp-ex__art svg { width: 28px; height: 28px; }
+.tp-ex__name { margin: 0; font: 700 15px/1.3 var(--mfp-font-sans); }
+.tp-ex__target { margin: 2px 0 0; font: 400 14px/1.35 var(--mfp-font-sans); color: var(--mfp-text-secondary); font-variant-numeric: tabular-nums; }
+.tp-ss { position: relative; margin: 6px 0; padding-left: 12px; border-left: 3px solid var(--mfp-module-saude-fg); }
+.tp-ss__label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 0 0; font: 700 12px/1.3 var(--mfp-font-sans); color: var(--mfp-module-saude-fg); letter-spacing: .04em; text-transform: uppercase; }
+.tp-ss__label svg { width: 14px; height: 14px; }
+.tp-ss .tp-ex__item { grid-template-columns: 52px minmax(0, 1fr) 44px; }
+.tp-day--rest { border-style: dashed; background: transparent; }
+.tp-day--rest .tp-num { background: var(--mfp-bg-subtle); color: var(--mfp-text-secondary); }
+.tp-add { display: flex; gap: 8px; flex-wrap: wrap; }
+.sx-section { width: 100%; }
+.sx-stack { display: flex; flex-direction: column; gap: var(--mfp-space-3); min-width: 0; }
+.sx-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+@container proto (min-width: 840px) { .sx-split { grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr); align-items: start; } }
+.sx-day { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sx-day__label { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); text-align: center; }
+.sx-day__label small { display: block; font: 400 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.sx-group { margin: 6px 0 0; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.sx-panel { display: flex; flex-direction: column; gap: var(--mfp-space-3); padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); }
+.sx-panel h2, .sx-panel h3 { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); }
+.sx-note { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.sx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sx-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sx-fab-space { height: 72px; }
+/* Mesma distância de Familia (celular) e FamiliaAdaptativa (a partir de 840 px) */
+.nav-about { margin-top: var(--mfp-space-3); }
+@container proto (min-width: 840px) { .nav-about { margin-top: 0; } }
 </style>
 </helmet>
 <div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
@@ -47,13 +109,17 @@
           <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
         </a>
         <sc-if value="{{t.sections}}">
-          <div class="nav-sections" role="list" aria-label="{{sectionsLabel}}">
-            <sc-for list="{{t.sections}}" as="s"><a href="#" role="listitem" aria-current="{{s.current}}">{{s.label}}</a></sc-for>
-          </div>
+          <sc-for list="{{t.sections}}" as="s"><a class="mfp-nav-rail__section" href="#" aria-current="{{s.current}}">{{s.label}}</a></sc-for>
         </sc-if>
       </sc-for>
     </nav>
     <div class="proto-shell__main">
+      <sc-if value="{{isWorkouts}}">
+      <header class="mfp-top-bar mfp-top-bar--large proto-center"><div class="mfp-top-bar__titles"><p class="mfp-top-bar__overline">Saúde</p><h1 class="mfp-top-bar__title">Treinos</h1></div><div class="mfp-top-bar__actions"><a class="mfp-icon-button" href="#" aria-label="Biblioteca de exercícios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3"></path></svg></a></div></header><main class="mfp-screen__body proto-shell__body proto-center" style="gap: var(--mfp-space-4);"><nav class="mfp-segmented tp-section" aria-label="Seções de saúde"><a class="mfp-segmented__item" href="#" aria-pressed="true" style="flex:1; text-align: center; text-decoration: none;">Treinos</a><a class="mfp-segmented__item" href="#" aria-pressed="false" style="flex:1; text-align: center; text-decoration: none;">Objetivos</a><a class="mfp-segmented__item" href="#" aria-pressed="false" style="flex:1; text-align: center; text-decoration: none;">Medidas</a></nav><div class="tp-members" role="group" aria-label="De quem são os treinos"><a class="mfp-chip" href="#" aria-pressed="true"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-1" aria-hidden="true" style="width: 22px; height: 22px; font-size: 11px;">G</span>Você</a><a class="mfp-chip" href="#" aria-pressed="false"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-2" aria-hidden="true" style="width: 22px; height: 22px; font-size: 11px;">M</span>Marina</a><a class="mfp-chip" href="#" aria-pressed="false"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-3" aria-hidden="true" style="width: 22px; height: 22px; font-size: 11px;">T</span>Theo</a></div><section class="tp-plan" aria-label="Plano ativo"><span class="tp-plan__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19"></path></svg></span><div class="tp-plan__text"><p class="tp-plan__name">Empurrar, puxar e pernas</p><p class="tp-plan__meta">Por estrutura · Ciclo de 8 dias · 6 treinos, 2 folgas · próximo: Dia 2, Puxar 1</p></div><a class="mfp-icon-button mfp-icon-button--outline" href="#" aria-label="Ações do plano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></section><div class="mfp-segmented tp-only-compact" role="tablist" aria-label="Visão do plano"><a class="mfp-segmented__item" role="tab" href="#" aria-selected="true">Visão geral</a><a class="mfp-segmented__item" role="tab" href="#" aria-selected="false">Dia 3 · Pernas 1</a></div><div class="tp-split"><section class="tp-pane" aria-label="Dias do plano"><p class="mfp-text-body-sm mfp-text-secondary" style="margin: 0px;">Os dias são livres: o próximo treino vem depois do último que você fez, e a folga é uma sugestão de descanso. Arraste para mudar a ordem.</p><ol class="tp-days"><li><a class="tp-day" href="#"><svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg><span class="tp-num" aria-hidden="true"><small>Dia</small><strong>1</strong></span><span><p class="tp-day__name">Empurrar 1</p><p class="tp-day__meta">Peito, ombros e tríceps · cerca de 1 h 05 · 8 exercícios</p></span><span class="tp-day__right"><span>ontem</span></span></a></li><li><a class="tp-day" href="#" aria-current="true"><svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg><span class="tp-num" aria-hidden="true"><small>Dia</small><strong>2</strong></span><span><p class="tp-day__name">Puxar 1</p><p class="tp-day__meta">Costas e bíceps · cerca de 58 min · 7 exercícios</p></span><span class="tp-day__right"><span class="mfp-badge mfp-badge--success">Próximo</span><span>há 6 dias</span></span></a></li><li><a class="tp-day" href="#"><svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg><span class="tp-num" aria-hidden="true"><small>Dia</small><strong>3</strong></span><span><p class="tp-day__name">Pernas 1</p><p class="tp-day__meta">Pernas e glúteos · cerca de 1 h 02 · 7 exercícios</p></span><span class="tp-day__right"><span>há 5 dias</span></span></a></li><li><a class="tp-day tp-day--rest" href="#"><svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg><span class="tp-num" aria-hidden="true"><small>Dia</small><strong>4</strong></span><span><p class="tp-day__name">Folga</p><p class="tp-day__meta">Folga sugerida entre treinos</p></span><span class="tp-day__right"></span></a></li><li><a class="tp-day" href="#"><svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg><span class="tp-num" aria-hidden="true"><small>Dia</small><strong>5</strong></span><span><p class="tp-day__name">Empurrar 2</p><p class="tp-day__meta">Peito, ombros e tríceps · cerca de 1 h 01 · 7 exercícios</p></span><span class="tp-day__right"><span>há 4 dias</span></span></a></li><li><a class="tp-day" href="#"><svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg><span class="tp-num" aria-hidden="true"><small>Dia</small><strong>6</strong></span><span><p class="tp-day__name">Puxar 2</p><p class="tp-day__meta">Costas e bíceps · cerca de 1 h · 7 exercícios</p></span><span class="tp-day__right"><span>há 3 dias</span></span></a></li><li><a class="tp-day" href="#"><svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg><span class="tp-num" aria-hidden="true"><small>Dia</small><strong>7</strong></span><span><p class="tp-day__name">Pernas 2</p><p class="tp-day__meta">Pernas e glúteos · cerca de 55 min · 6 exercícios</p></span><span class="tp-day__right"><span>há 2 dias</span></span></a></li><li><a class="tp-day tp-day--rest" href="#"><svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg><span class="tp-num" aria-hidden="true"><small>Dia</small><strong>8</strong></span><span><p class="tp-day__name">Folga</p><p class="tp-day__meta">Folga sugerida; depois, o ciclo recomeça no Dia 1</p></span><span class="tp-day__right"></span></a></li></ol><div class="tp-add"><a class="mfp-button mfp-button--outline" href="#"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar treino</a><a class="mfp-button mfp-button--text" href="#">Adicionar folga</a></div></section><section class="tp-pane" hidden="" aria-label="Detalhe do dia"><div class="tp-dayhead"><span class="tp-num" aria-hidden="true"><small>Dia</small><strong>3</strong></span><div class="tp-dayhead__text"><h2>Pernas 1</h2><p class="mfp-text-body-sm mfp-text-secondary" style="margin: 2px 0px 0px;">Cerca de 1 h 02 · 7 exercícios · descanso padrão 1:30</p></div><a class="mfp-icon-button mfp-icon-button--outline" href="#" aria-label="Músculos do dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 3M8 9h8l-1 6h-6zM9 15l-1 6M15 15l1 6M8 9l-3 5M16 9l3 5"></path></svg></a><a class="mfp-icon-button mfp-icon-button--outline" href="#" aria-label="Ações do treino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></div><ul class="tp-ex" aria-label="Exercícios do dia"><li class="tp-ex__item"><svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg><span class="tp-ex__art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19"></path></svg></span><span><p class="tp-ex__name">Agachamento livre</p><p class="tp-ex__target">4 × 10, 8, 8, 6 · 60 a 80 kg</p></span><a class="mfp-icon-button" href="#" aria-label="Ações de Agachamento livre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></li><li class="tp-ex__item"><svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg><span class="tp-ex__art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M19 21V4M5 8h14M9 8v7h6V8M9 15v6"></path></svg></span><span><p class="tp-ex__name">Leg press 45°</p><p class="tp-ex__target">3 × 12 · 150 kg</p></span><a class="mfp-icon-button" href="#" aria-label="Ações de Leg press 45°"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></li><li class="tp-ex__item"><svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg><span class="tp-ex__art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M19 21V4M5 8h14M9 8v7h6V8M9 15v6"></path></svg></span><span><p class="tp-ex__name">Cadeira extensora</p><p class="tp-ex__target">3 × 12 · 45 kg</p></span><a class="mfp-icon-button" href="#" aria-label="Ações de Cadeira extensora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></li><li class="tp-ex__item"><svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg><span class="tp-ex__art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M19 21V4M5 8h14M9 8v7h6V8M9 15v6"></path></svg></span><span><p class="tp-ex__name">Mesa flexora</p><p class="tp-ex__target">3 × 12 · 35 kg</p></span><a class="mfp-icon-button" href="#" aria-label="Ações de Mesa flexora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></li><li class="tp-ss"><p class="tp-ss__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>Superset · descanso no fim: 3:00 (1:30 + 1:30)<a class="mfp-button mfp-button--text mfp-button--sm" href="#" style="margin-left: auto; text-transform: none; letter-spacing: 0px; flex: 0 0 auto;">Desfazer superset</a></p><ul class="tp-ex"><li class="tp-ex__item"><span class="tp-ex__art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19"></path></svg></span><span><p class="tp-ex__name">Elevação pélvica com barra</p><p class="tp-ex__target">3 × 10 · 60 kg</p></span><a class="mfp-icon-button" href="#" aria-label="Ações de Elevação pélvica com barra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></li><li class="tp-ex__item"><span class="tp-ex__art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M12 8.5v6.5M7.5 11h9M9 21l3-6 3 6"></path></svg></span><span><p class="tp-ex__name">Abdominal supra</p><p class="tp-ex__target">3 × 15</p></span><a class="mfp-icon-button" href="#" aria-label="Ações de Abdominal supra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></li></ul></li><li class="tp-ex__item"><svg class="tp-handle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"></path></svg><span class="tp-ex__art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M19 21V4M5 8h14M9 8v7h6V8M9 15v6"></path></svg></span><span><p class="tp-ex__name">Panturrilha em pé</p><p class="tp-ex__target">4 × 15 · 50 kg</p></span><a class="mfp-icon-button" href="#" aria-label="Ações de Panturrilha em pé"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></li></ul><a class="mfp-button mfp-button--outline" href="#"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar exercício</a></section></div></main><div class="mfp-action-dock" role="group" aria-label="Ação principal"><a class="mfp-button mfp-button--primary mfp-button--lg" href="#">Iniciar treino · Dia 2</a></div></sc-if>
+      <sc-if value="{{isMenu}}">
+      <header class="mfp-top-bar mfp-top-bar--large proto-center"><div class="mfp-top-bar__titles"><p class="mfp-top-bar__overline">Alimentação</p><h1 class="mfp-top-bar__title">Cardápio</h1></div><a class="mfp-icon-button" href="#" aria-label="Mais ações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></header><main class="mfp-screen__body proto-shell__body proto-center" style="gap: var(--mfp-space-4);"><nav class="mfp-segmented sx-section" aria-label="Seções de alimentação"><a class="mfp-segmented__item" href="#" aria-pressed="true" style="flex:1; text-align: center; text-decoration: none;">Cardápio</a><a class="mfp-segmented__item" href="#" aria-pressed="false" style="flex:1; text-align: center; text-decoration: none;">Diário</a><a class="mfp-segmented__item" href="#" aria-pressed="false" style="flex:1; text-align: center; text-decoration: none;">Receitas</a><a class="mfp-segmented__item" href="#" aria-pressed="false" style="flex:1; text-align: center; text-decoration: none;">Alimentos</a></nav><div class="sx-day"><a class="mfp-icon-button" href="#" aria-label="Semana anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a><p class="sx-day__label">Esta semana<small>7 a 13 de dezembro · aprovado</small></p><a class="mfp-icon-button" href="#" aria-label="Próxima semana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></div><div class="sx-chips" role="group" aria-label="Dia"><a class="mfp-chip" href="#" aria-pressed="false">Seg 7</a><a class="mfp-chip" href="#" aria-pressed="false">Ter 8</a><a class="mfp-chip" href="#" aria-pressed="false">Qua 9</a><a class="mfp-chip" href="#" aria-pressed="false">Qui 10</a><a class="mfp-chip" href="#" aria-pressed="false">Sex 11</a><a class="mfp-chip" href="#" aria-pressed="true">Sáb 12</a><a class="mfp-chip" href="#" aria-pressed="false">Dom 13</a></div><div class="sx-split"><div class="sx-stack"><section class="sx-panel"><h2>Cobertura das metas hoje</h2><div><div class="sx-row"><span>Você</span><span class="sx-note">97% da meta</span></div><div class="mfp-progress" role="progressbar" aria-valuenow="97" aria-valuemin="0" aria-valuemax="100" aria-label="Você: 97% da meta" style="--mfp-progress-value: 97%;"><div class="mfp-progress__fill"></div></div><p class="sx-note" style="margin: 4px 0px 0px;">Prot. 89% · Carb. 79% · Gord. 127%</p></div><div><div class="sx-row"><span>Marina</span><span class="sx-note">101% da meta</span></div><div class="mfp-progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Marina: 101% da meta" style="--mfp-progress-value: 100%;"><div class="mfp-progress__fill"></div></div><p class="sx-note" style="margin: 4px 0px 0px;">Prot. 95% · Carb. 82% · Gord. 127%</p></div><div><div class="sx-row"><span>Lia</span><span class="sx-note">sem meta</span></div></div><p class="sx-note">Lia: sem meta, sem cobertura. Cada adulto vê a cobertura de todos os membros.</p></section></div><div class="sx-stack"><p class="sx-group">Sábado, 12 · hoje</p><article class="mfp-card mfp-meal-card"><div><p class="mfp-meal-card__time">Café da manhã</p><h3 class="mfp-meal-card__name">Pão com ovos mexidos</h3><p class="mfp-meal-card__kcal">380 kcal por porção</p></div><a class="mfp-icon-button mfp-meal-card__action" href="#" aria-label="Ajustar Pão com ovos mexidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a><div class="mfp-macro-bar" role="img" aria-label="Proteína 30%, carboidrato 45%, gordura 25%"><span class="mfp-macro-bar__seg mfp-macro-bar__seg--proteina" style="--mfp-macro-value: 30%;"></span><span class="mfp-macro-bar__seg mfp-macro-bar__seg--carboidrato" style="--mfp-macro-value: 45%;"></span><span class="mfp-macro-bar__seg mfp-macro-bar__seg--gordura" style="--mfp-macro-value: 25%;"></span></div><div class="mfp-meal-card__servings"><span class="mfp-meal-card__serving"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-1" aria-hidden="true">G</span>2</span><span class="mfp-meal-card__serving"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-2" aria-hidden="true">M</span>1</span><span class="mfp-meal-card__serving"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-4" aria-hidden="true">L</span>1</span></div></article><article class="mfp-card mfp-meal-card"><div><p class="mfp-meal-card__time">Almoço</p><h3 class="mfp-meal-card__name">Frango ao curry com arroz</h3><p class="mfp-meal-card__kcal">620 kcal por porção</p></div><a class="mfp-icon-button mfp-meal-card__action" href="#" aria-label="Ajustar Frango ao curry com arroz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a><div class="mfp-macro-bar" role="img" aria-label="Proteína 28%, carboidrato 42%, gordura 30%"><span class="mfp-macro-bar__seg mfp-macro-bar__seg--proteina" style="--mfp-macro-value: 28%;"></span><span class="mfp-macro-bar__seg mfp-macro-bar__seg--carboidrato" style="--mfp-macro-value: 42%;"></span><span class="mfp-macro-bar__seg mfp-macro-bar__seg--gordura" style="--mfp-macro-value: 30%;"></span></div><div class="mfp-meal-card__servings"><span class="mfp-meal-card__serving"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-1" aria-hidden="true">G</span>1</span><span class="mfp-meal-card__serving"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-2" aria-hidden="true">M</span>1</span><span class="mfp-meal-card__serving"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-4" aria-hidden="true">L</span>1</span></div></article><article class="mfp-card mfp-meal-card"><div><p class="mfp-meal-card__time">Lanche da tarde</p><h3 class="mfp-meal-card__name">Iogurte com granola</h3><p class="mfp-meal-card__kcal">234 kcal por porção</p></div><a class="mfp-icon-button mfp-meal-card__action" href="#" aria-label="Ajustar Iogurte com granola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a><div class="mfp-macro-bar" role="img" aria-label="Proteína 20%, carboidrato 55%, gordura 25%"><span class="mfp-macro-bar__seg mfp-macro-bar__seg--proteina" style="--mfp-macro-value: 20%;"></span><span class="mfp-macro-bar__seg mfp-macro-bar__seg--carboidrato" style="--mfp-macro-value: 55%;"></span><span class="mfp-macro-bar__seg mfp-macro-bar__seg--gordura" style="--mfp-macro-value: 25%;"></span></div><div class="mfp-meal-card__servings"><span class="mfp-meal-card__serving"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-1" aria-hidden="true">G</span>1,5</span><span class="mfp-meal-card__serving"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-2" aria-hidden="true">M</span>1,75</span><span class="mfp-meal-card__serving"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-4" aria-hidden="true">L</span>1</span></div></article><article class="mfp-card mfp-meal-card"><div><p class="mfp-meal-card__time">Jantar</p><h3 class="mfp-meal-card__name">Omelete de legumes</h3><p class="mfp-meal-card__kcal">410 kcal por porção</p></div><a class="mfp-icon-button mfp-meal-card__action" href="#" aria-label="Ajustar Omelete de legumes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a><div class="mfp-macro-bar" role="img" aria-label="Proteína 35%, carboidrato 15%, gordura 50%"><span class="mfp-macro-bar__seg mfp-macro-bar__seg--proteina" style="--mfp-macro-value: 35%;"></span><span class="mfp-macro-bar__seg mfp-macro-bar__seg--carboidrato" style="--mfp-macro-value: 15%;"></span><span class="mfp-macro-bar__seg mfp-macro-bar__seg--gordura" style="--mfp-macro-value: 50%;"></span></div><div class="mfp-meal-card__servings"><span class="mfp-meal-card__serving"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-1" aria-hidden="true">G</span>1</span><span class="mfp-meal-card__serving"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-2" aria-hidden="true">M</span>1</span><span class="mfp-meal-card__serving"><span class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-4" aria-hidden="true">L</span>1</span></div></article><div class="sx-fab-space"></div></div></div></main></sc-if>
+
+      <sc-if value="{{hasTopBar}}">
       <header class="{{topBarClass}}">
         <sc-if value="{{hasBack}}">
           <a class="mfp-icon-button mfp-icon-button--outline" href="#" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
@@ -64,17 +130,20 @@
         </div>
         <sc-if value="{{canRename}}">
           <div class="mfp-top-bar__actions">
+            <!-- "Atualizar" na TopBar larga é do web-app (RF-APP-DADOS-002, APP-P-09); nos apps o gesto de puxar atualiza -->
+            <sc-if value="{{showRefresh}}"><button type="button" class="mfp-icon-button" aria-label="Atualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 4v7h-7"></path></svg></button></sc-if>
             <button type="button" class="mfp-icon-button" aria-label="Renomear a família"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button>
           </div>
         </sc-if>
       </header>
+      </sc-if>
 
       <sc-if value="{{isFamily}}">
       <main class="mfp-screen__body proto-shell__body">
         <div class="nav-ld">
           <section aria-label="Membros" style="display:flex;flex-direction:column;gap:var(--mfp-space-3)">
             <sc-if value="{{isAdminFamily}}"><p class="mfp-text-body-sm mfp-text-secondary">Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.</p></sc-if>
-            <sc-if value="{{isDependent}}"><p class="mfp-text-body-sm mfp-text-secondary">Quem gerencia a família são os administradores. Você vê só os nomes dos membros.</p></sc-if>
+            <sc-if value="{{isDependent}}"><p class="mfp-text-body-sm mfp-text-secondary">Os adultos da família cuidam do seu perfil. Você vê só os nomes dos membros.</p></sc-if>
             <ul class="mfp-list" aria-label="Membros da família">
               <sc-for list="{{members}}" as="m">
                 <li><a class="mfp-list-item" href="#">
@@ -84,6 +153,12 @@
                 </a></li>
               </sc-for>
             </ul>
+            <!-- Sobre o app (RF-IDF-SOBRE-001): para todos que veem a tela, depois da lista, como em Familia e FamiliaAdaptativa -->
+            <a class="mfp-list-item nav-about" href="#">
+              <span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5v.5"></path></svg></span></span>
+              <span class="mfp-list-item__content"><span class="mfp-list-item__title">Sobre o app</span><span class="mfp-list-item__meta">Perguntas frequentes, termos e licenças</span></span>
+              <span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+            </a>
           </section>
           <section class="nav-ld__detail" aria-label="Detalhe do membro">
             <section class="mfp-empty-state" aria-labelledby="es-t">
@@ -130,20 +205,6 @@
 
       <sc-if value="{{isOther}}">
       <main class="mfp-screen__body proto-shell__body"><div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-3)">
-        <sc-if value="{{isSections}}">
-          <div class="mfp-segmented" role="tablist" aria-label="{{sectionsLabel}}">
-            <sc-for list="{{sections}}" as="s"><button type="button" class="mfp-segmented__item" role="tab" aria-selected="{{s.current}}" aria-pressed="{{s.current}}">{{s.label}}</button></sc-for>
-          </div>
-          <ul class="mfp-list" aria-label="{{sectionsListLabel}}">
-            <sc-for list="{{workouts}}" as="w">
-              <li><a class="mfp-list-item" href="#">
-                <span class="mfp-list-item__leading"><span class="{{sectionsIconClass}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sectionsIcon}}"></path></svg></span></span>
-                <span class="mfp-list-item__content"><span class="mfp-list-item__title">{{w.name}}</span><span class="mfp-list-item__meta">{{w.meta}}</span></span>
-              </a></li>
-            </sc-for>
-          </ul>
-        </sc-if>
-
         <sc-if value="{{isCustomize}}">
           <p class="mfp-text-body-sm mfp-text-secondary">Arraste para mudar a ordem. O Início fica sempre em primeiro.</p>
           <ul class="mfp-list" aria-label="Ordem dos destinos">
@@ -236,7 +297,7 @@
     </sc-if>
 
     <sc-if value="{{isSaved}}">
-      <div class="proto-snackbar" style="bottom:96px">
+      <div class="proto-snackbar nav-snack">
         <div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">Ordem da navegação salva</p></div>
       </div>
     </sc-if>
@@ -318,7 +379,7 @@ class Component extends DCLogic {
 
     const withMore = state === 'comMais' || state === 'maisAberto';
     const reordered = state === 'personalizarAlterada';
-    const base = reordered ? ['home', 'ai', 'food', 'health', 'family'] : ['home', 'food', 'health', 'ai', 'family'];
+    const base = reordered ? ['home', 'ai', 'food', 'health', 'family'] : state === 'salvo' ? ['home', 'food', 'ai', 'health', 'family'] : ['home', 'food', 'health', 'ai', 'family'];
     const ids = withMore ? base.concat(['calendar', 'tasks']) : base;
     const isFoodSections = state === 'secoesAlimentacao';
     // RF-APP-NAV-010: "o membro abriu Calendário pelo 'Mais'"
@@ -359,6 +420,7 @@ class Component extends DCLogic {
     const isDependent = state === 'dependente';
     const isFamily = !isCustomize && !isInternal && !isSections && !withMore && !isPrefs;
     const compact = size === 'compact';
+    const wide = size === 'expanded' || size === 'large';
     const showTabBar = !(compact && (isCustomize || isInternal || isPrefs));
     const orderRows = base.map((id, i) => ({
       id, ...all[id], icon: icons[id],
@@ -385,7 +447,7 @@ class Component extends DCLogic {
     const plain = { badge: '', chip: '' };
     const dependentMembers = [
       { init: 'G', avatar: av(1), name: 'Guilherme', meta: 'Administrador · seu responsável', ...plain },
-      { init: 'M', avatar: av(2), name: 'Marina', meta: 'Membro', ...plain },
+      { init: 'M', avatar: av(2), name: 'Marina', meta: 'Membro · seu responsável', ...plain },
       { init: 'L', avatar: av(4), name: 'Lia (você)', meta: 'Dependente · conta vinculada', ...kid }
     ];
     // Perfis como no protótipo PerfilAdulto (01): adminVeMembro e proprioUltimoAdmin
@@ -400,19 +462,7 @@ class Component extends DCLogic {
           actions: [B('mfp-button--secondary', 'Tornar administrador'), B('mfp-button--danger', 'Remover da família')],
           privacy: 'Os adultos da família veem e editam as informações uns dos outros, inclusive medidas. Perfis de dependentes ficam com os responsáveis.' };
     const members = isDependent ? dependentMembers : adultMembers;
-    const meals = [
-      { name: 'Segunda · Almoço', meta: 'Arroz, feijão, frango grelhado e salada' },
-      { name: 'Segunda · Jantar', meta: 'Sopa de legumes' },
-      { name: 'Terça · Almoço', meta: 'Macarrão com carne moída' }
-    ];
-    const workoutList = [
-      { name: 'Treino A · Superiores', meta: 'Segunda e quinta · 45 min' },
-      { name: 'Treino B · Inferiores', meta: 'Terça e sexta · 50 min' },
-      { name: 'Caminhada leve', meta: 'Quarta · 30 min' }
-    ];
-
     let title = 'Família', overline = 'Família de Guilherme';
-    if (isSections) { title = isFoodSections ? 'Alimentação' : 'Saúde'; overline = ''; }
     if (isInternal) { title = 'Marina'; overline = ''; }
     if (isCustomize) { title = 'Personalizar navegação'; overline = ''; }
     if (withMore) { title = 'Calendário'; overline = 'Destino futuro (exemplo)'; }
@@ -427,13 +477,11 @@ class Component extends DCLogic {
       topBarClass: (isInternal || isCustomize || isPrefs) ? 'mfp-top-bar' : 'mfp-top-bar mfp-top-bar--large',
       hasBack: isInternal || isCustomize || isPrefs,
       title, overline,
-      sectionsLabel: isFoodSections ? 'Seções de alimentação' : 'Seções de saúde',
-      sectionsListLabel: isFoodSections ? 'Cardápio da semana' : 'Treinos do plano',
-      sectionsIconClass: 'mfp-list-item__icon mfp-list-item__icon--' + (isFoodSections ? 'alimentacao' : 'saude'),
-      sectionsIcon: isFoodSections ? icons.food : icons.health,
-      isFamily, isSections, isCustomize,
+      isWorkouts: isSections && !isFoodSections, isMenu: isFoodSections, hasTopBar: !isSections,
+      showRefresh: wide && !['and', 'ios'].includes(q.get('plataforma')),
+      isFamily, isCustomize,
       isProfile: isInternal || isPrefs, profile,
-      isOther: !isFamily && !isInternal && !isPrefs,
+      isOther: !isFamily && !isInternal && !isPrefs && !isSections,
       isAdminFamily: isFamily && !isDependent, isDependent, canRename: isFamily && !isDependent,
       isMoreOpen: state === 'maisAberto',
       isRestore: state === 'restaurar',
@@ -442,7 +490,7 @@ class Component extends DCLogic {
       shortcutOptions,
       showTabBar,
       railTabs: tabs, drawerTabs, barTabs, moreTabs,
-      sections, workouts: isFoodSections ? meals : workoutList, members, order: orderRows
+      members, order: orderRows
     };
   }
 }

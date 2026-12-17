@@ -3,7 +3,7 @@ id: HU-SAU-TREINO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos]
 afeta: [app-android, app-ios, web-app, servico-saude]
-atualizado: 2026-12-09
+atualizado: 2026-12-15
 ---
 
 # historias-de-usuario — treinos
@@ -401,7 +401,8 @@ Cenário: Descanso do superset
 ```gherkin
 Cenário: Sugestões de troca
   Quando o usuário escolhe "Trocar" em "Remada curvada com barra"
-  Então o app lista primeiro exercícios da biblioteca com o mesmo grupo muscular primário
+  Então o app lista os exercícios da biblioteca na ordem da RN-SAU-TREINO-014, sem os que o treino já tem
+  E os que trabalham só os mesmos músculos primários vêm antes dos que trabalham outros além deles
   E permite buscar qualquer outro
 
 Cenário: Troca mantém as séries

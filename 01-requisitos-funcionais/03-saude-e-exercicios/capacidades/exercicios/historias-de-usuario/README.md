@@ -3,7 +3,7 @@ id: HU-SAU-EXERCICIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [app-android, app-ios, web-app, servico-saude]
-atualizado: 2026-12-09
+atualizado: 2026-12-15
 ---
 
 # historias-de-usuario — exercicios
@@ -19,7 +19,8 @@ Histórico e recordes são dado de saúde: `02-requisitos-nao-funcionais/01-sist
 ```gherkin
 Cenário: Buscar por nome
   Quando o usuário digita "remada"
-  Então vê os exercícios cujo nome ou sinônimo contém "remada", base e personalizados da família
+  Então vê os exercícios com "remada" no nome ou num sinônimo, base e personalizados da família
+  E eles aparecem por relevância (RN-SAU-EXERCICIO-004): os que começam com "remada" antes dos que só a têm no meio do nome
 
 Cenário: Filtrar por grupo muscular e equipamento
   Quando escolhe "Costas" e "Halteres"
@@ -39,6 +40,10 @@ Cenário: Escolher vários para o treino
   Dado que o usuário chegou pela ação "Adicionar exercício" de um treino
   Quando marca três exercícios e toca em "Adicionar 3"
   Então os três entram no fim do treino com 3 séries e o descanso padrão
+
+Cenário: Buscar com erro de digitação
+  Quando o usuário digita "agachameto", com uma letra a menos
+  Então vê os exercícios de agachamento, com "Agachamento livre" entre os três primeiros
 ```
 
 **Casos de teste**
@@ -50,6 +55,7 @@ Cenário: Escolher vários para o treino
 | C03 Busca no idioma do app | — | and, ios, web | and, ios, web | and, ios, web |
 | C04 Nada encontrado | — | and, ios, web | and, ios, web | and, ios, web |
 | C05 Escolher vários para o treino | — | and, ios, web | — | and, ios, web |
+| C06 Buscar com erro de digitação | sau | and, ios, web | — | — |
 
 ### RF-SAU-EXERCICIO-002 — Ver exercício
 

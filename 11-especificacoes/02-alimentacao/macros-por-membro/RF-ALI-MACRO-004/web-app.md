@@ -7,8 +7,8 @@ rf: RF-ALI-MACRO-004
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 6dff9c0004e6d19d
-atualizado: 2026-12-16
+base: d3039863c99bbc9e
+atualizado: 2026-12-17
 ---
 
 # RF-ALI-MACRO-004 · web-app — Alterar meta de macros
@@ -234,7 +234,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MacroSplit` | `86205948271f3231` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -258,3 +258,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Tela `alimentacao/MetaNutricional` (e807c5f8→1ff9a105) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

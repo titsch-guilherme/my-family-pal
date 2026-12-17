@@ -140,70 +140,287 @@ class CaptureScriptChargeTest(unittest.TestCase):
         self.assertTrue(self.charged("RF-APP-NAV-001", screen="Wide", platform="web"))
 
 
-class EstadoDoModuloTest(unittest.TestCase):
-    """Sem RF tocado, só bloqueia o que o próprio PR muda no módulo; a dívida de antes vira aviso (DEC-478)."""
+class DeferredCasesTest(unittest.TestCase):
+    """A deferral that names cases or components covers only those: the decision is per case, not per requirement."""
 
-    def estado(self, tocados=(), mudou_config=False, do_pr=()):
-        return ad.estado_do_modulo("04-x", ["config.json: erro"], ["TELA:A", "TEXTO:a.b"], list(tocados), mudou_config, set(do_pr))
+    @staticmethod
+    def missing(case, component):
+        return {"caso": case, "camada": "screenshot", "abrev": component[-3:], "componente": component, "titulo": "x"}
+
+    def deferral(self, **scope):
+        return {"rf": RF_A, "verificacoes": ["casos"], "decisao": "DEC-901", "gatilho": "x", **scope}
+
+    def test_only_the_named_case_and_component_are_deferred(self):
+        check = {"chave": "casos", "status": ad.AVISO, "detalhe": ""}
+        web, android, other = self.missing("C05", "web-app"), self.missing("C05", "app-android"), self.missing("C01", "web-app")
+        left = ad.adiar_casos(check, [web, android, other], [self.deferral(casos=["C05"], componentes=["web-app"])])
+        self.assertEqual(left, [android, other])
+        self.assertEqual(check["status"], ad.AVISO)
+
+    def test_the_check_is_deferred_when_nothing_else_is_missing(self):
+        check = {"chave": "casos", "status": ad.AVISO, "detalhe": ""}
+        self.assertEqual(ad.adiar_casos(check, [self.missing("C05", "web-app")], [self.deferral(casos=["C05"])]), [])
+        self.assertEqual(check["status"], ad.ADIADO)
+
+    def test_a_deferral_without_scope_is_left_to_the_whole_requirement(self):
+        check = {"chave": "casos", "status": ad.AVISO, "detalhe": ""}
+        web = self.missing("C05", "web-app")
+        self.assertEqual(ad.adiar_casos(check, [web], [self.deferral()]), [web])
+        self.assertFalse(ad.adiamento_limitado(self.deferral()))
+
+
+class EstadoDoModuloTest(unittest.TestCase):
+    """The package and the config belong to the module: only what the PR changes, or what is of its RFs and screens, blocks."""
+
+    CONFIG = ["config.json `adiamentos` (RF-X-A-001): falta gatilho"]
+    PACOTE = ["TELA:Lista", "TELA:Lista-Detalhe", "TEXTO:a.b"]
+
+    def estado(self, escopo=(), mudou_config=False, do_pr=(), inteiro=False):
+        return ad.estado_do_modulo("04-x", self.CONFIG, self.PACOTE, set(escopo), mudou_config, set(do_pr), inteiro)
 
     def test_debt_older_than_the_pr_is_only_a_warning(self):
         bloqueios, avisos = self.estado()
         self.assertEqual(bloqueios, [])
-        self.assertEqual(len(avisos), 3)
+        self.assertEqual(len(avisos), 4)
 
     def test_a_stamped_item_changed_by_the_pr_blocks_and_the_others_warn(self):
         bloqueios, avisos = self.estado(do_pr=["TEXTO:a.b"])
         self.assertEqual(len(bloqueios), 1)
         self.assertIn("TEXTO:a.b", bloqueios[0])
-        self.assertEqual(len(avisos), 2)
+        self.assertEqual(len(avisos), 3)
 
-    def test_with_a_touched_rf_everything_blocks(self):
-        bloqueios, avisos = self.estado(tocados=["RF-X-Y-001"])
-        self.assertEqual(len(bloqueios), 3)
-        self.assertEqual(avisos, [])
+    def test_a_screen_of_the_touched_rf_blocks_and_one_with_a_similar_name_does_not(self):
+        bloqueios, _ = self.estado(escopo=["Lista"])
+        self.assertEqual(len(bloqueios), 1)
+        self.assertIn("TELA:Lista mudou", bloqueios[0])
 
-    def test_a_config_changed_by_the_pr_blocks(self):
-        self.assertEqual(self.estado(mudou_config=True)[0], ["config.json: erro"])
+    def test_the_config_blocks_when_the_pr_changes_it_or_it_names_the_rf(self):
+        self.assertEqual(self.estado(mudou_config=True)[0], self.CONFIG)
+        self.assertEqual(self.estado(escopo=["RF-X-A-001"])[0], self.CONFIG)
+        self.assertEqual(self.estado(escopo=["RF-X-A-002"])[0], [])
 
-
-class RfsPeloComponenteTest(unittest.TestCase):
-    """DEC-480 covers the shared apps only: a change in a service still touches the RFs that use it."""
-
-    RFS = [{"id": "RF-X-A-001", "componentes": ["servico-x", "web-app"]}, {"id": "RF-X-A-002", "componentes": ["web-app"]}]
-
-    def test_a_shared_app_makes_neighbours(self):
-        self.assertEqual(ad.rfs_pelo_componente(self.RFS, ["web-app"]), ([], ["RF-X-A-001", "RF-X-A-002"]))
-
-    def test_a_service_touches_the_rfs_that_use_it(self):
-        self.assertEqual(ad.rfs_pelo_componente(self.RFS, ["servico-x", "web-app"]), (["RF-X-A-001"], []))
-
-    def test_a_component_the_module_does_not_use_changes_nothing(self):
-        self.assertEqual(ad.rfs_pelo_componente(self.RFS, ["app-ios"]), ([], []))
+    def test_the_quality_gate_also_blocks_what_has_no_owner(self):
+        bloqueios, _ = self.estado(inteiro=True)
+        self.assertEqual(len(bloqueios), 1)
+        self.assertIn("TEXTO:a.b", bloqueios[0])
 
 
-class DividaDoComponenteTest(unittest.TestCase):
-    """DEC-480: sharing a component with the PR only warns; a failing test still blocks."""
+class SuitesDoPrTest(unittest.TestCase):
+    WEB, E2E = "codigo/apps/web-app", "codigo/e2e-mobile"
 
-    COBRADOS = ["suíte web-app/goals: resultado velho (gerado em abc; a pasta mudou depois)",
-                "suíte web-app/ui: 2 teste(s) falhando",
-                "RF-X-A-001: falta captura `a` (Web)", "RF-X-A-001: falta captura `b` (Web)", "RF-X-A-002: falta captura `c` (Web)"]
+    def suites(self, estados, tocados=(), alterados=("codigo/apps/web-app/src/a.ts",), afetados=("web-app",),
+               com_jornada=lambda m: True):
+        """`estados`: {(module, suite): (problems, failed)}; a suite named `maestro` lives in the journeys folder."""
+        cfgs = {}
+        for mod, nome in estados:
+            comp, pasta = ("app-ios", self.E2E) if nome == "maestro" else ("web-app", self.WEB)
+            cfgs.setdefault(mod, {"suites": []})["suites"].append({"componente": comp, "nome": nome, "pasta": pasta})
+        return ad.suites_do_pr(cfgs, list(afetados), set(tocados), set(alterados), lambda m, s: estados[(m, s["nome"])], com_jornada)
 
-    def divida(self, falhas):
-        return ad.divida_do_componente("04-x", self.COBRADOS, falhas, ["RF-X-A-001", "RF-X-A-002"], ["web-app"])
+    def test_the_module_of_the_touched_rf_owes_every_suite_of_the_component(self):
+        e = {("03-a", "ui"): (["03 ui velha"], False), ("03-a", "app"): ([], False), ("01-b", "ui"): (["01 ui velha"], False)}
+        self.assertEqual(self.suites(e, tocados=["03-a"]), ["03 ui velha"])
 
-    def test_what_was_already_missing_only_warns(self):
-        bloqueios, avisos = self.divida([])
+    def test_a_failing_test_of_another_module_blocks(self):
+        e = {("03-a", "ui"): ([], False), ("01-b", "ui"): (["01 ui: 1 teste(s) falhando"], True)}
+        self.assertEqual(self.suites(e, tocados=["03-a"]), ["01 ui: 1 teste(s) falhando"])
+
+    def test_without_touched_rf_one_current_result_of_the_folder_is_enough(self):
+        e = {("03-a", "ui"): (["velha"], False), ("01-b", "ui"): ([], False)}
+        self.assertEqual(self.suites(e), [])
+        e[("01-b", "ui")] = (["sem resultado"], False)
+        self.assertEqual(len(self.suites(e)), 1)
+
+    def test_a_changed_journey_asks_for_the_suite_of_its_module_only(self):
+        e = {("01-b", "maestro"): (["01 maestro velha"], False), ("03-a", "maestro"): (["03 maestro velha"], False)}
+        self.assertEqual(self.suites(e, alterados=["codigo/e2e-mobile/flows/01-b/x.yaml"], afetados=[]), ["01 maestro velha"])
+        self.assertEqual(self.suites(e, alterados=["codigo/e2e-mobile/flows/b/x.yaml"], afetados=[]), ["01 maestro velha"])
+
+    def test_a_module_without_journeys_does_not_owe_the_journey_suite(self):
+        """DEC-662: the E2E that does not exist yet waits for the quality gate."""
+        e = {("02-c", "maestro"): (["02 maestro sem resultado"], False)}
+        self.assertEqual(self.suites(e, tocados=["02-c"], afetados=["app-ios"]), ["02 maestro sem resultado"])
+        self.assertEqual(self.suites(e, tocados=["02-c"], afetados=["app-ios"], com_jornada=lambda m: False), [])
+
+    def test_the_journeys_folder_says_if_the_module_has_one(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta):
+            for nome in ("01-b", "c"):
+                Path(pasta, self.E2E, "flows", nome).mkdir(parents=True)
+                Path(pasta, self.E2E, "flows", nome, "x.yaml").touch()
+            Path(pasta, self.E2E, "flows", "04-d").mkdir()
+            self.assertEqual([ad.tem_jornada(m) for m in ("01-b", "02-c", "03-a", "04-d")], [True, True, False, False])
+
+
+class AreasDaSuiteTest(unittest.TestCase):
+    """Modules share the app folder but run different tests in it: a result only counts for the area its command runs."""
+
+    AND, IOS = "codigo/apps/app-android", "codigo/apps/app-ios"
+    WORKOUTS = "./gradlew --console=plain :feature:workouts:testDebugUnitTest :core:designsystem:testDebugUnitTest -Proborazzi.test.record=true"
+    TUDO = "./gradlew --console=plain testMockDebugUnitTest testDebugUnitTest :core:common:test -Proborazzi.test.record=true"
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+
+    def areas(self, pasta, comando):
+        return ad.areas_da_suite({"pasta": pasta, "comando": comando})
+
+    def test_gradle_tasks_name_their_modules_and_an_unqualified_task_runs_them_all(self):
+        self.assertEqual(self.areas(self.AND, self.WORKOUTS), {f"{self.AND}/feature/workouts", f"{self.AND}/core/designsystem"})
+        self.assertIsNone(self.areas(self.AND, self.TUDO))
+
+    def test_ios_snapshots_name_their_packages_or_use_the_default_of_the_script(self):
+        foods = {f"{self.IOS}/Packages/Features/{x}" for x in ("Foods", "Menu")}
+        fim = " scripts/snapshots.sh {saida_dir} {saida}"
+        self.assertEqual(self.areas(self.IOS, "MFP_SNAPSHOT_PACKAGES='Foods Menu'" + fim), foods)
+        self.assertEqual(self.areas(self.IOS, 'MFP_SNAPSHOT_PACKAGES="${MFP_SNAPSHOT_PACKAGES:-Foods Menu}"' + fim), foods)
+        self.assertEqual(self.areas(self.IOS, "MFP_SNAPSHOT_PACKAGES=Home" + fim), {f"{self.IOS}/Packages/Features/Home"})
+        self.assertIn(f"{self.IOS}/MyFamilyPalMockTests", self.areas(self.IOS, "MFP_SNAPSHOT_PACKAGES=App" + fim))
+        self.assertIn(f"{self.IOS}/Packages/Features/Family", self.areas(self.IOS, fim.strip()))
+
+    def test_a_suite_of_another_kind_runs_its_whole_folder(self):
+        self.assertIsNone(self.areas("codigo/apps/web-app", "pnpm vitest run"))
+
+    def suites(self, alterados, **estados):
+        """Module 03 is the touched one and runs only workouts; module 02 runs the whole app."""
+        cfgs = {m: {"suites": [{"componente": "app-android", "nome": "unit-jvm", "pasta": self.AND, "comando": c}]}
+                for m, c in (("02-alimentacao", self.TUDO), ("03-saude", self.WORKOUTS))}
+        return ad.suites_do_pr(cfgs, ["app-android"], {"03-saude"}, {f"{self.AND}/{a}" for a in alterados},
+                               lambda m, s: estados["m" + m[:2]], lambda m: True)
+
+    def test_a_changed_feature_the_touched_module_does_not_run_still_owes_its_tests(self):
+        estados = {"m02": (["02 sem resultado"], False), "m03": ([], False)}
+        self.assertEqual(self.suites(["feature/workouts/A.kt"], **estados), [])
+        out = self.suites(["feature/workouts/A.kt", "feature/foods/B.kt", "feature/foods/C.kt"], **estados)
+        self.assertEqual(len(out), 1)
+        self.assertIn("02 sem resultado", out[0])
+        self.assertIn("feature/foods/B.kt", out[0])
+
+    def test_a_current_result_that_runs_the_feature_is_enough(self):
+        self.assertEqual(self.suites(["feature/foods/B.kt"], m02=([], False), m03=([], False)), [])
+
+    def test_a_readme_owes_nothing(self):
+        self.assertEqual(self.suites(["feature/foods/README.md"], m02=(["02 sem resultado"], False), m03=([], False)), [])
+
+
+class CobrarRfTest(unittest.TestCase):
+    """What one RF owes: only in the components the PR changes, and the missing E2E case waits for the quality gate."""
+
+    RID = "RF-X-A-001"
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+
+    def cobrar(self, com_e2e=False, afetados=("web-app",), **rf):
+        base = {"id": self.RID, "componentes": ["web-app", "app-ios"], "plataformas_ui": ["web", "ios"], "a_revalidar": None,
+                "testes": {"web-app": [{"nome": "t", "status": "passou"}]}, "sem_linha": [], "cenarios": [], "casos_faltas": [],
+                "checks": [{"chave": k, "status": ad.OK, "detalhe": "base mudou"} for k in ("registro", "base", "criterios", "execucao", "casos")]}
+        d = {"modulo": "04-x", "aderencia": {"comparacoes": [], "limiar": 0.95}, "roteiro": [], "capturas": []}
+        return ad.cobrar_rf({**base, **rf}, d, list(afetados), {"web"}, com_e2e)
+
+    def test_a_proved_rf_owes_nothing(self):
+        self.assertEqual(self.cobrar(), ([], []))
+
+    def test_a_component_the_pr_does_not_change_is_not_charged(self):
+        self.assertEqual(len(self.cobrar(afetados=["web-app", "app-ios"])[0]), 1)
+
+    def test_a_case_without_journey_warns_in_the_code_gate_and_blocks_in_the_quality_gate(self):
+        faltas = [{"caso": "C01", "titulo": "Ver", "componente": "web-app", "camada": "e2e"},
+                  {"caso": "C01", "titulo": "Ver", "componente": "web-app", "camada": "unitário"}]
+        bloqueios, avisos = self.cobrar(casos_faltas=faltas)
+        self.assertEqual(len(bloqueios), 1)
+        self.assertIn("1 caso(s) E2E sem jornada", avisos[0])
+        self.assertEqual(len(self.cobrar(com_e2e=True, casos_faltas=faltas)[0]), 2)
+
+    def test_the_revalidation_is_charged_only_in_the_changed_component(self):
+        self.assertIn("revalidar --componentes", self.cobrar(a_revalidar=["web-app"])[0][0])
+        bloqueios, avisos = self.cobrar(a_revalidar=["app-ios"])
         self.assertEqual(bloqueios, [])
-        self.assertIn("5 pendência(s) nos 2 RF(s)", avisos[1])
-        self.assertIn("RF-X-A-001 2, RF-X-A-002 1", avisos[1])
+        self.assertIn("ainda a revalidar em", avisos[0])
 
-    def test_a_failing_test_blocks(self):
-        bloqueios, avisos = self.divida([self.COBRADOS[1]])
-        self.assertEqual(bloqueios, [self.COBRADOS[1]])
-        self.assertIn("4 pendência(s)", avisos[1])
+    def test_a_record_that_does_not_name_the_component_is_charged_everywhere(self):
+        self.assertEqual(len(self.cobrar(a_revalidar=[])[0]), 1)
 
-    def test_the_author_is_told_to_cite_the_rf_when_the_change_is_of_the_module(self):
-        self.assertIn("cite o RF", self.divida([])[1][0])
+    def test_a_failing_test_blocks_in_any_component(self):
+        testes = {"web-app": [{"nome": "t", "status": "passou"}], "app-ios": [{"nome": "u", "status": "falhou"}]}
+        self.assertEqual(len(self.cobrar(testes=testes)[0]), 1)
+
+
+class CapturaVelhaTest(unittest.TestCase):
+    """A capture grows old with the module that draws the screen and with the shared base, not with the other modules."""
+
+    WEB = "codigo/apps/web-app/modules/"
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+        self.d = {"modulo": "03-saude-e-exercicios", "rfs": [{"id": "RF-T", "capacidade": "treinos"}, {"id": "RF-O", "capacidade": "objetivos"},
+                                                            {"id": "RF-N", "capacidade": "sem-modulo"}]}
+
+    def outras(self, rfs, plat="web", rota=""):
+        return ad.modulos_de_outras_telas({"rfs": rfs, "web": {"rota": rota}}, plat, self.d)
+
+    def test_the_other_modules_are_left_out(self):
+        fora = self.outras(["RF-T"])
+        self.assertIn(self.WEB + "family", fora)
+        self.assertNotIn(self.WEB + "workouts", fora)
+
+    def test_the_folder_name_follows_the_platform(self):
+        self.assertIn("codigo/apps/app-android/feature/family", self.outras(["RF-T"], "and"))
+        ios = self.outras(["RF-T"], "ios")
+        self.assertIn("codigo/apps/app-ios/Packages/Features/Family", ios)
+        self.assertNotIn("codigo/apps/app-ios/Packages/Features/Workouts", ios)
+
+    def test_every_rf_and_the_route_count(self):
+        fora = self.outras(["RF-T", "RF-O"], rota="family/members?state=lista")
+        for m in ("workouts", "goals", "family"):
+            self.assertNotIn(self.WEB + m, fora)
+
+    def test_a_screen_without_a_known_module_looks_at_the_whole_app(self):
+        self.assertEqual(self.outras(["RF-N"]), [])
+        self.assertEqual(self.outras(["RF-T", "RF-DESCONHECIDO"]), [])
+        self.assertEqual(self.outras([]), [])
+
+    def test_the_gate_charges_the_capture_with_the_folders_left_out(self):
+        item = {"id": "tela", "rfs": ["RF-T"], "plataformas": ["web"], "web": {"rota": ""}}
+        d = {**self.d, "aderencia": {"comparacoes": [], "limiar": 0.95}, "roteiro": [item],
+             "capturas": [{"roteiro": "tela", "plataforma": "web", "sha": "x", "arquivo": "tela.png", "tipo": "imagem"}]}
+        rf = {"id": "RF-T", "componentes": [], "plataformas_ui": ["web"], "testes": {}, "sem_linha": [], "cenarios": [],
+              "checks": [{"chave": k, "status": ad.OK, "detalhe": ""} for k in ("registro", "base")]}
+        antes = ad.mudou_desde
+        try:
+            for mudou, velha in (("family", False), ("workouts", True)):
+                ad.mudou_desde = lambda sha, pastas, fora=(), m=mudou: self.WEB + m not in fora
+                bloqueios = ad.cobrar_rf(rf, d, ["web-app"], {"web"}, com_e2e=False)[0]
+                self.assertEqual(any("é de antes da última mudança" in b for b in bloqueios), velha, mudou)
+        finally:
+            ad.mudou_desde = antes
+
+    def test_a_change_in_a_folder_left_out_does_not_count(self):
+        antes = ad.R
+        with tempfile.TemporaryDirectory() as tmp:
+            git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *a], cwd=tmp, check=True,
+                                            capture_output=True, text=True).stdout.strip()
+            git("init", "-q")
+            for m in ("a", "b"):
+                os.makedirs(os.path.join(tmp, "app", m))
+                Path(tmp, "app", m, "x.ts").write_text("1")
+            git("add", ".")
+            git("commit", "-qm", "x")
+            sha = git("rev-parse", "HEAD")
+            try:
+                ad.R = tmp
+                Path(tmp, "app", "b", "x.ts").write_text("2")
+                Path(tmp, "app", "b", "novo.ts").write_text("2")
+                self.assertTrue(ad.mudou_desde(sha, ["app"]))
+                self.assertFalse(ad.mudou_desde(sha, ["app"], ["app/b"]))
+                Path(tmp, "app", "a", "x.ts").write_text("2")
+                ad._mudou_desde.cache_clear()
+                self.assertTrue(ad.mudou_desde(sha, ["app"], ["app/b"]))
+            finally:
+                ad.R = antes
+                ad._mudou_desde.cache_clear()
 
 
 class ItensMudadosPeloPrTest(unittest.TestCase):
@@ -230,41 +447,77 @@ class ItensMudadosPeloPrTest(unittest.TestCase):
             self.assertEqual(self.mudados([f"{ad.pasta_mod('04-x')}/{f}"]), set(self.ITENS))
 
 
-class RfsCitadosTest(unittest.TestCase):
-    """Only the rows regenerated by `validacao.py indice --matriz` stop counting as touched by the pull request."""
+class RfsDoCodigoTest(unittest.TestCase):
+    """The PR works on the RFs its own code and tests cite, on added or removed lines (ADR-0081)."""
 
-    MATRIZ = "06-qualidade/rastreabilidade/README.md"
-    INDICE = "06-qualidade/validacoes/01-identidade-e-familia/README.md"
+    def diff(self, arquivo, *linhas, antes=None, depois=None):
+        return "\n".join([f"diff --git a/{arquivo} b/{arquivo}", f"--- {antes or 'a/' + arquivo}", f"+++ {depois or 'b/' + arquivo}",
+                          "@@ -1 +1 @@", *linhas])
 
-    def diff(self, arquivo, *linhas):
-        return "\n".join([f"diff --git a/{arquivo} b/{arquivo}", f"--- a/{arquivo}", f"+++ b/{arquivo}", "@@ -1 +1 @@",
-                          *linhas])
+    def test_added_and_removed_lines_count(self):
+        d = self.diff("codigo/a.ts", f"+// {RF_A}", f"-// {RF_B}", " // RF-IDF-EXEMPLO-001")
+        self.assertEqual(ad.rfs_do_codigo(d, set()), {RF_A, RF_B})
 
-    def test_regenerated_module_index_row_does_not_count(self):
-        d = self.diff(self.INDICE, f"-| {RF_A} | Title | automatizado |", f"+| {RF_A} | Title | automatizado, revalidar |")
-        self.assertEqual(ad.rfs_citados(d), set())
-
-    def test_matrix_row_with_only_the_test_column_changed_does_not_count(self):
-        d = self.diff(self.MATRIZ, f"-| {RF_A} | Title | and | AUT 1/1 |", f"+| {RF_A} | Title | and | AUT 1/1 revalidar |")
-        self.assertEqual(ad.rfs_citados(d), set())
-
-    def test_matrix_row_with_another_column_changed_counts(self):
-        d = self.diff(self.MATRIZ, f"-| {RF_A} | Title | and | AUT 1/1 |", f"+| {RF_A} | Title | and, web | AUT 1/1 |")
-        self.assertEqual(ad.rfs_citados(d), {RF_A})
-
-    def test_new_matrix_row_counts(self):
-        self.assertEqual(ad.rfs_citados(self.diff(self.MATRIZ, f"+| {RF_A} | Title | and | |")), {RF_A})
-
-    def test_every_other_file_counts(self):
-        for arquivo in ("06-qualidade/validacoes/01-identidade-e-familia/sobre-o-app/record.md", "codigo/apps/web-app/a.test.ts",
-                        "05-design/telas/3-aprovado/x/README.md", "codigo/contratos/family/commands/X.v1.json",
-                        "06-qualidade/validacoes/README.md"):
+    def test_documents_logs_journeys_and_generated_files_do_not_count(self):
+        for arquivo in ("06-qualidade/validacoes/01-x/README.md", "11-especificacoes/app-ios/x.md", "codigo/apps/web-app/README.md",
+                        "08-governanca/revisoes-de-pr/log.md", "codigo/e2e-mobile/flows/01-x/login.yaml", "codigo/e2e-web/journeys/a.ts",
+                        "codigo/gerado.ts"):
             with self.subTest(arquivo):
-                self.assertEqual(ad.rfs_citados(self.diff(arquivo, f"+text {RF_B}")), {RF_B})
+                self.assertEqual(ad.rfs_do_codigo(self.diff(arquivo, f"+{RF_A}"), {"codigo/gerado.ts"}), set())
 
-    def test_file_after_the_index_still_counts_and_removed_lines_do_not(self):
-        d = self.diff(self.INDICE, f"+| {RF_A} |") + "\n" + self.diff("codigo/a.ts", f"+// {RF_B}", "-// RF-IDF-EXEMPLO-001")
-        self.assertEqual(ad.rfs_citados(d), {RF_B})
+    def test_a_log_before_and_after_a_code_file_does_not_leak_into_it(self):
+        log = self.diff("08-governanca/log.md", f"+{RF_A}")
+        self.assertEqual(ad.rfs_do_codigo("\n".join([log, self.diff("codigo/a.ts", f"+{RF_B}"), log]), set()), {RF_B})
+
+    def test_a_deleted_test_counts(self):
+        self.assertEqual(ad.rfs_do_codigo(self.diff("codigo/a.test.ts", f"-{RF_A}", depois="/dev/null"), set()), {RF_A})
+
+    def test_a_removed_line_that_looks_like_a_header_is_content(self):
+        d = self.diff("codigo/a.sql", f"--- {RF_A}", f"+{RF_B}")
+        self.assertEqual(ad.rfs_do_codigo(d, set()), {RF_A, RF_B})
+
+
+class ArquivoGeradoTest(unittest.TestCase):
+    def test_only_a_header_written_by_the_generator_marks_the_file(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta):
+            for texto, gerado in (("// GERADO por x.py a partir de y.json\n", True), ("<?xml version='1.0'?>\n<!-- GENERATED by x.ts -->\n", True),
+                                  ('{\n  "$comment": "GERADO por x.mjs"\n}\n', True), ("/**\n * @generated\n */\n", True),
+                                  (f"// About ({RF_A}).\n// Everything comes with the app (license lists generated by the builds).\n", False),
+                                  ("// Pure lookups; the data is generated from the artifact.\n", False)):
+                with self.subTest(texto):
+                    Path(pasta, "a.ts").write_text(texto, encoding="utf-8")
+                    self.assertEqual(ad.arquivo_gerado("a.ts", "HEAD"), gerado)
+
+
+class FaltaDeclararTest(unittest.TestCase):
+    MAPA = {RF_A: "01-x/sobre"}
+
+    def falta(self, produto=("codigo/apps/a.ts",), tocados=(), declaradas=(), compartilhado=False):
+        return ad.falta_declarar(list(produto), set(tocados), list(declaradas), compartilhado, self.MAPA)
+
+    def test_product_code_without_capability_blocks(self):
+        self.assertEqual(len(self.falta()), 1)
+
+    def test_documents_only_shared_or_found_capability_pass(self):
+        self.assertEqual(self.falta(produto=()), [])
+        self.assertEqual(self.falta(compartilhado=True), [])
+        self.assertEqual(self.falta(tocados=[RF_A]), [])
+
+    def test_a_declared_capability_needs_its_rf(self):
+        self.assertIn("01/sobre", self.falta(declaradas=["01-x/sobre"])[0])
+        self.assertEqual(self.falta(tocados=[RF_A], declaradas=["01-x/sobre"]), [])
+
+
+class PortaoTest(unittest.TestCase):
+    def test_the_pr_gate_refuses_the_old_module_argument_and_names_the_new_command(self):
+        with self.assertRaises(SystemExit) as e:
+            ad.portao_de_codigo(SimpleNamespace(alvo="03"))
+        self.assertIn("gate 03 --fechamento", str(e.exception))
+
+    def test_every_rf_has_one_capability(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+        self.assertEqual(ad.mapa_de_capacidades()["RF-SAU-EXECUCAO-002"], "03-saude-e-exercicios/execucao-de-treino")
 
 
 class TestesExecutarTest(unittest.TestCase):

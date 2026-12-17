@@ -3,7 +3,7 @@ id: DS-COMP-SETROW
 status: aprovado
 deriva_de: [05-design/design-system/README, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-16
 aprovado_em: 2026-12-10
 ---
 
@@ -11,7 +11,7 @@ aprovado_em: 2026-12-10
 
 Linha da **tabela de séries**, usada para editar o **alvo** de cada série no treino (`RF-SAU-TREINO-011`) e para **registrar** a série na execução guiada (`RF-SAU-EXECUCAO-002`). As colunas seguem o tipo de registro do exercício (`RN-SAU-EXERCICIO-002`): carga e repetições, só repetições, duração. **Rascunho.**
 
-Prévia: [`preview.html`](preview.html). Classes `mfp-set-table` (`--reps` para uma coluna de valor), `__head`, `__add`; `mfp-set-row` (`--current`, `--done`, `--skipped`), `__index`, `__value`, `__input`, `__hint`, `__check`, `__record`.
+Prévia: [`preview.html`](preview.html). Classes `mfp-set-table` (`--reps` para uma coluna de valor), `__head`, `__add`, `__actions`; `mfp-set-row` (`--current`, `--done`, `--skipped`), `__index`, `__value`, `__input`, `__hint`, `__check`, `__record`.
 
 ## Anatomia
 
@@ -21,7 +21,7 @@ Série   kg            Repetições        ✓
 ▌2     [ 14 ]        [ 12 ]             ( ✓ )  atual: fundo action-secondary-bg, barra de 4 px em abeto
         por halter
  3      14            12                ( ✓ )  pendente: valores sugeridos em text-secondary
- + Adicionar série
+ + Adicionar série        − Remover série       (proposto, FB-EXE-08)
 ```
 
 Altura mínima de 56 px; números em `tabular-nums` para alinhar.

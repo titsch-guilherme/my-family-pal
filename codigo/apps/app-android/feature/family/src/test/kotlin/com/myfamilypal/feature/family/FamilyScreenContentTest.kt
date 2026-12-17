@@ -362,4 +362,24 @@ class FamilyScreenContentTest {
         exists("Remover papel de administrador")
         exists("Remover da família")
     }
+
+    @Test
+    fun `(RF-IDF-CONVITE-010)(RF-IDF-AUTH-005) CONVITE-010 C01 e AUTH-005 C02 - o botao de entrar com Google aceita o convite e vai para o Inicio`() {
+        val w = World("u-pedro")
+        val routes = mutableListOf<MfpRoute>()
+        val recorded = object : MfpNavigator {
+            override fun navigate(route: MfpRoute) { routes += route }
+            override fun back() = Unit
+        }
+        compose.setContent {
+            CompositionLocalProvider(LocalMfpNavigator provides recorded) {
+                MfpTheme { InviteRoute(PEDRO_TOKEN, InviteViewModel(w.useCases, FakeSessionProvider(session = null), testConfig)) }
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("Entrar com Google e aceitar").performScrollTo().performClick()
+        compose.waitUntil(5_000) { routes.isNotEmpty() }
+        assertEquals(listOf<MfpRoute>(MfpRoute.Home), routes)
+        assertEquals("f-1", w.state.users.getValue("u-pedro").familyId)
+    }
 }

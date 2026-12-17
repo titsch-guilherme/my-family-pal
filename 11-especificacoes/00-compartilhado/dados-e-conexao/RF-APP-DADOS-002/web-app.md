@@ -7,8 +7,8 @@ rf: RF-APP-DADOS-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
 afeta: [web-app]
-base: f243f103ed17d55c
-atualizado: 2026-12-16
+base: 10e65554932c9264
+atualizado: 2026-12-17
 ---
 
 # RF-APP-DADOS-002 · web-app — Puxar para atualizar
@@ -55,8 +55,8 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|---|---|---|---|
 | DadosEConexao | compact | TabBar (inferior) | 1 | — | botão de largura total | o próprio |
 | DadosEConexao | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
-| DadosEConexao | expanded | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
-| DadosEConexao | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | o próprio |
+| DadosEConexao | expanded | NavigationRail (1 estado(s) diferem) | 2 (lado a lado) | 2 colunas | botão alinhado ao fim | o próprio |
+| DadosEConexao | large | rail expandido (gaveta) (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -85,6 +85,7 @@ Sem contrato próprio. Matriz: —.
 | DadosEConexao | `mfp-badge` | `info`, `success`, `warning` | `Badge` | ✓ |
 | DadosEConexao | `mfp-banner` | `warning` | `Banner` | ✓ |
 | DadosEConexao | `mfp-button` | `lg`, `primary` | `Button` | ✓ |
+| DadosEConexao | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | DadosEConexao | `mfp-icon-button` | — | `IconButton` | ✓ |
 | DadosEConexao | `mfp-list-item` | — | `ListItem` | ✓ |
 | DadosEConexao | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
@@ -101,8 +102,11 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 - DadosEConexao: `.data-pull`: padding 4px 0 0
 - DadosEConexao: `.data-pull__puck`: width 40px · height 40px · border-radius 999px
-- DadosEConexao: `.data-progress-slot`: min-height 4px · margin 0 16px
+- DadosEConexao: `.data-progress-slot`: height 0 · margin 0 16px
+- DadosEConexao: `.data-ld`: gap 24px
 - DadosEConexao: `.data-scrolled .mfp-list`: margin-top -40px
+- DadosEConexao: `.data-about`: margin-top 12px
+- DadosEConexao: `.data-about` (min-width: 840px): margin-top 0
 
 **Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json`):
 
@@ -148,6 +152,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 - **DEC-466** (2026-12-14): **Web: o perfil do membro segue a regra do app para leitura que falha.** A leitura do perfil (`QRY-GetMemberProfile`) era a única do app com `retry: false`, sem motivo registrado, desde a primeira versão do módulo. Em dev com a cota de Lambda em 5, uma resposta 5xx do serviço ocupado deixava "Não foi possível carreg…
 - **DEC-467** (2026-12-14): **Web, tela do treino: a leitura que confirma uma alteração tem de ser mais nova que a do começo.** Achado da jornada 05 contra dev depois do PR 173 (1 falha em 3 execuções): superset feito e desfeito em seguida, e a troca de exercício seguinte foi salva com o superset de volta. A tela guarda o que salvou até a leit…
+- **DEC-577** (2026-12-17): **PR 256: as 23 diferenças visuais do web não são aceitas.** Os protótipos do 00 são atualizados e voltam para aprovação antes do merge, e as três diferenças pequenas (fundo da seção atual na gaveta, largura do botão principal, lugar do membro recém-criado na lista) são corrigidas antes do merge
+- **DEC-635** (2026-12-17): **Rodada r15 do módulo 00 aprovada, com a pergunta de descarte "Descartar o que você mudou?"** em todas as folhas, para texto digitado e para escolha trocada. Os botões continuam "Continuar editando" e "Descartar". Substitui só a pergunta da DEC-575
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -197,7 +203,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Puxar sem conexão` | `f3fcb9a315cdfa01` |
 | Cenário | `Tela de tarefa em andamento não tem puxar` | `e3d67b67d1be7c0a` |
 | RN | `RN-APP-DADOS-003` | `e3cd96be6e8601d2` |
-| Tela | `compartilhado/DadosEConexao` | `6ebdc28014d0d07b` |
+| Tela | `compartilhado/DadosEConexao` | `b1fbc59349abd50b` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -205,7 +211,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `Skeleton` | `8c231d77db883013` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
@@ -229,3 +235,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Tela `compartilhado/DadosEConexao` (400ab36f→bfce812c) |
 | 2026-12-14 | base alterada | Componente `Skeleton` (novo); Tela `compartilhado/DadosEConexao` (bfce812c→814a2beb) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Skeleton` (c8647067→8c231d77); Tela `compartilhado/DadosEConexao` (814a2beb→6ebdc280) |
+| 2026-12-17 | base alterada | Tela `compartilhado/DadosEConexao` (6ebdc280→b1fbc593) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

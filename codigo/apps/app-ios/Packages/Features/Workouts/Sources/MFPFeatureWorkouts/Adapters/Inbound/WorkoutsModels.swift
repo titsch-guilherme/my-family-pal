@@ -389,6 +389,9 @@ public final class LibraryModel {
     public var creating = false
     public var actionError: WorkoutsError?
     private var initialized = false
+    /// Number of the last load: typing or tapping two filters quickly leaves loads in flight, and an older one that
+    /// finishes last must not replace the list of the current search and filters.
+    private var loads = 0
     /// Exercícios já vistos, para os escolhidos continuarem no topo quando a busca não os traz (RN-SAU-EXERCICIO-001).
     private var known: [String: Exercise] = [:]
     /// Os escolhidos, na ordem do toque.
@@ -413,12 +416,15 @@ public final class LibraryModel {
     }
 
     private func load() async {
+        loads += 1
+        let load = loads
         let member = flow.memberId ?? ""
         recent = (try? await useCases.gateway.recentExerciseIds(memberId: member)) ?? []
         if case .swap(_, _, let exerciseId, let inWorkout) = purpose, query.isEmpty, let current = try? await useCases.exercise(exerciseId) {
             // Trocar: mesmos músculos primeiro, depois mesmo equipamento; os filtros só recortam essa ordem.
             if !initialized, let r = current.primary.first?.region { regions = [r]; initialized = true }
             let all = (try? await useCases.swapSuggestions(for: current, excluding: Set(inWorkout), language: flow.language)) ?? []
+            guard load == loads else { return }
             // Sem busca, as cinco mais próximas (como a lista de recentes); a busca por nome abre o catálogo todo.
             results = Array(all.filter { e in
                 (regions.isEmpty || e.primary.contains { regions.contains($0.region) } || e.secondary.contains { g in regions.contains { $0.groups.contains(g) } })
@@ -426,8 +432,10 @@ public final class LibraryModel {
             }.prefix(Self.swapShown))
             return
         }
-        results = (try? await useCases.search(query, filter: .init(regions: regions, equipment: equipment), language: flow.language,
-                                              memberId: member)) ?? []
+        let found = (try? await useCases.search(query, filter: .init(regions: regions, equipment: equipment), language: flow.language,
+                                                memberId: member)) ?? []
+        guard load == loads else { return }
+        results = found
     }
 
     public func toggle(_ id: String) {

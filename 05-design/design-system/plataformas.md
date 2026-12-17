@@ -173,7 +173,7 @@ Decisão do responsável: **seguir o padrão de cada sistema**, sem tela desenha
 | | Android | iOS |
 |---|---|---|
 | Mecanismo | SplashScreen API (compat `core-splashscreen` no Android 11) | `UILaunchScreen` no Info.plist |
-| Fundo | `bg-app` (claro `#F8F5EE`, escuro `#14140F`) | Color Set `bg-app` |
+| Fundo | `bg-app` (claro `#F8F5EE`, escuro `#282820`) | Color Set `bg-app` |
 | Ícone | Ícone adaptativo do app, centralizado (sem imagem de marca extra) | Opcional: símbolo da marca centralizado; sem texto |
 | Duração | Só o tempo de carregar o primeiro frame; sem animação longa | Idem |
 

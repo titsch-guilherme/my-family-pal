@@ -38,3 +38,10 @@ status: ativo
 - Branch `claude/modulo-00-logo`, empilhada na do PR 256. Arquivos de `05-design/marca/logotipo/` trocados (os do F em `05-design/marca/_arquivo/`), `BrandSymbol` do `@mfp/ui` sem o quadrado atrás, e favicon no web-app, na landing e no backoffice, que não tinham.
 - O símbolo não vai mais sobre o quadrado `bg-brand`: o bloco sálvia sumiria. Nos protótipos, a moldura muda só em `_compartilhado/proto.css`.
 - **Falta:** Android (ícone adaptativo e `MfpBrand.kt`), iOS (AppIcon e `Brand.swift`), `apple-touch-icon` e ícones do manifest, conferir o logo no e-mail da lista de espera, e a regra `RN-LND-INICIO-006` (DIV-156).
+
+## 2026-12-17: tema escuro (ADR-0079, opção B)
+
+- Branch `claude/modulo-00-tema-escuro`, empilhada na do PR 256. Só valores: `tokens.json`, `tokens.css`, `MfpColorTokens.kt` e `Tokens.swift`. Nenhuma tela mudou.
+- **Passos novos nas rampas:** neutro 325, 375, 525, 625, 650, 725, 775 e 850; abeto 750; cereja 850.
+- `shell/tests/color-tokens.test.ts` falha se uma das cópias sair de `tokens.json` ou se um par do escuro perder o contraste mínimo. A `ci-web-app` passou a rodar também quando só os tokens mudam.
+- **Falta:** refazer as capturas escuras dos módulos 01, 02, 03 e 07 (Android e iOS, e web no 01). Os números de contraste nos README dos componentes aprovados continuam os antigos: editar o README derruba a aprovação do componente, então a troca vai junto de uma rodada.

@@ -191,7 +191,8 @@ body,
 .mfp-nutri-checks > legend { padding: 0; float: none; width: auto; }
 @media (min-width: 600px) {
   .mfp-nutri-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mfp-pane .mfp-action-dock > .mfp-button--primary { min-width: 280px; }
+  /* Only Alimentação draws a 280 px main button (prototypes' `sx-dock`); the ActionDock's own minimum is 220 px. */
+  .mfp-action-dock.mfp-nutri-action-dock > .mfp-button--primary { min-width: 280px; }
   .mfp-nutri-dock { justify-content: flex-end; }
   .mfp-nutri-dock > .mfp-button--primary { flex: none; min-width: 280px; }
 }

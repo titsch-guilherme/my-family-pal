@@ -181,14 +181,19 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
   /**
    * QRY-ListPendingInvites (RF-IDF-CONVITE-003/-005/-014): open and expired invites, never the token. Admins see all;
    * a member without the admin role sees only the account-link invites of the dependents he is guardian of (DIV-015).
+   * One invite per pending member, the latest (RN-IDF-CONVITE-009): after the expiry sweep, an expired link invite stays
+   * `expired` when a new one is created, and listing both would show the old one over a valid link (DEC-483).
    */
   listPendingInvites: async (actor: Actor, params: { familyId: string }) => {
     const { family, viewer } = await viewing(views, actor, params.familyId);
     if (!isActiveAdult(viewer)) throw new ForbiddenError('Operation restricted to the adults of the family.', 'adult-required');
     const onlyLinks = !isAdmin(viewer);
     const now = clock.now();
+    // Invites come in creation order, so the last one of each member wins.
+    const latest = new Map(family.invites.map((invite) => [invite.targetMemberId, invite]));
     const items = family.invites.flatMap((invite) => {
       if (onlyLinks && invite.type !== 'link') return [];
+      if (latest.get(invite.targetMemberId) !== invite) return [];
       const state = inviteState(invite, now);
       const target = family.members.find((m) => m.memberId === invite.targetMemberId);
       const pending = invite.type === 'join' ? target?.status === 'pending' : target?.accountLink === 'pending';
