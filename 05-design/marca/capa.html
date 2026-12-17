@@ -20,11 +20,10 @@ body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mf
 .txt h1 { margin: 0; font: 600 clamp(44px, 7vw, 80px)/.95 var(--mfp-font-display); color: var(--mfp-text-primary); }
 .txt p { margin: 14px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 .marks { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; margin-top: 24px; }
-.symbol { display: inline-grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: var(--mfp-bg-brand); color: var(--mfp-text-on-brand); }
-.symbol img { width: 62%; height: 62%; }
+.symbol { display: inline-grid; place-items: center; width: 64px; height: 64px; }
+.symbol img { width: 100%; height: 100%; }
 .lockup { display: inline-flex; align-items: center; gap: 12px; font: 600 26px/1 var(--mfp-font-display); }
-.lockup .symbol { width: 44px; height: 44px; border-radius: 12px; }
-.lockup .symbol { border-radius: 10px; }
+.lockup .symbol { width: 44px; height: 44px; }
 .mono { width: 44px; height: 44px; }
 [data-theme="dark"] .mono { filter: invert(1); }
 .note { margin: 16px 0 0; font: 400 13px/1.45 var(--mfp-font-sans); color: var(--mfp-text-secondary); max-width: 640px; }
@@ -55,7 +54,7 @@ body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mf
       </span>
       <img class="mono" src="logotipo/simbolo-uma-cor.svg" alt="Símbolo em uma cor">
     </div>
-    <p class="note">Símbolo "F na bola rosé" (opção K3, 2026-12-08) sobre <code>bg-brand</code>, logotipo e versão em uma cor. Regras de construção em <code>README.md</code>, seção Logotipo; arquivos em <code>logotipo/</code>.</p>
+    <p class="note">Símbolo "quatro blocos" (ADR-0080, 2026-12-17), logotipo e versão em uma cor. Regras de construção em <code>README.md</code>, seção Logotipo; arquivos em <code>logotipo/</code>.</p>
   </div>
 </section>
 <section class="theme" data-theme="dark" aria-label="Tema escuro"><h2>Tema escuro</h2></section>

@@ -61,9 +61,12 @@ if [ "$PLAT" = ios ]; then
     echo "AVISO: a sonda do teclado não chegou ao fim ($SAIDA/sonda-teclado.log); o efeito não foi medido." >&2
   fi
 fi
-# O Maestro expõe aos fluxos e scripts as variáveis de ambiente com prefixo MAESTRO_ só com esse nome; por isso a chave
-# segue por -e. Ela não é escrita em arquivo nem aparece no relatório.
+# A chave vai pelo ambiente, e não por -e: argumento aparece para qualquer usuário do Mac em `ps` e `pgrep -fl`. O Maestro
+# expõe aos fluxos e scripts as variáveis com prefixo MAESTRO_, com esse nome (pre-voo.js e limpeza.js leem
+# MAESTRO_MFP_E2E_TEST_KEY). Ela não é escrita em arquivo nem aparece no relatório.
+export MAESTRO_MFP_E2E_TEST_KEY="$MFP_E2E_TEST_KEY"
+unset MFP_E2E_TEST_KEY
 exec maestro --platform "$PLATAFORMA" ${APARELHO:+--device "$APARELHO"} test "flows/$MODULO" --config config.yaml \
   -e APP_ID=com.myfamilypal.app.dev -e PLAT="$PLAT" \
-  -e MFP_E2E_BASE_URL="$MFP_E2E_BASE_URL" -e MFP_E2E_TEST_KEY="$MFP_E2E_TEST_KEY" \
+  -e MFP_E2E_BASE_URL="$MFP_E2E_BASE_URL" \
   --include-tags="$PLAT" --format JUNIT --output "$SAIDA/junit.xml" --test-output-dir "$SAIDA"

@@ -1,7 +1,8 @@
 // Pré-voo de uma jornada (ADR-0066, RF-IDF-TESTE-001): cria uma conta de teste vazia pela API pública do ambiente.
 // Roda no JavaScript do Maestro (`runScript`). Entradas, por `-e` ou pelo `env` do comando:
 //   MFP_E2E_BASE_URL  ambiente (padrão https://dev.my-family-pal.com; prod é recusado)
-//   MFP_E2E_TEST_KEY  chave das rotas de conta de teste (do .env local; nunca escrita em arquivo versionado)
+//   MFP_E2E_TEST_KEY  chave das rotas de conta de teste (do .env local; nunca escrita em arquivo versionado); o
+//                     `rodar.sh` a entrega pelo ambiente, como MAESTRO_MFP_E2E_TEST_KEY
 //   NOME              nome da conta (padrão "Lia Teste")
 //   CONTA             nome da saída (padrão "conta"): output.<CONTA> = { email, senha, nome }
 // A senha é sorteada a cada execução e só existe na memória do fluxo.
@@ -9,7 +10,11 @@ var base = (typeof MFP_E2E_BASE_URL !== 'undefined' && MFP_E2E_BASE_URL ? MFP_E2
 if (/^https?:\/\/(www\.|admin\.)?my-family-pal\.com($|\/)/.test(base)) {
   throw new Error('E2E nunca roda contra prod: aponte MFP_E2E_BASE_URL para dev.');
 }
-if (typeof MFP_E2E_TEST_KEY === 'undefined' || !MFP_E2E_TEST_KEY) {
+// A chave chega do ambiente do shell como MAESTRO_MFP_E2E_TEST_KEY (o `rodar.sh` não a põe na linha de comando, que
+// qualquer `ps` mostra); `-e MFP_E2E_TEST_KEY=` ainda vale para quem roda o Maestro à mão.
+var chave = typeof MAESTRO_MFP_E2E_TEST_KEY !== 'undefined' && MAESTRO_MFP_E2E_TEST_KEY ? MAESTRO_MFP_E2E_TEST_KEY
+  : (typeof MFP_E2E_TEST_KEY !== 'undefined' ? MFP_E2E_TEST_KEY : '');
+if (!chave) {
   throw new Error('MFP_E2E_TEST_KEY ausente: leia do Secrets Manager para o .env local (07-devops/ambientes/README.md).');
 }
 
@@ -25,7 +30,7 @@ var senha = sortear('ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', 
 var nome = typeof NOME !== 'undefined' && NOME ? NOME : 'Lia Teste';
 
 var resposta = http.post(base + '/api/family/v1/commands/CreateTestAccount', {
-  headers: { 'content-type': 'application/json', 'x-mfp-test-key': MFP_E2E_TEST_KEY },
+  headers: { 'content-type': 'application/json', 'x-mfp-test-key': chave },
   body: JSON.stringify({ password: senha, displayName: nome }),
 });
 if (resposta.status !== 200) {

@@ -143,6 +143,28 @@
           </ul>
         </sc-if>
 
+        <sc-if value="{{isMemberHistory}}">
+          <div class="mfp-segmented" role="tablist" aria-label="Métrica do gráfico"><button class="mfp-segmented__item" role="tab" aria-selected="true">1RM estimado</button><button class="mfp-segmented__item" role="tab" aria-selected="false">Maior carga</button><button class="mfp-segmented__item" role="tab" aria-selected="false">Volume</button></div>
+          <div>
+            <div class="bl-chart" role="img" aria-label="1RM estimado por sessão: de 69,5 kg em 26/11 a 76 kg em 4/12 (recorde)">
+              <svg viewBox="0 0 320 160" preserveAspectRatio="none"><line class="grid" x1="0" y1="40" x2="320" y2="40"></line><line class="grid" x1="0" y1="90" x2="320" y2="90"></line><polyline class="ln" points="10,130 310,52"></polyline><circle class="pt" cx="10" cy="130" r="4"></circle><circle class="pt rec" cx="310" cy="52" r="5"></circle></svg>
+            </div>
+            <div class="bl-x"><span>26/11</span><span>4/12</span></div>
+          </div>
+          <h2 class="mfp-text-title" style="margin:0">Recordes</h2>
+          <dl class="bl-recs">
+            <div class="bl-rec"><dt>Maior carga</dt><dd>60 kg</dd><small>4/12</small></div>
+            <div class="bl-rec"><dt>1RM estimado</dt><dd>76 kg</dd><small>60 kg × 8 · 4/12</small></div>
+            <div class="bl-rec"><dt>Mais repetições</dt><dd>8</dd><small>com 60 kg · 4/12</small></div>
+            <div class="bl-rec"><dt>Maior volume</dt><dd>480 kg</dd><small>numa sessão · 4/12</small></div>
+          </dl>
+          <h2 class="mfp-text-title" style="margin:0">Sessões</h2>
+          <ul class="mfp-list mfp-list--divided">
+            <li><div class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__title">4 de dezembro · Treino livre</span><span class="mfp-list-item__meta">60 × 8</span></span></div></li>
+            <li><div class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__title">26 de novembro · Treino livre</span><span class="mfp-list-item__meta">55 × 8</span></span></div></li>
+          </ul>
+        </sc-if>
+
         <sc-if value="{{isCreate}}">
           <div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-4)">
             <div class="mfp-field"><label class="mfp-field__label" for="nm">Nome</label><input class="mfp-field__input" id="nm" value="Subida no caixote com mochila"></div>
@@ -215,7 +237,8 @@ class Component extends DCLogic {
       ['vazio', 'Busca sem resultado'],
       ['criar', 'Criar exercício da família (RF-SAU-EXERCICIO-003)'],
       ['detalhe', 'Detalhe do exercício; base pode ser duplicado como exercício da família (RF-SAU-EXERCICIO-002, -004)'],
-      ['historico', 'Histórico, 1RM estimado e recordes (RF-SAU-EXERCICIO-005, -006)']
+      ['historico', 'Histórico, 1RM estimado e recordes (RF-SAU-EXERCICIO-005, -006)'],
+      ['historicoMembro', 'Histórico de outro membro: Marina (RF-SAU-EXERCICIO-005 C03)']
     ];
     const self = (s) => keep('BibliotecaExercicios.dc.html?state=' + s);
     const go = (path, s) => keep(path + '?state=' + s);
@@ -250,7 +273,7 @@ class Component extends DCLogic {
     const P = 'mm-part mm-part--primary', S = 'mm-part mm-part--secondary', N = 'mm-part';
     const mm = { shoulders: N, chest: P, biceps: N, forearms: N, abs: N, quads: N, calves: N };
     const mb = { shoulders: N, back: P, triceps: S, forearms: N, lowerBack: N, glutes: N, hamstrings: N, calves: N };
-    const titles = { lista: 'Exercícios', ingles: 'Exercises', filtro: 'Exercícios', trocar: 'Trocar exercício', vazio: 'Exercícios', criar: 'Novo exercício da família', detalhe: 'Pullover com halter', historico: 'Pullover com halter' };
+    const titles = { lista: 'Exercícios', ingles: 'Exercises', filtro: 'Exercícios', trocar: 'Trocar exercício', vazio: 'Exercícios', criar: 'Novo exercício da família', detalhe: 'Pullover com halter', historico: 'Pullover com halter', historicoMembro: 'Agachamento livre' };
     const docks = { lista: ['Adicionar 2 ao Dia 3', go(plan, 'dia')], ingles: ['Add 2 to Day 3', go(plan, 'dia')], filtro: ['Adicionar 2 ao Dia 3', go(plan, 'dia')], trocar: ['Trocar', go(plan, 'dia')], criar: ['Salvar e adicionar', self('lista')], detalhe: ['Adicionar ao treino', go(plan, 'dia')] };
     const d = docks[state] || ['', ''];
     // Gaveta (large): seções de Saúde abaixo do destino atual (RF-APP-NAV-007, RN-APP-NAV-008).
@@ -260,15 +283,15 @@ class Component extends DCLogic {
     return {
       ...common, tx, railTabs, groups, equip, mm, mb,
       tbc: 'SAU-P-17 (biblioteca), SAU-P-18 (1RM), PQ-242 (curadoria), DEC-025 (r07), r09',
-      overline: state === 'historico' ? 'Histórico · você' : (state === 'trocar' ? 'Remada curvada com barra · Puxar 1' : (en ? 'Health · Workouts' : 'Saúde · Treinos')),
+      overline: state === 'historico' ? 'Histórico · você' : state === 'historicoMembro' ? 'Histórico · Marina' : (state === 'trocar' ? 'Remada curvada com barra · Puxar 1' : (en ? 'Health · Workouts' : 'Saúde · Treinos')),
       title: titles[state],
       query: state === 'vazio' ? 'subida no caixote com mochila' : (state === 'lista' ? 'remada' : (en ? 'row' : '')),
       rowsSearch: state === 'lista', rowsEnglish: en, rowsFilter: state === 'filtro', rowsSwap: state === 'trocar',
       isList: list, isSwap: state === 'trocar', isRecent: picking, hasResults: list && state !== 'vazio', isEmpty: state === 'vazio',
-      isDetail: state === 'detalhe', isHistory: state === 'historico', isCreate: state === 'criar',
+      isDetail: state === 'detalhe', isHistory: state === 'historico', isMemberHistory: state === 'historicoMembro', isCreate: state === 'criar',
       dockLabel: d[0], dockHref: d[1],
       showTabs: false,
-      backHref: state === 'historico' ? self('detalhe') : (state === 'detalhe' || state === 'criar' ? self('lista') : go(plan, 'dia')),
+      backHref: state === 'historico' || state === 'historicoMembro' ? self('detalhe') : (state === 'detalhe' || state === 'criar' ? self('lista') : go(plan, 'dia')),
       detailHref: self('detalhe'), historyHref: self('historico'), createHref: self('criar')
     };
 

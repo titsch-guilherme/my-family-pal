@@ -1,6 +1,6 @@
 # AGENTS.md — myfamilypal
 
-Guia para pessoas e agentes de IA que trabalham neste repositório. Leia este arquivo antes de criar ou alterar qualquer coisa. Depois leia `09-memoria-multi-sessao/RESUMO.md`, os 3 logs mais recentes de `09-memoria-multi-sessao/logs/` e `09-memoria-multi-sessao/decisoes-adiadas.md` (ver seção 7).
+Guia para pessoas e agentes de IA que trabalham neste repositório. Leia este arquivo antes de criar ou alterar qualquer coisa. Depois leia [`08-governanca/ways-of-working.md`](08-governanca/ways-of-working.md) (como trabalhamos, do pedido ao `prod`), `09-memoria-multi-sessao/RESUMO.md`, os 3 logs mais recentes de `09-memoria-multi-sessao/logs/` e `09-memoria-multi-sessao/decisoes-adiadas.md` (ver seção 7).
 
 ## 1. O que é o projeto
 
@@ -111,7 +111,7 @@ myfamilypal/
 ├── 06-qualidade/                  estratégia de testes, avaliação do assistente, rastreabilidade e
 │                                  validacoes/ (registro por RF/RNF: critério → teste → execução → evidência)
 ├── 07-devops/                     ambientes, ci-cd, infra como código, operação
-├── 08-governanca/                 riscos, backlog e perguntas em aberto, atas e decisões, pesquisas
+├── 08-governanca/                 ways of working, riscos, backlog e perguntas em aberto, atas e decisões, pesquisas
 ├── 09-memoria-multi-sessao/       log de cada iteração, resumo, decisões adiadas e regras de aging
 ├── 10-revisoes-de-requisitos/     auditoria de prontidão e revisão holística por módulo (skills auditar/revisar-requisito)
 ├── 11-especificacoes/             spec de implementação por RF e componente, fila por componente e design system por plataforma
@@ -148,7 +148,7 @@ Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page
 | `05-design` | Tokens, componentes visuais, telas, fluxos, marca (componentes, telas e fluxos na pasta da etapa: `1-rascunho`, `2-em-revisao`, `3-aprovado`) | Regras de negócio |
 | `06-qualidade` | Estratégia, conjuntos de avaliação, matriz de rastreabilidade, registros de validação por requisito (`validacoes/<modulo>/<capacidade>/<RF>.md`: critério → teste → execução → link da evidência) | Testes de um componente específico (ficam em `codigo/<...>/tests`); binários de evidência (ficam no PR, ADR-0036) |
 | `07-devops` | Pipelines, ambientes, infra, runbooks globais | Runbook de um único componente (fica em `04-componentes/<c>/docs/runbook`) |
-| `08-governanca` | Riscos, backlog, registro de perguntas em aberto, atas, pesquisas | Qualquer requisito vigente |
+| `08-governanca` | Ways of working (`ways-of-working.md`), riscos, backlog, registro de perguntas em aberto, atas, pesquisas | Qualquer requisito vigente |
 | `09-memoria-multi-sessao` | Log por iteração, resumo do estado atual | Requisitos ou decisões (só links para eles) |
 | `10-revisoes-de-requisitos` | Auditorias de prontidão, páginas e decisões das rodadas de revisão por módulo (`estado.json`, `resumo.md`) | Requisitos, ADRs ou design (só o registro das decisões sobre eles) |
 | `11-especificacoes` | Specs geradas por `especificacao.py` (`<modulo>/<capacidade>/<RF>/<componente>.md`), filas por componente, specs de design system por plataforma, notas de implementação | Requisito, regra, contrato ou design novos (vão na casa do artefato; a spec só aponta) |
@@ -267,7 +267,7 @@ atualizado: 2026-12-07
 
 ## 7. Regras para agentes de IA
 
-1. **Orientação primeiro:** leia este arquivo, `09-memoria-multi-sessao/RESUMO.md`, os 3 logs mais recentes, o `README.md` da pasta de destino e os documentos listados em `deriva_de`.
+1. **Orientação primeiro:** leia este arquivo, `08-governanca/ways-of-working.md`, `09-memoria-multi-sessao/RESUMO.md`, os 3 logs mais recentes, o `README.md` da pasta de destino e os documentos listados em `deriva_de`.
 2. **Decisões adiadas:** antes de começar um componente, épico ou fase, confira `09-memoria-multi-sessao/decisoes-adiadas.md`. Se o trabalho atinge um gatilho de retomada, leve a decisão ao responsável antes de implementar; não decida nem implemente provisoriamente o que depende dela.
 3. **Escreva no nível certo:** use a tabela da seção 3. Se o conteúdo não cabe em nenhuma pasta, pergunte antes de criar uma nova.
 4. **Respeite a hierarquia:** não altere um nível superior para justificar uma mudança inferior sem registrar a proposta e obter aprovação.
@@ -292,7 +292,10 @@ atualizado: 2026-12-07
 22. **O web abre caminho (`DEC-055`):** em cada capacidade, o `web-app` é implementado e levado ao G0 primeiro; Android e iOS começam a capacidade depois, já com as divergências que o web achou corrigidas nos inputs. As três plataformas não começam a mesma capacidade ao mesmo tempo. Exceção de aderência que é uma classe (barras do sistema, componente nativo listado em `nativos`) leva o campo `regra` na `excecoes_aderencia` e continua valendo depois da reaprovação do protótipo, enquanto a nota não cair e não surgir diferença fora das regiões aceitas (`DEC-056`).
 23. **Nenhum mock sai da máquina ([ADR-0067](03-arquitetura/01-sistema/02-decisoes-adr/0067-nenhum-codigo-simulado-em-artefatos-de-dev-e-prod.md), aprovado em 2026-12-13):** código simulado (fakes, adaptadores em memória, sementes, personas, sessão e identidade locais) mora onde o build de dev e prod não o compila: `main/local.ts` e `@mfp/service-kit/local` nos serviços; `*.local.ts(x)` com o gêmeo `*.release.ts(x)` no web; módulos e produtos `fake` e testes nos apps (ADR-0051). Nenhuma Lambda roda em modo local (`STORE=memory`, `TOKEN_CIPHER=local`, `MAILER=memory`, `SEED_SAMPLE_FAMILY`): o synth recusa. Antes de publicar qualquer artefato (deploy, App Distribution, TestFlight, Play), `node codigo/infra/scripts/verificar-sem-mock.ts [--env dev|prod] <artefato>` passa; a CI já roda no `deploy-dev`, no `_cdk-deploy` e no `android-release`. Código real atrás de interruptor (o login de teste do ADR-0066) não é mock: pode ir para prod com o interruptor desligado.
 24. **E2E é caixa preta, sem mock, e mora em dois lugares (ADR-0066, `DEC-220` a `DEC-224`):** Maestro (`codigo/e2e-mobile`) e Playwright (`codigo/e2e-web`) rodam contra o ambiente real de dev (apps na build `dev`, `web-app` publicado, API e Cognito de dev). Nada de variante `mock`, argumento `mfp.*`, `page.route`, `x-dev-actor` ou adaptador simulado, e E2E não é criado fora dessas duas pastas. Cada jornada parte de uma conta vazia criada no pré-voo por `CMD-CreateTestAccount`, entra pelo login de e-mail e senha de conta de teste (só em dev, atrás dos toggles `auth.password-sign-in.enabled` no AppConfig e `auth_password_sign_in_ui_enabled` no Remote Config), percorre o máximo de cenários numa única execução e apaga as contas que criou. A cobertura por RF e cenário fica na matriz `cobertura-e2e.json` do módulo, e cenário não coberto só com motivo da lista fechada. Dados simulados continuam valendo nos testes nativos de Android e iOS, nos testes de componente do web e nas capturas de estado para comparação de design. A chave de teste (`MFP_E2E_TEST_KEY`) e as senhas nunca entram no repositório. Regras completas em [`06-qualidade/estrategia-de-testes`](06-qualidade/estrategia-de-testes/README.md) §2.7.
+    **Quem implementa escreve o próprio E2E (`DEC-673`):** vale para implementação nova e para todas as da rodada de feedbacks, inclusive as que já estão em PR. O PR da feature pode entrar sem a jornada nova; depois, a mesma thread a escreve e a roda contra dev, e só então a feature conta como implementada. O portão por PR avisa os casos pendentes, e o de qualidade os exige (`DEC-663`). A thread de E2E cuida só do passivo.
 25. **Cada PR é revisado numa thread nova (`DEC-600`):** a revisão segue a skill `/revisar-pr`, por uma thread que não escreveu o PR, e o log dela (`08-governanca/atas-e-decisoes/revisoes-de-pr/pr-<N>.md`) entra como último commit do próprio PR. Com a revisão aprovada, a própria thread de revisão mergeia, sem pedir ok por PR (`DEC-601`); PR da thread de E2E é mergeado por ela. Exceção do portão, deploy em `prod` e rodada continuam com o responsável.
+26. **Ways of working (`DEC-670`):** os papéis (responsável, coordenador, threads de módulo, de E2E e de revisão), o caminho do pedido ao `prod`, a numeração por thread e o uso do Mac estão em [`08-governanca/ways-of-working.md`](08-governanca/ways-of-working.md). Antes de criar `DEC`, ADR, PQ, DIV ou rodada, peça uma faixa de números ao coordenador (`DEC-672`). Exceção de portão é só do responsável, vale para um PR e vira `DEC` (`DEC-612`). Regra de processo nova entra aqui e lá no mesmo PR.
+27. **O Mac é dividido entre as threads (`DEC-672`):** um build do Android (Gradle) ou do iOS (Xcode) por vez, e os demais podem rodar junto; `emulator-5554` e o simulador iOS de referência por revezamento, com a vez dada pelo coordenador; nunca um emulador extra; tampa aberta durante as rodadas de teste; nada de mexer em arquivo nem encerrar processo de outra thread. Ao terminar qualquer atividade Android, rode `./gradlew --status` em `codigo/apps/app-android` e, sem daemon `BUSY`, `./gradlew --stop` (`DEC-671`): ele derruba também os daemons das outras worktrees. Detalhes na seção 6 do [ways of working](08-governanca/ways-of-working.md).
 
 ## 8. Checklist antes de concluir qualquer tarefa
 
@@ -309,11 +312,14 @@ atualizado: 2026-12-07
 - [ ] Log da iteração e `RESUMO.md` atualizados em `09-memoria-multi-sessao`? Decisões adiadas registradas em `decisoes-adiadas.md`?
 - [ ] Portão de código (G0) rodado (`auditoria_dev.py gate --base origin/main` sem bloqueio, uma vez por PR, com a linha `Capacidades:` no PR, aderência ao protótipo acima do limiar) e o relatório da auditoria de desenvolvimento linkado no PR com o template da aplicação (ADR-0044)? A resposta diz, por capacidade, `X de Y` RFs completos?
 - [ ] Antes de implementar um módulo numa plataforma: `auditoria_dev.py pre-voo <modulo>` rodado e as decisões levadas num lote só (seção 7, regra 19)?
+- [ ] Se implementou algo novo: a jornada E2E dos casos que criou ou mudou passou contra dev? Se ainda não, a resposta diz que a feature não está implementada e que a jornada é sua (seção 7, regra 24, `DEC-673`)?
 - [ ] Se uma capacidade ou o módulo fecha nesta tarefa: `auditoria_dev.py gate <modulo>[/<capacidade>] --fechamento` sem bloqueio (seção 7, regra 18)?
 - [ ] Código, rotas, URLs e mensagens de commit em inglês (`RNF-MANUT-015`, `RNF-I18N-010`)?
 - [ ] Decisões do responsável tomadas nesta tarefa registradas como `DEC-NNN`, com a coluna "Vida" (seção 7, regra 16)?
 - [ ] Se atualizou a branch com a base: `verificar_merge.py todos` sem erro (seção 7, regra 17)?
 - [ ] Se mexeu em código que vai para a AWS ou para um build distribuído: nada simulado fora de `local`/`fake`/testes e `verificar-sem-mock` limpo no artefato (seção 7, regra 23)?
+- [ ] Se usou o Gradle, o emulador ou o simulador: daemons encerrados (conferindo antes o `--status`) e a vez devolvida ao coordenador (seção 7, regra 27)?
+- [ ] Se mudou a forma de trabalhar: `08-governanca/ways-of-working.md` atualizado no mesmo PR (seção 7, regra 26)?
 - [ ] Nenhuma invariante violada?
 
 
