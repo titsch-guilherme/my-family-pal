@@ -91,3 +91,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 Nenhum.
 
 - O Chromium não abre o teclado do celular: `check-keyboard.mjs` troca a `visualViewport` por uma que encolhe como a do celular; os toques são reais (protocolo do DevTools). A conferência num aparelho com Safari e com Chrome fica para o ambiente `dev`.
+- iOS: nenhum critério está validado. A regra do descanso em uma linha tem teste de unidade (`SheetAndKeyboardTests`), mas na tela de execução do iOS a carga e as repetições ainda não são campos editáveis, então o C03 não pode ser executado. Os demais dependem do simulador.

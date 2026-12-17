@@ -54,9 +54,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Desistir de arrastar | and, ios |  |  |  |  |  |
 | C03 Folha com conteúdo rolado | and, ios |  |  |  |  |  |
 | C04 Campo dentro da folha | and, ios |  |  |  |  |  |
-| C05 Enviando | and, ios |  |  |  |  |  |
-| C06 Alteração não salva | and, ios |  |  |  |  |  |
-| C07 Fechar sem arrastar | and, ios |  |  |  |  |  |
+| C05 Enviando | and |  |  |  |  |  |
+| C05 Enviando | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SheetAndKeyboardTests.swift` | Local (swift test) | E3 | passou |
+| C06 Alteração não salva | and |  |  |  |  |  |
+| C06 Alteração não salva | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SheetAndKeyboardTests.swift` | Local (swift test) | E3 | passou |
+| C07 Fechar sem arrastar | and |  |  |  |  |  |
+| C07 Fechar sem arrastar | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SheetAndKeyboardTests.swift` | Local (swift test) | E3 | passou |
 | C01 Arrastar para fechar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
 | C02 Desistir de arrastar | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
 | C03 Folha com conteúdo rolado | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
@@ -75,6 +78,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-16 | `ba562c121` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#256; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E2 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: folhas de medida, diário e refeição não fecham durante o envio (`goals` 103 e `foods` 129 testes, revisão do PR) |
+| E3 | 2026-12-17 | `42af178aa` | Local macOS: `swift test` (Core) | passou | PR titsch-guilherme/my-family-pal#266; iOS: `SheetAndKeyboardTests`, a regra que decide se a folha fecha |
 
 ## 3. RNF verificados junto
 
@@ -102,3 +106,4 @@ Nenhum.
 - O Chromium não abre o teclado do celular: `check-keyboard.mjs` troca a `visualViewport` por uma que encolhe como a do celular; os toques são reais (protocolo do DevTools). A conferência num aparelho com Safari e com Chrome fica para o ambiente `dev`.
 - "Voltar do sistema" (C07) é do Android; no web valem "Fechar" e Esc, como diz o componente Sheet.
 - No web, "Renomear a família" é um Dialog (tela aprovada do módulo 01), que não se arrasta; o C04 foi provado na folha "Registrar peso".
+- iOS: os testes de unidade cobrem só a regra de fechar (enviando, digitado e não salvo, passo interno). Arrastar, desistir, rolar, o campo com o teclado, o foco de volta e os casos mockados (C01 a C07) ainda não foram conferidos no simulador.
