@@ -146,6 +146,21 @@ class EstadoDoModuloTest(unittest.TestCase):
         self.assertEqual(self.estado(mudou_config=True)[0], ["config.json: erro"])
 
 
+class RfsPeloComponenteTest(unittest.TestCase):
+    """DEC-480 covers the shared apps only: a change in a service still touches the RFs that use it."""
+
+    RFS = [{"id": "RF-X-A-001", "componentes": ["servico-x", "web-app"]}, {"id": "RF-X-A-002", "componentes": ["web-app"]}]
+
+    def test_a_shared_app_makes_neighbours(self):
+        self.assertEqual(ad.rfs_pelo_componente(self.RFS, ["web-app"]), ([], ["RF-X-A-001", "RF-X-A-002"]))
+
+    def test_a_service_touches_the_rfs_that_use_it(self):
+        self.assertEqual(ad.rfs_pelo_componente(self.RFS, ["servico-x", "web-app"]), (["RF-X-A-001"], []))
+
+    def test_a_component_the_module_does_not_use_changes_nothing(self):
+        self.assertEqual(ad.rfs_pelo_componente(self.RFS, ["app-ios"]), ([], []))
+
+
 class DividaDoComponenteTest(unittest.TestCase):
     """DEC-480: sharing a component with the PR only warns; a failing test still blocks."""
 
