@@ -53,13 +53,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Registrar sessão | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Registrar sessão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Registrar sessão | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Registrar sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Sessão com ajustes | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Sessão com ajustes | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C02 Sessão com ajustes | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Sessão com ajustes | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Dependente com conta vinculada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C03 Dependente com conta vinculada | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Registrar sessão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Sessão com ajustes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E2 | passou |

@@ -54,13 +54,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Histórico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Histórico | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio005Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Histórico | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-005.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-005.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Durante a execução | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Durante a execução | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio005Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C02 Durante a execução | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-005.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Durante a execução | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-005.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Histórico de outro membro | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Histórico de outro membro | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio005Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C03 Histórico de outro membro | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-005.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Histórico de outro membro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-005.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Histórico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio005Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Durante a execução | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio005Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Histórico de outro membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio005Tests.swift` | Local (swift test, macOS) | E2 | passou |

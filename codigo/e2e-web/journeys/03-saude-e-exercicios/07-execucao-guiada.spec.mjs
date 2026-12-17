@@ -35,7 +35,7 @@ const swipe = async (page, direction) => {
   await touch.detach();
 };
 
-test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-004][RF-SAU-EXECUCAO-005][RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008][RF-SAU-EXECUCAO-010][RF-SAU-EXECUCAO-011][RF-SAU-EXECUCAO-012] execução guiada página por página', async ({ page, env, accounts }) => {
+test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-004][RF-SAU-EXECUCAO-005][RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008][RF-SAU-EXECUCAO-010][RF-SAU-EXECUCAO-011][RF-SAU-EXECUCAO-012][RF-SAU-EXERCICIO-005][RF-SAU-EXERCICIO-006][RF-SAU-TREINO-007][RF-SAU-TREINO-013] execução guiada página por página', async ({ page, env, accounts }) => {
   test.setTimeout(600_000);
   page.setDefaultTimeout(30_000);
   const admin = await accounts.create('Ana Teste');
@@ -112,6 +112,8 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-004][RF-SAU-EXE
     await button(page, 'Registrar série 1').click();
     await expect(sets(page).nth(1)).toContainText('23,75');
     await expect(load(page, 2)).toHaveValue('23,75');
+    // The first time of an exercise is never a record.
+    await expect(page.getByText('Recorde', { exact: true })).toHaveCount(0);
   });
 
   await test.step('descanso: guardar o novo tempo, pausar e retomar, e o aviso do fim dentro do app', async () => {
@@ -226,6 +228,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-004][RF-SAU-EXE
     await expect(title(page, 'Barra fixa')).toHaveCount(0);
     await nav(page).getByRole('link', { name: 'Treinos', exact: true }).click();
     await expect(page.getByText('Treino em andamento')).toHaveCount(0);
+    await expect(workouts(page).filter({ hasText: 'Treino B' })).toContainText('hoje', { timeout: 20_000 });
     await workouts(page).filter({ hasText: 'Treino B' }).click();
     await expect(dayExercises(page).filter({ hasText: 'Barra fixa' })).toContainText('4 × 12', { timeout: 20_000 });
     await expect(dayExercises(page).filter({ hasText: 'Pullover com halter' })).toContainText('kg');

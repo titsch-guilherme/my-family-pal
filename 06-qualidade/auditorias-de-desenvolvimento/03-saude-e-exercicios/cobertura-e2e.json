@@ -1459,7 +1459,8 @@
       "cenario": "C02",
       "titulo": "Durante a execução",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-execucao-guiada"
     },
     {
       "rf": "RF-SAU-EXERCICIO-005",
@@ -1501,7 +1502,8 @@
       "cenario": "C01",
       "titulo": "Recorde na sessão",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-execucao-guiada"
     },
     {
       "rf": "RF-SAU-EXERCICIO-006",
@@ -1543,7 +1545,8 @@
       "cenario": "C03",
       "titulo": "Primeira vez não é recorde",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-execucao-guiada"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",
@@ -2941,7 +2944,8 @@
       "cenario": "C01",
       "titulo": "Registrar sessão",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-execucao-guiada"
     },
     {
       "rf": "RF-SAU-TREINO-007",
@@ -3368,7 +3372,8 @@
       "cenario": "C03",
       "titulo": "Descanso do superset",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-execucao-guiada"
     },
     {
       "rf": "RF-SAU-TREINO-014",
