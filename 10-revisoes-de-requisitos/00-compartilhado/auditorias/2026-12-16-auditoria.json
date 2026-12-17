@@ -3,10 +3,10 @@
   "titulo": "00-compartilhado",
   "sigla": "APP",
   "data": "2026-12-16",
-  "gerado_em": "2026-12-16T17:30:52",
+  "gerado_em": "2026-12-16T19:56:13",
   "total_rf": 18,
-  "prontos": 0,
-  "percentual": 0.0,
+  "prontos": 5,
+  "percentual": 27.8,
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -108,8 +108,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "DadosEConexao (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -122,8 +122,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ActionDock (alterado depois da aprovação), Skeleton (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -133,9 +133,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-DADOS-002",
@@ -237,8 +237,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "DadosEConexao (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -251,8 +251,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ActionDock (alterado depois da aprovação), Skeleton (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -262,9 +262,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-DADOS-003",
@@ -366,8 +366,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "DadosEConexao (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -380,8 +380,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ActionDock (alterado depois da aprovação), Skeleton (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -391,9 +391,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-DADOS-004",
@@ -495,8 +495,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "DadosEConexao (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -509,8 +509,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ActionDock (alterado depois da aprovação), Skeleton (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -520,9 +520,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-DADOS-005",
@@ -638,8 +638,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Sheet (alterado depois da aprovação), ActionDock (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -649,7 +649,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -753,8 +753,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "DadosEConexao (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -767,8 +767,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ActionDock (alterado depois da aprovação), Skeleton (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -778,9 +778,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-NAV-001",
@@ -896,8 +896,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Sheet (alterado depois da aprovação), ActionDock (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -907,7 +907,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -1025,8 +1025,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Sheet (alterado depois da aprovação), ActionDock (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1036,7 +1036,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -1154,8 +1154,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Sheet (alterado depois da aprovação), ActionDock (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1165,7 +1165,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -1283,8 +1283,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Sheet (alterado depois da aprovação), ActionDock (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1294,7 +1294,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -1412,8 +1412,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Sheet (alterado depois da aprovação), ActionDock (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1423,7 +1423,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -1541,8 +1541,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Sheet (alterado depois da aprovação), ActionDock (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1552,7 +1552,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -1670,8 +1670,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Sheet (alterado depois da aprovação), ActionDock (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1681,7 +1681,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -1799,8 +1799,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Sheet (alterado depois da aprovação), ActionDock (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1810,7 +1810,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -1928,8 +1928,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Sheet (alterado depois da aprovação), ActionDock (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1939,7 +1939,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -2057,8 +2057,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Sheet (alterado depois da aprovação), ActionDock (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2068,7 +2068,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -2088,8 +2088,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-16-r13; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -2109,8 +2109,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Mockado 5, Screenshot 2, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-16-r13; cenários por camada: Mockado 5, Screenshot 2, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -2173,7 +2173,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "TecladoEFolhas (em revisão)"
+          "detalhe": "TecladoEFolhas (em revisão; aprovada na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -2186,8 +2186,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ActionDock (alterado depois da aprovação), Sheet (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2197,8 +2197,8 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 1,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -2217,8 +2217,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "aviso",
+          "detalhe": "Aprovado na rodada 2026-12-16-r13; falta propagar o status na capacidade (`registrar --propagar`)."
         },
         {
           "grupo": "Requisito",
@@ -2238,8 +2238,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Mockado 7, Screenshot 2, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-16-r13; cenários por camada: Mockado 7, Screenshot 2, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -2302,7 +2302,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "TecladoEFolhas (em revisão)"
+          "detalhe": "TecladoEFolhas (em revisão; aprovada na revisão, falta mover)"
         },
         {
           "grupo": "Design",
@@ -2315,8 +2315,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "ActionDock (alterado depois da aprovação), Sheet (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2326,63 +2326,12 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
-      "avisos": 1,
+      "falhas": 1,
+      "avisos": 2,
       "pronto": false
     }
   ],
   "bloqueios": [
-    {
-      "chave": "COMP:ActionDock",
-      "tipo": "COMP",
-      "rotulo": "Componente ActionDock",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-APP-DADOS-001",
-        "RF-APP-DADOS-002",
-        "RF-APP-DADOS-003",
-        "RF-APP-DADOS-004",
-        "RF-APP-DADOS-005",
-        "RF-APP-DADOS-006",
-        "RF-APP-NAV-001",
-        "RF-APP-NAV-002",
-        "RF-APP-NAV-003",
-        "RF-APP-NAV-004",
-        "RF-APP-NAV-005",
-        "RF-APP-NAV-006",
-        "RF-APP-NAV-007",
-        "RF-APP-NAV-008",
-        "RF-APP-NAV-009",
-        "RF-APP-NAV-010",
-        "RF-APP-TELA-001",
-        "RF-APP-TELA-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:Sheet",
-      "tipo": "COMP",
-      "rotulo": "Componente Sheet",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-APP-DADOS-005",
-        "RF-APP-NAV-001",
-        "RF-APP-NAV-002",
-        "RF-APP-NAV-003",
-        "RF-APP-NAV-004",
-        "RF-APP-NAV-005",
-        "RF-APP-NAV-006",
-        "RF-APP-NAV-007",
-        "RF-APP-NAV-008",
-        "RF-APP-NAV-009",
-        "RF-APP-NAV-010",
-        "RF-APP-TELA-001",
-        "RF-APP-TELA-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
     {
       "chave": "TELA:compartilhado/NavegacaoPrincipal",
       "tipo": "TELA",
@@ -2405,119 +2354,16 @@
       "detalhes": []
     },
     {
-      "chave": "COMP:Skeleton",
-      "tipo": "COMP",
-      "rotulo": "Componente Skeleton",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-APP-DADOS-001",
-        "RF-APP-DADOS-002",
-        "RF-APP-DADOS-003",
-        "RF-APP-DADOS-004",
-        "RF-APP-DADOS-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:compartilhado/DadosEConexao",
-      "tipo": "TELA",
-      "rotulo": "Tela DadosEConexao",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-APP-DADOS-001",
-        "RF-APP-DADOS-002",
-        "RF-APP-DADOS-003",
-        "RF-APP-DADOS-004",
-        "RF-APP-DADOS-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RFCAP:teclado-e-folhas",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade teclado-e-folhas",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-APP-TELA-001",
-        "RF-APP-TELA-002"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "TELA-001 `proposto`",
-        "TELA-002 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:teclado-e-folhas",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade teclado-e-folhas",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-APP-TELA-001",
-        "RF-APP-TELA-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "TELA:compartilhado/TecladoEFolhas",
       "tipo": "TELA",
       "rotulo": "Tela TecladoEFolhas",
-      "situacao": "em revisão",
+      "situacao": "em revisão; aprovada na revisão, falta mover",
       "rfs": [
         "RF-APP-TELA-001",
         "RF-APP-TELA-002"
       ],
       "ausente": false,
       "detalhes": []
-    },
-    {
-      "chave": "PQ:APP-P-11",
-      "tipo": "PQ",
-      "rotulo": "APP-P-11 — Com o teclado aberto no treino, o que acontece com o painel de descanso?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-APP-TELA-001"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:APP-P-12",
-      "tipo": "PQ",
-      "rotulo": "APP-P-12 — Fechar uma folha com algo digitado e não salvo deve perguntar antes?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-APP-TELA-002"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:APP-P-16",
-      "tipo": "PQ",
-      "rotulo": "APP-P-16 — O estado `selo` do protótipo NavegacaoPrincipal é igual ao `padrao`, porque Família já mos",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-APP-NAV-006"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:APP-P-13",
-      "tipo": "PQ",
-      "rotulo": "APP-P-13 — Qual tom para o tema escuro?",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:APP-P-14",
-      "tipo": "PQ",
-      "rotulo": "APP-P-14 — Incluir já o seletor de tema (Sistema, Claro, Escuro) nas preferências do perfil?",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
     },
     {
       "chave": "PQ:APP-P-15",
@@ -2531,73 +2377,69 @@
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 1
+      "rev_aprovado": 1
     },
     "PQ": {
       "total": 16,
-      "aprovado": 3,
-      "em_revisao": 13,
+      "aprovado": 8,
+      "em_revisao": 8,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
+      "rev_aprovado": 2,
       "invalidado": 7
     },
     "RF": {
       "total": 18,
-      "aprovado": 16,
-      "em_revisao": 2,
+      "aprovado": 18,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 16
+      "rev_aprovado": 18
     },
     "CAP": {
+      "total": 3,
+      "aprovado": 3,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 3
+    },
+    "ART": {
+      "total": 2,
+      "aprovado": 2,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 2
+    },
+    "CT": {
+      "total": 18,
+      "aprovado": 18,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 18
+    },
+    "TELA": {
       "total": 3,
       "aprovado": 1,
       "em_revisao": 2,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 1,
+      "rev_aprovado": 2,
       "invalidado": 1
-    },
-    "ART": {
-      "total": 2,
-      "aprovado": 0,
-      "em_revisao": 2,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 2
-    },
-    "CT": {
-      "total": 18,
-      "aprovado": 16,
-      "em_revisao": 2,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 16
-    },
-    "TELA": {
-      "total": 3,
-      "aprovado": 0,
-      "em_revisao": 3,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 2
     },
     "COMP": {
       "total": 19,
-      "aprovado": 16,
-      "em_revisao": 3,
+      "aprovado": 19,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 16,
-      "invalidado": 3
+      "rev_aprovado": 19
     },
     "ADR": {
       "total": 9,
@@ -2605,45 +2447,18 @@
       "em_revisao": 3,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 5
+      "rev_aprovado": 6,
+      "invalidado": 1
     }
   },
   "falhas_por_check": {
-    "Telas aprovadas": 18,
-    "Componentes aprovados": 18,
-    "Requisito aprovado": 2,
-    "Casos de teste com camada": 2
+    "Telas aprovadas": 13
   },
   "pqs_abertas": [
-    {
-      "id": "APP-P-11",
-      "titulo": "Com o teclado aberto no treino, o que acontece com o painel de descanso?",
-      "sugestao": "Vira uma linha com o tempo e \"Pular\", logo acima de \"Registrar série\"; a contagem continua e o painel volta ao normal quando o teclado fecha. Alternativa: esconder o descanso enquanto o teclado está aberto"
-    },
-    {
-      "id": "APP-P-12",
-      "titulo": "Fechar uma folha com algo digitado e não salvo deve perguntar antes?",
-      "sugestao": "Sim, só quando algo mudou; folha sem mudança fecha direto. Alternativa: fechar sempre e perder o que foi digitado"
-    },
-    {
-      "id": "APP-P-13",
-      "titulo": "Qual tom para o tema escuro?",
-      "sugestao": "Opção A, fundo `#1E1E18`: fica visivelmente mais claro que hoje e mantém todo o contraste mínimo. Opção B, fundo `#282820`, é a mais clara. [Comparar lado a lado](../../05-design/design-system/propostas/2026-12-16-tema-escuro/index.html)"
-    },
-    {
-      "id": "APP-P-14",
-      "titulo": "Incluir já o seletor de tema (Sistema, Claro, Escuro) nas preferências do perfil?",
-      "sugestao": "Depois da paleta, num lote próprio: o `RNF-USAB-003` já pede a opção manual, mas a paleta resolve a queixa sozinha"
-    },
     {
       "id": "APP-P-15",
       "titulo": "Qual desenho para o logo sem o F?",
       "sugestao": "Opção A, quatro blocos: é a própria arte da marca em recorte quadrado. Opção B, disco e dois blocos, fica mais perto do ícone de hoje, mas lembra o desenho comum de \"pessoa\". [Comparar lado a lado](../../05-design/marca/propostas/2026-12-16-sem-f/index.html)"
-    },
-    {
-      "id": "APP-P-16",
-      "titulo": "O estado `selo` do protótipo NavegacaoPrincipal é igual ao `padrao`, porque Família já mostra o selo do convite expirado nos dois. Aceitar assim?",
-      "sugestao": "Sim, aceitar e registrar a decisão na auditoria: o requisito está desenhado, e mudar o protótipo derrubaria exceções visuais já aprovadas"
     }
   ],
   "adiadas": [
@@ -2666,15 +2481,6 @@
   "revisao_adiada": false,
   "alterados_desde_decisao": [
     {
-      "chave": "MOD:00-compartilhado",
-      "tipo": "MOD",
-      "id": "MOD-APP",
-      "titulo": "00-compartilhado",
-      "decisao": "aprovado",
-      "rodada": "2026-12-11-r04",
-      "invalida_aprovacao": true
-    },
-    {
       "chave": "PQ:APP-P-05",
       "tipo": "PQ",
       "id": "APP-P-05",
@@ -2684,40 +2490,31 @@
       "invalida_aprovacao": false
     },
     {
-      "chave": "CAP:dados-e-conexao",
-      "tipo": "CAP",
-      "id": "CAP-APP-DADOS",
-      "titulo": "dados-e-conexao",
-      "decisao": "aprovado",
-      "rodada": "2026-12-14-r11",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ART:catalogo-de-textos",
-      "tipo": "ART",
-      "id": "ART-TEXTOS",
-      "titulo": "Catálogo de textos dos apps",
-      "decisao": "invalidado",
-      "rodada": "2026-12-14-r14",
+      "chave": "PQ:APP-P-13",
+      "tipo": "PQ",
+      "id": "APP-P-13",
+      "titulo": "Qual tom para o tema escuro?",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-16-r13",
       "invalida_aprovacao": false
     },
     {
-      "chave": "ART:dados-de-exemplo",
-      "tipo": "ART",
-      "id": "ART-DADOS-EXEMPLO",
-      "titulo": "Dados de exemplo canônicos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-13-r13",
-      "invalida_aprovacao": true
+      "chave": "PQ:APP-P-14",
+      "tipo": "PQ",
+      "id": "APP-P-14",
+      "titulo": "Incluir já o seletor de tema (Sistema, Claro, Escuro) nas preferências do perfil?",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-16-r13",
+      "invalida_aprovacao": false
     },
     {
-      "chave": "TELA:compartilhado/DadosEConexao",
-      "tipo": "TELA",
-      "id": "compartilhado/DadosEConexao",
-      "titulo": "Dados e conexão",
-      "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
-      "invalida_aprovacao": true
+      "chave": "PQ:APP-P-16",
+      "tipo": "PQ",
+      "id": "APP-P-16",
+      "titulo": "O estado `selo` do protótipo NavegacaoPrincipal é igual ao `padrao`, porque Família já mostra o selo do convite expirado nos dois. Aceitar assim?",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-16-r13",
+      "invalida_aprovacao": false
     },
     {
       "chave": "TELA:compartilhado/NavegacaoPrincipal",
@@ -2725,39 +2522,22 @@
       "id": "compartilhado/NavegacaoPrincipal",
       "titulo": "Navegação principal",
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r10",
+      "rodada": "2026-12-16-r13",
       "invalida_aprovacao": true
     },
     {
-      "chave": "COMP:ActionDock",
-      "tipo": "COMP",
-      "id": "ActionDock",
-      "titulo": "ActionDock",
+      "chave": "ADR:ADR-0079",
+      "tipo": "ADR",
+      "id": "ADR-0079",
+      "titulo": "Tema escuro mais claro",
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:Sheet",
-      "tipo": "COMP",
-      "id": "Sheet",
-      "titulo": "Sheet (e Dialog)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r11",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "COMP:Skeleton",
-      "tipo": "COMP",
-      "id": "Skeleton",
-      "titulo": "Skeleton (esqueleto com brilho)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-14-r11",
+      "rodada": "2026-12-16-r13",
       "invalida_aprovacao": true
     }
   ],
   "telas_a_atualizar": [],
   "resolvidos": {
+    "MOD:00-compartilhado": "aprovado na rodada 2026-12-16-r13",
     "PQ:APP-P-01": "decidida (registrada no módulo)",
     "PQ:APP-P-02": "decidida (registrada no módulo)",
     "PQ:APP-P-03": "decidida (registrada no módulo)",
@@ -2768,12 +2548,18 @@
     "PQ:APP-P-08": "decidida (registrada no módulo)",
     "PQ:APP-P-09": "decidida (registrada no módulo)",
     "PQ:APP-P-10": "decidida (registrada no módulo)",
+    "PQ:APP-P-11": "sugestão aprovada na rodada 2026-12-16-r13; falta registrar como decidida no módulo",
+    "PQ:APP-P-12": "sugestão aprovada na rodada 2026-12-16-r13; falta registrar como decidida no módulo",
+    "PQ:APP-P-13": "decidida (registrada no módulo)",
+    "PQ:APP-P-14": "decidida (registrada no módulo)",
+    "PQ:APP-P-16": "decidida (registrada no módulo)",
     "RF:RF-APP-DADOS-001": "aprovado na rodada 2026-12-14-r11",
     "RF:RF-APP-DADOS-002": "aprovado na rodada 2026-12-11-r04",
     "RF:RF-APP-DADOS-003": "aprovado na rodada 2026-12-11-r04",
     "RF:RF-APP-DADOS-004": "aprovado na rodada 2026-12-11-r04",
     "RF:RF-APP-DADOS-005": "aprovado na rodada 2026-12-11-r04",
     "RF:RF-APP-DADOS-006": "aprovado na rodada 2026-12-14-r11",
+    "CAP:dados-e-conexao": "aprovado na rodada 2026-12-16-r13",
     "RF:RF-APP-NAV-001": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-APP-NAV-002": "aprovado na rodada 2026-12-10-r01",
     "RF:RF-APP-NAV-003": "aprovado na rodada 2026-12-10-r02",
@@ -2785,6 +2571,11 @@
     "RF:RF-APP-NAV-009": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-APP-NAV-010": "aprovado na rodada 2026-12-10-r02",
     "CAP:navegacao-principal": "aprovado na rodada 2026-12-12-r08",
+    "RF:RF-APP-TELA-001": "aprovado na rodada 2026-12-16-r13; falta propagar o status",
+    "RF:RF-APP-TELA-002": "aprovado na rodada 2026-12-16-r13; falta propagar o status",
+    "CAP:teclado-e-folhas": "aprovado na rodada 2026-12-16-r13; falta propagar o status",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-16-r13",
+    "ART:dados-de-exemplo": "aprovado na rodada 2026-12-16-r13",
     "CT:RF-APP-DADOS-001": "aprovado na rodada 2026-12-14-r11",
     "CT:RF-APP-DADOS-002": "aprovado na rodada 2026-12-13-r09",
     "CT:RF-APP-DADOS-003": "aprovado na rodada 2026-12-13-r09",
@@ -2801,6 +2592,11 @@
     "CT:RF-APP-NAV-008": "aprovado na rodada 2026-12-13-r09",
     "CT:RF-APP-NAV-009": "aprovado na rodada 2026-12-13-r09",
     "CT:RF-APP-NAV-010": "aprovado na rodada 2026-12-13-r09",
+    "CT:RF-APP-TELA-001": "aprovado na rodada 2026-12-16-r13",
+    "CT:RF-APP-TELA-002": "aprovado na rodada 2026-12-16-r13",
+    "TELA:compartilhado/TecladoEFolhas": "aprovado na rodada 2026-12-16-r13; falta propagar o status",
+    "TELA:compartilhado/DadosEConexao": "aprovado na rodada 2026-12-16-r13",
+    "COMP:ActionDock": "aprovado na rodada 2026-12-16-r13",
     "COMP:Avatar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Banner": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
@@ -2814,6 +2610,8 @@
     "COMP:RestTimer": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
     "COMP:SegmentedControl": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
     "COMP:SetRow": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
+    "COMP:Sheet": "aprovado na rodada 2026-12-16-r13",
+    "COMP:Skeleton": "aprovado na rodada 2026-12-16-r13",
     "COMP:Snackbar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
     "COMP:TabBar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
     "COMP:TopBar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
@@ -2822,6 +2620,7 @@
     "ADR:ADR-0028": "aprovado (status `aprovado` no documento)",
     "ADR:ADR-0032": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "ADR:ADR-0038": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
-    "ADR:ADR-0042": "aprovado na rodada 2026-12-11-r04"
+    "ADR:ADR-0042": "aprovado na rodada 2026-12-11-r04",
+    "ADR:ADR-0078": "aprovado na rodada 2026-12-16-r13; falta propagar o status"
   }
 }

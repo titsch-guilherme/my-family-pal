@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-16T17:30:53",
+  "atualizado": "2026-12-16T19:56:13",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -38,14 +38,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "29807c3fe45c7c48"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fc8e64d10ea480c8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r04",
-      "data": "2026-12-11",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "29807c3fe45c7c48"
+      "hash": "fc8e64d10ea480c8"
     },
     "CAP:navegacao-principal": {
       "tipo": "CAP",
@@ -616,14 +624,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6ef765ad75bb2b29"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c0bdc6babc2d1ad5"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r11",
-      "data": "2026-12-14",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6ef765ad75bb2b29"
+      "hash": "c0bdc6babc2d1ad5"
     },
     "RF:RF-APP-DADOS-001": {
       "tipo": "RF",
@@ -805,14 +821,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "89436302932d65ac"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "19f43b12e635e88c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
-      "data": "2026-12-14",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "89436302932d65ac"
+      "hash": "19f43b12e635e88c"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",
@@ -868,14 +892,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6e40de8fe6813090"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6ebdc28014d0d07b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
-      "data": "2026-12-14",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6e40de8fe6813090",
+      "hash": "6ebdc28014d0d07b",
       "rfs_hash": {
         "RF-APP-DADOS-001": "f8d657a55b036ada",
         "RF-APP-DADOS-002": "443f9b4de2d3856d",
@@ -928,15 +960,24 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2277e5bfdd1c76d9"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "96221a369beb8ec3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r10",
-      "data": "2026-12-14",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2277e5bfdd1c76d9",
+      "hash": "96221a369beb8ec3",
       "rfs_hash": {
+        "RF-APP-DADOS-005": "99b73486fa33a773",
         "RF-APP-NAV-001": "2f46711022f9d392",
         "RF-APP-NAV-002": "8c968d5858787216",
         "RF-APP-NAV-003": "f017af15e2c21fb0",
@@ -1335,14 +1376,392 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c8647067f71a50b5"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8c231d77db883013"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r11",
-      "data": "2026-12-14",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c8647067f71a50b5"
+      "hash": "8c231d77db883013"
+    },
+    "PQ:APP-P-11": {
+      "tipo": "PQ",
+      "id": "APP-P-11",
+      "titulo": "Com o teclado aberto no treino, o que acontece com o painel de descanso?",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f24ae1e8b5d8fb9f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f24ae1e8b5d8fb9f"
+    },
+    "PQ:APP-P-12": {
+      "tipo": "PQ",
+      "id": "APP-P-12",
+      "titulo": "Fechar uma folha com algo digitado e não salvo deve perguntar antes?",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "01cea30a00e6bed2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "01cea30a00e6bed2"
+    },
+    "PQ:APP-P-13": {
+      "tipo": "PQ",
+      "id": "APP-P-13",
+      "titulo": "Qual tom para o tema escuro?",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "Opção B.",
+          "hash": "03436af7b7f71111"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "Opção B.",
+      "hash": "03436af7b7f71111"
+    },
+    "PQ:APP-P-14": {
+      "tipo": "PQ",
+      "id": "APP-P-14",
+      "titulo": "Incluir já o seletor de tema (Sistema, Claro, Escuro) nas preferências do perfil?",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "Seguir sistema, e adicionar config na tela do settings do membro nova.",
+          "hash": "d386005db23af81d"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "Seguir sistema, e adicionar config na tela do settings do membro nova.",
+      "hash": "d386005db23af81d"
+    },
+    "PQ:APP-P-15": {
+      "tipo": "PQ",
+      "id": "APP-P-15",
+      "titulo": "Qual desenho para o logo sem o F?",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "pendente",
+          "feedback": "Não carregou as imagens de exemplo.",
+          "hash": "44dce1515ac84ca5"
+        }
+      ]
+    },
+    "PQ:APP-P-16": {
+      "tipo": "PQ",
+      "id": "APP-P-16",
+      "titulo": "O estado `selo` do protótipo NavegacaoPrincipal é igual ao `padrao`, porque Família já mostra o selo do convite expirado nos dois. Aceitar assim?",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "Não, ajustar o padrão para ficar sem selo.",
+          "hash": "760378aee621cba0"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "Não, ajustar o padrão para ficar sem selo.",
+      "hash": "760378aee621cba0"
+    },
+    "RF:RF-APP-TELA-001": {
+      "tipo": "RF",
+      "id": "RF-APP-TELA-001",
+      "titulo": "Teclado aberto: campo e ação principal visíveis",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2698b60e0192a1c7"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2698b60e0192a1c7"
+    },
+    "RF:RF-APP-TELA-002": {
+      "tipo": "RF",
+      "id": "RF-APP-TELA-002",
+      "titulo": "Folha que fecha ao arrastar e acompanha o teclado",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "64b53b186b181c1d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "64b53b186b181c1d"
+    },
+    "CAP:teclado-e-folhas": {
+      "tipo": "CAP",
+      "id": "CAP-APP-TELA",
+      "titulo": "teclado-e-folhas",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "771e3b76ec4ebfa8"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "771e3b76ec4ebfa8"
+    },
+    "ART:dados-de-exemplo": {
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "00277cb10af0069b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "00277cb10af0069b"
+    },
+    "CT:RF-APP-TELA-001": {
+      "tipo": "CT",
+      "id": "RF-APP-TELA-001 · casos de teste",
+      "titulo": "Teclado aberto: campo e ação principal visíveis",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c96d16b3360916d3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "c96d16b3360916d3"
+    },
+    "CT:RF-APP-TELA-002": {
+      "tipo": "CT",
+      "id": "RF-APP-TELA-002 · casos de teste",
+      "titulo": "Folha que fecha ao arrastar e acompanha o teclado",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7d962039c0ea1b70"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7d962039c0ea1b70"
+    },
+    "TELA:compartilhado/TecladoEFolhas": {
+      "tipo": "TELA",
+      "id": "compartilhado/TecladoEFolhas",
+      "titulo": "Teclado e folhas",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dbe1f52bcb35ef41"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "dbe1f52bcb35ef41",
+      "rfs_hash": {
+        "RF-APP-TELA-001": "2698b60e0192a1c7",
+        "RF-APP-TELA-002": "64b53b186b181c1d"
+      }
+    },
+    "COMP:ActionDock": {
+      "tipo": "COMP",
+      "id": "ActionDock",
+      "titulo": "ActionDock",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d67f7589857e9fd0"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d67f7589857e9fd0"
+    },
+    "COMP:Sheet": {
+      "tipo": "COMP",
+      "id": "Sheet",
+      "titulo": "Sheet (e Dialog)",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3bc0c698c67722db"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "3bc0c698c67722db"
+    },
+    "ADR:ADR-0078": {
+      "tipo": "ADR",
+      "id": "ADR-0078",
+      "titulo": "Ler a própria escrita pela versão do agregado, começando pela família",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ca9efd9c3e81c159"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ca9efd9c3e81c159"
+    },
+    "ADR:ADR-0079": {
+      "tipo": "ADR",
+      "id": "ADR-0079",
+      "titulo": "Tema escuro mais claro",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a66d059151908fc6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r13",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a66d059151908fc6"
+    },
+    "ADR:ADR-0080": {
+      "tipo": "ADR",
+      "id": "ADR-0080",
+      "titulo": "Logo sem a letra, com versão clara e escura",
+      "historico": [
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "pendente",
+          "feedback": "Não carregou as imagens.",
+          "hash": "81db952b83440d62"
+        }
+      ]
     }
   },
   "rodadas": [
@@ -1508,6 +1927,16 @@
       "rodada": "2026-12-16-r13",
       "gerada_em": "2026-12-16T17:30:52",
       "itens": 89,
+      "registrada_em": "2026-12-16T19:54:29",
+      "revisor": "Guilherme",
+      "aprovados": 19,
+      "rejeitados": 3,
+      "pendentes": 2
+    },
+    {
+      "rodada": "2026-12-16-r14",
+      "gerada_em": "2026-12-16T19:56:13",
+      "itens": 89,
       "registrada_em": null
     }
   ],
@@ -1550,21 +1979,21 @@
     },
     {
       "data": "2026-12-16",
-      "gerado_em": "2026-12-16T17:30:52",
+      "gerado_em": "2026-12-16T19:56:13",
       "total_rf": 18,
-      "prontos": 0,
-      "percentual": 0.0,
-      "bloqueios": 14,
+      "prontos": 5,
+      "percentual": 27.8,
+      "bloqueios": 3,
       "arquivo": "2026-12-16-auditoria.html",
       "aprovados": {
-        "MOD": 0,
-        "PQ": 3,
-        "RF": 16,
-        "CAP": 1,
-        "ART": 0,
-        "CT": 16,
-        "TELA": 0,
-        "COMP": 16,
+        "MOD": 1,
+        "PQ": 8,
+        "RF": 18,
+        "CAP": 3,
+        "ART": 2,
+        "CT": 18,
+        "TELA": 1,
+        "COMP": 19,
         "ADR": 6
       }
     }

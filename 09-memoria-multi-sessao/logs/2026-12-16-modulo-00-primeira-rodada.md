@@ -12,3 +12,12 @@ status: ativo
 - **Não confirmado:** a causa exata de a folha do Android não fechar ao arrastar. O primeiro passo da implementação é reproduzir com um teste de gesto.
 - Ferramentas: `auditoria_dev.py` não cobra roteiro de RF sem evidência visual; `revisao_requisitos.py` abre a página de comparação das propostas dentro da pergunta e do ADR.
 - **Próximo passo:** registrar o `decisoes.json` da r13, propagar com o ok do responsável, gerar e carimbar as specs, e começar pelo web.
+
+## 2026-12-17: respostas da r13 e rodada r14
+
+- O responsável respondeu na thread (00:53 UTC). A r13 está registrada, **sem propagar**: 19 itens aprovados, 3 perguntas respondidas de outro jeito e 2 sem decisão (as imagens do logo não carregaram).
+- Aplicado: tema escuro na opção B (`DEC-571`), tema do sistema por padrão com a configuração na tela do módulo 01 (`DEC-572`, `BL-IDF-TEMA-01`), protótipo da navegação sem selo no `padrao` (`DEC-573`). Teclado e folhas na `DEC-570`.
+- Causa das imagens: `empacotar_standalone.py` só embutia caminhos com `./` ou `../`. Corrigido para imagens na mesma pasta da página.
+- **r14** com 4 itens: APP-P-15, ADR-0079, ADR-0080 e a tela NavegacaoPrincipal.
+- A auditoria do protótipo do 00 passou sem bloqueio.
+- Pendente na propagação: tirar as marcas `sugestão APP-P-11` e `APP-P-12` das regras, mudar o status da capacidade `teclado-e-folhas` e gerar as specs.

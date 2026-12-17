@@ -248,6 +248,8 @@ class Pacote:
             cam = caminho(m.group(2))
             return m.group(1) + data_uri(cam) + m.group(1) if os.path.isfile(cam) else m.group(0)
         txt = re.sub(r"""(["'])(\.{1,2}/[^"'?#\s]+\.(?:svg|png|jpe?g|webp|gif|json|woff2?))\1""", ref, txt)
+        # imagem na mesma pasta da página, sem `./` (só em `src=`, para não confundir com textos e chaves de script)
+        txt = re.sub(r"""(?<=\ssrc=)(["'])([\w-][^"'?#\s:]*\.(?:svg|png|jpe?g|webp|gif))\1""", ref, txt)
         txt = ajustar_js(txt)
         m = re.search(r"<head[^>]*>", txt)
         txt = txt[:m.end()] + "<!--MFP_HEAD-->" + txt[m.end():] if m else "<!--MFP_HEAD-->" + txt

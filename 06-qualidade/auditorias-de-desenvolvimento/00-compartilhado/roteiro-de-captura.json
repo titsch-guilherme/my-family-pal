@@ -29,7 +29,7 @@
           "compact"
         ]
       },
-      "como_chegar": "Aba Família, logado como administrador, em celular"
+      "como_chegar": "Aba Família, logado como administrador, em celular, sem convite expirado (DEC-573)"
     },
     {
       "id": "nav-rail",
@@ -58,7 +58,7 @@
           "medium"
         ]
       },
-      "como_chegar": "Aba Família em tablet ou foldable aberto"
+      "como_chegar": "Aba Família em tablet ou foldable aberto, sem convite expirado (DEC-573)"
     },
     {
       "id": "nav-gaveta",
@@ -87,7 +87,7 @@
           "large"
         ]
       },
-      "como_chegar": "Família em tablet na horizontal ou desktop"
+      "como_chegar": "Família em tablet na horizontal ou desktop, sem convite expirado (DEC-573)"
     },
     {
       "id": "nav-tela-interna",

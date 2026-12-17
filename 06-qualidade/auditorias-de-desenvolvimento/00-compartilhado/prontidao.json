@@ -1,26 +1,24 @@
 {
   "modulo": "00-compartilhado",
-  "sha": "8fd3d6bb3",
-  "data": "2026-12-16T17:30:54",
+  "sha": "405ddd1d4",
+  "data": "2026-12-16T19:56:48",
   "pronto": false,
-  "bloqueios": 4,
+  "bloqueios": 3,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
       "bloqueios": [
-        "18 RF(s) não prontos: RF-APP-DADOS-001, RF-APP-DADOS-002, RF-APP-DADOS-003, RF-APP-DADOS-004, RF-APP-DADOS-005, RF-APP-DADOS-006, RF-APP-NAV-001, RF-APP-NAV-002…",
-        "8 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): MOD-APP, CAP-APP-DADOS, ART-DADOS-EXEMPLO, compartilhado/DadosEConexao, compartilhado/NavegacaoPrincipal, ActionDock, Sheet, Skeleton"
+        "13 RF(s) não prontos: RF-APP-DADOS-005, RF-APP-NAV-001, RF-APP-NAV-002, RF-APP-NAV-003, RF-APP-NAV-004, RF-APP-NAV-005, RF-APP-NAV-006, RF-APP-NAV-007…",
+        "2 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): compartilhado/NavegacaoPrincipal, ADR-0079"
       ],
       "avisos": [],
-      "resumo": "0 de 18 RFs prontos"
+      "resumo": "5 de 18 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [
-        "NavegacaoPrincipal [estado] desenha o mesmo que `padrao`: o protótipo não trata esse estado? (1×, ex.: selo@compact)"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": "124 renderizações em 3 telas"
     },
@@ -28,7 +26,9 @@
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
-      "avisos": [],
+      "avisos": [
+        "NavegacaoPrincipal [parcial] `mfp-list-item` \"Ana Convite expirado · gere um novo\": saiu em NavegacaoPrincipal: padrao@compact, padrao@expanded, padrao@large, padrao@medium, salvo@compact, salvo@expanded (+2); continua como era em DadosEConexao: acaoIndisponivel@compact, acaoIndisponivel@expanded, acaoIndisponivel@large, acaoIndisponivel@medium, atualizado@compact, atualizado@expanded (+30); NavegacaoPrincipal: selo@compact, selo@expanded, selo@large, selo@medium"
+      ],
       "resumo": "124 células em 3 telas"
     },
     {
@@ -64,7 +64,7 @@
       "chave": "specs",
       "titulo": "Specs geradas e verificadas",
       "bloqueios": [
-        "`especificacao.py verificar` acusa erro: artilhado`) ERRO: 11-especificacoes/00-compartilhado/teclado-e-folhas/RF-APP-TELA-002/app-ios.md: spec faltando (rode `gerar 00-compartilhado`) ERRO: 11-especificacoes/00-compartilhado/teclado-e-folhas/RF-APP-TELA-002/web-app.md: spec faltando (rode `gerar 00-compartilhado`) 12 erro(s), 85 aviso(s)."
+        "`especificacao.py verificar` acusa erro: partilhado`) ERRO: 11-especificacoes/00-compartilhado/teclado-e-folhas/RF-APP-TELA-002/app-ios.md: spec faltando (rode `gerar 00-compartilhado`) ERRO: 11-especificacoes/00-compartilhado/teclado-e-folhas/RF-APP-TELA-002/web-app.md: spec faltando (rode `gerar 00-compartilhado`) 6 erro(s), 85 aviso(s)."
       ],
       "avisos": [],
       "resumo": ""

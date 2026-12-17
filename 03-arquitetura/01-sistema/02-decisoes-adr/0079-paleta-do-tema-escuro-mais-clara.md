@@ -1,9 +1,9 @@
 ---
 id: ADR-0079
 status: proposto
-deriva_de: [01-requisitos-funcionais/00-compartilhado, ADR-0025, ADR-0027, RNF-USAB-002, RNF-USAB-003, DEC-528]
+deriva_de: [01-requisitos-funcionais/00-compartilhado, ADR-0025, ADR-0027, RNF-USAB-002, RNF-USAB-003, DEC-528, DEC-571, DEC-572]
 afeta: [05-design/design-system/tokens, app-android, app-ios, web-app, web-admin-app, landing-page]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # ADR-0079 — Tema escuro mais claro
@@ -19,12 +19,12 @@ atualizado: 2026-12-16
 2. **Cores de estado, módulo e avatar** passam do passo 900 para o 800, ou do 800 para o 700, para voltarem a aparecer.
 3. **O tema claro não muda**, nem os botões principais e as cores de texto principal.
 4. **Só os valores mudam:** os nomes dos tokens ficam iguais. Os valores novos entram como passos da rampa neutra em `tokens.json`, e as telas não são editadas.
-5. **Recomendada: opção A.** A opção B é a mais clara; nela os cartões se aproximam do cinza médio e o contraste cai mais. Comparação lado a lado: [página da proposta](../../../05-design/design-system/propostas/2026-12-16-tema-escuro/index.html).
-6. O **seletor de tema** no app é opcional e fica para depois (`APP-P-14`).
+5. **Vale a opção B**, a mais clara, com fundo `#282820` (escolha do responsável em 2026-12-17, `DEC-571`). A opção A fica registrada como alternativa. Comparação lado a lado: [página da proposta](../../../05-design/design-system/propostas/2026-12-16-tema-escuro/index.html).
+6. **O app segue o tema do sistema por padrão.** O membro pode escolher Sistema, Claro ou Escuro na nova tela de configurações do membro, que é do módulo 01 (`DEC-572`, `BL-IDF-TEMA-01`). A paleta não espera por essa tela.
 
 ### Valores
 
-| Token (escuro) | Hoje | Opção A | Opção B |
+| Token (escuro) | Hoje | Opção A (não escolhida) | **Opção B (vale)** |
 |---|---|---|---|
 | `bg-app` | `#14140F` | `#1E1E18` | `#282820` |
 | `bg-surface` | `#201F18` | `#2A2921` | `#34332A` |
@@ -55,7 +55,7 @@ atualizado: 2026-12-16
 
 Calculado com a fórmula do WCAG 2.2 para 29 pares de cada opção; todos passam do mínimo. Os que mais importam:
 
-| Par | Mínimo | Hoje | A | B |
+| Par | Mínimo | Hoje | A | **B** |
 |---|---|---|---|---|
 | text-primary sobre bg-app | 4,5 | 16,97 | 15,38 | 13,63 |
 | text-secondary sobre bg-surface | 4,5 | 6,16 | 7,43 | 7,20 |
@@ -68,6 +68,7 @@ Calculado com a fórmula do WCAG 2.2 para 29 pares de cada opção; todos passam
 
 ## Alternativas
 
+- **Opção A, fundo `#1E1E18`:** era a recomendada, com mais contraste, mas clareia menos.
 - **Cinza neutro do Material 3:** perde o tom quente que a marca usa nos dois temas.
 - **Só clarear o fundo:** aproxima fundo e cartão, e as camadas somem.
 - **Só oferecer o seletor de tema:** deixa o problema para quem usa o escuro.
@@ -75,4 +76,4 @@ Calculado com a fórmula do WCAG 2.2 para 29 pares de cada opção; todos passam
 ## Consequências
 
 - Muda a aparência escura de **todas as telas**, então as capturas escuras de todos os módulos precisam ser refeitas. Por isso entra num PR próprio, sem outra mudança visual junto.
-- `adaptatividade.md`, a referência visual e os números de contraste dos componentes são atualizados com a opção escolhida.
+- `adaptatividade.md`, a referência visual e os números de contraste dos componentes são atualizados com a opção B.

@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
-  "sha": "8fd3d6bb3",
-  "base": "f21ecb0b26ba1e91e0f7c6cb608c19857da7574b",
-  "gerado_em": "2026-12-16T17:28:11",
+  "sha": "405ddd1d4",
+  "base": "eb83fad1c201fbb5b06716fc83ef1fbf52ae70d7",
+  "gerado_em": "2026-12-16T19:56:12",
   "telas": {
     "DadosEConexao": {
       "hash": "47d790d61f4d2635",
@@ -40,8 +40,8 @@
         "atualizando": [
           "compact",
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "puxando": [
           "compact",
@@ -52,13 +52,13 @@
         "atualizado": [
           "compact",
           "expanded",
-          "medium",
-          "large"
+          "large",
+          "medium"
         ]
       }
     },
     "NavegacaoPrincipal": {
-      "hash": "86cbe1e19befbb25",
+      "hash": "5652c3e600c00a0d",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -89,7 +89,20 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "padrao": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "salvo": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "TecladoEFolhas": {
       "hash": "ba1e30eb159d1f73",
@@ -138,19 +151,59 @@
       "capacidades": [
         "dados-e-conexao"
       ],
-      "telas_sem_mudanca": [
-        "NavegacaoPrincipal"
-      ]
+      "telas_sem_mudanca": []
+    },
+    "NavegacaoPrincipal": {
+      "rfs": [
+        "RF-APP-DADOS-005",
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-003",
+        "RF-APP-NAV-004",
+        "RF-APP-NAV-005",
+        "RF-APP-NAV-006",
+        "RF-APP-NAV-007",
+        "RF-APP-NAV-008",
+        "RF-APP-NAV-009",
+        "RF-APP-NAV-010"
+      ],
+      "capacidades": [
+        "dados-e-conexao",
+        "navegacao-principal"
+      ],
+      "telas_sem_mudanca": []
     }
   },
-  "achados": [],
+  "achados": [
+    {
+      "checagem": "parcial",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-list-item` \"Ana Convite expirado · gere um novo\": saiu em NavegacaoPrincipal: padrao@compact, padrao@expanded, padrao@large, padrao@medium, salvo@compact, salvo@expanded (+2); continua como era em DadosEConexao: acaoIndisponivel@compact, acaoIndisponivel@expanded, acaoIndisponivel@large, acaoIndisponivel@medium, atualizado@compact, atualizado@expanded (+30); NavegacaoPrincipal: selo@compact, selo@expanded, selo@large, selo@medium",
+      "onde": [
+        "DadosEConexao:acaoIndisponivel@compact",
+        "DadosEConexao:acaoIndisponivel@expanded",
+        "DadosEConexao:acaoIndisponivel@large",
+        "DadosEConexao:acaoIndisponivel@medium",
+        "DadosEConexao:atualizado@compact",
+        "DadosEConexao:atualizado@expanded",
+        "DadosEConexao:atualizado@large",
+        "DadosEConexao:atualizado@medium",
+        "DadosEConexao:atualizando@compact",
+        "DadosEConexao:atualizando@expanded",
+        "DadosEConexao:atualizando@large",
+        "DadosEConexao:atualizando@medium"
+      ],
+      "ocorrencias": 40,
+      "bloqueia": false
+    }
+  ],
   "aceitos": [],
   "resumo": {
     "telas": 3,
     "celulas": 124,
-    "telas_mudadas": 1,
+    "telas_mudadas": 2,
     "bloqueios": 0,
-    "conferir": 0,
+    "conferir": 1,
     "aceitos": 0
   }
 }

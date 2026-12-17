@@ -323,9 +323,9 @@ class Component extends DCLogic {
     const isFoodSections = state === 'secoesAlimentacao';
     // RF-APP-NAV-010: "o membro abriu Calendário pelo 'Mais'"
     const currentId = state === 'secoes' ? 'health' : (isFoodSections ? 'food' : (withMore ? 'calendar' : 'family'));
-    // Família como no 01: o convite da Ana expirou, então o selo aparece sempre que a lista de Família do administrador
-    // aparece (DEC-036); nas outras telas de exemplo, a Família ainda não foi aberta.
-    const badgeOn = state === 'selo' || state === 'padrao';
+    // DEC-573: só o estado `selo` tem convite expirado (o da Ana) e, por isso, o selo em Família (DEC-036). No `padrao`
+    // o convite dela ainda está aguardando.
+    const badgeOn = state === 'selo';
     const tabs = ids.map((id) => ({
       id, ...all[id], icon: icons[id],
       current: id === currentId ? 'page' : 'false',
@@ -376,7 +376,7 @@ class Component extends DCLogic {
       { init: 'G', avatar: av(1), name: 'Guilherme (você)', meta: 'Conta Google · Administrador', ...ok },
       { init: 'M', avatar: av(2), name: 'Marina', meta: 'Conta Google · Membro', ...ok },
       { init: 'P', avatar: av(3), name: 'Pedro', meta: 'Convite compartilhado · aguardando', ...wait },
-      { init: 'A', avatar: av(2), name: 'Ana', meta: 'Convite expirado · gere um novo', ...wait },
+      { init: 'A', avatar: av(2), name: 'Ana', meta: badgeOn ? 'Convite expirado · gere um novo' : 'Convite compartilhado · aguardando', ...wait },
       { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade · gerenciado por você', ...kid }
     ];
     // RF-APP-NAV-008 / RF-IDF-MEMBRO-005: a Lia vê só os nomes dos membros e nenhuma ação de família.

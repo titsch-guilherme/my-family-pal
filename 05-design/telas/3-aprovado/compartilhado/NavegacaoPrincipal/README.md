@@ -26,8 +26,8 @@ Tela própria do módulo `00-compartilhado` (decisão do responsável em 2026-12
 
 | Estado | O que mostra | Requisitos |
 |---|---|---|
-| `padrao` | Cinco destinos na ordem padrão, Família ativa, com a lista de Família como no protótipo Familia do 01 (descrição, renomear, Ana com convite expirado e por isso o selo, "Adicionar membro"); a partir de 840 px, lista e detalhe lado a lado com "Escolha um membro" (FamiliaAdaptativa) | RF-APP-NAV-001, -002, -004 |
-| `selo` | Selo "1" em Família, anunciado como "1 convite falhou" | RF-APP-NAV-006 |
+| `padrao` | Cinco destinos na ordem padrão, Família ativa, com a lista de Família como no protótipo Familia do 01 (descrição, renomear, Ana com convite aguardando, sem selo, "Adicionar membro"); a partir de 840 px, lista e detalhe lado a lado com "Escolha um membro" (FamiliaAdaptativa) | RF-APP-NAV-001, -002, -004 |
+| `selo` | A mesma lista, com o convite da Ana expirado: selo "1" em Família, anunciado como "1 convite falhou" | RF-APP-NAV-006 |
 | `secoes` | Saúde com Treinos, Objetivos e Medidas (SegmentedControl no celular, subitens na gaveta) | RF-APP-NAV-007 |
 | `secoesAlimentacao` | Alimentação com Cardápio, Diário, Receitas e Alimentos, aberta em Cardápio (APP-P-03; ALI-P-35) | RF-APP-NAV-007 |
 | `telaInterna` | Perfil da Marina visto pelo administrador (PerfilAdulto, `adminVeMembro`): no celular a barra some e aparece "Voltar"; em tela larga a navegação fica | RF-APP-NAV-005 |
@@ -51,7 +51,7 @@ Alinhado aos requisitos a pedido do Guilherme ("desatualizados em relação ao r
 
 - RF-APP-NAV-007 (APP-P-03): novo estado `secoesAlimentacao`, que faltava.
 - RF-APP-NAV-010: "Mais" atual com o Calendário aberto por ele, como no cenário.
-- O conteúdo de exemplo de Família, da tela interna e de "Seu perfil" segue os protótipos aprovados do 01 (Familia, FamiliaAdaptativa, PerfilAdulto); a entrada "Personalizar navegação" fica em "Seu perfil" (APP-P-07). Com a Ana de convite expirado, o selo aparece também em `padrao`.
+- O conteúdo de exemplo de Família, da tela interna e de "Seu perfil" segue os protótipos aprovados do 01 (Familia, FamiliaAdaptativa, PerfilAdulto); a entrada "Personalizar navegação" fica em "Seu perfil" (APP-P-07). O selo só aparece em `selo`, com o convite da Ana expirado; em `padrao` o convite dela está aguardando (atualização de 2026-12-17, `DEC-573`; aguarda reaprovação).
 - RF-APP-NAV-008: a Lia continua vendo só os nomes.
 
 A navegação não mudou. Aguarda reaprovação.
