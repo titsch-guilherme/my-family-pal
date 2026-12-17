@@ -16,7 +16,6 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import java.io.File
 import java.time.Instant
-import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -24,7 +23,6 @@ import kotlin.test.assertTrue
 
 /** ADR-0076: the relevance search of the library against the reference searches the web, service and iOS tests read too. */
 class ExerciseRelevanceTest {
-    private val ptBr = Locale.forLanguageTag("pt-BR")
 
     private fun repoFile(path: String): File =
         generateSequence(File(System.getProperty("user.dir")).absoluteFile) { it.parentFile }.map { File(it, path) }.first { it.isFile }
@@ -32,7 +30,7 @@ class ExerciseRelevanceTest {
     private fun exercise(id: String, name: String, synonyms: List<String> = emptyList(), curated: Boolean = false, primary: String = Muscles.BACK, secondary: List<String> = emptyList()) =
         Exercise(id, ExerciseOrigin.Base, name, listOf(primary), secondary, Equipment.BARBELL, LogType.WeightReps, synonyms, curated = curated)
 
-    private fun ids(all: List<Exercise>, text: String, used: Set<String> = emptySet()) = ExerciseRelevance.rank(all, text, used, ptBr).map { it.id }
+    private fun ids(all: List<Exercise>, text: String, used: Set<String> = emptySet()) = ExerciseRelevance.rank(all, text, used).map { it.id }
 
     @Test
     fun `(RF-SAU-EXERCICIO-001) ADR-0076 buscas de referencia`() {
@@ -47,6 +45,19 @@ class ExerciseRelevanceTest {
             if (s("expected") in found.take(c.getValue("top").jsonPrimitive.int)) null else "${s("locale")} \"${s("text")}\": ${found.take(5)}"
         }
         assertEquals(emptyList(), failures)
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-014) trocas de referencia da RN`() {
+        val text = repoFile("01-requisitos-funcionais/_artefatos/catalogo-de-exercicios/catalogo-de-exercicios.json").readText()
+        val cases = Json.parseToJsonElement(repoFile("codigo/contratos/health/exercise-swap.reference.json").readText()).jsonObject.getValue("cases").jsonArray.map { it.jsonObject }
+        assertTrue(cases.isNotEmpty())
+        cases.forEach { c ->
+            val all = ExerciseCatalogSource.parse(text, c.getValue("locale").jsonPrimitive.content).exercises
+            val source = all.first { it.id == c.getValue("source").jsonPrimitive.content }
+            val expected = c.getValue("expected").jsonArray.map { it.jsonPrimitive.content }
+            assertEquals(expected, ExerciseSearch.swapSuggestions(all, source, emptySet()).take(expected.size).map { it.id }, source.name)
+        }
     }
 
     @Test

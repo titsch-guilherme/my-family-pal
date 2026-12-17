@@ -3,7 +3,7 @@ id: US-APP-TELA
 status: aprovado
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folhas]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # historias-de-usuario
@@ -13,7 +13,7 @@ atualizado: 2026-12-16
 **Como** membro, **quero** ver o campo que estou preenchendo e o botão principal com o teclado aberto, **para** não precisar fechar o teclado para conferir ou continuar.
 
 - Origem: `FB-EXE-05`, `FB-PLT-01`, `FB-PLT-02` (primeira rodada de feedbacks, `DEC-528`). Vale para todos os módulos.
-- Regras: `RN-APP-TELA-001`, `RN-APP-TELA-002`, `RN-APP-TELA-003`.
+- Regras: `RN-APP-TELA-001`, `RN-APP-TELA-002`, `RN-APP-TELA-003`, `RN-APP-TELA-008`.
 - Fluxo: `FL-APP-TELA-01`.
 - Componentes: app-android, app-ios, web-app.
 
@@ -45,6 +45,12 @@ Cenário: Fonte grande e tela baixa
   Dado que o Guilherme usa a fonte do sistema em 200% num celular pequeno
   Quando ele edita um campo com o teclado aberto
   Então o campo e a ação principal continuam alcançáveis, rolando se for preciso
+
+Cenário: Avançar no teclado numérico do iPhone
+  Dado que o Guilherme está no iPhone, com a carga da série em edição e o teclado numérico aberto
+  Quando ele toca em "Próximo" na barra sobre o teclado
+  Então o foco vai para as repetições, sem o teclado fechar
+  E nas repetições, que são o último campo, a barra não aparece
 ```
 
 **Casos de teste**
@@ -56,6 +62,7 @@ Cenário: Fonte grande e tela baixa
 | C03 Série do treino durante o descanso | — | and, ios, web | and, ios | — |
 | C04 Passar para o próximo campo | — | and, ios, web | — | — |
 | C05 Fonte grande e tela baixa | — | and, ios, web | — | — |
+| C06 Avançar no teclado numérico do iPhone | — | ios | ios | — |
 
 ### RF-APP-TELA-002 — Folha que fecha ao arrastar e acompanha o teclado
 
@@ -103,6 +110,12 @@ Cenário: Fechar sem arrastar
   Dado que uma folha está aberta e o Guilherme usa leitor de tela ou teclado
   Quando ele usa "Fechar", o voltar do sistema ou Esc
   Então a folha fecha e o foco volta para onde estava
+
+Cenário: Só uma escolha mudou
+  Dado que o Guilherme trocou uma opção marcada numa folha que tem "Salvar" e não digitou nada
+  Quando ele fecha a folha
+  Então o app pergunta antes de descartar a escolha
+  E, se ele tiver voltado à opção de antes, a folha fecha sem perguntar
 ```
 
 **Casos de teste**
@@ -116,3 +129,4 @@ Cenário: Fechar sem arrastar
 | C05 Enviando | — | and, ios, web | — | — |
 | C06 Alteração não salva | — | and, ios, web | — | — |
 | C07 Fechar sem arrastar | — | and, ios, web | — | — |
+| C08 Só uma escolha mudou | — | and, ios, web | — | — |

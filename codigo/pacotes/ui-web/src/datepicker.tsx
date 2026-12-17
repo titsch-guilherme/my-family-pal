@@ -591,6 +591,7 @@ export function DateField({
         type="button"
         className="mfp-date-field__button"
         id={fieldId}
+        data-value={value}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-labelledby={`${fieldId}-label ${fieldId}`}

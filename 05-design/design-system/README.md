@@ -68,47 +68,47 @@ As fotos têm balanço quente e baixa saturação; por isso a sálvia foi levada
 
 ## Contraste (WCAG 2.2)
 
-Texto: mínimo 4,5:1. Gráficos e componentes de interface: 3:1. Valores recalculados em 2026-12-07 a partir de `tokens.json`, depois da troca da ação de rosé para abeto e do sucesso de abeto para sálvia (os valores anteriores de "Botão primário" eram do tempo em que a ação era verde; a linha "Botão de destaque (latão)" saiu porque latão não é usado em botões). Todos passam nos dois temas.
+Texto: mínimo 4,5:1. Gráficos e componentes de interface: 3:1. Valores recalculados em 2026-12-07 a partir de `tokens.json`, depois da troca da ação de rosé para abeto e do sucesso de abeto para sálvia (os valores anteriores de "Botão primário" eram do tempo em que a ação era verde; a linha "Botão de destaque (latão)" saiu porque latão não é usado em botões). A coluna do escuro foi recalculada em 2026-12-17 com a paleta da ADR-0079. Todos passam nos dois temas.
 
 | Par | Mín. | Claro | Escuro |
 |---|---:|---:|---:|
-| Texto principal sobre fundo do app | 4.5 | 15.18 | 16.97 |
-| Texto principal sobre superfície (cartão) | 4.5 | 16.53 | 15.18 |
-| Texto principal sobre superfície elevada | 4.5 | 16.53 | 12.54 |
-| Texto secundário sobre fundo do app | 4.5 | 6.59 | 6.88 |
-| Texto secundário sobre superfície | 4.5 | 7.18 | 6.16 |
-| Texto secundário sobre superfície elevada | 4.5 | 7.18 | 5.09 |
-| Texto secundário sobre `bg-subtle` | 4.5 | 6.02 | 5.09 |
-| Link sobre fundo do app | 4.5 | 8.10 | 10.78 |
+| Texto principal sobre fundo do app | 4.5 | 15.18 | 13.63 |
+| Texto principal sobre superfície (cartão) | 4.5 | 16.53 | 11.67 |
+| Texto principal sobre superfície elevada | 4.5 | 16.53 | 9.45 |
+| Texto secundário sobre fundo do app | 4.5 | 6.59 | 8.41 |
+| Texto secundário sobre superfície | 4.5 | 7.18 | 7.20 |
+| Texto secundário sobre superfície elevada | 4.5 | 7.18 | 5.83 |
+| Texto secundário sobre `bg-subtle` | 4.5 | 6.02 | 5.83 |
+| Link sobre fundo do app | 4.5 | 8.10 | 8.66 |
 | Botão primário | 4.5 | 7.59 | 6.07 |
 | Botão primário em hover | 4.5 | 10.04 | 8.78 |
 | Botão primário pressionado | 4.5 | 13.11 | 11.86 |
-| Botão secundário (e chip/segmento selecionado) | 4.5 | 9.55 | 8.78 |
-| Acento (favorita, conquista) | 4.5 | 8.76 | 9.14 |
-| Botão de texto sobre fundo do app | 4.5 | 12.04 | 9.96 |
-| Texto sobre marca (faixa sálvia, bolha do usuário) | 4.5 | 7.93 | 10.73 |
-| Sucesso | 4.5 | 7.08 | 8.77 |
-| Aviso | 4.5 | 6.73 | 10.14 |
-| Erro | 4.5 | 8.49 | 11.54 |
-| Erro sobre superfície (mensagem de campo) | 4.5 | 9.56 | 12.29 |
-| Informação | 4.5 | 7.90 | 8.70 |
-| Módulo Alimentação | 4.5 | 8.41 | 8.77 |
-| Módulo Saúde | 4.5 | 7.90 | 8.70 |
-| Assistente | 4.5 | 7.31 | 8.78 |
+| Botão secundário (e chip/segmento selecionado) | 4.5 | 9.55 | 6.12 |
+| Acento (favorita, conquista) | 4.5 | 8.76 | 6.97 |
+| Botão de texto sobre fundo do app | 4.5 | 12.04 | 8.01 |
+| Texto sobre marca (faixa sálvia, bolha do usuário) | 4.5 | 7.93 | 7.93 |
+| Sucesso | 4.5 | 7.08 | 6.70 |
+| Aviso | 4.5 | 6.73 | 7.45 |
+| Erro | 4.5 | 8.49 | 9.74 |
+| Erro sobre superfície (mensagem de campo) | 4.5 | 9.56 | 9.45 |
+| Informação | 4.5 | 7.90 | 6.76 |
+| Módulo Alimentação | 4.5 | 8.41 | 6.70 |
+| Módulo Saúde | 4.5 | 7.90 | 6.76 |
+| Assistente | 4.5 | 7.31 | 6.12 |
 | Snackbar: texto | 4.5 | 15.18 | 13.88 |
 | Snackbar: ação | 4.5 | 6.16 | 6.37 |
-| Avatares (tons 1 a 4) | 4.5 | 8.41–9.55 | 8.41–9.55 |
-| Texto principal sobre faixas de aviso/erro/sucesso/informação (Banner) | 4.5 | ≥ 14.40 | ≥ 12.90 |
-| Foco (anel) sobre fundo do app — UI | 3 | 7.28 | 8.36 |
-| Foco (anel) sobre superfície elevada — UI | 3 | 7.93 | 6.18 |
-| Contorno de controle sobre superfície — UI | 3 | 4.45 | 6.16 |
-| Contorno de controle sobre fundo do app — UI | 3 | 4.09 | 6.88 |
-| Checkbox marcado sobre superfície — UI | 3 | 7.59 | 6.16 |
-| Barra de progresso sobre trilho — UI | 3 | 4.79 | 6.18 |
-| Barra de proteína sobre superfície — UI | 3 | 5.70 | 7.48 |
-| Barra de carboidrato sobre superfície — UI | 3 | 4.73 | 6.77 |
-| Barra de gordura sobre superfície — UI | 3 | 4.73 | 6.96 |
-| Barras de macro sobre trilho — UI | 3 | ≥ 3.97 | ≥ 5.59 |
+| Avatares (tons 1 a 4) | 4.5 | 8.41–9.55 | 6.21–7.31 |
+| Texto principal sobre faixas de aviso/erro/sucesso/informação (Banner) | 4.5 | ≥ 14.40 | ≥ 9.85 |
+| Foco (anel) sobre fundo do app — UI | 3 | 7.28 | 6.72 |
+| Foco (anel) sobre superfície elevada — UI | 3 | 7.93 | 4.66 |
+| Contorno de controle sobre superfície — UI | 3 | 4.45 | 5.33 |
+| Contorno de controle sobre fundo do app — UI | 3 | 4.09 | 6.23 |
+| Checkbox marcado sobre superfície — UI | 3 | 7.59 | 4.73 |
+| Barra de progresso sobre trilho — UI | 3 | 4.79 | 3.79 |
+| Barra de proteína sobre superfície — UI | 3 | 5.70 | 5.75 |
+| Barra de carboidrato sobre superfície — UI | 3 | 4.73 | 5.20 |
+| Barra de gordura sobre superfície — UI | 3 | 4.73 | 5.35 |
+| Barras de macro sobre trilho — UI | 3 | ≥ 3.97 | ≥ 3.42 |
 
 Observação: `border-strong` (`neutro-300`) tem só 1,71:1 sobre branco. Por isso deixou de ser o contorno dos campos (o guia anterior do Field usava `border-strong`); agora é `border-control`.
 

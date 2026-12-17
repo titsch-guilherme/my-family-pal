@@ -160,10 +160,10 @@ private fun LibraryBody(s: LibraryUi, vm: ExerciseLibraryViewModel) {
     val vocabulary = s.data.catalog.vocabulary
     SearchField(s.query, vm::setQuery, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder))
     ChipRow(stringResource(R.string.exercises_filter_muscle_label)) {
-        MuscleChip.entries.forEach { chip -> MfpChip(muscleChipLabel(chip, vocabulary), selected = s.muscle == chip, onClick = { vm.selectMuscle(chip) }) }
+        MuscleChip.entries.forEach { chip -> MfpChip(muscleChipLabel(chip, vocabulary), selected = s.muscle == chip, onClick = { vm.selectMuscle(chip) }, leading = null) }
     }
     ChipRow(stringResource(R.string.exercises_filter_equipment_label)) {
-        EquipmentChip.entries.forEach { chip -> MfpChip(equipmentChipLabel(chip, vocabulary), selected = s.equipment == chip, onClick = { vm.toggleEquipment(chip) }) }
+        EquipmentChip.entries.forEach { chip -> MfpChip(equipmentChipLabel(chip, vocabulary), selected = s.equipment == chip, onClick = { vm.toggleEquipment(chip) }, leading = null) }
     }
     val rows = s.rows
     if (rows.isEmpty()) {
@@ -217,6 +217,12 @@ private fun equipmentChipLabel(chip: EquipmentChip, v: ExerciseVocabulary): Stri
     else -> v.equipment(chip.equipment.first())
 }
 
+/*
+ * The design system has two `MfpChip`: the one of module 03 (40 dp in the layout, as `.mfp-chip`; Compose widens its
+ * touch area) and the one of module 02 (48 dp in the layout). With the same arguments Kotlin picks the second, so the
+ * chips here pass `leading = null`, which only the first has.
+ */
+
 /** bl-chips: one line of chips that scrolls sideways in `compact`, wrapping from `medium` (r11), 8 apart. */
 @Composable
 internal fun ChipRow(label: String, content: @Composable () -> Unit) {
@@ -239,8 +245,9 @@ internal fun ChipRow(label: String, content: @Composable () -> Unit) {
 internal fun SmallCheck(checked: Boolean, label: String, onToggle: () -> Unit) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(3.dp)
-    // 22 dp in the layout (as the native checkbox), with a 44 dp touch area around it.
-    Box(Modifier.size(22.dp), contentAlignment = Alignment.Center) {
+    // 22 dp with a 44 dp touch area around it. As in the radio, the native margin (4 dp left, 3 dp elsewhere) is part of
+    // its footprint in the row.
+    Box(Modifier.padding(start = 4.dp, end = 3.dp, top = 3.dp, bottom = 3.dp).size(22.dp), contentAlignment = Alignment.Center) {
         Box(Modifier.requiredSize(44.dp).toggleable(checked, role = Role.Checkbox, onValueChange = { onToggle() }).semantics { contentDescription = label })
         Box(
             Modifier.size(22.dp).background(if (checked) c.actionPrimaryBg else c.bgSurface, shape).border(if (checked) 0.dp else 1.5.dp, c.borderControl, shape),
@@ -631,7 +638,7 @@ fun ExerciseCreateRoute(route: MfpRoute.ExerciseCreate, viewModel: ExerciseCreat
             // bl-chips: one scrolling line in `compact`, wrapping from `medium` (r11).
             ChipRow(stringResource(R.string.exercises_primary_muscle)) {
                 val shown = if (f.allMuscles) f.muscleOrder else (f.suggested + f.primaries).distinct()
-                shown.forEach { m -> MfpChip(v.muscle(m), selected = m in f.primaries, onClick = { viewModel.selectMuscle(m) }) }
+                shown.forEach { m -> MfpChip(v.muscle(m), selected = m in f.primaries, onClick = { viewModel.selectMuscle(m) }, leading = null) }
                 if (!f.allMuscles) MfpChip(stringResource(R.string.exercises_more_muscles), onClick = viewModel::showAllMuscles)
             }
         }

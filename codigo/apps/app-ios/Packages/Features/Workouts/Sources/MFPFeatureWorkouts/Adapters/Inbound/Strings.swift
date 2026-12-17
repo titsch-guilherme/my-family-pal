@@ -334,4 +334,39 @@ enum T {
     static func summarySaved(_ next: String) -> String { pick("Treino salvo. Próximo: \(next).", "Workout saved. Up next: \(next).") }
     static var summarySaveAsNew: String { pick("Salvar como treino novo", "Save as a new workout") }
     static var summarySaveAsNewHelp: String { pick("Entra na sua lista de treinos com os exercícios e as séries de hoje", "It's added to your workouts with today's exercises and sets") }
+    static var sessionPause: String { pick("Pausar", "Pause") }
+    static var sessionResume: String { pick("Retomar", "Resume") }
+    static var sessionPauseWorkout: String { pick("Pausar o treino", "Pause workout") }
+    static var sessionResumeWorkout: String { pick("Retomar o treino", "Resume workout") }
+    static func sessionPausedAt(_ time: String) -> String { pick("Em pausa · \(time)", "Paused · \(time)") }
+    static var sessionPaused: String { pick("Treino em pausa", "Workout paused") }
+    static var sessionRestPaused: String { pick("Descanso em pausa", "Rest paused") }
+    static func sessionRestPausedAt(_ seconds: Int) -> String { pick("Descanso em pausa em \(seconds) segundos", "Rest paused at \(seconds) seconds") }
+    static func sessionKeepRest(_ time: String) -> String { pick("Usar \(time) sempre", "Always use \(time)") }
+    static var sessionStartWorkout: String { pick("Iniciar treino", "Start workout") }
+    static func sessionOverview(_ exercises: Int, _ sets: Int) -> String { pick("\(exercises) exercícios · \(sets) séries", "\(exercises) exercises · \(sets) sets") }
+    static func sessionSuggestRaise(_ weight: String) -> String { pick("Sugestão: aumentar para \(weight)", "Suggestion: go up to \(weight)") }
+    static func sessionSuggestKeep(_ weight: String) -> String { pick("Sugestão: manter \(weight)", "Suggestion: stay at \(weight)") }
+    static func sessionSuggestLower(_ weight: String) -> String { pick("Sugestão: diminuir para \(weight)", "Suggestion: go down to \(weight)") }
+    static func sessionSuggestRaiseWhy(_ weight: String) -> String { pick("Você fez todas as séries com \(weight) nos 3 últimos treinos. Não substitui um profissional de educação física.", "You completed every set at \(weight) in your last 3 workouts. This doesn’t replace a fitness professional.") }
+    static var sessionSuggestKeepWhy: String { pick("Nem todas as séries chegaram às repetições alvo. Não substitui um profissional de educação física.", "Not every set reached the target reps yet. This doesn’t replace a fitness professional.") }
+    static var sessionSuggestLowerWhy: String { pick("Metade ou mais das séries ficou abaixo do alvo nos 2 últimos treinos. Não substitui um profissional de educação física.", "Half or more of your sets fell short in your last 2 workouts. This doesn’t replace a fitness professional.") }
+    static var sessionUseSuggestion: String { pick("Usar", "Use") }
+    static var sessionRemoveSet: String { pick("Remover série", "Remove set") }
+    static var sessionPreviousExercise: String { pick("Exercício anterior", "Previous exercise") }
+    static var sessionNextExercise: String { pick("Próximo exercício", "Next exercise") }
+    static var sessionSupersetWithNext: String { pick("Fazer em superset com o próximo", "Superset with the next one") }
+    static var sessionSupersetHint: String { pick("Vale agora; ao salvar, você escolhe se o treino muda", "Applies now; when you save, you choose whether the workout changes") }
+    static var sessionRestSoundOn: String { pick("Som do fim do descanso: ligado", "Rest end sound: on") }
+    static var sessionRestSoundOff: String { pick("Som do fim do descanso: desligado", "Rest end sound: off") }
+    static var sessionRestSoundHint: String { pick("Toca no volume de mídia, mesmo no silencioso; a vibração continua", "Plays at media volume, even on silent; vibration stays on") }
+    static func sessionStepPartial(_ done: Int, _ total: Int) -> String { pick("\(done) de \(total) séries feitas", "\(done) of \(total) sets done") }
+    static var sessionSummaryPage: String { pick("Última página: resumo do treino", "Last page: workout summary") }
+    static var summaryPageLabel: String { pick("Resumo · última página", "Summary · last page") }
+    static var summaryTitlePending: String { pick("Resumo do treino", "Workout summary") }
+    static func summaryPendingBody(_ exercise: String) -> String { pick("Falta \(exercise). Volte para terminar ou salve assim.", "\(exercise) is left. Go back to finish or save as is.") }
+    static var summarySaveAnyway: String { pick("Salvar assim", "Save as is") }
+    static func summarySetWeight(_ n: Int) -> String { pick("Série \(n) · kg", "Set \(n) · kg") }
+    static var summaryEditDone: String { pick("Pronto", "Done") }
+    static func summaryEditSet(_ n: Int) -> String { pick("Corrigir a série \(n)", "Edit set \(n)") }
 }

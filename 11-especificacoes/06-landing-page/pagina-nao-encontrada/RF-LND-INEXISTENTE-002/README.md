@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-INEXISTENTE-002
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-nao-encontrada]
 afeta: [web-app, landing-page]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-LND-INEXISTENTE-002 — Endereços reservados não usam o 404 da landing

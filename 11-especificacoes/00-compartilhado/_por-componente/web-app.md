@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-APP
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Fila de `web-app` — 00-compartilhado
@@ -17,12 +17,13 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| ActionDock | [ActionDock/web-app.md](../../00-design-system/ActionDock/web-app.md) | a atualizar | pronta |
+| ActionDock | [ActionDock/web-app.md](../../00-design-system/ActionDock/web-app.md) | implementada | pronta |
 | Avatar | [Avatar/web-app.md](../../00-design-system/Avatar/web-app.md) | em implementação | pronta |
 | Badge | [Badge/web-app.md](../../00-design-system/Badge/web-app.md) | em implementação | pronta |
 | Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | em implementação | pronta |
 | Button | [Button/web-app.md](../../00-design-system/Button/web-app.md) | em implementação | pronta |
 | Checkbox | [Checkbox/web-app.md](../../00-design-system/Checkbox/web-app.md) | em implementação | pronta |
+| Chip | [Chip/web-app.md](../../00-design-system/Chip/web-app.md) | a fazer | pronta |
 | Field | [Field/web-app.md](../../00-design-system/Field/web-app.md) | em implementação | pronta |
 | IconButton | [IconButton/web-app.md](../../00-design-system/IconButton/web-app.md) | em implementação | pronta |
 | ListItem | [ListItem/web-app.md](../../00-design-system/ListItem/web-app.md) | em implementação | pronta |
@@ -32,7 +33,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | SegmentedControl | [SegmentedControl/web-app.md](../../00-design-system/SegmentedControl/web-app.md) | a fazer | pronta |
 | SetRow | [SetRow/web-app.md](../../00-design-system/SetRow/web-app.md) | a fazer | pronta |
 | Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | a atualizar | pronta |
-| Skeleton | [Skeleton/web-app.md](../../00-design-system/Skeleton/web-app.md) | a fazer | pronta |
+| Skeleton | [Skeleton/web-app.md](../../00-design-system/Skeleton/web-app.md) | implementada | pronta |
 | Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | em implementação | pronta |
 | TabBar | [TabBar/web-app.md](../../00-design-system/TabBar/web-app.md) | em implementação | pronta |
 | TopBar | [TopBar/web-app.md](../../00-design-system/TopBar/web-app.md) | em implementação | pronta |
@@ -57,5 +58,5 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 14 | RF-APP-NAV-008 | Mesma navegação para o dependente | [spec](../navegacao-principal/RF-APP-NAV-008/web-app.md) | a atualizar | pronta |  |
 | 15 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | [spec](../navegacao-principal/RF-APP-NAV-009/web-app.md) | a atualizar | pronta |  |
 | 16 | RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | [spec](../navegacao-principal/RF-APP-NAV-010/web-app.md) | a atualizar | pronta |  |
-| 17 | RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | [spec](../teclado-e-folhas/RF-APP-TELA-001/web-app.md) | em implementação | pronta |  |
-| 18 | RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | [spec](../teclado-e-folhas/RF-APP-TELA-002/web-app.md) | em implementação | pronta |  |
+| 17 | RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | [spec](../teclado-e-folhas/RF-APP-TELA-001/web-app.md) | a atualizar | pronta |  |
+| 18 | RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | [spec](../teclado-e-folhas/RF-APP-TELA-002/web-app.md) | a atualizar | pronta |  |

@@ -1,0 +1,83 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-15-r22",
+  "gerado_em": "2026-12-15T10:21:16",
+  "exportado_em": "2026-12-17T00:33:47Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-17 00:33 UTC (\"5 sim\", mensagem cmsg_01BhvHafZXCXoX3zaoHyXggyDsLY5WVNmQVpLGBLvykHGE), resposta ao item 5, que pedia o sim em \"Melhorar a busca de alimentos\" para registrar a r22.",
+  "itens": {
+    "RF:RF-SAU-EXERCICIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1284a58f8788b13a",
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-001",
+      "titulo": "Buscar e filtrar exercícios da biblioteca"
+    },
+    "CAP:exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f7b58b39d83160d7",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXERCICIO",
+      "titulo": "exercicios"
+    },
+    "RF:RF-SAU-TREINO-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bac82d687e83d69d",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-014",
+      "titulo": "Trocar um exercício do treino por outro equivalente"
+    },
+    "CAP:treinos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a4957515c211aa15",
+      "tipo": "CAP",
+      "id": "CAP-SAU-TREINO",
+      "titulo": "treinos"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "89436302932d65ac",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "CT:RF-SAU-EXERCICIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2c3a6d7fa45a8d07",
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-001 · casos de teste",
+      "titulo": "Buscar e filtrar exercícios da biblioteca"
+    },
+    "TELA:saude-e-exercicios/BibliotecaExercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "05b121d426816855",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/BibliotecaExercicios",
+      "titulo": "Biblioteca de exercícios"
+    },
+    "TELA:saude-e-exercicios/ExecucaoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c76bdd42c5fcd13e",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ExecucaoTreino",
+      "titulo": "Execução guiada do treino"
+    },
+    "TELA:saude-e-exercicios/TreinosPlano": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "08eaf45a28dba42d",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/TreinosPlano",
+      "titulo": "Treinos: plano e dias"
+    }
+  }
+}

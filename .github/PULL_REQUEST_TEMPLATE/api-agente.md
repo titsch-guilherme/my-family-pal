@@ -16,7 +16,7 @@
 ## Definition of Done
 
 **Código e contrato**
-- [ ] `pnpm --filter @mfp/api-agente typecheck test build` verde localmente; `ci-api-agente` verde (LLM `mock`)
+- [ ] `pnpm --filter @mfp/api-agente run "/^(typecheck|test|build)$/"` verde localmente; `ci-api-agente` verde (LLM `mock`)
 - [ ] Isolamento preservado: não importa código de serviço CQRS; chega aos serviços só por contratos publicados, **com o token do usuário** (invariante 4, ADR-0017)
 - [ ] Cada ferramenta corresponde a um CMD/QRY publicado (RF-IA-FERRAMENTAS-003); ferramenta nova tem ficha no catálogo e casos de avaliação (RF-IA-FERRAMENTAS-006)
 - [ ] Ferramentas filtradas pelo papel; confirmação imposta pelo agente (não pelo texto do modelo) para ações sensíveis (RNF-AGENTE-SEG-004/007)
@@ -47,7 +47,7 @@
 
 - [ ] Relatório da avaliação (acerto por categoria, casos críticos, latência, custo) compactado
 - [ ] Transcrição de exemplo do fluxo novo (persona sintética), sem dados reais
-- [ ] Se o PR implementa RFs de um módulo: `auditoria_dev.py gate <modulo>` sem bloqueio e o link do relatório (ADR-0044)
+- [ ] Se o PR muda código: `Capacidades:` (ex.: `04/confirmacoes`, ou `compartilhado`), `auditoria_dev.py gate --base origin/main` sem bloqueio e o link do relatório (ADR-0044, ADR-0081)
 
 ## Como testar
 

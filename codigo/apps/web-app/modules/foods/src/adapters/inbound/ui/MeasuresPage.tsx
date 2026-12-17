@@ -66,7 +66,7 @@ function MeasuresView({ food, context }: { readonly food: FoodDetail; readonly c
         },
       }}
       dock={
-        <ActionDock role="group" aria-label={t.common.mainAction}>
+        <ActionDock className="mfp-nutri-action-dock" role="group" aria-label={t.common.mainAction}>
           <Button type="submit" form={formId} size="lg" busy={action.busy}>
             {t.foods.addMeasure}
           </Button>

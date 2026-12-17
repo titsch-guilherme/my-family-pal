@@ -98,6 +98,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 <!-- manual:inicio -->
 Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+
+- 2026-12-17 (DEC-483): `ListPendingInvites` devolve só o convite mais recente de cada pendente. O convite de vínculo vencido continua `expired` quando se gera outro, e listar os dois fazia o perfil mostrar o velho. Testes em `query-side/tests/rf-idf-convite-014.test.ts`.
 <!-- manual:fim -->
 
 ## Histórico

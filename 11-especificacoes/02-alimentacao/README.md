@@ -3,7 +3,7 @@ id: ESP-ALI
 status: gerado
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Specs de implementação — 02-alimentacao

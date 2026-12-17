@@ -17,6 +17,10 @@
 <style>
 
 .proto-shell__body > * { flex-shrink: 0; }
+.rs-progress:empty { display: none; }
+.rs-left { margin: 4px 0 0; font: 700 14px/1.4 var(--mfp-font-sans); color: var(--mfp-warning-fg); }
+.rs-sets td a { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 44px; color: inherit; text-decoration: underline; text-decoration-color: var(--mfp-border-strong); text-underline-offset: 4px; }
+.rs-edit { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; padding: 8px 0; }
 .rs-hero { display: flex; align-items: flex-start; gap: 12px; }
 .rs-hero__text { flex: 1; min-width: 0; }
 .rs-title { margin: 0; font: 600 30px/1.1 var(--mfp-font-display); }
@@ -69,6 +73,7 @@
         <div class="mfp-top-bar__titles"><p class="mfp-top-bar__overline">{{overline}}</p></div>
       </header>
       <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
+        <div class="rs-progress"><sc-if value="{{notFree}}"><sc-if value="{{isInc}}"><ol class="mfp-step-progress" aria-label="Exercícios do treino"><li class="mfp-step-progress__step mfp-step-progress__step--done"><a class="mfp-step-progress__btn" href="{{stepHref}}" aria-label="Exercício 1 de 7: Barra fixa (feito)"></a></li><li class="mfp-step-progress__step mfp-step-progress__step--done"><a class="mfp-step-progress__btn" href="{{stepHref}}" aria-label="Exercício 2 de 7: Remada curvada com barra (feito)"></a></li><li class="mfp-step-progress__step mfp-step-progress__step--done"><a class="mfp-step-progress__btn" href="{{stepHref}}" aria-label="Exercício 3 de 7: Remada unilateral com halter (feito)"></a></li><li class="mfp-step-progress__step mfp-step-progress__step--done"><a class="mfp-step-progress__btn" href="{{stepHref}}" aria-label="Exercício 4 de 7: Pullover com halter (feito)"></a></li><li class="mfp-step-progress__step mfp-step-progress__step--done"><a class="mfp-step-progress__btn" href="{{stepHref}}" aria-label="Exercício 5 de 7: Puxada na polia (feito)"></a></li><li class="mfp-step-progress__step mfp-step-progress__step--done"><a class="mfp-step-progress__btn" href="{{stepHref}}" aria-label="Exercício 6 de 7: Rosca direta (feito)"></a></li><li class="mfp-step-progress__step mfp-step-progress__step--pending"><a class="mfp-step-progress__btn" href="{{stepHref}}" aria-label="Exercício 7 de 7: Tríceps corda"></a></li><li class="mfp-step-progress__step mfp-step-progress__step--summary mfp-step-progress__step--current"><a class="mfp-step-progress__btn" href="{{resumoHref}}" aria-label="Última página: resumo do treino (atual)" aria-current="step"></a></li></ol></sc-if><sc-if value="{{notInc}}"><ol class="mfp-step-progress" aria-label="Exercícios do treino"><li class="mfp-step-progress__step mfp-step-progress__step--done"><a class="mfp-step-progress__btn" href="{{stepHref}}" aria-label="Exercício 1 de 7: Barra fixa (feito)"></a></li><li class="mfp-step-progress__step mfp-step-progress__step--done"><a class="mfp-step-progress__btn" href="{{stepHref}}" aria-label="Exercício 2 de 7: Remada curvada com barra (feito)"></a></li><li class="mfp-step-progress__step mfp-step-progress__step--done"><a class="mfp-step-progress__btn" href="{{stepHref}}" aria-label="Exercício 3 de 7: Remada unilateral com halter (feito)"></a></li><li class="mfp-step-progress__step mfp-step-progress__step--done"><a class="mfp-step-progress__btn" href="{{stepHref}}" aria-label="Exercício 4 de 7: Pullover com halter (feito)"></a></li><li class="mfp-step-progress__step mfp-step-progress__step--done"><a class="mfp-step-progress__btn" href="{{stepHref}}" aria-label="Exercício 5 de 7: Puxada na polia (feito)"></a></li><li class="mfp-step-progress__step mfp-step-progress__step--done"><a class="mfp-step-progress__btn" href="{{stepHref}}" aria-label="Exercício 6 de 7: Rosca direta (feito)"></a></li><li class="mfp-step-progress__step mfp-step-progress__step--done"><a class="mfp-step-progress__btn" href="{{stepHref}}" aria-label="Exercício 7 de 7: Tríceps corda (feito)"></a></li><li class="mfp-step-progress__step mfp-step-progress__step--summary mfp-step-progress__step--current"><a class="mfp-step-progress__btn" href="{{resumoHref}}" aria-label="Última página: resumo do treino (atual)" aria-current="step"></a></li></ol></sc-if><p class="mfp-step-progress__label">Resumo · última página</p></sc-if></div>
         <sc-if value="{{isOffline}}">
           <div class="mfp-banner mfp-banner--warning"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18"></path></svg>
             <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Sessão salva no aparelho. Vamos enviar quando a conexão voltar; até lá ela aparece como “Não sincronizada”.</p></div>
@@ -77,7 +82,7 @@
         <div class="rs-hero">
           <div class="rs-hero__text">
             <h1 class="rs-title">{{heroTitle}}</h1>
-            <p class="rs-sub">{{heroSub}}</p>
+            <p class="rs-sub">{{heroSub}}</p><sc-if value="{{isInc}}"><p class="rs-left">18 de 21 séries feitas</p></sc-if>
           </div>
         </div>
         <dl class="mfp-stat-group">
@@ -95,13 +100,13 @@
           <sc-if value="{{hasSets}}"><div class="rs-list">
             <h2 class="mfp-text-title" style="margin:0">{{exCount}}</h2>
             <sc-if value="{{notFree}}"><section class="rs-ex"><h3>Barra fixa <span>3 séries</span></h3>
-            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td>6 repetições</td><td>—</td></tr><tr><td>2</td><td>5 repetições</td><td>—</td></tr><tr><td>3</td><td>7 repetições <span class="mfp-set-row__record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>Recorde</span></td><td>—</td></tr></tbody></table></section><section class="rs-ex"><h3>Remada baixa no cabo <span>3 séries</span></h3><p class="rs-swapped">Troca só de hoje: no treino é “Remada curvada com barra”</p>
-            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td>50 kg × 10</td><td>66,5 kg</td></tr><tr><td>2</td><td>50 kg × 10</td><td>66,5 kg</td></tr><tr><td>3</td><td>50 kg × 9</td><td>65 kg</td></tr></tbody></table></section><section class="rs-ex"><h3>Remada unilateral com halter <span>3 séries</span></h3>
-            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td>22 kg × 10</td><td>29 kg</td></tr><tr><td>2</td><td>22 kg × 10</td><td>29 kg</td></tr><tr><td>3</td><td>22 kg × 10</td><td>29 kg</td></tr></tbody></table></section><section class="rs-ex"><h3>Pullover com halter <span>3 séries · por halter</span></h3>
-            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td>14 kg × 14 <span class="mfp-set-row__record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>Recorde</span></td><td>— (mais de 12)</td></tr><tr><td>2</td><td>14 kg × 12</td><td>19,5 kg</td></tr><tr><td>3</td><td>14 kg × 12</td><td>19,5 kg</td></tr></tbody></table></section>
+            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td><a href="{{editHref}}">6 repetições</a></td><td>—</td></tr><tr><td>2</td><td><a href="{{editHref}}">5 repetições</a></td><td>—</td></tr><tr><td>3</td><td><a href="{{editHref}}">7 repetições <span class="mfp-set-row__record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>Recorde</span></a></td><td>—</td></tr></tbody></table></section><section class="rs-ex"><h3>Remada baixa no cabo <span>3 séries</span></h3><p class="rs-swapped">Troca só de hoje: no treino é “Remada curvada com barra”</p>
+            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td><a href="{{editHref}}">50 kg × 10</a></td><td>66,5 kg</td></tr><tr><td>2</td><td><a href="{{editHref}}">50 kg × 10</a></td><td>66,5 kg</td></tr><tr><td>3</td><td><a href="{{editHref}}">50 kg × 9</a></td><td>65 kg</td></tr></tbody></table></section><section class="rs-ex"><h3>Remada unilateral com halter <span>3 séries</span></h3>
+            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td><a href="{{editHref}}">22 kg × 10</a></td><td>29 kg</td></tr><tr><td>2</td><td><a href="{{editHref}}">22 kg × 10</a></td><td>29 kg</td></tr><tr><td>3</td><td><a href="{{editHref}}">22 kg × 10</a></td><td>29 kg</td></tr></tbody></table></section><section class="rs-ex"><h3>Pullover com halter <span>3 séries · por halter</span></h3>
+            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td><a href="{{editHref}}">14 kg × 14 <span class="mfp-set-row__record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>Recorde</span></a></td><td>—</td></tr><tr><td>2</td><td><a href="{{editHref}}">14 kg × 12</a></td><td>19,5 kg</td></tr><tr><td>3</td><td><a href="{{editHref}}">14 kg × 12</a></td><td>19,5 kg</td></tr></tbody></table><sc-if value="{{isEdit}}"><div class="rs-edit" role="group" aria-label="Corrigir a série 1"><div class="mfp-field"><label class="mfp-field__label" for="ek">Série 1 · kg</label><input class="mfp-field__input" id="ek" inputmode="decimal" enterkeyhint="done" value="16"></div><div class="mfp-field"><label class="mfp-field__label" for="er">Repetições</label><input class="mfp-field__input" id="er" inputmode="numeric" enterkeyhint="done" value="14"></div><a class="mfp-button mfp-button--primary" href="{{resumoHref}}">Pronto</a></div></sc-if></section>
             <a class="mfp-button mfp-button--text" href="{{resumoHref}}">{{viewOthers}}</a></sc-if><sc-if value="{{isFree}}"><section class="rs-ex"><h3>Supino inclinado com halteres <span>3 séries · por halter</span></h3>
-            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td>20 kg × 10</td><td>26,5 kg</td></tr><tr><td>2</td><td>20 kg × 10</td><td>26,5 kg</td></tr><tr><td>3</td><td>20 kg × 8</td><td>25,5 kg</td></tr></tbody></table></section><section class="rs-ex"><h3>Crucifixo no cabo <span>3 séries</span></h3>
-            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td>15 kg × 12</td><td>21 kg</td></tr><tr><td>2</td><td>15 kg × 12</td><td>21 kg</td></tr><tr><td>3</td><td>15 kg × 12</td><td>21 kg</td></tr></tbody></table></section></sc-if>
+            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td><a href="{{editHref}}">20 kg × 10</a></td><td>26,5 kg</td></tr><tr><td>2</td><td><a href="{{editHref}}">20 kg × 10</a></td><td>26,5 kg</td></tr><tr><td>3</td><td><a href="{{editHref}}">20 kg × 8</a></td><td>25,5 kg</td></tr></tbody></table></section><section class="rs-ex"><h3>Crucifixo no cabo <span>3 séries</span></h3>
+            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td><a href="{{editHref}}">15 kg × 12</a></td><td>21 kg</td></tr><tr><td>2</td><td><a href="{{editHref}}">15 kg × 12</a></td><td>21 kg</td></tr><tr><td>3</td><td><a href="{{editHref}}">15 kg × 12</a></td><td>21 kg</td></tr></tbody></table></section></sc-if>
           </div></sc-if>
         </div>
         <sc-if value="{{showBeforeSave}}"><section class="mfp-card" aria-labelledby="sv-t">
@@ -132,10 +137,10 @@
         <div class="mfp-scrim mfp-scrim--contained"></div>
         <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="in-t" aria-describedby="in-b">
           <h2 class="mfp-dialog__title" id="in-t">Concluir com 18 de 21 séries?</h2>
-          <p class="mfp-dialog__body" id="in-b">Faltam Tríceps corda. Você ainda pode voltar e terminar.</p>
+          <p class="mfp-dialog__body" id="in-b">Falta Tríceps corda. Você ainda pode voltar e terminar.</p>
           <div class="mfp-dialog__actions">
             <a class="mfp-button mfp-button--text" href="{{backHref}}">Voltar ao treino</a>
-            <a class="mfp-button mfp-button--primary" href="{{resumoHref}}">Concluir</a>
+            <a class="mfp-button mfp-button--primary" href="{{savedHref}}">Salvar assim</a>
           </div>
         </section>
       </div>
@@ -197,7 +202,9 @@ class Component extends DCLogic {
     const state = st.state || q.get('state') || 'resumo';
     const defs = [
       ['resumo', 'Resumo com recordes e mapa muscular (RF-SAU-EXECUCAO-007)'],
-      ['incompleto', 'Concluir com séries por fazer'],
+      ['porFazer', 'Última página com séries por fazer (RF-SAU-EXECUCAO-007)'],
+      ['corrigir', 'Corrigir uma série no resumo (RF-SAU-EXECUCAO-007)'],
+      ['incompleto', 'Salvar com séries por fazer: confirmação'],
       ['descartar', 'Descartar o treino (RF-SAU-EXECUCAO-008)'],
       ['salvo', 'Treino salvo (Snackbar)'],
       ['semRede', 'Salvo sem rede (RF-SAU-EXECUCAO-009)'],
@@ -224,7 +231,7 @@ class Component extends DCLogic {
     const P = 'mm-part mm-part--primary', S = 'mm-part mm-part--secondary', N = 'mm-part';
     const free = state === 'livre';
     const none = state === 'semRecorde';
-    const inc = state === 'incompleto';
+    const inc = state === 'incompleto' || state === 'porFazer';
     // Puxar 1: back, chest (Pullover), biceps and triceps primary; forearms secondary (ART-EXERCICIOS). Free workout: chest primary; shoulders, triceps secondary.
     const Z = { shoulders: N, chest: N, biceps: N, forearms: N, abs: N, quads: N, calves: N, back: N, triceps: N, lowerBack: N, glutes: N, hamstrings: N };
     const mm = none ? Z : free ? { shoulders: S, chest: P, biceps: N, forearms: N, abs: N, quads: N, calves: N } : { shoulders: N, chest: P, biceps: P, forearms: S, abs: N, quads: N, calves: N };
@@ -236,8 +243,9 @@ class Component extends DCLogic {
     return {
       ...common, railTabs, mm, mb,
       tbc: 'SAU-P-19 (volume), SAU-P-21 (recordes)',
-      heroTitle: none ? 'Nenhuma série registrada' : 'Treino concluído',
-      heroSub: none ? 'Este treino não tem séries feitas, então não pode ser salvo. Volte ao treino ou descarte.' : (free ? 'Mandou bem, Guilherme.' : 'Mandou bem, Guilherme. Você bateu 2 recordes hoje.'),
+      isInc: inc, notInc: !inc, isEdit: state === 'corrigir', editHref: self('corrigir'), stepHref: go(ex, 'serie'),
+      heroTitle: none ? 'Nenhuma série registrada' : inc ? 'Resumo do treino' : 'Treino concluído',
+      heroSub: none ? 'Este treino não tem séries feitas, então não pode ser salvo. Volte ao treino ou descarte.' : (free ? 'Mandou bem, Guilherme.' : inc ? 'Falta Tríceps corda. Volte para terminar ou salve assim.' : 'Mandou bem, Guilherme. Você bateu 2 recordes hoje.'),
       overline: (free ? 'Treino livre' : 'Puxar 1') + ' · terça-feira, 8 de dezembro',
       duration: free ? '24 min' : '58 min',
       volume: none ? '0 kg' : (free ? '1.660 kg' : (inc ? '5.938 kg' : '6.748 kg')), sets: none ? '0' : (free ? '6' : (inc ? '18' : '21')), records: none || free ? '0' : '2',
@@ -248,8 +256,8 @@ class Component extends DCLogic {
       mbLabel: none ? 'Costas: nenhum músculo trabalhado' : free ? 'Costas: ombros e tríceps em tom claro' : (inc ? 'Costas: costas em destaque; tríceps e antebraços em tom claro' : 'Costas: costas e tríceps em destaque; antebraços em tom claro'),
       canSave: !none, cannotSave: none,
       isIncomplete: state === 'incompleto', isDiscard: state === 'descartar', isSaved: state === 'salvo', isOffline: state === 'semRede',
-      backHref: go(ex, 'serie'), resumoHref: self('resumo'), discardHref: self('descartar'),
-      saveHref: self('salvo'), planHref: go(plan, 'visaoGeral')
+      backHref: go(ex, 'ultimo'), resumoHref: self('resumo'), discardHref: self('descartar'),
+      saveHref: self(state === 'porFazer' ? 'incompleto' : 'salvo'), savedHref: self('salvo'), planHref: go(plan, 'visaoGeral')
     };
 
   }

@@ -40,3 +40,10 @@ status: ativo
 - **Não conferido:** nada disso rodou no simulador nem num iPhone. O modo automático recusou instalar o app no iPhone 18 Pro Max, usado também pelo E2E; falta o ok do responsável.
 - **Lacuna do módulo 03:** na execução do treino do iOS, carga e repetições ainda não são campos editáveis, então o RF-APP-TELA-001 C03 não tem como ser provado.
 - **Em testes de captura**, a folha é desenhada por cima da tela pelo `mfpDialogHost`, como antes.
+
+## 2026-12-17: tema escuro (ADR-0079, opção B)
+
+- Branch `claude/modulo-00-tema-escuro`, empilhada na do PR 256. Só valores: `tokens.json`, `tokens.css`, `MfpColorTokens.kt` e `Tokens.swift`. Nenhuma tela mudou.
+- **Passos novos nas rampas:** neutro 325, 375, 525, 625, 650, 725, 775 e 850; abeto 750; cereja 850.
+- `shell/tests/color-tokens.test.ts` falha se uma das cópias sair de `tokens.json` ou se um par do escuro perder o contraste mínimo. A `ci-web-app` passou a rodar também quando só os tokens mudam.
+- **Falta:** refazer as capturas escuras dos módulos 01, 02, 03 e 07 (Android e iOS, e web no 01). Os números de contraste nos README dos componentes aprovados continuam os antigos: editar o README derruba a aprovação do componente, então a troca vai junto de uma rodada.

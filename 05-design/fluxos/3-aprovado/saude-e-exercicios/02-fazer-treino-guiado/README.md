@@ -15,9 +15,10 @@ aprovado_em: 2026-12-10
 |---|---|
 | Módulo | Saúde e exercícios (execução de treino) |
 | Telas | [TreinosPlano](../../../../telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) (`visaoGeral`, `emAndamento`, `sessaoAberta`, `vazio`), [ExecucaoTreino](../../../../telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) (todos os estados), [ResumoTreino](../../../../telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) (todos os estados), [BibliotecaExercicios](../../../../telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) (`trocar`, `historico`) |
-| Requisitos | FL-SAU-EXECUCAO-01 a -03; RF-SAU-EXECUCAO-001 a -010 |
+| Requisitos | FL-SAU-EXECUCAO-01 a -03; RF-SAU-EXECUCAO-001 a -012 |
 
 ```
+[TreinosPlano `visaoGeral`] toca num exercício ──▶ [ExecucaoTreino `naoIniciado`] "Iniciar treino" (proposto, r23)
 [TreinosPlano `visaoGeral`] "Iniciar treino · Dia 3"
    ├─ já há sessão aberta ──▶ [`sessaoAberta`] "Continuar a sessão" | "Descartar e começar outra"
    ├─ [TreinosPlano `vazio`] "Treino livre" ──▶ [ExecucaoTreino `livre`] sessão vazia, "Adicionar exercício"
@@ -30,14 +31,19 @@ aprovado_em: 2026-12-10
    │ fim ──▶ [`descansoFim`] vibra, avisa; próxima série pronta
    │ sai do app (Android e iOS) ──▶ [`segundoPlano`] Live Activity ou notificação fixa: "Pular descanso" | "+15 s"
    │ (repete por série; superset ──▶ [`superset`] sem descanso até o último do grupo)
-   ├─ segmento da barra ──▶ outro exercício
-   ├─ "…" ──▶ [`menu`] trocar só hoje (──▶ [BibliotecaExercicios `trocar`]) | adicionar | pular | histórico | concluir agora
+   ├─ relógio ──▶ [`pausado`] os dois relógios param; "Retomar" ou registrar uma série continua (proposto, r23)
+   ├─ "Pausar" no descanso ──▶ [`descansoPausado`]; "+15 s" ──▶ [`descansoAjustado`] "Usar 1:15 sempre" (proposto, r23)
+   ├─ segmento da barra, deslizar, anterior ou próximo ──▶ outro exercício; depois do último, o resumo
+   ├─ nome do exercício ──▶ [BibliotecaExercicios `detalhe`], com os relógios andando
+   ├─ "…" ──▶ [`menu`] trocar só hoje (──▶ [BibliotecaExercicios `trocar`]) | adicionar | superset | histórico | som
+   ├─ "Pular exercício" na tela ──▶ próximo exercício
    ├─ Chip "Histórico" ──▶ [`historico`] última vez e 1RM estimado, sem sair
    ├─ "Voltar" ──▶ [TreinosPlano `emAndamento`] faixa "Treino em andamento · Continuar"
-   ▼ último exercício: "Concluir treino"
-   ├─ séries por fazer ──▶ [ResumoTreino `incompleto`] "Concluir com 18 de 24 séries?"
+   ▼ última série registrada, ou [`ultimo`] "Concluir treino": última página da execução (DEC-560)
+   ├─ séries por fazer ──▶ [ResumoTreino `porFazer`] "Salvar treino" ──▶ [`incompleto`] "Concluir com 18 de 21 séries?"
    ▼
 [ResumoTreino `resumo`] duração, volume, séries, recordes (rosé), mapa muscular, séries por exercício
+   ├─ toca numa série ──▶ [`corrigir`] muda carga ou repetições ali mesmo
    ├─ "Salvar treino" ──▶ [`salvo`] Snackbar; plano avança para o próximo dia
    │       └─ sem rede ──▶ [`semRede`] salvo no aparelho, "Não sincronizado"
    ├─ lixeira ──▶ [`descartar`] confirmação ──▶ plano (não avança)

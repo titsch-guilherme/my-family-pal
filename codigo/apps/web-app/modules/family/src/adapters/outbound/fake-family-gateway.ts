@@ -403,10 +403,12 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       await wait();
       const family = familyOf(familyId);
       const target = memberOf(family, memberId);
-      const viewer = target.kind === 'dependent' ? requireGuardian(family) : requireAdmin(family);
+      const viewer = requireAdmin(family);
+      // Like the service: only a pending member's invite is renewed. A dependent's link invite is created again.
+      if (target.status !== 'pending') fail(422, 'not-a-pending-member');
       const current = family.invites.find((i) => i.targetMemberId === memberId && i.status === 'open');
       if (current && isOpen(current)) fail(409, 'invite-still-valid');
-      return issue(family, target.kind === 'dependent' ? 'link' : 'join', memberId, viewer.memberId);
+      return issue(family, 'join', memberId, viewer.memberId);
     },
     async createAccountLinkInvite(familyId, memberId) {
       await wait();

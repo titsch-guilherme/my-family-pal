@@ -969,9 +969,9 @@
       "tema": "claro",
       "descricao": "Termos de uso",
       "roteiro": "termos",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:32",
+      "dados": "landing local com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 98837)",
+      "sha": "e8cced1a1",
+      "capturado_em": "2026-12-17T00:21:19",
       "origem": "playwright"
     },
     {
@@ -990,9 +990,9 @@
       "tema": "claro",
       "descricao": "Termos de uso",
       "roteiro": "termos",
-      "dados": "landing local com adaptadores simulados (dev.fakeAdapters)",
-      "sha": "53b7072",
-      "capturado_em": "2026-12-11T12:40:34",
+      "dados": "landing local com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 98837)",
+      "sha": "e8cced1a1",
+      "capturado_em": "2026-12-17T00:21:21",
       "origem": "playwright"
     },
     {
@@ -1052,5 +1052,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-11T12:42:20"
+  "atualizado": "2026-12-17T00:21:21"
 }

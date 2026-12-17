@@ -57,5 +57,6 @@ Além do arquivo principal, cada módulo com telas tem um arquivo `<modulo>.json
 |---|---|---|
 | [`00-compartilhado.json`](00-compartilhado.json) | `family` | Respostas de exemplo das telas compartilhadas (dados e conexão, navegação) e os nomes citados nos cenários do módulo 00. Incluído em 2026-12-16; aguarda reaprovação |
 | [`04-assistente-ia.json`](04-assistente-ia.json) | `agent` | Início do assistente por papel (5 casos), lista de conversas (2), ações do assistente (3) e **49 conversas gravadas** de `QRY-GetConversation`, uma por estado da tela. São a fonte dos protótipos do módulo (`05-design/_ferramentas/gerar_prototipos_assistente.py`) e das capturas das três plataformas. O campo `rascunhos` guarda textos digitados que a tela mostra sem enviar |
+| [`03-saude-e-exercicios.json`](03-saude-e-exercicios.json) | `health` | Treinos, planos, biblioteca, sessão em andamento e resumo, objetivos, medidas e avaliações de Guilherme, Marina e Theo (as pessoas dos protótipos do módulo). Extraído dos dados que o web-app já usa para reproduzir os protótipos, no formato do contrato |
 
 As pessoas são as mesmas do arquivo principal (Guilherme, Marina, Lia, Pedro, Ana).

@@ -299,8 +299,10 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
     override suspend fun renewInvite(familyId: String, memberId: String) = run {
         val f = familyOf(familyId)
         val m = memberOf(f, memberId)
-        if (m.kind == MemberKind.Dependent) requireGuardian(f) else requireAdmin(f)
-        issue(f, if (m.kind == MemberKind.Dependent) InviteType.Link else InviteType.Join, memberId)
+        requireAdmin(f)
+        // Like the service: only a pending member's invite is renewed. A dependent's link invite is created again.
+        if (m.status != MemberStatus.Pending) fail(MfpError.Validation(code = "not-a-pending-member"))
+        issue(f, InviteType.Join, memberId)
     }
 
     override suspend fun createAccountLinkInvite(familyId: String, memberId: String) = run {

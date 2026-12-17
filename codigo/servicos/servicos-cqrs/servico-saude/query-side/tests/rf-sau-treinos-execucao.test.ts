@@ -215,6 +215,17 @@ describe('RF-SAU-EXECUCAO (leitura)', () => {
     expect((await h.ok<{ session: null }>(PEOPLE.guilherme, 'GetActiveWorkoutSession', { memberId: 'marina' })).session).toBeNull();
   });
 
+  it('[RF-SAU-EXECUCAO-011] C01 Pausar o treino: a retomada lê a pausa', async () => {
+    const h = await makeHarness();
+    const when = '2026-12-08T11:30:00.000Z';
+    const read = async () => (await h.ok<{ session: object }>(PEOPLE.guilherme, 'GetActiveWorkoutSession', { memberId: 'guilherme' })).session;
+    h.source.put(session('S-OPEN', 'guilherme', when, [], { status: 'in_progress', lastActivityAt: when, pausedSeconds: 60, pausedAt: when }));
+    expect(await read()).toMatchObject({ pausedSeconds: 60, pausedAt: when });
+    // A draft from before the pause existed.
+    h.source.put(session('S-OPEN', 'guilherme', when, [], { status: 'in_progress', lastActivityAt: when }));
+    expect(await read()).toMatchObject({ pausedSeconds: 0, pausedAt: null });
+  });
+
   it('[RF-SAU-EXECUCAO-009] C03 Sessão esquecida', async () => {
     const h = await makeHarness();
     const when = '2026-12-08T05:59:00.000Z';

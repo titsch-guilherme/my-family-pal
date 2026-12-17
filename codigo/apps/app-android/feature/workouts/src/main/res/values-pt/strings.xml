@@ -338,4 +338,40 @@
 
     <string name="session_channel_ongoing">Treino em andamento</string>
     <string name="session_channel_rest">Descanso do treino</string>
+    <string name="session_pause">Pausar</string>
+    <string name="session_resume">Retomar</string>
+    <string name="session_pause_workout">Pausar o treino</string>
+    <string name="session_resume_workout">Retomar o treino</string>
+    <string name="session_paused_at">Em pausa · %1$s</string>
+    <string name="session_paused">Treino em pausa</string>
+    <string name="session_rest_paused">Descanso em pausa</string>
+    <string name="session_rest_paused_at">Descanso em pausa em %1$s segundos</string>
+    <string name="session_keep_rest">Usar %1$s sempre</string>
+    <string name="session_start_workout">Iniciar treino</string>
+    <string name="session_overview">%1$s exercícios · %2$s séries</string>
+    <string name="session_suggest_raise">Sugestão: aumentar para %1$s</string>
+    <string name="session_suggest_keep">Sugestão: manter %1$s</string>
+    <string name="session_suggest_lower">Sugestão: diminuir para %1$s</string>
+    <string name="session_suggest_raise_why">Você fez todas as séries com %1$s nos 3 últimos treinos. Não substitui um profissional de educação física.</string>
+    <string name="session_suggest_keep_why">Nem todas as séries chegaram às repetições alvo. Não substitui um profissional de educação física.</string>
+    <string name="session_suggest_lower_why">Metade ou mais das séries ficou abaixo do alvo nos 2 últimos treinos. Não substitui um profissional de educação física.</string>
+    <string name="session_use_suggestion">Usar</string>
+    <string name="session_remove_set">Remover série</string>
+    <string name="session_previous_exercise">Exercício anterior</string>
+    <string name="session_next_exercise">Próximo exercício</string>
+    <string name="session_superset_with_next">Fazer em superset com o próximo</string>
+    <string name="session_superset_hint">Vale agora; ao salvar, você escolhe se o treino muda</string>
+    <string name="session_rest_sound_on">Som do fim do descanso: ligado</string>
+    <string name="session_rest_sound_off">Som do fim do descanso: desligado</string>
+    <string name="session_rest_sound_hint">Toca no volume de mídia, mesmo no silencioso; a vibração continua</string>
+    <string name="session_step_partial">%1$s de %2$s séries feitas</string>
+    <string name="session_summary_page">Última página: resumo do treino</string>
+
+    <string name="summary_page_label">Resumo · última página</string>
+    <string name="summary_title_pending">Resumo do treino</string>
+    <string name="summary_pending_body">Falta %1$s. Volte para terminar ou salve assim.</string>
+    <string name="summary_save_anyway">Salvar assim</string>
+    <string name="summary_set_weight">Série %1$s · kg</string>
+    <string name="summary_edit_done">Pronto</string>
+    <string name="summary_edit_set">Corrigir a série %1$s</string>
 </resources>

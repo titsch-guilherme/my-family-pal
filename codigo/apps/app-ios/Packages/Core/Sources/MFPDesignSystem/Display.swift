@@ -202,14 +202,17 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
     let divided: Bool
     let selected: Bool
     let chevron: Bool
+    let showsTrailing: Bool
     let leading: Leading
     let trailing: Trailing
 
+    /// `showsTrailing: false`: linha sem nada à direita, sem o vão de 12 pt (no CSS o elemento não existe).
     public init(_ title: String, meta: String? = nil, overline: String? = nil, compact: Bool = false, divided: Bool = false,
-                selected: Bool = false, chevron: Bool = false,
+                selected: Bool = false, chevron: Bool = false, showsTrailing: Bool = true,
                 @ViewBuilder leading: () -> Leading = { EmptyView() }, @ViewBuilder trailing: () -> Trailing = { EmptyView() }) {
         self.title = title; self.meta = meta; self.overline = overline; self.compact = compact; self.divided = divided
-        self.selected = selected; self.chevron = chevron; self.leading = leading(); self.trailing = trailing()
+        self.selected = selected; self.chevron = chevron; self.showsTrailing = showsTrailing
+        self.leading = leading(); self.trailing = trailing()
     }
 
     public var body: some View {
@@ -227,9 +230,11 @@ public struct MfpListItem<Leading: View, Trailing: View>: View {
             // mfp-list-item__content é flex: 1 (sem espaçador): só dois vãos de 12 pt na linha, como no CSS. Um Spacer
             // aqui somava um terceiro vão e quebrava metas que cabem no protótipo ("Conta Google · Administrador").
             .frame(maxWidth: .infinity, alignment: .leading)
-            HStack(spacing: MfpSpace.s2) {
-                trailing
-                if chevron { MfpChevron().foregroundStyle(MfpColor.textSecondary) }
+            if showsTrailing || chevron {
+                HStack(spacing: MfpSpace.s2) {
+                    trailing
+                    if chevron { MfpChevron().foregroundStyle(MfpColor.textSecondary) }
+                }
             }
         }
         // mfp-list-item: 10/14 pt padding, 64 pt minimum (48 compact), border-box: com a borda de 1 pt (fora da lista

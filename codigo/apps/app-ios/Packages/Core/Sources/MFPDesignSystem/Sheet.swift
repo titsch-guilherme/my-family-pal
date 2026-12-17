@@ -178,12 +178,15 @@ private struct MfpSheetInside<Sheet: View>: View {
 ///
 /// Outside the system's sheet (the capture tests) it draws the whole sheet as the prototype does (`mfp-sheet--contained`):
 /// the scrim over the window, the 36 × 4 handle, 28 pt corners on top and up to 640 pt wide (`--mfp-size-sheet-max`).
+/// - `maxHeightFraction`: for a content with its own list that scrolls (a search), so the title and the field stay in view.
+///   Below 1 the sheet does not scroll the content; drawn by the app, it is at most this part of the window (0.9 in the CSS).
 /// - `busy`: an action is being sent; the sheet stays open until the answer.
 /// - `unsaved`: for fields that are not `MfpField`, which the sheet follows by itself.
 /// - `nested`: a step inside another sheet; closing it goes back.
 public struct MfpContainedSheet<Content: View, Actions: View>: View {
     let title: String?
     let closeLabel: String?
+    let maxHeightFraction: CGFloat
     let busy: Bool
     let unsaved: Bool?
     let nested: Bool
@@ -197,9 +200,9 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
     @State private var contentHeight: CGFloat = 0
     @State private var actionsHeight: CGFloat = 0
 
-    public init(_ title: String?, closeLabel: String? = nil, busy: Bool = false, unsaved: Bool? = nil, nested: Bool = false,
+    public init(_ title: String?, closeLabel: String? = nil, maxHeightFraction: CGFloat = 1, busy: Bool = false, unsaved: Bool? = nil, nested: Bool = false,
                 onDismiss: @escaping () -> Void, @ViewBuilder content: () -> Content, @ViewBuilder actions: () -> Actions) {
-        self.title = title; self.closeLabel = closeLabel; self.busy = busy; self.unsaved = unsaved; self.nested = nested
+        self.title = title; self.closeLabel = closeLabel; self.maxHeightFraction = maxHeightFraction; self.busy = busy; self.unsaved = unsaved; self.nested = nested
         self.onDismiss = onDismiss; self.content = content(); self.actions = actions()
     }
 
@@ -217,14 +220,19 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
     private var inSystemSheet: some View {
         VStack(alignment: .leading, spacing: 0) {
             header.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) { content }
-                    .padding(.bottom, Actions.self == EmptyView.self ? MfpSpace.s6 : 0)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
+            if scrollsInside {
+                WantedHeight {
+                    padded
+                    Color.clear.accessibilityHidden(true)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
+                }
+            } else {
+                ScrollView {
+                    padded.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .mfpScrollsWithKeyboard()
             }
-            .scrollBounceBehavior(.basedOnSize)
-            .mfpScrollsWithKeyboard()
             if Actions.self != EmptyView.self {
                 actions.padding(.bottom, MfpSpace.s6)
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { actionsHeight = $0 }
@@ -233,25 +241,37 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
         .onChange(of: headerHeight + contentHeight + actionsHeight, initial: true) { _, h in reported?.wrappedValue = h }
     }
 
+    private var scrollsInside: Bool { maxHeightFraction < 1 }
+
+    private var padded: some View {
+        VStack(alignment: .leading, spacing: 0) { content }
+            .padding(.bottom, Actions.self == EmptyView.self ? MfpSpace.s6 : 0)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     private var drawn: some View {
         ZStack(alignment: .bottom) {
             MfpColor.scrim
                 .contentShape(.rect)
                 .ignoresSafeArea().onTapGesture(perform: close).accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 0) {
-                Capsule().fill(MfpColor.borderStrong).frame(width: 36, height: 4).frame(maxWidth: .infinity)
+            HeightCap(fraction: maxHeightFraction) { VStack(alignment: .leading, spacing: 0) {
+                Capsule().fill(MfpColor.borderControl).frame(width: 36, height: 4).frame(maxWidth: .infinity)
                     .padding(.top, closeLabel == nil ? 8 : 12)  // mfp-sheet: 8 de respiro + 4 de margem da alça
                 header
-                ViewThatFits(in: .vertical) {
-                    VStack(alignment: .leading, spacing: 0) { content }
-                    ScrollView { VStack(alignment: .leading, spacing: 0) { content } }
+                if scrollsInside {
+                    content
+                } else {
+                    ViewThatFits(in: .vertical) {
+                        VStack(alignment: .leading, spacing: 0) { content }
+                        ScrollView { VStack(alignment: .leading, spacing: 0) { content } }
+                    }
                 }
                 actions
             }
             .padding(.bottom, MfpSpace.s6)
             .frame(maxWidth: 640, alignment: .leading)  // --mfp-size-sheet-max
             .background(MfpColor.bgSurfaceRaised, in: UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28))
-            .accessibilityAddTraits(.isModal)
+            .accessibilityAddTraits(.isModal) }
         }
     }
 
@@ -259,7 +279,8 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
         if let title, let closeLabel {
             // mfp-sheet__header: título (flex 1) e Fechar, gap 8; 20 pt de respiro nas laterais.
             HStack(spacing: MfpSpace.s2) {
-                Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary)
+                // MfpParagraph: a title of two lines breaks where the prototype breaks.
+                MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityAddTraits(.isHeader)
                 MfpIconButton(closeLabel, glyph: MfpGlyph.close, action: close).disabled(busy)
@@ -277,9 +298,38 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
 }
 
 extension MfpContainedSheet where Actions == EmptyView {
-    public init(_ title: String?, closeLabel: String? = nil, busy: Bool = false, unsaved: Bool? = nil, nested: Bool = false,
+    public init(_ title: String?, closeLabel: String? = nil, maxHeightFraction: CGFloat = 1, busy: Bool = false, unsaved: Bool? = nil, nested: Bool = false,
                 onDismiss: @escaping () -> Void, @ViewBuilder content: () -> Content) {
-        self.init(title, closeLabel: closeLabel, busy: busy, unsaved: unsaved, nested: nested, onDismiss: onDismiss, content: content) { EmptyView() }
+        self.init(title, closeLabel: closeLabel, maxHeightFraction: maxHeightFraction, busy: busy, unsaved: unsaved, nested: nested, onDismiss: onDismiss, content: content) { EmptyView() }
+    }
+}
+
+/// Offers at most a part of the height available; a content that is shorter keeps its height.
+private struct HeightCap: Layout {
+    let fraction: CGFloat
+    private func capped(_ p: ProposedViewSize) -> ProposedViewSize { ProposedViewSize(width: p.width, height: p.height.map { $0 * fraction }) }
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        subviews.first?.sizeThatFits(capped(proposal)) ?? .zero
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
+    }
+}
+
+/// A content that scrolls by itself and a probe with the height it would take with room to spare: the sheet grows to that
+/// height, up to the system's limit, even when it is now shorter (a search that gets more results).
+private struct WantedHeight: Layout {
+    private static let room: CGFloat = 2000
+    private func wanted(_ width: CGFloat?, _ subviews: Subviews) -> CGSize {
+        subviews.first?.sizeThatFits(ProposedViewSize(width: width, height: Self.room)) ?? .zero
+    }
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let size = wanted(proposal.width, subviews)
+        return CGSize(width: size.width, height: min(size.height, proposal.height ?? size.height))
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
+        subviews.last?.place(at: bounds.origin, proposal: ProposedViewSize(width: 0, height: wanted(bounds.width, subviews).height))
     }
 }
 
