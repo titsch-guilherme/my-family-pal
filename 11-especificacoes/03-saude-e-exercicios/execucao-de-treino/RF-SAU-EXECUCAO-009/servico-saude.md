@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-009
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 78f3cf5902c9592c
-atualizado: 2026-12-14
+base: 3dfe53521c4cd4f7
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-EXECUCAO-009 · servico-saude — Retomar sessão interrompida
@@ -54,6 +54,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Regra | Texto |
 |---|---|
 | `RN-SAU-EXECUCAO-010` | **Interrupção:** a sessão em andamento é salva no aparelho a cada série e reaberta no mesmo ponto (inclusive o descanso restante). Sem rede, a sessão concluída fica "Não sincronizada" e é enviada quando a rede voltar, sem duplicar (chave de idempotência por sessão). Sem atividade por 6 horas, ao abrir o app a pessoa escolhe "Concluir com o que foi registrado" ou "Descartar"; nada é descartado sem escolha. Nesta fase, a sessão em andamento vive no aparelho em que começou; no web-app, que não guarda dados de saúde no navegador, cada série é enviada ao serviço assim que registrada, e a retomada lê esse rascunho (ADR-0038). Como cada app guarda e avisa em segundo plano: ADR-0038 e ADR-0039. |
+| `RN-SAU-EXECUCAO-014` | **Pausa:** a pessoa pausa e retoma o treino a qualquer momento, pelo relógio no topo. Pausar o treino para os dois relógios (treino e descanso); pausar só o descanso, no contador, não para o do treino. Em pausa não há som, vibração nem aviso de fim; a Live Activity e a notificação fixa mostram "Em pausa". Registrar uma série retoma o treino. O tempo em pausa não entra na duração. Uma pausa de 6 horas segue a regra da sessão esquecida (`RN-SAU-EXECUCAO-010`). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -89,6 +90,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem rede` | `288c3a3422316df4` |
 | Cenário | `Sessão esquecida` | `b234b8c5984ec928` |
 | RN | `RN-SAU-EXECUCAO-010` | `e8a78aa0d13523b6` |
+| RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` |
 | Contrato | `codigo/contratos/health/commands/DiscardWorkoutSession.v1.json` | `89f247d70bff0eef` |
 | Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `55a1f0952935f458` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `9cb2d86809a6ae76` |
@@ -111,3 +113,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (28681171→55a1f095) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (94003f96→969fd7a4) |
+| 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | RN `RN-SAU-EXECUCAO-014` (novo) |

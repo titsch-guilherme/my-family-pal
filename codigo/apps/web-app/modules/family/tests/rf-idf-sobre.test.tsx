@@ -291,6 +291,8 @@ describe('RF-IDF-SOBRE-006 Perguntas frequentes sobre as funcionalidades', () =>
     expect(await screen.findByText('Não encontrou o que procurava?')).toBeTruthy();
     expect((await link('Escreva para support@my-family-pal.com')).getAttribute('href')).toBe('mailto:support@my-family-pal.com');
     fireEvent.click(await link('Pergunte ao assistente'));
-    await waitFor(() => expect(screen.getByText('Assistente')).toBeTruthy());
+    // The page has an "Assistente" group too: leaving it is what proves that the button opened the Assistant.
+    await waitFor(() => expect(screen.queryByText('Não encontrou o que procurava?')).toBeNull());
+    expect(screen.getByText('Assistente')).toBeTruthy();
   });
 });

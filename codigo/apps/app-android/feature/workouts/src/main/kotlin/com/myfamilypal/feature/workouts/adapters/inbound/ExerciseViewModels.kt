@@ -105,7 +105,7 @@ data class LibraryUi(
 
     companion object {
         /** "Mesmos músculos": the first three suggestions (BibliotecaExercicios `trocar`). */
-        const val SWAP_SUGGESTIONS = 3
+        const val SWAP_SUGGESTIONS = 5
     }
 }
 

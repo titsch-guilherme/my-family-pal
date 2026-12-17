@@ -3,13 +3,15 @@ id: ADR-0039
 status: aprovado
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/README.md (SAU-P-20 e SAU-P-24, revisões r01 e r02 de 2026-12-09), RN-SAU-EXECUCAO-005, RN-SAU-EXECUCAO-010, RN-SAU-EXECUCAO-013, RNF-DISP-007, ADR-0022, ADR-0031, ADR-0038, 05-design/design-system/sons]
 afeta: [app-android, app-ios, codigo/apps/app-android, codigo/apps/app-ios]
-atualizado: 2026-12-10
+atualizado: 2026-12-16
 aprovado_em: 2026-12-10   # revisão holística (03-saude-e-exercicios)
 ---
 
 # ADR-0039 — Execução em segundo plano nos apps mobile: Live Activity no iOS, worker em primeiro plano com notificação fixa no Android
 
 > **Revisto em 2026-12-10 (decisão do responsável na revisão r02 do módulo 03):** no iOS, a sessão em andamento usa **Live Activity**. No Android, ela usa um **worker do WorkManager promovido a primeiro plano**, com uma **notificação fixa** que reproduz o comportamento da Live Activity. O **web-app fica fora** deste ADR: só os apps mobile executam em segundo plano. A versão anterior agendava só notificações locais, sem serviço; ela foi rejeitada.
+
+> **Mudança proposta em 2026-12-16 (DEC-525, DEC-528; rodada da etapa B do módulo 03, a reaprovar):** (1) no **Android**, o worker toca o som com `USAGE_MEDIA`, no volume de mídia, também no modo silencioso, abaixando a música, e a notificação do canal "Descanso do treino" passa a só vibrar. (2) No **iOS**, com o app aberto nada muda (`.playback` já toca no silencioso); em segundo plano o som continua o da notificação, que o sistema cala no modo silencioso (`SAU-P-29`). (3) A Live Activity e a notificação fixa ganham "Pausar" e "Retomar" e o estado "Em pausa"; pausar cancela o aviso do fim, e retomar o agenda de novo. (4) A opção "Som do fim do descanso" fica guardada no aparelho.
 
 ## Contexto
 

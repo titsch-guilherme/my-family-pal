@@ -8,7 +8,10 @@ import { button, renderWorkouts } from './harness.tsx';
 const results = async () => within(await screen.findByRole('list', { name: 'Exercícios' }));
 const search = async (text: string) => fireEvent.change(await screen.findByRole('searchbox', { name: 'Buscar exercício' }), { target: { value: text } });
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  document.documentElement.lang = 'pt-BR';
+});
 
 describe('RF-SAU-EXERCICIO-001', () => {
   it('[RF-SAU-EXERCICIO-001] C01 Buscar por nome', async () => {
@@ -18,6 +21,16 @@ describe('RF-SAU-EXERCICIO-001', () => {
     await waitFor(() => expect(list.getByText('Remada curvada com barra')).toBeTruthy());
     expect(list.getByText('Remada unilateral com halter')).toBeTruthy();
     expect(list.queryByText('Agachamento livre')).toBeNull();
+    // By relevance: the names that start with the word come before the ones that only have it in the middle.
+    const names = list.getAllByText(/remada/i).map((x) => x.textContent ?? '');
+    expect(names[0]).toMatch(/^Remada/);
+  });
+
+  it('[RF-SAU-EXERCICIO-001] C06 Buscar com erro de digitação', async () => {
+    await renderWorkouts('/workouts/exercises');
+    await search('agachameto');
+    const list = await results();
+    await waitFor(() => expect(list.getAllByRole('listitem').slice(0, 3).some((x) => x.textContent?.includes('Agachamento livre'))).toBe(true));
   });
 
   it('[RF-SAU-EXERCICIO-001] C02 Filtrar por grupo muscular e equipamento', async () => {
@@ -49,6 +62,15 @@ describe('RF-SAU-EXERCICIO-001', () => {
     const pt = searchLibrary(catalogExercises('pt-BR'), { text: 'agachamento' }, 'pt-BR').map((e) => e.name);
     expect(pt).toContain('Agachamento livre');
     expect(searchLibrary(catalogExercises('pt-BR'), { text: 'squat' }, 'pt-BR').map((e) => e.name)).not.toContain('Barbell back squat');
+  });
+
+  it('[RF-SAU-EXERCICIO-001] C03 Busca no idioma do app na tela', async () => {
+    document.documentElement.lang = 'en-US';
+    await renderWorkouts('/workouts/exercises');
+    fireEvent.change(await screen.findByRole('searchbox'), { target: { value: 'row' } });
+    const english = catalogExercises('en-US').find((e) => e.exerciseId === 'barbell-bent-over-row')!.name;
+    expect(await screen.findByText(english)).toBeTruthy();
+    expect(screen.queryByText('Remada curvada com barra')).toBeNull();
   });
 
   it('[RF-SAU-EXERCICIO-001] C04 Nada encontrado', async () => {

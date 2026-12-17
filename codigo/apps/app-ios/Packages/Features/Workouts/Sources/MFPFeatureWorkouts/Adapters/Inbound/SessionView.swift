@@ -411,7 +411,7 @@ public struct SessionView: View {
     private func swap(_ e: SessionExercise, _ list: [Exercise]) -> some View {
         let original = e.swappedFrom ?? e.exercise
         let muscles = Fmt.list(original.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })
-        return MfpContainedSheet(T.workoutsSwapSheetTitle(e.exercise.name(Fmt.language)), closeLabel: T.commonClose, onDismiss: { model.sheet = nil; model.swapSearching = false }) {
+        return MfpContainedSheet(T.workoutsSwapSheetTitle(e.exercise.name(Fmt.language)), closeLabel: T.commonClose, maxHeightFraction: 0.9, onDismiss: { model.sheet = nil; model.swapSearching = false }) {
             VStack(alignment: .leading, spacing: MfpSpace.s4) {
                 Text(T.sessionSwapSheetHelp).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
@@ -432,7 +432,7 @@ public struct SessionView: View {
 
     /// "Adicionar exercício depois deste": a busca da biblioteca na folha; entra depois do atual, com 3 séries.
     private func addSheet(_ e: SessionExercise) -> some View {
-        MfpContainedSheet(T.sessionAddAfter, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+        MfpContainedSheet(T.sessionAddAfter, closeLabel: T.commonClose, maxHeightFraction: 0.9, onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: MfpSpace.s4) {
                 Text(T.sessionAddAfterHelp(e.exercise.name(Fmt.language))).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
@@ -449,25 +449,33 @@ public struct SessionView: View {
                        placeholder: T.exercisesSearchPlaceholder)
     }
 
+    /// Uma busca com muitos resultados rola dentro da folha: o título e o campo de busca ficam sempre à vista. Poucos
+    /// resultados ocupam só a altura deles, a não ser que não caibam (teclado aberto).
     @ViewBuilder private func exerciseList(_ list: [Exercise], pick: @escaping (Exercise) -> Void) -> some View {
-        if !list.isEmpty {
-            VStack(spacing: 0) {
-                ForEach(Array(list.enumerated()), id: \.element.id) { i, x in
-                    Button { pick(x) } label: {
-                        MfpListItem(x.name(Fmt.language), meta: LibraryView.meta(x), divided: true) {
-                            // `.ex-art` de 44 com o desenho de 40 do CSS da tela (r12).
-                            LibraryView.art(x, size: 44, icon: 40, radius: MfpRadius.lg, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg,
-                                            lineWidth: 40 / 12)
-                        } trailing: {
-                            if x.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
-                        }
-                        .overlay(alignment: .bottom) { if i < list.count - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
-                        .contentShape(.rect)
-                    }
-                    .buttonStyle(.plain)
-                }
+        if list.count > 6 {
+            ScrollView { LazyVStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList() }
+        } else if !list.isEmpty {
+            ViewThatFits(in: .vertical) {
+                VStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList()
+                ScrollView { VStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList() }
             }
-            .mfpDividedList()
+        }
+    }
+
+    private func exerciseRows(_ list: [Exercise], pick: @escaping (Exercise) -> Void) -> some View {
+        ForEach(Array(list.enumerated()), id: \.element.id) { i, x in
+            Button { pick(x) } label: {
+                MfpListItem(x.name(Fmt.language), meta: LibraryView.meta(x, secondaryLimit: 2), divided: true, showsTrailing: x.isFamily) {
+                    // `.ex-art` de 44 com o desenho de 40 do CSS da tela (r12).
+                    LibraryView.art(x, size: 44, icon: 40, radius: MfpRadius.lg, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg,
+                                    lineWidth: 40 / 12)
+                } trailing: {
+                    if x.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
+                }
+                .overlay(alignment: .bottom) { if i < list.count - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
         }
     }
 

@@ -28,7 +28,7 @@ struct World {
 }
 
 @MainActor @Suite struct FamilyAndMembersTests {
-    @Test("[RF-IDF-FAMILIA-001] C01 cria com o nome sugerido e vai para o início")
+    @Test("[RF-IDF-FAMILIA-001] C01/C02 cria com o nome sugerido e vai para o início")
     func createsFamily() async {
         let w = World("u-casey")
         let model = CreateFamilyModel(useCases: w.useCases, flash: w.flash, session: w.session)
@@ -39,7 +39,7 @@ struct World {
         #expect(await w.gateway.familyId(ofUser: "u-casey") != nil)
     }
 
-    @Test("[RF-IDF-FAMILIA-001] C03 nome vazio não cria")
+    @Test("[RF-IDF-FAMILIA-001] nome vazio não cria")
     func emptyName() async {
         let w = World("u-casey")
         await #expect(throws: FamilyError.invalidName) { _ = try await w.useCases.createFamily(name: "   ") }
@@ -592,7 +592,7 @@ struct World {
         #expect(model.state == .signedOut(.valid(type: .join, familyName: "Família de Guilherme", inviterFirstName: "Guilherme", invitedName: "Pedro")))
     }
 
-    @Test("[RF-IDF-CONVITE-010] C01 com sessão e sem família aceita e entra")
+    @Test("[RF-IDF-CONVITE-010] C02 com sessão e sem família aceita e entra")
     func accepts() async {
         let w = World("u-pedro")
         let model = w.invite(FakeFamilyGateway.pedroToken)
@@ -602,7 +602,7 @@ struct World {
         #expect(await w.gateway.member("m-pedro2")?.status == .active)
     }
 
-    @Test("[RF-IDF-CONVITE-010] C02 entrar com Google aceita sem segundo toque")
+    @Test("[RF-IDF-CONVITE-010][RF-IDF-AUTH-005] CONVITE-010 C01 e AUTH-005 C02: entrar com Google aceita sem segundo toque")
     func signInAccepts() async {
         let w = World("u-pedro", signedIn: false)
         let model = w.invite(FakeFamilyGateway.pedroToken)
@@ -639,7 +639,7 @@ struct World {
         #expect(model.state == .alreadyMember)
     }
 
-    @Test("[RF-IDF-CONVITE-013] C01 sai da família atual e aceita")
+    @Test("[RF-IDF-CONVITE-013] C01/C02 sai da família atual e aceita")
     func switchesFamily() async {
         let w = World("u-casey")
         let created = try? await w.useCases.createFamily(name: "Família de Casey")
@@ -654,7 +654,7 @@ struct World {
     }
 
     // cr01 IDF-006: leaving and accepting were two commands; the sole adult lost the family when the accept failed.
-    @Test("[RF-IDF-CONVITE-013] C01 convite cancelado durante a troca: o único adulto continua na família atual")
+    @Test("[RF-IDF-CONVITE-013] C02 convite cancelado durante a troca: o único adulto continua na família atual")
     func switchKeepsFamilyWhenInviteIsGone() async throws {
         let w = World("u-casey")
         let created = try await w.useCases.createFamily(name: "Família de Casey")

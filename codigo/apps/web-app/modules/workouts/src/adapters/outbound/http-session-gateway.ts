@@ -6,8 +6,10 @@
 // the browser (RN-SAU-EXECUCAO-010, ADR-0038, cr01 SAU-007): the draft lives in the service, and the draft revision
 // comes from the service too (cr01 SAU-008).
 
+import { uiLocale } from '@mfp/web-navigation';
 import { command, query, type HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
+import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import type { ActiveSession, FinishResult, PreviousBest, SessionExercise, SessionSet } from '../../domain/session.ts';
 import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
 import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord, PlanView } from '../../domain/workouts.ts';
@@ -52,6 +54,7 @@ interface WireSummary {
   readonly exerciseId: string;
   readonly name: string;
   readonly primaryMuscles: Muscle[];
+  readonly secondaryMuscles?: Muscle[];
   readonly equipment: Equipment;
   readonly logType: LogType;
 }
@@ -116,7 +119,16 @@ function retryWhenOnline(task: () => Promise<unknown>): void {
   target.addEventListener('online', () => void task().catch((e: unknown) => (isOffline(e) ? retryWhenOnline(task) : undefined)), { once: true });
 }
 
-export function createHttpSessionGateway(client: HttpClient, household: HttpHousehold): SessionGateway {
+/**
+ * The library the session searches when the person types (ADR-0076: the downloaded catalog ranked in the app, the same
+ * list and order as the library screen) and a hook to drop its cached list when a finished workout changes "last used".
+ */
+export interface SessionLibrary {
+  readonly searchExercises: LibraryGateway['searchExercises'];
+  readonly forget?: () => void;
+}
+
+export function createHttpSessionGateway(client: HttpClient, household: HttpHousehold, library?: SessionLibrary): SessionGateway {
   // X-Time-Zone on every health call (DEC-120).
   const http = withTimeZone(client);
   const get = async <T>(name: string, params: Record<string, string>, call?: Call) =>
@@ -125,7 +137,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
 
   const details = new Map<string, Promise<WireExerciseDetail | null>>();
   const detail = (exerciseId: string, call?: Call) => {
-    if (!details.has(exerciseId)) details.set(exerciseId, get<WireExerciseDetail>('GetExercise', { exerciseId, locale: 'pt-BR' }, call).catch(() => null));
+    if (!details.has(exerciseId)) details.set(exerciseId, get<WireExerciseDetail>('GetExercise', { exerciseId, locale: uiLocale() }, call).catch(() => null));
     return details.get(exerciseId)!;
   };
 
@@ -269,6 +281,8 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
         // The result names the next workout by id (`nextWorkoutId`, x-result of CMD-FinishWorkoutSession).
         const r = await send<{ nextWorkoutId?: string | null }>('FinishWorkoutSession', body);
         writeDevice(session.sessionId, null);
+        // The exercises of this workout are now "used": the library list read before is out of date.
+        library?.forget?.();
         return { next: await nextOf(session.memberId, r.result?.nextWorkoutId ?? null), offline: false };
       } catch (e) {
         if (!isOffline(e)) throw e;
@@ -288,12 +302,17 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       return items;
     },
     async exerciseChoices(memberId, exerciseId, text, call): Promise<ReadonlyArray<ExerciseChoice>> {
-      const { items } = await get<{ items: WireSummary[] }>('SearchExercises', { memberId, locale: 'pt-BR', limit: '30', ...(text ? { text } : {}), ...(exerciseId && !text ? { similarTo: exerciseId } : {}) }, call);
-      return items
-        .filter((e) => e.exerciseId !== exerciseId)
-        .map((e) => ({
-          exercise: { exerciseId: e.exerciseId, exerciseName: e.name, logType: e.logType, equipment: e.equipment, primaryMuscles: e.primaryMuscles, secondaryMuscles: [] },
-        }));
+      const choice = (e: { exerciseId: string; name: string; logType: LogType; equipment: Equipment; primaryMuscles: ReadonlyArray<Muscle>; secondaryMuscles?: ReadonlyArray<Muscle> }): ExerciseChoice => ({
+        exercise: { exerciseId: e.exerciseId, exerciseName: e.name, logType: e.logType, equipment: e.equipment, primaryMuscles: [...e.primaryMuscles], secondaryMuscles: [...(e.secondaryMuscles ?? [])] },
+      });
+      // Typed text: the whole downloaded catalog ranked in the app (ADR-0076), in the app's language, without a cut.
+      if (text.trim() && library) {
+        const items = await library.searchExercises({ memberId, text }, call);
+        return items.filter((e) => e.exerciseId !== exerciseId).map(choice);
+      }
+      // No text: the swap suggestions (same muscles first, RN-SAU-TREINO-014) come from the service.
+      const { items } = await get<{ items: WireSummary[] }>('SearchExercises', { memberId, locale: uiLocale(), limit: '30', ...(text ? { text } : {}), ...(exerciseId && !text ? { similarTo: exerciseId } : {}) }, call);
+      return items.filter((e) => e.exerciseId !== exerciseId).map(choice);
     },
   };
 }
