@@ -14,12 +14,15 @@ name: entrar no web-app pelo Safari com a conta de teste
     optional: true
 - tapOn: "E-mail"
 - inputText: ${EMAIL}
-- tapOn: "Seguinte"
+# O teclado do simulador some enquanto o Maestro digita (README, "Teclado do simulador iOS"): a jornada não depende das
+# teclas "Seguinte" e "OK". Vai para a senha tocando no campo e fecha o teclado só se ele estiver na tela.
+- tapOn: "Senha"
 - inputText: ${SENHA}
-- tapOn: "OK"
-# Contorno do simulador (README, "Teclado do simulador iOS"), só para entrar com a conta de teste: o teclado some enquanto
-# o Maestro digita, "Seguinte" não passa para a senha e ela vai parar no campo de e-mail. Sem senha o botão fica
-# desabilitado: apaga o e-mail e preenche os dois campos de novo, uma única vez.
+- tapOn:
+    text: "OK"
+    optional: true
+# Contorno do simulador, só para entrar com a conta de teste: se a senha não entrou, o botão fica desabilitado; apaga o
+# e-mail e preenche os dois campos de novo, uma única vez.
 - runFlow:
     when:
       visible:
@@ -31,8 +34,11 @@ name: entrar no web-app pelo Safari com a conta de teste
       - eraseText: 120
       - inputText: ${EMAIL}
       - tapOn: "Senha"
+      - eraseText: 60
       - inputText: ${SENHA}
-      - tapOn: "OK"
+      - tapOn:
+          text: "OK"
+          optional: true
 # O "OK" tocado com o teclado ainda subindo não o fecha, e o toque no botão cai numa tecla (README). Confere pela
 # barra do teclado, toca em "OK" mais uma única vez e só segue com ele fechado.
 - runFlow:

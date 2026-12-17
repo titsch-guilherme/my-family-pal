@@ -262,6 +262,7 @@
     <string name="session_log_set">Registrar série</string>
     <string name="session_log_set_n">Registrar série %1$s</string>
     <string name="session_skip_rest">Pular descanso</string>
+    <string name="session_skip_rest_short">Pular</string>
     <string name="session_rest">Descanso</string>
     <string name="session_rest_timer">Descanso: faltam %1$s segundos</string>
     <string name="session_minus_seconds">−%1$s s</string>

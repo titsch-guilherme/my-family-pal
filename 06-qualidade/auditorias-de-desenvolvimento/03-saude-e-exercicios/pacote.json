@@ -614,7 +614,7 @@
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
     "ROTEIRO": "c5a71395d51a50a8",
-    "TEXTO:session.skipRestShort": "1c6df63cee5e701d",
+    "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "3dc07b3f7e841a1f"
   },
   "mudancas": [
@@ -653,6 +653,24 @@
       "sha": "4d22916ef",
       "de": "a11c4cb0b947551b",
       "para": "c5a71395d51a50a8"
+    },
+    {
+      "item": "TEXTO:session.skipRestShort",
+      "classe": "mecanica",
+      "ref": "DEC-575",
+      "em": "2026-12-17T11:08:36",
+      "sha": "95a3a5901",
+      "de": "1c6df63cee5e701d",
+      "para": "c0bb4174c3c72202"
+    },
+    {
+      "item": "TEXTO:session.skipRestShort",
+      "classe": "mecanica",
+      "ref": "DEC-575",
+      "em": "2026-12-17T14:33:53",
+      "sha": "057a2df7b",
+      "de": "1c6df63cee5e701d",
+      "para": "c0bb4174c3c72202"
     }
   ]
 }

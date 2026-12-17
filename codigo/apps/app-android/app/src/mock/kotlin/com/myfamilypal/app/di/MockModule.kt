@@ -167,7 +167,8 @@ object MockModule {
     /** Member preferences (ADR-0070). */
     @Provides
     @Singleton
-    fun providePreferencesBackend(): com.myfamilypal.core.navigation.PreferencesBackend = InMemoryPreferencesBackend()
+    fun providePreferencesBackend(connectivity: com.myfamilypal.core.networking.ConnectivityMonitor): com.myfamilypal.core.navigation.PreferencesBackend =
+        InMemoryPreferencesBackend(connectivity)
 
     @Provides
     fun provideAvailableDestinations(): AvailableDestinations = AvailableDestinations.All
