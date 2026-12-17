@@ -68,6 +68,10 @@
 .tp-dayhead h2 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
 .tp-ex { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .tp-ex__item { display: grid; grid-template-columns: 20px 52px minmax(0, 1fr) 44px; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--mfp-border-default); }
+/* Dragging (RF-SAU-TREINO-012 C01): the lifted card over the dashed place where it will land. */
+.tp-drop { position: relative; height: 73px; border: 1.5px dashed var(--mfp-action-primary-bg); border-radius: var(--mfp-radius-md); background: var(--mfp-bg-subtle); }
+.tp-ex__item--lifted { position: absolute; z-index: 1; inset: 6px -6px auto 6px; padding: 10px 8px 10px 4px; border: 1.5px solid var(--mfp-action-primary-bg); border-radius: var(--mfp-radius-md); background: var(--mfp-bg-surface); box-shadow: var(--mfp-shadow-raised); }
+.tp-ex__item--lifted .tp-handle, .tp-ss--lifted .tp-ss__label { color: var(--mfp-action-primary-bg); }
 .tp-ex__art { display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--mfp-radius-md); background: var(--mfp-bg-subtle); color: var(--mfp-text-secondary); }
 .tp-ex__art svg { width: 28px; height: 28px; }
 .tp-ex__name { margin: 0; font: 700 15px/1.3 var(--mfp-font-sans); }
@@ -123,3 +127,4 @@
 body:has(.tp-screen .mfp-action-dock) .mfp-snackbar-host { bottom: 164px; }
 @media (min-width: 840px) { body:has(.tp-screen .mfp-action-dock) .mfp-snackbar-host { bottom: 104px; } }
 .mfp-plan-copy-dest { display: flex; flex-direction: column; gap: var(--mfp-space-2); }
+.tp-ss--lifted { border: 1.5px dashed var(--mfp-action-primary-bg); border-radius: var(--mfp-radius-md); background: var(--mfp-bg-surface); box-shadow: var(--mfp-shadow-raised); }

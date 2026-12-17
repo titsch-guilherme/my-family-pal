@@ -725,7 +725,7 @@ def pastas_do_rf(mod: str, rid: str, cap: str, plat: str, comps: list[str] = ())
     """(pastas do app em que o RF mora, pastas que não contam): o módulo de cliente dele ou, sem módulo próprio
     (ex.: a navegação), o app sem os módulos de cliente. RF da landing, no web, mora na landing."""
     if plat == "web" and "landing-page" in comps and "web-app" not in comps:
-        return [RAIZ_COMP["landing-page"]], []
+        return [RAIZ_COMP["landing-page"], "codigo/pacotes/ui-web"], []
     modelo = MODULOS_PLAT.get(plat)
     if not modelo:
         return [], []
@@ -1699,13 +1699,20 @@ def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
 
 
 def sha_em_dev() -> str:
-    """SHA da última execução bem-sucedida do `deploy-dev` na `main`: o que o web de dev serve agora. "" sem o `gh`."""
-    try:
-        r = subprocess.run(["gh", "run", "list", "--workflow", "deploy-dev.yml", "--branch", "main", "--status", "success",
-                            "--limit", "1", "--json", "headSha", "--jq", ".[0].headSha"], cwd=R, capture_output=True, text=True, timeout=60)
-    except (OSError, subprocess.TimeoutExpired):
-        return ""
-    sha = r.stdout.strip()
+    """SHA da última execução do `deploy-dev` na `main` cujo job `deploy / deploy (dev)` rodou e passou: o que o web de dev serve agora.
+    "" sem o `gh`. Execução com os jobs pulados (ex.: `MFP_CI_AWS_READY` desligado) termina `success` sem publicar nada."""
+    def gh(*args: str) -> str:
+        try:
+            return subprocess.run(["gh", *args], cwd=R, capture_output=True, text=True, timeout=60).stdout.strip()
+        except (OSError, subprocess.TimeoutExpired):
+            return ""
+    sha = ""
+    for linha in gh("run", "list", "--workflow", "deploy-dev.yml", "--branch", "main", "--status", "success", "--limit", "20",
+                    "--json", "databaseId,headSha", "--jq", r'.[] | "\(.databaseId) \(.headSha)"').splitlines():
+        rid, _, candidato = linha.partition(" ")
+        if gh("run", "view", rid, "--json", "jobs", "--jq", '.jobs[] | select(.name | startswith("deploy")) | .conclusion') == "success":
+            sha = candidato
+            break
     if re.fullmatch(r"[0-9a-f]{40}", sha) and subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=R).returncode:
         subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=R)
     return sha if re.fullmatch(r"[0-9a-f]{40}", sha) else ""
