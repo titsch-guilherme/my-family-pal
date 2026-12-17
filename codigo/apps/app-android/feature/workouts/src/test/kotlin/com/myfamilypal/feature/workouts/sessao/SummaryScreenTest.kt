@@ -1,0 +1,240 @@
+package com.myfamilypal.feature.workouts.sessao
+
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
+import java.time.LocalDate
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** ResumoTreino, mocked layer (DEC-261): each scenario of the last page of the session on the drawn screen, over the in-memory store. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36], qualifiers = "pt-rBR-w390dp-h3000dp")
+class SummaryScreenTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+    private val x by lazy { SessionScreens(compose) }
+    private val pullover = 3
+    private val name = "Pullover com halter"
+
+    /** Puxar 1 with the loads given for the pullover and everything else as suggested; the last exercise may be left to do. */
+    private fun worked(loads: List<Pair<Int, Double>> = List(3) { 12 to 14.0 }, upTo: Int = 6, minutes: Long = 58): WorkoutSession = x.prepare {
+        var s = start(PULL1)
+        loads.forEachIndexed { i, (reps, kg) -> s = sessions.edit(s, pullover, i, reps, kg) }
+        clock.advance(minutes * 60)
+        for (e in 0..upTo) s = logAll(s, e)
+        s
+    }
+
+    private fun onlyPullover(loads: List<Pair<Int, Double>>): WorkoutSession = x.prepare {
+        var s = sessions.goTo(start(PULL1), pullover)
+        loads.forEachIndexed { i, (reps, kg) -> s = sessions.edit(s, pullover, i, reps, kg) }
+        logAll(s, pullover)
+    }
+
+    private fun save() {
+        x.tap("Salvar treino")
+        if (x.summary.ui!!.dialog != null) x.tap("Salvar assim")
+    }
+
+    // ------------------------------------------------------------------------------------ RF-SAU-EXECUCAO-006
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-006) C02 Nota da sessão`() {
+        x.summary(worked())
+        compose.onNodeWithText("Nota do treino", substring = true).assertExists()
+        compose.runOnIdle { x.summary.setNote("dormi mal") }
+        x.sees("dormi mal")
+        save()
+        assertEquals("dormi mal", x.w.archive.saved.values.single().note, "the note goes with the saved session")
+    }
+
+    // ------------------------------------------------------------------------------------ RF-SAU-EXECUCAO-007
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-007) C01 Resumo`() {
+        x.session(x.prepare {
+            var s = start(PULL1)
+            for (e in 0..5) s = logAll(s, e)
+            s = sessions.goTo(s, 6)
+            repeat(s.exercises[6].sets.size - 1) { s = sessions.skipRest(sessions.log(s, 6, s.exercises[6].pendingSet!!)) }
+            s
+        })
+        x.tap("Registrar série")
+        assertIs<MfpRoute.WorkoutSummary>(x.replaced.last(), "the last set of the workout leads to the summary")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-007) C01 Resumo com os números, os músculos e os exercícios`() {
+        x.summary(worked())
+        x.sees("Treino concluído", "58 min", "Volume", "Séries", "Recordes", "Músculos trabalhados", "Principal", "Auxiliar", "7 exercícios", name, "Ver os outros 3 exercícios")
+        assertEquals(x.summary.ui!!.session.exercises.sumOf { it.doneSets }, x.summary.ui!!.summary.doneSets)
+        x.tap("Ver os outros 3 exercícios")
+        x.doesNotSee("Ver os outros")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-007) C02 Recordes em destaque`() {
+        x.summary(onlyPullover(listOf(12 to 18.0, 10 to 10.0, 10 to 10.0)))
+        assertEquals(1, x.summary.ui!!.summary.records)
+        x.sees("Recorde", "18 kg × 12")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-007) C03 Séries não feitas`() {
+        x.summary(worked(upTo = 5))
+        val sum = x.summary.ui!!.summary
+        assertEquals(3, sum.totalSets - sum.doneSets)
+        x.tap("Salvar treino")
+        x.sees("Concluir com ${sum.doneSets} de ${sum.totalSets} séries?", "Salvar assim")
+        x.summary.backToWorkout()
+        compose.waitForIdle()
+        assertIs<MfpRoute.WorkoutSession>(x.replaced.last())
+        assertTrue(x.w.archive.saved.isEmpty(), "nothing is saved before the answer")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-007) C04 Volume com halteres`() {
+        x.summary(onlyPullover(List(3) { 12 to 14.0 }))
+        x.sees("1.008 kg")
+        x.seesPart("por halter")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-007) C05 Ir ao resumo e voltar`() {
+        x.session(x.prepare { sessions.goTo(start(PULL1), 6) })
+        compose.onRoot().performTouchInput { swipeLeft() }
+        compose.waitForIdle()
+        assertIs<MfpRoute.WorkoutSummary>(x.replaced.last())
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-007) C05 Ir ao resumo e voltar, deslizando para a direita`() {
+        val s = worked()
+        x.summary(s)
+        compose.runOnIdle { x.summary.setNote("dormi mal") }
+        compose.onRoot().performTouchInput { swipeRight() }
+        compose.waitForIdle()
+        assertIs<MfpRoute.WorkoutSession>(x.replaced.last())
+        assertEquals("dormi mal", x.prepare { reload(s) }.note, "what was written is kept")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-007) C05 Ir ao resumo e voltar, com o voltar do aparelho`() {
+        x.summary(worked())
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
+        assertIs<MfpRoute.WorkoutSession>(x.replaced.last())
+        assertEquals(0, x.backs)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-007) C06 Corrigir uma série no resumo`() {
+        x.summary(onlyPullover(List(3) { 12 to 14.0 }))
+        x.sees("1.008 kg")
+        compose.runOnIdle { x.summary.editSet(pullover, 0) }
+        x.type("Série 1 · kg", "16")
+        x.tap("Pronto")
+        x.sees("16 kg × 12", "1.056 kg")
+        assertNull(x.summary.ui!!.editing)
+    }
+
+    // ------------------------------------------------------------------------------------ RF-SAU-EXECUCAO-008
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C01 Salvar`() {
+        x.summary(worked())
+        save()
+        assertEquals(1, x.w.archive.saved.size)
+        assertEquals(LocalDate.of(2026, 12, 8), x.w.store.workouts.getValue(PULL1).lastSessionOn, "\"feito hoje\"")
+        x.seesPart("Treino salvo. Próximo: Dia 3")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C02 Atualizar o treino com as mudanças`() {
+        x.summary(x.prepare {
+            var s = start(PULL1)
+            s = sessions.swap(s, 1, store.exercise("seated-cable-row")!!)
+            s = sessions.addSet(sessions.goTo(s, pullover), pullover)
+            logAll(s, pullover)
+        })
+        x.tap("Atualizar o treino com essas mudanças")
+        save()
+        val workout = x.w.store.workouts.getValue(PULL1)
+        assertEquals("seated-cable-row", workout.exercises[1].exerciseId)
+        assertEquals(4, workout.exercises[pullover].sets.size)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C03 Atualizar as cargas alvo`() {
+        x.summary(onlyPullover(List(3) { 12 to 16.0 }))
+        x.tap("Usar as cargas de hoje como alvo")
+        save()
+        assertTrue(x.w.store.workouts.getValue(PULL1).exercises[pullover].sets.all { it.loadKg == 16.0 })
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C04 Descartar`() {
+        val plan = x.w.store.plans.getValue(GUILHERME)
+        x.summary(worked())
+        x.tapLabel("Descartar treino")
+        x.sees("Descartar este treino?")
+        x.tap("Descartar")
+        assertTrue(x.w.archive.saved.isEmpty())
+        assertEquals(plan, x.w.store.plans.getValue(GUILHERME), "the plan does not move")
+        assertEquals(1, x.backs)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C05 Sem séries`() {
+        x.summary(x.prepare { start(PULL1) })
+        x.sees("Nenhuma série registrada")
+        compose.onNodeWithText("Salvar treino").assertIsNotEnabled()
+        x.label("Descartar treino").assertIsEnabled()
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C06 Voltar depois de salvar`() {
+        val s = worked()
+        x.summary(s)
+        save()
+        compose.mainClock.advanceTimeBy(10_000)
+        compose.waitForIdle()
+        assertEquals(1, x.backs, "the summary leaves the back stack by itself")
+        assertTrue(x.replaced.none { it is MfpRoute.WorkoutSession })
+        assertEquals(listOf(null, null), runBlocking { listOf(x.w.drafts.byId(s.id), x.w.sessions.open(GUILHERME)) }, "there is nothing left to reopen")
+    }
+
+    // ------------------------------------------------------------------------------------ RF-SAU-EXECUCAO-009
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-009) C02 Salvar sem rede`() {
+        x.w.archive.online = false
+        x.summary(worked())
+        save()
+        x.seesPart("Sessão salva no aparelho.")
+        assertNotNull(x.summary.ui!!.saved)
+        x.tap("Pronto")
+        assertEquals(1, x.backs)
+    }
+}

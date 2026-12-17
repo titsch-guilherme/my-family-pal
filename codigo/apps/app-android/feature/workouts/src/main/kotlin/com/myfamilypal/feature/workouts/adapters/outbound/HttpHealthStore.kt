@@ -454,7 +454,7 @@ class HttpHealthStore(
         fun dayOf(key: String): DayOfWeek? = DayOfWeek.entries.firstOrNull { weekday(it) == key }
 
         /** Loads in the contract have one decimal (`multipleOf: 0.1`). */
-        fun load(kg: Double): BigDecimal = BigDecimal.valueOf(kg).setScale(1, RoundingMode.HALF_UP).stripTrailingZeros()
+        fun load(kg: Double): BigDecimal = BigDecimal.valueOf(kg).setScale(2, RoundingMode.HALF_UP).stripTrailingZeros().let { if (it.scale() < 0) it.setScale(0) else it }
 
         fun setTarget(t: SetTarget): JsonObject = buildJsonObject {
             t.reps?.let { put("reps", it) }

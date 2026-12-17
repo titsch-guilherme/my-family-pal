@@ -63,9 +63,17 @@ interface RestAlerts {
     /** The rest was skipped, finished or the session ended: cancels the notification and the sound. */
     fun restCleared()
 
+    /** The workout was paused or resumed: paused, the notification says "Em pausa" and nothing ends (RN-SAU-EXECUCAO-014). */
+    fun paused(session: WorkoutSession)
+
+    /** "Som do fim do descanso" of the execution menu, kept on the device; the vibration goes on (RN-SAU-EXECUCAO-013). */
+    fun soundOn(): Boolean
+
+    fun setSound(on: Boolean)
+
     /**
-     * 3 s before the end with the app open: `rest-countdown.wav` (three pulses 1 s apart) on the alert channel; the music
-     * keeps playing, at most ducked (RN-SAU-EXECUCAO-013). In the background the notification of the rest plays it.
+     * 3 s before the end with the app open: `rest-countdown.wav` (three pulses 1 s apart) at the media volume, also with the
+     * device in silent mode, unless the person turned it off; the music keeps playing, at most ducked (RN-SAU-EXECUCAO-013). In the background the notification of the rest plays it.
      */
     fun countdown()
 

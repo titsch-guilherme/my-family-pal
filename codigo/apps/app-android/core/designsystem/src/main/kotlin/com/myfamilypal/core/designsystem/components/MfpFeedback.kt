@@ -1,5 +1,7 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.layout.layout
 import com.myfamilypal.core.designsystem.theme.mfpLineHeight
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
@@ -235,11 +237,28 @@ fun MfpCheckboxCard(
     }
 }
 
+/**
+ * The Checkbox without its text, for a row whose content already says what is chosen: `label` is read aloud and the
+ * touch area is 44 dp. `radio` makes it one choice of a group, drawn round: selecting it never unselects.
+ */
+@Composable
+fun MfpCheckboxMark(checked: Boolean, label: String, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, radio: Boolean = false) {
+    Box(
+        modifier
+            .size(44.dp)
+            .then(
+                if (radio) Modifier.selectable(checked, role = Role.RadioButton, onClick = { onCheckedChange(true) })
+                else Modifier.toggleable(checked, role = Role.Checkbox, onValueChange = onCheckedChange),
+            )
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) { MfpCheckboxBox(checked, enabled = true, shape = if (radio) CircleShape else RoundedCornerShape(7.dp)) }
+}
+
 /** mfp-checkbox__box: 24 dp, 2 dp `border-control` border, radius 7, `bg-surface`; checked fills with the primary action. */
 @Composable
-private fun MfpCheckboxBox(checked: Boolean, enabled: Boolean, error: Boolean = false) {
+private fun MfpCheckboxBox(checked: Boolean, enabled: Boolean, error: Boolean = false, shape: Shape = RoundedCornerShape(7.dp)) {
     val c = MfpTheme.colors
-    val shape = RoundedCornerShape(7.dp)
     val fill = when {
         !enabled -> c.bgSubtle
         checked -> if (error) c.dangerFg else c.actionPrimaryBg
@@ -538,13 +557,22 @@ fun MfpDialog(
                 }
                 content?.invoke()
                 // mfp-dialog__actions: flex-wrap, end-aligned, 8 apart; a confirm label that does not fit goes to its own line.
-                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Android rounds each label up, so a row that fits in the prototype to the pixel can miss by a fraction: the
+                // row may start 2 dp earlier, over the transparent padding of the dismiss button.
+                FlowRow(Modifier.startOverhang(2.dp).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     MfpButton(dismiss, onDismiss, style = MfpButtonStyle.Text, enabled = !busy)
                     MfpButton(confirm, onConfirm, style = if (danger) MfpButtonStyle.Danger else MfpButtonStyle.Primary, busy = busy, enabled = confirmEnabled)
                 }
             }
         }
     }
+}
+
+/** Measures the content [extra] wider than the parent allows and lets the surplus out at the start edge. */
+private fun Modifier.startOverhang(extra: Dp) = layout { measurable, constraints ->
+    val more = extra.roundToPx()
+    val placeable = measurable.measure(constraints.copy(minWidth = 0, maxWidth = constraints.maxWidth + more))
+    layout(placeable.width - more, placeable.height) { placeable.placeRelative(-more, 0) }
 }
 
 /**
@@ -558,6 +586,7 @@ fun MfpDialog(
  * antes de descartar (RN-APP-TELA-006, DEC-631): a folha descobre sozinha pelos campos, caixas e datas; `unsaved` dá a
  * resposta da tela quando ela sabe melhor (uma linha incluída ou removida). Ocupa no máximo 90% da altura da tela.
  * `inset` é a margem lateral do conteúdo (0 para uma tabela de ponta a ponta); o cabeçalho e as ações ficam em 20 dp.
+ * `scrolls = false` quando o conteúdo já traz a própria lista (LazyColumn).
  * `actionsGap` é o espaço entre o conteúdo e as ações (12 dp na folha de séries do plano, como no protótipo).
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -571,6 +600,7 @@ fun MfpSheet(
     unsaved: Boolean? = null,
     inset: Dp = 20.dp,
     actionsGap: Dp = 16.dp,
+    scrolls: Boolean = true,
     actions: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -628,7 +658,7 @@ fun MfpSheet(
                     }
                 }
                 Column(
-                    Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(horizontal = inset),
+                    Modifier.fillMaxWidth().weight(1f, fill = false).then(if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier).padding(horizontal = inset),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     content = content,
                 )
