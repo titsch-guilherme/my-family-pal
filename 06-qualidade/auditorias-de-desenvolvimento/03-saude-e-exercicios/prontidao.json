@@ -1,37 +1,30 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "c18567bf4",
-  "data": "2026-12-17T16:18:33",
-  "pronto": false,
-  "bloqueios": 5,
+  "sha": "eb1c4c108",
+  "data": "2026-12-17T16:21:39",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "31 RF(s) não prontos: RF-SAU-EXERCICIO-001, RF-SAU-EXERCICIO-002, RF-SAU-EXERCICIO-003, RF-SAU-EXERCICIO-004, RF-SAU-EXERCICIO-005, RF-SAU-EXERCICIO-006, RF-SAU-TREINO-001, RF-SAU-TREINO-002…",
-        "3 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): saude-e-exercicios/BibliotecaExercicios, saude-e-exercicios/ExecucaoTreino, saude-e-exercicios/TreinosPlano"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "18 de 49 RFs prontos"
+      "resumo": "49 de 49 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [
-        "a auditoria do protótipo é anterior ao protótipo atual de: BibliotecaExercicios, ExecucaoTreino, TreinosPlano (rode de novo)"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "380 renderizações em 7 telas"
+      "resumo": "392 renderizações em 7 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
-      "bloqueios": [
-        "a consistência dos protótipos é anterior ao protótipo atual de: BibliotecaExercicios, ExecucaoTreino, TreinosPlano (rode de novo)"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "380 células em 7 telas"
+      "resumo": "392 células em 7 telas"
     },
     {
       "chave": "textos",
@@ -69,9 +62,7 @@
     {
       "chave": "specs",
       "titulo": "Specs geradas e verificadas",
-      "bloqueios": [
-        "`especificacao.py verificar` acusa erro: acoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-010/servico-saude.md: `implementada` mas o RF não está pronto para implementar ERRO: 11-especificacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-016/servico-saude.md: `implementada` mas o RF não está pronto para implementar 9 erro(s), 253 aviso(s)."
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": ""
     },
