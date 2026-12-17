@@ -473,7 +473,10 @@ export const createInvite = (d: Draft, userId: string, familyId: string, rawName
   return { inviteId: invite.inviteId, memberId: target.memberId, type: 'join', expiresAt: invite.expiresAt };
 };
 
-/** CMD-RenewInvite (RF-IDF-CONVITE-008): a new link for a pending member whose invite expired; the old one stays unavailable. */
+/**
+ * CMD-RenewInvite (RF-IDF-CONVITE-008): a new link for a pending member whose invite expired; the old one stays
+ * unavailable and `expired`, which is a final state (RN-IDF-CONVITE-012). The new one records which invite it replaces.
+ */
 export const renewInvite = (d: Draft, userId: string, familyId: string, memberId: string, secret: InviteSecret): InviteResult => {
   const acting = actingIn(d, userId, familyId);
   requireAdmin(acting);
@@ -483,12 +486,8 @@ export const renewInvite = (d: Draft, userId: string, familyId: string, memberId
   if (previous && isInviteValid(previous, d.ctx.now)) {
     throw new ConflictError('The current invite is still valid; share the same link.', 'invite-still-valid');
   }
-  if (previous) {
-    d.updateFamily((family) => ({
-      ...family,
-      invites: family.invites.map((i) => (i.inviteId === previous.inviteId ? { ...i, status: 'replaced' } : i)),
-    }));
-  }
+  // Past its validity but not swept yet: it expires here, as the sweep would do.
+  if (previous) expireInvite(d, previous.inviteId);
   const invite = newInvite(d, acting, 'join', target, secret, previous?.inviteId);
   addInvite(d, invite);
   return { inviteId: invite.inviteId, memberId, type: 'join', expiresAt: invite.expiresAt };
@@ -496,7 +495,8 @@ export const renewInvite = (d: Draft, userId: string, familyId: string, memberId
 
 /**
  * CMD-CreateAccountLinkInvite (RF-IDF-CONVITE-014, RF-IDF-MEMBRO-004): the guardian invites a Google account to a
- * dependent without one; a new link invite replaces an open one (RN-IDF-CONVITE-009).
+ * dependent without one; a new link invite replaces a valid one (RN-IDF-CONVITE-009). One past its validity expires
+ * instead, swept or not: `expired` is final.
  */
 export const createAccountLinkInvite = (
   d: Draft,
@@ -510,10 +510,11 @@ export const createAccountLinkInvite = (
   requireGuardian(acting, target);
   if (target.accountLink === 'linked') throw new ConflictError('The profile already has a linked account.', 'account-already-linked');
   const previous = acting.family.invites.find((i) => i.targetMemberId === memberId && i.status === 'open');
+  if (previous) expireInvite(d, previous.inviteId);
   d.updateFamily((family) => ({
     ...family,
     members: family.members.map((m) => (m.memberId === memberId ? { ...m, accountLink: 'pending' } : m)),
-    invites: family.invites.map((i) => (i.inviteId === previous?.inviteId ? { ...i, status: 'replaced' } : i)),
+    invites: family.invites.map((i) => (i.inviteId === previous?.inviteId && i.status === 'open' ? { ...i, status: 'replaced' } : i)),
   }));
   const invite = newInvite(d, acting, 'link', target, secret, previous?.inviteId);
   addInvite(d, invite);
@@ -608,14 +609,18 @@ export const switchFamilyAndAcceptInvite = (
   return acceptInvite(d, userId, inviteId);
 };
 
-/** CMD-RevokeInvite (RF-IDF-CONVITE-007, RN-IDF-CONVITE-011): admin (join) or guardian (link). */
+/**
+ * CMD-RevokeInvite (RF-IDF-CONVITE-007, RN-IDF-CONVITE-011): admin (join) or guardian (link). Only the latest invite of
+ * the member: cancelling an expired one that already has a successor would remove who holds the valid link.
+ */
 export const revokeInvite = (d: Draft, userId: string, familyId: string, inviteId: string): void => {
   const acting = actingIn(d, userId, familyId);
   const invite = acting.family.invites.find((i) => i.inviteId === inviteId);
   if (!invite) throw new NotFoundError('Invite not found.', 'invite-not-found');
   if (invite.type === 'join') requireAdmin(acting);
   else requireGuardian(acting, memberOf(acting.family, invite.targetMemberId));
-  if (invite.status !== 'open' && invite.status !== 'expired') {
+  const superseded = latestInviteOf(acting.family, invite.targetMemberId)?.inviteId !== invite.inviteId;
+  if (superseded || (invite.status !== 'open' && invite.status !== 'expired')) {
     throw new ConflictError('This invite can no longer be cancelled.', 'invite-not-revocable');
   }
   revokeInviteIn(d, invite);

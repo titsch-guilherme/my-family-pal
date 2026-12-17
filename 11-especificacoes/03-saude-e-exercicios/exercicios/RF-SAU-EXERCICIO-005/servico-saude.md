@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXERCICIO-005-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXERCICIO-005
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 0e5be60701873645
-atualizado: 2026-12-12
+base: b4e84daffbbc2536
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-EXERCICIO-005 · servico-saude — Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico)
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Histórico` | `72c7f83e01ff9054` |
 | Cenário | `Histórico de outro membro` | `a27d53b569d81699` |
 | RN | `RN-SAU-EXERCICIO-006` | `3f441f5421707e89` |
-| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `892e6632005c6063` |
+| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `d3b3e9027f0160a7` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -100,3 +100,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` (892e6632→d3b3e902) |

@@ -67,8 +67,8 @@
       "type": "number",
       "minimum": 0,
       "maximum": 999,
-      "multipleOf": 0.1,
-      "description": "Carga em kg (SI), uma casa decimal; por halter em par de halteres (RN-SAU-TREINO-003)."
+      "multipleOf": 0.01,
+      "description": "Carga em kg (SI), duas casas decimais; por halter em par de halteres (RN-SAU-TREINO-003)."
     },
     "completedAt": {
       "type": "string",

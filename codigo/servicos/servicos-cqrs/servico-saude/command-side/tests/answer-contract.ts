@@ -14,7 +14,7 @@ const withoutMultipleOf = (schema: unknown): unknown => {
   return Object.fromEntries(Object.entries(schema).filter(([key]) => key !== 'multipleOf').map(([key, value]) => [key, withoutMultipleOf(value)]));
 };
 
-const ajv = new Ajv2020({ strict: false, allErrors: true });
+const ajv = new Ajv2020({ strict: false, allErrors: true, multipleOfPrecision: 6 });
 (addFormats as unknown as (a: Ajv2020) => void)(ajv);
 
 const validators = new Map(

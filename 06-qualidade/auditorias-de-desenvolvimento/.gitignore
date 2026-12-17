@@ -1,2 +1,4 @@
 # Mídias e XML de testes das auditorias de desenvolvimento ficam fora do git (ADR-0043; ADR-0036 §7)
 */_local/
+# Resultado do portão de código do PR, que não é de um módulo (ADR-0081)
+/_local/
