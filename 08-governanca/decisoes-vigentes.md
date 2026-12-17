@@ -12,7 +12,7 @@ atualizado: 2026-12-17
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (195)
+## Decisões de implementação perenes (200)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -208,11 +208,16 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-572 | O app segue o tema do sistema por padrão, e o membro pode mudar | `RNF-USAB-003`; ADR-0079; `BL-IDF-TEMA-01`; APP-P-14 |
 | DEC-573 | O estado `padrao` do protótipo NavegacaoPrincipal fica sem selo; | NavegacaoPrincipal; roteiro de captura do 00; APP-P-16 |
 | DEC-575 | Textos da pergunta de descarte das folhas aprovados: | RF-APP-TELA-002; `sheet.discardTitle`, `sheet.keepEditing` e `sheet.discard` do catálogo de textos |
+| DEC-630 | O Snackbar fica acima do botão principal da tela, nunca por cima dele | Snackbar; NavegacaoPrincipal (`salvo`); PQ-366, DIV-158 |
+| DEC-631 | Fechar uma folha depois de mudar só uma escolha também pede confirmação, | RN-APP-TELA-006; Sheet; PQ-368 |
+| DEC-632 | Barra com "Próximo" no teclado numérico, só no iPhone. | iOS; TecladoEFolhas; PQ-370 (PR 266) |
+| DEC-633 | Abertura do app Android no tema escuro: fundo escuro com o ícone num disco creme | Android; ADR-0080; PQ-369 (PR 259) |
+| DEC-634 | Escolhas de implementação da primeira rodada do 00 confirmadas: | PRs 256, 259, 265 e 266 |
 | DEC-600 | Revisão de PR com skill, log no próprio PR e thread nova. | `AGENTS.md`, seção 7, regra 25; `.claude/skills/revisar-pr`; `08-governanca/atas-e-decisoes/revisoes-de-pr` |
 | DEC-601 | A thread de revisão pode mergear sozinha o PR que ela aprovou. | `AGENTS.md`, seção 7, regras 15 e 25; `.claude/skills/revisar-pr`, seção 7 |
 | DEC-602 | As imagens das auditorias de desenvolvimento ficam em `~/projects/my-family-pal-screenshots/`, no Mac do responsável, fora do repositório. | `06-qualidade/auditorias-de-desenvolvimento` (`auditoria_dev.py pasta-imagens`) |
 
-## Decisões de implementação temporárias abertas (43)
+## Decisões de implementação temporárias abertas (46)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -261,6 +266,9 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-571 | ADR-0079 aprovado | Tema escuro mais claro: vale a opção B |
 | DEC-574 | ADR-0080 aprovado | Logo sem o F: opção A |
 | DEC-576 | PR 256 mergeado | Exceção à DEC-523 para o PR 256, teclado e folhas no web. |
+| DEC-577 | PR 256 mergeado | PR 256: as 23 diferenças visuais do web não são aceitas. |
+| DEC-578 | conversa do Assistente e sexto destino no web | Dois casos do web ficam adiados até a tela existir: |
+| DEC-579 | PR 256 mergeado | Exceção ao portão dos módulos 01, 02, 03, 04, 06 e 07, só para o PR 256, |
 
 ## ADRs aprovados e propostos (76)
 
