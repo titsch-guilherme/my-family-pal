@@ -72,6 +72,7 @@ struct MfpKeepInView {
 
     public init() {}
 
+
     func add(_ id: UUID, frame: CGRect, focus: @escaping () -> Void) {
         fields[id] = Field(frame: frame, focus: focus)
         if count != fields.count { count = fields.count }
@@ -108,7 +109,8 @@ public extension EnvironmentValues {
 }
 
 /// Puts a field in the chain. With `numeric`, the bar with "Próximo" stands on the keyboard while there is a field after
-/// this one: the number pads of the iPhone have no key for it. In the letters keyboard the return key does it.
+/// this one (`NextOverNumbers`): the number pads of the iPhone have no key for it. In the letters keyboard the return key
+/// does it, so the field knows there is a next one before it has the focus: the open keyboard does not change its key.
 private struct AdvancesWithKeyboard: ViewModifier {
     let focused: FocusState<Bool>.Binding
     let numeric: Bool
@@ -118,7 +120,6 @@ private struct AdvancesWithKeyboard: ViewModifier {
     @State private var id = UUID()
     @State private var hasNext = false
     @Environment(\.mfpFieldChain) private var chain
-    @Environment(\.mfpKeyboardNext) private var nextLabel
 
     private struct Moment: Equatable { let focused: Bool; let count: Int }
 
@@ -130,22 +131,78 @@ private struct AdvancesWithKeyboard: ViewModifier {
             .onChange(of: reachable) { _, on in if !on { chain?.remove(id) } }
             .onDisappear { chain?.remove(id) }
             .onChange(of: Moment(focused: focused.wrappedValue, count: chain?.count ?? 0), initial: true) { _, now in
-                hasNext = now.focused && chain?.hasNext(after: id) == true
+                hasNext = chain?.hasNext(after: id) == true
             }
             .modifier(ReturnKeyAdvances(on: !submits && !numeric && hasNext) { chain?.advance(from: id) })
-            #if os(iOS)
-            .toolbar {
-                if numeric, hasNext {
-                    ToolbarItemGroup(placement: .keyboard) {
-                        Spacer()
-                        Button(nextLabel) { chain?.advance(from: id) }
-                            .font(MfpFont.label).foregroundStyle(MfpColor.actionPrimaryBg)
-                    }
-                }
-            }
-            #endif
+            .modifier(NextOverNumbers(on: numeric && focused.wrappedValue && hasNext) { chain?.advance(from: id) })
     }
 }
+
+/// The bar of the number pad, as the accessory of the field in focus: it stands on the keyboard and counts as part of it,
+/// so the main action and the field stay above. The system does not show a `.keyboard` toolbar in a sheet without a
+/// navigation bar, which is how every sheet here is.
+private struct NextOverNumbers: ViewModifier {
+    let on: Bool
+    let advance: () -> Void
+    @Environment(\.mfpKeyboardNext) private var label
+
+    func body(content: Content) -> some View {
+        #if os(iOS)
+        content.task(id: on) {
+            guard on else { return }
+            // The field becomes the first responder right after SwiftUI gives it the focus.
+            for _ in 0..<10 {
+                if let field = UIResponder.mfpFirst() as? UITextField {
+                    if !(field.inputAccessoryView is NextBar) { field.inputAccessoryView = NextBar(label, advance: advance); field.reloadInputViews() }
+                    return
+                }
+                try? await Task.sleep(for: .milliseconds(30))
+                if Task.isCancelled { return }
+            }
+        }
+        #else
+        content
+        #endif
+    }
+}
+
+#if os(iOS)
+private final class NextBar: UIInputView {
+    init(_ label: String, advance: @escaping () -> Void) {
+        super.init(frame: CGRect(x: 0, y: 0, width: 320, height: 48), inputViewStyle: .keyboard)
+        let button = UIButton(configuration: .plain(), primaryAction: UIAction(title: label) { _ in advance() })
+        button.configurationUpdateHandler = { b in
+            b.configuration?.attributedTitle = AttributedString(label, attributes: AttributeContainer([
+                .font: UIFontMetrics(forTextStyle: .body).scaledFont(for: UIFont(name: "DMSans-Bold", size: 16) ?? .systemFont(ofSize: 16, weight: .semibold),
+                                                                     maximumPointSize: 24),
+                .foregroundColor: UIColor(MfpColor.actionPrimaryBg),
+            ]))
+        }
+        button.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(button)
+        NSLayoutConstraint.activate([
+            button.trailingAnchor.constraint(equalTo: safeAreaLayoutGuide.trailingAnchor, constant: -8),
+            button.topAnchor.constraint(equalTo: topAnchor, constant: 2),
+            button.heightAnchor.constraint(equalToConstant: 44),
+            button.widthAnchor.constraint(greaterThanOrEqualToConstant: 44),
+        ])
+    }
+
+    @available(*, unavailable) required init?(coder: NSCoder) { fatalError() }
+}
+
+private extension UIResponder {
+    private weak static var found: UIResponder?
+
+    static func mfpFirst() -> UIResponder? {
+        found = nil
+        UIApplication.shared.sendAction(#selector(mfpReport), to: nil, from: nil, for: nil)
+        return found
+    }
+
+    @objc func mfpReport() { UIResponder.found = self }
+}
+#endif
 
 private struct ReturnKeyAdvances: ViewModifier {
     let on: Bool
@@ -174,11 +231,14 @@ private struct KeepInView: ViewModifier {
     @State private var id = UUID()
     @Environment(\.mfpKeepInView) private var keep
 
-    private struct Moment: Equatable { let focused: Bool; let keyboardTop: CGFloat? }
+    @Environment(\.verticalSizeClass) private var height
+
+    /// `height` too: turning the iPhone leaves the screen much lower, with the same field focused.
+    private struct Moment: Equatable { let focused: Bool; let keyboardTop: CGFloat?; let height: UserInterfaceSizeClass? }
 
     func body(content: Content) -> some View {
         content.id(id)
-            .task(id: Moment(focused: focused, keyboardTop: focused ? MfpKeyboard.shared.top : nil)) {
+            .task(id: Moment(focused: focused, keyboardTop: focused ? MfpKeyboard.shared.top : nil, height: height)) {
                 guard focused, let keep else { return }
                 // After the keyboard moved the safe area and the system scrolled to the line.
                 try? await Task.sleep(for: .milliseconds(300))

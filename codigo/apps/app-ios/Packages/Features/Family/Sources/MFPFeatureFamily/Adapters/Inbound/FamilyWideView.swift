@@ -22,13 +22,25 @@ struct FamilyRootView: View {
         return model
     }
 
+    /// The form in use, kept while it is open: turning the device goes from one layout to the other, and what was typed
+    /// stays (RF-APP-NAV-002 C05).
+    @State private var add = AddCache()
+    final class AddCache { var model: AddMemberModel? }
+
+    private func addModel() -> AddMemberModel {
+        if let model = add.model { return model }
+        let model = module.addModel()
+        add.model = model
+        return model
+    }
+
     /// Content width from which the list-detail shows (840 pt of window minus the 80 rail).
     static let wideWidth: CGFloat = 760
 
     var body: some View {
         Group {
             if wide {
-                FamilyWideView(list: module.listModel(), path: $path, makeMember: module.memberModel, makeAdd: module.addModel,
+                FamilyWideView(list: module.listModel(), path: $path, makeMember: module.memberModel, makeAdd: addModel,
                                makeAbout: module.aboutModel, legal: module.legal, navigator: navigator)
             } else {
                 NavigationStack(path: $path) {
@@ -38,7 +50,7 @@ struct FamilyRootView: View {
                             case .familyMember(let id):
                                 MemberView(model: module.memberModel(id), navigator: navigator).id(id)
                             case .familyAdd:
-                                AddMemberView(model: module.addModel(), legal: module.legal) { id in path = [.familyMember(id: id)] }
+                                AddMemberView(model: addModel(), legal: module.legal) { id in path = [.familyMember(id: id)] }
                             case .familyAbout, .familyAboutFaq, .familyAboutLicenses, .familyAboutLicense:
                                 aboutDestination(route, model: aboutModel(), navigator: navigator)
                             default:
@@ -50,6 +62,7 @@ struct FamilyRootView: View {
         }
         .onGeometryChange(for: Bool.self, of: { $0.size.width >= Self.wideWidth }) { wide = $0 }
         .onChange(of: path.contains(.familyAbout)) { _, open in if !open { about.model = nil } }
+        .onChange(of: path.contains(.familyAdd)) { _, open in if !open { add.model = nil } }
     }
 }
 

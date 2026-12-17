@@ -416,6 +416,7 @@ public struct ProgressDetailView: View {
                         Button { model.deleting = e } label: { MfpStrokeIcon("M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3", size: 20) }
                             .buttonStyle(.mfpIconOutline)
                             .accessibilityLabel(T.progressDeleteEntry)
+                            .disabled(model.busy)  // not in the middle of saving it (RN-APP-TELA-006)
                     }
                     // `sx-dock` na folha: largura toda no celular; a partir de 600 pt, no fim com no mínimo 280 pt.
                     if sizeClass == .regular { Spacer(minLength: 0) }

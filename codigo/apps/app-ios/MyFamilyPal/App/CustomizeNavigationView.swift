@@ -46,13 +46,15 @@ struct CustomizeNavigationView: View {
                 .disabled(order == router.defaultOrder && router.navigationOrder == router.defaultOrder && chosenShortcuts == nil)
             shortcuts
         } dock: {
-            MfpButton(AppText.commonSave) {
-                if order != router.navigationOrder { router.saveNavigationOrder(order == router.defaultOrder ? nil : order) }
-                if picked != shownShortcuts { router.saveHomeShortcuts(picked) }
-                dismiss()
-                onSaved()
+            MfpActionDock {
+                MfpButton(AppText.commonSave, large: true) {
+                    if order != router.navigationOrder { router.saveNavigationOrder(order == router.defaultOrder ? nil : order) }
+                    if picked != shownShortcuts { router.saveHomeShortcuts(picked) }
+                    dismiss()
+                    onSaved()
+                }
+                .disabled(order == router.navigationOrder && picked == shownShortcuts)
             }
-            .disabled(order == router.navigationOrder && picked == shownShortcuts)
         }
         .safeAreaInset(edge: .top, spacing: 0) {
             MfpTopBar(AppText.navigationCustomize, backLabel: AppText.commonBack, onBack: { dismiss() })

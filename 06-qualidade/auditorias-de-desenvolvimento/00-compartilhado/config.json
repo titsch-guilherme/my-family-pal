@@ -188,6 +188,25 @@
       "componentes": [
         "web-app"
       ]
+    },
+    {
+      "rf": "RF-APP-TELA-001",
+      "telas": [
+        "TecladoEFolhas"
+      ],
+      "verificacoes": [
+        "casos"
+      ],
+      "casos": [
+        "C03",
+        "C06"
+      ],
+      "componentes": [
+        "app-ios"
+      ],
+      "decisao": "DEC-638",
+      "gatilho": "PR do iPhone da etapa B do módulo 03 (RF-SAU-EXECUCAO-002)",
+      "motivo": "Na sessão de treino do iPhone a carga e as repetições da série ainda são texto, sem campo para digitar. A barra \"Próximo\" está provada na folha \"Editar séries e descanso\". Confirmado pelo Guilherme em 2026-12-17."
     }
   ],
   "excecoes_aderencia": [

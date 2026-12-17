@@ -24,16 +24,20 @@ import XCTest
         navigation.buttons.allElementsBoundByIndex.map { $0.label.components(separatedBy: ",")[0] }
     }
 
+    /// A row and a destination with a badge say more after their name: "Família, 1 convite falhou".
+    private func button(_ label: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", label, label + ",")).firstMatch
+    }
+
     private func tap(_ label: String) {
-        let button = app.buttons[label].firstMatch
+        let button = self.button(label)
         XCTAssertTrue(button.waitForExistence(timeout: 6), "sem \(label)")
         for _ in 0..<8 where !button.isHittable { app.swipeUp() }
         button.tap()
     }
 
     func test_RF_APP_NAV_010_C01_reorderAndSave() {
-        launch()
-        XCTAssertEqual(order, ["Início", "Alimentação", "Saúde", "Assistente", "Família"])
+        launchInDefaultOrder()
         openSettings()
         tap("Mover Assistente para cima")
         tap("Mover Assistente para cima")
@@ -46,12 +50,13 @@ import XCTest
     }
 
     func test_RF_APP_DADOS_005_C01_orderWithoutConnection() {
-        launch()  // the family, read with a connection
+        launchInDefaultOrder()  // the family, read with a connection
         tap("Família")
         launch(offline: true)
         openSettings()
         tap("Mover Família para cima")
         tap("Salvar")
+        tap("Voltar")  // the bar shows only at the main screens
         let changed = ["Início", "Alimentação", "Saúde", "Família", "Assistente"]
         XCTAssertEqual(order, changed, "vale na hora")
         // The connection is back: the service gets it, and it is what the next launches read.
@@ -69,8 +74,10 @@ import XCTest
         name.typeText("Bento")
         XCUIDevice.shared.orientation = .landscapeLeft
         XCTAssertTrue(navigation.waitForExistence(timeout: 5), "o trilho aparece na tela interna")
-        XCTAssertTrue(navigation.buttons["Família"].isSelected)
+        XCTAssertTrue(button("Família").isSelected)
         XCTAssertEqual(name.value as? String, "Bento")
+        RunLoop.current.run(until: Date(timeIntervalSinceNow: 1.5))
+        XCTAssertLessThanOrEqual(name.frame.maxY, app.buttons["Compartilhar convite"].firstMatch.frame.minY + 1, "o campo em foco inteiro acima do botão")
         XCUIDevice.shared.orientation = .portrait
         XCTAssertTrue(name.waitForExistence(timeout: 5))
         XCTAssertEqual(name.value as? String, "Bento")
@@ -85,7 +92,7 @@ import XCTest
     }
 
     func test_RF_APP_NAV_004_C04_largestText() {
-        launch()
+        launchInDefaultOrder()
         let normal = navigation.frame.height
         launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         // The labels keep their size, so they stay whole in one line. The enlarged label on a long press is the system's
@@ -94,11 +101,22 @@ import XCTest
         XCTAssertEqual(order, ["Início", "Alimentação", "Saúde", "Assistente", "Família"])
     }
 
+    private let standard = ["Início", "Alimentação", "Saúde", "Assistente", "Família"]
+
+    /// The saved order outlives the app, so a test that stopped halfway must not change the next one.
+    private func launchInDefaultOrder() {
+        launch()
+        if order != standard { restoreDefault() }
+        XCTAssertEqual(order, standard)
+    }
+
     private func restoreDefault() {
         openSettings()
         tap("Restaurar padrão")
         app.alerts.buttons.element(boundBy: 1).tap()
         tap("Voltar")
+        tap("Voltar")
+        XCTAssertTrue(navigation.waitForExistence(timeout: 5))
     }
 
     private func openSettings() {

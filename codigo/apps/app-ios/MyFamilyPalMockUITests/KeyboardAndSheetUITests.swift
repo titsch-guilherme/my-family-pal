@@ -30,12 +30,15 @@ import XCTest
         launch()
         tab("Família")
         tap("Adicionar membro")
-        app.switches["É dependente"].firstMatch.exists ? app.switches["É dependente"].firstMatch.tap() : tap("É dependente")
+        let dependent = app.switches.matching(NSPredicate(format: "label BEGINSWITH 'É dependente'")).firstMatch
+        XCTAssertTrue(dependent.waitForExistence(timeout: 4))
+        dependent.tap()
         let name = field("Nome")
         name.tap()
         name.typeText("Bento")
         let action = app.buttons["Adicionar à família"].firstMatch
-        XCTAssertLessThanOrEqual(action.frame.maxY, keyboardTop())
+        let top = keyboardTop()
+        XCTAssertLessThanOrEqual(action.frame.maxY, top)
         keep("tela-formulario-teclado")
         action.tap()
         // The form gives way to the new member in one touch.
@@ -101,23 +104,31 @@ import XCTest
         openRecipeActions()
         let title = sheetTitle
         let before = title.frame.minY
-        drag(title, by: 40, slowly: true)
+        // While the finger holds it, the sheet is lower: taken from a timer, since the gesture waits for its end.
+        let held = Timer.scheduledTimer(withTimeInterval: 1.6, repeats: false) { _ in
+            MainActor.assumeIsolated { Self.save(XCUIScreen.main.screenshot(), as: "tela-folha-arrastando") }
+        }
+        let from = title.coordinate(withNormalizedOffset: CGVector(dx: -4, dy: 0.5))
+        from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: 99)), withVelocity: 300, thenHoldForDuration: 2)
+        held.invalidate()
         settle()
         XCTAssertTrue(title.exists)
         XCTAssertEqual(title.frame.minY, before, accuracy: 2)
     }
 
     func test_RF_APP_TELA_002_C03_scrolledList() {
-        openSwap()
+        openSets()
+        for _ in 0..<8 { app.buttons["Adicionar série"].firstMatch.tap() }
         let list = app.scrollViews.allElementsBoundByIndex.last!
         list.swipeUp(velocity: .slow)
         settle()
-        let some = list.buttons.allElementsBoundByIndex.first { $0.isHittable }!
-        let label = some.label, before = some.frame.minY
-        drag(some, by: 60, slowly: true)
-        let after = app.buttons[label].firstMatch
+        let row = app.buttons["Remover série 7"].firstMatch
+        XCTAssertTrue(row.isHittable)
+        let before = row.frame.minY
+        drag(row, by: 60, slowly: true)
+        // The list goes back and the sheet stays where it is.
         XCTAssertTrue(app.buttons["Fechar"].firstMatch.exists)
-        XCTAssertGreaterThan(after.frame.minY, before)
+        XCTAssertGreaterThan(row.frame.minY, before)
     }
 
     func test_RF_APP_TELA_002_C04_fieldInsideTheSheet() {
@@ -127,7 +138,8 @@ import XCTest
         calories.tap()
         assertAboveKeyboard(calories, label: "Calorias")
         XCTAssertTrue(action.isHittable)
-        XCTAssertLessThanOrEqual(action.frame.maxY, keyboardTop())
+        let top = keyboardTop()
+        XCTAssertLessThanOrEqual(action.frame.maxY, top)
         keep("tela-folha-teclado")
     }
 
@@ -198,14 +210,16 @@ import XCTest
         launch()
         tab("Alimentação")
         tap("Alimentos")
-        tap("Novo alimento")
+        tap("Adicionar")
         XCTAssertTrue(field("Nome").waitForExistence(timeout: 5))
     }
 
     private func openQuickCalories(_ arguments: [String] = []) {
         launch(arguments)
         tab("Alimentação")
-        tap("Adicionar alimento")
+        tap("Diário")
+        tap("Adicionar")
+        tap("Almoço")
         tap("Calorias rápidas")
         XCTAssertTrue(field("Calorias").waitForExistence(timeout: 5))
     }
@@ -227,7 +241,10 @@ import XCTest
     private func openExerciseActions() {
         launch()
         tab("Saúde")
-        let more = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Mais ações'")).firstMatch
+        let day = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Dia 2'")).firstMatch
+        XCTAssertTrue(day.waitForExistence(timeout: 6))
+        day.tap()
+        let more = app.buttons.matching(NSPredicate(format: "label == 'Ações de Remada curvada com barra'")).firstMatch
         scroll(to: more)
         more.tap()
     }
@@ -239,26 +256,25 @@ import XCTest
         settle()
     }
 
-    private func openSwap() {
-        openExerciseActions()
-        tap("Trocar exercício")
-        XCTAssertTrue(app.buttons["Fechar"].firstMatch.waitForExistence(timeout: 5))
-        settle()
-    }
-
     // MARK: What the tests read
 
     private var question: XCUIElement { app.staticTexts["Descartar o que você mudou?"].firstMatch }
     private var nextKey: XCUIElement { app.buttons["Próximo"].firstMatch }
 
     private func tab(_ label: String) {
-        let button = app.buttons[label].firstMatch
+        let button = self.button(label)
         XCTAssertTrue(button.waitForExistence(timeout: 15), "sem \(label)")
         button.tap()
     }
 
+    /// A row and a destination with a badge say more after their name: "Família, 1 convite falhou".
+    private func button(_ label: String) -> XCUIElement {
+        let exact = app.buttons[label].firstMatch
+        return exact.exists ? exact : app.buttons.matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", label, label + ",")).firstMatch
+    }
+
     private func tap(_ label: String) {
-        let button = app.buttons[label].firstMatch
+        let button = self.button(label)
         XCTAssertTrue(button.waitForExistence(timeout: 6), "sem \(label)")
         button.tap()
     }
@@ -289,7 +305,9 @@ import XCTest
 
     private func scroll(to element: XCUIElement) {
         _ = element.waitForExistence(timeout: 4)
-        for _ in 0..<10 where !(element.exists && element.isHittable) {
+        // `isHittable` alone is true for a field under the button at the bottom.
+        let floor = app.frame.height * 0.8
+        for _ in 0..<10 where !(element.exists && element.isHittable && element.frame.maxY < floor) {
             let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55))
             from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25)),
                        withVelocity: .default, thenHoldForDuration: 0.1)
@@ -307,8 +325,12 @@ import XCTest
     /// The screen with the system's keyboard or sheet: evidence only, not compared with the prototype (DEC-636).
     private func keep(_ id: String) {
         settle()
+        Self.save(XCUIScreen.main.screenshot(), as: id)
+    }
+
+    private static func save(_ screenshot: XCUIScreenshot, as id: String) {
         guard let folder = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"] else { return }
         let url = URL(fileURLWithPath: folder).appendingPathComponent("ios-\(id)-compact.png")
-        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: url)
+        try? screenshot.pngRepresentation.write(to: url)
     }
 }

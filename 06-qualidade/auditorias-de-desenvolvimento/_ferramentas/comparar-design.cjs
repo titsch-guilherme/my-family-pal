@@ -251,7 +251,8 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
     const tema = c.tema === 'escuro' ? 'dark' : 'light';
     const proto = prototipo(moduloDesign, tela);
     if (!proto) { console.log(`– ${c.arquivo}: sem protótipo da tela ${tela}`); continue; }
-    const aparelho = c.origem === 'maestro' && tamanho === 'compact' ? APARELHOS[tamanhoPng(impl).join('x')] : null;
+    // The iPhone's interface tests also photograph the device; a rendered screen has none of these sizes.
+    const aparelho = (c.origem === 'maestro' || c.origem === 'xctest-render') && tamanho === 'compact' ? APARELHOS[tamanhoPng(impl).join('x')] : null;
     // Captura do aparelho (Android e iOS): só a área do app. A captura perde as barras do sistema e o protótipo abre na
     // área do app (largura lógica × altura sem barras): a moldura do protótipo é a área do app, e as margens das telas
     // de entrada (36/32) contam da área segura (decisão do responsável em 2026-12-11).
