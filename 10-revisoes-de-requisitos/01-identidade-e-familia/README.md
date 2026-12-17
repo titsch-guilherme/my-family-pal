@@ -3,7 +3,7 @@ id: REV-IDF
 status: ativo
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/01-identidade-e-familia, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # Revisões — 01-identidade-e-familia (`01-identidade-e-familia`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-14T07:18:56. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-16T20:52:10. Não edite à mão._
 
-## Prontidão atual (2026-12-14)
+## Prontidão atual (2026-12-16)
 
 **63 de 63 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
@@ -26,7 +26,7 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-14T07:18:56. Não edite �
 |---|---|---|---|
 | Requisito | 63 | 63 | 0 |
 | Pergunta em aberto | 24 | 24 | 0 |
-| ADR | 20 | 20 | 0 |
+| ADR | 20 | 19 | 0 |
 | Componente | 18 | 18 | 0 |
 | Tela | 19 | 19 | 0 |
 | Fluxo | 4 | 4 | 0 |
@@ -47,6 +47,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-17-portoes-e-casos-sem-e2e](revisoes/2026-12-17-portoes-e-casos-sem-e2e/) | 2026-12-17 | 2026-12-16 | Guilherme | 13 | 0 | 0 |
 | [2026-12-13-r25](revisoes/2026-12-13-r25/) | 2026-12-13 | 2026-12-14 | Guilherme | 2 | 0 | 0 |
 | [2026-12-13-r24](revisoes/2026-12-13-r24/) | 2026-12-13 | 2026-12-13 | Guilherme | 30 | 0 | 0 |
 | [2026-12-13-r21](revisoes/2026-12-13-r21/) | 2026-12-13 | 2026-12-13 | Guilherme | 1 | 0 | 0 |

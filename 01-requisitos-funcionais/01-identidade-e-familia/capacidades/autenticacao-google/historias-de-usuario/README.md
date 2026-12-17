@@ -37,7 +37,7 @@ Cenário: Fim da splash com sessão
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Abertura do app no Android ou iOS | — | — | — | and, ios | splash do sistema, fora das capturas de componente |
+| C01 Abertura do app no Android ou iOS | and, ios | — | — | — | splash do sistema, fora das capturas de componente; some antes de a jornada inspecionar a tela |
 | C02 Fim da splash sem sessão | — | and | — | and, ios | — |
 | C03 Fim da splash com sessão | — | and | — | and, ios | — |
 
@@ -145,11 +145,11 @@ Cenário: Usuário sem família e sem convite
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Usuário que já participa de uma família | and, ios, id-fam | web | — | and, ios, web |
-| C02 Login iniciado pelo aceite de convite | — | and, web | — | and, ios, web |
-| C03 Usuário sem família e sem convite | and, ios | web | and, ios, web | and, ios, web |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Usuário que já participa de uma família | and, ios, id-fam | web | — | and, ios, web | — |
+| C02 Login iniciado pelo aceite de convite | — | and, ios, web | — | web | nos celulares, a tela de convite sem sessão só tem o botão do Google; a conta de teste não passa por ele |
+| C03 Usuário sem família e sem convite | and, ios | web | and, ios, web | and, ios, web | — |
 
 ### RF-IDF-AUTH-006 — Sessão mantida entre aberturas
 

@@ -110,6 +110,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `nav-barra` | NavegacaoPrincipal `padrao` | compact | — |
 | `nav-tela-interna` | NavegacaoPrincipal `telaInterna` | compact | — |
 | `nav-tela-interna-larga` | NavegacaoPrincipal `telaInterna` | medium | — |
 

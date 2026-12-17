@@ -177,7 +177,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 O membro escolhido acompanha a troca de seção | cobre | Mockado, E2E | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
 | C03 Seção lembrada ao voltar ao destino | cobre | Mockado, E2E | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
 | C04 Seções na gaveta | cobre | Mockado, Screenshot | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
-| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35) | cobre | Screenshot, E2E | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
+| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35) | cobre | Unitário, Screenshot, E2E | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
 | C06 Voltar do Android leva à seção anterior | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
 | C07 Voltar do navegador leva à seção anterior | cobre | Mockado, E2E | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
 | C08 Na primeira seção aberta, vale o voltar da navegação principal | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
