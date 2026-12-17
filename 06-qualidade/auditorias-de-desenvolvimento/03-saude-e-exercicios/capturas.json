@@ -17884,6 +17884,48 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-biblioteca-exercicios-ingles-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "ingles",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Busca com o aparelho em inglês",
+      "roteiro": "biblioteca-exercicios-ingles",
+      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 79454)",
+      "sha": "71e7c9c4d",
+      "capturado_em": "2026-12-17T10:23:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-ingles-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "ingles",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Busca com o aparelho em inglês",
+      "roteiro": "biblioteca-exercicios-ingles",
+      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 79454)",
+      "sha": "71e7c9c4d",
+      "capturado_em": "2026-12-17T10:18:16",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-biblioteca-exercicios-lista-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -22272,5 +22314,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T09:36:07"
+  "atualizado": "2026-12-17T10:23:41"
 }

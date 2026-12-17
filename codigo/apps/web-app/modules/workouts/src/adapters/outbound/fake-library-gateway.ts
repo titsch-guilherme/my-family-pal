@@ -553,5 +553,7 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
 export const PROTO_TYPED: Readonly<Record<string, string>> = {
   criarPlano: 'Empurrar, puxar e pernas',
   lista: 'remada',
+  // The same list on a device in English (RF-SAU-EXERCICIO-001 C03).
+  ingles: 'row',
   vazio: 'subida no caixote com mochila',
 };

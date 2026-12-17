@@ -35,7 +35,7 @@ function useContext_(): Context {
   const [params] = useSearchParams();
   const proto = useProtoState();
   const swap = params.get('swap') ?? (proto === 'trocar' ? 'w-pull-1:1' : null);
-  const add = params.get('add') ?? (proto && ['lista', 'filtro', 'detalhe', 'criar'].includes(proto) ? 'w-legs-1' : null);
+  const add = params.get('add') ?? (proto && ['lista', 'ingles', 'filtro', 'detalhe', 'criar'].includes(proto) ? 'w-legs-1' : null);
   return {
     add: swap ? null : add,
     day: params.get('day') ?? (proto && !params.get('add') && add ? '3' : null),
@@ -77,7 +77,7 @@ export function LibraryPage() {
   const typed = useProtoTyped();
   const text = params.get('q') ?? typed;
   const equipFilter = (params.get('equip') ?? (proto === 'filtro' ? 'dumbbells' : null)) as EquipmentFilterId | null;
-  const [picked, setPicked] = useState<string[]>(() => (proto === 'lista' ? ['one-arm-dumbbell-row', 'barbell-bent-over-row'] : proto === 'filtro' ? ['one-arm-dumbbell-row', 'dumbbell-pullover'] : []));
+  const [picked, setPicked] = useState<string[]>(() => (proto === 'lista' || proto === 'ingles' ? ['one-arm-dumbbell-row', 'barbell-bent-over-row'] : proto === 'filtro' ? ['one-arm-dumbbell-row', 'dumbbell-pullover'] : []));
   // The exercises chosen so far, kept while the search changes: a choice does not depend on what the list shows now.
   const [pickedOnes, setPickedOnes] = useState<ReadonlyArray<ExerciseSummary>>([]);
   const [swapPick, setSwapPick] = useState<string | null>(null);
