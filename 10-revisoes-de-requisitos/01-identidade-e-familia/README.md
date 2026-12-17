@@ -3,7 +3,7 @@ id: REV-IDF
 status: ativo
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/01-identidade-e-familia, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Revisões — 01-identidade-e-familia (`01-identidade-e-familia`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-16T20:52:10. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-17T08:13:34. Não edite à mão._
 
-## Prontidão atual (2026-12-16)
+## Prontidão atual (2026-12-17)
 
 **63 de 63 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
