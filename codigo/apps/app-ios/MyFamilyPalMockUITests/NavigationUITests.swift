@@ -11,9 +11,9 @@ import XCTest
 
     override func tearDown() async throws { XCUIDevice.shared.orientation = .portrait }
 
-    private func launch(_ arguments: [String] = []) {
+    private func launch(_ arguments: [String] = [], offline: Bool = false) {
         app = XCUIApplication()
-        app.launchArguments = ["-mfp.session.user", "dev-user", "-mfp.persona", "admin", "-mfp.offline", "0",
+        app.launchArguments = ["-mfp.session.user", "dev-user", "-mfp.persona", "admin", "-mfp.offline", offline ? "1" : "0",
                                "-AppleLanguages", "(pt-BR)", "-AppleLocale", "pt_BR"] + arguments
         app.launch()
         XCTAssertTrue(navigation.waitForExistence(timeout: 15))
@@ -42,10 +42,22 @@ import XCTest
         app.terminate()
         launch()
         XCTAssertEqual(order, ["Início", "Assistente", "Alimentação", "Saúde", "Família"])
+        restoreDefault()
+    }
+
+    func test_RF_APP_DADOS_005_C01_orderWithoutConnection() {
+        launch()  // the family, read with a connection
+        tap("Família")
+        launch(offline: true)
         openSettings()
-        tap("Restaurar padrão")
-        app.alerts.buttons.element(boundBy: 1).tap()
-        tap("Voltar")
+        tap("Mover Família para cima")
+        tap("Salvar")
+        let changed = ["Início", "Alimentação", "Saúde", "Família", "Assistente"]
+        XCTAssertEqual(order, changed, "vale na hora")
+        // The connection is back: the service gets it, and it is what the next launches read.
+        launch()
+        XCTAssertEqual(order, changed)
+        restoreDefault()
     }
 
     func test_RF_APP_NAV_002_C05_turningKeepsThePlace() {
@@ -80,6 +92,13 @@ import XCTest
         // (TabBarLookTests checks that it is on).
         XCTAssertEqual(navigation.frame.height, normal, accuracy: 1)
         XCTAssertEqual(order, ["Início", "Alimentação", "Saúde", "Assistente", "Família"])
+    }
+
+    private func restoreDefault() {
+        openSettings()
+        tap("Restaurar padrão")
+        app.alerts.buttons.element(boundBy: 1).tap()
+        tap("Voltar")
     }
 
     private func openSettings() {
