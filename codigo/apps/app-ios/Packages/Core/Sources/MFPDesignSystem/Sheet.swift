@@ -88,7 +88,6 @@ private struct MfpSheetPresenter<Item, Sheet: View>: ViewModifier {
     @State private var last = Last()
     @State private var shown = false
     @State private var control = MfpSheetControl()
-    @State private var height: CGFloat = 0
     @State private var hostId = UUID()
     @Environment(\.mfpDialogHost) private var host
     @Environment(\.mfpSheetTexts) private var texts
@@ -125,16 +124,7 @@ private struct MfpSheetPresenter<Item, Sheet: View>: ViewModifier {
                 if !open, shown { shown = false; control.attempt() }
             })) {
                 if let item = item ?? last.item {
-                    inside(item)
-                        .environment(\.mfpSystemSheet, true)
-                        .environment(\.mfpSheetHeight, $height)
-                        .background { DismissAttempts { control.attempt() } }
-                        .interactiveDismissDisabled(control.locked)
-                        // Never taller than the system allows: past that the content scrolls inside.
-                        .presentationDetents([.height(max(height, 120))])
-                        .presentationDragIndicator(.visible)
-                        .presentationSizing(.form.fitted(horizontal: false, vertical: true))
-                        .presentationBackground(MfpColor.bgSurfaceRaised)
+                    MfpSystemSheetFrame(control: control) { inside(item) }
                 }
             }
             .onChange(of: item != nil, initial: true) { _, present in
@@ -144,6 +134,27 @@ private struct MfpSheetPresenter<Item, Sheet: View>: ViewModifier {
     }
     #endif
 }
+
+#if os(iOS)
+/// What the system needs to know about the sheet. `MfpSystemSheetLink` gives it the height of the content.
+private struct MfpSystemSheetFrame<Content: View>: View {
+    let control: MfpSheetControl
+    @ViewBuilder let content: () -> Content
+    @State private var height: CGFloat = 0
+
+    var body: some View {
+        content()
+            .environment(\.mfpSystemSheet, true)
+            .environment(\.mfpSheetHeight, $height)
+            .background { MfpSystemSheetLink(height: height) { control.attempt() } }
+            .interactiveDismissDisabled(control.locked)
+            .presentationDetents([.height(MfpSystemSheetLink.minHeight)])  // only until the link takes over
+            .presentationDragIndicator(.visible)
+            .presentationSizing(.form.fitted(horizontal: false, vertical: true))
+            .presentationBackground(MfpColor.bgSurfaceRaised)
+    }
+}
+#endif
 
 private struct MfpSheetInside<Sheet: View>: View {
     @ViewBuilder let sheet: () -> Sheet
@@ -273,16 +284,28 @@ extension MfpContainedSheet where Actions == EmptyView {
 }
 
 #if os(iOS)
-/// Tells when the person tries to close a sheet that `interactiveDismissDisabled` holds: SwiftUI has no callback for it,
-/// UIKit does. It stands in front of SwiftUI's own delegate and passes everything else on.
-private struct DismissAttempts: UIViewControllerRepresentable {
+/// What SwiftUI does not offer for a sheet, done with UIKit's presentation controller:
+/// - The height follows the content. SwiftUI hands over only the first value of `presentationDetents` (iOS 27.2), and the
+///   content is measured after it, so the sheet would stay at the first height and hide the fields.
+/// - It tells when the person tries to close a sheet that `interactiveDismissDisabled` holds. It stands in front of
+///   SwiftUI's own delegate and passes everything else on.
+private struct MfpSystemSheetLink: UIViewControllerRepresentable {
+    static let minHeight: CGFloat = 120
+    let height: CGFloat
     let onAttempt: () -> Void
 
     func makeUIViewController(context: Context) -> Probe { Probe() }
-    func updateUIViewController(_ probe: Probe, context: Context) { probe.onAttempt = onAttempt; probe.attach() }
+    func updateUIViewController(_ probe: Probe, context: Context) {
+        probe.onAttempt = onAttempt
+        probe.height = max(height, Self.minHeight)
+        probe.attach()
+    }
 
     final class Probe: UIViewController, UIAdaptivePresentationControllerDelegate {
+        private static let detent = UISheetPresentationController.Detent.Identifier("mfp-content")
         var onAttempt: () -> Void = {}
+        var height = MfpSystemSheetLink.minHeight
+        private var appliedHeight: CGFloat?
         private weak var original: (any UIAdaptivePresentationControllerDelegate)?
 
         override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); attach() }
@@ -292,10 +315,31 @@ private struct DismissAttempts: UIViewControllerRepresentable {
             guard viewIfLoaded?.window != nil || parent != nil else { return }
             var top: UIViewController = self
             while let p = top.parent { top = p }
-            guard top !== self, top.presentingViewController != nil, let presentation = top.presentationController,
-                  presentation.delegate !== self else { return }
-            original = presentation.delegate
-            presentation.delegate = self
+            guard top !== self, top.presentingViewController != nil, let presentation = top.presentationController else { return }
+            if presentation.delegate !== self {
+                original = presentation.delegate
+                presentation.delegate = self
+            }
+            if let sheet = presentation as? UISheetPresentationController { fit(sheet) }
+        }
+
+        /// Never taller than the system allows: past that the content scrolls inside. The detent carries the height itself:
+        /// SwiftUI makes another probe when the sheet changes content (a menu that gives way to a form), and a detent that
+        /// asked the first one would get no answer.
+        private func fit(_ sheet: UISheetPresentationController) {
+            let first = sheet.detents.first?.identifier != Self.detent
+            guard first || appliedHeight != height else { return }
+            appliedHeight = height
+            let detents = [UISheetPresentationController.Detent.custom(identifier: Self.detent) { [height] _ in height }]
+            if first {
+                sheet.detents = detents
+            } else {
+                // After SwiftUI's update: a change in the middle of it is lost.
+                DispatchQueue.main.async { [weak self, weak sheet, height] in
+                    guard let self, let sheet, height == self.height else { return }
+                    sheet.animateChanges { sheet.detents = detents }
+                }
+            }
         }
 
         func presentationControllerDidAttemptToDismiss(_ controller: UIPresentationController) {
