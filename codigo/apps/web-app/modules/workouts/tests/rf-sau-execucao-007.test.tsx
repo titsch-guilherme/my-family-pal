@@ -4,7 +4,7 @@ import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/re
 import { afterEach, describe, expect, it } from 'vitest';
 import { EXERCISES } from '../src/adapters/outbound/fake-session-gateway.ts';
 import { GUILHERME, NOW } from '../src/adapters/outbound/fake-household.ts';
-import { click, heading, open, sessionOf } from './session-helpers.ts';
+import { click, heading, oneByOne, open, sessionOf } from './session-helpers.ts';
 
 afterEach(cleanup);
 
@@ -111,5 +111,66 @@ describe('RF-SAU-EXECUCAO-007 Resumo do treino concluído', () => {
     expect(stat('Volume')).toBe('6.804 kg');
     await waitFor(() => expect(sessionOf(fake).exercises[3]!.sets[0]).toMatchObject({ loadKg: 16, reps: 14 }));
     expect(within(section).queryByLabelText('Série 1 · kg')).toBeNull();
+  });
+
+  it('[RF-SAU-EXECUCAO-007] C06 Corrigir uma série no resumo: duas correções seguidas chegam antes de salvar', async () => {
+    const service = oneByOne();
+    const fake = await open('/workouts/session/summary?state=resumo', { edit: service.edit });
+    await heading('Treino concluído');
+    const section = () => within(screen.getByRole('heading', { name: /Pullover com halter/ }).closest('section')!);
+    const correct = (set: number, load: string) => {
+      fireEvent.click(section().getByRole('button', { name: new RegExp(`^Corrigir a série ${set}`) }));
+      fireEvent.change(section().getByLabelText(`Série ${set} · kg`), { target: { value: load } });
+      fireEvent.click(section().getByRole('button', { name: 'Pronto' }));
+    };
+    correct(1, '16');
+    correct(2, '17');
+    const save = () => screen.getByRole('button', { name: 'Salvar treino' }) as HTMLButtonElement;
+    await service.next();
+    // The answer of the first does not undo the second, and nothing is saved before it gets there.
+    expect(section().getByRole('button', { name: /^Corrigir a série 1: 16 kg/ })).toBeTruthy();
+    expect(section().getByRole('button', { name: /^Corrigir a série 2: 17 kg/ })).toBeTruthy();
+    expect(save().disabled).toBe(true);
+    await service.next();
+    await waitFor(() => expect(save().disabled).toBe(false));
+    fireEvent.click(save());
+    await waitFor(() => expect(fake.state.session.finished).toHaveLength(1));
+    expect(fake.state.session.finished[0]!.session.exercises[3]!.sets.map((s) => s.loadKg)).toEqual([16, 17, 14]);
+  });
+
+  it('[RF-SAU-EXECUCAO-007] C06 Corrigir uma série no resumo, com falha do serviço', async () => {
+    const fake = await open('/workouts/session/summary?state=resumo', { edit: (f) => ((f.session as { logSet: unknown }).logSet = async () => Promise.reject(Object.assign(new Error('down'), { status: 503 }))) });
+    await heading('Treino concluído');
+    const section = within(screen.getByRole('heading', { name: /Pullover com halter/ }).closest('section')!);
+    fireEvent.click(section.getByRole('button', { name: /^Corrigir a série 1/ }));
+    fireEvent.change(section.getByLabelText('Série 1 · kg'), { target: { value: '16' } });
+    fireEvent.click(section.getByRole('button', { name: 'Pronto' }));
+    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(section.getByRole('button', { name: /^Corrigir a série 1: 14 kg/ })).toBeTruthy();
+    expect(sessionOf(fake).exercises[3]!.sets[0]!.loadKg).toBe(14);
+  });
+
+  it('[RF-SAU-EXECUCAO-007] C01 Resumo: sem a última série, que o serviço recusou, o resumo não abre', async () => {
+    const fake = await open('/workouts/session?state=ultimo', {
+      edit: (f) => {
+        const session = f.session as { logSet: typeof f.session.logSet };
+        const logSet = session.logSet.bind(session);
+        let down = true;
+        session.logSet = async (...args) => {
+          if (!down) return logSet(...args);
+          down = false;
+          throw Object.assign(new Error('down'), { status: 503 });
+        };
+      },
+    });
+    await heading('Tríceps corda');
+    await click('Adicionar série');
+    await click('Registrar série');
+    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(await heading('Tríceps corda')).toBeTruthy();
+    // The set is still there to log; this time the service takes it, and the summary opens with it.
+    await click('Registrar série');
+    expect(await heading('Treino concluído')).toBeTruthy();
+    expect(sessionOf(fake).exercises.at(-1)!.sets.at(-1)!.completedAt).toBeTruthy();
   });
 });

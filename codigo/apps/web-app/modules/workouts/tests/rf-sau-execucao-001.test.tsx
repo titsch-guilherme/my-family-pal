@@ -137,4 +137,16 @@ describe('RF-SAU-EXECUCAO-001 Iniciar sessão guiada', () => {
     expect(screen.getByRole('button', { name: 'Pausar o treino' })).toBeTruthy();
     expect(screen.queryByRole('alertdialog')).toBeNull();
   });
+
+  it('[RF-SAU-EXECUCAO-001] C05 Abrir o treino sem iniciar: voltar do detalhe do exercício traz o mesmo treino', async () => {
+    const fake = await open('/workouts/session?workout=w-pull-1&exercise=2');
+    expect(await screen.findByRole('button', { name: 'Iniciar treino' })).toBeTruthy();
+    await click('Próximo exercício');
+    const name = screen.getByRole('heading', { level: 1 }).textContent!;
+    await click(name, 'link');
+    await click('Voltar', 'link');
+    expect(await heading(name)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Iniciar treino' })).toBeTruthy();
+    expect(sessionOf(fake)).toBeUndefined();
+  });
 });

@@ -4,6 +4,9 @@ import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/re
 import { afterEach, describe, expect, it } from 'vitest';
 import { recordSets } from '../src/domain/session.ts';
 import { click, heading, held, open, sessionOf, settle, type } from './session-helpers.ts';
+import { NOW } from '../src/adapters/outbound/fake-household.ts';
+import { recordFakeSession } from '../src/adapters/outbound/fake-library-gateway.ts';
+import { renderWorkouts } from './harness.tsx';
 import type { FakeWorkouts } from '../src/di/local-adapters.local.ts';
 
 afterEach(cleanup);
@@ -208,5 +211,18 @@ describe('RF-SAU-EXECUCAO-002 Registrar série', () => {
     cleanup();
     await open('/workouts/session/summary', { fake });
     expect(await screen.findByText('23,75 kg × 12')).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-002] C11 Carga com duas casas decimais: no histórico e nos recordes', async () => {
+    await renderWorkouts('/workouts/exercises/dumbbell-pullover/history', {
+      edit: (f) =>
+        recordFakeSession(f.state.library, {
+          sessionId: 's-2375', memberId: 'm-guilherme', workoutId: 'w-pull-1', workoutName: 'Puxar 1', performedAt: new Date(NOW).toISOString(),
+          exercises: [{ exerciseId: 'dumbbell-pullover', exerciseName: 'Pullover com halter', sets: [{ setIndex: 0, loadKg: 23.75, reps: 8 }] as never }],
+        }),
+    });
+    const sessions = within(await screen.findByRole('list', { name: 'Sessões' }));
+    expect(sessions.getAllByRole('listitem')[0]!.textContent).toContain('23,75 × 8');
+    expect(screen.getByText('23,75 kg')).toBeTruthy();
   });
 });

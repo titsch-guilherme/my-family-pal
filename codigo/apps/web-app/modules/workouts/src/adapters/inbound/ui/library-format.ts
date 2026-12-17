@@ -9,7 +9,8 @@ import { t } from './texts.ts';
 
 const locale = () => uiLocale();
 
-export const num = (value: number, max = 1): string => new Intl.NumberFormat(locale(), { maximumFractionDigits: max }).format(value);
+/** Up to two decimals, as the loads are typed and kept (DEC-525). */
+export const num = (value: number, max = 2): string => new Intl.NumberFormat(locale(), { maximumFractionDigits: max }).format(value);
 export const kg = (value: number): string => `${num(value)} ${t.health.unitKg}`;
 export const list = (items: ReadonlyArray<string>): string => new Intl.ListFormat(locale(), { type: 'conjunction' }).format(items);
 export const lowerFirst = (text: string): string => (text ? text.charAt(0).toLocaleLowerCase(locale()) + text.slice(1) : text);
@@ -50,6 +51,9 @@ export function parseClock(text: string): number | null {
 
 const seconds = (value: number): string => new Intl.NumberFormat(locale(), { style: 'unit', unit: 'second', unitDisplay: 'narrow' }).format(value);
 
+/** "22,5 a 80 kg": the catalog takes numbers and writes them as they come, with a point in every language. */
+const weightRange = (min: number, max: number): string => t.workouts.weightRange(num(min) as unknown as number, num(max) as unknown as number, t.health.unitKg);
+
 /**
  * Target of an exercise in a list (RF-SAU-TREINO-011): "4 × 13, 9, 11, 11", "3 × 12 · 14 kg", "4 × 10, 8, 8, 6 · 60 a
  * 80 kg", "3 × 45 s".
@@ -60,7 +64,7 @@ export function target(e: Pick<WorkoutExercise, 'sets' | 'logType'>): string {
   const reps = s.same ? (values[0] ?? '') : values.join(', ');
   const count = num(s.count);
   if (s.minLoad === null || s.maxLoad === null) return t.workouts.targetShort(count, reps);
-  const weight = s.minLoad === s.maxLoad ? kg(s.minLoad) : t.workouts.weightRange(s.minLoad, s.maxLoad, t.health.unitKg);
+  const weight = s.minLoad === s.maxLoad ? kg(s.minLoad) : weightRange(s.minLoad, s.maxLoad);
   return t.workouts.targetShortWeight(count, reps, weight);
 }
 
@@ -104,7 +108,7 @@ export const doneSets = (sets: ReadonlyArray<{ readonly loadKg?: number; readonl
   dot(...sets.map((s) => (s.loadKg !== undefined && s.reps !== undefined ? t.health.setWeightReps(num(s.loadKg), num(s.reps)) : s.reps !== undefined ? num(s.reps) : s.durationSeconds !== undefined ? seconds(s.durationSeconds) : '')));
 
 /** Targets as the sets sheet edits them. */
-export const setValue = (v: number | undefined): string => (v === undefined ? '' : num(v));
+export const setValue = (v: number | undefined): string => (v === undefined ? '' : new Intl.NumberFormat(locale(), { maximumFractionDigits: 2, useGrouping: false }).format(v));
 export const parseNumber = (text: string): number | undefined => {
   const n = Number(text.trim().replace(',', '.'));
   return text.trim() === '' || !Number.isFinite(n) ? undefined : n;

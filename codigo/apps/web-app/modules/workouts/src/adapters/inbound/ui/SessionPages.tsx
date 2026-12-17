@@ -56,7 +56,7 @@ import type { ExerciseChoice } from '../../../domain/session-gateway.ts';
 import type { ExerciseHistoryItem, Household, Member } from '../../../domain/workouts.ts';
 import { ICON, Icon, artOf } from './session-icons.tsx';
 import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLongDate, formatNumber, formatRest, formatShortTime, formatTime, listAnd, musclesText, parseNumber } from './session-format.ts';
-import { leadsDependent, useSessionData, useTick } from './session-state.ts';
+import { leadsDependent, useSessionChanges, useSessionData, useTick } from './session-state.ts';
 import { sessionSteps, useSwipe } from './session-steps.ts';
 import { t } from './texts.ts';
 import './session.css';
@@ -66,10 +66,10 @@ export { SummaryPage } from './SummaryPage.tsx';
 const sessionPath = () => `${routes.workouts.root()}/session`;
 export const withMember = (path: string, household: Household, member: Member) => (member.memberId === household.viewerMemberId ? path : `${path}?member=${encodeURIComponent(member.memberId)}`);
 
-/** The detail of the exercise; its "back" returns to the session, on the same set (RF-SAU-EXECUCAO-005 C08). */
-const detailPath = (exerciseId: string, household: Household, member: Member): string => {
+/** The detail of the exercise; its "back" returns to the session, on the same set (RF-SAU-EXECUCAO-005 C08), or to the workout not started. */
+const detailPath = (exerciseId: string, household: Household, member: Member, preview: string | null): string => {
   const path = withMember(`${routes.workouts.root()}/exercises/${encodeURIComponent(exerciseId)}`, household, member);
-  return `${path}${path.includes('?') ? '&' : '?'}back=session`;
+  return `${path}${path.includes('?') ? '&' : '?'}back=${preview ? encodeURIComponent(`session:${preview}`) : 'session'}`;
 };
 
 export function SessionPage() {
@@ -301,12 +301,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   const proto = useProtoState();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
-  const serial = <T,>(task: () => Promise<T>) => uc.inOrder(member.memberId, task);
-  const latest = useRef(session);
-  latest.current = session;
-  // What the service has, and how many changes were made: the screen shows each change at once and the service follows.
-  const confirmed = useRef(session);
-  const changes = useRef(0);
+  const { latest, show, run, settled } = useSessionChanges(member.memberId, session, setSession);
   const [overlay, setOverlay] = useState<Overlay>(() => initialOverlay(proto));
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<number | null>(null);
@@ -318,36 +313,10 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   const device = uc.device;
   const [sound, setSound] = useState(() => device.soundOn());
 
-  const show = (s: ActiveSession) => {
-    latest.current = s;
-    setSession(s);
-  };
-  /**
-   * Shows the change and then sends it, one after the other (RN-SAU-EXECUCAO-003: the person never waits for the
-   * service). Each draft carries the whole session, so a later change that is saved also brings a failed one; when the
-   * last change fails, the screen goes back to what the service has, with the message.
-   */
-  const run = (edit: (s: ActiveSession) => ActiveSession, save: (s: ActiveSession) => Promise<ActiveSession>) => {
-    const n = ++changes.current;
-    const shown = edit(latest.current);
-    show(shown);
-    return serial(async () => {
-      const saved = await save({ ...shown, revision: confirmed.current.revision });
-      confirmed.current = saved;
-      if (uc.hasEnded(shown)) return;
-      show({ ...latest.current, revision: saved.revision });
-    }).catch(() => {
-      if (uc.hasEnded(shown)) return;
-      if (n === changes.current) show(confirmed.current);
-      snackbar({ text: t.common.loadError, tone: 'error' });
-    });
-  };
   const change = (edit: (s: ActiveSession) => ActiveSession) => run(edit, uc.change);
-  /** The summary reads the session from the service: it opens when every change got there. */
+  /** The summary reads the session from the service: it opens when every change got there, and not without the last one. */
   const openSummary = async () => {
-    const n = changes.current;
-    await serial(async () => undefined);
-    if (n === changes.current && doneSetCount(latest.current) === doneSetCount(confirmed.current)) navigate(summary);
+    if (await settled()) navigate(summary);
   };
   useEffect(() => {
     const controller = new AbortController();
@@ -393,10 +362,19 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     }
   }, [remaining, rest, device, restExercise, restSetIndex]);
 
-  const key = (e: number, s: number, field: 'load' | 'reps') => `${e}:${s}:${field}`;
+  // What was typed belongs to the exercise, not to its position: a swap or an exercise added before it changes the position.
+  const draftsOf = (e: number) => {
+    const all = latest.current.exercises;
+    const id = all[e]?.exerciseId;
+    return `${id}#${all.slice(0, e).filter((x) => x.exerciseId === id).length}:`;
+  };
+  const key = (e: number, s: number, field: 'load' | 'reps') => `${draftsOf(e)}${s}:${field}`;
   const draftOf = (e: number, s: number, field: 'load' | 'reps', fallback: string) => drafts[key(e, s, field)] ?? fallback;
 
-  const clearDrafts = (e: number, s?: number) => setDrafts((d) => Object.fromEntries(Object.entries(d).filter(([k]) => !k.startsWith(s === undefined ? `${e}:` : `${e}:${s}:`))));
+  const clearDrafts = (e: number, s?: number) => {
+    const prefix = `${draftsOf(e)}${s === undefined ? '' : `${s}:`}`;
+    setDrafts((d) => Object.fromEntries(Object.entries(d).filter(([k]) => !k.startsWith(prefix))));
+  };
   const doLog = (e: number, s: number, values: SessionSet) => {
     pulsed.current = null;
     setFocusSet(null);
@@ -595,7 +573,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
                   </span>
                   <div>
                     <h1 className="mfp-sx-name" id="sx-exercise">
-                      <Link to={detailPath(ex.exerciseId, household, member)}>
+                      <Link to={detailPath(ex.exerciseId, household, member, started ? null : `${session.workoutId}:${index + 1}`)}>
                         {ex.exerciseName}
                       </Link>
                     </h1>
@@ -783,6 +761,9 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
           onClose={() => setOverlay(null)}
           onPick={(choice) => {
             setOverlay(null);
+            setEditing(null);
+            setFocusSet(null);
+            if (overlay.kind === 'swap') clearDrafts(index);
             if (overlay.kind === 'swap') void change((x) => swapExercise(x, index, choice.exercise));
             else
               void change((x) => {

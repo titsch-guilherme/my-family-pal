@@ -446,6 +446,17 @@ function setsLine(sets: ReadonlyArray<DoneSet>, eq: Equipment): string {
   return eq === 'dumbbell_pair' ? t.health.perDumbbellValue(text) : text;
 }
 
+/**
+ * Opened from the session, "back" returns to it: `?back=session`, or `session:<workoutId>:<n>` from a workout still not
+ * started, which is not saved anywhere and opens again by its address (RF-SAU-EXECUCAO-001 C05).
+ */
+function useSessionBack(): { readonly back: string; readonly params: Record<string, string> } | null {
+  const back = useSearchParams()[0].get('back');
+  const [from, workout, exercise] = (back ?? '').split(':');
+  if (back === null || from !== 'session') return null;
+  return { back, params: workout && exercise ? { workout, exercise } : {} };
+}
+
 const heroLabel = () => t.exercises.illustrationLabel;
 
 /** Detalhe do exercício (RF-SAU-EXERCICIO-002): illustration, facts, muscles, steps, the disclaimer and the last time. */
@@ -460,7 +471,7 @@ export function ExerciseDetailPage() {
   // moment instead of shown (E2E journey 05 against dev, 2026-12-14: the exercise just created opened with an error).
   const created = (useLocation().state as { created?: boolean } | null)?.created === true;
   // Opened from the name of the exercise in the session: "back" returns to it (RF-SAU-EXECUCAO-005 C08).
-  const toSession = useSearchParams()[0].get('back') === 'session';
+  const toSession = useSessionBack();
   const exercise = useQuery({
     queryKey: keys.exercise(exerciseId),
     queryFn: ({ signal }) => uc.getExercise(exerciseId, { signal }),
@@ -491,7 +502,7 @@ export function ExerciseDetailPage() {
         <WorkoutsTopBar
           overline={t.health.overlineWorkouts}
           title={<span id="ex-title">{x.name}</span>}
-          back={toSession ? withParams(`${ROOT}/session`, keep) : withParams(LIB, { ...keep, ...contextParams(ctx) })}
+          back={toSession ? withParams(`${ROOT}/session`, { ...keep, ...toSession.params }) : withParams(LIB, { ...keep, ...contextParams(ctx) })}
           actions={
             family ? (
               <Link to={withParams(`${LIB}/new`, { ...keep, edit: x.exerciseId })} className={iconButtonClass()} aria-label={t.exercises.editTitle}>
@@ -549,7 +560,7 @@ export function ExerciseDetailPage() {
                   {t.exercises.estimated1rm(kg(Math.round(last.estimatedOneRepMaxKg * 2) / 2))}
                 </p>
               ) : null}
-              <Link className="mfp-button mfp-button--outline mfp-button--sm" style={{ marginTop: 10 }} to={withParams(`${LIB}/${x.exerciseId}/history`, { ...keep, ...(toSession ? { back: 'session' } : {}) })}>
+              <Link className="mfp-button mfp-button--outline mfp-button--sm" style={{ marginTop: 10 }} to={withParams(`${LIB}/${x.exerciseId}/history`, { ...keep, ...(toSession ? { back: toSession.back } : {}) })}>
                 {t.exercises.viewHistoryRecords}
               </Link>
             </section>
@@ -591,7 +602,7 @@ const metricValue = (h: ExerciseHistoryItem, m: Metric): number | null =>
 
 /** Histórico do exercício (RF-SAU-EXERCICIO-005) e recordes (-006), of any member the viewer may see. */
 export function ExerciseHistoryPage() {
-  const toSession = useSearchParams()[0].get('back') === 'session';
+  const toSession = useSessionBack();
   const uc = useLibraryUseCases();
   const { exerciseId = '' } = useParams();
   const household = useHousehold();
@@ -610,7 +621,7 @@ export function ExerciseHistoryPage() {
       centered
       gap={4}
       aria-labelledby="hi-title"
-      topBar={<WorkoutsTopBar overline={t.exercises.historyOverline(who)} title={<span id="hi-title">{exercise.name}</span>} back={withParams(`${LIB}/${exercise.exerciseId}`, { ...keep, ...(toSession ? { back: 'session' } : {}) })} />}
+      topBar={<WorkoutsTopBar overline={t.exercises.historyOverline(who)} title={<span id="hi-title">{exercise.name}</span>} back={withParams(`${LIB}/${exercise.exerciseId}`, { ...keep, ...(toSession ? { back: toSession.back } : {}) })} />}
     >
       {history.length ? (
         <>

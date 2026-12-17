@@ -19,7 +19,7 @@ import { ICON, Icon } from './session-icons.tsx';
 import { formatKg, formatNumber, formatRest, formatWeekdayDate, listAnd, parseNumber } from './session-format.ts';
 import { LoadError, Loading, withMember } from './SessionPages.tsx';
 import { keys } from './library-common.tsx';
-import { useSessionData } from './session-state.ts';
+import { useSessionChanges, useSessionData } from './session-state.ts';
 import { sessionSteps, useSwipe } from './session-steps.ts';
 import { t } from './texts.ts';
 
@@ -50,6 +50,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
   const [newName, setNewName] = useState<string>(t.workouts.freeWorkout);
   const [all, setAll] = useState(false);
   const [saving, setSaving] = useState(false);
+  const { run, sending } = useSessionChanges(member.memberId, session, setSession);
   const [offline, setOffline] = useState(!!session.unsynced);
   const missing = missingExercises(session);
   const total = totalSetCount(session);
@@ -85,20 +86,11 @@ function Summary({ household, member, session, setSession }: { readonly househol
   }, [uc, session]);
   const canUpdate = hasChanges(session);
 
-  /** Corrects a set already done, here (RF-SAU-EXECUCAO-007 C06): volume, records and 1RM follow from the session. */
-  const correct = async (exercise: number, set: number, values: SessionSet) => {
-    const shown = uc.corrected(session, exercise, set, values);
-    setSession(shown);
-    setSaving(true);
-    try {
-      setSession({ ...shown, revision: (await uc.saveSet(shown, exercise, set)).revision });
-    } catch {
-      setSession(session);
-      snackbar({ text: t.common.loadError, tone: 'error' });
-    } finally {
-      setSaving(false);
-    }
-  };
+  /**
+   * Corrects a set already done, here (RF-SAU-EXECUCAO-007 C06): volume, records and 1RM follow from the session. "Salvar
+   * treino" waits until every correction got there.
+   */
+  const correct = (exercise: number, set: number, values: SessionSet) => run((s) => uc.corrected(s, exercise, set, values), (s) => uc.saveSet(s, exercise, set));
   const recordsText = summary.recordCount === 1 ? t.summary.countRecordsOne(1) : t.summary.countRecords(summary.recordCount);
   const viewerName = household.members.find((m) => m.memberId === household.viewerMemberId)?.displayName ?? member.displayName;
 
@@ -180,7 +172,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
                 <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.summary.discardWorkout} onClick={() => setDiscarding(true)}>
                   <Icon d={ICON.trash} />
                 </button>
-                <Button size="lg" disabled={none || saving || (saveAsNew && !newName.trim())} busy={saving} onClick={() => (pending ? setConfirming(true) : void save())}>
+                <Button size="lg" disabled={none || saving || sending || (saveAsNew && !newName.trim())} busy={saving || sending} onClick={() => (pending ? setConfirming(true) : void save())}>
                   {t.summary.save}
                 </Button>
               </>

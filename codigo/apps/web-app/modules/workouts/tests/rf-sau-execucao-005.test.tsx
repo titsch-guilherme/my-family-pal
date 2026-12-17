@@ -169,4 +169,34 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
     await settle();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(name);
   });
+
+  it('[RF-SAU-EXECUCAO-005] C02 Trocar na hora: a carga digitada e não registrada não passa para o novo exercício', async () => {
+    await open('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    type('Carga da série 1', '33');
+    await click('Trocar exercício');
+    const sheet = within(await screen.findByRole('dialog', { name: 'Trocar Pullover com halter' }));
+    fireEvent.click((await sheet.findAllByRole('button', { name: /·/ }))[0]!);
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1 }).textContent).not.toBe('Pullover com halter'));
+    expect((screen.getByLabelText('Carga da série 1') as HTMLInputElement).value).not.toBe('33');
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C03 Adicionar exercício na hora: o que foi digitado fica no exercício em que foi digitado', async () => {
+    await open('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    await click('Próximo exercício');
+    await heading('Puxada na polia');
+    type('Carga da série 1', '33');
+    await click('Exercício anterior');
+    await heading('Pullover com halter');
+    await click('Mais ações do exercício');
+    await click('Adicionar exercício depois deste');
+    type('Buscar exercício', 'Encolhimento');
+    await click(/^Encolhimento com halteres/);
+    await heading('Encolhimento com halteres');
+    expect((screen.getByLabelText('Carga da série 1') as HTMLInputElement).value).not.toBe('33');
+    await click('Próximo exercício');
+    await heading('Puxada na polia');
+    expect((screen.getByLabelText('Carga da série 1') as HTMLInputElement).value).toBe('33');
+  });
 });
