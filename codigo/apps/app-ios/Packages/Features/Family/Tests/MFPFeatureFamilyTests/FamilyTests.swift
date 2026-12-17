@@ -248,6 +248,7 @@ struct World {
         let model = await w.loaded("m-guilherme")
         let c = try #require(model.state.value)
         #expect(c.own && FamilyRules.isOnlyAdmin(c.data.family, memberId: "m-guilherme"))
+        #expect(!c.actions.contains(.demoteSelf)) // the profile does not offer it
         #expect(!(await model.changeRole(.member)))
         #expect(model.actionError?.code == "last-admin")
     }
@@ -300,11 +301,12 @@ struct World {
         #expect(other.next == .home)
     }
 
-    @Test("[RF-IDF-FAMILIA-008] C03 único administrador não sai enquanto houver outros adultos")
+    @Test("[RF-IDF-FAMILIA-008] C02 único administrador não sai enquanto houver outros adultos")
     func lastAdminCannotLeave() async {
         let w = World()
         let model = await w.loaded("m-guilherme")
         #expect(!(await model.leave()))
+        #expect(model.actionError?.code == "last-admin")
         #expect(await w.gateway.familyId(ofUser: "u-guilherme") == "f-1")
     }
 
@@ -357,7 +359,7 @@ struct World {
         #expect(model.state.value?.data.invites.contains { $0.targetMemberId == "m-lia1" } == true)
     }
 
-    @Test("[RF-IDF-MEMBRO-006, RF-IDF-MEMBRO-007] desvincula; converte só com conta vinculada")
+    @Test("[RF-IDF-MEMBRO-006, RF-IDF-MEMBRO-007] C01 desvincula; converte só com conta vinculada")
     func unlinkAndConvert() async {
         let w = World()
         let model = await w.loaded("m-lia1")
@@ -499,7 +501,7 @@ struct World {
         #expect(model.state.value?.member.kind == .adult)
     }
 
-    @Test("[RF-IDF-MEMBRO-010] C01 membro sem papel de administrador não muda outros adultos")
+    @Test("[RF-IDF-MEMBRO-010] C02 membro sem papel de administrador não muda outros adultos")
     func memberCannotChangeRoles() async {
         let w = World("u-marina")
         let model = await w.loaded("m-guilherme")
@@ -507,7 +509,7 @@ struct World {
         #expect(model.actionError?.kind == .forbidden)
     }
 
-    @Test("[RF-IDF-AUTH-010] C01 excluir a conta encerra a sessão")
+    @Test("[RF-IDF-AUTH-010] C02 excluir a conta encerra a sessão")
     func deletesAccount() async {
         let w = World("u-marina")
         let model = await w.loaded("m-marina1")
@@ -541,7 +543,7 @@ struct World {
         #expect(w.flash.toast == T.familyAfterShare("Rafa"))
     }
 
-    @Test("[RF-IDF-CONVITE-001] C03 nome vazio não envia")
+    @Test("[RF-IDF-CONVITE-001] C05 nome vazio não envia")
     func emptyInvite() async {
         let model = AddMemberModel(useCases: World().useCases, flash: FamilyFlash())
         model.name = "   "

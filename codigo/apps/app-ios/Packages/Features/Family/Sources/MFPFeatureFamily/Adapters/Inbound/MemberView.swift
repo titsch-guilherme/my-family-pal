@@ -21,6 +21,9 @@ struct MemberView: View {
     @State private var confirm: Confirm?
     @State private var openingClosed = false
     @State var renaming = false
+    #if DEBUG
+    let inspection = ViewInspection<Self>()
+    #endif
 
     var body: some View {
         Group {
@@ -62,6 +65,9 @@ struct MemberView: View {
                 MfpDialogAction(T.adultReauthConfirm, variant: .primary) { Task { await model.reauthenticate() } },
             ], onDismiss: { model.needsReauth = false }) { MfpDialogBody(T.adultReauthBody) }
         }
+        #if DEBUG
+        .onReceive(inspection.notice) { inspection.visit(self, $0) }
+        #endif
     }
 
     @ViewBuilder private var content: some View {

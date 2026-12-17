@@ -7,8 +7,8 @@ rf: RF-IDF-MEMBRO-004
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 7d6e8e12952d5269
-atualizado: 2026-12-09
+base: 0a148efa00c3732e
+atualizado: 2026-12-17
 ---
 
 # RF-IDF-MEMBRO-004 · servico-identidade-familia — Conta Google opcional do dependente
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Perfil sem conta` | `115dc099d571a29f` |
 | Cenário | `Vínculo pendente` | `ef8bc59895fa8147` |
 | RN | `RN-IDF-MEMBRO-005` | `5d7b906bb180b129` |
-| Contrato | `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` | `7ce058333fc92f14` |
+| Contrato | `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` | `7e416898023d46e3` |
 | Contrato | `codigo/contratos/family/events/AccountLinkedToMember.v1.json` | `3738b24f5a6c202f` |
 <!-- gerado:fim -->
 
@@ -102,3 +102,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` (7ce05833→7e416898) |
+| 2026-12-17 | status a atualizar → implementada |  |

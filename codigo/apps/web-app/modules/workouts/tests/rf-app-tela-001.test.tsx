@@ -30,9 +30,9 @@ describe('RF-APP-TELA-001 Teclado aberto: campo e ação principal visíveis', (
 
     act(() => screen.getByRole('textbox', { name: 'Carga da série 2' }).focus());
     keyboard(300);
-    const timer = screen.getByRole('timer');
-    expect(timer.classList.contains('mfp-rest-timer--compact')).toBe(true);
-    expect(timer.textContent).toBe('Descanso00:58Pular');
+    // On a busy machine the heading shows before the screen has subscribed to the keyboard; it reads the state when it does.
+    await waitFor(() => expect(screen.getByRole('timer').classList.contains('mfp-rest-timer--compact')).toBe(true));
+    expect(screen.getByRole('timer').textContent).toBe('Descanso00:58Pular');
     expect(screen.getByRole('button', { name: 'Registrar série' })).toBeTruthy();
 
     // The count goes on.

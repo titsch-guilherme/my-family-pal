@@ -2,13 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/family/commands/CreateAccountLinkInvite.v1.json",
   "title": "CreateAccountLinkInvite",
-  "description": "Cria o convite de vínculo de conta Google para um dependente sem conta.",
+  "description": "Cria o convite de vínculo de conta Google para um dependente sem conta. Publica também EVT-InviteExpired, quando o convite anterior já venceu.",
   "x-contract": {
     "id": "CMD-CreateAccountLinkInvite",
     "service": "family",
     "route": "POST /api/family/v1/commands/CreateAccountLinkInvite",
     "authorization": "guardian do dependente",
     "events": [
+      "EVT-InviteExpired",
       "EVT-InviteCreated"
     ],
     "requirements": [
