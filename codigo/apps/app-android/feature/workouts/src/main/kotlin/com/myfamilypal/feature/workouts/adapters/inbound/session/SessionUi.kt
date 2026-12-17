@@ -236,8 +236,8 @@ internal fun SheetAction(icon: ImageVector, title: String, meta: String? = null,
     ) {
         MfpListItemIcon(icon)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold, lineHeight = 19.5.sp), color = c.textPrimary)
-            if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 16.8.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = c.textPrimary)
+            if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
         }
     }
 }

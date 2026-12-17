@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -318,17 +319,18 @@ private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSe
         )
     }
     // ex-head: the glyph on the module tile, the name and the meta.
-    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = if (superset) 10.dp else 18.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = if (superset) 10.dp else 17.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(72.dp).background(c.moduleSaudeBg, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
             Icon(exerciseGlyph(e.item.equipment, e.item.logType), contentDescription = null, tint = c.moduleSaudeFg, modifier = Modifier.size(40.dp))
         }
-        Column(Modifier.weight(1f)) {
+        // Compose sets the Fraunces line 2 dp lower than the browser.
+        Column(Modifier.weight(1f).offset(y = (-2).dp)) {
             ExerciseName(e.item.name, vm::openDetail)
             Text(exerciseLine(e, ui.catalog?.vocabulary), color = c.textSecondary, style = bodySmall, modifier = Modifier.padding(top = 4.dp))
         }
     }
     val started = !ui.preview
-    FlowRow(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 11.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         MfpChip(stringResource(R.string.session_rest_chip, clock(e.item.restSeconds)), icon = WorkoutGlyphs.Clock, enabled = started, onClick = vm::openRest)
         MfpChip(stringResource(R.string.session_history), icon = SessionGlyphs.Chart, onClick = vm::openHistory)
         MfpChip(stringResource(R.string.health_note), icon = SessionGlyphs.Note, enabled = started, onClick = vm::openNote)
@@ -341,7 +343,7 @@ private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSe
         NoteBox(bold(full, label))
     }
     e.note?.let { NoteBox(buildAnnotatedString { append(stringResource(R.string.health_note_ref, it)) }) }
-    SetTable(ui, e, vm, top = if (e.lastNote != null && !ui.context.guardian || e.note != null) 8.dp else 0.dp)
+    SetTable(ui, e, vm, top = if (e.lastNote != null && !ui.context.guardian || e.note != null) 5.dp else 0.dp)
 }
 
 /** The name opens the detail of the exercise; the underline (1 dp, 4 dp below the text, `border-strong`) says it is a link. */
@@ -372,7 +374,7 @@ private fun NoteBox(text: AnnotatedString) {
         text,
         color = c.textSecondary,
         style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal),
-        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp).fillMaxWidth().background(c.bgSubtle, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 7.dp),
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp).fillMaxWidth().background(c.bgSubtle, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 10.dp),
     )
 }
 
@@ -449,7 +451,7 @@ private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSession
                 index = n.toString(),
                 cells = if (single) listOf(repsCell) else listOf(loadCell, repsCell),
                 state = state,
-                checkLabel = when (state) {
+                checkLabel = if (!started) null else when (state) {
                     MfpSetState.Done -> stringResource(R.string.session_col_done)
                     MfpSetState.Current -> stringResource(R.string.session_log_set_n, n)
                     else -> stringResource(R.string.health_set_n, n)
@@ -586,7 +588,7 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             }
         }
         SessionOverlay.Menu -> if (e != null) ContainedSheet(e.item.name, vm::close) {
-            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!ui.preview) {
                     SheetAction(WorkoutGlyphs.Swap, stringResource(R.string.session_swap_today), stringResource(R.string.session_swap_today_help)) { vm.openPicker(swap = true) }
                     SheetAction(SessionGlyphs.Plus, stringResource(R.string.session_add_after)) { vm.openPicker(swap = false) }

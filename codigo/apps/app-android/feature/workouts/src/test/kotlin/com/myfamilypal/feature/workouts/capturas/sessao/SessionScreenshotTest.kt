@@ -58,6 +58,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 import java.time.Instant
+import java.time.ZoneId
+import java.time.Duration
 import java.time.LocalDate
 
 enum class SessionSize(val qualifiers: String) {
@@ -165,6 +167,12 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             return s
         }
 
+        /** Two sessions of the pullover, as the prototype: too few for a load suggestion (RF-SAU-EXECUCAO-012 C04). */
+        private fun SessionWorld.shortHistory() {
+            val h = store.history.getValue(GUILHERME to PULLOVER)
+            store.history[GUILHERME to PULLOVER] = h.sortedByDescending { it.date }.take(2).toMutableList()
+        }
+
         /** Puxar 1 with the first three exercises done and the pullover on set 1, [ELAPSED] after the start. */
         private suspend fun SessionWorld.atPullover(memberId: String = GUILHERME, workoutId: String = PULL1, before: Long = 0): WorkoutSession {
             var s = start(workoutId, memberId)
@@ -211,7 +219,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             s = sets(s, 0, listOf(6 to null, 5 to null, 7 to null))
             s = sessions.swap(s, 1, store.exercise("seated-cable-row")!!)
             s = sets(s, 1, listOf(10 to 50.0, 10 to 50.0, 9 to 50.0))
-            s = sets(s, 2, List(3) { 10 to 22.0 })
+            s = sets(s, 2, List(3) { 12 to 24.0 })
             s = sets(s, 3, listOf(14 to 14.0, 12 to 14.0, 12 to 14.0))
             s = sets(s, 4, listOf(12 to 55.0, 10 to 55.0, 10 to 55.0))
             s = sets(s, 5, listOf(12 to 25.0, 10 to 25.0, 10 to 25.0))
@@ -278,7 +286,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
 
         val cases = listOf(
             // ExecucaoTreino
-            SessionCase(listOf("RF-SAU-EXECUCAO-002", "RF-SAU-EXECUCAO-003", "RF-SAU-EXECUCAO-006"), "execucao-treino-serie", session { atPullover() }, sizes = all),
+            SessionCase(listOf("RF-SAU-EXECUCAO-002", "RF-SAU-EXECUCAO-003", "RF-SAU-EXECUCAO-006"), "execucao-treino-serie", session { shortHistory(); atPullover() }, sizes = all),
             SessionCase(listOf("RF-SAU-EXECUCAO-004"), "execucao-treino-permissao", session({ w -> w.alerts.asked = false; logCurrent() }) { atPullover() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-004"), "execucao-treino-descanso", session {
                 val s = atPullover(before = 2)
@@ -307,9 +315,10 @@ class SessionScreenshotTest(private val v: SessionVariant) {
                 atPullover()
             }),
             SessionCase(listOf("RF-SAU-EXECUCAO-007"), "execucao-treino-ultimo", session {
+                store.history[GUILHERME to SessionSeed.ROPE] = mutableListOf(ExerciseSession("s-rope", LocalDate.of(2026, 12, 2), "Puxar 1", List(3) { LoggedSet(12, 20.0) }))
                 var s = atPullover()
-                for (i in PULLOVER_INDEX..6) s = logAll(s, i)
-                sessions.goTo(s, 6)
+                for (i in PULLOVER_INDEX..5) s = logAll(s, i)
+                sets(s, 6, List(3) { 12 to 20.0 })
             }),
             SessionCase(listOf("RF-SAU-EXECUCAO-002"), "execucao-treino-peso-corporal", session {
                 val s = start(PULL1)
@@ -345,13 +354,16 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             SessionCase(listOf("RF-SAU-EXECUCAO-009"), "execucao-treino-retomar", { w ->
                 val now = w.clock.now
                 run {
-                    w.clock.now = Instant.parse("2026-12-08T10:42:00Z") // hoje às 7:42 (UTC−3)
+                    w.shortHistory()
+                    // The last set at 7:42 of the device; the clock still says 32:14, as the prototype.
+                    w.clock.now = LocalDate.of(2026, 12, 8).atTime(7, 42).atZone(ZoneId.systemDefault()).toInstant()
                     var s = w.start(PULL1)
-                    w.clock.advance(ELAPSED)
                     for (i in 0 until PULLOVER_INDEX) s = w.logAll(s, i)
-                    w.sessions.goTo(s, PULLOVER_INDEX)
+                    s = w.sessions.goTo(s, PULLOVER_INDEX)
+                    val shown = maxOf(now, Instant.parse("2026-12-08T22:00:00Z"))
+                    w.drafts.put(s.copy(pausedMillis = Duration.between(s.startedAt, shown).toMillis() - ELAPSED * 1000))
                 }
-                w.clock.now = maxOf(now, Instant.parse("2026-12-08T18:00:00Z"))
+                w.clock.now = maxOf(now, Instant.parse("2026-12-08T22:00:00Z"))
                 val vm = WorkoutSessionViewModel(w.sessions).apply { tickerEnabled = false }
                 vm.load(MfpRoute.WorkoutSession(workoutId = PULL1, memberId = GUILHERME))
                 SessionScreen({ WorkoutSessionScreen(vm) })
@@ -369,7 +381,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             SessionCase(listOf("RF-SAU-EXECUCAO-007", "RF-SAU-EXERCICIO-006", "RF-SAU-TREINO-007"), "resumo-treino-resumo", summary { prototypeSummary() }, sizes = all),
             SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-incompleto", summary(act = { askSave() }) { pendingSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-por-fazer", summary { pendingSummary() }),
-            SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-corrigir", summary(act = { editSet(0, 0) }) { prototypeSummary() }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-corrigir", summary(act = { editSet(3, 0) }) { prototypeSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-008"), "resumo-treino-descartar", summary(SummaryDialog.Discard) { prototypeSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-salvo", summary(act = { save() }) { prototypeSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-009"), "resumo-treino-sem-rede", summary(act = { w -> w.archive.online = false; save() }) { prototypeSummary() }),

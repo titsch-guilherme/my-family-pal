@@ -352,7 +352,8 @@ fun MfpSetRow(
     index: String,
     cells: List<MfpSetCell>,
     state: MfpSetState,
-    checkLabel: String,
+    /** Null: no check, as in a workout only shown, not started. */
+    checkLabel: String?,
     modifier: Modifier = Modifier,
     repsOnly: Boolean = false,
     record: String? = null,
@@ -384,7 +385,7 @@ fun MfpSetRow(
         SetGrid(Modifier.heightIn(min = 55.dp), repsOnly) { slot ->
             when (slot) {
                 0 -> Text(index, color = if (state == MfpSetState.Skipped) c.textDisabled else c.textPrimary, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold))
-                SLOT_CHECK -> if (trailing != null) trailing() else SetCheck(state, checkLabel, onCheck)
+                SLOT_CHECK -> if (trailing != null) trailing() else if (checkLabel != null) SetCheck(state, checkLabel, onCheck) else Spacer(Modifier.size(44.dp))
                 else -> {
                     val cell = cells.getOrNull(slot - 1)
                     if (cell != null) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -569,9 +570,9 @@ fun MfpRestTimer(
         modifier.fillMaxWidth()
             .shadow(12.dp, shape, ambientColor = Color(0x1F201F18), spotColor = Color(0x1F201F18))
             .background(bg, shape)
-            .padding(start = 16.dp, end = 16.dp, top = if (done) 16.dp else 14.5.dp, bottom = if (done) 16.dp else 13.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp)
             .semantics { if (done) liveRegion = LiveRegionMode.Assertive },
-        verticalArrangement = Arrangement.spacedBy(if (done) 6.dp else 14.dp),
+        verticalArrangement = Arrangement.spacedBy(if (done) 6.dp else 12.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             if (done) Spacer(Modifier.width(64.dp)) else RestAdjust(minusText, minusLabel, fg, onMinus)

@@ -179,7 +179,19 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
             }.onFailure { am.abandonAudioFocusRequest(focus) }
         }
 
-        /** The end of the rest with the app open, as the channel of the rest notification vibrates out of it. */
+        /**
+         * The end of the rest out of the app: the notification, which vibrates by its channel, and the sound. In silent
+         * mode Android mutes the vibration of notifications, so the app vibrates by itself (RN-SAU-EXECUCAO-013).
+         */
+        @SuppressLint("MissingPermission")
+        fun restEnded(context: Context, o: OngoingSession) {
+            if (inApp.value || !canNotify(context)) return
+            NotificationManagerCompat.from(context).notify(REST_ID, restDoneNotification(context, o))
+            if (soundOn(context)) play(context)
+            if (context.getSystemService(AudioManager::class.java)?.ringerMode == AudioManager.RINGER_MODE_SILENT) vibrate(context)
+        }
+
+        /** Vibrates as an alarm does: the person asked for it at the end of the rest, in silent mode too. */
         fun vibrate(context: Context) {
             val vibrator = if (Build.VERSION.SDK_INT >= 31) {
                 context.getSystemService(VibratorManager::class.java)?.defaultVibrator
@@ -189,9 +201,9 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
             if (vibrator?.hasVibrator() != true) return
             val effect = VibrationEffect.createWaveform(longArrayOf(0, 250, 150, 250), -1)
             if (Build.VERSION.SDK_INT >= 33) {
-                vibrator.vibrate(effect, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_NOTIFICATION))
+                vibrator.vibrate(effect, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_ALARM))
             } else {
-                @Suppress("DEPRECATION") vibrator.vibrate(effect, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build())
+                @Suppress("DEPRECATION") vibrator.vibrate(effect, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build())
             }
         }
 
@@ -280,10 +292,7 @@ class SessionForegroundWorker(context: Context, params: WorkerParameters) : Coro
                 val end = o.restEndsAt
                 if (end != null && end.toEpochMilli() - now.toEpochMilli() <= 3000 && alertedFor != end) {
                     alertedFor = end
-                    if (!AndroidRestAlerts.inApp.value && AndroidRestAlerts.canNotify(ctx)) {
-                        nm.notify(AndroidRestAlerts.REST_ID, AndroidRestAlerts.restDoneNotification(ctx, o))
-                        if (AndroidRestAlerts.soundOn(ctx)) AndroidRestAlerts.play(ctx)
-                    }
+                    AndroidRestAlerts.restEnded(ctx, o)
                 }
                 delay(1000)
             }
