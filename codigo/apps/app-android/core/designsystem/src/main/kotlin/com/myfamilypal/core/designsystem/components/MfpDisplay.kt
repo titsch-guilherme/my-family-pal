@@ -352,7 +352,8 @@ fun MfpListItemIcon(icon: ImageVector, modifier: Modifier = Modifier, module: Mf
 fun MfpDividedList(modifier: Modifier = Modifier, items: List<@Composable () -> Unit>) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
-    Column(modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).clip(shape)) {
+    // The 1 dp border takes room at the sides, as in CSS: a description breaks its line where the prototype does.
+    Column(modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).clip(shape).padding(horizontal = 1.dp)) {
         items.forEachIndexed { index, item ->
             if (index > 0) HorizontalDivider(color = c.borderDefault)
             item()

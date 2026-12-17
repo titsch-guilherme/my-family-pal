@@ -200,6 +200,26 @@ export const oneRepMaxApplies = (logType: LogType): boolean => logType === 'weig
 
 /* ---------------------------------------------------------------------------------------- records */
 
+/** The marks a new set has to beat (RN-SAU-EXERCICIO-007); a first session has none. */
+export interface PreviousBest {
+  readonly loadKg?: number;
+  readonly oneRmKg?: number;
+  readonly reps?: number;
+}
+
+/**
+ * Best marks of the finished sessions of an exercise. `ListPersonalRecords` is not enough for this: it only has what a
+ * second or later session beat, so the marks of the first one, which the second has to beat, are not there.
+ */
+export function previousBest(history: ReadonlyArray<ExerciseHistoryItem>): PreviousBest | null {
+  const sets = history.flatMap((item) => item.sets);
+  const top = (values: ReadonlyArray<number | null | undefined>) => Math.max(0, ...values.map((v) => v ?? 0));
+  const loadKg = top(sets.map((x) => x.loadKg));
+  const oneRmKg = top(sets.map(setOneRepMax));
+  const reps = top(sets.map((x) => x.reps));
+  return loadKg || reps ? { ...(loadKg ? { loadKg } : {}), ...(oneRmKg ? { oneRmKg } : {}), ...(reps ? { reps } : {}) } : null;
+}
+
 /**
  * Personal records of a member in an exercise (RN-SAU-EXERCICIO-007): heaviest set, best estimated 1RM, most reps in a
  * set and biggest session volume, each with the session where it was first reached. A record only counts from the

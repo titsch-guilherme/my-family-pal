@@ -9,6 +9,7 @@ import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** RF-SAU-EXECUCAO-007: the summary (ResumoTreino · resumo, incompleto). */
@@ -51,6 +52,8 @@ class RfSauExecucao007Test {
         for (i in 0..5) s = w.logAll(s, i)
         val vm = summaryVm(w)
         vm.open(s)
+        assertNull(vm.ui!!.dialog, "the last page opens without asking")
+        vm.askSave()
         assertEquals(SummaryDialog.Incomplete, vm.ui!!.dialog, "\"Concluir com 18 de 21 séries?\"")
         assertEquals(18 to 21, vm.ui!!.summary.doneSets to vm.ui!!.summary.totalSets)
         assertEquals(listOf("Tríceps corda"), vm.ui!!.summary.unfinished, "\"Faltam Tríceps corda.\"")

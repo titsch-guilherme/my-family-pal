@@ -12,7 +12,7 @@ atualizado: 2026-12-17
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (215)
+## Decisões de implementação perenes (217)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -215,6 +215,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-634 | Escolhas de implementação da primeira rodada do 00 confirmadas: | PRs 256, 259, 265 e 266 |
 | DEC-635 | Rodada r15 do módulo 00 aprovada, com a pergunta de descarte "Descartar o que você mudou?" | APP-P-17; RF-APP-TELA-002, RN-APP-TELA-006; `sheet.discardTitle`; telas DadosEConexao, NavegacaoPrincipal e… |
 | DEC-636 | As capturas com o teclado aberto, no Android e no iPhone, valem só como evidência, sem nota de aderência. | PQ-374; RF-APP-TELA-001 e 002; `so_evidencia` no roteiro de captura do 00; DEC-006 e DEC-039 |
+| DEC-637 | O ícone do app Android também muda com o tema, | Android; ADR-0080; PR 259 |
 | DEC-600 | Revisão de PR com skill, log no próprio PR e thread nova. | `AGENTS.md`, seção 7, regra 25; `.claude/skills/revisar-pr`; `08-governanca/atas-e-decisoes/revisoes-de-pr` |
 | DEC-601 | A thread de revisão pode mergear sozinha o PR que ela aprovou. | `AGENTS.md`, seção 7, regras 15 e 25; `.claude/skills/revisar-pr`, seção 7 |
 | DEC-602 | As imagens das auditorias de desenvolvimento ficam em `~/projects/my-family-pal-screenshots/`, no Mac do responsável, fora do repositório. | `06-qualidade/auditorias-de-desenvolvimento` (`auditoria_dev.py pasta-imagens`) |
@@ -223,6 +224,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-614 | O PR 267 fica como entrou, sem três rodadas seguidas no iPhone. | `revisoes-de-pr/pr-267.md` |
 | DEC-616 | `RenewInvite` e `CreateAccountLinkInvite` listam também `EVT-InviteExpired`, com a nota "quando o convite anterior já venceu". | `codigo/contratos/family/commands/`; `catalogo-identidade-familia.md`; PQ-372 |
 | DEC-641 | A tela em inglês da busca de exercícios está aprovada. | RF-SAU-EXERCICIO-001; protótipo `BibliotecaExercicios`; PR 264; DIV-169 |
+| DEC-642 | Três desenhos de treino aprovados. | RF-SAU-TREINO-012; RF-SAU-EXERCICIO-005, -006; protótipos `TreinosPlano`, `BibliotecaExercicios`, `ExecucaoTreino` |
 | DEC-660 | As validações de código e de qualidade são por capacidade; a auditoria de requisito continua por módulo. Palavras dele: "as threads continuam trabalhando por modulo, mas as… | ADR-0081; `auditoria_dev.py gate`; `AGENTS.md`, regras 18 e 22 |
 | DEC-661 | No portão de código, só os RFs que o PR toca bloqueiam | ADR-0081, itens 3 e 4; `auditoria_dev.py gate` |
 | DEC-662 | A dívida antiga do RF tocado bloqueia o PR nos componentes que ele muda, e a thread do PR resolve; o caso planejado para E2E que ainda não tem jornada só bloqueia o portão de… | ADR-0081, item 4; `auditoria_dev.py gate` |

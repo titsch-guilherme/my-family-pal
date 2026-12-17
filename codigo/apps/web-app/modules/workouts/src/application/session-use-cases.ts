@@ -2,10 +2,11 @@
 // a set (and start the rest), change the session (sets, exercises, notes, rest), finish, discard, and what the
 // history sheet and the swap/add sheet need.
 
+import { previousBest, type PreviousBest } from '../domain/exercises.ts';
 import type { HouseholdGateway } from '../domain/household-gateway.ts';
 import type { LibraryGateway } from '../domain/library-gateway.ts';
 import { resumeWorkout } from '../domain/session-pause.ts';
-import { suggestLoad, type LoadSuggestion } from '../domain/load-suggestion.ts';
+import { lastNoteOf, suggestLoad, type LoadSuggestion } from '../domain/load-suggestion.ts';
 import type { Member } from '../domain/workouts.ts';
 import { afterLog, isFinished, logSet, withWorkoutSupersets, weighted, type ActiveSession, type FinishOptions, type SessionExercise, type SessionSet } from '../domain/session.ts';
 import type { SessionDevice } from '../domain/session-device.ts';
@@ -23,6 +24,13 @@ const newSessionId = (): string => globalThis.crypto.randomUUID();
 const ended = new Map<string, number>();
 
 /**
+ * Sessions this visit started, by member, as they were last saved. The read that says which one is in progress is
+ * eventual too: the list opened right after leaving a workout just started did not show it (E2E journey 06 against dev,
+ * 2026-12-17). While it says there is none, this one counts, for the same window as `ended`.
+ */
+const started = new Map<string, { readonly session: ActiveSession; readonly until: number }>();
+
+/**
  * Changes on their way to the service, by member. Kept for the page, as `ended`: the person may leave the session (the
  * exercise detail, the list) before the last change got there and come back to a new screen, which must not read the
  * session as it was before (RF-SAU-EXECUCAO-005 C08).
@@ -32,6 +40,7 @@ const saving = new Map<string, Promise<unknown>>();
 /** A new page starts with nothing ended nor on its way (the tests render one page after another in the same process). */
 export const forgetEndedSessions = (): void => {
   ended.clear();
+  started.clear();
   saving.clear();
 };
 
@@ -42,7 +51,14 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
   const iso = () => new Date(household.now()).toISOString();
   const end = <R>(s: ActiveSession, result: R): R => {
     ended.set(s.sessionId, household.now() + ENDED_HOLD_MS);
+    started.delete(s.memberId);
     return result;
+  };
+  /** Keeps what was saved of a session started in this visit. */
+  const kept = (s: ActiveSession): ActiveSession => {
+    const mine = started.get(s.memberId);
+    if (mine?.session.sessionId === s.sessionId) started.set(s.memberId, { ...mine, session: s });
+    return s;
   };
   return {
     getHousehold: household.getHousehold,
@@ -52,7 +68,9 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     async getActiveSession(memberId: string, call?: Call): Promise<ActiveSession | null> {
       await saving.get(memberId);
       const read = await session.getActiveSession(memberId, call);
-      return read && (ended.get(read.sessionId) ?? 0) > household.now() ? null : read;
+      if (read) return (ended.get(read.sessionId) ?? 0) > household.now() ? null : read;
+      const mine = started.get(memberId);
+      return mine && mine.until > household.now() ? mine.session : null;
     },
 
     /** Runs the changes of a member's session one after the other (each one starts from what the previous one saved). */
@@ -66,7 +84,11 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     preview: session.previewSession,
 
     /** RF-SAU-EXECUCAO-001: from the plan's next day, any workout of the member, or empty (`null`, treino livre). */
-    startSession: (memberId: string, workoutId: string | null) => session.startSession(memberId, workoutId, newSessionId()),
+    startSession: async (memberId: string, workoutId: string | null): Promise<ActiveSession> => {
+      const s = await session.startSession(memberId, workoutId, newSessionId());
+      started.set(memberId, { session: s, until: household.now() + ENDED_HOLD_MS });
+      return s;
+    },
 
     /**
      * RF-SAU-EXECUCAO-002, -004: logs the values shown, moves on (superset: no rest until the last) and starts the rest.
@@ -88,7 +110,7 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     corrected: (s: ActiveSession, exercise: number, set: number, values: SessionSet): ActiveSession => ({ ...logSet(s, exercise, set, values, iso()), lastActivityAt: iso() }),
 
     /** Sends a set logged or corrected, which the screen already shows, and the draft that follows it. */
-    saveSet: async (s: ActiveSession, exercise: number, set: number): Promise<ActiveSession> => session.saveDraft(await session.logSet(s, exercise, set)),
+    saveSet: async (s: ActiveSession, exercise: number, set: number): Promise<ActiveSession> => kept(await session.saveDraft(await session.logSet(s, exercise, set))),
 
     /**
      * The supersets of the workout now, over the session (DEC-524): made or undone in the workout while the session is
@@ -105,7 +127,7 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     },
 
     /** Any other change of the session (sets, exercises, notes, exercise on screen, rest): saved as the draft. */
-    change: (s: ActiveSession) => session.saveDraft({ ...s, lastActivityAt: iso() }),
+    change: async (s: ActiveSession) => kept(await session.saveDraft({ ...s, lastActivityAt: iso() })),
 
     /** RF-SAU-EXECUCAO-008: saves (idempotent by session); offline it stays "Não sincronizada" (RF-SAU-EXECUCAO-009). */
     finish: async (s: ActiveSession, options: Omit<FinishOptions, 'finishedAt'>) => end(s, await session.finishSession(s, { ...options, finishedAt: iso() })),
@@ -142,15 +164,22 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     },
 
     /**
-     * RF-SAU-EXECUCAO-012: raise, keep or lower the load, from the last sessions; none for a dependent
-     * (RN-SAU-EXECUCAO-015), without load, or when the history cannot be read.
+     * What the last sessions of the exercise tell the one in progress; nothing when the history cannot be read.
+     * - `note`: "Nota da última vez" (RF-SAU-EXECUCAO-006 C01).
+     * - `suggestion`: raise, keep or lower the load (RF-SAU-EXECUCAO-012); none for a dependent (RN-SAU-EXECUCAO-015)
+     *   or without load.
+     * - `best`: the marks a set has to beat to be a record (RF-SAU-EXERCICIO-006).
      */
-    async loadSuggestion(member: Member, ex: SessionExercise, call?: Call): Promise<LoadSuggestion | null> {
-      if (member.kind === 'dependent' || !weighted(ex)) return null;
+    async lastTime(member: Member, ex: SessionExercise, call?: Call): Promise<LastTime> {
       try {
-        return suggestLoad(await session.exerciseHistory(member.memberId, ex.exerciseId, call), ex.sets.map((x) => x.reps), ex.equipment);
+        const history = await session.exerciseHistory(member.memberId, ex.exerciseId, call);
+        return {
+          note: lastNoteOf(history),
+          best: previousBest(history),
+          suggestion: member.kind === 'dependent' || !weighted(ex) ? null : suggestLoad(history, ex.sets.map((x) => x.reps), ex.equipment),
+        };
       } catch {
-        return null;
+        return { note: null, best: null, suggestion: null };
       }
     },
 
@@ -161,6 +190,12 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
       return (await session.exerciseChoices(s.memberId, exerciseId, text, call)).filter((c) => !inSession.has(c.exercise.exerciseId));
     },
   };
+}
+
+export interface LastTime {
+  readonly note: string | null;
+  readonly best: PreviousBest | null;
+  readonly suggestion: LoadSuggestion | null;
 }
 
 export type SessionUseCases = ReturnType<typeof createSessionUseCases>;

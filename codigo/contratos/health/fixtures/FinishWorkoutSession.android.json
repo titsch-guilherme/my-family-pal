@@ -10,6 +10,7 @@
         "exerciseId": "barbell-bench-press",
         "sets": [
           { "setIndex": 0, "reps": 10, "loadKg": 60, "completedAt": "2026-12-08T10:05:00Z" },
+          { "setIndex": 1, "reps": 10, "loadKg": 60 },
           { "setIndex": 2, "reps": 8, "loadKg": 62.5, "completedAt": "2026-12-08T10:12:00Z" }
         ],
         "restSeconds": 90

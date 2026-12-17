@@ -173,7 +173,7 @@ class HttpHealthStoreTest {
         assertEquals("agg-1", created.id)
         assertEquals("device-1", command("CreateWorkout").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
         val groups = command("CreateWorkout").body!!.jsonObject["exercises"].toString()
-        assertTrue("\"supersetGroup\":1" in groups && "\"loadKg\":22.3" in groups, groups)
+        assertTrue("\"supersetGroup\":1" in groups && "\"loadKg\":22.25" in groups, groups)
         r.save(created.copy(name = "Push B")).ok()
         assertValid("UpdateWorkout")
         r.delete("agg-1").ok()
@@ -247,7 +247,7 @@ class HttpHealthStoreTest {
         assertValid("FinishWorkoutSession")
         val sent = command("FinishWorkoutSession")
         assertEquals(fixtureSession.id, sent.request.headers[MfpHeaders.IDEMPOTENCY_KEY])
-        val sets = sent.body!!.jsonObject["exercises"]!!.jsonArray.sumOf { it.jsonObject["sets"]!!.jsonArray.size }
+        val sets = sent.body!!.jsonObject["exercises"]!!.jsonArray.sumOf { e -> e.jsonObject["sets"]!!.jsonArray.count { "completedAt" in it.jsonObject } }
         assertEquals(fixtureSession.exercises.sumOf { e -> e.sets.count { it.done } }, sets, "every set logged offline went")
     }
 
@@ -295,9 +295,11 @@ class HttpHealthStoreTest {
     }
 
     @Test
-    fun `cr01 SAU-001 SAU-010 only done sets go, each with its own position and when it was logged`() {
+    fun `cr01 SAU-001 SAU-010 every set goes with its own position, and only the done ones say when they were logged`() {
         val sets = HttpSessionArchive.body(fixtureSession)["exercises"]!!.let { it as kotlinx.serialization.json.JsonArray }[0].jsonObject["sets"].toString()
-        assertTrue("\"setIndex\":0" in sets && "\"setIndex\":2" in sets && "\"setIndex\":1" !in sets, sets)
+        assertTrue(listOf(0, 1, 2).all { "\"setIndex\":$it" in sets }, sets)
+        assertEquals(2, sets.split("\"completedAt\"").size - 1, "the set not done goes without the time (DIV-165): $sets")
+        assertTrue("\"loadKg\":60," in sets && "\"loadKg\":62.5" in sets, sets)
         assertTrue("\"completedAt\":\"2026-12-08T10:12:00Z\"" in sets, sets)
     }
 

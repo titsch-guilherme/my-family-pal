@@ -21,6 +21,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -41,11 +45,20 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -53,10 +66,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -227,11 +242,14 @@ fun MfpSegmented(
 
 // ---------------------------------------------------------------------------------------------- StepProgress
 
-enum class MfpStepState { Todo, Done, Current, Skipped }
+/** `Partial`: some sets logged and some still to do, half filled so it does not depend on the color alone. */
+enum class MfpStepState { Todo, Done, Current, Skipped, Partial }
 
 /**
  * StepProgress: one 4 dp segment per exercise of the session (6 dp for the current one), 4 dp apart, inside a 24 dp
- * touch row; done in `success-fg`, current in `action-primary-bg`, skipped dashed. `label` goes below (12 sp).
+ * touch row; done in `success-fg`, current in `action-primary-bg`, skipped dashed, with something logged half filled. `label` goes below (12 sp). With
+ * [summaryLabel] the last segment is the summary of the session: short (24 dp) and outlined; [onSelect] gets
+ * `steps.size` for it.
  */
 @Composable
 fun MfpStepProgress(
@@ -240,18 +258,30 @@ fun MfpStepProgress(
     label: String? = null,
     stepLabel: (Int) -> String = { "${it + 1}" },
     onSelect: ((Int) -> Unit)? = null,
+    summaryLabel: String? = null,
+    summaryCurrent: Boolean = false,
+    /** Without a session started there is no summary to open. */
+    summaryEnabled: Boolean = true,
 ) {
     val c = MfpTheme.colors
     Column(modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            steps.forEachIndexed { i, s ->
+            val all = if (summaryLabel == null) steps else steps + if (summaryCurrent) MfpStepState.Current else MfpStepState.Todo
+            all.forEachIndexed { i, s ->
+                val summary = i == steps.size
                 Box(
                     Modifier
-                        .weight(1f)
+                        .then(if (summary) Modifier.width(24.dp) else Modifier.weight(1f))
                         .height(24.dp)
-                        .then(if (onSelect != null) Modifier.clickable(role = Role.Button) { onSelect(i) } else Modifier)
-                        .semantics { contentDescription = stepLabel(i); if (s == MfpStepState.Current) selected = true }
+                        .then(if (onSelect != null) Modifier.clickable(enabled = !summary || summaryEnabled, role = Role.Button) { onSelect(i) } else Modifier)
+                        .semantics { contentDescription = if (summary) summaryLabel.orEmpty() else stepLabel(i); if (s == MfpStepState.Current) selected = true }
                         .drawBehind {
+                            if (summary && !summaryCurrent) {
+                                val line = 1.5.dp.toPx()
+                                val box = Size(size.width - line, 6.dp.toPx() - line)
+                                drawRoundRect(c.borderStrong, Offset(line / 2, 9.dp.toPx() + line / 2), box, CornerRadius(box.height / 2, box.height / 2), style = Stroke(line))
+                                return@drawBehind
+                            }
                             val h = (if (s == MfpStepState.Current) 6.dp else 4.dp).toPx()
                             val top = 10.dp.toPx() - (if (s == MfpStepState.Current) 1.dp.toPx() else 0f)
                             when (s) {
@@ -263,6 +293,10 @@ fun MfpStepProgress(
                                         drawRect(c.borderStrong, Offset(x, top), Size(minOf(on, size.width - x), h))
                                         x += on + gap
                                     }
+                                }
+                                MfpStepState.Partial -> {
+                                    drawRoundRect(c.progressTrack, Offset(0f, top), Size(size.width, h), CornerRadius(h / 2, h / 2))
+                                    clipRect(right = size.width / 2) { drawRoundRect(c.successFg, Offset(0f, top), Size(size.width, h), CornerRadius(h / 2, h / 2)) }
                                 }
                                 else -> drawRoundRect(
                                     when (s) {
@@ -296,6 +330,10 @@ data class MfpSetCell(
     val decimal: Boolean = false,
     val label: String? = null,
     val onSubmit: (() -> Unit)? = null,
+    /** The keyboard was closed with the field in focus, without its send key. */
+    val onDismiss: (() -> Unit)? = null,
+    /** Takes the focus when the row opens (a set just added that is the current one). */
+    val autoFocus: Boolean = false,
 )
 
 /**
@@ -321,7 +359,8 @@ fun MfpSetRow(
     index: String,
     cells: List<MfpSetCell>,
     state: MfpSetState,
-    checkLabel: String,
+    /** Null: no check, as in a workout only shown, not started. */
+    checkLabel: String?,
     modifier: Modifier = Modifier,
     repsOnly: Boolean = false,
     record: String? = null,
@@ -357,7 +396,7 @@ fun MfpSetRow(
         SetGrid(Modifier.heightIn(min = 55.dp), repsOnly) { slot ->
             when (slot) {
                 0 -> Text(index, color = if (state == MfpSetState.Skipped) c.textDisabled else c.textPrimary, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold))
-                SLOT_CHECK -> if (trailing != null) trailing() else SetCheck(state, checkLabel, onCheck)
+                SLOT_CHECK -> if (trailing != null) trailing() else if (checkLabel != null) SetCheck(state, checkLabel, onCheck) else Spacer(Modifier.size(44.dp))
                 else -> {
                     val cell = cells.getOrNull(slot - 1)
                     if (cell != null) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -411,6 +450,10 @@ private fun SetInput(cell: MfpSetCell) {
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     MfpTrackTyped(cell.value, focused)
+    val requester = remember { FocusRequester() }
+    val focus = Modifier.focusRequester(requester)
+    LaunchedEffect(cell.autoFocus) { if (cell.autoFocus) requester.requestFocus() }
+    KeyboardClosed(focused) { cell.onDismiss?.invoke() }
     BasicTextField(
         value = cell.value,
         onValueChange = change,
@@ -420,9 +463,30 @@ private fun SetInput(cell: MfpSetCell) {
         cursorBrush = SolidColor(c.textPrimary),
         keyboardOptions = KeyboardOptions(keyboardType = if (cell.decimal) KeyboardType.Decimal else KeyboardType.Number, imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { cell.onSubmit?.invoke() }),
-        modifier = box.semantics { if (cell.label != null) contentDescription = cell.label },
+        modifier = box.then(focus).semantics { if (cell.label != null) contentDescription = cell.label },
         decorationBox = { inner -> Box(Modifier.padding(horizontal = 9.5.dp), contentAlignment = Alignment.CenterStart) { inner() } },
     )
+}
+
+/** Calls [onClosed] when the keyboard that was open for the field in focus closes, and gives the focus up. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun KeyboardClosed(focused: Boolean, onClosed: () -> Unit) {
+    val visible = WindowInsets.isImeVisible
+    val closed by rememberUpdatedState(onClosed)
+    val manager = LocalFocusManager.current
+    var opened by remember { mutableStateOf(false) }
+    LaunchedEffect(visible, focused) {
+        when {
+            !focused -> opened = false
+            visible -> opened = true
+            opened -> {
+                opened = false
+                manager.clearFocus()
+                closed()
+            }
+        }
+    }
 }
 
 @Composable
@@ -455,16 +519,32 @@ fun MfpRecordPill(text: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** "+ Adicionar série" row at the end of the set table (48 dp, 15 sp semibold in `action-primary-bg`). */
+/**
+ * "+ Adicionar série" row at the end of the set table (48 dp, 15 sp semibold in `action-primary-bg`). With [removeText],
+ * "− Remover série" shares the row.
+ */
 @Composable
-fun MfpSetTableAdd(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun MfpSetTableAdd(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, removeText: String? = null, onRemove: () -> Unit = {}) {
     val c = MfpTheme.colors
-    Column(modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick)) {
+    Column(modifier.fillMaxWidth()) {
         HorizontalDivider(color = c.borderDefault)
-        Row(Modifier.fillMaxWidth().heightIn(min = 47.dp).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(MfpGlyphs.Add, contentDescription = null, tint = c.actionPrimaryBg, modifier = Modifier.size(20.dp))
-            Text(text, color = c.actionPrimaryBg, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold))
+        Row(Modifier.fillMaxWidth()) {
+            SetTableAction(MfpGlyphs.Add, text, onClick, Modifier.weight(1f))
+            if (removeText != null) SetTableAction(MfpHealthGlyphs.Minus, removeText, onRemove, Modifier.weight(1f))
         }
+    }
+}
+
+@Composable
+private fun SetTableAction(icon: ImageVector, text: String, onClick: () -> Unit, modifier: Modifier) {
+    val c = MfpTheme.colors
+    Row(
+        modifier.clickable(role = Role.Button, onClick = onClick).heightIn(min = 47.dp).padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, contentDescription = null, tint = c.actionPrimaryBg, modifier = Modifier.size(20.dp))
+        Text(text, color = c.actionPrimaryBg, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold))
     }
 }
 
@@ -473,7 +553,8 @@ fun MfpSetTableAdd(text: String, onClick: () -> Unit, modifier: Modifier = Modif
 /**
  * RestTimer: rest panel anchored above the ActionDock. `bg-brand` with `text-on-brand` (calm, not urgency), radius 20 on
  * the top corners, ±15 s outlined pills (64 × 48), "DESCANSO" overline, Fraunces 48 time, next set, and the 4 dp track
- * with the remaining fraction. `done` switches to `success-bg/fg` and announces it.
+ * with the remaining fraction. `done` switches to `success-bg/fg` and announces it. Under the track, [pauseText]
+ * ("Pausar", or "Retomar" while [paused], with the time dimmed) and [keepText] ("Usar 1:15 sempre", after ±15 s).
  */
 @Composable
 fun MfpRestTimer(
@@ -489,6 +570,11 @@ fun MfpRestTimer(
     modifier: Modifier = Modifier,
     next: String? = null,
     done: Boolean = false,
+    paused: Boolean = false,
+    pauseText: String? = null,
+    onTogglePause: () -> Unit = {},
+    keepText: String? = null,
+    onKeep: () -> Unit = {},
     shape: RoundedCornerShape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
     /** One line with the time and [skipText], while the keyboard is open (RN-APP-TELA-003). The count goes on. */
     oneLine: Boolean = false,
@@ -518,15 +604,15 @@ fun MfpRestTimer(
         modifier.fillMaxWidth()
             .shadow(12.dp, shape, ambientColor = Color(0x1F201F18), spotColor = Color(0x1F201F18))
             .background(bg, shape)
-            .padding(start = 16.dp, end = 16.dp, top = if (done) 16.dp else 14.5.dp, bottom = if (done) 16.dp else 13.dp)
+            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp)
             .semantics { if (done) liveRegion = LiveRegionMode.Assertive },
-        verticalArrangement = Arrangement.spacedBy(if (done) 6.dp else 14.dp),
+        verticalArrangement = Arrangement.spacedBy(if (done) 6.dp else 12.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             if (done) Spacer(Modifier.width(64.dp)) else RestAdjust(minusText, minusLabel, fg, onMinus)
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(label.uppercase(), color = fg.copy(alpha = 0.85f), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
-                Text(time, color = fg, textAlign = TextAlign.Center, style = MaterialTheme.typography.displayLarge.copy(fontSize = 48.sp, lineHeight = if (done) 50.4.sp else 45.sp, fontFeatureSettings = "tnum"))
+                Text(time, color = if (paused) fg.copy(alpha = 0.7f) else fg, textAlign = TextAlign.Center, style = MaterialTheme.typography.displayLarge.copy(fontSize = 48.sp, lineHeight = if (done) 50.4.sp else 45.sp, fontFeatureSettings = "tnum"))
                 if (next != null) Text(next, color = fg.copy(alpha = 0.9f), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Normal), modifier = Modifier.padding(top = if (done) 2.dp else 0.dp))
             }
             if (done) Spacer(Modifier.width(64.dp)) else RestAdjust(plusText, plusLabel, fg, onPlus)
@@ -534,6 +620,24 @@ fun MfpRestTimer(
         if (!done) Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(fg.copy(alpha = 0.25f))) {
             Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(4.dp).background(fg))
         }
+        if (!done && (pauseText != null || keepText != null)) {
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (pauseText != null) RestAction(pauseText, if (paused) MfpHealthGlyphs.Play else MfpHealthGlyphs.Pause, fg, onTogglePause)
+                if (keepText != null) RestAction(keepText, null, fg, onKeep)
+            }
+        }
+    }
+}
+
+@Composable
+private fun RestAction(text: String, icon: ImageVector?, color: Color, onClick: () -> Unit) {
+    Row(
+        Modifier.heightIn(min = 48.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon != null) Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
+        Text(text, color = color, style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 16.8.sp, fontWeight = FontWeight.Bold))
     }
 }
 
@@ -706,6 +810,9 @@ object MfpHealthGlyphs {
     val Barbell: ImageVector by lazy { mfpStrokeIcon("Barbell", "M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19") }
     val Cable: ImageVector by lazy { mfpStrokeIcon("Cable", "M6 3v18M6 5h10M16 5v6M14 11h4v3h-4z") }
     val Bodyweight: ImageVector by lazy { mfpStrokeIcon("Bodyweight", "M12 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M12 8.5v6.5M7.5 11h9M9 21l3-6 3 6") }
+    val Minus: ImageVector by lazy { mfpStrokeIcon("Minus", "M5 12h14") }
+    val Pause: ImageVector by lazy { mfpStrokeIcon("Pause", "M9 5v14M15 5v14") }
+    val Play: ImageVector by lazy { mfpStrokeIcon("Play", "M8 5l11 7-11 7z") }
     val More: ImageVector by lazy { mfpStrokeIcon("More", "M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM12 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z") }
 }
 

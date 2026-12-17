@@ -16,13 +16,13 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -32,6 +32,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
@@ -42,20 +45,31 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -83,8 +97,6 @@ import com.myfamilypal.core.designsystem.components.MfpSetState
 import com.myfamilypal.core.designsystem.components.MfpSetTableAdd
 import com.myfamilypal.core.designsystem.components.MfpSetTableHead
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
-import com.myfamilypal.core.designsystem.components.MfpStepProgress
-import com.myfamilypal.core.designsystem.components.MfpStepState
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -108,13 +120,15 @@ import com.myfamilypal.feature.workouts.adapters.inbound.joinedList
 import com.myfamilypal.feature.workouts.domain.ExerciseQuery
 import com.myfamilypal.feature.workouts.domain.ExerciseSearch
 import com.myfamilypal.feature.workouts.domain.Exercise
-import com.myfamilypal.core.designsystem.components.MfpDividedList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
-import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.Strength
+import com.myfamilypal.feature.workouts.domain.session.LoadChange
+import com.myfamilypal.feature.workouts.domain.session.LoadSuggestion
 import com.myfamilypal.feature.workouts.domain.session.SessionExercise
+import com.myfamilypal.feature.workouts.domain.session.SessionPause
+import com.myfamilypal.feature.workouts.domain.session.SessionRest
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import com.myfamilypal.feature.workouts.domain.session.SessionSet
 
@@ -159,7 +173,7 @@ fun WorkoutSessionScreen(vm: WorkoutSessionViewModel) {
                 }
                 is SessionEffect.Removed -> {
                     val r = snackbar.showSnackbar(removedText.replace("%d", e.setNumber.toString()), undo, duration = SnackbarDuration.Short)
-                    if (r == SnackbarResult.ActionPerformed) vm.undo(e.undo)
+                    if (r == SnackbarResult.ActionPerformed) vm.undo(e)
                 }
             }
         }
@@ -179,6 +193,7 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
     val c = MfpTheme.colors
     val s = ui.session
     val navigator = LocalMfpNavigator.current
+    val started = !ui.preview
     val e = s.currentExercise
     val compact = mfpCompactWindow()
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
@@ -204,11 +219,12 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 val name = if (s.free) stringResource(R.string.workouts_free_workout) else if (ui.context.guardian) stringResource(R.string.health_join_dot, s.workoutName, ui.context.member.name) else s.workoutName
                 Text(name, color = c.textPrimary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.SemiBold), modifier = Modifier.semantics { heading() })
-                Text(stringResource(R.string.session_elapsed, elapsed(s.startedAt, ui.now)), color = c.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"))
+                if (started) WorkoutClock(ui, vm::toggleWorkout)
+                else Text(stringResource(R.string.session_overview, s.exercises.size, s.exercises.sumOf { it.sets.size }), color = c.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.SemiBold))
             }
-            MfpIconButton(WorkoutGlyphs.MoreHorizontal, stringResource(R.string.session_exercise_actions), vm::openMenu)
+            MfpIconButton(WorkoutGlyphs.MoreHorizontal, stringResource(R.string.session_exercise_actions), vm::openMenu, enabled = e != null)
         }
-        // ex-progress: one segment per exercise; the label says where we are.
+        // ex-progress: one segment per exercise and the summary; ex-nav: the same moves without the gesture.
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp)) {
             val label = if (s.exercises.isEmpty()) {
                 stringResource(R.string.health_join_dot, stringResource(R.string.workouts_free_workout), stringResource(R.string.session_no_exercises_yet))
@@ -217,32 +233,15 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
                 val skipped = s.exercises.take(s.current).lastOrNull { it.skipped }
                 if (skipped != null) stringResource(R.string.health_join_dot, step, stringResource(R.string.session_skipped, skipped.item.name)) else step
             }
-            if (s.exercises.isNotEmpty()) {
-                val steps = s.exercises.mapIndexed { i, x ->
-                    when {
-                        i == s.current -> MfpStepState.Current
-                        x.skipped -> MfpStepState.Skipped
-                        x.finished -> MfpStepState.Done
-                        else -> MfpStepState.Todo
-                    }
-                }
-                val stepItem = stringResource(R.string.session_step_item)
-                val stepCurrent = stringResource(R.string.session_step_item_current)
-                val stepDone = stringResource(R.string.session_step_item_done)
-                MfpStepProgress(
-                    steps,
-                    label = label,
-                    stepLabel = { i ->
-                        val f = when (steps[i]) { MfpStepState.Current -> stepCurrent; MfpStepState.Done -> stepDone; else -> stepItem }
-                        f.format(i + 1, s.exercises.size, s.exercises[i].item.name)
-                    },
-                    onSelect = vm::goTo,
-                )
-            } else {
-                Text(label, color = c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Normal), modifier = Modifier.padding(top = 4.dp))
+            if (s.exercises.isNotEmpty()) SessionSteps(s, s.current, label = null, started = started, onSelect = vm::goTo)
+            val last = s.current >= s.exercises.lastIndex
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                MfpIconButton(MfpIcons.ChevronLeft, stringResource(R.string.session_previous_exercise), vm::previousExercise, enabled = s.current > 0)
+                Text(label, Modifier.weight(1f), color = c.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium))
+                MfpIconButton(MfpIcons.ChevronRight, stringResource(if (last && started) R.string.session_summary_page else R.string.session_next_exercise), vm::nextExercise, enabled = s.exercises.isNotEmpty() && (started || !last))
             }
         }
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().swipePages(vm::previousExercise, vm::nextExercise), contentAlignment = Alignment.TopCenter) {
             val wide = maxWidth >= 840.dp
             Row(
                 // ex-wrap: the side list takes the screen margin on the end (r12).
@@ -262,10 +261,37 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
                         ExerciseBlock(ui, e, vm)
                     }
                 }
-                if (wide && s.exercises.isNotEmpty()) SidePanel(ui, Modifier.width(360.dp).padding(top = 25.dp))  // ex-side margin-top 16 below the section start (the header sits 9 lower)
+                // Not in a free workout nor in a dependent's session, as the prototype.
+                if (wide && !s.free && !ui.context.guardian) SidePanel(ui, Modifier.width(360.dp).padding(top = 25.dp))  // ex-side margin-top 16 below the section start (the header sits 9 lower)
             }
         }
         Bottom(ui, vm, compact)
+    }
+}
+
+/** The clock of the workout: a tap pauses it, with the rest, and another resumes it (RF-SAU-EXECUCAO-011). */
+@Composable
+private fun WorkoutClock(ui: SessionScreenUi, onToggle: () -> Unit) {
+    val c = MfpTheme.colors
+    val paused = ui.session.paused
+    val time = elapsed(SessionPause.elapsedMillis(ui.session, ui.now))
+    val fg = if (paused) c.warningFg else c.textSecondary
+    val action = stringResource(if (paused) R.string.session_resume_workout else R.string.session_pause_workout)
+    val state = stringResource(R.string.session_paused)
+    Row(
+        Modifier.clip(CircleShape).background(if (paused) c.warningBg else Color.Transparent, CircleShape)
+            .clickable(role = Role.Button, onClickLabel = action, onClick = onToggle)
+            .semantics { if (paused) { stateDescription = state; liveRegion = LiveRegionMode.Polite } }
+            .heightIn(min = 44.dp).padding(horizontal = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(if (paused) MfpHealthGlyphs.Play else MfpHealthGlyphs.Pause, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
+        Text(
+            stringResource(if (paused) R.string.session_paused_at else R.string.session_elapsed, time),
+            color = fg,
+            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
+        )
     }
 }
 
@@ -274,12 +300,15 @@ private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSe
     val c = MfpTheme.colors
     val s = ui.session
     val block = SessionRules.blockOf(s, s.current)
-    if (block.size > 1) {
-        // ex-ss: the superset and its summed rest.
+    // With every set done there is nothing to alternate.
+    val superset = block.size > 1 && block.any { !s.exercises[it].finished }
+    if (superset) {
+        // ex-ss: the superset and its summed rest. On the last of the group, the one before it comes first.
         val names = block.map { s.exercises[it].item.name }
         val pos = block.indexOf(s.current) + 1
-        val text = stringResource(R.string.session_superset_banner, pos, block.size, names[pos - 1], names.last(), clock(block.sumOf { s.exercises[it].item.restSeconds }))
-        val strong = names[pos - 1]
+        val before = names[(pos - 1).coerceAtMost(names.size - 2)]
+        val text = stringResource(R.string.session_superset_banner, pos, block.size, before, names.last(), clock(block.sumOf { s.exercises[it].item.restSeconds }))
+        val strong = before
         Text(
             bold(text, strong),
             color = c.textPrimary,
@@ -291,31 +320,96 @@ private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSe
         )
     }
     // ex-head: the glyph on the module tile, the name and the meta.
-    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = if (block.size > 1) 10.dp else 18.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = if (superset) 10.dp else 17.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(72.dp).background(c.moduleSaudeBg, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
             Icon(exerciseGlyph(e.item.equipment, e.item.logType), contentDescription = null, tint = c.moduleSaudeFg, modifier = Modifier.size(40.dp))
         }
-        Column(Modifier.weight(1f)) {
-            Text(e.item.name, color = c.textPrimary, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 24.sp, lineHeight = mfpLineHeight(27.6f)), modifier = Modifier.semantics { heading() })
+        // Compose sets the Fraunces line 2 dp lower than the browser.
+        Column(Modifier.weight(1f).offset(y = (-2).dp)) {
+            ExerciseName(e.item.name, vm::openDetail)
             Text(exerciseLine(e, ui.catalog?.vocabulary), color = c.textSecondary, style = bodySmall, modifier = Modifier.padding(top = 4.dp))
         }
     }
-    FlowRow(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = if (e.lastNote != null && !ui.context.guardian) 4.dp else 0.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        MfpChip(stringResource(R.string.session_rest_chip, clock(e.item.restSeconds)), icon = WorkoutGlyphs.Clock)
+    val started = !ui.preview
+    FlowRow(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 11.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        MfpChip(stringResource(R.string.session_rest_chip, clock(e.item.restSeconds)), icon = WorkoutGlyphs.Clock, enabled = started, onClick = vm::openRest)
         MfpChip(stringResource(R.string.session_history), icon = SessionGlyphs.Chart, onClick = vm::openHistory)
-        MfpChip(stringResource(R.string.health_note), icon = SessionGlyphs.Note, onClick = vm::openNote)
+        MfpChip(stringResource(R.string.health_note), icon = SessionGlyphs.Note, enabled = started, onClick = vm::openNote)
+        if (started) MfpChip(stringResource(R.string.session_skip_exercise), icon = SessionGlyphs.Skip, onClick = vm::skipExercise)
     }
+    ui.suggestion?.let { LoadTip(it, usable = e.sets.any { set -> set.loadKg != it.loadKg }, onUse = vm::useSuggestion) }
     if (e.lastNote != null && !ui.context.guardian) {
         val full = stringResource(R.string.session_last_note, e.lastNote)
         val label = full.substring(0, full.indexOf(e.lastNote).coerceAtLeast(0)).trimEnd()
-        Text(
-            bold(full, label),
-            color = c.textSecondary,
-            style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal),
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp).fillMaxWidth().background(c.bgSubtle, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 7.dp),
-        )
+        NoteBox(bold(full, label))
     }
-    SetTable(ui, e, vm, top = if (e.lastNote != null && !ui.context.guardian) 8.dp else 0.dp)
+    e.note?.let { NoteBox(buildAnnotatedString { append(stringResource(R.string.health_note_ref, it)) }) }
+    SetTable(ui, e, vm, top = if (e.lastNote != null && !ui.context.guardian || e.note != null) 5.dp else 0.dp)
+}
+
+/** The name opens the detail of the exercise; the underline (1 dp, 4 dp below the text, `border-strong`) says it is a link. */
+@Composable
+private fun ExerciseName(name: String, onClick: () -> Unit) {
+    val c = MfpTheme.colors
+    var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+    Text(
+        name,
+        color = c.textPrimary,
+        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 24.sp, lineHeight = mfpLineHeight(27.6f)),
+        onTextLayout = { layout = it },
+        modifier = Modifier.clickable(role = Role.Button, onClick = onClick).semantics { heading() }.drawBehind {
+            val l = layout ?: return@drawBehind
+            repeat(l.lineCount) { i ->
+                val y = l.getLineBaseline(i) + 4.5.dp.toPx()
+                drawLine(c.borderStrong, Offset(l.getLineLeft(i), y), Offset(l.getLineRight(i), y), 1.dp.toPx())
+            }
+        },
+    )
+}
+
+/** ex-note: "Nota da última vez" and the note of this session. */
+@Composable
+private fun NoteBox(text: AnnotatedString) {
+    val c = MfpTheme.colors
+    Text(
+        text,
+        color = c.textSecondary,
+        style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal),
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp).fillMaxWidth().background(c.bgSubtle, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 10.dp),
+    )
+}
+
+/** ex-tip: raise, keep or lower the load (RF-SAU-EXECUCAO-012), what the last sessions say and "Usar" to take it. */
+@Composable
+private fun LoadTip(x: LoadSuggestion, usable: Boolean, onUse: () -> Unit) {
+    val c = MfpTheme.colors
+    val style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal)
+    val title = when (x.change) {
+        LoadChange.Raise -> stringResource(R.string.session_suggest_raise, kg(x.loadKg))
+        LoadChange.Lower -> stringResource(R.string.session_suggest_lower, kg(x.loadKg))
+        LoadChange.Keep -> stringResource(R.string.session_suggest_keep, kg(x.loadKg))
+    }
+    val why = when {
+        x.change == LoadChange.Raise -> stringResource(R.string.session_suggest_raise_why, kg(x.currentKg))
+        x.change == LoadChange.Lower -> stringResource(R.string.session_suggest_lower_why)
+        x.newLoad -> stringResource(R.string.session_suggest_keep_new_load_why)
+        else -> stringResource(R.string.session_suggest_keep_why)
+    }
+    Row(
+        Modifier.padding(horizontal = 16.dp, vertical = 8.dp).fillMaxWidth().background(c.infoBg, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val icon = when (x.change) { LoadChange.Raise -> SessionGlyphs.Raise; LoadChange.Lower -> SessionGlyphs.Lower; LoadChange.Keep -> MfpHealthGlyphs.Minus }
+        Icon(icon, contentDescription = null, tint = c.infoFg, modifier = Modifier.size(20.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, color = c.infoFg, style = style.copy(fontSize = 14.sp, lineHeight = 19.6.sp, fontWeight = FontWeight.Bold))
+            Text(why, color = c.infoFg, style = style)
+        }
+        if (usable) Box(Modifier.clickable(role = Role.Button, onClick = onUse).heightIn(min = 44.dp).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
+            Text(stringResource(R.string.session_use_suggestion), color = c.infoFg, style = style.copy(fontWeight = FontWeight.Bold, textDecoration = TextDecoration.Underline))
+        }
+    }
 }
 
 /** "Costas, peito · halteres em par · 1RM estimado da última vez: 19,5 kg". */
@@ -324,7 +418,7 @@ private fun exerciseLine(e: SessionExercise, v: ExerciseVocabulary?): String {
     val muscles = (e.item.primaryMuscles + e.item.secondaryMuscles).distinct().take(2).mapIndexed { i, m -> (v?.muscle(m) ?: m).let { if (i == 0) it else lower(it) } }
     val equipment = lower(v?.equipment(e.item.equipment) ?: e.item.equipment)
     val oneRm = when {
-        e.item.logType == LogType.Reps || e.item.logType == LogType.Duration -> stringResource(R.string.session_one_rm_not_applicable)
+        !e.weighted -> stringResource(R.string.session_one_rm_not_applicable)
         else -> e.last?.let { Strength.sessionOneRepMax(it.sets) }?.let { stringResource(R.string.session_last_estimated1rm, kg(it)) }
     }
     return listOfNotNull(muscles.joinToString(", ").ifEmpty { null }, equipment, oneRm).joinToString(DOT)
@@ -333,14 +427,13 @@ private fun exerciseLine(e: SessionExercise, v: ExerciseVocabulary?): String {
 @Composable
 private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSessionViewModel, top: androidx.compose.ui.unit.Dp = 8.dp) {
     val s = ui.session
-    val repsOnly = e.repsOnly
-    val duration = e.item.logType == LogType.Duration
-    val single = repsOnly || duration
+    val started = !ui.preview
+    val single = !e.weighted
     val cols = if (single) listOf(stringResource(R.string.health_col_set), stringResource(R.string.health_col_reps), stringResource(R.string.session_col_done))
     else listOf(stringResource(R.string.health_col_set), KG, stringResource(R.string.health_col_reps), stringResource(R.string.session_col_done))
     Column(Modifier.fillMaxWidth().padding(top = top).semantics { }) {
         MfpSetTableHead(cols.mapIndexed { i, t -> if (i == cols.lastIndex) "" else t }, repsOnly = single)
-        val pending = e.pendingSet
+        val pending = if (started) e.pendingSet else null
         val perDumbbell = e.item.equipment == Equipment.DUMBBELL_PAIR
         e.sets.forEachIndexed { i, set ->
             val current = i == pending
@@ -350,27 +443,27 @@ private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSession
                 else -> MfpSetState.Planned
             }
             val n = i + 1
-            val loadText = if (current) ui.load else set.loadKg?.let { number(it) } ?: "–"
+            val loadText = if (current) ui.load else e.shownLoad(i)?.let { number(it) } ?: "–"
             val repsText = if (current) ui.reps else (set.reps ?: set.durationSeconds)?.toString() ?: "–"
             val hint = if (perDumbbell && current) stringResource(R.string.health_per_dumbbell) else null
-            val loadCell = MfpSetCell(loadText, hint = hint, input = current, onValueChange = if (current) vm::setLoad else null, decimal = true, label = stringResource(R.string.health_weight_of_set, n), onSubmit = vm::logCurrent)
-            val repsCell = MfpSetCell(repsText, input = current, onValueChange = if (current) vm::setReps else null, label = stringResource(R.string.health_reps_of_set, n), onSubmit = vm::logCurrent)
+            val loadCell = MfpSetCell(loadText, hint = hint, input = current, onValueChange = if (current) vm::setLoad else null, decimal = true, label = stringResource(R.string.health_weight_of_set, n), onSubmit = vm::logCurrent, onDismiss = vm::keyboardClosed, autoFocus = current && ui.focusFields)
+            val repsCell = MfpSetCell(repsText, input = current, onValueChange = if (current) vm::setReps else null, label = stringResource(R.string.health_reps_of_set, n), onSubmit = vm::logCurrent, onDismiss = vm::keyboardClosed, autoFocus = current && single && ui.focusFields)
             MfpSetRow(
                 index = n.toString(),
                 cells = if (single) listOf(repsCell) else listOf(loadCell, repsCell),
                 state = state,
-                checkLabel = when (state) {
+                checkLabel = if (!started) null else when (state) {
                     MfpSetState.Done -> stringResource(R.string.session_col_done)
                     MfpSetState.Current -> stringResource(R.string.session_log_set_n, n)
                     else -> stringResource(R.string.health_set_n, n)
                 },
                 repsOnly = single,
                 record = if (set.done && set.record) stringResource(R.string.health_record_badge) else null,
-                onCheck = if (current && s.rest == null || current) vm::logCurrent else null,
-                onClick = if (current) null else ({ vm.openSet(s.current, i) }),
+                onCheck = if (current) vm::logCurrent else null,
+                onClick = if (current || !started) null else ({ vm.openSet(s.current, i) }),
             )
         }
-        MfpSetTableAdd(stringResource(R.string.health_add_set), vm::addSet)
+        if (started) MfpSetTableAdd(stringResource(R.string.health_add_set), vm::addSet, removeText = if (e.removableSet != null) stringResource(R.string.session_remove_set) else null, onRemove = vm::removeSet)
     }
 }
 
@@ -388,7 +481,12 @@ private fun SidePanel(ui: SessionScreenUi, modifier: Modifier) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(x.item.name, Modifier.weight(1f), color = if (current) c.actionSecondaryFg else c.textPrimary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = mfpLineHeight(18.2f), fontWeight = if (current) FontWeight.Bold else FontWeight.Medium))
-                    Text(if (x.skipped) stringResource(R.string.session_side_skipped) else stringResource(R.string.session_sets_done, x.doneSets, x.sets.size), color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = mfpLineHeight(18.2f), fontWeight = FontWeight.Normal))
+                    val sets = when {
+                        ui.preview -> if (x.sets.size == 1) stringResource(R.string.health_count_sets_one, 1) else stringResource(R.string.health_count_sets, x.sets.size)
+                        x.skipped -> stringResource(R.string.session_side_skipped)
+                        else -> stringResource(R.string.session_sets_done, x.doneSets, x.sets.size)
+                    }
+                    Text(sets, color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = mfpLineHeight(18.2f), fontWeight = FontWeight.Normal))
                 }
             }
         }
@@ -407,7 +505,7 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
         if (panel == MfpFooterPanel.Hidden) Unit else if (rest != null) {
             val left = rest.remainingSeconds(ui.now)
             MfpRestTimer(
-                label = stringResource(R.string.session_rest),
+                label = stringResource(if (rest.paused != null) R.string.session_rest_paused else R.string.session_rest),
                 time = restClock(left),
                 fraction = if (rest.totalSeconds > 0) left.toFloat() / rest.totalSeconds else 0f,
                 minusText = stringResource(R.string.session_minus_seconds, SessionRules.REST_STEP_SECONDS),
@@ -417,6 +515,11 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
                 onMinus = vm::minus15,
                 onPlus = vm::plus15,
                 next = nextSetText(ui, rest.exerciseIndex, rest.setIndex)?.let { stringResource(R.string.session_rest_next, (rest.setIndex ?: 0) + 1, it) },
+                paused = rest.paused != null,
+                pauseText = stringResource(if (rest.paused != null) R.string.session_resume else R.string.session_pause),
+                onTogglePause = vm::toggleRest,
+                keepText = SessionRest.toKeep(s)?.let { stringResource(R.string.session_keep_rest, clock(it)) },
+                onKeep = vm::keepRest,
                 oneLine = typing,
                 skipText = stringResource(R.string.session_skip_rest_short),
                 skipLabel = stringResource(R.string.session_skip_rest),
@@ -441,12 +544,14 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
             horizontalArrangement = Arrangement.spacedBy(10.dp, if (compact) Alignment.Start else Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            MfpIconButton(WorkoutGlyphs.Swap, stringResource(R.string.workouts_swap), { vm.openPicker(swap = s.currentExercise != null) }, style = MfpIconButtonStyle.Outline, large = true)
+            MfpIconButton(WorkoutGlyphs.Swap, stringResource(R.string.workouts_swap), { vm.openPicker(swap = true) }, style = MfpIconButtonStyle.Outline, large = true, enabled = s.currentExercise != null && !ui.preview)
             val main = Modifier.then(if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp))
             when {
+                ui.preview -> MfpButton(stringResource(R.string.session_start_workout), vm::startWorkout, main, large = true)
                 rest != null && !typing -> MfpButton(stringResource(R.string.session_skip_rest), vm::skipRest, main, style = MfpButtonStyle.Secondary, large = true)
                 s.currentExercise == null -> MfpButton(stringResource(R.string.workouts_add_exercise), { vm.openPicker(swap = false) }, main, large = true)
-                s.currentExercise?.pendingSet == null -> MfpButton(stringResource(R.string.session_finish), vm::finish, main, large = true)
+                s.allDone || s.currentExercise?.pendingSet == null && s.current == s.exercises.lastIndex -> MfpButton(stringResource(R.string.session_finish), vm::openSummary, main, large = true)
+                s.currentExercise?.pendingSet == null -> MfpButton(stringResource(R.string.session_next_exercise), vm::goToPending, main, large = true)
                 else -> MfpButton(stringResource(R.string.session_log_set), vm::logCurrent, main, large = true)
             }
         }
@@ -459,7 +564,7 @@ private fun nextSetText(ui: SessionScreenUi, exercise: Int, set: Int?): String? 
     val e = ui.session.exercises.getOrNull(exercise) ?: return null
     val v: SessionSet = set?.let { e.sets.getOrNull(it) } ?: return null
     val reps = (v.reps ?: v.durationSeconds)?.toString() ?: return null
-    return v.loadKg?.let { stringResource(R.string.health_set_weight_reps, kg(it), reps) } ?: reps
+    return e.shownLoad(set)?.let { stringResource(R.string.health_set_weight_reps, kg(it), reps) } ?: reps
 }
 
 private fun bold(text: String, part: String) = buildAnnotatedString {
@@ -492,12 +597,17 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             }
         }
         SessionOverlay.Menu -> if (e != null) ContainedSheet(e.item.name, vm::close) {
-            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                SheetAction(WorkoutGlyphs.Swap, stringResource(R.string.session_swap_today), stringResource(R.string.session_swap_today_help)) { vm.openPicker(swap = true) }
-                SheetAction(SessionGlyphs.Plus, stringResource(R.string.session_add_after)) { vm.openPicker(swap = false) }
-                SheetAction(SessionGlyphs.Skip, stringResource(R.string.session_skip_exercise), onClick = vm::skipExercise)
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (!ui.preview) {
+                    SheetAction(WorkoutGlyphs.Swap, stringResource(R.string.session_swap_today), stringResource(R.string.session_swap_today_help)) { vm.openPicker(swap = true) }
+                    SheetAction(SessionGlyphs.Plus, stringResource(R.string.session_add_after)) { vm.openPicker(swap = false) }
+                    val grouped = SessionRules.blockOf(s, s.current).size > 1
+                    if (grouped || SessionRules.canLinkSuperset(s, s.current)) {
+                        SheetAction(SessionGlyphs.Link, stringResource(if (grouped) R.string.workouts_undo_superset else R.string.session_superset_with_next), stringResource(R.string.session_superset_hint), onClick = vm::toggleSuperset)
+                    }
+                }
                 SheetAction(SessionGlyphs.Chart, stringResource(R.string.session_view_history), onClick = vm::openHistory)
-                SheetAction(SessionGlyphs.Check, stringResource(R.string.session_finish_now), stringResource(R.string.session_finish_now_help), onClick = vm::finish)
+                SheetAction(SessionGlyphs.Sound, stringResource(if (ui.sound) R.string.session_rest_sound_on else R.string.session_rest_sound_off), stringResource(R.string.session_rest_sound_hint), onClick = vm::toggleSound)
             }
         }
         is SessionOverlay.History -> if (e != null) {
@@ -548,31 +658,59 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
                 s.totalSets,
             ),
             confirm = stringResource(R.string.session_finish_with_logged),
-            onConfirm = vm::finish,
+            onConfirm = vm::openSummary,
             dismiss = stringResource(R.string.common_discard),
             onDismiss = vm::discardForgotten,
             dismissOnScrim = false,
         )
-        is SessionOverlay.Picker -> ContainedSheet(if (o.swap && e != null) stringResource(R.string.workouts_swap_sheet_title, e.item.name) else stringResource(R.string.session_add_after), vm::close) {
+        is SessionOverlay.Conflict -> {
+            val open = o.open
+            val name = open.workoutName.ifEmpty { stringResource(R.string.workouts_free_workout) }
+            val meta = stringResource(R.string.workouts_ongoing_meta, name, open.exercises.count { it.finished }, open.exercises.size, hourMinute(open.startedAt, java.time.ZoneId.systemDefault()))
+            MfpDialog(
+                title = stringResource(R.string.workouts_conflict_title),
+                body = stringResource(R.string.workouts_conflict_body, meta, s.workoutName),
+                confirm = stringResource(R.string.workouts_continue_session),
+                dismiss = stringResource(R.string.workouts_discard_and_start),
+                onConfirm = vm::continueOpen,
+                onDismiss = vm::discardAndStart,
+                // Back and the scrim choose nothing: the workout in progress stays (RN-SAU-EXECUCAO-010).
+                dismissOnScrim = false,
+            )
+        }
+        SessionOverlay.Rest -> if (e != null) ContainedSheet(stringResource(R.string.session_rest_chip, clock(e.item.restSeconds)), vm::close) {
+            val step = SessionRules.REST_STEP_SECONDS
+            val less = stringResource(R.string.session_minus_seconds_label, step)
+            val more = stringResource(R.string.session_plus_seconds_label, step)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+                MfpButton(stringResource(R.string.session_minus_seconds, step), { vm.changeRest(-step) }, Modifier.semantics { contentDescription = less }, style = MfpButtonStyle.Outline)
+                Text(clock(e.item.restSeconds), color = c.textPrimary, style = MaterialTheme.typography.headlineLarge.copy(fontFamily = MaterialTheme.typography.bodyLarge.fontFamily, fontSize = 30.sp, lineHeight = 30.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"))
+                MfpButton(stringResource(R.string.session_plus_seconds, step), { vm.changeRest(step) }, Modifier.semantics { contentDescription = more }, style = MfpButtonStyle.Outline)
+            }
+            MfpButton(stringResource(R.string.common_done), vm::close, Modifier.fillMaxWidth())
+        }
+        is SessionOverlay.Picker -> ContainedSheet(if (o.swap && e != null) stringResource(R.string.workouts_swap_sheet_title, e.item.name) else stringResource(if (e != null) R.string.session_add_after else R.string.workouts_add_exercise), vm::close, scrolls = false) {
             val catalog = ui.catalog
             val v = catalog?.vocabulary
             val all = catalog?.exercises.orEmpty()
             val inWorkout = s.exercises.map { it.item.exerciseId }.toSet()
             val current = e?.let { x -> all.firstOrNull { it.id == x.item.exerciseId } }
-            val body = if (o.swap) stringResource(R.string.session_swap_sheet_help)
-            else stringResource(R.string.session_add_after_help, e?.item?.name.orEmpty())
-            Text(body, color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp))
+            val body = if (o.swap) stringResource(R.string.session_swap_sheet_help) else e?.let { stringResource(R.string.session_add_after_help, it.item.name) }
+            if (body != null) Text(body, color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp))
             val list = if (o.searching) {
                 SearchField(o.query, vm::search, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder))
                 // The same search as the library (ADR-0076).
-                catalog?.let { ExerciseSearch.search(it.exercises, ExerciseQuery(o.query), ui.lastUsed.orEmpty(), it.locale) }.orEmpty().filterNot { it.id in inWorkout }
+                remember(catalog, o.query, ui.lastUsed, inWorkout) { catalog?.let { ExerciseSearch.search(it.exercises, ExerciseQuery(o.query), ui.lastUsed.orEmpty(), it.locale) }.orEmpty().filterNot { it.id in inWorkout } }
             } else {
                 if (current != null && v != null) Overline(stringResource(R.string.exercises_same_muscles, joinedList(current.primaryMuscles.map { lower(v.muscle(it)) })))
                 if (current == null) emptyList() else ExerciseSearch.swapSuggestions(all, current, inWorkout).take(3)
             }
             if (list.isNotEmpty() && v != null) {
-                MfpDividedList(items = list.map { x ->
-                    {
+                // Lazy: without a search the list is the whole library.
+                val shape = RoundedCornerShape(16.dp)
+                LazyColumn(Modifier.weight(1f, fill = false).fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).clip(shape)) {
+                    itemsIndexed(list, key = { _, x -> x.id }) { i, x ->
+                        if (i > 0) HorizontalDivider(color = c.borderDefault)
                         MfpListItem(
                             title = x.name,
                             meta = pickerMeta(x, v),
@@ -586,7 +724,7 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
                             onClick = { vm.pick(x) },
                         )
                     }
-                })
+                }
             }
             if (o.swap && !o.searching) MfpButton(stringResource(R.string.workouts_search_other), vm::searchOther, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline, icon = MfpHealthGlyphs.Search)
         }
@@ -597,13 +735,12 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
         }
         is SessionOverlay.EditSet -> {
             val x = s.exercises.getOrNull(o.exercise) ?: return
-            val set = x.sets.getOrNull(o.set) ?: return
+            if (o.set !in x.sets.indices) return
             ContainedSheet(stringResource(R.string.health_join_dot, x.item.name, stringResource(R.string.health_set_n, o.set + 1)), vm::close, actions = {
                 MfpButton(stringResource(R.string.common_save), vm::saveSet, Modifier.fillMaxWidth(), large = true)
-                if (!set.done) MfpButton(stringResource(R.string.workouts_remove_set, o.set + 1), vm::removeSet, Modifier.fillMaxWidth(), style = MfpButtonStyle.Text)
             }) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    if (!x.repsOnly && x.item.logType != LogType.Duration) {
+                    if (x.weighted) {
                         MfpField(stringResource(R.string.health_weight_of_set, o.set + 1), o.load, { vm.editSetFields(it, o.reps) }, Modifier.weight(1f), kind = MfpFieldKind.Decimal, unit = KG)
                     }
                     MfpField(stringResource(R.string.health_reps_of_set, o.set + 1), o.reps, { vm.editSetFields(o.load, it) }, Modifier.weight(1f), kind = MfpFieldKind.Integer, onSubmit = vm::saveSet)

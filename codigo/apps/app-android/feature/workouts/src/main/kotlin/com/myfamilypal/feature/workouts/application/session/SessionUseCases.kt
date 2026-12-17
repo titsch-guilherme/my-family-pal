@@ -11,18 +11,24 @@ import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.HealthMember
 import com.myfamilypal.feature.workouts.domain.HealthMembers
+import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.Plans
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutRepository
 import com.myfamilypal.feature.workouts.domain.Workouts
 import com.myfamilypal.feature.workouts.domain.session.CompletedSession
+import com.myfamilypal.feature.workouts.domain.session.LoadChange
+import com.myfamilypal.feature.workouts.domain.session.LoadSuggestion
 import com.myfamilypal.feature.workouts.domain.session.RestAlerts
 import com.myfamilypal.feature.workouts.domain.session.SaveOptions
 import com.myfamilypal.feature.workouts.domain.session.SessionArchive
 import com.myfamilypal.feature.workouts.domain.session.SessionDrafts
 import com.myfamilypal.feature.workouts.domain.session.SessionMember
+import com.myfamilypal.feature.workouts.domain.session.SessionPause
+import com.myfamilypal.feature.workouts.domain.session.SessionRest
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
+import com.myfamilypal.feature.workouts.domain.session.SessionSet
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import java.time.Clock
 import java.time.Instant
@@ -98,6 +104,26 @@ class SessionUseCases(
         return MfpResult.Success(StartResult.Started(session))
     }
 
+    /**
+     * The workout before it starts (RF-SAU-EXECUCAO-001 C05): its sets and targets, with nothing kept on the device. The
+     * last loads come with [withPreviewHistory].
+     */
+    suspend fun preview(memberId: String, workoutId: String, exercise: Int): MfpResult<WorkoutSession> {
+        val viewer = when (val v = members.viewer()) {
+            is MfpResult.Success -> v.value
+            is MfpResult.Failure -> return v
+        }
+        val workout = when (val w = workouts.get(workoutId)) {
+            is MfpResult.Success -> w.value
+            is MfpResult.Failure -> return w
+        }
+        val session = SessionRules.start("preview-$workoutId", memberId, viewer.memberId, workout.id, workout.name, workout.exercises, emptyMap(), now())
+        return MfpResult.Success(session.copy(current = exercise.coerceIn(0, maxOf(0, workout.exercises.lastIndex))))
+    }
+
+    suspend fun withPreviewHistory(s: WorkoutSession, exerciseId: String): WorkoutSession =
+        histories[s.id to exerciseId]?.let { SessionRules.withHistory(s, exerciseId, it) } ?: s
+
     /** "Descartar e começar outra" (RN-SAU-EXECUCAO-001). */
     suspend fun discardAndStart(memberId: String, workoutId: String?): MfpResult<StartResult> {
         drafts.get(memberId)?.let { discard(it.id) }
@@ -147,6 +173,7 @@ class SessionUseCases(
         if (session.id in ended) return next
         drafts.put(next)
         when {
+            next.paused != session.paused -> alerts.paused(next)
             next.rest != null && next.rest != session.rest -> alerts.restStarted(next, next.rest)
             next.rest == null && session.rest != null -> alerts.restCleared()
         }
@@ -161,6 +188,35 @@ class SessionUseCases(
 
     suspend fun correct(s: WorkoutSession, exercise: Int, set: Int, reps: Int?, loadKg: Double?) =
         update(s) { SessionRules.correct(it, exercise, set, reps, loadKg, now(), knownHistory(s, exercise)) }
+
+    /** A correction made in the summary (RF-SAU-EXECUCAO-007 C06): the workout was over, so its duration stays. */
+    suspend fun correctInSummary(s: WorkoutSession, exercise: Int, set: Int, reps: Int?, loadKg: Double?) =
+        update(s) { SessionRules.correct(it, exercise, set, reps, loadKg, it.lastActivityAt, knownHistory(s, exercise)) }
+
+    /**
+     * Raise, keep or lower the load, from the sessions already read (RF-SAU-EXECUCAO-012): before the first set of the
+     * exercise, and none for a dependent (RN-SAU-EXECUCAO-015) or without load.
+     */
+    fun loadSuggestion(s: WorkoutSession, exercise: Int, dependent: Boolean): LoadSuggestion? {
+        val e = s.exercises.getOrNull(exercise) ?: return null
+        if (dependent || e.skipped || e.doneSets > 0 || e.item.logType != LogType.WeightReps) return null
+        val found = LoadSuggestion.of(knownHistory(s, exercise).orEmpty(), e.sets.map { it.reps }, e.item.equipment) ?: return null
+        // With the suggested load already in every set there is nothing to raise or lower.
+        return found.takeIf { it.change == LoadChange.Keep || e.sets.any { set -> set.loadKg != it.loadKg } }
+    }
+
+    /**
+     * Whether "Usar as cargas de hoje como alvo" has something to take (RN-SAU-EXECUCAO-006): a load done today that is
+     * not the target of the workout. True when the workout cannot be read: the person decides.
+     */
+    suspend fun loadsDiffer(s: WorkoutSession): Boolean {
+        if (s.workoutId == null) return false
+        val workout = workoutExercises(s) ?: return true
+        return s.exercises.any { e ->
+            val target = workout.firstOrNull { it.exerciseId == e.item.exerciseId }
+            e.sets.withIndex().any { (i, set) -> set.done && set.loadKg != null && set.loadKg != target?.sets?.getOrNull(i)?.loadKg }
+        }
+    }
 
     /** The history already read for the exercise, null when it was not: logging never waits for the network (the records follow it). */
     private fun knownHistory(s: WorkoutSession, exercise: Int): List<ExerciseSession>? =
@@ -195,13 +251,26 @@ class SessionUseCases(
 
     suspend fun addSet(s: WorkoutSession, exercise: Int) = update(s) { SessionRules.addSet(it, exercise, now()) }
     suspend fun removeSet(s: WorkoutSession, exercise: Int, set: Int) = update(s) { SessionRules.removeSet(it, exercise, set, now()) }
-    suspend fun adjustRest(s: WorkoutSession, delta: Int) = update(s) { SessionRules.adjustRest(it, delta, now()) }
+    suspend fun restoreSet(s: WorkoutSession, itemId: String, set: SessionSet, setsChanged: Boolean) = update(s) { SessionRules.restoreSet(it, itemId, set, setsChanged, now()) }
+    suspend fun applyLoad(s: WorkoutSession, exercise: Int, loadKg: Double) = update(s) { SessionRules.applyLoad(it, exercise, loadKg, now()) }
+    suspend fun adjustRest(s: WorkoutSession, delta: Int) = update(s) { SessionRest.adjust(it, delta, now()) }
+    suspend fun keepRest(s: WorkoutSession) = update(s) { SessionRest.keep(it, now()) }
+    suspend fun setExerciseRest(s: WorkoutSession, exercise: Int, seconds: Int) = update(s) { SessionRest.setExerciseRest(it, exercise, seconds, now()) }
+    /** Pauses or resumes the workout, with its rest (RF-SAU-EXECUCAO-011). */
+    suspend fun toggleWorkout(s: WorkoutSession) = update(s) { if (it.paused) SessionPause.resume(it, now()) else SessionPause.pause(it, now()) }
+    /** "Pausar" and "Retomar" of the rest panel (RF-SAU-EXECUCAO-004 C09). */
+    suspend fun toggleRest(s: WorkoutSession) = update(s) { SessionPause.toggleRest(it, now()) }
+    /** Makes or undoes the superset of the exercise, for this session (RF-SAU-EXECUCAO-005 C07). */
+    suspend fun toggleSuperset(s: WorkoutSession, exercise: Int) = update(s) {
+        if (SessionRules.blockOf(it, exercise).size > 1) SessionRules.unlinkSuperset(it, exercise, now()) else SessionRules.linkSuperset(it, exercise, now())
+    }
+    suspend fun reachSummary(s: WorkoutSession) = update(s) { SessionRules.reachSummary(it, now()) }
     suspend fun skipRest(s: WorkoutSession) = update(s) { SessionRules.skipRest(it, now()) }
     suspend fun tick(s: WorkoutSession) = update(s) { SessionRules.tick(it, now()) }
     suspend fun goTo(s: WorkoutSession, exercise: Int) = update(s) { SessionRules.goTo(it, exercise, now()) }
     suspend fun skip(s: WorkoutSession, exercise: Int) = update(s) { SessionRules.skip(it, exercise, now()) }
     suspend fun exerciseNote(s: WorkoutSession, exercise: Int, note: String) = update(s) { SessionRules.exerciseNote(it, exercise, note, now()) }
-    suspend fun sessionNote(s: WorkoutSession, note: String) = update(s) { SessionRules.sessionNote(it, note, now()) }
+    suspend fun sessionNote(s: WorkoutSession, note: String) = update(s) { SessionRules.sessionNote(it, note) }
 
     /** "Trocar só hoje" (RN-SAU-EXECUCAO-006): the workout does not change. */
     suspend fun swap(s: WorkoutSession, exercise: Int, replacement: Exercise): WorkoutSession {

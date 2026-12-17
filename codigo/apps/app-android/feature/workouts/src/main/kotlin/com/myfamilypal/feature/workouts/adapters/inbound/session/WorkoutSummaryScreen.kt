@@ -1,7 +1,9 @@
 package com.myfamilypal.feature.workouts.adapters.inbound.session
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -33,6 +35,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -49,6 +54,7 @@ import com.myfamilypal.core.designsystem.components.MfpCardTitle
 import com.myfamilypal.core.designsystem.components.MfpCheckbox
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpField
+import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpIconButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpIcons
@@ -64,6 +70,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.R
+import com.myfamilypal.feature.workouts.adapters.inbound.clock
 import com.myfamilypal.feature.workouts.adapters.inbound.joinedList
 import com.myfamilypal.feature.workouts.adapters.inbound.kg
 import com.myfamilypal.feature.workouts.domain.Equipment
@@ -100,6 +107,8 @@ fun WorkoutSummaryScreen(vm: WorkoutSummaryViewModel, snackbar: SnackbarHostStat
         }
     }
     val ui = (state as? SummaryLoad.Ready)?.ui
+    // The summary is the last page of the session: "voltar" goes to the exercises until the workout is saved.
+    BackHandler(enabled = ui != null && ui.saved == null, onBack = vm::backToWorkout)
     SessionBox {
         if (ui != null) SummaryContent(ui, vm) else SessionLoadState(failed = state is SummaryLoad.Missing, onRetry = vm::retry, onBack = navigator::back)
         MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 24.dp))
@@ -107,8 +116,8 @@ fun WorkoutSummaryScreen(vm: WorkoutSummaryViewModel, snackbar: SnackbarHostStat
             SummaryDialog.Incomplete -> MfpDialog(
                 title = stringResource(R.string.summary_incomplete_title, ui.summary.doneSets, ui.summary.totalSets),
                 body = stringResource(R.string.summary_incomplete_body, joinedList(ui.summary.unfinished)),
-                confirm = stringResource(R.string.summary_finish),
-                onConfirm = vm::closeDialog,
+                confirm = stringResource(R.string.summary_save_anyway),
+                onConfirm = vm::save,
                 dismiss = stringResource(R.string.summary_back_to_workout),
                 onDismiss = vm::backToWorkout,
                 dismissOnScrim = false,
@@ -141,29 +150,34 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
             val name = s.workoutName.ifEmpty { stringResource(R.string.workouts_free_workout) }
             Text(stringResource(R.string.health_join_dot, name, weekdayDate(ui.date)), color = c.textSecondary, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Medium))
         }
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        val offline = ui.saved?.synced == false
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().swipePages(vm::backToWorkout, {}), contentAlignment = Alignment.TopCenter) {
             val wide = maxWidth >= 840.dp
             Column(
                 Modifier.widthIn(max = 720.dp + margin * 2).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 4.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                if (ui.saved?.synced == false) {
+                if (!s.free) SessionSteps(s, page = null, label = stringResource(R.string.summary_page_label), onSelect = { if (it < s.exercises.size) vm.toExercise(it) })
+                if (offline) {
                     MfpBanner(stringResource(R.string.summary_offline, stringResource(R.string.session_not_synced)), tone = MfpTone.Warning, icon = SessionGlyphs.WifiOff)
                 }
+                val pending = sum.canSave && !sum.complete
                 Column {
                     Text(
-                        stringResource(if (sum.canSave) R.string.summary_title else R.string.summary_empty_title),
+                        stringResource(if (!sum.canSave) R.string.summary_empty_title else if (pending) R.string.summary_title_pending else R.string.summary_title),
                         color = c.textPrimary,
                         style = MaterialTheme.typography.headlineLarge.copy(fontSize = 30.sp, lineHeight = 33.sp),
                         modifier = Modifier.semantics { heading() },
                     )
                     val sub = when {
                         !sum.canSave -> stringResource(R.string.summary_empty_body)
+                        pending -> if (sum.unfinished.size == 1) stringResource(R.string.summary_pending_body, sum.unfinished.first()) else stringResource(R.string.summary_incomplete_body, joinedList(sum.unfinished))
                         sum.records > 0 -> stringResource(R.string.summary_subtitle, ui.context.member.name, recordsText(sum.records))
                         else -> stringResource(R.string.summary_subtitle_no_records, ui.context.member.name)
                     }
                     // Without network after a restart the name is not known: no greeting with a blank.
-                    if (!sum.canSave || ui.context.member.name.isNotEmpty()) Text(sub, color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 19.6.sp), modifier = Modifier.padding(top = 6.dp))
+                    if (!sum.canSave || pending || ui.context.member.name.isNotEmpty()) Text(sub, color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 19.6.sp), modifier = Modifier.padding(top = 6.dp))
+                    if (pending) Text(stringResource(R.string.session_step_partial, sum.doneSets, sum.totalSets), color = c.warningFg, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 19.6.sp, fontWeight = FontWeight.Bold), modifier = Modifier.padding(top = 4.dp))
                 }
                 MfpStatGroup(
                     listOf(
@@ -194,7 +208,7 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
                     list(Modifier.fillMaxWidth())
                 }
                 // ResumoTreino · semRede: after the offline save, only the banner and "Pronto" (nothing left to decide).
-                if (sum.canSave && ui.saved?.synced != false) BeforeSave(ui, vm)
+                if (sum.canSave && !offline) BeforeSave(ui, vm)
             }
         }
         // mfp-action-dock: discard + save (save unavailable without sets, RN-SAU-EXECUCAO-008).
@@ -203,14 +217,14 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
             horizontalArrangement = Arrangement.spacedBy(10.dp, if (compact) Alignment.Start else Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (ui.saved?.synced == false) {
+            if (offline) {
                 val navigator = LocalMfpNavigator.current
                 MfpButton(stringResource(R.string.common_done), navigator::back, if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp), large = true)
             } else {
                 MfpIconButton(SessionGlyphs.Trash, stringResource(R.string.summary_discard_workout), vm::askDiscard, style = MfpIconButtonStyle.Outline, large = true)
                 MfpButton(
                     stringResource(R.string.summary_save),
-                    vm::save,
+                    vm::askSave,
                     if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp),
                     enabled = sum.canSave,
                     busy = ui.busy,
@@ -226,7 +240,8 @@ private fun recordsText(n: Int): String = if (n == 1) stringResource(R.string.su
 
 @Composable
 private fun ExerciseList(ui: SummaryUi, vm: WorkoutSummaryViewModel, modifier: Modifier) {
-    val worked = ui.session.exercises.filter { it.doneSets > 0 }
+    if (!ui.summary.canSave) return
+    val worked = ui.session.exercises.withIndex().filter { it.value.doneSets > 0 }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val count = worked.size
         Text(
@@ -237,7 +252,7 @@ private fun ExerciseList(ui: SummaryUi, vm: WorkoutSummaryViewModel, modifier: M
         )
         // The preview follows the workout order: the first exercises done, then "Ver os outros N exercícios" (r12).
         val shown = if (ui.showAll) worked else worked.take(PREVIEW)
-        shown.forEach { ExerciseCard(it) }
+        shown.forEach { (i, e) -> ExerciseCard(e, ui.editing?.takeIf { it.exercise == i }, onEdit = if (ui.saved == null) ({ set -> vm.editSet(i, set) }) else null, vm) }
         val others = count - shown.size
         if (!ui.showAll && others > 0) {
             MfpButton(stringResource(R.string.summary_view_others, others), vm::showAll, style = MfpButtonStyle.Text)
@@ -247,9 +262,9 @@ private fun ExerciseList(ui: SummaryUi, vm: WorkoutSummaryViewModel, modifier: M
 
 private const val PREVIEW = 4
 
-/** rs-ex: the exercise with its sets (load × reps), records and estimated 1RM. */
+/** rs-ex: the exercise with its sets (load × reps), records and estimated 1RM. A tap on a set opens its fields under the table. */
 @Composable
-private fun ExerciseCard(e: SessionExercise) {
+private fun ExerciseCard(e: SessionExercise, editing: SummaryEdit?, onEdit: ((Int) -> Unit)?, vm: WorkoutSummaryViewModel) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
     val small = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium)
@@ -267,8 +282,8 @@ private fun ExerciseCard(e: SessionExercise) {
             Text(stringResource(R.string.summary_swapped_today, e.swappedFrom!!), color = c.infoFg, style = small, modifier = Modifier.padding(top = 12.dp))
         }
         val recordLabel = stringResource(R.string.health_record_badge)
-        val rows = e.sets.filter { it.done }.mapIndexed { i, set ->
-            val reps = set.reps ?: 0
+        val rows = e.sets.withIndex().filter { it.value.done }.map { (i, set) ->
+            val reps = set.reps ?: set.durationSeconds ?: 0
             val text = if (e.item.logType == LogType.WeightReps && set.loadKg != null) stringResource(R.string.health_set_weight_reps, kg(set.loadKg), reps)
             else if (reps == 1) stringResource(R.string.health_count_reps_one, reps) else stringResource(R.string.health_count_reps, reps)
             val oneRm = Strength.epley(set.loadKg, set.reps)?.let(Strength::roundHalf)
@@ -277,7 +292,7 @@ private fun ExerciseCard(e: SessionExercise) {
                 (set.reps ?: 0) > 12 && (set.loadKg ?: 0.0) > 0 -> stringResource(R.string.summary_one_rm_over_reps, 12)
                 else -> "—"
             }
-            SummaryRow((i + 1).toString(), text, set.record, est)
+            SummaryRow(i, text, set.record, est)
         }
         val heads = listOf(stringResource(R.string.health_col_set), stringResource(R.string.summary_col_weight_reps), stringResource(R.string.summary_col1rm))
         BoxWithConstraints(Modifier.fillMaxWidth().padding(top = if (swapped) 12.dp else 8.dp)) {
@@ -292,9 +307,15 @@ private fun ExerciseCard(e: SessionExercise) {
                 rows.forEach { r ->
                     HorizontalDivider(color = c.borderDefault)
                     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(r.index, Modifier.width(widths[0]), color = c.textPrimary, style = body)
-                        Row(Modifier.width(widths[1]), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(r.text, color = c.textPrimary, style = body)
+                        Text((r.set + 1).toString(), Modifier.width(widths[0]), color = c.textPrimary, style = body)
+                        val edit = stringResource(R.string.summary_edit_set, r.set + 1)
+                        Row(
+                            Modifier.width(widths[1]).then(if (onEdit != null) Modifier.clickable(role = Role.Button, onClickLabel = edit) { onEdit(r.set) }.heightIn(min = 44.dp) else Modifier),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            // The underline says the set can be corrected (RF-SAU-EXECUCAO-007 C06).
+                            Text(r.text, color = c.textPrimary, style = body, modifier = if (onEdit == null) Modifier else Modifier.drawBehind { drawLine(c.borderStrong, Offset(0f, size.height - 0.5.dp.toPx()), Offset(size.width, size.height - 0.5.dp.toPx()), 1.dp.toPx()) })
                             if (r.record) MfpRecordPill(recordLabel)
                         }
                         Text(r.est, Modifier.width(widths[2]), color = c.textPrimary, style = body, textAlign = TextAlign.End)
@@ -302,10 +323,23 @@ private fun ExerciseCard(e: SessionExercise) {
                 }
             }
         }
+        if (editing != null) EditSet(e, editing, vm)
     }
 }
 
-private data class SummaryRow(val index: String, val text: String, val record: Boolean, val est: String)
+/** rs-edit: the fields that correct a set; "Pronto" (or the keyboard's send key) takes them. */
+@Composable
+private fun EditSet(e: SessionExercise, x: SummaryEdit, vm: WorkoutSummaryViewModel) {
+    val n = x.set + 1
+    val filled = (x.reps.toIntOrNull() ?: 0) > 0 && (!e.weighted || WorkoutSessionViewModel.parse(x.load) != null || e.sets[x.set].loadKg == null)
+    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
+        if (e.weighted) MfpField(stringResource(R.string.summary_set_weight, n), x.load, { vm.editFields(it, x.reps) }, Modifier.weight(1f), kind = MfpFieldKind.Decimal, onSubmit = vm::saveEdit)
+        MfpField(stringResource(R.string.health_col_reps), x.reps, { vm.editFields(x.load, it) }, Modifier.weight(1f), kind = MfpFieldKind.Integer, onSubmit = vm::saveEdit)
+        MfpButton(stringResource(R.string.summary_edit_done), vm::saveEdit, enabled = filled)
+    }
+}
+
+private data class SummaryRow(val set: Int, val text: String, val record: Boolean, val est: String)
 
 @Composable
 private fun BeforeSave(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
@@ -319,7 +353,8 @@ private fun BeforeSave(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
             placeholder = stringResource(R.string.summary_note_placeholder),
             optionalLabel = stringResource(R.string.common_optional),
         )
-        Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        val changes = ui.changes
+        if (ui.session.free || changes.any || ui.loadsDiffer) Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (ui.session.free) {
                 val defaultName = stringResource(R.string.workouts_free_workout)
                 MfpCheckbox(stringResource(R.string.summary_save_as_new), ui.options.saveAsNewWorkout != null, { vm.toggleSaveAsNew(it, defaultName) }, description = stringResource(R.string.summary_save_as_new_help))
@@ -327,14 +362,12 @@ private fun BeforeSave(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
                     MfpField(stringResource(R.string.workouts_workout_name), name, vm::setNewWorkoutName, Modifier.fillMaxWidth(), maxLength = 60)
                 }
             } else {
-                val swap = ui.session.exercises.firstOrNull { it.origin == SessionOrigin.Swapped && it.swappedFrom != null }
-                MfpCheckbox(
-                    stringResource(R.string.summary_update_workout),
-                    ui.options.updateWorkout,
-                    vm::toggleUpdate,
-                    description = swap?.let { stringResource(R.string.summary_update_workout_help, it.swappedFrom!!, it.item.name, ui.session.workoutName) },
-                )
-                MfpCheckbox(stringResource(R.string.summary_use_today_weights), ui.options.useTodayLoads, vm::toggleLoads)
+                // What the workout would take: each swap, each new rest and the supersets, one per line.
+                val lines = changes.swaps.map { stringResource(R.string.summary_update_workout_help, it.from, it.to, ui.session.workoutName) } +
+                    changes.rests.map { stringResource(R.string.health_join_dot, it.exercise, stringResource(R.string.session_rest_chip, clock(it.seconds))) } +
+                    changes.supersets.map { stringResource(R.string.health_join_dot, stringResource(R.string.workouts_superset), joinedList(it)) }
+                if (changes.any) MfpCheckbox(stringResource(R.string.summary_update_workout), ui.options.updateWorkout, vm::toggleUpdate, description = lines.joinToString("\n").ifEmpty { null })
+                if (ui.loadsDiffer) MfpCheckbox(stringResource(R.string.summary_use_today_weights), ui.options.useTodayLoads, vm::toggleLoads)
             }
         }
     }

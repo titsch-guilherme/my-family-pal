@@ -1,7 +1,7 @@
 import { QueryClient } from '@tanstack/react-query';
 import { createCognitoSessionProvider, type SessionProvider } from '@mfp/web-auth';
 import type { RuntimeConfig } from '@mfp/web-config';
-import { createFetchHttpClient, isHttpError, type HttpClient } from '@mfp/web-networking';
+import { createFetchHttpClient, retryRead, type HttpClient } from '@mfp/web-networking';
 import { createConsoleTelemetry, noopTelemetry, type Telemetry } from '@mfp/web-telemetry';
 import { createRumTelemetryFromConfig, type RumClientFactory } from '@mfp/web-telemetry/rum';
 import { localDevSession } from './dev-session.local.ts';
@@ -93,7 +93,7 @@ export function createDefaultQueryClient(): QueryClient {
       queries: {
         staleTime: 30_000,
         refetchOnWindowFocus: true,
-        retry: (failureCount, error) => !(isHttpError(error) && (error.isClientError || error.kind === 'aborted')) && failureCount < 2,
+        retry: retryRead,
       },
       mutations: { retry: false },
     },

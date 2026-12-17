@@ -1,9 +1,10 @@
 // Pieces shared by the Objetivos, Progresso and AvaliacaoCorporal screens: icons, the TopBar, the health header
 // (sections, whose data, guardian banners), the member in the URL and the progress chart of a series.
 
-import { Avatar, Banner, Chip, DateField, EmptyState, FirstLoad, ProgressBar, SkeletonList, ProgressChart, TopBar, iconButtonClass, type AvatarTone, type DateFieldProps } from '@mfp/ui';
+import { Avatar, Banner, Button, Chip, DateField, EmptyState, FirstLoad, ProgressBar, SkeletonList, ProgressChart, TopBar, iconButtonClass, type AvatarTone, type DateFieldProps } from '@mfp/ui';
 import { uiLocale } from '@mfp/web-navigation';
 import { DestinationSectionNav } from '@mfp/web-navigation/react';
+import type { UseQueryResult } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { chartAxis, daysBetween, memberOf, visibleMembers, type Goal, type Household, type Member, type ProgressEntry } from '../../../domain/health.ts';
@@ -143,10 +144,26 @@ export function HealthHeader(props: {
   );
 }
 
-export function LoadState(props: { readonly error?: unknown; readonly retry?: () => void }) {
+/**
+ * What a screen shows while a read it needs has not arrived. A read that failed is tried again by the person, and the
+ * screen goes back to loading meanwhile.
+ */
+export function LoadState(props: { readonly of: ReadonlyArray<UseQueryResult<unknown>> }) {
+  const failed = props.of.filter((read) => read.error && !(read.isFetching && read.data === undefined));
   // First load: nothing for 300 ms, then the skeleton of the list (RF-APP-DADOS-001 C02 to C04, RN-APP-DADOS-007).
-  if (!props.error) return <FirstLoad loading skeleton={<SkeletonList label={t.common.loading} />} />;
-  return <EmptyState role="alert" tone="danger" title={t.common.loadError} />;
+  if (!failed.length) return <FirstLoad loading skeleton={<SkeletonList label={t.common.loading} />} />;
+  return (
+    <EmptyState
+      role="alert"
+      tone="danger"
+      title={t.common.loadError}
+      actions={
+        <Button variant="outline" onClick={() => failed.forEach((read) => void read.refetch())}>
+          {t.common.retry}
+        </Button>
+      }
+    />
+  );
 }
 
 /** Card of a goal in the list (Objetivos): title, measure and deadline, current value and progress. */
