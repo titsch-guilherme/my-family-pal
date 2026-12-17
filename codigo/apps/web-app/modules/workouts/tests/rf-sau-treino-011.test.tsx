@@ -133,4 +133,22 @@ describe('RF-SAU-TREINO-011', () => {
     fireEvent.click(sheet.getByRole('button', { name: 'Pronto' }));
     await waitFor(() => expect(fake.state.library.workouts.get('w-legs-1')!.exercises[0]!.sets.map((s) => s.loadKg)).toEqual([70, 70, 70, 70]));
   });
+
+  it('[RF-SAU-TREINO-011] C01 Séries diferentes: a carga aceita vírgula e duas casas decimais', async () => {
+    const fake = await renderWorkouts('/workouts?workout=w-legs-1');
+    fireEvent.click(await button('Ações de Agachamento livre'));
+    fireEvent.click(await button(/Editar séries e descanso/));
+    const sheet = within(await screen.findByRole('dialog', { name: 'Agachamento livre · séries' }));
+    const load = sheet.getByRole('textbox', { name: 'Carga da série 1' }) as HTMLInputElement;
+    // Key by key: each value the field shows is what the next key adds to.
+    load.focus();
+    fireEvent.change(load, { target: { value: '' } });
+    for (const char of '23,75') fireEvent.change(load, { target: { value: load.value + char } });
+    expect(load.value).toBe('23,75');
+    fireEvent.blur(load);
+    expect(load.value).toBe('23,75');
+    fireEvent.click(sheet.getByRole('button', { name: 'Pronto' }));
+    await waitFor(() => expect(fake.state.library.workouts.get('w-legs-1')!.exercises[0]!.sets[0]!.loadKg).toBe(23.75));
+    expect(await screen.findByText(/· 23,75 a \d+ kg/)).toBeTruthy();
+  });
 });

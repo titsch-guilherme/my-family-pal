@@ -2,7 +2,8 @@
 // RF-SAU-TREINO-012 — Reordenar exercícios.
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { moveExercise, moveExerciseTo } from '../src/domain/plan.ts';
+import { catalogExercises } from '../src/domain/exercises.ts';
+import { moveExercise, moveExerciseTo, newWorkoutExercise } from '../src/domain/plan.ts';
 import { button, renderWorkouts } from './harness.tsx';
 
 afterEach(cleanup);
@@ -30,7 +31,42 @@ describe('RF-SAU-TREINO-012', () => {
     await waitFor(() => expect(ids(fake).slice(0, 2)).toEqual(['leg-press-45', 'back-squat']));
   });
 
-  it('[RF-SAU-TREINO-012] C03 Superset se move junto', () => {
+  // "Rosca direta" and "Tríceps corda" as a superset between two other exercises.
+  const withSuperset = () =>
+    renderWorkouts('/workouts?workout=w-legs-1', {
+      edit: (f) => {
+        const line = (id: string, supersetGroup?: number) => ({ ...newWorkoutExercise(catalogExercises('pt-BR').find((e) => e.exerciseId === id)!), ...(supersetGroup ? { supersetGroup } : {}) });
+        const workouts = f.state.library.workouts;
+        workouts.set('w-legs-1', { ...workouts.get('w-legs-1')!, exercises: [line('back-squat'), line('barbell-curl', 1), line('triceps-rope-pushdown', 1), line('leg-press-45')] });
+      },
+    });
+  const supersetNames = async () => within(await screen.findByRole('list', { name: 'Superset' })).getAllByRole('button').map((b) => b.getAttribute('aria-label'));
+
+  it('[RF-SAU-TREINO-012] C03 Superset se move junto (pelo menu de um dos exercícios)', async () => {
+    const fake = await withSuperset();
+    const inside = await supersetNames();
+    expect(inside).toEqual(['Ações de Rosca direta', 'Ações de Tríceps corda']);
+    // The second exercise of the pair: "up" takes the pair above the squat, not the exercise above its partner.
+    fireEvent.click(await button(inside[1]!));
+    fireEvent.click(await button('Mover para cima'));
+    await waitFor(() => expect(ids(fake)).toEqual(['barbell-curl', 'triceps-rope-pushdown', 'back-squat', 'leg-press-45']));
+    const [curl, rope] = fake.state.library.workouts.get('w-legs-1')!.exercises;
+    expect(curl!.supersetGroup).toEqual(expect.any(Number));
+    expect(rope!.supersetGroup).toBe(curl!.supersetGroup);
+    expect(await supersetNames()).toEqual(inside);
+  });
+
+  it('[RF-SAU-TREINO-012] C03 Superset se move junto (arrastando o bloco)', async () => {
+    const fake = await withSuperset();
+    const block = (await screen.findByRole('list', { name: 'Superset' })).closest('li')!;
+    const target = screen.getByRole('button', { name: 'Ações de Leg press 45°' }).closest('li')!;
+    fireEvent.dragStart(block);
+    fireEvent.dragOver(target);
+    fireEvent.drop(target);
+    await waitFor(() => expect(ids(fake)).toEqual(['back-squat', 'leg-press-45', 'barbell-curl', 'triceps-rope-pushdown']));
+  });
+
+  it('[RF-SAU-TREINO-012] C03 Superset se move junto (regra)', () => {
     const list = [{ id: 'a', supersetGroup: null }, { id: 'rosca', supersetGroup: 1 }, { id: 'triceps', supersetGroup: 1 }, { id: 'd', supersetGroup: null }];
     expect(moveExercise(list, 1, -1).map((e) => e.id)).toEqual(['rosca', 'triceps', 'a', 'd']);
     expect(moveExerciseTo(list, 1, 3).map((e) => e.id)).toEqual(['a', 'd', 'rosca', 'triceps']);

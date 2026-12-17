@@ -3,7 +3,7 @@
 
 import { useSnackbar } from '@mfp/ui';
 import { isHttpError } from '@mfp/web-networking';
-import { useQuery, useQueryClient, type QueryClient, type QueryKey } from '@tanstack/react-query';
+import { useQuery, useQueryClient, type Query, type QueryClient, type QueryKey } from '@tanstack/react-query';
 import { useCallback, useEffect, useState } from 'react';
 import { InvalidNameError } from '../../../application/family-use-cases.ts';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
@@ -255,31 +255,46 @@ const shownBy = (client: QueryClient): Shown =>
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 /**
+ * The queries of this module and the ones of other modules that hold the members (`meta.household`, as the "De quem são"
+ * picker of Saúde). Whoever was just added shows there too, even when the person goes there before the projection has it.
+ */
+const holdsMembers = (query: Query): boolean => query.meta?.['household'] === true;
+const readsFamily = (query: Query): boolean => query.queryKey[0] === familyKeys.all[0] || holdsMembers(query);
+
+/**
  * Reads the module again while the projection catches up (review of PR 141 and PR 146: no fixed waits).
  * - Without an optimistic write: one read now; while no read differs from what was on screen before the command,
  *   another after each wait. After the read that shows the change comes one more, a wait later: a command changes
  *   several read models and they do not arrive together (E2E journey 03 against dev, 2026-12-14: the context had the
  *   new family and the reads stopped). A query in error keeps the reads going. With the projection up to date it is
  *   two reads.
- * - The reads stop when no screen of the module is open any more (review of PR 147); a screen opened after that,
+ * - The reads stop when no screen that shows the family is open any more (review of PR 147); a screen opened after that,
  *   still inside the window, tries its own refused reads again (`whileSettling`).
  * - With an optimistic write (`written`): the first read comes after the first wait. A read that still brings what
  *   was there before the command is shown with the write applied again, and the next wait follows; the first read
  *   that brings something else is the projection, and it stays. After the last wait the read stays whatever it is.
+ * - Away from the module its own queries are not read, so they tell nothing: the reads go on while a screen open in
+ *   another module still holds the members of before the command.
  */
 const settle = async (client: QueryClient, before: Shown, written: Shown | null): Promise<void> => {
-  const read = () => client.invalidateQueries({ queryKey: familyKeys.all });
+  const read = () => client.invalidateQueries({ predicate: readsFamily });
   const queries = () => client.getQueryCache().findAll({ queryKey: familyKeys.all });
   const failing = () => queries().some((query) => query.state.status === 'error');
-  const watched = () => queries().some((query) => query.getObserversCount() > 0);
+  const watched = () => client.getQueryCache().findAll({ predicate: readsFamily }).some((query) => query.getObserversCount() > 0);
+  const holders = () => client.getQueryCache().findAll({ predicate: holdsMembers });
+  const held = new Map(holders().map((query) => [query.queryHash, JSON.stringify(query.state.data)]));
+  const heldBehind = () => holders().some((query) => query.getObserversCount() > 0 && (held.get(query.queryHash) ?? JSON.stringify(query.state.data)) === JSON.stringify(query.state.data));
   settlingUntil.set(client, Date.now() + SETTLE_DELAYS_MS.reduce((sum, delay) => sum + delay, 0));
   if (!written) await read();
   void (async () => {
     let seen = false;
+    // Once the family showed the command, the reads that go on are only for who holds the members (Saúde): writing the
+    // command's result again would bring back a value the person has since changed or undone.
+    let caughtUp = false;
     for (const [index, delay] of SETTLE_DELAYS_MS.entries()) {
       if (index > 0 && !watched()) return;
       if (!written) {
-        if (seen && !failing()) return;
+        if (seen && !failing() && !heldBehind()) return;
         const now = shownBy(client);
         seen = seen || [...before].some(([key, was]) => now.has(key) && now.get(key)!.json !== was.json);
       }
@@ -288,8 +303,9 @@ const settle = async (client: QueryClient, before: Shown, written: Shown | null)
       if (!written) continue;
       const got = shownBy(client);
       const behind = [...written].filter(([key, mine]) => before.get(key)?.json !== mine.json && got.get(key)?.json === before.get(key)?.json);
-      if (behind.length === 0 || index === SETTLE_DELAYS_MS.length - 1) return;
-      for (const [, mine] of behind) client.setQueryData(mine.key, mine.data);
+      caughtUp ||= behind.length === 0;
+      if ((caughtUp && !heldBehind()) || index === SETTLE_DELAYS_MS.length - 1) return;
+      if (!caughtUp) for (const [, mine] of behind) client.setQueryData(mine.key, mine.data);
     }
   })();
 };

@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-17T11:08:34",
+  "atualizado": "2026-12-17T14:33:52",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -885,6 +885,35 @@
           "hash": "5acb9f8a08e5b267",
           "hash_anterior": "4bd3a7fe6ba12f2b",
           "feedback": "correção mecânica (DEC-575 e DEC-635: só destino novo em texto já aprovado); DIV-157"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-565 (item k), DEC-575 e DEC-635: textos já decididos pelo responsável",
+          "divergencias": [
+            "DIV-167"
+          ],
+          "hash": "47f78f3e7e25d365",
+          "hash_anterior": "fcb7334381808b0d",
+          "feedback": "correção mecânica (DEC-565 (item k), DEC-575 e DEC-635: textos já decididos pelo responsável); DIV-167"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-565, DEC-575 e DEC-635: junção dos textos já aprovados dos PRs 264 e 265",
+          "divergencias": [
+            "DIV-157",
+            "DIV-167"
+          ],
+          "hash": "abeb51a9f9cfcad3",
+          "hash_anterior": "5acb9f8a08e5b267",
+          "feedback": "correção mecânica (DEC-565, DEC-575 e DEC-635: junção dos textos já aprovados dos PRs 264 e 265); DIV-157, DIV-167"
         }
       ],
       "decisao": "aprovado",
@@ -892,7 +921,7 @@
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5acb9f8a08e5b267"
+      "hash": "abeb51a9f9cfcad3"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",

@@ -104,6 +104,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
+from pathlib import Path
 
 PASTA = "06-qualidade/auditorias-de-desenvolvimento"
 ESPECIFICACAO_PY = "11-especificacoes/_ferramentas/especificacao.py"
@@ -122,6 +123,10 @@ CATALOGO_JSON = "01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo
 DADOS_EXEMPLO_JSON = "01-requisitos-funcionais/_artefatos/dados-de-exemplo/dados-de-exemplo.json"
 TELAS_DIR = "05-design/telas"
 RF_ID = re.compile(r"RF-[A-Z]+-[A-Z]+-\d{3}")
+
+JORNADAS_MOBILE, JORNADAS_WEB = "codigo/e2e-mobile", "codigo/e2e-web"
+JORNADAS = (f"{JORNADAS_MOBILE}/", f"{JORNADAS_WEB}/")
+COBERTURA_E2E_PY = f"{PASTA}/_ferramentas/cobertura_e2e.py"
 
 R = ""
 esp = val = rr = None
@@ -142,6 +147,15 @@ def carregar_modulos() -> None:
     esp.R = R
     esp.carregar_modulos()
     val, rr = esp.val, esp.rr
+
+
+@functools.lru_cache(maxsize=None)
+def _ferramenta(nome: str, caminho: str):
+    """Outra ferramenta desta pasta, carregada como módulo."""
+    spec = importlib.util.spec_from_file_location(nome, os.path.join(raiz(), caminho))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
 
 
 def agora() -> str:
@@ -180,7 +194,37 @@ def pasta_mod(mod: str) -> str:
 def config(mod: str) -> dict:
     cfg = ler_json(f"{pasta_mod(mod)}/config.json", {})
     cfg.setdefault("suites", [])
+    cfg["suites"] = [s for s in cfg["suites"] if not sem_fluxos(s)]
+    cfg["suites"] += suites_de_jornada(mod, cfg["suites"])
     return cfg
+
+
+def sem_fluxos(s: dict) -> bool:
+    """Suíte do Maestro declarada para uma pasta de fluxos que não existe (ex.: `flows/alimentacao`): não há o que rodar."""
+    m = re.search(r"\btest flows/([\w-]+)", s.get("comando", "")) if s.get("pasta") == JORNADAS_MOBILE else None
+    return bool(m) and not os.path.isdir(os.path.join(R, JORNADAS_MOBILE, "flows", m[1]))
+
+
+def suites_de_jornada(mod: str, declaradas: list[dict]) -> list[dict]:
+    """Suítes `e2e` do módulo contra dev, pelas jornadas que existem na pasta dele (DEC-663).
+
+    Quem escreve a primeira jornada de um módulo não precisa mexer na `config.json`. No Android e no iOS, a suíte que a
+    `config.json` já declara com o `rodar.sh` do módulo continua valendo. `fontes`: o que, mudando, envelhece o resultado.
+    """
+    out = []
+    if glob.glob(os.path.join(R, JORNADAS_WEB, "journeys", mod, "*.spec.mjs")):
+        out.append({"componente": "web-app", "nome": "e2e", "pasta": JORNADAS_WEB, "requer": ["$MFP_E2E_TEST_KEY"],
+                    "fontes": [f"{JORNADAS_WEB}/{x}" for x in (f"journeys/{mod}", "support", "playwright.config.mjs")],
+                    "comando": 'MFP_E2E_OUTPUT_DIR="{saida_dir}" MFP_E2E_JUNIT="{saida}" node_modules/.bin/playwright test --trace off '
+                               f"journeys/{mod}/"})
+    fluxos = [rr.ler(os.path.relpath(p, R)).split("\n---", 1)[0] for p in glob.glob(os.path.join(R, JORNADAS_MOBILE, "flows", mod, "*.yaml"))]
+    for comp, ab in (("app-android", "and"), ("app-ios", "ios")):
+        if any(f"rodar.sh {ab} {mod}" in s["comando"] for s in declaradas) or not any(re.search(rf"^\s*-\s*{ab}\s*$", f, re.M) for f in fluxos):
+            continue
+        out.append({"componente": comp, "nome": "e2e", "pasta": JORNADAS_MOBILE, "requer": ["maestro"],
+                    "fontes": [f"{JORNADAS_MOBILE}/{x}" for x in (f"flows/{mod}", "subflows", "scripts")],
+                    "comando": f'sh scripts/rodar.sh {ab} {mod} "{{saida_dir}}"; s=$?; cp -f "{{saida_dir}}/junit.xml" "{{saida}}" 2>/dev/null; exit $s'})
+    return out
 
 
 # ------------------------------------------------------------------ testes (JUnit)
@@ -211,12 +255,13 @@ def cmd_testes(a) -> None:
                 shutil.rmtree(pasta_saida)
             os.makedirs(pasta_saida, exist_ok=True)
             cmd = s["comando"].replace("{saida_dir}", pasta_saida).replace("{saida}", arq)
+            publicado = sha_em_dev() if na_pasta(s["pasta"], JORNADAS_WEB) else None   # antes da rodada: o que ela abre
             print(f"▶ {s['componente']}/{s['nome']}: {cmd}")
             r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True)
             if s.get("resultados"):   # Gradle: vários XML; junta num só
                 juntar_junit(glob.glob(os.path.join(R, s["pasta"], s["resultados"]), recursive=True), arq)
             meta = {"sha": sha_atual(), "data": agora(), "comando": cmd, "codigo_saida": r.returncode,
-                    "maquina": os.uname().sysname}
+                    "maquina": os.uname().sysname, **({"sha_publicado": publicado} if publicado else {})}
             with open(arq + ".meta.json", "w", encoding="utf-8") as f:
                 json.dump(meta, f, ensure_ascii=False, indent=2)
             tot = resumo_junit([arq])
@@ -327,7 +372,8 @@ def carregar_testes(mod: str) -> dict:
             crit = re.findall(r"\bC(\d{2})\b", c["nome"])
             for rid in ids:
                 por_rf.setdefault(rid, {}).setdefault(comp, []).append(
-                    {**c, "criterios": [f"C{n}" for n in crit], "suite": nome or comp, "sha": meta.get("sha", "")})
+                    {**c, "criterios": [f"C{n}" for n in crit], "suite": nome or comp, "sha": meta.get("sha", ""),
+                     "sha_publicado": meta.get("sha_publicado", "")})
     return {"suites": suites, "por_rf": por_rf}
 
 
@@ -623,16 +669,72 @@ COBERTURA_E2E = "cobertura-e2e.json"
 PLAT_DE_ABREV = {"and": "and", "ios": "ios", "web": "web", "land": "web", "admin": "admin"}
 
 
-def cobertura_e2e(mod: str) -> set[tuple[str, str, str]]:
-    """{(RF, C01, plataforma)} cobertos pela matriz E2E do módulo (`cobertura-e2e.json`, ADR-0066, DEC-232).
+COMP_DA_JORNADA = {"and": ("app-android",), "ios": ("app-ios",), "web": ("web-app", "landing-page")}
+SEM_JORNADA = "sem jornada"
 
-    A matriz tem uma linha por caso de teste de camada E2E da tabela do RF (DEC-263): `rf`, `cenario` (`C01`),
-    `plataforma` (`and`, `ios`, `web`), `situacao` (`coberto` ou `nao-coberto`), `jornada` e `motivo`.
+
+def cobertura_e2e(mod: str, testes: dict, capacidades: dict[str, str], componentes: dict[str, list[str]] | None = None) -> dict[tuple[str, str, str], str]:
+    """(RF, C01, plataforma) → "" quando a jornada que cobre o caso rodou e passou contra dev; senão, o que falta (DEC-663).
+
+    A matriz (`cobertura-e2e.json`, ADR-0066, DEC-232) tem uma linha por caso de teste de camada E2E da tabela do RF
+    (DEC-263): `rf`, `cenario` (`C01`), `plataforma` (`and`, `ios`, `web`), `situacao`, `jornada` e `motivo`. A linha
+    `coberto` diz qual jornada percorre o caso; a prova é o resultado dela em `_local/testes`. `testes` vem de
+    `carregar_testes`, `capacidades` é RF → capacidade e `componentes`, RF → componentes.
     """
     j = ler_json(f"{pasta_mod(mod)}/{COBERTURA_E2E}", {}) or {}
-    linhas = j.get("linhas", j if isinstance(j, list) else [])
-    return {(l.get("rf", ""), l.get("cenario", ""), l.get("plataforma", "")) for l in linhas
-            if isinstance(l, dict) and l.get("situacao") == "coberto"}
+    cob, out = _ferramenta("cobertura_e2e", COBERTURA_E2E_PY), {}
+    for l in j.get("linhas", j if isinstance(j, list) else []):
+        rid, plat = l.get("rf", ""), l.get("plataforma", "")
+        motivo = SEM_JORNADA
+        if l.get("situacao") == "nao-coberto":
+            motivo = f"a jornada não alcança (`{l.get('motivo')}`): mude a camada na tabela ou adie, com o responsável"
+        elif l.get("situacao") == "coberto":
+            arq = os.path.relpath(cob.arquivo_da_jornada(mod, plat, l.get("jornada") or "-"), cob.RAIZ)
+            motivo = falta_da_jornada(rid, plat, arq, testes, pastas_do_rf(mod, rid, capacidades.get(rid, ""), plat,
+                                                                                (componentes or {}).get(rid, [])))
+        out[(rid, l.get("cenario", ""), plat)] = motivo
+    return out
+
+
+def falta_da_jornada(rid: str, plat: str, arquivo: str, testes: dict, codigo: tuple[list[str], list[str]]) -> str:
+    """Por que o resultado da jornada `arquivo` ainda não prova o RF na plataforma; "" quando prova.
+
+    `codigo`: pastas do app em que o RF mora e as que não contam. Mudança nelas depois da rodada pede outra rodada.
+    No web, a jornada abre o app publicado em dev, e não a worktree: a tela é comparada com o SHA que o `deploy-dev`
+    tinha publicado quando a rodada começou (`sha_publicado`), e não com o SHA da worktree.
+    """
+    nome = os.path.splitext(os.path.basename(arquivo))[0].removesuffix(".spec")
+    if not os.path.isfile(os.path.join(R, arquivo)):
+        return f"jornada `{nome}` não existe"
+    titulos = [t for t in _ferramenta("cobertura_e2e", COBERTURA_E2E_PY).nomes_da_jornada(Path(R, arquivo)) if f"[{rid}]" in t]
+    casos = [c for comp in COMP_DA_JORNADA.get(plat, ()) for c in testes["por_rf"].get(rid, {}).get(comp, []) if any(t in c["nome"] for t in titulos)]
+    if not casos:
+        return f"jornada `{nome}` sem resultado contra dev"
+    if any(c["status"] != "passou" for c in casos):
+        return f"jornada `{nome}` não passou"
+    if any(mudou_desde(c["sha"], [arquivo]) for c in casos):
+        return f"jornada `{nome}` rodou antes da última mudança nela"
+    if plat == "web" and not all(c.get("sha_publicado") for c in casos):
+        return f"jornada `{nome}` sem o SHA publicado em dev na rodada (rode pelo `testes`, com o `gh` autenticado)"
+    if any(mudou_desde(c["sha_publicado"] if plat == "web" else c["sha"], *codigo) for c in casos):
+        return f"jornada `{nome}` rodou contra uma versão da tela anterior à atual" + (" (publique em dev e rode de novo)" if plat == "web" else "")
+    return ""
+
+
+def pastas_do_rf(mod: str, rid: str, cap: str, plat: str, comps: list[str] = ()) -> tuple[list[str], list[str]]:
+    """(pastas do app em que o RF mora, pastas que não contam): o módulo de cliente dele ou, sem módulo próprio
+    (ex.: a navegação), o app sem os módulos de cliente. RF da landing, no web, mora na landing."""
+    if plat == "web" and "landing-page" in comps and "web-app" not in comps:
+        return [RAIZ_COMP["landing-page"]], []
+    modelo = MODULOS_PLAT.get(plat)
+    if not modelo:
+        return [], []
+    cfg = ler_json(f"11-especificacoes/{mod}/config.json", {})
+    m = cfg.get("modulo_por_rf", {}).get(rid) or cfg.get("modulo_por_capacidade", {}).get(cap)
+    pasta = modelo.format(m=m, M=m.capitalize()) if m else ""
+    if pasta and os.path.isdir(os.path.join(R, pasta)):
+        return [pasta], []
+    return RAIZ_PLAT[plat], [os.path.dirname(modelo)]
 
 
 def cita(item: dict, rid: str, cid: str) -> bool:
@@ -644,12 +746,13 @@ def cita(item: dict, rid: str, cid: str) -> bool:
     return cid in crit and len(item.get("rfs", [])) <= 1
 
 
-def evidencia_casos(rf: dict, crit: list[dict], caps: list[dict], e2e: set, comps: list[str]) -> dict:
+def evidencia_casos(rf: dict, crit: list[dict], caps: list[dict], e2e: dict, comps: list[str], execs: dict | None = None) -> dict:
     """Confere, para cada caso de teste × componente da tabela do RF, um teste na camada declarada.
 
     unitário e mockado: linha do registro de validação no cenário e componente, com `Nível` dessa camada e teste
     passando. screenshot: captura do roteiro na plataforma que cita o cenário (ou linha do registro com nível
-    screenshot). e2e: linha `coberto` na matriz E2E (ou linha do registro com nível E2E passando).
+    screenshot). e2e (DEC-663): a jornada da linha `coberto` da matriz rodou e passou contra dev (`cobertura_e2e`), ou
+    linha do registro com nível E2E, teste numa pasta de jornadas e execução em dev. `execs`: execuções do registro.
     """
     bloco = rf.get("casos_bloco") or ""
     if not bloco:
@@ -664,6 +767,10 @@ def evidencia_casos(rf: dict, crit: list[dict], caps: list[dict], e2e: set, comp
         t = l["teste"].strip("` ")
         return bool(t) and not t.upper().startswith("N/A") and l["resultado"].lower().startswith("passou")
 
+    def em_dev(l: dict) -> bool:
+        onde = (execs or {}).get(l.get("execucao", "").strip(), {}).get("onde", "")
+        return l["teste"].strip("` ").startswith(JORNADAS) and any(x.lower().startswith("dev") for x in (l.get("onde", ""), onde))
+
     for ln in lidos["linhas"]:
         cid = ln["id"]
         tit = titulos[int(cid[1:]) - 1] if cid.startswith("C") and 0 < int(cid[1:]) <= len(titulos) else ln["titulo"]
@@ -677,15 +784,16 @@ def evidencia_casos(rf: dict, crit: list[dict], caps: list[dict], e2e: set, comp
                     continue
                 total += 1
                 no_reg = [l for l in linhas if (l["componente"] == ab or (l["componente"] == "apps" and ab in ("and", "ios", "web")))
-                          and val.camada_do_nivel(l["nivel"]) == camada and passou(l)]
-                ok = bool(no_reg)
+                          and val.camada_do_nivel(l["nivel"]) == camada and passou(l) and (camada != "e2e" or em_dev(l))]
+                ok, motivo = bool(no_reg), ""
                 if not ok and camada == "screenshot":
                     ok = any(c["plataforma"] == PLAT_DE_ABREV.get(ab, ab) and c.get("tipo") == "imagem" and cita(c, rid, cid) for c in caps)
                 if not ok and camada == "e2e":
-                    ok = (rid, cid, PLAT_DE_ABREV.get(ab, ab)) in e2e
+                    motivo = e2e.get((rid, cid, PLAT_DE_ABREV.get(ab, ab)), SEM_JORNADA)
+                    ok = not motivo
                 linha_t["camadas"].setdefault(camada, []).append((ab, ok))
                 if not ok:
-                    faltas.append({"caso": cid, "camada": camada, "abrev": ab, "componente": comp, "titulo": tit})
+                    faltas.append({"caso": cid, "camada": camada, "abrev": ab, "componente": comp, "titulo": tit, "motivo": motivo})
     if not total:
         return {"status": NA, "detalhe": "nenhum caso de teste neste componente", "faltas": [], "tabela": tabela}
     aprovados = bool(rf.get("casos_aprovados"))
@@ -750,7 +858,7 @@ def coletar(mod: str) -> dict:
     comp_por_arq = {c["arquivo"]: c for c in ader["comparacoes"]}
     regras = regras_de_cobranca(mod)
     abrev_comp = {v: k for k, v in val.COMPONENTES.items()}
-    e2e = cobertura_e2e(mod)
+    e2e = cobertura_e2e(mod, testes, {r["id"]: r["cap"] for r in ctx["rfs"]}, {r["id"]: r["comps"] for r in ctx["rfs"]})
     rfs = []
     for r in ctx["rfs"]:
         rid, rf = r["id"], r["rf"]
@@ -883,7 +991,7 @@ def coletar(mod: str) -> dict:
                                    + (f"; {len(sem_cmp)} captura(s) sem comparação" if sem_cmp else ""))})
 
         # 10. Casos de teste do RF na camada declarada (estratégia de testes §2.9, DEC-260 a DEC-264)
-        ct = evidencia_casos(rf, crit, caps, e2e, comps)
+        ct = evidencia_casos(rf, crit, caps, e2e, comps, (reg or {}).get("execucoes"))
         checks.append({"chave": "casos", "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
                        "status": ct["status"], "detalhe": ct["detalhe"]})
         casos_faltas = adiar_casos(checks[-1], ct["faltas"], adi_rf) if ct.get("aprovados") else []
@@ -1446,7 +1554,6 @@ def _mudou_desde(sha: str, pastas: tuple, fora: tuple = ()) -> bool:
 
 
 CODIGO = "codigo/"
-JORNADAS = ("codigo/e2e-mobile/", "codigo/e2e-web/")
 PRODUTO = ("codigo/apps/", "codigo/servicos/", "codigo/pacotes/", "codigo/contratos/")
 TESTE = re.compile(r"(^|/)(tests?|__tests__|[A-Za-z]*Tests|androidTest\w*|test[A-Z]\w*)/|\.(test|spec)\.\w+$")
 # O aviso do gerador abre o comentário ("// GENERATED by …"). "As listas são geradas pelo build", no meio de uma frase, é código à mão.
@@ -1586,9 +1693,22 @@ def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
         out.append(f"suíte {rot} ({mod[:2]}): {tot['falhou']} teste(s) falhando")
     if not tot["total"]:
         out.append(f"suíte {rot} ({mod[:2]}): resultado vazio (saída {meta.get('codigo_saida')})")
-    if mudou_desde(meta.get("sha", ""), [s["pasta"]]):
+    if mudou_desde(meta.get("sha", ""), s.get("fontes") or [s["pasta"]]):
         out.append(f"suíte {rot} ({mod[:2]}): resultado velho (gerado em {meta.get('sha', '?')}; a pasta mudou depois)")
     return out, bool(tot["falhou"])
+
+
+def sha_em_dev() -> str:
+    """SHA da última execução bem-sucedida do `deploy-dev` na `main`: o que o web de dev serve agora. "" sem o `gh`."""
+    try:
+        r = subprocess.run(["gh", "run", "list", "--workflow", "deploy-dev.yml", "--branch", "main", "--status", "success",
+                            "--limit", "1", "--json", "headSha", "--jq", ".[0].headSha"], cwd=R, capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    sha = r.stdout.strip()
+    if re.fullmatch(r"[0-9a-f]{40}", sha) and subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=R).returncode:
+        subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=R)
+    return sha if re.fullmatch(r"[0-9a-f]{40}", sha) else ""
 
 
 def na_pasta(caminho: str, pasta: str) -> bool:
@@ -1631,7 +1751,8 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
     arquivo que o PR muda precisa de um resultado atual de uma suíte que rode os testes da área dele, em pelo menos um
     módulo: os módulos dividem pastas, mas nem sempre rodam a pasta inteira (`areas_da_suite`). A suíte das jornadas só
     é cobrada de outro módulo quando o PR muda uma jornada dele, e nunca do módulo que ainda não tem nenhuma: esse E2E é
-    do portão de qualidade (DEC-662).
+    do portão de qualidade (DEC-662). A do web abre o app publicado em dev, que ainda não tem o PR: mesmo no módulo do RF
+    tocado, só é cobrada de quem muda a jornada (DEC-663).
     """
     estado = estado or estado_da_suite
     out, por_pasta = [], {}
@@ -1642,10 +1763,10 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
             if (s["componente"] not in afetados and not muda) or (jornada and not com_jornada(mod)):
                 continue
             probs, falhou = estado(mod, s)
-            cobrada = mod in modulos_tocados and s["componente"] in afetados
+            cobrada = mod in modulos_tocados and s["componente"] in afetados and not na_pasta(s["pasta"], JORNADAS_WEB)
             if jornada and not cobrada:
                 nomes = {mod, re.sub(r"^\d+-", "", mod)}
-                cobrada = any(f.startswith(JORNADAS) and nomes & set(f.split("/")) for f in alterados)
+                cobrada = any(na_pasta(f, s["pasta"]) and nomes & set(f.split("/")) for f in alterados)
             elif falhou:
                 cobrada = True
             if cobrada:
@@ -1684,7 +1805,7 @@ def modulos_de_outras_telas(item: dict, plat: str, d: dict) -> list[str]:
 def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tuple[list[str], list[str]]:
     """Bloqueios e avisos de um RF nos componentes e plataformas dados.
 
-    `com_e2e`: no portão de qualidade, caso sem jornada bloqueia; no de código, só é contado num aviso (ADR-0081).
+    `com_e2e`: no portão de qualidade, caso sem jornada que passou contra dev bloqueia; no de código, só avisa (DEC-663).
     """
     rid, bloqueios, avisos = r["id"], [], []
     cmp_g = {c["arquivo"]: c for c in d["aderencia"]["comparacoes"]}
@@ -1700,7 +1821,11 @@ def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tupl
         else:
             avisos.append(f"{rid}: ainda a revalidar em {', '.join(ROTULO_COMP.get(c, c) for c in sorted(comps))}, que este PR não muda")
     for c, ts in r["testes"].items():
-        bloqueios += [f"{rid}: teste falhando em {ROTULO_COMP.get(c, c)} — {t['nome'][:80]}" for t in ts if t["status"] == "falhou"]
+        for t in (t for t in ts if t["status"] == "falhou"):
+            if not com_e2e and (c, t.get("suite")) == ("web-app", "e2e"):   # abriu o app publicado, sem o PR; quem muda a jornada responde em `suites_do_pr`
+                avisos.append(f"{rid}: jornada do web falhou contra dev, que ainda não tem o PR — {t['nome'][:80]}")
+            else:
+                bloqueios.append(f"{rid}: teste falhando em {ROTULO_COMP.get(c, c)} — {t['nome'][:80]}")
     # Verificação adiada com decisão (`adiamentos` da config.json) não bloqueia: o adiamento fica nos avisos.
     exec_adiada = ck.get("execucao", {}).get("status") == ADIADO
     crit_adiado = ck.get("criterios", {}).get("status") == ADIADO
@@ -1723,19 +1848,21 @@ def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tupl
                 bloqueios.append(f"{rid}: cenário {cen['id']} sem teste passando em {ROTULO_COMP.get(comp_l, comp_l)} "
                                  f"({'sem teste' if not t else 'resultado: ' + (l['resultado'] or 'vazio')})")
     # Casos de teste aprovados: cada caso × componente afetado precisa do teste na camada declarada.
-    e2e = 0
+    e2e: list[str] = []
     for f in r.get("casos_faltas", []) if ck.get("casos", {}).get("status") != ADIADO else []:
         if f["componente"] not in afetados:
             continue
         if f["camada"] == "e2e" and not com_e2e:
-            e2e += 1
+            e2e.append(f"{f['caso']} ({ROTULO_COMP.get(f['componente'], f['componente'])}: {f.get('motivo') or SEM_JORNADA})")
             continue
         bloqueios.append(f"{rid}: caso {f['caso']} ({f['titulo'][:50]}) sem teste {rr.ROTULO_CAMADA[f['camada']]} passando em "
                          f"{ROTULO_COMP.get(f['componente'], f['componente'])} (registro com `Nível` {f['camada']}"
                          + (", captura do roteiro que cite o cenário" if f["camada"] == "screenshot" else "")
-                         + (", ou linha `coberto` na matriz E2E" if f["camada"] == "e2e" else "") + ")")
+                         + (", ou a jornada da matriz E2E" if f["camada"] == "e2e" else "") + ")"
+                         + (f": {f['motivo']}" if f.get("motivo") else ""))
     if e2e:
-        avisos.append(f"{rid}: {e2e} caso(s) E2E sem jornada, cobrados no portão de qualidade")
+        avisos.append(f"{rid}: falta o E2E contra dev de {', '.join(e2e)}; não bloqueia o PR, mas o RF só conta como implementado com a jornada "
+                      "passando (DEC-663). Depois do merge, quem muda o caso escreve a jornada")
     for item in d["roteiro"]:
         if rid not in item.get("rfs", []):
             continue
@@ -2121,10 +2248,7 @@ DESIGN_COMPARTILHADO = (f"{TELAS_DIR}/_compartilhado", "05-design/design-system/
 
 
 def _consistencia():
-    spec = importlib.util.spec_from_file_location("consistencia_prototipo", os.path.join(R, CONSISTENCIA_PY))
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m
+    return _ferramenta("consistencia_prototipo", CONSISTENCIA_PY)
 
 
 def escopo_das_telas(ctx: dict) -> dict[str, dict]:
@@ -2857,6 +2981,8 @@ def cmd_specs(a) -> None:
                 motivo = "nenhum teste executado cita o RF neste componente"
             elif any(c["status"] == "falhou" for c in casos):
                 motivo = "teste falhando"
+            elif e2e := [f["caso"] for f in r["casos_faltas"] if f["camada"] == "e2e" and f["componente"] == comp]:
+                motivo = f"falta o E2E contra dev de {', '.join(e2e)} (DEC-663)"
             (pendentes if motivo else prontas).append((r["id"], comp, s["status"], motivo))
     print(f"Status das specs — {mod}: {len(prontas)} pronta(s) para `implementada`, {len(pendentes)} ainda não")
     for rid, comp, st, _ in prontas:

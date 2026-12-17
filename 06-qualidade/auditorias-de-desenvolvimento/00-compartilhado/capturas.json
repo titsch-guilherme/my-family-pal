@@ -1817,9 +1817,9 @@
       "tema": "claro",
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 88458)",
-      "sha": "d0605c214",
-      "capturado_em": "2026-12-17T15:02:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3900: servidor desta worktree (pid 12638)",
+      "sha": "a06e28619",
+      "capturado_em": "2026-12-17T16:00:52",
       "origem": "playwright"
     },
     {
@@ -2711,5 +2711,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T15:04:58"
+  "atualizado": "2026-12-17T16:00:52"
 }

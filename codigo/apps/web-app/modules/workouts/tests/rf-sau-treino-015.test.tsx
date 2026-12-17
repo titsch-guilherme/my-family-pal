@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 // RF-SAU-TREINO-015 — Descanso padrão e duração estimada.
-import { cleanup, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { DEFAULT_REST_SECONDS, estimateMinutes, newWorkoutExercise } from '../src/domain/plan.ts';
-import { renderWorkouts } from './harness.tsx';
+import { button, renderWorkouts } from './harness.tsx';
 
 afterEach(cleanup);
 
@@ -12,6 +12,27 @@ describe('RF-SAU-TREINO-015', () => {
     const e = newWorkoutExercise({ exerciseId: 'back-squat', origin: 'base', name: 'Agachamento livre', primaryMuscles: ['quadriceps'], equipment: 'barbell', logType: 'weight_reps' });
     expect(DEFAULT_REST_SECONDS).toBe(90);
     expect(e.restSeconds).toBe(90);
+  });
+
+  it('[RF-SAU-TREINO-015] C01 Descanso padrão (o exercício adicionado começa em 1:30 e o descanso alterado é salvo)', async () => {
+    const fake = await renderWorkouts('/workouts/new?ex=barbell-bench-press&name=Treino%20D');
+    const openSets = async () => {
+      fireEvent.click(await button('Ações de Supino reto com barra'));
+      fireEvent.click(await button(/Editar séries e descanso/));
+      return within(await screen.findByRole('dialog', { name: 'Supino reto com barra · séries' }));
+    };
+    const sheet = await openSets();
+    const rest = sheet.getByRole<HTMLInputElement>('textbox', { name: /Descanso entre séries/ });
+    expect(rest.value).toBe('1:30');
+    fireEvent.change(rest, { target: { value: '2:00' } });
+    fireEvent.click(sheet.getByRole('button', { name: 'Pronto' }));
+    expect((await openSets()).getByRole<HTMLInputElement>('textbox', { name: /Descanso entre séries/ }).value).toBe('2:00');
+    fireEvent.click(screen.getByRole('button', { name: 'Pronto' }));
+    fireEvent.click(await button('Salvar'));
+    await waitFor(() => {
+      const saved = [...fake.state.library.workouts.values()].find((w) => w.name === 'Treino D');
+      expect(saved?.exercises[0]!.restSeconds).toBe(120);
+    });
   });
 
   it('[RF-SAU-TREINO-015] C02 Duração estimada', async () => {

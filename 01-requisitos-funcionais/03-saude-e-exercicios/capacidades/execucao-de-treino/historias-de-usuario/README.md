@@ -123,7 +123,7 @@ Cenário: Carga com duas casas decimais
 | C01 Valores sugeridos | — | and, ios, web | and, ios, web | and, ios, web |
 | C02 Registrar com um toque | agente, sau | and, ios, web | — | and, ios, web |
 | C03 Ajustar antes de registrar | sau | and, ios, web | — | and, ios, web |
-| C04 Registrar pela tecla de envio do teclado | sau | and, ios, web | and, ios, web | and, ios, web |
+| C04 Registrar pela tecla de envio do teclado | sau | and, ios, web | — | and, ios, web |
 | C05 Registrar pelo check da linha | sau | and, ios, web | — | and, ios, web |
 | C06 Peso corporal | sau | and, ios, web | and, ios, web | and, ios, web |
 | C07 Corrigir série já registrada | sau | and, ios, web | — | and, ios, web |
@@ -238,12 +238,12 @@ Cenário: Som desligado
 |---|---|---|---|---|---|
 | C01 Descanso automático | agente, sau | and, ios, web | and, ios, web | and, ios, web | — |
 | C02 Ajustar e pular | — | and, ios, web | — | and, ios, web | — |
-| C03 Fim do descanso com o app em segundo plano | — | and, ios | and, ios | — | segundo plano e aviso do sistema fora do E2E |
+| C03 Fim do descanso com o app em segundo plano | — | and, ios | — | — | segundo plano e aviso do sistema fora do E2E |
 | C04 Treino visível fora do app (apps mobile) | — | and, ios | and, ios | — | Live Activity e notificação fixa fora do E2E |
 | C05 Web sem segundo plano | — | web | web | web | — |
 | C06 Superset | sau | and, ios, web | — | and, ios, web | — |
 | C07 Som nos últimos 3 segundos | — | and, ios, web | — | — | som fora do E2E |
-| C08 Movimento reduzido | — | and, ios, web | and, ios, web | — | — |
+| C08 Movimento reduzido | — | and, ios, web | — | — | — |
 | C09 Pausar o descanso | and, ios, web | and, ios, web | and, ios, web | and, ios, web | — |
 | C10 Guardar o novo descanso | and, ios, web | and, ios, web | and, ios, web | and, ios, web | — |
 | C11 Som com o aparelho no silencioso | — | and, ios | — | — | som fora do E2E; conferir em aparelho real |

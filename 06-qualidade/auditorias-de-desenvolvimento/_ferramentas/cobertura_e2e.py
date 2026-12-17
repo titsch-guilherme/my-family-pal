@@ -119,11 +119,16 @@ def plataformas_da_jornada(arquivo: Path, plataforma: str) -> bool:
     return bool(re.search(rf"^\s*-\s*{plataforma}\s*$", arquivo.read_text(encoding="utf-8").split("\n---", 1)[0], re.M))
 
 
-def cita_rf(arquivo: Path, rf: str) -> bool:
-    """O RF precisa estar no nome da jornada (`name:` do fluxo ou título do `test(`)."""
+def nomes_da_jornada(arquivo: Path) -> list[str]:
+    """Os nomes com que a jornada aparece no JUnit: `name:` do fluxo do Maestro ou título de cada `test(` do Playwright."""
     texto = arquivo.read_text(encoding="utf-8")
-    nomes = re.findall(r"^name:\s*(.+)$", texto, re.M) + re.findall(r"\btest\(\s*(['\"`])(.+?)\1", texto, re.S)
-    return any(f"[{rf}]" in (n if isinstance(n, str) else n[1]) for n in nomes)
+    return [n.strip().strip("'\"") for n in re.findall(r"^name:\s*(.+)$", texto, re.M)] \
+        + [n for _, n in re.findall(r"\btest\(\s*(['\"`])(.+?)\1", texto, re.S)]
+
+
+def cita_rf(arquivo: Path, rf: str) -> bool:
+    """O RF precisa estar no nome da jornada."""
+    return any(f"[{rf}]" in n for n in nomes_da_jornada(arquivo))
 
 
 def conferir(modulo: str, estrito: bool) -> tuple[list[str], list[str], dict]:

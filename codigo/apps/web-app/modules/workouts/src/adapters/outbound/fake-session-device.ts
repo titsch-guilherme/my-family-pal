@@ -8,6 +8,7 @@ export interface FakeSessionDevice extends SessionDevice {
   permission: NoticePermission;
   asked: boolean;
   reducedMotion: boolean;
+  sound: boolean;
 }
 
 export function createFakeSessionDevice(permission: NoticePermission = 'default'): FakeSessionDevice {
@@ -17,6 +18,7 @@ export function createFakeSessionDevice(permission: NoticePermission = 'default'
     permission,
     asked: false,
     reducedMotion: false,
+    sound: true,
     noticePermission: () => device.permission,
     noticeAsked: () => device.asked,
     async answerNotice(allow) {
@@ -28,7 +30,11 @@ export function createFakeSessionDevice(permission: NoticePermission = 'default'
       if (device.permission === 'granted') device.notices.push(text);
     },
     pulse() {
-      device.pulses++;
+      if (device.sound) device.pulses++;
+    },
+    soundOn: () => device.sound,
+    setSound(on) {
+      device.sound = on;
     },
     prefersReducedMotion: () => device.reducedMotion,
   };

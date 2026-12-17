@@ -1,7 +1,7 @@
 // HTTP adapter of HouseholdGateway (servico-identidade-familia: QRY-GetMyContext, QRY-ListFamilyMembers) and the
 // family id the health commands and queries need.
 
-import { query, type HttpClient } from '@mfp/web-networking';
+import { HttpError, query, type HttpClient } from '@mfp/web-networking';
 import type { Call, HouseholdGateway } from '../../domain/household-gateway.ts';
 import type { Household, Member, MemberKind } from '../../domain/workouts.ts';
 import { localToday } from './local-date.ts';
@@ -20,12 +20,15 @@ interface MemberItem {
 }
 
 export interface HttpHousehold extends HouseholdGateway {
-  /** The viewer's family id (loads the context once). */
+  /** The viewer's family id, kept from the last read: it does not change while the members do. */
   familyId(call?: Call): Promise<string>;
 }
 
+/** A failure that says nothing about the family: the next read may work. */
+const passing = (e: unknown): boolean => e instanceof HttpError && (e.kind === 'network' || e.kind === 'timeout' || (e.kind === 'http' && !e.isClientError));
+
 export function createHttpHousehold(http: HttpClient): HttpHousehold {
-  let cached: Promise<Household> | null = null;
+  let last: Household | null = null;
   const get = <T>(name: string, params: Record<string, string>, call?: Call) =>
     query<T>(http, { service: 'family', name, params, ...(call?.signal ? { signal: call.signal } : {}) });
   async function load(call?: Call): Promise<Household> {
@@ -44,13 +47,19 @@ export function createHttpHousehold(http: HttpClient): HttpHousehold {
     } while (nextToken);
     return { familyId, viewerMemberId: context.family.memberId, viewerKind: context.family.kind, members };
   }
-  const household = (call?: Call) => (cached ??= load(call).catch((e: unknown) => {
-    cached = null;
-    throw e;
-  }));
+  // Read every time: whoever joined the family since the last read shows. While the service cannot answer (no
+  // connection, 5xx, 429) the last answer stands, so a workout in progress still opens; a refusal (401, 403) never does.
+  const household = async (call?: Call): Promise<Household> => {
+    try {
+      return (last = await load(call));
+    } catch (e) {
+      if (last && passing(e)) return last;
+      throw e;
+    }
+  };
   return {
     getHousehold: household,
-    familyId: async (call) => (await household(call)).familyId,
+    familyId: async (call) => (last ?? (await household(call))).familyId,
     today: () => localToday(),
     now: () => Date.now(),
   };
