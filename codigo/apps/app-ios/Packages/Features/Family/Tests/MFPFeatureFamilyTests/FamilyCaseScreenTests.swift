@@ -130,6 +130,17 @@ private struct NoNavigation: Navigator {
         #expect(has("Tornar administrador", marina) && has("Remover da família", marina))
     }
 
+    @Test("[RF-IDF-MEMBRO-010] C02 Servidor recusa mesmo sem a interface: the screen says so and the profile stays as it was")
+    func refusedActionShowsOnScreen() async throws {
+        let model = await World("u-marina").loaded("m-guilherme")
+        let screen = MemberView(model: model, navigator: NoNavigation())
+        let before = try plainTexts(screen)
+        #expect(!(await model.changeRole(.member)))
+        let after = try plainTexts(screen)
+        #expect(after.filter { !before.contains($0) } == ["Não foi possível concluir. Verifique a conexão e tente de novo."])
+        #expect(before.allSatisfy(after.contains))
+    }
+
     @Test("[RF-IDF-AUTH-010] C01 Itens no perfil: leave the family, sign out and delete the account")
     func ownProfileItems() async throws {
         let own = await member("m-marina1", seenBy: "u-marina")
