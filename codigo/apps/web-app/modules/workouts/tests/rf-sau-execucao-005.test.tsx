@@ -139,6 +139,23 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
     expect(screen.getByRole('checkbox', { name: /Atualizar o treino com essas mudanças/ })).toBeTruthy();
   });
 
+  it('[RF-SAU-EXECUCAO-005] C07 Mudar o superset na sessão: o grupo tem no máximo 4 exercícios', async () => {
+    const groups: Array<[string, number | null]> = [['pull-up', null], ['barbell-bent-over-row', 1], ['one-arm-dumbbell-row', 1], ['dumbbell-pullover', 1], ['lat-pulldown', 1], ['barbell-curl', null], ['triceps-rope-pushdown', null]];
+    await open('/workouts/session?state=serie', {
+      edit: (f) => {
+        const library = f.library as { getWorkout: typeof f.library.getWorkout };
+        library.getWorkout = (async () => ({ workoutId: 'w-pull-1', name: 'Puxar 1', exercises: groups.map(([exerciseId, supersetGroup]) => ({ exerciseId, supersetGroup })) })) as unknown as typeof library.getWorkout;
+      },
+    });
+    await screen.findByText(/^Superset · 3 de 4/);
+    await click('Exercício 1 de 7: Barra fixa (feito)');
+    await heading('Barra fixa');
+    await click('Mais ações do exercício');
+    expect(await screen.findByRole('button', { name: /^Trocar só hoje/ })).toBeTruthy();
+    // With the next one it would be a superset of 5, which the service refuses (RN-SAU-TREINO-013).
+    expect(screen.queryByRole('button', { name: /^Fazer em superset com o próximo/ })).toBeNull();
+  });
+
   it('[RF-SAU-EXECUCAO-005] C08 Ver o detalhe do exercício', async () => {
     const fake = await open('/workouts/session?state=descanso');
     await heading('Pullover com halter');

@@ -6,12 +6,13 @@ import { createFakeSessionState, sessionsAt } from '../src/adapters/outbound/fak
 import { suggestLoad } from '../src/domain/load-suggestion.ts';
 import { elapsedMs, pauseWorkout, restLeftMs, resumeWorkout, toggleRest } from '../src/domain/session-pause.ts';
 import { adjustRest, keepRest, restToKeep } from '../src/domain/session-rest.ts';
-import { addExerciseAfter, hasChanges, linkSuperset, sessionChanges, skipExercise, suggestedLoad, summarize, supersetOf, unlinkSuperset, type ActiveSession } from '../src/domain/session.ts';
+import { addExerciseAfter, canLinkSuperset, hasChanges, linkSuperset, sessionChanges, skipExercise, suggestedLoad, summarize, supersetOf, unlinkSuperset, type ActiveSession } from '../src/domain/session.ts';
 import { sessionSteps } from '../src/adapters/inbound/ui/session-steps.ts';
 
 const MIN = 60_000;
 const CLOCK = (32 * 60 + 14) * 1000;
 const state = (variant: string): ActiveSession => createFakeSessionState(variant).sessions.get(GUILHERME)!;
+const linked = (s: ActiveSession, at: number[]) => at.reduce<ActiveSession>((x, i) => linkSuperset(x, i), s);
 const running = () => ({ ...state('descanso'), rest: { endsAt: NOW + 40_000, totalSeconds: 60, exercise: 3 } });
 
 const TARGET = [12, 12, 12];
@@ -58,6 +59,32 @@ describe('Regras da execução do treino', () => {
     const together = linkSuperset(apart, 5);
     expect(supersetOf(together, 6)).toEqual([5, 6]);
     expect(sessionChanges(together).supersets).toEqual([['Rosca direta', 'Tríceps corda']]);
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C07 Mudar o superset na sessão: de 2 a 4 exercícios (regra)', () => {
+    const s = state('serie');
+    const alone = { ...s, exercises: s.exercises.map((e) => ({ ...e, supersetGroup: null })) };
+    const four = linked(alone, [0, 1, 2]);
+    expect(supersetOf(four, 0)).toEqual([0, 1, 2, 3]);
+    expect(canLinkSuperset(four, 3)).toBe(false);
+    expect(linkSuperset(four, 3)).toBe(four);
+    // Two groups of 3 do not join either; a pair with a pair does.
+    const threes = linked(alone, [0, 1, 3, 4]);
+    expect(linkSuperset(threes, 2)).toBe(threes);
+    const pairs = linked(alone, [0, 2]);
+    expect(supersetOf(linkSuperset(pairs, 1), 0)).toEqual([0, 1, 2, 3]);
+    expect(canLinkSuperset(alone, alone.exercises.length - 1)).toBe(false);
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C07 Mudar o superset na sessão: exercício adicionado no meio do grupo (regra)', () => {
+    const s = state('serie');
+    const alone = { ...s, exercises: s.exercises.map((e) => ({ ...e, supersetGroup: null })) };
+    const squat = { exerciseId: 'back-squat', exerciseName: 'Agachamento livre', restSeconds: 90 } as Parameters<typeof addExerciseAfter>[2];
+    const groups = (x: ActiveSession) => x.exercises.slice(0, 5).map((e) => e.supersetGroup ?? null);
+    const four = linked(alone, [0, 1, 2]);
+    const [a, b, added, c, d] = groups(addExerciseAfter(four, 1, squat));
+    expect([a === b, added, c === d, a === c]).toEqual([true, null, true, false]);
+    expect(groups(addExerciseAfter(linkSuperset(alone, 0), 0, squat)).slice(0, 3)).toEqual([null, null, null]);
   });
 
   it('[RF-SAU-EXECUCAO-007] C06 Corrigir uma série no resumo (regra)', () => {
