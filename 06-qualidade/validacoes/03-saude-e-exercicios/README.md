@@ -3,7 +3,7 @@ id: VAL-MOD-SAU
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Validações — 03-saude-e-exercicios
@@ -23,7 +23,7 @@ Registros: 49 de 49 RFs; a revalidar: 31.
 | RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | em andamento ⚠ revalidar (13 artefato(s)) | 21/33 | E3 2026-12-16 `b334702` Local macOS: Vitest (web-app), Gradle JVM (Android) e swift test (iOS): passou | [RF-SAU-EXECUCAO-005.md](execucao-de-treino/RF-SAU-EXECUCAO-005.md) |
 | RF-SAU-EXECUCAO-006 | Anotações da sessão | automatizado ⚠ revalidar (7 artefato(s)) | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-006.md](execucao-de-treino/RF-SAU-EXECUCAO-006.md) |
 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | em andamento ⚠ revalidar (16 artefato(s)) | 18/24 | E2 2026-12-13 `0e9525a` Local: passou | [RF-SAU-EXECUCAO-007.md](execucao-de-treino/RF-SAU-EXECUCAO-007.md) |
-| RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | em andamento ⚠ revalidar (9 artefato(s)) | 23/26 | E4 2026-12-17 `4102529` Local (Vitest): passou | [RF-SAU-EXECUCAO-008.md](execucao-de-treino/RF-SAU-EXECUCAO-008.md) |
+| RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | em andamento ⚠ revalidar (9 artefato(s)) | 23/26 | E5 2026-12-17 `29e2051` Local (Vitest): passou | [RF-SAU-EXECUCAO-008.md](execucao-de-treino/RF-SAU-EXECUCAO-008.md) |
 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | automatizado ⚠ revalidar (11 artefato(s)) | 21/21 | E5 2026-12-16 `adc4e70` Local macOS: Vitest (web-app), Gradle JVM (Android) e swift test (iOS): passou | [RF-SAU-EXECUCAO-009.md](execucao-de-treino/RF-SAU-EXECUCAO-009.md) |
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | automatizado ⚠ revalidar (7 artefato(s)) | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-010.md](execucao-de-treino/RF-SAU-EXECUCAO-010.md) |
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | em andamento | 3/11 | E2 2026-12-17 `732cae2` Local (Vitest): passou | [RF-SAU-EXECUCAO-011.md](execucao-de-treino/RF-SAU-EXECUCAO-011.md) |
