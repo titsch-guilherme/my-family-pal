@@ -67,3 +67,55 @@ import MFPFeatureFamilyFakes
         #expect(await w.gateway.member("m-lia1")?.userId == nil)
     }
 }
+
+// Join invite screens on iOS, mocked layer (DEC-482): cases that E2E does not reach while the dev app does not receive
+// the invite link. The sign-in is the in-memory session, as if the person had finished the Google sign-in.
+@MainActor @Suite(.serialized) struct JoinInviteScreenTests {
+    private let navigation = RecordedNavigation()
+
+    init() { T.portuguese = true }
+
+    private func screen(_ model: InviteModel) -> InviteView {
+        InviteView(model: model, legal: LegalLinks(environment: .dev, language: "pt-BR"), navigator: navigation)
+    }
+
+    private func texts(_ view: some View) throws -> [String] {
+        try view.inspect().findAll(ViewType.Text.self).map { try $0.string() }
+    }
+
+    private func wait(_ model: InviteModel) async throws {
+        for _ in 0..<200 where !model.accepted { try await Task.sleep(for: .milliseconds(10)) }
+    }
+
+    @Test("[RF-IDF-CONVITE-010][RF-IDF-AUTH-005] CONVITE-010 C01 e AUTH-005 C02: \"Entrar com Google e aceitar\" aceita o convite e vai para o Início")
+    func signInAcceptsAndGoesHome() async throws {
+        let w = World("u-pedro", signedIn: false)
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        let view = screen(model)
+        try view.inspect().find(button: T.acceptSignInAndAccept).tap()
+        try await wait(model)
+        #expect(await w.gateway.member("m-pedro2")?.status == .active)
+        try view.inspect().find(where: { (try? $0.callOnChange(oldValue: false, newValue: model.accepted)) != nil })
+        #expect(navigation.routes == [.home])
+    }
+
+    @Test("[RF-IDF-FAMILIA-001] C03 Desistir e usar um convite: na tela \"Criar sua família\", sem criar, o convite aberto é aceito sem conflito de família")
+    func inviteInsteadOfCreating() async throws {
+        let w = World("u-pedro")
+        let create = CreateFamilyModel(useCases: w.useCases, flash: w.flash, session: w.session)
+        await create.refresh()
+        let drawn = try texts(CreateFamilyView(model: create, navigator: navigation))
+        #expect(drawn.contains(T.createTitle))
+        #expect(drawn.contains(T.createInviteBody))
+
+        let model = w.invite(FakeFamilyGateway.pedroToken)
+        await model.refresh()
+        let view = screen(model)
+        #expect(throws: (any Error).self) { try view.inspect().find(button: T.acceptSwitch) }
+        try view.inspect().find(button: T.acceptAccept).tap()
+        try await wait(model)
+        #expect(await w.gateway.familyId(ofUser: "u-pedro") == "f-1")
+        #expect(await w.gateway.member("m-pedro2")?.status == .active)
+    }
+}
