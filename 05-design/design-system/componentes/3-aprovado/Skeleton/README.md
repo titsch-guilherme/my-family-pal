@@ -3,7 +3,7 @@ id: DS-COMP-SKELETON
 status: aprovado
 deriva_de: [08-governanca/backlog/README.md (BL-APP-DADOS-01), 01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao (RF-APP-DADOS-001, RN-APP-DADOS-007), 05-design/design-system/componentes/3-aprovado/ProgressBar]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 aprovado_em: 2026-12-14
 ---
 
@@ -35,6 +35,19 @@ O esqueleto segue o layout real da tela em cada tamanho (Celular, Foldable, Tabl
 | Selo | `--chip` | Badge e chip de estado |
 
 Plataformas: o Compose desenha as mesmas formas com um modificador de brilho próprio do `:core:designsystem` (sem biblioteca nova); o SwiftUI usa `.redacted(reason: .placeholder)` sobre o conteúdo de exemplo da tela, com o brilho por cima; o web usa as classes acima.
+
+## Formatos prontos
+
+Atualizado em 2026-12-16 (`FB-DAD-01`); aguarda reaprovação. As telas montam o esqueleto com estes formatos, para que o mesmo conteúdo tenha o mesmo esqueleto em todo módulo. Qual tela usa qual está em [Esqueleto por tela](../../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/README.md#esqueleto-por-tela).
+
+| Formato | Composição |
+|---|---|
+| Lista | `row` repetido: `circle` + `text` + `text-sm`, com `chip` quando o item tem selo |
+| Lista simples | `row` sem `circle` |
+| Detalhe | `circle` ou `block`, `title` e linhas |
+| Resumo e lista | `block` e linhas |
+| Cartões | `title` e `block` repetidos, no tamanho real do cartão |
+| Conversa | `block` alternando início e fim |
 
 ## Estados
 

@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-INI
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 ---
 
 # Fila de `app-ios` — 07-inicio

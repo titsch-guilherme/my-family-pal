@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-APP-DADOS-001-web-app
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread lote 1 web (PR 228)
 rf: RF-APP-DADOS-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
 afeta: [web-app]
-base: c98d95634e3aba45
-atualizado: 2026-12-14
+base: 425e741bf1560fee
+atualizado: 2026-12-17
 ---
 
 # RF-APP-DADOS-001 · web-app — Abrir com o que está guardado e atualizar sozinho
@@ -54,10 +54,8 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|---|---|---|---|
 | DadosEConexao | compact | TabBar (inferior) | 1 | — | botão de largura total | o próprio |
 | DadosEConexao | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
-| DadosEConexao | expanded | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
-| DadosEConexao | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | o próprio |
-
-- DadosEConexao: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+| DadosEConexao | expanded | NavigationRail (1 estado(s) diferem) | 2 (lado a lado) | 2 colunas | botão alinhado ao fim | o próprio |
+| DadosEConexao | large | rail expandido (gaveta) (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -86,6 +84,7 @@ Sem contrato próprio. Matriz: —.
 | DadosEConexao | `mfp-badge` | `info`, `success`, `warning` | `Badge` | ✓ |
 | DadosEConexao | `mfp-banner` | `warning` | `Banner` | ✓ |
 | DadosEConexao | `mfp-button` | `lg`, `primary` | `Button` | ✓ |
+| DadosEConexao | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | DadosEConexao | `mfp-icon-button` | — | `IconButton` | ✓ |
 | DadosEConexao | `mfp-list-item` | — | `ListItem` | ✓ |
 | DadosEConexao | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
@@ -102,29 +101,37 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 - DadosEConexao: `.data-pull`: padding 4px 0 0
 - DadosEConexao: `.data-pull__puck`: width 40px · height 40px · border-radius 999px
-- DadosEConexao: `.data-progress-slot`: min-height 4px · margin 0 16px
+- DadosEConexao: `.data-progress-slot`: height 0 · margin 0 16px
+- DadosEConexao: `.data-ld`: gap 24px
 - DadosEConexao: `.data-scrolled .mfp-list`: margin-top -40px
+- DadosEConexao: `.data-about`: margin-top 12px
+- DadosEConexao: `.data-about` (min-width: 840px): margin-top 0
 
 **Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json`):
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `dados-guardado` | DadosEConexao `guardado` | compact, large | — |
+| `dados-primeira-vez` | DadosEConexao `primeiraVez` | compact, large | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-031** (2026-12-12): A navegação principal e os estados de dados e conexão do `00-compartilhado` têm protótipos próprios (`compartilhado/NavegacaoPrincipal` e `compartilhado/DadosEConexao`, aprovados na rodada r05), que são a referência das specs, da implementação e das capturas desses RFs; as telas do módulo 01 continuam aprovadas sem…
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
-- **DEC-042** (2026-12-12): (Numerada como DEC-042 porque DEC-037 a DEC-041 são do módulo 03.) Fechamento visual do `00-compartilhado`. (1) Exceção de aderência para as capturas novas do PR 47 (selo, seções, dependente, atualizar e sem conexão no iOS), com a mesma causa da DEC-035: o conteúdo de Família ou da área dentro da moldura difere do e…
+- **DEC-042** (2026-12-12): (Numerada como DEC-042 porque DEC-037 a DEC-041 são do módulo 03.) Fechamento visual do `00-compartilhado`. (1) Exceção de aderência para as capturas novas do PR 47 (selo, seções, dependente, atualizar e sem conexão no iOS), com a mesma causa da DEC-035: o conteúdo de Família ou da área dentro da moldura difere do e… _(vigente; voltou do arquivo em 2026-12-16 (DEC-475))_
 - **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-170** (2026-12-13): Fechamento visual do módulo 01 depois da rodada r14 (protótipos Familia e FamiliaAdaptativa). (1) **Causa corrigida no código, não exceção:** a faixa de 4 dp do indicador discreto de atualização (DadosEConexao) ocupava espaço acima de toda tela de dados no Android e no iOS e empurrava o conteúdo 4 dp para baixo; ago…
 - **DEC-220** (2026-12-13): (DEC-201 a DEC-219 são de outras threads.) **Maestro e Playwright são testes E2E e usam tudo real, sem nenhum mock: 100% caixa preta**, contra a API de dev. Testes automatizados nativos do Android e do iOS (JVM/Roborazzi, swift-snapshot-testing) podem ter dados simulados
 - **DEC-224** (2026-12-13): Regra do Playwright e do Maestro: **otimizar os fluxos para cobrir o máximo de cenários possíveis numa única iteração** (jornadas longas e encadeadas, não um fluxo por tela)
 - **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-239** (2026-12-13): `codigo/e2e-web` é um pacote do workspace pnpm (`@mfp/e2e-web`) com `@playwright/test` fixado como dependência de desenvolvimento: a suíte é código do produto e precisa da mesma versão em qualquer máquina, diferente das ferramentas de apoio de `~/projects/.mfp-tools`. As jornadas contra dev só rodam pelo script `e2e…
 - **DEC-243** (2026-12-13): No web, o que é só local mora num arquivo `*.local.ts(x)` com um gêmeo `*.release.ts(x)` (que exporta `undefined` ou o vazio). O build de produção troca um pelo outro (`NormalModuleReplacementPlugin` no webpack do web-app; plugin `releaseTwins` em `codigo/apps/scripts/vite-release.ts` na landing e no backoffice), e… _(vigente (aprovada pelo responsável em 2026-12-13 com o ADR-0067: "Aprovado" no chat do projeto, rodada 2026-12-13-revisao-adr-0067))_
 - **DEC-244** (2026-12-13): A flag `dev.fakeAdapters` só existe dentro do build local (escolhe entre os perfis memória e completo do `pnpm local:up`): a leitura dela fica no arquivo `*.local` (gancho `useLocalAdapters`), para que o nome nem entre nos bundles. O `@mfp/web-config` recusa `auth.mode "dev"` e qualquer flag `dev.*` em dev e prod. _(vigente (aprovada pelo responsável em 2026-12-13 com o ADR-0067: "Aprovado" no chat do projeto, rodada 2026-12-13-revisao-adr-0067))_
 - **DEC-245** (2026-12-13): Módulos web sem serviço recebem em dev e prod um adaptador vazio ou indisponível, nunca o simulado: no web-app, `home`, `foods`, `recipes`, `menu` e `assistant` listam vazio; no backoffice, catálogo e monitoramento do assistente mostram o estado de erro, e o diretório de usuários e famílias fica sem dados até o serv… _(vigente (aprovada pelo responsável em 2026-12-13, cartão de decisão no chat do projeto: "Vazios em dev"))_
+- **DEC-300** (2026-12-14): **Aprovado pelo Guilherme em 2026-12-14 (PQ-062, "Aceito as sugestões" na thread):** o web-app guarda a sessão entre cargas da página com o *token handler* da seção de sessão da arquitetura de segurança: o refresh token fica num cookie `mfp_rt` `HttpOnly; Secure; SameSite=Strict; Path=/api/auth` (30 dias, a validade…
+- **DEC-304** (2026-12-14): O token handler é uma Lambda do lado query do `servico-identidade-familia` (`mfp-<env>-identidade-familia-tokenhandler`), sem autorizador JWT e **sem nenhuma permissão AWS** (só chama os endpoints públicos do Cognito para um cliente sem segredo). O `config.json` do web-app ganha `auth.tokenHandlerPath: "/api/auth/v1…
+- **DEC-305** (2026-12-14): O login web não depende do token handler: se `/api/auth/v1/token` não existe, falha (5xx) ou não responde, o callback troca o código direto no Cognito e essa sessão renova com o refresh token em memória (como antes do handler, sem sobreviver a uma nova carga da página). Um código recusado pelo Cognito (400) não é te…
 - **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
 - **DEC-370** (2026-12-14): (Faixa DEC-370 a DEC-389 para o E2E caixa preta; a DEC-220 a DEC-239 está cheia.) **Jornada 03 do iOS com o aceite pelo web.** O app do iOS de dev não recebe o link do convite: ele só chega ao app como link universal, que pede o `apple-app-site-association` publicado e o Team ID de uma conta paga da Apple (PQ-182, P…
 - **DEC-374** (2026-12-14): **Web: voltar a um destino retoma a rolagem (RF-APP-NAV-003 C01).** O shell guarda a posição de rolagem por destino e endereço e a devolve quando o destino é retomado, tentando por até 2 s enquanto o conteúdo carrega. Antes a tela voltava ao topo
@@ -141,9 +148,10 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-386** (2026-12-14): **Regressão do recuo do PR 147 no web: a lista aberta logo depois de criar a família ficava em "Você não tem acesso a esta família".** Com o PR 147 em dev, a jornada 03 falhou 2 de 2: "Criar família" escreve a família no contexto da tela na hora, o recuo entendia essa escrita como a leitura que confirma e parava, e…
 - **DEC-387** (2026-12-14): **Depois de salvar ou descartar a sessão, a lista de treinos ainda dizia "Treino em andamento".** Achado pela jornada 06 no web contra dev: o comando responde antes de o modelo de leitura sair da sessão, e a lista aberta em seguida lia a sessão como ativa, com "Continuar" para um treino já salvo. Correção, com teste…
 - **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
-- **DEC-445** (2026-12-14): **Correções do code review cr01, grupo 1 (treino nos apps e cache do Android), como a análise `99-temp/code-review-2026-12-14-cr01/analise-cr01.md` propôs.** (1) Serviço: o FinishWorkoutSession de uma sessão que só existia no aparelho, sem nenhum `completedAt`, conta todas as séries enviadas como feitas em `finished…
 - **DEC-466** (2026-12-14): **Web: o perfil do membro segue a regra do app para leitura que falha.** A leitura do perfil (`QRY-GetMemberProfile`) era a única do app com `retry: false`, sem motivo registrado, desde a primeira versão do módulo. Em dev com a cota de Lambda em 5, uma resposta 5xx do serviço ocupado deixava "Não foi possível carreg…
 - **DEC-467** (2026-12-14): **Web, tela do treino: a leitura que confirma uma alteração tem de ser mais nova que a do começo.** Achado da jornada 05 contra dev depois do PR 173 (1 falha em 3 execuções): superset feito e desfeito em seguida, e a troca de exercício seguinte foi salva com o superset de volta. A tela guarda o que salvou até a leit…
+- **DEC-577** (2026-12-17): **PR 256: as 23 diferenças visuais do web não são aceitas.** Os protótipos do 00 são atualizados e voltam para aprovação antes do merge, e as três diferenças pequenas (fundo da seção atual na gaveta, largura do botão principal, lugar do membro recém-criado na lista) são corrigidas antes do merge
+- **DEC-635** (2026-12-17): **Rodada r15 do módulo 00 aprovada, com a pergunta de descarte "Descartar o que você mudou?"** em todas as folhas, para texto digitado e para escolha trocada. Os botões continuam "Continuar editando" e "Descartar". Substitui só a pergunta da DEC-575
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -153,7 +161,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 |---|---|
 | `RN-APP-DADOS-001` | **Offline first para exibir:** toda tela com dados do usuário ou da família abre com o que está guardado no aparelho e atualiza em segundo plano. A atualização substitui o conteúdo sem tirar a rolagem do lugar. |
 | `RN-APP-DADOS-002` | No `web-app`, os dados ficam só na memória da aba (nada de saúde guardado no navegador); voltar a uma tela na mesma aba usa esses dados, e recarregar busca de novo. |
-| `RN-APP-DADOS-007` | **Esqueleto com brilho no primeiro carregamento:** quando a tela não tem nada guardado, ela desenha o esqueleto do próprio conteúdo (componente Skeleton), com o layout real em cada tamanho de tela, no lugar do indicador genérico. O esqueleto só aparece se os dados demoram mais de 300 ms, nunca cobre dados já mostrados (atualizar continua com o ProgressBar no topo), fica parado com "reduzir movimento" e anuncia ao leitor de tela, uma vez, o que está carregando. Se a busca falha, sai e entra o estado de erro. |
+| `RN-APP-DADOS-007` | **Esqueleto com brilho no primeiro carregamento:** em **toda tela com dados, nas três plataformas**, quando não há nada guardado, ela desenha o esqueleto do próprio conteúdo (componente Skeleton), com o layout real em cada tamanho de tela, no lugar do indicador genérico. O esqueleto só aparece se os dados demoram mais de 300 ms, nunca cobre dados já mostrados (atualizar continua com o ProgressBar no topo), fica parado com "reduzir movimento" e anuncia ao leitor de tela, uma vez, o que está carregando. Se a busca falha, sai e entra o estado de erro. O formato de cada tela está em [Esqueleto por tela](../README.md#esqueleto-por-tela); indicador circular, barra de progresso e texto "Carregando" não valem como primeiro carregamento. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/regras-de-negocio/README.md).
 
@@ -195,18 +203,18 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Primeira vez no aparelho` | `4a249b71b46a019a` |
 | RN | `RN-APP-DADOS-001` | `6e5e995beb3f6350` |
 | RN | `RN-APP-DADOS-002` | `a60f50837ce2ae90` |
-| RN | `RN-APP-DADOS-007` | `04628a49f685a97d` |
-| Tela | `compartilhado/DadosEConexao` | `814a2beba54266dc` |
-| Componente | `ActionDock` | `8b6041c420c15255` |
+| RN | `RN-APP-DADOS-007` | `41b7043c50e595a9` |
+| Tela | `compartilhado/DadosEConexao` | `b1fbc59349abd50b` |
+| Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
-| Componente | `Skeleton` | `c8647067f71a50b5` |
+| Componente | `Skeleton` | `8c231d77db883013` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -228,3 +236,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Tela `compartilhado/DadosEConexao` (400ab36f→bfce812c) |
 | 2026-12-14 | base alterada | Cenário `Carga rápida não pisca` (novo); Cenário `Primeira vez com movimento reduzido` (novo); Cenário `Primeira vez no aparelho` (9ad3a79e→4a249b71); Componente `Skeleton` (novo); RF `RF-APP-DADOS-001` (33dfdbdd→09e1c5cf); RN `RN-APP-DADOS-007` (novo); Tela `compartilhado/DadosEConexao` (bfce812c→814a2beb) |
 | 2026-12-14 | status a atualizar → em implementação | thread lote 1 web (PR 228) |
+| 2026-12-16 | base alterada; status em implementação → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Skeleton` (c8647067→8c231d77); RN `RN-APP-DADOS-007` (04628a49→41b7043c); Tela `compartilhado/DadosEConexao` (814a2beb→6ebdc280) |
+| 2026-12-17 | base alterada | Tela `compartilhado/DadosEConexao` (6ebdc280→b1fbc593) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

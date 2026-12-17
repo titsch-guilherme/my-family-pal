@@ -1,4 +1,4 @@
-import { EmptyState, ThemeProvider } from '@mfp/ui';
+import { EmptyState, SheetTextsProvider, SnackbarProvider, ThemeProvider } from '@mfp/ui';
 import { MODULE_IDS, MODULE_MOUNTS, PUBLIC_MOUNTS, routes, toRouteTemplate } from '@mfp/web-navigation';
 import { useTelemetry } from '@mfp/web-telemetry/react';
 import { useEffect } from 'react';
@@ -20,34 +20,37 @@ const MOUNTS = MODULE_IDS.flatMap((moduleId) => MODULE_MOUNTS[moduleId].map((mou
 /** Shell routes: its own (login/callback) + one `<mount>/*` route per module. */
 export function AppRoutes() {
   return (
-    <Routes>
-      <Route path="auth/callback" element={<AuthCallbackPage />} />
-      <Route path="auth/sign-in" element={<SignInPage />} />
-      <Route element={<AppLayout />}>
-        {/* RF-IDF-AUTH-005: the entry goes through `/account/start`, which routes by the person's context. */}
-        <Route index element={<Navigate to={routes.account.start()} replace />} />
-        {/* RF-APP-NAV-010: Customize navigation, a shell screen (lives in Family, next to the profile preferences). */}
-        <Route
-          path="settings/navigation"
-          element={
-            <RequireSession>
-              <CustomizeNavigationPage />
-            </RequireSession>
-          }
-        />
-        {MOUNTS.map(({ moduleId, mount }) => {
-          const remote = <RemoteRoutes moduleId={moduleId} mount={mount} />;
-          return (
-            <Route
-              key={mount}
-              path={`${mount}/*`}
-              element={PUBLIC_MOUNTS.includes(mount) ? remote : <RequireSession>{remote}</RequireSession>}
-            />
-          );
-        })}
-        <Route path="*" element={<EmptyState title={t.shell.notFoundTitle} body={t.shell.notFoundBody} />} />
-      </Route>
-    </Routes>
+    // The shell's own screens need a host that outlives them: "Ordem da navegação salva" shows on the screen the person goes back to.
+    <SnackbarProvider>
+      <Routes>
+        <Route path="auth/callback" element={<AuthCallbackPage />} />
+        <Route path="auth/sign-in" element={<SignInPage />} />
+        <Route element={<AppLayout />}>
+          {/* RF-IDF-AUTH-005: the entry goes through `/account/start`, which routes by the person's context. */}
+          <Route index element={<Navigate to={routes.account.start()} replace />} />
+          {/* RF-APP-NAV-010: Customize navigation, a shell screen (lives in Family, next to the profile preferences). */}
+          <Route
+            path="settings/navigation"
+            element={
+              <RequireSession>
+                <CustomizeNavigationPage />
+              </RequireSession>
+            }
+          />
+          {MOUNTS.map(({ moduleId, mount }) => {
+            const remote = <RemoteRoutes moduleId={moduleId} mount={mount} />;
+            return (
+              <Route
+                key={mount}
+                path={`${mount}/*`}
+                element={PUBLIC_MOUNTS.includes(mount) ? remote : <RequireSession>{remote}</RequireSession>}
+              />
+            );
+          })}
+          <Route path="*" element={<EmptyState title={t.shell.notFoundTitle} body={t.shell.notFoundBody} />} />
+        </Route>
+      </Routes>
+    </SnackbarProvider>
   );
 }
 
@@ -67,14 +70,16 @@ export function App(props: {
 }) {
   return (
     <ThemeProvider>
-      <RemoteRegistryProvider registry={props.registry}>
-        <BrowserRouter basename={props.basePath.replace(/\/$/, '')}>
-          <PageViewTracker />
-          <MemberPreferencesSync />
-          <AppRoutes />
-          <ConsentNotice store={props.consentStore} locale={props.locale} />
-        </BrowserRouter>
-      </RemoteRegistryProvider>
+      <SheetTextsProvider value={t.sheet}>
+        <RemoteRegistryProvider registry={props.registry}>
+          <BrowserRouter basename={props.basePath.replace(/\/$/, '')}>
+            <PageViewTracker />
+            <MemberPreferencesSync />
+            <AppRoutes />
+            <ConsentNotice store={props.consentStore} locale={props.locale} />
+          </BrowserRouter>
+        </RemoteRegistryProvider>
+      </SheetTextsProvider>
     </ThemeProvider>
   );
 }

@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-IDF
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 ---
 
 # Fila de `app-android` — 01-identidade-e-familia
@@ -18,7 +18,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | Accordion | [Accordion/app-android.md](../../00-design-system/Accordion/app-android.md) | em implementação | pronta |
-| ActionDock | [ActionDock/app-android.md](../../00-design-system/ActionDock/app-android.md) | em implementação | pronta |
+| ActionDock | [ActionDock/app-android.md](../../00-design-system/ActionDock/app-android.md) | a atualizar | pronta |
 | Avatar | [Avatar/app-android.md](../../00-design-system/Avatar/app-android.md) | em implementação | pronta |
 | Badge | [Badge/app-android.md](../../00-design-system/Badge/app-android.md) | em implementação | pronta |
 | Banner | [Banner/app-android.md](../../00-design-system/Banner/app-android.md) | em implementação | pronta |
@@ -49,30 +49,30 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 7 | RF-IDF-AUTH-008 | Sair da conta | [spec](../autenticacao-google/RF-IDF-AUTH-008/app-android.md) | a atualizar | pronta |  |
 | 8 | RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | [spec](../autenticacao-google/RF-IDF-AUTH-010/app-android.md) | a atualizar | pronta |  |
 | 9 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/app-android.md) | a atualizar | pronta |  |
-| 10 | RF-IDF-FAMILIA-001 | Criar a primeira família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-001/app-android.md) | implementada | pronta |  |
-| 11 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-002/app-android.md) | implementada | pronta |  |
-| 12 | RF-IDF-FAMILIA-003 | Nome da família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-003/app-android.md) | implementada | pronta |  |
+| 10 | RF-IDF-FAMILIA-001 | Criar a primeira família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-001/app-android.md) | a atualizar | pronta |  |
+| 11 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-002/app-android.md) | a atualizar | pronta |  |
+| 12 | RF-IDF-FAMILIA-003 | Nome da família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-003/app-android.md) | a atualizar | pronta |  |
 | 13 | RF-IDF-FAMILIA-004 | Promover membro a administrador | [spec](../gestao-de-familia/RF-IDF-FAMILIA-004/app-android.md) | a atualizar | pronta |  |
 | 14 | RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-005/app-android.md) | a atualizar | pronta |  |
 | 15 | RF-IDF-FAMILIA-006 | Remover membro adulto | [spec](../gestao-de-familia/RF-IDF-FAMILIA-006/app-android.md) | a atualizar | pronta |  |
-| 16 | RF-IDF-FAMILIA-007 | Remover perfil de dependente | [spec](../gestao-de-familia/RF-IDF-FAMILIA-007/app-android.md) | implementada | pronta |  |
+| 16 | RF-IDF-FAMILIA-007 | Remover perfil de dependente | [spec](../gestao-de-familia/RF-IDF-FAMILIA-007/app-android.md) | a atualizar | pronta |  |
 | 17 | RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-008/app-android.md) | a atualizar | pronta |  |
-| 18 | RF-IDF-MEMBRO-001 | Adicionar dependente (com aviso ao marcar "dependente", proposto) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-001/app-android.md) | implementada | pronta |  |
-| 19 | RF-IDF-MEMBRO-002 | Perfil do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-002/app-android.md) | implementada | pronta |  |
-| 20 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-004/app-android.md) | implementada | pronta |  |
-| 21 | RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-005/app-android.md) | implementada | pronta |  |
-| 22 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-006/app-android.md) | implementada | pronta |  |
-| 23 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-007/app-android.md) | implementada | pronta |  |
+| 18 | RF-IDF-MEMBRO-001 | Adicionar dependente (com aviso ao marcar "dependente", proposto) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-001/app-android.md) | a atualizar | pronta |  |
+| 19 | RF-IDF-MEMBRO-002 | Perfil do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-002/app-android.md) | a atualizar | pronta |  |
+| 20 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-004/app-android.md) | a atualizar | pronta |  |
+| 21 | RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-005/app-android.md) | a atualizar | pronta |  |
+| 22 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-006/app-android.md) | a atualizar | pronta |  |
+| 23 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-007/app-android.md) | a atualizar | pronta |  |
 | 24 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-008/app-android.md) | a atualizar | pronta |  |
 | 25 | RF-IDF-MEMBRO-009 | Editar nome de exibição | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-009/app-android.md) | a atualizar | pronta |  |
 | 26 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/app-android.md) | a atualizar | pronta |  |
-| 27 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | [spec](../convites/RF-IDF-CONVITE-001/app-android.md) | implementada | pronta |  |
-| 28 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/app-android.md) | implementada | pronta |  |
-| 29 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/app-android.md) | implementada | pronta |  |
+| 27 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | [spec](../convites/RF-IDF-CONVITE-001/app-android.md) | a atualizar | pronta |  |
+| 28 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/app-android.md) | a atualizar | pronta |  |
+| 29 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/app-android.md) | a atualizar | pronta |  |
 | 30 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/app-android.md) | a atualizar | pronta |  |
-| 31 | RF-IDF-CONVITE-006 | Compartilhar de novo um convite pendente | [spec](../convites/RF-IDF-CONVITE-006/app-android.md) | implementada | pronta |  |
-| 32 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/app-android.md) | implementada | pronta |  |
-| 33 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | [spec](../convites/RF-IDF-CONVITE-008/app-android.md) | implementada | pronta |  |
+| 31 | RF-IDF-CONVITE-006 | Compartilhar de novo um convite pendente | [spec](../convites/RF-IDF-CONVITE-006/app-android.md) | a atualizar | pronta |  |
+| 32 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/app-android.md) | a atualizar | pronta |  |
+| 33 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | [spec](../convites/RF-IDF-CONVITE-008/app-android.md) | a atualizar | pronta |  |
 | 34 | RF-IDF-CONVITE-009 | Tela de aceite: convite válido | [spec](../convites/RF-IDF-CONVITE-009/app-android.md) | a atualizar | pronta |  |
 | 35 | RF-IDF-CONVITE-010 | Aceitar convite | [spec](../convites/RF-IDF-CONVITE-010/app-android.md) | a atualizar | pronta |  |
 | 36 | RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | [spec](../convites/RF-IDF-CONVITE-011/app-android.md) | a atualizar | pronta |  |

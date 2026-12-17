@@ -10,14 +10,14 @@ atualizado: 2026-12-17
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Uma spec por componente do design system usado pelas telas dos módulos gerados, por plataforma: `:core:designsystem` (Android), `MFPDesignSystem` (iOS) e `@mfp/ui` (web-app e landing-page). São pré-requisito das specs de tela e podem ser feitas em paralelo entre si.
+Uma spec por componente do design system usado pelas telas dos módulos gerados, por plataforma: `:core:designsystem` (Android), `MFPDesignSystem` (iOS) e `@mfp/ui` (web-app, landing-page e web-admin-app). São pré-requisito das specs de tela e podem ser feitas em paralelo entre si.
 
 Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atualizar; ⛔ = componente ainda não aprovado no design.
 
 | Componente | `app-android` | `app-ios` | `web-app` |
 |---|---|---|---|
 | Accordion | [EI](Accordion/app-android.md) | [EI](Accordion/app-ios.md) | [AT](Accordion/web-app.md) |
-| ActionDock | [EI](ActionDock/app-android.md) | [EI](ActionDock/app-ios.md) | [EI](ActionDock/web-app.md) |
+| ActionDock | [AT](ActionDock/app-android.md) | [AT](ActionDock/app-ios.md) | [OK](ActionDock/web-app.md) |
 | Avatar | [EI](Avatar/app-android.md) | [EI](Avatar/app-ios.md) | [EI](Avatar/web-app.md) |
 | Badge | [EI](Badge/app-android.md) | [EI](Badge/app-ios.md) | [EI](Badge/web-app.md) |
 | Banner | [EI](Banner/app-android.md) | [EI](Banner/app-ios.md) | [EI](Banner/web-app.md) |
@@ -53,7 +53,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | Sheet | [AT](Sheet/app-android.md) | [AT](Sheet/app-ios.md) | [AT](Sheet/web-app.md) |
 | SiteFooter | [OB](SiteFooter/app-android.md) | [OB](SiteFooter/app-ios.md) | [EI](SiteFooter/web-app.md) |
 | SiteHeader | [OB](SiteHeader/app-android.md) | [OB](SiteHeader/app-ios.md) | [EI](SiteHeader/web-app.md) |
-| Skeleton | [AF](Skeleton/app-android.md) | [AF](Skeleton/app-ios.md) | [AF](Skeleton/web-app.md) |
+| Skeleton | [AF](Skeleton/app-android.md) | [AF](Skeleton/app-ios.md) | [OK](Skeleton/web-app.md) |
 | Snackbar | [EI](Snackbar/app-android.md) | [EI](Snackbar/app-ios.md) | [EI](Snackbar/web-app.md) |
 | StatGroup | [AF](StatGroup/app-android.md) | [AF](StatGroup/app-ios.md) | [AF](StatGroup/web-app.md) |
 | StepProgress | [AF](StepProgress/app-android.md) | [AF](StepProgress/app-ios.md) | [AF](StepProgress/web-app.md) |

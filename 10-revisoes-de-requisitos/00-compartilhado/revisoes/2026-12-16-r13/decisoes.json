@@ -1,0 +1,203 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-16-r13",
+  "gerado_em": "2026-12-16T17:30:52",
+  "exportado_em": "2026-12-17T00:53:07Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Decidido na thread \"Melhorar base e design system\" em 2026-12-17 00:53 UTC: respostas para APP-P-13 a APP-P-16 e ADR-0080, e \"demais items aprovados\". Transcrito da mensagem, sem exportar pela página.",
+  "itens": {
+    "MOD:00-compartilhado": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fc8e64d10ea480c8",
+      "tipo": "MOD",
+      "id": "MOD-APP",
+      "titulo": "00-compartilhado"
+    },
+    "PQ:APP-P-11": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f24ae1e8b5d8fb9f",
+      "tipo": "PQ",
+      "id": "APP-P-11",
+      "titulo": "Com o teclado aberto no treino, o que acontece com o painel de descanso?"
+    },
+    "PQ:APP-P-12": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "01cea30a00e6bed2",
+      "tipo": "PQ",
+      "id": "APP-P-12",
+      "titulo": "Fechar uma folha com algo digitado e não salvo deve perguntar antes?"
+    },
+    "PQ:APP-P-13": {
+      "decisao": "rejeitado",
+      "feedback": "Opção B.",
+      "hash": "03436af7b7f71111",
+      "tipo": "PQ",
+      "id": "APP-P-13",
+      "titulo": "Qual tom para o tema escuro?"
+    },
+    "PQ:APP-P-14": {
+      "decisao": "rejeitado",
+      "feedback": "Seguir sistema, e adicionar config na tela do settings do membro nova.",
+      "hash": "d386005db23af81d",
+      "tipo": "PQ",
+      "id": "APP-P-14",
+      "titulo": "Incluir já o seletor de tema (Sistema, Claro, Escuro) nas preferências do perfil?"
+    },
+    "PQ:APP-P-15": {
+      "decisao": "pendente",
+      "feedback": "Não carregou as imagens de exemplo.",
+      "hash": "44dce1515ac84ca5",
+      "tipo": "PQ",
+      "id": "APP-P-15",
+      "titulo": "Qual desenho para o logo sem o F?"
+    },
+    "PQ:APP-P-16": {
+      "decisao": "rejeitado",
+      "feedback": "Não, ajustar o padrão para ficar sem selo.",
+      "hash": "760378aee621cba0",
+      "tipo": "PQ",
+      "id": "APP-P-16",
+      "titulo": "O estado `selo` do protótipo NavegacaoPrincipal é igual ao `padrao`, porque Família já mostra o selo do convite expirado nos dois. Aceitar assim?"
+    },
+    "CAP:dados-e-conexao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c0bdc6babc2d1ad5",
+      "tipo": "CAP",
+      "id": "CAP-APP-DADOS",
+      "titulo": "dados-e-conexao"
+    },
+    "RF:RF-APP-TELA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2698b60e0192a1c7",
+      "tipo": "RF",
+      "id": "RF-APP-TELA-001",
+      "titulo": "Teclado aberto: campo e ação principal visíveis"
+    },
+    "RF:RF-APP-TELA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "64b53b186b181c1d",
+      "tipo": "RF",
+      "id": "RF-APP-TELA-002",
+      "titulo": "Folha que fecha ao arrastar e acompanha o teclado"
+    },
+    "CAP:teclado-e-folhas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "771e3b76ec4ebfa8",
+      "tipo": "CAP",
+      "id": "CAP-APP-TELA",
+      "titulo": "teclado-e-folhas"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "19f43b12e635e88c",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "00277cb10af0069b",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "CT:RF-APP-TELA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c96d16b3360916d3",
+      "tipo": "CT",
+      "id": "RF-APP-TELA-001 · casos de teste",
+      "titulo": "Teclado aberto: campo e ação principal visíveis"
+    },
+    "CT:RF-APP-TELA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7d962039c0ea1b70",
+      "tipo": "CT",
+      "id": "RF-APP-TELA-002 · casos de teste",
+      "titulo": "Folha que fecha ao arrastar e acompanha o teclado"
+    },
+    "TELA:compartilhado/TecladoEFolhas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dbe1f52bcb35ef41",
+      "tipo": "TELA",
+      "id": "compartilhado/TecladoEFolhas",
+      "titulo": "Teclado e folhas"
+    },
+    "TELA:compartilhado/DadosEConexao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6ebdc28014d0d07b",
+      "tipo": "TELA",
+      "id": "compartilhado/DadosEConexao",
+      "titulo": "Dados e conexão"
+    },
+    "TELA:compartilhado/NavegacaoPrincipal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "96221a369beb8ec3",
+      "tipo": "TELA",
+      "id": "compartilhado/NavegacaoPrincipal",
+      "titulo": "Navegação principal"
+    },
+    "COMP:ActionDock": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d67f7589857e9fd0",
+      "tipo": "COMP",
+      "id": "ActionDock",
+      "titulo": "ActionDock"
+    },
+    "COMP:Sheet": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3bc0c698c67722db",
+      "tipo": "COMP",
+      "id": "Sheet",
+      "titulo": "Sheet (e Dialog)"
+    },
+    "COMP:Skeleton": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8c231d77db883013",
+      "tipo": "COMP",
+      "id": "Skeleton",
+      "titulo": "Skeleton (esqueleto com brilho)"
+    },
+    "ADR:ADR-0078": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ca9efd9c3e81c159",
+      "tipo": "ADR",
+      "id": "ADR-0078",
+      "titulo": "Ler a própria escrita pela versão do agregado, começando pela família"
+    },
+    "ADR:ADR-0079": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a66d059151908fc6",
+      "tipo": "ADR",
+      "id": "ADR-0079",
+      "titulo": "Tema escuro mais claro"
+    },
+    "ADR:ADR-0080": {
+      "decisao": "pendente",
+      "feedback": "Não carregou as imagens.",
+      "hash": "81db952b83440d62",
+      "tipo": "ADR",
+      "id": "ADR-0080",
+      "titulo": "Logo sem a letra, com versão clara e escura"
+    }
+  }
+}

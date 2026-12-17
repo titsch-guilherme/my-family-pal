@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-TESTE-003
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 ---
 
 # RF-IDF-TESTE-003 — Contas de teste só em dev e só com o toggle ligado

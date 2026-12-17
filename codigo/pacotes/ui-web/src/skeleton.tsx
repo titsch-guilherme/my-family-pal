@@ -44,7 +44,7 @@ export function useDelayedFlag(active: boolean, delayMs = SKELETON_DELAY_MS): bo
   return active && shown;
 }
 
-export type SkeletonShapeKind = 'text' | 'text-sm' | 'title' | 'circle' | 'block' | 'chip';
+export type SkeletonShapeKind = 'text' | 'text-sm' | 'title' | 'circle' | 'block' | 'bubble' | 'chip';
 
 export function SkeletonShape({ kind, className, ...rest }: { readonly kind: SkeletonShapeKind } & HTMLAttributes<HTMLSpanElement>) {
   return <span className={cx('mfp-skeleton__shape', `mfp-skeleton__shape--${kind}`, className)} aria-hidden="true" {...rest} />;
@@ -91,6 +91,65 @@ export function SkeletonList({ rows = 5, chip = true, leading = true, ...rest }:
           </span>
           {chip ? <SkeletonShape kind="chip" /> : null}
         </div>
+      ))}
+    </Skeleton>
+  );
+}
+
+/** One item on its own: its image (circle or block), the title and the lines about it. */
+export function SkeletonDetail({ media = 'circle', rows = 4, ...rest }: Omit<SkeletonProps, 'children'> & { readonly media?: 'circle' | 'block'; readonly rows?: number }) {
+  return (
+    <Skeleton {...rest}>
+      {media === 'block' ? <SkeletonShape kind="block" /> : null}
+      <div className="mfp-skeleton__head" aria-hidden="true">
+        {media === 'circle' ? <SkeletonShape kind="circle" /> : null}
+        <SkeletonShape kind="title" />
+      </div>
+      {lines(rows)}
+    </Skeleton>
+  );
+}
+
+const lines = (rows: number) =>
+  Array.from({ length: rows }, (_, index) => (
+    <div key={index} className="mfp-skeleton__row" aria-hidden="true">
+      <span className="mfp-skeleton__lines">
+        <SkeletonShape kind="text" />
+        <SkeletonShape kind="text-sm" />
+      </span>
+    </div>
+  ));
+
+/** A summary (numbers, chart) over the rows it sums up. */
+export function SkeletonSummary({ rows = 4, ...rest }: Omit<SkeletonProps, 'children'> & { readonly rows?: number }) {
+  return (
+    <Skeleton {...rest}>
+      <SkeletonShape kind="block" />
+      {lines(rows)}
+    </Skeleton>
+  );
+}
+
+/** Cards with a title each; `cardHeight` is the real height of the card (px). */
+export function SkeletonCards({ cards = 3, cardHeight, ...rest }: Omit<SkeletonProps, 'children'> & { readonly cards?: number; readonly cardHeight?: number }) {
+  return (
+    <Skeleton {...rest}>
+      {Array.from({ length: cards }, (_, index) => (
+        <div key={index} className="mfp-skeleton__card" aria-hidden="true">
+          <SkeletonShape kind="title" />
+          <SkeletonShape kind="block" style={cardHeight ? { height: cardHeight } : undefined} />
+        </div>
+      ))}
+    </Skeleton>
+  );
+}
+
+/** Messages, from one side and the other. */
+export function SkeletonChat({ messages = 4, ...rest }: Omit<SkeletonProps, 'children'> & { readonly messages?: number }) {
+  return (
+    <Skeleton {...rest}>
+      {Array.from({ length: messages }, (_, index) => (
+        <SkeletonShape key={index} kind="bubble" className={index % 2 ? 'mfp-skeleton__shape--end' : undefined} />
       ))}
     </Skeleton>
   );

@@ -3,14 +3,14 @@ id: ESP-IA
 status: gerado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 ---
 
 # Specs de implementação — 04-assistente-ia
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 04-assistente-ia`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**169 specs** em 50 RFs, **169 prontas** para implementar (169 a fazer).
+**173 specs** em 51 RFs, **169 prontas** para implementar (173 a fazer).
 
 **Filas por componente:** [`servico-identidade-familia`](_por-componente/servico-identidade-familia.md) · [`servico-alimentacao`](_por-componente/servico-alimentacao.md) · [`servico-saude`](_por-componente/servico-saude.md) · [`api-agente`](_por-componente/api-agente.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -65,6 +65,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-IA-CONVERSA-015](conversacao/RF-IA-CONVERSA-015/README.md) | Ditado por voz |  |  |  | [AF](conversacao/RF-IA-CONVERSA-015/api-agente.md) | [AF](conversacao/RF-IA-CONVERSA-015/app-android.md) | [AF](conversacao/RF-IA-CONVERSA-015/app-ios.md) | [AF](conversacao/RF-IA-CONVERSA-015/web-app.md) |
 | [RF-IA-CONVERSA-016](conversacao/RF-IA-CONVERSA-016/README.md) | Cartões de visualização |  | [AF](conversacao/RF-IA-CONVERSA-016/servico-alimentacao.md) | [AF](conversacao/RF-IA-CONVERSA-016/servico-saude.md) | [AF](conversacao/RF-IA-CONVERSA-016/api-agente.md) | [AF](conversacao/RF-IA-CONVERSA-016/app-android.md) | [AF](conversacao/RF-IA-CONVERSA-016/app-ios.md) | [AF](conversacao/RF-IA-CONVERSA-016/web-app.md) |
 | [RF-IA-CONVERSA-017](conversacao/RF-IA-CONVERSA-017/README.md) | Avaliar a resposta |  |  |  | [AF](conversacao/RF-IA-CONVERSA-017/api-agente.md) | [AF](conversacao/RF-IA-CONVERSA-017/app-android.md) | [AF](conversacao/RF-IA-CONVERSA-017/app-ios.md) | [AF](conversacao/RF-IA-CONVERSA-017/web-app.md) |
+| [RF-IA-CONVERSA-018](conversacao/RF-IA-CONVERSA-018/README.md) | Assistente pausado pela equipe |  |  |  | [AF ⛔](conversacao/RF-IA-CONVERSA-018/api-agente.md) | [AF ⛔](conversacao/RF-IA-CONVERSA-018/app-android.md) | [AF ⛔](conversacao/RF-IA-CONVERSA-018/app-ios.md) | [AF ⛔](conversacao/RF-IA-CONVERSA-018/web-app.md) |
 | [RF-IA-PLANOS-001](planos-de-treino/RF-IA-PLANOS-001/README.md) | Sugerir e montar um plano de treino |  |  | [AF](planos-de-treino/RF-IA-PLANOS-001/servico-saude.md) | [AF](planos-de-treino/RF-IA-PLANOS-001/api-agente.md) | [AF](planos-de-treino/RF-IA-PLANOS-001/app-android.md) | [AF](planos-de-treino/RF-IA-PLANOS-001/app-ios.md) | [AF](planos-de-treino/RF-IA-PLANOS-001/web-app.md) |
 | [RF-IA-RECEITA-001](receita-por-foto-ou-texto/RF-IA-RECEITA-001/README.md) | Criar uma receita a partir de foto ou de texto |  | [AF](receita-por-foto-ou-texto/RF-IA-RECEITA-001/servico-alimentacao.md) |  | [AF](receita-por-foto-ou-texto/RF-IA-RECEITA-001/api-agente.md) | [AF](receita-por-foto-ou-texto/RF-IA-RECEITA-001/app-android.md) | [AF](receita-por-foto-ou-texto/RF-IA-RECEITA-001/app-ios.md) | [AF](receita-por-foto-ou-texto/RF-IA-RECEITA-001/web-app.md) |
 | [RF-IA-REGISTRO-001](registro-alimentar/RF-IA-REGISTRO-001/README.md) | Registrar uma refeição a partir de uma descrição livre |  | [AF](registro-alimentar/RF-IA-REGISTRO-001/servico-alimentacao.md) |  | [AF](registro-alimentar/RF-IA-REGISTRO-001/api-agente.md) | [AF](registro-alimentar/RF-IA-REGISTRO-001/app-android.md) | [AF](registro-alimentar/RF-IA-REGISTRO-001/app-ios.md) | [AF](registro-alimentar/RF-IA-REGISTRO-001/web-app.md) |

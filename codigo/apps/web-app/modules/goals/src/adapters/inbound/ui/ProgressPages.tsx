@@ -213,7 +213,7 @@ function RecordSheet(props: {
   const valueError = touched && errors.value ? (errors.value === 'range' && range ? t.assessment.rangeError(2, 80) : t.progress.errorPositive) : undefined;
   const invalid = !!errors.value || !!errors.date;
   return (
-    <Sheet open={props.open} title={props.title} onClose={props.onClose} closeLabel={t.common.close}>
+    <Sheet open={props.open} title={props.title} onClose={props.onClose} closeLabel={t.common.close} dismissible={!busy}>
       <form
         className="mfp-goals-sheet-body"
         noValidate
@@ -248,7 +248,7 @@ function RecordSheet(props: {
           <GoalsDateField label={t.progress.date} value={date} today={props.today} max={props.today} shortcuts="record" onChange={(next) => { setDate(next); setTouched(true); }} error={errors.date ? t.progress.errorFutureDate : undefined} />
         </div>
         <Field label={t.health.note} optionalLabel={t.common.optional} placeholder={t.progress.notePlaceholder} value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} />
-        <div className="mfp-goals-sheet-dock">
+        <div className="mfp-goals-sheet-dock" data-sheet-actions>
           <button type="submit" className="mfp-button mfp-button--primary mfp-button--lg" disabled={busy || (touched && invalid)}>
             {t.progress.saveEntry}
           </button>
@@ -259,33 +259,31 @@ function RecordSheet(props: {
 }
 
 /** Corrigir um registro (RF-SAU-PROGRESSO-003); the goal's start entry is corrected, never deleted (-004). */
-function EntrySheet(props: { readonly entry: ProgressEntry | null; readonly series: Series; readonly today: string; readonly onClose: () => void; readonly onDelete: (e: ProgressEntry) => void; readonly onSave: (e: ProgressEntry, value: number, date: string, note: string | null) => Promise<void> }) {
+function EntrySheet(props: { readonly entry: ProgressEntry; readonly series: Series; readonly today: string; readonly onClose: () => void; readonly onDelete: (e: ProgressEntry) => void; readonly onSave: (e: ProgressEntry, value: number, date: string, note: string | null) => Promise<void> }) {
   const { entry, series } = props;
-  const [value, setValue] = useState('');
-  const [date, setDate] = useState('');
-  const [note, setNote] = useState('');
-  const last = useRef<string | null>(null);
-  if (entry && last.current !== entry.entryId) {
-    last.current = entry.entryId;
-    setValue(inputNumber(entry.value, entry.unit));
-    setDate(entry.date);
-    setNote(entry.note ?? '');
-  }
-  if (!entry) return <Sheet open={false} title="" onClose={props.onClose} />;
+  const [value, setValue] = useState(inputNumber(entry.value, entry.unit));
+  const [date, setDate] = useState(entry.date);
+  const [note, setNote] = useState(entry.note ?? '');
+  const [busy, setBusy] = useState(false);
   const start = !!entry.isGoalInitial && !!series.goal;
   const parsed = parseDecimal(value);
   const errors = validateEntry({ value: parsed, date, measureId: series.measureId }, props.today);
   const author = memberOf(series.household, entry.createdBy);
   const time = entry.createdAt ? formatTimeOf(entry.createdAt) : null;
   return (
-    <Sheet open title={start ? t.progress.startEntryTitle(formatDate(entry.date)) : t.progress.entryTitle(formatDate(entry.date))} onClose={props.onClose} closeLabel={t.common.close}>
+    <Sheet open title={start ? t.progress.startEntryTitle(formatDate(entry.date)) : t.progress.entryTitle(formatDate(entry.date))} onClose={props.onClose} closeLabel={t.common.close} dismissible={!busy}>
       <form
         className="mfp-goals-sheet-body"
         noValidate
         onSubmit={async (e) => {
           e.preventDefault();
           if (errors.value || errors.date || parsed === null) return;
-          await props.onSave(entry, parsed, date, start ? null : note.trim() || null);
+          setBusy(true);
+          try {
+            await props.onSave(entry, parsed, date, start ? null : note.trim() || null);
+          } finally {
+            setBusy(false);
+          }
         }}
       >
         {start ? (
@@ -300,13 +298,13 @@ function EntrySheet(props: { readonly entry: ProgressEntry | null; readonly seri
         <Field label={series.title} inputMode="decimal" unit={unitSymbol(entry.unit)} value={value} onChange={(e) => setValue(e.target.value)} error={errors.value ? t.progress.errorPositive : undefined} />
         <GoalsDateField label={t.progress.date} value={date} today={props.today} max={props.today} shortcuts="record" onChange={setDate} error={errors.date ? t.progress.errorFutureDate : undefined} />
         {start ? null : <Field label={t.health.note} optionalLabel={t.common.optional} value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} />}
-        <div className="mfp-goals-sheet-dock">
+        <div className="mfp-goals-sheet-dock" data-sheet-actions>
           {start ? null : (
-            <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.progress.deleteEntry} onClick={() => props.onDelete(entry)}>
+            <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.progress.deleteEntry} disabled={busy} onClick={() => props.onDelete(entry)}>
               <TrashIcon />
             </button>
           )}
-          <button type="submit" className="mfp-button mfp-button--primary mfp-button--lg">
+          <button type="submit" className="mfp-button mfp-button--primary mfp-button--lg" disabled={busy}>
             {t.common.save}
           </button>
         </div>
@@ -417,17 +415,20 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
           onSave={save}
         />
       ) : null}
-      <EntrySheet
-        entry={overlay?.kind === 'entry' ? overlay.entry : null}
-        series={series}
-        today={today}
-        onClose={() => setOverlay(null)}
-        onDelete={(entry) => setOverlay({ kind: 'delete', entry })}
-        onSave={async (entry, value, date, note) => {
-          await updateEntry.mutateAsync([entry.entryId, { value, date, ...(note !== null || !entry.isGoalInitial ? { note } : {}) }]);
-          setOverlay(null);
-        }}
-      />
+      {/* Mounted only while open: what was changed and discarded does not come back (RN-APP-TELA-006). */}
+      {overlay?.kind === 'entry' ? (
+        <EntrySheet
+          entry={overlay.entry}
+          series={series}
+          today={today}
+          onClose={() => setOverlay(null)}
+          onDelete={(entry) => setOverlay({ kind: 'delete', entry })}
+          onSave={async (entry, value, date, note) => {
+            await updateEntry.mutateAsync([entry.entryId, { value, date, ...(note !== null || !entry.isGoalInitial ? { note } : {}) }]);
+            setOverlay(null);
+          }}
+        />
+      ) : null}
       <Dialog
         open={overlay?.kind === 'delete'}
         alert={false}
@@ -630,7 +631,10 @@ export function MeasurementsPage() {
           measureId={measureId}
           today={uc.today()}
           choose={{ value: measureId, onChange: setMeasureId }}
-          onClose={() => setRecording(false)}
+          onClose={() => {
+            setRecording(false);
+            setMeasureId(BODY_WEIGHT);
+          }}
           onSave={async (value, date, note) => {
             await record.mutateAsync([{ memberId: member.memberId, measureId, value, date, ...(note ? { note } : {}) }]);
             setRecording(false);
