@@ -2,7 +2,7 @@
   "modulo": "00-compartilhado",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-17T15:30:17",
+  "atualizado": "2026-12-17T15:56:29",
   "comparacoes": [
     {
       "arquivo": "and-dados-atualizado-compact-nativo.png",
@@ -421,8 +421,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:30"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:14"
     },
     {
       "arquivo": "ios-dados-guardado-compact-nativo.png",
@@ -444,8 +444,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:31"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:15"
     },
     {
       "arquivo": "ios-dados-sem-conexao-compact-nativo.png",
@@ -458,17 +458,17 @@
       "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
       "prototipo_img": "proto-DadosEConexao-semConexao-compact-light-ios.png",
       "diff_img": "diff-ios-dados-sem-conexao-compact-nativo.png",
-      "ssim": 0.7729,
-      "layout": 0.9807,
+      "ssim": 0.7757,
+      "layout": 0.9812,
       "cor": 0.9442,
       "conteudo": 0.8204,
-      "aderencia": 0.8695,
+      "aderencia": 0.8711,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:32"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:16"
     },
     {
       "arquivo": "ios-nav-barra-compact-nativo.png",
@@ -490,8 +490,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:34"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:17"
     },
     {
       "arquivo": "ios-nav-dependente-compact-nativo.png",
@@ -513,8 +513,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:35"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:19"
     },
     {
       "arquivo": "ios-nav-gaveta-expanded-nativo.png",
@@ -536,8 +536,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:36"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:20"
     },
     {
       "arquivo": "ios-nav-gaveta-large-nativo.png",
@@ -559,8 +559,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:37"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:21"
     },
     {
       "arquivo": "ios-nav-mais-personalizar-compact-nativo.png",
@@ -582,8 +582,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:38"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:22"
     },
     {
       "arquivo": "ios-nav-personalizar-compact-nativo.png",
@@ -605,8 +605,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:40"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:24"
     },
     {
       "arquivo": "ios-nav-rail-medium-nativo.png",
@@ -628,8 +628,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:41"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:25"
     },
     {
       "arquivo": "ios-nav-secoes-compact-nativo.png",
@@ -651,8 +651,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:42"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:26"
     },
     {
       "arquivo": "ios-nav-selo-compact-nativo.png",
@@ -674,8 +674,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:43"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:27"
     },
     {
       "arquivo": "ios-nav-tela-interna-compact-nativo.png",
@@ -697,8 +697,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "52c54e2ba",
-      "comparado_em": "2026-12-17T13:06:44"
+      "sha": "e8230ba98",
+      "comparado_em": "2026-12-17T15:56:28"
     },
     {
       "arquivo": "web-dados-acao-indisponivel-compact.png",
