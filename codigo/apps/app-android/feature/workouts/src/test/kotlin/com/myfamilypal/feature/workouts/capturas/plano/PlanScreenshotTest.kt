@@ -42,6 +42,7 @@ import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.MARINA
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULLOVER
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
+import java.util.Locale
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -78,8 +79,11 @@ class PlanCase(
     val destination: Boolean = false,
     val prepare: (HealthWorld) -> Unit = {},
     val sizes: List<PlanSize> = listOf(PlanSize.compact),
+    val locale: Locale = Locale.forLanguageTag("pt-BR"),
+    /** The scenario the capture proves, when the name of the state does not say it. */
+    val scenario: String? = null,
 ) {
-    override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
+    override fun toString() = rfs.joinToString("") { "[$it]" } + " " + listOfNotNull(scenario, id).joinToString(" - ")
 }
 
 class PlanVariant(val case: PlanCase, val size: PlanSize, val dark: Boolean) {
@@ -91,8 +95,15 @@ class PlanVariant(val case: PlanCase, val size: PlanSize, val dark: Boolean) {
 class PlanQualifiersRule(private val v: PlanVariant) : TestRule {
     override fun apply(base: Statement, description: Description) = object : Statement() {
         override fun evaluate() {
-            RuntimeEnvironment.setQualifiers("pt-rBR-${v.size.qualifiers}-${if (v.dark) "night" else "notnight"}-xhdpi")
-            base.evaluate()
+            val before = Locale.getDefault()
+            val locale = v.case.locale
+            RuntimeEnvironment.setQualifiers("${locale.language}-r${locale.country}-${v.size.qualifiers}-${if (v.dark) "night" else "notnight"}-xhdpi")
+            Locale.setDefault(locale)
+            try {
+                base.evaluate()
+            } finally {
+                Locale.setDefault(before)
+            }
         }
     }
 }
@@ -197,6 +208,8 @@ class PlanScreenshotTest(private val v: PlanVariant) {
         val cases = listOf(
             // BibliotecaExercicios
             PlanCase(listOf("RF-SAU-EXERCICIO-001", "RF-SAU-TREINO-003"), "biblioteca-exercicios-lista", library(pickDay3) { rowSearch() }, sizes = all),
+            PlanCase(listOf("RF-SAU-EXERCICIO-001"), "biblioteca-exercicios-ingles", library(pickDay3) { setQuery("row"); toggle("one-arm-dumbbell-row"); toggle("barbell-bent-over-row") },
+                locale = Locale.US, scenario = "C03 Busca no idioma do app"),
             PlanCase(listOf("RF-SAU-EXERCICIO-001"), "biblioteca-exercicios-filtro", library(pickDay3) {
                 toggle("one-arm-dumbbell-row")
                 toggle(PULLOVER)
