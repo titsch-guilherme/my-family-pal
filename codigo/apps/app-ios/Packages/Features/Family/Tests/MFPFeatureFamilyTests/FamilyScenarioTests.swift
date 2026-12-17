@@ -347,7 +347,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         #expect(removed == "admin-required")
         let after = try await list(w)
         #expect(after.family.name == "Família de Guilherme")
-        #expect(after.members.contains { $0.memberId == "m-pedro2" })
+        #expect(await w.gateway.member("m-pedro2")?.status == .pending)
     }
 }
 

@@ -196,7 +196,8 @@ public actor FakeFamilyGateway: FamilyGateway {
     public func listMembers(_ familyId: String) async throws -> [MemberItem] {
         let f = try family(familyId)
         let v = try viewer(in: f)
-        return f.members.map { item(v, $0) }
+        // Like the service: pending members only for admins (RN-IDF-FAMILIA-010).
+        return f.members.filter { $0.status == .active || isAdmin(v) }.map { item(v, $0) }
     }
 
     public func getMemberProfile(_ familyId: String, memberId: String) async throws -> MemberProfile {
