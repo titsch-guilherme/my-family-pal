@@ -94,8 +94,8 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 999,
-                  "multipleOf": 0.1,
-                  "description": "Carga em kg (SI), uma casa decimal; por halter em par de halteres (RN-SAU-TREINO-003)."
+                  "multipleOf": 0.01,
+                  "description": "Carga em kg (SI), duas casas decimais; por halter em par de halteres (RN-SAU-TREINO-003)."
                 },
                 "completedAt": {
                   "type": "string",
@@ -144,6 +144,19 @@
       "type": "string",
       "maxLength": 500,
       "description": "Até 500 caracteres."
+    },
+    "pausedSeconds": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Tempo em pausa já encerrado, em segundos; não entra na duração (RN-SAU-EXECUCAO-014)."
+    },
+    "pausedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Início da pausa em curso; null com o treino correndo (RN-SAU-EXECUCAO-014)."
     }
   },
   "required": [

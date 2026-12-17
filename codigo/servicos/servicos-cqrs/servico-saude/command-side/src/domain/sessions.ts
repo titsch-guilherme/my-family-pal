@@ -240,6 +240,13 @@ const inProgress = (session: Session): Session => {
   return session;
 };
 
+/** Paused seconds of the session up to `at`, the pause still running included (RN-SAU-EXECUCAO-014). */
+const pausedUntil = (session: Pick<Session, 'pausedSeconds' | 'pausedAt'> | undefined, at: string): number => {
+  const closed = session?.pausedSeconds ?? 0;
+  if (!session?.pausedAt) return closed;
+  return closed + Math.max(0, Math.round((new Date(at).getTime() - new Date(session.pausedAt).getTime()) / 1000));
+};
+
 /**
  * Rest to start after a set (RN-SAU-EXECUCAO-005, RN-SAU-TREINO-013): the exercise's rest; inside a superset nothing
  * until the last exercise of the group, then the sum of the group's rests. The timer itself runs on the device
@@ -285,7 +292,10 @@ export const logSet = (work: Work, directory: FamilyDirectory, actor: DirectoryM
   checkSetValues(exercise, set, '/');
   const sets = [...exercise.sets.filter((s) => s.setIndex !== input.setIndex), set].sort((a, b) => a.setIndex - b.setIndex);
   const exercises = session.exercises.map((e, i) => (i === input.exerciseIndex ? { ...e, sets, skipped: false } : e)).map(({ skipped, ...e }) => (skipped ? { ...e, skipped } : e));
-  const next: Session = { ...session, exercises, lastActivityAt: work.now, revision: session.revision + 1 };
+  // Logging a set resumes a paused workout (RN-SAU-EXECUCAO-014); correcting one already done does not.
+  const corrected = exercise.sets.some((s) => s.setIndex === input.setIndex && s.completedAt);
+  const resumed = session.pausedAt && !corrected ? { pausedSeconds: pausedUntil(session, work.now), pausedAt: null } : {};
+  const next: Session = { ...session, ...resumed, exercises, lastActivityAt: work.now, revision: session.revision + 1 };
   work.put(next);
   return {
     sessionId: session.id,
@@ -301,6 +311,8 @@ export interface DraftInput {
   readonly revision: number;
   readonly exercises: ReadonlyArray<SessionExerciseInput>;
   readonly note?: string;
+  readonly pausedSeconds?: number;
+  readonly pausedAt?: string | null;
 }
 
 /**
@@ -320,6 +332,9 @@ export const updateDraft = (work: Work, directory: FamilyDirectory, actor: Direc
     ...rest,
     exercises: sessionExercises(work, input.exercises, session.exercises),
     ...(note ? { note } : {}),
+    // An app build without the pause leaves what the draft has (RF-SAU-EXECUCAO-011).
+    ...(input.pausedSeconds !== undefined ? { pausedSeconds: input.pausedSeconds } : {}),
+    ...(input.pausedAt !== undefined ? { pausedAt: input.pausedAt } : {}),
     lastActivityAt: work.now,
     revision: input.revision,
   };
@@ -333,6 +348,8 @@ export interface FinishInput {
   readonly workoutId: string | null;
   readonly startedAt: string;
   readonly finishedAt: string;
+  /** Total paused time; absent: the one of the draft. */
+  readonly pausedSeconds?: number;
   readonly exercises: ReadonlyArray<SessionExerciseInput>;
   readonly note?: string;
   readonly updateWorkout?: boolean;
@@ -390,22 +407,80 @@ const targetsFrom = (exercise: SessionExercise, original: WorkoutExercise | unde
     };
   });
 
-/** Workout exercises from the session (skipped exercises left out). */
-const workoutExercisesFrom = (session: Session, workout: Workout | undefined, todayLoads: boolean): WorkoutExercise[] =>
-  normalizeSupersets(
-    session.exercises
-      .filter((e) => !e.skipped && e.sets.length > 0)
-      .map((e, index) => {
-        const original = workout?.exercises.find((w) => w.exerciseId === e.exerciseId) ?? workout?.exercises[index];
-        return {
+/**
+ * What a skipped exercise leaves in the workout: skipping is only for today (DEC-566), so the workout keeps its own
+ * exercise. One of the workout stays; one swapped today gives the place back to the exercise it took; one added today
+ * does not enter (null). The command says neither "swapped" nor "added", so it follows from the order: between two
+ * exercises that are in both, the ones missing in the session were swapped. When that gap has fewer missing than new
+ * ones, a missing one goes back to a skipped one first: the workout never loses an exercise to a skip.
+ */
+const keptBySkipped = (session: Session, workout: Workout): ReadonlyMap<SessionExercise, WorkoutExercise | null> => {
+  const kept = new Map<SessionExercise, WorkoutExercise | null>();
+  const missing = new Set(workout.exercises);
+  const before = new Map<WorkoutExercise | null, SessionExercise[]>([[null, []]]);
+  let last: WorkoutExercise | null = null;
+  for (const e of session.exercises) {
+    const own = [...missing].find((w) => w.exerciseId === e.exerciseId);
+    if (own) {
+      missing.delete(own);
+      before.set(own, []);
+      if (e.skipped) kept.set(e, own);
+      last = own;
+    } else before.get(last)!.push(e);
+  }
+  for (const [anchor, fresh] of before) {
+    const gap: WorkoutExercise[] = [];
+    for (const w of workout.exercises.slice(anchor ? workout.exercises.indexOf(anchor) + 1 : 0)) {
+      if (!missing.has(w)) break;
+      gap.push(w);
+    }
+    const skipped = fresh.filter((e) => e.skipped);
+    for (const e of skipped) kept.set(e, gap[(gap.length < fresh.length ? skipped : fresh).indexOf(e)] ?? null);
+  }
+  return kept;
+};
+
+/**
+ * Targets of a skipped exercise of the workout. The web-app sends every set, so a set still to do shows the list is whole
+ * and the sets follow it. Android and iPhone send only the sets done (none, when it was skipped at once): the workout
+ * keeps the sets it has, and the ones done only bring today's loads or a set added today (DEC-566).
+ */
+const skippedTargets = (exercise: SessionExercise, original: WorkoutExercise, todayLoads: boolean): TargetSet[] => {
+  const targets = targetsFrom(exercise, original, todayLoads);
+  if (exercise.sets.some((set) => set.completedAt === undefined)) return targets;
+  const done = new Map(exercise.sets.map((set, i) => [set.setIndex, targets[i]!]));
+  return [
+    ...original.sets.map((target, setIndex) => done.get(setIndex) ?? target),
+    ...[...done].filter(([setIndex]) => setIndex >= original.sets.length).map(([, target]) => target),
+  ];
+};
+
+/**
+ * Workout exercises from the session. A free workout saved as a new one has no workout to keep, so it takes only what was
+ * not skipped.
+ */
+const workoutExercisesFrom = (session: Session, workout: Workout | undefined, todayLoads: boolean): WorkoutExercise[] => {
+  const kept = workout ? keptBySkipped(session, workout) : new Map<SessionExercise, WorkoutExercise | null>();
+  return normalizeSupersets(
+    session.exercises.flatMap((e): WorkoutExercise[] => {
+      const original = e.skipped ? (kept.get(e) ?? undefined) : workout?.exercises.find((w) => w.exerciseId === e.exerciseId);
+      if (e.skipped && !original) return [];
+      // Swapped today and skipped: the exercise of the workout as it was, in the place it had.
+      if (original && original.exerciseId !== e.exerciseId) return [{ ...original, supersetGroup: e.supersetGroup }];
+      const sets = e.skipped && original ? skippedTargets(e, original, todayLoads) : targetsFrom(e, original, todayLoads);
+      if (sets.length === 0) return [];
+      return [
+        {
           exerciseId: e.exerciseId,
-          sets: targetsFrom(e, original?.exerciseId === e.exerciseId ? original : undefined, todayLoads),
+          sets,
           restSeconds: e.restSeconds,
           supersetGroup: e.supersetGroup,
           ...(e.note ? { note: e.note } : {}),
-        };
-      }),
+        },
+      ];
+    }),
   );
+};
 
 /**
  * CMD-FinishWorkoutSession (RF-SAU-EXECUCAO-006 to -010): saves the session sent by the device (mobile) or the draft
@@ -421,6 +496,7 @@ export const finishSession = (work: Work, directory: FamilyDirectory, actor: Dir
   const started = new Date(input.startedAt).getTime();
   const finished = new Date(input.finishedAt).getTime();
   if (finished < started) throw invalid('invalid-session-period', 'O fim vem depois do início.', '/finishedAt');
+  const pausedSeconds = input.pausedSeconds ?? pausedUntil(existing, input.finishedAt);
   let workout: Workout | undefined;
   if (input.workoutId !== null) {
     workout = work.get('WORKOUT', input.workoutId);
@@ -444,9 +520,10 @@ export const finishSession = (work: Work, directory: FamilyDirectory, actor: Dir
     startedAt: input.startedAt,
     finishedAt: input.finishedAt,
     performedAt: input.startedAt,
-    durationMinutes: Math.min(MAX_SESSION_MINUTES, Math.max(1, Math.round((finished - started) / 60000))),
+    durationMinutes: Math.min(MAX_SESSION_MINUTES, Math.max(1, Math.round((finished - started - pausedSeconds * 1000) / 60000))),
     exercises,
     ...(note ? { note } : {}),
+    ...(pausedSeconds > 0 ? { pausedSeconds } : {}),
     recordedBy: existing?.recordedBy ?? actor.memberId,
     lastActivityAt: work.now,
     revision: (existing?.revision ?? 0) + 1,
