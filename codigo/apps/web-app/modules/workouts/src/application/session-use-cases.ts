@@ -155,7 +155,11 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     },
 
     exerciseHistory: (memberId: string, exerciseId: string, call?: Call) => session.exerciseHistory(memberId, exerciseId, call),
-    exerciseChoices: (memberId: string, exerciseId: string | null, text: string, call?: Call) => session.exerciseChoices(memberId, exerciseId, text, call),
+    async exerciseChoices(s: ActiveSession, exerciseId: string | null, text: string, call?: Call) {
+      // The session already has these: neither a swap (RN-SAU-TREINO-014) nor an addition offers them again.
+      const inSession = new Set(s.exercises.map((e) => e.exerciseId));
+      return (await session.exerciseChoices(s.memberId, exerciseId, text, call)).filter((c) => !inSession.has(c.exercise.exerciseId));
+    },
   };
 }
 

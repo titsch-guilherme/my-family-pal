@@ -755,7 +755,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
       {overlay?.kind === 'swap' || overlay?.kind === 'add' ? (
         <ChoiceSheet
           mode={overlay.kind}
-          memberId={member.memberId}
+          session={session}
           exercise={ex ?? null}
           {...(proto === 'adicionarNaHora' && overlay.kind === 'add' ? { initialText: PROTO_ADD_SEARCH } : proto === 'trocarBusca' && overlay.kind === 'swap' ? { initialText: PROTO_SWAP_SEARCH } : {})}
           onClose={() => setOverlay(null)}
@@ -977,18 +977,18 @@ const SWAP_SUGGESTIONS = 3;
  * Swap only today (same muscles first, RF-SAU-EXECUCAO-005 C02) or add an exercise after this one (C03), from the
  * session. "Buscar outro exercício" opens the search in the same sheet, so the swap stays in the session.
  */
-function ChoiceSheet({ mode, memberId, exercise, initialText = '', onClose, onPick }: { readonly mode: 'swap' | 'add'; readonly memberId: string; readonly exercise: SessionExercise | null; readonly initialText?: string; readonly onClose: () => void; readonly onPick: (c: ExerciseChoice) => void }) {
+function ChoiceSheet({ mode, session, exercise, initialText = '', onClose, onPick }: { readonly mode: 'swap' | 'add'; readonly session: ActiveSession; readonly exercise: SessionExercise | null; readonly initialText?: string; readonly onClose: () => void; readonly onPick: (c: ExerciseChoice) => void }) {
   const uc = useSessionUseCases();
   const [text, setText] = useState(initialText);
   const [searching, setSearching] = useState(mode === 'add' || initialText !== '');
   const [choices, setChoices] = useState<ReadonlyArray<ExerciseChoice> | null>(null);
   useEffect(() => {
     let alive = true;
-    void uc.exerciseChoices(memberId, mode === 'swap' ? (exercise?.exerciseId ?? null) : null, text).then((x) => alive && setChoices(x), () => alive && setChoices([]));
+    void uc.exerciseChoices(session, mode === 'swap' ? (exercise?.exerciseId ?? null) : null, text).then((x) => alive && setChoices(x), () => alive && setChoices([]));
     return () => {
       alive = false;
     };
-  }, [uc, memberId, mode, exercise?.exerciseId, text]);
+  }, [uc, session, mode, exercise?.exerciseId, text]);
   const swap = mode === 'swap' && exercise;
   const title = swap ? t.workouts.swapSheetTitle(exercise.exerciseName) : exercise ? t.session.addAfter : t.workouts.addExercise;
   const shown = swap && !searching ? (choices ?? []).slice(0, SWAP_SUGGESTIONS) : (choices ?? []);
