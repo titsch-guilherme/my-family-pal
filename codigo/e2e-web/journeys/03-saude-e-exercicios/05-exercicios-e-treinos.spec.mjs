@@ -22,7 +22,7 @@
 //   RF-SAU-TREINO-016 · C02 Copiar para um dependente; C03 Cópia independente
 // The journey also builds a plan by structure with the workout and a rest day; the cases of the plan
 // (RF-SAU-TREINO-006 and -010) are not claimed: they are written for arrangements this journey does not build yet.
-import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
+import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
 const whose = (page) => page.getByRole('group', { name: /^De quem são/ });
@@ -55,7 +55,7 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await nav(page).getByRole('link', { name: 'Família', exact: true }).click();
     await page.getByRole('link', { name: 'Adicionar membro' }).click();
     await page.getByLabel('Nome', { exact: true }).fill('Leo');
-    await page.getByRole('checkbox', { name: /É dependente/ }).check();
+    await tick(page.getByRole('checkbox', { name: /É dependente/ }));
     await page.getByRole('button', { name: 'Adicionar à família' }).click();
     await expect(page).toHaveURL(/\/family\/members\//);
   });
@@ -145,7 +145,7 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
     await page.getByRole('link', { name: 'Novo treino' }).click();
     await search(page).fill('supino reto');
-    await page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }).check();
+    await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }));
     await page.getByRole('button', { name: /^Adicionar 1/ }).click();
     await page.getByRole('button', { name: 'Ações de Supino reto com barra' }).click();
     await dialog(page).getByRole('button', { name: 'Remover do dia' }).click();
@@ -160,12 +160,12 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
   await test.step('novo treino: escolher vários na biblioteca, com a busca mudando no meio', async () => {
     await page.getByRole('link', { name: 'Novo treino' }).click();
     await search(page).fill('supino reto');
-    await page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }).check();
+    await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }));
     await search(page).fill('prancha');
-    await page.getByRole('checkbox', { name: 'Escolher Prancha', exact: true }).check();
+    await tick(page.getByRole('checkbox', { name: 'Escolher Prancha', exact: true }));
     await search(page).fill(OWN);
     await expect(results(page).getByText('Da família')).toBeVisible();
-    await page.getByRole('checkbox', { name: `Escolher ${OWN}` }).check();
+    await tick(page.getByRole('checkbox', { name: `Escolher ${OWN}` }));
     await page.getByRole('button', { name: /^Adicionar 3/ }).click();
     await expect(dayExercises(page)).toHaveCount(3);
     // Every set comes with a target: repetitions, or seconds in an exercise by duration.
@@ -188,7 +188,7 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await expect(dayExercises(page).nth(1)).toContainText('Supino reto com barra');
     await page.getByRole('link', { name: 'Adicionar exercício' }).click();
     await search(page).fill('remada curvada');
-    await page.getByRole('checkbox', { name: 'Escolher Remada curvada com barra' }).check();
+    await tick(page.getByRole('checkbox', { name: 'Escolher Remada curvada com barra' }));
     await page.getByRole('button', { name: /^Adicionar 1/ }).click();
     await expect(dayExercises(page)).toHaveCount(4);
     await expect(dayExercises(page).nth(0)).toContainText('Prancha');
@@ -230,7 +230,7 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await page.getByRole('button', { name: 'Ações de Remada curvada com barra' }).click();
     await dialog(page).getByRole('button', { name: /Editar séries e descanso/ }).click();
     await dialog(page).getByRole('textbox', { name: 'Carga da série 1' }).fill('40');
-    await dialog(page).getByRole('checkbox', { name: /Aplicar às séries seguintes/ }).check();
+    await tick(dialog(page).getByRole('checkbox', { name: /Aplicar às séries seguintes/ }));
     await dialog(page).getByRole('button', { name: 'Pronto' }).click();
     await expect(dayExercises(page).filter({ hasText: 'Remada curvada com barra' })).toContainText('3 × 12 · 40 kg');
     await page.getByRole('button', { name: 'Ações de Supino reto com barra' }).click();
@@ -306,7 +306,7 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await page.getByRole('list', { name: 'Dias do plano' }).getByRole('link', { name: /Treino A/ }).click();
     await page.getByRole('button', { name: 'Ações do treino' }).click();
     await dialog(page).getByRole('button', { name: 'Copiar para…' }).click();
-    await dialog(page).getByRole('radio', { name: /Leo/ }).check();
+    await tick(dialog(page).getByRole('radio', { name: /Leo/ }));
     await dialog(page).getByRole('button', { name: /^Copiar/ }).click();
     await whose(page).getByRole('link', { name: 'Leo' }).click();
     await expect(workouts(page).filter({ hasText: 'Treino A' })).toBeVisible();
