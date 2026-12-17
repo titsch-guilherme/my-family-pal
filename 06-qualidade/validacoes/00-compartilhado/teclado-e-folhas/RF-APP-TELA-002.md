@@ -76,6 +76,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Folha com conteúdo rolado | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C04 Campo dentro da folha | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C05 Enviando | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C05 Enviando | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAppTela002Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C05 Enviando | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAppTela002Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C05 Enviando | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfAppTela002Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C06 Alteração não salva | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C07 Fechar sem arrastar | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C08 Só uma escolha mudou | and | mockado (Robolectric + Compose) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSheetTest.kt` | Local (JVM, Gradle) | E4 | passou |
@@ -91,6 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: folhas de medida, diário e refeição não fecham durante o envio (`goals` 103 e `foods` 129 testes, revisão do PR) |
 | E3 | 2026-12-17 | `1833398ad` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95% |
 | E4 | 2026-12-17 | `c851fd8da` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#265; Android unit-jvm neste SHA: módulo 00 com 903 testes e 01 com 1834; módulo 03 com 492 no SHA a7b700224, nenhuma falha; capturas Roborazzi refeitas, inclusive as escuras, e comparadas |
+| E5 | 2026-12-17 | `72b7616f0` | Local (JVM, Gradle) | passou | branch `claude/modulo-00-folhas-enviando`; as folhas que enviam no diário, no cardápio e nas medidas ficam abertas até o serviço responder; alimentos 596, cardápio 107 e objetivos 177 testes, nenhuma falha |
 
 ## 3. RNF verificados junto
 
