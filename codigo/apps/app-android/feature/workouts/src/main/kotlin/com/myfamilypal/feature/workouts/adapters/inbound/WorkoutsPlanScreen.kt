@@ -659,9 +659,10 @@ private fun PlanSheet(
     onDismiss: () -> Unit,
     title: String,
     inset: Dp = 20.dp,
+    actionsGap: Dp = 16.dp,
     actions: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
-) = MfpSheet(onDismiss, title, stringResource(R.string.common_close), dimBehind = false, inset = inset, actions = actions, content = content)
+) = MfpSheet(onDismiss, title, stringResource(R.string.common_close), dimBehind = false, inset = inset, actionsGap = actionsGap, actions = actions, content = content)
 
 /** Row of the actions sheet: a bordered card with the glyph tile, title and help; `danger` in red. */
 @Composable
@@ -710,6 +711,7 @@ private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: W
         vm::close,
         stringResource(R.string.workouts_sets_title, e.name),
         inset = 0.dp,
+        actionsGap = 12.dp,
         actions = { MfpButton(stringResource(R.string.common_done), vm::saveSets, modifier = Modifier.fillMaxWidth()) },
     ) {
         Column {
@@ -780,7 +782,7 @@ private fun SetField(value: String, onChange: (String) -> Unit, label: String, t
         keyboardOptions = KeyboardOptions(keyboardType = type),
         textStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 20.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, color = c.textPrimary, fontFeatureSettings = "tnum"),
         cursorBrush = SolidColor(c.borderFocus),
-        modifier = Modifier.fillMaxWidth().widthIn(max = 96.dp).mfpKeepInView(focused).onFocusChanged { if (it.isFocused) onFocus() }.semantics { contentDescription = label },
+        modifier = Modifier.widthIn(max = 96.dp).fillMaxWidth().mfpKeepInView(focused).onFocusChanged { if (it.isFocused) onFocus() }.semantics { contentDescription = label },
     ) { inner ->
         Box(Modifier.fillMaxWidth().heightIn(min = 40.dp).background(c.bgSurface, shape).border(1.5.dp, c.borderControl, shape).padding(horizontal = 9.5.dp), contentAlignment = Alignment.CenterStart) { inner() }
     }

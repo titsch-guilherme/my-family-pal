@@ -82,7 +82,7 @@ class SessionCase(
     val build: (SessionWorld) -> SessionScreen,
     val sizes: List<SessionSize> = listOf(SessionSize.compact),
     /** What the person does on the screen before the capture (keyboard, drag), after [SessionScreen.act]. */
-    val gesture: ComposeContentTestRule.() -> Unit = {},
+    val gesture: (ComposeContentTestRule.() -> Unit)? = null,
 ) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
 }
@@ -141,8 +141,8 @@ class SessionScreenshotTest(private val v: SessionVariant) {
         compose.mainClock.autoAdvance = false
         compose.runOnIdle { screen.act() }
         settle()
-        v.case.gesture(compose)
-        settle()
+        // Only after a gesture: more time would take a snackbar away (`resumo-treino-salvo`).
+        v.case.gesture?.let { it(compose); settle() }
         captureScreenRoboImage("build/outputs/roborazzi/${v.file}.png")
     }
 

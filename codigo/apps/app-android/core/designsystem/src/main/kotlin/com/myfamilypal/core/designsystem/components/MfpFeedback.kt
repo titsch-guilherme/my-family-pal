@@ -550,6 +550,7 @@ fun MfpDialog(
  * `busy` segura a folha enquanto a ação é enviada. Com algo digitado, fechar pergunta antes de descartar
  * (RN-APP-TELA-006): a folha descobre sozinha pelos campos; `unsaved` dá a resposta da tela quando ela sabe melhor.
  * `inset` é a margem lateral do conteúdo (0 para uma tabela de ponta a ponta); o cabeçalho e as ações ficam em 20 dp.
+ * `actionsGap` é o espaço entre o conteúdo e as ações (12 dp na folha de séries do plano, como no protótipo).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -561,6 +562,7 @@ fun MfpSheet(
     busy: Boolean = false,
     unsaved: Boolean? = null,
     inset: Dp = 20.dp,
+    actionsGap: Dp = 16.dp,
     actions: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -602,9 +604,9 @@ fun MfpSheet(
         dragHandle = { Box(Modifier.then(watch).padding(top = 12.dp, bottom = 4.dp).size(36.dp, 4.dp).background(c.borderControl, RoundedCornerShape(2.dp))) },
     ) {
         CompositionLocalProvider(LocalMfpTypedFields provides typed) {
-            Column(Modifier.fillMaxWidth().then(watch).padding(top = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(Modifier.fillMaxWidth().then(watch).padding(top = 16.dp, bottom = 24.dp)) {
                 if (title != null) {
-                    Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.weight(1f).semantics { heading() })
                         MfpIconButton(MfpGlyphs.Close, closeLabel, ::close, enabled = !busy)
                     }
@@ -614,7 +616,7 @@ fun MfpSheet(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     content = content,
                 )
-                if (actions != null) Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = actions)
+                if (actions != null) Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = actionsGap), verticalArrangement = Arrangement.spacedBy(8.dp), content = actions)
             }
         }
         if (asking) MfpDialog(
