@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-SENHA-003
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # RF-IDF-SENHA-003 — Entrar com e-mail e senha

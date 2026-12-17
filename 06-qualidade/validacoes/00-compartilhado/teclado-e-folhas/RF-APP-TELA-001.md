@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folh
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-TELA-001
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Validação — RF-APP-TELA-001 Teclado aberto: campo e ação principal visíveis
@@ -52,11 +52,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Série do treino durante o descanso | and, ios |  |  |  |  |  |
 | C04 Passar para o próximo campo | and, ios |  |  |  |  |  |
 | C05 Fonte grande e tela baixa | and, ios |  |  |  |  |  |
-| C01 Campo no fim do formulário | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E1 | passou |
-| C02 Ação principal com o teclado aberto | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E1 | passou |
-| C03 Série do treino durante o descanso | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E1 | passou |
-| C04 Passar para o próximo campo | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E1 | passou |
-| C05 Fonte grande e tela baixa | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E1 | passou |
+| C01 Campo no fim do formulário | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
+| C02 Ação principal com o teclado aberto | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
+| C03 Série do treino durante o descanso | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
+| C04 Passar para o próximo campo | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Fonte grande e tela baixa | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E2 | passou |
 
 ## 2. Execuções
 
@@ -65,6 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-16 | `ba562c121` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#256; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
+| E2 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: `check-keyboard.mjs` 16 de 16, com o treino em 360 × 640, 320 × 568 e 375 × 553 (revisão do PR) |
 
 ## 3. RNF verificados junto
 

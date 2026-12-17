@@ -2,7 +2,7 @@
 id: ESP-FILA-ALI-ALI
 status: gerado
 afeta: [servico-alimentacao]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # Fila de `servico-alimentacao` — 02-alimentacao
@@ -35,7 +35,7 @@ Tudo o que `servico-alimentacao` precisa implementar neste módulo, na ordem sug
 | 14 | RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-014/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 15 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-015/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 16 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-016/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
-| 17 | RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos (carga única) | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-017/servico-alimentacao.md) | a fazer | pronta |  |
+| 17 | RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos e aplicá-lo no deploy | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-017/servico-alimentacao.md) | em implementação | pronta | Claude (thread Coordenar o primeiro round de melhorias) |
 | 18 | RF-ALI-RECEITA-001 | Listar e buscar receitas da família | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-001/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 19 | RF-ALI-RECEITA-002 | Ver receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-002/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 20 | RF-ALI-RECEITA-003 | Criar receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-003/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |

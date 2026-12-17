@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXERCICIO-003
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-EXERCICIO-003 — Criar exercício personalizado da família
@@ -18,8 +18,8 @@ Requisito: [RF-SAU-EXERCICIO-003](../../../../01-requisitos-funcionais/03-saude-
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
-| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 | `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)

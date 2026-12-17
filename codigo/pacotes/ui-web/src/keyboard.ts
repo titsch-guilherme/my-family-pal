@@ -2,7 +2,7 @@
 // the visual viewport. This module publishes the visible area as CSS variables on `<html>` so the app frame, the
 // ActionDock and the Sheet sit above the keyboard (styles.css, "Keyboard"), and keeps the field being edited in view.
 
-import { useSyncExternalStore } from 'react';
+import { useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react';
 
 /** Less than this is browser chrome coming and going, not a keyboard. */
 const MIN_KEYBOARD_HEIGHT = 150;
@@ -109,4 +109,41 @@ const subscribe = (listener: () => void) => {
  */
 export function useKeyboardOpen(): boolean {
   return useSyncExternalStore(subscribe, () => open, () => false);
+}
+
+/** Room the screen body keeps for the field being edited, in rem (styles.css, "Keyboard"). */
+const BODY_ROOM = 7.5;
+
+/**
+ * RN-APP-TELA-003: whether a panel over the main action (the rest of the workout) still fits while the keyboard is
+ * open. When the room left for the field would be too short, the panel goes away before the field and the action do.
+ * `shown` says the panel has something to show; the pane's direct children are the fixed parts and the screen body.
+ */
+export function useFooterPanelFits(pane: RefObject<HTMLElement | null>, panel: RefObject<HTMLElement | null>, shown: boolean): boolean {
+  const typing = useKeyboardOpen();
+  const [fits, setFits] = useState(true);
+  const panelHeight = useRef(0);
+  const active = typing && shown;
+  useLayoutEffect(() => {
+    const el = pane.current;
+    if (!active || !el || el.clientHeight === 0) {
+      setFits(true);
+      return;
+    }
+    const measure = () => {
+      const inView = panel.current?.offsetHeight ?? 0;
+      // 1 px: the panel is already away, only read aloud (mfp-visually-hidden).
+      if (inView > 1) panelHeight.current = inView;
+      const fixed = [...el.children].filter((c): c is HTMLElement => c instanceof HTMLElement && !c.classList.contains('mfp-screen__body') && getComputedStyle(c).position !== 'fixed');
+      const rest = fixed.reduce((sum, c) => sum + c.offsetHeight, 0) - inView;
+      const room = BODY_ROOM * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
+      setFits(el.clientHeight - rest - panelHeight.current >= room);
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [active, pane, panel]);
+  return fits || !active;
 }

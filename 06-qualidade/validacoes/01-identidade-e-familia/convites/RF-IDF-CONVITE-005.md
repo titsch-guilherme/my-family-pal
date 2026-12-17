@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convite
 afeta: [servico-identidade-familia]
 rf: RF-IDF-CONVITE-005
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-16
 ---
 
 # Validação — RF-IDF-CONVITE-005 Validade e uso único do convite
@@ -30,7 +30,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Tela | `identidade-e-familia/Compartilhar` | `e72db56ee8751372` | E2 |
 | Tela | `identidade-e-familia/Familia` | `c992c05b7a94ade2` | E6 |
 | Tela | `identidade-e-familia/MembroPendente` | `21453ae31220c328` | E2 |
-| Componente | `ActionDock` | `8b6041c420c15255` | E1 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E7 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
@@ -41,7 +41,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
 | Componente | `NavigationRail` | `4feab1921408b8f9` | E4 |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E1 |
-| Componente | `Sheet` | `d93df14393e5f570` | E4 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E7 |
 | Componente | `Snackbar` | `40edabe787a2d1cc` | E1 |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
@@ -53,9 +53,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Validade exibida ao compartilhar | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-005.test.ts` | Local (Vitest) | E6 | passou |
-| C02 Convite expira | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-005.test.ts` | Local (Vitest) | E6 | passou |
-| C03 Uso único | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-005.test.ts` | Local (Vitest) | E6 | passou |
+| C01 Validade exibida ao compartilhar | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-005.test.ts` | Local (Vitest) | E7 | passou |
+| C02 Convite expira | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-005.test.ts` | Local (Vitest) | E7 | passou |
+| C03 Uso único | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-005.test.ts` | Local (Vitest) | E7 | passou |
 
 ## 2. Execuções
 
@@ -70,6 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-13 | `3887349d` | Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS | passou | PR titsch-guilherme/my-family-pal#79 (branch `claude/project-thread-28t4jm`; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`; protótipos Familia e FamiliaAdaptativa reaprovados na rodada r14 e código das três plataformas alinhado); serviço 94+42, web-app 17+93+61+49, landing 162, Android 714 JVM + 22 Maestro, iOS 57+88+23 + 100 snapshots + 22 Maestro; todas passaram. |
 | E5 | 2026-12-13 | `279e4141` | Local macOS: Vitest (serviço command-side 94 e query-side 44; web-app family 121, account 17, shell 65, ui-web 49), Gradle JVM e Roborazzi (Android), swift test (iOS core 57, family 116, account 23) e snapshots (106); capturas do módulo refeitas no web, Android e iOS | passou | PR titsch-guilherme/my-family-pal#94 |
 | E6 | 2026-12-14 | `1cef4d23` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#114: suítes web e serviço do módulo 01 depois da rodada r21 do protótipo (Família carregando): web-app family 127, account 17, shell 71, ui-web 49, web-auth 19, landing 163, command-side 107, query-side 58; suítes nativas reexecutadas na recaptura |
+| E7 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de id-fam, depois da mudança do Sheet e do ActionDock |
 
 ## 3. RNF verificados junto
 
@@ -88,6 +89,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-13 | Tela `identidade-e-familia/Familia` 1c3c3b7d→3c8fe091 | C01, C02, C03 | — | E4 |
 | V5 | 2026-12-13 | Tela `identidade-e-familia/Familia` 3c8fe091→461fe61e | C01, C02, C03 | — | E5 |
 | V6 | 2026-12-13 | Tela `identidade-e-familia/Familia` 461fe61e→c992c05b | C01, C02, C03 | — | E6 |
+| V7 | 2026-12-16 | Componente `ActionDock` 8b6041c4→d67f7589; Componente `Sheet` d93df143→3bc0c698 | C01, C02, C03 | — | E7 |
 
 ## 5. Critérios retirados
 

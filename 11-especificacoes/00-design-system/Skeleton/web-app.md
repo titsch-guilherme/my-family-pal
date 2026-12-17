@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Skeleton-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Skeleton
@@ -72,3 +72,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-14 | criada | gerada a partir do componente do design system |
 | 2026-12-16 | base alterada | Componente `Skeleton` (c8647067→8c231d77) |
+| 2026-12-16 | status a fazer → implementada |  |

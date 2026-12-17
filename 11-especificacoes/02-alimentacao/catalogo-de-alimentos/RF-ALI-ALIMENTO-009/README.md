@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-ALIMENTO-009
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
 afeta: [servico-alimentacao]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # RF-ALI-ALIMENTO-009 — Catálogo base somente leitura para a família

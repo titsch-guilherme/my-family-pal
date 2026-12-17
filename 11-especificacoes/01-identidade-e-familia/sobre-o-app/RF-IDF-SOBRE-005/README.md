@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-SOBRE-005
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # RF-IDF-SOBRE-005 — Atribuições de dados e conteúdo
