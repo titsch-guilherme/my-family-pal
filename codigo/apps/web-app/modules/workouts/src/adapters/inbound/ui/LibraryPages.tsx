@@ -459,6 +459,8 @@ export function ExerciseDetailPage() {
   // Arriving from "Salvar" of a new exercise: the read model may not have it yet, so "not found" is asked again for a
   // moment instead of shown (E2E journey 05 against dev, 2026-12-14: the exercise just created opened with an error).
   const created = (useLocation().state as { created?: boolean } | null)?.created === true;
+  // Opened from the name of the exercise in the session: "back" returns to it (RF-SAU-EXECUCAO-005 C08).
+  const toSession = useSearchParams()[0].get('back') === 'session';
   const exercise = useQuery({
     queryKey: keys.exercise(exerciseId),
     queryFn: ({ signal }) => uc.getExercise(exerciseId, { signal }),
@@ -489,7 +491,7 @@ export function ExerciseDetailPage() {
         <WorkoutsTopBar
           overline={t.health.overlineWorkouts}
           title={<span id="ex-title">{x.name}</span>}
-          back={withParams(LIB, { ...keep, ...contextParams(ctx) })}
+          back={toSession ? withParams(`${ROOT}/session`, keep) : withParams(LIB, { ...keep, ...contextParams(ctx) })}
           actions={
             family ? (
               <Link to={withParams(`${LIB}/new`, { ...keep, edit: x.exerciseId })} className={iconButtonClass()} aria-label={t.exercises.editTitle}>
@@ -547,7 +549,7 @@ export function ExerciseDetailPage() {
                   {t.exercises.estimated1rm(kg(Math.round(last.estimatedOneRepMaxKg * 2) / 2))}
                 </p>
               ) : null}
-              <Link className="mfp-button mfp-button--outline mfp-button--sm" style={{ marginTop: 10 }} to={withParams(`${LIB}/${x.exerciseId}/history`, keep)}>
+              <Link className="mfp-button mfp-button--outline mfp-button--sm" style={{ marginTop: 10 }} to={withParams(`${LIB}/${x.exerciseId}/history`, { ...keep, ...(toSession ? { back: 'session' } : {}) })}>
                 {t.exercises.viewHistoryRecords}
               </Link>
             </section>
@@ -589,6 +591,7 @@ const metricValue = (h: ExerciseHistoryItem, m: Metric): number | null =>
 
 /** Histórico do exercício (RF-SAU-EXERCICIO-005) e recordes (-006), of any member the viewer may see. */
 export function ExerciseHistoryPage() {
+  const toSession = useSearchParams()[0].get('back') === 'session';
   const uc = useLibraryUseCases();
   const { exerciseId = '' } = useParams();
   const household = useHousehold();
@@ -607,7 +610,7 @@ export function ExerciseHistoryPage() {
       centered
       gap={4}
       aria-labelledby="hi-title"
-      topBar={<WorkoutsTopBar overline={t.exercises.historyOverline(who)} title={<span id="hi-title">{exercise.name}</span>} back={withParams(`${LIB}/${exercise.exerciseId}`, keep)} />}
+      topBar={<WorkoutsTopBar overline={t.exercises.historyOverline(who)} title={<span id="hi-title">{exercise.name}</span>} back={withParams(`${LIB}/${exercise.exerciseId}`, { ...keep, ...(toSession ? { back: 'session' } : {}) })} />}
     >
       {history.length ? (
         <>

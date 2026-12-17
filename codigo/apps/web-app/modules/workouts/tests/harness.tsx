@@ -5,14 +5,22 @@ import { parseRuntimeConfig } from '@mfp/web-config';
 import { StandaloneModuleRoutes } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { act, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes, useNavigate } from 'react-router';
 import { WorkoutsDependenciesProvider } from '../src/di/workouts-dependencies.tsx';
 import { createFakeWorkouts, type FakeWorkouts } from '../src/di/local-adapters.local.ts';
 import workoutsModule from '../src/module.tsx';
 
 // The scenarios are written against the pt-BR texts.
 document.documentElement.lang = 'pt-BR';
+
+let navigate: ReturnType<typeof useNavigate> | null = null;
+function Navigator() {
+  navigate = useNavigate();
+  return null;
+}
+/** The browser's "back". */
+export const goBack = (): void => act(() => void navigate?.(-1));
 
 export async function renderWorkouts(
   path: string,
@@ -30,6 +38,7 @@ export async function renderWorkouts(
       <WorkoutsDependenciesProvider gateways={fake} protoStates={options.protoStates ?? true}>
         <SnackbarProvider>
           <MemoryRouter initialEntries={[path]}>
+            <Navigator />
             <Routes>
               <Route path="*" element={<StandaloneModuleRoutes module={workoutsModule} />} />
             </Routes>

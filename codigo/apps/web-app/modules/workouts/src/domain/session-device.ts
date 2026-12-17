@@ -14,5 +14,8 @@ export interface SessionDevice {
   notify(text: string): void;
   /** One pulse of the countdown sound, on a notice channel that does not stop the person's music. */
   pulse(): void;
+  /** "Som do fim do descanso", kept on this device; on until the person turns it off (RN-SAU-EXECUCAO-013). */
+  soundOn(): boolean;
+  setSound(on: boolean): void;
   prefersReducedMotion(): boolean;
 }

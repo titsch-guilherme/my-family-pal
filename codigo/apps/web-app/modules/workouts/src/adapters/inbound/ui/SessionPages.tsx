@@ -5,9 +5,12 @@
 //   ?member=<memberId>   whose session (default: the viewer; a guardian leads a dependent's, RF-SAU-EXECUCAO-010)
 //   ?workout=<workoutId> start this workout when the member has no session (RF-SAU-EXECUCAO-001 C01, C02); with a
 //                        session of another workout the conflict dialog offers to continue or discard (C04)
+//   &exercise=<n>        with `workout`: opens that exercise (1 is the first); without a session of this workout, the
+//                        screen shows it without starting (C05), else goes to it in the session (C06)
 //   ?workout=free        start a free workout, empty (C03)
 //   ?state=<estado>      prototype state (fake adapters only): serie, permissao, descanso, descansoFim, pesoCorporal,
-//                        superset, menu, historico, dependente (with member=m-theo), retomar, livre
+//                        superset, menu, historico, dependente (with member=m-theo), retomar, livre, naoIniciado,
+//                        pausado, descansoPausado, descansoAjustado, sugestaoCarga, ultimo
 // Without a session and without `workout`, it goes back to the plan.
 
 import { Banner, Button, Chip, Dialog, EmptyState, Field, ListItem, ListItemIcon, RestTimer, Screen, SetRow, SetTable, Sheet, Spinner, StepProgress, iconButtonClass, useCountdown, useSnackbar, type SetCell } from '@mfp/ui';
@@ -18,41 +21,56 @@ import { useProtoState, useSessionUseCases } from '../../../di/workouts-dependen
 import {
   addExerciseAfter,
   addSet,
+  applyLoad,
   currentExercise,
   doneExerciseCount,
   doneSetCount,
   doneSets,
   isDone,
   isFinished,
+  lastPendingSet,
+  linkSuperset,
   nextExercise,
   pendingSet,
   perDumbbell,
   recordSets,
   removeSet,
+  restoreSet,
   roundHalf,
   setNote,
   skipExercise,
+  suggestedLoad,
   supersetOf,
   swapExercise,
   totalSetCount,
+  unlinkSuperset,
   weighted,
   type ActiveSession,
   type SessionExercise,
   type SessionSet,
 } from '../../../domain/session.ts';
+import type { LoadSuggestion } from '../../../domain/load-suggestion.ts';
+import { elapsedMs, pauseWorkout, restLeftMs, resumeWorkout, toggleRest } from '../../../domain/session-pause.ts';
+import { MAX_REST_SECONDS, adjustRest, keepRest, restToKeep, setExerciseRest } from '../../../domain/session-rest.ts';
 import type { ExerciseChoice } from '../../../domain/session-gateway.ts';
 import type { ExerciseHistoryItem, Household, Member } from '../../../domain/workouts.ts';
 import { ICON, Icon, artOf } from './session-icons.tsx';
 import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLongDate, formatNumber, formatRest, formatShortTime, formatTime, listAnd, musclesText, parseNumber } from './session-format.ts';
-import { leadsDependent, useSerial, useSessionData } from './session-state.ts';
+import { leadsDependent, useSerial, useSessionData, useTick } from './session-state.ts';
+import { sessionSteps, useSwipe } from './session-steps.ts';
 import { t } from './texts.ts';
 import './session.css';
 
 export { SummaryPage } from './SummaryPage.tsx';
 
-const MAX_REST = 600;
 const sessionPath = () => `${routes.workouts.root()}/session`;
 export const withMember = (path: string, household: Household, member: Member) => (member.memberId === household.viewerMemberId ? path : `${path}?member=${encodeURIComponent(member.memberId)}`);
+
+/** The detail of the exercise; its "back" returns to the session, on the same set (RF-SAU-EXECUCAO-005 C08). */
+const detailPath = (exerciseId: string, household: Household, member: Member): string => {
+  const path = withMember(`${routes.workouts.root()}/exercises/${encodeURIComponent(exerciseId)}`, household, member);
+  return `${path}${path.includes('?') ? '&' : '?'}back=session`;
+};
 
 export function SessionPage() {
   const { state, setSession, retry } = useSessionData();
@@ -86,11 +104,18 @@ interface ViewProps {
   readonly setSession: (s: ActiveSession | null) => void;
 }
 
-/** Starts the asked workout, or offers to continue the session in progress (RF-SAU-EXECUCAO-001). */
+/** What the naoIniciado state opens: "Puxar 1" at "Pullover com halter" (fake adapters only). */
+const PROTO_PREVIEW = { workout: 'w-pull-1', exercise: 3 };
+
+/** Starts the asked workout, shows it before starting, or offers to continue the session in progress (RF-SAU-EXECUCAO-001). */
 function SessionStart({ household, member, session, setSession, reload }: ViewProps & { readonly reload: () => void }) {
   const uc = useSessionUseCases();
   const [params, setParams] = useSearchParams();
-  const wanted = params.get('workout');
+  const proto = useProtoState();
+  const sample = proto === 'naoIniciado' && !session && !params.has('started') ? PROTO_PREVIEW : null;
+  const wanted = params.get('workout') ?? sample?.workout ?? null;
+  const position = Number(params.get('exercise') ?? 0);
+  const exercise = Number.isInteger(position) && position > 0 ? position - 1 : (sample?.exercise ?? null);
   const wantedId = wanted === 'free' ? null : wanted;
   const snackbar = useSnackbar();
   const [starting, setStarting] = useState(false);
@@ -100,6 +125,7 @@ function SessionStart({ household, member, session, setSession, reload }: ViewPr
   const dropWanted = () => {
     const next = new URLSearchParams(params);
     next.delete('workout');
+    next.delete('exercise');
     setParams(next, { replace: true });
   };
   const start = async () => {
@@ -114,13 +140,16 @@ function SessionStart({ household, member, session, setSession, reload }: ViewPr
       setStarting(false);
     }
   };
-  const conflict = !!session && wanted !== null && session.workoutId !== wantedId;
+  const here = !!session && wanted !== null && session.workoutId === wantedId;
+  // Only a workout of the list has something to show before it starts.
+  const preview = wantedId !== null && exercise !== null && !here;
+  const conflict = !!session && !preview && wanted !== null && session.workoutId !== wantedId;
   useEffect(() => {
-    if (!session && wanted !== null && !starting) void start();
+    if (!session && wanted !== null && !preview && !starting) void start();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session, wanted]);
+  }, [session, wanted, preview]);
   useEffect(() => {
-    if (session && wanted !== null && session.workoutId === wantedId) dropWanted();
+    if (here) dropWanted();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session, wanted]);
   useEffect(() => {
@@ -128,12 +157,29 @@ function SessionStart({ household, member, session, setSession, reload }: ViewPr
   }, [conflict, wantedId, uc]);
   // Reads the session again before starting: when only the answer was lost, the service already has it and would refuse
   // a second start (409 session-in-progress) every time.
+  if (preview)
+    return (
+      <Preview
+        key={wantedId}
+        household={household}
+        member={member}
+        workoutId={wantedId}
+        exercise={exercise}
+        onStart={() => {
+          const next = new URLSearchParams(params);
+          next.set('workout', wantedId);
+          next.delete('exercise');
+          if (sample) next.set('started', '1');
+          setParams(next, { replace: true });
+        }}
+      />
+    );
   if (!session && wanted !== null && failed) return <LoadError onRetry={reload} />;
   if (!session) return wanted === null ? <Navigate to={plan} replace /> : <Loading />;
   const started = formatTime(session.startedAt);
   return (
     <>
-      <ActiveSessionView household={household} member={member} session={session} setSession={setSession} />
+      <ActiveSessionView household={household} member={member} session={session} setSession={setSession} {...(here && exercise !== null ? { open: exercise } : {})} />
       <Dialog
         open={conflict}
         title={t.workouts.conflictTitle}
@@ -166,9 +212,27 @@ function SessionStart({ household, member, session, setSession, reload }: ViewPr
   );
 }
 
+/** The workout before it starts (RF-SAU-EXECUCAO-001 C05): sets and targets, no clock, nothing to log. */
+function Preview({ household, member, workoutId, exercise, onStart }: { readonly household: Household; readonly member: Member; readonly workoutId: string; readonly exercise: number; readonly onStart: () => void }) {
+  const uc = useSessionUseCases();
+  const [workout, setWorkout] = useState<ActiveSession | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (failed) return undefined;
+    const controller = new AbortController();
+    void uc.preview(member.memberId, workoutId, { signal: controller.signal }).then(
+      (w) => !controller.signal.aborted && setWorkout({ ...w, current: Math.min(exercise, Math.max(0, w.exercises.length - 1)) }),
+      () => !controller.signal.aborted && setFailed(true),
+    );
+    return () => controller.abort();
+  }, [uc, member.memberId, workoutId, exercise, failed]);
+  if (failed) return <LoadError onRetry={() => setFailed(false)} />;
+  if (!workout) return <Loading />;
+  return <ActiveSessionView household={household} member={member} session={workout} setSession={(s) => s && setWorkout(s)} onStart={onStart} />;
+}
+
 type Overlay =
   | { readonly kind: 'menu' | 'history' | 'note' | 'rest' | 'swap' | 'add' | 'permission' }
-  | { readonly kind: 'set'; readonly set: number }
   | null;
 
 const initialOverlay = (proto: string | null): Overlay =>
@@ -196,7 +260,7 @@ function valuesOf(ex: SessionExercise, load: string, reps: string): SessionSet {
     if (r !== null && r > 0) out.durationSeconds = Math.round(r);
   } else if (r !== null && r > 0) out.reps = Math.round(r);
   const l = parseNumber(load);
-  if (weighted(ex) && l !== null) out.loadKg = Math.round(l * 10) / 10;
+  if (weighted(ex) && l !== null) out.loadKg = Math.round(l * 100) / 100;
   return out;
 }
 
@@ -212,7 +276,27 @@ export function setTarget(ex: SessionExercise, set: SessionSet): string {
   return set.reps === 1 ? t.health.countRepsOne(1) : t.health.countReps(set.reps ?? 0);
 }
 
-function ActiveSessionView({ household, member, session, setSession }: ViewProps & { readonly session: ActiveSession }) {
+const shownLoad = (ex: SessionExercise, set: number): string => {
+  const load = suggestedLoad(ex, set);
+  return load === undefined ? '' : formatNumber(load);
+};
+
+/** The set as the screen shows it before it is logged: with the suggested load (RN-SAU-EXECUCAO-003). */
+const shownSet = (ex: SessionExercise, set: number): SessionSet => {
+  const load = suggestedLoad(ex, set);
+  return load === undefined ? ex.sets[set]! : { ...ex.sets[set]!, loadKg: load };
+};
+
+interface SessionViewProps extends ViewProps {
+  readonly session: ActiveSession;
+  /** Exercise to go to when the session opens (tapped in the workout, RF-SAU-EXECUCAO-001 C06). */
+  readonly open?: number;
+  /** The workout is only shown, not started: what "Iniciar treino" does (RF-SAU-EXECUCAO-001 C05). */
+  readonly onStart?: () => void;
+}
+
+function ActiveSessionView({ household, member, session, setSession, open, onStart }: SessionViewProps) {
+  const started = !onStart;
   const uc = useSessionUseCases();
   const proto = useProtoState();
   const navigate = useNavigate();
@@ -226,11 +310,13 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
   const [overlay, setOverlay] = useState<Overlay>(() => initialOverlay(proto));
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<number | null>(null);
+  const [focusSet, setFocusSet] = useState<number | null>(null);
   const pendingLog = useRef<{ ex: number; set: number; values: SessionSet } | null>(null);
   const [resumeOpen, setResumeOpen] = useState(session.stale);
   const plan = withMember(routes.workouts.root(), household, member);
   const summary = withMember(`${sessionPath()}/summary`, household, member);
   const device = uc.device;
+  const [sound, setSound] = useState(() => device.soundOn());
 
   const show = (s: ActiveSession) => {
     latest.current = s;
@@ -258,13 +344,15 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
   };
   const change = (edit: (s: ActiveSession) => ActiveSession) => run(edit, uc.change);
   /** The summary reads the session from the service: it opens when every change got there. */
-  const openSummary = async (path: string) => {
+  const openSummary = async () => {
     const n = changes.current;
     await serial(async () => undefined);
-    if (n === changes.current && doneSetCount(latest.current) === doneSetCount(confirmed.current)) navigate(path);
+    if (n === changes.current && doneSetCount(latest.current) === doneSetCount(confirmed.current)) navigate(summary);
   };
   useEffect(() => {
     const controller = new AbortController();
+    if (!started) return undefined;
+    if (open !== undefined && latest.current.exercises[open]) goTo(open);
     void uc.workoutSupersets(latest.current, { signal: controller.signal }).then((regroup) => {
       if (regroup && !controller.signal.aborted) void change(regroup);
     });
@@ -283,8 +371,9 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
   /* rest (RF-SAU-EXECUCAO-004): counted from the end time, so it survives reloads (RF-SAU-EXECUCAO-009) */
   const rest = session.rest ?? null;
   // The hook ticks the screen; the value is read from the end time on every render (no stale 0 when a rest starts).
-  useCountdown(rest ? rest.endsAt : null, uc.now);
-  const remaining = rest ? Math.max(0, Math.ceil((rest.endsAt - uc.now()) / 1000)) : 0;
+  useCountdown(rest && !rest.paused ? rest.endsAt : null, uc.now);
+  useTick(started && !session.pausedAt);
+  const remaining = rest ? Math.ceil(restLeftMs(rest, uc.now()) / 1000) : 0;
   const resting = !!rest && remaining > 0;
   const restEnded = !!rest && remaining <= 0;
   const pulsed = useRef<number | null>(null);
@@ -292,7 +381,8 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
   const restExercise = ex;
   const restSetIndex = current;
   useEffect(() => {
-    if (!rest) return;
+    // A paused rest makes no sound and gives no notice (RN-SAU-EXECUCAO-014).
+    if (!rest || rest.paused) return;
     if (remaining > 0 && remaining <= 3 && pulsed.current !== remaining) {
       pulsed.current = remaining;
       device.pulse();
@@ -306,14 +396,21 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
   const key = (e: number, s: number, field: 'load' | 'reps') => `${e}:${s}:${field}`;
   const draftOf = (e: number, s: number, field: 'load' | 'reps', fallback: string) => drafts[key(e, s, field)] ?? fallback;
 
+  const clearDrafts = (e: number, s?: number) => setDrafts((d) => Object.fromEntries(Object.entries(d).filter(([k]) => !k.startsWith(s === undefined ? `${e}:` : `${e}:${s}:`))));
   const doLog = (e: number, s: number, values: SessionSet) => {
     pulsed.current = null;
+    setFocusSet(null);
+    clearDrafts(e, s);
     void run((x) => uc.logged(x, e, s, values), (x) => uc.saveSet(x, e, s));
+    // The last set of the workout: the summary is the next page (RF-SAU-EXECUCAO-007 C01).
+    if (latest.current.exercises.every(isFinished)) void openSummary();
+  };
+  const typedValues = (e: number, s: number): SessionSet => {
+    const exercise = latest.current.exercises[e]!;
+    return valuesOf(exercise, draftOf(e, s, 'load', shownLoad(exercise, s)), draftOf(e, s, 'reps', shownValue(exercise, exercise.sets[s]!)));
   };
   const submit = (e: number, s: number) => {
-    const exercise = latest.current.exercises[e]!;
-    const set = exercise.sets[s]!;
-    const values = valuesOf(exercise, draftOf(e, s, 'load', set.loadKg === undefined ? '' : formatNumber(set.loadKg)), draftOf(e, s, 'reps', shownValue(exercise, set)));
+    const values = typedValues(e, s);
     if (device.noticePermission() === 'default' && !device.noticeAsked()) {
       pendingLog.current = { ex: e, set: s, values };
       setOverlay({ kind: 'permission' });
@@ -324,51 +421,83 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
   const answerNotice = async (allow: boolean) => {
     setOverlay(null);
     await device.answerNotice(allow);
-    const p = pendingLog.current ?? (ex && current >= 0 ? { ex: index, set: current, values: valuesOf(ex, formatNumber(ex.sets[current]!.loadKg ?? 0), shownValue(ex, ex.sets[current]!)) } : null);
+    const p = pendingLog.current ?? (ex && current >= 0 ? { ex: index, set: current, values: typedValues(index, current) } : null);
     pendingLog.current = null;
     if (p) doLog(p.ex, p.set, p.values);
   };
   const correct = (e: number, s: number) => {
-    const exercise = latest.current.exercises[e]!;
-    const set = exercise.sets[s]!;
-    const values = valuesOf(exercise, draftOf(e, s, 'load', set.loadKg === undefined ? '' : formatNumber(set.loadKg)), draftOf(e, s, 'reps', shownValue(exercise, set)));
+    const values = typedValues(e, s);
     setEditing(null);
+    clearDrafts(e, s);
     void run((x) => uc.corrected(x, e, s, values), (x) => uc.saveSet(x, e, s));
   };
-  const remove = (s: number) => {
-    const before = latest.current;
-    setOverlay(null);
-    void change((x) => removeSet(x, index, s));
-    snackbar({ text: t.session.setRemoved(s + 1), action: { label: t.common.undo, onAction: () => void change(() => before) } });
+  /**
+   * The keyboard was closed on the set (RF-SAU-EXECUCAO-002 C08, C09): with what was typed and every field filled, the
+   * same as "Registrar série", or the correction of a set already done; with an empty field, nothing.
+   */
+  const dismissed = (e: number, s: number) => {
+    const exercise = latest.current.exercises[e]!;
+    if (drafts[key(e, s, 'load')] === undefined && drafts[key(e, s, 'reps')] === undefined) return;
+    const values = typedValues(e, s);
+    if ((weighted(exercise) && values.loadKg === undefined) || (values.reps === undefined && values.durationSeconds === undefined)) return;
+    if (editing === s) correct(e, s);
+    else if (!isDone(exercise.sets[s]!)) submit(e, s);
   };
-  const adjustRest = (delta: number) =>
-    change((x) => {
-      if (!x.rest) return x;
-      const now = uc.now();
-      const left = Math.min(MAX_REST, Math.max(0, Math.ceil((x.rest.endsAt - now) / 1000) + delta));
-      return { ...x, rest: { endsAt: now + left * 1000, totalSeconds: Math.max(x.rest.totalSeconds + delta, left) } };
-    });
+  const add = () => {
+    setFocusSet(current < 0 && ex ? ex.sets.length : null);
+    void change((x) => addSet(x, index));
+  };
+  const remove = (s: number) => {
+    const exercise = latest.current.exercises[index]!;
+    const removed = exercise.sets[s]!;
+    clearDrafts(index, s);
+    void change((x) => removeSet(x, index, s));
+    snackbar({ text: t.session.setRemoved(s + 1), action: { label: t.common.undo, onAction: () => void change((x) => restoreSet(x, index, removed, !!exercise.setsChanged)) } });
+  };
   const skipRest = () => change((x) => ({ ...x, rest: null }));
   const goTo = (i: number) => {
     setEditing(null);
-    void change((x) => ({ ...x, current: i }));
+    setFocusSet(null);
+    if (started) void change((x) => ({ ...x, current: i }));
+    else show({ ...latest.current, current: i });
   };
+  const previous = () => index > 0 && goTo(index - 1);
+  const following = () => {
+    if (index + 1 < total) goTo(index + 1);
+    else if (started && total > 0) void openSummary();
+  };
+  const skip = () => {
+    // A finished exercise has nothing to skip: only the next one opens.
+    if (!ex || isFinished(ex)) return following();
+    void change((x) => {
+      const skipped = skipExercise(x, index);
+      return { ...skipped, current: nextExercise(skipped, index), rest: null };
+    });
+    if (latest.current.exercises.every(isFinished)) void openSummary();
+  };
+  const swipe = useSwipe(previous, following);
+
+  /* suggestion of load (RF-SAU-EXECUCAO-012): before the first set of the exercise, never changing the load by itself */
+  const [suggestions, setSuggestions] = useState<Readonly<Record<string, LoadSuggestion | null>>>({});
+  const asked = started && ex && doneSets(ex) === 0 && !ex.skipped ? ex : null;
+  const askedId = asked?.exerciseId;
+  useEffect(() => {
+    if (!asked || !askedId || suggestions[askedId] !== undefined) return undefined;
+    const controller = new AbortController();
+    void uc.loadSuggestion(member, asked, { signal: controller.signal }).then((x) => !controller.signal.aborted && setSuggestions((all) => ({ ...all, [askedId]: x })));
+    return () => controller.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [uc, member, askedId]);
+  const suggestion = askedId ? suggestions[askedId] : null;
+  const usable = !!asked && !!suggestion && asked.sets.some((x) => x.loadKg !== suggestion.loadKg);
+  const tip = suggestion && (usable || suggestion.kind === 'keep') ? suggestion : null;
 
   /* header */
   const leads = leadsDependent(household, member);
   const workoutName = session.workoutName ?? t.workouts.freeWorkout;
   const title = leads ? t.health.joinDot(workoutName, member.displayName) : workoutName;
-  const elapsed = t.session.elapsed(formatElapsed(uc.now() - Date.parse(session.startedAt)));
-  const steps = session.exercises.map((e, i) => ({
-    label: e.skipped
-      ? t.session.stepItem(i + 1, total, t.session.skipped(e.exerciseName))
-      : i === index
-        ? t.session.stepItemCurrent(i + 1, total, e.exerciseName)
-        : isFinished(e)
-          ? t.session.stepItemDone(i + 1, total, e.exerciseName)
-          : t.session.stepItem(i + 1, total, e.exerciseName),
-    status: e.skipped ? ('skipped' as const) : i === index ? ('current' as const) : isFinished(e) ? ('done' as const) : ('pending' as const),
-  }));
+  const clock = formatElapsed(elapsedMs(session, uc.now()));
+  const setCount = session.exercises.reduce((n, e) => n + e.sets.length, 0);
   const skippedBefore = session.exercises.slice(0, index).filter((e) => e.skipped).at(-1);
   const caption = !ex
     ? t.health.joinDot(t.workouts.freeWorkout, t.session.noExercisesYet)
@@ -378,11 +507,12 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
 
   /* main action */
   let main: { label: string; secondary?: boolean; onClick: () => void };
-  if (!ex) main = { label: t.workouts.addExercise, onClick: () => setOverlay({ kind: 'add' }) };
+  if (onStart) main = { label: t.session.startWorkout, onClick: onStart };
+  else if (!ex) main = { label: t.workouts.addExercise, onClick: () => setOverlay({ kind: 'add' }) };
   else if (resting) main = { label: t.session.skipRest, secondary: true, onClick: () => void skipRest() };
-  else if (allDone) main = { label: t.session.finish, onClick: () => void openSummary(summary) };
+  else if (allDone || (current < 0 && index === total - 1)) main = { label: t.session.finish, onClick: () => void openSummary() };
   else if (current >= 0) main = { label: t.session.logSet, onClick: () => submit(index, current) };
-  else main = { label: t.session.logSet, onClick: () => goTo(nextExercise(session, index)) };
+  else main = { label: t.session.nextExercise, onClick: () => goTo(nextExercise(session, index)) };
 
   /* rest panel: what comes next */
   const nextUp = (() => {
@@ -391,11 +521,19 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
     const e = session.exercises[i];
     const s = e ? pendingSet(e) : -1;
     if (!e || s < 0) return null;
-    return { n: s + 1, target: setTarget(e, e.sets[s]!) };
+    return { n: s + 1, target: setTarget(e, shownSet(e, s)) };
   })();
 
   const group = ex ? supersetOf(session, index) : [];
+  const kept = restToKeep(session);
   const groupRestSeconds = group.reduce((n, i) => n + (session.exercises[i]?.restSeconds ?? 0), 0);
+  // What comes before the rest; on the last of the group, the one before it. With every set done there is nothing to alternate.
+  const groupName = (i: number) => session.exercises[group[i]!]!.exerciseName;
+  const groupAt = group.indexOf(index);
+  const superset =
+    group.length > 1 && !group.every((i) => isFinished(session.exercises[i]!))
+      ? t.session.supersetBanner(groupAt + 1, group.length, groupName(Math.min(groupAt, group.length - 2)), groupName(group.length - 1), formatRest(groupRestSeconds))
+      : null;
 
   return (
     <section className={`mfp-pane mfp-sx${device.prefersReducedMotion() ? ' mfp-sx--still' : ''}`} aria-labelledby="sx-exercise">
@@ -411,19 +549,40 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
         </Link>
         <p className="mfp-sx-top__title">
           <strong>{title}</strong>
-          {elapsed}
+          {started ? (
+            <button type="button" className={`mfp-sx-clock${session.pausedAt ? ' mfp-sx-clock--paused' : ''}`} aria-label={session.pausedAt ? t.session.resumeWorkout : t.session.pauseWorkout} onClick={() => void change((x) => (x.pausedAt ? resumeWorkout(x, uc.now()) : pauseWorkout(x, uc.now())))}>
+              <Icon d={session.pausedAt ? ICON.play : ICON.pause} />
+              {session.pausedAt ? t.session.pausedAt(clock) : t.session.elapsed(clock)}
+            </button>
+          ) : (
+            t.session.overview(total, setCount)
+          )}
         </p>
         <button type="button" className={iconButtonClass()} aria-label={t.session.exerciseActions} disabled={!ex} onClick={() => setOverlay({ kind: 'menu' })}>
           <Icon d={ICON.more} />
         </button>
       </div>
-      <StepProgress className="mfp-sx-progress" label={t.session.exercises} steps={steps} caption={caption} onSelect={goTo} />
-      <div className="mfp-screen__body mfp-sx-body">
+      <p className="mfp-visually-hidden" role="status">
+        {session.pausedAt ? t.session.paused : ''}
+      </p>
+      <div className="mfp-sx-progress">
+        {total > 0 ? <StepProgress label={t.session.exercises} steps={sessionSteps(session, index, started)} onSelect={(i) => (i < total ? goTo(i) : void openSummary())} /> : null}
+        <div className="mfp-sx-nav">
+          <button type="button" className={iconButtonClass()} aria-label={t.session.previousExercise} disabled={index === 0} onClick={previous}>
+            <Icon d={ICON.back} />
+          </button>
+          <p className="mfp-step-progress__label">{caption}</p>
+          <button type="button" className={iconButtonClass()} aria-label={index + 1 < total || !started ? t.session.nextExercise : t.session.summaryPage} disabled={total === 0 || (!started && index + 1 >= total)} onClick={following}>
+            <Icon d={ICON.next} />
+          </button>
+        </div>
+      </div>
+      <div className="mfp-screen__body mfp-sx-body" {...swipe}>
         <div className="mfp-sx-wrap">
           <div>
-            {ex && group.length > 1 ? (
+            {ex && superset ? (
               <div className="mfp-sx-ss">
-                {t.session.supersetBanner(group.indexOf(index) + 1, group.length, ex.exerciseName, session.exercises[group[group.length - 1]!]!.exerciseName, formatRest(groupRestSeconds))}
+                {superset}
               </div>
             ) : null}
             {!ex ? (
@@ -436,22 +595,30 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
                   </span>
                   <div>
                     <h1 className="mfp-sx-name" id="sx-exercise">
-                      {ex.exerciseName}
+                      <Link to={detailPath(ex.exerciseId, household, member)}>
+                        {ex.exerciseName}
+                      </Link>
                     </h1>
                     <p className="mfp-sx-meta">{exerciseMeta(ex)}</p>
                   </div>
                 </div>
                 <div className="mfp-sx-chips">
-                  <Chip mode="action" icon={<Icon d={ICON.clock} />} onClick={() => setOverlay({ kind: 'rest' })}>
+                  <Chip mode="action" icon={<Icon d={ICON.clock} />} disabled={!started} onClick={() => setOverlay({ kind: 'rest' })}>
                     {t.session.restChip(formatRest(ex.restSeconds))}
                   </Chip>
                   <Chip mode="action" icon={<Icon d={ICON.chart} />} onClick={() => setOverlay({ kind: 'history' })}>
                     {t.session.history}
                   </Chip>
-                  <Chip mode="action" icon={<Icon d={ICON.note} />} onClick={() => setOverlay({ kind: 'note' })}>
+                  <Chip mode="action" icon={<Icon d={ICON.note} />} disabled={!started} onClick={() => setOverlay({ kind: 'note' })}>
                     {t.health.note}
                   </Chip>
+                  {started ? (
+                    <Chip mode="action" icon={<Icon d={ICON.skip} />} onClick={skip}>
+                      {t.session.skipExercise}
+                    </Chip>
+                  ) : null}
                 </div>
+                {tip ? <LoadTip suggestion={tip} {...(usable ? { onUse: () => { clearDrafts(index); void change((x) => applyLoad(x, index, tip.loadKg)); } } : {})} /> : null}
                 {ex.lastNote && !leads ? (
                   <p className="mfp-sx-note">
                     <strong>{t.session.lastNote(ex.lastNote).slice(0, -ex.lastNote.length).trimEnd()}</strong> {ex.lastNote}
@@ -461,32 +628,34 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
                 <SetTable
                   label={t.session.setsOf(ex.exerciseName)}
                   headers={{ index: t.health.colSet, values: weighted(ex) ? [t.health.unitKg, t.health.colReps] : [t.health.colReps], done: t.session.colDone }}
-                  addLabel={t.health.addSet}
-                  onAdd={() => void change((x) => addSet(x, index))}
+                  {...(started ? { addLabel: t.health.addSet, onAdd: add } : {})}
+                  {...(started && ex.sets.length > 1 && lastPendingSet(ex) >= 0 ? { removeLabel: t.session.removeSet, onRemove: () => remove(lastPendingSet(ex)) } : {})}
                 >
                   {ex.sets.map((set, s) => {
                     const records = recordSets(ex);
                     const done = isDone(set);
-                    const isCurrent = (editing === null && s === current) || editing === s;
+                    const isCurrent = started && ((editing === null && s === current) || editing === s);
                     const cells: SetCell[] = [];
                     if (weighted(ex))
                       cells.push({
-                        value: isCurrent ? draftOf(index, s, 'load', set.loadKg === undefined ? '' : formatNumber(set.loadKg)) : set.loadKg === undefined ? '' : formatNumber(set.loadKg),
+                        value: isCurrent ? draftOf(index, s, 'load', shownLoad(ex, s)) : shownLoad(ex, s),
                         inputLabel: t.health.weightOfSet(s + 1),
                         inputMode: 'decimal',
                         onChange: (v) => setDrafts((d) => ({ ...d, [key(index, s, 'load')]: v })),
+                        autoFocus: focusSet === s,
                         ...(isCurrent && perDumbbell(ex) ? { hint: t.health.perDumbbell } : {}),
                       });
                     cells.push({
                       value: isCurrent ? draftOf(index, s, 'reps', shownValue(ex, set)) : shownValue(ex, set),
                       inputLabel: t.health.repsOfSet(s + 1),
                       inputMode: 'numeric',
+                      autoFocus: focusSet === s && !weighted(ex),
                       onChange: (v) => setDrafts((d) => ({ ...d, [key(index, s, 'reps')]: v })),
                       ...(done && records.has(s) && !isCurrent ? { record: t.health.recordBadge } : {}),
                     });
                     if (isCurrent)
                       return (
-                        <SetRow key={s} index={s + 1} status="current" cells={cells} checkLabel={editing === s ? t.common.save : t.session.logSetN(s + 1)} onSubmit={() => (editing === s ? correct(index, s) : submit(index, s))} />
+                        <SetRow key={s} index={s + 1} status="current" cells={cells} checkLabel={editing === s ? t.common.save : t.session.logSetN(s + 1)} onSubmit={() => (editing === s ? correct(index, s) : submit(index, s))} onDismiss={() => dismissed(index, s)} />
                       );
                     return (
                       <SetRow
@@ -494,8 +663,8 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
                         index={s + 1}
                         status={done ? 'done' : 'pending'}
                         cells={cells}
-                        checkLabel={done ? t.session.editSetN(s + 1) : t.health.setN(s + 1)}
-                        onSelect={done ? () => setEditing(s) : () => setOverlay({ kind: 'set', set: s })}
+                        {...(started ? { checkLabel: done ? t.session.editSetN(s + 1) : t.health.setN(s + 1) } : {})}
+                        {...(done ? { onSelect: () => setEditing(s) } : {})}
                       />
                     );
                   })}
@@ -511,7 +680,7 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
               {session.exercises.map((e, i) => (
                 <li key={i} aria-current={i === index ? 'step' : undefined}>
                   <span>{e.exerciseName}</span>
-                  <span>{e.skipped ? t.session.sideSkipped : t.session.setsDone(doneSets(e), e.sets.length)}</span>
+                  <span>{!started ? (e.sets.length === 1 ? t.health.countSetsOne(1) : t.health.countSets(e.sets.length)) : e.skipped ? t.session.sideSkipped : t.session.setsDone(doneSets(e), e.sets.length)}</span>
                 </li>
               ))}
             </ol>
@@ -522,22 +691,27 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
       <div className="mfp-sx-bottom">
         {resting && rest ? (
           <RestTimer
-            label={t.session.rest}
+            label={rest.paused ? t.session.restPaused : t.session.rest}
+            paused={!!rest.paused}
+            pauseText={rest.paused ? t.session.resume : t.session.pause}
+            onTogglePause={() => void change((x) => toggleRest(x, uc.now()))}
+            keepText={kept ? t.session.keepRest(formatRest(kept.seconds)) : undefined}
+            onKeep={() => void change(keepRest)}
             remainingSeconds={remaining}
             totalSeconds={rest.totalSeconds}
-            ariaLabel={t.session.restTimer(remaining)}
+            ariaLabel={rest.paused ? t.session.restPausedAt(remaining) : t.session.restTimer(remaining)}
             minusLabel={t.session.minusSecondsLabel(15)}
             plusLabel={t.session.plusSecondsLabel(15)}
             minusText={t.session.minusSeconds(15)}
             plusText={t.session.plusSeconds(15)}
-            onAdjust={(d) => void adjustRest(d)}
+            onAdjust={(d) => void change((x) => adjustRest(x, d, uc.now()))}
             next={nextUp ? t.session.restNext(nextUp.n, nextUp.target) : undefined}
           />
         ) : restEnded ? (
           <RestTimer label={t.session.restDone} remainingSeconds={0} totalSeconds={0} done next={nextUp ? t.health.joinDot(t.health.setN(nextUp.n), nextUp.target) : undefined} />
         ) : null}
         <div className="mfp-sx-dock">
-          <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.exercises.swapTitle} disabled={!ex} onClick={() => setOverlay({ kind: 'swap' })}>
+          <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.exercises.swapTitle} disabled={!ex || !started} onClick={() => setOverlay({ kind: 'swap' })}>
             <Icon d={ICON.swap} />
           </button>
           <Button size="lg" variant={main.secondary ? 'secondary' : 'primary'} onClick={main.onClick}>
@@ -549,31 +723,44 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
       {ex ? (
         <Sheet open={overlay?.kind === 'menu'} title={ex.exerciseName} onClose={() => setOverlay(null)} closeLabel={t.common.close}>
           <ul className="mfp-list">
-            <li>
-              <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.swap} /></ListItemIcon>} title={t.session.swapToday} meta={t.session.swapTodayHelp} onClick={() => setOverlay({ kind: 'swap' })} />
-            </li>
-            <li>
-              <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.plus} /></ListItemIcon>} title={t.session.addAfter} onClick={() => setOverlay({ kind: 'add' })} />
-            </li>
-            <li>
-              <ListItem
-                as="button"
-                leading={<ListItemIcon><Icon d={ICON.skip} /></ListItemIcon>}
-                title={t.session.skipExercise}
-                onClick={() => {
-                  setOverlay(null);
-                  void change((x) => {
-                    const skipped = skipExercise(x, index);
-                    return { ...skipped, current: nextExercise(skipped, index), rest: null };
-                  });
-                }}
-              />
-            </li>
+            {started ? (
+              <>
+                <li>
+                  <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.swap} /></ListItemIcon>} title={t.session.swapToday} meta={t.session.swapTodayHelp} onClick={() => setOverlay({ kind: 'swap' })} />
+                </li>
+                <li>
+                  <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.plus} /></ListItemIcon>} title={t.session.addAfter} onClick={() => setOverlay({ kind: 'add' })} />
+                </li>
+                {group.length > 1 || index + 1 < total ? (
+                  <li>
+                    <ListItem
+                      as="button"
+                      leading={<ListItemIcon><Icon d={ICON.link} /></ListItemIcon>}
+                      title={group.length > 1 ? t.workouts.undoSuperset : t.session.supersetWithNext}
+                      meta={t.session.supersetHint}
+                      onClick={() => {
+                        setOverlay(null);
+                        void change((x) => (group.length > 1 ? unlinkSuperset(x, index) : linkSuperset(x, index)));
+                      }}
+                    />
+                  </li>
+                ) : null}
+              </>
+            ) : null}
             <li>
               <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.chart} /></ListItemIcon>} title={t.session.viewHistory} onClick={() => setOverlay({ kind: 'history' })} />
             </li>
             <li>
-              <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.check} /></ListItemIcon>} title={t.session.finishNow} meta={t.session.finishNowHelp} onClick={() => void openSummary(`${summary}${summary.includes('?') ? '&' : '?'}finish=1`)} />
+              <ListItem
+                as="button"
+                leading={<ListItemIcon><Icon d={ICON.sound} /></ListItemIcon>}
+                title={sound ? t.session.restSoundOn : t.session.restSoundOff}
+                meta={t.session.restSoundHint}
+                onClick={() => {
+                  device.setSound(!sound);
+                  setSound(!sound);
+                }}
+              />
             </li>
           </ul>
         </Sheet>
@@ -584,7 +771,7 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
         <RestSheet
           exercise={ex}
           onClose={() => setOverlay(null)}
-          onChange={(seconds) => void change((x) => ({ ...x, exercises: x.exercises.map((e, i) => (i === index ? { ...e, restSeconds: seconds } : e)) }))}
+          onChange={(seconds) => void change((x) => setExerciseRest(x, index, seconds))}
         />
       ) : null}
       {overlay?.kind === 'swap' || overlay?.kind === 'add' ? (
@@ -604,15 +791,6 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
               });
           }}
         />
-      ) : null}
-      {overlay?.kind === 'set' ? (
-        <Sheet open title={t.health.setN(overlay.set + 1)} onClose={() => setOverlay(null)} closeLabel={t.common.close}>
-          <ul className="mfp-list">
-            <li>
-              <ListItem as="button" leading={<ListItemIcon tone="danger"><Icon d={ICON.trash} /></ListItemIcon>} title={t.workouts.removeSet(overlay.set + 1)} onClick={() => remove(overlay.set)} />
-            </li>
-          </ul>
-        </Sheet>
       ) : null}
       <Sheet
         open={overlay?.kind === 'permission'}
@@ -662,6 +840,26 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
         }
       />
     </section>
+  );
+}
+
+/** Raise, keep or lower the load (RF-SAU-EXECUCAO-012): what the last sessions say, and "Usar" to take it. */
+function LoadTip({ suggestion, onUse }: { readonly suggestion: LoadSuggestion; readonly onUse?: () => void }) {
+  const { kind } = suggestion;
+  const load = formatKg(suggestion.loadKg);
+  return (
+    <div className="mfp-sx-tip" role="note">
+      <Icon d={ICON[kind]} />
+      <span>
+        <strong>{kind === 'raise' ? t.session.suggestRaise(load) : kind === 'lower' ? t.session.suggestLower(load) : t.session.suggestKeep(load)}</strong>
+        {kind === 'raise' ? t.session.suggestRaiseWhy(formatKg(suggestion.currentKg)) : kind === 'lower' ? t.session.suggestLowerWhy : t.session.suggestKeepWhy}
+      </span>
+      {onUse ? (
+        <button type="button" onClick={onUse}>
+          {t.session.useSuggestion}
+        </button>
+      ) : null}
+    </div>
   );
 }
 
@@ -763,7 +961,7 @@ function NoteSheet({ exercise, onClose, onSave }: { readonly exercise: SessionEx
 function RestSheet({ exercise, onClose, onChange }: { readonly exercise: SessionExercise; readonly onClose: () => void; readonly onChange: (seconds: number) => void }) {
   const [seconds, setSeconds] = useState(exercise.restSeconds);
   const set = (v: number) => {
-    const next = Math.min(MAX_REST, Math.max(0, v));
+    const next = Math.min(MAX_REST_SECONDS, Math.max(0, v));
     setSeconds(next);
     onChange(next);
   };

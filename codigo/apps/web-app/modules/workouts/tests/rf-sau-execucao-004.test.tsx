@@ -123,4 +123,51 @@ describe('RF-SAU-EXECUCAO-004 Timer de descanso', () => {
     const done = await screen.findByText('Descanso acabou');
     expect(done.closest('[role=status]')?.getAttribute('aria-live')).toBe('assertive');
   });
+
+  it('[RF-SAU-EXECUCAO-004] C09 Pausar o descanso', async () => {
+    const fake = await open('/workouts/session?state=descanso', { edit: (f) => (f.state.household.now += 18_000) });
+    await heading('Pullover com halter');
+    expect(await screen.findByRole('timer', { name: 'Descanso: faltam 40 segundos' })).toBeTruthy();
+    await click('Pausar');
+    expect(await screen.findByRole('timer', { name: 'Descanso em pausa em 40 segundos' })).toBeTruthy();
+    // Past the end of the rest: no sound, no notice, and the workout's clock goes on.
+    fake.state.household.now += 60_000;
+    await click('Adicionar série');
+    expect(await screen.findByRole('timer', { name: 'Descanso em pausa em 40 segundos' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Pausar o treino' }).textContent).toBe('33:32 de treino');
+    expect(fake.device.pulses).toBe(0);
+    expect(fake.device.notices).toEqual([]);
+    await click('Retomar');
+    expect(await screen.findByRole('timer', { name: 'Descanso: faltam 40 segundos' })).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-004] C10 Guardar o novo descanso', async () => {
+    const fake = await open('/workouts/session?state=descanso');
+    await heading('Pullover com halter');
+    expect(screen.queryByRole('button', { name: /sempre$/ })).toBeNull();
+    await click('Mais 15 segundos');
+    await click('Usar 1:15 sempre');
+    expect(await screen.findByRole('button', { name: 'Descanso 1:15' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /sempre$/ })).toBeNull();
+    await click('Pular descanso');
+    await click('Registrar série');
+    expect(await screen.findByRole('timer', { name: 'Descanso: faltam 75 segundos' })).toBeTruthy();
+    await waitFor(() => expect(sessionOf(fake).exercises[3]).toMatchObject({ restSeconds: 75, restChanged: true }));
+    cleanup();
+    await open('/workouts/session/summary', { fake });
+    expect(await screen.findByText('Pullover com halter · Descanso 1:15')).toBeTruthy();
+    expect(screen.getByRole('checkbox', { name: /Atualizar o treino com essas mudanças/ })).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-004] C07 Som nos últimos 3 segundos, desligado no menu', async () => {
+    const fake = await open('/workouts/session?state=descanso', { edit: (f) => (f.state.household.now += 30_000) });
+    await heading('Pullover com halter');
+    await click('Mais ações do exercício');
+    await click(/^Som do fim do descanso: ligado/);
+    expect(await screen.findByRole('button', { name: /^Som do fim do descanso: desligado/ })).toBeTruthy();
+    fake.state.household.now += 26_000;
+    await click('Fechar');
+    await screen.findByRole('timer', { name: 'Descanso: faltam 2 segundos' });
+    expect(fake.device.pulses).toBe(0);
+  });
 });
