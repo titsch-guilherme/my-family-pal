@@ -34,12 +34,3 @@ export const signInWithPassword = async (page, account, password = account.passw
   await page.getByLabel('Senha', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Entrar com e-mail' }).click();
 };
-
-/**
- * Ticks a checkbox or radio the way a person does: on its label. The box drawn by the design system covers the native
- * input, which `check()` aims at.
- */
-export const tick = async (control) => {
-  await control.locator('xpath=ancestor::label').click();
-  await expect(control).toBeChecked();
-};
