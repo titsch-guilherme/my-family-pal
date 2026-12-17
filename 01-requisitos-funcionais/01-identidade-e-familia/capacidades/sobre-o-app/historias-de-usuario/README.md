@@ -137,14 +137,14 @@ Cenário: Nova versão ainda não aceita
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Versão aceita visível | — | and, ios, web, id-fam | and, ios, web | and, ios, web |
-| C02 Abrir os Termos de Uso | — | — | and, ios, web | and, ios, web |
-| C03 Abrir a Política de Privacidade no idioma primário | and, ios, web | — | — | and, ios, web |
-| C04 Mesmo ambiente | and, ios, web | — | — | and, ios, web |
-| C05 Sem conexão | — | and, ios, web | and, ios, web | — |
-| C06 Nova versão ainda não aceita | — | and, ios, web | and, ios, web | — |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Versão aceita visível | — | and, ios, web, id-fam | and, ios, web | and, ios, web | — |
+| C02 Abrir os Termos de Uso | — | — | and, ios, web | and, ios, web | — |
+| C03 Abrir a Política de Privacidade no idioma primário | and, ios, web | — | — | web | nos celulares, pede o aparelho em inglês; a jornada roda em português |
+| C04 Mesmo ambiente | and, ios, web | — | — | and, ios, web | — |
+| C05 Sem conexão | — | and, ios, web | and, ios, web | — | — |
+| C06 Nova versão ainda não aceita | — | and, ios, web | and, ios, web | — | — |
 
 ### RF-IDF-SOBRE-004 — Licenças de código aberto
 
@@ -275,11 +275,11 @@ Cenário: Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19)
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Perguntas agrupadas por assunto | — | — | and, ios, web | and, ios, web |
-| C02 Abrir uma resposta | — | and, ios, web | and, ios, web | and, ios, web |
-| C03 Só o que existe na versão | and, ios, web | — | — | — |
-| C04 Idioma e sem conexão | — | and, ios, web | — | — |
-| C05 Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19) | — | — | and, ios, web | and, ios, web |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Perguntas agrupadas por assunto | — | — | and, ios, web | and, ios, web | — |
+| C02 Abrir uma resposta | — | and, ios, web | and, ios, web | and, ios, web | — |
+| C03 Só o que existe na versão | and, ios, web | — | — | — | — |
+| C04 Idioma e sem conexão | — | and, ios, web | — | — | — |
+| C05 Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19) | — | — | and, ios, web | web | nos celulares, volta ao E2E quando o Assistente for lançado em dev |
 

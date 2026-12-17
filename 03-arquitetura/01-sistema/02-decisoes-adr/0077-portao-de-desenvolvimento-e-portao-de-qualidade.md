@@ -8,7 +8,7 @@ atualizado: 2026-12-17
 
 # ADR-0077 — Portão de desenvolvimento para o PR entrar e portão de qualidade para concluir o requisito
 
-O responsável aprovou a separação em 2026-12-16, na rodada [dois portões](../../../08-governanca/atas-e-decisoes/revisoes/2026-12-16-dois-portoes/decisoes.json), e respondeu às cinco perguntas. Em duas a resposta foi diferente da proposta, e o texto abaixo já segue o que ele escreveu. Em 2026-12-17 ele fechou os pontos que faltavam (seção "Respostas do responsável"); só o efeito da dívida antiga do RF tocado volta a ele, na rodada [portões e casos sem E2E](../../../08-governanca/atas-e-decisoes/revisoes/2026-12-17-portoes-e-casos-sem-e2e/itens.json). O status continua `proposto` até a propagação confirmada. Nada do que está aqui mudou o comportamento do `gate`.
+O responsável aprovou a separação em 2026-12-16, na rodada [dois portões](../../../08-governanca/atas-e-decisoes/revisoes/2026-12-16-dois-portoes/decisoes.json), e respondeu às cinco perguntas. Em duas a resposta foi diferente da proposta, e o texto abaixo já segue o que ele escreveu. Em 2026-12-17 ele fechou os pontos que faltavam (seção "Respostas do responsável"); o efeito da dívida antiga do RF tocado, pergunta D1 da rodada [portões e casos sem E2E](../../../08-governanca/atas-e-decisoes/revisoes/2026-12-17-portoes-e-casos-sem-e2e/itens.json), foi decidido na ausência dele e espera a revisão dele (`DEC-481`). O status continua `proposto` até ele confirmar. Nada do que está aqui mudou o comportamento do `gate`.
 
 ## Contexto
 
@@ -30,7 +30,7 @@ Dois portões, com perguntas diferentes:
 | Olha para | O que o PR mudou | O RF inteiro, em todas as camadas e plataformas |
 | Quando | Antes de o PR entrar | Quando o RF é dado por concluído; pode levar vários PRs |
 | Resultado | O PR pode ser mergeado | O RF passa a `implementado` e o registro a `verificado em dev` |
-| Dívida antiga | A de RF não tocado aparece como aviso. A do RF tocado é de quem mexeu nele; se bloqueia o PR ou não, ver resposta 9 | Bloqueia |
+| Dívida antiga | A de RF não tocado aparece como aviso. A do RF tocado também é aviso, e fica com dono: quem mexeu nele (item 9, a revisar) | Bloqueia |
 | Comando | `gate <modulo> --base origin/main` | `gate <modulo> --fechamento`, para o módulo ou para RFs escolhidos |
 
 ### O que cada portão cobra
@@ -102,4 +102,4 @@ Respostas de 2026-12-17, às sugestões feitas na conversa do projeto ("2. ok"):
 6. **"Cobertura 0" vale por plataforma:** um caso coberto no Android e sem teste no iOS conta como sem cobertura no iOS.
 7. **Caso que não existe numa plataforma:** conta como "não se aplica", com o motivo escrito na tabela de casos de teste.
 8. **Portão de requisitos na correção de defeito:** cobra só os RFs tocados.
-9. **Dívida antiga do RF tocado:** fica com quem mexeu nele. Falta dizer se ela bloqueia o PR ou se o PR entra e a dívida fica com dono. A frase escolhida na rodada substitui este item.
+9. **Dívida antiga do RF tocado:** fica com quem mexeu nele. O responsável aceitou essa frase, mas não escolheu o efeito dela no PR. **Decidido na ausência dele, por recomendação, e a revisar por ele (`DEC-481`):** a dívida só tem dono. O PR entra se não criar nem piorar nada, e quem mexeu responde pelo RF até o portão de qualidade. A alternativa é a dívida bloquear o PR, com exceção dele caso a caso. **Até ele confirmar, o `gate` continua com a alternativa:** bloqueia, e só uma exceção dele libera.

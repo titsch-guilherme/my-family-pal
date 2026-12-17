@@ -36,11 +36,11 @@ Cenário: Desistir e usar um convite
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Tela de primeira família | — | — | and, ios, web | and, ios, web |
-| C02 Criar a família | id-fam | — | — | and, ios, web |
-| C03 Desistir e usar um convite | — | — | — | and, ios, web |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Tela de primeira família | — | — | and, ios, web | and, ios, web | — |
+| C02 Criar a família | id-fam | — | — | and, ios, web | — |
+| C03 Desistir e usar um convite | — | ios | — | and, web | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
 
 ### RF-IDF-FAMILIA-002 — Tela Família (gerenciar membros)
 
