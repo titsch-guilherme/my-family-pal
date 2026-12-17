@@ -34,7 +34,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` | E2 | — |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `a8eae146f18e86ca` | E5 | and, ios |
 | Tela | `saude-e-exercicios/ResumoTreino` | `2da0fd57333fdc76` | E5 | and, ios |
-| Componente | `ActionDock` | `8b6041c420c15255` | E2 | — |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E6 | and, ios |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
 | Componente | `Card` | `b02205848c0fef54` | E2 | — |
@@ -45,10 +45,10 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
 | Componente | `ListItem` | `e28783b7588ad6d2` | E5 | and, ios |
 | Componente | `MuscleMap` | `e811b723aa42df93` | E2 | — |
-| Componente | `NavigationRail` | `4feab1921408b8f9` | E2 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E6 | and, ios |
 | Componente | `RestTimer` | `863e1849bde4e57a` | E5 | and, ios |
 | Componente | `SetRow` | `7ca14cadeb36cf5c` | E5 | and, ios |
-| Componente | `Sheet` | `d93df14393e5f570` | E2 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E6 | and, ios |
 | Componente | `Snackbar` | `40edabe787a2d1cc` | E2 | — |
 | Componente | `StatGroup` | `cc5cce7564c42049` | E2 | — |
 | Componente | `StepProgress` | `31f512198ce7e7a4` | E5 | and, ios |
@@ -75,15 +75,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Volume com halteres | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao007Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C05 Ir ao resumo e voltar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C06 Corrigir uma série no resumo | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C01 Resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E5 | passou |
-| C02 Recordes em destaque | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E5 | passou |
-| C03 Séries não feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E5 | passou |
-| C04 Volume com halteres | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E5 | passou |
-| C05 Ir ao resumo e voltar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E5 | passou |
+| C01 Resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E6 | passou |
+| C02 Recordes em destaque | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E6 | passou |
+| C03 Séries não feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E6 | passou |
+| C04 Volume com halteres | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E6 | passou |
+| C05 Ir ao resumo e voltar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E6 | passou |
 | C05 Ir ao resumo e voltar | ios |  |  |  |  |  |
 | C05 Ir ao resumo e voltar | and |  |  |  |  |  |
-| C06 Corrigir uma série no resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E5 | passou |
-| C06 Corrigir uma série no resumo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E5 | passou |
+| C06 Corrigir uma série no resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E6 | passou |
+| C06 Corrigir uma série no resumo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E6 | passou |
 | C06 Corrigir uma série no resumo | ios |  |  |  |  |  |
 | C06 Corrigir uma série no resumo | and |  |  |  |  |  |
 
@@ -98,6 +98,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-17 | `59386656a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E4 | 2026-12-17 | `3228952b4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E5 | 2026-12-17 | `18819f63c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
+| E6 | 2026-12-17 | `e9bb2a9e2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 
 ## 3. RNF verificados junto
 
@@ -112,6 +113,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-13 | validação inicial | C01, C02, C03, C04 | — | E2 |
 | V2 | 2026-12-17 | só web: Cenário `Resumo` fb21282b→9b56a52b; Cenário `Séries não feitas` 7afc2a6b→75be57b1; Cenário `Ir ao resumo e voltar` novo; Cenário `Corrigir uma série no resumo` novo; RN `RN-SAU-EXECUCAO-008` 977504f8→03684589; Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` 55a1f095→66b64dc0; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` 99c07256→4b18825e; Tela `saude-e-exercicios/ExecucaoTreino` novo; Tela `saude-e-exercicios/ResumoTreino` 2d363f83→2da0fd57; Componente `Chip` novo; Componente `EmptyState` novo; Componente `ListItem` novo; Componente `RestTimer` novo; Componente `SetRow` novo; Componente `StepProgress` novo; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` b75e6d90→7c5fc2e9 | C01, C02, C03, C04, C05, C06 | — | E5 |
+| V3 | 2026-12-17 | só web: Cenário `Resumo` falta em and, ios, sau; Cenário `Séries não feitas` falta em and, ios, sau; Cenário `Ir ao resumo e voltar` falta em and, ios, sau; Cenário `Corrigir uma série no resumo` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-008` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Chip` falta em and, ios; Componente `EmptyState` falta em and, ios; Componente `ListItem` falta em and, ios; Componente `NavigationRail` 4feab192→6018bfc4; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` d93df143→3bc0c698; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03, C04, C05, C06 | — | E6 |
 
 ## 5. Critérios retirados
 

@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-17T10:16:18",
+  "atualizado": "2026-12-17T11:02:23",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -857,6 +857,20 @@
           "hash": "fcb7334381808b0d",
           "hash_anterior": "8998e08ea1e0d6f6",
           "feedback": "correção mecânica (DEC-635: pergunta de descarte aprovada na r15; textos e dados do módulo 03 aprovados nas r22 a r25); DIV-159"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-565 (item k), DEC-575 e DEC-635: textos já decididos pelo responsável",
+          "divergencias": [
+            "DIV-167"
+          ],
+          "hash": "47f78f3e7e25d365",
+          "hash_anterior": "fcb7334381808b0d",
+          "feedback": "correção mecânica (DEC-565 (item k), DEC-575 e DEC-635: textos já decididos pelo responsável); DIV-167"
         }
       ],
       "decisao": "aprovado",
@@ -864,7 +878,7 @@
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "fcb7334381808b0d"
+      "hash": "47f78f3e7e25d365"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",
