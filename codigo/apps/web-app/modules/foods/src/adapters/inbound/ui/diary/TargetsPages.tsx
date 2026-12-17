@@ -225,7 +225,7 @@ export function TargetsEditPage() {
       gap={4}
       topBar={topBar}
       dock={
-        <ActionDock>
+        <ActionDock className="mfp-nutri-action-dock">
           <Button busy={action.busy} disabled={m === 'percent' && sum !== 100} onClick={() => void save()}>
             {t.common.save}
           </Button>

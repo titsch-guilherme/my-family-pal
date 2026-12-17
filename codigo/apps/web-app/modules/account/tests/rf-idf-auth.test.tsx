@@ -20,17 +20,17 @@ describe('remote account', () => {
 });
 
 describe('RF-IDF-AUTH-005 Destino após o login', () => {
-  it('[RF-IDF-AUTH-005] C01 primeiro acesso vai para os termos', async () => {
+  it('[RF-IDF-AUTH-005] primeiro acesso vai para os termos', async () => {
     await renderAccount('/account/start', createFakeAccountState(null));
     expect(await screen.findByRole('heading', { name: 'Antes de começar' })).toBeTruthy();
   });
 
-  it('[RF-IDF-AUTH-005] C02 conta sem família vai para "Criar sua família"', async () => {
+  it('[RF-IDF-AUTH-005] C03 conta sem família vai para "Criar sua família"', async () => {
     await renderAccount('/account/start');
     expect(await where()).toBe('/family/create');
   });
 
-  it('[RF-IDF-AUTH-005] C03 conta com família vai para o início', async () => {
+  it('[RF-IDF-AUTH-005] C01 conta com família vai para o início', async () => {
     await renderAccount('/account/start', withFamily());
     expect(await where()).toBe('/home');
   });
