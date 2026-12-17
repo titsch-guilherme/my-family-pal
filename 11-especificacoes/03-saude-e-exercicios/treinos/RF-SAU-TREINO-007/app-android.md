@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
 base: 8cb63951f6f49fa2
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-TREINO-007 · app-android — Registrar sessão de treino realizada
@@ -234,6 +234,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/ResumoTreino` (25922a81→2d363f83) |
 | 2026-12-13 | status a atualizar → implementada |  |
-| 2026-12-16 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/ResumoTreino` (2d363f83→56570792) |
-| 2026-12-16 | base alterada | Componente `StepProgress` (novo); Tela `saude-e-exercicios/ResumoTreino` (56570792→2da0fd57) |
-| 2026-12-16 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` (b2ab416b→bbbe8c0f); Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` (5e8f9786→c45b4434) |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Componente `StepProgress` (novo); Tela `saude-e-exercicios/ResumoTreino` (2d363f83→2da0fd57) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` (b2ab416b→bbbe8c0f); Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` (5e8f9786→c45b4434) |

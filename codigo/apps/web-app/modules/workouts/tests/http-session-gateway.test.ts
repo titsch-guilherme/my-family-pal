@@ -92,6 +92,27 @@ describe('[RF-SAU-EXECUCAO-006] C01 Nota do exercício: the note of the last ses
   });
 });
 
+describe('[RF-SAU-EXECUCAO-005] the sheet does not offer what the session already has (RN-SAU-TREINO-014)', () => {
+  const summary = (exerciseId: string, name: string) => ({ exerciseId, name, primaryMuscles: ['chest'], equipment: 'dumbbell_pair', logType: 'weight_reps' });
+  const twoExercises = { ...session, exercises: [...session.exercises, { ...session.exercises[0]!, exerciseId: 'push-up', exerciseName: 'Flexão de braços' }] } as ActiveSession;
+  const offered = async (exerciseId: string | null, text: string) => {
+    // The service does not know the session: it answers with the exercises in it too.
+    const { http } = fakeHttp({ ...context, SearchExercises: { items: [summary('push-up', 'Flexão de braços'), summary('dumbbell-pullover', 'Pullover com halter'), summary('dumbbell-fly', 'Crucifixo com halteres')], nextToken: null } });
+    const household = createHttpHousehold(http);
+    const uc = createSessionUseCases(createHttpSessionGateway(http, household), null as never, household, null as never);
+    return (await uc.exerciseChoices(twoExercises, exerciseId, text)).map((c) => c.exercise.exerciseId);
+  };
+
+  it('[RF-SAU-EXECUCAO-005] C02 Trocar na hora', async () => {
+    expect(await offered('dumbbell-pullover', '')).toEqual(['dumbbell-fly']);
+    expect(await offered('dumbbell-pullover', 'halter')).toEqual(['dumbbell-fly']);
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C03 Adicionar exercício na hora', async () => {
+    expect(await offered(null, '')).toEqual(['dumbbell-fly']);
+  });
+});
+
 describe('HTTP session gateway follows the health contract', () => {
   const answers = {
     ...context,

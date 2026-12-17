@@ -119,6 +119,8 @@ export function PlanPage() {
   const workout = selectedId ? (data?.workouts.get(selectedId) ?? null) : null;
   const exercises = draft && workout && draft.workoutId === workout.workoutId ? draft.exercises : (workout?.exercises ?? []);
   const dayLabel = position !== null ? t.workouts.dayN(position + 1) : (workout?.name ?? '');
+  // In a weekly plan the day tab names the weekday of the workout on screen (the next one, when it repeats).
+  const weekday = selectedId && plan?.model === 'weekly' ? (weeklyNext?.day.workoutId === selectedId ? weeklyNext.day.weekday : plan.days?.find((d) => d.workoutId === selectedId)?.weekday) : undefined;
   const session = ongoing.data ?? null;
 
   // The draft is what the last command of this screen saved. It stays until the read shows the same: the read model is
@@ -233,7 +235,7 @@ export function PlanPage() {
       aria-labelledby="tp-title"
       topBar={
         <WorkoutsTopBar
-          overline={member.kind === 'dependent' && hh.viewerKind !== 'dependent' ? t.health.overlineMember(member.displayName) : t.nav.health}
+          overline={member.memberId !== hh.viewerMemberId ? t.health.overlineMember(member.displayName) : t.nav.health}
           title={<span id="tp-title">{t.nav.workoutsSection}</span>}
           actions={
             <Link to={libraryHref()} className={iconButtonClass()} aria-label={t.workouts.libraryLabel}>
@@ -311,7 +313,7 @@ export function PlanPage() {
               value={compactDay ? 'day' : 'overview'}
               items={[
                 { id: 'overview', label: t.workouts.tabOverview },
-                { id: 'day', label: position !== null ? t.workouts.dayTab(position + 1, workout.name) : workout.name },
+                { id: 'day', label: position !== null ? t.workouts.dayTab(position + 1, workout.name) : weekday ? dot(weekdayName(weekday, 'short'), workout.name) : workout.name },
               ]}
               onChange={(id) => setParams(id === 'day' ? { ...keep, ...(position !== null ? { day: String(position + 1) } : { workout: workout.workoutId }) } : keep)}
             />
@@ -787,7 +789,7 @@ function WeekView(props: { readonly plan: Plan; readonly data: PlanOverview; rea
                 </span>
                 <span>
                   <p className="tp-day__name">{t.workouts.rest}</p>
-                  <p className="tp-day__meta">{weekdayName(d.weekday)}</p>
+                  <p className="tp-day__meta">{weekdayName(d.weekday, 'plain')}</p>
                 </span>
                 <span className="tp-day__right" />
               </div>

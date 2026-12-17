@@ -61,10 +61,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Responsável cria o objetivo | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Aviso de saúde | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Aviso de saúde | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C02 Aviso de saúde | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Aviso de saúde | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Dependente com conta vinculada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C03 Dependente com conta vinculada | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Responsável cria o objetivo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo007Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Aviso de saúde | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo007Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo007Tests.swift` | Local (swift test, macOS) | E2 | passou |

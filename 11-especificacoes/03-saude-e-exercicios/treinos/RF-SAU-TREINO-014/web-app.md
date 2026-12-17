@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
 base: b218291605acb678
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-TREINO-014 · web-app — Trocar um exercício do treino por outro equivalente
@@ -330,6 +330,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/TreinosPlano` (e25d14f9→82701b1a) |
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-15 | base alterada; status implementada → a atualizar | Cenário `Sugestões de troca` (f407ff10→07478a0f); Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (87ffae86→cc753e7e); RN `RN-SAU-TREINO-014` (d67291d0→b12206f8); Tela `saude-e-exercicios/BibliotecaExercicios` (2d2bab5f→05b121d4); Tela `saude-e-exercicios/TreinosPlano` (82701b1a→08eaf45a) |
-| 2026-12-16 | base alterada | Componente `SetRow` (9b27b89f→7ca14cad) |
-| 2026-12-16 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (05b121d4→e66aab34) |
-| 2026-12-16 | base alterada | Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` (c4869c53→a7987878) |
+| 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Componente `SetRow` (9b27b89f→7ca14cad); Tela `saude-e-exercicios/BibliotecaExercicios` (05b121d4→e66aab34) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` (c4869c53→a7987878) |

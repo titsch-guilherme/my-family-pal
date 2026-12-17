@@ -54,20 +54,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Responsável registra | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Responsável registra | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Responsável registra | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Responsável registra | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Dependente com conta registra o próprio | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Dependente com conta registra o próprio | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 Dependente com conta registra o próprio | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Dependente não registra de outro | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Dependente não registra de outro | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C03 Dependente não registra de outro | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Dependente não registra de outro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Responsável registra | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso006Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Dependente com conta registra o próprio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso006Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C03 Dependente não registra de outro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso006Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C04 Quem não é da família | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
 | C04 Quem não é da família | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C04 Quem não é da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso006Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C04 Quem não é da família | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Quem não é da família | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 

@@ -54,13 +54,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Registro só no histórico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Registro só no histórico | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso005Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Registro só no histórico | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-005.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Registro só no histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-005.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Objetivo criado depois | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Objetivo criado depois | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso005Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C02 Objetivo criado depois | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-005.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Objetivo criado depois | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-005.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Com objetivo ativo da mesma medida | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Com objetivo ativo da mesma medida | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso005Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C03 Com objetivo ativo da mesma medida | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-005.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Com objetivo ativo da mesma medida | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-005.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Registro só no histórico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso005Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Objetivo criado depois | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso005Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Com objetivo ativo da mesma medida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso005Tests.swift` | Local (swift test, macOS) | E2 | passou |

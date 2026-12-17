@@ -8,7 +8,7 @@ componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
 base: 4b8d782f6fbc8598
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-EXECUCAO-007 · servico-saude — Resumo do treino concluído
@@ -116,6 +116,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (bfbb90bc→28681171) |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (28681171→55a1f095) |
 | 2026-12-12 | status a fazer → implementada |  |
-| 2026-12-16 | base alterada; status implementada → a atualizar | Cenário `Corrigir uma série no resumo` (novo); Cenário `Ir ao resumo e voltar` (novo); Cenário `Resumo` (fb21282b→9b56a52b); Cenário `Séries não feitas` (7afc2a6b→75be57b1); RN `RN-SAU-EXECUCAO-008` (977504f8→03684589) |
-| 2026-12-16 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (55a1f095→eabaee72); Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (99c07256→4b18825e) |
-| 2026-12-16 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (eabaee72→66b64dc0) |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Corrigir uma série no resumo` (novo); Cenário `Ir ao resumo e voltar` (novo); Cenário `Resumo` (fb21282b→9b56a52b); Cenário `Séries não feitas` (7afc2a6b→75be57b1); RN `RN-SAU-EXECUCAO-008` (977504f8→03684589) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (55a1f095→66b64dc0); Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (99c07256→4b18825e) |

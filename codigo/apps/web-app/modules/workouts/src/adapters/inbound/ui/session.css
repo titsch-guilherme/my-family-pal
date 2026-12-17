@@ -18,8 +18,7 @@
 .mfp-sx-head { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px var(--mfp-space-4) 0; }
 .mfp-sx-art { display: grid; place-items: center; width: 72px; height: 72px; border-radius: var(--mfp-radius-lg); background: var(--mfp-module-saude-bg); color: var(--mfp-module-saude-fg); }
 .mfp-sx-art svg { width: 40px; height: 40px; }
-.mfp-sx-art--sm { width: 44px; height: 44px; border-radius: var(--mfp-radius-md); }
-.mfp-sx-art--sm svg { width: 24px; height: 24px; }
+.mfp-sx-art--sm { width: 44px; height: 44px; }
 .mfp-sx-name { margin: 0; font: 600 24px/1.15 var(--mfp-font-display); }
 .mfp-sx-name a { color: inherit; text-decoration: underline; text-decoration-color: var(--mfp-border-strong); text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .mfp-sx-tip { display: flex; align-items: center; gap: 10px; margin: 8px var(--mfp-space-4); padding: 10px 12px; border-radius: var(--mfp-radius-md); background: var(--mfp-info-bg); color: var(--mfp-info-fg); font: 400 13px/1.4 var(--mfp-font-sans); }
@@ -90,3 +89,8 @@
 
 /* Task screens without a TabBar: the snackbar sits near the bottom, over the dock (proto-snackbar--no-tabbar). */
 body:has(.mfp-rs-page, .mfp-sx) .mfp-snackbar-host { bottom: var(--mfp-space-6); }
+
+/* A search with many results scrolls inside the sheet: without this the list is cut and the rest cannot be reached. */
+.mfp-sheet > .mfp-list--divided { overflow-y: auto; }
+/* 2px of the row padding for the line: the app font is a fraction wider than the prototype and would break one word. */
+.mfp-sheet > .mfp-list--divided .mfp-list-item__meta { margin-right: -2px; }

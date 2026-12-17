@@ -51,24 +51,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Estimativa a partir de 3 dobras | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Estimativa a partir de 3 dobras | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso008Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Estimativa a partir de 3 dobras | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Estimativa a partir de 3 dobras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Dependente | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Dependente | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso008Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C03 Dependente | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Dependente | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Sempre estimado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
 | C04 Sempre estimado | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso008Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C04 Sempre estimado | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Sempre estimado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Estimativa a partir de 3 dobras | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso008Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C03 Dependente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso008Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C04 Sempre estimado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso008Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Falta sexo ou data de nascimento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Falta sexo ou data de nascimento | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso008Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 Falta sexo ou data de nascimento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso008Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Falta sexo ou data de nascimento | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Falta sexo ou data de nascimento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Perfil de saúde já preenchido | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/health-profile.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Perfil de saúde já preenchido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso008Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C03 Perfil de saúde já preenchido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso008Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C03 Perfil de saúde já preenchido | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Perfil de saúde já preenchido | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 

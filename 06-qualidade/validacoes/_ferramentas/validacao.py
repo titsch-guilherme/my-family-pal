@@ -288,13 +288,26 @@ def ler_registro(p: str) -> dict:
             for c in linhas:
                 if c and c[0]:
                     base[(c[0], g(c, "artefato").strip("`"))] = {"hash": g(c, "hash").strip("`"),
-                                                                  "validado": g(c, "validado por")}
+                                                                  "validado": g(c, "validado por"),
+                                                                  "falta": separar_componentes(g(c, "falta revalidar"))}
         elif h[0] == "rodada":
             for c in linhas:
                 if c and re.match(r"^V\d+$", c[0]):
                     revs.append(c[0])
     return {"caminho": p, "txt": txt, "fm": fm, "criterios": crit, "execucoes": execs, "base": base,
             "revalidacoes": revs}
+
+
+def separar_componentes(txt: str) -> set[str]:
+    """`and, ios` → {"and", "ios"}; `apps` é web, Android e iOS."""
+    out = {x for x in re.split(r"[,\s]+", (txt or "").lower()) if x and x != SEM_VALIDACAO}
+    return (out - {"apps"}) | ({"and", "ios", "web"} if "apps" in out else set())
+
+
+def componentes_do_artefato(reg: dict, tipo: str) -> set[str]:
+    """Componentes do registro que uma mudança nesse artefato alcança: tela, componente e fluxo só valem para interface."""
+    todos = {x for c in reg["criterios"] for x in separar_componentes(c["componente"])}
+    return (todos & COMPONENTES_UI or todos) if ALCANCE.get(tipo) == "critérios de interface" else todos
 
 
 def registros_do_modulo(mod: str) -> list[str]:
@@ -316,15 +329,23 @@ def base_fechada(reg: dict) -> bool:
 
 
 def diferencas(reg: dict, atual: dict) -> list[dict]:
-    """Artefatos alterados, novos ou retirados desde a base validada."""
+    """Artefatos alterados, novos ou retirados desde a base validada, com os componentes que faltam revalidar (ADR-0081).
+
+    `mudanca` é `pendente` quando o hash já é o atual, mas só parte dos componentes revalidou.
+    """
     out = []
     for k in ordenar_base(list(atual) + [k for k in reg["base"] if k not in atual]):
         antes = reg["base"].get(k, {}).get("hash")
         depois = atual.get(k)
         if antes == depois:
+            falta = reg["base"].get(k, {}).get("falta") or set()
+            if falta:
+                out.append({"tipo": k[0], "artefato": k[1], "antes": antes, "depois": depois, "mudanca": "pendente",
+                            "componentes": sorted(falta)})
             continue
         mudanca = "novo" if antes is None else ("retirado" if depois is None else "alterado")
-        out.append({"tipo": k[0], "artefato": k[1], "antes": antes or "", "depois": depois or "", "mudanca": mudanca})
+        out.append({"tipo": k[0], "artefato": k[1], "antes": antes or "", "depois": depois or "", "mudanca": mudanca,
+                    "componentes": sorted(componentes_do_artefato(reg, k[0]))})
     return out
 
 
@@ -351,14 +372,18 @@ def criterios_impactados(reg: dict, difs: list[dict]) -> tuple[set[str], list[st
     return alvo - ret_cod, retirados
 
 
-def tabela_base(atual: dict, antiga: dict, validado_por: str | None, mudou: set) -> str:
-    linhas = ["| Tipo | Artefato | Hash | Validado por |", "|---|---|---|---|"]
+def tabela_base(atual: dict, antiga: dict, validado_por: str | None, mudou: set, falta: dict | None = None) -> str:
+    """`falta`: componentes que ainda não revalidaram cada artefato; a coluna só aparece quando há algum."""
+    falta = {k: v for k, v in (falta or {}).items() if v}
+    linhas = ["| Tipo | Artefato | Hash | Validado por |" + (" Falta revalidar |" if falta else ""),
+              "|---|---|---|---|" + ("---|" if falta else "")]
     for k in ordenar_base(atual):
         if validado_por and (k in mudou or k not in antiga):
             v = validado_por
         else:
             v = antiga.get(k, {}).get("validado") or validado_por or SEM_VALIDACAO
-        linhas.append(f"| {k[0]} | `{k[1]}` | `{atual[k]}` | {v} |")
+        linhas.append(f"| {k[0]} | `{k[1]}` | `{atual[k]}` | {v} |"
+                      + (f" {', '.join(sorted(falta.get(k, ()))) or SEM_VALIDACAO} |" if falta else ""))
     return "\n".join(linhas)
 
 
@@ -542,6 +567,8 @@ def caminho_por_id(rid: str) -> str:
 
 
 def descrever_dif(d: dict) -> str:
+    if d["mudanca"] == "pendente":
+        return f"{d['tipo']} `{d['artefato']}` falta em {', '.join(d['componentes'])}"
     if d["mudanca"] == "alterado":
         return f"{d['tipo']} `{d['artefato']}` {d['antes'][:8]}→{d['depois'][:8]}"
     return f"{d['tipo']} `{d['artefato']}` {d['mudanca']}"
@@ -562,6 +589,15 @@ def cmd_revalidar(a) -> None:
     if not inicial and not difs:
         sys.exit("Nada mudou desde a base validada: não há o que revalidar.")
     crit = reg["criterios"]
+    so = separar_componentes(a.componentes)
+    if so:
+        if inicial:
+            sys.exit("A validação inicial fecha a base de todos os componentes: rode sem --componentes.")
+        fora = sorted(so - {x for c in crit for x in separar_componentes(c["componente"])})
+        if fora:
+            sys.exit(f"Componente sem linha na tabela 1 do registro: {', '.join(fora)}.")
+        if not any(so & set(d["componentes"]) for d in difs):
+            sys.exit(f"Nada a revalidar em {', '.join(sorted(so))}.")
     por_codigo = {c["criterio"].split()[0]: c for c in crit}
     reexec = set(por_codigo) if a.reexecutados.strip().lower() == "todos" else \
         {x.strip().upper() for x in a.reexecutados.split(",") if x.strip()}
@@ -578,23 +614,28 @@ def cmd_revalidar(a) -> None:
         reexec = reexec or alvo
     else:
         alvo, retirados = criterios_impactados(reg, difs)
+    if so:   # só os critérios com linha nos componentes pedidos, afetados por um artefato que falta neles
+        alvo, _ = criterios_impactados(reg, [d for d in difs if so & set(d["componentes"])])
+        alvo &= {c["criterio"].split()[0] for c in crit if so & separar_componentes(c["componente"])}
     for cod in sorted(alvo):
         if cod in sem:
             continue
         if cod not in reexec:
             problemas.append(f"{cod} foi afetado: inclua em --reexecutados ou em --sem-impacto com motivo")
             continue
-        c = por_codigo.get(cod)
-        if not c:
+        if cod not in por_codigo:
             problemas.append(f"{cod} não existe na tabela de critérios")
             continue
-        if c["teste"].strip("` ").upper().startswith("N/A"):
-            continue
-        minimo = 0 if inicial else num_exec(ex)
-        if c["execucao"] not in reg["execucoes"] or num_exec(c["execucao"]) < minimo \
-                or not c["resultado"].lower().startswith(RESULTADOS_OK):
-            alvo_txt = "uma execução registrada" if inicial else f"Execução {ex} (ou posterior)"
-            problemas.append(f"{cod} precisa de {alvo_txt} com resultado 'passou' na tabela 1")
+        linhas_cod = [c for c in crit if c["criterio"].split()[0] == cod and so & separar_componentes(c["componente"])] if so \
+            else [por_codigo[cod]]
+        for c in linhas_cod:
+            if c["teste"].strip("` ").upper().startswith("N/A"):
+                continue
+            minimo = 0 if inicial else num_exec(ex)
+            if c["execucao"] not in reg["execucoes"] or num_exec(c["execucao"]) < minimo \
+                    or not c["resultado"].lower().startswith(RESULTADOS_OK):
+                alvo_txt = "uma execução registrada" if inicial else f"Execução {ex} (ou posterior)"
+                problemas.append(f"{cod}{' em ' + c['componente'] if so else ''} precisa de {alvo_txt} com resultado 'passou' na tabela 1")
     tit_reg = {normalizar_titulo(c["criterio"]) for c in crit}
     for d in difs:
         if d["tipo"] == "Cenário" and d["mudanca"] == "novo" and normalizar_titulo(d["artefato"]) not in tit_reg:
@@ -619,15 +660,25 @@ def cmd_revalidar(a) -> None:
             txt = txt[:ini.start()] + sec + txt[fim.start():]
     if linhas_ret:
         txt = acrescentar_linhas(txt, r"5\.", linhas_ret)
-    mudou = {(d["tipo"], d["artefato"]) for d in difs}
-    txt = substituir_tabela_da_secao(txt, r"0\.", tabela_base(atual, reg["base"], ex, mudou if not inicial else set(atual)))
+    mudou = {(d["tipo"], d["artefato"]) for d in difs if not so or so & set(d["componentes"])}
+    falta: dict[tuple, set] = {}
+    for d in difs if so else []:
+        if d["mudanca"] == "retirado" and d["tipo"] == "Cenário":
+            continue   # o critério sai do registro: ninguém mais o deve
+        # O artefato retirado não tem mais linha na base: o que falta nos outros componentes fica na linha do requisito.
+        k = (rid.split("-")[0], rid) if d["mudanca"] == "retirado" else (d["tipo"], d["artefato"])
+        falta[k] = falta.get(k, set()) | (set(d["componentes"]) - so)
+    txt = substituir_tabela_da_secao(txt, r"0\.", tabela_base(atual, reg["base"], ex, mudou if not inicial else set(atual), falta))
     alterados = "validação inicial" if inicial else "; ".join(descrever_dif(d) for d in difs)
+    if so:
+        alterados = f"só {', '.join(sorted(so))}: {alterados}"
     reex_txt = ", ".join(sorted(x for x in alvo if x not in sem)) or "—"
     sem_txt = "; ".join(f"{k}: {v}" for k, v in sorted(sem.items())) or "—"
     txt = acrescentar_linhas(txt, r"4\.", [f"| {rodada} | {hoje()} | {alterados} | {reex_txt} | {sem_txt} | {ex} |"])
     txt = re.sub(r"^atualizado:.*$", f"atualizado: {hoje()}", txt, count=1, flags=re.M)
     escrever(p, txt)
-    print(f"{p}: rodada {rodada} registrada; base validada por {ex}.")
+    print(f"{p}: rodada {rodada} registrada; base validada por {ex}."
+          + (f" Ainda a revalidar em {', '.join(sorted(set().union(*falta.values())))}." if any(falta.values()) else ""))
 
 
 def checar_registro(p: str, estrito: bool = False) -> tuple[list[str], list[str], dict]:
@@ -861,6 +912,7 @@ def main() -> None:
     s.add_argument("requisito")
     s.add_argument("--execucao", required=True, help="execução (E<n>) que prova a rodada")
     s.add_argument("--reexecutados", default="", help="C01,C05 ou 'todos'")
+    s.add_argument("--componentes", default="", help="revalida só estes (ex.: sau ou web); os outros continuam a revalidar (ADR-0081)")
     s.add_argument("--sem-impacto", dest="sem_impacto", default="", help="'C02: motivo; C03: motivo'")
     s.set_defaults(f=cmd_revalidar)
     s = sub.add_parser("impacto", help="lista os registros cuja base validada mudou (Markdown para o PR)")

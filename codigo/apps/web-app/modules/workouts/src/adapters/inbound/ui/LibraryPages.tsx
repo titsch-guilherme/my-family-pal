@@ -2,7 +2,7 @@
 // exercises for a workout ("Adicionar 2 ao Dia 3"), the swap list (same muscles first), the empty search that creates a
 // family exercise, the exercise form (create, edit, delete, duplicate), the detail and the history with records.
 
-import { ActionDock, Badge, Banner, Chip, Dialog, EmptyState, Field, MuscleMap, Screen, SegmentedControl, iconButtonClass, useSnackbar } from '@mfp/ui';
+import { ActionDock, Badge, Banner, Checkbox, Chip, Dialog, EmptyState, Field, MuscleMap, Screen, SegmentedControl, iconButtonClass, useSnackbar } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -109,7 +109,11 @@ export function LibraryPage() {
   // Swapping without a search shows the suggestions: the exercises sharing a primary muscle, in the order of
   // RN-SAU-TREINO-014 (the search already sorts them), at most five.
   const suggestions = ctx.swap && !text && source.data ? filtered.filter((e) => sharedPrimaryMuscles(e, source.data) > 0).slice(0, RECENT_COUNT) : null;
-  const shown = recent.length ? recent : (suggestions ?? filtered);
+  // In the order they were chosen; one chosen by a prototype state comes from the list on screen.
+  const chosen = picked.map((id) => pickedOnes.find((e) => e.exerciseId === id) ?? (search.data ?? []).find((e) => e.exerciseId === id)).filter((e): e is ExerciseSummary => !!e);
+  // Adding: the chosen ones stay on top, as in the prototype, Android and iOS, even when the search no longer finds them.
+  const listed = recent.length ? recent : (suggestions ?? filtered);
+  const shown = ctx.add && !ctx.swap ? [...chosen, ...listed.filter((e) => !picked.includes(e.exerciseId))] : listed;
 
   if (!household.data || !member) return <LoadState error={household.error} />;
   const hh = household.data;
@@ -126,8 +130,6 @@ export function LibraryPage() {
     setPicked((p) => (p.includes(e.exerciseId) ? p.filter((x) => x !== e.exerciseId) : [...p, e.exerciseId]));
     setPickedOnes((p) => (p.some((x) => x.exerciseId === e.exerciseId) ? p.filter((x) => x.exerciseId !== e.exerciseId) : [...p, e]));
   };
-  // In the order they were chosen; one chosen by a prototype state comes from the list on screen.
-  const chosen = picked.map((id) => pickedOnes.find((e) => e.exerciseId === id) ?? (search.data ?? []).find((e) => e.exerciseId === id)).filter((e): e is ExerciseSummary => !!e);
   const confirmAdd = async () => {
     if (!ctx.add || chosen.length === 0) return;
     if (ctx.add === 'new') {
@@ -247,8 +249,8 @@ export function LibraryPage() {
                 )}
                 <span className="mfp-list-item__trailing" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                   {e.origin === 'family' ? <Badge tone="module-saude">{t.exercises.familyBadge}</Badge> : null}
-                  {ctx.swap ? <input className="bl-check" id={`bl-swap-${e.exerciseId}`} type="radio" name="bl-swap" aria-label={t.exercises.select(e.name)} checked={swapChoice?.exerciseId === e.exerciseId} onChange={() => setSwapPick(e.exerciseId)} /> : null}
-                  {ctx.add ? <input className="bl-check" type="checkbox" aria-label={t.exercises.select(e.name)} checked={picked.includes(e.exerciseId)} onChange={() => toggle(e)} /> : null}
+                  {ctx.swap ? <Checkbox className="bl-check bl-radio" label="" id={`bl-swap-${e.exerciseId}`} type="radio" name="bl-swap" aria-label={t.exercises.select(e.name)} checked={swapChoice?.exerciseId === e.exerciseId} onChange={() => setSwapPick(e.exerciseId)} /> : null}
+                  {ctx.add ? <Checkbox className="bl-check" label="" aria-label={t.exercises.select(e.name)} checked={picked.includes(e.exerciseId)} onChange={() => toggle(e)} /> : null}
                 </span>
               </div>
             </li>
