@@ -243,8 +243,8 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-474 | link universal no iOS de dev | Exceção do portão de desenvolvimento, só para o PR da correção do convite. |
 | DEC-477 | PR 249 mergeado | Exceção do portão de desenvolvimento, só para o PR 249. |
 | DEC-479 | o merge do PR do convite | Exceção do portão de desenvolvimento, só para o PR da correção do convite: a dívida dos módulos que ele não toca. |
-| DEC-481 | ele confirmar ou trocar a opção | A dívida antiga do RF tocado só tem dono: não bloqueia o PR (pergunta D1 da rodada "portões e casos sem E2E"). |
-| DEC-482 | ele aprovar os itens da rodada | Caso que o E2E não alcança passa para outra camada na tabela de casos de teste. |
+| DEC-481 | revisão do responsável | A dívida antiga do RF tocado só tem dono: não bloqueia o PR (pergunta D1 da rodada "portões e casos sem E2E"). |
+| DEC-482 | revisão do responsável | Caso que o E2E não alcança passa para outra camada na tabela de casos de teste. |
 | DEC-520 | primeiro round de melhorias concluído | Primeiro round de melhorias em lotes pequenos, com os releases seguindo. Pedido do responsável no project chat: os itens `BL-APP-DADOS-01`,… |
 | DEC-522 | primeira rodada de feedbacks fechada | Primeira rodada de feedbacks: 69 itens em cinco threads, uma por módulo. |
 | DEC-524 | etapa A do módulo 03 fechada | Exceção à DEC-523 para a etapa A do módulo 03. |
