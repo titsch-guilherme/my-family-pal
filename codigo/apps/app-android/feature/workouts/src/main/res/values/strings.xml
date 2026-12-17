@@ -263,6 +263,7 @@
     <string name="session_log_set">Log set</string>
     <string name="session_log_set_n">Log set %1$s</string>
     <string name="session_skip_rest">Skip rest</string>
+    <string name="session_skip_rest_short">Skip</string>
     <string name="session_rest">Rest</string>
     <string name="session_rest_timer">Rest: %1$s seconds left</string>
     <string name="session_minus_seconds">−%1$ss</string>

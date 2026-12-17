@@ -164,6 +164,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 | `nav-barra` | NavegacaoPrincipal `padrao` | compact | — |
 | `nav-rail` | NavegacaoPrincipal `padrao` | compact | — |
 | `nav-gaveta` | NavegacaoPrincipal `padrao` | compact | — |
+| `nav-fonte-grande` | NavegacaoPrincipal `padrao` | compact | só evidência, sem nota |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 

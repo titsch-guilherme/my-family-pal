@@ -1,5 +1,9 @@
 package com.myfamilypal.feature.workouts.adapters.inbound
 
+import com.myfamilypal.core.designsystem.components.mfpKeepInView
+import com.myfamilypal.core.designsystem.components.MfpTrackTyped
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -684,31 +688,18 @@ private fun PlanOverlays(ui: PlanUi, vm: WorkoutsPlanViewModel) {
     }
 }
 
-/**
- * `mfp-sheet` as the prototypes draw it: 36 × 4 handle, H3 title with the close button (DIV-031), 16 dp gap, 20 dp sides
- * ([inset] = 0 lets a set table run edge to edge, as `padding-inline: 0`).
- */
-@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+/** The approved Sheet over the screen's own scrim; [inset] = 0 lets a set table run edge to edge. */
 @Composable
-private fun PlanSheet(onDismiss: () -> Unit, title: String, inset: Dp = 20.dp, content: @Composable ColumnScope.() -> Unit) {
-    val c = MfpTheme.colors
-    androidx.compose.material3.ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        containerColor = c.bgSurfaceRaised,
-        scrimColor = androidx.compose.ui.graphics.Color.Transparent,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        dragHandle = { Box(Modifier.padding(top = 12.dp).size(width = 36.dp, height = 4.dp).background(c.borderControl, CircleShape)) },
-    ) {
-        Column(Modifier.fillMaxWidth().padding(start = inset, end = inset, top = 21.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Row(Modifier.padding(horizontal = 20.dp - inset), verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.weight(1f).semantics { heading() })
-                MfpIconButton(MfpGlyphs.Close, stringResource(R.string.common_close), onDismiss)
-            }
-            content()
-        }
-    }
-}
+private fun PlanSheet(
+    onDismiss: () -> Unit,
+    title: String,
+    inset: Dp = 20.dp,
+    actionsGap: Dp = 16.dp,
+    unsaved: Boolean? = null,
+    busy: Boolean = false,
+    actions: (@Composable ColumnScope.() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) = MfpSheet(onDismiss, title, stringResource(R.string.common_close), dimBehind = false, busy = busy, unsaved = unsaved, inset = inset, actionsGap = actionsGap, actions = actions, content = content)
 
 /** Row of the actions sheet: a bordered card with the glyph tile, title and help; `danger` in red. */
 @Composable
@@ -753,7 +744,15 @@ private fun ActionsSheet(e: WorkoutExercise, ui: PlanUi, vm: WorkoutsPlanViewMod
 @Composable
 private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: WorkoutsPlanViewModel) {
     val c = MfpTheme.colors
-    PlanSheet(vm::close, stringResource(R.string.workouts_sets_title, e.name), inset = 0.dp) {
+    PlanSheet(
+        vm::close,
+        stringResource(R.string.workouts_sets_title, e.name),
+        inset = 0.dp,
+        actionsGap = 12.dp,
+        unsaved = vm.setsChanged(o, e),
+        busy = o.saving,
+        actions = { MfpButton(stringResource(R.string.common_done), vm::saveSets, modifier = Modifier.fillMaxWidth(), busy = o.saving) },
+    ) {
         Column {
             MfpSetTableHead(listOf(stringResource(R.string.health_col_set), stringResource(R.string.health_col_weight_unit, KG), stringResource(R.string.health_col_reps), ""))
             o.reps.indices.forEach { i ->
@@ -802,7 +801,6 @@ private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: W
                 unit = stringResource(R.string.health_unit_minutes),
                 help = estimate?.let { stringResource(R.string.workouts_estimated_duration, it) },
             )
-            MfpButton(stringResource(R.string.common_done), vm::saveSets, modifier = Modifier.fillMaxWidth())
         }
     }
 }
@@ -812,14 +810,18 @@ private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: W
 private fun SetField(value: String, onChange: (String) -> Unit, label: String, type: KeyboardType, onFocus: () -> Unit) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(8.dp)
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    MfpTrackTyped(value, focused)
     BasicTextField(
+        interactionSource = interaction,
         value = value,
         onValueChange = onChange,
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = type),
         textStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 20.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, color = c.textPrimary, fontFeatureSettings = "tnum"),
         cursorBrush = SolidColor(c.borderFocus),
-        modifier = Modifier.fillMaxWidth().widthIn(max = 96.dp).onFocusChanged { if (it.isFocused) onFocus() }.semantics { contentDescription = label },
+        modifier = Modifier.widthIn(max = 96.dp).fillMaxWidth().mfpKeepInView(focused).onFocusChanged { if (it.isFocused) onFocus() }.semantics { contentDescription = label },
     ) { inner ->
         Box(Modifier.fillMaxWidth().heightIn(min = 40.dp).background(c.bgSurface, shape).border(1.5.dp, c.borderControl, shape).padding(horizontal = 9.5.dp), contentAlignment = Alignment.CenterStart) { inner() }
     }

@@ -44,6 +44,7 @@ import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.rememberMfpChoice
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.feature.recipes.R
@@ -309,6 +310,7 @@ private fun QuantityForm(title: String, food: FoodDetail, editing: RecipeIngredi
 @Composable
 internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf(false) }
+    val choosing = rememberMfpChoice(value)
     val shown = options.firstOrNull { it.first == value }?.second.orEmpty()
     Box(modifier) {
         // Drawn as the prototype's select: an editable-looking field with no chevron.
@@ -320,6 +322,7 @@ internal fun PickerField(label: String, value: String, options: List<Pair<String
         MfpSheet(onDismiss = { open = false }, title = label, closeLabel = stringResource(R.string.common_close)) {
             options.forEach { (id, name) ->
                 MfpListItem(title = name, selected = id == value, onClick = {
+                    choosing()
                     onPick(id)
                     open = false
                 })

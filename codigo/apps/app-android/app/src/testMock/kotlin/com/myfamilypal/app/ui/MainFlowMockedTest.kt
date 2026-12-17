@@ -4,6 +4,8 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -14,7 +16,9 @@ import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.rules.ActivityScenarioRule
@@ -180,6 +184,55 @@ class MainFlowMockedTest {
     }
 
     @Test
+    fun `(RF-APP-NAV-004) C02 Leitor de tela - the bar is announced as the main navigation and the current destination as selected`() {
+        openFamily()
+        val bar = hasContentDescription("Navegação principal")
+        app.onNode(bar).assertExists()
+        app.onNode(hasText("Família") and hasAnyAncestor(bar)).assertIsSelected()
+        app.onNode(hasText("Saúde") and hasAnyAncestor(bar)).assertIsNotSelected()
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-005) C01 Preferência sem conexão - the order changes the bar at once and goes when the connection returns`() {
+        openFamily()
+        dropConnection()
+        putAssistantSecond()
+        assertEquals(ASSISTANT_SECOND, barOrder())
+        val store = app.activity.memberPreferences
+        assertTrue("still to send", store.state.value.pending)
+        restoreConnection()
+        app.waitUntil(WAIT) { !store.state.value.pending }
+        assertEquals(ASSISTANT_SECOND, barOrder())
+    }
+
+    @Test
+    fun `(RF-APP-NAV-010) C01 Reordenar os destinos - Assistente goes to the second place and the bar follows after saving`() {
+        openFamily()
+        putAssistantSecond()
+        assertEquals(ASSISTANT_SECOND, barOrder())
+    }
+
+    /** From Família: own profile → Personalizar navegação → Assistente up twice → Salvar, back to a screen with the bar. */
+    private fun putAssistantSecond() {
+        tap("Guilherme (você)")
+        see("Personalizar navegação")
+        app.onAllNodesWithText("Personalizar navegação").onLast().performScrollTo().performClick()
+        repeat(2) { app.onNode(hasContentDescription("Mover Assistente para cima")).performClick() }
+        tap("Salvar")
+        app.waitUntil(WAIT) { app.onAllNodes(hasContentDescription("Mover Assistente para cima")).fetchSemanticsNodes().isEmpty() }
+        while (app.onAllNodes(hasTestTag(MfpNavTags.TAB_BAR)).fetchSemanticsNodes().isEmpty()) {
+            app.runOnUiThread { app.activity.onBackPressedDispatcher.onBackPressed() }
+            app.waitForIdle()
+        }
+    }
+
+    /** The destinations as the bar shows them, from left to right. */
+    private fun barOrder(): List<String> {
+        val inBar = hasAnyAncestor(hasTestTag(MfpNavTags.TAB_BAR))
+        return ASSISTANT_SECOND.sorted().sortedBy { app.onNode(hasText(it) and inBar).fetchSemanticsNode().positionInRoot.x }
+    }
+
+    @Test
     fun `(RF-APP-NAV-006) C01 Falha que exige ação - Família carries the badge of the invite that expired`() {
         openFamily()
         app.waitUntil(WAIT) { badges() > 0 }
@@ -201,6 +254,7 @@ class MainFlowMockedTest {
 
     private companion object {
         const val WAIT = 10_000L
+        val ASSISTANT_SECOND = listOf("Início", "Assistente", "Alimentação", "Saúde", "Família")
         const val ADD_MEMBER = "Adicionar membro"
         const val OFFLINE_NOTICE = "Sem conexão"
         const val OFFLINE_ACTION = "Sem conexão. Tente quando estiver online"

@@ -189,6 +189,7 @@ private fun SwapSheet(meal: Meal, vm: MenuMealViewModel, onClose: () -> Unit, on
             modifier = Modifier.padding(horizontal = 16.dp),
             placeholder = stringResource(R.string.menu_search_recipes),
             leadingIcon = MenuIcons.Search,
+            kind = MfpFieldKind.Search,
         )
         when (val r = recipes) {
             Load.Loading -> MenuLoading()
@@ -219,6 +220,7 @@ private fun RepeatMealSheet(s: MenuMealViewModel.State, busy: Boolean, onClose: 
         onDismiss = onClose,
         title = stringResource(R.string.menu_repeat_meal_in, MenuFormat.mealInText(res, s.meal.meal), MenuFormat.weekdayInText(s.meal.date)),
         closeLabel = stringResource(R.string.common_close),
+        busy = busy,
     ) {
         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             days.forEach { d ->

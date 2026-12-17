@@ -1055,7 +1055,8 @@
       "pt-BR": "Navegação principal",
       "destinos": [
         "ios:app",
-        "web:shell"
+        "web:shell",
+        "android:app"
       ],
       "nota": "Rótulo acessível da navegação (rail e tab bar)."
     },
@@ -14891,6 +14892,7 @@
       "en-US": "Skip",
       "pt-BR": "Pular",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ]
     },
@@ -19004,6 +19006,7 @@
       "en-US": "Discard what you changed?",
       "pt-BR": "Descartar o que você mudou?",
       "destinos": [
+        "android:app",
         "web:shell"
       ]
     },
@@ -19011,6 +19014,7 @@
       "en-US": "Keep editing",
       "pt-BR": "Continuar editando",
       "destinos": [
+        "android:app",
         "web:shell"
       ]
     },
@@ -19018,6 +19022,7 @@
       "en-US": "Discard",
       "pt-BR": "Descartar",
       "destinos": [
+        "android:app",
         "web:shell"
       ]
     },

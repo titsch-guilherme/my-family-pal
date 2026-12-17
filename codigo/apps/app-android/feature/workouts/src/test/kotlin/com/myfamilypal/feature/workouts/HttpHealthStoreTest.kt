@@ -44,6 +44,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import java.io.IOException
 import java.time.Clock
@@ -232,6 +233,22 @@ class HttpHealthStoreTest {
         assertValid("FinishWorkoutSession")
         assertEquals(JsonNull, command("FinishWorkoutSession").body!!.jsonObject["workoutId"])
         assertEquals("s-43", command("FinishWorkoutSession").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-005) C03 Trabalho em andamento previsto em requisito - the sets logged offline wait on the device and go when the connection returns`() = runTest {
+        offline = true
+        assertFalse(HttpSessionArchive(store, cache) { user }.save(fixtureSession).ok().synced)
+        assertTrue(cache.get(HttpSessionArchive.KEY).orEmpty().contains(fixtureSession.id), "the sets are kept on the device")
+        assertTrue(calls.none { it.name == "FinishWorkoutSession" })
+        // The connection returns after the app was closed: another archive over the same storage sends them.
+        offline = false
+        assertEquals(1, HttpSessionArchive(store, cache) { user }.flush().size)
+        assertValid("FinishWorkoutSession")
+        val sent = command("FinishWorkoutSession")
+        assertEquals(fixtureSession.id, sent.request.headers[MfpHeaders.IDEMPOTENCY_KEY])
+        val sets = sent.body!!.jsonObject["exercises"]!!.jsonArray.sumOf { it.jsonObject["sets"]!!.jsonArray.size }
+        assertEquals(fixtureSession.exercises.sumOf { e -> e.sets.count { it.done } }, sets, "every set logged offline went")
     }
 
     /** The fixed session of the shared fixture `codigo/contratos/health/fixtures` (cr01 SAU-017). */

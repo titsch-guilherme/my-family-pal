@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-17T13:10:24",
+  "atualizado": "2026-12-17T14:38:04",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -864,6 +864,34 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-575 e DEC-635: textos da folha e Pular já aprovados (r14 e r15)",
+          "divergencias": [
+            "DIV-157"
+          ],
+          "hash": "4bd3a7fe6ba12f2b",
+          "hash_anterior": "fcb7334381808b0d",
+          "feedback": "correção mecânica (DEC-575 e DEC-635: textos da folha e Pular já aprovados (r14 e r15)); DIV-157"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-575 e DEC-635: só destino novo em texto já aprovado",
+          "divergencias": [
+            "DIV-157"
+          ],
+          "hash": "5acb9f8a08e5b267",
+          "hash_anterior": "4bd3a7fe6ba12f2b",
+          "feedback": "correção mecânica (DEC-575 e DEC-635: só destino novo em texto já aprovado); DIV-157"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-565 (item k), DEC-575 e DEC-635: textos já decididos pelo responsável",
           "divergencias": [
             "DIV-167"
@@ -885,6 +913,21 @@
           "hash": "727b725ca240934a",
           "hash_anterior": "47f78f3e7e25d365",
           "feedback": "correção mecânica (DEC-565: textos do treino já decididos; o mesmo texto aprovado passou a existir também no Android); DIV-168"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-565, DEC-575 e DEC-635: junção dos textos já aprovados dos PRs 282 e 265",
+          "divergencias": [
+            "DIV-157",
+            "DIV-167"
+          ],
+          "hash": "da2d5f00a25b45c9",
+          "hash_anterior": "5acb9f8a08e5b267",
+          "feedback": "correção mecânica (DEC-565, DEC-575 e DEC-635: junção dos textos já aprovados dos PRs 282 e 265); DIV-157, DIV-167"
         }
       ],
       "decisao": "aprovado",
@@ -892,7 +935,7 @@
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "727b725ca240934a"
+      "hash": "da2d5f00a25b45c9"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",
@@ -2309,7 +2352,7 @@
     },
     {
       "data": "2026-12-17",
-      "gerado_em": "2026-12-17T10:16:18",
+      "gerado_em": "2026-12-17T11:08:34",
       "total_rf": 18,
       "prontos": 18,
       "percentual": 100.0,
