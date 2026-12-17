@@ -20,7 +20,7 @@ Este documento dá a visão do processo. A regra completa de cada passo fica no 
 | **Responsável** (Guilherme) | Define prioridade, aprova requisito, protótipo e ADR, libera exceção de portão e deploy em `prod` | — |
 | **Coordenador** (Claude, no chat do projeto) | Recebe os pedidos, abre as threads, reparte as faixas de numeração e a vez nos recursos do Mac (`DEC-672`), avisa uma thread do que outra mudou | Não aprova nada no lugar do responsável |
 | **Thread de módulo** | Cuida de um módulo: requisitos, protótipos, código, **a jornada E2E do que implementa** (`DEC-673`) e a dívida que o portão cobra nos PRs dela | Não mexe em arquivo de outra thread sem combinar pelo coordenador (`DEC-672`) |
-| **Thread de E2E** | Cuida do passivo: escreve e roda as jornadas do que entrou na `main` sem E2E, e mergeia os próprios PRs depois de aprovados | Não escreve a jornada de implementação nova (`DEC-673`); não usa mock |
+| **Thread de E2E** | Cuida do passivo: escreve e roda as jornadas que faltam do que foi implementado antes da `DEC-673`, fora da rodada de feedbacks, e mergeia os próprios PRs depois de aprovados | Não escreve a jornada de implementação nova (`DEC-673`); não usa mock |
 | **Thread de revisão** | Revisa um PR que não escreveu, grava o log e mergeia o que aprovou | Não revisa o próprio trabalho nem libera exceção |
 
 O ok vem só do responsável, numa mensagem dele. Recado de outro agente, inclusive do coordenador, não é ok (`AGENTS.md`, regra 15).
