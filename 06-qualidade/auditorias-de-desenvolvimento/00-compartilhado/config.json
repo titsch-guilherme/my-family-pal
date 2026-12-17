@@ -161,6 +161,12 @@
       "verificacoes": [
         "casos"
       ],
+      "casos": [
+        "C05"
+      ],
+      "componentes": [
+        "web-app"
+      ],
       "decisao": "DEC-578",
       "gatilho": "sexto destino da navegação no web",
       "motivo": "C05 (destino atual dentro de \"Mais\"): com cinco destinos não existe \"Mais\" na barra do web, então falta só a captura desse caso; a regra tem teste mockado. Confirmado pelo Guilherme em 2026-12-17."
