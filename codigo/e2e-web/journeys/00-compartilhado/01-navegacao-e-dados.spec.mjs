@@ -170,6 +170,9 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     await dest(page, 'Família').click();
     await expect(page).toHaveURL(`${env.appUrl}family`);
     await expect(page.getByRole('list', { name: 'Membros da família' })).toBeVisible();
+    // The list of members is beside the licenses in a wide window, so it does not say the root was drawn: the licenses
+    // leaving does. Going on before that would make "Família" resume the licenses in the next steps.
+    await expect(lucide).toHaveCount(0);
   });
 
   await test.step('só com o teclado: cada destino recebe foco visível e abre com Enter', async () => {
@@ -183,6 +186,8 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
       expect(await dest(page, name).evaluate((el) => el.matches(':focus-visible'))).toBe(true);
       await page.keyboard.press('Enter');
       await expect(page).toHaveURL(new RegExp(`${app}${url}`));
+      // The address changes before the screen does: the destination is open when the navigation shows it as the current one.
+      await expect(dest(page, name)).toHaveAttribute('aria-current', 'page');
       // The destination that opened keeps the focus, so Tab goes on from it.
       await expect(dest(page, name)).toBeFocused();
     }
