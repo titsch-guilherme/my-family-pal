@@ -455,7 +455,7 @@ private fun EntrySheet(vm: ProgressViewModel, s: HealthSnapshot, sheet: Progress
         if (!sheet.initial) {
             HealthDock(
                 stringResource(R.string.common_save), vm::saveEntry, enabled = vm.canSave(sheet.form) && !busy, inSheet = true,
-                leadingIcon = TrashGlyph, leadingLabel = stringResource(R.string.progress_delete_entry), onLeading = vm::requestDeleteEntry,
+                leadingIcon = TrashGlyph, leadingLabel = stringResource(R.string.progress_delete_entry), onLeading = vm::requestDeleteEntry, leadingEnabled = !busy,
             )
         } else {
             HealthDock(stringResource(R.string.common_save), vm::saveEntry, enabled = vm.canSave(sheet.form) && !busy, inSheet = true)
