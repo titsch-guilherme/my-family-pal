@@ -12,7 +12,7 @@ atualizado: 2026-12-17
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (216)
+## Decisões de implementação perenes (217)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -215,6 +215,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-634 | Escolhas de implementação da primeira rodada do 00 confirmadas: | PRs 256, 259, 265 e 266 |
 | DEC-635 | Rodada r15 do módulo 00 aprovada, com a pergunta de descarte "Descartar o que você mudou?" | APP-P-17; RF-APP-TELA-002, RN-APP-TELA-006; `sheet.discardTitle`; telas DadosEConexao, NavegacaoPrincipal e… |
 | DEC-636 | As capturas com o teclado aberto, no Android e no iPhone, valem só como evidência, sem nota de aderência. | PQ-374; RF-APP-TELA-001 e 002; `so_evidencia` no roteiro de captura do 00; DEC-006 e DEC-039 |
+| DEC-637 | O ícone do app Android também muda com o tema, | Android; ADR-0080; PR 259 |
 | DEC-600 | Revisão de PR com skill, log no próprio PR e thread nova. | `AGENTS.md`, seção 7, regra 25; `.claude/skills/revisar-pr`; `08-governanca/atas-e-decisoes/revisoes-de-pr` |
 | DEC-601 | A thread de revisão pode mergear sozinha o PR que ela aprovou. | `AGENTS.md`, seção 7, regras 15 e 25; `.claude/skills/revisar-pr`, seção 7 |
 | DEC-602 | As imagens das auditorias de desenvolvimento ficam em `~/projects/my-family-pal-screenshots/`, no Mac do responsável, fora do repositório. | `06-qualidade/auditorias-de-desenvolvimento` (`auditoria_dev.py pasta-imagens`) |
