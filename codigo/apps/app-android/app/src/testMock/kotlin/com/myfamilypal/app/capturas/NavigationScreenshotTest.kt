@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.AndroidComposeTestRule
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -12,7 +13,12 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.test.core.app.ApplicationProvider
@@ -21,6 +27,7 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.myfamilypal.app.MainActivity
 import com.myfamilypal.app.di.MockLaunch
+import com.myfamilypal.core.testing.SimulatedKeyboard
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -50,7 +57,7 @@ enum class Size(val qualifiers: String) {
  * One screen state of `roteiro-de-captura.json` of 00-compartilhado (ADR-0044). The name cites the RFs, like the other
  * tests, so the audit links the result to the RF; `id` is the one in the script.
  */
-class Case(val rfs: List<String>, val id: String, val size: Size = Size.compact, val persona: String = "admin", val act: App.() -> Unit) {
+class Case(val rfs: List<String>, val id: String, val size: Size = Size.compact, val persona: String = "admin", val fontScale: Float = 1f, val act: App.() -> Unit) {
     /** `<platform>-<id>-<size>`, the convention the audit imports. */
     val file get() = "and-$id-${size.name}"
     override fun toString() = rfs.joinToString("") { "[$it]" } + " $id ${size.name}"
@@ -61,12 +68,14 @@ private class LaunchRule(private val case: Case) : TestRule {
     override fun apply(base: Statement, description: Description) = object : Statement() {
         override fun evaluate() {
             RuntimeEnvironment.setQualifiers("pt-rBR-${case.size.qualifiers}-notnight-xhdpi")
+            RuntimeEnvironment.setFontScale(case.fontScale)
             MockLaunch.persona = case.persona
             network(validated = true)
             try {
                 base.evaluate()
             } finally {
                 MockLaunch.persona = "admin"
+                RuntimeEnvironment.setFontScale(1f)
             }
         }
     }
@@ -135,6 +144,23 @@ class NavigationScreenshotTest(private val case: Case) {
             see("Adicionar membro")
         }
 
+        private fun App.addMember() {
+            family()
+            tap("Adicionar membro")
+            waitUntil(WAIT) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+        }
+
+        /** Receitas → Frango ao curry com arroz → Mais ações. */
+        private fun App.recipeActions() {
+            tap("Alimentação")
+            tap("Receitas")
+            see("Frango ao curry com arroz")
+            onAllNodesWithText("Frango ao curry com arroz").onFirst().performScrollTo().performClick()
+            waitUntil(WAIT) { onAllNodesWithContentDescription("Mais ações").fetchSemanticsNodes().isNotEmpty() }
+            onAllNodesWithContentDescription("Mais ações").onFirst().performClick()
+            see("Marcar como favorita")
+        }
+
         private fun App.ownProfile() {
             family()
             tap("Guilherme (você)")
@@ -151,6 +177,7 @@ class NavigationScreenshotTest(private val case: Case) {
             wide("nav-rail", Size.medium),
             wide("nav-gaveta", Size.expanded),
             wide("nav-gaveta", Size.large),
+            Case(listOf("RF-APP-NAV-004"), "nav-fonte-grande", fontScale = 2f) { family() },
             Case(listOf("RF-APP-NAV-005"), "nav-tela-interna") {
                 family()
                 tap("Marina")
@@ -160,6 +187,16 @@ class NavigationScreenshotTest(private val case: Case) {
                 onAllNodesWithText("Personalizar navegação").onLast().performClick()
             },
             Case(listOf("RF-APP-NAV-010"), "nav-mais-personalizar") { ownProfile() },
+            Case(listOf("RF-APP-NAV-010", "RF-APP-DADOS-005"), "nav-ordem-salva") {
+                ownProfile()
+                onAllNodesWithText("Personalizar navegação").onLast().performClick()
+                onNodeWithContentDescription("Mover Assistente para cima").performClick()
+                tap("Salvar")
+                see("Ordem da navegação salva")
+                // The prototype shows the notice over Família, above its button.
+                runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
+                see("Adicionar membro")
+            },
             Case(listOf("RF-APP-DADOS-001"), "dados-guardado") {
                 family()
                 tap("Início")
@@ -186,6 +223,20 @@ class NavigationScreenshotTest(private val case: Case) {
                 tap("Família")
                 see("Marina")
                 check(onAllNodesWithText("Adicionar membro").fetchSemanticsNodes().isEmpty()) { "a dependent does not add members" }
+            },
+            // TecladoEFolhas: the form with the keyboard and the sheet; the workout and the sheet with a field are in the capture test of workouts.
+            Case(listOf("RF-APP-TELA-001"), "tela-formulario") { addMember() },
+            Case(listOf("RF-APP-TELA-001"), "tela-formulario-teclado") {
+                addMember()
+                onAllNodes(hasSetTextAction()).onFirst().performClick()
+                onAllNodes(hasSetTextAction()).onFirst().performTextInput("Bia")
+                waitForIdle()
+                runOnUiThread { SimulatedKeyboard.show() }
+            },
+            Case(listOf("RF-APP-TELA-002"), "tela-folha") { recipeActions() },
+            Case(listOf("RF-APP-TELA-002"), "tela-folha-arrastando") {
+                recipeActions()
+                onNodeWithText("Editar").performTouchInput { down(center); repeat(9) { moveBy(Offset(0f, 33f)) } }
             },
             Case(listOf("RF-APP-DADOS-002"), "dados-atualizado") {
                 family()

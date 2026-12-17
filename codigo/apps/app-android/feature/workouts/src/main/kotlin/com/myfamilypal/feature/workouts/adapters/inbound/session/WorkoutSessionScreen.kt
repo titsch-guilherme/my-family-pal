@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.workouts.adapters.inbound.session
 
+import com.myfamilypal.core.designsystem.components.MfpFooterPanel
+import com.myfamilypal.core.designsystem.components.mfpFooterPanel
 import com.myfamilypal.core.designsystem.theme.mfpLineHeight
 import android.Manifest
 import android.os.Build
@@ -398,8 +400,11 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
     val c = MfpTheme.colors
     val s = ui.session
     val rest = s.rest
+    // RN-APP-TELA-003: with the keyboard open the rest is one line with its own "Pular", and the set can be logged.
+    val panel = mfpFooterPanel()
+    val typing = panel != MfpFooterPanel.Full
     Column(Modifier.fillMaxWidth()) {
-        if (rest != null) {
+        if (panel == MfpFooterPanel.Hidden) Unit else if (rest != null) {
             val left = rest.remainingSeconds(ui.now)
             MfpRestTimer(
                 label = stringResource(R.string.session_rest),
@@ -412,7 +417,10 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
                 onMinus = vm::minus15,
                 onPlus = vm::plus15,
                 next = nextSetText(ui, rest.exerciseIndex, rest.setIndex)?.let { stringResource(R.string.session_rest_next, (rest.setIndex ?: 0) + 1, it) },
-                modifier = Modifier.semantics { },
+                oneLine = typing,
+                skipText = stringResource(R.string.session_skip_rest_short),
+                skipLabel = stringResource(R.string.session_skip_rest),
+                onSkip = vm::skipRest,
             )
         } else if (s.restDone != null) {
             val r = s.restDone
@@ -423,6 +431,7 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
                 minusText = "", minusLabel = "", plusText = "", plusLabel = "", onMinus = {}, onPlus = {},
                 next = nextSetText(ui, r.exerciseIndex, r.setIndex)?.let { stringResource(R.string.health_join_dot, stringResource(R.string.health_set_n, (r.setIndex ?: 0) + 1), it) },
                 done = true,
+                oneLine = typing,
             )
         }
         // ex-dock: swap + the main action.
@@ -435,7 +444,7 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
             MfpIconButton(WorkoutGlyphs.Swap, stringResource(R.string.workouts_swap), { vm.openPicker(swap = s.currentExercise != null) }, style = MfpIconButtonStyle.Outline, large = true)
             val main = Modifier.then(if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp))
             when {
-                rest != null -> MfpButton(stringResource(R.string.session_skip_rest), vm::skipRest, main, style = MfpButtonStyle.Secondary, large = true)
+                rest != null && !typing -> MfpButton(stringResource(R.string.session_skip_rest), vm::skipRest, main, style = MfpButtonStyle.Secondary, large = true)
                 s.currentExercise == null -> MfpButton(stringResource(R.string.workouts_add_exercise), { vm.openPicker(swap = false) }, main, large = true)
                 s.currentExercise?.pendingSet == null -> MfpButton(stringResource(R.string.session_finish), vm::finish, main, large = true)
                 else -> MfpButton(stringResource(R.string.session_log_set), vm::logCurrent, main, large = true)
@@ -581,22 +590,24 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             }
             if (o.swap && !o.searching) MfpButton(stringResource(R.string.workouts_search_other), vm::searchOther, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline, icon = MfpHealthGlyphs.Search)
         }
-        is SessionOverlay.Note -> ContainedSheet(e?.item?.name?.let { stringResource(R.string.health_join_dot, stringResource(R.string.health_note), it) }, vm::close) {
-            MfpField(stringResource(R.string.health_note), o.text, vm::editNote, maxLength = SessionRules.NOTE_MAX, onSubmit = vm::saveNote)
+        is SessionOverlay.Note -> ContainedSheet(e?.item?.name?.let { stringResource(R.string.health_join_dot, stringResource(R.string.health_note), it) }, vm::close, actions = {
             MfpButton(stringResource(R.string.common_save), vm::saveNote, Modifier.fillMaxWidth(), large = true)
+        }) {
+            MfpField(stringResource(R.string.health_note), o.text, vm::editNote, maxLength = SessionRules.NOTE_MAX, onSubmit = vm::saveNote)
         }
         is SessionOverlay.EditSet -> {
             val x = s.exercises.getOrNull(o.exercise) ?: return
             val set = x.sets.getOrNull(o.set) ?: return
-            ContainedSheet(stringResource(R.string.health_join_dot, x.item.name, stringResource(R.string.health_set_n, o.set + 1)), vm::close) {
+            ContainedSheet(stringResource(R.string.health_join_dot, x.item.name, stringResource(R.string.health_set_n, o.set + 1)), vm::close, actions = {
+                MfpButton(stringResource(R.string.common_save), vm::saveSet, Modifier.fillMaxWidth(), large = true)
+                if (!set.done) MfpButton(stringResource(R.string.workouts_remove_set, o.set + 1), vm::removeSet, Modifier.fillMaxWidth(), style = MfpButtonStyle.Text)
+            }) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     if (!x.repsOnly && x.item.logType != LogType.Duration) {
                         MfpField(stringResource(R.string.health_weight_of_set, o.set + 1), o.load, { vm.editSetFields(it, o.reps) }, Modifier.weight(1f), kind = MfpFieldKind.Decimal, unit = KG)
                     }
                     MfpField(stringResource(R.string.health_reps_of_set, o.set + 1), o.reps, { vm.editSetFields(o.load, it) }, Modifier.weight(1f), kind = MfpFieldKind.Integer, onSubmit = vm::saveSet)
                 }
-                MfpButton(stringResource(R.string.common_save), vm::saveSet, Modifier.fillMaxWidth(), large = true)
-                if (!set.done) MfpButton(stringResource(R.string.workouts_remove_set, o.set + 1), vm::removeSet, Modifier.fillMaxWidth(), style = MfpButtonStyle.Text)
             }
         }
     }

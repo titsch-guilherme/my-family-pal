@@ -32,6 +32,7 @@ import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.rememberMfpChoice
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.DiaryEntry
@@ -72,7 +73,15 @@ internal fun EditEntrySheet(
         foodOfEntry != null && measure != null -> scale(foodOfEntry.per100, measure.baseAmount * q / 100)
         else -> scale(entry.values, q / (entry.quantity ?: 1.0))
     }
-    MfpSheet(onDismiss = onClose, title = entry.name, closeLabel = stringResource(R.string.common_close)) {
+    MfpSheet(onDismiss = onClose, title = entry.name, closeLabel = stringResource(R.string.common_close), busy = busy, actions = {
+        MfpButton(
+            stringResource(R.string.common_save),
+            { onSave(entry, meal, measureId.ifEmpty { null }, if (hasQuantity) q else null, onClose) },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = !hasQuantity || q != null,
+            busy = busy,
+        )
+    }) {
         if (hasQuantity) {
             MfpField(
                 label = stringResource(R.string.diary_quantity),
@@ -110,13 +119,6 @@ internal fun EditEntrySheet(
             )
         }
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
-        MfpButton(
-            stringResource(R.string.common_save),
-            { onSave(entry, meal, measureId.ifEmpty { null }, if (hasQuantity) q else null, onClose) },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = !hasQuantity || q != null,
-            busy = busy,
-        )
     }
 }
 
@@ -138,12 +140,13 @@ internal fun CopyMealSheet(
     var picking by remember { mutableStateOf(false) }
     val mealLower = FoodsFormat.lower(DiaryFormat.mealName(res, toMeal))
     val title = if (day.date == day.today) stringResource(R.string.diary_copy_to_title, mealLower) else "${stringResource(R.string.diary_copy_meal_from_other_day)} · ${DiaryFormat.mealName(res, toMeal)}"
-    MfpSheet(onDismiss = { if (!busy) onClose() }, title = title, closeLabel = stringResource(R.string.common_close)) {
+    MfpSheet(onDismiss = onClose, title = title, closeLabel = stringResource(R.string.common_close), busy = busy) {
         Note(stringResource(R.string.diary_copy_hint))
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
         if (other) {
             val (dayTitle, subtitle) = DiaryFormat.dayTitle(res, otherDate, day.today)
-            PickerButton(stringResource(R.string.diary_date), "$dayTitle, $subtitle") { picking = true }
+            val choosing = rememberMfpChoice(otherDate)
+            PickerButton(stringResource(R.string.diary_date), "$dayTitle, $subtitle") { choosing(); picking = true }
             PickerField(
                 label = stringResource(R.string.nutrition_meal),
                 value = otherMeal.wire,
