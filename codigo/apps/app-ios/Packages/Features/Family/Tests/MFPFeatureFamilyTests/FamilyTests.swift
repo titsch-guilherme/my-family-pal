@@ -338,6 +338,24 @@ struct World {
         #expect(share.message?.hasPrefix("Guilherme convidou você") == true)
     }
 
+    @Test("[RF-IDF-CONVITE-014] C01 o convite de vínculo aparece mesmo que outra mudança chegue antes dele")
+    func linkInviteShowsOnceProjected() async {
+        // E2E journey 03 against dev (2026-12-16): the late effect of unlinking ended the reloads before the invite.
+        let w = World()
+        var lagging = LaggingRenameGateway(base: w.gateway)
+        lagging.lateInvites = LateInvites()
+        let model = MemberModel(memberId: "m-lia1", useCases: FamilyUseCases(gateway: lagging), flash: w.flash, session: w.session)
+        let gate = Gate()
+        model.settleSleep = { _ in await gate.pass() }
+        await model.refresh()
+        await model.inviteAccountLink()
+        #expect(model.state.value?.data.family.name == "Outra mudança")
+        #expect(model.state.value?.data.invites.contains { $0.targetMemberId == "m-lia1" } == false)
+        await gate.open()
+        await model.settling?.value
+        #expect(model.state.value?.data.invites.contains { $0.targetMemberId == "m-lia1" } == true)
+    }
+
     @Test("[RF-IDF-MEMBRO-006, RF-IDF-MEMBRO-007] desvincula; converte só com conta vinculada")
     func unlinkAndConvert() async {
         let w = World()
@@ -779,6 +797,18 @@ private actor Counter {
 }
 
 /// Accepts CMD-UpdateMemberProfile and CMD-RenameFamily without changing the read model, like a projection that has not caught up yet.
+/// The pending invites as they were before a command, for the next reads.
+private actor LateInvites {
+    private var old: [PendingInvite] = []
+    private var left = 0
+    func hold(_ invites: [PendingInvite], reads: Int) { old = invites; left = reads }
+    func take() -> [PendingInvite]? {
+        guard left > 0 else { return nil }
+        left -= 1
+        return old
+    }
+}
+
 private struct LaggingRenameGateway: FamilyGateway {
     let base: FakeFamilyGateway
     /// How many reads of a profile still answer "not found" (a member the read model does not have yet).
@@ -798,6 +828,8 @@ private struct LaggingRenameGateway: FamilyGateway {
     /// The context as it was before a command, and how many reads still answer it (a projection that is behind).
     var staleContext: MyContext?
     var staleContextReads: Misses?
+    /// CMD-CreateAccountLinkInvite is accepted and another change arrives first: the first reads lack the invite.
+    var lateInvites: LateInvites?
     func getMyContext() async throws -> MyContext? {
         if let contextMisses, await contextMisses.take() { return nil }
         if let staleContext, let staleContextReads, await staleContextReads.take() { return staleContext }
@@ -810,7 +842,10 @@ private struct LaggingRenameGateway: FamilyGateway {
         if let profileMisses, await profileMisses.take() { throw FamilyError(.notFound) }
         return try await base.getMemberProfile(familyId, memberId: memberId)
     }
-    func listPendingInvites(_ familyId: String) async throws -> [PendingInvite] { try await base.listPendingInvites(familyId) }
+    func listPendingInvites(_ familyId: String) async throws -> [PendingInvite] {
+        if let old = await lateInvites?.take() { return old }
+        return try await base.listPendingInvites(familyId)
+    }
     func getInvitePreview(_ token: String) async throws -> InvitePreview { try await base.getInvitePreview(token) }
     func getInviteShareLink(_ familyId: String, inviteId: String) async throws -> URL { try await base.getInviteShareLink(familyId, inviteId: inviteId) }
     func createFamily(name: String) async throws -> String { try await base.createFamily(name: name) }
@@ -828,7 +863,13 @@ private struct LaggingRenameGateway: FamilyGateway {
     }
     func createInvite(_ familyId: String, invitedName: String) async throws -> InviteLink { try await base.createInvite(familyId, invitedName: invitedName) }
     func renewInvite(_ familyId: String, memberId: String) async throws -> InviteLink { try await base.renewInvite(familyId, memberId: memberId) }
-    func createAccountLinkInvite(_ familyId: String, memberId: String) async throws -> InviteLink { try await base.createAccountLinkInvite(familyId, memberId: memberId) }
+    func createAccountLinkInvite(_ familyId: String, memberId: String) async throws -> InviteLink {
+        if let lateInvites {
+            await lateInvites.hold(try await base.listPendingInvites(familyId), reads: 2)
+            try await base.renameFamily(familyId, name: "Outra mudança")
+        }
+        return try await base.createAccountLinkInvite(familyId, memberId: memberId)
+    }
     func revokeInvite(_ familyId: String, inviteId: String) async throws { try await base.revokeInvite(familyId, inviteId: inviteId) }
     func acceptInvite(token: String, leaveCurrentFamily: Bool) async throws { try await base.acceptInvite(token: token, leaveCurrentFamily: leaveCurrentFamily) }
     func registerUserAccount(termsVersion: String) async throws { try await base.registerUserAccount(termsVersion: termsVersion) }

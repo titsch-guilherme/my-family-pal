@@ -588,12 +588,25 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     fun renewInvite() {
         val c = content ?: return
-        act({ useCases.renewInvite(c.data.viewer.familyId, c.member.memberId) }) { share(it) }
+        sendInvite { useCases.renewInvite(c.data.viewer.familyId, c.member.memberId) }
     }
 
     fun inviteAccountLink() {
         val c = content ?: return
-        act({ useCases.inviteAccountLink(c.data.viewer.familyId, c.member.memberId) }) { share(it) }
+        sendInvite { useCases.inviteAccountLink(c.data.viewer.familyId, c.member.memberId) }
+    }
+
+    /**
+     * Shares the new link and reads until the invite is on the screen. "Something changed" is not enough: the late
+     * effect of unlinking ended the reads, and the profile kept "Sem conta" (E2E journey 03 against dev, 2026-12-16).
+     */
+    private fun sendInvite(command: suspend () -> MfpResult<InviteLink>) {
+        var sent: String? = null
+        val pending = { shown: Any? -> (shown as? Content)?.data?.invites.orEmpty().any { it.inviteId == sent && it.state == InviteState.Open } }
+        act(command, confirmed = pending) {
+            sent = it.inviteId
+            share(it)
+        }
     }
 
     fun revokeInvite(invite: PendingInvite, leaveScreen: Boolean) {

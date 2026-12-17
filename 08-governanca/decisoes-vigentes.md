@@ -12,7 +12,7 @@ atualizado: 2026-12-16
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (185)
+## Decisões de implementação perenes (188)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -186,9 +186,11 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-470 | Depois de um comando, a tela relê até a leitura trazer o efeito do próprio comando; e conta recém-criada que a leitura ainda não tem não devolve a pessoa aos termos. | `feature/family/.../FamilyViewModels.kt`, `core/common/.../NewAccount.kt`, `feature/account/.../AccountUseCases.kt`… |
 | DEC-471 | iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos. | `FamilyModels.swift`, `AccountModels.swift`, `MFPCommon/NewAccount.swift` (iOS); `core/common/.../NewAccount.kt`,… |
 | DEC-472 | Para um PR entrar, vale o portão por PR: só os RFs que ele toca. | Todo PR que toca RF; `06-qualidade/auditorias-de-desenvolvimento`; `AGENTS.md`, seção 7 |
+| DEC-473 | Convite lido logo depois de criado: o cliente relê antes de dizer que não está disponível. | `web-networking` (`readUntilProjected`), `landing-page`, `web-app` (família), `app-android` e `app-ios`… |
 | DEC-475 | Decisões arquivadas que a auditoria ainda usava. | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/config.json`;… |
 | DEC-476 | Dois portões, com as respostas do responsável (ADR-0077). | ADR-0077; `06-qualidade/estrategia-de-testes`; `AGENTS.md`, seção 7 |
 | DEC-478 | No portão por PR, módulo sem RF tocado não bloqueia: só gera aviso. | `auditoria_dev.py gate`; DEC-472; ADR-0077 |
+| DEC-480 | No portão por PR, usar o mesmo componente não torna tocado o RF de outro módulo. | `auditoria_dev.py gate`; DEC-472; DEC-478; ADR-0044; ADR-0077 |
 | DEC-485 | Android: a Saúde lê os registros de cada membro numa consulta só. Abrir Saúde ou Medidas no Android fazia, por membro visível, `ListGoals`, `ListBodyAssessments` e um… | `codigo/apps/app-android/feature/goals/src/main/kotlin/com/myfamilypal/feature/goals/adapters/outbound/HttpHealthGateway… |
 | DEC-500 | As ideias do post da Netflix sobre isolar, observar e controlar agentes entram nos requisitos e na arquitetura do assistente como proposta. Pedido do responsável na thread: "vamos… | ADR-0072; `02-requisitos-nao-funcionais/02-por-componente/api-agente`;… |
 | DEC-510 | Reduzir agora os alarmes do CloudWatch, enquanto o custo ainda é pequeno. O aviso de free tier (9,14 de 10 alarmes em um dia e meio) levou à leitura das contas: 87 alarmes e 226… | ADR-0073; `03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/alertas-e-slos.md` §2; `codigo/infra` |
@@ -201,14 +203,14 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-560 | O resumo do treino passa a ser a última página da execução, depois do último exercício, para que salvar não dependa de achar "Concluir treino" e de mais um botão noutra tela.… | ExecucaoTreino, ResumoTreino, `FL-SAU-EXECUCAO-01`, `RF-SAU-EXECUCAO-007`, `-008` (a mudar na rodada do 03) |
 | DEC-600 | Revisão de PR com skill, log no próprio PR e thread nova. | `AGENTS.md`, seção 7, regra 25; `.claude/skills/revisar-pr`; `08-governanca/atas-e-decisoes/revisoes-de-pr` |
 | DEC-601 | A thread de revisão pode mergear sozinha o PR que ela aprovou. | `AGENTS.md`, seção 7, regras 15 e 25; `.claude/skills/revisar-pr`, seção 7 |
+| DEC-602 | As imagens das auditorias de desenvolvimento ficam em `~/projects/my-family-pal-screenshots/`, no Mac do responsável, fora do repositório. | `06-qualidade/auditorias-de-desenvolvimento` (`auditoria_dev.py pasta-imagens`) |
 
-## Decisões de implementação temporárias abertas (37)
+## Decisões de implementação temporárias abertas (40)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
 | ID | Gatilho | Decisão |
 |---|---|---|
-| DEC-010 | ADR-0045 aprovado | Enquanto o ADR-0045 estiver adiado, as evidências da auditoria (capturas, vídeos, diffs) ficam centralizadas no clone principal do Mac… |
 | DEC-020 | módulo 07 fechado | A tela InicioDependente fica para o módulo 07-inicio e será construída e capturada na implementação do Início. No módulo 01, o… |
 | DEC-021 | módulo 01 fechado | Aceitas as dez recomendações da revisão crítica do EP-22. O que vira regra: (a) captura só vale se veio do código da worktree que a… |
 | DEC-022 | contas AWS no IaC | Contas AWS da ADR-0001 criadas pelo console (sem IaC por enquanto): OUs `Security`, `Infrastructure`, `Workloads/NonProd`, `Workloads/Prod`… |
@@ -238,13 +240,17 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-336 | módulo 02 fechado | Alimentação visível em dev, mesmo parcial. |
 | DEC-338 | code review cr01 encerrado | Correções do code review cr01 no servico-alimentacao (ALI-001, -003, -004, -006, -007, -011). |
 | DEC-370 | conta paga da Apple | Jornada 03 do iOS com o aceite pelo web. O app do iOS de dev não recebe o link do convite: ele só chega ao app como link universal, que… |
+| DEC-474 | link universal no iOS de dev | Exceção do portão de desenvolvimento, só para o PR da correção do convite. |
 | DEC-477 | PR 249 mergeado | Exceção do portão de desenvolvimento, só para o PR 249. |
+| DEC-479 | o merge do PR do convite | Exceção do portão de desenvolvimento, só para o PR da correção do convite: a dívida dos módulos que ele não toca. |
 | DEC-520 | primeiro round de melhorias concluído | Primeiro round de melhorias em lotes pequenos, com os releases seguindo. Pedido do responsável no project chat: os itens `BL-APP-DADOS-01`,… |
 | DEC-522 | primeira rodada de feedbacks fechada | Primeira rodada de feedbacks: 69 itens em cinco threads, uma por módulo. |
 | DEC-524 | etapa A do módulo 03 fechada | Exceção à DEC-523 para a etapa A do módulo 03. |
 | DEC-527 | ADR-0078 aprovado | O ADR-0042 continua |
 | DEC-528 | primeira rodada de feedbacks fechada | Decisões do documento consolidado de feedbacks valem como entrada das rodadas |
 | DEC-561 | etapa A do módulo 03 fechada | Exceção à DEC-523 para o PR da etapa A do módulo 03. |
+| DEC-562 | etapa A do módulo 03 fechada | Exceção à DEC-523 para seis defeitos do treino achados na revisão do PR 251. |
+| DEC-563 | etapa A do módulo 03 fechada | Exceção à DEC-523 para o PR 255, dos seis defeitos do treino (DEC-562). |
 
 ## ADRs aprovados e propostos (73)
 

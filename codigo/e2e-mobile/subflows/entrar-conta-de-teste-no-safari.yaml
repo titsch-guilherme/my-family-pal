@@ -17,7 +17,25 @@ name: entrar no web-app pelo Safari com a conta de teste
 - tapOn: "Seguinte"
 - inputText: ${SENHA}
 - tapOn: "OK"
-- tapOn: "Entrar com e-mail"
+# Contorno do simulador (README, "Teclado do simulador iOS"), só para entrar com a conta de teste: o teclado some enquanto
+# o Maestro digita, "Seguinte" não passa para a senha e ela vai parar no campo de e-mail. Sem senha o botão fica
+# desabilitado: apaga o e-mail e preenche os dois campos de novo, uma única vez.
+- runFlow:
+    when:
+      visible:
+        text: "Entrar com e-mail"
+        enabled: false
+    commands:
+      - evalScript: ${console.log('CONTORNO DO TECLADO, a senha não entrou no Safari, campos preenchidos de novo (1 vez)')}
+      - tapOn: "E-mail"
+      - eraseText: 120
+      - inputText: ${EMAIL}
+      - tapOn: "Senha"
+      - inputText: ${SENHA}
+      - tapOn: "OK"
+- tapOn:
+    text: "Entrar com e-mail"
+    enabled: true
 # O Safari oferece guardar a senha: a conta de teste não guarda.
 - extendedWaitUntil:
     visible: "Agora Não"

@@ -124,6 +124,7 @@ class GoalsScreenshotTest(private val v: Variante) {
 
     @Test
     fun captura() {
+        MfpDestinationMember.select(null) // shared by the process: without this the member of the previous capture stays selected
         val state = FakeState.seed(viewerId = v.caso.viewer)
         v.caso.preparar(state)
         val (tela, agir) = v.caso.montar(Mundo(state))

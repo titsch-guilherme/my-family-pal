@@ -55,7 +55,28 @@ describe('adaptador HTTP', () => {
 
   it('resposta fora do contrato vira `unavailable`', async () => {
     const http = { request: async () => ({ status: 200, headers: new Headers(), data: { state: 'valid' }, correlationId: 'c' }) };
-    expect(await createHttpInvitePreviewGateway(http as never).getPreview(parseInviteToken(TOKEN)!)).toEqual({ state: 'unavailable' });
+    vi.useFakeTimers();
+    try {
+      const result = createHttpInvitePreviewGateway(http as never).getPreview(parseInviteToken(TOKEN)!);
+      await vi.runAllTimersAsync();
+      expect(await result).toEqual({ state: 'unavailable' });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('[RF-IDF-CONVITE-009] C01 an invite opened right after it was created (not projected yet) is read again and shows as valid', async () => {
+    const answers = [{ state: 'unavailable' }, { state: 'valid', type: 'join', familyName: 'Silva', inviterFirstName: 'Ana', invitedName: 'Rui' }];
+    const request = vi.fn(async () => ({ status: 200, headers: new Headers(), data: answers.shift(), correlationId: 'c' }));
+    vi.useFakeTimers();
+    try {
+      const result = createHttpInvitePreviewGateway({ request } as never).getPreview(parseInviteToken(TOKEN)!);
+      await vi.runAllTimersAsync();
+      expect(await result).toMatchObject({ state: 'valid', inviterFirstName: 'Ana', invitedName: 'Rui' });
+      expect(request).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

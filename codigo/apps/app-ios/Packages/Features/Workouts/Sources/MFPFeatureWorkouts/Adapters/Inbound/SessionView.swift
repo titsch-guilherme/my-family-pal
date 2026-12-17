@@ -36,17 +36,18 @@ public struct SessionView: View {
         .onChange(of: scenePhase) { _, phase in if phase == .active { Task { await model.becameActive() } } }
     }
 
-    private func member(_ id: String) -> HealthMember? { model.members.first { $0.id == id } }
+    /// Sem rede depois de reabrir o app, o nome vem guardado com a sessão.
+    private func memberName(_ s: WorkoutSession) -> String? { model.members.first { $0.id == s.memberId }?.name ?? s.member?.name }
     private func guardian(_ s: WorkoutSession) -> Bool { s.recordedBy != s.memberId }
 
     // MARK: Conteúdo
 
     private func content(_ s: WorkoutSession, wide: Bool, regular: Bool) -> some View {
         VStack(spacing: 0) {
-            if guardian(s), let m = member(s.memberId) {
+            if guardian(s), let name = memberName(s) {
                 HStack(spacing: MfpSpace.s2) {
                     MfpStrokeIcon(HealthGlyph.person, size: 18)
-                    Text(T.healthJoinDot(T.sessionMemberWorkout(m.name), T.sessionLoggedByYou))
+                    Text(T.healthJoinDot(T.sessionMemberWorkout(name), T.sessionLoggedByYou))
                 }
                 .font(MfpFont.sans(13, .footnote, .bold)).foregroundStyle(MfpColor.infoFg)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -88,7 +89,7 @@ public struct SessionView: View {
                 .buttonStyle(.mfpIcon())
                 .accessibilityLabel(T.sessionExit)
             VStack(spacing: 0) {
-                Text(guardian(s) ? T.healthJoinDot(s.workoutName, member(s.memberId)?.name ?? "") : s.workoutName)
+                Text(guardian(s) ? T.healthJoinDot(s.workoutName, memberName(s) ?? "") : s.workoutName)
                     .font(MfpFont.sans(15, .subheadline, .semibold)).foregroundStyle(MfpColor.textPrimary)
                 Text(T.sessionElapsed(Fmt.clock(Int((model.isForgotten ? s.lastActivityAt : model.now).timeIntervalSince(s.startedAt)), pad: false)))
                     .font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
@@ -367,7 +368,7 @@ public struct SessionView: View {
         let recent = Array(e.history.sorted { $0.date < $1.date }.suffix(6))
         let values = recent.compactMap(\.bestOneRepMax)
         let lo = values.min() ?? 0, hi = values.max() ?? 1
-        let owner = model.session.map { guardian($0) ? member($0.memberId)?.name ?? "" : T.healthYouLower } ?? T.healthYouLower
+        let owner = model.session.map { guardian($0) ? memberName($0) ?? "" : T.healthYouLower } ?? T.healthYouLower
         return MfpContainedSheet(T.healthJoinDot(e.exercise.name(Fmt.language), owner), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             // .mfp-sheet: 16 entre os blocos (o cabeçalho deixa 8; os outros 8 vêm aqui).
             VStack(alignment: .leading, spacing: MfpSpace.s4) {
