@@ -301,11 +301,28 @@ targets:
       - { target: MyFamilyPalMock }
       - { package: ViewInspector }
 
+  # Interface tests on the Mock app (mocked layer, 06-qualidade/estrategia-de-testes): real touches and the system's own
+  # keyboard and sheets, which the rendered tests above do not have (RF-APP-TELA-001 and 002). Run with them.
+  MyFamilyPalMockUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [MyFamilyPalMockUITests]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_NAME: MyFamilyPalMockUITests
+        TEST_TARGET_NAME: MyFamilyPalMock
+      configs:
+        Mock:
+          PRODUCT_BUNDLE_IDENTIFIER: com.myfamilypal.app.mock.uitests
+    dependencies:
+      - { target: MyFamilyPalMock }
+
 schemes:
   MyFamilyPal-Mock:
     build: { targets: { MyFamilyPalMock: all } }
     run: { config: Mock }
-    test: { config: Mock, targets: [MyFamilyPalMockTests] }
+    test: { config: Mock, targets: [MyFamilyPalMockTests, MyFamilyPalMockUITests] }
     archive: { config: Mock }
   MyFamilyPal-Dev:
     build: { targets: { MyFamilyPal: all } }

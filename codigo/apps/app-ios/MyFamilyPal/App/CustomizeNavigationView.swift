@@ -10,6 +10,8 @@ private typealias Destination = MFPNavigation.Tab
 /// (`personalizar` state, r05): Home with "Sempre em primeiro", up, down and handle; "Na barra"/"Em Mais" only with "Mais".
 struct CustomizeNavigationView: View {
     let router: AppRouter
+    /// After "Salvar": the screen behind says "Ordem da navegação salva".
+    let onSaved: () -> Void
     @State private var order: [Destination]
     @State private var confirmingRestore = false
     @State private var dragging: Destination?
@@ -23,8 +25,8 @@ struct CustomizeNavigationView: View {
     let inspection = ViewInspection<Self>()
     #endif
 
-    init(router: AppRouter) {
-        self.router = router
+    init(router: AppRouter, onSaved: @escaping () -> Void = {}) {
+        self.router = router; self.onSaved = onSaved
         _order = State(initialValue: router.navigationOrder)
         let shown = router.homeShortcuts.map(\.id)
         shownShortcuts = shown
@@ -48,6 +50,7 @@ struct CustomizeNavigationView: View {
                 if order != router.navigationOrder { router.saveNavigationOrder(order == router.defaultOrder ? nil : order) }
                 if picked != shownShortcuts { router.saveHomeShortcuts(picked) }
                 dismiss()
+                onSaved()
             }
             .disabled(order == router.navigationOrder && picked == shownShortcuts)
         }

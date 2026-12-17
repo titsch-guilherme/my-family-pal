@@ -20,8 +20,8 @@ public struct MfpNavItem: Identifiable, Sendable {
 }
 
 /// Como um item da barra aparece (RF-APP-NAV-004), fora da view para ser testado: o atual com a cor do módulo e o
-/// rótulo em negrito (não depende só da cor), marcado como selecionado para o VoiceOver; rótulo de 12 pt em uma linha,
-/// sem encolher, e o rótulo ampliado ao segurar com fonte grande.
+/// rótulo em negrito (não depende só da cor), marcado como selecionado para o VoiceOver; rótulo de 12 pt em uma linha em
+/// qualquer tamanho de fonte, como a barra do sistema (maior, seria cortado), e ampliado ao segurar com fonte grande.
 public struct MfpTabBarItemLook: Equatable, Sendable {
     public let moduleColor: Bool
     public let boldLabel: Bool
@@ -30,6 +30,8 @@ public struct MfpTabBarItemLook: Equatable, Sendable {
     public let lineLimit: Int
     public let minimumScaleFactor: CGFloat
     public let largeContentViewer: Bool
+    /// The label keeps 12 pt whatever the text size of the system.
+    public let textSize: DynamicTypeSize
 
     public init(item: MfpNavItem, active: Bool) {
         moduleColor = active && item.module != nil
@@ -39,6 +41,7 @@ public struct MfpTabBarItemLook: Equatable, Sendable {
         lineLimit = 1
         minimumScaleFactor = 1
         largeContentViewer = true
+        textSize = .large
     }
 }
 
@@ -78,7 +81,7 @@ private extension MfpNavItem {
 /// 12 pt (700 no ativo). Até cinco itens.
 public struct MfpTabBar: View {
     let items: [MfpNavItem]
-    let selected: String?
+    public let selected: String?
     let label: String
     let onSelect: (MfpNavItem) -> Void
 
@@ -99,6 +102,7 @@ public struct MfpTabBar: View {
                             .foregroundStyle(active ? MfpColor.textPrimary : MfpColor.textSecondary)
                             .lineLimit(look.lineLimit)
                             .minimumScaleFactor(look.minimumScaleFactor)
+                            .dynamicTypeSize(look.textSize)
                     }
                     .padding(.vertical, 4)
                     .padding(.horizontal, 2)
@@ -137,7 +141,7 @@ public struct MfpNavRail: View {
     }
 
     let items: [MfpNavItem]
-    let selected: String?
+    public let selected: String?
     let expanded: Bool
     let label: String
     let sections: [Section]
@@ -165,6 +169,7 @@ public struct MfpNavRail: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(item.accessibilityText)
                     .accessibilityAddTraits(active ? [.isSelected, .isButton] : .isButton)
+                    .accessibilityShowsLargeContentViewer { Text(item.label) }
                 if expanded && active {
                     ForEach(sections) { section in
                         Button { onSelectSection(section) } label: {
@@ -212,6 +217,7 @@ public struct MfpNavRail: View {
                     .font(MfpFont.sans(12, .caption, active ? .bold : .medium))
                     .foregroundStyle(active ? MfpColor.textPrimary : MfpColor.textSecondary)
                     .lineLimit(1)
+                    .dynamicTypeSize(MfpTabBarItemLook(item: item, active: active).textSize)
             }
             .frame(maxWidth: .infinity, minHeight: 60)
             .contentShape(.rect)
