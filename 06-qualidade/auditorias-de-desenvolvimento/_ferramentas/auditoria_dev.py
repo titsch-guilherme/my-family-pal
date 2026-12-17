@@ -15,8 +15,10 @@ HTML, por RF e por história de usuário:
 
 O que fica no repositório: o roteiro de captura, o manifesto das capturas (`capturas.json`),
 o relatório (`AAAA-MM-DD-auditoria-dev.html` e `.json`) e o histórico no README do módulo.
-Imagens, vídeos e XML de testes ficam em `<modulo>/_local/` (ignorado pelo git; ADR-0036 §7 e
-ADR-0043) e seguem no PR e na publicação do relatório (`--publicar`).
+Nada disso entra no git (ADR-0036 §7 e ADR-0043): as imagens e os vídeos ficam na pasta de imagens da
+máquina, fora do repositório (`../my-family-pal-screenshots/<worktree>/<modulo>/{midia,design}/`, ao lado do
+clone principal; DEC-602), com um link em `<modulo>/_local/`; o XML de testes fica em `<modulo>/_local/`.
+Os dois seguem no PR pela publicação do relatório (`--publicar`).
 
 Uso (a partir da raiz do repositório; só biblioteca padrão, Python 3.9+):
 
@@ -96,10 +98,13 @@ import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from collections import Counter
 
 PASTA = "06-qualidade/auditorias-de-desenvolvimento"
 ESPECIFICACAO_PY = "11-especificacoes/_ferramentas/especificacao.py"
-LOCAL = "_local"                     # ignorado pelo git: mídias e XML de testes
+LOCAL = "_local"                     # ignorado pelo git: XML de testes e os links para a pasta de imagens
+PASTA_IMAGENS = "my-family-pal-screenshots"   # ao lado do clone principal, fora do repositório (DEC-602)
+TIPOS_IMAGENS = ("midia", "design")  # capturas e vídeos; protótipos e mapas de diferença da aderência
 PLATAFORMAS_UI = {"web-app": "web", "landing-page": "web", "app-android": "and", "app-ios": "ios"}
 ROTULO_PLAT = {"web": "Web", "and": "Android", "ios": "iOS"}
 ROTULO_COMP = {"servico-identidade-familia": "Serviço", "web-app": "Web", "app-android": "Android", "app-ios": "iOS",
@@ -380,16 +385,55 @@ def manifesto(mod: str) -> dict:
     return ler_json(f"{pasta_mod(mod)}/capturas.json", {"modulo": mod, "capturas": []})
 
 
+def raiz_imagens() -> str:
+    """Pasta de imagens da máquina (DEC-602): `MFP_AUDIT_IMAGES` ou `my-family-pal-screenshots` ao lado do clone principal."""
+    if os.environ.get("MFP_AUDIT_IMAGES"):
+        return os.path.abspath(os.path.expanduser(os.environ["MFP_AUDIT_IMAGES"]))
+    out = subprocess.run(["git", "rev-parse", "--git-common-dir"], capture_output=True, text=True, cwd=R)
+    # Worktrees share the .git of the main clone, so all of them reach the same folder. Outside git, R is the clone.
+    clone = os.path.dirname(os.path.realpath(os.path.join(R, out.stdout.strip()))) if out.returncode == 0 else R
+    return os.path.join(os.path.dirname(clone), PASTA_IMAGENS)
+
+
+def pasta_imagens(mod: str, tipo: str) -> str:
+    """`<raiz>/<worktree>/<modulo>/<tipo>`, criada, com `_local/<tipo>` como link (o relatório abre por ele).
+
+    One folder per worktree: two threads capturing the same module do not overwrite each other, and the commit stamped
+    in the manifest stays true. Images that an older version of this tool left in `_local/<tipo>` are moved.
+    """
+    destino = os.path.join(raiz_imagens(), os.path.basename(os.path.realpath(R)), mod, tipo)
+    link = os.path.join(R, pasta_mod(mod), LOCAL, tipo)
+    os.makedirs(destino, exist_ok=True)
+    os.makedirs(os.path.dirname(link), exist_ok=True)
+    if os.path.islink(link):
+        if os.path.realpath(link) == os.path.realpath(destino):
+            return destino
+        os.unlink(link)
+    elif os.path.isdir(link):
+        for nome in os.listdir(link):
+            antigo, novo = os.path.join(link, nome), os.path.join(destino, nome)
+            if os.path.exists(novo) and os.path.getmtime(novo) >= os.path.getmtime(antigo):
+                os.remove(antigo)   # the folder already has the newer capture
+            else:
+                shutil.move(antigo, novo)
+        os.rmdir(link)
+    os.symlink(destino, link, target_is_directory=True)
+    return destino
+
+
+def cmd_pasta_imagens(a) -> None:
+    print(pasta_imagens(rr.resolver_modulo(a.modulo), a.tipo))
+
+
 def caminho_midia(mod: str, arquivo: str) -> str:
-    return os.path.join(R, pasta_mod(mod), LOCAL, "midia", arquivo)
+    return os.path.join(pasta_imagens(mod, "midia"), arquivo)
 
 
 def registrar(mod: str, origem: str, campos: dict, nome: str | None = None) -> str:
-    """Copia a mídia para _local/midia (com `nome`, se dado) e faz upsert no manifesto."""
+    """Copia a mídia para a pasta de imagens (com `nome`, se dado) e faz upsert no manifesto."""
     nome = nome or os.path.basename(origem)
     dest = caminho_midia(mod, nome)
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    if os.path.abspath(dest) != os.path.abspath(origem):
+    if os.path.realpath(dest) != os.path.realpath(origem):
         shutil.copy2(origem, dest)
     man = manifesto(mod)
     man["capturas"] = [c for c in man["capturas"] if c["arquivo"] != nome]
@@ -509,8 +553,9 @@ def cmd_capturas(a) -> None:
                 print(f"falta: {c['id']} ({ROTULO_PLAT.get(plat, plat)}) — {c.get('descricao', '')}")
     sem_arquivo = [c["arquivo"] for c in man["capturas"] if not os.path.exists(caminho_midia(mod, c["arquivo"]))]
     for s in sem_arquivo:
-        print(f"no manifesto, mas sem o arquivo em _local/midia: {s}")
-    print(f"\n{len(man['capturas'])} capturas no manifesto; {faltam} do roteiro por fazer; {len(sem_arquivo)} sem arquivo local.")
+        print(f"no manifesto, mas sem o arquivo na pasta de imagens: {s}")
+    print(f"\nPasta de imagens: {pasta_imagens(mod, 'midia')}")
+    print(f"{len(man['capturas'])} capturas no manifesto; {faltam} do roteiro por fazer; {len(sem_arquivo)} sem arquivo local.")
 
 
 # ------------------------------------------------------------------ coleta
@@ -1227,7 +1272,7 @@ def atualizar_readme(mod: str, d: dict, html_p: str) -> None:
         linhas.append(f"| {h['data']} | `{h['sha']}` | {h['completos']}/{h['total']}{f" (+{h['adiados']} adiado)" if h.get('adiados') else ''} | {h['cenarios_ok']}/{h['cenarios']} | {h['capturas']} | "
                       f"[{h['relatorio']}]({h['relatorio']}) |")
     linhas += ["", "Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), "
-               "`historico.json`. Mídias e XML de testes ficam em `_local/` (fora do git; ADR-0043).", ""]
+               "`historico.json`. As imagens ficam em `my-family-pal-screenshots/` (DEC-602) e o XML de testes em `_local/`, tudo fora do git (ADR-0043).", ""]
     rr.escrever(p, "\n".join(linhas))
 
 
@@ -1260,6 +1305,8 @@ def cmd_auditar(a) -> None:
     mod = rr.resolver_modulo(a.modulo)
     d = coletar(mod)
     saida = pasta_mod(mod)
+    for tipo in TIPOS_IMAGENS:
+        pasta_imagens(mod, tipo)   # the report opens the images through the links in _local/
     html_p = f"{saida}/{hoje()}-auditoria-dev.html"
     rr.escrever(html_p, html_relatorio(d, saida, f"{LOCAL}/midia"))
     leve = copy.deepcopy({k: v for k, v in d.items() if k not in ("roteiro",)})
@@ -1281,6 +1328,7 @@ def cmd_auditar(a) -> None:
         print(f"  - {v['rotulo']}: ok {v[OK]} · parcial {v[AVISO]} · falta {v[FALHA]} · adiado {v.get(ADIADO, 0)} · n/a {v[NA]}")
     imprimir_o_que_falta(d)
     print(f"\nRelatório: {html_p}")
+    print(f"Imagens: {os.path.dirname(pasta_imagens(mod, 'midia'))}")
     if a.publicar:
         dest = os.path.abspath(a.publicar)
         os.makedirs(os.path.join(dest, "midia"), exist_ok=True)
@@ -1299,7 +1347,7 @@ def cmd_auditar(a) -> None:
         os.makedirs(os.path.join(dest, "design"), exist_ok=True)
         for c in d["aderencia"]["comparacoes"]:
             for k in ("prototipo_img", "diff_img"):
-                src = os.path.join(R, pasta_mod(mod), LOCAL, "design", c[k])
+                src = os.path.join(pasta_imagens(mod, "design"), c[k])
                 if os.path.exists(src):
                     shutil.copy2(src, os.path.join(dest, "design", c[k]))
         print(f"Publicação: {dest}/index.html + {n} mídia(s) em midia/ + comparações em design/")
@@ -1310,6 +1358,8 @@ def cmd_auditar(a) -> None:
 RAIZ_COMP = {"app-android": "codigo/apps/app-android", "app-ios": "codigo/apps/app-ios", "web-app": "codigo/apps/web-app",
              "landing-page": "codigo/apps/landing-page", "web-admin-app": "codigo/apps/web-admin-app",
              "api-agente": "codigo/servicos/api-agente"}
+# Componentes em que vários módulos convivem: mudar um deles não toca o RF de outro módulo (DEC-480).
+APPS_COMPARTILHADOS = {"app-android", "app-ios", "web-app", "landing-page"}
 RAIZ_PLAT = {"web": ["codigo/apps/web-app", "codigo/pacotes/ui-web"], "and": ["codigo/apps/app-android"],
              "ios": ["codigo/apps/app-ios"]}
 
@@ -1414,6 +1464,35 @@ def estado_do_modulo(mod: str, config_erros: list[str], sem_classe: list[str], t
                        for t in (*config_erros, *pacote.values()) if t not in bloqueios]
 
 
+def rfs_pelo_componente(rfs: list[dict], afetados: list[str]) -> tuple[list[str], list[str]]:
+    """RFs tocados e vizinhos quando o PR não cita RF do módulo, pelos componentes que ele muda.
+
+    Só o app compartilhado (`APPS_COMPARTILHADOS`) faz do RF um vizinho, que avisa (DEC-480). Serviço que o RF usa
+    continua contando como tocado, e bloqueia: não é o caso da decisão.
+    """
+    servicos = set(afetados) - APPS_COMPARTILHADOS
+    tocados = sorted(r["id"] for r in rfs if set(r["componentes"]) & servicos)
+    return tocados, [] if tocados else sorted(r["id"] for r in rfs if set(r["componentes"]) & set(afetados))
+
+
+def divida_do_componente(mod: str, cobrados: list[str], falhas: list[str], rfs: list[str],
+                         comps: list[str]) -> tuple[list[str], list[str]]:
+    """Bloqueios e avisos de um módulo em que o PR não toca RF e só mexe num componente que ele também usa (DEC-480).
+
+    Teste falhando bloqueia: pode ser efeito do PR. O resto já faltava antes dele e vira um aviso com a contagem por
+    RF; a lista inteira fica em `divida`, no `gate.json`.
+    """
+    divida = [b for b in cobrados if b not in falhas]
+    avisos = [f"nenhum RF de {mod} é citado no diff, que muda {', '.join(comps)}: se a mudança é deste módulo, "
+              f"cite o RF ou rode com `--rfs`"]
+    if divida:
+        por_rf = Counter(m.group(0) for b in divida if (m := RF_ID.match(b)))
+        maiores = ", ".join(f"{rid} {n}" for rid, n in por_rf.most_common(3))
+        avisos.append(f"{len(divida)} pendência(s) nos {len(rfs)} RF(s) que usam o componente, não bloqueiam (DEC-480)"
+                      + (f"; as maiores: {maiores}" if maiores else ""))
+    return [b for b in cobrados if b in falhas], avisos
+
+
 def cmd_gate(a) -> None:
     mod = rr.resolver_modulo(a.modulo)
     cfg = config(mod)
@@ -1427,6 +1506,7 @@ def cmd_gate(a) -> None:
         afetados = sorted(set(afetados) | {s["componente"] for s in cfg["suites"]})
     d = coletar(mod)
     rfs_mod = {r["id"]: r for r in d["rfs"]}
+    vizinhos = []
     if a.fechamento:
         tocados = sorted(rfs_mod)
     elif a.rfs:
@@ -1434,8 +1514,9 @@ def cmd_gate(a) -> None:
     else:
         citados = rfs_citados(git("diff", "-U0", base)) | set(RF_ID.findall(" ".join(alterados)))
         tocados = sorted(x for x in citados if x in rfs_mod)
-        if not tocados and afetados:
-            tocados = sorted(r["id"] for r in d["rfs"] if set(r["componentes"]) & set(afetados))
+        # Sem RF citado, os RFs que usam um app que o PR muda são conferidos, mas só avisam (DEC-480).
+        if not tocados:
+            tocados, vizinhos = rfs_pelo_componente(d["rfs"], afetados)
     ctx = esp.contexto(mod)
     pac = mudancas_do_pacote(mod, ctx)
     sem_classe = pac["sem_classe"] if pac else []
@@ -1451,6 +1532,8 @@ def cmd_gate(a) -> None:
         avisos.append(f"módulo sem pacote carimbado (`pronto {mod} --carimbar`): os inputs não estão congelados")
     head = sha_atual()
 
+    do_modulo, bloqueios, falhas = bloqueios, [], []
+
     # Suítes dos componentes afetados: existem, passam e são do código atual
     for s in cfg["suites"]:
         if s["componente"] not in afetados:
@@ -1463,7 +1546,8 @@ def cmd_gate(a) -> None:
         meta = ler_json(os.path.relpath(arq + ".meta.json", R), {})
         tot = resumo_junit([arq])
         if tot["falhou"]:
-            bloqueios.append(f"suíte {rot}: {tot['falhou']} teste(s) falhando")
+            falhas.append(f"suíte {rot}: {tot['falhou']} teste(s) falhando")
+            bloqueios.append(falhas[-1])
         if not tot["total"]:
             bloqueios.append(f"suíte {rot}: resultado vazio (saída {meta.get('codigo_saida')})")
         if mudou_desde(meta.get("sha", ""), [s["pasta"]]):
@@ -1475,7 +1559,7 @@ def cmd_gate(a) -> None:
         plats_afetadas = set(RAIZ_PLAT)
     caps = d["capturas"]
     cmp_g = {c["arquivo"]: c for c in d["aderencia"]["comparacoes"]}
-    for rid in tocados:
+    for rid in tocados or vizinhos:
         r = rfs_mod.get(rid)
         if not r:
             avisos.append(f"{rid}: não é do módulo {mod}")
@@ -1488,7 +1572,8 @@ def cmd_gate(a) -> None:
         for c, ts in r["testes"].items():
             for t in ts:
                 if t["status"] == "falhou":
-                    bloqueios.append(f"{rid}: teste falhando em {ROTULO_COMP.get(c, c)} — {t['nome'][:80]}")
+                    falhas.append(f"{rid}: teste falhando em {ROTULO_COMP.get(c, c)} — {t['nome'][:80]}")
+                    bloqueios.append(falhas[-1])
         # Verificação adiada com decisão (`adiamentos` da config.json) não bloqueia: o adiamento fica nos avisos.
         exec_adiada = ck.get("execucao", {}).get("status") == ADIADO
         crit_adiado = ck.get("criterios", {}).get("status") == ADIADO
@@ -1555,11 +1640,18 @@ def cmd_gate(a) -> None:
             if r["veredito"] == "adiado":
                 avisos.append(f"{r['id']}: adiado ({r['adiamento']['decisao']}; retoma em: {r['adiamento']['gatilho']})")
     bloqueios = list(dict.fromkeys(bloqueios))
+    divida = []
+    if vizinhos:
+        cobrados = bloqueios
+        bloqueios, do_componente = divida_do_componente(mod, cobrados, falhas, vizinhos, afetados)
+        divida = [b for b in cobrados if b not in bloqueios]
+        avisos = do_componente + [w for w in avisos if not RF_ID.match(w)]
+    bloqueios = do_modulo + bloqueios
     rs = d["resumo"]
     res = {"modulo": mod, "sha": head, "base": a.base, "data": agora(), "fechamento": bool(a.fechamento),
            "completos": rs["completos"], "adiados": rs.get("adiados", 0), "total": rs["total"], "componentes_afetados": afetados,
            "plataformas_afetadas": sorted(plats_afetadas), "rfs_tocados": tocados,
-           "bloqueios": bloqueios, "avisos": avisos, "passou": not bloqueios}
+           "rfs_vizinhos": vizinhos, "divida": divida, "bloqueios": bloqueios, "avisos": avisos, "passou": not bloqueios}
     gravar_json(f"{pasta_mod(mod)}/{LOCAL}/gate.json", res)
     print(f"Portão G0 (auditoria de desenvolvimento{', fechamento do módulo' if a.fechamento else ''}) — {mod} @ {head} contra {a.base}")
     print(f"  módulo: {rs['completos']} de {rs['total']} RFs completos"
@@ -2523,7 +2615,7 @@ def main() -> None:
     c = sub.add_parser("capturas", help="confere o manifesto contra o roteiro e os arquivos")
     c.add_argument("modulo")
     c.set_defaults(f=cmd_capturas)
-    g = sub.add_parser("registrar-captura", help="copia uma captura para _local/midia e registra no manifesto")
+    g = sub.add_parser("registrar-captura", help="copia uma captura para a pasta de imagens e registra no manifesto")
     g.add_argument("modulo")
     g.add_argument("--arquivo", required=True)
     g.add_argument("--plataforma", required=True, choices=sorted(ROTULO_PLAT))
@@ -2538,6 +2630,10 @@ def main() -> None:
     g.add_argument("--dados", help="de onde vieram os dados (ex.: adaptadores simulados, seed do ambiente local)")
     g.add_argument("--origem", help="ferramenta que capturou (playwright, adb, simctl, manual)")
     g.set_defaults(f=cmd_registrar_captura)
+    pi = sub.add_parser("pasta-imagens", help="cria e imprime a pasta de imagens do módulo nesta worktree (DEC-602)")
+    pi.add_argument("modulo")
+    pi.add_argument("tipo", nargs="?", default="midia", choices=TIPOS_IMAGENS)
+    pi.set_defaults(f=cmd_pasta_imagens)
     u = sub.add_parser("auditar", help="gera o relatório HTML e JSON do módulo")
     u.add_argument("modulo")
     u.add_argument("--publicar", help="pasta onde copiar index.html + midia/ para publicar ou anexar ao PR")

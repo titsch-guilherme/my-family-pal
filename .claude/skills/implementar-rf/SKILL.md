@@ -55,7 +55,7 @@ Junta numa ordem só o que as threads do módulo 01 fizeram em quatro rodadas. O
 
 1. `auditoria_dev.py testes <modulo> --executar` e `importar-capturas`.
 2. `node .../comparar-design.cjs <modulo> --plataforma <and|ios|web>` (Playwright via `NODE_PATH=~/projects/.mfp-tools/node_modules`).
-3. Para cada captura abaixo de 95% ou com divergência localizada, **da pior para a melhor**: abra a captura, o protótipo e o diff em `<modulo>/_local/design/`, ache a causa (prop do componente, espaçamento, ancoragem, dado, texto) e corrija **no app**. Recapture só o que mudou.
+3. Para cada captura abaixo de 95% ou com divergência localizada, **da pior para a melhor**: abra a captura, o protótipo e o diff na pasta de imagens (`auditoria_dev.py pasta-imagens <modulo> design`, `DEC-602`), ache a causa (prop do componente, espaçamento, ancoragem, dado, texto) e corrija **no app**. Recapture só o que mudou.
 4. **Pare de iterar** quando o que sobra é inerente à plataforma (rasterização do texto, por exemplo). Divergência que só se resolve mudando o protótipo aprovado, ou protótipo desatualizado em relação ao requisito: **não contorne no código e não edite o protótipo**. Liste com o motivo e leve a `/sincronizar-prototipo`.
 5. Nunca baixe `aderencia_minima` (DEC-008) nem mude o comparador ou o roteiro na branch da plataforma: isso é "ferramenta primeiro" (`/merge-seguro`).
 
