@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-003
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 9fd14f12ea3303fc
+base: 6dbc8547635ec5bc
 atualizado: 2026-12-16
 ---
 
@@ -225,7 +225,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXECUCAO-004` | `b89abd24b3b96d2f` |
 | RN | `RN-SAU-EXECUCAO-006` | `7d9bb3ead426ed4d` |
 | Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5de7f3d79a1d6ead` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `1dff4c5fe57e5cef` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `a8eae146f18e86ca` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -262,3 +262,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada | Componente `RestTimer` (14d6d037→863e1849); Componente `SetRow` (9b27b89f→7ca14cad); Componente `StepProgress` (84ba4408→31f51219); Tela `saude-e-exercicios/ExecucaoTreino` (069d9444→a8eae146) |
 | 2026-12-16 | base alterada | Fluxo `saude-e-exercicios/02-fazer-treino-guiado` (b75e6d90→7c5fc2e9) |
 | 2026-12-16 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` (f1697900→5de7f3d7); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (9cb2d868→1dff4c5f) |
+| 2026-12-16 | base alterada | Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (1dff4c5f→fb45a089) |

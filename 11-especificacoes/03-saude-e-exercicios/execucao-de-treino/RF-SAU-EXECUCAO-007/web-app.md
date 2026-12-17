@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-007
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: a77e76d0023a1913
+base: 2b3d8107fb0e4ef7
 atualizado: 2026-12-16
 ---
 
@@ -311,7 +311,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Volume com halteres` | `4675e39aa8505b2a` |
 | RN | `RN-SAU-EXECUCAO-007` | `0e2a457d6dae9b1e` |
 | RN | `RN-SAU-EXECUCAO-008` | `03684589299e1f45` |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `eabaee72801c7065` |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `66b64dc0544dc057` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` |
 | Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `4b18825efd3465ee` |
 | Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `8e39c5b81c4f221a` |
@@ -359,3 +359,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada | Componente `Chip` (novo); Componente `EmptyState` (novo); Componente `ListItem` (novo); Componente `RestTimer` (novo); Componente `SetRow` (novo); Componente `StepProgress` (novo); Tela `saude-e-exercicios/ExecucaoTreino` (novo); Tela `saude-e-exercicios/ResumoTreino` (56570792→2da0fd57) |
 | 2026-12-16 | base alterada | Fluxo `saude-e-exercicios/02-fazer-treino-guiado` (b75e6d90→7c5fc2e9) |
 | 2026-12-16 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (55a1f095→eabaee72); Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` (99c07256→4b18825e) |
+| 2026-12-16 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (eabaee72→66b64dc0) |

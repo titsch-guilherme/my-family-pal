@@ -613,7 +613,18 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "a11c4cb0b947551b"
+    "ROTEIRO": "a11c4cb0b947551b",
+    "TEXTO:session.suggestKeepNewLoadWhy": "3dc07b3f7e841a1f"
   },
-  "mudancas": []
+  "mudancas": [
+    {
+      "item": "TEXTO:session.suggestKeepNewLoadWhy",
+      "classe": "decisao",
+      "ref": "DEC-565",
+      "em": "2026-12-16T22:25:17",
+      "sha": "81d9f4d75",
+      "de": "",
+      "para": "3dc07b3f7e841a1f"
+    }
+  ]
 }
