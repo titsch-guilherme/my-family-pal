@@ -194,9 +194,9 @@ class SessionWithoutNetworkTest {
         w.service.refusal = MfpError.Validation(code = "invalid")
         val vm = summaryVm(w)
         vm.open(s)
-        vm.closeDialog()
         compose.setContent { MfpTheme { WorkoutSummaryScreen(vm) } }
         compose.onNodeWithText("Salvar treino").performClick()
+        compose.onNodeWithText("Salvar assim").performClick()
         compose.waitForIdle()
         compose.onNodeWithText("Não foi possível carregar. Tente de novo em instantes.").assertIsDisplayed()
         assertFalse(vm.ui!!.busy)

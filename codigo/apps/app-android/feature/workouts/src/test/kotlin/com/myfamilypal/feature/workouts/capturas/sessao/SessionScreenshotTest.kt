@@ -173,6 +173,14 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             return sessions.goTo(s, PULLOVER_INDEX)
         }
 
+        /** The pullover's set 1 logged [seconds] ago, resting. */
+        private suspend fun SessionWorld.resting(seconds: Long): WorkoutSession {
+            val s = atPullover(before = seconds)
+            val logged = sessions.log(sessions.edit(s, PULLOVER_INDEX, 0, 14, 14.0), PULLOVER_INDEX, 0)
+            clock.advance(seconds)
+            return logged
+        }
+
         /** The pullover's set 1 logged (14 kg × 14, a record) and set 2 current: the states with a sheet over the set. */
         private suspend fun SessionWorld.afterFirstPulloverSet(): WorkoutSession {
             val s = atPullover()
@@ -212,6 +220,12 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             s = s.copy(exercises = s.exercises.mapIndexed { i, e -> e.copy(sets = e.sets.mapIndexed { j, set -> set.copy(record = (i to j) in records) }) })
             drafts.put(s)
             return s
+        }
+
+        /** The same, with the last exercise still to do (18 of 21 sets). */
+        private suspend fun SessionWorld.pendingSummary(): WorkoutSession {
+            val s = prototypeSummary()
+            return s.copy(exercises = s.exercises.mapIndexed { i, e -> if (i < 6) e else e.copy(sets = e.sets.map { it.copy(done = false, record = false) }) }).also { drafts.put(it) }
         }
 
         /** ResumoTreino · livre: 24 min, Supino inclinado com halteres and Crucifixo no cabo, 1.660 kg in 6 sets, no record. */
@@ -278,6 +292,25 @@ class SessionScreenshotTest(private val v: SessionVariant) {
                 clock.advance(60)
                 sessions.tick(logged)
             }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-001"), "execucao-treino-nao-iniciado", { w ->
+                val vm = WorkoutSessionViewModel(w.sessions).apply { tickerEnabled = false }
+                vm.load(MfpRoute.WorkoutSession(workoutId = PULL1, memberId = GUILHERME, exercise = PULLOVER_INDEX))
+                SessionScreen({ WorkoutSessionScreen(vm) })
+            }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-011"), "execucao-treino-pausado", session { sessions.toggleWorkout(resting(20)) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-004"), "execucao-treino-descanso-pausado", session { sessions.toggleRest(resting(20)) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-004"), "execucao-treino-descanso-ajustado", session { sessions.adjustRest(resting(2), 15) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-012"), "execucao-treino-sugestao-carga", session {
+                store.history[GUILHERME to PULLOVER] = listOf(listOf(12, 12, 12), listOf(12, 12, 12), listOf(13, 12, 12)).mapIndexed { i, reps ->
+                    ExerciseSession("s-tip-$i", LocalDate.of(2026, 11, 25).plusDays(i * 3L), "Puxar 1", reps.map { LoggedSet(it, 14.0) })
+                }.toMutableList()
+                atPullover()
+            }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-007"), "execucao-treino-ultimo", session {
+                var s = atPullover()
+                for (i in PULLOVER_INDEX..6) s = logAll(s, i)
+                sessions.goTo(s, 6)
+            }),
             SessionCase(listOf("RF-SAU-EXECUCAO-002"), "execucao-treino-peso-corporal", session {
                 val s = start(PULL1)
                 clock.advance(ELAPSED)
@@ -334,12 +367,9 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             }),
             // ResumoTreino
             SessionCase(listOf("RF-SAU-EXECUCAO-007", "RF-SAU-EXERCICIO-006", "RF-SAU-TREINO-007"), "resumo-treino-resumo", summary { prototypeSummary() }, sizes = all),
-            SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-incompleto", summary {
-                var s = prototypeSummary()
-                s = s.copy(exercises = s.exercises.mapIndexed { i, e -> if (i < 6) e else e.copy(sets = e.sets.map { it.copy(done = false, record = false) }) })
-                drafts.put(s)
-                s
-            }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-incompleto", summary(act = { askSave() }) { pendingSummary() }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-por-fazer", summary { pendingSummary() }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-corrigir", summary(act = { editSet(0, 0) }) { prototypeSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-008"), "resumo-treino-descartar", summary(SummaryDialog.Discard) { prototypeSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-salvo", summary(act = { save() }) { prototypeSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-009"), "resumo-treino-sem-rede", summary(act = { w -> w.archive.online = false; save() }) { prototypeSummary() }),
