@@ -17,7 +17,16 @@
 <style>
 .data-pull { display: flex; justify-content: center; padding: 4px 0 0; }
 .data-pull__puck { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--mfp-radius-full); background: var(--mfp-bg-surface); color: var(--mfp-text-primary); box-shadow: 0 2px 8px rgba(0,0,0,.14); }
-.data-progress-slot { min-height: 4px; margin: 0 16px; }
+/* A barra usa o respiro do topo: aparecer e sumir não empurra a lista */
+.data-progress-slot { position: relative; height: 4px; margin: 0 16px; }
+.data-progress-slot .mfp-progress { position: absolute; inset: 0 0 auto; }
+/* Como no 01: a partir de 840 px, lista e detalhe lado a lado (FamiliaAdaptativa, DEC-002) */
+.data-ld { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-layout-pane-gap, 24px); align-items: start; }
+.data-ld__detail { display: none; }
+@container proto (min-width: 840px) {
+  .data-ld { grid-template-columns: var(--mfp-size-list-pane, 360px) minmax(0, 1fr); }
+  .data-ld__detail { display: block; }
+}
 .data-scrolled .data-intro { display: none; }
 .data-scrolled .mfp-list { margin-top: -40px; }
 </style>
@@ -65,7 +74,7 @@
         </sc-if>
       </div>
 
-      <main class="{{bodyClass}}"><div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-3)">
+      <main class="{{bodyClass}}"><div class="data-ld"><section aria-label="Membros" style="display:flex;flex-direction:column;gap:var(--mfp-space-3);min-width:0">
         <sc-if value="{{announcement}}"><p class="mfp-visually-hidden" role="status">{{announcement}}</p></sc-if>
         <sc-if value="{{isPulling}}">
           <div class="data-pull" aria-hidden="true"><span class="data-pull__puck"><span class="mfp-spinner" aria-hidden="true"></span></span></div>
@@ -95,6 +104,20 @@
             </sc-for>
           </ul>
         </sc-if>
+        <!-- Sobre o app (RF-IDF-SOBRE-001): para todos que veem a tela, depois da lista, como em Familia e FamiliaAdaptativa -->
+            <a class="mfp-list-item" href="#">
+              <span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5v.5"></path></svg></span></span>
+              <span class="mfp-list-item__content"><span class="mfp-list-item__title">Sobre o app</span><span class="mfp-list-item__meta">Perguntas frequentes, termos e licenças</span></span>
+              <span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+            </a>
+      </section>
+          <section class="data-ld__detail" aria-label="Detalhe do membro">
+            <section class="mfp-empty-state" aria-labelledby="es-t">
+              <div class="mfp-empty-state__illustration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6"></path></svg></div>
+              <h2 class="mfp-empty-state__title" id="es-t">Escolha um membro</h2>
+              <p class="mfp-empty-state__body">O perfil aparece aqui, ao lado da lista.</p>
+            </section>
+          </section>
       </div></main>
 
       <div class="mfp-action-dock mfp-action-dock--with-tabbar" role="group" aria-label="Ação principal">
@@ -191,7 +214,8 @@ class Component extends DCLogic {
       { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade · gerenciado por você', ...kid }
     ];
     // RF-APP-DADOS-006: de volta de Adicionar membro, a Bia já aparece no lugar dela, sem esqueleto nem estado vazio
-    if (state === 'voltouDaCriacao') members.splice(1, 0, { init: 'B', avatar: av(1), name: 'Bia', meta: 'Convite compartilhado · aguardando', ...wait });
+    // (no fim: a lista segue a ordem de criação, com a própria pessoa em primeiro)
+    if (state === 'voltouDaCriacao') members.push({ init: 'B', avatar: av(1), name: 'Bia', meta: 'Convite compartilhado · aguardando', ...wait });
 
     const offline = ['semConexao', 'puxarSemConexao', 'acaoIndisponivel'].includes(state);
     const isFirstLoad = state === 'primeiraVez';
@@ -199,6 +223,7 @@ class Component extends DCLogic {
     const isPulling = state === 'puxando';
     const savedAt = '14:32';
     const snacks = {
+      voltouDaCriacao: 'Convite pronto para Bia. Vale até 15 de dezembro.',
       puxarSemConexao: 'Sem conexão. Os dados são de ' + savedAt,
       acaoIndisponivel: 'Sem conexão. Tente quando estiver online'
     };

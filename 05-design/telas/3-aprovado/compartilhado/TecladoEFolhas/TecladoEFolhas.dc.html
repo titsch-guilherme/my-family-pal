@@ -31,7 +31,7 @@
 .kf-rest .mfp-rest-timer__center { display: flex; align-items: baseline; gap: 12px; text-align: start; }
 .kf-rest .mfp-rest-timer__time { font-size: 24px; }
 .kf-rest .mfp-rest-timer__adjust { min-height: 44px; }
-.kf-options { list-style: none; margin: 0; padding: 0; }
+.kf-empty { display: flex; align-items: center; color: var(--mfp-text-secondary); }
 .kf-set { font: 400 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin: 0; }
 @container proto (min-width: 840px) {
   .kf-sheet-wrap { left: auto; top: 0; width: 400px; }
@@ -42,6 +42,23 @@
   .kf-drag { transform: none; }
   .kf-scrim--drag { opacity: 1; }
 }
+/* Receita por baixo da folha: cópia de Receitas (`acoes`), dona da tela */
+.proto-shell__body > * { flex-shrink: 0; }
+.sx-stack { display: flex; flex-direction: column; gap: var(--mfp-space-3); min-width: 0; }
+.sx-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+@container proto (min-width: 840px) { .sx-split { grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr); align-items: start; } }
+.sx-dock { display: flex; gap: 10px; align-items: center; width: 100%; }
+.sx-dock .mfp-button--primary { flex: 1; }
+@container proto (min-width: 600px) { .sx-dock { justify-content: flex-end; } .sx-dock .mfp-button--primary { flex: none; min-width: 280px; } }
+.sx-panel { display: flex; flex-direction: column; gap: var(--mfp-space-3); padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); }
+.sx-panel h2, .sx-panel h3 { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); }
+.sx-note { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.sx-big { margin: 0; font: 600 34px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+.sx-big small { font: 500 14px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin-left: 4px; }
+.sx-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+/* iPhone: o teclado numérico não tem tecla de avançar (DEC-632) */
+.kf-next { display: flex; justify-content: flex-end; flex: none; padding: 0 8px; background: var(--mfp-bg-subtle); border-top: 1px solid var(--mfp-border-default); }
+.kf-next + .kb { border-top: 0; padding-top: 4px; height: 247px; }
 </style>
 </helmet>
 <div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
@@ -65,14 +82,17 @@
       </sc-for>
     </nav>
     <div class="proto-shell__main">
+      <sc-if value="{{isRecipe}}">
+      <header class="mfp-top-bar mfp-top-bar--large proto-center"><a class="mfp-icon-button mfp-icon-button--outline" href="#" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a><div class="mfp-top-bar__titles"><p class="mfp-top-bar__overline">Alimentação</p><h1 class="mfp-top-bar__title">Frango ao curry com arroz</h1></div><a class="mfp-icon-button" href="#" aria-label="Mais ações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></header><main class="mfp-screen__body proto-shell__body proto-center" style="gap: var(--mfp-space-4);"><div class="sx-split"><div class="sx-stack"><div class="mfp-banner mfp-banner--warning"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin: 0px;">Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme.</p></div></div><section class="sx-panel"><div class="sx-row"><p class="sx-big">620<small>kcal por porção</small></p><span class="sx-note">rende 4</span></div><div class="mfp-macro-split"><div class="mfp-macro-split__donut" role="img" aria-label="Carboidrato 43%, proteína 29%, gordura 28% das calorias" style="--mfp-split-carbs: 43; --mfp-split-protein: 29;"></div><dl class="mfp-macro-split__legend"><dt class="is-carboidrato">Carboidrato</dt><dd>43%</dd><dd>65 g</dd><dt class="is-proteina">Proteína</dt><dd>29%</dd><dd>43 g</dd><dt class="is-gordura">Gordura</dt><dd>28%</dd><dd>19 g</dd></dl></div></section><p class="sx-note">4 porções · 40 min · Para Almoço e jantar</p></div><div class="sx-stack"><section class="sx-panel"><h2>Ingredientes</h2><ul class="mfp-list"><li><a class="mfp-list-item mfp-list-item--interactive" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Peito de frango</span><span class="mfp-list-item__meta">500 g</span></span><span class="mfp-list-item__trailing">825 kcal</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Arroz branco cru</span><span class="mfp-list-item__meta">1 xícara · 185 g</span></span><span class="mfp-list-item__trailing">670 kcal</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Leite de coco</span><span class="mfp-list-item__meta">200 mL</span></span><span class="mfp-list-item__trailing">380 kcal</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Creme de leite</span><span class="mfp-list-item__meta">1 caixinha · 200 g</span></span><span class="mfp-list-item__trailing">400 kcal</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Cebola</span><span class="mfp-list-item__meta">1 grande · 175 g</span></span><span class="mfp-list-item__trailing">70 kcal</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Curry em pó</span><span class="mfp-list-item__meta">1 colher de sopa · 6 g</span></span><span class="mfp-list-item__trailing">20 kcal</span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Azeite</span><span class="mfp-list-item__meta">1 colher de sopa · 13 g</span></span><span class="mfp-list-item__trailing">115 kcal</span></a></li></ul></section><section class="sx-panel"><h2>Modo de preparo</h2><p class="sx-note">1. Doure a cebola no azeite. 2. Junte o frango em cubos e o curry. 3. Acrescente o leite de coco e cozinhe 15 min. 4. Sirva com o arroz.</p></section><section class="sx-panel"><h2>Nutrientes por porção</h2><dl class="mfp-nutrition-facts"><dt class="is-core">Calorias</dt><dd class="is-core">620 kcal</dd><dt class="is-core">Carboidrato</dt><dd class="is-core">65 g</dd><dt class="is-child">Fibras</dt><dd class="is-child">2,1 g</dd><dt class="is-core">Proteína</dt><dd class="is-core">43 g</dd><dt class="is-core">Gordura</dt><dd class="is-core">19 g</dd><dt class="is-child">Saturada</dt><dd class="is-child">11 g</dd><dt class="is-partial">Sódio</dt><dd>310 mg</dd></dl><p class="mfp-nutrition-facts__note">* Parcial: 1 ingrediente sem este dado (Curry em pó)</p></section></div></div></main><div class="mfp-action-dock" role="group" aria-label="Ação principal"><div class="sx-dock"><a class="mfp-button mfp-button--primary mfp-button--lg" href="#">Registrar no diário</a></div></div></sc-if>
+      <sc-if value="{{hasTopBar}}">
       <header class="mfp-top-bar">
-        <button type="button" class="mfp-icon-button" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+        <button type="button" class="mfp-icon-button mfp-icon-button--outline" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
         <div class="mfp-top-bar__titles"><h1 class="mfp-top-bar__title">{{title}}</h1></div>
       </header>
-      <main class="mfp-screen__body proto-shell__body"><div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-4)">
+      <main class="mfp-screen__body proto-shell__body"><div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-5)">
         <sc-if value="{{isForm}}">
-          <sc-if value="{{showIntro}}"><p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.</p></sc-if>
           <div class="mfp-field"><span class="mfp-field__label">Nome</span><div class="{{nameCls}}">{{nameValue}}</div><p class="mfp-field__help">Obrigatório. Até 60 caracteres.</p></div>
+          <label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="checkbox" id="dependente"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">É dependente</span><span class="mfp-checkbox__description">Menor de idade; você gerencia o perfil com total autonomia</span></span></label><div class="mfp-banner mfp-banner--info" aria-live="polite"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Convite por link</p><p class="mfp-banner__body">Você envia o link pelo app que preferir (WhatsApp, SMS, e-mail ou outro). A pessoa entra com a conta Google dela.</p></div></div>
         </sc-if>
         <sc-if value="{{isWorkout}}">
           <div class="mfp-set-table" role="table" aria-label="Séries de Pullover com halter"><div class="mfp-set-table__head" role="row"><span role="columnheader">Série</span><span role="columnheader">kg</span><span role="columnheader">Repetições</span><span role="columnheader"><span class="mfp-visually-hidden">Feita</span></span></div>
@@ -85,16 +105,17 @@
           <ul class="mfp-list" aria-label="Membros da família"><sc-for list="{{members}}" as="m"><li><a class="mfp-list-item" href="#"><span class="mfp-list-item__leading"><span class="{{m.avatar}}" aria-hidden="true">{{m.init}}</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">{{m.name}}</span><span class="mfp-list-item__meta">{{m.meta}}</span></span></a></li></sc-for></ul>
         </sc-if>
       </div></main>
+      </sc-if>
       <sc-if value="{{isWorkout}}"><section class="mfp-rest-timer kf-rest" role="timer" aria-live="off" aria-label="Descanso: faltam 58 segundos" style="--mfp-rest-value:.97"><div class="mfp-rest-timer__center"><p class="mfp-rest-timer__label">Descanso</p><p class="mfp-rest-timer__time">00:58</p></div><button type="button" class="mfp-rest-timer__adjust" aria-label="Pular descanso">Pular</button></section></sc-if>
-      <sc-if value="{{showDock}}"><div class="mfp-action-dock" role="group" aria-label="Ação principal"><button type="button" class="mfp-button mfp-button--primary mfp-button--lg">{{primary}}</button></div></sc-if>
-      <sc-if value="{{kbBelowScreen}}"><sc-if value="{{kbText}}"><div class="kb" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="kb-space"></span></div></sc-if><sc-if value="{{kbNum}}"><div class="kb kb--num" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></sc-if></sc-if>
+      <sc-if value="{{showDock}}"><div class="mfp-action-dock" role="group" aria-label="Ação principal"><button type="button" class="mfp-button mfp-button--primary mfp-button--lg" disabled="{{primaryOff}}"><sc-if value="{{isForm}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg></sc-if>{{primary}}</button></div></sc-if>
+      <sc-if value="{{kbBelowScreen}}"><sc-if value="{{kbText}}"><div class="kb" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="kb-space"></span></div></sc-if><sc-if value="{{kbNext}}"><div class="kf-next"><button type="button" class="mfp-button mfp-button--text">Próximo</button></div></sc-if><sc-if value="{{kbNum}}"><div class="kb kb--num" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></sc-if></sc-if>
     </div>
    </div>
     <sc-if value="{{isSheet}}">
       <div class="{{scrimCls}}"></div>
       <div class="{{wrapCls}}">
         <sc-if value="{{isRename}}"><section class="mfp-sheet" role="dialog" aria-modal="true" aria-label="Renomear a família"><span class="mfp-sheet__handle" aria-hidden="true"></span><div class="mfp-sheet__header"><h2 class="mfp-sheet__title">Renomear a família</h2><button type="button" class="mfp-icon-button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><div class="mfp-field"><span class="mfp-field__label">Nome da família</span><div class="mfp-field__input kf-field">Família de Guilherme</div></div><div class="mfp-sheet__actions"><button type="button" class="mfp-button mfp-button--primary mfp-button--lg">Salvar</button></div></section></sc-if>
-        <sc-if value="{{isOptions}}"><section class="mfp-sheet" role="dialog" aria-modal="true" aria-label="Pedro"><span class="mfp-sheet__handle" aria-hidden="true"></span><div class="mfp-sheet__header"><h2 class="mfp-sheet__title">Pedro</h2><button type="button" class="mfp-icon-button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div><ul class="kf-options"><li><a class="mfp-list-item" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Compartilhar de novo</span></span></a></li><li><a class="mfp-list-item" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Editar nome</span></span></a></li><li><a class="mfp-list-item" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Cancelar convite</span></span></a></li></ul></section></sc-if>
+        <sc-if value="{{isOptions}}"><section class="mfp-sheet" role="dialog" aria-modal="true" aria-labelledby="ra-t"><span class="mfp-sheet__handle" aria-hidden="true"></span><div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="ra-t">Frango ao curry com arroz</h2><button class="mfp-icon-button" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div><ul class="mfp-list"><li><a class="mfp-list-item mfp-list-item--interactive" href="#"><span class="mfp-list-item__leading"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"></path></svg></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Editar</span></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="#"><span class="mfp-list-item__leading"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Registrar no diário</span></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="#"><span class="mfp-list-item__leading"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Marcar como favorita</span></span></a></li><li><a class="mfp-list-item mfp-list-item--interactive" href="#" style="color: var(--mfp-danger-fg);"><span class="mfp-list-item__leading"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Excluir</span></span></a></li></ul></section></sc-if>
         <sc-if value="{{kbInSheet}}"><sc-if value="{{kbText}}"><div class="kb" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="kb-space"></span></div></sc-if><sc-if value="{{kbNum}}"><div class="kb kb--num" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></sc-if></sc-if>
       </div>
     </sc-if>
@@ -140,17 +161,21 @@ class Component extends DCLogic {
       ['formulario', 'Formulário sem teclado: ação principal no rodapé'],
       ['formularioTeclado', 'Teclado aberto: a ação sobe e o campo fica visível'],
       ['treinoTeclado', 'Treino: campo da série, descanso em uma linha e ação acima do teclado'],
+      ['treinoTecladoIphone', 'iPhone: barra com "Próximo" sobre o teclado numérico'],
       ['folha', 'Folha aberta'],
       ['folhaArrastando', 'Folha sendo arrastada para fechar'],
       ['folhaTeclado', 'Folha com campo: sobe inteira com o teclado']
     ];
+    const isWorkout = state.startsWith('treinoTeclado');
+    const isSheet = state.startsWith('folha');
+    const isRecipe = state === 'folha' || state === 'folhaArrastando';
     const tabs = [
       { id: 'home', label: 'Início', module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
       { id: 'food', label: 'Alimentação', module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
       { id: 'health', label: 'Saúde', module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
       { id: 'ai', label: 'Assistente', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
       { id: 'family', label: 'Família', module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
-    ].map((t) => ({ ...t, current: t.id === (state === 'treinoTeclado' ? 'health' : 'family') ? 'page' : 'false',
+    ].map((t) => ({ ...t, current: t.id === (isWorkout ? 'health' : (isRecipe ? 'food' : 'family')) ? 'page' : 'false',
       // O convite da Ana expirou: Família leva o selo "1" (RF-APP-NAV-006, DEC-036), como no app
       badge: t.id === 'family' && true ? '1' : '', badgeText: t.id === 'family' && true ? '1 convite falhou' : '' }));
     const av = (n) => 'mfp-avatar mfp-avatar--tone-' + n;
@@ -161,8 +186,6 @@ class Component extends DCLogic {
       { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade · gerenciado por você' }
     ];
     const isForm = state === 'formulario' || state === 'formularioTeclado';
-    const isWorkout = state === 'treinoTeclado';
-    const isSheet = state.startsWith('folha');
     const touch = size !== 'large'; // no computador não há teclado na tela
     const typing = state === 'formularioTeclado';
     return {
@@ -171,15 +194,15 @@ class Component extends DCLogic {
       onState: (e) => this.setState({ state: e.target.value }),
       tbc: isWorkout ? 'APP-P-11' : '',
       title: isForm ? 'Adicionar membro' : (isWorkout ? 'Pullover com halter' : 'Família'),
-      isForm, isWorkout, isSheet, isList: isSheet,
-      showIntro: !typing,
-      nameCls: 'mfp-field__input' + (typing ? ' kf-field' : ''), nameValue: typing ? 'Bia' : '',
+      isForm, isWorkout, isSheet, isRecipe, hasTopBar: !isRecipe, isList: isSheet && !isRecipe,
+      nameCls: 'mfp-field__input' + (typing ? ' kf-field' : ' kf-empty'), nameValue: typing ? 'Bia' : 'Como a família vai ver',
       showDock: isForm || isWorkout,
-      primary: isForm ? 'Adicionar membro' : 'Registrar série',
+      primary: isForm ? 'Compartilhar convite' : 'Registrar série', primaryOff: state === 'formulario',
+      kbNext: touch && state === 'treinoTecladoIphone',
       kbBelowScreen: touch && (typing || isWorkout),
       kbText: typing || state === 'folhaTeclado', kbNum: isWorkout,
       kbInSheet: touch && state === 'folhaTeclado',
-      isRename: state === 'folhaTeclado', isOptions: state === 'folha' || state === 'folhaArrastando',
+      isRename: state === 'folhaTeclado', isOptions: isRecipe,
       scrimCls: 'kf-scrim' + (state === 'folhaArrastando' ? ' kf-scrim--drag' : ''),
       wrapCls: 'kf-sheet-wrap' + (state === 'folhaArrastando' ? ' kf-drag' : '')
     };

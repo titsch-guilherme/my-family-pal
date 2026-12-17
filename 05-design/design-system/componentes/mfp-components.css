@@ -492,7 +492,7 @@ a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { backg
 }
 .mfp-nav-rail__section:hover { background-color: var(--mfp-state-hover); }
 .mfp-nav-rail__section:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: -2px; }
-.mfp-nav-rail__section[aria-current="page"] { color: var(--mfp-text-primary); font-weight: 700; }
+.mfp-nav-rail__section[aria-current="page"] { color: var(--mfp-text-primary); background-color: var(--mfp-bg-subtle); font-weight: 700; }
 
 /* ---------------------------------------------------------------- SegmentedControl e Tabs */
 
