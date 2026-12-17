@@ -61,12 +61,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Primeira vez no aparelho | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SkeletonTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 Primeira vez no aparelho | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 Primeira vez no aparelho | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E7 | passou |
-| C02 Primeira vez no aparelho | web | screenshot | N/A — o roteiro de captura do 00 ainda não tem item para o estado `primeiraVez` de DadosEConexao (dono: design); pendente | — | — | pendente |
+| C02 Primeira vez no aparelho | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json` | Local (Chromium) | E8 | passou |
 | C03 Primeira vez com movimento reduzido | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C03 Primeira vez com movimento reduzido | ios | mockado (SwiftUI + ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfAppDadosSkeletonAnd006Tests.swift` | Local (swift test, macOS) | E7 | passou |
 | C03 Primeira vez com movimento reduzido | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SkeletonTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C03 Primeira vez com movimento reduzido | web | mockado (React + gateway em memória) | `codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx` | Local (Vitest) | E7 | passou |
-| C03 Primeira vez com movimento reduzido | web | screenshot | N/A — o roteiro de captura do 00 ainda não tem item para o estado `primeiraVez` com movimento reduzido (dono: design); pendente | — | — | pendente |
+| C03 Primeira vez com movimento reduzido | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json` | Local (Chromium) | E8 | passou |
 | C04 Carga rápida não pisca | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C04 Carga rápida não pisca | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SkeletonTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C04 Carga rápida não pisca | web | unitário (Vitest) | `codigo/pacotes/ui-web/tests/skeleton.test.tsx` | Local (Vitest) | E7 | passou |
@@ -89,6 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-14 | `7a9278b92` | Local (swift test, macOS) | passou | PR do iOS do lote 1 (branch `claude/project-thread-uf5doc`); `auditoria_dev.py testes --executar`: app-ios core 86, family 163, goals 91; `scripts/verify.sh` verde fora do `LaunchTests` do Account, que lê o Info.plist gerado pelo XcodeGen |
 | E6 | 2026-12-14 | `bdaa0541f` | Local (swift test, macOS) | passou | PR do iOS do lote 1: family `RfAppDadosSkeletonAnd006Tests` 10, goals `RfAppDados006Tests` 8 (C01 do 001 mockado; C02 e C03 do 006 unitários) |
 | E7 | 2026-12-17 | `b802ca6c` | Local macOS: Vitest e Chromium, Gradle JVM (Android) e swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#256; web 620 testes, Android 581, iOS 359 (86 + 168 + 92 + 13 de captura); nenhuma falha |
+| E8 | 2026-12-17 | `3b5b1945` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: family 157 e ui-web 77 testes; captura `dados-primeira-vez`, com movimento reduzido |
 
 ## 3. RNF verificados junto
 

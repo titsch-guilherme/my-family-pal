@@ -746,12 +746,7 @@
           "compact"
         ]
       },
-      "como_chegar": "Família → Adicionar membro",
-      "so_evidencia": [
-        "web",
-        "and",
-        "ios"
-      ]
+      "como_chegar": "Família → Adicionar membro"
     },
     {
       "id": "tela-formulario-teclado",
@@ -807,12 +802,7 @@
           "compact"
         ]
       },
-      "como_chegar": "Família → opções do Pedro",
-      "so_evidencia": [
-        "web",
-        "and",
-        "ios"
-      ]
+      "como_chegar": "Família → opções do Pedro"
     },
     {
       "id": "tela-folha-arrastando",
