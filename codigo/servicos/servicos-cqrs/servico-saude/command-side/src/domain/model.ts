@@ -163,6 +163,10 @@ export interface Session extends DocBase<'SESSION'> {
   /** Member who registered (RN-SAU-EXECUCAO-011). */
   readonly recordedBy: string;
   readonly lastActivityAt: string;
+  /** Paused time already over, in seconds: out of the duration (RN-SAU-EXECUCAO-014). */
+  readonly pausedSeconds?: number;
+  /** Start of the pause now running; null or absent while the workout runs. */
+  readonly pausedAt?: string | null;
   /** Draft revision (web-app sends the whole draft, RN-SAU-EXECUCAO-010). */
   readonly revision: number;
   /** Active plan when the session was saved and the cycle position it fulfilled (RN-SAU-TREINO-010). */
