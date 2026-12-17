@@ -29,8 +29,11 @@ import javax.inject.Inject
 /** Overlay of the Treinos screen: one sheet or dialog at a time. */
 sealed interface PlanOverlay {
     data class Actions(val exerciseId: String) : PlanOverlay
-    /** Editing the targets of one exercise: text of each cell while typing, the rest and "Aplicar às séries seguintes". */
-    data class Sets(val exerciseId: String, val loads: List<String>, val reps: List<String>, val rest: String, val applyToNext: Boolean = false, val current: Int = 0, val focused: Boolean = false) : PlanOverlay
+    /**
+     * Editing the targets of one exercise: text of each cell while typing, the rest and "Aplicar às séries seguintes".
+     * [saving] while they are sent: the sheet does not close (RN-APP-TELA-006).
+     */
+    data class Sets(val exerciseId: String, val loads: List<String>, val reps: List<String>, val rest: String, val applyToNext: Boolean = false, val current: Int = 0, val focused: Boolean = false, val saving: Boolean = false) : PlanOverlay
     data class Swap(val exerciseId: String, val suggestions: List<Exercise>) : PlanOverlay
     data object PlanMenu : PlanOverlay
     /** Copy of the plan, or of one workout when [workoutId] is given ("Copiar para…" of the workout actions). */
@@ -189,7 +192,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     private fun setsOf(e: WorkoutExercise) = PlanOverlay.Sets(e.id, e.sets.map { it.loadKg?.let(::plain).orEmpty() }, e.sets.map { (it.reps ?: it.durationSeconds)?.toString().orEmpty() }, clock(e.restSeconds))
 
     /** Something in the sets sheet is not as the workout has it: a value, a set added or removed, the "apply" box (DEC-631). */
-    fun setsChanged(o: PlanOverlay.Sets, e: WorkoutExercise): Boolean = setsOf(e) != o.copy(current = 0, focused = false)
+    fun setsChanged(o: PlanOverlay.Sets, e: WorkoutExercise): Boolean = setsOf(e) != o.copy(current = 0, focused = false, saving = false)
 
     private fun editSetsOverlay(change: (PlanOverlay.Sets) -> PlanOverlay.Sets) = edit { s -> (s.overlay as? PlanOverlay.Sets)?.let { s.copy(overlay = change(it)) } ?: s }
 
@@ -209,6 +212,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     fun saveSets() {
         val s = ui ?: return
         val o = s.overlay as? PlanOverlay.Sets ?: return
+        if (o.saving) return
         val e = s.exercise(o.exerciseId) ?: return
         val day = s.day ?: return
         val byDuration = e.sets.any { it.durationSeconds != null } && e.sets.none { it.reps != null }
@@ -217,10 +221,13 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             SetTarget(reps = if (byDuration) null else value, durationSeconds = if (byDuration) value else null, loadKg = o.loads[i].replace(',', '.').trim().toDoubleOrNull())
         }
         val rest = parseRest(o.rest) ?: e.restSeconds
+        editSetsOverlay { it.copy(saving = true) }
         viewModelScope.launch {
             if (workouts.updateSets(day.id, e.id, sets, rest) is MfpResult.Success) {
                 edit { it.copy(overlay = null) }
                 refresh()
+            } else {
+                editSetsOverlay { it.copy(saving = false) }
             }
         }
     }

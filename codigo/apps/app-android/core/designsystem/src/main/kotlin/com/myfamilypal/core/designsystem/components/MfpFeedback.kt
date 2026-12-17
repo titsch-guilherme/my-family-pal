@@ -612,7 +612,12 @@ fun MfpSheet(
         scrimColor = if (dimBehind) c.scrim.copy(alpha = c.scrim.alpha * veilWhileDragged(state, finger)) else Color.Transparent,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         // mfp-sheet: padding 8 20 24, gap 16; mfp-sheet__handle 36 × 4, border-control, 4 above and below.
-        dragHandle = { Box(Modifier.then(watch).padding(top = 12.dp, bottom = 4.dp).size(36.dp, 4.dp).background(c.borderControl, RoundedCornerShape(2.dp))) },
+        // The whole row is watched, not only the handle: the sheet also drags from beside it.
+        dragHandle = {
+            Box(Modifier.fillMaxWidth().then(watch).padding(top = 12.dp, bottom = 4.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(36.dp, 4.dp).background(c.borderControl, RoundedCornerShape(2.dp)))
+            }
+        },
     ) {
         CompositionLocalProvider(LocalMfpTypedFields provides typed) {
             Column(Modifier.heightIn(max = tallest).fillMaxWidth().then(watch).padding(top = 16.dp, bottom = 24.dp)) {

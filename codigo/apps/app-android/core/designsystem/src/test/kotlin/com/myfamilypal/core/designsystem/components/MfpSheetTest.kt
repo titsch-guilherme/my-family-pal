@@ -156,6 +156,23 @@ class MfpSheetTest {
         assertEquals(0, closed)
     }
 
+    @Test fun `(RF-APP-TELA-002) C06 A pergunta espera soltar o dedo tambem ao lado da alca`() {
+        openRename()
+        field().performClick()
+        field().performTextReplacement("Família Souza")
+        val title = compose.onNodeWithText("Pedro").fetchSemanticsNode().boundsInWindow
+        val sheet = compose.onAllNodes(isDialog()).onFirst()
+        // 31 dp above the title: the row of the handle, near the left edge.
+        sheet.performTouchInput { down(Offset(60f, title.top - 62f)); repeat(10) { moveBy(Offset(0f, 60f)) } }
+        compose.waitForIdle()
+        assertTrue(compose.onNodeWithText("Pedro").fetchSemanticsNode().positionInWindow.y > title.top + 100, "a folha segue o dedo")
+        compose.onNodeWithText("Descartar o que você mudou?").assertDoesNotExist()
+        sheet.performTouchInput { up() }
+        compose.waitForIdle()
+        compose.onNodeWithText("Descartar o que você mudou?").assertExists()
+        assertEquals(0, closed)
+    }
+
     @Test fun `(RF-APP-TELA-002) C06 Sem mudanca fecha direto`() {
         openRename()
         field().performClick()
