@@ -128,6 +128,7 @@ const SUMMARY_STATES = ['resumo', 'porFazer', 'corrigir', 'incompleto', 'descart
 const RESTING: Readonly<Record<string, ActiveSession['rest']>> = {
   descanso: { endsAt: NOW + 58_000, totalSeconds: 60, exercise: 3 },
   historico: { endsAt: NOW + 58_000, totalSeconds: 60, exercise: 3 },
+  primeiraVez: { endsAt: NOW + 58_000, totalSeconds: 60, exercise: 3 },
   descansoFim: { endsAt: NOW - 1000, totalSeconds: 60, exercise: 3 },
   pausado: { endsAt: NOW + 40_000, totalSeconds: 60, exercise: 3, paused: { leftMs: 40_000, by: 'workout' } },
   descansoPausado: { endsAt: NOW + 40_000, totalSeconds: 60, exercise: 3, paused: { leftMs: 40_000, by: 'rest' } },
@@ -169,6 +170,11 @@ function pullInProgress(variant: string): ActiveSession {
   } else if (variant in RESTING || AFTER_FIRST_SET.includes(variant)) {
     list[3] = { ...list[3]!, sets: [done({ reps: 14, loadKg: 14 }, 0), { reps: 12, loadKg: 14 }, { reps: 12, loadKg: 14 }] };
     rest = RESTING[variant] ?? null;
+    if (variant === 'primeiraVez') {
+      // Never done before: no best to beat, no 1RM and no note from last time (RF-SAU-EXERCICIO-006 C03).
+      const { lastNote: _note, oneRm: _oneRm, best: _best, ...pullover } = list[3]!;
+      list[3] = pullover;
+    }
   }
   const stale = variant === 'retomar';
   // "Puxar 1, hoje às 7:42. Você registrou 9 de 21 séries." (more than 6 hours without activity).
@@ -355,7 +361,7 @@ export const createFakeSessionState = (variant: string | null = null, summary = 
   drafts: [],
   finished: [],
   discarded: [],
-  history: new Map(variant && variant !== 'historico' ? [['dumbbell-pullover', variant === 'sugestaoCarga' ? sessionsAt(14, [12, 12, 12], [12, 12, 12], [13, 12, 12]) : sessionsAt(14, [12, 12, 12, 10], [12, 12, 12])]] : []),
+  history: new Map(variant && variant !== 'historico' && variant !== 'primeiraVez' ? [['dumbbell-pullover', variant === 'sugestaoCarga' ? sessionsAt(14, [12, 12, 12], [12, 12, 12], [13, 12, 12]) : sessionsAt(14, [12, 12, 12, 10], [12, 12, 12])]] : []),
   offline: variant === 'semRede',
 });
 

@@ -10,7 +10,7 @@ import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } 
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import type { PlanOverview } from '../../../application/library-use-cases.ts';
 import { useLibraryUseCases, useProtoState, useProtoTyped, useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
-import { blocksOf, cycleCount, editedMinutes, estimateMinutes, makeSuperset, moveCyclePosition, moveExercise, moveExerciseTo, newWorkoutExercise, nextInWeek, removeExercise, supersetRestSeconds, swapExercise, undoSuperset, weekOf, WEEKDAYS, workoutMuscles } from '../../../domain/plan.ts';
+import { blocksOf, cycleCount, editedMinutes, estimateMinutes, makeSuperset, moveCyclePosition, moveExercise, moveExerciseBeside, newWorkoutExercise, nextInWeek, removeExercise, supersetRestSeconds, swapExercise, undoSuperset, weekOf, WEEKDAYS, workoutMuscles } from '../../../domain/plan.ts';
 import { doneExerciseCount, type ActiveSession } from '../../../domain/session.ts';
 import type { ExerciseSummary, Household, Member, Plan, PlanDay, Weekday, Workout, WorkoutExercise } from '../../../domain/workouts.ts';
 import { BodyMapIcon, ClockIcon, ExerciseArt, HandleIcon, LinkIcon, LoadState, MembersHeader, MoreIcon, PlanIcon, PlusIcon, SearchIcon, TrashIcon, EditIcon, CopyIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
@@ -19,9 +19,11 @@ import { CopyDialog, ExerciseActionsSheet, MusclesSheet, SetsSheet, SupersetShee
 import { t } from './texts.ts';
 
 const ROOT = routes.workouts.root();
-const DAY_STATES = ['dia', 'acoes', 'series', 'trocar', 'removido', 'sessaoAberta', 'acoesTreino'];
+const DAY_STATES = ['dia', 'arrastar', 'acoes', 'series', 'trocar', 'removido', 'sessaoAberta', 'acoesTreino'];
 /** The day the prototype's day states show: Dia 3, Pernas 1 (TreinosPlano r09). */
 const PROTO_DAY = 3;
+/** Prototype state `arrastar`: "Mesa flexora", the fourth exercise of the day, dragged above "Leg press 45°". */
+const PROTO_DRAG: Drag = { from: 3, beside: 1, side: 'before' };
 
 type Overlay =
   | { readonly kind: 'actions' | 'sets' | 'swap' | 'superset'; readonly index: number }
@@ -432,7 +434,7 @@ export function PlanPage() {
                     <MoreIcon />
                   </button>
                 </div>
-                <DayExercises exercises={exercises} open={(index) => `${sessionHref(workout.workoutId)}&exercise=${index + 1}`} onMenu={(index) => setOverlay({ kind: 'actions', index })} onUndo={(group) => void commit(undoSuperset(exercises, group))} onMove={(from, to) => void commit(moveExerciseTo(exercises, from, to))} />
+                <DayExercises exercises={exercises} open={(index) => `${sessionHref(workout.workoutId)}&exercise=${index + 1}`} onMenu={(index) => setOverlay({ kind: 'actions', index })} onUndo={(group) => void commit(undoSuperset(exercises, group))} onOrder={(next) => void commit(next)} lifted={proto === 'arrastar' ? PROTO_DRAG : undefined} />
                 <Link to={libraryHref({ add: workout.workoutId, ...(position !== null ? { day: String(position + 1) } : {}) })} className="mfp-button mfp-button--outline">
                   <PlusIcon />
                   {t.workouts.addExercise}
@@ -671,18 +673,56 @@ function DayNumber(props: { readonly n: number; readonly small?: string }) {
  * `flat` (the workout form): one row per exercise, supersets are made and undone in the day view; `plainArt`: the
  * generic art of the form instead of the equipment's.
  */
-function DayExercises(props: { readonly exercises: ReadonlyArray<WorkoutExercise>; readonly onMenu: (index: number) => void; readonly onUndo: (group: number) => void; readonly onMove: (from: number, to: number) => void; readonly flat?: boolean; readonly plainArt?: boolean; readonly open?: (index: number) => string }) {
+/** An exercise being dragged, and the one it would land next to. */
+interface Drag {
+  readonly from: number;
+  readonly beside: number;
+  readonly side: 'before' | 'after';
+}
+
+function DayExercises(props: { readonly exercises: ReadonlyArray<WorkoutExercise>; readonly onMenu: (index: number) => void; readonly onUndo: (group: number) => void; readonly onOrder: (exercises: WorkoutExercise[]) => void; readonly lifted?: Drag | undefined; readonly flat?: boolean; readonly plainArt?: boolean; readonly open?: (index: number) => string }) {
   const { exercises } = props;
-  const [drag, setDrag] = useState<number | null>(null);
+  const [drag, setDrag] = useState<Drag | null>(props.lifted ?? null);
+  // The browser cancels a drag whose source changes while it starts: the card lifts right after.
+  const [lifted, setLifted] = useState(!!props.lifted);
+  const lift = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const hovered = useRef<number | null>(null);
+  useEffect(() => () => clearTimeout(lift.current), []);
+  // While dragging, the list shows the order it will have: the dashed place moves with the pointer (RF-SAU-TREINO-012 C01).
+  const order = drag ? moveExerciseBeside(exercises, drag.from, drag.beside, drag.side) : exercises;
+  const indexOf = (e: WorkoutExercise) => exercises.indexOf(e);
+  const start = (index: number) => (ev: DragEvent) => {
+    // Our own card shows what is being dragged, so the browser's copy of the row is hidden; Firefox only drags with data.
+    ev.dataTransfer?.setData('text/plain', exercises[index]!.exerciseName);
+    ev.dataTransfer?.setDragImage?.(document.createElement('span'), 0, 0);
+    hovered.current = null;
+    setDrag({ from: index, beside: index, side: 'before' });
+    lift.current = setTimeout(() => setLifted(true), 0);
+  };
+  const over = (index: number) => (ev: DragEvent) => {
+    ev.preventDefault();
+    if (!drag || hovered.current === index) return;
+    hovered.current = index;
+    if (index === drag.from) return;
+    const at = order.indexOf(exercises[index]!);
+    setDrag({ from: drag.from, beside: index, side: at > order.indexOf(exercises[drag.from]!) ? 'after' : 'before' });
+  };
+  const end = () => {
+    clearTimeout(lift.current);
+    setLifted(false);
+    setDrag(null);
+  };
+  const drop = (ev: DragEvent) => {
+    ev.preventDefault();
+    end();
+    if (drag && order.some((e, i) => e !== exercises[i])) props.onOrder([...order]);
+  };
+  const dragProps = (index: number) => ({ draggable: true, onDragStart: start(index), onDragOver: over(index), onDragEnd: end });
+  const isLifted = (index: number) => lifted && drag?.from === index;
   const row = (i: number, handle: boolean) => {
     const e = exercises[i]!;
-    return (
-      <li
-        key={`${e.exerciseId}-${i}`}
-        className="tp-ex__item"
-        data-index={i}
-        {...(handle ? { draggable: true, onDragStart: () => setDrag(i), onDragOver: (ev: DragEvent) => ev.preventDefault(), onDrop: (ev: DragEvent) => { ev.preventDefault(); if (drag !== null) props.onMove(drag, i); setDrag(null); } } : {})}
-      >
+    const content = (
+      <>
         {handle ? <HandleIcon /> : null}
         <ExerciseArt equipment={props.plainArt ? 'barbell' : e.equipment} />
         {props.open ? (
@@ -700,29 +740,25 @@ function DayExercises(props: { readonly exercises: ReadonlyArray<WorkoutExercise
         <button type="button" className={`${iconButtonClass()} tp-ex__menu`} aria-label={t.workouts.exerciseActions(e.exerciseName)} onClick={() => props.onMenu(i)}>
           <MoreIcon />
         </button>
+      </>
+    );
+    const up = handle && isLifted(i);
+    return (
+      <li key={`${e.exerciseId}-${i}`} className={up ? 'tp-drop' : 'tp-ex__item'} data-index={i} {...(handle ? dragProps(i) : {})}>
+        {up ? <div className="tp-ex__item tp-ex__item--lifted">{content}</div> : content}
       </li>
     );
   };
   return (
-    <ul className="tp-ex" aria-label={t.workouts.dayExercises}>
-      {(props.flat ? exercises.map((_, i) => [i]) : blocksOf(exercises)).map((block) => {
+    <ul className="tp-ex" aria-label={t.workouts.dayExercises} onDrop={drop} onDragOver={(ev) => ev.preventDefault()}>
+      {(props.flat ? order.map((_, i) => [i]) : blocksOf(order)).map((positions) => {
+        const block = positions.map((at) => indexOf(order[at]!));
         if (block.length === 1) return row(block[0]!, true);
         const members = block.map((i) => exercises[i]!);
         const group = members[0]!.supersetGroup!;
         const rests = members.map((m) => clock(m.restSeconds));
         return (
-          <li
-            key={`ss-${block[0]}`}
-            className="tp-ss"
-            draggable
-            onDragStart={() => setDrag(block[0]!)}
-            onDragOver={(ev) => ev.preventDefault()}
-            onDrop={(ev) => {
-              ev.preventDefault();
-              if (drag !== null) props.onMove(drag, block[0]!);
-              setDrag(null);
-            }}
-          >
+          <li key={`ss-${block[0]}`} className={isLifted(block[0]!) ? 'tp-ss tp-ss--lifted' : 'tp-ss'} {...dragProps(block[0]!)}>
             <p className="tp-ss__label">
               <LinkIcon />
               {t.workouts.supersetRest(clock(supersetRestSeconds(members)), rests.reduce((a, b) => t.health.plus(a, b)))}
@@ -1021,7 +1057,7 @@ export function WorkoutEditPage() {
       <div className="tp-editor">
         <Field label={t.workouts.workoutName} value={name} maxLength={80} onChange={(e) => setName(e.target.value)} {...(errors.name ? { error: t.common.nameInvalid } : {})} />
         {list_.length ? (
-          <DayExercises flat plainArt exercises={list_} onMenu={(index) => setOverlay({ kind: 'actions', index })} onUndo={(g) => setExercises(undoSuperset(list_, g))} onMove={(from, to) => setExercises(moveExerciseTo(list_, from, to))} />
+          <DayExercises flat plainArt exercises={list_} onMenu={(index) => setOverlay({ kind: 'actions', index })} onUndo={(g) => setExercises(undoSuperset(list_, g))} onOrder={setExercises} />
         ) : null}
         {list_.length ? (
           <p className="mfp-text-body-sm mfp-text-secondary" style={{ margin: 0 }}>

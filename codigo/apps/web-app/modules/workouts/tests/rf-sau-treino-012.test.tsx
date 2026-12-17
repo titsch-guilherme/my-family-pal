@@ -3,7 +3,7 @@
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { catalogExercises } from '../src/domain/exercises.ts';
-import { moveExercise, moveExerciseTo, newWorkoutExercise } from '../src/domain/plan.ts';
+import { moveExercise, moveExerciseBeside, newWorkoutExercise } from '../src/domain/plan.ts';
 import { button, renderWorkouts } from './harness.tsx';
 
 afterEach(cleanup);
@@ -19,9 +19,26 @@ describe('RF-SAU-TREINO-012', () => {
     const to = rows.find((li) => li.textContent?.includes('Leg press 45°'))!;
     fireEvent.dragStart(from);
     fireEvent.dragOver(to);
+    // The lifted card sits over the dashed place where it will land, before the drop.
+    await waitFor(() => expect(list.getAllByRole('listitem')[1]!.className).toBe('tp-drop'));
+    expect(list.getAllByRole('listitem').slice(0, 3).map((li) => li.querySelector('.tp-ex__name')!.textContent)).toEqual(['Agachamento livre', 'Mesa flexora', 'Leg press 45°']);
+    expect(ids(fake).slice(0, 2)).toEqual(['back-squat', 'leg-press-45']);
     fireEvent.drop(to);
     await waitFor(() => expect(ids(fake).slice(0, 3)).toEqual(['back-squat', 'lying-leg-curl', 'leg-press-45']));
     expect(fake.state.library.workouts.get('w-legs-1')!.estimatedMinutes).toBe(before);
+  });
+
+  it('[RF-SAU-TREINO-012] C01 Arrastar: soltar fora da lista não muda a ordem', async () => {
+    const fake = await renderWorkouts('/workouts?workout=w-legs-1');
+    const before = ids(fake);
+    const list = within(await screen.findByRole('list', { name: 'Exercícios do dia' }));
+    const [first, second] = list.getAllByRole('listitem');
+    fireEvent.dragStart(second!);
+    fireEvent.dragOver(first!);
+    await waitFor(() => expect(list.getAllByRole('listitem')[0]!.className).toBe('tp-drop'));
+    fireEvent.dragEnd(second!);
+    await waitFor(() => expect(list.getAllByRole('listitem')[0]).toBe(first));
+    expect(ids(fake)).toEqual(before);
   });
 
   it('[RF-SAU-TREINO-012] C02 Reordenar sem arrastar (acessibilidade)', async () => {
@@ -69,6 +86,10 @@ describe('RF-SAU-TREINO-012', () => {
   it('[RF-SAU-TREINO-012] C03 Superset se move junto (regra)', () => {
     const list = [{ id: 'a', supersetGroup: null }, { id: 'rosca', supersetGroup: 1 }, { id: 'triceps', supersetGroup: 1 }, { id: 'd', supersetGroup: null }];
     expect(moveExercise(list, 1, -1).map((e) => e.id)).toEqual(['rosca', 'triceps', 'a', 'd']);
-    expect(moveExerciseTo(list, 1, 3).map((e) => e.id)).toEqual(['a', 'd', 'rosca', 'triceps']);
+    expect(moveExerciseBeside(list, 1, 3, 'after').map((e) => e.id)).toEqual(['a', 'd', 'rosca', 'triceps']);
+    // It lands right after the one below, not at the end of the list.
+    expect(moveExerciseBeside([...list, { id: 'e', supersetGroup: null }], 2, 3, 'after').map((e) => e.id)).toEqual(['a', 'd', 'rosca', 'triceps', 'e']);
+    // An exercise never lands inside a superset.
+    expect(moveExerciseBeside(list, 0, 1, 'after').map((e) => e.id)).toEqual(['rosca', 'triceps', 'a', 'd']);
   });
 });
