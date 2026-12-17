@@ -145,9 +145,11 @@ Uma validação vale para a **versão** dos artefatos que ela cobriu. O hash é 
    python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py revalidar RF-IDF-CONVITE-001 --execucao E3 \
        --reexecutados C01,C02,C03,C05 --sem-impacto "C04: o aviso não usa o botão alterado"
    ```
+   **Uma plataforma por vez (ADR-0081).** Com `--componentes web` (ou `sau`, `and,ios`...), a rodada fecha só esses componentes: confere as linhas deles na tabela 1 e deixa os outros na coluna **Falta revalidar** da tabela 0, que só existe enquanto falta alguém. Artefato que muda de novo volta a faltar em todos. Tela, componente e fluxo só faltam nos componentes de interface. A validação inicial é sempre de todos.
+
    O script recusa a rodada se algum critério afetado não estiver reexecutado (com execução `E3` ou posterior aprovada) nem justificado, ou se houver cenário novo sem critério.
 4. **Mudança sem código** (ex.: só texto de tela, sem efeito no app) também fecha a rodada: reexecute os testes afetados, mesmo que nada no código tenha mudado, e registre a execução. Se nenhum teste puder ser afetado, justifique todos os critérios.
-5. **Enquanto estiver ⚠ revalidar**, o RF não passa no portão **G3** (`verificar --estrito`). Em PRs comuns é só aviso, para não travar a evolução do design e dos requisitos.
+5. **Enquanto estiver ⚠ revalidar**, o RF não passa no portão **G3** (`verificar --estrito`). Em PR de documentos é só aviso, para não travar a evolução do design e dos requisitos. No portão de código, bloqueia o PR que toca o RF, só nos componentes que ele muda.
 6. **Falha na reexecução** → `status_teste: regrediu` até passar de novo. A falha fica registrada na tabela 2.
 7. **RF obsoleto:** o registro fica, com `status: obsoleto` e o motivo em "Desvios". Ele não é apagado junto com o requisito, porque é a prova do que existiu.
 8. **Aprovação e validação caem juntas.** O hash que marca ⚠ revalidar aqui é o mesmo que invalida a aprovação do item em `10-revisoes-de-requisitos` ([item aprovado que muda](../../10-revisoes-de-requisitos/README.md#item-aprovado-que-muda-a-aprovação-é-invalidada)): o RF volta para `proposto` (`reabrir --propagar`), passa por nova rodada de revisão e só então é revalidado. Reaprovar não revalida, e revalidar não reaprova: são dois registros, um em `10-revisoes-de-requisitos/<modulo>/estado.json` e outro aqui.

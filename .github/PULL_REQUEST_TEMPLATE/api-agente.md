@@ -47,7 +47,7 @@
 
 - [ ] Relatório da avaliação (acerto por categoria, casos críticos, latência, custo) compactado
 - [ ] Transcrição de exemplo do fluxo novo (persona sintética), sem dados reais
-- [ ] Se o PR implementa RFs de um módulo: `auditoria_dev.py gate <modulo>` sem bloqueio e o link do relatório (ADR-0044)
+- [ ] Se o PR muda código: `Capacidades:` (ex.: `04/confirmacoes`, ou `compartilhado`), `auditoria_dev.py gate --base origin/main` sem bloqueio e o link do relatório (ADR-0044, ADR-0081)
 
 ## Como testar
 

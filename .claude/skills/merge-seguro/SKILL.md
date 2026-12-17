@@ -28,7 +28,7 @@ A branch a atualizar (padrão: a atual) e a base (`origin/main`, `origin/claude/
    python3 -I 07-devops/ci-cd/_ferramentas/verificar_merge.py todos --base origin/<base>
    ```
    Tem de sair sem `ERROR`: base contida, sem marcadores, nenhuma aprovação da base perdida. Se uma aprovação sumiu, o merge errou o `estado.json`: volte ao passo 4.
-6. **Testes da área tocada** (comandos em `07-devops/README.md`) e, em branch de implementação, o `gate` da auditoria do módulo.
+6. **Testes da área tocada** (comandos em `07-devops/README.md`) e, em branch de implementação, o `gate --base origin/main` da auditoria.
 7. **Commit e push** na branch da thread (`AGENTS.md`, regra 15: não pede ok). Mensagem em inglês; diga no PR o que conflitou e o que foi regerado.
 
 ## Ferramenta primeiro

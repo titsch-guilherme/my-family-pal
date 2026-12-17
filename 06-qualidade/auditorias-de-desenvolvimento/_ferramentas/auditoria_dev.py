@@ -33,14 +33,17 @@ Uso (a partir da raiz do repositório; só biblioteca padrão, Python 3.9+):
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pacote <modulo> [--registrar <item> --classe mecanica|decisao --ref DIV-NNN|DEC-NNN]
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py ligar <modulo> [--aplicar --evidencia "PR ...#NN"]
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py specs <modulo> [--aplicar]
-    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate <modulo> [--base origin/main] [--fechamento]
+    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate [--base origin/main] [--capacidades 03/execucao-de-treino|compartilhado] [--rfs RF-..]
+    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate <modulo>[/<capacidade>] --fechamento
 
 `pre-voo` roda **antes do código** e só lê: lista num lote único o que o responsável precisa decidir (tela sem item no
 roteiro, texto do cenário fora do catálogo ou do protótipo, tela que o RF cita e não cita o RF, dependência de outro
 módulo). `ligar` propõe (e, com `--aplicar`, escreve) as linhas cenário × componente que faltam no registro de validação,
 a partir dos testes executados que citam o RF e o cenário. `specs` propõe o status `implementada` das specs que já têm
-todos os critérios provados. `gate --fechamento` é o portão do módulo inteiro: todos os RFs completos, ou adiados com
-decisão registrada.
+todos os critérios provados. `gate`, sem módulo, é o portão de código: roda uma vez por PR e cobra os RFs que o código
+do PR toca, nos componentes que ele muda. `gate <modulo>/<capacidade> --fechamento` é o portão de qualidade: a
+capacidade inteira, com todos os RFs completos ou adiados com decisão registrada; com só o módulo, confere todas as
+capacidades dele (ADR-0081).
 
 `consistencia` compara o que cada protótipo do módulo desenha em cada estado e tamanho (`estrutura-prototipo.cjs`) com
 a base (o merge-base com `origin/main`, ou `--base`): uma mudança parcial de layout que ficou para trás noutro tamanho
@@ -87,6 +90,7 @@ from __future__ import annotations
 import argparse
 import copy
 import datetime as dt
+import functools
 import glob
 import hashlib
 import html
@@ -703,6 +707,13 @@ def nivel_status(checks: list[dict]) -> str:
     return FALHA if FALHA in sts else AVISO
 
 
+def componentes_a_revalidar(difs: list[dict]) -> list[str] | None:
+    """Componentes com a base a revalidar (ADR-0081): None sem mudança, [] quando o registro não diz em quais."""
+    if not difs:
+        return None
+    return sorted({val.COMPONENTES.get(c, c) for d in difs for c in d.get("componentes", [])})
+
+
 def coletar(mod: str) -> dict:
     ctx = esp.contexto(mod)
     inv = ctx["inv"]
@@ -877,7 +888,7 @@ def coletar(mod: str) -> dict:
             "id": rid, "titulo": rf["titulo"], "capacidade": r["cap"], "historia": rf.get("historia", ""),
             "componentes": comps, "plataformas_ui": plats_ui, "telas": telas, "specs": specs,
             "registro": reg_p, "status_teste": st_teste, "execucoes": list((reg or {}).get("execucoes", {}).values()),
-            "erros_registro": erros, "avisos_registro": avisos, "testes": exec_rf, "capturas": [c["arquivo"] for c in caps],
+            "a_revalidar": componentes_a_revalidar(reval), "erros_registro": erros, "avisos_registro": avisos, "testes": exec_rf, "capturas": [c["arquivo"] for c in caps],
             "design": [x["arquivo"] for x in sorted(comps_d, key=lambda x: x["aderencia"])],
             "cenarios": cens, "checks": checks, "sem_linha": sem_linha, "adiamento": adiamento, "casos_faltas": casos_faltas, "casos_tabela": ct.get("tabela", []),
             "veredito": ("adiado" if adiamento else "completo") if veredito == OK
@@ -1083,6 +1094,11 @@ def html_relatorio(d: dict, saida_dir: str, midia_rel: str) -> str:
                '<th class="c">ok</th><th class="c">parcial</th><th class="c">falta</th><th class="c">adiado</th><th class="c">n/a</th></tr>')
     for k, v in res["por_check"].items():
         out.append(f'<tr><td>{esc(v["rotulo"])}</td><td class="c">{v[OK]}</td><td class="c">{v[AVISO]}</td><td class="c">{v[FALHA]}</td><td class="c">{v.get(ADIADO, 0)}</td><td class="c">{v[NA]}</td></tr>')
+    if d.get("capacidades"):
+        out.append('</table><h2>O que falta, por capacidade</h2><table class="mx"><tr><th>Capacidade</th><th class="c">RFs completos</th>'
+                   '<th class="c">Itens que faltam no portão de qualidade</th></tr>')
+        out += [f'<tr><td><code>{esc(c["id"])}</code></td><td class="c">{c["completos"]}/{c["total"]}</td><td class="c">{c["faltam"]}</td></tr>'
+                for c in d["capacidades"]]
     out.append('</table><h2>Matriz RF × verificação</h2><table class="mx"><tr><th>RF</th><th>Título</th><th>Veredito</th>')
     out += [f'<th class="c">{rot_curto.get(k, k)}</th>' for k in chaves]
     out.append('<th>Status de teste</th><th class="c">Cenários</th><th class="c">Capturas</th></tr>')
@@ -1304,6 +1320,7 @@ def imprimir_o_que_falta(d: dict) -> None:
 def cmd_auditar(a) -> None:
     mod = rr.resolver_modulo(a.modulo)
     d = coletar(mod)
+    d["capacidades"] = resumo_por_capacidade(mod, d)
     saida = pasta_mod(mod)
     for tipo in TIPOS_IMAGENS:
         pasta_imagens(mod, tipo)   # the report opens the images through the links in _local/
@@ -1326,6 +1343,9 @@ def cmd_auditar(a) -> None:
           f"{sum(1 for c in ad['comparacoes'] if c['status'] == 'ok')}/{len(ad['comparacoes'])} aprovadas")
     for k, v in res["por_check"].items():
         print(f"  - {v['rotulo']}: ok {v[OK]} · parcial {v[AVISO]} · falta {v[FALHA]} · adiado {v.get(ADIADO, 0)} · n/a {v[NA]}")
+    print("  Por capacidade (portão de qualidade, ADR-0081):")
+    for c in d["capacidades"]:
+        print(f"  - {c['id']}: {c['completos']} de {c['total']} RFs completos, " + (f"faltam {c['faltam']} itens" if c["faltam"] else "passa no portão"))
     imprimir_o_que_falta(d)
     print(f"\nRelatório: {html_p}")
     print(f"Imagens: {os.path.dirname(pasta_imagens(mod, 'midia'))}")
@@ -1353,13 +1373,11 @@ def cmd_auditar(a) -> None:
         print(f"Publicação: {dest}/index.html + {n} mídia(s) em midia/ + comparações em design/")
 
 
-# ------------------------------------------------------------------ portão G0 (ADR-0044)
+# ------------------------------------------------------------------ portões de código e de qualidade (ADR-0044, ADR-0081)
 
 RAIZ_COMP = {"app-android": "codigo/apps/app-android", "app-ios": "codigo/apps/app-ios", "web-app": "codigo/apps/web-app",
              "landing-page": "codigo/apps/landing-page", "web-admin-app": "codigo/apps/web-admin-app",
              "api-agente": "codigo/servicos/api-agente"}
-# Componentes em que vários módulos convivem: mudar um deles não toca o RF de outro módulo (DEC-480).
-APPS_COMPARTILHADOS = {"app-android", "app-ios", "web-app", "landing-page"}
 RAIZ_PLAT = {"web": ["codigo/apps/web-app", "codigo/pacotes/ui-web"], "and": ["codigo/apps/app-android"],
              "ios": ["codigo/apps/app-ios"]}
 
@@ -1378,6 +1396,11 @@ def pastas_comp(cfg: dict) -> dict[str, set[str]]:
 
 
 def mudou_desde(sha: str, pastas) -> bool:
+    return _mudou_desde(sha, tuple(sorted(pastas)))
+
+
+@functools.lru_cache(maxsize=None)
+def _mudou_desde(sha: str, pastas: tuple) -> bool:
     """True se alguma pasta mudou entre `sha` e o estado atual (commits ou arquivos não commitados)."""
     if not sha:
         return True
@@ -1390,41 +1413,89 @@ def mudou_desde(sha: str, pastas) -> bool:
     return bool(git("status", "--porcelain", "--untracked-files=normal", "--", *pastas).strip())
 
 
-INDICE_VALIDACOES = re.compile(r"06-qualidade/validacoes/[^/]+/README\.md")
-MATRIZ_RASTREABILIDADE = "06-qualidade/rastreabilidade/README.md"
+CODIGO = "codigo/"
+JORNADAS = ("codigo/e2e-mobile/", "codigo/e2e-web/")
+PRODUTO = ("codigo/apps/", "codigo/servicos/", "codigo/pacotes/", "codigo/contratos/")
+TESTE = re.compile(r"(^|/)(tests?|__tests__|[A-Za-z]*Tests|androidTest\w*|test[A-Z]\w*)/|\.(test|spec)\.\w+$")
+# O aviso do gerador abre o comentário ("// GENERATED by …"). "As listas são geradas pelo build", no meio de uma frase, é código à mão.
+GERADO = re.compile(r"^\W*(?:comment\W+|this file is )?(?:gerad[oa]s? (?:por|de|a partir)|generated (?:by|from)|code generated|@generated|do not edit|não edite)", re.I | re.M)
+COMPARTILHADO = "compartilhado"
 
 
-def sem_coluna_teste(linha: str) -> str:
-    """Linha da matriz sem a última coluna (`Teste`), a única que `validacao.py indice --matriz` escreve."""
-    return linha.rstrip().removesuffix("|").rpartition("|")[0]
+def arquivo_gerado(caminho: str, base: str) -> bool:
+    """O cabeçalho (5 primeiras linhas) diz que um gerador escreve o arquivo. Arquivo apagado é lido na base."""
+    p = os.path.join(R, caminho)
+    if os.path.isfile(p):
+        with open(p, encoding="utf-8", errors="replace") as f:
+            cab = "".join(l for _, l in zip(range(5), f))
+    else:
+        cab = "\n".join(git("show", f"{base}:{caminho}").splitlines()[:5])
+    return bool(GERADO.search(cab))
 
 
-def rfs_citados(diff: str) -> set[str]:
-    """RFs citados nas linhas acrescentadas do diff (`git diff -U0`).
+def conta_no_portao(caminho: str, gerados: set[str]) -> bool:
+    """Arquivo cujas linhas dizem em que RF o PR trabalha (ADR-0081, item 3): código e testes escritos à mão.
 
-    Linha regenerada por `validacao.py indice [--matriz]` não conta: ela muda também para RF em que o PR não mexeu
-    (a marca "revalidar" já pendente). São o índice de validações do módulo, gerado por inteiro, e a linha da matriz em
-    que só mudou a coluna `Teste`. O registro de validação do RF conta, pelo conteúdo e pelo caminho.
+    Ficam de fora o que não está em `codigo/`, os READMEs, os arquivos gerados e as jornadas de ponta a ponta, que
+    citam muitos RFs e são cobradas por RF no portão de qualidade.
     """
-    citados, arquivo, corpo = set(), "", False
-    antes, depois = [], []
+    return caminho.startswith(CODIGO) and not caminho.startswith(JORNADAS) and not caminho.endswith(".md") and caminho not in gerados
+
+
+def rfs_do_codigo(diff: str, gerados: set[str]) -> set[str]:
+    """RFs citados nas linhas acrescentadas ou removidas do código e dos testes (`git diff -U0 --no-renames`)."""
+    citados, antes, conta, corpo = set(), "", False, False
     for l in diff.splitlines():
         if l.startswith("diff --git "):
-            arquivo, corpo = "", False
+            antes, conta, corpo = "", False, False
         elif l.startswith("@@"):
             corpo = True
         elif not corpo:
-            if l.startswith("+++ "):
-                arquivo = l[4:].removeprefix("b/").strip()
-        elif arquivo == MATRIZ_RASTREABILIDADE and l[:1] in "+-":
-            (depois if l[0] == "+" else antes).append(l[1:])
-        elif l.startswith("+") and not INDICE_VALIDACOES.fullmatch(arquivo):
-            citados |= set(RF_ID.findall(l))
-    iguais = {sem_coluna_teste(l) for l in antes if l.startswith("| RF-")}
-    for l in depois:
-        if not (l.startswith("| RF-") and sem_coluna_teste(l) in iguais):
+            if l.startswith("--- "):
+                antes = l[4:].removeprefix("a/").strip()
+            elif l.startswith("+++ "):
+                depois = l[4:].removeprefix("b/").strip()
+                conta = conta_no_portao(antes if depois == "/dev/null" else depois, gerados)
+        elif conta and l[:1] in "+-":
             citados |= set(RF_ID.findall(l))
     return citados
+
+
+def mapa_de_capacidades() -> dict[str, str]:
+    """RF → `<modulo>/<capacidade>`: a pasta de `01-requisitos-funcionais` em que a história do RF está escrita."""
+    out = {}
+    for p in glob.glob(os.path.join(R, rr.PASTA_RF, "[0-9]*", "capacidades", "*", "historias-de-usuario", "**", "*.md"), recursive=True):
+        partes = os.path.relpath(p, os.path.join(R, rr.PASTA_RF)).split(os.sep)
+        with open(p, encoding="utf-8") as f:
+            for rid in re.findall(r"^#+ .*?(RF-[A-Z]+-[A-Z]+-\d{3})", f.read(), re.M):
+                out[rid] = f"{partes[0]}/{partes[2]}"
+    return out
+
+
+def nome_curto(cap: str) -> str:
+    """`03-saude-e-exercicios/treinos` → `03/treinos`."""
+    mod, _, nome = cap.partition("/")
+    return f"{mod.split('-')[0]}/{nome}"
+
+
+def resolver_capacidade(arg: str, capacidades: set[str]) -> str:
+    mod, _, nome = arg.strip().strip("/").partition("/")
+    cap = f"{rr.resolver_modulo(mod)}/{nome}"
+    if cap not in capacidades:
+        sys.exit(f"Capacidade não encontrada: {arg}. Do módulo: {', '.join(sorted(nome_curto(c) for c in capacidades if c.startswith(cap.split('/')[0] + '/')))}")
+    return cap
+
+
+def falta_declarar(produto: list[str], tocados: set[str], declaradas: list[str], compartilhado: bool, mapa: dict[str, str]) -> list[str]:
+    """Bloqueios da declaração: código de produto sem capacidade, e capacidade declarada sem dizer o RF."""
+    out = []
+    if produto and not tocados and not declaradas and not compartilhado:
+        out.append(f"o PR muda {len(produto)} arquivo(s) de produto (ex.: {produto[0]}) e nenhuma capacidade foi achada: declare os RFs "
+                   f"com `--rfs`, ou `--capacidades {COMPARTILHADO}` para design system e base comum")
+    com_rf = {mapa[x] for x in tocados if x in mapa}
+    out += [f"{nome_curto(c)}: capacidade declarada, mas nenhum RF dela foi achado no código: diga qual com `--rfs`"
+            for c in declaradas if c not in com_rf]
+    return out
 
 
 def itens_mudados_pelo_pr(mod: str, itens: list[str], alterados: set[str], prototipos: dict[str, str], dados: str,
@@ -1450,223 +1521,339 @@ def itens_mudados_pelo_pr(mod: str, itens: list[str], alterados: set[str], proto
     return {i for i in itens if mudou(i)}
 
 
-def estado_do_modulo(mod: str, config_erros: list[str], sem_classe: list[str], tocados: list[str],
-                     mudou_config: bool, do_pr: set[str]) -> tuple[list[str], list[str]]:
-    """Bloqueios e avisos que são do módulo inteiro, não de um RF: erro da `config.json` e pacote mudado sem classe.
+def estado_do_modulo(mod: str, config_erros: list[str], sem_classe: list[str], escopo: set[str], mudou_config: bool,
+                     do_pr: set[str], inteiro: bool = False) -> tuple[list[str], list[str]]:
+    """Bloqueios e avisos da `config.json` e do pacote carimbado, que são do módulo e não de um RF.
 
-    Com algum RF tocado (e no fechamento, que toca todos), bloqueiam. Sem RF tocado, só bloqueia o que o próprio PR muda
-    (a `config.json` e os itens do pacote em `do_pr`); a dívida de antes do PR vira aviso (DEC-478).
+    Bloqueia o que o próprio PR muda e o que cita um RF ou uma tela do `escopo`. O resto já estava assim e vira aviso.
+    `inteiro` (portão de qualidade): bloqueia também o que não tem dono (texto, dados de exemplo, roteiro).
     """
-    pacote = {k: f"pacote — {k} mudou depois do carimbo, sem classe (`pacote {mod} --registrar`)" for k in sem_classe}
-    bloqueios = list(config_erros) if tocados or mudou_config else []
-    bloqueios += [t for k, t in pacote.items() if tocados or k in do_pr]
-    return bloqueios, ["sem RF tocado e anterior ao PR, não bloqueia: " + t
-                       for t in (*config_erros, *pacote.values()) if t not in bloqueios]
+    def do_escopo(t: str) -> bool:
+        return any(re.search(rf"(?<![\w-]){re.escape(x)}(?![\w-])", t) for x in escopo)
+
+    bloqueios, avisos = [], []
+    for e in config_erros:
+        (bloqueios if mudou_config or do_escopo(e) else avisos).append(e)
+    for k in sem_classe:
+        t = f"pacote — {k} mudou depois do carimbo, sem classe (`pacote {mod} --registrar`)"
+        (bloqueios if k in do_pr or do_escopo(k) or (inteiro and not k.startswith("TELA:")) else avisos).append(t)
+    return bloqueios, ["de fora do que se confere, não bloqueia: " + t for t in avisos]
 
 
-def rfs_pelo_componente(rfs: list[dict], afetados: list[str]) -> tuple[list[str], list[str]]:
-    """RFs tocados e vizinhos quando o PR não cita RF do módulo, pelos componentes que ele muda.
+def arquivo_da_suite(mod: str, s: dict) -> str:
+    return os.path.join(R, pasta_mod(mod), LOCAL, "testes", f"{s['componente']}__{s['nome']}.xml")
 
-    Só o app compartilhado (`APPS_COMPARTILHADOS`) faz do RF um vizinho, que avisa (DEC-480). Serviço que o RF usa
-    continua contando como tocado, e bloqueia: não é o caso da decisão.
+
+def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:
+    """(o que impede a suíte de valer como prova, se algum teste dela falhou)."""
+    rot, arq = f"{s['componente']}/{s['nome']}", arquivo_da_suite(mod, s)
+    if not os.path.exists(arq):
+        return [f"suíte {rot}: sem resultado (rode `testes {mod} --executar --componentes {s['componente']}`)"], False
+    meta, tot, out = ler_json(os.path.relpath(arq + ".meta.json", R), {}), resumo_junit([arq]), []
+    if tot["falhou"]:
+        out.append(f"suíte {rot} ({mod[:2]}): {tot['falhou']} teste(s) falhando")
+    if not tot["total"]:
+        out.append(f"suíte {rot} ({mod[:2]}): resultado vazio (saída {meta.get('codigo_saida')})")
+    if mudou_desde(meta.get("sha", ""), [s["pasta"]]):
+        out.append(f"suíte {rot} ({mod[:2]}): resultado velho (gerado em {meta.get('sha', '?')}; a pasta mudou depois)")
+    return out, bool(tot["falhou"])
+
+
+def na_pasta(caminho: str, pasta: str) -> bool:
+    return caminho == pasta or caminho.startswith(pasta.rstrip("/") + "/")
+
+
+def tem_jornada(mod: str) -> bool:
+    """Se o módulo já tem alguma jornada de ponta a ponta escrita, na pasta com o nome dele (com ou sem o número)."""
+    nomes = (mod, re.sub(r"^\d+-", "", mod))
+    return any(os.path.isfile(f) for j in JORNADAS for n in nomes for f in glob.glob(os.path.join(R, j, "*", n, "**", "*"), recursive=True))
+
+
+def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: set[str], alterados: set[str],
+                 estado=None, com_jornada=tem_jornada) -> list[str]:
+    """Bloqueios das suítes no portão de código.
+
+    Módulo com RF tocado: todas as suítes dos componentes que o PR muda. Nos outros, teste falhando bloqueia, e cada
+    pasta que o PR muda precisa de um resultado atual em pelo menos um módulo (os módulos dividem pastas). A suíte das
+    jornadas só é cobrada de outro módulo quando o PR muda uma jornada dele, e nunca do módulo que ainda não tem
+    nenhuma: esse E2E é do portão de qualidade (DEC-662).
     """
-    servicos = set(afetados) - APPS_COMPARTILHADOS
-    tocados = sorted(r["id"] for r in rfs if set(r["componentes"]) & servicos)
-    return tocados, [] if tocados else sorted(r["id"] for r in rfs if set(r["componentes"]) & set(afetados))
-
-
-def divida_do_componente(mod: str, cobrados: list[str], falhas: list[str], rfs: list[str],
-                         comps: list[str]) -> tuple[list[str], list[str]]:
-    """Bloqueios e avisos de um módulo em que o PR não toca RF e só mexe num componente que ele também usa (DEC-480).
-
-    Teste falhando bloqueia: pode ser efeito do PR. O resto já faltava antes dele e vira um aviso com a contagem por
-    RF; a lista inteira fica em `divida`, no `gate.json`.
-    """
-    divida = [b for b in cobrados if b not in falhas]
-    avisos = [f"nenhum RF de {mod} é citado no diff, que muda {', '.join(comps)}: se a mudança é deste módulo, "
-              f"cite o RF ou rode com `--rfs`"]
-    if divida:
-        por_rf = Counter(m.group(0) for b in divida if (m := RF_ID.match(b)))
-        maiores = ", ".join(f"{rid} {n}" for rid, n in por_rf.most_common(3))
-        avisos.append(f"{len(divida)} pendência(s) nos {len(rfs)} RF(s) que usam o componente, não bloqueiam (DEC-480)"
-                      + (f"; as maiores: {maiores}" if maiores else ""))
-    return [b for b in cobrados if b in falhas], avisos
-
-
-def cmd_gate(a) -> None:
-    mod = rr.resolver_modulo(a.modulo)
-    cfg = config(mod)
-    comp_p = pastas_comp(cfg)
-    base = git("merge-base", a.base, "HEAD").strip() or a.base
-    alterados = set(git("diff", "--name-only", base).split()) | {
-        l[3:] for l in git("status", "--porcelain").splitlines() if l[3:]}
-    afetados = sorted(c for c, ps in comp_p.items() if any(f == p or f.startswith(p.rstrip("/") + "/") for f in alterados for p in ps))
-    if a.fechamento:
-        # Fechamento do módulo: todos os componentes com suíte, todas as plataformas, todos os RFs.
-        afetados = sorted(set(afetados) | {s["componente"] for s in cfg["suites"]})
-    d = coletar(mod)
-    rfs_mod = {r["id"]: r for r in d["rfs"]}
-    vizinhos = []
-    if a.fechamento:
-        tocados = sorted(rfs_mod)
-    elif a.rfs:
-        tocados = [x.strip() for x in a.rfs.split(",") if x.strip()]
-    else:
-        citados = rfs_citados(git("diff", "-U0", base)) | set(RF_ID.findall(" ".join(alterados)))
-        tocados = sorted(x for x in citados if x in rfs_mod)
-        # Sem RF citado, os RFs que usam um app que o PR muda são conferidos, mas só avisam (DEC-480).
-        if not tocados:
-            tocados, vizinhos = rfs_pelo_componente(d["rfs"], afetados)
-    ctx = esp.contexto(mod)
-    pac = mudancas_do_pacote(mod, ctx)
-    sem_classe = pac["sem_classe"] if pac else []
-    do_pr = set()
-    if sem_classe and not tocados:
-        cat_base = json.loads(git("show", f"{base}:{CATALOGO_JSON}") or "{}").get("textos") or {}
-        do_pr = itens_mudados_pelo_pr(mod, sem_classe, alterados, {n: t["prototipo"] for n, t in _telas_do_modulo(ctx).items()},
-                                      cfg.get("dados_de_exemplo") or f"{DADOS_EXEMPLO_DIR}/{mod}.json",
-                                      cat_base, ler_json(CATALOGO_JSON, {}).get("textos") or {})
-    bloqueios, avisos = estado_do_modulo(mod, d.get("config_erros", []), sem_classe, tocados,
-                                         f"{pasta_mod(mod)}/config.json" in alterados, do_pr)
-    if pac is None:
-        avisos.append(f"módulo sem pacote carimbado (`pronto {mod} --carimbar`): os inputs não estão congelados")
-    head = sha_atual()
-
-    do_modulo, bloqueios, falhas = bloqueios, [], []
-
-    # Suítes dos componentes afetados: existem, passam e são do código atual
-    for s in cfg["suites"]:
-        if s["componente"] not in afetados:
-            continue
-        rot = f"{s['componente']}/{s['nome']}"
-        arq = os.path.join(R, pasta_mod(mod), LOCAL, "testes", f"{s['componente']}__{s['nome']}.xml")
-        if not os.path.exists(arq):
-            bloqueios.append(f"suíte {rot}: sem resultado (rode `testes {mod} --executar --componentes {s['componente']}`)")
-            continue
-        meta = ler_json(os.path.relpath(arq + ".meta.json", R), {})
-        tot = resumo_junit([arq])
-        if tot["falhou"]:
-            falhas.append(f"suíte {rot}: {tot['falhou']} teste(s) falhando")
-            bloqueios.append(falhas[-1])
-        if not tot["total"]:
-            bloqueios.append(f"suíte {rot}: resultado vazio (saída {meta.get('codigo_saida')})")
-        if mudou_desde(meta.get("sha", ""), [s["pasta"]]):
-            bloqueios.append(f"suíte {rot}: resultado velho (gerado em {meta.get('sha', '?')}; a pasta mudou depois)")
-
-    # RFs tocados
-    plats_afetadas = {p for p, raizes in RAIZ_PLAT.items() if any(f.startswith(r + "/") for f in alterados for r in raizes)}
-    if a.fechamento:
-        plats_afetadas = set(RAIZ_PLAT)
-    caps = d["capturas"]
-    cmp_g = {c["arquivo"]: c for c in d["aderencia"]["comparacoes"]}
-    for rid in tocados or vizinhos:
-        r = rfs_mod.get(rid)
-        if not r:
-            avisos.append(f"{rid}: não é do módulo {mod}")
-            continue
-        ck = {c["chave"]: c for c in r["checks"]}
-        if ck["registro"]["status"] == FALHA:
-            bloqueios.append(f"{rid}: registro de validação — {ck['registro']['detalhe']}")
-        if ck["base"]["status"] == FALHA:
-            bloqueios.append(f"{rid}: {ck['base']['detalhe']} (`validacao.py revalidar`)")
-        for c, ts in r["testes"].items():
-            for t in ts:
-                if t["status"] == "falhou":
-                    falhas.append(f"{rid}: teste falhando em {ROTULO_COMP.get(c, c)} — {t['nome'][:80]}")
-                    bloqueios.append(falhas[-1])
-        # Verificação adiada com decisão (`adiamentos` da config.json) não bloqueia: o adiamento fica nos avisos.
-        exec_adiada = ck.get("execucao", {}).get("status") == ADIADO
-        crit_adiado = ck.get("criterios", {}).get("status") == ADIADO
-        for c in r["componentes"]:
-            if c in afetados and not exec_adiada and not r["testes"].get(c):
-                bloqueios.append(f"{rid}: nenhum teste executado em {ROTULO_COMP.get(c, c)} cita o RF")
-        # Cobertura por cenário: cada cenário do RF precisa, em cada componente afetado, de uma linha no registro com
-        # teste passando (ou `N/A — motivo`). Um teste qualquer que cite o RF não basta.
-        for x in r["sem_linha"]:
-            if x["componente"] in afetados and not crit_adiado:
-                bloqueios.append(f"{rid}: cenário {x['cenario']} ({x['titulo'][:60]}) sem teste ligado em "
-                                 f"{ROTULO_COMP.get(x['componente'], x['componente'])} (`auditoria_dev.py ligar {mod}`)")
-        for cen in r["cenarios"]:
-            for l in cen["linhas"]:
-                comp_l = val.COMPONENTES.get(l["componente"], l["componente"])
-                t = l["teste"].strip("` ")
-                if comp_l in afetados and not crit_adiado and not t.upper().startswith("N/A") and not (t and l["resultado"].lower().startswith("passou")):
-                    bloqueios.append(f"{rid}: cenário {cen['id']} sem teste passando em {ROTULO_COMP.get(comp_l, comp_l)} "
-                                     f"({'sem teste' if not t else 'resultado: ' + (l['resultado'] or 'vazio')})")
-        # Casos de teste aprovados: cada caso × componente afetado precisa do teste na camada declarada.
-        casos_adiado = ck.get("casos", {}).get("status") == ADIADO
-        for f in r.get("casos_faltas", []):
-            if f["componente"] in afetados and not casos_adiado:
-                bloqueios.append(f"{rid}: caso {f['caso']} ({f['titulo'][:50]}) sem teste {rr.ROTULO_CAMADA[f['camada']]} passando em "
-                                 f"{ROTULO_COMP.get(f['componente'], f['componente'])} (registro com `Nível` {f['camada']}"
-                                 + (", captura do roteiro que cite o cenário" if f["camada"] == "screenshot" else "")
-                                 + (", ou linha `coberto` na matriz E2E" if f["camada"] == "e2e" else "") + ")")
-        for item in d["roteiro"]:
-            if rid not in item.get("rfs", []):
+    estado = estado or estado_da_suite
+    out, cobertas, soltas = [], set(), {}
+    for mod, cfg in cfgs.items():
+        for s in cfg["suites"]:
+            jornada = (s["pasta"].rstrip("/") + "/").startswith(JORNADAS)
+            muda = any(na_pasta(f, s["pasta"]) for f in alterados)
+            if (s["componente"] not in afetados and not muda) or (jornada and not com_jornada(mod)):
                 continue
-            for plat in item.get("plataformas", []):
-                if plat not in plats_afetadas or plat not in r["plataformas_ui"]:
-                    continue
-                cs = [c for c in caps if c.get("roteiro") == item["id"] and c["plataforma"] == plat]
-                if not cs:
-                    bloqueios.append(f"{rid}: falta captura `{item['id']}` ({ROTULO_PLAT[plat]})")
-                elif all(mudou_desde(c.get("sha", ""), RAIZ_PLAT[plat]) for c in cs):
-                    bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) é de antes da última mudança no app")
-                else:
-                    imgs = [] if plat in item.get("so_evidencia", []) else capturas_de_estado(cs)
-                    if imgs and so_captura_de_execucao(cs):
-                        avisos.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) só existe por fluxo de ponta a ponta; "
-                                      "falta a captura de estado (Roborazzi, swift-snapshot-testing) para comparar com o protótipo")
-                    cmp = [cmp_g[c["arquivo"]] for c in imgs if c["arquivo"] in cmp_g]
-                    if imgs and not cmp:
-                        bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) sem comparação com o protótipo (`comparar-design.cjs`)")
-                    for x in cmp:
-                        if x.get("status") == "excecao":
-                            avisos.append(f"{rid}: `{x['arquivo']}` aceita por exceção ({x['excecao']}), aderência {x['aderencia']:.1%}")
-                            continue
-                        if x.get("excecao_invalida"):
-                            bloqueios.append(f"{rid}: `{x['arquivo']}` perdeu a exceção {x['excecao_invalida']}")
-                        if x["aderencia"] < d["aderencia"]["limiar"]:
-                            bloqueios.append(f"{rid}: `{x['arquivo']}` com aderência {x['aderencia']:.0%} ao protótipo (mínimo {d['aderencia']['limiar']:.0%})")
-                        if x.get("regioes"):
-                            bloqueios.append(f"{rid}: `{x['arquivo']}` diverge do protótipo em: {descrever_regioes(x)}")
-                if cs and all(c.get("origem") in ("adb", "simctl", "manual") for c in cs):
-                    avisos.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) é assistida; automatizar (ADR-0044)")
+            probs, falhou = estado(mod, s)
+            if mod in modulos_tocados and s["componente"] in afetados:
+                out += probs
+                cobertas.add(s["pasta"])
+            elif jornada:
+                nomes = {mod, re.sub(r"^\d+-", "", mod)}
+                if any(f.startswith(JORNADAS) and nomes & set(f.split("/")) for f in alterados):
+                    out += probs
+            elif falhou:
+                out += probs
+                cobertas.add(s["pasta"])
+            elif muda:
+                soltas.setdefault(s["pasta"], []).append(probs)
+    for pasta, varios in soltas.items():
+        if pasta not in cobertas and all(varios):
+            out += min(varios, key=len)
+    return list(dict.fromkeys(out))
 
-    if a.fechamento:
-        for f in o_que_falta(d):
-            bloqueios.append(f"fechamento — {f[:260]}")
-        for r in d["rfs"]:
-            if r["veredito"] == "adiado":
-                avisos.append(f"{r['id']}: adiado ({r['adiamento']['decisao']}; retoma em: {r['adiamento']['gatilho']})")
-    bloqueios = list(dict.fromkeys(bloqueios))
-    divida = []
-    if vizinhos:
-        cobrados = bloqueios
-        bloqueios, do_componente = divida_do_componente(mod, cobrados, falhas, vizinhos, afetados)
-        divida = [b for b in cobrados if b not in bloqueios]
-        avisos = do_componente + [w for w in avisos if not RF_ID.match(w)]
-    bloqueios = do_modulo + bloqueios
-    rs = d["resumo"]
-    res = {"modulo": mod, "sha": head, "base": a.base, "data": agora(), "fechamento": bool(a.fechamento),
-           "completos": rs["completos"], "adiados": rs.get("adiados", 0), "total": rs["total"], "componentes_afetados": afetados,
-           "plataformas_afetadas": sorted(plats_afetadas), "rfs_tocados": tocados,
-           "rfs_vizinhos": vizinhos, "divida": divida, "bloqueios": bloqueios, "avisos": avisos, "passou": not bloqueios}
-    gravar_json(f"{pasta_mod(mod)}/{LOCAL}/gate.json", res)
-    print(f"Portão G0 (auditoria de desenvolvimento{', fechamento do módulo' if a.fechamento else ''}) — {mod} @ {head} contra {a.base}")
-    print(f"  módulo: {rs['completos']} de {rs['total']} RFs completos"
-          + (f", {rs['adiados']} adiado(s) com decisão" if rs.get("adiados") else "")
-          + ("" if rs["completos"] + rs.get("adiados", 0) == rs["total"] or a.fechamento else
-             f"; o gate do PR não exige o módulo completo: rode `gate {mod} --fechamento` antes de levá-lo à base"))
-    print(f"  componentes afetados: {', '.join(afetados) or 'nenhum'}")
-    print(f"  RFs tocados ({len(tocados)}): {', '.join(tocados) or 'nenhum'}")
+
+def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tuple[list[str], list[str]]:
+    """Bloqueios e avisos de um RF nos componentes e plataformas dados.
+
+    `com_e2e`: no portão de qualidade, caso sem jornada bloqueia; no de código, só é contado num aviso (ADR-0081).
+    """
+    rid, bloqueios, avisos = r["id"], [], []
+    cmp_g = {c["arquivo"]: c for c in d["aderencia"]["comparacoes"]}
+    ck = {c["chave"]: c for c in r["checks"]}
+    if ck["registro"]["status"] == FALHA:
+        bloqueios.append(f"{rid}: registro de validação — {ck['registro']['detalhe']}")
+    if r.get("a_revalidar") is not None:
+        comps = set(r["a_revalidar"])
+        if not comps or comps & set(afetados):
+            aqui = sorted(comps & set(afetados))
+            bloqueios.append(f"{rid}: {ck['base']['detalhe']} (`validacao.py revalidar"
+                             + (f" --componentes`, em {', '.join(ROTULO_COMP.get(c, c) for c in aqui)}" if aqui else "`") + ")")
+        else:
+            avisos.append(f"{rid}: ainda a revalidar em {', '.join(ROTULO_COMP.get(c, c) for c in sorted(comps))}, que este PR não muda")
+    for c, ts in r["testes"].items():
+        bloqueios += [f"{rid}: teste falhando em {ROTULO_COMP.get(c, c)} — {t['nome'][:80]}" for t in ts if t["status"] == "falhou"]
+    # Verificação adiada com decisão (`adiamentos` da config.json) não bloqueia: o adiamento fica nos avisos.
+    exec_adiada = ck.get("execucao", {}).get("status") == ADIADO
+    crit_adiado = ck.get("criterios", {}).get("status") == ADIADO
+    for c in r["componentes"]:
+        if c in afetados and not exec_adiada and not r["testes"].get(c):
+            bloqueios.append(f"{rid}: nenhum teste executado em {ROTULO_COMP.get(c, c)} cita o RF")
+    # Cobertura por cenário: cada cenário do RF precisa, em cada componente afetado, de uma linha no registro com
+    # teste passando (ou `N/A — motivo`). Um teste qualquer que cite o RF não basta.
+    for x in r["sem_linha"]:
+        if x["componente"] in afetados and not crit_adiado:
+            bloqueios.append(f"{rid}: cenário {x['cenario']} ({x['titulo'][:60]}) sem teste ligado em "
+                             f"{ROTULO_COMP.get(x['componente'], x['componente'])} (`auditoria_dev.py ligar {d['modulo']}`)")
+    for cen in r["cenarios"]:
+        for l in cen["linhas"]:
+            comp_l = val.COMPONENTES.get(l["componente"], l["componente"])
+            t = l["teste"].strip("` ")
+            if comp_l in afetados and not crit_adiado and not t.upper().startswith("N/A") and not (t and l["resultado"].lower().startswith("passou")):
+                if not com_e2e and val.camada_do_nivel(l["nivel"]) == "e2e":
+                    continue   # contado abaixo, com os casos da tabela
+                bloqueios.append(f"{rid}: cenário {cen['id']} sem teste passando em {ROTULO_COMP.get(comp_l, comp_l)} "
+                                 f"({'sem teste' if not t else 'resultado: ' + (l['resultado'] or 'vazio')})")
+    # Casos de teste aprovados: cada caso × componente afetado precisa do teste na camada declarada.
+    e2e = 0
+    for f in r.get("casos_faltas", []) if ck.get("casos", {}).get("status") != ADIADO else []:
+        if f["componente"] not in afetados:
+            continue
+        if f["camada"] == "e2e" and not com_e2e:
+            e2e += 1
+            continue
+        bloqueios.append(f"{rid}: caso {f['caso']} ({f['titulo'][:50]}) sem teste {rr.ROTULO_CAMADA[f['camada']]} passando em "
+                         f"{ROTULO_COMP.get(f['componente'], f['componente'])} (registro com `Nível` {f['camada']}"
+                         + (", captura do roteiro que cite o cenário" if f["camada"] == "screenshot" else "")
+                         + (", ou linha `coberto` na matriz E2E" if f["camada"] == "e2e" else "") + ")")
+    if e2e:
+        avisos.append(f"{rid}: {e2e} caso(s) E2E sem jornada, cobrados no portão de qualidade")
+    for item in d["roteiro"]:
+        if rid not in item.get("rfs", []):
+            continue
+        for plat in item.get("plataformas", []):
+            if plat not in plats_afetadas or plat not in r["plataformas_ui"]:
+                continue
+            cs = [c for c in d["capturas"] if c.get("roteiro") == item["id"] and c["plataforma"] == plat]
+            if not cs:
+                bloqueios.append(f"{rid}: falta captura `{item['id']}` ({ROTULO_PLAT[plat]})")
+            elif all(mudou_desde(c.get("sha", ""), RAIZ_PLAT[plat]) for c in cs):
+                bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) é de antes da última mudança no app")
+            else:
+                imgs = [] if plat in item.get("so_evidencia", []) else capturas_de_estado(cs)
+                if imgs and so_captura_de_execucao(cs):
+                    avisos.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) só existe por fluxo de ponta a ponta; "
+                                  "falta a captura de estado (Roborazzi, swift-snapshot-testing) para comparar com o protótipo")
+                cmp = [cmp_g[c["arquivo"]] for c in imgs if c["arquivo"] in cmp_g]
+                if imgs and not cmp:
+                    bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) sem comparação com o protótipo (`comparar-design.cjs`)")
+                for x in cmp:
+                    if x.get("status") == "excecao":
+                        avisos.append(f"{rid}: `{x['arquivo']}` aceita por exceção ({x['excecao']}), aderência {x['aderencia']:.1%}")
+                        continue
+                    if x.get("excecao_invalida"):
+                        bloqueios.append(f"{rid}: `{x['arquivo']}` perdeu a exceção {x['excecao_invalida']}")
+                    if x["aderencia"] < d["aderencia"]["limiar"]:
+                        bloqueios.append(f"{rid}: `{x['arquivo']}` com aderência {x['aderencia']:.0%} ao protótipo (mínimo {d['aderencia']['limiar']:.0%})")
+                    if x.get("regioes"):
+                        bloqueios.append(f"{rid}: `{x['arquivo']}` diverge do protótipo em: {descrever_regioes(x)}")
+            if cs and all(c.get("origem") in ("adb", "simctl", "manual") for c in cs):
+                avisos.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) é assistida; automatizar (ADR-0044)")
+    return bloqueios, avisos
+
+
+def qualidade_da_capacidade(mod: str, cap: str, d: dict, cfg: dict, sem_classe: list[str]) -> dict:
+    """Portão de qualidade de uma capacidade: todos os RFs dela, em todos os componentes e plataformas."""
+    rfs = [r for r in d["rfs"] if r["capacidade"] == cap]
+    comps = {c for r in rfs for c in r["componentes"]}
+    bloqueios, avisos = estado_do_modulo(mod, d.get("config_erros", []), sem_classe,
+                                         {r["id"] for r in rfs} | {t for r in rfs for t in r["telas"]}, False, set(), inteiro=True)
+    for s in cfg["suites"]:
+        if s["componente"] in comps:
+            bloqueios += estado_da_suite(mod, s)[0]
+    for r in rfs:
+        b, w = cobrar_rf(r, d, comps, set(RAIZ_PLAT), com_e2e=True)
+        bloqueios, avisos = bloqueios + b, avisos + w
+        if r["veredito"] == "adiado":
+            avisos.append(f"{r['id']}: adiado ({r['adiamento']['decisao']}; retoma em: {r['adiamento']['gatilho']})")
+    bloqueios += [f"fechamento — {f[:260]}" for f in o_que_falta({"rfs": rfs})]
+    return {"capacidade": f"{mod}/{cap}", "total": len(rfs), "completos": sum(r["veredito"] == "completo" for r in rfs),
+            "adiados": sum(r["veredito"] == "adiado" for r in rfs), "bloqueios": list(dict.fromkeys(bloqueios)), "avisos": avisos}
+
+
+def pacote_sem_classe(mod: str, ctx: dict) -> list[str]:
+    pac = mudancas_do_pacote(mod, ctx)
+    return pac["sem_classe"] if pac else []
+
+
+def resumo_por_capacidade(mod: str, d: dict) -> list[dict]:
+    cfg, sem_classe = config(mod), pacote_sem_classe(mod, esp.contexto(mod))
+    out = []
+    for cap in dict.fromkeys(r["capacidade"] for r in d["rfs"]):
+        q = qualidade_da_capacidade(mod, cap, d, cfg, sem_classe)
+        out.append({"id": nome_curto(f"{mod}/{cap}"), "completos": q["completos"], "total": q["total"], "faltam": len(q["bloqueios"])})
+    return out
+
+
+def relatorios_do_gate(a, mods: list[str]) -> None:
+    if a.sem_relatorio:
+        return
+    for mod in mods:
+        destino = a.publicar and (os.path.join(a.publicar, mod) if len(mods) > 1 else a.publicar)
+        cmd_auditar(argparse.Namespace(modulo=mod, publicar=destino))
+
+
+def imprimir_resultado(bloqueios: list[str], avisos: list[str]) -> None:
     for b in bloqueios:
         print(f"  ✗ {b}")
     for w in avisos:
         print(f"  ! {w}")
-    if not a.sem_relatorio:
-        a.modulo = mod
-        cmd_auditar(a)
+
+
+def cmd_gate(a) -> None:
+    (portao_de_qualidade if a.fechamento else portao_de_codigo)(a)
+
+
+def portao_de_qualidade(a) -> None:
+    """`gate <modulo>/<capacidade> --fechamento`; com só o módulo, todas as capacidades dele (ADR-0081)."""
+    if not a.alvo:
+        sys.exit("Diga a capacidade: `gate 03/execucao-de-treino --fechamento` (ou o módulo, para todas).")
+    if a.rfs or a.capacidades:
+        sys.exit("`--rfs` e `--capacidades` são do portão de código; aqui a capacidade vai no alvo.")
+    capacidades = set(mapa_de_capacidades().values())
+    caps = [resolver_capacidade(a.alvo, capacidades)] if "/" in a.alvo.strip("/") and not a.alvo.startswith(rr.PASTA_RF) else \
+        sorted(c for c in capacidades if c.startswith(rr.resolver_modulo(a.alvo) + "/"))
+    mod = caps[0].split("/")[0]
+    d, cfg, sem_classe = coletar(mod), config(mod), pacote_sem_classe(mod, esp.contexto(mod))
+    res = [qualidade_da_capacidade(mod, c.split("/")[1], d, cfg, sem_classe) for c in caps]
+    print(f"Portão de qualidade — {nome_curto(caps[0]) if len(caps) == 1 else mod} @ {sha_atual()}")
+    for q in res:
+        curto = nome_curto(q["capacidade"])
+        gravar_json(f"{pasta_mod(mod)}/{LOCAL}/fechamento-{curto.split('/')[1]}.json",
+                    {**q, "sha": sha_atual(), "data": agora(), "passou": not q["bloqueios"]})
+        print(f"\n{curto}: {q['completos']} de {q['total']} RFs completos" + (f", {q['adiados']} adiado(s) com decisão" if q["adiados"] else "")
+              + (f"; faltam {len(q['bloqueios'])} itens" if q["bloqueios"] else "; passou"))
+        imprimir_resultado(q["bloqueios"], q["avisos"])
+    relatorios_do_gate(a, [mod])
+    faltam = [q for q in res if q["bloqueios"]]
+    print("\nResultado: " + (f"BLOQUEADO ({sum(len(q['bloqueios']) for q in faltam)} itens em {len(faltam)} de {len(res)} capacidade(s))" if faltam
+                             else "PASSOU — " + ("o módulo pode fechar." if len(res) > 1 else "a capacidade pode ser dada por concluída.")))
+    if faltam:
+        sys.exit(1)
+
+
+def portao_de_codigo(a) -> None:
+    """`gate --base origin/main`: uma vez por PR, sobre os RFs que o código dele toca (ADR-0081)."""
+    if a.alvo:
+        sys.exit("O portão do PR não recebe mais o módulo (ADR-0081): rode `gate --base origin/main` uma vez por PR. "
+                 f"Para fechar uma capacidade, `gate {a.alvo} --fechamento`.")
+    mapa = mapa_de_capacidades()
+    base = git("merge-base", a.base, "HEAD").strip() or a.base
+    novos = set(git("ls-files", "--others", "--exclude-standard").splitlines())
+    alterados = set(git("diff", "--name-only", "--no-renames", base).splitlines()) | novos
+    do_codigo = sorted(f for f in alterados if f.startswith(CODIGO))
+    gerados = {f for f in do_codigo if arquivo_gerado(f, base)}
+    produto = [f for f in do_codigo if f.startswith(PRODUTO) and conta_no_portao(f, gerados) and not TESTE.search(f)]
+
+    citados = rfs_do_codigo(git("diff", "-U0", "--no-renames", base), gerados)
+    for f in novos:   # arquivo ainda sem commit não aparece no `git diff`
+        if conta_no_portao(f, gerados):
+            with open(os.path.join(R, f), encoding="utf-8", errors="ignore") as arq:
+                citados |= set(RF_ID.findall(arq.read()))
+    pedidos = {x.strip() for x in (a.rfs or "").split(",") if x.strip()}
+    if pedidos - set(mapa):
+        sys.exit(f"RF sem história em {rr.PASTA_RF}: {', '.join(sorted(pedidos - set(mapa)))}")
+    tocados = (citados & set(mapa)) | pedidos
+    declarado = [x.strip() for x in (a.capacidades or "").split(",") if x.strip()]
+    declaradas = [resolver_capacidade(x, set(mapa.values())) for x in declarado if x != COMPARTILHADO]
+    bloqueios, avisos = falta_declarar(produto, tocados, declaradas, COMPARTILHADO in declarado, mapa), []
+    caps = sorted({mapa[x] for x in tocados})
+    for f in do_codigo:
+        nome = re.sub(r"[^a-z0-9]", "", os.path.basename(f).lower())
+        rid = next((x for x in mapa if re.sub(r"[^a-z0-9]", "", x.lower()) in nome), None)
+        if rid and rid not in tocados and not f.startswith(JORNADAS):
+            avisos.append(f"{rid}: o arquivo de teste dele muda ({f}), mas o RF não foi achado no diff; se o PR muda o RF, some com `--rfs`")
+
+    mods = rr.listar_dirs(rr.PASTA_RF)
+    mods = [m for m in mods if re.match(r"\d\d-", m)]
+    cfgs = {m: config(m) for m in mods}
+    comp_p: dict[str, set[str]] = {}
+    for cfg in cfgs.values():
+        for c, ps in pastas_comp(cfg).items():
+            comp_p.setdefault(c, set()).update(p for p in ps if not (p.rstrip("/") + "/").startswith(JORNADAS))
+    afetados = sorted(c for c, ps in comp_p.items() if any(na_pasta(f, p) for f in alterados for p in ps))
+    plats = {p for p, raizes in RAIZ_PLAT.items() if any(na_pasta(f, x) for f in alterados for x in raizes)}
+    mods_tocados = sorted({c.split("/")[0] for c in caps})
+    bloqueios += suites_do_pr(cfgs, afetados, set(mods_tocados), alterados)
+
+    resumo_caps = []
+    cat_base = None
+    for mod in mods:
+        ctx = esp.contexto(mod)
+        sem_classe, do_pr = pacote_sem_classe(mod, ctx), set()
+        if sem_classe:
+            if cat_base is None:
+                cat_base = json.loads(git("show", f"{base}:{CATALOGO_JSON}") or "{}").get("textos") or {}
+            do_pr = itens_mudados_pelo_pr(mod, sem_classe, alterados, {n: t["prototipo"] for n, t in _telas_do_modulo(ctx).items()},
+                                          cfgs[mod].get("dados_de_exemplo") or f"{DADOS_EXEMPLO_DIR}/{mod}.json",
+                                          cat_base, ler_json(CATALOGO_JSON, {}).get("textos") or {})
+        d = coletar(mod) if mod in mods_tocados else {"rfs": [], "config_erros": regras_de_cobranca(mod)["erros"]}
+        meus = [r for r in d["rfs"] if r["id"] in tocados]
+        b, w = estado_do_modulo(mod, d["config_erros"], sem_classe, {r["id"] for r in meus} | {t for r in meus for t in r["telas"]},
+                                f"{pasta_mod(mod)}/config.json" in alterados, do_pr)
+        bloqueios, avisos = bloqueios + [f"{mod}: {x}" for x in b], avisos + ([f"{mod}: {x}" for x in w] if meus else [])
+        for r in meus:
+            b, w = cobrar_rf(r, d, afetados, plats, com_e2e=False)
+            bloqueios, avisos = bloqueios + b, avisos + w
+        for cap in dict.fromkeys(r["capacidade"] for r in meus):
+            q = qualidade_da_capacidade(mod, cap, d, cfgs[mod], sem_classe)
+            resumo_caps.append({"id": nome_curto(q["capacidade"]), "rfs_tocados": sorted(r["id"] for r in meus if r["capacidade"] == cap),
+                                "completos": q["completos"], "total": q["total"], "faltam_para_fechar": len(q["bloqueios"])})
+    bloqueios = list(dict.fromkeys(bloqueios))
+    res = {"sha": sha_atual(), "base": a.base, "data": agora(), "declarado": declarado, "capacidades": resumo_caps,
+           "componentes_afetados": afetados, "plataformas_afetadas": sorted(plats), "rfs_tocados": sorted(tocados),
+           "rfs_declarados": sorted(pedidos), "bloqueios": bloqueios, "avisos": avisos, "passou": not bloqueios}
+    gravar_json(f"{PASTA}/{LOCAL}/gate.json", res)
+    print(f"Portão de código — {res['sha']} contra {a.base}")
+    print(f"  componentes que o PR muda: {', '.join(afetados) or 'nenhum'}")
+    print(f"  Capacidades: {', '.join(c['id'] for c in resumo_caps) or (COMPARTILHADO if COMPARTILHADO in declarado else 'nenhuma')}")
+    for c in resumo_caps:
+        print(f"  {c['id']}: toca {', '.join(c['rfs_tocados'])}; {c['completos']} de {c['total']} RFs completos; "
+              f"faltam {c['faltam_para_fechar']} itens para fechar a capacidade")
+    imprimir_resultado(bloqueios, avisos)
+    relatorios_do_gate(a, mods_tocados)
     print("\nResultado: " + ("PASSOU — pode abrir o PR; anexe ou linke o relatório." if not bloqueios else f"BLOQUEADO ({len(bloqueios)})"))
     if bloqueios:
         sys.exit(1)
@@ -2645,14 +2832,15 @@ def main() -> None:
     im.add_argument("--origem", required=True, help="roborazzi, swift-snapshot-testing, maestro, playwright…")
     im.add_argument("--dados")
     im.set_defaults(f=cmd_importar_capturas)
-    gt = sub.add_parser("gate", help="portão G0 antes de abrir o PR: bloqueia se o que o diff toca não está provado")
-    gt.add_argument("modulo")
+    gt = sub.add_parser("gate", help="portão de código do PR ou, com --fechamento, portão de qualidade da capacidade (ADR-0081)")
+    gt.add_argument("alvo", nargs="?", help="só com --fechamento: 03/execucao-de-treino, ou 03 para todas as capacidades do módulo")
     gt.add_argument("--base", default="origin/main", help="ref de comparação (padrão origin/main)")
-    gt.add_argument("--rfs", help="RFs a conferir (padrão: os citados no diff)")
+    gt.add_argument("--rfs", help="RFs que o PR muda e o código não cita (somam aos achados)")
+    gt.add_argument("--capacidades", help="o que o PR declara na linha `Capacidades:` (ex.: 03/treinos,03/exercicios ou compartilhado)")
     gt.add_argument("--publicar", help="pasta onde copiar o relatório e as mídias para anexar ao PR")
     gt.add_argument("--sem-relatorio", action="store_true", help="não gera o relatório")
     gt.add_argument("--fechamento", action="store_true",
-                    help="portão do módulo inteiro: todos os RFs completos (ou adiados com DEC), em todos os componentes")
+                    help="portão de qualidade: todos os RFs da capacidade completos (ou adiados com DEC), em todos os componentes")
     gt.set_defaults(f=cmd_gate)
     pv = sub.add_parser("pre-voo", help="antes do código: lista num lote o que o responsável precisa decidir (só lê)")
     pv.add_argument("modulo")
