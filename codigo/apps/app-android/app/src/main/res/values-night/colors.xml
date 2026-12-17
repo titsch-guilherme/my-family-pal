@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- bg-app of the dark theme. The launcher icon keeps its cream background: Android has no dark version of it. -->
+    <!-- bg-app of the dark theme. -->
     <color name="splash_background">#282820</color>
+    <!-- background of the dark launcher icon (icone-app-escuro.svg) -->
+    <color name="ic_launcher_background">#1F241A</color>
 </resources>

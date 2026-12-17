@@ -191,7 +191,7 @@ Desenho: símbolo "quatro blocos" (ADR-0080; ver [`../marca/README.md`](../marca
 
 | Plataforma | Como montar |
 |---|---|
-| Android | *Background*: cor `neutro-50` (`#F8F5EE`, em `ic_launcher_background`). *Foreground*: os quatro blocos nas cores claras, centrados e dentro da área segura de 66 dp. *Monochrome*: o símbolo em uma cor ([`simbolo-uma-cor.svg`](../marca/logotipo/simbolo-uma-cor.svg)). Splash: o mesmo *foreground*. |
+| Android | *Background*: cor `neutro-50` (`#F8F5EE`, em `ic_launcher_background`). *Foreground*: os quatro blocos nas cores claras, centrados e dentro da área segura de 66 dp. *Monochrome*: o símbolo em uma cor ([`simbolo-uma-cor.svg`](../marca/logotipo/simbolo-uma-cor.svg)). Escuro (`DEC-637`): fundo `#1F241A` e os blocos nas cores de [`icone-app-escuro.svg`](../marca/logotipo/icone-app-escuro.svg), nos recursos `-night`. Splash: os blocos nas cores claras (`ic_splash`), no escuro sobre um disco creme (`DEC-633`). |
 | iOS 26 | Aparências padrão ([`icone-app.svg`](../marca/logotipo/icone-app.svg)), escura ([`icone-app-escuro.svg`](../marca/logotipo/icone-app-escuro.svg)) e tingida ([`icone-app-tingido.svg`](../marca/logotipo/icone-app-tingido.svg)), com os blocos em camadas sobre o fundo. |
 | Web | [`favicon.svg`](../marca/logotipo/favicon.svg) pronto; `apple-touch-icon` e ícones do manifest exportados de [`icone-app.svg`](../marca/logotipo/icone-app.svg) (os blocos ficam dentro da zona segura de 80% do *maskable*). |
 

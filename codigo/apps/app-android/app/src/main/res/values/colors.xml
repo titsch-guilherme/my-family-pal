@@ -2,6 +2,8 @@
 <resources>
     <!-- neutral-50: background of the launcher icon -->
     <color name="ic_launcher_background">#F8F5EE</color>
+    <!-- neutral-50: disc behind the symbol in the dark splash -->
+    <color name="splash_disc">#F8F5EE</color>
     <!-- neutral-50 (bg-app) -->
     <color name="splash_background">#F8F5EE</color>
 </resources>
