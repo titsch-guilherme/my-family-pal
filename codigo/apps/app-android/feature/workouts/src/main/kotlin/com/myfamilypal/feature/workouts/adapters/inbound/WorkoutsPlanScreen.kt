@@ -402,7 +402,7 @@ private fun OtherWorkouts(title: String, o: WorkoutsOverview, ui: PlanUi, vm: Wo
     }
 }
 
-/** tp-week: the seven weekdays, each with the workout's short label (the first word of its name) or "–" for a rest. */
+/** tp-week: the seven weekdays, each with the workout's short label (the first letter of its name, as on the web) or "–" for a rest. */
 @Composable
 private fun WeekStrip(o: WorkoutsOverview) {
     val c = MfpTheme.colors
@@ -418,7 +418,7 @@ private fun WeekStrip(o: WorkoutsOverview) {
             ) {
                 val fg = if (w != null) c.moduleSaudeFg else c.textSecondary
                 Text(d.weekday?.let { weekdayShort(it) }.orEmpty(), color = fg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium))
-                Text(w?.name?.substringBefore(' ') ?: "–", color = fg, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 18.sp, lineHeight = 21.6.sp))
+                Text(w?.name?.take(1) ?: "–", color = fg, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 18.sp, lineHeight = 21.6.sp))
             }
         }
     }
@@ -859,7 +859,8 @@ private fun WeeklySheet(o: PlanOverlay.Weekly, ui: PlanUi, vm: WorkoutsPlanViewM
             java.time.DayOfWeek.entries.forEach { d ->
                 val day = weekdayLong(d)
                 val workoutId = o.workouts[d]
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // The boxes line up even where the label of the time takes two lines.
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
                     Box(Modifier.weight(2f)) {
                         ChoiceSelect<String?>(day, names.firstOrNull { it.first == workoutId }?.second ?: rest, listOf<Pair<String?, String>>(null to rest) + names) { vm.setWeekday(d, it) }
                     }

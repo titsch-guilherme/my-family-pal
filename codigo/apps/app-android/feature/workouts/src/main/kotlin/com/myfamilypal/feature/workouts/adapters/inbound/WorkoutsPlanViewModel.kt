@@ -73,6 +73,9 @@ data class PlanUi(
     val day: Workout? get() = workoutId?.let { id -> overview.workouts.firstOrNull { it.id == id } }
         ?: dayPosition?.let { overview.days.getOrNull(it)?.workout }
     val dayNumber: Int? get() = if (workoutId != null) null else dayPosition?.plus(1)
+    /** The overview read again: the detail tab follows the next workout, unless the person chose or opened a day. */
+    fun with(read: WorkoutsOverview): PlanUi = copy(overview = read, dayPosition = if (followsNext) read.nextPosition else dayPosition)
+    val followsNext: Boolean get() = !dayTab && workoutId == null && dayPosition == overview.nextPosition
     fun exercise(id: String): WorkoutExercise? = day?.exercises?.firstOrNull { it.id == id }
 }
 
@@ -101,7 +104,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         when (val r = workouts.overview(memberId)) {
             is MfpResult.Success -> {
                 val previous = ui?.takeIf { keepView && it.overview.member.id == r.value.member.id }
-                _state.value = Load.Ready(previous?.copy(overview = r.value) ?: PlanUi(r.value, v ?: ExerciseVocabulary(emptyMap(), emptyMap(), emptyMap())))
+                _state.value = Load.Ready(previous?.with(r.value) ?: PlanUi(r.value, v ?: ExerciseVocabulary(emptyMap(), emptyMap(), emptyMap())))
             }
             is MfpResult.Failure -> _state.value = Load.Failed(r.error)
         }
@@ -312,7 +315,11 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     fun moveDay(from: Int, to: Int) {
         val s = ui ?: return
         val shown = s.day?.id
-        edit { u -> u.copy(overview = u.overview.withDayMoved(from, to)).let { m -> m.copy(dayPosition = m.overview.days.firstOrNull { it.workout?.id == shown }?.position ?: m.dayPosition) } }
+        edit { u ->
+            val moved = u.with(u.overview.withDayMoved(from, to))
+            // The day the person had chosen goes with its workout.
+            if (moved.followsNext) moved else moved.copy(dayPosition = moved.overview.days.firstOrNull { it.workout?.id == shown }?.position ?: moved.dayPosition)
+        }
         viewModelScope.launch { workouts.movePlanDay(s.overview.member.id, from, to); refresh() }
     }
 

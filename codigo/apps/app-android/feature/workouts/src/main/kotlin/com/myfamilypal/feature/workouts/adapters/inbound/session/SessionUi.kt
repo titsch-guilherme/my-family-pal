@@ -1,5 +1,10 @@
 package com.myfamilypal.feature.workouts.adapters.inbound.session
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
@@ -21,7 +26,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -204,7 +208,8 @@ internal fun BoxScope.ContainedSheet(title: String?, onDismiss: () -> Unit, scro
             }
             .background(c.bgSurfaceRaised, RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
             .clickable(interactionSource = rememberSource(), indication = null) {}
-            .navigationBarsPadding()
+            // Over the keyboard: a short sheet (an empty search, a note) would otherwise stay whole behind it.
+            .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))
             .then(if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier)
             .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 24.dp)
             .semantics { if (title != null) paneTitle = title },

@@ -1,6 +1,12 @@
 package com.myfamilypal.feature.workouts.sessao
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onRoot
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.LoggedSet
@@ -107,5 +113,21 @@ class SessionHistoryScreenTest {
         x.type("Carga da série 1", "30")
         x.tap("Registrar série")
         x.doesNotSee("Recorde")
+    }
+
+    // Seen on the device: the sheets of the workout are drawn in the screen, and a short one stayed whole behind the keyboard.
+    @Test
+    fun `a folha da nota fica inteira acima do teclado`() {
+        x.session(atPullover())
+        x.tap("Nota")
+        val keyboard = 900
+        compose.runOnIdle {
+            val insets = WindowInsetsCompat.Builder().setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, keyboard)).setVisible(WindowInsetsCompat.Type.ime(), true).build()
+            ViewCompat.dispatchApplyWindowInsets(compose.activity.window.decorView, insets)
+        }
+        compose.waitForIdle()
+        val screen = compose.onRoot().fetchSemanticsNode().size.height
+        val save = compose.onNode(hasText("Salvar") and hasClickAction()).fetchSemanticsNode().boundsInRoot
+        assertTrue("$save, $screen", save.bottom <= screen - keyboard)
     }
 }

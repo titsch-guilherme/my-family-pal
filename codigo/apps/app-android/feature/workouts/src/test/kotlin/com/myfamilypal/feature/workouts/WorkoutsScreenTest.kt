@@ -323,6 +323,7 @@ class WorkoutsScreenTest {
         assertEquals(listOf("w-push1", null, "w-pull1", "w-legs1", "w-push2", "w-pull2", "w-legs2", null), plan().cycle)
         assertEquals(listOf("Empurrar 1", "Folga sugerida entre treinos", "Puxar 1"), x.order("Puxar 1", "Empurrar 1", "Folga sugerida entre treinos"))
         x.sees("Iniciar treino · Dia 3")
+        x.sees("Dia 3 · Puxar 1")
         assertEquals(sessions, world.store.history.toMap())
     }
 
