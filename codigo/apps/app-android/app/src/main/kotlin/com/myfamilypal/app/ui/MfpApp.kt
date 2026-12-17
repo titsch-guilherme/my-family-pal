@@ -1,5 +1,8 @@
 package com.myfamilypal.app.ui
 
+import androidx.compose.ui.platform.LocalDensity
+import com.myfamilypal.core.designsystem.components.MfpDocks
+import com.myfamilypal.core.designsystem.components.LocalMfpDocks
 import com.myfamilypal.core.designsystem.components.LocalMfpSheetTexts
 import com.myfamilypal.core.designsystem.components.MfpSheetTexts
 import androidx.compose.foundation.layout.Box
@@ -14,6 +17,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
+import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
+import kotlinx.coroutines.launch
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Alignment
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -143,9 +154,19 @@ fun MfpApp(
         )
     }
 
+    val snackbars = remember { SnackbarHostState() }
+    val docks = remember { MfpDocks() }
+    val scope = rememberCoroutineScope()
+    val savedText = stringResource(R.string.navigation_saved)
     val provider = entryProvider<NavKey> {
         entryInstallers.forEach { it.install(this) }
-        entry<MfpRoute.NavigationSettings> { CustomizeNavigationScreen(navigationOrderStore, available, memberPreferences, onBack = navigator::back) }
+        entry<MfpRoute.NavigationSettings> { 
+            CustomizeNavigationScreen(
+                navigationOrderStore, available, memberPreferences,
+                onSaved = { scope.launch { snackbars.showSnackbar(MfpSnackbarVisuals(savedText)) } },
+                onBack = navigator::back,
+            )
+        }
     }
 
     // RN-APP-NAV-006: fluxos de entrada sem navegação; barra só nas telas raiz e escondida com o teclado aberto.
@@ -167,6 +188,7 @@ fun MfpApp(
         CompositionLocalProvider(
             LocalMfpNavigator provides navigator,
             LocalMfpSheetTexts provides MfpSheetTexts(stringResource(R.string.sheet_discard_title), stringResource(R.string.sheet_keep_editing), stringResource(R.string.sheet_discard)),
+            LocalMfpDocks provides docks,
             LocalDestinationSections provides sections,
             LocalDestinationReselections provides nav.reselectionsOf(current),
             LocalNavigationOrderStore provides navigationOrderStore,
@@ -184,6 +206,8 @@ fun MfpApp(
                     ),
                     entryProvider = provider,
                 )
+                val dock = with(LocalDensity.current) { docks.height.toDp() }
+                MfpSnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).padding(bottom = if (dock > 0.dp) dock + 12.dp else 16.dp))
             }
         }
     }

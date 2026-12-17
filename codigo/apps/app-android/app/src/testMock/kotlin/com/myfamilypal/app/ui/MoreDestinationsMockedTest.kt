@@ -15,6 +15,8 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performClick
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
+import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.myfamilypal.core.designsystem.components.MfpNavDestination
 import com.myfamilypal.core.designsystem.components.MfpNavTags
 import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
@@ -26,6 +28,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /**
  * RF-APP-NAV-010 with seven destinations. No variant has more than five today, so the two future ones (Calendário and
@@ -94,8 +97,10 @@ class MoreDestinationsMockedTest {
         assertEquals(1, customize)
     }
 
+    @OptIn(ExperimentalRoborazziApi::class)
     @Test
-    @Config(qualifiers = "pt-rBR-w390dp-h844dp-port")
+    @Config(qualifiers = "pt-rBR-w390dp-h844dp-port-xhdpi")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
     fun `(RF-APP-NAV-010) C05 Destino atual dentro de Mais`() {
         open(MfpDestination.Home)
         inside(MfpNavTags.TAB_BAR, MORE).assertIsNotSelected().performClick()
@@ -104,6 +109,7 @@ class MoreDestinationsMockedTest {
         inside(MfpNavTags.TAB_BAR, MORE).assertIsSelected()
         inside(MfpNavTags.TAB_BAR, "Início").assertIsNotSelected()
         compose.onNode(hasText("Tela: Saúde")).assertExists()
+        captureScreenRoboImage("build/outputs/roborazzi/and-nav-mais-atual-compact.png")
     }
 
     @Test

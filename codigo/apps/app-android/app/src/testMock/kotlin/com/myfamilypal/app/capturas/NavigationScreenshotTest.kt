@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.geometry.Offset
@@ -186,6 +187,16 @@ class NavigationScreenshotTest(private val case: Case) {
                 onAllNodesWithText("Personalizar navegação").onLast().performClick()
             },
             Case(listOf("RF-APP-NAV-010"), "nav-mais-personalizar") { ownProfile() },
+            Case(listOf("RF-APP-NAV-010", "RF-APP-DADOS-005"), "nav-ordem-salva") {
+                ownProfile()
+                onAllNodesWithText("Personalizar navegação").onLast().performClick()
+                onNodeWithContentDescription("Mover Assistente para cima").performClick()
+                tap("Salvar")
+                see("Ordem da navegação salva")
+                // The prototype shows the notice over Família, above its button.
+                runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
+                see("Adicionar membro")
+            },
             Case(listOf("RF-APP-DADOS-001"), "dados-guardado") {
                 family()
                 tap("Início")

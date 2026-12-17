@@ -67,6 +67,8 @@ internal fun CustomizeNavigationScreen(
     available: AvailableDestinations = AvailableDestinations.All,
     /** Home shortcuts (RF-INI-ATALHO-002) live in the member preferences; `null` hides the section. */
     preferences: MemberPreferencesStore? = null,
+    /** The order or the shortcuts were kept: the app confirms it on the screen the person goes back to. */
+    onSaved: () -> Unit = {},
     onBack: () -> Unit,
 ) {
     val factory = available.ordered
@@ -189,6 +191,7 @@ internal fun CustomizeNavigationScreen(
                     scope.launch {
                         if (draft != order) store?.save(draft.map { it.name })
                         if (shortcutsChanged) preferences?.update(homeShortcuts = MemberPreferencesStore.Change.Set(picked))
+                        onSaved()
                         onBack()
                     }
                 },

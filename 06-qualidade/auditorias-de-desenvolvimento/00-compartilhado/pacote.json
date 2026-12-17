@@ -128,7 +128,7 @@
     "TEXTO:shell.notFoundTitle": "03946c4a9bb01e42",
     "TEXTO:shell.signInFailedTitle": "27c3f2efcd998858",
     "DADOS": "fd09a2f14cc0e8fd",
-    "ROTEIRO": "83868bba1ba54432"
+    "ROTEIRO": "644c53d59fbde5e5"
   },
   "mudancas": [
     {
@@ -184,6 +184,15 @@
       "sha": "637b32f8e",
       "de": "51ab11ce0f9ef817",
       "para": "83868bba1ba54432"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DEC-578",
+      "em": "2026-12-17T12:18:29",
+      "sha": "14d437476",
+      "de": "83868bba1ba54432",
+      "para": "644c53d59fbde5e5"
     }
   ]
 }

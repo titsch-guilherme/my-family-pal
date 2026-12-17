@@ -304,46 +304,6 @@
       "comparado_em": "2026-12-17T16:24:53"
     },
     {
-      "arquivo": "and-tela-folha-arrastando-compact-escuro-nativo.png",
-      "plataforma": "and",
-      "roteiro": "tela-folha-arrastando",
-      "tela": "TecladoEFolhas",
-      "estado": "folhaArrastando",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo": "05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/TecladoEFolhas.dc.html",
-      "prototipo_img": "proto-TecladoEFolhas-folhaArrastando-compact-dark-and.png",
-      "diff_img": "diff-and-tela-folha-arrastando-compact-escuro-nativo.png",
-      "ssim": 0.3681,
-      "layout": 0.9533,
-      "cor": 0.9907,
-      "conteudo": 0.9849,
-      "aderencia": 0.6682,
-      "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0585,
-          "x": 0.041,
-          "y": 0.474,
-          "w": 0.923,
-          "h": 0.18
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0563,
-          "x": 0.062,
-          "y": 0.133,
-          "w": 0.903,
-          "h": 0.209
-        }
-      ],
-      "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "2bd27c595",
-      "comparado_em": "2026-12-17T16:24:55"
-    },
-    {
       "arquivo": "and-tela-folha-arrastando-compact-nativo.png",
       "plataforma": "and",
       "roteiro": "tela-folha-arrastando",
@@ -390,38 +350,6 @@
       "status": "abaixo",
       "sha": "2bd27c595",
       "comparado_em": "2026-12-17T16:24:56"
-    },
-    {
-      "arquivo": "and-tela-folha-compact-escuro-nativo.png",
-      "plataforma": "and",
-      "roteiro": "tela-folha",
-      "tela": "TecladoEFolhas",
-      "estado": "folha",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo": "05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/TecladoEFolhas.dc.html",
-      "prototipo_img": "proto-TecladoEFolhas-folha-compact-dark-and.png",
-      "diff_img": "diff-and-tela-folha-compact-escuro-nativo.png",
-      "ssim": 0.438,
-      "layout": 0.9727,
-      "cor": 0.9848,
-      "conteudo": 0.8758,
-      "aderencia": 0.7078,
-      "deslocamento": -4,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0284,
-          "x": 0.513,
-          "y": 0.422,
-          "w": 0.451,
-          "h": 0.095
-        }
-      ],
-      "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "2bd27c595",
-      "comparado_em": "2026-12-17T16:24:57"
     },
     {
       "arquivo": "and-tela-folha-compact-nativo.png",

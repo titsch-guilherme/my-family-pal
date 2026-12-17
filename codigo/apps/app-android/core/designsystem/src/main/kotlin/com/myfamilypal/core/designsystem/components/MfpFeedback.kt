@@ -73,6 +73,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.material3.SheetState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -595,15 +600,16 @@ fun MfpSheet(
     fun close() { if (mayClose()) dismiss() }
     // Remembered: the sheet state is keyed by this callback, and a new one would start the sheet over.
     val confirm = remember { { value: SheetValue -> value != SheetValue.Hidden || mayClose() } }
+    val state = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+        confirmValueChange = confirm,
+    )
     ModalBottomSheet(
         onDismissRequest = ::close,
-        sheetState = rememberBottomSheetState(
-            initialValue = SheetValue.Hidden,
-            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
-            confirmValueChange = confirm,
-        ),
+        sheetState = state,
         containerColor = c.bgSurfaceRaised,
-        scrimColor = if (dimBehind) c.scrim else Color.Transparent,
+        scrimColor = if (dimBehind) c.scrim.copy(alpha = c.scrim.alpha * veilWhileDragged(state, finger)) else Color.Transparent,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         // mfp-sheet: padding 8 20 24, gap 16; mfp-sheet__handle 36 × 4, border-control, 4 above and below.
         dragHandle = { Box(Modifier.then(watch).padding(top = 12.dp, bottom = 4.dp).size(36.dp, 4.dp).background(c.borderControl, RoundedCornerShape(2.dp))) },
@@ -639,7 +645,28 @@ fun MfpSheet(
 private val HANDLE = 20.dp
 
 private class FingerDown {
-    var down = false
+    var down by mutableStateOf(false)
+}
+
+/**
+ * How much of the scrim stays while the sheet is dragged (flow "Arrastar", step 1: the screen behind gets lighter): all
+ * of it at rest, none from 60% of the way down. It only follows the sheet; the gesture is Material's (RN-APP-TELA-005).
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun veilWhileDragged(state: SheetState, finger: FingerDown): Float {
+    val bottom by rememberUpdatedState(LocalWindowInfo.current.containerSize.height)
+    var veil by remember { mutableFloatStateOf(1f) }
+    LaunchedEffect(state) {
+        var rest: Float? = null
+        snapshotFlow { Triple(runCatching { state.requireOffset() }.getOrNull(), finger.down, state.isAnimationRunning) }.collect { (offset, dragging, moving) ->
+            if (offset == null) return@collect
+            if (!dragging && !moving) rest = offset
+            val from = rest ?: return@collect
+            veil = if (bottom <= from) 1f else (1f - (offset - from) / (bottom - from) / 0.6f).coerceIn(0f, 1f)
+        }
+    }
+    return veil
 }
 
 // ---------------------------------------------------------------------------------------------- Snackbar

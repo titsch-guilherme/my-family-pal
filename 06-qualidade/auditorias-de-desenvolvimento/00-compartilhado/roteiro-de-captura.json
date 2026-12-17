@@ -916,6 +916,25 @@
       "como_chegar": "Família com a fonte do sistema em 200%, ou o navegador em 200% de zoom"
     },
     {
+      "id": "nav-mais-atual",
+      "tela": "NavegacaoPrincipal",
+      "estado": "comMais",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
+      "plataformas": [
+        "and"
+      ],
+      "so_evidencia": [
+        "and"
+      ],
+      "como_chegar": "Teste com sete destinos: Mais → Saúde"
+    },
+    {
       "id": "nav-entrada",
       "tela": "NavegacaoPrincipal",
       "estado": "padrao",

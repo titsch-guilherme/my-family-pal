@@ -584,27 +584,6 @@
       "origem": "maestro"
     },
     {
-      "arquivo": "and-tela-folha-arrastando-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "TecladoEFolhas",
-      "estado": "folhaArrastando",
-      "rfs": [
-        "RF-APP-TELA-002"
-      ],
-      "criterios": [
-        "C01"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Folha acompanhando o dedo",
-      "roteiro": "tela-folha-arrastando",
-      "dados": "app com adaptadores simulados",
-      "sha": "a9cdf7484",
-      "capturado_em": "2026-12-16T23:23:22",
-      "origem": "roborazzi"
-    },
-    {
       "arquivo": "and-tela-folha-arrastando-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -623,25 +602,6 @@
       "dados": "app com adaptadores simulados",
       "sha": "2bd27c595",
       "capturado_em": "2026-12-17T11:23:55",
-      "origem": "roborazzi"
-    },
-    {
-      "arquivo": "and-tela-folha-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "and",
-      "tela": "TecladoEFolhas",
-      "estado": "folha",
-      "rfs": [
-        "RF-APP-TELA-002"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Folha de opções aberta",
-      "roteiro": "tela-folha",
-      "dados": "app com adaptadores simulados",
-      "sha": "a9cdf7484",
-      "capturado_em": "2026-12-16T23:23:22",
       "origem": "roborazzi"
     },
     {
