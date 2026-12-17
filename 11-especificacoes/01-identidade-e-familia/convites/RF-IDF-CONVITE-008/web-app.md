@@ -7,7 +7,7 @@ rf: RF-IDF-CONVITE-008
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: ed4c4987dbd26d72
+base: 3cbedc55bff6ebf8
 atualizado: 2026-12-17
 ---
 
@@ -167,7 +167,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
-- **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
 - **Registro de validação:** [RF-IDF-CONVITE-008.md](../../../../06-qualidade/validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-008.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-CONVITE-008 --componentes id-fam,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
@@ -181,7 +181,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Gerar novo convite` | `92c328e2a46b4e94` |
 | RN | `RN-IDF-CONVITE-009` | `cc3fe8a0a3f44935` |
 | RN | `RN-IDF-CONVITE-012` | `b7bb1a56aa1b48c3` |
-| Contrato | `codigo/contratos/family/commands/RenewInvite.v1.json` | `b55620cef2809798` |
+| Contrato | `codigo/contratos/family/commands/RenewInvite.v1.json` | `8eaf969762dc9590` |
 | Contrato | `codigo/contratos/family/events/InviteCreated.v1.json` | `df66881664bfc5c7` |
 | Tela | `identidade-e-familia/MembroPendente` | `21453ae31220c328` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -221,3 +221,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-16 | status a atualizar → implementada |  |
 | 2026-12-17 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/family/commands/RenewInvite.v1.json` (b55620ce→8eaf9697) |
