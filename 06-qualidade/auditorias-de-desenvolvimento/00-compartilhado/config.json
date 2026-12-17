@@ -195,7 +195,9 @@
         "TecladoEFolhas"
       ],
       "verificacoes": [
-        "casos"
+        "casos",
+        "criterios",
+        "capturas"
       ],
       "casos": [
         "C03",

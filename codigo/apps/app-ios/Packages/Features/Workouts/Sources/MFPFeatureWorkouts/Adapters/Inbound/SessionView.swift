@@ -12,8 +12,6 @@ public struct SessionView: View {
     let onDiscarded: () -> Void
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.scenePhase) private var scenePhase
-    @Environment(\.mfpFooterPanel) private var fixedPanel
-    @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
 
     public init(model: SessionModel, onExit: @escaping () -> Void, onLibrary: @escaping (LibraryPurpose) -> Void,
                 onHistory: @escaping (String) -> Void, onDiscarded: @escaping () -> Void) {
@@ -283,11 +281,7 @@ public struct SessionView: View {
 
     // MARK: Descanso e dock
 
-    /// The rest shrinks while a value is typed, so the set and "Registrar série" stay in view (RN-APP-TELA-003).
-    private var restPanel: MfpFooterPanel { fixedPanel ?? .with(spaceAboveKeyboard: MfpKeyboard.shared.top, textScale: textScale) }
-
     @ViewBuilder private func bottom(_ s: WorkoutSession, regular: Bool) -> some View {
-        let panel = restPanel
         let resting = s.rest.map { $0.remaining(at: model.now) > 0 } ?? false
         VStack(spacing: 0) {
             if let r = s.rest, let e = s.current, let i = e.currentSetIndex {
@@ -298,12 +292,7 @@ public struct SessionView: View {
                              progress: Double(remaining) / Double(max(r.totalSeconds, 1)), done: remaining == 0,
                              minus: .init(text: T.sessionMinusSeconds(15), label: T.sessionMinusSecondsLabel(15)) { model.adjustRest(by: -15) },
                              plus: .init(text: T.sessionPlusSeconds(15), label: T.sessionPlusSecondsLabel(15)) { model.adjustRest(by: 15) },
-                             accessibilityText: remaining == 0 ? T.sessionRestDone : T.sessionRestTimer(remaining),
-                             oneLine: panel != .full,
-                             skip: .init(text: T.sessionSkipRestShort, label: T.sessionSkipRest) { model.skipRest() })
-                    // Out of sight the panel still counts and plays the sound.
-                    .frame(height: panel == .hidden ? 0 : nil).opacity(panel == .hidden ? 0 : 1)
-                    .allowsHitTesting(panel != .hidden).accessibilityHidden(panel == .hidden)
+                             accessibilityText: remaining == 0 ? T.sessionRestDone : T.sessionRestTimer(remaining))
                     // Contagem sonora dos últimos 3 s com o app aberto (ADR-0039; fora do app, o aviso local toca o som).
                     .onChange(of: remaining) { old, v in
                         if v == 3 { RestSound.play() }
@@ -317,7 +306,7 @@ public struct SessionView: View {
                     .frame(width: 56, height: 56)
                     .accessibilityLabel(T.exercisesSwapTitle)
                 Group {
-                    if resting, panel == .full {
+                    if resting {
                         MfpButton(T.sessionSkipRest, variant: .secondary, large: true) { model.skipRest() }
                     } else if s.current == nil {
                         MfpButton(T.workoutsAddExercise, large: true) { onLibrary(.addToSession) }
