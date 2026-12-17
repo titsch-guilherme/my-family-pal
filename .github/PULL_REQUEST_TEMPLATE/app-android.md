@@ -22,7 +22,7 @@
 - [ ] Testes de unidade (domínio, casos de uso, ViewModel) e, quando há UI, testes do Compose na JVM (Robolectric/Roborazzi)
 
 **Testes com dispositivo (locais, fora da CI)**
-- [ ] Instrumentados em emulador (Gradle Managed Devices) em **API 30** e na **API estável atual** (RNF-COMPAT-001)
+- [ ] Instrumentados em emulador (Gradle Managed Devices, um por vez e com o `emulator-5554` desligado, `DEC-672`) em **API 30** e na **API estável atual** (RNF-COMPAT-001)
 - [ ] Contra o ambiente local (`pnpm local:up`, ADR-0035) ou `dev`, conforme indicado em "Como testar"
 - [ ] App Links do convite verificados em `dev` quando a mudança toca convites (RNF-ANDROID-COMPAT-002) — ou N/A
 
