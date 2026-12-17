@@ -2614,8 +2614,9 @@
       "cenario": "C05",
       "titulo": "Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19)",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "04-sobre-o-app"
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "O web-app de dev esconde o Assistente (PR 174), então o botão \"Pergunte ao assistente\" não existe; a jornada confere só o contato por e-mail."
     }
   ],
   "atualizado": "2026-12-14"
