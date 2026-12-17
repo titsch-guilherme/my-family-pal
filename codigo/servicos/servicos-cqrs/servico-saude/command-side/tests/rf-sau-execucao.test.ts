@@ -497,6 +497,48 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar', () => {
     });
   });
 
+  describe('[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças: o pulado no que o Android e o iPhone enviam, só as séries feitas (DEC-566)', () => {
+    /** Saves "Puxar 1" in one command, as the apps do: no draft in the service and only the sets done. */
+    const after = async (row: object, extra: object = {}) => {
+      const h = await makeHarness();
+      const a = await pull1(h);
+      const before = (h.doc<Workout>('WORKOUT', a) as Workout).exercises;
+      const completedAt = START.toISOString();
+      const all = (e: (typeof before)[number], loadKg?: number) => e.sets.map((s, setIndex) => ({ setIndex, reps: s.reps ?? 8, ...(loadKg ? { loadKg } : {}), completedAt }));
+      const [pullover, own, pullUp] = before;
+      await h.ok(PEOPLE.guilherme, 'FinishWorkoutSession', {
+        memberId: 'guilherme', sessionId: 'S-APP', workoutId: a, startedAt: completedAt, finishedAt: completedAt, updateWorkout: true, ...extra,
+        exercises: [
+          { exerciseId: EX.pullover, sets: all(pullover!, 14), restSeconds: pullover!.restSeconds },
+          { exerciseId: EX.row, restSeconds: own!.restSeconds, skipped: true, ...row },
+          { exerciseId: EX.pullUp, sets: all(pullUp!), restSeconds: pullUp!.restSeconds },
+        ],
+      });
+      return { before, exercises: (h.doc<Workout>('WORKOUT', a) as Workout).exercises };
+    };
+    const done = { setIndex: 0, reps: 9, loadKg: 42.5, completedAt: START.toISOString() };
+
+    it('[RF-SAU-EXECUCAO-008] C02 pulado sem nenhuma série feita: continua no treino como era', async () => {
+      const { before, exercises } = await after({ sets: [] });
+      expect(exercises.map((e) => e.exerciseId)).toEqual([EX.pullover, EX.row, EX.pullUp]);
+      expect(exercises[1]).toEqual(before[1]);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 pulado com 1 de 2 séries feitas: continua com as duas, e só a feita leva a carga de hoje', async () => {
+      const { before, exercises } = await after({ sets: [done] });
+      expect(before[1]!.sets).toHaveLength(2);
+      expect(exercises[1]).toEqual(before[1]);
+      const loads = await after({ sets: [done] }, { useTodayLoadsAsTargets: true });
+      expect(loads.exercises[1]!.sets).toEqual([{ ...before[1]!.sets[0], loadKg: 42.5 }, before[1]!.sets[1]]);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 trocado hoje e pulado sem série feita: volta o exercício do treino', async () => {
+      const { before, exercises } = await after({ exerciseId: EX.oneArmRow, sets: [] });
+      expect(exercises).toHaveLength(3);
+      expect(exercises[1]).toEqual(before[1]);
+    });
+  });
+
   it('[RF-SAU-EXECUCAO-008] C02 Salvar como treino novo: o exercício pulado não entra', async () => {
     const h = await makeHarness();
     await start(h, null);
