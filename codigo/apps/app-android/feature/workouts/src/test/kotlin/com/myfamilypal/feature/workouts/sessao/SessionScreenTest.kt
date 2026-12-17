@@ -12,6 +12,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.workouts.domain.ExerciseSearch
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.LoggedSet
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
@@ -364,7 +365,10 @@ class SessionScreenTest {
         x.tapLabel("Mais ações do exercício")
         x.tap("Trocar só hoje")
         x.sees("Trocar Remada curvada com barra")
-        val first = x.prepare { current() }.let { (x.vm.ui!!.overlay as SessionOverlay.Picker).suggestions!!.first().name }
+        val first = x.vm.ui!!.let { ui ->
+            val all = ui.catalog!!.exercises
+            ExerciseSearch.swapSuggestions(all, all.first { it.id == "barbell-bent-over-row" }, ui.session.exercises.map { it.item.exerciseId }.toSet()).first().name
+        }
         x.tap(first)
         assertEquals(first, x.current.exercises[1].item.name)
         assertEquals("barbell-bent-over-row", x.w.store.workouts.getValue(PULL1).exercises[1].exerciseId)
