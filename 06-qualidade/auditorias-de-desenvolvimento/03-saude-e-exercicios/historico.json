@@ -42,5 +42,16 @@
     "cenarios": 160,
     "capturas": 990,
     "relatorio": "2026-12-16-auditoria-dev.html"
+  },
+  {
+    "data": "2026-12-17",
+    "sha": "01b414823",
+    "completos": 0,
+    "adiados": 0,
+    "total": 49,
+    "cenarios_ok": 160,
+    "cenarios": 185,
+    "capturas": 1112,
+    "relatorio": "2026-12-17-auditoria-dev.html"
   }
 ]

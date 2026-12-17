@@ -202,6 +202,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-466** (2026-12-14): **Web: o perfil do membro segue a regra do app para leitura que falha.** A leitura do perfil (`QRY-GetMemberProfile`) era a única do app com `retry: false`, sem motivo registrado, desde a primeira versão do módulo. Em dev com a cota de Lambda em 5, uma resposta 5xx do serviço ocupado deixava "Não foi possível carreg…
 - **DEC-467** (2026-12-14): **Web, tela do treino: a leitura que confirma uma alteração tem de ser mais nova que a do começo.** Achado da jornada 05 contra dev depois do PR 173 (1 falha em 3 execuções): superset feito e desfeito em seguida, e a troca de exercício seguinte foi salva com o superset de volta. A tela guarda o que salvou até a leit…
 - **DEC-560** (2026-12-16): (Faixa DEC-560 a DEC-569 do módulo 03 na primeira rodada de feedbacks.) **O resumo do treino passa a ser a última página da execução**, depois do último exercício, para que salvar não dependa de achar "Concluir treino" e de mais um botão noutra tela. Motivo: o treino que ficou aberto em 2026-12-15 sem nenhum pedido…
+- **DEC-565** (2026-12-17): **Escolhas da etapa B no web que o protótipo não mostra.** (a) Fechar o teclado registra a série só quando algo foi digitado nela: abrir e fechar o teclado sem mexer não registra. (b) A linha do superset some quando todas as séries do grupo estão feitas, e no segundo exercício ela continua dizendo "primeiro → segund…
+- **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -226,7 +228,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C01 Valores sugeridos | provável N/A | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` |
 | C02 Registrar com um toque | cobre | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` |
 | C03 Ajustar antes de registrar | provável N/A | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` |
-| C04 Registrar pela tecla de envio do teclado | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` |
+| C04 Registrar pela tecla de envio do teclado | cobre | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` |
 | C05 Registrar pelo check da linha | cobre | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` |
 | C06 Peso corporal | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` |
 | C07 Corrigir série já registrada | cobre | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` |

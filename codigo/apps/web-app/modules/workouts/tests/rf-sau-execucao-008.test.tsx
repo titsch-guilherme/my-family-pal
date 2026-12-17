@@ -4,7 +4,8 @@ import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { GUILHERME } from '../src/adapters/outbound/fake-household.ts';
 import { freeToSummarize } from '../src/adapters/outbound/fake-session-gateway.ts';
-import { click, heading, open } from './session-helpers.ts';
+import { goBack } from './harness.tsx';
+import { click, heading, open, settle } from './session-helpers.ts';
 
 afterEach(cleanup);
 
@@ -65,7 +66,7 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino
   it('[RF-SAU-EXECUCAO-008] C03 Atualizar as cargas alvo', async () => {
     const fake = await open('/workouts/session/summary?state=resumo');
     await heading('Treino concluído');
-    expect((screen.getByRole('checkbox', { name: 'Usar as cargas de hoje como alvo' }) as HTMLInputElement).checked).toBe(false);
+    expect(((await screen.findByRole('checkbox', { name: 'Usar as cargas de hoje como alvo' })) as HTMLInputElement).checked).toBe(false);
     await click('Usar as cargas de hoje como alvo', 'checkbox');
     await click('Salvar treino');
     await waitFor(() => expect(fake.state.session.finished).toHaveLength(1));
@@ -110,6 +111,20 @@ describe('RF-SAU-EXECUCAO-008 Falha do serviço', () => {
     expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
     expect((screen.getByRole('button', { name: 'Salvar treino' }) as HTMLButtonElement).disabled).toBe(false);
     expect(fake.state.session.sessions.has(GUILHERME)).toBe(true);
+  });
+
+  it('[RF-SAU-EXECUCAO-008] C06 Voltar depois de salvar', async () => {
+    await open('/workouts/session?state=ultimo');
+    await heading('Tríceps corda');
+    await click('Concluir treino');
+    await heading('Treino concluído');
+    await click('Salvar treino');
+    await heading('Treinos');
+    // The entry before the list is the session: without one in progress it gives way to the list.
+    goBack();
+    await settle();
+    expect(await heading('Treinos')).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: /Tríceps corda|Treino concluído/ })).toBeNull();
   });
 });
 

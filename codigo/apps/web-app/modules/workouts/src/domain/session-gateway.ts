@@ -15,6 +15,8 @@ export interface ExerciseChoice {
 export interface SessionGateway {
   /** The member's session in progress, or null (RF-SAU-EXECUCAO-001, -009). */
   getActiveSession(memberId: string, call?: Call): Promise<ActiveSession | null>;
+  /** The workout as a session not started (RF-SAU-EXECUCAO-001 C05): nothing is saved. */
+  previewSession(memberId: string, workoutId: string, call?: Call): Promise<ActiveSession>;
   /** Starts from a workout (a copy of it) or empty (`workoutId` null: treino livre). */
   startSession(memberId: string, workoutId: string | null, sessionId: string): Promise<ActiveSession>;
   /** Sends a logged set (CMD-LogWorkoutSet) and keeps the session as it is now. */
