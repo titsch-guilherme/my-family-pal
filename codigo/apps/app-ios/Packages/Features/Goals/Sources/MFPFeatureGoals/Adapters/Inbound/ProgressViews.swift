@@ -400,6 +400,7 @@ public struct ProgressDetailView: View {
                     DateFieldRow(label: T.progressDate, day: Binding(get: { model.form?.date }, set: { if let d = $0 { model.form?.date = d } }),
                                  today: model.data?.today,
                                  error: model.dateInFuture ? T.progressErrorFutureDate : nil)
+                        .mfpSheetChoice("date", model.form?.date)
                     if !initial {
                         MfpField(T.healthNote, text: Binding(get: { model.form?.note ?? "" }, set: { model.form?.note = $0 }),
                                  placeholder: entry == nil ? T.progressNotePlaceholder : nil, optionalLabel: T.commonOptional,

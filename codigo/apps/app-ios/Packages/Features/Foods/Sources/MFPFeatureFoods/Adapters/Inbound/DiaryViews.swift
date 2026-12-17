@@ -391,6 +391,8 @@ struct EditEntrySheet: View {
                 }
             }
         }
+        .mfpSheetChoice("measure", measureId)
+        .mfpSheetChoice("meal", meal)
     }
 }
 
@@ -414,6 +416,11 @@ struct CopyMealSheet: View {
     }
 
     var body: some View {
+        // Outside the steps, so the choice counts when the sheet comes back from the list or the calendar.
+        steps.mfpSheetChoice("date", otherDate).mfpSheetChoice("meal", otherMeal)
+    }
+
+    @ViewBuilder private var steps: some View {
         let mealOptions = Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }
         switch picking {
         case .date:

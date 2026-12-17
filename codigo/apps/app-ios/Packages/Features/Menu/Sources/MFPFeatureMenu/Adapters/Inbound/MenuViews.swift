@@ -281,6 +281,8 @@ struct GenerateSheet: View {
             .padding(.horizontal, MfpSpace.s5 + MfpSpace.s4)
             .padding(.bottom, MfpSpace.s4)
         }
+        .mfpSheetChoice("lateSnack", lateSnack)
+        .mfpSheetChoice("replace", replaceIt)
         .task { await model.loadExtras() }
     }
 }

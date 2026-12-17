@@ -47,6 +47,7 @@ enum AppText {
     static var navigationHomeShortcutsTitle: String { pick("Atalhos no Início", "Shortcuts on Home") }
     static var navigationHomeShortcutsLimit: String { pick("Até 4 atalhos", "Up to 4 shortcuts") }
     static var sheetDiscardTitle: String { pick("Descartar o que você mudou?", "Discard what you changed?") }
+    static var keyboardNext: String { pick("Próximo", "Next") }
     static var sheetKeepEditing: String { pick("Continuar editando", "Keep editing") }
     static var sheetDiscard: String { pick("Descartar", "Discard") }
 }

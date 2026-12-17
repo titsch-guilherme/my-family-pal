@@ -7,7 +7,7 @@ import UIKit
 // with its handle, its drag, its limits and its animation (RN-APP-TELA-005). A screen presents it with `mfpSheet` and
 // draws the inside with `MfpContainedSheet`.
 
-/// Texts of the question asked before a sheet drops what the person typed (`sheet.*` in the catalog, set by the app).
+/// Texts of the question asked before a sheet drops what the person changed (`sheet.*` in the catalog, set by the app).
 public struct MfpSheetTexts: Sendable {
     public let discardTitle: String, keepEditing: String, discard: String
     public init(discardTitle: String, keepEditing: String, discard: String) {
@@ -19,20 +19,29 @@ public struct MfpSheetTexts: Sendable {
 @MainActor @Observable public final class MfpSheetControl {
     /// An action of the sheet is being sent: nothing closes it until the answer.
     public fileprivate(set) var busy = false
-    /// The question about what was typed is on screen.
+    /// The question about what was changed is on screen.
     public var asking = false
     /// Set by a sheet whose fields are not `MfpField`.
     fileprivate var unsaved: Bool?
     /// A step inside the sheet (a list of options, the calendar): closing it goes back, and loses nothing.
     fileprivate var nested = false
     @ObservationIgnored fileprivate var onDismiss: () -> Void = {}
-    private var fields: [String: (first: String, now: String)] = [:]
+    private var fields: [String: (first: AnyHashable, now: AnyHashable)] = [:]
 
     public init() {}
 
     /// A field changed by the person. Going back to the first value is not a change.
     public func typed(_ field: String, from previous: String, to next: String) {
-        fields[field] = (fields[field]?.first ?? previous, next)
+        changed("field:" + field, from: previous, to: next)
+    }
+
+    /// A choice changed by the person: an option, a checkbox, a date (RN-APP-TELA-006). `mfpSheetChoice` calls it.
+    public func chose(_ choice: String, from previous: AnyHashable, to next: AnyHashable) {
+        changed("choice:" + choice, from: previous, to: next)
+    }
+
+    private func changed(_ key: String, from previous: AnyHashable, to next: AnyHashable) {
+        fields[key] = (fields[key]?.first ?? previous, next)
     }
 
     public var dirty: Bool { unsaved ?? fields.values.contains { $0.first != $0.now } }
@@ -58,7 +67,7 @@ public struct MfpSheetTexts: Sendable {
 public extension EnvironmentValues {
     /// The sheet this view is in, if any.
     @Entry var mfpSheetControl: MfpSheetControl? = nil
-    @Entry var mfpSheetTexts = MfpSheetTexts(discardTitle: "Discard what you typed?", keepEditing: "Keep editing", discard: "Discard")
+    @Entry var mfpSheetTexts = MfpSheetTexts(discardTitle: "Discard what you changed?", keepEditing: "Keep editing", discard: "Discard")
 }
 
 extension EnvironmentValues {
@@ -78,6 +87,23 @@ extension View {
     /// Same, driven by a Boolean.
     public func mfpSheet<Sheet: View>(isPresented: Bool, @ViewBuilder content: @escaping () -> Sheet) -> some View {
         mfpSheet(item: isPresented ? true : nil) { _ in content() }
+    }
+}
+
+extension View {
+    /// For a choice of a sheet that has a save button: changing it counts as unsaved, going back to the first value does not.
+    /// A sheet whose options already do the action has nothing to lose and does not use it.
+    public func mfpSheetChoice<Value: Hashable & Sendable>(_ name: String, _ value: Value) -> some View {
+        modifier(MfpSheetChoice(name: name, value: value))
+    }
+}
+
+private struct MfpSheetChoice<Value: Hashable & Sendable>: ViewModifier {
+    let name: String
+    let value: Value
+    @Environment(\.mfpSheetControl) private var sheet
+    func body(content: Content) -> some View {
+        content.onChange(of: value) { previous, next in sheet?.chose(name, from: previous, to: next) }
     }
 }
 

@@ -130,6 +130,7 @@ struct MenuMealView: View {
                     }
                     .disabled(model.repeatDays.isEmpty)
                 }
+                .mfpSheetChoice("days", model.repeatDays)
                 .padding(.horizontal, MfpSpace.s5 + MfpSpace.s4)  // sheet 20 + the block's 16 (prototype Cardapio, `duplicarRefeicao`)
                 .padding(.top, MfpSpace.s2)  // 16 under the header, which keeps 8
                 .padding(.bottom, MfpSpace.s4)

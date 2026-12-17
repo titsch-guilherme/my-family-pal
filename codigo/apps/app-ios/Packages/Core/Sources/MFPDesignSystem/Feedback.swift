@@ -201,7 +201,8 @@ public struct MfpFieldMessage: View {
 /// Campo de texto: rótulo sempre visível acima (13 pt 700; o exemplo nunca o substitui), "(opcional)" quando for o
 /// caso, 48 pt, cantos de 12 pt, borda `border-control` e foco `border-focus`. O erro substitui a ajuda no mesmo lugar e
 /// diz como corrigir. `unit` aparece dentro do campo e entra no nome acessível. Com `onSubmit`, a tecla de retorno
-/// dispara a ação principal da tela; `.decimalPad` não tem essa tecla, então a tela põe a ação na barra do teclado.
+/// dispara a ação principal da tela; sem ele, vai ao próximo campo. O teclado numérico não tem essa tecla: com outro campo
+/// depois, uma barra sobre ele mostra "Próximo" (RN-APP-TELA-008).
 public struct MfpField: View {
     let label: String
     @Binding var text: String
@@ -214,7 +215,6 @@ public struct MfpField: View {
     let systemImage: String?
     let maxLength: Int?
     let readOnly: Bool
-    let submitLabel: SubmitLabel
     let onSubmit: (() -> Void)?
     @FocusState private var focused: Bool
     @Environment(\.isEnabled) private var enabled
@@ -222,10 +222,10 @@ public struct MfpField: View {
 
     public init(_ label: String, text: Binding<String>, help: String? = nil, error: String? = nil, placeholder: String? = nil,
                 optionalLabel: String? = nil, kind: MfpFieldKind = .text, unit: String? = nil, systemImage: String? = nil,
-                maxLength: Int? = nil, readOnly: Bool = false, submitLabel: SubmitLabel = .done, onSubmit: (() -> Void)? = nil) {
+                maxLength: Int? = nil, readOnly: Bool = false, onSubmit: (() -> Void)? = nil) {
         self.label = label; self._text = text; self.help = help; self.error = error; self.placeholder = placeholder
         self.optionalLabel = optionalLabel; self.kind = kind; self.unit = unit; self.systemImage = systemImage
-        self.maxLength = maxLength; self.readOnly = readOnly; self.submitLabel = submitLabel; self.onSubmit = onSubmit
+        self.maxLength = maxLength; self.readOnly = readOnly; self.onSubmit = onSubmit
     }
 
     private var border: Color {
@@ -271,8 +271,7 @@ public struct MfpField: View {
                         if focused { sheet?.typed(label, from: previous, to: next) }
                         if let maxLength, next.count > maxLength { text = String(next.prefix(maxLength)) }
                     }
-                    // Envio pelo teclado: the return key runs the screen's main action (`.next` in long forms).
-                    .submitLabel(submitLabel)
+                    // Envio pelo teclado: the return key runs the screen's main action, or goes to the next field (`mfpAdvances`).
                     .onSubmit { onSubmit?() }
                     .accessibilityLabel(unit.map { "\(label), \($0)" } ?? label)
                     .accessibilityHint(error ?? help ?? "")
@@ -296,6 +295,8 @@ public struct MfpField: View {
             else if let help { MfpFieldMessage(help) }
         }
         .mfpKeptInView(focused)
+        .mfpAdvances($focused, numeric: kind == .integer || kind == .decimal, reachable: enabled && !readOnly,
+                     submits: onSubmit != nil || kind == .longText)
     }
 
     #if canImport(UIKit)

@@ -61,11 +61,107 @@ struct MfpKeepInView {
     let scroll: @MainActor (AnyHashable) -> Void
 }
 
+/// The fields of a screen or sheet in the order they are read, to go from one to the next with the keyboard open
+/// (RF-APP-TELA-001, RN-APP-TELA-008). `mfpScrollsWithKeyboard` makes one for what is inside it.
+@MainActor @Observable public final class MfpFieldChain {
+    private struct Field { var frame: CGRect; let focus: () -> Void }
+    /// Not observed: the frames move with every scroll, and the order does not depend on it.
+    @ObservationIgnored private var fields: [UUID: Field] = [:]
+    /// Changes when a field enters or leaves, so the one in focus looks again for the next.
+    public private(set) var count = 0
+
+    public init() {}
+
+    func add(_ id: UUID, frame: CGRect, focus: @escaping () -> Void) {
+        fields[id] = Field(frame: frame, focus: focus)
+        if count != fields.count { count = fields.count }
+    }
+
+    func move(_ id: UUID, to frame: CGRect) { fields[id]?.frame = frame }
+
+    func remove(_ id: UUID) {
+        fields[id] = nil
+        if count != fields.count { count = fields.count }
+    }
+
+    /// Top to bottom and, in the same line, from the start to the end.
+    private func next(after id: UUID) -> UUID? {
+        guard let from = fields[id]?.frame else { return nil }
+        func sameLine(_ a: CGRect, _ b: CGRect) -> Bool { abs(a.midY - b.midY) < min(a.height, b.height) / 2 }
+        return fields
+            .filter { $0.key != id && (sameLine($0.value.frame, from) ? $0.value.frame.minX > from.minX : $0.value.frame.midY > from.midY) }
+            .min { a, b in
+                sameLine(a.value.frame, b.value.frame) ? a.value.frame.minX < b.value.frame.minX : a.value.frame.midY < b.value.frame.midY
+            }?.key
+    }
+
+    func hasNext(after id: UUID) -> Bool { next(after: id) != nil }
+
+    /// Moves the focus without closing the keyboard.
+    func advance(from id: UUID) { if let n = next(after: id) { fields[n]?.focus() } }
+}
+
+public extension EnvironmentValues {
+    @Entry var mfpFieldChain: MfpFieldChain? = nil
+    /// "Próximo" of the bar over the number pad (`keyboard.next` in the catalog, set by the app).
+    @Entry var mfpKeyboardNext = "Next"
+}
+
+/// Puts a field in the chain. With `numeric`, the bar with "Próximo" stands on the keyboard while there is a field after
+/// this one: the number pads of the iPhone have no key for it. In the letters keyboard the return key does it.
+private struct AdvancesWithKeyboard: ViewModifier {
+    let focused: FocusState<Bool>.Binding
+    let numeric: Bool
+    let reachable: Bool
+    /// The field has its own action for the return key.
+    let submits: Bool
+    @State private var id = UUID()
+    @State private var hasNext = false
+    @Environment(\.mfpFieldChain) private var chain
+    @Environment(\.mfpKeyboardNext) private var nextLabel
+
+    private struct Moment: Equatable { let focused: Bool; let count: Int }
+
+    func body(content: Content) -> some View {
+        content
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+                if reachable { chain?.add(id, frame: frame) { focused.wrappedValue = true } }
+            }
+            .onChange(of: reachable) { _, on in if !on { chain?.remove(id) } }
+            .onDisappear { chain?.remove(id) }
+            .onChange(of: Moment(focused: focused.wrappedValue, count: chain?.count ?? 0), initial: true) { _, now in
+                hasNext = now.focused && chain?.hasNext(after: id) == true
+            }
+            .modifier(ReturnKeyAdvances(on: !submits && !numeric && hasNext) { chain?.advance(from: id) })
+            #if os(iOS)
+            .toolbar {
+                if numeric, hasNext {
+                    ToolbarItemGroup(placement: .keyboard) {
+                        Spacer()
+                        Button(nextLabel) { chain?.advance(from: id) }
+                            .font(MfpFont.label).foregroundStyle(MfpColor.actionPrimaryBg)
+                    }
+                }
+            }
+            #endif
+    }
+}
+
+private struct ReturnKeyAdvances: ViewModifier {
+    let on: Bool
+    let advance: () -> Void
+    func body(content: Content) -> some View {
+        // The innermost label wins, so a field that sets its own keeps it.
+        content.submitLabel(on ? .next : .done).onSubmit { if on { advance() } }
+    }
+}
+
 /// RN-APP-TELA-001: the screen's ScrollView brings the whole block of the focused field into view.
 private struct KeepsFieldInView: ViewModifier {
+    @State private var chain = MfpFieldChain()
     func body(content: Content) -> some View {
         ScrollViewReader { proxy in
-            content.environment(\.mfpKeepInView, MfpKeepInView { id in
+            content.environment(\.mfpFieldChain, chain).environment(\.mfpKeepInView, MfpKeepInView { id in
                 // No anchor: the least scroll that shows it all, and none when it is already in view.
                 withAnimation(.easeOut(duration: 0.2)) { proxy.scrollTo(id) }
             })
@@ -100,4 +196,10 @@ extension View {
 
     /// The block (label, field and message) that has to be in view while its field is focused.
     public func mfpKeptInView(_ focused: Bool) -> some View { modifier(KeepInView(focused: focused)) }
+
+    /// A text field that goes to the next one with the keyboard open: by the bar over the number pad (`numeric`) or by the
+    /// return key, unless the field uses that key for an action of its own (`submits`).
+    public func mfpAdvances(_ focused: FocusState<Bool>.Binding, numeric: Bool, reachable: Bool = true, submits: Bool = false) -> some View {
+        modifier(AdvancesWithKeyboard(focused: focused, numeric: numeric, reachable: reachable, submits: submits))
+    }
 }

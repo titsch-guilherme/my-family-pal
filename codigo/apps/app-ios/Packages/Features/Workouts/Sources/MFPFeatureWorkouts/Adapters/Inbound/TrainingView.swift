@@ -782,6 +782,7 @@ struct SetsSheet: View {
     @State private var reps: [String]
     @State private var rest: String
     @State private var applyForward = false
+    @FocusState private var restFocused: Bool
 
     init(item: WorkoutItem, model: TrainingModel) {
         self.item = item; self.model = model
@@ -792,9 +793,9 @@ struct SetsSheet: View {
 
     private var hasLoad: Bool { item.exercise.logType.hasLoad }
 
-    /// What was typed and not saved yet (the cells of the table are not `MfpField`).
+    /// What was typed or chosen and not saved yet (the cells of the table are not `MfpField`).
     private var changed: Bool {
-        loads != Self.loads(of: item) || reps != Self.reps(of: item) || rest != Fmt.clock(item.restSeconds)
+        loads != Self.loads(of: item) || reps != Self.reps(of: item) || rest != Fmt.clock(item.restSeconds) || applyForward
     }
 
     private static func loads(of item: WorkoutItem) -> [String] { item.sets.map { $0.loadKg.map(Fmt.number) ?? "" } }
@@ -836,8 +837,8 @@ struct SetsSheet: View {
                 ForEach(loads.indices, id: \.self) { i in
                     HStack(spacing: MfpSpace.s3) {
                         Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 40, alignment: .leading)
-                        if hasLoad { field($loads[i], label: T.healthWeightOfSet(i + 1)) }
-                        field($reps[i], label: T.healthRepsOfSet(i + 1))
+                        if hasLoad { SetTargetField(text: $loads[i], label: T.healthWeightOfSet(i + 1)) }
+                        SetTargetField(text: $reps[i], label: T.healthRepsOfSet(i + 1))
                         Button { loads.remove(at: i); reps.remove(at: i) } label: { MfpStrokeIcon(HealthGlyph.close, size: 20) }
                             .buttonStyle(.mfpIcon())
                             .frame(width: 44)
@@ -867,6 +868,7 @@ struct SetsSheet: View {
                         Text(T.workoutsRestBetweenSets).font(MfpFont.sans(13, .footnote, .bold)).foregroundStyle(MfpColor.textPrimary)
                         HStack(spacing: MfpSpace.s2) {
                             TextField("", text: $rest).multilineTextAlignment(.trailing).monospacedDigit()
+                                .focused($restFocused)
                                 .accessibilityLabel(T.workoutsRestBetweenSets)
                             Text(T.healthUnitMinutes).foregroundStyle(MfpColor.textSecondary)
                         }
@@ -874,6 +876,7 @@ struct SetsSheet: View {
                         .padding(.horizontal, 14).frame(minHeight: 48)
                         .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
                         .overlay(RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderControl, lineWidth: 1))
+                        .mfpAdvances($restFocused, numeric: false)
                         if let estimate { Text(estimate).font(MfpFont.sans(12, .caption)).foregroundStyle(MfpColor.textSecondary) }
                     }
                 }
@@ -888,15 +891,24 @@ struct SetsSheet: View {
             .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s3)
         }
     }
+}
 
-    private func field(_ text: Binding<String>, label: String) -> some View {
-        // `mfp-set-row__input`, como a célula editável do MfpSetRow: 20 semibold, até 96 pt.
-        TextField("", text: text).decimalKeyboard()
+/// Load or repetitions of a set, as the editable cell of MfpSetRow (`mfp-set-row__input`): 20 semibold, up to 96 pt.
+private struct SetTargetField: View {
+    @Binding var text: String
+    let label: String
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        TextField("", text: $text).decimalKeyboard()
+            .focused($focused)
             .font(MfpFont.sans(20, .title3, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
             .padding(.horizontal, 8).frame(maxWidth: 96, minHeight: 40, alignment: .leading)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.sm))
             .overlay(RoundedRectangle(cornerRadius: MfpRadius.sm).strokeBorder(MfpColor.borderControl, lineWidth: 1.5))
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityLabel(label)
+            .mfpKeptInView(focused)
+            .mfpAdvances($focused, numeric: true)
     }
 }

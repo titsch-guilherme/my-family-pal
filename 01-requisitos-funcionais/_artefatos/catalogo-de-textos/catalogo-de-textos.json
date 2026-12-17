@@ -19008,6 +19008,14 @@
         "web:shell"
       ]
     },
+    "keyboard.next": {
+      "en-US": "Next",
+      "pt-BR": "Próximo",
+      "destinos": [
+        "ios:app"
+      ],
+      "nota": "Barra sobre o teclado numérico do iPhone (RN-APP-TELA-008, DEC-632)."
+    },
     "sheet.keepEditing": {
       "en-US": "Keep editing",
       "pt-BR": "Continuar editando",
