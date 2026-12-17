@@ -125,7 +125,10 @@
     "TEXTO:shell.notFoundTitle": "03946c4a9bb01e42",
     "TEXTO:shell.signInFailedTitle": "27c3f2efcd998858",
     "DADOS": "46f7da6322da3a76",
-    "ROTEIRO": "c92c10ea95e56fe7"
+    "ROTEIRO": "c92c10ea95e56fe7",
+    "TEXTO:sheet.discard": "e27c786bbc2a6a07",
+    "TEXTO:sheet.discardTitle": "5eade6df43695fd0",
+    "TEXTO:sheet.keepEditing": "223b67700c7a8f32"
   },
   "mudancas": [
     {
@@ -136,6 +139,33 @@
       "sha": "ba562c121",
       "de": "3d73baea05635ad3",
       "para": "c92c10ea95e56fe7"
+    },
+    {
+      "item": "TEXTO:sheet.discard",
+      "classe": "decisao",
+      "ref": "DEC-575",
+      "em": "2026-12-16T21:15:07",
+      "sha": "829d99246",
+      "de": "",
+      "para": "e27c786bbc2a6a07"
+    },
+    {
+      "item": "TEXTO:sheet.discardTitle",
+      "classe": "decisao",
+      "ref": "DEC-575",
+      "em": "2026-12-16T21:15:08",
+      "sha": "829d99246",
+      "de": "",
+      "para": "5eade6df43695fd0"
+    },
+    {
+      "item": "TEXTO:sheet.keepEditing",
+      "classe": "decisao",
+      "ref": "DEC-575",
+      "em": "2026-12-16T21:15:09",
+      "sha": "829d99246",
+      "de": "",
+      "para": "223b67700c7a8f32"
     }
   ]
 }

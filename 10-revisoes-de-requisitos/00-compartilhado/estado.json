@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-16T20:03:20",
+  "atualizado": "2026-12-16T21:16:08",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -829,6 +829,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "19f43b12e635e88c"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-16",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-575: textos da pergunta de descarte aprovados; TecladoEFolhas aprovado na r14",
+          "divergencias": [
+            "DIV-157"
+          ],
+          "hash": "8998e08ea1e0d6f6",
+          "hash_anterior": "19f43b12e635e88c",
+          "feedback": "correção mecânica (DEC-575: textos da pergunta de descarte aprovados; TecladoEFolhas aprovado na r14); DIV-157"
         }
       ],
       "decisao": "aprovado",
@@ -836,7 +850,7 @@
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "19f43b12e635e88c"
+      "hash": "8998e08ea1e0d6f6"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",
