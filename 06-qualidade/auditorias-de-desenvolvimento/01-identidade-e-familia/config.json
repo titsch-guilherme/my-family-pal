@@ -107,7 +107,7 @@
       "nome": "maestro",
       "pasta": "codigo/e2e-mobile",
       "requer": "maestro",
-      "comando": "adb=${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb; $adb ${MFP_ANDROID_DEVICE:+-s $MFP_ANDROID_DEVICE} shell pm set-app-links-user-selection --user 0 --package com.myfamilypal.app.mock true dev.my-family-pal.com || true; MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_ANDROID_DEVICE:+--device $MFP_ANDROID_DEVICE} --platform android test flows/identidade-e-familia --config config.yaml -e APP_ID=com.myfamilypal.app.mock -e PLAT=and --include-tags=and --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
+      "comando": "sh scripts/rodar.sh and 01-identidade-e-familia \"{saida_dir}/maestro\"; r=$?; [ -f \"{saida_dir}/maestro/junit.xml\" ] && cp -f \"{saida_dir}/maestro/junit.xml\" \"{saida}\"; exit $r",
       "capturas": {
         "pasta": "{saida_dir}",
         "plataforma": "and",
@@ -119,7 +119,7 @@
       "nome": "maestro",
       "pasta": "codigo/e2e-mobile",
       "requer": "maestro",
-      "comando": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_IOS_DEVICE:+--device $MFP_IOS_DEVICE} --platform ios test flows/identidade-e-familia --config config.yaml -e APP_ID=com.myfamilypal.app.mock -e PLAT=ios --include-tags=ios --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
+      "comando": "sh scripts/rodar.sh ios 01-identidade-e-familia \"{saida_dir}/maestro\"; r=$?; [ -f \"{saida_dir}/maestro/junit.xml\" ] && cp -f \"{saida_dir}/maestro/junit.xml\" \"{saida}\"; exit $r",
       "capturas": {
         "pasta": "{saida_dir}",
         "plataforma": "ios",
