@@ -375,6 +375,7 @@ internal fun HealthDock(
     leadingIcon: ImageVector? = null,
     leadingLabel: String? = null,
     onLeading: (() -> Unit)? = null,
+    leadingEnabled: Boolean = true,
     inSheet: Boolean = false,
 ) {
     val bg = MfpTheme.colors.bgApp
@@ -388,7 +389,7 @@ internal fun HealthDock(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (leadingIcon != null && onLeading != null) {
-            MfpIconButton(leadingIcon, leadingLabel ?: "", onLeading, style = MfpIconButtonStyle.Outline, large = true)
+            MfpIconButton(leadingIcon, leadingLabel ?: "", onLeading, enabled = leadingEnabled, style = MfpIconButtonStyle.Outline, large = true)
         }
         val buttonModifier = if (compact || inSheet && compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp)
         MfpButton(label, onClick, modifier = buttonModifier, enabled = enabled, large = true)

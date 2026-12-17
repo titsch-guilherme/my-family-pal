@@ -60,6 +60,7 @@ import com.myfamilypal.feature.foods.adapters.inbound.CameraAccess
 import com.myfamilypal.feature.foods.adapters.inbound.CameraPermission
 import com.myfamilypal.feature.foods.adapters.inbound.LocalBarcodeReader
 import com.myfamilypal.feature.foods.domain.BarcodeFormat
+import com.myfamilypal.feature.foods.domain.FoodsGateway
 import org.robolectric.Shadows.shadowOf
 import java.time.Duration
 import kotlin.test.assertEquals
@@ -105,12 +106,13 @@ class FakeBarcodeReader : BarcodeReader {
 }
 
 /** The example family of the prototypes (Guilherme, Marina and Lia) over the in-memory gateway. */
-class FoodsWorld(persona: FakePersona = FakePersona.Adult) {
+class FoodsWorld(persona: FakePersona = FakePersona.Adult, service: (FoodsGateway) -> FoodsGateway = { it }) {
     val state = FakeFoodsState(persona)
     val gateway = FakeFoodsGateway(state)
-    val useCases = FoodsUseCases(gateway)
+    private val answers = service(gateway)
+    val useCases = FoodsUseCases(answers)
     var now = FAKE_DIARY_NOW
-    val diary = DiaryUseCases(gateway) { now }
+    val diary = DiaryUseCases(answers) { now }
     val changes = FoodsChanges()
     val navigator = RecordingNavigator()
     val reader = FakeBarcodeReader()
