@@ -558,8 +558,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "dbec94799",
-      "capturado_em": "2026-12-16T18:51:55",
+      "sha": "31f47162e",
+      "capturado_em": "2026-12-16T22:25:09",
       "origem": "maestro"
     },
     {
@@ -4637,8 +4637,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "dbec94799",
-      "capturado_em": "2026-12-16T18:31:24",
+      "sha": "31f47162e",
+      "capturado_em": "2026-12-16T22:55:21",
       "origem": "maestro"
     },
     {
@@ -10722,5 +10722,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-16T21:58:43"
+  "atualizado": "2026-12-16T22:55:21"
 }
