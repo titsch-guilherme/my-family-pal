@@ -1,6 +1,6 @@
 ---
 id: ADR-0077
-status: proposto
+status: aprovado
 deriva_de: [ADR-0043, ADR-0044, ADR-0066, DEC-472, 06-qualidade/estrategia-de-testes/README.md, 06-qualidade/auditorias-de-desenvolvimento/README.md]
 afeta: [06-qualidade/auditorias-de-desenvolvimento, 06-qualidade/estrategia-de-testes, 06-qualidade/validacoes, .github/PULL_REQUEST_TEMPLATE, AGENTS.md]
 atualizado: 2026-12-17
@@ -8,7 +8,7 @@ atualizado: 2026-12-17
 
 # ADR-0077 — Portão de desenvolvimento para o PR entrar e portão de qualidade para concluir o requisito
 
-O responsável aprovou a separação em 2026-12-16, na rodada [dois portões](../../../08-governanca/atas-e-decisoes/revisoes/2026-12-16-dois-portoes/decisoes.json), e respondeu às cinco perguntas. Em duas a resposta foi diferente da proposta, e o texto abaixo já segue o que ele escreveu. Em 2026-12-17 ele fechou os pontos que faltavam (seção "Respostas do responsável"); o efeito da dívida antiga do RF tocado, pergunta D1 da rodada [portões e casos sem E2E](../../../08-governanca/atas-e-decisoes/revisoes/2026-12-17-portoes-e-casos-sem-e2e/itens.json), foi decidido na ausência dele e espera a revisão dele (`DEC-481`). O status continua `proposto` até ele confirmar. Nada do que está aqui mudou o comportamento do `gate`.
+O responsável aprovou a separação em 2026-12-16, na rodada [dois portões](../../../08-governanca/atas-e-decisoes/revisoes/2026-12-16-dois-portoes/decisoes.json), e respondeu às cinco perguntas. Em duas a resposta foi diferente da proposta, e o texto abaixo já segue o que ele escreveu. Em 2026-12-17 ele fechou os pontos que faltavam (seção "Respostas do responsável"); o efeito da dívida antiga do RF tocado, pergunta D1 da rodada [portões e casos sem E2E](../../../08-governanca/atas-e-decisoes/revisoes/2026-12-17-portoes-e-casos-sem-e2e/itens.json), foi decidido na ausência dele e espera a revisão dele (`DEC-481`). Ele aprovou a rodada em 2026-12-17, em palavras ("revisao de Portões e casos sem E2E aprovada"), sem dizer qual das duas opções da D1 escolhe. A separação dos dois portões na ferramenta ainda não foi implementada; até lá vale o `gate` atual.
 
 ## Contexto
 
@@ -20,7 +20,7 @@ O responsável aprovou a separação em 2026-12-16, na rodada [dois portões](..
 - O modo do PR ainda mistura duas coisas. Quando o diff cita um RF, ele cobra **tudo** daquele RF nos componentes afetados: casos de teste que nunca existiram, capturas de telas que o PR não mudou e cenários E2E a cobrir. Uma correção de poucas linhas herda a dívida inteira do requisito.
 - O retrato de 2026-12-16 no modo `--fechamento` mostra o tamanho dessa dívida na `main`: 360 bloqueios no módulo 00, 735 no 01 e 1.432 no 03.
 
-## Decisão proposta
+## Decisão
 
 Dois portões, com perguntas diferentes:
 
@@ -79,7 +79,7 @@ Zero em aderência não quer dizer que todas as telas estão aderentes: a captur
 - A dívida continua visível: o portão do PR passa a imprimir, como aviso, quantos bloqueios de qualidade o RF ainda tem.
 - A ferramenta precisa aprender a separar o que o PR causou do que já existia. Hoje ela mede a idade da captura pela pasta inteira do app, então qualquer mudança no app envelhece todas as capturas. A implementação terá de ligar arquivos a telas, e enquanto isso não existir a lista de telas alteradas é declarada no PR e conferida na revisão.
 - O comando `pronto` só sabe cobrar o módulo inteiro. Ele precisa aceitar uma lista de RFs, para a correção de defeito.
-- Se aprovada, a mudança da ferramenta, do README da auditoria, da estratégia de testes (§4), dos templates de PR e do `AGENTS.md` vai num PR próprio. Até lá vale o `gate` atual com a `DEC-472`.
+- A mudança da ferramenta, do README da auditoria, da estratégia de testes (§4), dos templates de PR e do `AGENTS.md` vai num PR próprio. Até lá vale o `gate` atual com a `DEC-472`.
 
 ## Alternativas
 
