@@ -3,14 +3,14 @@ id: VAL-MOD-IDF
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Validações — 01-identidade-e-familia
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 54 de 63 RFs; a revalidar: 17.
+Registros: 54 de 63 RFs; a revalidar: 18.
 
 ### `autenticacao-email-senha`
 
@@ -74,7 +74,7 @@ Registros: 54 de 63 RFs; a revalidar: 17.
 | RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | automatizado | 8/8 | E8 2026-12-17 `f9d5452` Local macOS: Vitest, swift test e JVM (Gradle): passou | [RF-IDF-CONVITE-011.md](convites/RF-IDF-CONVITE-011.md) |
 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | automatizado ⚠ revalidar (3 artefato(s)) | 4/4 | E5 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-CONVITE-012.md](convites/RF-IDF-CONVITE-012.md) |
 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | automatizado | 12/12 | E7 2026-12-17 `f9d5452` Local macOS: Vitest, swift test e JVM (Gradle): passou | [RF-IDF-CONVITE-013.md](convites/RF-IDF-CONVITE-013.md) |
-| RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | automatizado | 9/9 | E5 2026-12-17 `f9d5452` Local macOS: Vitest, swift test e JVM (Gradle): passou | [RF-IDF-CONVITE-014.md](convites/RF-IDF-CONVITE-014.md) |
+| RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | automatizado ⚠ revalidar (1 artefato(s)) | 13/13 | E6 2026-12-17 `c788aa7` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS): passou | [RF-IDF-CONVITE-014.md](convites/RF-IDF-CONVITE-014.md) |
 | RF-IDF-CONVITE-015 | Compartilhar convite no web-app | automatizado | 4/4 | E5 2026-12-17 `f9d5452` Local macOS: Vitest, swift test e JVM (Gradle): passou | [RF-IDF-CONVITE-015.md](convites/RF-IDF-CONVITE-015.md) |
 
 ### `gestao-de-familia`

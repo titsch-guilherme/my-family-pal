@@ -328,8 +328,10 @@ public actor FakeFamilyGateway: FamilyGateway {
     public func renewInvite(_ familyId: String, memberId: String) async throws -> InviteLink {
         let f = try family(familyId)
         let m = try memberOf(f, memberId)
-        if m.kind == .dependent { try requireGuardian(f) } else { try requireAdmin(f) }
-        return issue(f, m.kind == .dependent ? .link : .join, memberId)
+        try requireAdmin(f)
+        // Like the service: only a pending member's invite is renewed. A dependent's link invite is created again.
+        if m.status != .pending { throw FamilyError(.validation, "not-a-pending-member") }
+        return issue(f, .join, memberId)
     }
 
     public func createAccountLinkInvite(_ familyId: String, memberId: String) async throws -> InviteLink {
