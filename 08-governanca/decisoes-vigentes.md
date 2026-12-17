@@ -186,6 +186,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-470 | Depois de um comando, a tela relê até a leitura trazer o efeito do próprio comando; e conta recém-criada que a leitura ainda não tem não devolve a pessoa aos termos. | `feature/family/.../FamilyViewModels.kt`, `core/common/.../NewAccount.kt`, `feature/account/.../AccountUseCases.kt`… |
 | DEC-471 | iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos. | `FamilyModels.swift`, `AccountModels.swift`, `MFPCommon/NewAccount.swift` (iOS); `core/common/.../NewAccount.kt`,… |
 | DEC-472 | Para um PR entrar, vale o portão por PR: só os RFs que ele toca. | Todo PR que toca RF; `06-qualidade/auditorias-de-desenvolvimento`; `AGENTS.md`, seção 7 |
+| DEC-473 | Convite lido logo depois de criado: o cliente relê antes de dizer que não está disponível. | `web-networking` (`readUntilProjected`), `landing-page`, `web-app` (família), `app-android` e `app-ios`… |
 | DEC-475 | Decisões arquivadas que a auditoria ainda usava. | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/config.json`;… |
 | DEC-476 | Dois portões, com as respostas do responsável (ADR-0077). | ADR-0077; `06-qualidade/estrategia-de-testes`; `AGENTS.md`, seção 7 |
 | DEC-478 | No portão por PR, módulo sem RF tocado não bloqueia: só gera aviso. | `auditoria_dev.py gate`; DEC-472; ADR-0077 |
@@ -197,7 +198,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-532 | iOS: o item salvo aparece na volta (RN-APP-DADOS-008, FL-APP-DADOS-03) como no Android (DEC-531), guardado por conta. | `codigo/apps/app-ios` (`MFPDesignSystem`, `MFPFeatureFamily`, `MFPFeatureGoals`, `MFPFeatureWorkouts`) |
 | DEC-600 | Revisão de PR com skill, log no próprio PR e thread nova. | `AGENTS.md`, seção 7, regra 25; `.claude/skills/revisar-pr`; `08-governanca/atas-e-decisoes/revisoes-de-pr` |
 
-## Decisões de implementação temporárias abertas (32)
+## Decisões de implementação temporárias abertas (33)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -233,6 +234,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-336 | módulo 02 fechado | Alimentação visível em dev, mesmo parcial. |
 | DEC-338 | code review cr01 encerrado | Correções do code review cr01 no servico-alimentacao (ALI-001, -003, -004, -006, -007, -011). |
 | DEC-370 | conta paga da Apple | Jornada 03 do iOS com o aceite pelo web. O app do iOS de dev não recebe o link do convite: ele só chega ao app como link universal, que… |
+| DEC-474 | link universal no iOS de dev | Exceção do portão de desenvolvimento, só para o PR da correção do convite. |
 | DEC-477 | PR 249 mergeado | Exceção do portão de desenvolvimento, só para o PR 249. |
 | DEC-520 | primeiro round de melhorias concluído | Primeiro round de melhorias em lotes pequenos, com os releases seguindo. Pedido do responsável no project chat: os itens `BL-APP-DADOS-01`,… |
 

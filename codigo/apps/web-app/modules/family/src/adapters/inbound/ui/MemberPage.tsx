@@ -45,7 +45,7 @@ import { DataStatusProvider, DataStatusSlot, useDataScreen } from './data-screen
 import { DetailBar } from './DetailBar.tsx';
 import { ConfirmDialog, NameDialog, ShareInviteDialog, type ConfirmSpec } from './dialogs.tsx';
 import { FoodIcon, HealthIcon, ShareIcon, WorkoutIcon } from './icons.tsx';
-import { forgetFamily, httpStatus, problemCode, useAction, useFamilySummary, useMemberProfile, useMembers, useMyContext, usePendingInvites, writeMemberName, type Outcome } from './state.ts';
+import { forgetFamily, httpStatus, problemCode, useAction, useFamilySummary, useMemberProfile, useMembers, useMyContext, usePendingInvites, writeInvite, writeMemberName, type Outcome } from './state.ts';
 import { formatDate, t } from './texts.ts';
 
 interface Shared {
@@ -413,8 +413,8 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
   const guardian = viewer.isGuardian;
   const wide = useWide();
   const linkInvite = inviteOf(invites, profile.memberId, 'link');
-  const createLink = useAction(useCases.inviteAccountLink);
-  const renew = useAction(useCases.renewInvite);
+  const createLink = useAction(useCases.inviteAccountLink, undefined, { saved: (client, link, familyId: string) => writeInvite(client, familyId, name, link) });
+  const renew = useAction(useCases.renewInvite, undefined, { saved: (client, link, familyId: string) => writeInvite(client, familyId, name, link) });
   const revoke = useAction(useCases.revokeInvite);
   const unlink = useAction(useCases.unlinkAccount);
   const convert = useAction(useCases.convertToAdult);
@@ -680,7 +680,7 @@ function PendingMember({ family, invites, profile, confirm, closeDialog, share, 
   const invite = inviteOf(invites, profile.memberId, 'join');
   const expired = invite?.state === 'expired';
   const wide = useWide();
-  const renew = useAction(useCases.renewInvite);
+  const renew = useAction(useCases.renewInvite, undefined, { saved: (client, link, familyId: string) => writeInvite(client, familyId, name, link) });
   const revoke = useAction(useCases.revokeInvite);
   const [failure, setFailure] = useState<string | undefined>();
   const rename = useRename(family.familyId, profile, t.pending.fixName, (value) => t.pending.fixNameHelp(value));

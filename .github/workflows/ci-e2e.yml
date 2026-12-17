@@ -34,7 +34,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           if [ -n "$BASE" ]; then node scripts/check-black-box.mjs --base "$BASE"; else node scripts/check-black-box.mjs; fi
-          node --test scripts/check-black-box.test.mjs
+          node --test scripts/check-black-box.test.mjs scripts/link-do-convite.test.mjs
       - name: Web journeys (Playwright)
         working-directory: codigo/e2e-web
         run: node scripts/check-black-box.mjs
