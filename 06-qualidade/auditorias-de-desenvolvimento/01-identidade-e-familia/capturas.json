@@ -8444,9 +8444,9 @@
       "tema": "escuro",
       "descricao": "Link de convite aberto no celular sem o app: a página do convite na landing (adaptadores simulados: convite de Guilherme para Pedro)",
       "roteiro": "convite-web",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 68083); localhost:3300: servidor desta worktree (pid 70442)",
-      "sha": "3e6bd7f53",
-      "capturado_em": "2026-12-16T20:11:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969); localhost:3300: servidor desta worktree (pid 91823)",
+      "sha": "656684db1",
+      "capturado_em": "2026-12-17T10:45:37",
       "origem": "playwright"
     },
     {
@@ -8491,9 +8491,9 @@
       "tema": "escuro",
       "descricao": "Link de convite expirado, usado ou inexistente: a mesma resposta para todos os casos (RN-IDF-CONVITE-015)",
       "roteiro": "convite-web-indisponivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 68083); localhost:3300: servidor desta worktree (pid 70442)",
-      "sha": "3e6bd7f53",
-      "capturado_em": "2026-12-16T20:11:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969); localhost:3300: servidor desta worktree (pid 91823)",
+      "sha": "656684db1",
+      "capturado_em": "2026-12-17T10:45:54",
       "origem": "playwright"
     },
     {
@@ -8537,9 +8537,9 @@
       "tema": "escuro",
       "descricao": "Link de convite expirado, usado ou inexistente: a mesma resposta para todos os casos (RN-IDF-CONVITE-015)",
       "roteiro": "convite-web-indisponivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 68083); localhost:3300: servidor desta worktree (pid 70442)",
-      "sha": "3e6bd7f53",
-      "capturado_em": "2026-12-16T20:11:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969); localhost:3300: servidor desta worktree (pid 91823)",
+      "sha": "656684db1",
+      "capturado_em": "2026-12-17T10:45:58",
       "origem": "playwright"
     },
     {
@@ -8584,9 +8584,9 @@
       "tema": "escuro",
       "descricao": "Link de convite aberto no iPhone sem o app: a página do convite com o selo da App Store (adaptadores simulados)",
       "roteiro": "convite-web-ios",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 68083); localhost:3300: servidor desta worktree (pid 70442)",
-      "sha": "3e6bd7f53",
-      "capturado_em": "2026-12-16T20:11:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969); localhost:3300: servidor desta worktree (pid 91823)",
+      "sha": "656684db1",
+      "capturado_em": "2026-12-17T10:45:46",
       "origem": "playwright"
     },
     {
@@ -8632,9 +8632,9 @@
       "tema": "escuro",
       "descricao": "Link de convite aberto no iPhone sem o app: a página do convite com o selo da App Store (adaptadores simulados)",
       "roteiro": "convite-web-ios",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 68083); localhost:3300: servidor desta worktree (pid 70442)",
-      "sha": "3e6bd7f53",
-      "capturado_em": "2026-12-16T20:11:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969); localhost:3300: servidor desta worktree (pid 91823)",
+      "sha": "656684db1",
+      "capturado_em": "2026-12-17T10:45:50",
       "origem": "playwright"
     },
     {
@@ -8680,9 +8680,9 @@
       "tema": "escuro",
       "descricao": "Link de convite aberto no celular sem o app: a página do convite na landing (adaptadores simulados: convite de Guilherme para Pedro)",
       "roteiro": "convite-web",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 68083); localhost:3300: servidor desta worktree (pid 70442)",
-      "sha": "3e6bd7f53",
-      "capturado_em": "2026-12-16T20:11:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969); localhost:3300: servidor desta worktree (pid 91823)",
+      "sha": "656684db1",
+      "capturado_em": "2026-12-17T10:45:42",
       "origem": "playwright"
     },
     {
@@ -10006,8 +10006,8 @@
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969)",
-      "sha": "198fbfb04",
-      "capturado_em": "2026-12-17T10:39:23",
+      "sha": "656684db1",
+      "capturado_em": "2026-12-17T10:45:24",
       "origem": "playwright"
     },
     {
@@ -10047,9 +10047,9 @@
       "tema": "escuro",
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 42319); localhost:3300: servidor desta worktree (pid 42640)",
-      "sha": "7640ce73",
-      "capturado_em": "2026-12-13T22:43:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 78969)",
+      "sha": "656684db1",
+      "capturado_em": "2026-12-17T10:45:27",
       "origem": "playwright"
     },
     {
@@ -10722,5 +10722,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T10:42:37"
+  "atualizado": "2026-12-17T10:45:58"
 }
