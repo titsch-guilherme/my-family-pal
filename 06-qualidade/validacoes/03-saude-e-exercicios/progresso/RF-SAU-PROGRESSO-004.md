@@ -55,10 +55,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Exclusão confirmada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Exclusão confirmada | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso004Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Exclusão confirmada | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-004.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Exclusão confirmada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-004.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Registro inicial | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Registro inicial | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso004Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C02 Registro inicial | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-004.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Registro inicial | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-004.test.tsx` | Local (Vitest) | E4 | passou |
 | C01 Exclusão confirmada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso004Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Registro inicial | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso004Tests.swift` | Local (swift test, macOS) | E3 | passou |
 

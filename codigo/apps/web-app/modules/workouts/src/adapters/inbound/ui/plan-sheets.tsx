@@ -4,7 +4,7 @@
 
 import { Badge, Checkbox, Dialog, Field, ListItemContent, ListItemIcon, MuscleLegend, MuscleMap, Sheet, SetTable, iconButtonClass, listItemClass } from '@mfp/ui';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ChangeEvent } from 'react';
 import { Link } from 'react-router';
 import { useLibraryUseCases } from '../../../di/workouts-dependencies.tsx';
 import { copyTargets } from '../../../domain/members.ts';
@@ -78,11 +78,14 @@ export function SetsSheet(props: { readonly workout: Workout | null; readonly in
   const [sets, setSets] = useState<SetTarget[]>([]);
   const [rest, setRest] = useState('');
   const [apply, setApply] = useState(false);
+  // What is being typed, until the field is left: "23," is not a number yet, and rewriting it would drop the comma.
+  const [typing, setTyping] = useState<{ readonly field: string; readonly text: string } | null>(null);
   useEffect(() => {
     if (source) {
       setSets([...source.sets]);
       setRest(clock(source.restSeconds));
       setApply(false);
+      setTyping(null);
     }
   }, [source, props.workout]);
   if (!props.workout || !source) return null;
@@ -94,6 +97,14 @@ export function SetsSheet(props: { readonly workout: Workout | null; readonly in
   // A set added or removed has no field left to compare, so the sheet cannot tell by itself.
   const changed = apply || rest !== clock(source.restSeconds) || sets.length !== source.sets.length || sets.some((s, i) => !sameSet(s, source.sets[i]!));
   const set = (i: number, patch: Partial<SetTarget>) => setSets((s) => s.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  const typed = (field: string, value: number | undefined, change: (v: number | undefined) => void) => ({
+    value: typing?.field === field ? typing.text : setValue(value),
+    onChange: (ev: ChangeEvent<HTMLInputElement>) => {
+      setTyping({ field, text: ev.target.value });
+      change(parseNumber(ev.target.value));
+    },
+    onBlur: () => setTyping(null),
+  });
   const later = sets.length > 1 ? list(sets.slice(1).map((_, i) => num(i + 2))) : '';
   return (
     <Sheet
@@ -122,18 +133,18 @@ export function SetsSheet(props: { readonly workout: Workout | null; readonly in
               </span>
               {weighted ? (
                 <span className="mfp-set-row__value" role="cell">
-                  <input className="mfp-set-row__input" aria-label={t.health.weightOfSet(i + 1)} inputMode="decimal" value={setValue(s.loadKg)} onChange={(ev) => setSets((all) => all.map((x, j) => (j === i ? withLoad(x, parseNumber(ev.target.value)) : x)))} />
+                  <input className="mfp-set-row__input" aria-label={t.health.weightOfSet(i + 1)} inputMode="decimal" {...typed(`${i}:load`, s.loadKg, (v) => setSets((all) => all.map((x, j) => (j === i ? withLoad(x, v === undefined ? v : Math.round(v * 100) / 100) : x))))} />
                 </span>
               ) : null}
               <span className="mfp-set-row__value" role="cell">
                 {byDuration ? (
-                  <input className="mfp-set-row__input" aria-label={t.health.secondsOfSet(i + 1)} inputMode="numeric" value={setValue(s.durationSeconds)} onChange={(ev) => { const v = parseNumber(ev.target.value); set(i, v === undefined ? { durationSeconds: undefined as unknown as number } : { durationSeconds: v }); }} />
+                  <input className="mfp-set-row__input" aria-label={t.health.secondsOfSet(i + 1)} inputMode="numeric" {...typed(`${i}:seconds`, s.durationSeconds, (v) => set(i, { durationSeconds: v as number }))} />
                 ) : (
-                  <input className="mfp-set-row__input" aria-label={t.health.repsOfSet(i + 1)} inputMode="numeric" value={setValue(s.reps)} onChange={(ev) => { const v = parseNumber(ev.target.value); set(i, v === undefined ? { reps: undefined as unknown as number } : { reps: v }); }} />
+                  <input className="mfp-set-row__input" aria-label={t.health.repsOfSet(i + 1)} inputMode="numeric" {...typed(`${i}:reps`, s.reps, (v) => set(i, { reps: v as number }))} />
                 )}
               </span>
               <span role="cell">
-                <button type="button" className={iconButtonClass()} aria-label={t.workouts.removeSet(i + 1)} disabled={sets.length <= 1} onClick={() => setSets((all) => all.filter((_, j) => j !== i))}>
+                <button type="button" className={iconButtonClass()} aria-label={t.workouts.removeSet(i + 1)} disabled={sets.length <= 1} onClick={() => { setTyping(null); setSets((all) => all.filter((_, j) => j !== i)); }}>
                   <CloseIcon />
                 </button>
               </span>
@@ -167,7 +178,7 @@ export function SwapSheet(props: { readonly exercise: WorkoutExercise | null; re
           {t.exercises.sameMuscles(list(primary.map((m) => lowerFirst(muscle(m)))))}
         </p>
       ) : null}
-      <ul className="mfp-list mfp-list--divided tp-swap-list">
+      <ul className="mfp-list mfp-list--divided tp-swap-list mfp-rs-sheet-list">
         {shown.map((x) => (
           <li key={x.exerciseId}>
             <button type="button" className={item()} onClick={() => props.onPick(x)}>

@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "c19be4f46",
-  "gerado_em": "2026-12-16T22:01:22",
+  "sha": "4d22916ef",
+  "gerado_em": "2026-12-17T18:40:24",
   "tamanhos": [
     "compact",
     "medium",
@@ -38,9 +38,10 @@
     "BibliotecaExercicios": {
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "etapa": "3-aprovado",
-      "hash": "9fbf6c7cf50dcf6e",
+      "hash": "ec4a706dbf55e63d",
       "estados": [
         "lista",
+        "ingles",
         "filtro",
         "trocar",
         "vazio",
@@ -48,13 +49,13 @@
         "detalhe",
         "historico"
       ],
-      "renderizacoes": 28,
+      "renderizacoes": 32,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 179,
-        "dado": 10,
+        "catalogo": 241,
+        "dado": 16,
         "fora": 0
       },
       "bloqueios": 0
@@ -225,8 +226,8 @@
   },
   "resumo": {
     "telas": 7,
-    "estados": 94,
-    "renderizacoes": 376,
+    "estados": 95,
+    "renderizacoes": 380,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -237,8 +238,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 1105,
-      "dado": 50,
+      "catalogo": 1167,
+      "dado": 56,
       "fora": 0
     }
   }

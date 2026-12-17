@@ -119,6 +119,8 @@ export function PlanPage() {
   const workout = selectedId ? (data?.workouts.get(selectedId) ?? null) : null;
   const exercises = draft && workout && draft.workoutId === workout.workoutId ? draft.exercises : (workout?.exercises ?? []);
   const dayLabel = position !== null ? t.workouts.dayN(position + 1) : (workout?.name ?? '');
+  // In a weekly plan the day tab names the weekday of the workout on screen (the next one, when it repeats).
+  const weekday = selectedId && plan?.model === 'weekly' ? (weeklyNext?.day.workoutId === selectedId ? weeklyNext.day.weekday : plan.days?.find((d) => d.workoutId === selectedId)?.weekday) : undefined;
   const session = ongoing.data ?? null;
 
   // The draft is what the last command of this screen saved. It stays until the read shows the same: the read model is
@@ -233,7 +235,7 @@ export function PlanPage() {
       aria-labelledby="tp-title"
       topBar={
         <WorkoutsTopBar
-          overline={member.kind === 'dependent' && hh.viewerKind !== 'dependent' ? t.health.overlineMember(member.displayName) : t.nav.health}
+          overline={member.memberId !== hh.viewerMemberId ? t.health.overlineMember(member.displayName) : t.nav.health}
           title={<span id="tp-title">{t.nav.workoutsSection}</span>}
           actions={
             <Link to={libraryHref()} className={iconButtonClass()} aria-label={t.workouts.libraryLabel}>
@@ -311,7 +313,7 @@ export function PlanPage() {
               value={compactDay ? 'day' : 'overview'}
               items={[
                 { id: 'overview', label: t.workouts.tabOverview },
-                { id: 'day', label: position !== null ? t.workouts.dayTab(position + 1, workout.name) : workout.name },
+                { id: 'day', label: position !== null ? t.workouts.dayTab(position + 1, workout.name) : weekday ? dot(weekdayName(weekday, 'short'), workout.name) : workout.name },
               ]}
               onChange={(id) => setParams(id === 'day' ? { ...keep, ...(position !== null ? { day: String(position + 1) } : { workout: workout.workoutId }) } : keep)}
             />
@@ -430,7 +432,7 @@ export function PlanPage() {
                     <MoreIcon />
                   </button>
                 </div>
-                <DayExercises exercises={exercises} onMenu={(index) => setOverlay({ kind: 'actions', index })} onUndo={(group) => void commit(undoSuperset(exercises, group))} onMove={(from, to) => void commit(moveExerciseTo(exercises, from, to))} />
+                <DayExercises exercises={exercises} open={(index) => `${sessionHref(workout.workoutId)}&exercise=${index + 1}`} onMenu={(index) => setOverlay({ kind: 'actions', index })} onUndo={(group) => void commit(undoSuperset(exercises, group))} onMove={(from, to) => void commit(moveExerciseTo(exercises, from, to))} />
                 <Link to={libraryHref({ add: workout.workoutId, ...(position !== null ? { day: String(position + 1) } : {}) })} className="mfp-button mfp-button--outline">
                   <PlusIcon />
                   {t.workouts.addExercise}
@@ -669,7 +671,7 @@ function DayNumber(props: { readonly n: number; readonly small?: string }) {
  * `flat` (the workout form): one row per exercise, supersets are made and undone in the day view; `plainArt`: the
  * generic art of the form instead of the equipment's.
  */
-function DayExercises(props: { readonly exercises: ReadonlyArray<WorkoutExercise>; readonly onMenu: (index: number) => void; readonly onUndo: (group: number) => void; readonly onMove: (from: number, to: number) => void; readonly flat?: boolean; readonly plainArt?: boolean }) {
+function DayExercises(props: { readonly exercises: ReadonlyArray<WorkoutExercise>; readonly onMenu: (index: number) => void; readonly onUndo: (group: number) => void; readonly onMove: (from: number, to: number) => void; readonly flat?: boolean; readonly plainArt?: boolean; readonly open?: (index: number) => string }) {
   const { exercises } = props;
   const [drag, setDrag] = useState<number | null>(null);
   const row = (i: number, handle: boolean) => {
@@ -683,10 +685,18 @@ function DayExercises(props: { readonly exercises: ReadonlyArray<WorkoutExercise
       >
         {handle ? <HandleIcon /> : null}
         <ExerciseArt equipment={props.plainArt ? 'barbell' : e.equipment} />
-        <span>
-          <p className="tp-ex__name">{e.exerciseName}</p>
-          <p className="tp-ex__target">{target(e)}</p>
-        </span>
+        {props.open ? (
+          // RF-SAU-EXECUCAO-001 C05, C06: the workout at this exercise, without starting it, or the session in progress.
+          <Link className="tp-ex__open" to={props.open(i)} draggable={false}>
+            <p className="tp-ex__name">{e.exerciseName}</p>
+            <p className="tp-ex__target">{target(e)}</p>
+          </Link>
+        ) : (
+          <span>
+            <p className="tp-ex__name">{e.exerciseName}</p>
+            <p className="tp-ex__target">{target(e)}</p>
+          </span>
+        )}
         <button type="button" className={`${iconButtonClass()} tp-ex__menu`} aria-label={t.workouts.exerciseActions(e.exerciseName)} onClick={() => props.onMenu(i)}>
           <MoreIcon />
         </button>
@@ -779,7 +789,7 @@ function WeekView(props: { readonly plan: Plan; readonly data: PlanOverview; rea
                 </span>
                 <span>
                   <p className="tp-day__name">{t.workouts.rest}</p>
-                  <p className="tp-day__meta">{weekdayName(d.weekday)}</p>
+                  <p className="tp-day__meta">{weekdayName(d.weekday, 'plain')}</p>
                 </span>
                 <span className="tp-day__right" />
               </div>

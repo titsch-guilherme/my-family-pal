@@ -30,6 +30,24 @@ describe('RF-SAU-TREINO-010', () => {
     expect(cycleCount(cycle('A B C D E')).days).toBe(5);
   });
 
+  for (const [structure, text] of [
+    ['1 2 3 - 1 2 3 -', /Ciclo de 8 dias · 6 treinos, 2 folgas/],
+    ['1 2 3 4 - 1 2 3 4 -', /Ciclo de 10 dias · 8 treinos, 2 folgas/],
+    ['1 2 3 4 5', /Ciclo de 5 dias · 5 treinos/],
+  ] as const) {
+    it(`[RF-SAU-TREINO-010] C02 Exemplos de estrutura na tela: ${structure}`, async () => {
+      const ids = ['w-push-1', 'w-pull-1', 'w-legs-1', 'w-push-2', 'w-pull-2'];
+      await renderWorkouts('/workouts', {
+        edit: (f) => {
+          const plan = f.state.library.plans.find((p) => p.planId === 'p-ppl')!;
+          Object.assign(plan, { cycle: structure.split(' ').map((x) => ({ workoutId: x === '-' ? null : ids[Number(x) - 1]! })) });
+        },
+      });
+      expect(await screen.findByText(text)).toBeTruthy();
+      expect((await days()).getAllByRole('listitem')).toHaveLength(structure.split(' ').length);
+    });
+  }
+
   it('[RF-SAU-TREINO-010] C03 ciclo de <tamanho> dias', async () => {
     await renderWorkouts('/workouts');
     expect(await screen.findByText(/Ciclo de 8 dias/)).toBeTruthy();
@@ -59,6 +77,20 @@ describe('RF-SAU-TREINO-010', () => {
 
   it('[RF-SAU-TREINO-010] C06 Volta ao início', () => {
     expect(nextInCycle([{ workoutId: 'A' }, { workoutId: 'B' }, { workoutId: 'C' }], 2)).toEqual({ position: 0, restsBefore: 0 });
+  });
+
+  it('[RF-SAU-TREINO-010] C06 Volta ao início na tela', async () => {
+    // Pernas 2 is the last workout of the cycle: after it, the first day is next again.
+    await renderWorkouts('/workouts', {
+      edit: (f) => {
+        const plan = f.state.library.plans.find((p) => p.planId === 'p-ppl')!;
+        Object.assign(plan, { cycle: plan.cycle!.slice(0, 7) });
+        recordFakeSession(f.state.library, { sessionId: 's-x', memberId: 'm-guilherme', workoutId: 'w-legs-2', workoutName: 'Pernas 2', performedAt: new Date(2026, 11, 8, 7).toISOString(), planPosition: 6, exercises: [] });
+      },
+    });
+    const list = await days();
+    expect((await waitFor(() => list.getByText('Próximo'))).closest('a')?.textContent).toContain('Empurrar 1');
+    expect(await button('Iniciar treino · Dia 1')).toBeTruthy();
   });
 
   it('[RF-SAU-TREINO-010] C07 Reordenar o ciclo', async () => {
