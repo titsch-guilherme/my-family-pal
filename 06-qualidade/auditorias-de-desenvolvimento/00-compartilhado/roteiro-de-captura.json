@@ -763,6 +763,10 @@
         "and",
         "ios"
       ],
+      "so_evidencia": [
+        "and",
+        "ios"
+      ],
       "como_chegar": "Família → Adicionar membro → tocar em Nome"
     },
     {
@@ -780,6 +784,10 @@
         "and",
         "ios"
       ],
+      "so_evidencia": [
+        "and",
+        "ios"
+      ],
       "como_chegar": "Saúde → iniciar treino → registrar a série 1 → tocar na carga da série seguinte"
     },
     {
@@ -794,6 +802,9 @@
       ],
       "descricao": "Barra com \"Próximo\" sobre o teclado numérico do iPhone (DEC-632)",
       "plataformas": [
+        "ios"
+      ],
+      "so_evidencia": [
         "ios"
       ],
       "como_chegar": "Saúde → iniciar treino → tocar na carga da série"
@@ -857,6 +868,10 @@
         "and",
         "ios"
       ],
+      "so_evidencia": [
+        "and",
+        "ios"
+      ],
       "como_chegar": "Família → Renomear a família → tocar no campo"
     },
     {
@@ -869,12 +884,14 @@
       "criterios": [
         "C04"
       ],
-      "descricao": "Zoom de 200% no navegador numa janela de 640 px: os rótulos da barra ficam inteiros, em uma linha",
+      "descricao": "Fonte do sistema em 200% (no navegador, zoom de 200% numa janela de 640 px): os rótulos da barra ficam inteiros, em uma linha",
       "plataformas": [
-        "web"
+        "web",
+        "and"
       ],
       "so_evidencia": [
-        "web"
+        "web",
+        "and"
       ],
       "web": {
         "rota": "family?persona=semfalha",
@@ -896,7 +913,26 @@
           }
         ]
       },
-      "como_chegar": "Família com o navegador em 200% de zoom"
+      "como_chegar": "Família com a fonte do sistema em 200%, ou o navegador em 200% de zoom"
+    },
+    {
+      "id": "nav-mais-atual",
+      "tela": "NavegacaoPrincipal",
+      "estado": "comMais",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
+      "plataformas": [
+        "and"
+      ],
+      "so_evidencia": [
+        "and"
+      ],
+      "como_chegar": "Teste com sete destinos: Mais → Saúde"
     },
     {
       "id": "nav-entrada",

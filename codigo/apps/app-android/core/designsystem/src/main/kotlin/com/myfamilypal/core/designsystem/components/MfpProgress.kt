@@ -269,6 +269,7 @@ fun MfpDateField(
 ) {
     val c = MfpTheme.colors
     var open by remember { mutableStateOf(false) }
+    val choosing = rememberMfpChoice(value)
     // mfp-date-field__value: the short date with the abbreviated month ("8 dez 2026"), "Hoje"/"Ontem" in 700 before it.
     val relative = when {
         value == null || today == null -> null
@@ -323,7 +324,7 @@ fun MfpDateField(
             onDismissRequest = { open = false },
             confirmButton = {
                 TextButton(onClick = {
-                    state.selectedDateMillis?.let { onValueChange(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate()) }
+                    state.selectedDateMillis?.let { choosing(); onValueChange(Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate()) }
                     open = false
                 }) { Text(confirmLabel, color = c.actionPrimaryBg, fontWeight = FontWeight.Bold) }
             },

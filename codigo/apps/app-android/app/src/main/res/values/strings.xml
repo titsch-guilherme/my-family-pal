@@ -17,6 +17,9 @@
     <string name="nav_goals">Goals</string>
     <string name="nav_nutrition">Nutrition</string>
     <string name="nav_health">Health</string>
+
+    <string name="shell_main_navigation">Main navigation</string>
+
     <string name="nav_workouts_section">Workouts</string>
     <string name="nav_measurements">Measurements</string>
     <string name="nav_menu_section">Menu</string>
@@ -43,4 +46,8 @@
 
     <string name="navigation_home_shortcuts_title">Shortcuts on Home</string>
     <string name="navigation_home_shortcuts_limit">Up to 4 shortcuts</string>
+
+    <string name="sheet_discard_title">Discard what you changed?</string>
+    <string name="sheet_keep_editing">Keep editing</string>
+    <string name="sheet_discard">Discard</string>
 </resources>
