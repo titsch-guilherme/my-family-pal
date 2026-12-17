@@ -10,13 +10,15 @@ public final class WorkoutsModule: Sendable {
     public let useCases: WorkoutsUseCases
 
     public init(gateway: any WorkoutsGateway, store: any SessionStore, alerts: any RestAlerts,
-                clock: any MFPClock = SystemClock(), ids: any IDGenerator = SystemIDGenerator()) {
-        useCases = WorkoutsUseCases(gateway: gateway, store: store, alerts: alerts, clock: clock, ids: ids)
+                clock: any MFPClock = SystemClock(), ids: any IDGenerator = SystemIDGenerator(),
+                currentUser: @escaping @Sendable () async -> String? = { nil }) {
+        useCases = WorkoutsUseCases(gateway: gateway, store: store, alerts: alerts, clock: clock, ids: ids, currentUser: currentUser)
     }
 
     /// Serviço real: HTTP pelos contratos `health`, sessão em andamento guardada no aparelho.
-    public convenience init(client: APIClient, alerts: any RestAlerts = SilentRestAlerts()) {
-        self.init(gateway: HTTPWorkoutsGateway(client: client), store: FileSessionStore(), alerts: alerts)
+    /// `currentUser`: the signed-in user, who owns what is waiting to be sent.
+    public convenience init(client: APIClient, alerts: any RestAlerts = SilentRestAlerts(), currentUser: @escaping @Sendable () async -> String?) {
+        self.init(gateway: HTTPWorkoutsGateway(client: client), store: FileSessionStore(), alerts: alerts, currentUser: currentUser)
     }
 
     /// Avisos do descanso do aparelho: Live Activity e aviso local no iOS (ADR-0039); `now` é o relógio do módulo.

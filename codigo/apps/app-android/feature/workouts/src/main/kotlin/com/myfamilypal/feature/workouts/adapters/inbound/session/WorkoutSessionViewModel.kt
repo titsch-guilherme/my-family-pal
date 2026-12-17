@@ -104,7 +104,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         this.route = route
         viewModelScope.launch {
             val memberId = route.memberId ?: sessions.viewerId()
-            var session = if (memberId != null) sessions.open(memberId) else sessions.openOwn()
+            var session = if (memberId != null) sessions.open(memberId) else sessions.openOnDevice()
             if (session == null) {
                 if (memberId == null) { _state.value = SessionLoad.Missing; return@launch }
                 session = when (val r = sessions.start(memberId, if (route.free) null else route.workoutId)) {
