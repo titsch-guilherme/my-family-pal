@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-008
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: d7f8183bdecfe7b6
-atualizado: 2026-12-13
+base: c737757367566def
+atualizado: 2026-12-17
 ---
 
 # RF-IDF-CONVITE-008 · servico-identidade-familia — Gerar novo convite após expirar
@@ -83,7 +83,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Gerar novo convite` | `92c328e2a46b4e94` |
 | RN | `RN-IDF-CONVITE-009` | `cc3fe8a0a3f44935` |
 | RN | `RN-IDF-CONVITE-012` | `b7bb1a56aa1b48c3` |
-| Contrato | `codigo/contratos/family/commands/RenewInvite.v1.json` | `b55620cef2809798` |
+| Contrato | `codigo/contratos/family/commands/RenewInvite.v1.json` | `8eaf969762dc9590` |
 | Contrato | `codigo/contratos/family/events/InviteCreated.v1.json` | `df66881664bfc5c7` |
 <!-- gerado:fim -->
 
@@ -102,3 +102,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status implementada → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/commands/RenewInvite.v1.json` (a54a456a→b55620ce) |
 | 2026-12-13 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/commands/RenewInvite.v1.json` (b55620ce→8eaf9697) |
+| 2026-12-17 | status a atualizar → implementada |  |

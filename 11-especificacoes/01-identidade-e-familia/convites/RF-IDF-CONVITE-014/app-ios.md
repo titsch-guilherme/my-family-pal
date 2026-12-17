@@ -7,7 +7,7 @@ rf: RF-IDF-CONVITE-014
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 089d5dacdfd21a1d
+base: 6658b86f8ad59464
 atualizado: 2026-12-17
 ---
 
@@ -163,7 +163,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Criar convite de vínculo | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite014Tests.swift` |
+| C01 Criar convite de vínculo | cobre | Unitário, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite014Tests.swift` |
 | C02 Aceitar convite de vínculo | cobre | Mockado | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite014Tests.swift` |
 | C03 Conta já participa de família | cobre | Mockado | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite014Tests.swift` |
 
@@ -188,7 +188,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-001` | `da77a896575af413` |
 | RN | `RN-IDF-CONVITE-016` | `71c2322f21dca027` |
 | Contrato | `codigo/contratos/family/commands/AcceptInvite.v1.json` | `232c24422c7c1ae9` |
-| Contrato | `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` | `7ce058333fc92f14` |
+| Contrato | `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` | `7e416898023d46e3` |
 | Contrato | `codigo/contratos/family/events/AccountLinkedToMember.v1.json` | `3738b24f5a6c202f` |
 | Tela | `identidade-e-familia/AceitarConvite` | `8e8304c384f8a8a0` |
 | Tela | `identidade-e-familia/Dependente` | `b95613b41e591c9c` |
@@ -231,3 +231,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/family/commands/AcceptInvite.v1.json` (e1b297f5→232c2442) |
 | 2026-12-16 | base alterada | Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/family/commands/CreateAccountLinkInvite.v1.json` (7ce05833→7e416898) |

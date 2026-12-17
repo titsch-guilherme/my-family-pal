@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-007
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 103d7e3730beca43
-atualizado: 2026-12-09
+base: 51c9bd4acb621ae1
+atualizado: 2026-12-17
 ---
 
 # RF-IDF-CONVITE-007 · servico-identidade-familia — Cancelar convite pendente
@@ -83,7 +83,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Cancelar convite` | `ca661f2a1baba612` |
 | Cenário | `Link cancelado aberto depois` | `c36f5569dc8b7952` |
 | RN | `RN-IDF-CONVITE-011` | `647f8e8c7f689ea6` |
-| Contrato | `codigo/contratos/family/commands/RevokeInvite.v1.json` | `cf71eedb6349e068` |
+| Contrato | `codigo/contratos/family/commands/RevokeInvite.v1.json` | `3f0f16683b7e5487` |
 | Contrato | `codigo/contratos/family/events/InviteRevoked.v1.json` | `2effbea83b4b9f4b` |
 <!-- gerado:fim -->
 
@@ -100,3 +100,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/commands/RevokeInvite.v1.json` (cf71eedb→3f0f1668) |
+| 2026-12-17 | status a atualizar → implementada |  |
