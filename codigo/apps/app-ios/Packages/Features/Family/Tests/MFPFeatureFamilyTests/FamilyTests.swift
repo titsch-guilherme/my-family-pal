@@ -28,7 +28,7 @@ struct World {
 }
 
 @MainActor @Suite struct FamilyAndMembersTests {
-    @Test("[RF-IDF-FAMILIA-001] C01 cria com o nome sugerido e vai para o início")
+    @Test("[RF-IDF-FAMILIA-001] C01/C02 cria com o nome sugerido e vai para o início")
     func createsFamily() async {
         let w = World("u-casey")
         let model = CreateFamilyModel(useCases: w.useCases, flash: w.flash, session: w.session)

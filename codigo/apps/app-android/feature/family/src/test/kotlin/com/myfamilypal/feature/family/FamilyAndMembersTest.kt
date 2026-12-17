@@ -43,7 +43,7 @@ class FamilyAndMembersTest {
     private fun content(vm: MemberViewModel) = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
 
     @Test
-    fun `(RF-IDF-FAMILIA-001) C01 cria a família e vai para o início`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-FAMILIA-001) C01 e C02 cria a família e vai para o início`() = runTest(main.dispatcher) {
         val w = World("u-casey")
         val vm = CreateFamilyViewModel(w.useCases, w.session)
         val effects = effectsOf(vm)

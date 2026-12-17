@@ -17,7 +17,7 @@ describe('remote family', () => {
 });
 
 describe('RF-IDF-FAMILIA-001 Criar a primeira família', () => {
-  it('[RF-IDF-FAMILIA-001] C01 cria com o nome sugerido "Família de {primeiro nome}"', async () => {
+  it('[RF-IDF-FAMILIA-001] C01/C02 cria com o nome sugerido "Família de {primeiro nome}"', async () => {
     const { state } = await renderFamily('/family/create', { as: 'u-casey' });
     const field = (await screen.findByLabelText('Nome da família')) as HTMLInputElement;
     expect(field.value).toBe('Família de Casey');
