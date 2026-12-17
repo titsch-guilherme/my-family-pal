@@ -4,7 +4,7 @@ status: gerado
 rf: RF-APP-DADOS-002
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-APP-DADOS-002 — Puxar para atualizar
@@ -17,9 +17,9 @@ Requisito: [RF-APP-DADOS-002](../../../../01-requisitos-funcionais/00-compartilh
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
-| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | bloqueada |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | bloqueada |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | bloqueada |
 
 ## Contratos (costura entre componentes)
 

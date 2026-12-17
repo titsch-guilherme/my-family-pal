@@ -4,7 +4,7 @@ status: gerado
 rf: RF-APP-TELA-001
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folhas]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-APP-TELA-001 — Teclado aberto: campo e ação principal visíveis
@@ -17,9 +17,9 @@ Requisito: [RF-APP-TELA-001](../../../../01-requisitos-funcionais/00-compartilha
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | em implementação | pronta |
+| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | bloqueada |
 
 ## Contratos (costura entre componentes)
 
@@ -31,4 +31,4 @@ Sem contrato: os componentes (`app-android`, `app-ios`, `web-app`) são independ
 
 ## Design
 
-[TecladoEFolhas](../../../../05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/README.md) · componentes do design system: ActionDock, Avatar, Button, Field, IconButton, ListItem, NavigationRail, RestTimer, SetRow, Sheet, TopBar
+[TecladoEFolhas](../../../../05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/README.md) · componentes do design system: ActionDock, Avatar, Banner, Button, Checkbox, Field, IconButton, ListItem, NavigationRail, RestTimer, SetRow, Sheet, TopBar

@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-APP-TELA-002-app-android
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-APP-TELA-002
 componente: app-android
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folhas/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
 afeta: [app-android]
-base: 82346d85f11263de
-atualizado: 2026-12-16
+base: f77f06bc13f676a5
+atualizado: 2026-12-17
 ---
 
 # RF-APP-TELA-002 · app-android — Folha que fecha ao arrastar e acompanha o teclado
@@ -24,13 +24,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r13 (2026-12-17) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-16-r13 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Casos de teste com camada: aprovado em 2026-12-16-r13 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Mockado 8, Screenshot 2, E2E 1); Telas aprovadas: TecladoEFolhas (alterada depois da aprovação); Componentes aprovados: NavigationRail (alterado depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | TecladoEFolhas |
-| Componentes do design system em `3-aprovado` | ✅ | 11 componentes |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: APP-P-12 |
+| Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
+| Perguntas em aberto ligadas ao RF | ⛔ | abertas: APP-P-17 |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -47,7 +47,7 @@ Sem contrato próprio. Matriz: —.
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [TecladoEFolhas](../../../../05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/README.md) | `formulario`, `formularioTeclado`, `treinoTeclado`, `folha`, `folhaArrastando`, `folhaTeclado` | compact, medium, expanded, large | [TecladoEFolhas.dc.html](../../../../05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/TecladoEFolhas.dc.html) | 3-aprovado |
+| [TecladoEFolhas](../../../../05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/README.md) | `formulario`, `formularioTeclado`, `treinoTeclado`, `treinoTecladoIphone`, `folha`, `folhaArrastando`, `folhaTeclado` | compact, medium, expanded, large | [TecladoEFolhas.dc.html](../../../../05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/TecladoEFolhas.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -55,8 +55,8 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|---|---|---|---|
 | TecladoEFolhas | compact | sem navegação | 1 | 3 colunas | botão de largura total | o próprio |
 | TecladoEFolhas | medium | NavigationRail | 1 | 3 colunas | botão alinhado ao fim | o próprio |
-| TecladoEFolhas | expanded | NavigationRail | 1 | 3 colunas | botão alinhado ao fim | o próprio |
-| TecladoEFolhas | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | o próprio |
+| TecladoEFolhas | expanded | NavigationRail (2 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
+| TecladoEFolhas | large | rail expandido (gaveta) (2 estado(s) diferem) | 1 | — | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -64,7 +64,9 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|
 | ActionDock | [ActionDock/app-android.md](../../../00-design-system/ActionDock/app-android.md) | 3-aprovado |
 | Avatar | [Avatar/app-android.md](../../../00-design-system/Avatar/app-android.md) | 3-aprovado |
+| Banner | [Banner/app-android.md](../../../00-design-system/Banner/app-android.md) | 3-aprovado |
 | Button | [Button/app-android.md](../../../00-design-system/Button/app-android.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-android.md](../../../00-design-system/Checkbox/app-android.md) | 3-aprovado |
 | Field | [Field/app-android.md](../../../00-design-system/Field/app-android.md) | 3-aprovado |
 | IconButton | [IconButton/app-android.md](../../../00-design-system/IconButton/app-android.md) | 3-aprovado |
 | ListItem | [ListItem/app-android.md](../../../00-design-system/ListItem/app-android.md) | 3-aprovado |
@@ -80,16 +82,20 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|---|---|
 | TecladoEFolhas | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | TecladoEFolhas | `mfp-avatar` | `tone-` | `MfpAvatar` | ✓ |
-| TecladoEFolhas | `mfp-button` | `lg`, `primary` | `MfpButton` | ✓ |
+| TecladoEFolhas | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
+| TecladoEFolhas | `mfp-button` | `lg`, `primary`, `text` | `MfpButton` | ✓ |
+| TecladoEFolhas | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
 | TecladoEFolhas | `mfp-field` | — | `MfpField` | ✓ |
-| TecladoEFolhas | `mfp-icon-button` | — | `MfpIconButton` | ✓ |
-| TecladoEFolhas | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| TecladoEFolhas | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| TecladoEFolhas | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
+| TecladoEFolhas | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
 | TecladoEFolhas | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| TecladoEFolhas | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | ✓ |
 | TecladoEFolhas | `mfp-rest-timer` | — | `MfpRestTimer` | ✓ |
 | TecladoEFolhas | `mfp-set-row` | `current`, `done` | `MfpSetRow` | ✓ |
 | TecladoEFolhas | `mfp-set-table` | — | `MfpSetTable` | falta |
 | TecladoEFolhas | `mfp-sheet` | — | `MfpSheet` | ✓ |
-| TecladoEFolhas | `mfp-top-bar` | — | `MfpTopBar` | ✓ |
+| TecladoEFolhas | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
 
 Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
 
@@ -103,12 +109,23 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - TecladoEFolhas: `.kf-rest .mfp-rest-timer__center`: gap 12px
 - TecladoEFolhas: `.kf-rest .mfp-rest-timer__time`: font-size 24px
 - TecladoEFolhas: `.kf-rest .mfp-rest-timer__adjust`: min-height 44px
-- TecladoEFolhas: `.kf-options`: margin 0 · padding 0
 - TecladoEFolhas: `.kf-set`: font 400 14px/1.5 "DM Sans" · margin 0
 - TecladoEFolhas: `.kf-sheet-wrap` (min-width: 840px): width 400px
 - TecladoEFolhas: `.kf-sheet-wrap .mfp-sheet` (min-width: 840px): min-height 0 · max-height none · border-radius 28px 0 0 0
 - TecladoEFolhas: `.kf-sheet-wrap .kb` (min-width: 840px): width var(--proto-w)
 - TecladoEFolhas: `.kf-sheet-wrap .mfp-sheet:has(+ .kb)` (min-width: 840px): margin-bottom 291px
+- TecladoEFolhas: `.sx-stack`: gap 12px · min-width 0
+- TecladoEFolhas: `.sx-split`: gap 16px
+- TecladoEFolhas: `.sx-dock`: gap 10px · width 100%
+- TecladoEFolhas: `.sx-dock .mfp-button--primary` (min-width: 600px): min-width 280px
+- TecladoEFolhas: `.sx-panel`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- TecladoEFolhas: `.sx-panel h2, .sx-panel h3`: margin 0 · font 700 16px/1.3 "DM Sans"
+- TecladoEFolhas: `.sx-note`: margin 0 · font 400 13px/1.4 "DM Sans"
+- TecladoEFolhas: `.sx-big`: margin 0 · font 600 34px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- TecladoEFolhas: `.sx-big small`: font 500 14px/1 "DM Sans"
+- TecladoEFolhas: `.sx-row`: gap 12px
+- TecladoEFolhas: `.kf-next`: padding 0 8px
+- TecladoEFolhas: `.kf-next + .kb`: padding-top 4px · height 247px
 
 **Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json`):
 
@@ -128,6 +145,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
 - **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 - **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+- **DEC-577** (2026-12-17): **PR 256: as 23 diferenças visuais do web não são aceitas.** Os protótipos do 00 são atualizados e voltam para aprovação antes do merge, e as três diferenças pequenas (fundo da seção atual na gaveta, largura do botão principal, lugar do membro recém-criado na lista) são corrigidas antes do merge
+- **DEC-633** (2026-12-17): **Abertura do app Android no tema escuro: fundo escuro com o ícone num disco creme**
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -137,7 +156,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 |---|---|
 | `RN-APP-TELA-004` | **Arrastar fecha a folha:** a folha inferior acompanha o dedo a partir da alça, do cabeçalho e do conteúdo quando ele está no topo. Solta depois do ponto de fechar do sistema, ou com um gesto rápido para baixo, ela fecha; antes disso, volta. No meio de um conteúdo rolado, arrastar rola o conteúdo. |
 | `RN-APP-TELA-005` | **Comportamento do sistema:** o arrastar é o do componente do sistema (folha do Material 3 no Android, folha do SwiftUI no iOS), sem alça, limite ou animação próprios que mudem o gesto. No web em tela de toque, o componente Sheet segue a mesma regra. Folha lateral e diálogo não são arrastados. |
-| `RN-APP-TELA-006` | **Quando a folha não fecha:** enquanto uma ação confirmada está sendo enviada, arrastar, tocar fora e voltar não fecham a folha. Com algo digitado e não salvo, fechar pede confirmação antes de descartar (sugestão `APP-P-12`) (decidido em 2026-12-17, APP-P-12). |
+| `RN-APP-TELA-006` | **Quando a folha não fecha:** enquanto uma ação confirmada está sendo enviada, arrastar, tocar fora e voltar não fecham a folha. Com algo mudado e não salvo, fechar pede confirmação antes de descartar (decidido em 2026-12-17, APP-P-12). Vale para o que foi digitado e também para uma escolha trocada (opção, caixa de seleção, data) (decidido em 2026-12-17, PQ-368). Se a pessoa voltar ao valor de antes, nada mudou e a folha fecha direto. Folha em que tocar na opção já faz a ação não tem o que descartar. |
 | `RN-APP-TELA-007` | **Folha com teclado:** a folha inteira sobe com o teclado, o campo e a ação dela continuam visíveis, e o que não couber rola por dentro. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folhas/regras-de-negocio/README.md).
@@ -158,6 +177,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C05 Enviando | cobre | Mockado | `codigo/apps/app-android/feature/teclado-e-folhas/src/test/kotlin/com/myfamilypal/feature/teclado-e-folhas/RfAppTela002Test.kt` |
 | C06 Alteração não salva | cobre | Mockado | `codigo/apps/app-android/feature/teclado-e-folhas/src/test/kotlin/com/myfamilypal/feature/teclado-e-folhas/RfAppTela002Test.kt` |
 | C07 Fechar sem arrastar | cobre | Mockado | `codigo/apps/app-android/feature/teclado-e-folhas/src/test/kotlin/com/myfamilypal/feature/teclado-e-folhas/RfAppTela002Test.kt` |
+| C08 Só uma escolha mudou | cobre | Mockado | `codigo/apps/app-android/feature/teclado-e-folhas/src/test/kotlin/com/myfamilypal/feature/teclado-e-folhas/RfAppTela002Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-APP-TELA-002] <título do cenário>`, para `grep -r RF-APP-TELA-002 codigo/` achar todos.
 
@@ -181,18 +201,21 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Enviando` | `59f66da9c85cb140` |
 | Cenário | `Fechar sem arrastar` | `1761a293049fafa7` |
 | Cenário | `Folha com conteúdo rolado` | `63fecb2c76f88901` |
+| Cenário | `Só uma escolha mudou` | `cc1bd0ffa6f76c77` |
 | RN | `RN-APP-TELA-004` | `6fca334e0ab01e3c` |
 | RN | `RN-APP-TELA-005` | `3454b726c8d26229` |
-| RN | `RN-APP-TELA-006` | `7fc1cea9dfc0f7cd` |
+| RN | `RN-APP-TELA-006` | `b44c2e2af0ef3569` |
 | RN | `RN-APP-TELA-007` | `1576c09961fa6275` |
-| Tela | `compartilhado/TecladoEFolhas` | `dbe1f52bcb35ef41` |
+| Tela | `compartilhado/TecladoEFolhas` | `f256488a366ea20c` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `RestTimer` | `14d6d0372f28a999` |
 | Componente | `SetRow` | `9b27b89f868bc0ca` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
@@ -210,3 +233,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-16 | criada | gerada a partir do RF aprovado |
+| 2026-12-17 | base alterada | Cenário `Só uma escolha mudou` (novo); Componente `Banner` (novo); Componente `Checkbox` (novo); RN `RN-APP-TELA-006` (7fc1cea9→b44c2e2a); Tela `compartilhado/TecladoEFolhas` (dbe1f52b→f256488a) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

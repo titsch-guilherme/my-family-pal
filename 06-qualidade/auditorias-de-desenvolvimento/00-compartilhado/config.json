@@ -880,7 +880,8 @@
         "C03",
         "C05",
         "C06",
-        "C07"
+        "C07",
+        "C08"
       ],
       "motivo": "Gesto, rolagem ou foco sem desenho próprio: provado por teste de interface com o teclado aberto, na camada da tabela de casos de teste."
     }
@@ -917,5 +918,79 @@
       ],
       "motivo": "A escolha dos atalhos do Início é do módulo 07 (RF-INI-ATALHO-002), que a captura no próprio roteiro."
     }
-  ]
+  ],
+  "consistencia": {
+    "aceitos": [
+      {
+        "tela": "DadosEConexao",
+        "checagem": "entrou",
+        "contem": "Escolha um membro",
+        "motivo": "A partir de 840 px, lista e detalhe lado a lado, como em FamiliaAdaptativa, que é a dona da tela (DEC-002).",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Atualizar",
+        "motivo": "\"Atualizar\" só existe na TopBar larga do web-app; no celular o gesto atualiza (APP-P-09), como em FamiliaAdaptativa.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Adicionar exercício",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`), que já mostra os dias e o dia escolhido lado a lado a partir de 840 px e uma aba por vez no celular.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Desfazer superset",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`), que já mostra os dias e o dia escolhido lado a lado a partir de 840 px e uma aba por vez no celular.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Ações de ",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`), que já mostra os dias e o dia escolhido lado a lado a partir de 840 px e uma aba por vez no celular.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Ações do treino",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`), que já mostra os dias e o dia escolhido lado a lado a partir de 840 px e uma aba por vez no celular.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Músculos do dia",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`), que já mostra os dias e o dia escolhido lado a lado a partir de 840 px e uma aba por vez no celular.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Visão do plano",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`), que já mostra os dias e o dia escolhido lado a lado a partir de 840 px e uma aba por vez no celular.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "entrou",
+        "contem": "Cerca de 1 h 02",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`), que já mostra os dias e o dia escolhido lado a lado a partir de 840 px e uma aba por vez no celular.",
+        "decisao": "DEC-577"
+      },
+      {
+        "tela": "NavegacaoPrincipal",
+        "checagem": "texto",
+        "contem": "estado(s): secoes",
+        "motivo": "Conteúdo copiado de TreinosPlano (`visaoGeral`): no celular, uma aba por vez; a partir de 840 px, lado a lado.",
+        "decisao": "DEC-577"
+      }
+    ]
+  }
 }

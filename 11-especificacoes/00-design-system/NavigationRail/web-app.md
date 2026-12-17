@@ -7,8 +7,8 @@ componente_ds: NavigationRail
 componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/NavigationRail]
 afeta: [web-app]
-base: dc204dae12bbb6f0
-atualizado: 2026-12-13
+base: b372c0979dcf6c50
+atualizado: 2026-12-17
 ---
 
 # NavigationRail · web-app
@@ -56,7 +56,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -73,3 +73,4 @@ Falta: teste visual no PR.
 | 2026-12-08 | criada | gerada a partir do componente do design system |
 | 2026-12-10 | status a fazer → em implementação |  |
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

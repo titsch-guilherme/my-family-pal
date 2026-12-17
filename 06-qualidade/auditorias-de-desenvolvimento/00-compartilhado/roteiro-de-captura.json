@@ -783,6 +783,22 @@
       "como_chegar": "Saúde → iniciar treino → registrar a série 1 → tocar na carga da série seguinte"
     },
     {
+      "id": "tela-treino-teclado-iphone",
+      "tela": "TecladoEFolhas",
+      "estado": "treinoTecladoIphone",
+      "rfs": [
+        "RF-APP-TELA-001"
+      ],
+      "criterios": [
+        "C06"
+      ],
+      "descricao": "Barra com \"Próximo\" sobre o teclado numérico do iPhone (DEC-632)",
+      "plataformas": [
+        "ios"
+      ],
+      "como_chegar": "Saúde → iniciar treino → tocar na carga da série"
+    },
+    {
       "id": "tela-folha",
       "tela": "TecladoEFolhas",
       "estado": "folha",
@@ -790,7 +806,7 @@
         "RF-APP-TELA-002"
       ],
       "criterios": [],
-      "descricao": "Folha de opções aberta",
+      "descricao": "Folha de ações da receita aberta",
       "plataformas": [
         "web",
         "and",
@@ -807,7 +823,7 @@
           }
         ]
       },
-      "como_chegar": "Web: Receitas → Frango ao curry → Mais ações; Android e iOS: Família → opções do Pedro"
+      "como_chegar": "Receitas → Frango ao curry → Mais ações"
     },
     {
       "id": "tela-folha-arrastando",
@@ -824,7 +840,7 @@
         "and",
         "ios"
       ],
-      "como_chegar": "Família → opções do Pedro → arrastar sem soltar (teste de interface)"
+      "como_chegar": "Receitas → Frango ao curry → Mais ações → arrastar sem soltar (teste de interface)"
     },
     {
       "id": "tela-folha-teclado",

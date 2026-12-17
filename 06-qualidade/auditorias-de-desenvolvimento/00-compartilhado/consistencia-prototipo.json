@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
-  "sha": "52c54e2ba",
+  "sha": "205f87130",
   "base": "8db57b24b9cbb32859ba340d467e6661d13272be",
-  "gerado_em": "2026-12-17T08:07:24",
+  "gerado_em": "2026-12-17T08:12:52",
   "telas": {
     "DadosEConexao": {
       "hash": "025b2951c1eb445e",
@@ -37,29 +37,29 @@
         }
       },
       "mudou": {
-        "atualizando": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
         "guardado": [
           "compact",
           "medium",
           "expanded",
           "large"
         ],
-        "primeiraVez": [
-          "large",
+        "atualizando": [
           "medium",
           "compact",
+          "expanded",
+          "large"
+        ],
+        "primeiraVez": [
+          "medium",
+          "compact",
+          "large",
           "expanded"
         ],
         "voltouDaCriacao": [
           "compact",
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "puxando": [
           "medium",
@@ -69,32 +69,32 @@
         ],
         "meioDaLista": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "atualizado": [
-          "expanded",
           "compact",
-          "medium",
-          "large"
+          "expanded",
+          "large",
+          "medium"
         ],
         "semConexao": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ],
         "puxarSemConexao": [
-          "medium",
-          "expanded",
           "compact",
-          "large"
+          "medium",
+          "large",
+          "expanded"
         ],
         "acaoIndisponivel": [
-          "expanded",
           "compact",
           "medium",
+          "expanded",
           "large"
         ]
       }
@@ -135,37 +135,37 @@
         "padrao": [
           "medium",
           "compact",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "selo": [
-          "medium",
           "compact",
+          "medium",
           "large",
           "expanded"
         ],
         "secoes": [
+          "large",
+          "medium",
+          "compact",
+          "expanded"
+        ],
+        "secoesAlimentacao": [
           "compact",
           "medium",
           "large",
           "expanded"
         ],
-        "secoesAlimentacao": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ],
         "salvo": [
-          "compact",
           "medium",
-          "expanded",
-          "large"
+          "compact",
+          "large",
+          "expanded"
         ],
         "dependente": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ]
       }
@@ -261,7 +261,9 @@
       ],
       "ocorrencias": 40,
       "bloqueia": false
-    },
+    }
+  ],
+  "aceitos": [
     {
       "checagem": "entrou",
       "tela": "DadosEConexao",
@@ -281,7 +283,8 @@
         "DadosEConexao:primeiraVez@medium"
       ],
       "ocorrencias": 20,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "entrou",
@@ -292,7 +295,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "entrou",
@@ -303,7 +307,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "entrou",
@@ -318,7 +323,8 @@
         "NavegacaoPrincipal:selo@medium"
       ],
       "ocorrencias": 6,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "entrou",
@@ -329,7 +335,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "entrou",
@@ -340,7 +347,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "entrou",
@@ -351,7 +359,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "entrou",
@@ -362,7 +371,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "entrou",
@@ -373,7 +383,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "entrou",
@@ -384,7 +395,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "entrou",
@@ -395,7 +407,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "entrou",
@@ -406,7 +419,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "entrou",
@@ -417,7 +431,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "entrou",
@@ -428,7 +443,8 @@
         "NavegacaoPrincipal:secoes@large"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "entrou",
@@ -439,7 +455,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "texto",
@@ -450,7 +467,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "texto",
@@ -461,7 +479,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "texto",
@@ -472,7 +491,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "texto",
@@ -483,7 +503,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "texto",
@@ -494,7 +515,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "texto",
@@ -505,7 +527,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "texto",
@@ -516,7 +539,8 @@
         "NavegacaoPrincipal:secoes@large"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "texto",
@@ -527,7 +551,8 @@
         "NavegacaoPrincipal:secoes@medium"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     },
     {
       "checagem": "texto",
@@ -538,16 +563,16 @@
         "NavegacaoPrincipal:secoes@large"
       ],
       "ocorrencias": 2,
-      "bloqueia": true
+      "bloqueia": true,
+      "decisao": "DEC-577"
     }
   ],
-  "aceitos": [],
   "resumo": {
     "telas": 3,
-    "celulas": 124,
+    "celulas": 128,
     "telas_mudadas": 2,
-    "bloqueios": 24,
+    "bloqueios": 0,
     "conferir": 1,
-    "aceitos": 0
+    "aceitos": 24
   }
 }
