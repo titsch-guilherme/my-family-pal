@@ -22232,9 +22232,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 42859)",
-      "sha": "a290e7dd1",
-      "capturado_em": "2026-12-17T14:19:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3900: servidor desta worktree (pid 12638)",
+      "sha": "08584ab43",
+      "capturado_em": "2026-12-17T15:57:01",
       "origem": "playwright"
     },
     {
@@ -22294,9 +22294,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 42859)",
-      "sha": "a290e7dd1",
-      "capturado_em": "2026-12-17T14:19:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3900: servidor desta worktree (pid 12638)",
+      "sha": "08584ab43",
+      "capturado_em": "2026-12-17T15:57:06",
       "origem": "playwright"
     },
     {
@@ -22356,9 +22356,9 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 42859)",
-      "sha": "a290e7dd1",
-      "capturado_em": "2026-12-17T14:19:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3900: servidor desta worktree (pid 12638)",
+      "sha": "08584ab43",
+      "capturado_em": "2026-12-17T15:57:08",
       "origem": "playwright"
     },
     {
@@ -22418,11 +22418,11 @@
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 42859)",
-      "sha": "a290e7dd1",
-      "capturado_em": "2026-12-17T14:19:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3900: servidor desta worktree (pid 12638)",
+      "sha": "08584ab43",
+      "capturado_em": "2026-12-17T15:57:03",
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T14:28:33"
+  "atualizado": "2026-12-17T15:57:08"
 }

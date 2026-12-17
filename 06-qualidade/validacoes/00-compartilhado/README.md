@@ -43,4 +43,4 @@ Registros: 18 de 18 RFs; a revalidar: 16.
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | em andamento | 13/19 | E4 2026-12-17 `c851fd8` Local (JVM, Gradle): passou | [RF-APP-TELA-001.md](teclado-e-folhas/RF-APP-TELA-001.md) |
-| RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | em andamento | 22/30 | E4 2026-12-17 `c851fd8` Local (JVM, Gradle): passou | [RF-APP-TELA-002.md](teclado-e-folhas/RF-APP-TELA-002.md) |
+| RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | em andamento | 25/33 | E5 2026-12-17 `72b7616` Local (JVM, Gradle): passou | [RF-APP-TELA-002.md](teclado-e-folhas/RF-APP-TELA-002.md) |
