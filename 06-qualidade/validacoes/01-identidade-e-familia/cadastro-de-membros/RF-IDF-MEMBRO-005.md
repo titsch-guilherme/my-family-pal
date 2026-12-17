@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastr
 afeta: [servico-identidade-familia, app-android, app-ios]
 rf: RF-IDF-MEMBRO-005
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Validação — RF-IDF-MEMBRO-005 Uso do app pelo dependente com conta vinculada
@@ -17,30 +17,30 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-IDF-MEMBRO-005` | `c2564eafd1b2f343` | E2 |
-| Cenário | `O que o dependente vê` | `3aca25b1f4f1767b` | E2 |
-| Cenário | `O que o dependente faz` | `a426222dbf597999` | E2 |
-| Cenário | `Responsável e dependente alteram o mesmo dado` | `028937ec5ef57bef` | E2 |
-| Cenário | `Dependente não altera dados de outros membros` | `e953039f52717918` | E2 |
-| RN | `RN-IDF-MEMBRO-006` | `50658fc60dde69a1` | E2 |
-| RN | `RN-IDF-MEMBRO-007` | `41f18b351d826e3b` | E2 |
-| Tela | `identidade-e-familia/InicioDependente` | `775ed4c2e0026749` | E4 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E5 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
-| Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Card` | `b02205848c0fef54` | E2 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `NavigationRail` | `4feab1921408b8f9` | E3 |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-IDF-MEMBRO-005` | `c2564eafd1b2f343` | E2 | — |
+| Cenário | `O que o dependente vê` | `3aca25b1f4f1767b` | E2 | — |
+| Cenário | `O que o dependente faz` | `a426222dbf597999` | E2 | — |
+| Cenário | `Responsável e dependente alteram o mesmo dado` | `028937ec5ef57bef` | E2 | — |
+| Cenário | `Dependente não altera dados de outros membros` | `e953039f52717918` | E2 | — |
+| RN | `RN-IDF-MEMBRO-006` | `50658fc60dde69a1` | E2 | — |
+| RN | `RN-IDF-MEMBRO-007` | `41f18b351d826e3b` | E2 | — |
+| Tela | `identidade-e-familia/InicioDependente` | `775ed4c2e0026749` | E4 | — |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E5 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
+| Componente | `Button` | `14619664fcc3d575` | E2 | — |
+| Componente | `Card` | `b02205848c0fef54` | E2 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E7 | and |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -50,17 +50,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 O que o dependente vê | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-005.test.ts` | Local (Vitest) | E5 | passou |
 | C01 O que o dependente vê | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
-| C01 O que o dependente vê | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E5 | passou |
-| C01 O que o dependente vê | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C01 O que o dependente vê | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C01 O que o dependente vê | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 O que o dependente faz | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-005.test.ts` | Local (Vitest) | E5 | passou |
 | C02 O que o dependente faz | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
-| C02 O que o dependente faz | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E5 | passou |
+| C02 O que o dependente faz | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C03 Responsável e dependente alteram o mesmo dado | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-005.test.ts` | Local (Vitest) | E5 | passou |
 | C03 Responsável e dependente alteram o mesmo dado | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
-| C03 Responsável e dependente alteram o mesmo dado | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E5 | passou |
+| C03 Responsável e dependente alteram o mesmo dado | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C04 Dependente não altera dados de outros membros | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-005.test.ts` | Local (Vitest) | E5 | passou |
 | C04 Dependente não altera dados de outros membros | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
-| C04 Dependente não altera dados de outros membros | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E5 | passou |
+| C04 Dependente não altera dados de outros membros | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
 
 ## 2. Execuções
 
@@ -74,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-13 | `279e4141` | Local macOS: Vitest (serviço command-side 94 e query-side 44; web-app family 121, account 17, shell 65, ui-web 49), Gradle JVM e Roborazzi (Android), swift test (iOS core 57, family 116, account 23) e snapshots (106); capturas do módulo refeitas no web, Android e iOS | passou | PR titsch-guilherme/my-family-pal#94 |
 | E5 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, id-fam, ios, depois da mudança do Sheet e do ActionDock |
 | E6 | 2026-12-17 | `1b6c0ce78` | Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS família 213. Cada caso somado aqui foi visto falhar com a regra quebrada no app |
+| E7 | 2026-12-17 | `2d8cd1182` | Local macOS: swift test e capturas no simulador (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS: família 213, conta 30 e 115 capturas (código de `edd68f184`, igual) |
 
 ## 3. RNF verificados junto
 
@@ -90,6 +91,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-13 | Tela `identidade-e-familia/InicioDependente` 7cd4a63a→cc8e848b; Componente `NavigationRail` 1ef68b25→4feab192 | C01, C02, C03, C04 | — | E3 |
 | V3 | 2026-12-13 | Tela `identidade-e-familia/InicioDependente` cc8e848b→775ed4c2 | C01, C02, C03, C04 | — | E4 |
 | V4 | 2026-12-16 | Componente `ActionDock` 8b6041c4→d67f7589 | C01, C02, C03, C04 | — | E5 |
+| V5 | 2026-12-17 | só ios: Componente `NavigationRail` 4feab192→6018bfc4 | C01, C02, C03, C04 | — | E7 |
 
 ## 5. Critérios retirados
 
