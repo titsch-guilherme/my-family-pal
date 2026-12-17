@@ -12,7 +12,7 @@ atualizado: 2026-12-17
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (205)
+## Decisões de implementação perenes (207)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -221,6 +221,8 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-660 | As validações de código e de qualidade são por capacidade; a auditoria de requisito continua por módulo. Palavras dele: "as threads continuam trabalhando por modulo, mas as… | ADR-0081; `auditoria_dev.py gate`; `AGENTS.md`, regras 18 e 22 |
 | DEC-661 | No portão de código, só os RFs que o PR toca bloqueiam | ADR-0081, itens 3 e 4; `auditoria_dev.py gate` |
 | DEC-662 | A dívida antiga do RF tocado bloqueia o PR nos componentes que ele muda, e a thread do PR resolve; o caso planejado para E2E que ainda não tem jornada só bloqueia o portão de… | ADR-0081, item 4; `auditoria_dev.py gate` |
+| DEC-670 | O jeito de trabalhar no projeto fica num documento de governança, "Ways of working", e o `AGENTS.md` aponta para ele. Palavras dele: "Adicione na pasta de governança um 'Ways of… | `08-governanca/ways-of-working.md`; `AGENTS.md`, seção 7, regra 26 |
+| DEC-671 | Ao terminar um build ou teste Android, encerrar o Gradle com `./gradlew --stop`. | `AGENTS.md`, seção 7, regra 27; `08-governanca/ways-of-working.md`, seção 6; `codigo/apps/app-android` |
 
 ## Decisões de implementação temporárias abertas (52)
 

@@ -22,6 +22,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 
 - **Módulo 00, primeira rodada de feedbacks (2026-12-16):** r13 respondida (`DEC-570` a `DEC-573`), r13 e r14 aprovadas e propagadas em 2026-12-17 (`DEC-574`: logo na opção A), `pronto 00` passando. Web do teclado, das folhas e do esqueleto pronto na branch `claude/project-thread-9rlr9x`; faltam tema escuro, logo, Android e iOS. Log: `logs/2026-12-16-modulo-00-primeira-rodada.md`.
 - **Portões por capacidade (2026-12-17, ADR-0081, `DEC-660` a `DEC-662`):** o portão de código roda uma vez por PR (`gate --base origin/main`) e cobra os RFs que o código toca, nos componentes que ele muda; o de qualidade, por capacidade (`gate 03/execucao-de-treino --fechamento`). A auditoria de requisito continua por módulo. Log: `logs/2026-12-17-portoes-por-capacidade.md`.
+- **Ways of working (2026-12-17, `DEC-670`):** [`08-governanca/ways-of-working.md`](../08-governanca/ways-of-working.md) reúne papéis, caminho do pedido ao `prod`, portões, uso do Mac e o que espera o ok do responsável. Cinco regras esperam a confirmação dele (seção 9). Log: `logs/2026-12-17-ways-of-working.md`.
 
 ## Decisões vigentes do responsável
 
