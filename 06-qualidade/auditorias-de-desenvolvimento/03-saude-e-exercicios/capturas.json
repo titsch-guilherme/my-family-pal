@@ -17094,6 +17094,27 @@
       "origem": "swift-snapshot-testing"
     },
     {
+      "arquivo": "web-avaliacao-corporal-circunferencias-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AvaliacaoCorporal",
+      "estado": "circunferencias",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007"
+      ],
+      "criterios": [
+        "RF-SAU-PROGRESSO-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Circunferências completas, lado direito e esquerdo",
+      "roteiro": "avaliacao-corporal-circunferencias",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:36",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-avaliacao-corporal-circunferencias-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -17102,14 +17123,35 @@
       "rfs": [
         "RF-SAU-PROGRESSO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-007:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Circunferências completas, lado direito e esquerdo",
       "roteiro": "avaliacao-corporal-circunferencias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-avaliacao-corporal-confirmar-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AvaliacaoCorporal",
+      "estado": "confirmar",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Confirmar antes de salvar",
+      "roteiro": "avaliacao-corporal-confirmar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:30",
       "origem": "playwright"
     },
     {
@@ -17126,9 +17168,31 @@
       "tema": "claro",
       "descricao": "Confirmar antes de salvar",
       "roteiro": "avaliacao-corporal-confirmar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-avaliacao-corporal-dependente-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AvaliacaoCorporal",
+      "estado": "dependente",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007",
+        "RF-SAU-PROGRESSO-008"
+      ],
+      "criterios": [
+        "RF-SAU-PROGRESSO-008:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Avaliação do Theo: sem gordura estimada",
+      "roteiro": "avaliacao-corporal-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:38",
       "origem": "playwright"
     },
     {
@@ -17141,14 +17205,37 @@
         "RF-SAU-PROGRESSO-007",
         "RF-SAU-PROGRESSO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-008:C04"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Avaliação do Theo: sem gordura estimada",
       "roteiro": "avaliacao-corporal-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-avaliacao-corporal-dobras3-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AvaliacaoCorporal",
+      "estado": "dobras3",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007"
+      ],
+      "criterios": [
+        "RF-SAU-PROGRESSO-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "3 dobras, com o “como medir” de cada uma",
+      "roteiro": "avaliacao-corporal-dobras3",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:23",
       "origem": "playwright"
     },
     {
@@ -17160,14 +17247,37 @@
       "rfs": [
         "RF-SAU-PROGRESSO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-007:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "3 dobras, com o “como medir” de cada uma",
       "roteiro": "avaliacao-corporal-dobras3",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-avaliacao-corporal-erro-faixa-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AvaliacaoCorporal",
+      "estado": "erroFaixa",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007"
+      ],
+      "criterios": [
+        "RF-SAU-PROGRESSO-007:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Valor fora da faixa",
+      "roteiro": "avaliacao-corporal-erro-faixa",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:25",
       "origem": "playwright"
     },
     {
@@ -17179,14 +17289,35 @@
       "rfs": [
         "RF-SAU-PROGRESSO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-007:C05"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Valor fora da faixa",
       "roteiro": "avaliacao-corporal-erro-faixa",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-avaliacao-corporal-excluir-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AvaliacaoCorporal",
+      "estado": "excluir",
+      "rfs": [
+        "RF-SAU-PROGRESSO-008"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Excluir a avaliação",
+      "roteiro": "avaliacao-corporal-excluir",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:41",
       "origem": "playwright"
     },
     {
@@ -17203,9 +17334,30 @@
       "tema": "claro",
       "descricao": "Excluir a avaliação",
       "roteiro": "avaliacao-corporal-excluir",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-avaliacao-corporal-perfil-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AvaliacaoCorporal",
+      "estado": "perfil",
+      "rfs": [
+        "RF-SAU-PROGRESSO-008"
+      ],
+      "criterios": [
+        "RF-SAU-PROGRESSO-008:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sem sexo e idade no perfil: perguntar só para o cálculo",
+      "roteiro": "avaliacao-corporal-perfil",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:28",
       "origem": "playwright"
     },
     {
@@ -17217,14 +17369,35 @@
       "rfs": [
         "RF-SAU-PROGRESSO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-008:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Sem sexo e idade no perfil: perguntar só para o cálculo",
       "roteiro": "avaliacao-corporal-perfil",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-avaliacao-corporal-protocolo-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AvaliacaoCorporal",
+      "estado": "protocolo",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Escolher o protocolo",
+      "roteiro": "avaliacao-corporal-protocolo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:14",
       "origem": "playwright"
     },
     {
@@ -17241,9 +17414,28 @@
       "tema": "claro",
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-avaliacao-corporal-protocolo-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AvaliacaoCorporal",
+      "estado": "protocolo",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Escolher o protocolo",
+      "roteiro": "avaliacao-corporal-protocolo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:18",
       "origem": "playwright"
     },
     {
@@ -17260,9 +17452,28 @@
       "tema": "claro",
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-avaliacao-corporal-protocolo-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AvaliacaoCorporal",
+      "estado": "protocolo",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Escolher o protocolo",
+      "roteiro": "avaliacao-corporal-protocolo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:21",
       "origem": "playwright"
     },
     {
@@ -17279,9 +17490,28 @@
       "tema": "claro",
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-avaliacao-corporal-protocolo-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AvaliacaoCorporal",
+      "estado": "protocolo",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Escolher o protocolo",
+      "roteiro": "avaliacao-corporal-protocolo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:16",
       "origem": "playwright"
     },
     {
@@ -17298,9 +17528,31 @@
       "tema": "claro",
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-avaliacao-corporal-resultado-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AvaliacaoCorporal",
+      "estado": "resultado",
+      "rfs": [
+        "RF-SAU-PROGRESSO-008"
+      ],
+      "criterios": [
+        "RF-SAU-PROGRESSO-008:C01",
+        "RF-SAU-PROGRESSO-008:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Salvo: gordura estimada e registros",
+      "roteiro": "avaliacao-corporal-resultado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:33",
       "origem": "playwright"
     },
     {
@@ -17312,14 +17564,39 @@
       "rfs": [
         "RF-SAU-PROGRESSO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-008:C01",
+        "RF-SAU-PROGRESSO-008:C05"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Salvo: gordura estimada e registros",
       "roteiro": "avaliacao-corporal-resultado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-criar-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "criar",
+      "rfs": [
+        "RF-SAU-EXERCICIO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-003:C01",
+        "RF-SAU-EXERCICIO-003:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Criar exercício da família",
+      "roteiro": "biblioteca-exercicios-criar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:19",
       "origem": "playwright"
     },
     {
@@ -17331,14 +17608,41 @@
       "rfs": [
         "RF-SAU-EXERCICIO-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-003:C01",
+        "RF-SAU-EXERCICIO-003:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Criar exercício da família",
       "roteiro": "biblioteca-exercicios-criar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-detalhe-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "detalhe",
+      "rfs": [
+        "RF-SAU-EXERCICIO-002",
+        "RF-SAU-EXERCICIO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-002:C01",
+        "RF-SAU-EXERCICIO-002:C02",
+        "RF-SAU-EXERCICIO-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Detalhe do exercício; base pode ser duplicado como exercício da família",
+      "roteiro": "biblioteca-exercicios-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:23",
       "origem": "playwright"
     },
     {
@@ -17351,14 +17655,39 @@
         "RF-SAU-EXERCICIO-002",
         "RF-SAU-EXERCICIO-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-002:C01",
+        "RF-SAU-EXERCICIO-002:C02",
+        "RF-SAU-EXERCICIO-004:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Detalhe do exercício; base pode ser duplicado como exercício da família",
       "roteiro": "biblioteca-exercicios-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-filtro-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "filtro",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Filtros: costas + halteres",
+      "roteiro": "biblioteca-exercicios-filtro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:10",
       "origem": "playwright"
     },
     {
@@ -17370,14 +17699,39 @@
       "rfs": [
         "RF-SAU-EXERCICIO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Filtros: costas + halteres",
       "roteiro": "biblioteca-exercicios-filtro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:08",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-historico-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "historico",
+      "rfs": [
+        "RF-SAU-EXERCICIO-005",
+        "RF-SAU-EXERCICIO-006"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-005:C01",
+        "RF-SAU-EXERCICIO-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Histórico, 1RM estimado e recordes",
+      "roteiro": "biblioteca-exercicios-historico",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:26",
       "origem": "playwright"
     },
     {
@@ -17390,14 +17744,41 @@
         "RF-SAU-EXERCICIO-005",
         "RF-SAU-EXERCICIO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-005:C01",
+        "RF-SAU-EXERCICIO-006:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Histórico, 1RM estimado e recordes",
       "roteiro": "biblioteca-exercicios-historico",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-lista-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001",
+        "RF-SAU-TREINO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C01",
+        "RF-SAU-EXERCICIO-001:C05",
+        "RF-SAU-TREINO-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Escolher exercícios para o treino",
+      "roteiro": "biblioteca-exercicios-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:58",
       "origem": "playwright"
     },
     {
@@ -17410,14 +17791,42 @@
         "RF-SAU-EXERCICIO-001",
         "RF-SAU-TREINO-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C01",
+        "RF-SAU-EXERCICIO-001:C05",
+        "RF-SAU-TREINO-003:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Escolher exercícios para o treino",
       "roteiro": "biblioteca-exercicios-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:06:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-lista-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001",
+        "RF-SAU-TREINO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C01",
+        "RF-SAU-EXERCICIO-001:C05",
+        "RF-SAU-TREINO-003:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Escolher exercícios para o treino",
+      "roteiro": "biblioteca-exercicios-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:04",
       "origem": "playwright"
     },
     {
@@ -17430,14 +17839,42 @@
         "RF-SAU-EXERCICIO-001",
         "RF-SAU-TREINO-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C01",
+        "RF-SAU-EXERCICIO-001:C05",
+        "RF-SAU-TREINO-003:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Escolher exercícios para o treino",
       "roteiro": "biblioteca-exercicios-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-lista-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001",
+        "RF-SAU-TREINO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C01",
+        "RF-SAU-EXERCICIO-001:C05",
+        "RF-SAU-TREINO-003:C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Escolher exercícios para o treino",
+      "roteiro": "biblioteca-exercicios-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:07",
       "origem": "playwright"
     },
     {
@@ -17450,14 +17887,42 @@
         "RF-SAU-EXERCICIO-001",
         "RF-SAU-TREINO-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C01",
+        "RF-SAU-EXERCICIO-001:C05",
+        "RF-SAU-TREINO-003:C01"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Escolher exercícios para o treino",
       "roteiro": "biblioteca-exercicios-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-lista-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001",
+        "RF-SAU-TREINO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C01",
+        "RF-SAU-EXERCICIO-001:C05",
+        "RF-SAU-TREINO-003:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Escolher exercícios para o treino",
+      "roteiro": "biblioteca-exercicios-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:01",
       "origem": "playwright"
     },
     {
@@ -17470,14 +17935,39 @@
         "RF-SAU-EXERCICIO-001",
         "RF-SAU-TREINO-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C01",
+        "RF-SAU-EXERCICIO-001:C05",
+        "RF-SAU-TREINO-003:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Escolher exercícios para o treino",
       "roteiro": "biblioteca-exercicios-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-trocar-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "trocar",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-014:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Trocar: mesmos músculos primeiro",
+      "roteiro": "biblioteca-exercicios-trocar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:13",
       "origem": "playwright"
     },
     {
@@ -17489,14 +17979,38 @@
       "rfs": [
         "RF-SAU-TREINO-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-014:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Trocar: mesmos músculos primeiro",
       "roteiro": "biblioteca-exercicios-trocar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-vazio-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "vazio",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001",
+        "RF-SAU-EXERCICIO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Busca sem resultado",
+      "roteiro": "biblioteca-exercicios-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:16",
       "origem": "playwright"
     },
     {
@@ -17509,14 +18023,37 @@
         "RF-SAU-EXERCICIO-001",
         "RF-SAU-EXERCICIO-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C04"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Busca sem resultado",
       "roteiro": "biblioteca-exercicios-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-adicionar-na-hora-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "adicionarNaHora",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Adicionar exercício depois deste: folha com busca",
+      "roteiro": "execucao-treino-adicionar-na-hora",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:14:08",
       "origem": "playwright"
     },
     {
@@ -17528,14 +18065,37 @@
       "rfs": [
         "RF-SAU-EXECUCAO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Adicionar exercício depois deste: folha com busca",
       "roteiro": "execucao-treino-adicionar-na-hora",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-dependente-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "dependente",
+      "rfs": [
+        "RF-SAU-EXECUCAO-010"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-010:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Responsável conduz o treino do Theo",
+      "roteiro": "execucao-treino-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:52",
       "origem": "playwright"
     },
     {
@@ -17547,14 +18107,84 @@
       "rfs": [
         "RF-SAU-EXECUCAO-010"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-010:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Responsável conduz o treino do Theo",
       "roteiro": "execucao-treino-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-descanso-ajustado-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:14:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-descanso-ajustado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-descanso-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "descanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004",
+        "RF-SAU-EXECUCAO-002",
+        "RF-SAU-EXERCICIO-006"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-002:C02",
+        "RF-SAU-EXECUCAO-004:C01",
+        "RF-SAU-EXECUCAO-004:C02",
+        "RF-SAU-EXERCICIO-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Descanso automático com ±15 s e recorde",
+      "roteiro": "execucao-treino-descanso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:37",
       "origem": "playwright"
     },
     {
@@ -17564,16 +18194,44 @@
       "tela": "ExecucaoTreino",
       "estado": "descanso",
       "rfs": [
-        "RF-SAU-EXECUCAO-004"
+        "RF-SAU-EXECUCAO-004",
+        "RF-SAU-EXECUCAO-002",
+        "RF-SAU-EXERCICIO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-002:C02",
+        "RF-SAU-EXECUCAO-004:C01",
+        "RF-SAU-EXECUCAO-004:C02",
+        "RF-SAU-EXERCICIO-006:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Descanso automático com ±15 s e recorde",
       "roteiro": "execucao-treino-descanso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-descanso-fim-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoFim",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Fim do descanso",
+      "roteiro": "execucao-treino-descanso-fim",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:40",
       "origem": "playwright"
     },
     {
@@ -17585,14 +18243,79 @@
       "rfs": [
         "RF-SAU-EXECUCAO-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C05"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fim do descanso",
       "roteiro": "execucao-treino-descanso-fim",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-descanso-pausado-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:14:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-descanso-pausado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-historico-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "historico",
+      "rfs": [
+        "RF-SAU-EXERCICIO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Histórico do exercício sem sair",
+      "roteiro": "execucao-treino-historico",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:49",
       "origem": "playwright"
     },
     {
@@ -17604,14 +18327,37 @@
       "rfs": [
         "RF-SAU-EXERCICIO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXERCICIO-005:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Histórico do exercício sem sair",
       "roteiro": "execucao-treino-historico",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-livre-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "livre",
+      "rfs": [
+        "RF-SAU-EXECUCAO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino livre: começa vazio",
+      "roteiro": "execucao-treino-livre",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:14:00",
       "origem": "playwright"
     },
     {
@@ -17623,14 +18369,37 @@
       "rfs": [
         "RF-SAU-EXECUCAO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Treino livre: começa vazio",
       "roteiro": "execucao-treino-livre",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-menu-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "menu",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Ações na hora: trocar, adicionar, pular",
+      "roteiro": "execucao-treino-menu",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:47",
       "origem": "playwright"
     },
     {
@@ -17642,14 +18411,119 @@
       "rfs": [
         "RF-SAU-EXECUCAO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C04"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Ações na hora: trocar, adicionar, pular",
       "roteiro": "execucao-treino-menu",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-nao-iniciado-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "naoIniciado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Ver o treino antes de iniciar",
+      "roteiro": "execucao-treino-nao-iniciado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:14:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-nao-iniciado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "naoIniciado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ver o treino antes de iniciar",
+      "roteiro": "execucao-treino-nao-iniciado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-pausado-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:14:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-pausado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-permissao-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "permissao",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Antes do 1º descanso: pedir aviso de notificação",
+      "roteiro": "execucao-treino-permissao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:35",
       "origem": "playwright"
     },
     {
@@ -17666,9 +18540,30 @@
       "tema": "claro",
       "descricao": "Antes do 1º descanso: pedir aviso de notificação",
       "roteiro": "execucao-treino-permissao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-peso-corporal-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "pesoCorporal",
+      "rfs": [
+        "RF-SAU-EXECUCAO-002"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-002:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Exercício só de repetições: barra fixa",
+      "roteiro": "execucao-treino-peso-corporal",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:42",
       "origem": "playwright"
     },
     {
@@ -17680,14 +18575,37 @@
       "rfs": [
         "RF-SAU-EXECUCAO-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-002:C06"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Exercício só de repetições: barra fixa",
       "roteiro": "execucao-treino-peso-corporal",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-retomar-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "retomar",
+      "rfs": [
+        "RF-SAU-EXECUCAO-009"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-009:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino esquecido aberto",
+      "roteiro": "execucao-treino-retomar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:56",
       "origem": "playwright"
     },
     {
@@ -17699,14 +18617,45 @@
       "rfs": [
         "RF-SAU-EXECUCAO-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-009:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Treino esquecido aberto",
       "roteiro": "execucao-treino-retomar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-serie-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "serie",
+      "rfs": [
+        "RF-SAU-EXECUCAO-002",
+        "RF-SAU-EXECUCAO-003",
+        "RF-SAU-EXECUCAO-006",
+        "RF-SAU-EXECUCAO-001",
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C01",
+        "RF-SAU-EXECUCAO-002:C01",
+        "RF-SAU-EXECUCAO-003:C01",
+        "RF-SAU-EXECUCAO-005:C01",
+        "RF-SAU-EXECUCAO-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Registrar série: valores sugeridos",
+      "roteiro": "execucao-treino-serie",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:26",
       "origem": "playwright"
     },
     {
@@ -17718,16 +18667,53 @@
       "rfs": [
         "RF-SAU-EXECUCAO-002",
         "RF-SAU-EXECUCAO-003",
-        "RF-SAU-EXECUCAO-006"
+        "RF-SAU-EXECUCAO-006",
+        "RF-SAU-EXECUCAO-001",
+        "RF-SAU-EXECUCAO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C01",
+        "RF-SAU-EXECUCAO-002:C01",
+        "RF-SAU-EXECUCAO-003:C01",
+        "RF-SAU-EXECUCAO-005:C01",
+        "RF-SAU-EXECUCAO-006:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-serie-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "serie",
+      "rfs": [
+        "RF-SAU-EXECUCAO-002",
+        "RF-SAU-EXECUCAO-003",
+        "RF-SAU-EXECUCAO-006",
+        "RF-SAU-EXECUCAO-001",
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C01",
+        "RF-SAU-EXECUCAO-002:C01",
+        "RF-SAU-EXECUCAO-003:C01",
+        "RF-SAU-EXECUCAO-005:C01",
+        "RF-SAU-EXECUCAO-006:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Registrar série: valores sugeridos",
+      "roteiro": "execucao-treino-serie",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:31",
       "origem": "playwright"
     },
     {
@@ -17739,16 +18725,53 @@
       "rfs": [
         "RF-SAU-EXECUCAO-002",
         "RF-SAU-EXECUCAO-003",
-        "RF-SAU-EXECUCAO-006"
+        "RF-SAU-EXECUCAO-006",
+        "RF-SAU-EXECUCAO-001",
+        "RF-SAU-EXECUCAO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C01",
+        "RF-SAU-EXECUCAO-002:C01",
+        "RF-SAU-EXECUCAO-003:C01",
+        "RF-SAU-EXECUCAO-005:C01",
+        "RF-SAU-EXECUCAO-006:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-serie-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "serie",
+      "rfs": [
+        "RF-SAU-EXECUCAO-002",
+        "RF-SAU-EXECUCAO-003",
+        "RF-SAU-EXECUCAO-006",
+        "RF-SAU-EXECUCAO-001",
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C01",
+        "RF-SAU-EXECUCAO-002:C01",
+        "RF-SAU-EXECUCAO-003:C01",
+        "RF-SAU-EXECUCAO-005:C01",
+        "RF-SAU-EXECUCAO-006:C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Registrar série: valores sugeridos",
+      "roteiro": "execucao-treino-serie",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:33",
       "origem": "playwright"
     },
     {
@@ -17760,16 +18783,53 @@
       "rfs": [
         "RF-SAU-EXECUCAO-002",
         "RF-SAU-EXECUCAO-003",
-        "RF-SAU-EXECUCAO-006"
+        "RF-SAU-EXECUCAO-006",
+        "RF-SAU-EXECUCAO-001",
+        "RF-SAU-EXECUCAO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C01",
+        "RF-SAU-EXECUCAO-002:C01",
+        "RF-SAU-EXECUCAO-003:C01",
+        "RF-SAU-EXECUCAO-005:C01",
+        "RF-SAU-EXECUCAO-006:C01"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-serie-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "serie",
+      "rfs": [
+        "RF-SAU-EXECUCAO-002",
+        "RF-SAU-EXECUCAO-003",
+        "RF-SAU-EXECUCAO-006",
+        "RF-SAU-EXECUCAO-001",
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C01",
+        "RF-SAU-EXECUCAO-002:C01",
+        "RF-SAU-EXECUCAO-003:C01",
+        "RF-SAU-EXECUCAO-005:C01",
+        "RF-SAU-EXECUCAO-006:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Registrar série: valores sugeridos",
+      "roteiro": "execucao-treino-serie",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:28",
       "origem": "playwright"
     },
     {
@@ -17781,16 +18841,92 @@
       "rfs": [
         "RF-SAU-EXECUCAO-002",
         "RF-SAU-EXECUCAO-003",
-        "RF-SAU-EXECUCAO-006"
+        "RF-SAU-EXECUCAO-006",
+        "RF-SAU-EXECUCAO-001",
+        "RF-SAU-EXECUCAO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C01",
+        "RF-SAU-EXECUCAO-002:C01",
+        "RF-SAU-EXECUCAO-003:C01",
+        "RF-SAU-EXECUCAO-005:C01",
+        "RF-SAU-EXECUCAO-006:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-sugestao-carga-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:14:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-sugestao-carga-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-superset-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "superset",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004",
+        "RF-SAU-TREINO-013",
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C06",
+        "RF-SAU-TREINO-013:C03",
+        "RF-SAU-EXECUCAO-005:C06",
+        "RF-SAU-EXECUCAO-005:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Superset: sem descanso até o segundo",
+      "roteiro": "execucao-treino-superset",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:44",
       "origem": "playwright"
     },
     {
@@ -17801,16 +18937,43 @@
       "estado": "superset",
       "rfs": [
         "RF-SAU-EXECUCAO-004",
-        "RF-SAU-TREINO-013"
+        "RF-SAU-TREINO-013",
+        "RF-SAU-EXECUCAO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C06",
+        "RF-SAU-TREINO-013:C03",
+        "RF-SAU-EXECUCAO-005:C06",
+        "RF-SAU-EXECUCAO-005:C07"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Superset: sem descanso até o segundo",
       "roteiro": "execucao-treino-superset",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-trocar-busca-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBusca",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Trocar só hoje: buscar outro exercício na própria folha",
+      "roteiro": "execucao-treino-trocar-busca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:14:12",
       "origem": "playwright"
     },
     {
@@ -17822,14 +18985,37 @@
       "rfs": [
         "RF-SAU-EXECUCAO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Trocar só hoje: buscar outro exercício na própria folha",
       "roteiro": "execucao-treino-trocar-busca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-trocar-na-hora-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarNaHora",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Trocar só hoje: folha com os mesmos músculos",
+      "roteiro": "execucao-treino-trocar-na-hora",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:14:03",
       "origem": "playwright"
     },
     {
@@ -17841,14 +19027,77 @@
       "rfs": [
         "RF-SAU-EXECUCAO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-005:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Trocar só hoje: folha com os mesmos músculos",
       "roteiro": "execucao-treino-trocar-na-hora",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-ultimo-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "ultimo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Último exercício, com \"Concluir treino\" no rodapé",
+      "roteiro": "execucao-treino-ultimo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:14:39",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-execucao-treino-ultimo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ExecucaoTreino",
+      "estado": "ultimo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Último exercício, com \"Concluir treino\" no rodapé",
+      "roteiro": "execucao-treino-ultimo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-acoes-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "acoes",
+      "rfs": [
+        "RF-SAU-OBJETIVO-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Ações do objetivo",
+      "roteiro": "objetivos-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:59",
       "origem": "playwright"
     },
     {
@@ -17865,9 +19114,32 @@
       "tema": "claro",
       "descricao": "Ações do objetivo",
       "roteiro": "objetivos-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-alvo-atingido-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "alvoAtingido",
+      "rfs": [
+        "RF-SAU-OBJETIVO-005",
+        "RF-SAU-OBJETIVO-003"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-005:C01",
+        "RF-SAU-OBJETIVO-003:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Alvo atingido: oferecer concluir",
+      "roteiro": "objetivos-alvo-atingido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:56",
       "origem": "playwright"
     },
     {
@@ -17877,16 +19149,42 @@
       "tela": "Objetivos",
       "estado": "alvoAtingido",
       "rfs": [
-        "RF-SAU-OBJETIVO-005"
+        "RF-SAU-OBJETIVO-005",
+        "RF-SAU-OBJETIVO-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-005:C01",
+        "RF-SAU-OBJETIVO-003:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Alvo atingido: oferecer concluir",
       "roteiro": "objetivos-alvo-atingido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-arquivados-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "arquivados",
+      "rfs": [
+        "RF-SAU-OBJETIVO-001",
+        "RF-SAU-OBJETIVO-005"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Arquivados",
+      "roteiro": "objetivos-arquivados",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:08",
       "origem": "playwright"
     },
     {
@@ -17896,16 +19194,40 @@
       "tela": "Objetivos",
       "estado": "arquivados",
       "rfs": [
-        "RF-SAU-OBJETIVO-001"
+        "RF-SAU-OBJETIVO-001",
+        "RF-SAU-OBJETIVO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-005:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Arquivados",
       "roteiro": "objetivos-arquivados",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-aviso-dependente-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "avisoDependente",
+      "rfs": [
+        "RF-SAU-OBJETIVO-007"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-007:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Aviso antes do primeiro objetivo do dependente",
+      "roteiro": "objetivos-aviso-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:20",
       "origem": "playwright"
     },
     {
@@ -17917,14 +19239,36 @@
       "rfs": [
         "RF-SAU-OBJETIVO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-007:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Aviso antes do primeiro objetivo do dependente",
       "roteiro": "objetivos-aviso-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-concluidos-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "concluidos",
+      "rfs": [
+        "RF-SAU-OBJETIVO-001",
+        "RF-SAU-OBJETIVO-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Concluídos",
+      "roteiro": "objetivos-concluidos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:05",
       "origem": "playwright"
     },
     {
@@ -17942,9 +19286,30 @@
       "tema": "claro",
       "descricao": "Concluídos",
       "roteiro": "objetivos-concluidos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-criado-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "criado",
+      "rfs": [
+        "RF-SAU-OBJETIVO-002"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Objetivo criado",
+      "roteiro": "objetivos-criado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:52",
       "origem": "playwright"
     },
     {
@@ -17956,14 +19321,37 @@
       "rfs": [
         "RF-SAU-OBJETIVO-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-002:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Objetivo criado",
       "roteiro": "objetivos-criado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-criar-medida-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "criarMedida",
+      "rfs": [
+        "RF-SAU-OBJETIVO-002"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Criar: medida da lista",
+      "roteiro": "objetivos-criar-medida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:46",
       "origem": "playwright"
     },
     {
@@ -17975,14 +19363,37 @@
       "rfs": [
         "RF-SAU-OBJETIVO-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-002:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Criar: medida da lista",
       "roteiro": "objetivos-criar-medida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-criar-tipo-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "criarTipo",
+      "rfs": [
+        "RF-SAU-OBJETIVO-002"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Criar: tipo",
+      "roteiro": "objetivos-criar-tipo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:43",
       "origem": "playwright"
     },
     {
@@ -17994,14 +19405,39 @@
       "rfs": [
         "RF-SAU-OBJETIVO-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-002:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Criar: tipo",
       "roteiro": "objetivos-criar-tipo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-criar-valores-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "criarValores",
+      "rfs": [
+        "RF-SAU-OBJETIVO-002",
+        "RF-SAU-PROGRESSO-005"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-002:C02",
+        "RF-SAU-PROGRESSO-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Criar: partida, alvo, prazo e nome",
+      "roteiro": "objetivos-criar-valores",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:49",
       "origem": "playwright"
     },
     {
@@ -18011,16 +19447,41 @@
       "tela": "Objetivos",
       "estado": "criarValores",
       "rfs": [
-        "RF-SAU-OBJETIVO-002"
+        "RF-SAU-OBJETIVO-002",
+        "RF-SAU-PROGRESSO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-002:C02",
+        "RF-SAU-PROGRESSO-005:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Criar: partida, alvo, prazo e nome",
       "roteiro": "objetivos-criar-valores",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-dependente-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "dependente",
+      "rfs": [
+        "RF-SAU-OBJETIVO-007"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Objetivos do Theo",
+      "roteiro": "objetivos-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:17",
       "origem": "playwright"
     },
     {
@@ -18032,14 +19493,38 @@
       "rfs": [
         "RF-SAU-OBJETIVO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-007:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Objetivos do Theo",
       "roteiro": "objetivos-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-editar-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "editar",
+      "rfs": [
+        "RF-SAU-OBJETIVO-004"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-004:C01",
+        "RF-SAU-OBJETIVO-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Editar nome, alvo ou prazo",
+      "roteiro": "objetivos-editar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:02",
       "origem": "playwright"
     },
     {
@@ -18051,14 +19536,38 @@
       "rfs": [
         "RF-SAU-OBJETIVO-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-004:C01",
+        "RF-SAU-OBJETIVO-004:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Editar nome, alvo ou prazo",
       "roteiro": "objetivos-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-excluir-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "excluir",
+      "rfs": [
+        "RF-SAU-OBJETIVO-006"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Excluir com outros registros: confirmação reforçada",
+      "roteiro": "objetivos-excluir",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:11",
       "origem": "playwright"
     },
     {
@@ -18070,14 +19579,37 @@
       "rfs": [
         "RF-SAU-OBJETIVO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-006:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Excluir com outros registros: confirmação reforçada",
       "roteiro": "objetivos-excluir",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-excluir-simples-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "excluirSimples",
+      "rfs": [
+        "RF-SAU-OBJETIVO-006"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Excluir só com o registro de partida: confirmação simples",
+      "roteiro": "objetivos-excluir-simples",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:14",
       "origem": "playwright"
     },
     {
@@ -18089,14 +19621,37 @@
       "rfs": [
         "RF-SAU-OBJETIVO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-006:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Excluir só com o registro de partida: confirmação simples",
       "roteiro": "objetivos-excluir-simples",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-lista-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "lista",
+      "rfs": [
+        "RF-SAU-OBJETIVO-001"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-001:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Objetivos ativos, um com alvo atingido",
+      "roteiro": "objetivos-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:28",
       "origem": "playwright"
     },
     {
@@ -18108,14 +19663,37 @@
       "rfs": [
         "RF-SAU-OBJETIVO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-001:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-lista-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "lista",
+      "rfs": [
+        "RF-SAU-OBJETIVO-001"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-001:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Objetivos ativos, um com alvo atingido",
+      "roteiro": "objetivos-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:34",
       "origem": "playwright"
     },
     {
@@ -18127,14 +19705,37 @@
       "rfs": [
         "RF-SAU-OBJETIVO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-001:C01"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-lista-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "lista",
+      "rfs": [
+        "RF-SAU-OBJETIVO-001"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-001:C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Objetivos ativos, um com alvo atingido",
+      "roteiro": "objetivos-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:37",
       "origem": "playwright"
     },
     {
@@ -18146,14 +19747,37 @@
       "rfs": [
         "RF-SAU-OBJETIVO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-001:C01"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-lista-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "lista",
+      "rfs": [
+        "RF-SAU-OBJETIVO-001"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-001:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Objetivos ativos, um com alvo atingido",
+      "roteiro": "objetivos-lista",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:31",
       "origem": "playwright"
     },
     {
@@ -18165,14 +19789,37 @@
       "rfs": [
         "RF-SAU-OBJETIVO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-001:C01"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-vazio-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "vazio",
+      "rfs": [
+        "RF-SAU-OBJETIVO-001"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sem objetivos",
+      "roteiro": "objetivos-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:40",
       "origem": "playwright"
     },
     {
@@ -18184,14 +19831,35 @@
       "rfs": [
         "RF-SAU-OBJETIVO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Sem objetivos",
       "roteiro": "objetivos-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-acoes-dependente-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "acoesDependente",
+      "rfs": [
+        "RF-SAU-OBJETIVO-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Responsável: ações do objetivo do Theo",
+      "roteiro": "progresso-acoes-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:11",
       "origem": "playwright"
     },
     {
@@ -18208,9 +19876,30 @@
       "tema": "claro",
       "descricao": "Responsável: ações do objetivo do Theo",
       "roteiro": "progresso-acoes-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-dependente-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "dependente",
+      "rfs": [
+        "RF-SAU-PROGRESSO-006"
+      ],
+      "criterios": [
+        "RF-SAU-PROGRESSO-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Responsável registra pelo Theo",
+      "roteiro": "progresso-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:06",
       "origem": "playwright"
     },
     {
@@ -18222,14 +19911,37 @@
       "rfs": [
         "RF-SAU-PROGRESSO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-006:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Responsável registra pelo Theo",
       "roteiro": "progresso-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-dependente-conta-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "dependenteConta",
+      "rfs": [
+        "RF-SAU-PROGRESSO-006"
+      ],
+      "criterios": [
+        "RF-SAU-PROGRESSO-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Theo, com conta, vê o próprio progresso",
+      "roteiro": "progresso-dependente-conta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:09",
       "origem": "playwright"
     },
     {
@@ -18241,14 +19953,38 @@
       "rfs": [
         "RF-SAU-PROGRESSO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-006:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Theo, com conta, vê o próprio progresso",
       "roteiro": "progresso-dependente-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-erro-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "erro",
+      "rfs": [
+        "RF-SAU-PROGRESSO-001"
+      ],
+      "criterios": [
+        "RF-SAU-PROGRESSO-001:C02",
+        "RF-SAU-PROGRESSO-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Registrar: valor e data inválidos",
+      "roteiro": "progresso-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:53",
       "origem": "playwright"
     },
     {
@@ -18260,14 +19996,38 @@
       "rfs": [
         "RF-SAU-PROGRESSO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-001:C02",
+        "RF-SAU-PROGRESSO-001:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Registrar: valor e data inválidos",
       "roteiro": "progresso-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-excluir-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "excluir",
+      "rfs": [
+        "RF-SAU-PROGRESSO-004"
+      ],
+      "criterios": [
+        "RF-SAU-PROGRESSO-004:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Excluir registro",
+      "roteiro": "progresso-excluir",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:01",
       "origem": "playwright"
     },
     {
@@ -18279,14 +20039,36 @@
       "rfs": [
         "RF-SAU-PROGRESSO-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-004:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Excluir registro",
       "roteiro": "progresso-excluir",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-foco-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "foco",
+      "rfs": [
+        "RF-SAU-OBJETIVO-003",
+        "RF-SAU-PROGRESSO-002"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Gráfico: ponto em foco",
+      "roteiro": "progresso-foco",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:39",
       "origem": "playwright"
     },
     {
@@ -18304,9 +20086,29 @@
       "tema": "claro",
       "descricao": "Gráfico: ponto em foco",
       "roteiro": "progresso-foco",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-medidas-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "medidas",
+      "rfs": [
+        "RF-SAU-PROGRESSO-002",
+        "RF-SAU-PROGRESSO-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Medidas: último valor de cada uma",
+      "roteiro": "progresso-medidas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:23",
       "origem": "playwright"
     },
     {
@@ -18324,9 +20126,29 @@
       "tema": "claro",
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-medidas-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "medidas",
+      "rfs": [
+        "RF-SAU-PROGRESSO-002",
+        "RF-SAU-PROGRESSO-005"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Medidas: último valor de cada uma",
+      "roteiro": "progresso-medidas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:29",
       "origem": "playwright"
     },
     {
@@ -18344,9 +20166,29 @@
       "tema": "claro",
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-medidas-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "medidas",
+      "rfs": [
+        "RF-SAU-PROGRESSO-002",
+        "RF-SAU-PROGRESSO-005"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Medidas: último valor de cada uma",
+      "roteiro": "progresso-medidas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:32",
       "origem": "playwright"
     },
     {
@@ -18364,9 +20206,29 @@
       "tema": "claro",
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-medidas-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "medidas",
+      "rfs": [
+        "RF-SAU-PROGRESSO-002",
+        "RF-SAU-PROGRESSO-005"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Medidas: último valor de cada uma",
+      "roteiro": "progresso-medidas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:26",
       "origem": "playwright"
     },
     {
@@ -18384,9 +20246,34 @@
       "tema": "claro",
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-objetivo-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "objetivo",
+      "rfs": [
+        "RF-SAU-OBJETIVO-003",
+        "RF-SAU-PROGRESSO-002"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-003:C01",
+        "RF-SAU-OBJETIVO-003:C03",
+        "RF-SAU-PROGRESSO-002:C01",
+        "RF-SAU-PROGRESSO-002:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Andamento do objetivo, gráfico e registros",
+      "roteiro": "progresso-objetivo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:35",
       "origem": "playwright"
     },
     {
@@ -18399,14 +20286,41 @@
         "RF-SAU-OBJETIVO-003",
         "RF-SAU-PROGRESSO-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-OBJETIVO-003:C01",
+        "RF-SAU-OBJETIVO-003:C03",
+        "RF-SAU-PROGRESSO-002:C01",
+        "RF-SAU-PROGRESSO-002:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Andamento do objetivo, gráfico e registros",
       "roteiro": "progresso-objetivo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-partida-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "partida",
+      "rfs": [
+        "RF-SAU-PROGRESSO-003",
+        "RF-SAU-PROGRESSO-004"
+      ],
+      "criterios": [
+        "RF-SAU-PROGRESSO-004:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Registro de partida: corrigir, não excluir",
+      "roteiro": "progresso-partida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:59",
       "origem": "playwright"
     },
     {
@@ -18416,16 +20330,40 @@
       "tela": "Progresso",
       "estado": "partida",
       "rfs": [
-        "RF-SAU-PROGRESSO-003"
+        "RF-SAU-PROGRESSO-003",
+        "RF-SAU-PROGRESSO-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-004:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Registro de partida: corrigir, não excluir",
       "roteiro": "progresso-partida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-registrado-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "registrado",
+      "rfs": [
+        "RF-SAU-PROGRESSO-001"
+      ],
+      "criterios": [
+        "RF-SAU-PROGRESSO-001:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Registrado: andamento recalculado",
+      "roteiro": "progresso-registrado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:51",
       "origem": "playwright"
     },
     {
@@ -18437,14 +20375,35 @@
       "rfs": [
         "RF-SAU-PROGRESSO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-001:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Registrado: andamento recalculado",
       "roteiro": "progresso-registrado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-registrar-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "registrar",
+      "rfs": [
+        "RF-SAU-PROGRESSO-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Registrar peso",
+      "roteiro": "progresso-registrar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:48",
       "origem": "playwright"
     },
     {
@@ -18461,9 +20420,30 @@
       "tema": "claro",
       "descricao": "Registrar peso",
       "roteiro": "progresso-registrar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-registro-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "registro",
+      "rfs": [
+        "RF-SAU-PROGRESSO-003"
+      ],
+      "criterios": [
+        "RF-SAU-PROGRESSO-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Corrigir um registro",
+      "roteiro": "progresso-registro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:56",
       "origem": "playwright"
     },
     {
@@ -18475,14 +20455,37 @@
       "rfs": [
         "RF-SAU-PROGRESSO-003"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-003:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Corrigir um registro",
       "roteiro": "progresso-registro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-sem-objetivo-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "semObjetivo",
+      "rfs": [
+        "RF-SAU-PROGRESSO-005"
+      ],
+      "criterios": [
+        "RF-SAU-PROGRESSO-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Medida sem objetivo: sugerir criar",
+      "roteiro": "progresso-sem-objetivo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:17:04",
       "origem": "playwright"
     },
     {
@@ -18494,14 +20497,36 @@
       "rfs": [
         "RF-SAU-PROGRESSO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-005:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Medida sem objetivo: sugerir criar",
       "roteiro": "progresso-sem-objetivo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:11:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-tabela-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "tabela",
+      "rfs": [
+        "RF-SAU-OBJETIVO-003",
+        "RF-SAU-PROGRESSO-002"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Gráfico como tabela",
+      "roteiro": "progresso-tabela",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:42",
       "origem": "playwright"
     },
     {
@@ -18519,9 +20544,30 @@
       "tema": "claro",
       "descricao": "Gráfico como tabela",
       "roteiro": "progresso-tabela",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-progresso-um-registro-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Progresso",
+      "estado": "umRegistro",
+      "rfs": [
+        "RF-SAU-PROGRESSO-002"
+      ],
+      "criterios": [
+        "RF-SAU-PROGRESSO-002:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Só o valor de partida: um ponto no gráfico",
+      "roteiro": "progresso-um-registro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:16:45",
       "origem": "playwright"
     },
     {
@@ -18533,14 +20579,79 @@
       "rfs": [
         "RF-SAU-PROGRESSO-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-PROGRESSO-002:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Só o valor de partida: um ponto no gráfico",
       "roteiro": "progresso-um-registro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:16:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:10:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-resumo-treino-corrigir-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ResumoTreino",
+      "estado": "corrigir",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Corrigir uma série no resumo",
+      "roteiro": "resumo-treino-corrigir",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-resumo-treino-corrigir-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ResumoTreino",
+      "estado": "corrigir",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Corrigir uma série no resumo",
+      "roteiro": "resumo-treino-corrigir",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-resumo-treino-descartar-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ResumoTreino",
+      "estado": "descartar",
+      "rfs": [
+        "RF-SAU-EXECUCAO-008"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-008:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Descartar o treino",
+      "roteiro": "resumo-treino-descartar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:03",
       "origem": "playwright"
     },
     {
@@ -18552,14 +20663,37 @@
       "rfs": [
         "RF-SAU-EXECUCAO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-008:C04"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Descartar o treino",
       "roteiro": "resumo-treino-descartar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-resumo-treino-incompleto-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ResumoTreino",
+      "estado": "incompleto",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Concluir com séries por fazer",
+      "roteiro": "resumo-treino-incompleto",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:14:58",
       "origem": "playwright"
     },
     {
@@ -18571,14 +20705,35 @@
       "rfs": [
         "RF-SAU-EXECUCAO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Concluir com séries por fazer",
       "roteiro": "resumo-treino-incompleto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-resumo-treino-livre-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ResumoTreino",
+      "estado": "livre",
+      "rfs": [
+        "RF-SAU-EXECUCAO-008"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino livre: salvar como treino novo, com o nome (RN-SAU-EXECUCAO-006)",
+      "roteiro": "resumo-treino-livre",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:17",
       "origem": "playwright"
     },
     {
@@ -18595,9 +20750,80 @@
       "tema": "claro",
       "descricao": "Treino livre: salvar como treino novo, com o nome (RN-SAU-EXECUCAO-006)",
       "roteiro": "resumo-treino-livre",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-resumo-treino-por-fazer-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ResumoTreino",
+      "estado": "porFazer",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Última página com séries por fazer",
+      "roteiro": "resumo-treino-por-fazer",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-resumo-treino-por-fazer-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ResumoTreino",
+      "estado": "porFazer",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Última página com séries por fazer",
+      "roteiro": "resumo-treino-por-fazer",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-resumo-treino-resumo-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ResumoTreino",
+      "estado": "resumo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007",
+        "RF-SAU-EXERCICIO-006",
+        "RF-SAU-TREINO-007",
+        "RF-SAU-EXECUCAO-008",
+        "RF-SAU-EXECUCAO-006"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C01",
+        "RF-SAU-EXECUCAO-007:C02",
+        "RF-SAU-EXECUCAO-008:C02",
+        "RF-SAU-EXECUCAO-008:C03",
+        "RF-SAU-EXECUCAO-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Resumo com recordes e mapa muscular",
+      "roteiro": "resumo-treino-resumo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:14:42",
       "origem": "playwright"
     },
     {
@@ -18609,16 +20835,53 @@
       "rfs": [
         "RF-SAU-EXECUCAO-007",
         "RF-SAU-EXERCICIO-006",
-        "RF-SAU-TREINO-007"
+        "RF-SAU-TREINO-007",
+        "RF-SAU-EXECUCAO-008",
+        "RF-SAU-EXECUCAO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C01",
+        "RF-SAU-EXECUCAO-007:C02",
+        "RF-SAU-EXECUCAO-008:C02",
+        "RF-SAU-EXECUCAO-008:C03",
+        "RF-SAU-EXECUCAO-006:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-resumo-treino-resumo-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ResumoTreino",
+      "estado": "resumo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007",
+        "RF-SAU-EXERCICIO-006",
+        "RF-SAU-TREINO-007",
+        "RF-SAU-EXECUCAO-008",
+        "RF-SAU-EXECUCAO-006"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C01",
+        "RF-SAU-EXECUCAO-007:C02",
+        "RF-SAU-EXECUCAO-008:C02",
+        "RF-SAU-EXECUCAO-008:C03",
+        "RF-SAU-EXECUCAO-006:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Resumo com recordes e mapa muscular",
+      "roteiro": "resumo-treino-resumo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:14:50",
       "origem": "playwright"
     },
     {
@@ -18630,16 +20893,53 @@
       "rfs": [
         "RF-SAU-EXECUCAO-007",
         "RF-SAU-EXERCICIO-006",
-        "RF-SAU-TREINO-007"
+        "RF-SAU-TREINO-007",
+        "RF-SAU-EXECUCAO-008",
+        "RF-SAU-EXECUCAO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C01",
+        "RF-SAU-EXECUCAO-007:C02",
+        "RF-SAU-EXECUCAO-008:C02",
+        "RF-SAU-EXECUCAO-008:C03",
+        "RF-SAU-EXECUCAO-006:C02"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-resumo-treino-resumo-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ResumoTreino",
+      "estado": "resumo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007",
+        "RF-SAU-EXERCICIO-006",
+        "RF-SAU-TREINO-007",
+        "RF-SAU-EXECUCAO-008",
+        "RF-SAU-EXECUCAO-006"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C01",
+        "RF-SAU-EXECUCAO-007:C02",
+        "RF-SAU-EXECUCAO-008:C02",
+        "RF-SAU-EXECUCAO-008:C03",
+        "RF-SAU-EXECUCAO-006:C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Resumo com recordes e mapa muscular",
+      "roteiro": "resumo-treino-resumo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:14:54",
       "origem": "playwright"
     },
     {
@@ -18651,16 +20951,53 @@
       "rfs": [
         "RF-SAU-EXECUCAO-007",
         "RF-SAU-EXERCICIO-006",
-        "RF-SAU-TREINO-007"
+        "RF-SAU-TREINO-007",
+        "RF-SAU-EXECUCAO-008",
+        "RF-SAU-EXECUCAO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C01",
+        "RF-SAU-EXECUCAO-007:C02",
+        "RF-SAU-EXECUCAO-008:C02",
+        "RF-SAU-EXECUCAO-008:C03",
+        "RF-SAU-EXECUCAO-006:C02"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-resumo-treino-resumo-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ResumoTreino",
+      "estado": "resumo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007",
+        "RF-SAU-EXERCICIO-006",
+        "RF-SAU-TREINO-007",
+        "RF-SAU-EXECUCAO-008",
+        "RF-SAU-EXECUCAO-006"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C01",
+        "RF-SAU-EXECUCAO-007:C02",
+        "RF-SAU-EXECUCAO-008:C02",
+        "RF-SAU-EXECUCAO-008:C03",
+        "RF-SAU-EXECUCAO-006:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Resumo com recordes e mapa muscular",
+      "roteiro": "resumo-treino-resumo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:14:46",
       "origem": "playwright"
     },
     {
@@ -18672,16 +21009,48 @@
       "rfs": [
         "RF-SAU-EXECUCAO-007",
         "RF-SAU-EXERCICIO-006",
-        "RF-SAU-TREINO-007"
+        "RF-SAU-TREINO-007",
+        "RF-SAU-EXECUCAO-008",
+        "RF-SAU-EXECUCAO-006"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-007:C01",
+        "RF-SAU-EXECUCAO-007:C02",
+        "RF-SAU-EXECUCAO-008:C02",
+        "RF-SAU-EXECUCAO-008:C03",
+        "RF-SAU-EXECUCAO-006:C02"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-resumo-treino-salvo-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ResumoTreino",
+      "estado": "salvo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007",
+        "RF-SAU-EXECUCAO-008",
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-008:C01",
+        "RF-SAU-TREINO-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino salvo",
+      "roteiro": "resumo-treino-salvo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:06",
       "origem": "playwright"
     },
     {
@@ -18691,16 +21060,42 @@
       "tela": "ResumoTreino",
       "estado": "salvo",
       "rfs": [
-        "RF-SAU-EXECUCAO-007"
+        "RF-SAU-EXECUCAO-007",
+        "RF-SAU-EXECUCAO-008",
+        "RF-SAU-TREINO-007"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-008:C01",
+        "RF-SAU-TREINO-007:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Treino salvo",
       "roteiro": "resumo-treino-salvo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-resumo-treino-sem-recorde-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ResumoTreino",
+      "estado": "semRecorde",
+      "rfs": [
+        "RF-SAU-EXECUCAO-008"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-008:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sem recordes e sem séries: só descartar",
+      "roteiro": "resumo-treino-sem-recorde",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:14",
       "origem": "playwright"
     },
     {
@@ -18712,14 +21107,37 @@
       "rfs": [
         "RF-SAU-EXECUCAO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-008:C05"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Sem recordes e sem séries: só descartar",
       "roteiro": "resumo-treino-sem-recorde",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-resumo-treino-sem-rede-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "ResumoTreino",
+      "estado": "semRede",
+      "rfs": [
+        "RF-SAU-EXECUCAO-009"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-009:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Salvo sem rede",
+      "roteiro": "resumo-treino-sem-rede",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:15:10",
       "origem": "playwright"
     },
     {
@@ -18731,14 +21149,40 @@
       "rfs": [
         "RF-SAU-EXECUCAO-009"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-009:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Salvo sem rede",
       "roteiro": "resumo-treino-sem-rede",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:15:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:09:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-acoes-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "acoes",
+      "rfs": [
+        "RF-SAU-TREINO-012",
+        "RF-SAU-TREINO-014",
+        "RF-SAU-TREINO-013"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-012:C02",
+        "RF-SAU-TREINO-013:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Ações do exercício: trocar, superset, mover, remover",
+      "roteiro": "treinos-plano-acoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:45",
       "origem": "playwright"
     },
     {
@@ -18749,16 +21193,41 @@
       "estado": "acoes",
       "rfs": [
         "RF-SAU-TREINO-012",
-        "RF-SAU-TREINO-014"
+        "RF-SAU-TREINO-014",
+        "RF-SAU-TREINO-013"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-012:C02",
+        "RF-SAU-TREINO-013:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Ações do exercício: trocar, superset, mover, remover",
       "roteiro": "treinos-plano-acoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:32",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-acoes-treino-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "acoesTreino",
+      "rfs": [
+        "RF-SAU-TREINO-002",
+        "RF-SAU-TREINO-004",
+        "RF-SAU-TREINO-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Ações do treino: editar, copiar, excluir",
+      "roteiro": "treinos-plano-acoes-treino",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:12",
       "origem": "playwright"
     },
     {
@@ -18777,9 +21246,30 @@
       "tema": "claro",
       "descricao": "Ações do treino: editar, copiar, excluir",
       "roteiro": "treinos-plano-acoes-treino",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-copiado-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "copiado",
+      "rfs": [
+        "RF-SAU-TREINO-016"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-016:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Plano copiado",
+      "roteiro": "treinos-plano-copiado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:59",
       "origem": "playwright"
     },
     {
@@ -18791,14 +21281,38 @@
       "rfs": [
         "RF-SAU-TREINO-016"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-016:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Plano copiado",
       "roteiro": "treinos-plano-copiado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-copiar-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "copiar",
+      "rfs": [
+        "RF-SAU-TREINO-016"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-016:C01",
+        "RF-SAU-TREINO-016:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Copiar plano para alguém da família",
+      "roteiro": "treinos-plano-copiar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:57",
       "origem": "playwright"
     },
     {
@@ -18810,14 +21324,36 @@
       "rfs": [
         "RF-SAU-TREINO-016"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-016:C01",
+        "RF-SAU-TREINO-016:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Copiar plano para alguém da família",
       "roteiro": "treinos-plano-copiar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-copiar-de-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "copiarDe",
+      "rfs": [
+        "RF-SAU-TREINO-016"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Copiar o plano de alguém da família",
+      "roteiro": "treinos-plano-copiar-de",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:24",
       "origem": "playwright"
     },
     {
@@ -18834,9 +21370,29 @@
       "tema": "claro",
       "descricao": "Copiar o plano de alguém da família",
       "roteiro": "treinos-plano-copiar-de",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-criar-plano-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "criarPlano",
+      "rfs": [
+        "RF-SAU-TREINO-006",
+        "RF-SAU-TREINO-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Criar plano: nome e modelo",
+      "roteiro": "treinos-plano-criar-plano",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:22",
       "origem": "playwright"
     },
     {
@@ -18854,9 +21410,30 @@
       "tema": "claro",
       "descricao": "Criar plano: nome e modelo",
       "roteiro": "treinos-plano-criar-plano",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-dependente-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "dependente",
+      "rfs": [
+        "RF-SAU-TREINO-008"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-008:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Responsável vendo os treinos do Theo",
+      "roteiro": "treinos-plano-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:04",
       "origem": "playwright"
     },
     {
@@ -18868,14 +21445,42 @@
       "rfs": [
         "RF-SAU-TREINO-008"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-008:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Responsável vendo os treinos do Theo",
       "roteiro": "treinos-plano-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-dia-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "dia",
+      "rfs": [
+        "RF-SAU-TREINO-011",
+        "RF-SAU-TREINO-013",
+        "RF-SAU-TREINO-002"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-002:C01",
+        "RF-SAU-TREINO-011:C01",
+        "RF-SAU-TREINO-011:C02",
+        "RF-SAU-TREINO-013:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Detalhe do dia: alvos por série e superset",
+      "roteiro": "treinos-plano-dia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:42",
       "origem": "playwright"
     },
     {
@@ -18886,16 +21491,44 @@
       "estado": "dia",
       "rfs": [
         "RF-SAU-TREINO-011",
-        "RF-SAU-TREINO-013"
+        "RF-SAU-TREINO-013",
+        "RF-SAU-TREINO-002"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-002:C01",
+        "RF-SAU-TREINO-011:C01",
+        "RF-SAU-TREINO-011:C02",
+        "RF-SAU-TREINO-013:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Detalhe do dia: alvos por série e superset",
       "roteiro": "treinos-plano-dia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-editar-treino-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "editarTreino",
+      "rfs": [
+        "RF-SAU-TREINO-003",
+        "RF-SAU-TREINO-004"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-004:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Editar treino: nome, exercícios e séries",
+      "roteiro": "treinos-plano-editar-treino",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:14",
       "origem": "playwright"
     },
     {
@@ -18908,14 +21541,35 @@
         "RF-SAU-TREINO-003",
         "RF-SAU-TREINO-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-004:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Editar treino: nome, exercícios e séries",
       "roteiro": "treinos-plano-editar-treino",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-em-andamento-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "emAndamento",
+      "rfs": [
+        "RF-SAU-TREINO-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Plano com treino em andamento",
+      "roteiro": "treinos-plano-em-andamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:02",
       "origem": "playwright"
     },
     {
@@ -18932,9 +21586,30 @@
       "tema": "claro",
       "descricao": "Plano com treino em andamento",
       "roteiro": "treinos-plano-em-andamento",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-excluir-treino-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "excluirTreino",
+      "rfs": [
+        "RF-SAU-TREINO-005"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Excluir treino: sai do plano, sessões ficam",
+      "roteiro": "treinos-plano-excluir-treino",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:17",
       "origem": "playwright"
     },
     {
@@ -18946,14 +21621,41 @@
       "rfs": [
         "RF-SAU-TREINO-005"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-005:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Excluir treino: sai do plano, sessões ficam",
       "roteiro": "treinos-plano-excluir-treino",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-plano-semanal-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "planoSemanal",
+      "rfs": [
+        "RF-SAU-TREINO-006",
+        "RF-SAU-TREINO-001"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C03",
+        "RF-SAU-TREINO-006:C01",
+        "RF-SAU-TREINO-006:C02",
+        "RF-SAU-TREINO-006:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Plano por dia da semana com horário (Marina)",
+      "roteiro": "treinos-plano-plano-semanal",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:19",
       "origem": "playwright"
     },
     {
@@ -18963,16 +21665,41 @@
       "tela": "TreinosPlano",
       "estado": "planoSemanal",
       "rfs": [
-        "RF-SAU-TREINO-006"
+        "RF-SAU-TREINO-006",
+        "RF-SAU-TREINO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-001:C03",
+        "RF-SAU-TREINO-006:C01",
+        "RF-SAU-TREINO-006:C02",
+        "RF-SAU-TREINO-006:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Plano por dia da semana com horário (Marina)",
       "roteiro": "treinos-plano-plano-semanal",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:14:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:08:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-removido-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "removido",
+      "rfs": [
+        "RF-SAU-TREINO-012"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Exercício removido, com Desfazer",
+      "roteiro": "treinos-plano-removido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:54",
       "origem": "playwright"
     },
     {
@@ -18989,9 +21716,32 @@
       "tema": "claro",
       "descricao": "Exercício removido, com Desfazer",
       "roteiro": "treinos-plano-removido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-series-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "series",
+      "rfs": [
+        "RF-SAU-TREINO-011",
+        "RF-SAU-TREINO-015"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-011:C03",
+        "RF-SAU-TREINO-015:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Editar séries e descanso",
+      "roteiro": "treinos-plano-series",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:48",
       "origem": "playwright"
     },
     {
@@ -19004,14 +21754,38 @@
         "RF-SAU-TREINO-011",
         "RF-SAU-TREINO-015"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-011:C03",
+        "RF-SAU-TREINO-015:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Editar séries e descanso",
       "roteiro": "treinos-plano-series",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-sessao-aberta-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "sessaoAberta",
+      "rfs": [
+        "RF-SAU-EXECUCAO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Iniciar com um treino já em andamento",
+      "roteiro": "treinos-plano-sessao-aberta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:07",
       "origem": "playwright"
     },
     {
@@ -19023,14 +21797,37 @@
       "rfs": [
         "RF-SAU-EXECUCAO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-001:C04"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Iniciar com um treino já em andamento",
       "roteiro": "treinos-plano-sessao-aberta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-trocar-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "trocar",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-014:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Trocar por equivalente",
+      "roteiro": "treinos-plano-trocar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:51",
       "origem": "playwright"
     },
     {
@@ -19042,14 +21839,39 @@
       "rfs": [
         "RF-SAU-TREINO-014"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-014:C01"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Trocar por equivalente",
       "roteiro": "treinos-plano-trocar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-vazio-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "vazio",
+      "rfs": [
+        "RF-SAU-TREINO-001",
+        "RF-SAU-TREINO-003",
+        "RF-SAU-EXECUCAO-001"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sem treinos ainda: Novo treino, plano ou treino livre",
+      "roteiro": "treinos-plano-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:13:09",
       "origem": "playwright"
     },
     {
@@ -19063,14 +21885,47 @@
         "RF-SAU-TREINO-003",
         "RF-SAU-EXECUCAO-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-001:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Sem treinos ainda: Novo treino, plano ou treino livre",
       "roteiro": "treinos-plano-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-visao-geral-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "visaoGeral",
+      "rfs": [
+        "RF-SAU-TREINO-010",
+        "RF-SAU-TREINO-002",
+        "RF-SAU-TREINO-004",
+        "RF-SAU-TREINO-005",
+        "RF-SAU-TREINO-006",
+        "RF-APP-NAV-007",
+        "RF-SAU-TREINO-001",
+        "RF-SAU-TREINO-015"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C01",
+        "RF-SAU-TREINO-010:C01",
+        "RF-SAU-TREINO-010:C04",
+        "RF-SAU-TREINO-015:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Plano: visão geral dos dias",
+      "roteiro": "treinos-plano-visao-geral",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:30",
       "origem": "playwright"
     },
     {
@@ -19085,16 +21940,54 @@
         "RF-SAU-TREINO-004",
         "RF-SAU-TREINO-005",
         "RF-SAU-TREINO-006",
-        "RF-APP-NAV-007"
+        "RF-APP-NAV-007",
+        "RF-SAU-TREINO-001",
+        "RF-SAU-TREINO-015"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-001:C01",
+        "RF-SAU-TREINO-010:C01",
+        "RF-SAU-TREINO-010:C04",
+        "RF-SAU-TREINO-015:C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:21",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-visao-geral-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "visaoGeral",
+      "rfs": [
+        "RF-SAU-TREINO-010",
+        "RF-SAU-TREINO-002",
+        "RF-SAU-TREINO-004",
+        "RF-SAU-TREINO-005",
+        "RF-SAU-TREINO-006",
+        "RF-APP-NAV-007",
+        "RF-SAU-TREINO-001",
+        "RF-SAU-TREINO-015"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C01",
+        "RF-SAU-TREINO-010:C01",
+        "RF-SAU-TREINO-010:C04",
+        "RF-SAU-TREINO-015:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Plano: visão geral dos dias",
+      "roteiro": "treinos-plano-visao-geral",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:36",
       "origem": "playwright"
     },
     {
@@ -19109,16 +22002,54 @@
         "RF-SAU-TREINO-004",
         "RF-SAU-TREINO-005",
         "RF-SAU-TREINO-006",
-        "RF-APP-NAV-007"
+        "RF-APP-NAV-007",
+        "RF-SAU-TREINO-001",
+        "RF-SAU-TREINO-015"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-001:C01",
+        "RF-SAU-TREINO-010:C01",
+        "RF-SAU-TREINO-010:C04",
+        "RF-SAU-TREINO-015:C02"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-visao-geral-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "visaoGeral",
+      "rfs": [
+        "RF-SAU-TREINO-010",
+        "RF-SAU-TREINO-002",
+        "RF-SAU-TREINO-004",
+        "RF-SAU-TREINO-005",
+        "RF-SAU-TREINO-006",
+        "RF-APP-NAV-007",
+        "RF-SAU-TREINO-001",
+        "RF-SAU-TREINO-015"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C01",
+        "RF-SAU-TREINO-010:C01",
+        "RF-SAU-TREINO-010:C04",
+        "RF-SAU-TREINO-015:C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Plano: visão geral dos dias",
+      "roteiro": "treinos-plano-visao-geral",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:39",
       "origem": "playwright"
     },
     {
@@ -19133,16 +22064,54 @@
         "RF-SAU-TREINO-004",
         "RF-SAU-TREINO-005",
         "RF-SAU-TREINO-006",
-        "RF-APP-NAV-007"
+        "RF-APP-NAV-007",
+        "RF-SAU-TREINO-001",
+        "RF-SAU-TREINO-015"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-001:C01",
+        "RF-SAU-TREINO-010:C01",
+        "RF-SAU-TREINO-010:C04",
+        "RF-SAU-TREINO-015:C02"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-treinos-plano-visao-geral-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TreinosPlano",
+      "estado": "visaoGeral",
+      "rfs": [
+        "RF-SAU-TREINO-010",
+        "RF-SAU-TREINO-002",
+        "RF-SAU-TREINO-004",
+        "RF-SAU-TREINO-005",
+        "RF-SAU-TREINO-006",
+        "RF-APP-NAV-007",
+        "RF-SAU-TREINO-001",
+        "RF-SAU-TREINO-015"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-001:C01",
+        "RF-SAU-TREINO-010:C01",
+        "RF-SAU-TREINO-010:C04",
+        "RF-SAU-TREINO-015:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Plano: visão geral dos dias",
+      "roteiro": "treinos-plano-visao-geral",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:12:33",
       "origem": "playwright"
     },
     {
@@ -19157,18 +22126,25 @@
         "RF-SAU-TREINO-004",
         "RF-SAU-TREINO-005",
         "RF-SAU-TREINO-006",
-        "RF-APP-NAV-007"
+        "RF-APP-NAV-007",
+        "RF-SAU-TREINO-001",
+        "RF-SAU-TREINO-015"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-TREINO-001:C01",
+        "RF-SAU-TREINO-010:C01",
+        "RF-SAU-TREINO-010:C04",
+        "RF-SAU-TREINO-015:C02"
+      ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Plano: visão geral dos dias",
       "roteiro": "treinos-plano-visao-geral",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 5379)",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:13:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 30291)",
+      "sha": "b222f9576",
+      "capturado_em": "2026-12-16T22:07:24",
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-16T20:08:32"
+  "atualizado": "2026-12-16T22:17:41"
 }
