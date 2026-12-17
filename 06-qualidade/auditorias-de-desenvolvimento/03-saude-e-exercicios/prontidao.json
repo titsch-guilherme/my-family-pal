@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "057a2df7b",
-  "data": "2026-12-17T14:33:56",
+  "sha": "eb1c4c108",
+  "data": "2026-12-17T16:21:39",
   "pronto": true,
   "bloqueios": 0,
   "secoes": [
@@ -17,14 +17,14 @@
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "380 renderizações em 7 telas"
+      "resumo": "392 renderizações em 7 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "380 células em 7 telas"
+      "resumo": "392 células em 7 telas"
     },
     {
       "chave": "textos",
