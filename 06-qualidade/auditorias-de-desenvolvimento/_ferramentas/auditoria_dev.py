@@ -1569,17 +1569,40 @@ def tem_jornada(mod: str) -> bool:
     return any(os.path.isfile(f) for j in JORNADAS for n in nomes for f in glob.glob(os.path.join(R, j, "*", n, "**", "*"), recursive=True))
 
 
+def areas_da_suite(s: dict) -> set[str] | None:
+    """Pastas do repositório que a suíte testa, lidas do comando dela; None quando ela roda a pasta inteira.
+
+    Gradle: `:feature:foods:testDebugUnitTest` testa `feature/foods`; tarefa sem módulo (`testDebugUnitTest`) roda todos.
+    `snapshots.sh` do iOS: os pacotes de `MFP_SNAPSHOT_PACKAGES` ou, sem a variável, os do padrão do script.
+    """
+    cmd, raiz = s.get("comando", ""), s["pasta"].rstrip("/")
+    if "gradlew" in cmd:
+        tarefas = [t for t in cmd.split() if re.fullmatch(r"(:[\w:-]+:)?test\w*", t)]
+        if not tarefas or any(not t.startswith(":") for t in tarefas):
+            return None
+        return {f"{raiz}/" + t.rsplit(":", 1)[0].strip(":").replace(":", "/") for t in tarefas}
+    if "scripts/snapshots.sh" in cmd:
+        padrao = r"\$\{MFP_SNAPSHOT_PACKAGES:-([\w ]+)\}"
+        m = re.search(padrao, cmd) or re.search(r"MFP_SNAPSHOT_PACKAGES=[\"']?([\w ]+?)[\"']?\s+\S*snapshots\.sh", cmd) \
+            or re.search(padrao, rr.ler(f"{raiz}/scripts/snapshots.sh"))
+        if m:
+            return {f"{raiz}/{x}" for pac in m.group(1).split()
+                    for x in (("MyFamilyPal", "MyFamilyPalMock", "MyFamilyPalMockTests") if pac == "App" else (f"Packages/Features/{pac}",))}
+    return None
+
+
 def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: set[str], alterados: set[str],
                  estado=None, com_jornada=tem_jornada) -> list[str]:
     """Bloqueios das suítes no portão de código.
 
     Módulo com RF tocado: todas as suítes dos componentes que o PR muda. Nos outros, teste falhando bloqueia, e cada
-    pasta que o PR muda precisa de um resultado atual em pelo menos um módulo (os módulos dividem pastas). A suíte das
-    jornadas só é cobrada de outro módulo quando o PR muda uma jornada dele, e nunca do módulo que ainda não tem
-    nenhuma: esse E2E é do portão de qualidade (DEC-662).
+    arquivo que o PR muda precisa de um resultado atual de uma suíte que rode os testes da área dele, em pelo menos um
+    módulo: os módulos dividem pastas, mas nem sempre rodam a pasta inteira (`areas_da_suite`). A suíte das jornadas só
+    é cobrada de outro módulo quando o PR muda uma jornada dele, e nunca do módulo que ainda não tem nenhuma: esse E2E é
+    do portão de qualidade (DEC-662).
     """
     estado = estado or estado_da_suite
-    out, cobertas, soltas = [], set(), {}
+    out, por_pasta = [], {}
     for mod, cfg in cfgs.items():
         for s in cfg["suites"]:
             jornada = (s["pasta"].rstrip("/") + "/").startswith(JORNADAS)
@@ -1587,21 +1610,24 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
             if (s["componente"] not in afetados and not muda) or (jornada and not com_jornada(mod)):
                 continue
             probs, falhou = estado(mod, s)
-            if mod in modulos_tocados and s["componente"] in afetados:
-                out += probs
-                cobertas.add(s["pasta"])
-            elif jornada:
+            cobrada = mod in modulos_tocados and s["componente"] in afetados
+            if jornada and not cobrada:
                 nomes = {mod, re.sub(r"^\d+-", "", mod)}
-                if any(f.startswith(JORNADAS) and nomes & set(f.split("/")) for f in alterados):
-                    out += probs
+                cobrada = any(f.startswith(JORNADAS) and nomes & set(f.split("/")) for f in alterados)
             elif falhou:
+                cobrada = True
+            if cobrada:
                 out += probs
-                cobertas.add(s["pasta"])
-            elif muda:
-                soltas.setdefault(s["pasta"], []).append(probs)
-    for pasta, varios in soltas.items():
-        if pasta not in cobertas and all(varios):
-            out += min(varios, key=len)
+            if muda and not jornada:
+                por_pasta.setdefault(s["pasta"], []).append((areas_da_suite(s), [] if cobrada else probs))
+    faltam: dict[tuple, str] = {}
+    for pasta, suites in por_pasta.items():
+        for f in sorted(f for f in alterados if na_pasta(f, pasta) and not f.endswith(".md")):
+            # Área que nenhuma suíte declara (ex.: pacote sem capturas): vale qualquer resultado atual da pasta.
+            da_area = [x for x in suites if x[0] is None or any(na_pasta(f, a) for a in x[0])] or suites
+            if all(probs for _, probs in da_area):
+                faltam.setdefault(tuple(min((probs for _, probs in da_area), key=len)), f)
+    out += [f"{p} — é a que roda os testes de `{f}`" for probs, f in faltam.items() for p in probs]
     return list(dict.fromkeys(out))
 
 
