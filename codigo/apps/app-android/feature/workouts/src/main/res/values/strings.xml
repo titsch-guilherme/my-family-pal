@@ -146,6 +146,7 @@
     <string name="workouts_plan_by_weekday">Weekly</string>
     <string name="workouts_plan_model">Plan model</string>
     <string name="workouts_week_label">Plan week</string>
+    <string name="workouts_time_of">Time on %1$s</string>
     <string name="workouts_cycle_summary">%1$s-day cycle · %2$s, %3$s</string>
     <string name="workouts_count_workouts">%1$s workouts</string>
     <string name="workouts_count_workouts_one">%1$s workout</string>

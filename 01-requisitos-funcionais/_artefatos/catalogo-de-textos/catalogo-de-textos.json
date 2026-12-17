@@ -13604,7 +13604,8 @@
         "day:string"
       ],
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "android:workouts"
       ]
     },
     "workouts.cycleSummary": {

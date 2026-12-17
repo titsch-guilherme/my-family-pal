@@ -633,7 +633,7 @@ private fun EquipmentSelect(value: String, options: List<String>, v: ExerciseVoc
 
 /** A select (`<select class="mfp-field__input">`): the field as drawn by the prototype, opening the options on touch. */
 @Composable
-private fun <T> ChoiceSelect(label: String, value: String, options: List<Pair<T, String>>, onSelect: (T) -> Unit) {
+internal fun <T> ChoiceSelect(label: String, value: String, options: List<Pair<T, String>>, onSelect: (T) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
         MfpField(label = label, value = value, onValueChange = {})
