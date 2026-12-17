@@ -54,4 +54,12 @@ describe('RF-APP-NAV-003 Trocar de destino sem perder o lugar: "Adicionar membro
     await comeBack(tab, '/family/add');
     expect((await name()).value).toBe('');
   });
+
+  it('[RF-APP-NAV-003] RN-APP-NAV-004 outro membro que entra na mesma aba não vê o que foi digitado', async () => {
+    const tab = await start();
+    cleanup();
+    tab.queryClient.clear();
+    await renderFamily('/family/add', { runtime: tab.runtime, state: tab.state, as: 'u-marina' });
+    expect((await name()).value).toBe('');
+  });
 });
