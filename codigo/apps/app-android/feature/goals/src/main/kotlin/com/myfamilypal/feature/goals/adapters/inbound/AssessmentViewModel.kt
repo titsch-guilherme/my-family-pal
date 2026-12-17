@@ -2,6 +2,7 @@ package com.myfamilypal.feature.goals.adapters.inbound
 
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.navigation.MfpDestinationMember
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.goals.application.HealthUseCases
 import com.myfamilypal.feature.goals.domain.BodyAssessmentRules
@@ -245,10 +246,11 @@ class AssessmentViewModel @Inject constructor(useCases: HealthUseCases) : Health
         act({ useCases.deleteAssessment(id) }, onSuccess = { emit(HealthEffect.Back) })
     }
 
+    /** "Ver medidas": Medidas of the person assessed, who becomes the member of the Saúde sections (RN-APP-NAV-008). */
     fun viewMeasures() {
         val s = ready() ?: return
-        val m = member(s)
-        emit(HealthEffect.Navigate(if (m.id == s.viewerId) MfpRoute.Measurements else MfpRoute.MemberGoals(m.id)))
+        MfpDestinationMember.select(member(s).id)
+        emit(HealthEffect.Navigate(MfpRoute.Measurements))
     }
 
     companion object {
