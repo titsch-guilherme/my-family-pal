@@ -4,8 +4,10 @@
 // "Hoje" is Tuesday 8 Dec 2026, 19:42. Names, muscles and equipment come from the base catalog (ART-EXERCICIOS).
 // Synthetic data only.
 
+import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
+import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
 import type { Call } from '../../domain/household-gateway.ts';
-import { catalogExercises } from '../../domain/exercises.ts';
+import { catalogExercises, sharedPrimaryMuscles } from '../../domain/exercises.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import type { ActiveSession, FinishOptions, FinishResult, SessionExercise, SessionSet } from '../../domain/session.ts';
 import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
@@ -55,9 +57,6 @@ export const EXERCISES: Readonly<Record<string, Meta>> = {
 
 /** A base exercise as the session lists it, with the member's history where the samples have it. */
 const exerciseMeta = (exerciseId: string): Meta => EXERCISES[exerciseId] ?? meta(exerciseId);
-
-/** Primary muscles two exercises share (RN-SAU-TREINO-014). */
-const sharedPrimaries = (a: Meta, b: Meta): number => a.primaryMuscles.filter((m) => b.primaryMuscles.includes(m)).length;
 
 /** Last values of each exercise (the swap/add sheet and new sets). */
 const LAST: Readonly<Record<string, SessionSet>> = {
@@ -434,24 +433,18 @@ export function createFakeSessionGateway(state: FakeSessionState, library: Libra
     },
     async exerciseChoices(memberId, exerciseId, text): Promise<ReadonlyArray<ExerciseChoice>> {
       await sleep(latencyMs);
-      const base = exerciseId ? exerciseMeta(exerciseId) : undefined;
       const q = text.trim().toLocaleLowerCase('pt-BR');
       // Exercises already in the member's session are not offered again, nor the exercise itself.
       const inSession = new Set((state.sessions.get(memberId)?.exercises ?? []).map((e) => e.exerciseId));
-      const all = [...CATALOG.values()]
-        .filter((e) => e.status !== 'inactive' && e.exerciseId !== exerciseId && !inSession.has(e.exerciseId))
-        .filter((e) => !q || e.name.toLocaleLowerCase('pt-BR').includes(q) || e.synonyms.some((x) => x.toLocaleLowerCase('pt-BR').includes(q)))
-        .map((e) => exerciseMeta(e.exerciseId));
-      // A swap (RN-SAU-TREINO-014): more primary muscles in common, then the same equipment, then the name; without a
-      // search it lists only exercises sharing a primary muscle. Adding: by name.
-      const list = base && !q ? all.filter((e) => sharedPrimaries(e, base) > 0) : all;
-      const byName = (a: Meta, b: Meta) => a.exerciseName.localeCompare(b.exerciseName, 'pt-BR');
-      const order = base
-        ? (a: Meta, b: Meta) => sharedPrimaries(b, base) - sharedPrimaries(a, base) || Number(a.equipment !== base.equipment) - Number(b.equipment !== base.equipment) || byName(a, b)
-        : byName;
-      return [...list]
-        .sort(order)
-        .map((e) => ({ exercise: e, ...(LAST[e.exerciseId] ? { last: LAST[e.exerciseId] } : {}) }));
+      const offered = [...CATALOG.values()].filter((e) => e.status !== 'inactive' && e.exerciseId !== exerciseId && !inSession.has(e.exerciseId));
+      // Typed text: the same relevance order as the real app (ADR-0076).
+      if (q) return searchExercises(offered.map((e) => ({ ...e, synonyms: e.synonyms ?? [] })), text, { locale: 'pt-BR' }).map((e) => ({ exercise: exerciseMeta(e.exerciseId), ...(LAST[e.exerciseId] ? { last: LAST[e.exerciseId] } : {}) }));
+      // A swap (RN-SAU-TREINO-014): without a search it lists only exercises sharing a primary muscle. Adding: by name.
+      const source = exerciseId ? CATALOG.get(exerciseId) : undefined;
+      const list = source
+        ? rankSwaps(offered.filter((e) => sharedPrimaryMuscles(e, source) > 0), source)
+        : [...offered].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+      return list.map((e) => ({ exercise: exerciseMeta(e.exerciseId), ...(LAST[e.exerciseId] ? { last: LAST[e.exerciseId] } : {}) }));
     },
   };
 }

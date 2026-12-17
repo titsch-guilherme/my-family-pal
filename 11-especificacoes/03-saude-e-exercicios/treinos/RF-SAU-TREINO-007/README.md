@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-TREINO-007
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-TREINO-007 — Registrar sessão de treino realizada
@@ -17,10 +17,10 @@ Requisito: [RF-SAU-TREINO-007](../../../../01-requisitos-funcionais/03-saude-e-e
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
-| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
-| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
+| `servico-saude` | [servico-saude.md](servico-saude.md) | a atualizar | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -34,4 +34,4 @@ Requisito: [RF-SAU-TREINO-007](../../../../01-requisitos-funcionais/03-saude-e-e
 
 ## Design
 
-[ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) · componentes do design system: ActionDock, Banner, Button, Card, Checkbox, Field, IconButton, MuscleMap, NavigationRail, Sheet, Snackbar, StatGroup, TopBar
+[ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) · componentes do design system: ActionDock, Banner, Button, Card, Checkbox, Field, IconButton, MuscleMap, NavigationRail, Sheet, Snackbar, StatGroup, StepProgress, TopBar

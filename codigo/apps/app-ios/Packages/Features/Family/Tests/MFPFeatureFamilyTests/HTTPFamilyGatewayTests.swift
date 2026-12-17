@@ -32,7 +32,7 @@ import Testing
         ])
     ))
 
-    @Test("[RF-IDF-FAMILIA-001] C01 CreateFamily lê o id da família em result")
+    @Test("[RF-IDF-FAMILIA-001] C02 CreateFamily lê o id da família em result")
     func createFamily() async throws {
         #expect(try await gateway.createFamily(name: "Silva") == "f-9")
     }

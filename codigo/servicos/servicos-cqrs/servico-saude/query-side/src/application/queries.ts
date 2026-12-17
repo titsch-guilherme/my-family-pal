@@ -1,5 +1,6 @@
 import type { Actor } from '@mfp/service-kit';
 import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
+import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
 import { DomainError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { actingMember, assertAccess } from '../domain/access.ts';
 import type { Equipment, Locale, MuscleGroup } from '../domain/catalogs.ts';
@@ -153,7 +154,7 @@ export const createQueryHandlers = (deps: QueryDeps) => {
         ...(q.equipment ? { equipment: q.equipment } : {}),
         ...(similarTo ? { similarTo } : {}),
         lastUsed,
-      }, lang, (items, text, used, locale) => searchExercises(items, text, { used, locale }));
+      }, lang, (items, text, used, locale) => searchExercises(items, text, { used, locale }), rankSwaps);
       const result = page(found, q.familyId, q.limit, q.nextToken);
       return {
         items: result.items.map((e) => ({
@@ -296,6 +297,8 @@ export const createQueryHandlers = (deps: QueryDeps) => {
           revision: session.revision,
           exercises: session.exercises.map(sessionExerciseView),
           ...(session.note ? { note: session.note } : {}),
+          pausedSeconds: session.pausedSeconds ?? 0,
+          pausedAt: session.pausedAt ?? null,
           recordedBy: session.recordedBy,
           stale: isStale(session, deps.clock.now()),
         },
