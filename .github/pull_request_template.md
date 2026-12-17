@@ -43,7 +43,7 @@
 - [ ] Mudou história, cenário, regra, contrato, tela, componente ou fluxo de RF já validado? Saída de `validacao.py impacto` colada abaixo e critérios afetados revalidados (`validacao.py revalidar`) — ou N/A
 - [ ] Documentação atualizada no nível certo, com front matter (`id`, `status`, `deriva_de`, `afeta`, `atualizado`)
 - [ ] Nenhum segredo, token ou dado real de usuário (código, logs, capturas)
-- [ ] Portão G0: `auditoria_dev.py gate <modulo>` sem bloqueio no último commit e **relatório da auditoria de desenvolvimento** linkado abaixo (ADR-0044)
+- [ ] Portão de código (G0): `auditoria_dev.py gate --base origin/main` sem bloqueio no último commit e **relatório da auditoria de desenvolvimento** linkado abaixo (ADR-0044, ADR-0081)
 
 ## Evidências
 
@@ -51,6 +51,7 @@
 ADR-0044) é a evidência; ele junta testes, capturas, vídeos e a aderência ao protótipo. Anexos avulsos só para o que não
 pertence a um módulo (build de loja, avaliação do assistente, infraestrutura). Só dados sintéticos. -->
 
+- Capacidades: <!-- ex.: 03/execucao-de-treino; `compartilhado` para design system e base comum; N/A para só documentos -->
 - SHA testado:
 - Resultado do `gate`:
 - Relatório da auditoria (link ou pasta `--publicar` compactada):

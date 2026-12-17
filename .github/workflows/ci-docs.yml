@@ -34,7 +34,9 @@ jobs:
         run: python3 -I 11-especificacoes/_ferramentas/especificacao.py verificar
       - name: Validation records
         if: always()
-        run: python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar
+        run: |
+          python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar
+          python3 -I 06-qualidade/validacoes/_ferramentas/test_validacao.py
       - name: Navigation map (matches the approved flows and screens)
         if: always()
         run: |
