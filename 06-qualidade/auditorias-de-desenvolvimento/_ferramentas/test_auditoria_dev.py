@@ -146,6 +146,46 @@ class EstadoDoModuloTest(unittest.TestCase):
         self.assertEqual(self.estado(mudou_config=True)[0], ["config.json: erro"])
 
 
+class RfsPeloComponenteTest(unittest.TestCase):
+    """DEC-480 covers the shared apps only: a change in a service still touches the RFs that use it."""
+
+    RFS = [{"id": "RF-X-A-001", "componentes": ["servico-x", "web-app"]}, {"id": "RF-X-A-002", "componentes": ["web-app"]}]
+
+    def test_a_shared_app_makes_neighbours(self):
+        self.assertEqual(ad.rfs_pelo_componente(self.RFS, ["web-app"]), ([], ["RF-X-A-001", "RF-X-A-002"]))
+
+    def test_a_service_touches_the_rfs_that_use_it(self):
+        self.assertEqual(ad.rfs_pelo_componente(self.RFS, ["servico-x", "web-app"]), (["RF-X-A-001"], []))
+
+    def test_a_component_the_module_does_not_use_changes_nothing(self):
+        self.assertEqual(ad.rfs_pelo_componente(self.RFS, ["app-ios"]), ([], []))
+
+
+class DividaDoComponenteTest(unittest.TestCase):
+    """DEC-480: sharing a component with the PR only warns; a failing test still blocks."""
+
+    COBRADOS = ["suíte web-app/goals: resultado velho (gerado em abc; a pasta mudou depois)",
+                "suíte web-app/ui: 2 teste(s) falhando",
+                "RF-X-A-001: falta captura `a` (Web)", "RF-X-A-001: falta captura `b` (Web)", "RF-X-A-002: falta captura `c` (Web)"]
+
+    def divida(self, falhas):
+        return ad.divida_do_componente("04-x", self.COBRADOS, falhas, ["RF-X-A-001", "RF-X-A-002"], ["web-app"])
+
+    def test_what_was_already_missing_only_warns(self):
+        bloqueios, avisos = self.divida([])
+        self.assertEqual(bloqueios, [])
+        self.assertIn("5 pendência(s) nos 2 RF(s)", avisos[1])
+        self.assertIn("RF-X-A-001 2, RF-X-A-002 1", avisos[1])
+
+    def test_a_failing_test_blocks(self):
+        bloqueios, avisos = self.divida([self.COBRADOS[1]])
+        self.assertEqual(bloqueios, [self.COBRADOS[1]])
+        self.assertIn("4 pendência(s)", avisos[1])
+
+    def test_the_author_is_told_to_cite_the_rf_when_the_change_is_of_the_module(self):
+        self.assertIn("cite o RF", self.divida([])[1][0])
+
+
 class ItensMudadosPeloPrTest(unittest.TestCase):
     ITENS = ["DADOS", "ROTEIRO", "TELA:Chat", "TELA:Saiu", "TEXTO:a.b", "TEXTO:a.c", "TEXTO:a.novo"]
 
