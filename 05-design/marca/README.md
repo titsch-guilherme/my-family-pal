@@ -3,7 +3,7 @@ id: DESIGN-MARCA
 status: proposto
 deriva_de: [00-visao/proposta-de-valor, 05-design/_arquivo/backup-claude-artifacts/design-system/README, 99-temp/brief-iteracao-4 (decisão 1: domínio)]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, 05-design/design-system]
-atualizado: 2026-12-08
+atualizado: 2026-12-17
 ---
 
 # marca
@@ -91,47 +91,52 @@ O tom específico do assistente está em [`../conversa-com-assistente/README.md`
 | Cor das ações | Abeto `abeto-600` (claro) / `abeto-300` (escuro). Não é cor da marca. Até 2026-12-07 era rosé. | idem |
 | Acento | Rosé `accent-*` (`rose-100`/`rose-800`; no escuro `rose-900`/`rose-200`) para favoritas e conquistas; nunca em botão | idem |
 | Tipografia | Fraunces 600 no nome e nos títulos; DM Sans no resto (SIL OFL 1.1) | idem |
-| Símbolo | **"F na bola rosé"** (opção K3, escolhida em 2026-12-08): F de Family em Fraunces 600, sálvia escura, dentro de um disco rosé, que é a bola da árvore de abeto. | [Logotipo](#logotipo), [`logotipo/`](logotipo/) |
-| Logotipo | Símbolo sobre o quadrado `bg-brand` + "My Family Pal" em Fraunces 600, com versão para fundo escuro. | idem |
+| Símbolo | **Quatro blocos** (ADR-0080, opção A, escolhida em 2026-12-17): recorte da arte da marca, com sálvia, rosé, abeto e nogueira, sem letra. | [Logotipo](#logotipo), [`logotipo/`](logotipo/) |
+| Logotipo | Símbolo, sem quadrado atrás, + "My Family Pal" em Fraunces 600, com versão para fundo escuro. | idem |
 | Capa / ilustração | Blocos e discos com cantos grandes (sálvia, rosé, abeto, nogueira), padrão de "bolas" rosé | [`capa.html`](capa.html) |
-| Ícone do app | O símbolo sobre fundo sálvia `salvia-700`; camadas e entregáveis por plataforma em [`plataformas.md`](../design-system/plataformas.md#52-ícone-do-app) | [`logotipo/icone-app.svg`](logotipo/icone-app.svg) |
+| Ícone do app | O símbolo sobre creme `neutro-50`; no escuro, sobre `#1F241A`. Camadas e entregáveis por plataforma em [`plataformas.md`](../design-system/plataformas.md#52-ícone-do-app) | [`logotipo/icone-app.svg`](logotipo/icone-app.svg) |
 
 ## Logotipo
 
-Decidido pelo responsável em 2026-12-08: opção **K3, "F na bola rosé"**, escolhida num estudo de 15 caminhos e 10 variações (símbolos de casa, mesa, bolas, abeto, janela, folha, monogramas e ligaduras MFP). As regras de construção abaixo foram propostas junto com a escolha e entram na revisão deste documento.
+Decidido pelo responsável em 2026-12-17 (`DEC-574`, [ADR-0080](../../03-arquitetura/01-sistema/02-decisoes-adr/0080-logo-sem-a-letra-e-por-tema.md)): opção **A, "quatro blocos"**. O símbolo anterior, "F na bola rosé" (2026-12-08), está em [`_arquivo/`](_arquivo/2026-12-08-f-na-bola-rose/).
 
-**Ideia.** O F é a palavra do meio do nome, Family, escrito na própria fonte da marca. A bola rosé vem da árvore de abeto que deu a paleta: a família como algo querido, guardado. Letra escura em bola rosé evita a leitura de "letra clara num quadrado", comum em ícones de redes sociais.
+**Ideia.** É um pedaço da [capa](capa.html): quatro formas de tamanhos diferentes que se encaixam, cada uma de uma cor da casa.
 
 | Arquivo | Uso |
 |---|---|
-| [`simbolo.svg`](logotipo/simbolo.svg) | Símbolo sozinho (disco rosé e F), sem fundo |
-| [`simbolo-uma-cor.svg`](logotipo/simbolo-uma-cor.svg), [`simbolo-uma-cor-branco.svg`](logotipo/simbolo-uma-cor-branco.svg) | Uma cor: o disco vira anel. Impressão em uma cor, camada `monochrome` do Android, aparência tingida do iOS |
-| [`icone-app.svg`](logotipo/icone-app.svg), [`icone-app-escuro.svg`](logotipo/icone-app-escuro.svg) | Ícone do app em 1024 px, sem cantos (cada loja aplica a máscara) |
-| [`favicon.svg`](logotipo/favicon.svg) | Favicon com fundo `salvia-700` (claro) ou `salvia-800` (escuro, por `prefers-color-scheme`) |
-| [`logotipo-horizontal.svg`](logotipo/logotipo-horizontal.svg), [`logotipo-horizontal-escuro.svg`](logotipo/logotipo-horizontal-escuro.svg) | Símbolo + nome, sobre fundo claro e sobre o fundo escuro do app |
+| [`simbolo.svg`](logotipo/simbolo.svg) | Símbolo sozinho, sem fundo. Troca de cores com o tema (`prefers-color-scheme`) |
+| [`simbolo-uma-cor.svg`](logotipo/simbolo-uma-cor.svg), [`simbolo-uma-cor-branco.svg`](logotipo/simbolo-uma-cor-branco.svg) | Uma cor: impressão e camada `monochrome` do Android |
+| [`icone-app.svg`](logotipo/icone-app.svg), [`icone-app-escuro.svg`](logotipo/icone-app-escuro.svg), [`icone-app-tingido.svg`](logotipo/icone-app-tingido.svg) | Ícone do app em 1024 px, sem cantos (cada loja aplica a máscara). O tingido é só do iOS |
+| [`favicon.svg`](logotipo/favicon.svg) | Favicon, claro e escuro no mesmo arquivo |
+| [`logotipo-horizontal.svg`](logotipo/logotipo-horizontal.svg), [`logotipo-horizontal-escuro.svg`](logotipo/logotipo-horizontal-escuro.svg) | Símbolo + nome, sobre fundo claro e sobre fundo escuro ou a faixa da marca |
 
 **Construção** (grade de 48 unidades):
 
-| Elemento | Regra |
+| Elemento | Posição e tamanho | Claro | Escuro |
+|---|---|---|---|
+| Bloco sálvia | x 6, y 6, 17 × 21, canto 4,5 | `salvia-700` | `salvia-400` |
+| Disco rosé | centro 33,5 e 14,5, raio 8,5 | `rose-400` | `rose-300` |
+| Bloco abeto | x 25, y 25, 17 × 17, canto 4,5 | `abeto-500` | `abeto-300` |
+| Bloco nogueira | x 6, y 29, 17 × 13, canto 4,5 | `nogueira-500` | `nogueira-300` |
+
+| Regra | Valor |
 |---|---|
-| Disco | Raio 18, centrado; `rose-300` (`#D9A39B`) |
-| Letra | "F" em Fraunces SemiBold (600, tamanho óptico 28), corpo 27, linha de base em y = 33,6, centrada; `salvia-800` (`#384129`). Nos arquivos a letra está em curvas, sem depender da fonte instalada |
-| No ícone | O símbolo ocupa 62% do lado, centrado, sobre `salvia-700` (`#4A5539`); no escuro, `#1F241A` |
-| No logotipo | Quadrado com cantos de 22,5% do lado + 12 unidades de espaço + "My Family Pal" com altura de 28 para um quadrado de 46 |
+| No ícone | Desenho em 78% da grade, centrado |
+| No logotipo e sozinho | Desenho em 110% da grade, centrado |
 | Respiro | Pelo menos 1/4 da altura do símbolo em volta, sem texto nem outra imagem |
 | Tamanho mínimo | Ícone e favicon a partir de 16 px; logotipo com nome a partir de 24 px de altura |
 
-**Contraste:** F sobre o disco, 4,94:1; disco sobre `salvia-700`, 3,65:1 (forma gráfica, mínimo 3:1); disco sobre o ícone escuro, 7,29:1.
+**Contraste** (forma gráfica; logotipo não tem mínimo no WCAG): sobre o creme, de 2,72:1 (disco rosé) a 7,28:1; no escuro, de 5,04:1 a 7,29:1 sobre o ícone; sobre a faixa da marca (`salvia-700`), de 2,52:1 (bloco sálvia) a 3,65:1.
 
-**Cores.** O símbolo é ilustração de marca, então usa primitivos (`rose-300`, `salvia-800`, `salvia-700`), como a capa. O rosé em área grande é uma **exceção só da marca**: na interface ele continua apenas acento (`accent-*`), nunca em botão, erro, aviso ou avatar.
+**Cores.** O símbolo é ilustração de marca, então usa primitivos, como a capa. O rosé em área grande é uma **exceção só da marca**: na interface ele continua apenas acento (`accent-*`), nunca em botão, erro, aviso ou avatar.
 
-**Não fazer:** trocar a fonte do F; usar F claro sobre fundo colorido sem o disco; usar o rosé no F ou o latão em qualquer parte; esticar, girar ou contornar o símbolo; aplicar sombra ou degradê; colocar o símbolo sobre foto sem o quadrado `bg-brand`.
+**Não fazer:** pôr o símbolo claro sobre o quadrado `bg-brand` (o bloco sálvia some); trocar a ordem ou a cor dos blocos; pôr letra dentro; usar o latão em qualquer parte; esticar, girar ou contornar; aplicar sombra ou degradê; colocar sobre foto.
 
-**Siglas.** O símbolo usa só o F; a regra do nome continua: "MFP" é prefixo técnico e não aparece para o público.
+**Siglas.** O símbolo não tem letra, e a regra do nome continua: "MFP" é prefixo técnico e não aparece para o público.
 
 ## Perguntas em aberto
 
-1. ~~Logotipo e ícone do app definitivos~~: respondida em 2026-12-08, opção K3 ("F na bola rosé"); ver [Logotipo](#logotipo). Falta, se o responsável quiser, um refinamento por designer (espaçamento do nome, versão própria para 16 px).
+1. ~~Logotipo e ícone do app definitivos~~: respondida em 2026-12-08 (K3) e trocada em 2026-12-17 pelos quatro blocos (ADR-0080); ver [Logotipo](#logotipo). Falta, se o responsável quiser, um refinamento por designer (espaçamento do nome, versão própria para 16 px).
 2. ~~Variante sobre fundo escuro e versão monocromática~~: respondida em 2026-12-08, arquivos em [`logotipo/`](logotipo/).
 3. ~~Nome em outros idiomas~~: o nome "My Family Pal" já é em inglês e não é traduzido (en-US é o mercado primário, PQ-001); falta só confirmar a tradução da assinatura (ver [`02-requisitos-nao-funcionais/01-sistema/internacionalizacao`](../../02-requisitos-nao-funcionais/01-sistema/internacionalizacao/README.md)).
 4. Registro de marca e verificação de disponibilidade do nome nas lojas (Google Play, App Store).

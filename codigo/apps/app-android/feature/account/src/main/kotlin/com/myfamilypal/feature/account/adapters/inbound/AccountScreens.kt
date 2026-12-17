@@ -10,7 +10,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import com.myfamilypal.core.designsystem.components.MfpBrandLogo
-import com.myfamilypal.core.designsystem.components.MfpBrandTile
+import com.myfamilypal.core.designsystem.components.MfpBrandSymbol
 import com.myfamilypal.core.designsystem.components.MfpBrandWordmark
 import com.myfamilypal.core.designsystem.components.MfpDividedList
 import com.myfamilypal.core.designsystem.components.MfpEntryNote
@@ -114,7 +114,7 @@ fun IntroRoute(viewModel: IntroViewModel = hiltViewModel()) {
             // login-lockup: 12 apart and 44 sp; from expanded (840 dp), 16 apart and 56 sp.
             val wide = LocalConfiguration.current.screenWidthDp >= 840
             Column(verticalArrangement = Arrangement.spacedBy(if (wide) 16.dp else 12.dp)) {
-                MfpBrandTile()
+                MfpBrandSymbol(size = 44.dp)
                 MfpBrandWordmark(stringResource(R.string.brand), Modifier.semantics { heading() }, large = wide)
             }
         },

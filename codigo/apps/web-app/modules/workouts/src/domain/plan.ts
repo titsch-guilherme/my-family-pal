@@ -122,21 +122,15 @@ export function moveExercise<T extends Pick<WorkoutExercise, 'supersetGroup'>>(e
   return order.flat().map((i) => exercises[i]!);
 }
 
-/** Moves the exercise (or its superset) so it lands at `to` (drag and drop). */
-export function moveExerciseTo<T extends Pick<WorkoutExercise, 'supersetGroup'>>(exercises: ReadonlyArray<T>, from: number, to: number): T[] {
-  let list = [...exercises];
-  let at = from;
-  const step: -1 | 1 = to < from ? -1 : 1;
-  for (let guard = 0; guard < exercises.length && at !== to; guard++) {
-    const moved = moveExercise(list, at, step);
-    const item = list[at]!;
-    const next = moved.indexOf(item);
-    if (next === at) break;
-    list = moved;
-    at = next;
-    if ((step < 0 && at <= to) || (step > 0 && at >= to)) break;
-  }
-  return list;
+/** Drag and drop (RF-SAU-TREINO-012 C01, C03): the exercise, or its whole superset, goes right before or after the one at `beside`. */
+export function moveExerciseBeside<T extends Pick<WorkoutExercise, 'supersetGroup'>>(exercises: ReadonlyArray<T>, from: number, beside: number, side: 'before' | 'after'): T[] {
+  const blocks = blocksOf(exercises);
+  const moved = blocks.find((block) => block.includes(from));
+  const target = blocks.find((block) => block.includes(beside));
+  if (!moved || !target || moved === target) return [...exercises];
+  const order = blocks.filter((block) => block !== moved);
+  order.splice(order.indexOf(target) + (side === 'after' ? 1 : 0), 0, moved);
+  return order.flat().map((i) => exercises[i]!);
 }
 
 const nextGroup = (exercises: ReadonlyArray<Pick<WorkoutExercise, 'supersetGroup'>>): number => Math.max(0, ...exercises.map((e) => e.supersetGroup ?? 0)) + 1;
