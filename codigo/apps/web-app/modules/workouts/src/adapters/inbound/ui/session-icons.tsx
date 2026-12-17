@@ -25,6 +25,7 @@ export const ICON = {
   person: 'M12 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M12 8.5v6.5M7.5 11h9M9 21l3-6 3 6',
   dumbbell: 'M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11',
   machine: 'M5 21V4M19 21V4M5 8h14M9 8v7h6V8M9 15v6',
+  cable: 'M5 4h14M12 4v7M12 11l-4 8M12 11l4 8',
   barbell: 'M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19',
   offline: 'M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18',
   trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
@@ -38,9 +39,9 @@ export function Icon({ d, className }: { readonly d: string; readonly className?
   );
 }
 
-/** Drawing of the exercise in the header: a person for body weight, a barbell, or dumbbells. */
+/** Drawing of the exercise in the header: a person for body weight, a barbell, a cable, or dumbbells. */
 export const artOf = (equipment: Equipment, logType: LogType): string =>
-  logType === 'reps' || equipment === 'bodyweight' ? ICON.person : equipment === 'barbell' ? ICON.barbell : ICON.dumbbell;
+  logType === 'reps' || equipment === 'bodyweight' ? ICON.person : equipment === 'barbell' ? ICON.barbell : equipment === 'cable' ? ICON.cable : ICON.dumbbell;
 
 /** Drawing of an exercise in the lists of the sheets: by equipment, the same as the library, Android and iOS. */
 export const listArtOf = (equipment: Equipment): string =>

@@ -527,6 +527,13 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   const group = ex ? supersetOf(session, index) : [];
   const kept = restToKeep(session);
   const groupRestSeconds = group.reduce((n, i) => n + (session.exercises[i]?.restSeconds ?? 0), 0);
+  // What comes before the rest; on the last of the group, the one before it. With every set done there is nothing to alternate.
+  const groupName = (i: number) => session.exercises[group[i]!]!.exerciseName;
+  const groupAt = group.indexOf(index);
+  const superset =
+    group.length > 1 && !group.every((i) => isFinished(session.exercises[i]!))
+      ? t.session.supersetBanner(groupAt + 1, group.length, groupName(Math.min(groupAt, group.length - 2)), groupName(group.length - 1), formatRest(groupRestSeconds))
+      : null;
 
   return (
     <section className={`mfp-pane mfp-sx${device.prefersReducedMotion() ? ' mfp-sx--still' : ''}`} aria-labelledby="sx-exercise">
@@ -573,9 +580,9 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
       <div className="mfp-screen__body mfp-sx-body" {...swipe}>
         <div className="mfp-sx-wrap">
           <div>
-            {ex && group.length > 1 ? (
+            {ex && superset ? (
               <div className="mfp-sx-ss">
-                {t.session.supersetBanner(group.indexOf(index) + 1, group.length, ex.exerciseName, session.exercises[group[group.length - 1]!]!.exerciseName, formatRest(groupRestSeconds))}
+                {superset}
               </div>
             ) : null}
             {!ex ? (

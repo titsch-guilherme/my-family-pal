@@ -128,6 +128,7 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
     expect(await screen.findByText(/^Superset · 1 de 2: Rosca direta → Tríceps corda/)).toBeTruthy();
     await click('Registrar série');
     expect(await heading('Tríceps corda')).toBeTruthy();
+    expect(screen.getByText(/^Superset · 2 de 2: Rosca direta → Tríceps corda/)).toBeTruthy();
     expect(screen.queryByRole('timer')).toBeNull();
     await click('Registrar série');
     expect(await screen.findByRole('timer', { name: 'Descanso: faltam 150 segundos' })).toBeTruthy();
