@@ -10,11 +10,16 @@ atualizado: 2026-12-16
 
 A contraparte da [auditoria de requisitos](../../10-revisoes-de-requisitos/README.md). Aquela mostra se um RF está pronto para desenvolvimento; esta mostra, **num único relatório por módulo**, se o desenvolvimento de cada RF está **completo** e com que prova: requisito, specs, registro de validação, testes executados e capturas de cada tela em cada plataforma. Decisão: [ADR-0043](../../03-arquitetura/01-sistema/02-decisoes-adr/0043-auditoria-de-desenvolvimento-por-rf.md). Skill: `/auditar-desenvolvimento`.
 
-**Portão G0 (ADR-0044):** antes de abrir um PR que implementa RFs, rode o `gate` do módulo. Ele bloqueia quando o que o diff toca não está provado, e o relatório que ele gera é **a** evidência do PR (substitui capturas, vídeos e relatórios de teste avulsos).
+**Dois portões, por capacidade ([ADR-0081](../../03-arquitetura/01-sistema/02-decisoes-adr/0081-portoes-por-capacidade.md), `DEC-660` a `DEC-662`).** Capacidade é a pasta `01-requisitos-funcionais/<modulo>/capacidades/<capacidade>/`, escrita `03/execucao-de-treino`. A auditoria de requisito, o `pre-voo`, o `pronto` e o pacote carimbado continuam por módulo.
 
-**Módulo que só usa o mesmo app (DEC-480).** Quando o PR não cita RF do módulo e só mexe num app que ele também usa (`app-android`, `app-ios`, `web-app` ou `landing-page`), o `gate` confere os RFs desse módulo mas só avisa, com a contagem; a lista fica em `divida`, no `gate.json`. Continuam bloqueando: serviço que o módulo usa, teste falhando, item do pacote ou `config.json` que o próprio PR muda. Se a mudança é do módulo, cite o RF no diff ou rode com `--rfs`.
+| Portão | Comando | Cobra |
+|---|---|---|
+| De código (G0) | `gate --base origin/main`, **uma vez por PR** | Os RFs que o código do PR toca, nos componentes que ele muda |
+| De qualidade | `gate 03/execucao-de-treino --fechamento` (ou `gate 03 --fechamento`, todas as do módulo) | A capacidade inteira, em todas as plataformas, E2E incluído |
 
-**G0 verde no PR não é módulo completo.** O gate do PR olha só o que o diff toca e sempre imprime `X de Y RFs completos`. Para levar o módulo à base, o portão é `gate <modulo> --fechamento`: todos os RFs, em todos os componentes e plataformas, completos ou adiados com decisão registrada. Origem: [revisão crítica do EP-22](../../08-governanca/atas-e-decisoes/2026-12-11-revisao-critica-ep-22-e-fechamento-modulo-01.md) (o G0 passou com 35 RFs parciais e 43 cenários sem teste no Android).
+O relatório que o portão gera é **a** evidência do PR (substitui capturas, vídeos e relatórios de teste avulsos).
+
+**G0 verde no PR não é capacidade completa.** O portão de código imprime, por capacidade, `X de Y RFs completos` e `faltam N itens para fechar`. Origem: [revisão crítica do EP-22](../../08-governanca/atas-e-decisoes/2026-12-11-revisao-critica-ep-22-e-fechamento-modulo-01.md) (o G0 passou com 35 RFs parciais e 43 cenários sem teste no Android).
 
 ## Estrutura
 
@@ -43,7 +48,7 @@ A contraparte da [auditoria de requisitos](../../10-revisoes-de-requisitos/READM
     ├── historico.json              GERADO
     ├── AAAA-MM-DD-auditoria-dev.html   relatório (GERADO; não edite)
     ├── AAAA-MM-DD-auditoria-dev.json   os mesmos dados, para outras ferramentas
-    └── _local/                     FORA DO GIT: testes/ (JUnit XML), gate.json e os links midia/ e design/ para a pasta de imagens
+    └── _local/                     FORA DO GIT: testes/ (JUnit XML), fechamento-<capacidade>.json e os links midia/ e design/ para a pasta de imagens
 ```
 
 **Pasta de imagens ([`DEC-602`](../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md)).** Todas as imagens e vídeos da auditoria ficam fora do repositório, ao lado do clone principal:
@@ -86,9 +91,15 @@ Na raiz do repositório (Python 3.9+; no macOS, `python3.14 -I ...` também serv
    A nota considera **só as regiões com conteúdo** (o fundo liso igual nas duas imagens é ignorado, senão telas largas pareceriam aderentes), depois de um desfoque leve que tolera poucos pixels de deslocamento: 50% estrutura (SSIM da luminância) + 30% layout (onde há conteúdo em cada imagem) + 20% cor. A captura passa com nota ≥ `aderencia_minima` (na `config.json`; 95% no módulo 01, decisão do responsável) **e** sem **divergência localizada**: bloco de pelo menos 2% da tela com componente a mais, faltando ou fundo de outro tom (a média diluiria um componente inteiro, como uma barra de abas que não deveria estar lá).
 4. **Portão e relatório.**
    ```sh
-   python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate 01 [--base origin/main] --publicar /tmp/auditoria-dev-01
+   python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate [--base origin/main] [--capacidades 01/convites] [--rfs RF-...] --publicar /tmp/auditoria-dev
    ```
-   O `gate` descobre os componentes e os RFs que o diff toca (linha que `validacao.py indice [--matriz]` regenera não conta: o índice de validações do módulo e a coluna `Teste` da matriz; o registro do RF, os testes, as telas, os contratos e o código contam) e bloqueia quando: um teste falha; falta resultado de um componente afetado; o resultado ou a captura é de antes da última mudança na pasta; o registro tem erro ou ⚠ revalidar; falta captura do roteiro numa plataforma de UI afetada; um cenário de um RF tocado não tem linha no registro com teste passando num componente afetado; uma entrada de `telas_por_plataforma` ou `adiamentos` cita uma decisão que não está no registro; ou a aderência de uma captura ao protótipo está abaixo do limiar. O que é do módulo inteiro (pacote mudado depois do carimbo, erro antigo da `config.json`) bloqueia quando o PR toca algum RF do módulo; sem RF tocado, só bloqueia o que o próprio PR muda (item carimbado ou `config.json`), e o que já estava assim vira aviso (DEC-478). Gera o relatório (como `auditar`) e `_local/gate.json`. A pasta de `--publicar` (`index.html`, `midia/`, `design/`) é publicada e linkada no PR, na seção "Evidências".
+   **RFs tocados:** os citados nas linhas que o PR acrescenta ou remove em `codigo/`. Não contam arquivo gerado (cabeçalho que diz isso), README, jornada de ponta a ponta nem nada fora de `codigo/`. O que o código não cita entra com `--rfs`. `--capacidades` repete a linha `Capacidades:` do PR: só acrescenta, e capacidade declarada sem RF achado pede o `--rfs`. Código de produto sem RF e sem declaração bloqueia; para design system e base comum, `--capacidades compartilhado`. Teste com o RF no nome do arquivo e fora dos tocados gera aviso.
+
+   **Bloqueia, nos RFs tocados e nos componentes que o PR muda:** registro com erro ou ⚠ revalidar naquele componente; cenário ou caso sem teste passando na camada declarada; falta de captura do roteiro, captura de antes da última mudança no app, ou aderência abaixo do limiar; item do pacote e entrada da `config.json` que citem o RF ou uma tela dele. Caso E2E sem jornada só avisa.
+
+   **Bloqueia sempre:** teste falhando num componente que o PR muda, em qualquer módulo; item do pacote ou `config.json` que o próprio PR muda. Suíte sem resultado ou velha: todas as dos componentes mudados nos módulos dos RFs tocados, menos a das jornadas no módulo que ainda não tem nenhuma (`DEC-662`); nos outros módulos, basta um resultado atual por pasta mudada. Jornada do Maestro mudada pede a suíte E2E daquele módulo.
+
+   Grava `_local/gate.json` nesta pasta (um por PR) e gera o relatório (como `auditar`) de cada módulo tocado. A pasta de `--publicar` (`index.html`, `midia/`, `design/`, ou uma subpasta por módulo) é publicada e linkada no PR, na seção "Evidências".
 
    Para levar o relatório a outra máquina num só arquivo (capturas e protótipos embutidos, abre sem servidor e sem internet): `python3 -I 10-revisoes-de-requisitos/_ferramentas/empacotar_standalone.py 06-qualidade/auditorias-de-desenvolvimento/<modulo>/<data>-auditoria-dev.html <saida.html>`.
 
@@ -100,11 +111,11 @@ Captura assistida (`capturar-dispositivo.sh 01 and|ios <id> [--video 12]`) fica 
    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py specs 01 [--aplicar]
    ```
    `ligar` casa o teste pelo nome: o ID do RF e o `Cnn` do cenário (`[RF-IDF-CONVITE-009] C01 …`), executado e passando naquele componente. Com `--aplicar`, escreve a linha na tabela 1 do registro e a execução (data, SHA da suíte, onde rodou) na tabela 2. Cenário sem teste com `Cnn` fica listado: escreva o teste ou registre `N/A — motivo`. `specs` lista as specs que o registro já prova e, com `--aplicar`, marca `implementada` (só com o código na base).
-6. **Fechar o módulo.**
+6. **Fechar a capacidade (portão de qualidade).**
    ```sh
-   python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate 01 --base origin/<base> --fechamento
+   python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate 03/execucao-de-treino --fechamento
    ```
-   Cobra o módulo inteiro, qualquer que seja o diff. Passa só com cada RF `completo` ou `adiado (DEC-NNN)`.
+   Cobra a capacidade inteira, qualquer que seja o diff. Passa só com cada RF `completo` ou `adiado (DEC-NNN)`. Com só o módulo (`gate 03 --fechamento`), confere todas; o módulo fecha quando todas passam. O resultado fica em `<modulo>/_local/fechamento-<capacidade>.json`, e o relatório do módulo mostra quantos itens faltam em cada capacidade.
 
 ## Quando um RF tem o desenvolvimento completo
 
@@ -121,7 +132,7 @@ Todas as verificações abaixo ok (verde). Amarelo é parcial, vermelho é falta
 | Testes | `_local/testes/*.xml` desta auditoria | Testes que citam o ID do RF no nome rodaram em cada componente do RF e passaram |
 | Capturas | `capturas.json` | Cada tela do RF (linha "Requisitos" da tela) capturada em cada plataforma de interface do RF em que a tela existe (`telas_por_plataforma`) |
 | Design | `aderencia-design.json` | Cada captura do RF comparada ao protótipo, com aderência ≥ `aderencia_minima` e sem divergência localizada |
-| Casos de teste | Tabela **Casos de teste** do RF ([estratégia §2.9](../estrategia-de-testes/README.md#29-casos-de-teste-e-camadas)) | Cada caso × componente tem teste **na camada declarada**: unitário e mockado por linha do registro no cenário e componente, com `Nível` dessa camada e `passou`; screenshot por captura do roteiro na plataforma que cita o cenário (`criterios`) ou linha de nível screenshot; E2E por linha `coberto` da matriz `cobertura-e2e.json` ou linha de nível E2E. Antes da aprovação dos casos na revisão, só informa (cinza); depois, conta no veredito e o G0 bloqueia caso sem teste nos componentes afetados (`DEC-263`) |
+| Casos de teste | Tabela **Casos de teste** do RF ([estratégia §2.9](../estrategia-de-testes/README.md#29-casos-de-teste-e-camadas)) | Cada caso × componente tem teste **na camada declarada**: unitário e mockado por linha do registro no cenário e componente, com `Nível` dessa camada e `passou`; screenshot por captura do roteiro na plataforma que cita o cenário (`criterios`) ou linha de nível screenshot; E2E por linha `coberto` da matriz `cobertura-e2e.json` ou linha de nível E2E. Antes da aprovação dos casos na revisão, só informa (cinza); depois, conta no veredito e o G0 bloqueia caso sem teste nos componentes afetados (`DEC-263`), menos o de E2E, que só bloqueia o portão de qualidade (`DEC-662`) |
 
 Veredito: `completo` (tudo ok), `adiado (DEC-NNN)` (tudo ok menos as verificações que o responsável adiou), `não iniciado` (sem registro e sem teste executado) ou `parcial`. O adiado não conta como completo nem como parcial e não bloqueia o gate.
 
