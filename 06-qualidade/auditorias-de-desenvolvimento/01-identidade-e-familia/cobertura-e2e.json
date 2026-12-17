@@ -2349,7 +2349,7 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "04-sobre-o-app",
-      "nota": "O ambiente de dev não tem o módulo de alimentação (no app, nem o do assistente): a jornada confere os grupos que existem e que os desligados não aparecem (C03)."
+      "nota": "O web-app de dev mostra o módulo de alimentação e esconde o do assistente: a jornada confere os grupos que existem, o de Alimentação incluído, e que o do assistente não aparece (C03)."
     },
     {
       "rf": "RF-IDF-SOBRE-006",
@@ -2371,14 +2371,6 @@
       "rf": "RF-IDF-SOBRE-006",
       "cenario": "C02",
       "titulo": "Abrir uma resposta",
-      "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "04-sobre-o-app"
-    },
-    {
-      "rf": "RF-IDF-SOBRE-006",
-      "cenario": "C05",
-      "titulo": "Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19)",
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "04-sobre-o-app"

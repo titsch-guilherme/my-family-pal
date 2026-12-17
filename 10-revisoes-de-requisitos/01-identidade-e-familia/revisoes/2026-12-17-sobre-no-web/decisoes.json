@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-17-sobre-no-web",
+  "gerado_em": "2026-12-17T13:11:22Z",
+  "exportado_em": "2026-12-17T13:11:22Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovada em palavras, sem exportar o JSON. Guilherme, conversa do projeto, 2026-12-17 13:11:22 UTC: \"1, sim\", em resposta a \"E2E, item 4: a camada substituta do 'Pergunte ao assistente' no Sobre do web\". É a opção A do item 4 da página 2026-12-17-decisoes-da-ausencia.",
+  "itens": {
+    "CT:RF-IDF-SOBRE-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0a2fe75dfd30807c",
+      "tipo": "ct",
+      "id": "RF-IDF-SOBRE-006",
+      "titulo": "Perguntas frequentes sobre as funcionalidades"
+    }
+  }
+}
