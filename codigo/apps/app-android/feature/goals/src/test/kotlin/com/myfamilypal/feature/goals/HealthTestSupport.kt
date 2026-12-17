@@ -9,6 +9,7 @@ import com.myfamilypal.feature.goals.adapters.inbound.Load
 import com.myfamilypal.feature.goals.fake.FakeHealthGateway
 import com.myfamilypal.feature.goals.fake.FakeHealthGateway.FakeState
 import com.myfamilypal.feature.goals.application.HealthUseCases
+import com.myfamilypal.feature.goals.domain.HealthGateway
 import com.myfamilypal.feature.goals.domain.HealthSnapshot
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -18,10 +19,10 @@ import java.util.Locale
 import kotlin.test.assertIs
 
 /** The prototypes' family (Guilherme logged in, Marina, Theo dependent with an account) and "today" = 8 Dec 2026. */
-class World(viewer: String = "guilherme", prepare: FakeState.() -> Unit = {}) {
+class World(viewer: String = "guilherme", service: (HealthGateway) -> HealthGateway = { it }, prepare: FakeState.() -> Unit = {}) {
     val state: FakeState = FakeState.seed(viewerId = viewer).apply(prepare)
     val gateway = FakeHealthGateway(state)
-    val useCases = HealthUseCases(gateway) { state.today }
+    val useCases = HealthUseCases(service(gateway)) { state.today }
 
     init {
         Locale.setDefault(Locale.forLanguageTag("pt-BR"))

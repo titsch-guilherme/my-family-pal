@@ -230,8 +230,8 @@
       "cenario": "C03",
       "titulo": "Tela interna no celular",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "nota": "A jornada do web roda em janela larga; falta um trecho em janela estreita."
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
     },
     {
       "rf": "RF-APP-NAV-007",

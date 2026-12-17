@@ -53,4 +53,26 @@ describe('RF-SAU-TREINO-016', () => {
     const household = await fake.household.getHousehold();
     expect(copyTargets(household, THEO).map((m) => m.memberId)).toEqual([THEO]);
   });
+
+  it('[RF-SAU-TREINO-016] C03 Cópia independente na tela', async () => {
+    const fake = await renderWorkouts('/workouts?workout=w-legs-1');
+    fireEvent.click(await button('Ações do treino'));
+    fireEvent.click(await button('Copiar para…'));
+    const d = within(await screen.findByRole('dialog', { name: /Copiar “Pernas 1” para…/ }));
+    fireEvent.click(d.getByRole('radio', { name: /^Marina/ }));
+    fireEvent.click(d.getByRole('button', { name: 'Copiar' }));
+    await waitFor(() => expect(ofMember(fake, MARINA).some((w) => w.name === 'Pernas 1')).toBe(true));
+    fireEvent.click(await button('Ações de Leg press 45°'));
+    fireEvent.click(await button('Remover do dia'));
+    await waitFor(() => expect(fake.state.library.workouts.get('w-legs-1')!.exercises).toHaveLength(6));
+    expect(ofMember(fake, MARINA).find((w) => w.name === 'Pernas 1')!.exercises).toHaveLength(7);
+  });
+
+  it('[RF-SAU-TREINO-016] C04 Sem permissão na tela: um dependente só vê a si', async () => {
+    await renderWorkouts('/workouts', { edit: (f) => { f.state.household.viewerMemberId = THEO; } });
+    fireEvent.click(await button('Ações do plano'));
+    fireEvent.click(await button('Copiar para…'));
+    const d = within(await screen.findByRole('dialog', { name: /^Copiar/ }));
+    expect(d.queryByRole('radio', { name: /^(Guilherme|Marina)/ })).toBeNull();
+  });
 });

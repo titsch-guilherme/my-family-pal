@@ -32,6 +32,31 @@
       "como_chegar": "Saúde → BibliotecaExercicios, estado \"lista\" do protótipo: Escolher exercícios para o treino"
     },
     {
+      "id": "biblioteca-exercicios-ingles",
+      "tela": "BibliotecaExercicios",
+      "estado": "ingles",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C03"
+      ],
+      "descricao": "Busca com o aparelho em inglês",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/exercises?state=ingles",
+        "idioma": "en-US",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Aparelho em inglês, Saúde → BibliotecaExercicios, estado \"ingles\" do protótipo: busca \"row\""
+    },
+    {
       "id": "biblioteca-exercicios-filtro",
       "tela": "BibliotecaExercicios",
       "estado": "filtro",

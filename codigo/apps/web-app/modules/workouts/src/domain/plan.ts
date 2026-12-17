@@ -141,12 +141,15 @@ export function moveExerciseTo<T extends Pick<WorkoutExercise, 'supersetGroup'>>
 
 const nextGroup = (exercises: ReadonlyArray<Pick<WorkoutExercise, 'supersetGroup'>>): number => Math.max(0, ...exercises.map((e) => e.supersetGroup ?? 0)) + 1;
 
+/** Exercises of a superset, at most (RN-SAU-TREINO-013). */
+export const SUPERSET_MAX = 4;
+
 /** Links the exercise at `index` with its neighbour `withIndex` (above or below) in a superset of up to 4. */
 export function makeSuperset<T extends Pick<WorkoutExercise, 'supersetGroup'>>(exercises: ReadonlyArray<T>, index: number, withIndex: number): T[] {
   if (Math.abs(index - withIndex) !== 1 || !exercises[index] || !exercises[withIndex]) return [...exercises];
   const group = exercises[index]!.supersetGroup ?? exercises[withIndex]!.supersetGroup ?? nextGroup(exercises);
   const members = exercises.filter((e, i) => i === index || i === withIndex || (e.supersetGroup != null && (e.supersetGroup === exercises[index]!.supersetGroup || e.supersetGroup === exercises[withIndex]!.supersetGroup)));
-  if (members.length > 4) return [...exercises];
+  if (members.length > SUPERSET_MAX) return [...exercises];
   const old = new Set([exercises[index]!.supersetGroup, exercises[withIndex]!.supersetGroup].filter((g) => g != null));
   return exercises.map((e, i) => (i === index || i === withIndex || (e.supersetGroup != null && old.has(e.supersetGroup)) ? { ...e, supersetGroup: group } : e));
 }

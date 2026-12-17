@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-16T20:23:21",
+  "atualizado": "2026-12-17T13:36:23",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -767,8 +767,9 @@
       "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e66aab34882b7d80",
+      "hash": "17035746a3cd4186",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXERCICIO-001": "1284a58f8788b13a",
         "RF-SAU-EXERCICIO-002": "b75bb12a059324f6",
         "RF-SAU-EXERCICIO-003": "943a23ea1e705124",
@@ -834,6 +835,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "05b121d426816855"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-641: tela em inglês aprovada pelo responsável",
+          "divergencias": [
+            "DIV-169"
+          ],
+          "hash": "17035746a3cd4186",
+          "hash_anterior": "e66aab34882b7d80",
+          "feedback": "correção mecânica (DEC-641: tela em inglês aprovada pelo responsável); DIV-169"
         }
       ]
     },
@@ -3400,14 +3415,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c86f8decbeaaeacc"
+        },
+        {
+          "rodada": "2026-12-17-r26",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2972f0803a41a30c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r23",
-      "data": "2026-12-16",
+      "rodada": "2026-12-17-r26",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c86f8decbeaaeacc"
+      "hash": "2972f0803a41a30c"
     },
     "CT:RF-SAU-EXECUCAO-003": {
       "tipo": "CT",
@@ -3450,14 +3473,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "454437d7b4190326"
+        },
+        {
+          "rodada": "2026-12-17-r26",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "048845cb0d3baf82"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r23",
-      "data": "2026-12-16",
+      "rodada": "2026-12-17-r26",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "454437d7b4190326"
+      "hash": "048845cb0d3baf82"
     },
     "CT:RF-SAU-EXECUCAO-005": {
       "tipo": "CT",
@@ -4911,6 +4942,20 @@
       "aprovados": 1,
       "rejeitados": 0,
       "pendentes": -1
+    },
+    {
+      "rodada": "2026-12-17-r26",
+      "gerada_em": "2026-12-17T08:00:22",
+      "itens": 181,
+      "registrada_em": "2026-12-17T08:00:54",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 1,
+      "propagado": {
+        "em": "2026-12-17T08:00:54",
+        "confirmado_por": "Guilherme, thread \"Melhorar a execução de treino\", 2026-12-17 12:58 UTC (7. A)"
+      }
     }
   ],
   "auditorias": [
