@@ -34,7 +34,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 | [`CMD-RemoveMember`](commands/RemoveMember.v1.json) | Remove um membro da família. | remove_member | RF-IDF-FAMILIA-006, RF-IDF-FAMILIA-007 |
 | [`CMD-RenameFamily`](commands/RenameFamily.v1.json) | Altera o nome da família. | rename_family | RF-IDF-FAMILIA-003 |
 | [`CMD-RenewInvite`](commands/RenewInvite.v1.json) | Gera um novo convite para um pendente com convite expirado. | renew_invite | RF-IDF-CONVITE-008 |
-| [`CMD-RevokeInvite`](commands/RevokeInvite.v1.json) | Cancela um convite aberto (join: remove o pendente; link: o dependente volta a sem conta). | cancel_invite | RF-IDF-CONVITE-007 |
+| [`CMD-RevokeInvite`](commands/RevokeInvite.v1.json) | Cancela um convite aberto (join: remove o pendente; link: o dependente volta a sem conta). Só o convite mais recente da pessoa pode ser cancelado; os anteriores são recusados. | cancel_invite | RF-IDF-CONVITE-007 |
 | [`CMD-UnlinkAccountFromMember`](commands/UnlinkAccountFromMember.v1.json) | Desfaz o vínculo da conta Google de um dependente. | unlink_dependent_account | RF-IDF-MEMBRO-006 |
 | [`CMD-UpdateMemberProfile`](commands/UpdateMemberProfile.v1.json) | Altera o nome de exibição de um membro. | update_member_name | RF-IDF-MEMBRO-003, RF-IDF-MEMBRO-009 |
 | [`CMD-UpdateMyPreferences`](commands/UpdateMyPreferences.v1.json) | Grava preferências do próprio usuário (ordem da navegação, atalhos do Início, primeiros passos, avisos dispensados); vale a mais recente por campo (ADR-0070). | não exposto | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010 |

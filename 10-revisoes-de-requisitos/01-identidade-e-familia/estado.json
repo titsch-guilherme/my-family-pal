@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-17T08:13:34",
+  "atualizado": "2026-12-17T10:11:41",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -5271,14 +5271,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5d042e280d0ad7d3"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ef80cb619403b594"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-casos-do-iphone",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5d042e280d0ad7d3"
+      "hash": "ef80cb619403b594"
     },
     "CT:RF-IDF-MEMBRO-002": {
       "tipo": "CT",
@@ -5366,14 +5374,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "19df8d560193536e"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6b328cc77642a866"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-casos-do-iphone",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "19df8d560193536e"
+      "hash": "6b328cc77642a866"
     },
     "CT:RF-IDF-MEMBRO-005": {
       "tipo": "CT",
@@ -5395,14 +5411,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a61748fc2a621604"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c571eb8c379f6b14"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-casos-do-iphone",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a61748fc2a621604"
+      "hash": "c571eb8c379f6b14"
     },
     "CT:RF-IDF-MEMBRO-006": {
       "tipo": "CT",
@@ -5424,14 +5448,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "da95b466dfe392d2"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bdb1e28c15f6b63b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-casos-do-iphone",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "da95b466dfe392d2"
+      "hash": "bdb1e28c15f6b63b"
     },
     "CT:RF-IDF-MEMBRO-007": {
       "tipo": "CT",
@@ -5453,14 +5485,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b868f75cbdaa302f"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "56ae381579ca0dcf"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-casos-do-iphone",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b868f75cbdaa302f"
+      "hash": "56ae381579ca0dcf"
     },
     "CT:RF-IDF-MEMBRO-008": {
       "tipo": "CT",
@@ -5556,14 +5596,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "284f3605765f65dd"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "815aa960585b6c07"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "rodada": "2026-12-17-casos-do-iphone",
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "284f3605765f65dd"
+      "hash": "815aa960585b6c07"
     },
     "CT:RF-IDF-CONVITE-001": {
       "tipo": "CT",
@@ -5585,14 +5633,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "40b4777370603ea5"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "aa53cc7236f18bd2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-casos-do-iphone",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "40b4777370603ea5"
+      "hash": "aa53cc7236f18bd2"
     },
     "CT:RF-IDF-CONVITE-002": {
       "tipo": "CT",
@@ -5614,14 +5670,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1d46dcfd1c594a6d"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4cdcdcde48ed40be"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-casos-do-iphone",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1d46dcfd1c594a6d"
+      "hash": "4cdcdcde48ed40be"
     },
     "CT:RF-IDF-CONVITE-003": {
       "tipo": "CT",
@@ -5643,14 +5707,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3d3c1f5ddbc5b61e"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b55ce755af99a7eb"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-casos-do-iphone",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3d3c1f5ddbc5b61e"
+      "hash": "b55ce755af99a7eb"
     },
     "CT:RF-IDF-CONVITE-004": {
       "tipo": "CT",
@@ -5746,14 +5818,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bd2618ec90e46d07"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1237205543228f14"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-casos-do-iphone",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "bd2618ec90e46d07"
+      "hash": "1237205543228f14"
     },
     "CT:RF-IDF-CONVITE-007": {
       "tipo": "CT",
@@ -6034,14 +6114,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "aa00ee6ca8daba02"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "da187ef0167df438"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "rodada": "2026-12-17-casos-do-iphone",
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "aa00ee6ca8daba02"
+      "hash": "da187ef0167df438"
     },
     "CT:RF-IDF-CONVITE-015": {
       "tipo": "CT",
@@ -6129,14 +6217,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "650ff3181f014bde"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "73fc932d94ab406b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-casos-do-iphone",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "650ff3181f014bde"
+      "hash": "73fc932d94ab406b"
     },
     "CT:RF-IDF-FAMILIA-003": {
       "tipo": "CT",
@@ -6158,14 +6254,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "495e54b6e39e8a2d"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b23770bddc97a8dd"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-casos-do-iphone",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "495e54b6e39e8a2d"
+      "hash": "b23770bddc97a8dd"
     },
     "CT:RF-IDF-FAMILIA-004": {
       "tipo": "CT",
@@ -6187,14 +6291,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "22eb862fc04b7d8e"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "604324754249790f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-casos-do-iphone",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "22eb862fc04b7d8e"
+      "hash": "604324754249790f"
     },
     "CT:RF-IDF-FAMILIA-005": {
       "tipo": "CT",
@@ -6216,14 +6328,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "07657265c13b87e9"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "113c2dd7b6b96e02"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-casos-do-iphone",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "07657265c13b87e9"
+      "hash": "113c2dd7b6b96e02"
     },
     "CT:RF-IDF-FAMILIA-006": {
       "tipo": "CT",
@@ -6245,14 +6365,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "183cd6565e166100"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c833ae399ab75a15"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-casos-do-iphone",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "183cd6565e166100"
+      "hash": "c833ae399ab75a15"
     },
     "CT:RF-IDF-FAMILIA-007": {
       "tipo": "CT",
@@ -6303,14 +6431,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ae44a98cba1be2ad"
+        },
+        {
+          "rodada": "2026-12-17-casos-do-iphone",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ea2ae4f1aae75e31"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r22",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-casos-do-iphone",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ae44a98cba1be2ad"
+      "hash": "ea2ae4f1aae75e31"
     },
     "CT:RF-IDF-TESTE-001": {
       "tipo": "CT",

@@ -1,0 +1,147 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-17-casos-do-iphone",
+  "gerado_em": "2026-12-17T13:48:16Z",
+  "exportado_em": "2026-12-17T15:09:32Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovada em palavras, sem exportar o JSON. Guilherme, conversa do projeto, 2026-12-17 15:09:32 UTC: \"aprovar Rodada r15 do módulo 00 e casos do iphone\". A r15 do módulo 00 é de outra rodada. Nos três itens desta página vale a opção A, a recomendada.",
+  "itens": {
+    "CT:RF-IDF-CONVITE-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "aa53cc7236f18bd2",
+      "tipo": "ct",
+      "id": "RF-IDF-CONVITE-001",
+      "titulo": "Adicionar membro: nome e \"É dependente\" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)"
+    },
+    "CT:RF-IDF-CONVITE-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4cdcdcde48ed40be",
+      "tipo": "ct",
+      "id": "RF-IDF-CONVITE-002",
+      "titulo": "Compartilhar convite pela folha nativa"
+    },
+    "CT:RF-IDF-CONVITE-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b55ce755af99a7eb",
+      "tipo": "ct",
+      "id": "RF-IDF-CONVITE-003",
+      "titulo": "Membro pendente após compartilhar"
+    },
+    "CT:RF-IDF-CONVITE-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1237205543228f14",
+      "tipo": "ct",
+      "id": "RF-IDF-CONVITE-006",
+      "titulo": "Compartilhar de novo um convite pendente"
+    },
+    "CT:RF-IDF-CONVITE-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "da187ef0167df438",
+      "tipo": "ct",
+      "id": "RF-IDF-CONVITE-014",
+      "titulo": "Convite de vínculo de conta Google a perfil de dependente"
+    },
+    "CT:RF-IDF-FAMILIA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "73fc932d94ab406b",
+      "tipo": "ct",
+      "id": "RF-IDF-FAMILIA-002",
+      "titulo": "Tela Família (gerenciar membros)"
+    },
+    "CT:RF-IDF-FAMILIA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b23770bddc97a8dd",
+      "tipo": "ct",
+      "id": "RF-IDF-FAMILIA-003",
+      "titulo": "Nome da família"
+    },
+    "CT:RF-IDF-FAMILIA-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "604324754249790f",
+      "tipo": "ct",
+      "id": "RF-IDF-FAMILIA-004",
+      "titulo": "Promover membro a administrador"
+    },
+    "CT:RF-IDF-FAMILIA-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "113c2dd7b6b96e02",
+      "tipo": "ct",
+      "id": "RF-IDF-FAMILIA-005",
+      "titulo": "Deixar de ser administrador (rebaixar)"
+    },
+    "CT:RF-IDF-FAMILIA-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c833ae399ab75a15",
+      "tipo": "ct",
+      "id": "RF-IDF-FAMILIA-006",
+      "titulo": "Remover membro adulto"
+    },
+    "CT:RF-IDF-FAMILIA-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ea2ae4f1aae75e31",
+      "tipo": "ct",
+      "id": "RF-IDF-FAMILIA-008",
+      "titulo": "Sair da família (item no perfil, ao lado de \"Excluir conta\", `RF-IDF-AUTH-010`)"
+    },
+    "CT:RF-IDF-MEMBRO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ef80cb619403b594",
+      "tipo": "ct",
+      "id": "RF-IDF-MEMBRO-001",
+      "titulo": "Adicionar dependente (com aviso ao marcar \"dependente\", proposto)"
+    },
+    "CT:RF-IDF-MEMBRO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6b328cc77642a866",
+      "tipo": "ct",
+      "id": "RF-IDF-MEMBRO-004",
+      "titulo": "Conta Google opcional do dependente"
+    },
+    "CT:RF-IDF-MEMBRO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c571eb8c379f6b14",
+      "tipo": "ct",
+      "id": "RF-IDF-MEMBRO-005",
+      "titulo": "Uso do app pelo dependente com conta vinculada"
+    },
+    "CT:RF-IDF-MEMBRO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bdb1e28c15f6b63b",
+      "tipo": "ct",
+      "id": "RF-IDF-MEMBRO-006",
+      "titulo": "Desvincular conta Google do dependente"
+    },
+    "CT:RF-IDF-MEMBRO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "56ae381579ca0dcf",
+      "tipo": "ct",
+      "id": "RF-IDF-MEMBRO-007",
+      "titulo": "Converter perfil de dependente em adulto"
+    },
+    "CT:RF-IDF-MEMBRO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "815aa960585b6c07",
+      "tipo": "ct",
+      "id": "RF-IDF-MEMBRO-010",
+      "titulo": "Ações conforme papel, em todos os canais"
+    }
+  }
+}
