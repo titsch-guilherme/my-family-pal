@@ -34,6 +34,21 @@
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
     },
     {
+      "componente": "web-app",
+      "nome": "workouts",
+      "pasta": "codigo/apps/web-app/modules/workouts",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "teclado",
+      "pasta": "codigo",
+      "requer": [
+        "$MFP_WEB_BASE"
+      ],
+      "comando": "node apps/web-app/tooling/check-keyboard.mjs --junit {saida}"
+    },
+    {
       "componente": "app-android",
       "nome": "unit-jvm",
       "pasta": "codigo/apps/app-android",

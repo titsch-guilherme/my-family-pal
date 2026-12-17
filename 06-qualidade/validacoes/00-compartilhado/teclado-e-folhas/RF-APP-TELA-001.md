@@ -1,0 +1,92 @@
+---
+id: VAL-RF-APP-TELA-001
+status: rascunho
+deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folhas/historias-de-usuario]
+afeta: [app-android, app-ios, web-app]
+rf: RF-APP-TELA-001
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-16
+---
+
+# Validação — RF-APP-TELA-001 Teclado aberto: campo e ação principal visíveis
+
+Requisito: [RF-APP-TELA-001](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folhas/historias-de-usuario/README.md#rf-app-tela-001--teclado-aberto-campo-e-ação-principal-visíveis) · capacidade `teclado-e-folhas` · matriz: [RF-APP-TELA-001](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-APP-TELA-001` | `7cd22d5cfcf0eeb7` | — |
+| Cenário | `Campo no fim do formulário` | `803d6346a2d4cf6e` | — |
+| Cenário | `Ação principal com o teclado aberto` | `86ade9cc83eddf04` | — |
+| Cenário | `Série do treino durante o descanso` | `b6163f29b226198c` | — |
+| Cenário | `Passar para o próximo campo` | `a6e6d8327606ea1a` | — |
+| Cenário | `Fonte grande e tela baixa` | `44128a1007cd1320` | — |
+| RN | `RN-APP-TELA-001` | `cec8cfdb26e6973e` | — |
+| RN | `RN-APP-TELA-002` | `638f81dcca6f136c` | — |
+| RN | `RN-APP-TELA-003` | `8d68722c0e0aaada` | — |
+| Tela | `compartilhado/TecladoEFolhas` | `dbe1f52bcb35ef41` | — |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | — |
+| Componente | `NavigationRail` | `4feab1921408b8f9` | — |
+| Componente | `RestTimer` | `14d6d0372f28a999` | — |
+| Componente | `SetRow` | `9b27b89f868bc0ca` | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-APP-TELA-001` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Campo no fim do formulário | and, ios |  |  |  |  |  |
+| C02 Ação principal com o teclado aberto | and, ios |  |  |  |  |  |
+| C03 Série do treino durante o descanso | and, ios |  |  |  |  |  |
+| C04 Passar para o próximo campo | and, ios |  |  |  |  |  |
+| C05 Fonte grande e tela baixa | and, ios |  |  |  |  |  |
+| C01 Campo no fim do formulário | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E1 | passou |
+| C02 Ação principal com o teclado aberto | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E1 | passou |
+| C03 Série do treino durante o descanso | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E1 | passou |
+| C04 Passar para o próximo campo | web | mockado | `codigo/pacotes/ui-web/tests/keyboard-and-sheets.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Fonte grande e tela baixa | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E1 | passou |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-16 | `ba562c121` | Local (Vitest) | passou | branch claude/project-thread-9rlr9x; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.
+
+- O Chromium não abre o teclado do celular: `check-keyboard.mjs` troca a `visualViewport` por uma que encolhe como a do celular; os toques são reais (protocolo do DevTools). A conferência num aparelho com Safari e com Chrome fica para o ambiente `dev`.

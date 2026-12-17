@@ -23,3 +23,12 @@ status: ativo
 - Pendente na propagação: tirar as marcas `sugestão APP-P-11` e `APP-P-12` das regras, mudar o status da capacidade `teclado-e-folhas` e gerar as specs.
 
 - **Aprovação (2026-12-17, 01:02 UTC):** r14 aprovada, com o logo na opção A (`DEC-574`), e as duas rodadas propagadas. Specs geradas, 18 de 18 RFs prontos e `pronto 00` passando. O que está acima como pendente na propagação foi feito.
+
+## 2026-12-17: web do teclado, das folhas e do esqueleto
+
+- **Feito em `@mfp/ui`:** `keyboard.ts` publica a área visível (`visualViewport`) e a moldura do app, o ActionDock e as folhas ficam acima do teclado; a ação funciona no primeiro toque; `sheet-drag.ts` fecha a folha ao arrastar; o Sheet pergunta antes de descartar o que foi digitado; o descanso do treino vira uma linha; formatos prontos do Skeleton (Detalhe, Resumo e lista, Cartões, Conversa).
+- **Provas:** testes de `ui-web`, shell, goals e workouts, mais `tooling/check-keyboard.mjs` (navegador de verdade, 9 de 9). A nota de aderência das telas antigas do 00 não mudou.
+- **Arrastar usa eventos de toque**, não de ponteiro: o Safari não tem `touch-action: pan-up`, e o navegador cancela o ponteiro quando começa a rolar.
+- **Para os outros módulos:** formulário dentro de folha põe o botão em `actions`, ou marca a linha de botões com `data-sheet-actions`; campo de busca usa `type="search"` (não conta como digitado); folha que salva a cada mudança passa `unsaved={false}`.
+- **Esperam o responsável:** os 3 textos da pergunta de descarte (`sheet.*` no catálogo), o tratamento das capturas web da tela `TecladoEFolhas` e o caminho do PR com o portão.
+- **Não provado ainda:** aparelho real com Safari e Chrome; os E2E web (TELA-001 C02 e TELA-002 C01) rodam depois do deploy em `dev`.

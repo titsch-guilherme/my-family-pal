@@ -57,5 +57,5 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 14 | RF-APP-NAV-008 | Mesma navegação para o dependente | [spec](../navegacao-principal/RF-APP-NAV-008/web-app.md) | a atualizar | pronta |  |
 | 15 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | [spec](../navegacao-principal/RF-APP-NAV-009/web-app.md) | a atualizar | pronta |  |
 | 16 | RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | [spec](../navegacao-principal/RF-APP-NAV-010/web-app.md) | a atualizar | pronta |  |
-| 17 | RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | [spec](../teclado-e-folhas/RF-APP-TELA-001/web-app.md) | a fazer | pronta |  |
-| 18 | RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | [spec](../teclado-e-folhas/RF-APP-TELA-002/web-app.md) | a fazer | pronta |  |
+| 17 | RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | [spec](../teclado-e-folhas/RF-APP-TELA-001/web-app.md) | em implementação | pronta |  |
+| 18 | RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | [spec](../teclado-e-folhas/RF-APP-TELA-002/web-app.md) | em implementação | pronta |  |

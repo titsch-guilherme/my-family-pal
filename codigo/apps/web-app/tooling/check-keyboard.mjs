@@ -4,21 +4,24 @@
 //
 //   pnpm --filter "./apps/web-app/**" --parallel dev          (in another terminal)
 //   node apps/web-app/tooling/check-keyboard.mjs [--base http://localhost:3000/app/] [--images <folder>]
+//        [--junit <file>]
 //
 // Needs the `playwright` package resolvable (PW=<path of the package> otherwise).
 import { createRequire } from 'node:module';
+import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)(process.env.PW ?? 'playwright');
 const option = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : undefined);
-const base = option('--base') ?? 'http://localhost:3000/app/';
+const base = option('--base') ?? process.env.MFP_WEB_BASE ?? 'http://localhost:3000/app/';
 const images = option('--images');
+const junit = option('--junit');
 
 const browser = await chromium.launch();
-const failures = [];
+const results = [];
 const check = (name, ok, detail) => {
   console.log(`${ok ? '✓' : '✗'} ${name}${detail === undefined ? '' : `  ${JSON.stringify(detail)}`}`);
-  if (!ok) failures.push(name);
+  results.push({ name, ok });
 };
 
 const open = async (route, { width = 390, height = 844 } = {}) => {
@@ -70,8 +73,8 @@ const drag = async (page, ys, stepMs, sheet) => {
   const field = page.locator('.mfp-field').last();
   await type(page, field.getByRole('textbox'), 300);
   const [f, dock] = [await box(field), await box(page.locator('.mfp-action-dock'))];
-  check('TELA-001 C01 last field of the form is whole above the dock', f.top >= 0 && f.bottom <= dock.top, { f, dock });
-  check('TELA-001 C02 the dock sits on the keyboard', dock.bottom === 400, dock);
+  check('[RF-APP-TELA-001] C01 Campo no fim do formulário: last field of the form is whole above the dock', f.top >= 0 && f.bottom <= dock.top, { f, dock });
+  check('[RF-APP-TELA-001] C02 Ação principal com o teclado aberto: the dock sits on the keyboard', dock.bottom === 400, dock);
   await picture(page, 'form');
 }
 {
@@ -87,12 +90,12 @@ const drag = async (page, ys, stepMs, sheet) => {
   const input = page.getByRole('textbox').last();
   await type(page, input, 260);
   const f = await box(input);
-  check('TELA-001 C05 200% font on a 320 x 568 phone: the field is in view', f.top >= 0 && f.bottom <= 308, f);
+  check('[RF-APP-TELA-001] C05 Fonte grande e tela baixa: 200% font on a 320 x 568 phone: the field is in view', f.top >= 0 && f.bottom <= 308, f);
   await picture(page, 'form-200');
   await page.locator('.mfp-pane').evaluate((el) => (el.scrollTop = el.scrollHeight));
   await page.waitForTimeout(100);
   const button = await box(page.locator('.mfp-action-dock button').last());
-  check('TELA-001 C05 and the action is reachable', button.top >= 0 && button.bottom <= 308, button);
+  check('[RF-APP-TELA-001] C05 Fonte grande e tela baixa: the action is reachable', button.top >= 0 && button.bottom <= 308, button);
 }
 {
   const page = await open('workouts/session?state=descanso');
@@ -100,7 +103,7 @@ const drag = async (page, ys, stepMs, sheet) => {
   await type(page, field, 300);
   const [f, bottom] = [await box(field), await box(page.locator('.mfp-sx-bottom'))];
   const text = await page.locator('.mfp-sx-bottom').innerText();
-  check('TELA-001 C03 the set, the rest in one line and the action are in view', f.bottom <= bottom.top && bottom.bottom === 544 && /00:\d\d/.test(text) && text.includes('Registrar série'), { f, bottom });
+  check('[RF-APP-TELA-001] C03 Série do treino durante o descanso: the set, the rest in one line and the action are in view', f.bottom <= bottom.top && bottom.bottom === 544 && /00:\d\d/.test(text) && text.includes('Registrar série'), { f, bottom });
   await picture(page, 'workout');
 }
 {
@@ -109,7 +112,7 @@ const drag = async (page, ys, stepMs, sheet) => {
   const field = sheet.locator('.mfp-field').last();
   await type(page, field.getByRole('textbox'), 300);
   const [f, s, save] = [await box(field), await box(sheet), await box(sheet.locator('button[type=submit]'))];
-  check('TELA-002 C04 the sheet goes up; the field and the action are above the keyboard', s.top >= 0 && s.bottom === 340 && save.bottom <= 340 && f.bottom <= save.top, { s, f, save });
+  check('[RF-APP-TELA-002] C04 Campo dentro da folha: the sheet goes up; the field and the action are above the keyboard', s.top >= 0 && s.bottom === 340 && save.bottom <= 340 && f.bottom <= save.top, { s, f, save });
   await picture(page, 'sheet-keyboard');
 }
 {
@@ -117,9 +120,9 @@ const drag = async (page, ys, stepMs, sheet) => {
   const sheet = page.locator('.mfp-sheet');
   const { top, bottom } = await box(sheet);
   const short = await drag(page, between(top + 120, top + 160, 8), 60, sheet);
-  check('TELA-002 C02 a short drag follows the finger and goes back', short === 'translateY(40px)' && (await box(sheet)).top === top, short);
+  check('[RF-APP-TELA-002] C02 Desistir de arrastar: a short drag follows the finger and goes back', short === 'translateY(40px)' && (await box(sheet)).top === top, short);
   await drag(page, between(top + 120, top + 120 + (bottom - top) * 0.6), 60);
-  check('TELA-002 C01 a long drag from the content closes', (await sheet.count()) === 0);
+  check('[RF-APP-TELA-002] C01 Arrastar para fechar: a long drag from the content closes', (await sheet.count()) === 0);
 }
 {
   const page = await open('workouts/session?state=trocarNaHora', { height: 420 });
@@ -130,9 +133,16 @@ const drag = async (page, ys, stepMs, sheet) => {
   const before = await content.evaluate((el) => el.scrollTop);
   const moved = await drag(page, between(bottom - 130, bottom - 90), 30, sheet);
   const after = await content.evaluate((el) => el.scrollTop);
-  check('TELA-002 C03 in the middle of the content, dragging scrolls it', before > after && after >= 0 && moved === '' && (await box(sheet)).top === top, { before, after, moved });
+  check('[RF-APP-TELA-002] C03 Folha com conteúdo rolado: in the middle of the content, dragging scrolls it', before > after && after >= 0 && moved === '' && (await box(sheet)).top === top, { before, after, moved });
 }
 
 await browser.close();
+const failures = results.filter((r) => !r.ok);
+if (junit) {
+  const text = (v) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const cases = results.map((r) => `    <testcase classname="apps/web-app/tooling/check-keyboard.mjs" name="${text(r.name)}" time="0">${r.ok ? '' : '<failure/>'}</testcase>`);
+  const totals = `tests="${results.length}" failures="${failures.length}"`;
+  writeFileSync(junit, `<?xml version="1.0" encoding="UTF-8"?>\n<testsuites ${totals}>\n  <testsuite name="check-keyboard" ${totals}>\n${cases.join('\n')}\n  </testsuite>\n</testsuites>\n`);
+}
 console.log(failures.length ? `\n${failures.length} failure(s)` : '\nall passed');
 process.exitCode = failures.length ? 1 : 0;

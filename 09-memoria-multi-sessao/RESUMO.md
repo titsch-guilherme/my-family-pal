@@ -20,7 +20,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 
 - **Revisão de PR (2026-12-16, `DEC-600`):** cada PR é revisado numa thread nova com a skill `/revisar-pr`, e o log entra no próprio PR, em `08-governanca/atas-e-decisoes/revisoes-de-pr/`. Log: `logs/2026-12-16-skill-de-revisao-de-pr.md`.
 
-- **Módulo 00, primeira rodada de feedbacks (2026-12-16):** r13 respondida (`DEC-570` a `DEC-573`), r13 e r14 aprovadas e propagadas em 2026-12-17 (`DEC-574`: logo na opção A), `pronto 00` passando. Próximo passo: código, web primeiro. Log: `logs/2026-12-16-modulo-00-primeira-rodada.md`.
+- **Módulo 00, primeira rodada de feedbacks (2026-12-16):** r13 respondida (`DEC-570` a `DEC-573`), r13 e r14 aprovadas e propagadas em 2026-12-17 (`DEC-574`: logo na opção A), `pronto 00` passando. Web do teclado, das folhas e do esqueleto pronto na branch `claude/project-thread-9rlr9x`; faltam tema escuro, logo, Android e iOS. Log: `logs/2026-12-16-modulo-00-primeira-rodada.md`.
 
 ## Decisões vigentes do responsável
 
