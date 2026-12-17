@@ -142,10 +142,15 @@ for (const width of [390, 320]) {
   await page.waitForTimeout(200);
   const labels = await page.locator('.mfp-tab-bar a').evaluateAll((links) =>
     links.map((a) => {
-      const label = [...a.querySelectorAll('span')].filter((el) => !el.children.length && el.textContent.trim() && el.getBoundingClientRect().width > 1 && !/badge/.test(el.className)).at(-1);
-      const { fontSize, lineHeight } = getComputedStyle(label);
-      const r = label.getBoundingClientRect();
-      return { text: label.textContent, size: parseFloat(fontSize), lines: Math.round(r.height / parseFloat(lineHeight)), cut: label.scrollWidth > Math.ceil(r.width) || r.right > window.innerWidth };
+      const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
+      let node = walker.nextNode();
+      while (node && node.parentElement.closest('[class*="badge"], [aria-hidden="true"]')) node = walker.nextNode();
+      const { fontSize, overflow } = getComputedStyle(node.parentElement);
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const rects = [...range.getClientRects()];
+      const item = a.getBoundingClientRect();
+      return { text: node.textContent, size: parseFloat(fontSize), lines: rects.length, cut: overflow === 'hidden' || rects.some((r) => r.left < Math.max(0, item.left - 4) || r.right > Math.min(window.innerWidth, item.right + 4)) };
     }),
   );
   check(`[RF-APP-NAV-004] C04 Fonte grande: the bar labels stay whole, on one line, at 12 px or more on a ${width} px phone`, labels.length === 5 && labels.every((l) => l.size >= 12 && l.lines === 1 && !l.cut), labels);

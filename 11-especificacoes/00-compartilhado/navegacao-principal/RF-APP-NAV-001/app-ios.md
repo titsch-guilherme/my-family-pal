@@ -151,7 +151,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Os cinco destinos de hoje, na ordem padrão | cobre | Unitário, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav001Tests.swift` |
+| C01 Os cinco destinos de hoje, na ordem padrão | cobre | Unitário, Screenshot | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav001Tests.swift` |
 | C02 Mesma ordem em todas as plataformas e formas | cobre | Unitário, Screenshot | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav001Tests.swift` |
 | C03 Módulo que ainda não existe não aparece | cobre | Unitário, Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav001Tests.swift` |
 | C04 Módulo novo entra no fim da ordem | cobre | Unitário | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav001Tests.swift` |

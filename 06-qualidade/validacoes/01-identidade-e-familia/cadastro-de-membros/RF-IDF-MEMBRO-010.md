@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastr
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-MEMBRO-010
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # Validação — RF-IDF-MEMBRO-010 Ações conforme papel, em todos os canais
@@ -25,7 +25,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Mesma regra no assistente` | `158567a21fd10d85` | E2 |
 | RN | `RN-IDF-MEMBRO-012` | `e41026e15037a4b4` | E3 |
 | RN | `RN-IDF-MEMBRO-013` | `04e7ef5e5b250112` | E2 |
-| Tela | `identidade-e-familia/PerfilAdulto` | `2efc7bd7710825a0` | E3 |
+| Tela | `identidade-e-familia/PerfilAdulto` | `cef4b6dc3e53e052` | E4 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -44,15 +44,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Interface esconde ações não permitidas | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-010.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Interface esconde ações não permitidas | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E3 | passou |
-| C01 Interface esconde ações não permitidas | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Interface esconde ações não permitidas | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Servidor recusa mesmo sem a interface | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-010.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Servidor recusa mesmo sem a interface | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E3 | passou |
-| C02 Servidor recusa mesmo sem a interface | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C02 Servidor recusa mesmo sem a interface | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E3 | passou |
-| C03 Mesma regra no assistente | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-010.test.ts` | Local (Vitest) | E3 | passou |
+| C01 Interface esconde ações não permitidas | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-010.test.ts` | Local (Vitest) | E4 | passou |
+| C01 Interface esconde ações não permitidas | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Interface esconde ações não permitidas | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Interface esconde ações não permitidas | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E4 | passou |
+| C02 Servidor recusa mesmo sem a interface | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-010.test.ts` | Local (Vitest) | E4 | passou |
+| C02 Servidor recusa mesmo sem a interface | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Servidor recusa mesmo sem a interface | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Servidor recusa mesmo sem a interface | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E4 | passou |
+| C03 Mesma regra no assistente | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-010.test.ts` | Local (Vitest) | E4 | passou |
 | C03 Mesma regra no assistente | web | — | N/A — o assistente ainda não existe: a prova virá de um teste do api-agente em que a ferramenta recebe a recusa do serviço (RF-IA-LIMITES-003) e de um teste do cliente que mostra o aviso `permission` (code review cr01, AST-003) | — | — | — |
 | C03 Mesma regra no assistente | and | — | N/A — o assistente ainda não existe: a prova virá de um teste do api-agente em que a ferramenta recebe a recusa do serviço (RF-IA-LIMITES-003) e de um teste do cliente que mostra o aviso `permission` (code review cr01, AST-003) | — | — | — |
 | C03 Mesma regra no assistente | ios | — | N/A — o assistente ainda não existe: a prova virá de um teste do api-agente em que a ferramenta recebe a recusa do serviço (RF-IA-LIMITES-003) e de um teste do cliente que mostra o aviso `permission` (code review cr01, AST-003) | — | — | — |
@@ -66,6 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-09 | `a75d4f4` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 | E2 | 2026-12-12 | `623c7d32` | Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS | passou | PR titsch-guilherme/my-family-pal#26 (branch `claude/project-thread-mt46xf`); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`. Suítes: serviço 92+41, web-app 16+67+48+28, landing 160, Android 264 JVM + 22 Maestro, iOS 22+72+20 + 15 snapshots + 22 Maestro; todas passaram. |
 | E3 | 2026-12-13 | `94167b3e` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#73 (branch `claude/project-thread-llpxgm`, DIV-015, DEC-059); serviço 94 command-side + 42 query-side, web-app todos os módulos (family 87, goals 59), Android `testDebugUnitTest` de todos os módulos, iOS Family 87 e Goals 66; nenhum falhou. Maestro e snapshots não reexecutados nesta rodada (sem emulador ligado) |
+| E4 | 2026-12-17 | `a3072a99` | Local macOS: Vitest, Gradle JVM (Android) e swift test (iOS) | passou | main depois do PR titsch-guilherme/my-family-pal#260; serviço command-side 166 e query-side 89; web-app family 155 e account 19; landing-page 176; Android family 307, account 39 e app 20; iOS `Core` 88, Account 30 e Family 168; nenhuma falha |
 
 ## 3. RNF verificados junto
 
@@ -80,6 +81,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-11 | validação inicial | C01, C02, C03 | — | E2 |
 | V2 | 2026-12-13 | RN `RN-IDF-MEMBRO-012` 381815c0→e41026e1; Tela `identidade-e-familia/PerfilAdulto` 232bcbdb→2efc7bd7; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 | C01, C02, C03 | — | E3 |
+| V3 | 2026-12-16 | Tela `identidade-e-familia/PerfilAdulto` 2efc7bd7→cef4b6dc | C01, C02, C03 | — | E4 |
 
 ## 5. Critérios retirados
 

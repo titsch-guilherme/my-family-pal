@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-16T21:16:08",
+  "atualizado": "2026-12-16T21:24:09",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -1146,14 +1146,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "69ac899031afcda7"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "48e1b50cb2fdf6a1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r09",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "69ac899031afcda7"
+      "hash": "48e1b50cb2fdf6a1"
     },
     "CT:RF-APP-NAV-002": {
       "tipo": "CT",
@@ -1188,14 +1196,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ebddfb3b2d46a8cc"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6d69e00191d452b2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r09",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ebddfb3b2d46a8cc"
+      "hash": "6d69e00191d452b2"
     },
     "CT:RF-APP-NAV-004": {
       "tipo": "CT",
@@ -1272,14 +1288,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6aa0499b5e173be6"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "857b9c4fc517e004"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r09",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6aa0499b5e173be6"
+      "hash": "857b9c4fc517e004"
     },
     "CT:RF-APP-NAV-008": {
       "tipo": "CT",
@@ -1377,14 +1401,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cc494fc64b535f50"
+        },
+        {
+          "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d8d617468362b157"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r11",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "cc494fc64b535f50"
+      "hash": "d8d617468362b157"
     },
     "COMP:Skeleton": {
       "tipo": "COMP",
@@ -2008,6 +2040,16 @@
         "em": "2026-12-16T20:02:47",
         "confirmado_por": "Guilherme, thread \"Melhorar base e design system\", 2026-12-17 01:02 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+      "gerada_em": "2026-12-17T01:22:59Z",
+      "pagina": "08-governanca/atas-e-decisoes/revisoes/2026-12-17-portoes-e-casos-sem-e2e/revisao.html",
+      "registrada_em": "2026-12-16T20:52:04",
+      "revisor": "Guilherme",
+      "aprovados": 4,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [
@@ -2049,7 +2091,7 @@
     },
     {
       "data": "2026-12-16",
-      "gerado_em": "2026-12-16T20:03:20",
+      "gerado_em": "2026-12-16T21:24:09",
       "total_rf": 18,
       "prontos": 18,
       "percentual": 100.0,

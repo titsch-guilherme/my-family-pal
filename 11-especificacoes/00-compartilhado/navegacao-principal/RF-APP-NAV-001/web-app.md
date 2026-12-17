@@ -174,9 +174,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
-| C01 Os cinco destinos de hoje, na ordem padrão | cobre | Unitário, Screenshot, E2E | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-001.test.tsx` |
+| C01 Os cinco destinos de hoje, na ordem padrão | cobre | Unitário, Screenshot | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-001.test.tsx` |
 | C02 Mesma ordem em todas as plataformas e formas | cobre | Unitário, Screenshot | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-001.test.tsx` |
-| C03 Módulo que ainda não existe não aparece | cobre | Unitário, Screenshot, E2E | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-001.test.tsx` |
+| C03 Módulo que ainda não existe não aparece | cobre | Unitário, Screenshot | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-001.test.tsx` |
 | C04 Módulo novo entra no fim da ordem | cobre | Unitário | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-001.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-APP-NAV-001] <título do cenário>`, para `grep -r RF-APP-NAV-001 codigo/` achar todos.
