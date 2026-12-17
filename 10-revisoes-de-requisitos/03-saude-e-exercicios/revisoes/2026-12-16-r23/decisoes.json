@@ -1,0 +1,307 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-16-r23",
+  "gerado_em": "2026-12-16T14:48:47",
+  "exportado_em": "2026-12-16T21:59:41Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado por mensagem na thread do projeto em 2026-12-16 21:59 UTC (\"r23 aprovado\"), com as recomendações das perguntas SAU-P-26 a SAU-P-29. Os 6 itens da r22 ficaram pendentes aqui, como avisado na mensagem da rodada.",
+  "itens": {
+    "PQ:SAU-P-26": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "68f4afaa2c9d9d36",
+      "tipo": "PQ",
+      "id": "SAU-P-26",
+      "titulo": "Com que conta o app indica aumentar, manter ou diminuir a carga?"
+    },
+    "PQ:SAU-P-27": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "548c52f0fa1e6166",
+      "tipo": "PQ",
+      "id": "SAU-P-27",
+      "titulo": "O tempo em pausa conta na duração do treino, e registrar uma série retoma sozinho?"
+    },
+    "PQ:SAU-P-28": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1212d6a4dc813e6b",
+      "tipo": "PQ",
+      "id": "SAU-P-28",
+      "titulo": "Ao registrar a última série do treino, o app vai sozinho para o resumo?"
+    },
+    "PQ:SAU-P-29": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e6b442a45818b660",
+      "tipo": "PQ",
+      "id": "SAU-P-29",
+      "titulo": "No iPhone em modo silencioso e com o app em segundo plano, o que avisa o fim do descanso? O iOS cala o som das notificações nesse modo"
+    },
+    "RF:RF-SAU-EXECUCAO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "61a8b4ba9670e32f",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-001",
+      "titulo": "Iniciar sessão guiada"
+    },
+    "RF:RF-SAU-EXECUCAO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "27675ab7703a461b",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-002",
+      "titulo": "Registrar série"
+    },
+    "RF:RF-SAU-EXECUCAO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "04d30dc024efdd90",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-003",
+      "titulo": "Ajustar séries durante a sessão"
+    },
+    "RF:RF-SAU-EXECUCAO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "55e2a7f1069cfa0b",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-004",
+      "titulo": "Timer de descanso"
+    },
+    "RF:RF-SAU-EXECUCAO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8e6198692c9c4ca8",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-005",
+      "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão"
+    },
+    "RF:RF-SAU-EXECUCAO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "568d5bba3356e03d",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-007",
+      "titulo": "Resumo do treino concluído"
+    },
+    "RF:RF-SAU-EXECUCAO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8bbd6bd8957ef621",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-008",
+      "titulo": "Salvar ou descartar a sessão e atualizar o treino"
+    },
+    "RF:RF-SAU-EXECUCAO-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0902588e3e35057b",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-011",
+      "titulo": "Pausar e retomar o treino"
+    },
+    "RF:RF-SAU-EXECUCAO-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a3278da90367a9e1",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-012",
+      "titulo": "Indicação de aumentar, manter ou diminuir a carga"
+    },
+    "CAP:execucao-de-treino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "34e27c9f4075468c",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXECUCAO",
+      "titulo": "execucao-de-treino"
+    },
+    "RF:RF-SAU-EXERCICIO-001": {
+      "decisao": "pendente",
+      "feedback": "Item da r22: a decisão é registrada pela thread do PR 244.",
+      "hash": "1284a58f8788b13a",
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-001",
+      "titulo": "Buscar e filtrar exercícios da biblioteca"
+    },
+    "CAP:exercicios": {
+      "decisao": "pendente",
+      "feedback": "Item da r22: a decisão é registrada pela thread do PR 244.",
+      "hash": "f7b58b39d83160d7",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXERCICIO",
+      "titulo": "exercicios"
+    },
+    "RF:RF-SAU-TREINO-014": {
+      "decisao": "pendente",
+      "feedback": "Item da r22: a decisão é registrada pela thread do PR 244.",
+      "hash": "bac82d687e83d69d",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-014",
+      "titulo": "Trocar um exercício do treino por outro equivalente"
+    },
+    "CAP:treinos": {
+      "decisao": "pendente",
+      "feedback": "Item da r22: a decisão é registrada pela thread do PR 244.",
+      "hash": "a4957515c211aa15",
+      "tipo": "CAP",
+      "id": "CAP-SAU-TREINO",
+      "titulo": "treinos"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d8e0558f7514ad09",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "CT:RF-SAU-EXECUCAO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7d927fc2576189a7",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-001 · casos de teste",
+      "titulo": "Iniciar sessão guiada"
+    },
+    "CT:RF-SAU-EXECUCAO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c86f8decbeaaeacc",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-002 · casos de teste",
+      "titulo": "Registrar série"
+    },
+    "CT:RF-SAU-EXECUCAO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "454437d7b4190326",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-004 · casos de teste",
+      "titulo": "Timer de descanso"
+    },
+    "CT:RF-SAU-EXECUCAO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a0bcc3ed7ba28cf2",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-005 · casos de teste",
+      "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão"
+    },
+    "CT:RF-SAU-EXECUCAO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "145c3873dfc20231",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-007 · casos de teste",
+      "titulo": "Resumo do treino concluído"
+    },
+    "CT:RF-SAU-EXECUCAO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a2cfe329b8d419f1",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-008 · casos de teste",
+      "titulo": "Salvar ou descartar a sessão e atualizar o treino"
+    },
+    "CT:RF-SAU-EXECUCAO-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "42378c9e54487a46",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-011 · casos de teste",
+      "titulo": "Pausar e retomar o treino"
+    },
+    "CT:RF-SAU-EXECUCAO-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0f7d7c4b0a26aae6",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-012 · casos de teste",
+      "titulo": "Indicação de aumentar, manter ou diminuir a carga"
+    },
+    "CT:RF-SAU-EXERCICIO-001": {
+      "decisao": "pendente",
+      "feedback": "Item da r22: a decisão é registrada pela thread do PR 244.",
+      "hash": "2c3a6d7fa45a8d07",
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-001 · casos de teste",
+      "titulo": "Buscar e filtrar exercícios da biblioteca"
+    },
+    "TELA:saude-e-exercicios/BibliotecaExercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e66aab34882b7d80",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/BibliotecaExercicios",
+      "titulo": "Biblioteca de exercícios"
+    },
+    "TELA:saude-e-exercicios/ExecucaoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a8eae146f18e86ca",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ExecucaoTreino",
+      "titulo": "Execução guiada do treino"
+    },
+    "TELA:saude-e-exercicios/ResumoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2da0fd57333fdc76",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ResumoTreino",
+      "titulo": "Resumo do treino concluído"
+    },
+    "TELA:saude-e-exercicios/TreinosPlano": {
+      "decisao": "pendente",
+      "feedback": "Item da r22: a decisão é registrada pela thread do PR 244.",
+      "hash": "08eaf45a28dba42d",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/TreinosPlano",
+      "titulo": "Treinos: plano e dias"
+    },
+    "FLUXO:saude-e-exercicios/02-fazer-treino-guiado": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7c5fc2e98682dd63",
+      "tipo": "FLUXO",
+      "id": "saude-e-exercicios/02-fazer-treino-guiado",
+      "titulo": "Fluxo 02. Fazer um treino guiado"
+    },
+    "COMP:RestTimer": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "863e1849bde4e57a",
+      "tipo": "COMP",
+      "id": "RestTimer",
+      "titulo": "RestTimer"
+    },
+    "COMP:SetRow": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7ca14cadeb36cf5c",
+      "tipo": "COMP",
+      "id": "SetRow",
+      "titulo": "SetRow (e SetTable)"
+    },
+    "COMP:StepProgress": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "31f512198ce7e7a4",
+      "tipo": "COMP",
+      "id": "StepProgress",
+      "titulo": "StepProgress"
+    },
+    "ADR:ADR-0039": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "87c3624d09cda799",
+      "tipo": "ADR",
+      "id": "ADR-0039",
+      "titulo": "Execução em segundo plano nos apps mobile: Live Activity no iOS, worker em primeiro plano com notificação fixa no Android"
+    }
+  }
+}

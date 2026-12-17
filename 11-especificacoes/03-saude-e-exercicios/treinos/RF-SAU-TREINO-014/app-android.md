@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-014-app-android
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-014
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: de9fa26c77b2e1fa
-atualizado: 2026-12-16
+base: 52cb39285e536fde
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-TREINO-014 · app-android — Trocar um exercício do treino por outro equivalente
@@ -24,14 +24,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-15-r22 (2026-12-17) |
+| Auditoria de prontidão do RF | ⛔ | Componentes aprovados: NavigationRail (alterado depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | BibliotecaExercicios, TreinosPlano |
 | Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-montar-plano |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -103,6 +103,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | BibliotecaExercicios | `mfp-banner` | `info` | `MfpBanner` | ✓ |
 | BibliotecaExercicios | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `MfpButton` | ✓ |
 | BibliotecaExercicios | `mfp-card` | — | `MfpCard` | ✓ |
+| BibliotecaExercicios | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
 | BibliotecaExercicios | `mfp-chip` | — | `MfpChip` | ✓ |
 | BibliotecaExercicios | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | BibliotecaExercicios | `mfp-field` | `leading` | `MfpField` | ✓ |
@@ -142,7 +143,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - BibliotecaExercicios: `.bl-chips`: gap 8px · min-width 0 · max-width 100% · padding-bottom 2px
 - BibliotecaExercicios: `.bl-art`: width 48px · height 48px · border-radius 12px
 - BibliotecaExercicios: `.bl-art svg`: width 26px · height 26px
-- BibliotecaExercicios: `.bl-check`: width 22px · height 22px
+- BibliotecaExercicios: `.bl-check`: min-width 44px · min-height 44px
+- BibliotecaExercicios: `.bl-radio .mfp-checkbox__box`: border-radius 999px
 - BibliotecaExercicios: `.bl-hero`: height 180px · border-radius 20px
 - BibliotecaExercicios: `.bl-hero svg`: width 96px · height 96px
 - BibliotecaExercicios: `.bl-steps`: margin 0 · padding-left 20px · gap 6px · font 400 15px/1.5 "DM Sans"
@@ -220,6 +222,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
 - **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 - **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+- **DEC-633** (2026-12-17): **Abertura do app Android no tema escuro: fundo escuro com o ícone num disco creme**
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -227,7 +230,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-TREINO-014` | **Trocar exercício:** as sugestões vêm da biblioteca, primeiro os que têm o mesmo grupo muscular primário, depois os com o mesmo equipamento. O novo exercício herda o número de séries e os alvos de repetição ou duração; a carga alvo é mantida só se o equipamento for o mesmo. Trocar no treino altera o treino; trocar durante a sessão é regido por `RN-SAU-EXECUCAO-006`. |
+| `RN-SAU-TREINO-014` | **Trocar exercício:** as sugestões vêm da biblioteca, sem o próprio exercício e sem os que o treino (ou a sessão) já tem, nesta ordem: (1) mais músculos primários em comum; (2) menos músculos primários que o exercício de origem não tem; (3) os exercícios curados do catálogo antes dos importados e dos personalizados da família; (4) mesmo equipamento; (5) mais músculos secundários em comum; (6) nome, no idioma do app. Exemplo: para "Supino reto com barra", as três primeiras são "Flexão de braços", "Supino inclinado com halteres" e "Crucifixo com halteres". **Com texto digitado,** os apps usam a ordem da busca (`RN-SAU-EXERCICIO-004`); no assistente, quando o pedido traz um exercício parecido e um texto, a semelhança (mesmo músculo primário, depois mesmo equipamento) vem antes da relevância. O novo exercício herda o número de séries e os alvos de repetição ou duração; a carga alvo é mantida só se o equipamento for o mesmo. Trocar no treino altera o treino; trocar durante a sessão é regido por `RN-SAU-EXECUCAO-006`. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/regras-de-negocio/README.md).
 
@@ -259,13 +262,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-SAU-TREINO-014` | `d9449b29799ae486` |
-| Cenário | `Sugestões de troca` | `f407ff10062a75df` |
+| Cenário | `Sugestões de troca` | `07478a0f831c1053` |
 | Cenário | `Troca mantém as séries` | `710f66370e16950f` |
-| RN | `RN-SAU-TREINO-014` | `d67291d06d833453` |
+| RN | `RN-SAU-TREINO-014` | `b12206f8652d9165` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `c4869c5392bb912d` |
 | Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `cc753e7e70ca4dad` |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `2d2bab5f3b7bbd04` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `82701b1a7aad9c2d` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `e66aab34882b7d80` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `08eaf45a28dba42d` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -279,9 +282,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MuscleMap` | `e811b723aa42df93` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `SetRow` | `9b27b89f868bc0ca` |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
@@ -304,4 +307,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/TreinosPlano` (e25d14f9→82701b1a) |
 | 2026-12-13 | status a atualizar → implementada |  |
-| 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698); Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (87ffae86→cc753e7e) |
+| 2026-12-15 | base alterada; status implementada → a atualizar | Cenário `Sugestões de troca` (f407ff10→07478a0f); Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (87ffae86→cc753e7e); RN `RN-SAU-TREINO-014` (d67291d0→b12206f8); Tela `saude-e-exercicios/BibliotecaExercicios` (2d2bab5f→05b121d4); Tela `saude-e-exercicios/TreinosPlano` (82701b1a→08eaf45a) |
+| 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Componente `SetRow` (9b27b89f→7ca14cad); Tela `saude-e-exercicios/BibliotecaExercicios` (05b121d4→e66aab34) |
+| 2026-12-17 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |

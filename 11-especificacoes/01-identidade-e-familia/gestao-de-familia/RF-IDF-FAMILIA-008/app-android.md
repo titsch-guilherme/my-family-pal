@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-FAMILIA-008-app-android
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-IDF-FAMILIA-008
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 07c62dcb9ba4ea3f
-atualizado: 2026-12-16
+base: 9d26a8e0cd252561
+atualizado: 2026-12-17
 ---
 
 # RF-IDF-FAMILIA-008 · app-android — Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`)
@@ -25,13 +25,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-08-r02 (2026-12-08) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Auditoria de prontidão do RF | ⛔ | Componentes aprovados: NavigationRail (alterado depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | PerfilAdulto |
 | Componentes do design system em `3-aprovado` | ✅ | 10 componentes |
 | Fluxos em `3-aprovado` | ✅ | 04-perfil-sair-e-excluir-conta |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -120,6 +120,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-351** (2026-12-14): **Telas do login por e-mail e senha aprovadas (r26 do 01).** Telas 15 LoginComSenha (tela 1 com o toggle ligado), 16 CriarConta (com aceite dos termos), 17 CodigoEmail, 18 EsqueciSenha e 19 TrocarSenha, e os estados `proprioComSenha` (PerfilAdulto) e `validoComSenha` (AceitarConvite). Depois do código, o app entra c…
 - **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 - **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+- **DEC-633** (2026-12-17): **Abertura do app Android no tema escuro: fundo escuro com o ícone num disco creme**
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -179,7 +180,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Card` | `b02205848c0fef54` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `identidade-e-familia/04-perfil-sair-e-excluir-conta` | `44ea7df83fd70f6b` |
@@ -206,3 +207,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-14 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/PerfilAdulto` (2efc7bd7→cef4b6dc) |
 | 2026-12-16 | base alterada | Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

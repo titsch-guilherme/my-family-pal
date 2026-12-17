@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-OBJETIVO-006-app-ios
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-SAU-OBJETIVO-006
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 0206455d579e4814
-atualizado: 2026-12-16
+base: def20ea61b8b1043
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-OBJETIVO-006 · app-ios — Excluir objetivo
@@ -25,13 +25,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Auditoria de prontidão do RF | ⛔ | Componentes aprovados: NavigationRail (alterado depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | Objetivos |
 | Componentes do design system em `3-aprovado` | ✅ | 18 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-12 |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -218,7 +218,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
@@ -242,3 +242,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Tela `saude-e-exercicios/Objetivos` (6727f760→2e5e69d4) |
 | 2026-12-13 | status a fazer → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

@@ -10026,9 +10026,9 @@
       "tema": "claro",
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:35:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 77126)",
+      "sha": "028b67c15",
+      "capturado_em": "2026-12-17T08:25:27",
       "origem": "playwright"
     },
     {
@@ -10068,9 +10068,9 @@
       "tema": "claro",
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:35:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 77126)",
+      "sha": "028b67c15",
+      "capturado_em": "2026-12-17T08:25:30",
       "origem": "playwright"
     },
     {
@@ -10112,9 +10112,9 @@
       "tema": "claro",
       "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
       "roteiro": "sobre-faq",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:34:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 77126)",
+      "sha": "028b67c15",
+      "capturado_em": "2026-12-17T08:25:22",
       "origem": "playwright"
     },
     {
@@ -10156,9 +10156,9 @@
       "tema": "claro",
       "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
       "roteiro": "sobre-faq",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20590); localhost:3300: servidor desta worktree (pid 20589)",
-      "sha": "ac1bdd6ec",
-      "capturado_em": "2026-12-17T00:35:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 77126)",
+      "sha": "028b67c15",
+      "capturado_em": "2026-12-17T08:25:25",
       "origem": "playwright"
     },
     {
@@ -10722,5 +10722,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T07:36:41"
+  "atualizado": "2026-12-17T08:25:30"
 }

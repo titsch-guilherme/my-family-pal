@@ -24,8 +24,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `proposto`; Casos de teste com camada: a aprovar; cenários por camada: Unitário 5, Mockado 4, Screenshot 2; ADRs aprovados: ADR-0072 (proposto); Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/assistente-ia/ cita o RF. Matriz: R1 Assistente (estado novo) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-14-r07 (2026-12-14) |
+| Auditoria de prontidão do RF | ⛔ | Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/assistente-ia/ cita o RF. Matriz: R1 Assistente (estado novo) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
@@ -60,7 +60,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 ## 6. Qualidade exigida
 
 - **RNF:** [RNF-AGENTE-SEG-017](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
-- **ADRs:** [ADR-0072](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0072-controles-de-plataforma-do-assistente.md) (proposto).
+- **ADRs:** [ADR-0072](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0072-controles-de-plataforma-do-assistente.md) (aprovado).
 - **Decisões adiadas a conferir antes de começar** (AGENTS.md §7.2): `REV-010` ADR-0072 (controles de plataforma do assistente), `RNF-AGENTE-SEG-016` a `-019`, `RNF-AGEN.
 
 ## 7. Critérios de aceite → testes

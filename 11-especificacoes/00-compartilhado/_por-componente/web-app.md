@@ -24,15 +24,12 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Button | [Button/web-app.md](../../00-design-system/Button/web-app.md) | em implementação | pronta |
 | Checkbox | [Checkbox/web-app.md](../../00-design-system/Checkbox/web-app.md) | em implementação | pronta |
 | Chip | [Chip/web-app.md](../../00-design-system/Chip/web-app.md) | a fazer | pronta |
-| Field | [Field/web-app.md](../../00-design-system/Field/web-app.md) | em implementação | pronta |
 | IconButton | [IconButton/web-app.md](../../00-design-system/IconButton/web-app.md) | em implementação | pronta |
 | ListItem | [ListItem/web-app.md](../../00-design-system/ListItem/web-app.md) | em implementação | pronta |
 | NavigationRail | [NavigationRail/web-app.md](../../00-design-system/NavigationRail/web-app.md) | a atualizar | pronta |
 | ProgressBar | [ProgressBar/web-app.md](../../00-design-system/ProgressBar/web-app.md) | em implementação | pronta |
-| RestTimer | [RestTimer/web-app.md](../../00-design-system/RestTimer/web-app.md) | a fazer | pronta |
 | SegmentedControl | [SegmentedControl/web-app.md](../../00-design-system/SegmentedControl/web-app.md) | a fazer | pronta |
-| SetRow | [SetRow/web-app.md](../../00-design-system/SetRow/web-app.md) | a fazer | pronta |
-| Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | implementada | pronta |
+| Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | a atualizar | pronta |
 | Skeleton | [Skeleton/web-app.md](../../00-design-system/Skeleton/web-app.md) | implementada | pronta |
 | Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | em implementação | pronta |
 | TabBar | [TabBar/web-app.md](../../00-design-system/TabBar/web-app.md) | em implementação | pronta |
@@ -58,5 +55,3 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 14 | RF-APP-NAV-008 | Mesma navegação para o dependente | [spec](../navegacao-principal/RF-APP-NAV-008/web-app.md) | a atualizar | bloqueada |  |
 | 15 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | [spec](../navegacao-principal/RF-APP-NAV-009/web-app.md) | a atualizar | bloqueada |  |
 | 16 | RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | [spec](../navegacao-principal/RF-APP-NAV-010/web-app.md) | a atualizar | bloqueada |  |
-| 17 | RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | [spec](../teclado-e-folhas/RF-APP-TELA-001/web-app.md) | a atualizar | bloqueada |  |
-| 18 | RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | [spec](../teclado-e-folhas/RF-APP-TELA-002/web-app.md) | a atualizar | bloqueada |  |

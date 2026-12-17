@@ -4,7 +4,7 @@ status: gerado
 rf: RF-INI-RESUMO-006
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 ---
 
 # RF-INI-RESUMO-006 — Sem módulos "em breve" no app
@@ -17,9 +17,9 @@ Requisito: [RF-INI-RESUMO-006](../../../../01-requisitos-funcionais/07-inicio/ca
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | em implementação | pronta |
+| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | bloqueada |
 
 ## Contratos (costura entre componentes)
 

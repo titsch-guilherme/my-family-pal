@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-AUTH-008-web-app
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-008
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: a88c760277e29b15
-atualizado: 2026-12-16
+base: d2bfacefa6927d10
+atualizado: 2026-12-17
 ---
 
 # RF-IDF-AUTH-008 · web-app — Sair da conta
@@ -25,12 +25,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-08-r02 (2026-12-08) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Auditoria de prontidão do RF | ⛔ | Componentes aprovados: NavigationRail (alterado depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | CriarFamilia, PerfilAdulto |
 | Componentes do design system em `3-aprovado` | ✅ | 11 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-entrada, 04-perfil-sair-e-excluir-conta |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -203,7 +203,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Card` | `b02205848c0fef54` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -232,3 +232,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-14 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/PerfilAdulto` (2efc7bd7→cef4b6dc) |
 | 2026-12-16 | base alterada | Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

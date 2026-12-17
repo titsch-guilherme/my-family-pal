@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-IA-RECEITA-001-api-agente
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-IA-RECEITA-001
 componente: api-agente
@@ -25,11 +25,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r02 (2026-12-13) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Auditoria de prontidão do RF | ⛔ | Componentes aprovados: NavigationRail (alterado depois da aprovação) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-08, IA-P-16, IA-P-19 |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 

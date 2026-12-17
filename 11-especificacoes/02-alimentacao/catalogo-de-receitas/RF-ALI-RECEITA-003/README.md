@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-RECEITA-003
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-ALI-RECEITA-003 — Criar receita
@@ -17,10 +17,10 @@ Requisito: [RF-ALI-RECEITA-003](../../../../01-requisitos-funcionais/02-alimenta
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | em implementação | pronta |
-| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
-| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | em implementação | bloqueada |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | bloqueada |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | bloqueada |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | bloqueada |
 
 ## Contratos (costura entre componentes)
 

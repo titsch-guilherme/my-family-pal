@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-002-app-ios
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-CARDAPIO-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 061045b6d40a43cc
-atualizado: 2026-12-16
+base: 534869feb8aeefc9
+atualizado: 2026-12-17
 ---
 
 # RF-ALI-CARDAPIO-002 · app-ios — Gerar o cardápio da semana
@@ -25,14 +25,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r03 (2026-12-13) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Auditoria de prontidão do RF | ⛔ | Componentes aprovados: NavigationRail (alterado depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | Cardapio |
 | Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
 | Fluxos em `3-aprovado` | ✅ | 02-planejar-a-semana |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: ALI-P-04 |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -235,7 +235,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MealCard` | `9641d3c1801d0c47` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
@@ -263,3 +263,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ba89d172→3b1200bd) |
 | 2026-12-14 | base alterada | Tela `alimentacao/Cardapio` (50b0e982→7fbc12ef) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

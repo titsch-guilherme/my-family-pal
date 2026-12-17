@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-001-web-app
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: de330946a3e6e987
-atualizado: 2026-12-16
+base: 2ca70bf2c3ef3d3f
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-EXECUCAO-001 · web-app — Iniciar sessão guiada
@@ -24,14 +24,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r23 (2026-12-16) |
+| Auditoria de prontidão do RF | ⛔ | Componentes aprovados: NavigationRail (alterado depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | ExecucaoTreino, TreinosPlano |
 | Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
 | Fluxos em `3-aprovado` | ✅ | 02-fazer-treino-guiado |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
+| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca`, `naoIniciado`, `pausado`, `descansoPausado`, `descansoAjustado`, `sugestaoCarga`, `ultimo` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
 | [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio`, `acoesTreino`, `editarTreino`, `excluirTreino`, `planoSemanal`, `criarPlano`, `copiarDe` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
@@ -62,7 +62,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|---|---|
 | ExecucaoTreino | compact | sem navegação | 1 | — | — | o próprio |
 | ExecucaoTreino | medium | NavigationRail | 1 | — | — | o próprio |
-| ExecucaoTreino | expanded | NavigationRail (3 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
+| ExecucaoTreino | expanded | NavigationRail (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
 | ExecucaoTreino | large | rail expandido (gaveta) | 1 | 2 colunas | — | o próprio |
 | TreinosPlano | compact | TabBar (inferior) (2 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
 | TreinosPlano | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
@@ -107,7 +107,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ExecucaoTreino | `mfp-icon-button` | `lg`, `outline` | `IconButton` | ✓ |
 | ExecucaoTreino | `mfp-list-item` | — | `ListItem` | ✓ |
 | ExecucaoTreino | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
-| ExecucaoTreino | `mfp-rest-timer` | `done` | `RestTimer` | ✓ |
+| ExecucaoTreino | `mfp-rest-timer` | `done`, `paused` | `RestTimer` | ✓ |
 | ExecucaoTreino | `mfp-set-row` | `current`, `done` | `SetRow` | ✓ |
 | ExecucaoTreino | `mfp-set-table` | `reps` | `SetTable` | ✓ |
 | ExecucaoTreino | `mfp-sheet` | `contained` | `Sheet` | ✓ |
@@ -140,6 +140,14 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - ExecucaoTreino: `.ex-top`: gap 8px · padding 8px 16px 0
 - ExecucaoTreino: `.ex-top__title`: min-width 0 · margin 0 · font 600 14px/1.3 "DM Sans"
 - ExecucaoTreino: `.ex-top__title strong`: font-size 15px
+- ExecucaoTreino: `.ex-clock`: gap 6px · min-height 44px · padding 0 12px · border-radius 999px · font 600 14px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-clock svg`: width 16px · height 16px
+- ExecucaoTreino: `.ex-nav`: gap 4px
+- ExecucaoTreino: `.ex-nav .mfp-step-progress__label`: margin 0
+- ExecucaoTreino: `.ex-tip`: gap 10px · margin 8px 16px · padding 10px 12px · border-radius 12px · font 400 13px/1.4 "DM Sans"
+- ExecucaoTreino: `.ex-tip strong`: font-size 14px
+- ExecucaoTreino: `.ex-tip svg`: width 20px · height 20px
+- ExecucaoTreino: `.ex-tip a`: min-height 44px · padding 0 8px
 - ExecucaoTreino: `.ex-progress`: padding 4px 16px 0
 - ExecucaoTreino: `.ex-head`: gap 14px · padding 8px 16px 0
 - ExecucaoTreino: `.ex-art`: width 72px · height 72px · border-radius 16px
@@ -223,7 +231,9 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 |---|---|---|---|
 | `treinos-plano-sessao-aberta` | TreinosPlano `sessaoAberta` | compact | — |
 | `treinos-plano-vazio` | TreinosPlano `vazio` | compact | — |
+| `execucao-treino-serie` | ExecucaoTreino `serie` | compact, medium, expanded, large | — |
 | `execucao-treino-livre` | ExecucaoTreino `livre` | compact | — |
+| `execucao-treino-nao-iniciado` | ExecucaoTreino `naoIniciado` | compact | — |
 
 **Fluxos:** [02-fazer-treino-guiado](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md).
 
@@ -275,8 +285,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXECUCAO-001` | **Estados da sessão:** **em andamento** → **concluída** (salva) ou **descartada** (nada fica). Cada membro tem no máximo **uma** sessão em andamento; membros diferentes podem ter sessões simultâneas. A duração vai do início até "Concluir treino". |
-| `RN-SAU-EXECUCAO-002` | **Início:** a partir do próximo dia do plano (`RN-SAU-TREINO-010`), de qualquer treino do membro, ou como **treino livre** (sem treino de origem). Ao iniciar, a sessão guarda uma **cópia** dos exercícios, séries, alvos, descansos e supersets do treino; mudanças no treino depois disso não afetam a sessão. |
+| `RN-SAU-EXECUCAO-001` | **Estados da sessão:** **em andamento** → **concluída** (salva) ou **descartada** (nada fica). Cada membro tem no máximo **uma** sessão em andamento; membros diferentes podem ter sessões simultâneas. A duração vai do início até a pessoa chegar ao resumo para salvar, **sem contar o tempo em pausa** (`RN-SAU-EXECUCAO-014`). Salva ou descartada, a sessão sai da navegação: "voltar" não a reabre (`RN-APP-NAV-011`; FB-EXE-18). |
+| `RN-SAU-EXECUCAO-002` | **Início:** a partir do próximo dia do plano (`RN-SAU-TREINO-010`), de qualquer treino do membro, ou como **treino livre** (sem treino de origem). Abrir um treino ou tocar num exercício dele **não inicia** a sessão: mostra a execução parada, com "Iniciar treino", que começa no primeiro exercício (DEC-528, FB-EXE-01). Com uma sessão do mesmo treino em andamento, o toque leva a ela, no exercício tocado. Ao iniciar, a sessão guarda uma **cópia** dos exercícios, séries, alvos, descansos e supersets do treino; mudanças no treino depois disso não afetam a sessão, **exceto o superset**, que passa a valer na hora (DEC-525). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -293,6 +303,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 Iniciar outro treino | cobre | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` |
 | C03 Treino livre | provável N/A | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` |
 | C04 Já há uma sessão em andamento | cobre | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` |
+| C05 Abrir o treino sem iniciar | cobre | Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` |
+| C06 Tocar num exercício com o treino em andamento | cobre | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-001] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-001 codigo/` achar todos.
 
@@ -309,17 +321,19 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-SAU-EXECUCAO-001` | `77e6a6468d52e6e7` |
+| Cenário | `Abrir o treino sem iniciar` | `0dd009e9a98ad5f2` |
 | Cenário | `Iniciar o próximo dia do plano` | `fe356836f3a6def7` |
 | Cenário | `Iniciar outro treino` | `5262cf2b15071a1c` |
 | Cenário | `Já há uma sessão em andamento` | `f0d730ba9a42f488` |
+| Cenário | `Tocar num exercício com o treino em andamento` | `462ff619f7545542` |
 | Cenário | `Treino livre` | `49d4a0f89f8472b0` |
-| RN | `RN-SAU-EXECUCAO-001` | `91910af996fba49c` |
-| RN | `RN-SAU-EXECUCAO-002` | `722e5adc16052d39` |
+| RN | `RN-SAU-EXECUCAO-001` | `b06842825779a6a3` |
+| RN | `RN-SAU-EXECUCAO-002` | `39d44eee8738dfa9` |
 | Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `eaa0a11bff43c46e` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionStarted.v1.json` | `949aae72263508ea` |
 | Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `969fd7a4115ca225` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `d6f1473123284210` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `82701b1a7aad9c2d` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `a8eae146f18e86ca` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `08eaf45a28dba42d` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -331,16 +345,16 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
-| Componente | `RestTimer` | `14d6d0372f28a999` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `RestTimer` | `863e1849bde4e57a` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `SetRow` | `9b27b89f868bc0ca` |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
-| Componente | `StepProgress` | `84ba4408cd950179` |
+| Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `b75e6d900e4aae70` |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -360,4 +374,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/ExecucaoTreino` (4af4ba6a→d6f14731); Tela `saude-e-exercicios/TreinosPlano` (e25d14f9→82701b1a) |
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (94003f96→969fd7a4) |
-| 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-16 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (d6f14731→c76bdd42); Tela `saude-e-exercicios/TreinosPlano` (82701b1a→08eaf45a) |
+| 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Abrir o treino sem iniciar` (novo); Cenário `Tocar num exercício com o treino em andamento` (novo); Componente `RestTimer` (14d6d037→863e1849); Componente `SetRow` (9b27b89f→7ca14cad); Componente `StepProgress` (84ba4408→31f51219); Fluxo `saude-e-exercicios/02-fazer-treino-guiado` (b75e6d90→7c5fc2e9); RN `RN-SAU-EXECUCAO-001` (91910af9→b0684282); RN `RN-SAU-EXECUCAO-002` (722e5adc→39d44eee); Tela `saude-e-exercicios/ExecucaoTreino` (c76bdd42→a8eae146) |
+| 2026-12-17 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |

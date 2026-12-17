@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-CONVITE-001-web-app
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: bb61911acb6f617f
-atualizado: 2026-12-16
+base: d7f1ecc078ca8b54
+atualizado: 2026-12-17
 ---
 
 # RF-IDF-CONVITE-001 · web-app — Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)
@@ -25,13 +25,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r11 (2026-12-13) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Auditoria de prontidão do RF | ⛔ | Componentes aprovados: NavigationRail (alterado depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | Convite |
 | Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
 | Fluxos em `3-aprovado` | ✅ | 02-adicionar-membro-e-convidar |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -212,7 +212,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -241,3 +241,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589) |
 | 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (4feab192→6018bfc4) |

@@ -43,6 +43,23 @@ import Testing
         }
     }
 
+    private struct SwapReference: Decodable {
+        struct Case: Decodable { let locale: String, source: String, expected: [String] }
+        let cases: [Case]
+    }
+
+    @Test("[RF-SAU-TREINO-014] Trocas de referência da RN")
+    func referenceSwaps() throws {
+        let catalog = try BaseExerciseCatalog.parse(Self.repoFile("01-requisitos-funcionais/_artefatos/catalogo-de-exercicios/catalogo-de-exercicios.json"))
+        let reference = try JSONDecoder().decode(SwapReference.self, from: Self.repoFile("codigo/contratos/health/exercise-swap.reference.json"))
+        #expect(!reference.cases.isEmpty)
+        for c in reference.cases {
+            let source = try #require(catalog.first { $0.id == c.source })
+            let found = ExerciseRules.swapSuggestions(for: source, in: catalog, language: c.locale == "pt-BR" ? .ptBR : .enUS).map(\.id)
+            #expect(Array(found.prefix(c.expected.count)) == c.expected, "\(c.source): \(found.prefix(5))")
+        }
+    }
+
     @Test("[RF-SAU-EXERCICIO-001] ADR-0076 termos sem acento e com plural simples")
     func terms() {
         #expect(ExerciseRelevance.terms("Remadas") == ["remada"])

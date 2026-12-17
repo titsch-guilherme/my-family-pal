@@ -217,7 +217,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-601 | A thread de revisão pode mergear sozinha o PR que ela aprovou. | `AGENTS.md`, seção 7, regras 15 e 25; `.claude/skills/revisar-pr`, seção 7 |
 | DEC-602 | As imagens das auditorias de desenvolvimento ficam em `~/projects/my-family-pal-screenshots/`, no Mac do responsável, fora do repositório. | `06-qualidade/auditorias-de-desenvolvimento` (`auditoria_dev.py pasta-imagens`) |
 
-## Decisões de implementação temporárias abertas (46)
+## Decisões de implementação temporárias abertas (50)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -255,6 +255,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-474 | link universal no iOS de dev | Exceção do portão de desenvolvimento, só para o PR da correção do convite. |
 | DEC-477 | PR 249 mergeado | Exceção do portão de desenvolvimento, só para o PR 249. |
 | DEC-479 | o merge do PR do convite | Exceção do portão de desenvolvimento, só para o PR da correção do convite: a dívida dos módulos que ele não toca. |
+| DEC-484 | PR 244 mergeado | Exceção do portão de desenvolvimento, só para o PR 244 (busca de exercícios por relevância). |
 | DEC-520 | primeiro round de melhorias concluído | Primeiro round de melhorias em lotes pequenos, com os releases seguindo. Pedido do responsável no project chat: os itens `BL-APP-DADOS-01`,… |
 | DEC-522 | primeira rodada de feedbacks fechada | Primeira rodada de feedbacks: 69 itens em cinco threads, uma por módulo. |
 | DEC-524 | etapa A do módulo 03 fechada | Exceção à DEC-523 para a etapa A do módulo 03. |
@@ -263,12 +264,15 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-561 | etapa A do módulo 03 fechada | Exceção à DEC-523 para o PR da etapa A do módulo 03. |
 | DEC-562 | etapa A do módulo 03 fechada | Exceção à DEC-523 para seis defeitos do treino achados na revisão do PR 251. |
 | DEC-563 | etapa A do módulo 03 fechada | Exceção à DEC-523 para o PR 255, dos seis defeitos do treino (DEC-562). |
+| DEC-564 | etapa B do módulo 03 fechada | Como a etapa B do módulo 03 entra enquanto o responsável está fora (itens 13 a 18 da lista). |
 | DEC-571 | ADR-0079 aprovado | Tema escuro mais claro: vale a opção B |
 | DEC-574 | ADR-0080 aprovado | Logo sem o F: opção A |
 | DEC-576 | PR 256 mergeado | Exceção à DEC-523 para o PR 256, teclado e folhas no web. |
 | DEC-577 | PR 256 mergeado | PR 256: as 23 diferenças visuais do web não são aceitas. |
 | DEC-578 | conversa do Assistente e sexto destino no web | Dois casos do web ficam adiados até a tela existir: |
 | DEC-579 | PR 256 mergeado | Exceção ao portão dos módulos 01, 02, 03, 04, 06 e 07, só para o PR 256, |
+| DEC-610 | o Assistente ser lançado em dev | "Pergunte ao assistente" no web sai do E2E até o Assistente existir em dev. O caso C05 do RF-IDF-SOBRE-006 passa a ser provado no web pelo… |
+| DEC-640 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 262 (documentos das rodadas r22 a r25 do módulo 03). O PR entra na `main` com o portão bloqueado nos módulos… |
 
 ## ADRs aprovados e propostos (76)
 

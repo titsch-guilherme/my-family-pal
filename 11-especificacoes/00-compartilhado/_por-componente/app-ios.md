@@ -24,14 +24,11 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Button | [Button/app-ios.md](../../00-design-system/Button/app-ios.md) | em implementação | pronta |
 | Checkbox | [Checkbox/app-ios.md](../../00-design-system/Checkbox/app-ios.md) | em implementação | pronta |
 | Chip | [Chip/app-ios.md](../../00-design-system/Chip/app-ios.md) | a fazer | pronta |
-| Field | [Field/app-ios.md](../../00-design-system/Field/app-ios.md) | em implementação | pronta |
 | IconButton | [IconButton/app-ios.md](../../00-design-system/IconButton/app-ios.md) | em implementação | pronta |
 | ListItem | [ListItem/app-ios.md](../../00-design-system/ListItem/app-ios.md) | em implementação | pronta |
 | NavigationRail | [NavigationRail/app-ios.md](../../00-design-system/NavigationRail/app-ios.md) | a atualizar | pronta |
 | ProgressBar | [ProgressBar/app-ios.md](../../00-design-system/ProgressBar/app-ios.md) | em implementação | pronta |
-| RestTimer | [RestTimer/app-ios.md](../../00-design-system/RestTimer/app-ios.md) | a fazer | pronta |
 | SegmentedControl | [SegmentedControl/app-ios.md](../../00-design-system/SegmentedControl/app-ios.md) | a fazer | pronta |
-| SetRow | [SetRow/app-ios.md](../../00-design-system/SetRow/app-ios.md) | a fazer | pronta |
 | Sheet | [Sheet/app-ios.md](../../00-design-system/Sheet/app-ios.md) | a atualizar | pronta |
 | Skeleton | [Skeleton/app-ios.md](../../00-design-system/Skeleton/app-ios.md) | a fazer | pronta |
 | Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | em implementação | pronta |
@@ -57,5 +54,3 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 13 | RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | [spec](../navegacao-principal/RF-APP-NAV-007/app-ios.md) | a atualizar | bloqueada |  |
 | 14 | RF-APP-NAV-008 | Mesma navegação para o dependente | [spec](../navegacao-principal/RF-APP-NAV-008/app-ios.md) | a atualizar | bloqueada |  |
 | 15 | RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | [spec](../navegacao-principal/RF-APP-NAV-010/app-ios.md) | a atualizar | bloqueada |  |
-| 16 | RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | [spec](../teclado-e-folhas/RF-APP-TELA-001/app-ios.md) | a fazer | bloqueada |  |
-| 17 | RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | [spec](../teclado-e-folhas/RF-APP-TELA-002/app-ios.md) | a fazer | bloqueada |  |

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-MACRO-006
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro]
 afeta: [servico-alimentacao]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-ALI-MACRO-006 — Adulto vê e edita a meta de outro adulto (sem delegação)

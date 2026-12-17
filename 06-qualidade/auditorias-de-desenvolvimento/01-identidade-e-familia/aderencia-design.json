@@ -2,7 +2,7 @@
   "modulo": "01-identidade-e-familia",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-17T12:37:00",
+  "atualizado": "2026-12-17T13:25:36",
   "comparacoes": [
     {
       "arquivo": "and-aceitar-convite-compact-escuro-nativo.png",
@@ -8414,8 +8414,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ac1bdd6ec",
-      "comparado_em": "2026-12-17T05:44:07"
+      "sha": "028b67c15",
+      "comparado_em": "2026-12-17T13:25:32"
     },
     {
       "arquivo": "web-sobre-faq-aberta-medium.png",
@@ -8437,8 +8437,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ac1bdd6ec",
-      "comparado_em": "2026-12-17T05:44:08"
+      "sha": "028b67c15",
+      "comparado_em": "2026-12-17T13:25:33"
     },
     {
       "arquivo": "web-sobre-faq-compact.png",
@@ -8460,8 +8460,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ac1bdd6ec",
-      "comparado_em": "2026-12-17T05:44:09"
+      "sha": "028b67c15",
+      "comparado_em": "2026-12-17T13:25:35"
     },
     {
       "arquivo": "web-sobre-faq-medium.png",
@@ -8483,8 +8483,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ac1bdd6ec",
-      "comparado_em": "2026-12-17T05:44:10"
+      "sha": "028b67c15",
+      "comparado_em": "2026-12-17T13:25:36"
     },
     {
       "arquivo": "web-sobre-inicio-compact.png",

@@ -24,14 +24,11 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Button | [Button/app-android.md](../../00-design-system/Button/app-android.md) | em implementação | pronta |
 | Checkbox | [Checkbox/app-android.md](../../00-design-system/Checkbox/app-android.md) | em implementação | pronta |
 | Chip | [Chip/app-android.md](../../00-design-system/Chip/app-android.md) | a fazer | pronta |
-| Field | [Field/app-android.md](../../00-design-system/Field/app-android.md) | em implementação | pronta |
 | IconButton | [IconButton/app-android.md](../../00-design-system/IconButton/app-android.md) | em implementação | pronta |
 | ListItem | [ListItem/app-android.md](../../00-design-system/ListItem/app-android.md) | em implementação | pronta |
 | NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | a atualizar | pronta |
 | ProgressBar | [ProgressBar/app-android.md](../../00-design-system/ProgressBar/app-android.md) | em implementação | pronta |
-| RestTimer | [RestTimer/app-android.md](../../00-design-system/RestTimer/app-android.md) | a fazer | pronta |
 | SegmentedControl | [SegmentedControl/app-android.md](../../00-design-system/SegmentedControl/app-android.md) | a fazer | pronta |
-| SetRow | [SetRow/app-android.md](../../00-design-system/SetRow/app-android.md) | a fazer | pronta |
 | Sheet | [Sheet/app-android.md](../../00-design-system/Sheet/app-android.md) | a atualizar | pronta |
 | Skeleton | [Skeleton/app-android.md](../../00-design-system/Skeleton/app-android.md) | a fazer | pronta |
 | Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | em implementação | pronta |
@@ -58,5 +55,3 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 14 | RF-APP-NAV-008 | Mesma navegação para o dependente | [spec](../navegacao-principal/RF-APP-NAV-008/app-android.md) | a atualizar | bloqueada |  |
 | 15 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | [spec](../navegacao-principal/RF-APP-NAV-009/app-android.md) | a atualizar | bloqueada |  |
 | 16 | RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | [spec](../navegacao-principal/RF-APP-NAV-010/app-android.md) | a atualizar | bloqueada |  |
-| 17 | RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | [spec](../teclado-e-folhas/RF-APP-TELA-001/app-android.md) | a fazer | bloqueada |  |
-| 18 | RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | [spec](../teclado-e-folhas/RF-APP-TELA-002/app-android.md) | a fazer | bloqueada |  |

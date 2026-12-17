@@ -3,7 +3,7 @@ id: ESP-RF-APP-TELA-001
 status: gerado
 rf: RF-APP-TELA-001
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folhas]
-afeta: [app-android, app-ios, web-app]
+afeta: []
 atualizado: 2026-12-17
 ---
 
@@ -17,9 +17,6 @@ Requisito: [RF-APP-TELA-001](../../../../01-requisitos-funcionais/00-compartilha
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
-| `web-app` | [web-app.md](web-app.md) | a atualizar | bloqueada |
 
 ## Contratos (costura entre componentes)
 
@@ -27,7 +24,7 @@ Requisito: [RF-APP-TELA-001](../../../../01-requisitos-funcionais/00-compartilha
 
 ## Ordem e paralelismo
 
-Sem contrato: os componentes (`app-android`, `app-ios`, `web-app`) são independentes entre si.
+Sem contrato: os componentes () são independentes entre si.
 
 ## Design
 

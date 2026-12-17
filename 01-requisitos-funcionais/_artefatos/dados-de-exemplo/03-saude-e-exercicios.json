@@ -1,0 +1,4086 @@
+{
+ "$comment": "Synthetic data only. One response per prototype state, in the shape of the health contract. Values follow the approved prototypes of 05-design/telas/3-aprovado/saude-e-exercicios.",
+ "modulo": "03-saude-e-exercicios",
+ "contrato": "health",
+ "data_de_referencia": "2026-12-08",
+ "familia": "familia-guilherme",
+ "membros": {
+  "guilherme": "Guilherme",
+  "marina": "Marina",
+  "theo": "Theo"
+ },
+ "respostas": {
+  "GetActiveWorkoutSession": [
+   {
+    "caso": "serie",
+    "telas": [
+     "ExecucaoTreino: serie"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "session": {
+      "sessionId": "s-serie",
+      "memberId": "guilherme",
+      "workoutId": "w-pull-1",
+      "workoutName": "Puxar 1",
+      "startedAt": "2026-12-08T22:09:46.000Z",
+      "lastActivityAt": "2026-12-08T22:42:00.000Z",
+      "revision": 12,
+      "exercises": [
+       {
+        "exerciseId": "pull-up",
+        "exerciseName": "Barra fixa",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 6,
+          "completedAt": "2026-12-08T22:12:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 5,
+          "completedAt": "2026-12-08T22:14:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 6,
+          "completedAt": "2026-12-08T22:16:00.000Z"
+         }
+        ],
+        "restSeconds": 120
+       },
+       {
+        "exerciseId": "barbell-bent-over-row",
+        "exerciseName": "Remada curvada com barra",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "loadKg": 40,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 40,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 40,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         }
+        ],
+        "restSeconds": 90
+       },
+       {
+        "exerciseId": "one-arm-dumbbell-row",
+        "exerciseName": "Remada unilateral com halter",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "loadKg": 26,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 26,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 26,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "dumbbell-pullover",
+        "exerciseName": "Pullover com halter",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 14
+         },
+         {
+          "setIndex": 1,
+          "reps": 12,
+          "loadKg": 14
+         },
+         {
+          "setIndex": 2,
+          "reps": 12,
+          "loadKg": 14
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "lat-pulldown",
+        "exerciseName": "Puxada na polia",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "loadKg": 50
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 50
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 50
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "barbell-curl",
+        "exerciseName": "Rosca direta",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 25
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 25
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 25
+         }
+        ],
+        "restSeconds": 60,
+        "supersetGroup": 1
+       },
+       {
+        "exerciseId": "triceps-rope-pushdown",
+        "exerciseName": "Tríceps corda",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 22.5
+         },
+         {
+          "setIndex": 1,
+          "reps": 12,
+          "loadKg": 22.5
+         },
+         {
+          "setIndex": 2,
+          "reps": 12,
+          "loadKg": 22.5
+         }
+        ],
+        "restSeconds": 90,
+        "supersetGroup": 1
+       }
+      ],
+      "recordedBy": "guilherme",
+      "stale": false
+     }
+    }
+   },
+   {
+    "caso": "descanso",
+    "telas": [
+     "ExecucaoTreino: descanso"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "session": {
+      "sessionId": "s-descanso",
+      "memberId": "guilherme",
+      "workoutId": "w-pull-1",
+      "workoutName": "Puxar 1",
+      "startedAt": "2026-12-08T22:09:46.000Z",
+      "lastActivityAt": "2026-12-08T22:42:00.000Z",
+      "revision": 12,
+      "exercises": [
+       {
+        "exerciseId": "pull-up",
+        "exerciseName": "Barra fixa",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 6,
+          "completedAt": "2026-12-08T22:12:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 5,
+          "completedAt": "2026-12-08T22:14:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 6,
+          "completedAt": "2026-12-08T22:16:00.000Z"
+         }
+        ],
+        "restSeconds": 120
+       },
+       {
+        "exerciseId": "barbell-bent-over-row",
+        "exerciseName": "Remada curvada com barra",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "loadKg": 40,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 40,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 40,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         }
+        ],
+        "restSeconds": 90
+       },
+       {
+        "exerciseId": "one-arm-dumbbell-row",
+        "exerciseName": "Remada unilateral com halter",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "loadKg": 26,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 26,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 26,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "dumbbell-pullover",
+        "exerciseName": "Pullover com halter",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 14,
+          "loadKg": 14,
+          "completedAt": "2026-12-08T22:42:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 12,
+          "loadKg": 14
+         },
+         {
+          "setIndex": 2,
+          "reps": 12,
+          "loadKg": 14
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "lat-pulldown",
+        "exerciseName": "Puxada na polia",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "loadKg": 50
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 50
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 50
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "barbell-curl",
+        "exerciseName": "Rosca direta",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 25
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 25
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 25
+         }
+        ],
+        "restSeconds": 60,
+        "supersetGroup": 1
+       },
+       {
+        "exerciseId": "triceps-rope-pushdown",
+        "exerciseName": "Tríceps corda",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 22.5
+         },
+         {
+          "setIndex": 1,
+          "reps": 12,
+          "loadKg": 22.5
+         },
+         {
+          "setIndex": 2,
+          "reps": 12,
+          "loadKg": 22.5
+         }
+        ],
+        "restSeconds": 90,
+        "supersetGroup": 1
+       }
+      ],
+      "recordedBy": "guilherme",
+      "stale": false
+     }
+    }
+   },
+   {
+    "caso": "superset",
+    "telas": [
+     "ExecucaoTreino: superset"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "session": {
+      "sessionId": "s-superset",
+      "memberId": "guilherme",
+      "workoutId": "w-pull-1",
+      "workoutName": "Puxar 1",
+      "startedAt": "2026-12-08T22:09:46.000Z",
+      "lastActivityAt": "2026-12-08T22:42:00.000Z",
+      "revision": 12,
+      "exercises": [
+       {
+        "exerciseId": "pull-up",
+        "exerciseName": "Barra fixa",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 6,
+          "completedAt": "2026-12-08T22:12:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 5,
+          "completedAt": "2026-12-08T22:14:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 6,
+          "completedAt": "2026-12-08T22:16:00.000Z"
+         }
+        ],
+        "restSeconds": 120
+       },
+       {
+        "exerciseId": "barbell-bent-over-row",
+        "exerciseName": "Remada curvada com barra",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "loadKg": 40,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 40,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 40,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         }
+        ],
+        "restSeconds": 90
+       },
+       {
+        "exerciseId": "one-arm-dumbbell-row",
+        "exerciseName": "Remada unilateral com halter",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "loadKg": 26,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 26,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 26,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "dumbbell-pullover",
+        "exerciseName": "Pullover com halter",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 14,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 12,
+          "loadKg": 14,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 12,
+          "loadKg": 14,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "lat-pulldown",
+        "exerciseName": "Puxada na polia",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "loadKg": 50
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 50
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 50
+         }
+        ],
+        "restSeconds": 60,
+        "skipped": true
+       },
+       {
+        "exerciseId": "barbell-curl",
+        "exerciseName": "Rosca direta",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 25,
+          "completedAt": "2026-12-08T22:40:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 25
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 25
+         }
+        ],
+        "restSeconds": 60,
+        "supersetGroup": 1
+       },
+       {
+        "exerciseId": "triceps-rope-pushdown",
+        "exerciseName": "Tríceps corda",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 22.5,
+          "completedAt": "2026-12-08T22:41:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 12,
+          "loadKg": 22.5
+         },
+         {
+          "setIndex": 2,
+          "reps": 12,
+          "loadKg": 22.5
+         }
+        ],
+        "restSeconds": 90,
+        "supersetGroup": 1
+       }
+      ],
+      "recordedBy": "guilherme",
+      "stale": false
+     }
+    }
+   },
+   {
+    "caso": "peso-corporal",
+    "telas": [
+     "ExecucaoTreino: pesoCorporal"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "session": {
+      "sessionId": "s-pesoCorporal",
+      "memberId": "guilherme",
+      "workoutId": "w-pull-1",
+      "workoutName": "Puxar 1",
+      "startedAt": "2026-12-08T22:09:46.000Z",
+      "lastActivityAt": "2026-12-08T22:42:00.000Z",
+      "revision": 12,
+      "exercises": [
+       {
+        "exerciseId": "pull-up",
+        "exerciseName": "Barra fixa",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 6,
+          "completedAt": "2026-12-08T22:39:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 5,
+          "completedAt": "2026-12-08T22:41:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 5
+         }
+        ],
+        "restSeconds": 120
+       },
+       {
+        "exerciseId": "barbell-bent-over-row",
+        "exerciseName": "Remada curvada com barra",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "loadKg": 40
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 40
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 40
+         }
+        ],
+        "restSeconds": 90
+       },
+       {
+        "exerciseId": "one-arm-dumbbell-row",
+        "exerciseName": "Remada unilateral com halter",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "loadKg": 26
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 26
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 26
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "dumbbell-pullover",
+        "exerciseName": "Pullover com halter",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 14
+         },
+         {
+          "setIndex": 1,
+          "reps": 12,
+          "loadKg": 14
+         },
+         {
+          "setIndex": 2,
+          "reps": 12,
+          "loadKg": 14
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "lat-pulldown",
+        "exerciseName": "Puxada na polia",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "loadKg": 50
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 50
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 50
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "barbell-curl",
+        "exerciseName": "Rosca direta",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 25
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 25
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 25
+         }
+        ],
+        "restSeconds": 60,
+        "supersetGroup": 1
+       },
+       {
+        "exerciseId": "triceps-rope-pushdown",
+        "exerciseName": "Tríceps corda",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 22.5
+         },
+         {
+          "setIndex": 1,
+          "reps": 12,
+          "loadKg": 22.5
+         },
+         {
+          "setIndex": 2,
+          "reps": 12,
+          "loadKg": 22.5
+         }
+        ],
+        "restSeconds": 90,
+        "supersetGroup": 1
+       }
+      ],
+      "recordedBy": "guilherme",
+      "stale": false
+     }
+    }
+   },
+   {
+    "caso": "esquecida",
+    "telas": [
+     "ExecucaoTreino: retomar"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "session": {
+      "sessionId": "s-retomar",
+      "memberId": "guilherme",
+      "workoutId": "w-pull-1",
+      "workoutName": "Puxar 1",
+      "startedAt": "2026-12-08T10:10:00.000Z",
+      "lastActivityAt": "2026-12-08T10:42:00.000Z",
+      "revision": 12,
+      "exercises": [
+       {
+        "exerciseId": "pull-up",
+        "exerciseName": "Barra fixa",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 6,
+          "completedAt": "2026-12-08T22:12:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 5,
+          "completedAt": "2026-12-08T22:14:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 6,
+          "completedAt": "2026-12-08T22:16:00.000Z"
+         }
+        ],
+        "restSeconds": 120
+       },
+       {
+        "exerciseId": "barbell-bent-over-row",
+        "exerciseName": "Remada curvada com barra",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "loadKg": 40,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 40,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 40,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         }
+        ],
+        "restSeconds": 90
+       },
+       {
+        "exerciseId": "one-arm-dumbbell-row",
+        "exerciseName": "Remada unilateral com halter",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "loadKg": 26,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 26,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 26,
+          "completedAt": "2026-12-08T22:22:00.000Z"
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "dumbbell-pullover",
+        "exerciseName": "Pullover com halter",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 14
+         },
+         {
+          "setIndex": 1,
+          "reps": 12,
+          "loadKg": 14
+         },
+         {
+          "setIndex": 2,
+          "reps": 12,
+          "loadKg": 14
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "lat-pulldown",
+        "exerciseName": "Puxada na polia",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "loadKg": 50
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 50
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 50
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "barbell-curl",
+        "exerciseName": "Rosca direta",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 25
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "loadKg": 25
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "loadKg": 25
+         }
+        ],
+        "restSeconds": 60,
+        "supersetGroup": 1
+       },
+       {
+        "exerciseId": "triceps-rope-pushdown",
+        "exerciseName": "Tríceps corda",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 22.5
+         },
+         {
+          "setIndex": 1,
+          "reps": 12,
+          "loadKg": 22.5
+         },
+         {
+          "setIndex": 2,
+          "reps": 12,
+          "loadKg": 22.5
+         }
+        ],
+        "restSeconds": 90,
+        "supersetGroup": 1
+       }
+      ],
+      "recordedBy": "guilherme",
+      "stale": true
+     }
+    }
+   },
+   {
+    "caso": "theo",
+    "telas": [
+     "ExecucaoTreino: dependente"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "theo"
+    },
+    "result": {
+     "session": {
+      "sessionId": "s-dependente",
+      "memberId": "theo",
+      "workoutId": "w-theo-a",
+      "workoutName": "Corpo todo A",
+      "startedAt": "2026-12-08T22:27:55.000Z",
+      "lastActivityAt": "2026-12-08T22:42:00.000Z",
+      "revision": 6,
+      "exercises": [
+       {
+        "exerciseId": "goblet-squat",
+        "exerciseName": "Agachamento goblet",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 8,
+          "completedAt": "2026-12-08T22:32:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 12,
+          "loadKg": 8,
+          "completedAt": "2026-12-08T22:32:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 12,
+          "loadKg": 8,
+          "completedAt": "2026-12-08T22:32:00.000Z"
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "push-up",
+        "exerciseName": "Flexão de braços",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 10,
+          "completedAt": "2026-12-08T22:37:00.000Z"
+         },
+         {
+          "setIndex": 1,
+          "reps": 10,
+          "completedAt": "2026-12-08T22:37:00.000Z"
+         },
+         {
+          "setIndex": 2,
+          "reps": 10,
+          "completedAt": "2026-12-08T22:37:00.000Z"
+         }
+        ],
+        "restSeconds": 60
+       },
+       {
+        "exerciseId": "one-arm-dumbbell-row",
+        "exerciseName": "Remada unilateral com halter",
+        "sets": [
+         {
+          "setIndex": 0,
+          "reps": 12,
+          "loadKg": 6
+         },
+         {
+          "setIndex": 1,
+          "reps": 12,
+          "loadKg": 6
+         },
+         {
+          "setIndex": 2,
+          "reps": 12,
+          "loadKg": 6
+         }
+        ],
+        "restSeconds": 90
+       },
+       {
+        "exerciseId": "plank",
+        "exerciseName": "Prancha",
+        "sets": [
+         {
+          "setIndex": 0,
+          "durationSeconds": 30
+         },
+         {
+          "setIndex": 1,
+          "durationSeconds": 30
+         },
+         {
+          "setIndex": 2,
+          "durationSeconds": 30
+         }
+        ],
+        "restSeconds": 60
+       }
+      ],
+      "recordedBy": "guilherme",
+      "stale": false
+     }
+    }
+   },
+   {
+    "caso": "treino-livre",
+    "telas": [
+     "ExecucaoTreino: livre"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "session": {
+      "sessionId": "s-livre",
+      "memberId": "guilherme",
+      "workoutId": null,
+      "workoutName": null,
+      "startedAt": "2026-12-08T22:41:48.000Z",
+      "lastActivityAt": "2026-12-08T22:42:00.000Z",
+      "revision": 1,
+      "exercises": [],
+      "recordedBy": "guilherme",
+      "stale": false
+     }
+    }
+   },
+   {
+    "caso": "nenhuma",
+    "telas": [
+     "TreinosPlano: visaoGeral"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "session": null
+    }
+   }
+  ],
+  "GetExercise": [
+   {
+    "caso": "base",
+    "telas": [
+     "BibliotecaExercicios: detalhe"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "exerciseId": "dumbbell-pullover",
+     "locale": "pt-BR"
+    },
+    "result": {
+     "exerciseId": "dumbbell-pullover",
+     "origin": "base",
+     "name": "Pullover com halter",
+     "primaryMuscles": [
+      "back",
+      "chest"
+     ],
+     "secondaryMuscles": [
+      "triceps"
+     ],
+     "equipment": "dumbbell_pair",
+     "logType": "weight_reps",
+     "steps": [
+      "Deite no banco com as costas apoiadas e os pés firmes no chão.",
+      "Segure um halter em cada mão acima do peito, cotovelos levemente dobrados.",
+      "Leve os halteres para trás da cabeça em arco, até sentir o alongamento, e volte pelo mesmo arco."
+     ],
+     "illustration": null,
+     "status": "active"
+    }
+   },
+   {
+    "caso": "da-familia",
+    "telas": [
+     "BibliotecaExercicios: criar"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "exerciseId": "fx-subida-caixote",
+     "locale": "pt-BR"
+    },
+    "result": {
+     "exerciseId": "fx-subida-caixote",
+     "origin": "family",
+     "name": "Subida no caixote com mochila",
+     "primaryMuscles": [
+      "quadriceps",
+      "glutes"
+     ],
+     "secondaryMuscles": [],
+     "equipment": "other",
+     "logType": "weight_reps",
+     "status": "active",
+     "createdBy": "guilherme"
+    }
+   }
+  ],
+  "GetExerciseHistory": [
+   {
+    "caso": "pullover",
+    "telas": [
+     "BibliotecaExercicios: historico",
+     "ExecucaoTreino: historico"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "exerciseId": "dumbbell-pullover"
+    },
+    "result": {
+     "items": [
+      {
+       "sessionId": "s-pull1",
+       "performedAt": "2026-12-02T10:30:00.000Z",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 12,
+         "loadKg": 14
+        },
+        {
+         "setIndex": 1,
+         "reps": 12,
+         "loadKg": 14
+        },
+        {
+         "setIndex": 2,
+         "reps": 12,
+         "loadKg": 14
+        },
+        {
+         "setIndex": 3,
+         "reps": 10,
+         "loadKg": 14
+        }
+       ],
+       "estimatedOneRepMaxKg": 19.6,
+       "volumeKg": 1288,
+       "note": "banco no furo 3; segurar 1 s embaixo"
+      },
+      {
+       "sessionId": "s-pv5",
+       "performedAt": "2026-11-28T21:30:00.000Z",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 11,
+         "loadKg": 14
+        },
+        {
+         "setIndex": 1,
+         "reps": 10,
+         "loadKg": 14
+        },
+        {
+         "setIndex": 2,
+         "reps": 9,
+         "loadKg": 14
+        }
+       ],
+       "estimatedOneRepMaxKg": 19.1,
+       "volumeKg": 840
+      },
+      {
+       "sessionId": "s-pv4",
+       "performedAt": "2026-11-25T10:30:00.000Z",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 10,
+         "loadKg": 14
+        },
+        {
+         "setIndex": 1,
+         "reps": 10,
+         "loadKg": 14
+        },
+        {
+         "setIndex": 2,
+         "reps": 10,
+         "loadKg": 13
+        }
+       ],
+       "estimatedOneRepMaxKg": 18.7,
+       "volumeKg": 820
+      },
+      {
+       "sessionId": "s-pv3",
+       "performedAt": "2026-11-18T10:30:00.000Z",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 12,
+         "loadKg": 13
+        },
+        {
+         "setIndex": 1,
+         "reps": 12,
+         "loadKg": 13
+        },
+        {
+         "setIndex": 2,
+         "reps": 10,
+         "loadKg": 13
+        }
+       ],
+       "estimatedOneRepMaxKg": 18.2,
+       "volumeKg": 884
+      },
+      {
+       "sessionId": "s-pv2",
+       "performedAt": "2026-11-11T10:30:00.000Z",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 12,
+         "loadKg": 12.5
+        },
+        {
+         "setIndex": 1,
+         "reps": 12,
+         "loadKg": 12.5
+        },
+        {
+         "setIndex": 2,
+         "reps": 11,
+         "loadKg": 12.5
+        }
+       ],
+       "estimatedOneRepMaxKg": 17.5,
+       "volumeKg": 875
+      },
+      {
+       "sessionId": "s-pv1",
+       "performedAt": "2026-11-04T10:30:00.000Z",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 10,
+         "loadKg": 12
+        },
+        {
+         "setIndex": 1,
+         "reps": 10,
+         "loadKg": 12
+        },
+        {
+         "setIndex": 2,
+         "reps": 10,
+         "loadKg": 12
+        }
+       ],
+       "estimatedOneRepMaxKg": 16,
+       "volumeKg": 720
+      }
+     ],
+     "nextToken": null
+    }
+   }
+  ],
+  "GetGoal": [
+   {
+    "caso": "peso",
+    "telas": [
+     "Progresso: objetivo, foco, tabela"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "goalId": "g-weight"
+    },
+    "result": {
+     "goalId": "g-weight",
+     "memberId": "guilherme",
+     "type": "body_weight",
+     "measureId": "body-weight",
+     "performanceName": null,
+     "unit": "kg",
+     "title": "Chegar a 78 kg",
+     "initialValue": 86,
+     "targetValue": 78,
+     "currentValue": 81.4,
+     "direction": "decrease",
+     "percentComplete": 58,
+     "remaining": 3.4,
+     "deadline": "2027-03-31",
+     "status": "active",
+     "targetReached": false,
+     "entryCount": 10,
+     "createdAt": "2026-10-06T15:00:00.000Z",
+     "statusChangedAt": "2026-10-06T15:00:00.000Z"
+    }
+   },
+   {
+    "caso": "alvo-atingido",
+    "telas": [
+     "Objetivos: alvoAtingido"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "goalId": "g-swim2k"
+    },
+    "result": {
+     "goalId": "g-swim2k",
+     "memberId": "guilherme",
+     "type": "performance",
+     "measureId": null,
+     "performanceName": "Nado contínuo",
+     "unit": "m",
+     "title": "Nadar 2 km contínuos",
+     "initialValue": 1200,
+     "targetValue": 2000,
+     "currentValue": 2000,
+     "direction": "increase",
+     "percentComplete": 100,
+     "remaining": 0,
+     "deadline": null,
+     "status": "active",
+     "targetReached": true,
+     "entryCount": 3,
+     "createdAt": "2026-09-01T15:00:00.000Z",
+     "statusChangedAt": "2026-09-01T15:00:00.000Z"
+    }
+   },
+   {
+    "caso": "theo",
+    "telas": [
+     "Progresso: dependente, dependenteConta"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "goalId": "g-theo-swim"
+    },
+    "result": {
+     "goalId": "g-theo-swim",
+     "memberId": "theo",
+     "type": "performance",
+     "measureId": null,
+     "performanceName": "Nado contínuo",
+     "unit": "m",
+     "title": "Nadar 50 m contínuos",
+     "initialValue": 25,
+     "targetValue": 50,
+     "currentValue": 35,
+     "direction": "increase",
+     "percentComplete": 40,
+     "remaining": 15,
+     "deadline": null,
+     "status": "active",
+     "targetReached": false,
+     "entryCount": 4,
+     "createdAt": "2026-10-18T15:00:00.000Z",
+     "statusChangedAt": "2026-10-18T15:00:00.000Z"
+    }
+   }
+  ],
+  "GetHealthProfile": [
+   {
+    "caso": "guilherme",
+    "telas": [
+     "AvaliacaoCorporal: perfil"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "memberId": "guilherme",
+     "sex": "male",
+     "birthDate": "1996-03-14",
+     "heightCm": null,
+     "activityLevel": null,
+     "restingEnergyKcal": null,
+     "updatedAt": "2026-12-08T15:00:00.000Z"
+    }
+   },
+   {
+    "caso": "sem-dados",
+    "telas": [
+     "AvaliacaoCorporal: perfil"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "marina"
+    },
+    "result": {
+     "memberId": "marina",
+     "sex": null,
+     "birthDate": null,
+     "heightCm": null,
+     "activityLevel": null,
+     "restingEnergyKcal": null,
+     "updatedAt": null
+    }
+   }
+  ],
+  "GetProgressHistory": [
+   {
+    "caso": "peso",
+    "telas": [
+     "Progresso: objetivo, foco, tabela"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "goalId": "g-weight"
+    },
+    "result": {
+     "items": [
+      {
+       "entryId": "e-1",
+       "measureId": "body-weight",
+       "value": 86,
+       "unit": "kg",
+       "date": "2026-10-06",
+       "source": "manual",
+       "isGoalInitial": true,
+       "createdBy": "guilherme",
+       "createdAt": "2026-10-06T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-2",
+       "measureId": "body-weight",
+       "value": 85.4,
+       "unit": "kg",
+       "date": "2026-10-13",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-10-13T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-3",
+       "measureId": "body-weight",
+       "value": 85.1,
+       "unit": "kg",
+       "date": "2026-10-20",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-10-20T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-4",
+       "measureId": "body-weight",
+       "value": 84.3,
+       "unit": "kg",
+       "date": "2026-10-27",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-10-27T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-5",
+       "measureId": "body-weight",
+       "value": 84,
+       "unit": "kg",
+       "date": "2026-11-03",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-11-03T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-6",
+       "measureId": "body-weight",
+       "value": 83.2,
+       "unit": "kg",
+       "date": "2026-11-10",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-11-10T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-7",
+       "measureId": "body-weight",
+       "value": 82.9,
+       "unit": "kg",
+       "date": "2026-11-17",
+       "note": "depois do feriado",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-11-17T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-8",
+       "measureId": "body-weight",
+       "value": 82.1,
+       "unit": "kg",
+       "date": "2026-11-24",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-11-24T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-9",
+       "measureId": "body-weight",
+       "value": 81.6,
+       "unit": "kg",
+       "date": "2026-12-01",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "marina",
+       "createdAt": "2026-12-01T10:42:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-10",
+       "measureId": "body-weight",
+       "value": 81.4,
+       "unit": "kg",
+       "date": "2026-12-08",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-12-08T15:00:00.000Z",
+       "editedAt": null
+      }
+     ],
+     "targetValue": 78
+    }
+   },
+   {
+    "caso": "alvo-atingido",
+    "telas": [
+     "Objetivos: alvoAtingido"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "goalId": "g-swim2k"
+    },
+    "result": {
+     "items": [
+      {
+       "entryId": "e-17",
+       "performanceName": "Nado contínuo",
+       "value": 1200,
+       "unit": "m",
+       "date": "2026-09-01",
+       "source": "manual",
+       "isGoalInitial": true,
+       "createdBy": "guilherme",
+       "createdAt": "2026-09-01T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-18",
+       "performanceName": "Nado contínuo",
+       "value": 1600,
+       "unit": "m",
+       "date": "2026-10-15",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-10-15T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-19",
+       "performanceName": "Nado contínuo",
+       "value": 2000,
+       "unit": "m",
+       "date": "2026-12-05",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-12-05T15:00:00.000Z",
+       "editedAt": null
+      }
+     ],
+     "targetValue": 2000
+    }
+   },
+   {
+    "caso": "theo",
+    "telas": [
+     "Progresso: dependente, dependenteConta"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "theo",
+     "goalId": "g-theo-swim"
+    },
+    "result": {
+     "items": [
+      {
+       "entryId": "e-26",
+       "performanceName": "Nado contínuo",
+       "value": 25,
+       "unit": "m",
+       "date": "2026-10-18",
+       "source": "manual",
+       "isGoalInitial": true,
+       "createdBy": "guilherme",
+       "createdAt": "2026-10-18T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-27",
+       "performanceName": "Nado contínuo",
+       "value": 30,
+       "unit": "m",
+       "date": "2026-11-08",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-11-08T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-28",
+       "performanceName": "Nado contínuo",
+       "value": 30,
+       "unit": "m",
+       "date": "2026-11-29",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-11-29T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-29",
+       "performanceName": "Nado contínuo",
+       "value": 35,
+       "unit": "m",
+       "date": "2026-12-06",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-12-06T15:00:00.000Z",
+       "editedAt": null
+      }
+     ],
+     "targetValue": 50
+    }
+   },
+   {
+    "caso": "todas-as-medidas",
+    "telas": [
+     "Progresso: medidas"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "items": [
+      {
+       "entryId": "e-17",
+       "performanceName": "Nado contínuo",
+       "value": 1200,
+       "unit": "m",
+       "date": "2026-09-01",
+       "source": "manual",
+       "isGoalInitial": true,
+       "createdBy": "guilherme",
+       "createdAt": "2026-09-01T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-11",
+       "performanceName": "Nadar 1.500 m",
+       "value": 38,
+       "unit": "min",
+       "date": "2026-09-15",
+       "source": "manual",
+       "isGoalInitial": true,
+       "createdBy": "guilherme",
+       "createdAt": "2026-09-15T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-1",
+       "measureId": "body-weight",
+       "value": 86,
+       "unit": "kg",
+       "date": "2026-10-06",
+       "source": "manual",
+       "isGoalInitial": true,
+       "createdBy": "guilherme",
+       "createdAt": "2026-10-06T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-2",
+       "measureId": "body-weight",
+       "value": 85.4,
+       "unit": "kg",
+       "date": "2026-10-13",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-10-13T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-18",
+       "performanceName": "Nado contínuo",
+       "value": 1600,
+       "unit": "m",
+       "date": "2026-10-15",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-10-15T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-3",
+       "measureId": "body-weight",
+       "value": 85.1,
+       "unit": "kg",
+       "date": "2026-10-20",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-10-20T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-12",
+       "performanceName": "Nadar 1.500 m",
+       "value": 35.2,
+       "unit": "min",
+       "date": "2026-10-20",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-10-20T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-4",
+       "measureId": "body-weight",
+       "value": 84.3,
+       "unit": "kg",
+       "date": "2026-10-27",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-10-27T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-5",
+       "measureId": "body-weight",
+       "value": 84,
+       "unit": "kg",
+       "date": "2026-11-03",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-11-03T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-14",
+       "measureId": "circumference-waist",
+       "value": 92,
+       "unit": "cm",
+       "date": "2026-11-05",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-11-05T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-6",
+       "measureId": "body-weight",
+       "value": 83.2,
+       "unit": "kg",
+       "date": "2026-11-10",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-11-10T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-7",
+       "measureId": "body-weight",
+       "value": 82.9,
+       "unit": "kg",
+       "date": "2026-11-17",
+       "note": "depois do feriado",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-11-17T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-15",
+       "measureId": "circumference-waist",
+       "value": 91.2,
+       "unit": "cm",
+       "date": "2026-11-19",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-11-19T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-8",
+       "measureId": "body-weight",
+       "value": 82.1,
+       "unit": "kg",
+       "date": "2026-11-24",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-11-24T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-9",
+       "measureId": "body-weight",
+       "value": 81.6,
+       "unit": "kg",
+       "date": "2026-12-01",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "marina",
+       "createdAt": "2026-12-01T10:42:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-13",
+       "performanceName": "Nadar 1.500 m",
+       "value": 33.5,
+       "unit": "min",
+       "date": "2026-12-02",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-12-02T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-16",
+       "measureId": "circumference-waist",
+       "value": 90.5,
+       "unit": "cm",
+       "date": "2026-12-03",
+       "source": "manual",
+       "isGoalInitial": true,
+       "createdBy": "guilherme",
+       "createdAt": "2026-12-03T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-20",
+       "measureId": "circumference-arm-flexed-right",
+       "value": 38,
+       "unit": "cm",
+       "date": "2026-12-03",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-12-03T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-21",
+       "measureId": "circumference-thigh-right",
+       "value": 58.5,
+       "unit": "cm",
+       "date": "2026-12-03",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-12-03T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-19",
+       "performanceName": "Nado contínuo",
+       "value": 2000,
+       "unit": "m",
+       "date": "2026-12-05",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-12-05T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-10",
+       "measureId": "body-weight",
+       "value": 81.4,
+       "unit": "kg",
+       "date": "2026-12-08",
+       "source": "manual",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-12-08T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-22",
+       "measureId": "skinfold-chest",
+       "value": 12,
+       "unit": "mm",
+       "date": "2026-12-08",
+       "source": "assessment",
+       "assessmentId": "a-1",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-12-08T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-23",
+       "measureId": "skinfold-abdominal",
+       "value": 22.5,
+       "unit": "mm",
+       "date": "2026-12-08",
+       "source": "assessment",
+       "assessmentId": "a-1",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-12-08T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-24",
+       "measureId": "skinfold-thigh",
+       "value": 15,
+       "unit": "mm",
+       "date": "2026-12-08",
+       "source": "assessment",
+       "assessmentId": "a-1",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-12-08T15:00:00.000Z",
+       "editedAt": null
+      },
+      {
+       "entryId": "e-25",
+       "measureId": "body-fat-percentage",
+       "value": 14.9,
+       "unit": "percent",
+       "date": "2026-12-08",
+       "source": "estimated_from_skinfolds",
+       "assessmentId": "a-1",
+       "isGoalInitial": false,
+       "createdBy": "guilherme",
+       "createdAt": "2026-12-08T15:00:00.000Z",
+       "editedAt": null
+      }
+     ],
+     "targetValue": null
+    }
+   },
+   {
+    "caso": "um-registro",
+    "telas": [
+     "Progresso: umRegistro"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "measureId": "body-weight"
+    },
+    "result": {
+     "items": [
+      {
+       "entryId": "e-1",
+       "measureId": "body-weight",
+       "value": 85.4,
+       "unit": "kg",
+       "date": "2026-12-08",
+       "source": "manual",
+       "isGoalInitial": true,
+       "createdBy": "guilherme",
+       "createdAt": "2026-12-08T15:00:00.000Z",
+       "editedAt": null
+      }
+     ],
+     "targetValue": null
+    }
+   }
+  ],
+  "GetWorkout": [
+   {
+    "caso": "puxar-1",
+    "telas": [
+     "ExecucaoTreino: serie"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "workoutId": "w-pull-1"
+    },
+    "result": {
+     "workoutId": "w-pull-1",
+     "memberId": "guilherme",
+     "name": "Puxar 1",
+     "estimatedMinutes": 58,
+     "estimatedMinutesSource": "calculated",
+     "exercises": [
+      {
+       "exerciseId": "pull-up",
+       "sets": [
+        {
+         "reps": 8
+        },
+        {
+         "reps": 8
+        },
+        {
+         "reps": 6
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Barra fixa",
+       "logType": "reps",
+       "equipment": "bodyweight"
+      },
+      {
+       "exerciseId": "barbell-bent-over-row",
+       "sets": [
+        {
+         "reps": 13,
+         "loadKg": 40
+        },
+        {
+         "reps": 9,
+         "loadKg": 40
+        },
+        {
+         "reps": 11,
+         "loadKg": 40
+        },
+        {
+         "reps": 11,
+         "loadKg": 40
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Remada curvada com barra",
+       "logType": "weight_reps",
+       "equipment": "barbell"
+      },
+      {
+       "exerciseId": "lat-pulldown",
+       "sets": [
+        {
+         "reps": 12,
+         "loadKg": 50
+        },
+        {
+         "reps": 10,
+         "loadKg": 50
+        },
+        {
+         "reps": 10,
+         "loadKg": 50
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Puxada na polia",
+       "logType": "weight_reps",
+       "equipment": "cable"
+      },
+      {
+       "exerciseId": "one-arm-dumbbell-row",
+       "sets": [
+        {
+         "reps": 12,
+         "loadKg": 22
+        },
+        {
+         "reps": 12,
+         "loadKg": 22
+        },
+        {
+         "reps": 12,
+         "loadKg": 22
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Remada unilateral com halter",
+       "logType": "weight_reps",
+       "equipment": "dumbbell_single"
+      },
+      {
+       "exerciseId": "dumbbell-pullover",
+       "sets": [
+        {
+         "reps": 12,
+         "loadKg": 14
+        },
+        {
+         "reps": 12,
+         "loadKg": 14
+        },
+        {
+         "reps": 12,
+         "loadKg": 14
+        },
+        {
+         "reps": 10,
+         "loadKg": 14
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Pullover com halter",
+       "logType": "weight_reps",
+       "equipment": "dumbbell_pair"
+      },
+      {
+       "exerciseId": "barbell-curl",
+       "sets": [
+        {
+         "reps": 10,
+         "loadKg": 25
+        },
+        {
+         "reps": 10,
+         "loadKg": 25
+        },
+        {
+         "reps": 10,
+         "loadKg": 25
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Rosca direta",
+       "logType": "weight_reps",
+       "equipment": "barbell"
+      },
+      {
+       "exerciseId": "hammer-curl",
+       "sets": [
+        {
+         "reps": 12,
+         "loadKg": 12
+        },
+        {
+         "reps": 12,
+         "loadKg": 12
+        },
+        {
+         "reps": 12,
+         "loadKg": 12
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Rosca martelo",
+       "logType": "weight_reps",
+       "equipment": "dumbbell_pair"
+      }
+     ],
+     "copiedFrom": null,
+     "updatedAt": "2026-11-20T10:30:00.000Z"
+    }
+   },
+   {
+    "caso": "pernas-1",
+    "telas": [
+     "TreinosPlano: dia, acoes, series, trocar, removido"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "workoutId": "w-legs-1"
+    },
+    "result": {
+     "workoutId": "w-legs-1",
+     "memberId": "guilherme",
+     "name": "Pernas 1",
+     "estimatedMinutes": 62,
+     "estimatedMinutesSource": "calculated",
+     "exercises": [
+      {
+       "exerciseId": "back-squat",
+       "sets": [
+        {
+         "reps": 10,
+         "loadKg": 60
+        },
+        {
+         "reps": 8,
+         "loadKg": 70
+        },
+        {
+         "reps": 8,
+         "loadKg": 75
+        },
+        {
+         "reps": 6,
+         "loadKg": 80
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Agachamento livre",
+       "logType": "weight_reps",
+       "equipment": "barbell"
+      },
+      {
+       "exerciseId": "leg-press-45",
+       "sets": [
+        {
+         "reps": 12,
+         "loadKg": 150
+        },
+        {
+         "reps": 12,
+         "loadKg": 150
+        },
+        {
+         "reps": 12,
+         "loadKg": 150
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Leg press 45°",
+       "logType": "weight_reps",
+       "equipment": "machine"
+      },
+      {
+       "exerciseId": "leg-extension",
+       "sets": [
+        {
+         "reps": 12,
+         "loadKg": 45
+        },
+        {
+         "reps": 12,
+         "loadKg": 45
+        },
+        {
+         "reps": 12,
+         "loadKg": 45
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Cadeira extensora",
+       "logType": "weight_reps",
+       "equipment": "machine"
+      },
+      {
+       "exerciseId": "lying-leg-curl",
+       "sets": [
+        {
+         "reps": 12,
+         "loadKg": 35
+        },
+        {
+         "reps": 12,
+         "loadKg": 35
+        },
+        {
+         "reps": 12,
+         "loadKg": 35
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Mesa flexora",
+       "logType": "weight_reps",
+       "equipment": "machine"
+      },
+      {
+       "exerciseId": "barbell-hip-thrust",
+       "sets": [
+        {
+         "reps": 10,
+         "loadKg": 60
+        },
+        {
+         "reps": 10,
+         "loadKg": 60
+        },
+        {
+         "reps": 10,
+         "loadKg": 60
+        }
+       ],
+       "restSeconds": 90,
+       "supersetGroup": 1,
+       "exerciseName": "Elevação pélvica com barra",
+       "logType": "weight_reps",
+       "equipment": "barbell"
+      },
+      {
+       "exerciseId": "crunch",
+       "sets": [
+        {
+         "reps": 15
+        },
+        {
+         "reps": 15
+        },
+        {
+         "reps": 15
+        }
+       ],
+       "restSeconds": 90,
+       "supersetGroup": 1,
+       "exerciseName": "Abdominal supra",
+       "logType": "reps",
+       "equipment": "bodyweight"
+      },
+      {
+       "exerciseId": "standing-calf-raise",
+       "sets": [
+        {
+         "reps": 15,
+         "loadKg": 50
+        },
+        {
+         "reps": 15,
+         "loadKg": 50
+        },
+        {
+         "reps": 15,
+         "loadKg": 50
+        },
+        {
+         "reps": 15,
+         "loadKg": 50
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Panturrilha em pé",
+       "logType": "weight_reps",
+       "equipment": "machine"
+      }
+     ],
+     "copiedFrom": null,
+     "updatedAt": "2026-11-20T10:30:00.000Z"
+    }
+   },
+   {
+    "caso": "marina-a",
+    "telas": [
+     "TreinosPlano: planoSemanal"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "workoutId": "w-marina-a"
+    },
+    "result": {
+     "workoutId": "w-marina-a",
+     "memberId": "marina",
+     "name": "A — Peito e tríceps",
+     "estimatedMinutes": 50,
+     "estimatedMinutesSource": "calculated",
+     "exercises": [
+      {
+       "exerciseId": "barbell-bench-press",
+       "sets": [
+        {
+         "reps": 10,
+         "loadKg": 30
+        },
+        {
+         "reps": 10,
+         "loadKg": 30
+        },
+        {
+         "reps": 10,
+         "loadKg": 30
+        },
+        {
+         "reps": 10,
+         "loadKg": 30
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Supino reto com barra",
+       "logType": "weight_reps",
+       "equipment": "barbell"
+      },
+      {
+       "exerciseId": "dumbbell-fly",
+       "sets": [
+        {
+         "reps": 12,
+         "loadKg": 8
+        },
+        {
+         "reps": 12,
+         "loadKg": 8
+        },
+        {
+         "reps": 12,
+         "loadKg": 8
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Crucifixo com halteres",
+       "logType": "weight_reps",
+       "equipment": "dumbbell_pair"
+      },
+      {
+       "exerciseId": "seated-dumbbell-shoulder-press",
+       "sets": [
+        {
+         "reps": 12,
+         "loadKg": 10
+        },
+        {
+         "reps": 12,
+         "loadKg": 10
+        },
+        {
+         "reps": 12,
+         "loadKg": 10
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Desenvolvimento com halteres",
+       "logType": "weight_reps",
+       "equipment": "dumbbell_pair"
+      },
+      {
+       "exerciseId": "lateral-raise",
+       "sets": [
+        {
+         "reps": 12,
+         "loadKg": 5
+        },
+        {
+         "reps": 12,
+         "loadKg": 5
+        },
+        {
+         "reps": 12,
+         "loadKg": 5
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Elevação lateral",
+       "logType": "weight_reps",
+       "equipment": "dumbbell_pair"
+      },
+      {
+       "exerciseId": "triceps-rope-pushdown",
+       "sets": [
+        {
+         "reps": 12,
+         "loadKg": 20
+        },
+        {
+         "reps": 12,
+         "loadKg": 20
+        },
+        {
+         "reps": 12,
+         "loadKg": 20
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Tríceps corda",
+       "logType": "weight_reps",
+       "equipment": "cable"
+      }
+     ],
+     "copiedFrom": null,
+     "updatedAt": "2026-11-20T10:30:00.000Z"
+    }
+   },
+   {
+    "caso": "theo-a",
+    "telas": [
+     "TreinosPlano: dependente"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "workoutId": "w-theo-a"
+    },
+    "result": {
+     "workoutId": "w-theo-a",
+     "memberId": "theo",
+     "name": "Corpo todo A",
+     "estimatedMinutes": 30,
+     "estimatedMinutesSource": "calculated",
+     "exercises": [
+      {
+       "exerciseId": "goblet-squat",
+       "sets": [
+        {
+         "reps": 12,
+         "loadKg": 8
+        },
+        {
+         "reps": 12,
+         "loadKg": 8
+        },
+        {
+         "reps": 12,
+         "loadKg": 8
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Agachamento goblet",
+       "logType": "weight_reps",
+       "equipment": "dumbbell_single"
+      },
+      {
+       "exerciseId": "push-up",
+       "sets": [
+        {
+         "reps": 10
+        },
+        {
+         "reps": 10
+        },
+        {
+         "reps": 10
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Flexão de braços",
+       "logType": "reps",
+       "equipment": "bodyweight"
+      },
+      {
+       "exerciseId": "one-arm-dumbbell-row",
+       "sets": [
+        {
+         "reps": 12,
+         "loadKg": 6
+        },
+        {
+         "reps": 12,
+         "loadKg": 6
+        },
+        {
+         "reps": 12,
+         "loadKg": 6
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Remada unilateral com halter",
+       "logType": "weight_reps",
+       "equipment": "dumbbell_single"
+      },
+      {
+       "exerciseId": "plank",
+       "sets": [
+        {
+         "durationSeconds": 30
+        },
+        {
+         "durationSeconds": 30
+        },
+        {
+         "durationSeconds": 30
+        }
+       ],
+       "restSeconds": 90,
+       "exerciseName": "Prancha",
+       "logType": "duration",
+       "equipment": "bodyweight"
+      }
+     ],
+     "copiedFrom": "w-full-g",
+     "updatedAt": "2026-11-20T10:30:00.000Z"
+    }
+   }
+  ],
+  "GetWorkoutPlan": [
+   {
+    "caso": "guilherme-ciclo",
+    "telas": [
+     "TreinosPlano: visaoGeral, copiar"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "active": {
+      "planId": "p-ppl",
+      "name": "Empurrar, puxar e pernas",
+      "model": "cycle",
+      "cycle": [
+       {
+        "workoutId": "w-push-1"
+       },
+       {
+        "workoutId": "w-pull-1"
+       },
+       {
+        "workoutId": "w-legs-1"
+       },
+       {
+        "workoutId": null
+       },
+       {
+        "workoutId": "w-push-2"
+       },
+       {
+        "workoutId": "w-pull-2"
+       },
+       {
+        "workoutId": "w-legs-2"
+       },
+       {
+        "workoutId": null
+       }
+      ]
+     },
+     "next": {
+      "position": 1,
+      "workoutId": "w-pull-1",
+      "workoutName": "Puxar 1",
+      "restSuggestedBefore": 0
+     },
+     "inactivePlans": []
+    }
+   },
+   {
+    "caso": "marina-semanal",
+    "telas": [
+     "TreinosPlano: planoSemanal"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "marina"
+    },
+    "result": {
+     "active": {
+      "planId": "p-marina",
+      "name": "Semana ABC",
+      "model": "weekly",
+      "days": [
+       {
+        "weekday": "mon",
+        "workoutId": "w-marina-a",
+        "time": "18:00"
+       },
+       {
+        "weekday": "wed",
+        "workoutId": "w-marina-b",
+        "time": "18:00"
+       },
+       {
+        "weekday": "fri",
+        "workoutId": "w-marina-c",
+        "time": "18:00"
+       }
+      ]
+     },
+     "next": {
+      "weekday": "wed",
+      "workoutId": "w-marina-b",
+      "workoutName": "B — Pernas e glúteos"
+     },
+     "inactivePlans": []
+    }
+   },
+   {
+    "caso": "theo",
+    "telas": [
+     "TreinosPlano: dependente"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "theo"
+    },
+    "result": {
+     "active": {
+      "planId": "p-theo",
+      "name": "Corpo todo",
+      "model": "cycle",
+      "cycle": [
+       {
+        "workoutId": "w-theo-a"
+       },
+       {
+        "workoutId": "w-theo-b"
+       },
+       {
+        "workoutId": null
+       }
+      ]
+     },
+     "next": {
+      "position": 0,
+      "workoutId": "w-theo-a",
+      "workoutName": "Corpo todo A",
+      "restSuggestedBefore": 1
+     },
+     "inactivePlans": []
+    }
+   },
+   {
+    "caso": "vazio",
+    "telas": [
+     "TreinosPlano: vazio"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "active": null,
+     "next": null,
+     "inactivePlans": []
+    }
+   }
+  ],
+  "GetWorkoutSessionSummary": [
+   {
+    "caso": "completo",
+    "telas": [
+     "ResumoTreino: resumo, salvo, descartar, semRede"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "sessionId": "s-resumo"
+    },
+    "result": {
+     "sessionId": "s-resumo",
+     "memberId": "guilherme",
+     "workoutName": "Puxar 1",
+     "performedAt": "2026-12-08T22:42:00.000Z",
+     "durationMinutes": 58,
+     "setCount": 21,
+     "volumeKg": 6748.0,
+     "musclesPrimary": [
+      "back",
+      "chest",
+      "biceps",
+      "triceps"
+     ],
+     "musclesSecondary": [
+      "forearms"
+     ],
+     "records": [
+      {
+       "exerciseId": "pull-up",
+       "exerciseName": "Barra fixa",
+       "kind": "max_reps",
+       "value": 7,
+       "unit": "reps",
+       "sessionId": "s-resumo",
+       "achievedAt": "2026-12-08T22:42:00.000Z"
+      },
+      {
+       "exerciseId": "dumbbell-pullover",
+       "exerciseName": "Pullover com halter",
+       "kind": "max_reps",
+       "value": 14,
+       "unit": "reps",
+       "sessionId": "s-resumo",
+       "achievedAt": "2026-12-08T22:42:00.000Z"
+      }
+     ],
+     "exercises": [
+      {
+       "exerciseId": "pull-up",
+       "exerciseName": "Barra fixa",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 6,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 1,
+         "reps": 5,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 2,
+         "reps": 7,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        }
+       ],
+       "restSeconds": 120
+      },
+      {
+       "exerciseId": "seated-cable-row",
+       "exerciseName": "Remada baixa no cabo",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 10,
+         "loadKg": 50,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 1,
+         "reps": 10,
+         "loadKg": 50,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 2,
+         "reps": 9,
+         "loadKg": 50,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        }
+       ],
+       "restSeconds": 90
+      },
+      {
+       "exerciseId": "one-arm-dumbbell-row",
+       "exerciseName": "Remada unilateral com halter",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 10,
+         "loadKg": 22,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 1,
+         "reps": 10,
+         "loadKg": 22,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 2,
+         "reps": 10,
+         "loadKg": 22,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        }
+       ],
+       "restSeconds": 60
+      },
+      {
+       "exerciseId": "dumbbell-pullover",
+       "exerciseName": "Pullover com halter",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 14,
+         "loadKg": 14,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 1,
+         "reps": 12,
+         "loadKg": 14,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 2,
+         "reps": 12,
+         "loadKg": 14,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        }
+       ],
+       "restSeconds": 60
+      },
+      {
+       "exerciseId": "lat-pulldown",
+       "exerciseName": "Puxada na polia",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 12,
+         "loadKg": 56,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 1,
+         "reps": 12,
+         "loadKg": 56,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 2,
+         "reps": 10,
+         "loadKg": 60,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        }
+       ],
+       "restSeconds": 60
+      },
+      {
+       "exerciseId": "barbell-curl",
+       "exerciseName": "Rosca direta",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 12,
+         "loadKg": 25,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 1,
+         "reps": 10,
+         "loadKg": 26,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 2,
+         "reps": 10,
+         "loadKg": 26,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        }
+       ],
+       "restSeconds": 60,
+       "supersetGroup": 1
+      },
+      {
+       "exerciseId": "triceps-rope-pushdown",
+       "exerciseName": "Tríceps corda",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 12,
+         "loadKg": 22.5,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 1,
+         "reps": 12,
+         "loadKg": 22.5,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 2,
+         "reps": 12,
+         "loadKg": 22.5,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        }
+       ],
+       "restSeconds": 90,
+       "supersetGroup": 1
+      }
+     ]
+    }
+   },
+   {
+    "caso": "incompleto",
+    "telas": [
+     "ResumoTreino: incompleto"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "sessionId": "s-incompleto"
+    },
+    "result": {
+     "sessionId": "s-incompleto",
+     "memberId": "guilherme",
+     "workoutName": "Puxar 1",
+     "performedAt": "2026-12-08T22:42:00.000Z",
+     "durationMinutes": 58,
+     "setCount": 18,
+     "volumeKg": 5938,
+     "musclesPrimary": [
+      "back",
+      "chest",
+      "biceps"
+     ],
+     "musclesSecondary": [
+      "forearms",
+      "triceps"
+     ],
+     "records": [],
+     "exercises": [
+      {
+       "exerciseId": "pull-up",
+       "exerciseName": "Barra fixa",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 6,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 1,
+         "reps": 5,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 2,
+         "reps": 7,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        }
+       ],
+       "restSeconds": 120
+      },
+      {
+       "exerciseId": "seated-cable-row",
+       "exerciseName": "Remada baixa no cabo",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 10,
+         "loadKg": 50,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 1,
+         "reps": 10,
+         "loadKg": 50,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 2,
+         "reps": 9,
+         "loadKg": 50,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        }
+       ],
+       "restSeconds": 90
+      },
+      {
+       "exerciseId": "one-arm-dumbbell-row",
+       "exerciseName": "Remada unilateral com halter",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 10,
+         "loadKg": 22,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 1,
+         "reps": 10,
+         "loadKg": 22,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 2,
+         "reps": 10,
+         "loadKg": 22,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        }
+       ],
+       "restSeconds": 60
+      },
+      {
+       "exerciseId": "dumbbell-pullover",
+       "exerciseName": "Pullover com halter",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 14,
+         "loadKg": 14,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 1,
+         "reps": 12,
+         "loadKg": 14,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 2,
+         "reps": 12,
+         "loadKg": 14,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        }
+       ],
+       "restSeconds": 60
+      },
+      {
+       "exerciseId": "lat-pulldown",
+       "exerciseName": "Puxada na polia",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 12,
+         "loadKg": 56,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 1,
+         "reps": 12,
+         "loadKg": 56,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 2,
+         "reps": 10,
+         "loadKg": 60,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        }
+       ],
+       "restSeconds": 60
+      },
+      {
+       "exerciseId": "barbell-curl",
+       "exerciseName": "Rosca direta",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 12,
+         "loadKg": 25,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 1,
+         "reps": 10,
+         "loadKg": 26,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        },
+        {
+         "setIndex": 2,
+         "reps": 10,
+         "loadKg": 26,
+         "completedAt": "2026-12-08T22:37:00.000Z"
+        }
+       ],
+       "restSeconds": 60,
+       "supersetGroup": 1
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-livre",
+    "telas": [
+     "ResumoTreino: livre"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "sessionId": "s-livre-resumo"
+    },
+    "result": {
+     "sessionId": "s-livre-resumo",
+     "memberId": "guilherme",
+     "workoutName": null,
+     "performedAt": "2026-12-08T22:42:00.000Z",
+     "durationMinutes": 24,
+     "setCount": 6,
+     "volumeKg": 1660,
+     "musclesPrimary": [
+      "chest"
+     ],
+     "musclesSecondary": [
+      "shoulders",
+      "triceps"
+     ],
+     "records": [],
+     "exercises": [
+      {
+       "exerciseId": "incline-dumbbell-press",
+       "exerciseName": "Supino inclinado com halteres",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 10,
+         "loadKg": 20,
+         "completedAt": "2026-12-08T22:39:00.000Z"
+        },
+        {
+         "setIndex": 1,
+         "reps": 10,
+         "loadKg": 20,
+         "completedAt": "2026-12-08T22:39:00.000Z"
+        },
+        {
+         "setIndex": 2,
+         "reps": 8,
+         "loadKg": 20,
+         "completedAt": "2026-12-08T22:39:00.000Z"
+        }
+       ],
+       "restSeconds": 90
+      },
+      {
+       "exerciseId": "cable-crossover",
+       "exerciseName": "Crucifixo no cabo",
+       "sets": [
+        {
+         "setIndex": 0,
+         "reps": 12,
+         "loadKg": 15,
+         "completedAt": "2026-12-08T22:39:00.000Z"
+        },
+        {
+         "setIndex": 1,
+         "reps": 12,
+         "loadKg": 15,
+         "completedAt": "2026-12-08T22:39:00.000Z"
+        },
+        {
+         "setIndex": 2,
+         "reps": 12,
+         "loadKg": 15,
+         "completedAt": "2026-12-08T22:39:00.000Z"
+        }
+       ],
+       "restSeconds": 60
+      }
+     ]
+    }
+   }
+  ],
+  "ListBodyAssessments": [
+   {
+    "caso": "guilherme",
+    "telas": [
+     "AvaliacaoCorporal: resultado"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "items": [
+      {
+       "assessmentId": "a-1",
+       "date": "2026-12-08",
+       "protocolId": "jackson-pollock-3-male",
+       "measureCount": 3,
+       "estimatedBodyFatPercent": 14.9
+      }
+     ]
+    }
+   },
+   {
+    "caso": "vazio",
+    "telas": [
+     "AvaliacaoCorporal: protocolo"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "marina"
+    },
+    "result": {
+     "items": []
+    }
+   }
+  ],
+  "ListGoals": [
+   {
+    "caso": "ativos",
+    "telas": [
+     "Objetivos: lista, alvoAtingido"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "status": "active"
+    },
+    "result": {
+     "items": [
+      {
+       "goalId": "g-weight",
+       "memberId": "guilherme",
+       "type": "body_weight",
+       "measureId": "body-weight",
+       "performanceName": null,
+       "unit": "kg",
+       "title": "Chegar a 78 kg",
+       "initialValue": 86,
+       "targetValue": 78,
+       "currentValue": 81.4,
+       "direction": "decrease",
+       "percentComplete": 58,
+       "remaining": 3.4,
+       "deadline": "2027-03-31",
+       "status": "active",
+       "targetReached": false,
+       "entryCount": 10,
+       "createdAt": "2026-10-06T15:00:00.000Z",
+       "statusChangedAt": "2026-10-06T15:00:00.000Z"
+      },
+      {
+       "goalId": "g-swim1500",
+       "memberId": "guilherme",
+       "type": "performance",
+       "measureId": null,
+       "performanceName": "Nadar 1.500 m",
+       "unit": "min",
+       "title": "Nadar 1.500 m em 30 min",
+       "initialValue": 38,
+       "targetValue": 30,
+       "currentValue": 33.5,
+       "direction": "decrease",
+       "percentComplete": 56,
+       "remaining": 3.5,
+       "deadline": null,
+       "status": "active",
+       "targetReached": false,
+       "entryCount": 3,
+       "createdAt": "2026-09-15T15:00:00.000Z",
+       "statusChangedAt": "2026-09-15T15:00:00.000Z"
+      },
+      {
+       "goalId": "g-waist",
+       "memberId": "guilherme",
+       "type": "body_measure",
+       "measureId": "circumference-waist",
+       "performanceName": null,
+       "unit": "cm",
+       "title": "Reduzir a cintura para 86 cm",
+       "initialValue": 90.5,
+       "targetValue": 86,
+       "currentValue": 90.5,
+       "direction": "decrease",
+       "percentComplete": 0,
+       "remaining": 4.5,
+       "deadline": "2027-02-28",
+       "status": "active",
+       "targetReached": false,
+       "entryCount": 1,
+       "createdAt": "2026-12-03T15:00:00.000Z",
+       "statusChangedAt": "2026-12-03T15:00:00.000Z"
+      },
+      {
+       "goalId": "g-swim2k",
+       "memberId": "guilherme",
+       "type": "performance",
+       "measureId": null,
+       "performanceName": "Nado contínuo",
+       "unit": "m",
+       "title": "Nadar 2 km contínuos",
+       "initialValue": 1200,
+       "targetValue": 2000,
+       "currentValue": 2000,
+       "direction": "increase",
+       "percentComplete": 100,
+       "remaining": 0,
+       "deadline": null,
+       "status": "active",
+       "targetReached": true,
+       "entryCount": 3,
+       "createdAt": "2026-09-01T15:00:00.000Z",
+       "statusChangedAt": "2026-09-01T15:00:00.000Z"
+      }
+     ]
+    }
+   },
+   {
+    "caso": "concluidos",
+    "telas": [
+     "Objetivos: concluidos"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "status": "completed"
+    },
+    "result": {
+     "items": [
+      {
+       "goalId": "g-weight82",
+       "memberId": "guilherme",
+       "type": "body_weight",
+       "measureId": "body-weight",
+       "performanceName": null,
+       "unit": "kg",
+       "title": "Chegar a 82 kg",
+       "initialValue": 84,
+       "targetValue": 82,
+       "currentValue": 81.9,
+       "direction": "decrease",
+       "percentComplete": 100,
+       "remaining": 0,
+       "deadline": null,
+       "status": "completed",
+       "targetReached": true,
+       "entryCount": 2,
+       "createdAt": "2026-06-02T15:00:00.000Z",
+       "statusChangedAt": "2026-11-20T15:00:00.000Z"
+      }
+     ]
+    }
+   },
+   {
+    "caso": "arquivados",
+    "telas": [
+     "Objetivos: arquivados"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "status": "archived"
+    },
+    "result": {
+     "items": [
+      {
+       "goalId": "g-bench",
+       "memberId": "guilherme",
+       "type": "performance",
+       "measureId": null,
+       "performanceName": "Supino",
+       "unit": "kg",
+       "title": "Supino com 80 kg",
+       "initialValue": 60,
+       "targetValue": 80,
+       "currentValue": 70,
+       "direction": "increase",
+       "percentComplete": 50,
+       "remaining": 10,
+       "deadline": null,
+       "status": "archived",
+       "targetReached": false,
+       "entryCount": 2,
+       "createdAt": "2026-05-10T15:00:00.000Z",
+       "statusChangedAt": "2026-10-02T15:00:00.000Z"
+      }
+     ]
+    }
+   },
+   {
+    "caso": "theo",
+    "telas": [
+     "Objetivos: dependente"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "theo",
+     "status": "active"
+    },
+    "result": {
+     "items": [
+      {
+       "goalId": "g-theo-swim",
+       "memberId": "theo",
+       "type": "performance",
+       "measureId": null,
+       "performanceName": "Nado contínuo",
+       "unit": "m",
+       "title": "Nadar 50 m contínuos",
+       "initialValue": 25,
+       "targetValue": 50,
+       "currentValue": 35,
+       "direction": "increase",
+       "percentComplete": 40,
+       "remaining": 15,
+       "deadline": null,
+       "status": "active",
+       "targetReached": false,
+       "entryCount": 4,
+       "createdAt": "2026-10-18T15:00:00.000Z",
+       "statusChangedAt": "2026-10-18T15:00:00.000Z"
+      }
+     ]
+    }
+   },
+   {
+    "caso": "vazio",
+    "telas": [
+     "Objetivos: vazio"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "marina",
+     "status": "active"
+    },
+    "result": {
+     "items": []
+    }
+   }
+  ],
+  "ListPersonalRecords": [
+   {
+    "caso": "pullover",
+    "telas": [
+     "BibliotecaExercicios: historico"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "exerciseId": "dumbbell-pullover"
+    },
+    "result": {
+     "items": [
+      {
+       "exerciseId": "dumbbell-pullover",
+       "exerciseName": "Pullover com halter",
+       "kind": "max_load",
+       "value": 14,
+       "unit": "kg",
+       "sessionId": "s-pv4",
+       "achievedAt": "2026-11-25T10:30:00.000Z"
+      },
+      {
+       "exerciseId": "dumbbell-pullover",
+       "exerciseName": "Pullover com halter",
+       "kind": "max_estimated_1rm",
+       "value": 19.5,
+       "unit": "kg",
+       "sessionId": "s-pull1",
+       "achievedAt": "2026-12-02T10:30:00.000Z"
+      },
+      {
+       "exerciseId": "dumbbell-pullover",
+       "exerciseName": "Pullover com halter",
+       "kind": "max_reps",
+       "value": 12,
+       "unit": "reps",
+       "sessionId": "s-pull1",
+       "achievedAt": "2026-12-02T10:30:00.000Z"
+      },
+      {
+       "exerciseId": "dumbbell-pullover",
+       "exerciseName": "Pullover com halter",
+       "kind": "max_session_volume",
+       "value": 1288,
+       "unit": "kg",
+       "sessionId": "s-pull1",
+       "achievedAt": "2026-12-02T10:30:00.000Z"
+      }
+     ]
+    }
+   }
+  ],
+  "ListWorkouts": [
+   {
+    "caso": "guilherme",
+    "telas": [
+     "TreinosPlano: visaoGeral, editarTreino, excluirTreino"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "items": [
+      {
+       "workoutId": "w-push-1",
+       "name": "Empurrar 1",
+       "exerciseCount": 8,
+       "estimatedMinutes": 65,
+       "lastSessionAt": "2026-12-07T10:30:00.000Z",
+       "inActivePlan": true
+      },
+      {
+       "workoutId": "w-pull-1",
+       "name": "Puxar 1",
+       "exerciseCount": 7,
+       "estimatedMinutes": 58,
+       "lastSessionAt": "2026-12-02T10:30:00.000Z",
+       "inActivePlan": true
+      },
+      {
+       "workoutId": "w-legs-1",
+       "name": "Pernas 1",
+       "exerciseCount": 7,
+       "estimatedMinutes": 62,
+       "lastSessionAt": "2026-12-03T10:30:00.000Z",
+       "inActivePlan": true
+      },
+      {
+       "workoutId": "w-push-2",
+       "name": "Empurrar 2",
+       "exerciseCount": 7,
+       "estimatedMinutes": 61,
+       "lastSessionAt": "2026-12-04T10:30:00.000Z",
+       "inActivePlan": true
+      },
+      {
+       "workoutId": "w-pull-2",
+       "name": "Puxar 2",
+       "exerciseCount": 7,
+       "estimatedMinutes": 60,
+       "lastSessionAt": "2026-12-05T10:30:00.000Z",
+       "inActivePlan": true
+      },
+      {
+       "workoutId": "w-legs-2",
+       "name": "Pernas 2",
+       "exerciseCount": 6,
+       "estimatedMinutes": 55,
+       "lastSessionAt": "2026-12-06T10:30:00.000Z",
+       "inActivePlan": true
+      }
+     ],
+     "nextToken": null
+    }
+   },
+   {
+    "caso": "marina",
+    "telas": [
+     "TreinosPlano: planoSemanal"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "marina"
+    },
+    "result": {
+     "items": [
+      {
+       "workoutId": "w-marina-a",
+       "name": "A — Peito e tríceps",
+       "exerciseCount": 5,
+       "estimatedMinutes": 50,
+       "lastSessionAt": "2026-12-07T21:30:00.000Z",
+       "inActivePlan": true
+      },
+      {
+       "workoutId": "w-marina-b",
+       "name": "B — Pernas e glúteos",
+       "exerciseCount": 5,
+       "estimatedMinutes": 55,
+       "lastSessionAt": "2026-12-02T21:30:00.000Z",
+       "inActivePlan": true
+      },
+      {
+       "workoutId": "w-marina-c",
+       "name": "C — Costas e ombros",
+       "exerciseCount": 5,
+       "estimatedMinutes": 50,
+       "lastSessionAt": "2026-12-04T21:30:00.000Z",
+       "inActivePlan": true
+      }
+     ],
+     "nextToken": null
+    }
+   },
+   {
+    "caso": "theo",
+    "telas": [
+     "TreinosPlano: dependente"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "theo"
+    },
+    "result": {
+     "items": [
+      {
+       "workoutId": "w-theo-a",
+       "name": "Corpo todo A",
+       "exerciseCount": 4,
+       "estimatedMinutes": 30,
+       "lastSessionAt": "2026-12-03T10:30:00.000Z",
+       "inActivePlan": true
+      },
+      {
+       "workoutId": "w-theo-b",
+       "name": "Corpo todo B",
+       "exerciseCount": 4,
+       "estimatedMinutes": 30,
+       "lastSessionAt": "2026-12-05T10:30:00.000Z",
+       "inActivePlan": true
+      }
+     ],
+     "nextToken": null
+    }
+   },
+   {
+    "caso": "vazio",
+    "telas": [
+     "TreinosPlano: vazio, criarPlano, copiarDe"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "items": [],
+     "nextToken": null
+    }
+   }
+  ],
+  "SearchExercises": [
+   {
+    "caso": "remada",
+    "telas": [
+     "BibliotecaExercicios: lista"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "text": "remada",
+     "locale": "pt-BR"
+    },
+    "result": {
+     "items": [
+      {
+       "exerciseId": "one-arm-dumbbell-row",
+       "origin": "base",
+       "name": "Remada unilateral com halter",
+       "primaryMuscles": [
+        "back"
+       ],
+       "equipment": "dumbbell_single",
+       "logType": "weight_reps",
+       "lastUsedAt": "2026-12-07T11:30:00.000Z",
+       "secondaryMuscles": [
+        "biceps"
+       ]
+      },
+      {
+       "exerciseId": "barbell-bent-over-row",
+       "origin": "base",
+       "name": "Remada curvada com barra",
+       "primaryMuscles": [
+        "back"
+       ],
+       "equipment": "barbell",
+       "logType": "weight_reps",
+       "lastUsedAt": "2026-11-29T11:30:00.000Z",
+       "secondaryMuscles": [
+        "biceps",
+        "lower_back"
+       ]
+      },
+      {
+       "exerciseId": "seated-cable-row",
+       "origin": "base",
+       "name": "Remada baixa no cabo",
+       "primaryMuscles": [
+        "back"
+       ],
+       "equipment": "cable",
+       "logType": "weight_reps",
+       "lastUsedAt": "2026-11-29T10:30:00.000Z",
+       "secondaryMuscles": [
+        "biceps"
+       ]
+      },
+      {
+       "exerciseId": "fx-remada-invertida",
+       "origin": "family",
+       "name": "Remada invertida na mesa",
+       "primaryMuscles": [
+        "back"
+       ],
+       "equipment": "bodyweight",
+       "logType": "reps",
+       "lastUsedAt": "2026-11-25T10:30:00.000Z",
+       "secondaryMuscles": []
+      },
+      {
+       "exerciseId": "kettlebell-sumo-high-pull",
+       "origin": "base",
+       "name": "Puxada alta sumô com kettlebell",
+       "primaryMuscles": [
+        "shoulders"
+       ],
+       "equipment": "kettlebell",
+       "logType": "weight_reps",
+       "lastUsedAt": null,
+       "secondaryMuscles": [
+        "back",
+        "glutes",
+        "hamstrings",
+        "quadriceps"
+       ]
+      },
+      {
+       "exerciseId": "incline-bench-pull",
+       "origin": "base",
+       "name": "Remada aberta com halteres no banco inclinado",
+       "primaryMuscles": [
+        "back"
+       ],
+       "equipment": "dumbbell_pair",
+       "logType": "weight_reps",
+       "lastUsedAt": null,
+       "secondaryMuscles": [
+        "shoulders"
+       ]
+      },
+      {
+       "exerciseId": "kneeling-high-pulley-row",
+       "origin": "base",
+       "name": "Remada ajoelhado na polia alta",
+       "primaryMuscles": [
+        "back"
+       ],
+       "equipment": "cable",
+       "logType": "weight_reps",
+       "lastUsedAt": null,
+       "secondaryMuscles": [
+        "biceps"
+       ]
+      },
+      {
+       "exerciseId": "upright-barbell-row",
+       "origin": "base",
+       "name": "Remada alta com barra",
+       "primaryMuscles": [
+        "shoulders"
+       ],
+       "equipment": "barbell",
+       "logType": "weight_reps",
+       "lastUsedAt": null,
+       "secondaryMuscles": [
+        "back"
+       ]
+      },
+      {
+       "exerciseId": "upright-row-with-bands",
+       "origin": "base",
+       "name": "Remada alta com elástico",
+       "primaryMuscles": [
+        "shoulders"
+       ],
+       "equipment": "band",
+       "logType": "reps",
+       "lastUsedAt": null,
+       "secondaryMuscles": [
+        "back",
+        "biceps"
+       ]
+      },
+      {
+       "exerciseId": "standing-dumbbell-upright-row",
+       "origin": "base",
+       "name": "Remada alta com halteres",
+       "primaryMuscles": [
+        "shoulders"
+       ],
+       "equipment": "dumbbell_pair",
+       "logType": "weight_reps",
+       "lastUsedAt": null,
+       "secondaryMuscles": [
+        "back",
+        "biceps"
+       ]
+      }
+     ],
+     "nextToken": "pagina-2"
+    }
+   },
+   {
+    "caso": "costas-halteres",
+    "telas": [
+     "BibliotecaExercicios: filtro"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "muscle": "back",
+     "equipment": "dumbbell_pair",
+     "locale": "pt-BR"
+    },
+    "result": {
+     "items": [
+      {
+       "exerciseId": "dumbbell-pullover",
+       "origin": "base",
+       "name": "Pullover com halter",
+       "primaryMuscles": [
+        "back",
+        "chest"
+       ],
+       "equipment": "dumbbell_pair",
+       "logType": "weight_reps",
+       "lastUsedAt": "2026-12-07T10:30:00.000Z",
+       "secondaryMuscles": [
+        "triceps"
+       ]
+      },
+      {
+       "exerciseId": "cuban-press",
+       "origin": "base",
+       "name": "Desenvolvimento cubano",
+       "primaryMuscles": [
+        "shoulders"
+       ],
+       "equipment": "dumbbell_pair",
+       "logType": "weight_reps",
+       "lastUsedAt": null,
+       "secondaryMuscles": [
+        "back"
+       ]
+      },
+      {
+       "exerciseId": "side-laterals-to-front-raise",
+       "origin": "base",
+       "name": "Elevação lateral com elevação frontal",
+       "primaryMuscles": [
+        "shoulders"
+       ],
+       "equipment": "dumbbell_pair",
+       "logType": "weight_reps",
+       "lastUsedAt": null,
+       "secondaryMuscles": [
+        "back"
+       ]
+      },
+      {
+       "exerciseId": "dumbbell-scaption",
+       "origin": "base",
+       "name": "Elevação no plano da escápula com halteres",
+       "primaryMuscles": [
+        "shoulders"
+       ],
+       "equipment": "dumbbell_pair",
+       "logType": "weight_reps",
+       "lastUsedAt": null,
+       "secondaryMuscles": [
+        "back"
+       ]
+      },
+      {
+       "exerciseId": "incline-bench-pull",
+       "origin": "base",
+       "name": "Remada aberta com halteres no banco inclinado",
+       "primaryMuscles": [
+        "back"
+       ],
+       "equipment": "dumbbell_pair",
+       "logType": "weight_reps",
+       "lastUsedAt": null,
+       "secondaryMuscles": [
+        "shoulders"
+       ]
+      },
+      {
+       "exerciseId": "standing-dumbbell-upright-row",
+       "origin": "base",
+       "name": "Remada alta com halteres",
+       "primaryMuscles": [
+        "shoulders"
+       ],
+       "equipment": "dumbbell_pair",
+       "logType": "weight_reps",
+       "lastUsedAt": null,
+       "secondaryMuscles": [
+        "back",
+        "biceps"
+       ]
+      },
+      {
+       "exerciseId": "dumbbell-incline-row",
+       "origin": "base",
+       "name": "Remada com halteres no banco inclinado",
+       "primaryMuscles": [
+        "back"
+       ],
+       "equipment": "dumbbell_pair",
+       "logType": "weight_reps",
+       "lastUsedAt": null,
+       "secondaryMuscles": [
+        "biceps",
+        "forearms",
+        "shoulders"
+       ]
+      },
+      {
+       "exerciseId": "bent-over-two-dumbbell-row",
+       "origin": "base",
+       "name": "Remada curvada com halteres",
+       "primaryMuscles": [
+        "back"
+       ],
+       "equipment": "dumbbell_pair",
+       "logType": "weight_reps",
+       "lastUsedAt": null,
+       "secondaryMuscles": [
+        "biceps",
+        "shoulders"
+       ]
+      },
+      {
+       "exerciseId": "bent-over-two-dumbbell-row-with-palms-in",
+       "origin": "base",
+       "name": "Remada curvada com halteres e pegada neutra",
+       "primaryMuscles": [
+        "back"
+       ],
+       "equipment": "dumbbell_pair",
+       "logType": "weight_reps",
+       "lastUsedAt": null,
+       "secondaryMuscles": [
+        "biceps"
+       ]
+      },
+      {
+       "exerciseId": "middle-back-shrug",
+       "origin": "base",
+       "name": "Retração de escápulas no banco inclinado",
+       "primaryMuscles": [
+        "back"
+       ],
+       "equipment": "dumbbell_pair",
+       "logType": "weight_reps",
+       "lastUsedAt": null,
+       "secondaryMuscles": []
+      }
+     ],
+     "nextToken": null
+    }
+   },
+   {
+    "caso": "nada-encontrado",
+    "telas": [
+     "BibliotecaExercicios: vazio"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "text": "subida no caixote com barra",
+     "locale": "pt-BR"
+    },
+    "result": {
+     "items": [],
+     "nextToken": null
+    }
+   }
+  ]
+ },
+ "nomes_dos_cenarios": {
+  "$comment": "Nomes citados nos cenários dos RFs do módulo e que não aparecem nas respostas acima. São dados de exemplo, não textos de interface.",
+  "nomes": [
+   "Ana",
+   "Bruno",
+   "Pedro",
+   "Lia",
+   "Treino A — Peito e tríceps",
+   "Supino reto, 4 séries, 10 repetições, 60 kg",
+   "Prancha, 3 séries, 45 segundos",
+   "Supino reto, 60 kg",
+   "ABC com folga",
+   "Treino A, Treino B, Treino C, Folga, Treino A, Treino B, Treino C, Folga",
+   "4 × 13, 9, 11, 11",
+   "Corrida 5 km",
+   "Ganhar massa: 56 kg",
+   "Cintura em 86 cm"
+  ]
+ }
+}

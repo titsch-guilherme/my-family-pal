@@ -90,12 +90,14 @@ export interface SearchInput {
 /**
  * Search (RN-SAU-EXERCICIO-004, RN-SAU-TREINO-014, ADR-0076): name and synonyms by relevance (`rankByText`: the shared
  * algorithm of `@mfp/contracts/health/exercise-search`, the same the apps run, given by the application layer); muscle as primary or secondary; equipment. Without
- * text: used by the member (most recent first), then alphabetical. `similarTo` (swap) lists first the exercises with
- * the same primary muscle, then the same equipment.
+ * text: used by the member (most recent first), then alphabetical. `similarTo` (swap) without text follows the order
+ * of RN-SAU-TREINO-014 (`rankSwaps`, also shared with the apps); with text, the similarity (same primary muscle, then
+ * same equipment) still comes before the relevance.
  */
 export type RankByText = (items: ReadonlyArray<LibraryExercise>, text: string, used: ReadonlySet<string>, locale: Locale) => LibraryExercise[];
+export type RankSwaps = (items: ReadonlyArray<LibraryExercise>, source: LibraryExercise, locale: Locale) => LibraryExercise[];
 
-export const search = (all: ReadonlyArray<LibraryExercise>, input: SearchInput, locale: Locale, rankByText: RankByText): LibraryExercise[] => {
+export const search = (all: ReadonlyArray<LibraryExercise>, input: SearchInput, locale: Locale, rankByText: RankByText, rankSwaps: RankSwaps): LibraryExercise[] => {
   const filtered = all.filter(
     (e) =>
       (!input.muscle || e.primaryMuscles.includes(input.muscle) || e.secondaryMuscles.includes(input.muscle)) &&
@@ -117,6 +119,7 @@ export const search = (all: ReadonlyArray<LibraryExercise>, input: SearchInput, 
     return a.name.localeCompare(b.name, locale);
   };
   const text = input.text?.trim() ?? '';
+  if (input.similarTo && !text) return rankSwaps(filtered, input.similarTo, locale);
   const ranked = text
     ? rankByText(filtered, text, new Set(input.lastUsed.keys()), locale)
     : [...filtered].sort(byUse);
