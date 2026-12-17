@@ -248,6 +248,7 @@ struct World {
         let model = await w.loaded("m-guilherme")
         let c = try #require(model.state.value)
         #expect(c.own && FamilyRules.isOnlyAdmin(c.data.family, memberId: "m-guilherme"))
+        #expect(!c.actions.contains(.demoteSelf)) // the profile does not offer it
         #expect(!(await model.changeRole(.member)))
         #expect(model.actionError?.code == "last-admin")
     }
@@ -305,6 +306,7 @@ struct World {
         let w = World()
         let model = await w.loaded("m-guilherme")
         #expect(!(await model.leave()))
+        #expect(model.actionError?.code == "last-admin")
         #expect(await w.gateway.familyId(ofUser: "u-guilherme") == "f-1")
     }
 
