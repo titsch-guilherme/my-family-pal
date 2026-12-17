@@ -1,11 +1,11 @@
 [
   {
     "data": "2026-12-14",
-    "sha": "579cfc303",
+    "sha": "5eb217e1d",
     "completos": 0,
     "adiados": 0,
     "total": 14,
-    "cenarios_ok": 9,
+    "cenarios_ok": 43,
     "cenarios": 51,
     "capturas": 140,
     "relatorio": "2026-12-14-auditoria-dev.html"
