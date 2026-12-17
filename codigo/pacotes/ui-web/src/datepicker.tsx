@@ -7,6 +7,8 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Chip } from './health.tsx';
+import { useKeyboardOpen } from './keyboard.ts';
+import { useSheetDrag } from './sheet-drag.ts';
 import { useWindowSizeClass } from './window-size-class.ts';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
@@ -423,6 +425,15 @@ export function DateField({
     close();
   };
 
+  useKeyboardOpen();
+  useSheetDrag(sheetRef, {
+    enabled: open && presentation === 'sheet',
+    onClose: () => {
+      close();
+      return true;
+    },
+  });
+
   // Popover: a click outside closes it.
   useEffect(() => {
     if (!open || presentation !== 'popover') return undefined;
@@ -552,7 +563,7 @@ export function DateField({
                   {typing ? labels.calendar : labels.typeDate}
                 </button>
               </div>
-              {typing ? typingField : <div className="mfp-calendar">{calendarBody}</div>}
+              <div className="mfp-sheet__content">{typing ? typingField : <div className="mfp-calendar">{calendarBody}</div>}</div>
               <div className="mfp-sheet__actions">
                 <button
                   type="button"

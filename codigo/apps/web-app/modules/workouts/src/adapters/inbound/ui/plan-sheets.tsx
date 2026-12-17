@@ -94,7 +94,17 @@ export function SetsSheet(props: { readonly workout: Workout | null; readonly in
   const set = (i: number, patch: Partial<SetTarget>) => setSets((s) => s.map((x, j) => (j === i ? { ...x, ...patch } : x)));
   const later = sets.length > 1 ? list(sets.slice(1).map((_, i) => num(i + 2))) : '';
   return (
-    <Sheet open title={t.workouts.setsTitle(source.exerciseName)} onClose={props.onClose} closeLabel={t.common.close}>
+    <Sheet
+      open
+      title={t.workouts.setsTitle(source.exerciseName)}
+      onClose={props.onClose}
+      closeLabel={t.common.close}
+      actions={
+        <button type="button" className="mfp-button mfp-button--primary mfp-button--block" onClick={() => props.onDone({ ...edited, sets: edited.sets.map(clean) })}>
+          {t.common.done}
+        </button>
+      }
+    >
       <div className="tp-sets-sheet">
         <SetTable
           label={t.workouts.setsTable}
@@ -129,9 +139,6 @@ export function SetsSheet(props: { readonly workout: Workout | null; readonly in
         </SetTable>
         {weighted && sets.length > 1 ? <Checkbox label={t.workouts.applyToNext} description={t.workouts.applyToNextHelp(1, later)} checked={apply} onChange={(e) => setApply(e.target.checked)} /> : null}
         <Field label={t.workouts.restBetweenSets} unit={t.health.unitMinutes} inputMode="numeric" value={rest} onChange={(e) => setRest(e.target.value)} help={t.workouts.estimatedDuration(duration(minutes))} />
-        <button type="button" className="mfp-button mfp-button--primary mfp-button--block" onClick={() => props.onDone({ ...edited, sets: edited.sets.map(clean) })}>
-          {t.common.done}
-        </button>
       </div>
     </Sheet>
   );

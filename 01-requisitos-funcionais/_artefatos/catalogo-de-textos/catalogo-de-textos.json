@@ -14886,6 +14886,13 @@
         "web:workouts"
       ]
     },
+    "session.skipRestShort": {
+      "en-US": "Skip",
+      "pt-BR": "Pular",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
     "session.rest": {
       "en-US": "Rest",
       "pt-BR": "Descanso",
@@ -18989,6 +18996,27 @@
       "destinos": [
         "android:account",
         "ios:account",
+        "web:shell"
+      ]
+    },
+    "sheet.discardTitle": {
+      "en-US": "Discard what you typed?",
+      "pt-BR": "Descartar o que você digitou?",
+      "destinos": [
+        "web:shell"
+      ]
+    },
+    "sheet.keepEditing": {
+      "en-US": "Keep editing",
+      "pt-BR": "Continuar editando",
+      "destinos": [
+        "web:shell"
+      ]
+    },
+    "sheet.discard": {
+      "en-US": "Discard",
+      "pt-BR": "Descartar",
+      "destinos": [
         "web:shell"
       ]
     }

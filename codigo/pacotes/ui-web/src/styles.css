@@ -207,3 +207,44 @@ body,
 /* Skeleton with reduced motion (RF-APP-DADOS-001 C03): the shapes stand still also when the page sets it, not only the
    media query of mfp-components.css. */
 .mfp-skeleton--still .mfp-skeleton__shape { animation: none; }
+
+/* Sheet: handle, header and actions stay in place, what does not fit scrolls between them. The side padding belongs to
+   the scrolling content, so the focus ring of its fields is not cut. */
+.mfp-sheet__handle, .mfp-sheet__header, .mfp-sheet__illustration, .mfp-sheet__actions { flex: none; }
+.mfp-sheet__content {
+  display: flex; flex-direction: column; gap: var(--mfp-space-4); min-height: 0; overflow-y: auto;
+  margin: -4px calc(-1 * var(--mfp-space-5)); padding: 4px var(--mfp-space-5);
+}
+.mfp-sheet__content:empty { display: none; }
+.mfp-sheet__content > * { flex-shrink: 0; }
+/* A form whose submit button lives inside it: the row of buttons sticks to the bottom of the content. */
+.mfp-sheet__content [data-sheet-actions] { position: sticky; bottom: -4px; z-index: 1; padding-block: 4px; background: var(--mfp-bg-surface-raised); }
+.mfp-sheet__content:has([data-sheet-actions]) { scroll-padding-bottom: 72px; }
+.mfp-sheet, .mfp-sheet__content { overscroll-behavior: contain; }
+
+/* Keyboard (RF-APP-TELA-001, RF-APP-TELA-002): browsers shrink only the visual viewport when the on-screen keyboard
+   opens. keyboard.ts publishes the visible area; the app frame takes its place, so every ActionDock sits on the keyboard
+   and the body scrolls above it, and the overlays move up with it. The bottom safe area is under the keyboard. */
+[data-mfp-keyboard] #root { position: relative; top: var(--mfp-visible-top); height: var(--mfp-visible-height); }
+[data-mfp-keyboard] .mfp-action-dock { padding-bottom: var(--mfp-space-3); }
+[data-mfp-keyboard] .mfp-scrim { top: var(--mfp-visible-top); bottom: var(--mfp-visible-bottom); }
+[data-mfp-keyboard] .mfp-sheet { bottom: var(--mfp-visible-bottom); padding-bottom: var(--mfp-space-4); max-height: calc(var(--mfp-visible-height) - var(--mfp-space-2)); }
+[data-mfp-keyboard] .mfp-sheet--side { top: var(--mfp-visible-top); max-height: none; }
+[data-mfp-keyboard] .mfp-snackbar-host { margin-bottom: var(--mfp-visible-bottom); }
+[data-mfp-keyboard] :is(.mfp-field, .mfp-set-row, input, textarea) { scroll-margin-block: var(--mfp-space-2); }
+/* 200% font on a short screen: the body keeps room for one field and the whole pane (or sheet) scrolls to the action. */
+[data-mfp-keyboard] .mfp-pane { overflow-y: auto; }
+[data-mfp-keyboard] .mfp-pane > .mfp-screen__body { flex-shrink: 0; flex-basis: 0; min-height: 7.5rem; }
+[data-mfp-keyboard] .mfp-sheet__content:not(:empty) { min-height: 7.5rem; }
+
+/* RestTimer in one line while the keyboard is open (prototype TecladoEFolhas, `treinoTeclado`). */
+.mfp-rest-timer--compact { grid-template-columns: 1fr auto; padding: 8px var(--mfp-space-4); border-radius: 0; box-shadow: none; }
+.mfp-rest-timer--compact .mfp-rest-timer__center { display: flex; align-items: baseline; gap: 12px; text-align: start; }
+.mfp-rest-timer--compact .mfp-rest-timer__time { font-size: 24px; }
+.mfp-rest-timer--compact .mfp-rest-timer__adjust { min-height: 44px; }
+
+/* Skeleton ready shapes (component Skeleton, "Formatos prontos"). */
+.mfp-skeleton__head { display: flex; align-items: center; gap: var(--mfp-space-3); }
+.mfp-skeleton__card { display: flex; flex-direction: column; gap: var(--mfp-space-2); }
+.mfp-skeleton__shape--bubble { height: 56px; width: 70%; border-radius: var(--mfp-radius-lg); }
+.mfp-skeleton__shape--end { align-self: flex-end; }

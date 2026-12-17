@@ -132,6 +132,11 @@ export const PT_BR = {
     inviteAccept: 'Entrar com e-mail e aceitar',
     confirmedNoMatch: 'Seu e-mail está confirmado, mas a senha não confere. Peça um código para criar uma nova senha.',
   },
+  sheet: {
+    discardTitle: 'Descartar o que você digitou?',
+    keepEditing: 'Continuar editando',
+    discard: 'Descartar',
+  },
 };
 
 export type Texts = typeof PT_BR;
@@ -266,5 +271,10 @@ export const EN_US: Texts = {
     inviteSignIn: (inviter: string) => `Sign in to accept ${inviter}'s invite.`,
     inviteAccept: 'Sign in with e-mail and accept',
     confirmedNoMatch: 'Your e-mail is confirmed, but the password does not match. Ask for a code to create a new password.',
+  },
+  sheet: {
+    discardTitle: 'Discard what you typed?',
+    keepEditing: 'Keep editing',
+    discard: 'Discard',
   },
 };

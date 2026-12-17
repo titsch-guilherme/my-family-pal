@@ -10,7 +10,7 @@
 //                        superset, menu, historico, dependente (with member=m-theo), retomar, livre
 // Without a session and without `workout`, it goes back to the plan.
 
-import { Banner, Button, Chip, Dialog, EmptyState, Field, ListItem, ListItemIcon, RestTimer, Screen, SetRow, SetTable, Sheet, Spinner, StepProgress, iconButtonClass, useCountdown, useSnackbar, type SetCell } from '@mfp/ui';
+import { Banner, Button, Chip, Dialog, EmptyState, Field, ListItem, ListItemIcon, RestTimer, Screen, SetRow, SetTable, Sheet, Spinner, StepProgress, iconButtonClass, useCountdown, useKeyboardOpen, useSnackbar, type SetCell } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
@@ -284,6 +284,7 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
   useCountdown(rest ? rest.endsAt : null, uc.now);
   const remaining = rest ? Math.max(0, Math.ceil((rest.endsAt - uc.now()) / 1000)) : 0;
   const resting = !!rest && remaining > 0;
+  const typing = useKeyboardOpen();
   const restEnded = !!rest && remaining <= 0;
   const pulsed = useRef<number | null>(null);
   const notified = useRef<number | null>(null);
@@ -374,10 +375,10 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
       ? t.health.joinDot(t.session.step(index + 1, total), t.session.skipped(skippedBefore.exerciseName))
       : t.session.step(index + 1, total);
 
-  /* main action */
+  /* main action: with the keyboard open the rest shrinks to one line (with its own "Pular") and the set can be logged */
   let main: { label: string; secondary?: boolean; onClick: () => void };
   if (!ex) main = { label: t.workouts.addExercise, onClick: () => setOverlay({ kind: 'add' }) };
-  else if (resting) main = { label: t.session.skipRest, secondary: true, onClick: () => void skipRest() };
+  else if (resting && !typing) main = { label: t.session.skipRest, secondary: true, onClick: () => void skipRest() };
   else if (allDone) main = { label: t.session.finish, onClick: () => void openSummary(summary) };
   else if (current >= 0) main = { label: t.session.logSet, onClick: () => submit(index, current) };
   else main = { label: t.session.logSet, onClick: () => goTo(nextExercise(session, index)) };
@@ -517,7 +518,7 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
           ) : null}
         </div>
       </div>
-      <div className="mfp-sx-bottom">
+      <div className="mfp-sx-bottom" data-keeps-keyboard>
         {resting && rest ? (
           <RestTimer
             label={t.session.rest}
@@ -529,10 +530,14 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
             minusText={t.session.minusSeconds(15)}
             plusText={t.session.plusSeconds(15)}
             onAdjust={(d) => void adjustRest(d)}
+            compact={typing}
+            skipText={t.session.skipRestShort}
+            skipLabel={t.session.skipRest}
+            onSkip={() => void skipRest()}
             next={nextUp ? t.session.restNext(nextUp.n, nextUp.target) : undefined}
           />
         ) : restEnded ? (
-          <RestTimer label={t.session.restDone} remainingSeconds={0} totalSeconds={0} done next={nextUp ? t.health.joinDot(t.health.setN(nextUp.n), nextUp.target) : undefined} />
+          <RestTimer label={t.session.restDone} remainingSeconds={0} totalSeconds={0} done compact={typing} next={nextUp ? t.health.joinDot(t.health.setN(nextUp.n), nextUp.target) : undefined} />
         ) : null}
         <div className="mfp-sx-dock">
           <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.exercises.swapTitle} disabled={!ex} onClick={() => setOverlay({ kind: 'swap' })}>

@@ -248,7 +248,7 @@ function RecordSheet(props: {
           <GoalsDateField label={t.progress.date} value={date} today={props.today} max={props.today} shortcuts="record" onChange={(next) => { setDate(next); setTouched(true); }} error={errors.date ? t.progress.errorFutureDate : undefined} />
         </div>
         <Field label={t.health.note} optionalLabel={t.common.optional} placeholder={t.progress.notePlaceholder} value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} />
-        <div className="mfp-goals-sheet-dock">
+        <div className="mfp-goals-sheet-dock" data-sheet-actions>
           <button type="submit" className="mfp-button mfp-button--primary mfp-button--lg" disabled={busy || (touched && invalid)}>
             {t.progress.saveEntry}
           </button>
@@ -300,7 +300,7 @@ function EntrySheet(props: { readonly entry: ProgressEntry | null; readonly seri
         <Field label={series.title} inputMode="decimal" unit={unitSymbol(entry.unit)} value={value} onChange={(e) => setValue(e.target.value)} error={errors.value ? t.progress.errorPositive : undefined} />
         <GoalsDateField label={t.progress.date} value={date} today={props.today} max={props.today} shortcuts="record" onChange={setDate} error={errors.date ? t.progress.errorFutureDate : undefined} />
         {start ? null : <Field label={t.health.note} optionalLabel={t.common.optional} value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} />}
-        <div className="mfp-goals-sheet-dock">
+        <div className="mfp-goals-sheet-dock" data-sheet-actions>
           {start ? null : (
             <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.progress.deleteEntry} onClick={() => props.onDelete(entry)}>
               <TrashIcon />

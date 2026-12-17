@@ -9,9 +9,12 @@ import {
   useMemo,
   useRef,
   useState,
+  type FocusEvent,
   type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { isTextField, useKeyboardOpen } from './keyboard.ts';
+import { useSheetDrag } from './sheet-drag.ts';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
@@ -23,23 +26,28 @@ const CloseIcon = () => (
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/** Open overlays, the last one on top: only that one answers to Esc and Tab (a question over a Sheet). */
+const stack: HTMLElement[] = [];
+
 /** Modal behaviour shared by Sheet and Dialog: focus inside, Tab trapped, Esc closes, focus returns on close. */
 const useModal = (open: boolean, onClose: () => void, dismissible: boolean) => {
   const ref = useRef<HTMLElement>(null);
-  const close = useRef(onClose);
-  close.current = onClose;
+  // Read when the key arrives: an action that starts being sent must not move the focus.
+  const latest = useRef({ onClose, dismissible });
+  latest.current = { onClose, dismissible };
   useEffect(() => {
-    if (!open) return undefined;
-    const previous = document.activeElement as HTMLElement | null;
     const node = ref.current;
-    const first = node?.querySelector<HTMLElement>('[data-autofocus]') ?? node?.querySelector<HTMLElement>(FOCUSABLE);
-    (first ?? node)?.focus();
+    if (!open || !node) return undefined;
+    const previous = document.activeElement as HTMLElement | null;
+    stack.push(node);
+    (node.querySelector<HTMLElement>('[data-autofocus]') ?? node.querySelector<HTMLElement>(FOCUSABLE) ?? node).focus();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && dismissible) {
-        event.stopPropagation();
-        close.current();
+      if (stack.at(-1) !== node) return;
+      if (event.key === 'Escape' && latest.current.dismissible) {
+        event.stopImmediatePropagation();
+        latest.current.onClose();
       }
-      if (event.key === 'Tab' && node) {
+      if (event.key === 'Tab') {
         const items = [...node.querySelectorAll<HTMLElement>(FOCUSABLE)];
         if (items.length === 0) return;
         const [head, tail] = [items[0], items[items.length - 1]];
@@ -55,13 +63,51 @@ const useModal = (open: boolean, onClose: () => void, dismissible: boolean) => {
     document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('keydown', onKey);
+      stack.splice(stack.indexOf(node), 1);
       previous?.focus?.();
     };
-  }, [open, dismissible]);
+  }, [open]);
   return ref;
 };
 
 const portal = (node: ReactNode) => (typeof document === 'undefined' ? node : createPortal(node, document.body));
+
+/** Texts of the question asked before discarding what was typed in a Sheet (RN-APP-TELA-006). */
+export interface SheetTexts {
+  readonly discardTitle: string;
+  readonly keepEditing: string;
+  readonly discard: string;
+}
+
+const SheetTextsContext = createContext<SheetTexts>({
+  discardTitle: 'Descartar o que você digitou?',
+  keepEditing: 'Continuar editando',
+  discard: 'Descartar',
+});
+
+/** The app passes the texts in the language of the interface once, above every screen. */
+export const SheetTextsProvider = SheetTextsContext.Provider;
+
+type TextControl = HTMLInputElement | HTMLTextAreaElement;
+
+/**
+ * Something typed and not saved: a text field whose value is no longer the one it had when the person entered it.
+ * Search fields do not count, nor does a field that went back to its first value.
+ */
+const useTyped = (open: boolean) => {
+  const initial = useRef(new Map<TextControl, string>());
+  useEffect(() => {
+    if (!open) initial.current.clear();
+  }, [open]);
+  return {
+    onFocusCapture: (event: FocusEvent) => {
+      const field = event.target as Element as TextControl;
+      if (!isTextField(field) || !('value' in field) || field.type === 'search' || initial.current.has(field)) return;
+      initial.current.set(field, field.value);
+    },
+    hasTyped: () => [...initial.current].some(([field, value]) => field.isConnected && field.value !== value),
+  };
+};
 
 export interface SheetProps {
   readonly open: boolean;
@@ -75,17 +121,40 @@ export interface SheetProps {
   readonly closeLabel?: string;
   /** False while a destructive action is running. */
   readonly dismissible?: boolean;
+  /**
+   * Closing would lose something: asks before discarding. By default the Sheet finds out by itself when a text field in
+   * it changed; pass `false` when each change is saved as it is made, or the screen's own answer for other controls.
+   */
+  readonly unsaved?: boolean;
   /** Decorative illustration above the title (a question sheet, e.g. asking for the notice permission). */
   readonly illustration?: ReactNode;
 }
 
-export function Sheet({ open, title, onClose, children, actions, side, closeLabel = 'Fechar', dismissible = true, illustration }: SheetProps) {
+export function Sheet({ open, title, onClose, children, actions, side, closeLabel = 'Fechar', dismissible = true, unsaved, illustration }: SheetProps) {
   const titleId = useId();
-  const ref = useModal(open, onClose, dismissible);
+  const texts = useContext(SheetTextsContext);
+  const [asking, setAsking] = useState(false);
+  const { onFocusCapture, hasTyped } = useTyped(open);
+  /** True when the sheet closes; false when it stays (an action is being sent, or the person has to answer first). */
+  const requestClose = () => {
+    if (!dismissible) return false;
+    if (unsaved ?? hasTyped()) {
+      setAsking(true);
+      return false;
+    }
+    onClose();
+    return true;
+  };
+  const ref = useModal(open, requestClose, dismissible);
+  useSheetDrag(ref, { enabled: open && !side && dismissible, onClose: requestClose });
+  useKeyboardOpen();
+  useEffect(() => {
+    if (!open) setAsking(false);
+  }, [open]);
   if (!open) return null;
   return portal(
     <>
-      <div className="mfp-scrim" style={{ zIndex: 29 }} onClick={dismissible ? onClose : undefined} aria-hidden="true" />
+      <div className="mfp-scrim" style={{ zIndex: 29 }} onClick={requestClose} aria-hidden="true" />
       <section
         ref={ref}
         className={cx('mfp-sheet', side && 'mfp-sheet--side')}
@@ -93,6 +162,7 @@ export function Sheet({ open, title, onClose, children, actions, side, closeLabe
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
+        onFocusCapture={onFocusCapture}
       >
         {side ? null : <div className="mfp-sheet__handle" aria-hidden="true" />}
         {illustration ? <div className="mfp-sheet__illustration">{illustration}</div> : null}
@@ -100,13 +170,35 @@ export function Sheet({ open, title, onClose, children, actions, side, closeLabe
           <h2 className="mfp-sheet__title" id={titleId}>
             {title}
           </h2>
-          <button type="button" className="mfp-icon-button" aria-label={closeLabel} onClick={onClose} disabled={!dismissible}>
+          <button type="button" className="mfp-icon-button" aria-label={closeLabel} onClick={requestClose} disabled={!dismissible}>
             <CloseIcon />
           </button>
         </div>
-        {children}
+        <div className="mfp-sheet__content">{children}</div>
         {actions ? <div className="mfp-sheet__actions">{actions}</div> : null}
       </section>
+      <Dialog
+        open={asking}
+        title={texts.discardTitle}
+        onClose={() => setAsking(false)}
+        actions={
+          <>
+            <button type="button" className="mfp-button mfp-button--text" data-autofocus onClick={() => setAsking(false)}>
+              {texts.keepEditing}
+            </button>
+            <button
+              type="button"
+              className="mfp-button mfp-button--danger"
+              onClick={() => {
+                setAsking(false);
+                onClose();
+              }}
+            >
+              {texts.discard}
+            </button>
+          </>
+        }
+      />
     </>,
   );
 }

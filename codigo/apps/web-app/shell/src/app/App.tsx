@@ -1,4 +1,4 @@
-import { EmptyState, ThemeProvider } from '@mfp/ui';
+import { EmptyState, SheetTextsProvider, ThemeProvider } from '@mfp/ui';
 import { MODULE_IDS, MODULE_MOUNTS, PUBLIC_MOUNTS, routes, toRouteTemplate } from '@mfp/web-navigation';
 import { useTelemetry } from '@mfp/web-telemetry/react';
 import { useEffect } from 'react';
@@ -67,14 +67,16 @@ export function App(props: {
 }) {
   return (
     <ThemeProvider>
-      <RemoteRegistryProvider registry={props.registry}>
-        <BrowserRouter basename={props.basePath.replace(/\/$/, '')}>
-          <PageViewTracker />
-          <MemberPreferencesSync />
-          <AppRoutes />
-          <ConsentNotice store={props.consentStore} locale={props.locale} />
-        </BrowserRouter>
-      </RemoteRegistryProvider>
+      <SheetTextsProvider value={t.sheet}>
+        <RemoteRegistryProvider registry={props.registry}>
+          <BrowserRouter basename={props.basePath.replace(/\/$/, '')}>
+            <PageViewTracker />
+            <MemberPreferencesSync />
+            <AppRoutes />
+            <ConsentNotice store={props.consentStore} locale={props.locale} />
+          </BrowserRouter>
+        </RemoteRegistryProvider>
+      </SheetTextsProvider>
     </ThemeProvider>
   );
 }
