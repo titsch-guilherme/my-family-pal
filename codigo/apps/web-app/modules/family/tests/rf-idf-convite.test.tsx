@@ -174,4 +174,18 @@ describe('RF-IDF-CONVITE-014 Convite de vínculo', () => {
     expect(await screen.findByText('Vínculo pendente')).toBeTruthy();
     expect(screen.queryByText('Sem conta')).toBeNull();
   });
+
+  it('[RF-IDF-CONVITE-014] C01 Criar convite de vínculo: com o anterior vencido, "Gerar novo convite de vínculo" cria outro e abre o compartilhamento', async () => {
+    const { createFakeFamilyGateway, createFakeState } = await import('../src/adapters/outbound/fake-family-gateway.ts');
+    const { NOW } = await import('./harness.tsx');
+    let now = new Date(NOW.getTime() - 8 * 86_400_000);
+    const state = createFakeState(() => now);
+    await createFakeFamilyGateway(state).createAccountLinkInvite('f-1', 'm-lia1');
+    now = NOW;
+    await renderFamily('/family/members/m-lia1', { state });
+    fireEvent.click(await button(/Gerar novo convite de vínculo/));
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Fechar' }));
+    await waitFor(() => expect(screen.queryByRole('button', { name: /Gerar novo convite de vínculo/ })).toBeNull());
+    expect(await screen.findByText('Vínculo pendente')).toBeTruthy();
+  });
 });
