@@ -13,3 +13,11 @@ Gere uma versão para o celular da ADR 81
 ## Prompt 3 (13:52 UTC)
 
 Aprovado
+
+## Prompt 4 (21:41 UTC, chat do projeto), sobre quem implementa escrever o próprio E2E
+
+atualize o gate para isso ser regra
+
+## Prompt 5 (21:42 UTC, chat do projeto)
+
+o PR entra, a thread implementa o E2E e depois a feature e considerada implementada

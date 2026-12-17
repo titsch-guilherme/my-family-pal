@@ -65,6 +65,7 @@ Procure bug, não estilo. Para cada achado, descreva a entrada ou o estado e o r
 
 - **Requisito:** o comportamento é o do RF, da RN e do protótipo aprovados; nada foi inventado.
 - **Teste que prova:** o teste novo falha com o código antigo. Verifique nos casos que importam.
+- **E2E do que é novo (`DEC-673`):** liste os casos da camada E2E que o PR cria ou muda (tabela **Casos de teste** dos RFs tocados) e ainda não têm jornada. Eles não seguram o PR: entram nas pendências do log, com a thread que implementou como dona, e a feature só conta como implementada quando a jornada passar contra dev. Caso antigo, que o PR não muda, é passivo da thread de E2E.
 - **As três plataformas:** o mesmo defeito existe no web, no Android, no iOS ou no serviço?
 - **Segurança e privacidade:** permissão conferida no serviço; nada pessoal em log, evento ou URL; nenhum segredo no repositório nem em variável de Lambda; IAM restrito.
 - **Nada simulado** em dev ou prod (regra 23) e **E2E só caixa preta** (regra 24). Fluxo com app Mock, `mfp.*` ou dado simulado é recusado, mesmo verde.
