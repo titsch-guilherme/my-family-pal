@@ -6,7 +6,7 @@
 // Covers (requirement · case), as the coverage matrix of the module records:
 //   RF-APP-NAV-003 · C01 Voltar a um destino retoma onde parou; C03 Tocar no destino atual volta à raiz
 //   RF-APP-NAV-004 · C03 Teclado no navegador
-//   RF-APP-NAV-005 · C01 Telas de entrada sem navegação; C02 Telas raiz com navegação
+//   RF-APP-NAV-005 · C01 Telas de entrada sem navegação; C02 Telas raiz com navegação; C03 Tela interna no celular
 //   RF-APP-NAV-007 · C01 Seções de Saúde; C02 O membro escolhido acompanha a troca de seção; C03 Seção lembrada ao
 //                    voltar ao destino; C07 Voltar do navegador leva à seção anterior
 //   RF-APP-NAV-008 · C01 Mesmos destinos; C02 O conteúdo segue as permissões do módulo
@@ -214,6 +214,23 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     await page.getByRole('button', { name: 'Atualizar' }).click();
     await expect(page.getByRole('main').getByText(/Sem conexão|Atualizado há|Dados de /)).toHaveCount(0);
     await expect(members(page)).toHaveCount(3);
+  });
+
+  await test.step('janela da largura de um celular: a tela interna não tem a barra e mostra "Voltar" no topo', async () => {
+    const wide = page.viewportSize();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(nav(page)).toBeVisible();
+    await members(page).filter({ hasText: 'Leo' }).click();
+    await expect(page).toHaveURL(/\/family\/members\//);
+    await expect(page.getByRole('heading', { name: 'Leo' })).toBeVisible();
+    await expect(nav(page)).toBeHidden();
+    const back = page.getByRole('link', { name: 'Voltar para Família', exact: true });
+    await expect(back).toBeInViewport();
+    expect((await back.boundingBox()).y).toBeLessThan(100);
+    await back.click();
+    await expect(page).toHaveURL(`${env.appUrl}family`);
+    await expect(nav(page)).toBeVisible();
+    await page.setViewportSize(wide);
   });
 
   await test.step('abrir Família de novo: a lista guardada aparece na hora', async () => {
