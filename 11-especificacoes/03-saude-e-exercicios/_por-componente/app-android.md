@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-SAU
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Fila de `app-android` — 03-saude-e-exercicios

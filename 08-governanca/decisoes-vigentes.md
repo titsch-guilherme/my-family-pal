@@ -248,6 +248,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-474 | link universal no iOS de dev | Exceção do portão de desenvolvimento, só para o PR da correção do convite. |
 | DEC-477 | PR 249 mergeado | Exceção do portão de desenvolvimento, só para o PR 249. |
 | DEC-479 | o merge do PR do convite | Exceção do portão de desenvolvimento, só para o PR da correção do convite: a dívida dos módulos que ele não toca. |
+| DEC-484 | PR 244 mergeado | Exceção do portão de desenvolvimento, só para o PR 244 (busca de exercícios por relevância). |
 | DEC-520 | primeiro round de melhorias concluído | Primeiro round de melhorias em lotes pequenos, com os releases seguindo. Pedido do responsável no project chat: os itens `BL-APP-DADOS-01`,… |
 | DEC-522 | primeira rodada de feedbacks fechada | Primeira rodada de feedbacks: 69 itens em cinco threads, uma por módulo. |
 | DEC-524 | etapa A do módulo 03 fechada | Exceção à DEC-523 para a etapa A do módulo 03. |

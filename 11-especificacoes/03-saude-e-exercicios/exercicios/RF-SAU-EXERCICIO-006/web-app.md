@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
 base: aee57196a240dd75
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-EXERCICIO-006 · web-app — Recordes pessoais por exercício
@@ -310,6 +310,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/ResumoTreino` (25922a81→2d363f83) |
 | 2026-12-13 | status a atualizar → implementada |  |
-| 2026-12-16 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/ResumoTreino` (2d363f83→56570792) |
-| 2026-12-16 | base alterada | Componente `StepProgress` (novo); Tela `saude-e-exercicios/BibliotecaExercicios` (2d2bab5f→05b121d4); Tela `saude-e-exercicios/ResumoTreino` (56570792→2da0fd57) |
-| 2026-12-16 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (05b121d4→e66aab34) |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/BibliotecaExercicios` (2d2bab5f→05b121d4) |
+| 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Componente `StepProgress` (novo); Tela `saude-e-exercicios/BibliotecaExercicios` (05b121d4→e66aab34); Tela `saude-e-exercicios/ResumoTreino` (2d363f83→2da0fd57) |

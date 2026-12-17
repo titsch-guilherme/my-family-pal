@@ -46,6 +46,15 @@ class RfSauExercicio001Test {
         assertTrue(rows.all { (listOf(it.name) + it.synonyms).any { n -> "remada" in ExerciseRelevance.normalize(n) } }, "every row has \"remada\" in the name or a synonym")
         assertTrue(rows.any { it.origin == ExerciseOrigin.Base } && rows.any { it.origin == ExerciseOrigin.Family }, "base and family exercises")
         assertTrue(FakeHealthStore.INVERTED_ROW in rows.map { it.id })
+        assertTrue(rows.first().name.startsWith("Remada"), "by relevance: the names that start with the word first")
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C06 Buscar com erro de digitacao`() = runTest(main.dispatcher) {
+        val vm = library(HealthWorld())
+        advanceUntilIdle()
+        vm.setQuery("agachameto")
+        assertTrue("back-squat" in ui(vm).rows.take(3).map { it.id })
     }
 
     @Test
