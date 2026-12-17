@@ -1,5 +1,6 @@
 import MFPConfig
 import Foundation
+import os
 import MFPTesting
 import Testing
 @testable import MFPFeatureFamily
@@ -15,8 +16,8 @@ struct World {
     let flash = FamilyFlash()
     let session: FakeSessionProvider
 
-    init(_ user: String = "u-guilherme", signedIn: Bool = true) {
-        gateway = FakeFamilyGateway(currentUserId: user, now: { World.now })
+    init(_ user: String = "u-guilherme", signedIn: Bool = true, now: @escaping @Sendable () -> Date = { World.now }) {
+        gateway = FakeFamilyGateway(currentUserId: user, now: now)
         useCases = FamilyUseCases(gateway: gateway)
         session = FakeSessionProvider(signedIn: signedIn)
     }
@@ -720,6 +721,19 @@ struct World {
         let invite = try #require(FamilyRules.invite(of: lia.state.value?.data.invites ?? [], memberId: "m-lia1", type: .link))
         #expect(invite.state == .open)
         #expect(lia.state.value?.member.hasLinkedAccount == false)
+    }
+
+    @Test("[RF-IDF-CONVITE-014] C01 convite de vínculo vencido gera outro e abre o compartilhamento")
+    func replacesExpiredLinkInvite() async throws {
+        let today = OSAllocatedUnfairLock(initialState: World.now.addingTimeInterval(-8 * 86_400))
+        let w = World(now: { today.withLock { $0 } })
+        _ = try await w.useCases.inviteAccountLink("f-1", memberId: "m-lia1")
+        today.withLock { $0 = World.now }
+        let lia = await w.loaded("m-lia1")
+        #expect(FamilyRules.invite(of: lia.state.value?.data.invites ?? [], memberId: "m-lia1", type: .link)?.state == .expired)
+        await lia.renewInvite()
+        #expect(lia.share?.url != nil)
+        #expect(FamilyRules.invite(of: lia.state.value?.data.invites ?? [], memberId: "m-lia1", type: .link)?.state == .open)
     }
 
     @Test("[RF-IDF-CONVITE-014] C02 conta sem família aceita o vínculo e Lia continua dependente")

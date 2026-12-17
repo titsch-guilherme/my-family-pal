@@ -332,6 +332,25 @@ class InvitesTest {
     }
 
     @Test
+    fun `(RF-IDF-CONVITE-014) C01 convite de vínculo vencido gera outro e abre o compartilhamento`() = runTest(main.dispatcher) {
+        val w = World()
+        w.state.now = { World.NOW.minus(java.time.Duration.ofDays(8)) }
+        w.useCases.inviteAccountLink("f-1", "m-lia1")
+        w.state.now = { World.NOW }
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
+        val effects = effectsOf(vm)
+        vm.load("m-lia1")
+        advanceUntilIdle()
+        val before = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
+        assertEquals(InviteState.Expired, FamilyRules.inviteOf(before.data.invites, "m-lia1", InviteType.Link)?.state)
+        vm.renewInvite()
+        advanceUntilIdle()
+        assertTrue(assertIs<FamilyEffect.Share>(effects.single()).url!!.contains("/invite/"))
+        val after = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
+        assertEquals(InviteState.Open, FamilyRules.inviteOf(after.data.invites, "m-lia1", InviteType.Link)?.state)
+    }
+
+    @Test
     fun `(RF-IDF-CONVITE-014) C02 conta sem família aceita o vínculo e Lia continua dependente`() = runTest(main.dispatcher) {
         val w = World()
         val token = linkToken(w)

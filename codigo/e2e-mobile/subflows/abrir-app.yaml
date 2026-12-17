@@ -10,6 +10,9 @@ name: abrir o app dev sem sessão
     when:
       platform: iOS
     commands:
+      # O Safari deixado aberto por uma jornada que falhou mostra os mesmos textos de entrada: o Maestro leria a
+      # página dele no lugar do app.
+      - stopApp: com.apple.mobilesafari
       - clearKeychain
 - launchApp:
     appId: ${APP_ID}
