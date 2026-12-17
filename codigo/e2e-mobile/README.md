@@ -83,7 +83,7 @@ Com mais de um aparelho ligado (ex.: dois simuladores), defina `MFP_ANDROID_DEVI
 
 ## Rodar
 
-Pela auditoria (recomendado; grava JUnit, capturas e vídeos em `_local/` e registra no manifesto):
+Pela auditoria (recomendado; grava o JUnit em `_local/`, as capturas e os vídeos na pasta de imagens (`DEC-602`) e registra no manifesto):
 
 ```bash
 python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py testes 01 --executar --componentes app-android,app-ios

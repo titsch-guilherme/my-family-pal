@@ -148,7 +148,7 @@ async function fecharCookies(page, modo = 'recusar') {
   o.dados = `${o.dados} · ${origem}`;
   const { chromium } = require('playwright');
   const pastaImagens = spawnSync(PY, ['-I', FERRAMENTA, 'pasta-imagens', mod, 'midia'], { cwd: raiz, encoding: 'utf8' });
-  if (pastaImagens.status) throw new Error(pastaImagens.stderr || pastaImagens.stdout);
+  if (pastaImagens.status !== 0) throw new Error(pastaImagens.stderr || pastaImagens.stdout || String(pastaImagens.error));
   const midia = pastaImagens.stdout.trim();
   const tmpVideo = path.join(pastaMod, '_local', 'video-tmp');
   const so = o.so ? new Set(o.so.split(',')) : null;
