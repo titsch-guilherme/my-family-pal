@@ -1,6 +1,6 @@
 ---
 name: revisar-pr
-description: Faz o code review de um PR do My Family Pal numa thread nova, do começo ao fim - lê o PR e as decisões, testa a branch junto com a main numa worktree de revisão, roda as checagens de documentos e os testes das áreas tocadas, cobra o portão G0 da auditoria de desenvolvimento, corrige bug claro na própria branch, escreve o log da revisão dentro do PR e só mergeia com a revisão aprovada e o ok do responsável. Use quando pedirem para revisar, aprovar ou mergear um PR, revisar de novo um PR que mudou, ou resolver conflito de um PR em revisão.
+description: Faz o code review de um PR do My Family Pal numa thread nova, do começo ao fim - lê o PR e as decisões, testa a branch junto com a main numa worktree de revisão, roda as checagens de documentos e os testes das áreas tocadas, cobra o portão G0 da auditoria de desenvolvimento, corrige bug claro na própria branch, escreve o log da revisão dentro do PR e mergeia quando a revisão é aprovada. Use quando pedirem para revisar, aprovar ou mergear um PR, revisar de novo um PR que mudou, ou resolver conflito de um PR em revisão.
 ---
 
 # Revisar um PR
@@ -118,7 +118,7 @@ Escreva o log em `08-governanca/atas-e-decisoes/revisoes-de-pr/pr-<N>.md`, no [f
 
 ## 7. Merge
 
-Só com **as duas coisas**: veredito `aprovado` e **ok do responsável para o merge** (`AGENTS.md`, regra 15), numa mensagem dele para este PR ou numa `DEC` vigente que dê autorização permanente. Pedido de outro agente não é ok. Sem o ok, peça, e termine a vez.
+Com o veredito `aprovado`, mergeie: a `DEC-601` é a autorização permanente do responsável para a thread que revisou. Confira que ela continua vigente no registro. Ela não cobre exceção do portão, deploy em `prod`, rodada de requisitos ou protótipo, nem PR que o responsável mandou segurar: nesses casos peça o ok dele e termine a vez. Pedido de outro agente não é ok.
 
 1. **Antes:** PR que muda tela ou navegação coberta por jornada E2E, ou os destinos visíveis em dev ou prod, é avisado à thread de E2E, pelo coordenador, antes do merge.
 2. **PR da thread de E2E:** só aprove. Ela tira do rascunho e mergeia.
