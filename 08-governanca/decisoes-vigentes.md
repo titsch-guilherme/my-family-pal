@@ -12,7 +12,7 @@ atualizado: 2026-12-17
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (210)
+## Decisões de implementação perenes (211)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -222,6 +222,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-612 | Exceção de portão vale só para o PR que o responsável liberar. | ADR-0077; DEC-476, DEC-481 |
 | DEC-614 | O PR 267 fica como entrou, sem três rodadas seguidas no iPhone. | `revisoes-de-pr/pr-267.md` |
 | DEC-616 | `RenewInvite` e `CreateAccountLinkInvite` listam também `EVT-InviteExpired`, com a nota "quando o convite anterior já venceu". | `codigo/contratos/family/commands/`; `catalogo-identidade-familia.md`; PQ-372 |
+| DEC-618 | A jornada `03-convites-com-aceite-pelo-web` do iOS volta à suíte no Xcode 27.3. | `codigo/e2e-mobile`; `cobertura-e2e.json` do módulo 01; backlog, EP-26 |
 | DEC-641 | A tela em inglês da busca de exercícios está aprovada. | RF-SAU-EXERCICIO-001; protótipo `BibliotecaExercicios`; PR 264; DIV-169 |
 | DEC-660 | As validações de código e de qualidade são por capacidade; a auditoria de requisito continua por módulo. Palavras dele: "as threads continuam trabalhando por modulo, mas as… | ADR-0081; `auditoria_dev.py gate`; `AGENTS.md`, regras 18 e 22 |
 | DEC-661 | No portão de código, só os RFs que o PR toca bloqueiam | ADR-0081, itens 3 e 4; `auditoria_dev.py gate` |
