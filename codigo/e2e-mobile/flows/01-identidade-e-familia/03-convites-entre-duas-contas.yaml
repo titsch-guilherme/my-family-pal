@@ -513,7 +513,8 @@ onFlowComplete:
 - assertVisible: "Família de Ana"
 - assertVisible: "Conta Google.· Membro"
 
-# Quem foi removido perde o acesso: volta a "Criar família". Com o novo convite entra de novo e depois sai sozinho.
+# Quem foi removido perde o acesso: volta a "Criar família" e vê de qual família saiu. Com o novo convite entra de novo e
+# depois sai sozinho.
 - runFlow:
     file: ../../subflows/trocar-de-conta.yaml
     env:
@@ -523,6 +524,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Criar família"
     timeout: 30000
+- assertVisible: "Você não faz mais parte da família Família de Ana."
 - openLink: ${output.linkRui2}
 - extendedWaitUntil:
     visible: "Aceitar convite"
