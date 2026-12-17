@@ -12,7 +12,7 @@ import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, m
 import { swapExercise, workoutInput } from '../../../domain/plan.ts';
 import { EQUIPMENT, MUSCLES, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
 import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, LoadState, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
-import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, shortDate } from './library-format.ts';
+import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, setsLine, shortDate } from './library-format.ts';
 import { muscleMapLabels } from './plan-sheets.tsx';
 import { t } from './texts.ts';
 
@@ -115,7 +115,7 @@ export function LibraryPage() {
   const listed = recent.length ? recent : (suggestions ?? filtered);
   const shown = ctx.add && !ctx.swap ? [...chosen, ...listed.filter((e) => !picked.includes(e.exerciseId))] : listed;
 
-  if (!household.data || !member) return <LoadState error={household.error} />;
+  if (!household.data || !member) return <LoadState of={[household]} />;
   const hh = household.data;
   const keep = memberParam(hh, member);
   const setParam = (k: string, v: string | null) => {
@@ -213,7 +213,7 @@ export function LibraryPage() {
           {t.exercises.recent}
         </p>
       ) : null}
-      {search.isPending && !search.data ? <LoadState error={search.error} /> : null}
+      {search.isPending && !search.data ? <LoadState of={[search]} /> : null}
       {search.data && shown.length === 0 ? (
         <EmptyState
           tone="saude"
@@ -307,7 +307,7 @@ export function ExerciseCreatePage() {
     }
   }, [base.data, loaded]);
 
-  if (!household.data || !member) return <LoadState error={household.error} />;
+  if (!household.data || !member) return <LoadState of={[household]} />;
   const keep = memberParam(household.data, member);
   const muscles = more ? MUSCLES.filter((m) => m !== 'full_body') : [...new Set([...FORM_MUSCLES, ...primary])];
   const submit = async () => {
@@ -438,16 +438,6 @@ export function ExerciseCreatePage() {
 
 /* ---------------------------------------------------------------------------------------- detail */
 
-/** "14 kg × 12, 12, 12 e 10 por halter" (same load) or "14 kg × 12 · 12 kg × 10". */
-function setsLine(sets: ReadonlyArray<DoneSet>, eq: Equipment): string {
-  const loads = new Set(sets.map((s) => s.loadKg));
-  const text =
-    loads.size === 1 && sets[0]?.loadKg !== undefined && sets.every((s) => s.reps !== undefined)
-      ? t.health.setWeightReps(kg(sets[0].loadKg), list(sets.map((s) => num(s.reps!))))
-      : doneSets(sets);
-  return eq === 'dumbbell_pair' ? t.health.perDumbbellValue(text) : text;
-}
-
 /**
  * Opened from the session, "back" returns to it: `?back=session`, or `session:<workoutId>:<n>` from a workout still not
  * started, which is not saved anywhere and opens again by its address (RF-SAU-EXECUCAO-001 C05).
@@ -481,7 +471,7 @@ export function ExerciseDetailPage() {
   });
   const history = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
   const add = useCommand(uc.addExercises);
-  if (!household.data || !member || !exercise.data) return <LoadState error={household.error ?? exercise.error} />;
+  if (!household.data || !member || !exercise.data) return <LoadState of={[household, exercise]} />;
   const keep = memberParam(household.data, member);
   const x: Exercise = exercise.data;
   const last = history.data?.last ?? null;
@@ -611,7 +601,7 @@ export function ExerciseHistoryPage() {
   const member = useMember(household.data);
   const [metric, setMetric] = useState<Metric>('1rm');
   const data = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
-  if (!household.data || !member || !data.data) return <LoadState error={household.error ?? data.error} />;
+  if (!household.data || !member || !data.data) return <LoadState of={[household, data]} />;
   const hh = household.data;
   const keep = memberParam(hh, member);
   const { exercise, history, records } = data.data;

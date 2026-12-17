@@ -1,5 +1,6 @@
 // TanStack Query over the use cases: queries per screen and one mutation helper that refreshes the module's data.
 
+import { retryLateMember } from '@mfp/web-networking';
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useGoalsUseCases } from '../../../di/goals-dependencies.tsx';
 import type { HistoryQuery } from '../../../domain/health-gateway.ts';
@@ -27,6 +28,7 @@ export function useGoals(memberId: string | undefined, status: GoalStatus | unde
   const uc = useGoalsUseCases();
   const client = useQueryClient();
   return useQuery({
+    retry: retryLateMember,
     queryKey: keys.goals(memberId ?? '', status),
     queryFn: async ({ signal }) => withSavedGoals(client, memberId!, status, await uc.listGoals(memberId!, status, { signal })),
     enabled: !!memberId,
@@ -83,24 +85,24 @@ export function useGoal(goalId: string | undefined) {
 
 export function useHistory(q: HistoryQuery | null) {
   const uc = useGoalsUseCases();
-  return useQuery({ queryKey: keys.history(q ?? { memberId: '' }), queryFn: ({ signal }) => uc.getProgressHistory(q!, { signal }), enabled: !!q?.memberId });
+  return useQuery({ retry: retryLateMember, queryKey: keys.history(q ?? { memberId: '' }), queryFn: ({ signal }) => uc.getProgressHistory(q!, { signal }), enabled: !!q?.memberId });
 }
 
 export function useMeasuresOverview(memberId: string | undefined) {
   const uc = useGoalsUseCases();
-  return useQuery({ queryKey: keys.overview(memberId ?? ''), queryFn: ({ signal }) => uc.measuresOverview(memberId!, { signal }), enabled: !!memberId });
+  return useQuery({ retry: retryLateMember, queryKey: keys.overview(memberId ?? ''), queryFn: ({ signal }) => uc.measuresOverview(memberId!, { signal }), enabled: !!memberId });
 }
 
 /** The member's body assessments, newest first (QRY-ListBodyAssessments). */
 export function useAssessments(memberId: string | undefined) {
   const uc = useGoalsUseCases();
-  return useQuery({ queryKey: keys.assessments(memberId ?? ''), queryFn: ({ signal }) => uc.listBodyAssessments(memberId!, { signal }), enabled: !!memberId });
+  return useQuery({ retry: retryLateMember, queryKey: keys.assessments(memberId ?? ''), queryFn: ({ signal }) => uc.listBodyAssessments(memberId!, { signal }), enabled: !!memberId });
 }
 
 /** The adult member's health profile (QRY-GetHealthProfile); undefined `memberId` does not fetch (dependents have none). */
 export function useHealthProfile(memberId: string | undefined) {
   const uc = useGoalsUseCases();
-  return useQuery({ queryKey: keys.profile(memberId ?? ''), queryFn: ({ signal }) => uc.getHealthProfile(memberId!, { signal }), enabled: !!memberId });
+  return useQuery({ retry: retryLateMember, queryKey: keys.profile(memberId ?? ''), queryFn: ({ signal }) => uc.getHealthProfile(memberId!, { signal }), enabled: !!memberId });
 }
 
 /** After a command, the waits before each new read while no read has shown a change (DEC-372, as in Treinos and Família). */

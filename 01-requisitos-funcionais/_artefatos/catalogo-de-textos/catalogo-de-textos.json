@@ -659,6 +659,8 @@
         "ios:recipes",
         "web:recipes",
         "web:menu",
+        "web:workouts",
+        "web:goals",
         "android:foods",
         "android:menu",
         "ios:foods",
