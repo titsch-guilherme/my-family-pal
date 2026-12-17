@@ -27,17 +27,17 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Mudar a largura não perde o lugar` | `bd486a628384ef8f` | E2 | — |
 | RN | `RN-APP-NAV-003` | `883355513a0273c4` | E2 | — |
 | RN | `RN-APP-NAV-004` | `23e5b44991a8f628` | E2 | — |
-| Tela | `compartilhado/NavegacaoPrincipal` | `43a5408964662dd9` | E6 | and, ios |
+| Tela | `compartilhado/NavegacaoPrincipal` | `43a5408964662dd9` | E7 | ios |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E5 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
 | Componente | `Checkbox` | `ea5728feccf3b51b` | E5 | — |
-| Componente | `Chip` | `e8dd6477845bc4e8` | E6 | and, ios |
+| Componente | `Chip` | `e8dd6477845bc4e8` | E7 | ios |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
 | Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E6 | and, ios |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E6 | and, ios |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E7 | ios |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E7 | ios |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
 | Componente | `Sheet` | `3bc0c698c67722db` | E5 | — |
 | Componente | `Snackbar` | `40edabe787a2d1cc` | E2 | — |
@@ -50,20 +50,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Celular em retrato | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C01 Celular em retrato | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C01 Celular em retrato | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E5 | passou |
 | C01 Celular em retrato | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E6 | passou |
-| C02 Foldable aberto, tablet ou celular em paisagem | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C02 Foldable aberto, tablet ou celular em paisagem | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C02 Foldable aberto, tablet ou celular em paisagem | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E5 | passou |
-| C03 Tela larga | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C03 Tela larga | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C03 Tela larga | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E5 | passou |
 | C03 Tela larga | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E6 | passou |
-| C04 A largura decide, não o tipo de aparelho | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C04 A largura decide, não o tipo de aparelho | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C04 A largura decide, não o tipo de aparelho | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E5 | passou |
 | C04 A largura decide, não o tipo de aparelho | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E6 | passou |
 | C02 Foldable aberto, tablet ou celular em paisagem | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E6 | passou |
-| C05 Mudar a largura não perde o lugar | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E5 | passou |
-| C05 Mudar a largura não perde o lugar | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C05 Mudar a largura não perde o lugar | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E7 | passou |
+| C05 Mudar a largura não perde o lugar | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C05 Mudar a largura não perde o lugar | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E5 | passou |
 | C05 Mudar a largura não perde o lugar | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E6 | passou |
 
@@ -79,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-14 | `1ad8d99c` | Local (JVM e Gradle; swift test no macOS) | passou | PR titsch-guilherme/my-family-pal#210; suítes do 00 pela auditoria: Android unit-jvm 387 passaram, iOS family 149, iOS core 82, 0 falharam; cobre só as linhas `mockado` de Android e iOS desta tabela |
 | E5 | 2026-12-17 | `b802ca6c` | Local macOS: Vitest e Chromium, Gradle JVM (Android) e swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#256; web 620 testes, Android 581, iOS 359 (86 + 168 + 92 + 13 de captura); nenhuma falha |
 | E6 | 2026-12-17 | `1833398ad` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95% |
+| E7 | 2026-12-17 | `2bd27c595` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#265; Android unit-jvm: módulo 00 com 613 testes, 01 com 1828 e 03 com 492, nenhuma falha; capturas Roborazzi refeitas e comparadas |
 
 ## 3. RNF verificados junto
 
@@ -95,6 +96,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-12 | Tela `compartilhado/NavegacaoPrincipal` 0902a098→6c0eaae2 | C01, C02, C03, C04, C05 | — | E3 |
 | V3 | 2026-12-16 | Tela `compartilhado/NavegacaoPrincipal` 6c0eaae2→5bd0f43f; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Checkbox` novo; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→3bc0c698 | C01, C02, C03, C04, C05 | — | E5 |
 | V4 | 2026-12-17 | só web: Tela `compartilhado/NavegacaoPrincipal` 5bd0f43f→43a54089; Componente `Chip` novo; Componente `NavigationRail` 4feab192→6018bfc4; Componente `ProgressBar` novo | C01, C02, C03, C04, C05 | — | E6 |
+| V5 | 2026-12-17 | só and: Tela `compartilhado/NavegacaoPrincipal` falta em and, ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios | C01, C02, C03, C04, C05 | — | E7 |
 
 ## 5. Critérios retirados
 
