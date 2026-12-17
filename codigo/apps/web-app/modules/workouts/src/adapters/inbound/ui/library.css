@@ -11,9 +11,10 @@
 .tp-ex__menu { justify-self: end; }
 .tp-danger { color: var(--mfp-danger-fg); }
 .tp-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
-.tp-week li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: var(--mfp-radius-md); background: var(--mfp-bg-subtle); font: 400 12px/1.2 var(--mfp-font-sans); color: var(--mfp-text-secondary); text-align: center; }
-.tp-week strong { font: 700 14px/1.2 var(--mfp-font-sans); color: var(--mfp-text-primary); overflow-wrap: anywhere; }
-.tp-week li[data-workout="true"] { background: var(--mfp-module-saude-bg); color: var(--mfp-module-saude-fg); }
+.tp-week li { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0; border-radius: var(--mfp-radius-md); border: 1px dashed var(--mfp-border-default); font: 400 12px/1.2 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.tp-week li strong { font: 600 18px/1.1 var(--mfp-font-display); color: var(--mfp-text-secondary); }
+.tp-week li[data-workout="true"] { border: 0; background: var(--mfp-module-saude-bg); color: var(--mfp-module-saude-fg); }
+.tp-week li[data-workout="true"] strong { color: var(--mfp-module-saude-fg); }
 .tp-sets-sheet { display: flex; flex-direction: column; gap: 12px; }
 .tp-set-input { width: 100%; }
 .tp-editor { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
@@ -58,6 +59,7 @@
 .tp-num { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--mfp-radius-md); background: var(--mfp-module-saude-bg); color: var(--mfp-module-saude-fg); text-align: center; }
 .tp-num small { display: block; font: 600 10px/1 var(--mfp-font-sans); letter-spacing: .08em; text-transform: uppercase; }
 .tp-num strong { display: block; font: 600 24px/1 var(--mfp-font-display); }
+.tp-num .tp-num__time { font-size: 15px; }
 .tp-day__name { margin: 0; font: 700 16px/1.25 var(--mfp-font-sans); }
 .tp-day__meta { margin: 2px 0 0; font: 400 13px/1.35 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 .tp-day__right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font: 400 12px/1.2 var(--mfp-font-sans); color: var(--mfp-text-secondary); white-space: nowrap; }
@@ -88,7 +90,10 @@
 @media (min-width: 600px) { .bl-chips { flex-wrap: wrap; overflow-x: visible; } }
 .bl-art { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--mfp-radius-md); background: var(--mfp-bg-subtle); color: var(--mfp-text-secondary); }
 .bl-art svg { width: 26px; height: 26px; }
-.bl-check { width: 22px; height: 22px; accent-color: var(--mfp-action-primary-bg); }
+.bl-check { justify-content: center; min-width: 44px; min-height: 44px; }
+/* The name of the exercise is the label (aria-label): the component's own text stays out of the row. */
+.bl-check .mfp-checkbox__text { display: none; }
+.bl-radio .mfp-checkbox__box { border-radius: var(--mfp-radius-full); }
 .bl-hero { display: grid; place-items: center; height: 180px; border-radius: var(--mfp-radius-xl); background: var(--mfp-module-saude-bg); color: var(--mfp-module-saude-fg); }
 .bl-hero svg { width: 96px; height: 96px; }
 .bl-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font: 400 15px/1.5 var(--mfp-font-sans); }

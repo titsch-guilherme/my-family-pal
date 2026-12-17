@@ -100,8 +100,11 @@ export const shortDate = (iso: string): string =>
 /** Weekday name ("segunda-feira") and its short form ("seg."). */
 const WEEK_BASE = Date.UTC(2026, 11, 7, 12); // a Monday
 const WEEK_INDEX: Record<Weekday, number> = { mon: 0, tue: 1, wed: 2, thu: 3, fri: 4, sat: 5, sun: 6 };
-export const weekdayName = (d: Weekday, style: 'long' | 'short' = 'long'): string =>
-  upperFirst(new Intl.DateTimeFormat(locale(), { weekday: style, timeZone: 'UTC' }).format(new Date(WEEK_BASE + WEEK_INDEX[d] * 86_400_000)));
+/** `long` "Terça-feira", `plain` "Terça" and `short` "Ter", without the period pt-BR adds (TreinosPlano, weekly plan). */
+export const weekdayName = (d: Weekday, style: 'long' | 'plain' | 'short' = 'long'): string => {
+  const name = upperFirst(new Intl.DateTimeFormat(locale(), { weekday: style === 'short' ? 'short' : 'long', timeZone: 'UTC' }).format(new Date(WEEK_BASE + WEEK_INDEX[d] * 86_400_000)));
+  return style === 'short' ? name.replace(/\.$/, '') : style === 'plain' ? name.replace(/-feira$/, '') : name;
+};
 
 /** Sets of one exercise of a session: "14 × 12 · 14 × 12". */
 export const doneSets = (sets: ReadonlyArray<{ readonly loadKg?: number; readonly reps?: number; readonly durationSeconds?: number }>): string =>

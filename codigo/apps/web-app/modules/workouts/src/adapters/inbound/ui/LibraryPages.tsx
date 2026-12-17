@@ -2,7 +2,7 @@
 // exercises for a workout ("Adicionar 2 ao Dia 3"), the swap list (same muscles first), the empty search that creates a
 // family exercise, the exercise form (create, edit, delete, duplicate), the detail and the history with records.
 
-import { ActionDock, Badge, Banner, Chip, Dialog, EmptyState, Field, MuscleMap, Screen, SegmentedControl, iconButtonClass, useSnackbar } from '@mfp/ui';
+import { ActionDock, Badge, Banner, Checkbox, Chip, Dialog, EmptyState, Field, MuscleMap, Screen, SegmentedControl, iconButtonClass, useSnackbar } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -249,8 +249,8 @@ export function LibraryPage() {
                 )}
                 <span className="mfp-list-item__trailing" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                   {e.origin === 'family' ? <Badge tone="module-saude">{t.exercises.familyBadge}</Badge> : null}
-                  {ctx.swap ? <input className="bl-check" id={`bl-swap-${e.exerciseId}`} type="radio" name="bl-swap" aria-label={t.exercises.select(e.name)} checked={swapChoice?.exerciseId === e.exerciseId} onChange={() => setSwapPick(e.exerciseId)} /> : null}
-                  {ctx.add ? <input className="bl-check" type="checkbox" aria-label={t.exercises.select(e.name)} checked={picked.includes(e.exerciseId)} onChange={() => toggle(e)} /> : null}
+                  {ctx.swap ? <Checkbox className="bl-check bl-radio" label="" id={`bl-swap-${e.exerciseId}`} type="radio" name="bl-swap" aria-label={t.exercises.select(e.name)} checked={swapChoice?.exerciseId === e.exerciseId} onChange={() => setSwapPick(e.exerciseId)} /> : null}
+                  {ctx.add ? <Checkbox className="bl-check" label="" aria-label={t.exercises.select(e.name)} checked={picked.includes(e.exerciseId)} onChange={() => toggle(e)} /> : null}
                 </span>
               </div>
             </li>
