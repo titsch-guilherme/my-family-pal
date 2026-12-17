@@ -53,8 +53,12 @@ public struct WorkoutsUseCases: Sendable {
     public let alerts: any RestAlerts
     public let clock: any MFPClock
     public let ids: any IDGenerator
+    private let currentUser: @Sendable () async -> String?
     private let closed = ClosedSessions()
-    public init(gateway: any WorkoutsGateway, store: any SessionStore, alerts: any RestAlerts, clock: any MFPClock, ids: any IDGenerator) {
+    /// `currentUser`: the signed-in user; the upload queue is kept per user, so another account on the device never sends it.
+    public init(gateway: any WorkoutsGateway, store: any SessionStore, alerts: any RestAlerts, clock: any MFPClock, ids: any IDGenerator,
+                currentUser: @escaping @Sendable () async -> String? = { nil }) {
+        self.currentUser = currentUser
         self.gateway = gateway; self.store = store; self.alerts = alerts; self.clock = clock; self.ids = ids
     }
 
@@ -227,13 +231,16 @@ public struct WorkoutsUseCases: Sendable {
         return s?.state == .inProgress ? s : nil
     }
 
-    /// A sessão em andamento da própria pessoa, quando a família não pode ser lida (sem rede depois de reabrir o app):
-    /// o que está no aparelho basta para continuar e concluir (RN-SAU-EXECUCAO-010).
-    public func ownOngoing() async -> WorkoutSession? {
-        await store.open().first { $0.state == .inProgress && $0.memberId == $0.recordedBy }
+    /// A sessão para continuar quando a família não pode ser lida (sem rede depois de reabrir o app): a da própria pessoa
+    /// ou, sem ela, a última em que mexeu, de um membro cujo nome ficou com a sessão. O que está no aparelho basta para
+    /// continuar e concluir (RN-SAU-EXECUCAO-010).
+    public func ongoingOnDevice() async -> WorkoutSession? {
+        let open = await store.open().filter { $0.state == .inProgress }
+        return open.first { $0.memberId == $0.recordedBy }
+            ?? open.filter { $0.member != nil }.max { $0.lastActivityAt < $1.lastActivityAt }
     }
 
-    /// Sair da conta apaga as sessões em andamento do aparelho (ADR-0038, item 3): sem isto, `ownOngoing` mostraria o
+    /// Sair da conta apaga as sessões em andamento do aparelho (ADR-0038, item 3): sem isto, `ongoingOnDevice` mostraria o
     /// treino de quem saiu à próxima conta. A fila de envio fica.
     public func signedOut() async {
         for s in await store.open() { await ended(s) }
@@ -245,11 +252,13 @@ public struct WorkoutsUseCases: Sendable {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
         if let existing = await ongoing(memberId: member.id) {
             guard replacing else { throw WorkoutsError(.conflict, existing.id) }
+            await store.removeUpload(id: existing.id)
             await closed.add(existing.id)
             await store.clear(memberId: member.id)
         }
-        let s = SessionRules.start(id: ids.uuid(), workout: workout, memberId: member.id, recordedBy: viewer.memberId, at: now,
+        var s = SessionRules.start(id: ids.uuid(), workout: workout, memberId: member.id, recordedBy: viewer.memberId, at: now,
                                    freeName: freeName, history: [:])
+        s.member = .init(name: member.name)
         await store.save(s)
         return s
     }
@@ -285,6 +294,7 @@ public struct WorkoutsUseCases: Sendable {
         done.rest = nil
         done.synced = false
         done.pendingOptions = options
+        done.savedBy = await currentUser()
         await store.enqueueUpload(done)
         do {
             try await gateway.finishSession(done, options: options)
@@ -307,9 +317,17 @@ public struct WorkoutsUseCases: Sendable {
     }
 
     /// Reenvia o que ficou sem rede (idempotente por sessão). Sai da fila o que foi aceito e o que o serviço recusou
-    /// por regra; falha de rede, do serviço ou concorrência fica para a próxima vez.
+    /// por regra; falha de rede, do serviço ou concorrência fica para a próxima vez. Cada conta envia só o que salvou
+    /// (DEC-445); o que uma versão anterior deixou sem dono vai com quem estiver na conta.
     public func syncPending() async {
-        for s in await store.pendingUploads() {
+        let user = await currentUser()
+        for s in await store.pendingUploads() where s.savedBy == nil || s.savedBy == user {
+            // The app closed while saving and the person went on with the session: this copy is old, and the service keeps
+            // the first version it receives. The open session is the one to save.
+            if let open = await ongoing(memberId: s.memberId), open.id == s.id, open.lastActivityAt > s.lastActivityAt {
+                await store.removeUpload(id: s.id)
+                continue
+            }
             do {
                 try await gateway.finishSession(s, options: s.pendingOptions ?? .init())
                 await store.removeUpload(id: s.id)
@@ -328,6 +346,8 @@ public struct WorkoutsUseCases: Sendable {
     /// Descartar: nada fica e o plano não avança (RF-SAU-EXECUCAO-008 C04). A sessão do app nunca foi iniciada no
     /// serviço (ADR-0038), então não há o que descartar lá (cr01 SAU-011).
     public func discard(_ s: WorkoutSession) async {
+        // A save cut short by the app closing left a copy in the queue: discarded, it must not be sent.
+        await store.removeUpload(id: s.id)
         await ended(s)
     }
 }

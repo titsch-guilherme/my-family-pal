@@ -63,7 +63,10 @@ onFlowComplete:
       ATUAL: "Família de Lia"
       NOVO: "Casa Teste"
 - takeScreenshot: ${PLAT}-e2e-02-renomear
-- tapOn: "Salvar"
+- runFlow:
+    file: ../../subflows/salvar-dialogo.yaml
+    env:
+      AJUDA: "Aparece para todos os membros e nos próximos convites."
 - extendedWaitUntil:
     visible: "Casa Teste"
     timeout: 20000
@@ -140,7 +143,10 @@ onFlowComplete:
     env:
       ATUAL: "Bia"
       NOVO: "Bia Maria"
-- tapOn: "Salvar"
+- runFlow:
+    file: ../../subflows/salvar-dialogo.yaml
+    env:
+      AJUDA: "Aparece para toda a família. Até 60 caracteres."
 - extendedWaitUntil:
     visible: "Bia Maria"
     timeout: 20000
@@ -179,7 +185,10 @@ onFlowComplete:
     env:
       ATUAL: "Lia Teste"
       NOVO: "Lia Souza"
-- tapOn: "Salvar"
+- runFlow:
+    file: ../../subflows/salvar-dialogo.yaml
+    env:
+      AJUDA: "Aparece para toda a família. Até 60 caracteres."
 - extendedWaitUntil:
     visible: "Lia Souza \\(você\\)"
     timeout: 20000

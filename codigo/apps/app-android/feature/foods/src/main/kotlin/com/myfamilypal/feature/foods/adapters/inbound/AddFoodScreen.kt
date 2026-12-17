@@ -40,7 +40,7 @@ import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
-import com.myfamilypal.core.designsystem.components.MfpChip
+import com.myfamilypal.core.designsystem.components.MfpFilterChip
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpEnergyMacro
@@ -233,9 +233,9 @@ private fun AddFoodContent(
     MfpField(label = placeholder, value = s.text, onValueChange = vm::setText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         // RF-ALI-DIARIO-004: the reader is the app's (the web only types the code, ADR-0048).
-        MfpChip(stringResource(R.string.add_food_barcode), selected = false, onClick = vm::openScanner, icon = FoodIcons.Barcode)
-        MfpChip(stringResource(R.string.add_food_quick_calories), selected = false, onClick = onQuick)
-        if (s.context.canEdit) MfpChip(stringResource(R.string.add_food_create), selected = false, onClick = onCreate)
+        MfpFilterChip(stringResource(R.string.add_food_barcode), selected = false, onClick = vm::openScanner, icon = FoodIcons.Barcode)
+        MfpFilterChip(stringResource(R.string.add_food_quick_calories), selected = false, onClick = onQuick)
+        if (s.context.canEdit) MfpFilterChip(stringResource(R.string.add_food_create), selected = false, onClick = onCreate)
     }
     if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
     val tabs = listOf(

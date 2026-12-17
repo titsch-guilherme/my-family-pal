@@ -13,7 +13,7 @@
 //      fundo não pareçam aderentes. Nota = 50% estrutura (SSIM da luminância) + 30% layout
 //      (cobertura das áreas com conteúdo) + 20% cor (histogramas RGB), de 0 a 100%; e aponta divergências
 //      localizadas (bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom), que reprovam;
-//   4. grava o protótipo e um mapa de diferenças em `<modulo>/_local/design/` e o resultado em
+//   4. grava o protótipo e um mapa de diferenças na pasta de imagens (`design/`, DEC-602) e o resultado em
 //      `<modulo>/aderencia-design.json` (versionado; só números e caminhos).
 // O limiar mínimo vem de `config.json` (`aderencia_minima`, padrão 0,75) ou de `--limiar`.
 //
@@ -58,6 +58,14 @@ function args() {
 
 const raiz = spawnSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).stdout.trim();
 const BASE = path.join(raiz, '06-qualidade/auditorias-de-desenvolvimento');
+// auditoria_dev.py needs Python 3.12+; the python3 of macOS is 3.9.
+const PY = process.env.MFP_PYTHON || (spawnSync('python3.14', ['--version']).status === 0 ? 'python3.14' : 'python3');
+// Pasta de imagens da máquina, fora do repositório (DEC-602): a regra mora só no auditoria_dev.py.
+function pastaImagens(mod, tipo) {
+  const r = spawnSync(PY, ['-I', path.join(BASE, '_ferramentas/auditoria_dev.py'), 'pasta-imagens', mod, tipo], { cwd: raiz, encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(r.stderr || r.stdout || String(r.error));
+  return r.stdout.trim();
+}
 const sha = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: raiz, encoding: 'utf8' }).stdout.trim();
 
 function resolverModulo(m) {
@@ -200,8 +208,8 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
   const man = JSON.parse(fs.readFileSync(path.join(pasta, 'capturas.json'), 'utf8')).capturas;
   const moduloDesign = cfg.modulo_design || mod.replace(/^\d+-/, '');
   const so = o.so ? new Set(o.so.split(',')) : null;
-  const saida = path.join(pasta, '_local/design');
-  fs.mkdirSync(saida, { recursive: true });
+  const saida = pastaImagens(mod, 'design');
+  const midia = pastaImagens(mod, 'midia');
   const jsonP = path.join(pasta, 'aderencia-design.json');
   const anterior = fs.existsSync(jsonP) ? JSON.parse(fs.readFileSync(jsonP, 'utf8')) : { comparacoes: [] };
   const resultado = new Map(anterior.comparacoes.map((c) => [c.arquivo, c]));
@@ -220,7 +228,7 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
     if (so && !so.has(c.roteiro)) continue;
     if (o.plataforma && c.plataforma !== o.plataforma) continue;
     const item = rot.find((r) => r.id === c.roteiro);
-    const impl = path.join(pasta, '_local/midia', c.arquivo);
+    const impl = path.join(midia, c.arquivo);
     if (!item || !fs.existsSync(impl)) continue;
     // `so_evidencia`: nessa plataforma a captura só prova o fluxo, sem nota (ex.: folha de compartilhar do sistema).
     if ((item.so_evidencia || []).includes(c.plataforma)) { resultado.delete(c.arquivo); continue; }

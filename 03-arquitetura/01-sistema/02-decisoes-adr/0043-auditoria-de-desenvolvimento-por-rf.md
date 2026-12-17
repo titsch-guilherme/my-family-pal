@@ -36,6 +36,8 @@ aprovado_em: 2026-12-10   # revisão holística (01-identidade-e-familia)
 4. **No git**: ferramenta, `config.json`, `roteiro-de-captura.json`, `capturas.json`, relatório HTML/JSON e histórico. **Fora do git** (`<modulo>/_local/`, ignorado): imagens, vídeos e XML. Eles seguem no PR (seção "Evidências") e na publicação do relatório. Dados sempre sintéticos (adaptadores simulados ou seed do ambiente local).
 5. A auditoria **não altera** registros de validação, specs nem requisitos: aponta a fonte a corrigir. Uma auditoria por dia por módulo (rodar de novo no mesmo dia substitui).
 
+> **Evolução (2026-12-16, `DEC-602`):** imagens e vídeos saíram de `_local/` e ficam em `~/projects/my-family-pal-screenshots/<worktree>/<modulo>/`; `_local/midia` e `_local/design` são links para lá. Detalhes em [`06-qualidade/auditorias-de-desenvolvimento`](../../../06-qualidade/auditorias-de-desenvolvimento/README.md).
+
 ## Consequências
 
 - O responsável valida um módulo abrindo uma página, sem percorrer pastas.

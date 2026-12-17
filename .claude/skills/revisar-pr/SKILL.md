@@ -86,7 +86,7 @@ Defeitos que já passaram ou quase passaram por aqui:
 
 Um PR que implementa ou muda RF só entra com a auditoria de desenvolvimento do módulo ok, ou com exceção escrita do responsável (`DEC` que cite o caso).
 
-- O gate é de quem fez o PR: `auditoria_dev.py gate <modulo> --base origin/main`, sem bloqueio, no último commit de código. Resultados e capturas ficam em `_local/`, fora do git, então rodar o gate na worktree de revisão bloqueia por falta de evidência e não prova nada.
+- O gate é de quem fez o PR: `auditoria_dev.py gate <modulo> --base origin/main`, sem bloqueio, no último commit de código. Resultados ficam em `_local/` e capturas em `~/projects/my-family-pal-screenshots/<worktree>/` (`DEC-602`), fora do git, então rodar o gate na worktree de revisão bloqueia por falta de evidência e não prova nada.
 - **Confira, não acredite no texto do PR:** leia `06-qualidade/auditorias-de-desenvolvimento/<modulo>/_local/gate.json` na worktree do autor (`git worktree list`). Precisa ter `passou: true`, a `base` certa e um `sha` depois do qual só mudaram documentos. Sem esse arquivo, ou com ele velho, peça ao autor para rodar o gate.
 - Um gate por módulo tocado. Registre `X de Y` RFs completos.
 - Gate bloqueado sem exceção escrita: veredito `bloqueado`, mesmo com CI verde. Decisão do coordenador ou de outra thread não é exceção.

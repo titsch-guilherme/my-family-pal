@@ -261,11 +261,13 @@ public struct TrainingView: View {
 
     private func ongoing(_ s: WorkoutSession) -> some View {
         let done = s.exercises.filter { $0.doneCount > 0 }.count
+        // Without the plan on screen nothing else says whose session it is.
+        let name = if model.data == nil, s.recordedBy != s.memberId, let m = s.member { T.healthJoinDot(s.workoutName, m.name) } else { s.workoutName }
         return HStack(spacing: MfpSpace.s3) {
             MfpStrokeIcon(HealthGlyph.clock).foregroundStyle(MfpColor.successFg)
             VStack(alignment: .leading, spacing: 2) {
                 Text(T.workoutsOngoingTitle).font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary)
-                Text(T.workoutsOngoingMeta(s.workoutName, done, s.exercises.count, Fmt.time(s.startedAt)))
+                Text(T.workoutsOngoingMeta(name, done, s.exercises.count, Fmt.time(s.startedAt)))
                     .font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
             }

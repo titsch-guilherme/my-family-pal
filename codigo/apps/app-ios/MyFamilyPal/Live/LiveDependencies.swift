@@ -64,7 +64,7 @@ extension AppDependencies {
                 recipes: RecipesModule(client: client),
                 menu: MenuModule(client: client),
                 // Health (module 03, phase 2 of ADR-0051; PR 68 review B1): the health service over HTTP.
-                workouts: WorkoutsModule(client: client, alerts: WorkoutsModule.systemRestAlerts()),
+                workouts: WorkoutsModule(client: client, alerts: WorkoutsModule.systemRestAlerts(), currentUser: { await session.currentSession()?.userId }),
                 goals: .live(client: client),
                 assistant: AssistantModule(repository: unavailable)
             )
