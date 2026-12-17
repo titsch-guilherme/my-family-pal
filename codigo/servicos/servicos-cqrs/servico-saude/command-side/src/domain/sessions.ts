@@ -407,11 +407,14 @@ const targetsFrom = (exercise: SessionExercise, original: WorkoutExercise | unde
     };
   });
 
-/** Workout exercises from the session (skipped exercises left out). */
+/**
+ * Workout exercises from the session. Skipping is only for today (DEC-566): a skipped exercise stays in the workout. A free
+ * workout saved as a new one has no workout to keep, so it takes only what was not skipped.
+ */
 const workoutExercisesFrom = (session: Session, workout: Workout | undefined, todayLoads: boolean): WorkoutExercise[] =>
   normalizeSupersets(
     session.exercises
-      .filter((e) => !e.skipped && e.sets.length > 0)
+      .filter((e) => (workout !== undefined || !e.skipped) && e.sets.length > 0)
       .map((e, index) => {
         const original = workout?.exercises.find((w) => w.exerciseId === e.exerciseId) ?? workout?.exercises[index];
         return {
