@@ -109,6 +109,9 @@ struct AddMemberView: View {
     var onClose: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @State private var share: ShareRequest?
+    #if DEBUG
+    let inspection = ViewInspection<Self>()
+    #endif
 
     var body: some View {
         // mfp-screen__body--form: 560 max width counting the 24 inset on both sides, centered (512 of content).
@@ -143,6 +146,9 @@ struct AddMemberView: View {
         .mfpHidesTabBarOnPhone()
         .task { await model.prepare() }
         .sheet(item: $share, onDismiss: { if let onClose { onClose() } else { dismiss() } }) { ShareInviteSheet(request: $0) }
+        #if DEBUG
+        .onReceive(inspection.notice) { inspection.visit(self, $0) }
+        #endif
     }
 
     /// The main action, from the button or the keyboard's return key (Field, "Envio pelo teclado").

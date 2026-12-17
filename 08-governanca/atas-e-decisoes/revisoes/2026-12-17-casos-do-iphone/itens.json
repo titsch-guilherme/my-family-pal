@@ -1,0 +1,340 @@
+{
+  "modulo": "e2e",
+  "rodada": "2026-12-17-casos-do-iphone",
+  "gerado_em": "2026-12-17T13:48:16Z",
+  "itens": [
+    {
+      "chave": "CT:IOS-23-CASOS",
+      "id": "IOS-23-CASOS",
+      "tipo": "ct",
+      "titulo": "iPhone: o que prova os 23 casos da jornada pausada",
+      "hash": "1181a8809a2ccf03",
+      "opcoes": {
+        "A": "Aceitar os testes do app",
+        "B": "Deixar sem prova até a jornada voltar"
+      }
+    },
+    {
+      "chave": "DEC:DEC-611",
+      "id": "DEC-611",
+      "tipo": "decisao",
+      "titulo": "Cancelar um convite que já foi trocado por outro",
+      "hash": "f087ce35b2062957",
+      "opcoes": {
+        "A": "O serviço recusa",
+        "B": "O serviço aceita, sem efeito no convite novo"
+      }
+    },
+    {
+      "chave": "PERGUNTA:PQ-373",
+      "id": "PQ-373",
+      "tipo": "pergunta",
+      "titulo": "Essa recusa: o que escrever e o que mostrar",
+      "hash": "5ee8355986ef34b7",
+      "opcoes": {
+        "A": "Escrever no contrato e manter o texto dos apps",
+        "B": "Escrever no contrato e criar um texto próprio"
+      }
+    }
+  ],
+  "tabelas": {
+    "CT:RF-IDF-CONVITE-001": {
+      "hash": "aa53cc7236f18bd2",
+      "casos": [
+        {
+          "caso": "C05",
+          "camada": "Mockado",
+          "antes": "web",
+          "depois": "ios, web",
+          "testes": [
+            "FamilyCaseScreenTests.swift:87",
+            "FamilyTests.swift:544"
+          ]
+        },
+        {
+          "caso": "C06",
+          "camada": "Unitário",
+          "antes": "—",
+          "depois": "ios",
+          "testes": [
+            "FamilyScenarioTests.swift:369"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-CONVITE-002": {
+      "hash": "4cdcdcde48ed40be",
+      "casos": [
+        {
+          "caso": "C01",
+          "camada": "Unitário",
+          "antes": "id-fam",
+          "depois": "id-fam, ios",
+          "testes": [
+            "FamilyTests.swift:533"
+          ]
+        },
+        {
+          "caso": "C02",
+          "camada": "Unitário",
+          "antes": "—",
+          "depois": "ios",
+          "testes": [
+            "FamilyScenarioTests.swift:379"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-CONVITE-003": {
+      "hash": "b55ce755af99a7eb",
+      "casos": [
+        {
+          "caso": "C02",
+          "camada": "Unitário",
+          "antes": "—",
+          "depois": "ios",
+          "testes": [
+            "FamilyScenarioTests.swift:407"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-CONVITE-006": {
+      "hash": "1237205543228f14",
+      "casos": [
+        {
+          "caso": "C01",
+          "camada": "Unitário",
+          "antes": "—",
+          "depois": "ios",
+          "testes": [
+            "FamilyTests.swift:552"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-CONVITE-014": {
+      "hash": "da187ef0167df438",
+      "casos": [
+        {
+          "caso": "C01",
+          "camada": "Unitário",
+          "antes": "id-fam",
+          "depois": "id-fam, ios",
+          "testes": [
+            "FamilyTests.swift:342",
+            "FamilyTests.swift:713",
+            "FamilyTests.swift:726"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-FAMILIA-002": {
+      "hash": "73fc932d94ab406b",
+      "casos": [
+        {
+          "caso": "C02",
+          "camada": "Mockado",
+          "antes": "—",
+          "depois": "ios",
+          "testes": [
+            "FamilyCaseScreenTests.swift:109",
+            "FamilyTests.swift:178"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-FAMILIA-003": {
+      "hash": "b23770bddc97a8dd",
+      "casos": [
+        {
+          "caso": "C02",
+          "camada": "Unitário",
+          "antes": "id-fam",
+          "depois": "id-fam, ios",
+          "testes": [
+            "FamilyScenarioTests.swift:496"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-FAMILIA-004": {
+      "hash": "604324754249790f",
+      "casos": [
+        {
+          "caso": "C02",
+          "camada": "Unitário",
+          "antes": "id-fam",
+          "depois": "id-fam, ios",
+          "testes": [
+            "FamilyScenarioTests.swift:508"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-FAMILIA-005": {
+      "hash": "113c2dd7b6b96e02",
+      "casos": [
+        {
+          "caso": "C01",
+          "camada": "Unitário",
+          "antes": "id-fam",
+          "depois": "id-fam, ios",
+          "testes": [
+            "FamilyScenarioTests.swift:519"
+          ]
+        },
+        {
+          "caso": "C02",
+          "camada": "Unitário",
+          "antes": "id-fam",
+          "depois": "id-fam, ios",
+          "testes": [
+            "FamilyTests.swift:245"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-FAMILIA-006": {
+      "hash": "c833ae399ab75a15",
+      "casos": [
+        {
+          "caso": "C03",
+          "camada": "Unitário",
+          "antes": "id-fam",
+          "depois": "id-fam, ios",
+          "testes": [
+            "FamilyScenarioTests.swift:540"
+          ]
+        },
+        {
+          "caso": "C04",
+          "camada": "Unitário",
+          "antes": "—",
+          "depois": "ios",
+          "testes": [
+            "FamilyScenarioTests.swift:551"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-FAMILIA-008": {
+      "hash": "ea2ae4f1aae75e31",
+      "casos": [
+        {
+          "caso": "C01",
+          "camada": "Unitário",
+          "antes": "id-fam",
+          "depois": "id-fam, ios",
+          "testes": [
+            "FamilyTests.swift:272",
+            "FamilyTests.swift:283"
+          ]
+        },
+        {
+          "caso": "C02",
+          "camada": "Unitário",
+          "antes": "id-fam",
+          "depois": "id-fam, ios",
+          "testes": [
+            "FamilyTests.swift:303"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-MEMBRO-001": {
+      "hash": "ef80cb619403b594",
+      "casos": [
+        {
+          "caso": "C03",
+          "camada": "Unitário",
+          "antes": "id-fam",
+          "depois": "id-fam, ios",
+          "testes": [
+            "FamilyScenarioTests.swift:155"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-MEMBRO-004": {
+      "hash": "6b328cc77642a866",
+      "casos": [
+        {
+          "caso": "C02",
+          "camada": "Unitário",
+          "antes": "—",
+          "depois": "ios",
+          "testes": [
+            "FamilyScenarioTests.swift:192"
+          ]
+        },
+        {
+          "caso": "C03",
+          "camada": "Unitário",
+          "antes": "id-fam",
+          "depois": "id-fam, ios",
+          "testes": [
+            "FamilyScenarioTests.swift:207"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-MEMBRO-005": {
+      "hash": "c571eb8c379f6b14",
+      "casos": [
+        {
+          "caso": "C01",
+          "camada": "Unitário",
+          "antes": "agente, id-fam",
+          "depois": "agente, id-fam, ios",
+          "testes": [
+            "FamilyScenarioTests.swift:218"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-MEMBRO-006": {
+      "hash": "bdb1e28c15f6b63b",
+      "casos": [
+        {
+          "caso": "C01",
+          "camada": "Unitário",
+          "antes": "id-fam",
+          "depois": "id-fam, ios",
+          "testes": [
+            "FamilyTests.swift:360"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-MEMBRO-007": {
+      "hash": "56ae381579ca0dcf",
+      "casos": [
+        {
+          "caso": "C01",
+          "camada": "Unitário",
+          "antes": "id-fam",
+          "depois": "id-fam, ios",
+          "testes": [
+            "FamilyTests.swift:360",
+            "FamilyTests.swift:481"
+          ]
+        }
+      ]
+    },
+    "CT:RF-IDF-MEMBRO-010": {
+      "hash": "815aa960585b6c07",
+      "casos": [
+        {
+          "caso": "C01",
+          "camada": "Mockado",
+          "antes": "—",
+          "depois": "ios",
+          "testes": [
+            "FamilyCaseScreenTests.swift:123"
+          ]
+        }
+      ]
+    }
+  }
+}
