@@ -71,8 +71,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Séries não feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Volume com halteres | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E3 | passou |
 | C05 Ir ao resumo e voltar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E3 | passou |
+| C05 Ir ao resumo e voltar | ios |  |  |  |  |  |
+| C05 Ir ao resumo e voltar | and |  |  |  |  |  |
 | C06 Corrigir uma série no resumo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-007.test.tsx` | Local (Vitest) | E3 | passou |
 | C06 Corrigir uma série no resumo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E3 | passou |
+| C06 Corrigir uma série no resumo | ios |  |  |  |  |  |
+| C06 Corrigir uma série no resumo | and |  |  |  |  |  |
 
 ## 2. Execuções
 

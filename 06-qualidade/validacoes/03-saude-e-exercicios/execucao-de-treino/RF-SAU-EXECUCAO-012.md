@@ -56,10 +56,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Aumentar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-012.test.tsx` | Local (Vitest) | E1 | passou |
 | C04 Histórico insuficiente | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-012.test.tsx` | Local (Vitest) | E1 | passou |
 | C05 A sugestão não muda a carga | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-012.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 A sugestão não muda a carga | ios |  |  |  |  |  |
+| C05 A sugestão não muda a carga | and |  |  |  |  |  |
 | C01 Aumentar | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Aumentar | ios |  |  |  |  |  |
+| C01 Aumentar | and |  |  |  |  |  |
 | C02 Diminuir | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Diminuir | ios |  |  |  |  |  |
+| C02 Diminuir | and |  |  |  |  |  |
 | C03 Manter | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Manter | ios |  |  |  |  |  |
+| C03 Manter | and |  |  |  |  |  |
 | C04 Histórico insuficiente | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Histórico insuficiente | ios |  |  |  |  |  |
+| C04 Histórico insuficiente | and |  |  |  |  |  |
 
 ## 2. Execuções
 

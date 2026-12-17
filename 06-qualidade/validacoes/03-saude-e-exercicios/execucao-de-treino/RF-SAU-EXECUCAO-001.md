@@ -81,7 +81,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Treino livre | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E6 | passou |
 | C04 Já há uma sessão em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E6 | passou |
 | C05 Abrir o treino sem iniciar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E6 | passou |
+| C05 Abrir o treino sem iniciar | ios |  |  |  |  |  |
+| C05 Abrir o treino sem iniciar | and |  |  |  |  |  |
 | C06 Tocar num exercício com o treino em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-001.test.tsx` | Local (Vitest) | E6 | passou |
+| C06 Tocar num exercício com o treino em andamento | ios |  |  |  |  |  |
+| C06 Tocar num exercício com o treino em andamento | and |  |  |  |  |  |
 
 ## 2. Execuções
 

@@ -69,7 +69,6 @@
     "pausedSeconds": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 86400,
       "description": "Tempo total em pausa, em segundos; sai da duração (RN-SAU-EXECUCAO-014). Sem o campo, vale o do rascunho."
     },
     "exercises": {

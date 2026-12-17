@@ -622,4 +622,29 @@ describe('RF-SAU-EXECUCAO-011 Pausar e retomar o treino', () => {
       expect((await finishStored(h, 'S-1', extra)).durationMinutes).toBe(expected);
     }
   });
+
+  it('[RF-SAU-EXECUCAO-011] C02 Retomar: pausa de mais de um dia é aceita no rascunho e ao salvar', async () => {
+    const h = await makeHarness();
+    await start(h, await pull1(h));
+    at(h, 32);
+    await draft(h, asInput(h.doc<Session>('SESSION', 'S-1') as Session), { pausedSeconds: 0, pausedAt: h.clock.current.toISOString() });
+    at(h, 32 + 30 * 60);
+    await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 14 });
+    const pausedSeconds = 30 * 3600;
+    expect(h.doc<Session>('SESSION', 'S-1')).toMatchObject({ pausedSeconds, pausedAt: null });
+    await draft(h, asInput(h.doc<Session>('SESSION', 'S-1') as Session), { pausedSeconds, pausedAt: null });
+    expect((await finishStored(h, 'S-1', { pausedSeconds })).durationMinutes).toBe(33);
+  });
+
+  it('[RF-SAU-EXECUCAO-011] C02 Retomar: corrigir uma série já feita não retoma', async () => {
+    const h = await makeHarness();
+    await start(h, await pull1(h));
+    await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 14 });
+    at(h, 32);
+    const pausedAt = h.clock.current.toISOString();
+    await draft(h, asInput(h.doc<Session>('SESSION', 'S-1') as Session), { pausedSeconds: 0, pausedAt });
+    at(h, 42);
+    await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 14 });
+    expect(h.doc<Session>('SESSION', 'S-1')).toMatchObject({ pausedSeconds: 0, pausedAt });
+  });
 });

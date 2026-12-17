@@ -98,9 +98,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C09 Pausar o descanso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E4 | passou |
 | C10 Guardar o novo descanso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E4 | passou |
 | C09 Pausar o descanso | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E4 | passou |
+| C09 Pausar o descanso | ios |  |  |  |  |  |
+| C09 Pausar o descanso | and |  |  |  |  |  |
 | C10 Guardar o novo descanso | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E4 | passou |
+| C10 Guardar o novo descanso | ios |  |  |  |  |  |
+| C10 Guardar o novo descanso | and |  |  |  |  |  |
 | C11 Som com o aparelho no silencioso | web | — | N/A — só nos apps, como na tabela de casos de teste; no web a opção de desligar o som é provada no C07 | — | — | — |
+| C11 Som com o aparelho no silencioso | ios |  |  |  |  |  |
+| C11 Som com o aparelho no silencioso | and |  |  |  |  |  |
 | C12 Som desligado | web | — | N/A — só nos apps, como na tabela de casos de teste; no web a opção de desligar o som é provada no C07 | — | — | — |
+| C12 Som desligado | ios |  |  |  |  |  |
+| C12 Som desligado | and |  |  |  |  |  |
 
 ## 2. Execuções
 

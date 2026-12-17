@@ -69,11 +69,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Adicionar exercício na hora | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E4 | passou |
 | C04 Pular exercício | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E4 | passou |
 | C05 Deslizar entre exercícios | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E4 | passou |
+| C05 Deslizar entre exercícios | ios |  |  |  |  |  |
+| C05 Deslizar entre exercícios | and |  |  |  |  |  |
 | C06 Exercício com registro e não concluído | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E4 | passou |
 | C07 Mudar o superset na sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E4 | passou |
 | C08 Ver o detalhe do exercício | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) | E4 | passou |
+| C08 Ver o detalhe do exercício | ios |  |  |  |  |  |
+| C08 Ver o detalhe do exercício | and |  |  |  |  |  |
 | C06 Exercício com registro e não concluído | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E4 | passou |
+| C06 Exercício com registro e não concluído | ios |  |  |  |  |  |
+| C06 Exercício com registro e não concluído | and |  |  |  |  |  |
 | C07 Mudar o superset na sessão | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E4 | passou |
+| C07 Mudar o superset na sessão | ios |  |  |  |  |  |
+| C07 Mudar o superset na sessão | and |  |  |  |  |  |
 
 ## 2. Execuções
 

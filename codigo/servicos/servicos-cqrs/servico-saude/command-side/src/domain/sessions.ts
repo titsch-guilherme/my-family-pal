@@ -292,8 +292,9 @@ export const logSet = (work: Work, directory: FamilyDirectory, actor: DirectoryM
   checkSetValues(exercise, set, '/');
   const sets = [...exercise.sets.filter((s) => s.setIndex !== input.setIndex), set].sort((a, b) => a.setIndex - b.setIndex);
   const exercises = session.exercises.map((e, i) => (i === input.exerciseIndex ? { ...e, sets, skipped: false } : e)).map(({ skipped, ...e }) => (skipped ? { ...e, skipped } : e));
-  // Logging a set resumes a paused workout (RN-SAU-EXECUCAO-014).
-  const resumed = session.pausedAt ? { pausedSeconds: pausedUntil(session, work.now), pausedAt: null } : {};
+  // Logging a set resumes a paused workout (RN-SAU-EXECUCAO-014); correcting one already done does not.
+  const corrected = exercise.sets.some((s) => s.setIndex === input.setIndex && s.completedAt);
+  const resumed = session.pausedAt && !corrected ? { pausedSeconds: pausedUntil(session, work.now), pausedAt: null } : {};
   const next: Session = { ...session, ...resumed, exercises, lastActivityAt: work.now, revision: session.revision + 1 };
   work.put(next);
   return {
