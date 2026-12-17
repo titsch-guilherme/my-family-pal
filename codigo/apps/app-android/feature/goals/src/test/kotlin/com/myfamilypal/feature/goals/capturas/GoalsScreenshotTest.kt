@@ -16,6 +16,7 @@ import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
 import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpDestinationMember
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.goals.adapters.inbound.AssessmentChoice
@@ -61,6 +62,11 @@ enum class Tamanho(val qualifiers: String) {
 class Mundo(val state: FakeState) {
     val gateway = FakeHealthGateway(state)
     val useCases = HealthUseCases(gateway) { state.today }
+
+    init {
+        // The member chosen in a section of Saúde is shared by the screens (RN-APP-NAV-008): each capture starts without one.
+        MfpDestinationMember.select(null)
+    }
 }
 
 /**
