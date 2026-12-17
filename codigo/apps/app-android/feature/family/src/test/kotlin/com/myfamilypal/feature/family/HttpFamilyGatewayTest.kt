@@ -38,6 +38,7 @@ class HttpFamilyGatewayTest {
                 MockEngine { request ->
                     when (request.url.encodedPath.substringAfterLast('/')) {
                         "GetInvitePreview" -> respond(left.removeAt(0), HttpStatusCode.OK, json).also { previewReads++ }
+                        "GetMyContext" -> respond("""{"userId":"u-1","displayName":"Marina","family":null,"removedFromFamilyName":"Silva","guardianOf":[]}""", HttpStatusCode.OK, json)
                         "CreateFamily" -> respond(reply("""{"familyId":"f-9"}"""), HttpStatusCode.OK, json)
                         "AddDependent" -> respond(reply("""{"memberId":"m-9"}"""), HttpStatusCode.OK, json)
                         "CreateInvite" -> respond(
@@ -57,6 +58,11 @@ class HttpFamilyGatewayTest {
     @Test
     fun `(RF-IDF-FAMILIA-001) C02 CreateFamily reads the family id from the result of the reply`() = runTest {
         assertEquals("f-9", gateway().createFamily("Silva").ok())
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-006) C01 GetMyContext brings the family the person was removed from`() = runTest {
+        assertEquals("Silva", gateway().getMyContext().ok()?.removedFromFamilyName)
     }
 
     @Test

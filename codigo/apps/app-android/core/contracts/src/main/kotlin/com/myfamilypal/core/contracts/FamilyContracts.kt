@@ -21,6 +21,8 @@ data class MyContextDto(
     val userId: String,
     val displayName: String,
     val family: MyContextFamilyDto? = null,
+    /** Family someone else removed this person from, until they create or join another (RF-IDF-FAMILIA-006 C01). */
+    val removedFromFamilyName: String? = null,
     val guardianOf: List<String> = emptyList(),
     val termsAcceptedVersion: String? = null,
     /** When the accepted version was accepted (ISO 8601), for About the app (RF-IDF-SOBRE-003). */
