@@ -17,7 +17,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | Componente | `app-android` | `app-ios` | `web-app` |
 |---|---|---|---|
 | Accordion | [EI](Accordion/app-android.md) | [EI](Accordion/app-ios.md) | [AT](Accordion/web-app.md) |
-| ActionDock | [AT](ActionDock/app-android.md) | [AT](ActionDock/app-ios.md) | [AT](ActionDock/web-app.md) |
+| ActionDock | [AT](ActionDock/app-android.md) | [AT](ActionDock/app-ios.md) | [OK](ActionDock/web-app.md) |
 | Avatar | [EI](Avatar/app-android.md) | [EI](Avatar/app-ios.md) | [EI](Avatar/web-app.md) |
 | Badge | [EI](Badge/app-android.md) | [EI](Badge/app-ios.md) | [EI](Badge/web-app.md) |
 | Banner | [EI](Banner/app-android.md) | [EI](Banner/app-ios.md) | [EI](Banner/web-app.md) |
@@ -50,10 +50,10 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | ScannerFrame | [EI](ScannerFrame/app-android.md) | [EI](ScannerFrame/app-ios.md) | [AF](ScannerFrame/web-app.md) |
 | SegmentedControl | [AF](SegmentedControl/app-android.md) | [AF](SegmentedControl/app-ios.md) | [AF](SegmentedControl/web-app.md) |
 | SetRow | [AF](SetRow/app-android.md) | [AF](SetRow/app-ios.md) | [AF](SetRow/web-app.md) |
-| Sheet | [AT](Sheet/app-android.md) | [AT](Sheet/app-ios.md) | [AT](Sheet/web-app.md) |
+| Sheet | [AT](Sheet/app-android.md) | [AT](Sheet/app-ios.md) | [OK](Sheet/web-app.md) |
 | SiteFooter | [OB](SiteFooter/app-android.md) | [OB](SiteFooter/app-ios.md) | [EI](SiteFooter/web-app.md) |
 | SiteHeader | [OB](SiteHeader/app-android.md) | [OB](SiteHeader/app-ios.md) | [EI](SiteHeader/web-app.md) |
-| Skeleton | [AF](Skeleton/app-android.md) | [AF](Skeleton/app-ios.md) | [AF](Skeleton/web-app.md) |
+| Skeleton | [AF](Skeleton/app-android.md) | [AF](Skeleton/app-ios.md) | [OK](Skeleton/web-app.md) |
 | Snackbar | [EI](Snackbar/app-android.md) | [EI](Snackbar/app-ios.md) | [EI](Snackbar/web-app.md) |
 | StatGroup | [AF](StatGroup/app-android.md) | [AF](StatGroup/app-ios.md) | [AF](StatGroup/web-app.md) |
 | StepProgress | [AF](StepProgress/app-android.md) | [AF](StepProgress/app-ios.md) | [AF](StepProgress/web-app.md) |

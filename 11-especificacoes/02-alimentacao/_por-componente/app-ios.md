@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-ALI
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # Fila de `app-ios` — 02-alimentacao
@@ -17,7 +17,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| ActionDock | [ActionDock/app-ios.md](../../00-design-system/ActionDock/app-ios.md) | em implementação | pronta |
+| ActionDock | [ActionDock/app-ios.md](../../00-design-system/ActionDock/app-ios.md) | a atualizar | pronta |
 | Avatar | [Avatar/app-ios.md](../../00-design-system/Avatar/app-ios.md) | em implementação | pronta |
 | Badge | [Badge/app-ios.md](../../00-design-system/Badge/app-ios.md) | em implementação | pronta |
 | Banner | [Banner/app-ios.md](../../00-design-system/Banner/app-ios.md) | em implementação | pronta |
