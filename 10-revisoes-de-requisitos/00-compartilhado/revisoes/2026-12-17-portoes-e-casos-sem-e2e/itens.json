@@ -1,0 +1,36 @@
+{
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-17-portoes-e-casos-sem-e2e",
+  "gerado_em": "2026-12-17T01:22:59Z",
+  "origem": "08-governanca/atas-e-decisoes/revisoes/2026-12-17-portoes-e-casos-sem-e2e/revisao.html",
+  "itens": {
+    "CT:RF-APP-NAV-001": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-001 · casos de teste",
+      "titulo": "Destinos principais e ordem padrão",
+      "hash": "48e1b50cb2fdf6a1",
+      "resolvido": false
+    },
+    "CT:RF-APP-NAV-003": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-003 · casos de teste",
+      "titulo": "Trocar de destino sem perder o lugar",
+      "hash": "6d69e00191d452b2",
+      "resolvido": false
+    },
+    "CT:RF-APP-NAV-007": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-007 · casos de teste",
+      "titulo": "Seções dentro de um destino, com voltar entre seções",
+      "hash": "857b9c4fc517e004",
+      "resolvido": false
+    },
+    "CT:RF-APP-DADOS-006": {
+      "tipo": "CT",
+      "id": "RF-APP-DADOS-006 · casos de teste",
+      "titulo": "Voltar de uma criação atualiza a tela de origem",
+      "hash": "d8d617468362b157",
+      "resolvido": false
+    }
+  }
+}

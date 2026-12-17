@@ -219,24 +219,6 @@
     },
     {
       "rf": "RF-IDF-AUTH-001",
-      "cenario": "C01",
-      "titulo": "Abertura do app no Android ou iOS",
-      "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "A splash é do sistema e some antes de o Maestro inspecionar a tela."
-    },
-    {
-      "rf": "RF-IDF-AUTH-001",
-      "cenario": "C01",
-      "titulo": "Abertura do app no Android ou iOS",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "A splash é do sistema e some antes de o Maestro inspecionar a tela."
-    },
-    {
-      "rf": "RF-IDF-AUTH-001",
       "cenario": "C02",
       "titulo": "Fim da splash sem sessão",
       "plataforma": "and",
@@ -306,24 +288,6 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "01-primeiro-acesso"
-    },
-    {
-      "rf": "RF-IDF-AUTH-005",
-      "cenario": "C02",
-      "titulo": "Login iniciado pelo aceite de convite",
-      "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "login-google",
-      "nota": "A tela do convite sem sessão só oferece o botão do Google; a conta de teste entra pela tela de entrada e abre o convite com a sessão aberta."
-    },
-    {
-      "rf": "RF-IDF-AUTH-005",
-      "cenario": "C02",
-      "titulo": "Login iniciado pelo aceite de convite",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "login-google",
-      "nota": "A tela do convite sem sessão só oferece o botão do Google; a conta de teste entra pela tela de entrada e abre o convite com a sessão aberta."
     },
     {
       "rf": "RF-IDF-AUTH-005",
@@ -959,24 +923,6 @@
       "rf": "RF-IDF-MEMBRO-010",
       "cenario": "C02",
       "titulo": "Servidor recusa mesmo sem a interface",
-      "plataforma": "and",
-      "situacao": "nao-coberto",
-      "nota": "Pede a tela de quem perdeu o papel ainda aberta enquanto outra conta age; num aparelho só, trocar de conta recarrega a tela. Coberto no web.",
-      "motivo": "segundo-aparelho"
-    },
-    {
-      "rf": "RF-IDF-MEMBRO-010",
-      "cenario": "C02",
-      "titulo": "Servidor recusa mesmo sem a interface",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "nota": "Pede a tela de quem perdeu o papel ainda aberta enquanto outra conta age; num aparelho só, trocar de conta recarrega a tela. Coberto no web.",
-      "motivo": "segundo-aparelho"
-    },
-    {
-      "rf": "RF-IDF-MEMBRO-010",
-      "cenario": "C02",
-      "titulo": "Servidor recusa mesmo sem a interface",
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
@@ -1242,15 +1188,6 @@
     },
     {
       "rf": "RF-IDF-CONVITE-004",
-      "cenario": "C01",
-      "titulo": "App instalado",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
-    },
-    {
-      "rf": "RF-IDF-CONVITE-004",
       "cenario": "C02",
       "titulo": "App não instalado em celular",
       "plataforma": "web",
@@ -1265,15 +1202,6 @@
       "plataforma": "and",
       "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
-    },
-    {
-      "rf": "RF-IDF-CONVITE-004",
-      "cenario": "C04",
-      "titulo": "O link funciona em qualquer ambiente",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-004",
@@ -1352,15 +1280,6 @@
       "rf": "RF-IDF-CONVITE-007",
       "cenario": "C02",
       "titulo": "Link cancelado aberto depois",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
-    },
-    {
-      "rf": "RF-IDF-CONVITE-007",
-      "cenario": "C02",
-      "titulo": "Link cancelado aberto depois",
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
@@ -1372,15 +1291,6 @@
       "plataforma": "and",
       "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
-    },
-    {
-      "rf": "RF-IDF-CONVITE-009",
-      "cenario": "C01",
-      "titulo": "Convite válido",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-009",
@@ -1402,36 +1312,9 @@
       "rf": "RF-IDF-CONVITE-009",
       "cenario": "C02",
       "titulo": "Sem recusa explícita (decidido em 2026-12-08, PQ-034)",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
-    },
-    {
-      "rf": "RF-IDF-CONVITE-009",
-      "cenario": "C02",
-      "titulo": "Sem recusa explícita (decidido em 2026-12-08, PQ-034)",
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
-    },
-    {
-      "rf": "RF-IDF-CONVITE-010",
-      "cenario": "C01",
-      "titulo": "Aceite com login",
-      "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "login-google",
-      "nota": "A tela do convite sem sessão só oferece o botão do Google; o aceite com sessão aberta é o caso C02."
-    },
-    {
-      "rf": "RF-IDF-CONVITE-010",
-      "cenario": "C01",
-      "titulo": "Aceite com login",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "login-google",
-      "nota": "A tela do convite sem sessão só oferece o botão do Google; o aceite com sessão aberta é o caso C02."
     },
     {
       "rf": "RF-IDF-CONVITE-010",
@@ -1448,15 +1331,6 @@
       "plataforma": "and",
       "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
-    },
-    {
-      "rf": "RF-IDF-CONVITE-010",
-      "cenario": "C02",
-      "titulo": "Aceite com sessão já aberta e sem família",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-010",
@@ -1473,15 +1347,6 @@
       "plataforma": "and",
       "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
-    },
-    {
-      "rf": "RF-IDF-CONVITE-011",
-      "cenario": "C01",
-      "titulo": "Convite expirado, usado, cancelado ou inexistente",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-011",
@@ -1498,15 +1363,6 @@
       "plataforma": "and",
       "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
-    },
-    {
-      "rf": "RF-IDF-CONVITE-011",
-      "cenario": "C02",
-      "titulo": "Token inexistente não revela nada",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-011",
@@ -1554,15 +1410,6 @@
       "rf": "RF-IDF-CONVITE-013",
       "cenario": "C01",
       "titulo": "Conta participa de outra família",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
-    },
-    {
-      "rf": "RF-IDF-CONVITE-013",
-      "cenario": "C01",
-      "titulo": "Conta participa de outra família",
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
@@ -1579,15 +1426,6 @@
       "rf": "RF-IDF-CONVITE-013",
       "cenario": "C02",
       "titulo": "Trocar de família",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
-    },
-    {
-      "rf": "RF-IDF-CONVITE-013",
-      "cenario": "C02",
-      "titulo": "Trocar de família",
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
@@ -1599,15 +1437,6 @@
       "plataforma": "and",
       "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
-    },
-    {
-      "rf": "RF-IDF-CONVITE-013",
-      "cenario": "C03",
-      "titulo": "Saída bloqueada",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-013",
@@ -1643,29 +1472,11 @@
     },
     {
       "rf": "RF-IDF-CONVITE-014",
-      "cenario": "C02",
-      "titulo": "Aceitar convite de vínculo",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
-    },
-    {
-      "rf": "RF-IDF-CONVITE-014",
       "cenario": "C03",
       "titulo": "Conta já participa de família",
       "plataforma": "and",
       "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
-    },
-    {
-      "rf": "RF-IDF-CONVITE-014",
-      "cenario": "C03",
-      "titulo": "Conta já participa de família",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-CONVITE-015",
@@ -1738,15 +1549,6 @@
       "plataforma": "and",
       "situacao": "coberto",
       "jornada": "03-convites-entre-duas-contas"
-    },
-    {
-      "rf": "RF-IDF-FAMILIA-001",
-      "cenario": "C03",
-      "titulo": "Desistir e usar um convite",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "O app do iOS de dev não recebe o link do convite (link universal: PQ-182, DEC-370); no iOS o link abre no Safari. Coberto no Android e no web."
     },
     {
       "rf": "RF-IDF-FAMILIA-001",
@@ -2350,24 +2152,6 @@
       "rf": "RF-IDF-SOBRE-003",
       "cenario": "C03",
       "titulo": "Abrir a Política de Privacidade no idioma primário",
-      "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "Pede o aparelho em en-US; a jornada roda com o aparelho em pt-BR. Coberto no web, com o navegador em en-US."
-    },
-    {
-      "rf": "RF-IDF-SOBRE-003",
-      "cenario": "C03",
-      "titulo": "Abrir a Política de Privacidade no idioma primário",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "sistema-operacional",
-      "nota": "Pede o aparelho em en-US; a jornada roda com o aparelho em pt-BR. Coberto no web, com o navegador em en-US."
-    },
-    {
-      "rf": "RF-IDF-SOBRE-003",
-      "cenario": "C03",
-      "titulo": "Abrir a Política de Privacidade no idioma primário",
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "04-sobre-o-app"
@@ -2590,24 +2374,6 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "04-sobre-o-app"
-    },
-    {
-      "rf": "RF-IDF-SOBRE-006",
-      "cenario": "C05",
-      "titulo": "Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19)",
-      "plataforma": "and",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "O app de dev não tem o módulo do assistente, então o botão \"Pergunte ao assistente\" não aparece (C03); a jornada confere o contato por e-mail. Coberto no web."
-    },
-    {
-      "rf": "RF-IDF-SOBRE-006",
-      "cenario": "C05",
-      "titulo": "Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19)",
-      "plataforma": "ios",
-      "situacao": "nao-coberto",
-      "motivo": "modulo-escondido",
-      "nota": "O app de dev não tem o módulo do assistente, então o botão \"Pergunte ao assistente\" não aparece (C03); a jornada confere o contato por e-mail. Coberto no web."
     },
     {
       "rf": "RF-IDF-SOBRE-006",
