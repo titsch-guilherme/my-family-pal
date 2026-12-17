@@ -44,7 +44,7 @@
     <string name="navigation_home_shortcuts_title">Shortcuts on Home</string>
     <string name="navigation_home_shortcuts_limit">Up to 4 shortcuts</string>
 
-    <string name="sheet_discard_title">Discard what you typed?</string>
+    <string name="sheet_discard_title">Discard what you changed?</string>
     <string name="sheet_keep_editing">Keep editing</string>
     <string name="sheet_discard">Discard</string>
 </resources>

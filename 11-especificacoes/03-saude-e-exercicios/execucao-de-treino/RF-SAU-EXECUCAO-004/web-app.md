@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-004-web-app
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-004
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 72cb9aaa765ad09c
-atualizado: 2026-12-16
+base: c3885fc751feaa02
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-EXECUCAO-004 · web-app — Timer de descanso
@@ -24,12 +24,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-10-r03 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r23 (2026-12-16) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ExecucaoTreino |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
 | Fluxos em `3-aprovado` | ✅ | 02-fazer-treino-guiado |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-20 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-20, SAU-P-29 |
 
 **Pronta.**
 
@@ -48,7 +48,7 @@ Sem contrato próprio. Matriz: sem contrato (timer no aparelho, ADR-0039).
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
+| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre`, `trocarNaHora`, `adicionarNaHora`, `trocarBusca`, `naoIniciado`, `pausado`, `descansoPausado`, `descansoAjustado`, `sugestaoCarga`, `ultimo` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -56,7 +56,7 @@ Sem contrato próprio. Matriz: sem contrato (timer no aparelho, ADR-0039).
 |---|---|---|---|---|---|---|
 | ExecucaoTreino | compact | sem navegação | 1 | — | — | o próprio |
 | ExecucaoTreino | medium | NavigationRail | 1 | — | — | o próprio |
-| ExecucaoTreino | expanded | NavigationRail (3 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
+| ExecucaoTreino | expanded | NavigationRail (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
 | ExecucaoTreino | large | rail expandido (gaveta) | 1 | 2 colunas | — | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
@@ -89,7 +89,7 @@ Sem contrato próprio. Matriz: sem contrato (timer no aparelho, ADR-0039).
 | ExecucaoTreino | `mfp-icon-button` | `lg`, `outline` | `IconButton` | ✓ |
 | ExecucaoTreino | `mfp-list-item` | — | `ListItem` | ✓ |
 | ExecucaoTreino | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
-| ExecucaoTreino | `mfp-rest-timer` | `done` | `RestTimer` | ✓ |
+| ExecucaoTreino | `mfp-rest-timer` | `done`, `paused` | `RestTimer` | ✓ |
 | ExecucaoTreino | `mfp-set-row` | `current`, `done` | `SetRow` | ✓ |
 | ExecucaoTreino | `mfp-set-table` | `reps` | `SetTable` | ✓ |
 | ExecucaoTreino | `mfp-sheet` | `contained` | `Sheet` | ✓ |
@@ -102,6 +102,14 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - ExecucaoTreino: `.ex-top`: gap 8px · padding 8px 16px 0
 - ExecucaoTreino: `.ex-top__title`: min-width 0 · margin 0 · font 600 14px/1.3 "DM Sans"
 - ExecucaoTreino: `.ex-top__title strong`: font-size 15px
+- ExecucaoTreino: `.ex-clock`: gap 6px · min-height 44px · padding 0 12px · border-radius 999px · font 600 14px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-clock svg`: width 16px · height 16px
+- ExecucaoTreino: `.ex-nav`: gap 4px
+- ExecucaoTreino: `.ex-nav .mfp-step-progress__label`: margin 0
+- ExecucaoTreino: `.ex-tip`: gap 10px · margin 8px 16px · padding 10px 12px · border-radius 12px · font 400 13px/1.4 "DM Sans"
+- ExecucaoTreino: `.ex-tip strong`: font-size 14px
+- ExecucaoTreino: `.ex-tip svg`: width 20px · height 20px
+- ExecucaoTreino: `.ex-tip a`: min-height 44px · padding 0 8px
 - ExecucaoTreino: `.ex-progress`: padding 4px 16px 0
 - ExecucaoTreino: `.ex-head`: gap 14px · padding 8px 16px 0
 - ExecucaoTreino: `.ex-art`: width 72px · height 72px · border-radius 16px
@@ -148,6 +156,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 | `execucao-treino-descanso` | ExecucaoTreino `descanso` | compact | — |
 | `execucao-treino-descanso-fim` | ExecucaoTreino `descansoFim` | compact | — |
 | `execucao-treino-superset` | ExecucaoTreino `superset` | compact | — |
+| `execucao-treino-descanso-pausado` | ExecucaoTreino `descansoPausado` | compact | — |
+| `execucao-treino-descanso-ajustado` | ExecucaoTreino `descansoAjustado` | compact | — |
 
 **Fluxos:** [02-fazer-treino-guiado](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md).
 
@@ -198,8 +208,9 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXECUCAO-005` | **Descanso:** começa sozinho ao registrar uma série, com o descanso do exercício (`RN-SAU-TREINO-015`); num superset, só depois do último exercício do grupo, com a **soma** dos descansos dos exercícios do grupo (`RN-SAU-TREINO-013`; decidido em 2026-12-09, revisão r01 do módulo). Ajuste de ±15 s (entre 0 e 10 min), "Pular descanso" encerra. O descanso não bloqueia: o usuário pode registrar a próxima série antes do fim. Nos últimos 3 s, o som de contagem (`RN-SAU-EXECUCAO-013`); ao terminar, vibração conforme o aparelho; com o app em segundo plano, aviso local, se houver permissão de notificação (pedida na primeira sessão guiada, nunca antes); sem permissão, só o aviso dentro do app. **Fora do app** (só nos apps mobile), a sessão e a contagem do descanso aparecem na Live Activity (iOS) e na notificação fixa (Android), com "Pular descanso" e "+15 s" (ADR-0039; decidido em 2026-12-10, revisão r02). No web-app, o aviso é só dentro do app, com a aba aberta. Respeita movimento reduzido e anuncia o fim ao leitor de tela. |
-| `RN-SAU-EXECUCAO-013` | **Som do fim do descanso:** três pulsos com 1 s de intervalo nos últimos 3 s do descanso (som próprio [`rest-countdown.wav`](../../../../../05-design/design-system/sons/README.md)), tocado num canal de áudio de aviso, **separado do canal de música**: a música da pessoa não para, no máximo abaixa durante o som. Com o app em segundo plano, o mesmo som vem na notificação local (se houver permissão). Segue o volume e o modo silencioso do aparelho; "Pular descanso" e o ajuste do tempo reagendam ou cancelam o som. |
+| `RN-SAU-EXECUCAO-005` | **Descanso:** começa sozinho ao registrar uma série, com o descanso do exercício (`RN-SAU-TREINO-015`); num superset, só depois do último exercício do grupo, com a **soma** dos descansos dos exercícios do grupo (`RN-SAU-TREINO-013`; decidido em 2026-12-09, revisão r01 do módulo). Ajuste de ±15 s (entre 0 e 10 min), "Pular descanso" encerra, "Pausar" para a contagem (`RN-SAU-EXECUCAO-014`). Depois de um ajuste, o próprio contador oferece "Usar {tempo} sempre": ao aceitar, as próximas séries da sessão usam o novo descanso e ele conta como mudança para atualizar o treino (`RN-SAU-EXECUCAO-006`; DEC-528, FB-EXE-15); em superset a oferta não aparece, porque o tempo é a soma do grupo. O descanso não bloqueia: o usuário pode registrar a próxima série antes do fim. Nos últimos 3 s, o som de contagem (`RN-SAU-EXECUCAO-013`); ao terminar, **sempre vibra** nos apps mobile, com o app aberto ou fechado; com o app em segundo plano, aviso local, se houver permissão de notificação (pedida na primeira sessão guiada, nunca antes); sem permissão, só o aviso dentro do app. **Fora do app** (só nos apps mobile), a sessão e a contagem do descanso aparecem na Live Activity (iOS) e na notificação fixa (Android), com "Pular descanso" e "+15 s" (ADR-0039; decidido em 2026-12-10, revisão r02). No web-app, o aviso é só dentro do app, com a aba aberta. Respeita movimento reduzido e anuncia o fim ao leitor de tela. |
+| `RN-SAU-EXECUCAO-013` | **Som do fim do descanso:** três pulsos com 1 s de intervalo nos últimos 3 s do descanso (som próprio [`rest-countdown.wav`](../../../../../05-design/design-system/sons/README.md)), tocado num canal de áudio de aviso, **separado do canal de música**: a música da pessoa não para, no máximo abaixa durante o som. Com o app em segundo plano, o mesmo som vem na notificação local (se houver permissão). Usa o **volume de mídia** e toca também com o aparelho no modo silencioso, junto com a música (no iOS, com o app fechado ou em segundo plano, o som é o da notificação e o sistema o cala no modo silencioso: fica a vibração, `SAU-P-29`); a opção "Som do fim do descanso", no menu da execução, desliga o som e fica guardada no aparelho; a vibração continua (DEC-525, FB-PLT-03); "Pular descanso" e o ajuste do tempo reagendam ou cancelam o som. |
+| `RN-SAU-EXECUCAO-014` | **Pausa:** a pessoa pausa e retoma o treino a qualquer momento, pelo relógio no topo. Pausar o treino para os dois relógios (treino e descanso); pausar só o descanso, no contador, não para o do treino. Em pausa não há som, vibração nem aviso de fim; a Live Activity e a notificação fixa mostram "Em pausa". Registrar uma série retoma o treino. O tempo em pausa não entra na duração. Uma pausa de 6 horas segue a regra da sessão esquecida (`RN-SAU-EXECUCAO-010`). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -220,12 +231,16 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C06 Superset | provável N/A | Mockado, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` |
 | C07 Som nos últimos 3 segundos | cobre | Mockado | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` |
 | C08 Movimento reduzido | cobre | Mockado, Screenshot | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` |
+| C09 Pausar o descanso | cobre | Unitário, Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` |
+| C10 Guardar o novo descanso | cobre | Unitário, Mockado, Screenshot, E2E | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` |
+| C11 Som com o aparelho no silencioso | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` |
+| C12 Som desligado | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-004] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-004 codigo/` achar todos.
 
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
-- **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
 - **Registro de validação:** [RF-SAU-EXECUCAO-004.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-004.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXECUCAO-004 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
@@ -239,27 +254,32 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Ajustar e pular` | `8cfe6ac8f9f67c64` |
 | Cenário | `Descanso automático` | `5c091002548e7adf` |
 | Cenário | `Fim do descanso com o app em segundo plano` | `e8c1ae93e9f63df0` |
+| Cenário | `Guardar o novo descanso` | `5a9173c7aaaf7388` |
 | Cenário | `Movimento reduzido` | `e46f7749ccfcb04d` |
+| Cenário | `Pausar o descanso` | `d9f3193d15e4c36c` |
+| Cenário | `Som com o aparelho no silencioso` | `24fcd4ebe5cf52f1` |
+| Cenário | `Som desligado` | `1c21b6e60f452903` |
 | Cenário | `Som nos últimos 3 segundos` | `0f32fd5d48eaeccd` |
 | Cenário | `Superset` | `4281e618b46e6849` |
 | Cenário | `Treino visível fora do app (apps mobile)` | `c8d7e05ea2b6f749` |
 | Cenário | `Web sem segundo plano` | `b95d2a432de9d8ad` |
-| RN | `RN-SAU-EXECUCAO-005` | `21943306c3b67b19` |
-| RN | `RN-SAU-EXECUCAO-013` | `aa6ac98bb6695cb8` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `d6f1473123284210` |
+| RN | `RN-SAU-EXECUCAO-005` | `c201ba7b9285ec37` |
+| RN | `RN-SAU-EXECUCAO-013` | `0ed508fbdbf2593e` |
+| RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `a8eae146f18e86ca` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Chip` | `e8dd6477845bc4e8` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
-| Componente | `RestTimer` | `14d6d0372f28a999` |
-| Componente | `SetRow` | `9b27b89f868bc0ca` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `RestTimer` | `863e1849bde4e57a` |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `StepProgress` | `84ba4408cd950179` |
+| Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `b75e6d900e4aae70` |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -277,5 +297,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/ExecucaoTreino` (4af4ba6a→d6f14731) |
 | 2026-12-13 | status a atualizar → implementada |  |
-| 2026-12-16 | base alterada; status implementada → a atualizar | Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/ExecucaoTreino` (d6f14731→c76bdd42) |
 | 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Guardar o novo descanso` (novo); Cenário `Pausar o descanso` (novo); Cenário `Som com o aparelho no silencioso` (novo); Cenário `Som desligado` (novo); Componente `RestTimer` (14d6d037→863e1849); Componente `SetRow` (9b27b89f→7ca14cad); Componente `StepProgress` (84ba4408→31f51219); Fluxo `saude-e-exercicios/02-fazer-treino-guiado` (b75e6d90→7c5fc2e9); RN `RN-SAU-EXECUCAO-005` (21943306→c201ba7b); RN `RN-SAU-EXECUCAO-013` (aa6ac98b→0ed508fb); RN `RN-SAU-EXECUCAO-014` (novo); Tela `saude-e-exercicios/ExecucaoTreino` (c76bdd42→a8eae146) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |

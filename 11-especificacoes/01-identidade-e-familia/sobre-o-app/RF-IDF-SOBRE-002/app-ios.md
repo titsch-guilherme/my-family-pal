@@ -7,8 +7,8 @@ rf: RF-IDF-SOBRE-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 83ea3f84d9ef5f7e
-atualizado: 2026-12-13
+base: 45ca5d5474879cf7
+atualizado: 2026-12-17
 ---
 
 # RF-IDF-SOBRE-002 · app-ios — Tela Sobre o app
@@ -171,7 +171,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Card` | `b02205848c0fef54` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
@@ -188,3 +188,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Componente `TabBar` (removido); Tela `identidade-e-familia/SobreApp` (e9acc76e→65fa328c) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

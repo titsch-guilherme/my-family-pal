@@ -1,6 +1,5 @@
 package com.myfamilypal.feature.workouts.domain
 
-import java.text.Collator
 import java.text.Normalizer
 import java.util.Locale
 
@@ -93,14 +92,14 @@ object ExerciseRelevance {
     }
 
     /** The exercises that match the text, best first; ties by name. A text without words returns the list as it is. */
-    fun rank(all: List<Exercise>, text: String, used: Set<String> = emptySet(), locale: Locale): List<Exercise> {
+    fun rank(all: List<Exercise>, text: String, used: Set<String> = emptySet()): List<Exercise> {
         val typed = terms(text)
         if (typed.isEmpty()) return all
         val query = normalize(text)
-        val collator = Collator.getInstance(locale)
+        // Ties by the name without accents, spaces and hyphens counting: the same order as the web and iOS on any JVM.
         return all.map { it to score(it, typed, query, it.id in used) }
             .filter { (_, s) -> s > 0.0 }
-            .sortedWith(compareByDescending<Pair<Exercise, Double>> { it.second }.thenComparator { a, b -> collator.compare(a.first.name, b.first.name) })
+            .sortedWith(compareByDescending<Pair<Exercise, Double>> { it.second }.thenBy { normalize(it.first.name) }.thenBy { it.first.name })
             .map { it.first }
     }
 }

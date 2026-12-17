@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-RECEITA-001
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/receita-por-foto-ou-texto]
 afeta: [servico-alimentacao, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 ---
 
 # RF-IA-RECEITA-001 — Criar uma receita a partir de foto ou de texto

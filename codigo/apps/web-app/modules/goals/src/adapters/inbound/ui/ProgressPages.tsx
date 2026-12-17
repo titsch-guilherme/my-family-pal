@@ -259,20 +259,12 @@ function RecordSheet(props: {
 }
 
 /** Corrigir um registro (RF-SAU-PROGRESSO-003); the goal's start entry is corrected, never deleted (-004). */
-function EntrySheet(props: { readonly entry: ProgressEntry | null; readonly series: Series; readonly today: string; readonly onClose: () => void; readonly onDelete: (e: ProgressEntry) => void; readonly onSave: (e: ProgressEntry, value: number, date: string, note: string | null) => Promise<void> }) {
+function EntrySheet(props: { readonly entry: ProgressEntry; readonly series: Series; readonly today: string; readonly onClose: () => void; readonly onDelete: (e: ProgressEntry) => void; readonly onSave: (e: ProgressEntry, value: number, date: string, note: string | null) => Promise<void> }) {
   const { entry, series } = props;
-  const [value, setValue] = useState('');
-  const [date, setDate] = useState('');
-  const [note, setNote] = useState('');
+  const [value, setValue] = useState(inputNumber(entry.value, entry.unit));
+  const [date, setDate] = useState(entry.date);
+  const [note, setNote] = useState(entry.note ?? '');
   const [busy, setBusy] = useState(false);
-  const last = useRef<string | null>(null);
-  if (entry && last.current !== entry.entryId) {
-    last.current = entry.entryId;
-    setValue(inputNumber(entry.value, entry.unit));
-    setDate(entry.date);
-    setNote(entry.note ?? '');
-  }
-  if (!entry) return <Sheet open={false} title="" onClose={props.onClose} />;
   const start = !!entry.isGoalInitial && !!series.goal;
   const parsed = parseDecimal(value);
   const errors = validateEntry({ value: parsed, date, measureId: series.measureId }, props.today);
@@ -423,17 +415,20 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
           onSave={save}
         />
       ) : null}
-      <EntrySheet
-        entry={overlay?.kind === 'entry' ? overlay.entry : null}
-        series={series}
-        today={today}
-        onClose={() => setOverlay(null)}
-        onDelete={(entry) => setOverlay({ kind: 'delete', entry })}
-        onSave={async (entry, value, date, note) => {
-          await updateEntry.mutateAsync([entry.entryId, { value, date, ...(note !== null || !entry.isGoalInitial ? { note } : {}) }]);
-          setOverlay(null);
-        }}
-      />
+      {/* Mounted only while open: what was changed and discarded does not come back (RN-APP-TELA-006). */}
+      {overlay?.kind === 'entry' ? (
+        <EntrySheet
+          entry={overlay.entry}
+          series={series}
+          today={today}
+          onClose={() => setOverlay(null)}
+          onDelete={(entry) => setOverlay({ kind: 'delete', entry })}
+          onSave={async (entry, value, date, note) => {
+            await updateEntry.mutateAsync([entry.entryId, { value, date, ...(note !== null || !entry.isGoalInitial ? { note } : {}) }]);
+            setOverlay(null);
+          }}
+        />
+      ) : null}
       <Dialog
         open={overlay?.kind === 'delete'}
         alert={false}
@@ -636,7 +631,10 @@ export function MeasurementsPage() {
           measureId={measureId}
           today={uc.today()}
           choose={{ value: measureId, onChange: setMeasureId }}
-          onClose={() => setRecording(false)}
+          onClose={() => {
+            setRecording(false);
+            setMeasureId(BODY_WEIGHT);
+          }}
           onSave={async (value, date, note) => {
             await record.mutateAsync([{ memberId: member.memberId, measureId, value, date, ...(note ? { note } : {}) }]);
             setRecording(false);

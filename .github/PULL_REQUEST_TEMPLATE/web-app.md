@@ -16,7 +16,7 @@
 ## Definition of Done
 
 **Código e arquitetura**
-- [ ] `pnpm --filter "./apps/web-app/**" typecheck test lint build` verde localmente; `ci-web-app` verde
+- [ ] `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint|build)$/"` verde localmente; `ci-web-app` verde
 - [ ] Regras R1–R7 (remote não importa outro remote; `domain`/`application` sem React nem `fetch`; shell não importa remotes estaticamente)
 - [ ] Contrato do remote (`assertFeatureModule`) preservado; mudança só aditiva ou novo exposto em paralelo (ADR-0032); shell novo funciona com os remotes atuais e vice-versa (RNF-COMPAT-008)
 - [ ] Remote novo: registrado no catálogo de `09-modulos-e-camadas`, com porta de dev em `tooling/web-app.mjs` e entrada no `config.json`
@@ -39,18 +39,19 @@
 
 ## Evidências (obrigatória): relatório da auditoria de desenvolvimento
 
-<!-- Portão G0 (ADR-0044): rode o gate antes de abrir o PR. O relatório consolidado substitui capturas, vídeos e
+<!-- Portão de código (G0, ADR-0044 e ADR-0081): rode o gate uma vez, antes de abrir o PR. O relatório consolidado substitui capturas, vídeos e
      relatórios de teste avulsos. Só dados sintéticos; nada de token ou e-mail real. -->
 
 ```bash
 python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py testes <modulo> --executar
 node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/comparar-design.cjs <modulo>
-python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate <modulo> --publicar <pasta>
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate --base origin/main --capacidades <capacidades> --publicar <pasta>
 ```
 
 | Campo | Valor |
 |---|---|
 | Módulo(s) | ex.: `01-identidade-e-familia` |
+| Capacidades | ex.: `03/execucao-de-treino`; `compartilhado` para design system e base comum |
 | SHA testado | |
 | Resultado do `gate` | PASSOU / BLOQUEADO (cole os bloqueios e avisos) |
 | Relatório | link do relatório publicado, ou a pasta `--publicar` compactada |

@@ -50,7 +50,8 @@ export function WorkoutsDependenciesProvider(props: { readonly gateways?: Workou
     else if (fakes) chosen = fakes.gateways();
     else {
       const household = createHttpHousehold(http);
-      chosen = { household, library: createHttpLibraryGateway(http, household), session: createHttpSessionGateway(http, household), device: createBrowserSessionDevice() };
+      const library = createHttpLibraryGateway(http, household);
+      chosen = { household, library, session: createHttpSessionGateway(http, household, library), device: createBrowserSessionDevice() };
     }
     return {
       library: createLibraryUseCases(chosen.library, chosen.household),

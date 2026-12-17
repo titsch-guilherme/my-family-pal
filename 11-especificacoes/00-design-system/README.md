@@ -3,14 +3,14 @@ id: ESP-DS
 status: gerado
 deriva_de: [05-design/design-system/componentes]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Specs de implementação — design system
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Uma spec por componente do design system usado pelas telas dos módulos gerados, por plataforma: `:core:designsystem` (Android), `MFPDesignSystem` (iOS) e `@mfp/ui` (web-app e landing-page). São pré-requisito das specs de tela e podem ser feitas em paralelo entre si.
+Uma spec por componente do design system usado pelas telas dos módulos gerados, por plataforma: `:core:designsystem` (Android), `MFPDesignSystem` (iOS) e `@mfp/ui` (web-app, landing-page e web-admin-app). São pré-requisito das specs de tela e podem ser feitas em paralelo entre si.
 
 Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atualizar; ⛔ = componente ainda não aprovado no design.
 
@@ -50,7 +50,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | ScannerFrame | [EI](ScannerFrame/app-android.md) | [EI](ScannerFrame/app-ios.md) | [AF](ScannerFrame/web-app.md) |
 | SegmentedControl | [AF](SegmentedControl/app-android.md) | [AF](SegmentedControl/app-ios.md) | [AF](SegmentedControl/web-app.md) |
 | SetRow | [AF](SetRow/app-android.md) | [AF](SetRow/app-ios.md) | [AF](SetRow/web-app.md) |
-| Sheet | [AT](Sheet/app-android.md) | [AT](Sheet/app-ios.md) | [OK](Sheet/web-app.md) |
+| Sheet | [AT](Sheet/app-android.md) | [AT](Sheet/app-ios.md) | [AT](Sheet/web-app.md) |
 | SiteFooter | [OB](SiteFooter/app-android.md) | [OB](SiteFooter/app-ios.md) | [EI](SiteFooter/web-app.md) |
 | SiteHeader | [OB](SiteHeader/app-android.md) | [OB](SiteHeader/app-ios.md) | [EI](SiteHeader/web-app.md) |
 | Skeleton | [AF](Skeleton/app-android.md) | [AF](Skeleton/app-ios.md) | [OK](Skeleton/web-app.md) |

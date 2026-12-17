@@ -19001,8 +19001,8 @@
       ]
     },
     "sheet.discardTitle": {
-      "en-US": "Discard what you typed?",
-      "pt-BR": "Descartar o que você digitou?",
+      "en-US": "Discard what you changed?",
+      "pt-BR": "Descartar o que você mudou?",
       "destinos": [
         "android:app",
         "web:shell"
@@ -19022,6 +19022,359 @@
       "destinos": [
         "android:app",
         "web:shell"
+      ]
+    },
+    "session.pause": {
+      "en-US": "Pause",
+      "pt-BR": "Pausar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.resume": {
+      "en-US": "Resume",
+      "pt-BR": "Retomar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.pauseWorkout": {
+      "en-US": "Pause workout",
+      "pt-BR": "Pausar o treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.resumeWorkout": {
+      "en-US": "Resume workout",
+      "pt-BR": "Retomar o treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.pausedAt": {
+      "en-US": "Paused · {time}",
+      "pt-BR": "Em pausa · {time}",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.paused": {
+      "en-US": "Workout paused",
+      "pt-BR": "Treino em pausa",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.restPaused": {
+      "en-US": "Rest paused",
+      "pt-BR": "Descanso em pausa",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.restPausedAt": {
+      "en-US": "Rest paused at {seconds} seconds",
+      "pt-BR": "Descanso em pausa em {seconds} segundos",
+      "parametros": [
+        "seconds:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.keepRest": {
+      "en-US": "Always use {time}",
+      "pt-BR": "Usar {time} sempre",
+      "parametros": [
+        "time"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.startWorkout": {
+      "en-US": "Start workout",
+      "pt-BR": "Iniciar treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.overview": {
+      "en-US": "{exercises} exercises · {sets} sets",
+      "pt-BR": "{exercises} exercícios · {sets} séries",
+      "parametros": [
+        "exercises:number",
+        "sets:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.suggestRaise": {
+      "en-US": "Suggestion: go up to {weight}",
+      "pt-BR": "Sugestão: aumentar para {weight}",
+      "parametros": [
+        "weight"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.suggestKeep": {
+      "en-US": "Suggestion: stay at {weight}",
+      "pt-BR": "Sugestão: manter {weight}",
+      "parametros": [
+        "weight"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.suggestLower": {
+      "en-US": "Suggestion: go down to {weight}",
+      "pt-BR": "Sugestão: diminuir para {weight}",
+      "parametros": [
+        "weight"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.suggestRaiseWhy": {
+      "en-US": "You completed every set at {weight} in your last 3 workouts. This doesn’t replace a fitness professional.",
+      "pt-BR": "Você fez todas as séries com {weight} nos 3 últimos treinos. Não substitui um profissional de educação física.",
+      "parametros": [
+        "weight"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.suggestKeepWhy": {
+      "en-US": "Not every set reached the target reps yet. This doesn’t replace a fitness professional.",
+      "pt-BR": "Nem todas as séries chegaram às repetições alvo. Não substitui um profissional de educação física.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.suggestLowerWhy": {
+      "en-US": "Half or more of your sets fell short in your last 2 workouts. This doesn’t replace a fitness professional.",
+      "pt-BR": "Metade ou mais das séries ficou abaixo do alvo nos 2 últimos treinos. Não substitui um profissional de educação física.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.useSuggestion": {
+      "en-US": "Use",
+      "pt-BR": "Usar",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.removeSet": {
+      "en-US": "Remove set",
+      "pt-BR": "Remover série",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.previousExercise": {
+      "en-US": "Previous exercise",
+      "pt-BR": "Exercício anterior",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.nextExercise": {
+      "en-US": "Next exercise",
+      "pt-BR": "Próximo exercício",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.supersetWithNext": {
+      "en-US": "Superset with the next one",
+      "pt-BR": "Fazer em superset com o próximo",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.supersetHint": {
+      "en-US": "Applies now; when you save, you choose whether the workout changes",
+      "pt-BR": "Vale agora; ao salvar, você escolhe se o treino muda",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.restSoundOn": {
+      "en-US": "Rest end sound: on",
+      "pt-BR": "Som do fim do descanso: ligado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.restSoundOff": {
+      "en-US": "Rest end sound: off",
+      "pt-BR": "Som do fim do descanso: desligado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.restSoundHint": {
+      "en-US": "Plays at media volume, even on silent; vibration stays on",
+      "pt-BR": "Toca no volume de mídia, mesmo no silencioso; a vibração continua",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.stepPartial": {
+      "en-US": "{done} of {total} sets done",
+      "pt-BR": "{done} de {total} séries feitas",
+      "parametros": [
+        "done:number",
+        "total:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "session.summaryPage": {
+      "en-US": "Last page: workout summary",
+      "pt-BR": "Última página: resumo do treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.pageLabel": {
+      "en-US": "Summary · last page",
+      "pt-BR": "Resumo · última página",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.titlePending": {
+      "en-US": "Workout summary",
+      "pt-BR": "Resumo do treino",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.pendingBody": {
+      "en-US": "{exercise} is left. Go back to finish or save as is.",
+      "pt-BR": "Falta {exercise}. Volte para terminar ou salve assim.",
+      "parametros": [
+        "exercise"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.saveAnyway": {
+      "en-US": "Save as is",
+      "pt-BR": "Salvar assim",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.setWeight": {
+      "en-US": "Set {n} · kg",
+      "pt-BR": "Série {n} · kg",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.editDone": {
+      "en-US": "Done",
+      "pt-BR": "Pronto",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ]
+    },
+    "summary.editSet": {
+      "en-US": "Edit set {n}",
+      "pt-BR": "Corrigir a série {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
       ]
     }
   }

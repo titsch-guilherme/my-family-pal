@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-014
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: b6dab7dcffe38cb6
-atualizado: 2026-12-16
+base: 089d5dacdfd21a1d
+atualizado: 2026-12-17
 ---
 
 # RF-IDF-CONVITE-014 · app-ios — Convite de vínculo de conta Google a perfil de dependente
@@ -201,7 +201,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
@@ -230,3 +230,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/AceitarConvite` (d67a1e89→8e8304c3) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/family/commands/AcceptInvite.v1.json` (e1b297f5→232c2442) |
 | 2026-12-16 | base alterada | Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |

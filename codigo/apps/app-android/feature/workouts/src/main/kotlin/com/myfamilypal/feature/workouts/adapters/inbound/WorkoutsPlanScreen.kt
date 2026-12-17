@@ -660,9 +660,10 @@ private fun PlanSheet(
     title: String,
     inset: Dp = 20.dp,
     actionsGap: Dp = 16.dp,
+    unsaved: Boolean? = null,
     actions: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
-) = MfpSheet(onDismiss, title, stringResource(R.string.common_close), dimBehind = false, inset = inset, actionsGap = actionsGap, actions = actions, content = content)
+) = MfpSheet(onDismiss, title, stringResource(R.string.common_close), dimBehind = false, unsaved = unsaved, inset = inset, actionsGap = actionsGap, actions = actions, content = content)
 
 /** Row of the actions sheet: a bordered card with the glyph tile, title and help; `danger` in red. */
 @Composable
@@ -712,6 +713,7 @@ private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: W
         stringResource(R.string.workouts_sets_title, e.name),
         inset = 0.dp,
         actionsGap = 12.dp,
+        unsaved = vm.setsChanged(o, e),
         actions = { MfpButton(stringResource(R.string.common_done), vm::saveSets, modifier = Modifier.fillMaxWidth()) },
     ) {
         Column {

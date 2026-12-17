@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-APP-TELA-001-web-app
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-APP-TELA-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folhas/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
 afeta: [web-app]
-base: 65e457d3af47999e
-atualizado: 2026-12-16
+base: f5d626a8031a3e62
+atualizado: 2026-12-17
 ---
 
 # RF-APP-TELA-001 · web-app — Teclado aberto: campo e ação principal visíveis
@@ -24,10 +24,10 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r13 (2026-12-17) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-17-r15 (2026-12-17) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | TecladoEFolhas |
-| Componentes do design system em `3-aprovado` | ✅ | 11 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: APP-P-11 |
 
 **Pronta.**
@@ -47,7 +47,7 @@ Sem contrato próprio. Matriz: —.
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [TecladoEFolhas](../../../../05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/README.md) | `formulario`, `formularioTeclado`, `treinoTeclado`, `folha`, `folhaArrastando`, `folhaTeclado` | compact, medium, expanded, large | [TecladoEFolhas.dc.html](../../../../05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/TecladoEFolhas.dc.html) | 3-aprovado |
+| [TecladoEFolhas](../../../../05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/README.md) | `formulario`, `formularioTeclado`, `treinoTeclado`, `treinoTecladoIphone`, `folha`, `folhaArrastando`, `folhaTeclado` | compact, medium, expanded, large | [TecladoEFolhas.dc.html](../../../../05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/TecladoEFolhas.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -55,8 +55,8 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|---|---|---|---|
 | TecladoEFolhas | compact | sem navegação | 1 | 3 colunas | botão de largura total | o próprio |
 | TecladoEFolhas | medium | NavigationRail | 1 | 3 colunas | botão alinhado ao fim | o próprio |
-| TecladoEFolhas | expanded | NavigationRail | 1 | 3 colunas | botão alinhado ao fim | o próprio |
-| TecladoEFolhas | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | o próprio |
+| TecladoEFolhas | expanded | NavigationRail (2 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
+| TecladoEFolhas | large | rail expandido (gaveta) (2 estado(s) diferem) | 1 | — | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -64,7 +64,9 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|
 | ActionDock | [ActionDock/web-app.md](../../../00-design-system/ActionDock/web-app.md) | 3-aprovado |
 | Avatar | [Avatar/web-app.md](../../../00-design-system/Avatar/web-app.md) | 3-aprovado |
+| Banner | [Banner/web-app.md](../../../00-design-system/Banner/web-app.md) | 3-aprovado |
 | Button | [Button/web-app.md](../../../00-design-system/Button/web-app.md) | 3-aprovado |
+| Checkbox | [Checkbox/web-app.md](../../../00-design-system/Checkbox/web-app.md) | 3-aprovado |
 | Field | [Field/web-app.md](../../../00-design-system/Field/web-app.md) | 3-aprovado |
 | IconButton | [IconButton/web-app.md](../../../00-design-system/IconButton/web-app.md) | 3-aprovado |
 | ListItem | [ListItem/web-app.md](../../../00-design-system/ListItem/web-app.md) | 3-aprovado |
@@ -80,16 +82,20 @@ Sem contrato próprio. Matriz: —.
 |---|---|---|---|---|
 | TecladoEFolhas | `mfp-action-dock` | — | `ActionDock` | ✓ |
 | TecladoEFolhas | `mfp-avatar` | `tone-` | `Avatar` | ✓ |
-| TecladoEFolhas | `mfp-button` | `lg`, `primary` | `Button` | ✓ |
+| TecladoEFolhas | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
+| TecladoEFolhas | `mfp-button` | `lg`, `primary`, `text` | `Button` | ✓ |
+| TecladoEFolhas | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
 | TecladoEFolhas | `mfp-field` | — | `Field` | ✓ |
-| TecladoEFolhas | `mfp-icon-button` | — | `IconButton` | ✓ |
-| TecladoEFolhas | `mfp-list-item` | — | `ListItem` | ✓ |
+| TecladoEFolhas | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
+| TecladoEFolhas | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
+| TecladoEFolhas | `mfp-macro-split` | — | `MacroSplit` | ✓ |
 | TecladoEFolhas | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| TecladoEFolhas | `mfp-nutrition-facts` | — | `NutritionFacts` | ✓ |
 | TecladoEFolhas | `mfp-rest-timer` | — | `RestTimer` | ✓ |
 | TecladoEFolhas | `mfp-set-row` | `current`, `done` | `SetRow` | ✓ |
 | TecladoEFolhas | `mfp-set-table` | — | `SetTable` | ✓ |
 | TecladoEFolhas | `mfp-sheet` | — | `Sheet` | ✓ |
-| TecladoEFolhas | `mfp-top-bar` | — | `TopBar` | ✓ |
+| TecladoEFolhas | `mfp-top-bar` | `large` | `TopBar` | ✓ |
 
 Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
 
@@ -103,12 +109,23 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - TecladoEFolhas: `.kf-rest .mfp-rest-timer__center`: gap 12px
 - TecladoEFolhas: `.kf-rest .mfp-rest-timer__time`: font-size 24px
 - TecladoEFolhas: `.kf-rest .mfp-rest-timer__adjust`: min-height 44px
-- TecladoEFolhas: `.kf-options`: margin 0 · padding 0
 - TecladoEFolhas: `.kf-set`: font 400 14px/1.5 "DM Sans" · margin 0
 - TecladoEFolhas: `.kf-sheet-wrap` (min-width: 840px): width 400px
 - TecladoEFolhas: `.kf-sheet-wrap .mfp-sheet` (min-width: 840px): min-height 0 · max-height none · border-radius 28px 0 0 0
 - TecladoEFolhas: `.kf-sheet-wrap .kb` (min-width: 840px): width var(--proto-w)
 - TecladoEFolhas: `.kf-sheet-wrap .mfp-sheet:has(+ .kb)` (min-width: 840px): margin-bottom 291px
+- TecladoEFolhas: `.sx-stack`: gap 12px · min-width 0
+- TecladoEFolhas: `.sx-split`: gap 16px
+- TecladoEFolhas: `.sx-dock`: gap 10px · width 100%
+- TecladoEFolhas: `.sx-dock .mfp-button--primary` (min-width: 600px): min-width 280px
+- TecladoEFolhas: `.sx-panel`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- TecladoEFolhas: `.sx-panel h2, .sx-panel h3`: margin 0 · font 700 16px/1.3 "DM Sans"
+- TecladoEFolhas: `.sx-note`: margin 0 · font 400 13px/1.4 "DM Sans"
+- TecladoEFolhas: `.sx-big`: margin 0 · font 600 34px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- TecladoEFolhas: `.sx-big small`: font 500 14px/1 "DM Sans"
+- TecladoEFolhas: `.sx-row`: gap 12px
+- TecladoEFolhas: `.kf-next`: padding 0 8px
+- TecladoEFolhas: `.kf-next + .kb`: padding-top 4px · height 247px
 
 **Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json`):
 
@@ -149,6 +166,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 - **DEC-466** (2026-12-14): **Web: o perfil do membro segue a regra do app para leitura que falha.** A leitura do perfil (`QRY-GetMemberProfile`) era a única do app com `retry: false`, sem motivo registrado, desde a primeira versão do módulo. Em dev com a cota de Lambda em 5, uma resposta 5xx do serviço ocupado deixava "Não foi possível carreg…
 - **DEC-467** (2026-12-14): **Web, tela do treino: a leitura que confirma uma alteração tem de ser mais nova que a do começo.** Achado da jornada 05 contra dev depois do PR 173 (1 falha em 3 execuções): superset feito e desfeito em seguida, e a troca de exercício seguinte foi salva com o superset de volta. A tela guarda o que salvou até a leit…
+- **DEC-577** (2026-12-17): **PR 256: as 23 diferenças visuais do web não são aceitas.** Os protótipos do 00 são atualizados e voltam para aprovação antes do merge, e as três diferenças pequenas (fundo da seção atual na gaveta, largura do botão principal, lugar do membro recém-criado na lista) são corrigidas antes do merge
+- **DEC-635** (2026-12-17): **Rodada r15 do módulo 00 aprovada, com a pergunta de descarte "Descartar o que você mudou?"** em todas as folhas, para texto digitado e para escolha trocada. Os botões continuam "Continuar editando" e "Descartar". Substitui só a pergunta da DEC-575
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -159,6 +178,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 | `RN-APP-TELA-001` | **Campo visível:** quando o teclado abre, ou quando o foco muda de campo com ele aberto, a tela rola o necessário para o campo em edição inteiro, com o rótulo e a mensagem de ajuda ou de erro, ficar acima do teclado e do rodapé. Fechar o teclado não muda o que foi digitado. |
 | `RN-APP-TELA-002` | **Ação principal acima do teclado:** o rodapé com a ação principal (ActionDock) sobe junto com o teclado e fica encostado nele, com a barra de navegação escondida (`RN-APP-NAV-006`). Tocar na ação funciona no primeiro toque, sem precisar fechar o teclado antes. |
 | `RN-APP-TELA-003` | **Painéis do rodapé encolhem:** um painel que fica sobre a ação principal, como o descanso do treino, vira uma linha enquanto o teclado está aberto, e volta ao tamanho normal quando ele fecha. A contagem não para. Se ainda faltar espaço, o painel some antes do campo e da ação (sugestão `APP-P-11`) (decidido em 2026-12-17, APP-P-11). |
+| `RN-APP-TELA-008` | **"Próximo" no teclado numérico do iPhone:** o teclado numérico do iPhone não tem tecla de avançar. Com outro campo depois do que está em edição, uma barra encostada nele mostra "Próximo", que leva ao campo seguinte; no último campo a barra não aparece. Só no iPhone e só no teclado numérico: no teclado de letras, no Android e no web, a tecla do próprio teclado avança (decidido em 2026-12-17, PQ-370). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folhas/regras-de-negocio/README.md).
 
@@ -176,12 +196,13 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C03 Série do treino durante o descanso | cobre | Mockado | `codigo/apps/web-app/modules/teclado-e-folhas/tests/rf-app-tela-001.test.tsx` |
 | C04 Passar para o próximo campo | cobre | Mockado | `codigo/apps/web-app/modules/teclado-e-folhas/tests/rf-app-tela-001.test.tsx` |
 | C05 Fonte grande e tela baixa | cobre | Mockado | `codigo/apps/web-app/modules/teclado-e-folhas/tests/rf-app-tela-001.test.tsx` |
+| C06 Avançar no teclado numérico do iPhone | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/teclado-e-folhas/tests/rf-app-tela-001.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-APP-TELA-001] <título do cenário>`, para `grep -r RF-APP-TELA-001 codigo/` achar todos.
 
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
-- **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
 - **Registro de validação:** [RF-APP-TELA-001.md](../../../../06-qualidade/validacoes/00-compartilhado/teclado-e-folhas/RF-APP-TELA-001.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-APP-TELA-001 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 00-compartilhado --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
@@ -191,7 +212,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-APP-TELA-001` | `7cd22d5cfcf0eeb7` |
+| RF | `RF-APP-TELA-001` | `3cd5a953cf3a9f8b` |
+| Cenário | `Avançar no teclado numérico do iPhone` | `ae6d677ad51a3a8a` |
 | Cenário | `Ação principal com o teclado aberto` | `86ade9cc83eddf04` |
 | Cenário | `Campo no fim do formulário` | `803d6346a2d4cf6e` |
 | Cenário | `Fonte grande e tela baixa` | `44128a1007cd1320` |
@@ -200,16 +222,19 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-APP-TELA-001` | `cec8cfdb26e6973e` |
 | RN | `RN-APP-TELA-002` | `638f81dcca6f136c` |
 | RN | `RN-APP-TELA-003` | `8d68722c0e0aaada` |
-| Tela | `compartilhado/TecladoEFolhas` | `dbe1f52bcb35ef41` |
+| RN | `RN-APP-TELA-008` | `05346728a3cc8fe4` |
+| Tela | `compartilhado/TecladoEFolhas` | `f256488a366ea20c` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
-| Componente | `RestTimer` | `14d6d0372f28a999` |
-| Componente | `SetRow` | `9b27b89f868bc0ca` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `RestTimer` | `863e1849bde4e57a` |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
@@ -226,3 +251,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-16 | criada | gerada a partir do RF aprovado |
 | 2026-12-16 | status a fazer → em implementação |  |
+| 2026-12-17 | base alterada; status em implementação → a atualizar | Cenário `Avançar no teclado numérico do iPhone` (novo); Componente `Banner` (novo); Componente `Checkbox` (novo); RF `RF-APP-TELA-001` (7cd22d5c→3cd5a953); RN `RN-APP-TELA-008` (novo); Tela `compartilhado/TecladoEFolhas` (dbe1f52b→f256488a) |
+| 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-17 | base alterada | Componente `RestTimer` (14d6d037→863e1849); Componente `SetRow` (9b27b89f→7ca14cad) |

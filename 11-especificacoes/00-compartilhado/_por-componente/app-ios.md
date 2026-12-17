@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-APP
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Fila de `app-ios` — 00-compartilhado
@@ -23,6 +23,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Banner | [Banner/app-ios.md](../../00-design-system/Banner/app-ios.md) | em implementação | pronta |
 | Button | [Button/app-ios.md](../../00-design-system/Button/app-ios.md) | em implementação | pronta |
 | Checkbox | [Checkbox/app-ios.md](../../00-design-system/Checkbox/app-ios.md) | em implementação | pronta |
+| Chip | [Chip/app-ios.md](../../00-design-system/Chip/app-ios.md) | a fazer | pronta |
 | Field | [Field/app-ios.md](../../00-design-system/Field/app-ios.md) | em implementação | pronta |
 | IconButton | [IconButton/app-ios.md](../../00-design-system/IconButton/app-ios.md) | em implementação | pronta |
 | ListItem | [ListItem/app-ios.md](../../00-design-system/ListItem/app-ios.md) | em implementação | pronta |

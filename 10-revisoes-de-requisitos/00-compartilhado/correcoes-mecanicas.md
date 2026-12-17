@@ -3,7 +3,7 @@ id: REV-APP-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/00-compartilhado/estado.json]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Correções mecânicas — 00-compartilhado
@@ -16,4 +16,6 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-14 | Artefato ART-TEXTOS | DIV-152 | DEC-334: só destinos novos em chaves já aprovadas | menu.rangeSameMonth e menu.rangeTwoMonths ganham os destinos de receitas (web, android, ios); textos iguais | `0952bf9d` → `e9017f9c` |
 | 2026-12-14 | Artefato ART-TEXTOS | DIV-153 | DEC-290 e DEC-334: união mecânica de duas versões aprovadas | Merge da main no PR 134: o catálogo junta a r26 do 01 e a r10 do 00 / rodadas do 07, sem chave nova nem valor diferente | `451a91a9` → `e2027342` |
 | 2026-12-16 | Artefato ART-TEXTOS | DIV-157 | DEC-575: textos da pergunta de descarte aprovados; TecladoEFolhas aprovado na r14 | três textos sheet.* e "Pular" do descanso em uma linha | `19f43b12` → `8998e08e` |
-| 2026-12-16 | Artefato ART-TEXTOS | DIV-157 | DEC-575: textos da folha já aprovados; Pular vem do TecladoEFolhas aprovado na r14 | Destino do Android em quatro textos já aprovados (sheet.* e Pular); textos iguais | `8998e08e` → `998021fe` |
+| 2026-12-17 | Artefato ART-TEXTOS | DIV-159 | DEC-635: pergunta de descarte aprovada na r15; textos e dados do módulo 03 aprovados nas r22 a r25 | sheet.discardTitle com o texto aprovado; chaves e dados de exemplo do módulo 03; nenhum outro texto do 00 mudou | `8998e08e` → `fcb73343` |
+| 2026-12-17 | Artefato ART-DADOS-EXEMPLO | DIV-159 | DEC-635: pergunta de descarte aprovada na r15; textos e dados do módulo 03 aprovados nas r22 a r25 | sheet.discardTitle com o texto aprovado; chaves e dados de exemplo do módulo 03; nenhum outro texto do 00 mudou | `c47e7459` → `c52561f6` |
+| 2026-12-17 | Artefato ART-TEXTOS | DIV-157 | DEC-575 e DEC-635: textos da folha e Pular já aprovados (r14 e r15) | Destino do Android em quatro textos já aprovados (sheet.* e Pular), refeito sobre a main; textos iguais | `fcb73343` → `4bd3a7fe` |

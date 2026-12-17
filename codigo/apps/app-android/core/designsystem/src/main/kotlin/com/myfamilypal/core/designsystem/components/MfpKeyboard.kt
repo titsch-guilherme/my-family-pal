@@ -7,10 +7,13 @@ import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
@@ -61,8 +64,9 @@ fun mfpFooterPanel(): MfpFooterPanel {
 private const val MIN_HEIGHT_FOR_PANEL = 338f
 
 /**
- * What was typed in a sheet and not saved (RN-APP-TELA-006): a text field whose value is no longer the one it had when
- * the person entered it. A field that went back to its first value does not count.
+ * What was changed in a sheet and not saved (RN-APP-TELA-006): a text field whose value is no longer the one it had when
+ * the person entered it, or a choice (option, checkbox, date) that is no longer the one it was before the first tap.
+ * What went back to its first value does not count, nor does a field that left the sheet.
  */
 class MfpTypedFields internal constructor() {
     private val changed = mutableStateMapOf<Any, Boolean>()
@@ -70,6 +74,10 @@ class MfpTypedFields internal constructor() {
 
     internal fun report(field: Any, differs: Boolean) {
         changed[field] = differs
+    }
+
+    internal fun forget(field: Any) {
+        changed.remove(field)
     }
 }
 
@@ -83,15 +91,43 @@ fun MfpTrackTyped(value: String, focused: Boolean) {
     if (focused && entry.initial == null) entry.initial = value
     val initial = entry.initial
     LaunchedEffect(fields, value, initial) { if (initial != null) fields.report(entry, value != initial) }
+    DisposableEffect(fields) { onDispose { fields.forget(entry) } }
 }
 
 private class TypedEntry {
     var initial: String? = null
 }
 
-/** Texts of the question asked before discarding what was typed in a sheet (RN-APP-TELA-006). */
+/**
+ * For a choice (option, checkbox, date) that the person confirms later: tells the sheet around it that the choice is no
+ * longer the first one (DEC-631). Call the returned function right before changing [value]; a value that arrives by
+ * itself, like data that finishes loading, is not a change. Outside a sheet it does nothing.
+ */
+@Composable
+fun <T> rememberMfpChoice(value: T): () -> Unit {
+    val fields = LocalMfpTypedFields.current ?: return {}
+    val entry = remember { ChoiceEntry<T>() }
+    val now by rememberUpdatedState(value)
+    LaunchedEffect(fields, value) { if (entry.touched) fields.report(entry, value != entry.initial) }
+    DisposableEffect(fields) { onDispose { fields.forget(entry) } }
+    return remember(entry) {
+        {
+            if (!entry.touched) {
+                entry.touched = true
+                entry.initial = now
+            }
+        }
+    }
+}
+
+private class ChoiceEntry<T> {
+    var touched = false
+    var initial: T? = null
+}
+
+/** Texts of the question asked before discarding what was changed in a sheet (RN-APP-TELA-006). */
 data class MfpSheetTexts(
-    val discardTitle: String = "Descartar o que você digitou?",
+    val discardTitle: String = "Descartar o que você mudou?",
     val keepEditing: String = "Continuar editando",
     val discard: String = "Descartar",
 )

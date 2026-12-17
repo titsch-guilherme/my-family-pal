@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXERCICIO-006-web-app
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXERCICIO-006
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: ca0c2e449d73b598
-atualizado: 2026-12-16
+base: bf8d73cd974668f9
+atualizado: 2026-12-17
 ---
 
 # RF-SAU-EXERCICIO-006 · web-app — Recordes pessoais por exercício
@@ -27,7 +27,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | BibliotecaExercicios, ResumoTreino |
-| Componentes do design system em `3-aprovado` | ✅ | 18 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 19 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-21 |
 
@@ -55,7 +55,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [BibliotecaExercicios](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) | `lista`, `filtro`, `trocar`, `vazio`, `criar`, `detalhe`, `historico` | compact, medium, expanded, large | [BibliotecaExercicios.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html) | 3-aprovado |
-| [ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde`, `livre` | compact, medium, expanded, large | [ResumoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/ResumoTreino.dc.html) | 3-aprovado |
+| [ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde`, `livre`, `porFazer`, `corrigir` | compact, medium, expanded, large | [ResumoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/ResumoTreino.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -67,8 +67,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | BibliotecaExercicios | large | rail expandido (gaveta) (1 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | ResumoTreino | compact | sem navegação | 1 | 2 colunas | botão de largura total | o próprio |
 | ResumoTreino | medium | NavigationRail | 1 | 4 colunas | botão alinhado ao fim | o próprio |
-| ResumoTreino | expanded | NavigationRail (2 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
-| ResumoTreino | large | rail expandido (gaveta) (2 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
+| ResumoTreino | expanded | NavigationRail (1 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
+| ResumoTreino | large | rail expandido (gaveta) (1 estado(s) diferem) | 2 (lado a lado) | 4 colunas | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -91,6 +91,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Sheet | [Sheet/web-app.md](../../../00-design-system/Sheet/web-app.md) | 3-aprovado |
 | Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
 | StatGroup | [StatGroup/web-app.md](../../../00-design-system/StatGroup/web-app.md) | 3-aprovado |
+| StepProgress | [StepProgress/web-app.md](../../../00-design-system/StepProgress/web-app.md) | 3-aprovado |
 | TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
 
 **Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
@@ -102,6 +103,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | BibliotecaExercicios | `mfp-banner` | `info` | `Banner` | ✓ |
 | BibliotecaExercicios | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `Button` | ✓ |
 | BibliotecaExercicios | `mfp-card` | — | `Card` | ✓ |
+| BibliotecaExercicios | `mfp-checkbox` | — | `Checkbox` | ✓ |
 | BibliotecaExercicios | `mfp-chip` | — | `Chip` | ✓ |
 | BibliotecaExercicios | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | BibliotecaExercicios | `mfp-field` | `leading` | `Field` | ✓ |
@@ -128,6 +130,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ResumoTreino | `mfp-snackbar` | — | `Snackbar` | ✓ |
 | ResumoTreino | `mfp-stat` | `accent` | `Stat` | falta |
 | ResumoTreino | `mfp-stat-group` | — | `StatGroup` | ✓ |
+| ResumoTreino | `mfp-step-progress` | — | `StepProgress` | ✓ |
 | ResumoTreino | `mfp-top-bar` | — | `TopBar` | ✓ |
 
 Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
@@ -137,7 +140,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - BibliotecaExercicios: `.bl-chips`: gap 8px · min-width 0 · max-width 100% · padding-bottom 2px
 - BibliotecaExercicios: `.bl-art`: width 48px · height 48px · border-radius 12px
 - BibliotecaExercicios: `.bl-art svg`: width 26px · height 26px
-- BibliotecaExercicios: `.bl-check`: width 22px · height 22px
+- BibliotecaExercicios: `.bl-check`: min-width 44px · min-height 44px
+- BibliotecaExercicios: `.bl-radio .mfp-checkbox__box`: border-radius 999px
 - BibliotecaExercicios: `.bl-hero`: height 180px · border-radius 20px
 - BibliotecaExercicios: `.bl-hero svg`: width 96px · height 96px
 - BibliotecaExercicios: `.bl-steps`: margin 0 · padding-left 20px · gap 6px · font 400 15px/1.5 "DM Sans"
@@ -152,6 +156,9 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - BibliotecaExercicios: `.bl-rec dt`: font 500 12px/1.3 "DM Sans"
 - BibliotecaExercicios: `.bl-rec dd`: margin 2px 0 0 · font 600 18px/1.2 "Fraunces", Georgia, "Times New Roman", serif
 - BibliotecaExercicios: `.bl-rec small`: font 400 12px/1.3 "DM Sans"
+- ResumoTreino: `.rs-left`: margin 4px 0 0 · font 700 14px/1.4 "DM Sans"
+- ResumoTreino: `.rs-sets td a`: gap 2px 8px · min-height 44px
+- ResumoTreino: `.rs-edit`: gap 8px · padding 8px 0
 - ResumoTreino: `.rs-hero`: gap 12px
 - ResumoTreino: `.rs-hero__text`: min-width 0
 - ResumoTreino: `.rs-title`: margin 0 · font 600 30px/1.1 "Fraunces", Georgia, "Times New Roman", serif
@@ -175,6 +182,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `biblioteca-exercicios-historico` | BibliotecaExercicios `historico` | compact | — |
+| `execucao-treino-descanso` | ExecucaoTreino `descanso` | compact | — |
 | `resumo-treino-resumo` | ResumoTreino `resumo` | compact, medium, expanded, large | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
@@ -245,7 +253,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
-- **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
 - **Registro de validação:** [RF-SAU-EXERCICIO-006.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/exercicios/RF-SAU-EXERCICIO-006.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXERCICIO-006 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
@@ -262,10 +270,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXERCICIO-006` | `3f441f5421707e89` |
 | RN | `RN-SAU-EXERCICIO-007` | `c3b7a9aa285e8103` |
 | Contrato | `codigo/contratos/health/commands/DeleteWorkoutSession.v1.json` | `fb318efc16e94d88` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` | `5e8f97860c1993ca` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` | `c45b44340c17990e` |
 | Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `8e39c5b81c4f221a` |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `2d2bab5f3b7bbd04` |
-| Tela | `saude-e-exercicios/ResumoTreino` | `2d363f831d9117a5` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `e66aab34882b7d80` |
+| Tela | `saude-e-exercicios/ResumoTreino` | `2da0fd57333fdc76` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -278,11 +286,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MuscleMap` | `e811b723aa42df93` |
-| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
+| Componente | `StepProgress` | `31f512198ce7e7a4` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
 
@@ -301,5 +310,8 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/ResumoTreino` (25922a81→2d363f83) |
 | 2026-12-13 | status a atualizar → implementada |  |
-| 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/BibliotecaExercicios` (2d2bab5f→05b121d4) |
 | 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Componente `StepProgress` (novo); Tela `saude-e-exercicios/BibliotecaExercicios` (05b121d4→e66aab34); Tela `saude-e-exercicios/ResumoTreino` (2d363f83→2da0fd57) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` (5e8f9786→c45b4434) |
+| 2026-12-17 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |

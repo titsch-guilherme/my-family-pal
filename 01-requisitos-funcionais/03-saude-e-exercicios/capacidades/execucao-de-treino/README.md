@@ -3,7 +3,7 @@ id: CAP-SAU-EXECUCAO
 status: aprovado
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 98-prompt/2026-12-09-001-treinos-expandidos.md]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
-atualizado: 2026-12-10
+atualizado: 2026-12-16
 aprovado_em: 2026-12-10   # revisão r03 do módulo 03
 ---
 
@@ -33,6 +33,8 @@ Membro adulto e administrador (as próprias sessões e, sem delegação, as de o
 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | pedido (2026-12-09; referência "End & Save Workout", lixeira) | aprovado |
 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | derivado; (decidido em 2026-12-09, SAU-P-24) | aprovado |
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | derivado (contexto familiar); `RN-SAU-TREINO-002` | aprovado |
+| RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | 1ª rodada de feedbacks (FB-EXE-02); DEC-528 | aprovado |
+| RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | 1ª rodada de feedbacks (FB-EXE-11); DEC-528 | aprovado |
 
 ## Documentos
 

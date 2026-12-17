@@ -183,8 +183,13 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
 
     fun editSets(exerciseId: String) = edit { s ->
         val e = s.exercise(exerciseId) ?: return@edit s
-        s.copy(overlay = PlanOverlay.Sets(exerciseId, e.sets.map { it.loadKg?.let(::plain).orEmpty() }, e.sets.map { (it.reps ?: it.durationSeconds)?.toString().orEmpty() }, clock(e.restSeconds)))
+        s.copy(overlay = setsOf(e))
     }
+
+    private fun setsOf(e: WorkoutExercise) = PlanOverlay.Sets(e.id, e.sets.map { it.loadKg?.let(::plain).orEmpty() }, e.sets.map { (it.reps ?: it.durationSeconds)?.toString().orEmpty() }, clock(e.restSeconds))
+
+    /** Something in the sets sheet is not as the workout has it: a value, a set added or removed, the "apply" box (DEC-631). */
+    fun setsChanged(o: PlanOverlay.Sets, e: WorkoutExercise): Boolean = setsOf(e) != o.copy(current = 0, focused = false)
 
     private fun editSetsOverlay(change: (PlanOverlay.Sets) -> PlanOverlay.Sets) = edit { s -> (s.overlay as? PlanOverlay.Sets)?.let { s.copy(overlay = change(it)) } ?: s }
 

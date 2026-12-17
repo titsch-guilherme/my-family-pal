@@ -101,17 +101,17 @@ class AccountTest {
     }
 
     @Test
-    fun `(RF-IDF-AUTH-005) C01 primeiro acesso vai para os termos`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-AUTH-005) primeiro acesso vai para os termos`() = runTest(main.dispatcher) {
         assertEquals(AccountNav(MfpRoute.AccountTerms, reset = true), startWith(null))
     }
 
     @Test
-    fun `(RF-IDF-AUTH-005) C02 conta sem família vai para "Criar sua família"`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-AUTH-005) C03 conta sem família vai para "Criar sua família"`() = runTest(main.dispatcher) {
         assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), startWith(noFamily))
     }
 
     @Test
-    fun `(RF-IDF-AUTH-005) C03 conta com família vai para o início`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-AUTH-005) C01 conta com família vai para o início`() = runTest(main.dispatcher) {
         assertEquals(AccountNav(MfpRoute.Home, reset = true), startWith(FakeAccountGateway().context))
     }
 

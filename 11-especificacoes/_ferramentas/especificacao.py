@@ -2,7 +2,7 @@
 """Specs de implementação: requisito aprovado -> spec por componente -> código -> validação.
 
 Para cada RF de um módulo, gera uma spec por componente que o implementa
-(`app-android`, `app-ios`, `web-app`, `landing-page`, `servico-identidade-familia`,
+(`app-android`, `app-ios`, `web-app`, `landing-page`, `web-admin-app`, `servico-identidade-familia`,
 `api-agente`...), em `11-especificacoes/<modulo>/<capacidade>/<RF-ID>/<componente>.md`,
 mais a visão do RF (`README.md` da pasta do RF), a fila de trabalho de cada
 componente (`<modulo>/_por-componente/<componente>.md`) e as specs dos componentes
@@ -72,7 +72,8 @@ ORDEM_COMP = ["servico-identidade-familia", "servico-alimentacao", "servico-saud
               "app-android", "app-ios", "web-app", "landing-page", "web-admin-app"]
 # Componentes que só recebem specs dos RFs do próprio módulo (decisão do responsável em 2026-12-08)
 MODULO_DEDICADO = {"api-agente": "04-assistente-ia"}
-PLATAFORMAS_DS_ALVO = ["app-android", "app-ios", "web-app"]  # landing-page usa o mesmo @mfp/ui do web-app
+PLATAFORMAS_DS_ALVO = ["app-android", "app-ios", "web-app"]
+USAM_UI_DO_WEB = ("landing-page", "web-admin-app")  # usam o mesmo @mfp/ui do web-app: a spec do componente é a do web-app
 
 SVC_PASTA = {"servico-identidade-familia": "family", "servico-alimentacao": "nutrition", "servico-saude": "health"}
 
@@ -113,7 +114,7 @@ PLAT = {
         "teste": "modules/{m}/tests/{arquivo}.test.tsx",
         "teste_ui": "modules/{m}/tests/{arquivo}.test.tsx",
         "niveis": "unidade e componente (Vitest + Testing Library) em `tests/`",
-        "verificar": "`pnpm --filter \"./apps/web-app/**\" typecheck test lint` (em `codigo/`)",
+        "verificar": "`pnpm --filter \"./apps/web-app/**\" run \"/^(typecheck|test|lint)$/\"` (em `codigo/`)",
         "onde": "CI ci-web-app",
         "ds_alvo": "`{C}` exportado por `@mfp/ui`",
         "ds_arquivo": "codigo/pacotes/ui-web/src/components.tsx",
@@ -127,12 +128,26 @@ PLAT = {
         "teste": "tests/{arquivo}.test.tsx",
         "teste_ui": "tests/{arquivo}.test.tsx",
         "niveis": "unidade e componente (Vitest + Testing Library), pré-renderização",
-        "verificar": "`pnpm --filter @mfp/landing-page typecheck test lint build` (em `codigo/`)",
+        "verificar": "`pnpm --filter @mfp/landing-page run \"/^(typecheck|test|lint|build)$/\"` (em `codigo/`)",
         "onde": "CI ci-landing-page",
         "ds_alvo": "`{C}` exportado por `@mfp/ui`",
         "ds_arquivo": "codigo/pacotes/ui-web/src/components.tsx",
         "pr": ".github/PULL_REQUEST_TEMPLATE/landing-page.md",
         "nome_modulo": "módulo `invite-fallback`",
+    },
+    "web-admin-app": {
+        "raiz": "codigo/apps/web-admin-app",
+        "modulo": "src/modules/{m}",
+        "camadas": "{{domain,application,adapters/outbound,adapters/inbound,di}}",
+        "teste": "tests/{arquivo}.test.tsx",
+        "teste_ui": "tests/{arquivo}.test.tsx",
+        "niveis": "unidade e componente (Vitest + Testing Library) em `tests/`",
+        "verificar": "`pnpm --filter @mfp/web-admin-app run \"/^(typecheck|test|lint|build)$/\"` (em `codigo/`)",
+        "onde": "CI ci-web-admin-app",
+        "ds_alvo": "`{C}` exportado por `@mfp/ui`",
+        "ds_arquivo": "codigo/pacotes/ui-web/src/components.tsx",
+        "pr": ".github/PULL_REQUEST_TEMPLATE/web-admin-app.md",
+        "nome_modulo": "módulo `{m}`",
     },
     "servico": {
         "raiz": "codigo/servicos/servicos-cqrs/{svc}",
@@ -150,7 +165,7 @@ PLAT = {
         "camadas": "src/{{domain,application,ports,adapters,main}}",
         "teste": "tests/tools/{arquivo}.test.ts",
         "niveis": "unidade da ferramenta (permissão, confirmação, mapeamento para o contrato) e avaliação do assistente (conjunto em `06-qualidade/avaliacao-do-assistente`)",
-        "verificar": "`pnpm --filter <pacote da api-agente> typecheck test lint` (a criar com o código)",
+        "verificar": "`pnpm --filter <pacote da api-agente> run \"/^(typecheck|test|lint)$/\"` (a criar com o código)",
         "onde": "CI ci-api-agente · dev (avaliação)",
         "pr": ".github/PULL_REQUEST_TEMPLATE/api-agente.md",
     },
@@ -280,6 +295,16 @@ def componentes_do_rf(linha: dict, mod: str) -> list[str]:
     # (a api-agente tem cronograma próprio, guiado pelos RF-IA-*, e não acompanha a interface).
     comps = [c for c in comps if MODULO_DEDICADO.get(c, mod) == mod]
     return sorted(set(comps), key=lambda c: ORDEM_COMP.index(c) if c in ORDEM_COMP else 99)
+
+
+def siglas_sem_spec(ctx: dict) -> dict[str, int]:
+    """Siglas da coluna "Componentes" que o gerador não conhece → em quantos RFs: o componente fica sem spec."""
+    out: dict[str, int] = {}
+    for r in ctx["rfs"]:
+        for a in {x.strip() for x in re.split(r"[,;]", r["linha"].get("componentes", "")) if x.strip()}:
+            if a != "apps" and a not in ABREV:
+                out[a] = out.get(a, 0) + 1
+    return out
 
 
 def contratos_do_rf(linha: dict) -> list[str]:
@@ -502,10 +527,10 @@ def nivel_e_teste(comp: str, r: dict, svc_lado: str) -> tuple[str, str]:
     rid = r["id"]
     m = r["modulo_cliente"]
     arquivo = rid.lower()
-    if comp in ("app-android", "app-ios", "web-app", "landing-page"):
+    if comp in UI:
         p = PLAT[comp]
         t = p["teste"].format(m=m, M=m.capitalize(), Classe=camel(rid), arquivo=arquivo)
-        return ("unidade + UI" if comp != "landing-page" else "unidade + componente"), f"{p['raiz']}/{t}"
+        return ("unidade + componente" if comp in USAM_UI_DO_WEB else "unidade + UI"), f"{p['raiz']}/{t}"
     if comp in SERVICOS:
         return "unidade + integração", f"codigo/servicos/servicos-cqrs/{comp}/{svc_lado}/tests/{arquivo}.test.ts"
     if comp == "api-agente":
@@ -531,7 +556,7 @@ def papel_contrato(comp: str, c: str) -> str:
 def secao_onde(comp: str, r: dict, saida: str, ctx: dict) -> str:
     m = r["modulo_cliente"]
     out = []
-    if comp in ("app-android", "app-ios", "web-app", "landing-page"):
+    if comp in UI:
         p = PLAT[comp]
         mod_dir = f"{p['raiz']}/{p['modulo'].format(m=m, M=m.capitalize())}"
         existe = os.path.isdir(os.path.join(R, mod_dir))
@@ -572,14 +597,14 @@ def secao_contratos(comp: str, r: dict, saida: str, ctx: dict) -> str:
     if comp in UI or comp == "api-agente":
         nota = ("\n\nImplemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E "
                 "do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de "
-                + ("`@mfp/contracts`." if comp in ("web-app", "landing-page", "api-agente") else "`:core:contracts`." if comp == "app-android" else "`MFPContracts`."))
+                + ("`@mfp/contracts`." if comp in ("web-app", *USAM_UI_DO_WEB, "api-agente") else "`:core:contracts`." if comp == "app-android" else "`MFPContracts`."))
     return "| Contrato | Papel neste componente | Schema | Catálogo |\n|---|---|---|---|\n" + "\n".join(linhas) + nota
 
 
 DECISOES_MD = "08-governanca/atas-e-decisoes/decisoes-de-implementacao.md"
 # Como o registro de decisões nomeia cada plataforma na coluna "Onde vale".
 PLATAFORMA_NA_DECISAO = {"app-android": r"\bAndroid\b", "app-ios": r"\biOS\b", "web-app": r"\b[Ww]eb\b",
-                         "landing-page": r"\b[Ll]anding\b|\b[Ww]eb\b"}
+                         "landing-page": r"\b[Ll]anding\b|\b[Ww]eb\b", "web-admin-app": r"\b[Bb]ackoffice\b|\bweb-admin\b"}
 _TELAS_CONHECIDAS: set[str] = set()
 
 
@@ -652,7 +677,7 @@ def secao_ui(comp: str, r: dict, saida: str, ctx: dict) -> str:
     else:
         out.append("Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem tela).")
     if r["ds"]:
-        plat = comp if comp in PLATAFORMAS_DS_ALVO else ("web-app" if comp == "landing-page" else comp)
+        plat = comp if comp in PLATAFORMAS_DS_ALVO else ("web-app" if comp in USAM_UI_DO_WEB else comp)
         out.append("\n**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):\n")
         out.append("| Componente | Spec na plataforma | Etapa do design |\n|---|---|---|")
         for c in r["ds"]:
@@ -1009,7 +1034,7 @@ def gerar_fila(ctx: dict, comp: str) -> tuple[str, str]:
     pre = ctx["cfg"]["prerequisitos"].get(comp, [])
     if pre:
         out.append("## Pré-requisitos\n\n" + "\n".join(f"- {x}" for x in pre) + "\n")
-    if comp in PLATAFORMAS_DS_ALVO or comp == "landing-page":
+    if comp in PLATAFORMAS_DS_ALVO or comp in USAM_UI_DO_WEB:
         plat = comp if comp in PLATAFORMAS_DS_ALVO else "web-app"
         usados = sorted({c for r in ctx["rfs"] if comp in r["comps"] for c in r["ds"]})
         if usados:
@@ -1086,7 +1111,7 @@ def gerar_indice_ds(entradas: list[tuple[str, str]]) -> tuple[str, str]:
     txt = (f"---\nid: ESP-DS\nstatus: gerado\nderiva_de: [05-design/design-system/componentes]\nafeta: [{', '.join(PLATAFORMAS_DS_ALVO)}]\natualizado: {hoje()}\n---\n\n"
            f"# Specs de implementação — design system\n\n_Gerado por `{PASTA}/_ferramentas/especificacao.py`; não edite à mão._\n\n"
            f"Uma spec por componente do design system usado pelas telas dos módulos gerados, por plataforma: `:core:designsystem` (Android), "
-           f"`MFPDesignSystem` (iOS) e `@mfp/ui` (web-app e landing-page). São pré-requisito das specs de tela e podem ser feitas em paralelo entre si.\n\n"
+           f"`MFPDesignSystem` (iOS) e `@mfp/ui` (web-app, landing-page e web-admin-app). São pré-requisito das specs de tela e podem ser feitas em paralelo entre si.\n\n"
            f"Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atualizar; ⛔ = componente ainda não aprovado no design.\n\n" + "\n".join(linhas) + "\n")
     return p, txt
 
@@ -1110,7 +1135,7 @@ def todas_ds(ctxs: list[dict]) -> dict:
                 for comp in r["comps"]:
                     if comp in PLATAFORMAS_DS_ALVO:
                         uso[c]["plats"].add(comp)
-                    elif comp == "landing-page":
+                    elif comp in USAM_UI_DO_WEB:
                         uso[c]["plats"].add("web-app")
     return uso
 
@@ -1146,6 +1171,8 @@ def cmd_gerar(a) -> None:
     p, txt = gerar_indice_ds(entradas)
     gravados += escrever(p, txt)
     print(f"{mod}: {sum(len(r['comps']) for r in ctx['rfs'])} specs de RF, {len(entradas)} specs de design system; {gravados} arquivo(s) gravado(s).")
+    for sigla, n in sorted(siglas_sem_spec(ctx).items()):
+        print(f"aviso: {n} RF(s) citam o componente `{sigla}`, que o gerador ainda não conhece: fica sem spec.")
 
 
 def cmd_verificar(a) -> None:

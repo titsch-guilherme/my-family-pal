@@ -133,7 +133,7 @@ class MfpSheetTest {
         field().performTextReplacement("Família Souza")
         drag(compose.onNodeWithText("Pedro"), by = 900f)
         assertEquals(0, closed)
-        compose.onNodeWithText("Descartar o que você digitou?").assertExists()
+        compose.onNodeWithText("Descartar o que você mudou?").assertExists()
         compose.onNodeWithText("Continuar editando").performClick()
         field().assertExists()
         assertEquals(0, closed)
@@ -149,10 +149,10 @@ class MfpSheetTest {
         field().performTextReplacement("Família Souza")
         compose.onNodeWithText("Pedro").performTouchInput { down(center); repeat(10) { moveBy(Offset(0f, 60f)) } }
         compose.waitForIdle()
-        compose.onNodeWithText("Descartar o que você digitou?").assertDoesNotExist()
+        compose.onNodeWithText("Descartar o que você mudou?").assertDoesNotExist()
         compose.onNodeWithText("Pedro").performTouchInput { up() }
         compose.waitForIdle()
-        compose.onNodeWithText("Descartar o que você digitou?").assertExists()
+        compose.onNodeWithText("Descartar o que você mudou?").assertExists()
         assertEquals(0, closed)
     }
 
@@ -163,6 +163,46 @@ class MfpSheetTest {
         field().performTextReplacement("Família Silva")
         back()
         assertEquals(1, closed)
+    }
+
+    private fun openChoices() = open {
+        var day by remember { mutableStateOf(false) }
+        var kind by remember { mutableStateOf(false) }
+        MfpCheckbox("Repetir na quarta", day, { day = it })
+        MfpCheckboxCard("É dependente", kind, { kind = it })
+    }
+
+    @Test fun `(RF-APP-TELA-002) C06 Escolha trocada tambem pergunta`() {
+        listOf("Repetir na quarta", "É dependente").let { options ->
+            openChoices()
+            options.forEach { option ->
+                compose.onNodeWithText(option).performClick()
+                back()
+                assertEquals(0, closed)
+                compose.onNodeWithText("Descartar o que você mudou?").assertExists()
+                compose.onNodeWithText("Continuar editando").performClick()
+                compose.onNodeWithText(option).performClick()
+                compose.waitForIdle()
+            }
+        }
+        back()
+        assertEquals(1, closed)
+    }
+
+    @Test fun `(RF-APP-TELA-002) C06 Escolha que chegou sozinha nao e mudanca`() {
+        var loaded by mutableStateOf(false)
+        open { MfpCheckbox("Incluir a ceia", loaded, {}) }
+        compose.runOnIdle { loaded = true }
+        compose.waitForIdle()
+        back()
+        assertEquals(1, closed)
+    }
+
+    @Test fun `(RF-APP-TELA-002) C03 Folha comprida ocupa no maximo 90 por cento da tela`() {
+        open { Rows(40) }
+        val title = compose.onNodeWithText("Pedro").fetchSemanticsNode().boundsInWindow
+        val density = compose.density.density
+        assertTrue(title.top >= 844 * density * 0.1f, "titulo em ${title.top}")
     }
 
     @Test fun `(RF-APP-TELA-002) C07 Fechar sem arrastar`() {

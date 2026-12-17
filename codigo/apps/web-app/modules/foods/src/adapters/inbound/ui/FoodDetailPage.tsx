@@ -101,7 +101,7 @@ export function FoodDetailPage() {
   );
   const dock =
     !family && canEdit && !already ? (
-      <ActionDock role="group" aria-label={t.common.mainAction}>
+      <ActionDock className="mfp-nutri-action-dock" role="group" aria-label={t.common.mainAction}>
         <Button size="lg" busy={action.busy} onClick={() => void addToFamily()}>
           {t.foods.addToFamily}
         </Button>

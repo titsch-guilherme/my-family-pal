@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-16T23:25:38",
+  "atualizado": "2026-12-17T11:02:41",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -846,17 +846,31 @@
         },
         {
           "rodada": "2026-12-16-r13",
-          "data": "2026-12-16",
+          "data": "2026-12-17",
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-575: textos da folha já aprovados; Pular vem do TecladoEFolhas aprovado na r14",
+          "regra": "DEC-635: pergunta de descarte aprovada na r15; textos e dados do módulo 03 aprovados nas r22 a r25",
+          "divergencias": [
+            "DIV-159"
+          ],
+          "hash": "fcb7334381808b0d",
+          "hash_anterior": "8998e08ea1e0d6f6",
+          "feedback": "correção mecânica (DEC-635: pergunta de descarte aprovada na r15; textos e dados do módulo 03 aprovados nas r22 a r25); DIV-159"
+        },
+        {
+          "rodada": "2026-12-16-r13",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-575 e DEC-635: textos da folha e Pular já aprovados (r14 e r15)",
           "divergencias": [
             "DIV-157"
           ],
-          "hash": "998021fef31a7588",
-          "hash_anterior": "8998e08ea1e0d6f6",
-          "feedback": "correção mecânica (DEC-575: textos da folha já aprovados; Pular vem do TecladoEFolhas aprovado na r14); DIV-157"
+          "hash": "4bd3a7fe6ba12f2b",
+          "hash_anterior": "fcb7334381808b0d",
+          "feedback": "correção mecânica (DEC-575 e DEC-635: textos da folha e Pular já aprovados (r14 e r15)); DIV-157"
         }
       ],
       "decisao": "aprovado",
@@ -864,7 +878,7 @@
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "998021fef31a7588"
+      "hash": "4bd3a7fe6ba12f2b"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",
@@ -928,14 +942,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6ebdc28014d0d07b"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b1fbc59349abd50b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
+      "rodada": "2026-12-17-r15",
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6ebdc28014d0d07b",
+      "hash": "b1fbc59349abd50b",
       "rfs_hash": {
         "RF-APP-DADOS-001": "f8d657a55b036ada",
         "RF-APP-DADOS-002": "443f9b4de2d3856d",
@@ -1004,14 +1026,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5bd0f43fdfb465d7"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "43a5408964662dd9"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r14",
+      "rodada": "2026-12-17-r15",
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5bd0f43fdfb465d7",
+      "hash": "43a5408964662dd9",
       "rfs_hash": {
         "RF-APP-DADOS-005": "99b73486fa33a773",
         "RF-APP-NAV-001": "2f46711022f9d392",
@@ -1607,14 +1637,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2698b60e0192a1c7"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b93b99baf06b9a3d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
+      "rodada": "2026-12-17-r15",
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2698b60e0192a1c7"
+      "hash": "b93b99baf06b9a3d"
     },
     "RF:RF-APP-TELA-002": {
       "tipo": "RF",
@@ -1628,14 +1666,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "64b53b186b181c1d"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "92350fe157a660bf"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
+      "rodada": "2026-12-17-r15",
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "64b53b186b181c1d"
+      "hash": "92350fe157a660bf"
     },
     "CAP:teclado-e-folhas": {
       "tipo": "CAP",
@@ -1649,14 +1695,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "771e3b76ec4ebfa8"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "692a944d27cf063f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
+      "rodada": "2026-12-17-r15",
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "771e3b76ec4ebfa8"
+      "hash": "692a944d27cf063f"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
@@ -1670,14 +1724,36 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "00277cb10af0069b"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c47e745930515eb1"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-635: pergunta de descarte aprovada na r15; textos e dados do módulo 03 aprovados nas r22 a r25",
+          "divergencias": [
+            "DIV-159"
+          ],
+          "hash": "c52561f604cd6733",
+          "hash_anterior": "c47e745930515eb1",
+          "feedback": "correção mecânica (DEC-635: pergunta de descarte aprovada na r15; textos e dados do módulo 03 aprovados nas r22 a r25); DIV-159"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
+      "rodada": "2026-12-17-r15",
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "00277cb10af0069b"
+      "hash": "c52561f604cd6733"
     },
     "CT:RF-APP-TELA-001": {
       "tipo": "CT",
@@ -1691,14 +1767,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c96d16b3360916d3"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "724c3449c10350b6"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
+      "rodada": "2026-12-17-r15",
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c96d16b3360916d3"
+      "hash": "724c3449c10350b6"
     },
     "CT:RF-APP-TELA-002": {
       "tipo": "CT",
@@ -1712,14 +1796,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7d962039c0ea1b70"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "460409d26f967389"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
+      "rodada": "2026-12-17-r15",
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7d962039c0ea1b70"
+      "hash": "460409d26f967389"
     },
     "TELA:compartilhado/TecladoEFolhas": {
       "tipo": "TELA",
@@ -1733,17 +1825,25 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "dbe1f52bcb35ef41"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f256488a366ea20c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
+      "rodada": "2026-12-17-r15",
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "dbe1f52bcb35ef41",
+      "hash": "f256488a366ea20c",
       "rfs_hash": {
-        "RF-APP-TELA-001": "2698b60e0192a1c7",
-        "RF-APP-TELA-002": "64b53b186b181c1d"
+        "RF-APP-TELA-001": "b93b99baf06b9a3d",
+        "RF-APP-TELA-002": "92350fe157a660bf"
       }
     },
     "COMP:ActionDock": {
@@ -1866,6 +1966,48 @@
       "revisor": "Guilherme",
       "feedback": "Opção A.",
       "hash": "81db952b83440d62"
+    },
+    "PQ:APP-P-17": {
+      "tipo": "PQ",
+      "id": "APP-P-17",
+      "titulo": "\"Descartar o que você digitou?\" não serve quando só uma escolha mudou. Qual texto usar?",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "Descartar o que você mudou?",
+          "hash": "5b33c5fbec0b6dfc"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r15",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "Descartar o que você mudou?",
+      "hash": "5b33c5fbec0b6dfc"
+    },
+    "COMP:NavigationRail": {
+      "tipo": "COMP",
+      "id": "NavigationRail",
+      "titulo": "NavigationRail",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6018bfc482d1154d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r15",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6018bfc482d1154d"
     }
   },
   "rodadas": [
@@ -2064,6 +2206,34 @@
       "aprovados": 4,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-17-r15",
+      "gerada_em": "2026-12-17T08:13:00",
+      "itens": 90,
+      "registrada_em": "2026-12-17T10:10:12",
+      "revisor": "Guilherme",
+      "aprovados": 11,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-17T10:10:12",
+        "confirmado_por": "Guilherme, chat do projeto, 2026-12-17 15:09 UTC (\"aprovar Rodada r15 do módulo 00\"), em resposta ao pedido da thread do módulo 00 que incluía a propagação"
+      }
+    },
+    {
+      "rodada": "2026-12-17-r15",
+      "gerada_em": "2026-12-17T08:15:40",
+      "itens": 91,
+      "registrada_em": "2026-12-17T10:10:12",
+      "revisor": "Guilherme",
+      "aprovados": 11,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-17T10:10:12",
+        "confirmado_por": "Guilherme, chat do projeto, 2026-12-17 15:09 UTC (\"aprovar Rodada r15 do módulo 00\"), em resposta ao pedido da thread do módulo 00 que incluía a propagação"
+      }
     }
   ],
   "auditorias": [
@@ -2120,6 +2290,26 @@
         "CT": 18,
         "TELA": 3,
         "COMP": 19,
+        "ADR": 9
+      }
+    },
+    {
+      "data": "2026-12-17",
+      "gerado_em": "2026-12-17T11:02:41",
+      "total_rf": 18,
+      "prontos": 18,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-17-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 10,
+        "RF": 18,
+        "CAP": 3,
+        "ART": 2,
+        "CT": 18,
+        "TELA": 3,
+        "COMP": 20,
         "ADR": 9
       }
     }

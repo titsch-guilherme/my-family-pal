@@ -82,13 +82,14 @@ Defeitos que já passaram ou quase passaram por aqui:
 - número de DEC, ADR, PQ ou rodada repetido entre PRs;
 - merge que deixa declaração duplicada sem conflito textual (só o build mostra).
 
-## 4. Portão G0 (auditoria de desenvolvimento)
+## 4. Portão de código (G0, auditoria de desenvolvimento)
 
-Um PR que implementa ou muda RF só entra com a auditoria de desenvolvimento do módulo ok, ou com exceção escrita do responsável (`DEC` que cite o caso).
+Um PR que implementa ou muda RF só entra com o portão de código ok (ADR-0081), ou com exceção escrita do responsável (`DEC` que cite o caso).
 
-- O gate é de quem fez o PR: `auditoria_dev.py gate <modulo> --base origin/main`, sem bloqueio, no último commit de código. Resultados ficam em `_local/` e capturas em `~/projects/my-family-pal-screenshots/<worktree>/` (`DEC-602`), fora do git, então rodar o gate na worktree de revisão bloqueia por falta de evidência e não prova nada.
-- **Confira, não acredite no texto do PR:** leia `06-qualidade/auditorias-de-desenvolvimento/<modulo>/_local/gate.json` na worktree do autor (`git worktree list`). Precisa ter `passou: true`, a `base` certa e um `sha` depois do qual só mudaram documentos. Sem esse arquivo, ou com ele velho, peça ao autor para rodar o gate.
-- Um gate por módulo tocado. Registre `X de Y` RFs completos.
+- O gate é de quem fez o PR: `auditoria_dev.py gate --base origin/main`, uma vez por PR, sem bloqueio, no último commit de código. Resultados ficam em `_local/` e capturas em `~/projects/my-family-pal-screenshots/<worktree>/` (`DEC-602`), fora do git, então rodar o gate na worktree de revisão bloqueia por falta de evidência e não prova nada.
+- **Confira, não acredite no texto do PR:** leia `06-qualidade/auditorias-de-desenvolvimento/_local/gate.json` na worktree do autor (`git worktree list`). Precisa ter `passou: true`, a `base` certa e um `sha` depois do qual só mudaram documentos. Sem esse arquivo, ou com ele velho, peça ao autor para rodar o gate.
+- **Confira as capacidades.** `capacidades` e `rfs_tocados` do `gate.json` têm de bater com o que o código muda e com a linha `Capacidades:` do PR. A ferramenta só acha o RF citado numa linha mudada do código; mudança de comportamento sem citação depende de você. RF que falta: peça para rodar de novo com `--rfs`. `compartilhado` só vale para design system e base comum.
+- Registre, por capacidade, `X de Y` RFs completos e quantos itens faltam para fechar.
 - Gate bloqueado sem exceção escrita: veredito `bloqueado`, mesmo com CI verde. Decisão do coordenador ou de outra thread não é exceção.
 - PR só de documento, ferramenta, infraestrutura ou E2E: `N/A`, com o motivo no log.
 

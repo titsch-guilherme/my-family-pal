@@ -579,6 +579,7 @@ Módulos que passaram (ou quase) no gate e ficaram com registros "a revalidar" d
 | Compartilhado (00): 10 registros "a revalidar" na `main` depois do fechamento de 2026-12-12 | `validacao.py verificar` |
 | Identidade e família (01): revalidar o que o PR 62 tocar (correções do teste manual em `dev`) | PR 62 |
 | Teste de fonte grande no web (`RF-APP-NAV-004` C04) | DEC-035 |
+| **Religar a jornada E2E do iOS `03-convites-com-aceite-pelo-web`** (módulo 01), desativada em 2026-12-17. Falhou em 3 de 5 rodadas no login pelo Safari: o teclado do simulador some enquanto o Maestro digita, depois da troca do Xcode 27.2 pelo 27.3 (suspeita, não causa provada). 34 casos ficam sem E2E no iOS; 29 têm teste nativo que cita o requisito e o caso, e 5 pedem a citação ou o teste: excluir conta, desvincular, botão principal para adulto, nome obrigatório e último administrador com outros adultos. **Religa quando** três rodadas seguidas passarem com o Xcode 27.2 ou com uma versão que corrija o teclado (trocar a tag e devolver as linhas da matriz) | DEC-613; relatório do defeito do teclado de 2026-12-16 |
 
 ## Ordem de dependência (resumo)
 

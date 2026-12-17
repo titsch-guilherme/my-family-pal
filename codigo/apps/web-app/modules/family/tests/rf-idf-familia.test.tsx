@@ -17,7 +17,7 @@ describe('remote family', () => {
 });
 
 describe('RF-IDF-FAMILIA-001 Criar a primeira família', () => {
-  it('[RF-IDF-FAMILIA-001] C01 cria com o nome sugerido "Família de {primeiro nome}"', async () => {
+  it('[RF-IDF-FAMILIA-001] C01/C02 cria com o nome sugerido "Família de {primeiro nome}"', async () => {
     const { state } = await renderFamily('/family/create', { as: 'u-casey' });
     const field = (await screen.findByLabelText('Nome da família')) as HTMLInputElement;
     expect(field.value).toBe('Família de Casey');
@@ -68,13 +68,13 @@ describe('RF-IDF-FAMILIA-001 Criar a primeira família', () => {
     expect(await screen.findByText('Conta')).toBeTruthy();
   });
 
-  it('[RF-IDF-FAMILIA-001] C03 nome vazio desabilita "Criar família"', async () => {
+  it('[RF-IDF-FAMILIA-001] nome vazio desabilita "Criar família"', async () => {
     await renderFamily('/family/create', { as: 'u-casey' });
     fireEvent.change(await screen.findByLabelText('Nome da família'), { target: { value: '   ' } });
     expect(((await button('Criar família')) as HTMLButtonElement).disabled).toBe(true);
   });
 
-  it('[RF-IDF-FAMILIA-001] C01 a família criada vale na hora, mesmo com o contexto do servidor atrasado', async () => {
+  it('[RF-IDF-FAMILIA-001] C02 a família criada vale na hora, mesmo com o contexto do servidor atrasado', async () => {
     // GetMyContext is a projection: right after CMD-CreateFamily it may still say "no family" (or the family just left).
     const state = createFakeState(() => NOW);
     state.currentUserId = 'u-casey';
@@ -108,7 +108,7 @@ describe('RF-IDF-FAMILIA-001 Criar a primeira família', () => {
     expect(family()).toMatchObject({ familyId: created.familyId, name: 'Família de Casey' });
   });
 
-  it('[RF-IDF-FAMILIA-001] C01 a lista aberta logo depois de criar, com a leitura ainda recusada, tenta de novo sozinha', async () => {
+  it('[RF-IDF-FAMILIA-001] C02 a lista aberta logo depois de criar, com a leitura ainda recusada, tenta de novo sozinha', async () => {
     // E2E journey 03 against dev (2026-12-14): ListMembers answered 403 right after CMD-CreateFamily and the screen
     // stayed on "Você não tem acesso a esta família".
     const state = createFakeState(() => NOW);

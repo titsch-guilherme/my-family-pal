@@ -42,7 +42,7 @@ import {
 } from '../../../domain/session.ts';
 import type { ExerciseChoice } from '../../../domain/session-gateway.ts';
 import type { ExerciseHistoryItem, Household, Member } from '../../../domain/workouts.ts';
-import { ICON, Icon, artOf } from './session-icons.tsx';
+import { ICON, Icon, artOf, listArtOf } from './session-icons.tsx';
 import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLongDate, formatNumber, formatRest, formatShortTime, formatTime, listAnd, musclesText, parseNumber } from './session-format.ts';
 import { leadsDependent, useSerial, useSessionData } from './session-state.ts';
 import { t } from './texts.ts';
@@ -852,7 +852,7 @@ function ChoiceSheet({ mode, memberId, exercise, initialText = '', onClose, onPi
               as="button"
               leading={
                 <span className="mfp-sx-art mfp-sx-art--sm" aria-hidden="true">
-                  <Icon d={artOf(c.exercise.equipment, c.exercise.logType)} />
+                  <Icon d={listArtOf(c.exercise.equipment)} />
                 </span>
               }
               title={c.exercise.exerciseName}

@@ -1,6 +1,7 @@
 package com.myfamilypal.core.designsystem.components
 
 import com.myfamilypal.core.designsystem.theme.mfpLineHeight
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.foundation.layout.RowScope
@@ -174,13 +175,13 @@ fun MfpCheckbox(
 ) {
     // Como no web: marcar a caixa tira o foco do campo de texto (o clique foca o checkbox).
     val focus = LocalFocusManager.current
-    val c = MfpTheme.colors
+    val choosing = rememberMfpChoice(checked)
     Column(modifier.fillMaxWidth()) {
         Row(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 44.dp)
-                .toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = { focus.clearFocus(); onCheckedChange(it) })
+                .toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = { focus.clearFocus(); choosing(); onCheckedChange(it) })
                 .semantics { if (error != null) error(error) },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -205,6 +206,7 @@ fun MfpCheckboxCard(
 ) {
     // Como no web: marcar a caixa tira o foco do campo de texto (o clique foca o checkbox).
     val focus = LocalFocusManager.current
+    val choosing = rememberMfpChoice(checked)
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
     // mfp-checkbox--card: 64 dp, padding 10/16 inside a 1.5 dp border (action-primary-bg when checked), 12 apart.
@@ -216,8 +218,8 @@ fun MfpCheckboxCard(
             .border(1.5.dp, if (checked) c.actionPrimaryBg else c.borderDefault, shape)
             .then(
                 // A choice card (input type=radio, one of a radiogroup): selecting it never unselects.
-                if (radio) Modifier.selectable(checked, enabled = enabled, role = Role.RadioButton, onClick = { focus.clearFocus(); onCheckedChange(true) })
-                else Modifier.toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = { focus.clearFocus(); onCheckedChange(it) }),
+                if (radio) Modifier.selectable(checked, enabled = enabled, role = Role.RadioButton, onClick = { focus.clearFocus(); choosing(); onCheckedChange(true) })
+                else Modifier.toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = { focus.clearFocus(); choosing(); onCheckedChange(it) }),
             )
             .padding(horizontal = 17.5.dp, vertical = 11.5.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -547,8 +549,9 @@ fun MfpDialog(
  *
  * Arrastar é o gesto da folha do Material 3 (RN-APP-TELA-004 e -005): pela alça, pelo cabeçalho e pelo conteúdo no topo.
  * O conteúdo rola por dentro quando não cabe; `actions` fica fixo embaixo dele, acima do teclado (RN-APP-TELA-007).
- * `busy` segura a folha enquanto a ação é enviada. Com algo digitado, fechar pergunta antes de descartar
- * (RN-APP-TELA-006): a folha descobre sozinha pelos campos; `unsaved` dá a resposta da tela quando ela sabe melhor.
+ * `busy` segura a folha enquanto a ação é enviada. Com algo digitado ou uma escolha trocada, fechar pergunta
+ * antes de descartar (RN-APP-TELA-006, DEC-631): a folha descobre sozinha pelos campos, caixas e datas; `unsaved` dá a
+ * resposta da tela quando ela sabe melhor (uma linha incluída ou removida). Ocupa no máximo 90% da altura da tela.
  * `inset` é a margem lateral do conteúdo (0 para uma tabela de ponta a ponta); o cabeçalho e as ações ficam em 20 dp.
  * `actionsGap` é o espaço entre o conteúdo e as ações (12 dp na folha de séries do plano, como no protótipo).
  */
@@ -574,6 +577,8 @@ fun MfpSheet(
     val dirty by rememberUpdatedState(unsaved ?: typed.any)
     val dismiss by rememberUpdatedState(onDismiss)
     val finger = remember { FingerDown() }
+    // mfp-sheet: at most 90% of the screen, less the handle above the content.
+    val tallest = (LocalConfiguration.current.screenHeightDp * 0.9f).dp - HANDLE
     // On the parts of the sheet, not on its `modifier`: that one covers the top of the window, over the scrim.
     val watch = Modifier.pointerInput(finger) {
         awaitPointerEventScope {
@@ -604,7 +609,7 @@ fun MfpSheet(
         dragHandle = { Box(Modifier.then(watch).padding(top = 12.dp, bottom = 4.dp).size(36.dp, 4.dp).background(c.borderControl, RoundedCornerShape(2.dp))) },
     ) {
         CompositionLocalProvider(LocalMfpTypedFields provides typed) {
-            Column(Modifier.fillMaxWidth().then(watch).padding(top = 16.dp, bottom = 24.dp)) {
+            Column(Modifier.heightIn(max = tallest).fillMaxWidth().then(watch).padding(top = 16.dp, bottom = 24.dp)) {
                 if (title != null) {
                     Row(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.weight(1f).semantics { heading() })
@@ -629,6 +634,9 @@ fun MfpSheet(
         )
     }
 }
+
+/** The handle with the space around it. */
+private val HANDLE = 20.dp
 
 private class FingerDown {
     var down = false

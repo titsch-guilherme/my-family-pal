@@ -21,7 +21,7 @@ pnpm --filter @mfp/web-admin-app build     # dist/
 pnpm --filter @mfp/web-admin-app preview   # http://localhost:3201
 ```
 
-Verificação antes de integrar: `pnpm --filter @mfp/web-admin-app typecheck test lint build`.
+Verificação antes de integrar: `pnpm --filter @mfp/web-admin-app run "/^(typecheck|test|lint|build)$/"`.
 
 ## Deploy (desenho-alvo)
 

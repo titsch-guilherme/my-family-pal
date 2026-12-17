@@ -32,6 +32,7 @@ import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.rememberMfpChoice
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.DiaryEntry
@@ -144,7 +145,8 @@ internal fun CopyMealSheet(
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
         if (other) {
             val (dayTitle, subtitle) = DiaryFormat.dayTitle(res, otherDate, day.today)
-            PickerButton(stringResource(R.string.diary_date), "$dayTitle, $subtitle") { picking = true }
+            val choosing = rememberMfpChoice(otherDate)
+            PickerButton(stringResource(R.string.diary_date), "$dayTitle, $subtitle") { choosing(); picking = true }
             PickerField(
                 label = stringResource(R.string.nutrition_meal),
                 value = otherMeal.wire,

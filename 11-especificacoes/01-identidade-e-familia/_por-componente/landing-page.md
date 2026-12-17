@@ -2,7 +2,7 @@
 id: ESP-FILA-LAND-IDF
 status: gerado
 afeta: [landing-page]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Fila de `landing-page` — 01-identidade-e-familia
@@ -22,7 +22,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Button | [Button/web-app.md](../../00-design-system/Button/web-app.md) | em implementação | pronta |
 | EmptyState | [EmptyState/web-app.md](../../00-design-system/EmptyState/web-app.md) | em implementação | pronta |
 | ProgressBar | [ProgressBar/web-app.md](../../00-design-system/ProgressBar/web-app.md) | em implementação | pronta |
-| Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | implementada | pronta |
+| Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | a atualizar | pronta |
 
 ## Requisitos
 

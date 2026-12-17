@@ -3,14 +3,14 @@ id: ESP-APP
 status: gerado
 deriva_de: [01-requisitos-funcionais/00-compartilhado, 10-revisoes-de-requisitos/00-compartilhado]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 ---
 
 # Specs de implementação — 00-compartilhado
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 00-compartilhado`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**53 specs** em 18 RFs, **53 prontas** para implementar (44 a atualizar, 7 a fazer, 2 em implementação).
+**53 specs** em 18 RFs, **53 prontas** para implementar (46 a atualizar, 7 a fazer).
 
 **Filas por componente:** [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -34,5 +34,5 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-APP-NAV-008](navegacao-principal/RF-APP-NAV-008/README.md) | Mesma navegação para o dependente | [AT](navegacao-principal/RF-APP-NAV-008/app-android.md) | [AT](navegacao-principal/RF-APP-NAV-008/app-ios.md) | [AT](navegacao-principal/RF-APP-NAV-008/web-app.md) |
 | [RF-APP-NAV-009](navegacao-principal/RF-APP-NAV-009/README.md) | Endereços no navegador e "voltar" | [AT](navegacao-principal/RF-APP-NAV-009/app-android.md) |  | [AT](navegacao-principal/RF-APP-NAV-009/web-app.md) |
 | [RF-APP-NAV-010](navegacao-principal/RF-APP-NAV-010/README.md) | Ordem dos destinos configurável e item "Mais" | [AT](navegacao-principal/RF-APP-NAV-010/app-android.md) | [AT](navegacao-principal/RF-APP-NAV-010/app-ios.md) | [AT](navegacao-principal/RF-APP-NAV-010/web-app.md) |
-| [RF-APP-TELA-001](teclado-e-folhas/RF-APP-TELA-001/README.md) | Teclado aberto: campo e ação principal visíveis | [AF](teclado-e-folhas/RF-APP-TELA-001/app-android.md) | [AF](teclado-e-folhas/RF-APP-TELA-001/app-ios.md) | [EI](teclado-e-folhas/RF-APP-TELA-001/web-app.md) |
-| [RF-APP-TELA-002](teclado-e-folhas/RF-APP-TELA-002/README.md) | Folha que fecha ao arrastar e acompanha o teclado | [AF](teclado-e-folhas/RF-APP-TELA-002/app-android.md) | [AF](teclado-e-folhas/RF-APP-TELA-002/app-ios.md) | [EI](teclado-e-folhas/RF-APP-TELA-002/web-app.md) |
+| [RF-APP-TELA-001](teclado-e-folhas/RF-APP-TELA-001/README.md) | Teclado aberto: campo e ação principal visíveis | [AF](teclado-e-folhas/RF-APP-TELA-001/app-android.md) | [AF](teclado-e-folhas/RF-APP-TELA-001/app-ios.md) | [AT](teclado-e-folhas/RF-APP-TELA-001/web-app.md) |
+| [RF-APP-TELA-002](teclado-e-folhas/RF-APP-TELA-002/README.md) | Folha que fecha ao arrastar e acompanha o teclado | [AF](teclado-e-folhas/RF-APP-TELA-002/app-android.md) | [AF](teclado-e-folhas/RF-APP-TELA-002/app-ios.md) | [AT](teclado-e-folhas/RF-APP-TELA-002/web-app.md) |

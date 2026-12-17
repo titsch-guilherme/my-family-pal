@@ -339,4 +339,40 @@
 
     <string name="session_channel_ongoing">Workout in progress</string>
     <string name="session_channel_rest">Workout rest</string>
+    <string name="session_pause">Pause</string>
+    <string name="session_resume">Resume</string>
+    <string name="session_pause_workout">Pause workout</string>
+    <string name="session_resume_workout">Resume workout</string>
+    <string name="session_paused_at">Paused · %1$s</string>
+    <string name="session_paused">Workout paused</string>
+    <string name="session_rest_paused">Rest paused</string>
+    <string name="session_rest_paused_at">Rest paused at %1$s seconds</string>
+    <string name="session_keep_rest">Always use %1$s</string>
+    <string name="session_start_workout">Start workout</string>
+    <string name="session_overview">%1$s exercises · %2$s sets</string>
+    <string name="session_suggest_raise">Suggestion: go up to %1$s</string>
+    <string name="session_suggest_keep">Suggestion: stay at %1$s</string>
+    <string name="session_suggest_lower">Suggestion: go down to %1$s</string>
+    <string name="session_suggest_raise_why">You completed every set at %1$s in your last 3 workouts. This doesn’t replace a fitness professional.</string>
+    <string name="session_suggest_keep_why">Not every set reached the target reps yet. This doesn’t replace a fitness professional.</string>
+    <string name="session_suggest_lower_why">Half or more of your sets fell short in your last 2 workouts. This doesn’t replace a fitness professional.</string>
+    <string name="session_use_suggestion">Use</string>
+    <string name="session_remove_set">Remove set</string>
+    <string name="session_previous_exercise">Previous exercise</string>
+    <string name="session_next_exercise">Next exercise</string>
+    <string name="session_superset_with_next">Superset with the next one</string>
+    <string name="session_superset_hint">Applies now; when you save, you choose whether the workout changes</string>
+    <string name="session_rest_sound_on">Rest end sound: on</string>
+    <string name="session_rest_sound_off">Rest end sound: off</string>
+    <string name="session_rest_sound_hint">Plays at media volume, even on silent; vibration stays on</string>
+    <string name="session_step_partial">%1$s of %2$s sets done</string>
+    <string name="session_summary_page">Last page: workout summary</string>
+
+    <string name="summary_page_label">Summary · last page</string>
+    <string name="summary_title_pending">Workout summary</string>
+    <string name="summary_pending_body">%1$s is left. Go back to finish or save as is.</string>
+    <string name="summary_save_anyway">Save as is</string>
+    <string name="summary_set_weight">Set %1$s · kg</string>
+    <string name="summary_edit_done">Done</string>
+    <string name="summary_edit_set">Edit set %1$s</string>
 </resources>
