@@ -441,6 +441,21 @@ const keptBySkipped = (session: Session, workout: Workout): ReadonlyMap<SessionE
 };
 
 /**
+ * Targets of a skipped exercise of the workout. The web-app sends every set, so a set still to do shows the list is whole
+ * and the sets follow it. Android and iPhone send only the sets done (none, when it was skipped at once): the workout
+ * keeps the sets it has, and the ones done only bring today's loads or a set added today (DEC-566).
+ */
+const skippedTargets = (exercise: SessionExercise, original: WorkoutExercise, todayLoads: boolean): TargetSet[] => {
+  const targets = targetsFrom(exercise, original, todayLoads);
+  if (exercise.sets.some((set) => set.completedAt === undefined)) return targets;
+  const done = new Map(exercise.sets.map((set, i) => [set.setIndex, targets[i]!]));
+  return [
+    ...original.sets.map((target, setIndex) => done.get(setIndex) ?? target),
+    ...[...done].filter(([setIndex]) => setIndex >= original.sets.length).map(([, target]) => target),
+  ];
+};
+
+/**
  * Workout exercises from the session. A free workout saved as a new one has no workout to keep, so it takes only what was
  * not skipped.
  */
@@ -452,11 +467,12 @@ const workoutExercisesFrom = (session: Session, workout: Workout | undefined, to
       if (e.skipped && !original) return [];
       // Swapped today and skipped: the exercise of the workout as it was, in the place it had.
       if (original && original.exerciseId !== e.exerciseId) return [{ ...original, supersetGroup: e.supersetGroup }];
-      if (e.sets.length === 0) return [];
+      const sets = e.skipped && original ? skippedTargets(e, original, todayLoads) : targetsFrom(e, original, todayLoads);
+      if (sets.length === 0) return [];
       return [
         {
           exerciseId: e.exerciseId,
-          sets: targetsFrom(e, original, todayLoads),
+          sets,
           restSeconds: e.restSeconds,
           supersetGroup: e.supersetGroup,
           ...(e.note ? { note: e.note } : {}),
