@@ -75,7 +75,7 @@ Regras de domínio que o handler garante:
 | `QRY-GetFamily` | membro da família | Nome, administradores, contagem de membros | `get_family` | RF-IDF-FAMILIA-002 |
 | `QRY-ListFamilyMembers` | membro da família (pendentes só para `admin`) | Membros com `kind`, `role` e `status` (`active`/`pending`; dependente = `kind=dependent`, `status=active`) | `list_family_members` | RF-IDF-FAMILIA-002 |
 | `QRY-GetMemberProfile` | membro da família (conforme a matriz de `RN-IDF-MEMBRO-012`) | Perfil do membro; dados de saúde **não** fazem parte (ficam nos serviços de alimentação e saúde) | `get_member_profile` | RF-IDF-MEMBRO-002, -008 |
-| `QRY-ListPendingInvites` | `admin` | Convites abertos e expirados de pendentes (sem o token) | `list_pending_invites` | RF-IDF-CONVITE-003 |
+| `QRY-ListPendingInvites` | `admin` | Convites abertos e expirados de pendentes, um convite por pessoa, o mais recente (sem o token) | `list_pending_invites` | RF-IDF-CONVITE-003 |
 | `QRY-GetInviteShareLink` | `admin` (join); `guardian` (link) | O link **vigente** de um convite válido, para compartilhar de novo sem mudar a validade (`RN-IDF-CONVITE-010`) | `share_invite_again` (+ ação "Compartilhar" no dispositivo) | RF-IDF-CONVITE-006 |
 | `QRY-GetInvitePreview` | `anon+token` | Nome da família, primeiro nome de quem convidou, `invitedName`, estado (`valid`/`unavailable`) | não exposto | RF-IDF-CONVITE-009, -011 |
 | `QRY-GetMyPreferences` | `self` | Preferências do próprio usuário com o momento de cada uma e as chaves dos avisos dispensados (ADR-0070) | não exposto | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010 |

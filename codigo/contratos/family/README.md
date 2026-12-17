@@ -46,7 +46,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 | [`QRY-GetMyContext`](queries/GetMyContext.v1.json) | Contexto do usuário: conta, família, papel e dependentes sob sua responsabilidade. | get_current_user_context | RF-IDF-AUTH-003, RF-IDF-AUTH-005, RF-IDF-AUTH-009, RF-IA-CONVERSA-003 |
 | [`QRY-GetMyPreferences`](queries/GetMyPreferences.v1.json) | Preferências do próprio usuário, com o momento de cada uma (ADR-0070). | não exposto | RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-INI-ATALHO-003, RF-APP-NAV-010 |
 | [`QRY-ListFamilyMembers`](queries/ListFamilyMembers.v1.json) | Membros da família (pendentes só para admin). | list_family_members | RF-IDF-FAMILIA-002, RF-IDF-CONVITE-003 |
-| [`QRY-ListPendingInvites`](queries/ListPendingInvites.v1.json) | Convites abertos e expirados de pendentes (sem o token). | list_pending_invites | RF-IDF-CONVITE-003 |
+| [`QRY-ListPendingInvites`](queries/ListPendingInvites.v1.json) | Convites abertos e expirados de pendentes, um convite por pessoa, o mais recente (sem o token). | list_pending_invites | RF-IDF-CONVITE-003 |
 | [`EVT-AccountLinkedToMember`](events/AccountLinkedToMember.v1.json) | Conta Google vinculada ao perfil do dependente. Schema do campo `data` do envelope. | — | RF-IDF-MEMBRO-004, RF-IDF-CONVITE-014 |
 | [`EVT-AccountUnlinkedFromMember`](events/AccountUnlinkedFromMember.v1.json) | Vínculo de conta desfeito. Schema do campo `data` do envelope. | — | RF-IDF-MEMBRO-006 |
 | [`EVT-DependentAdded`](events/DependentAdded.v1.json) | Perfil de dependente criado. Schema do campo `data` do envelope. | — | RF-IDF-MEMBRO-001 |
