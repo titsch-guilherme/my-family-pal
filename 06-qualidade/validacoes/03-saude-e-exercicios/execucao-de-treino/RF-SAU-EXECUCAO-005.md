@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario]
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-005
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-16
 ---
 
@@ -64,6 +64,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Adicionar exercício na hora | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C04 Pular exercício | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao005Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Trocar na hora | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C05 Deslizar entre exercícios |  |  |  |  |  |  |
+| C06 Exercício com registro e não concluído |  |  |  |  |  |  |
+| C07 Mudar o superset na sessão |  |  |  |  |  |  |
+| C08 Ver o detalhe do exercício |  |  |  |  |  |  |
 
 ## 2. Execuções
 

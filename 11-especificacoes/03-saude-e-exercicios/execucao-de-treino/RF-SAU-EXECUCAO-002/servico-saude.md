@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-002-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-002
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: c49104a6f55d71b4
-atualizado: 2026-12-12
+base: 9ffe5f3daae99dda
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-EXECUCAO-002 · servico-saude — Registrar série
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r23 (2026-12-16) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -48,8 +48,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXECUCAO-003` | **Série registrada:** as colunas seguem o tipo de registro do exercício (`RN-SAU-EXERCICIO-002`). Valores sugeridos, nesta ordem: o alvo da série no treino; se não houver alvo de carga, a carga da mesma série na última sessão concluída do exercício; senão, em branco. "Registrar série" grava os valores mostrados e marca a série como feita. Série feita pode ser corrigida até salvar a sessão; depois, pela edição da sessão (`RF-SAU-TREINO-007`). |
-| `RN-SAU-EXECUCAO-004` | **Entrada de valores:** teclado numérico e botões de passo (carga: 2,5 kg ou 5 lb para barra e máquina, 1 kg ou 2 lb para halteres; repetições: 1); unidade da configuração do app, armazenamento em SI (PQ-147). "Adicionar série" copia a última série; remover série não feita não pede confirmação e oferece "Desfazer". **Envio pelo teclado:** a tecla de envio do teclado (Enter, "Ir", "Concluído") em qualquer campo da série atual registra a série, como o botão "Registrar série" e o toque no check da linha; as três formas gravam os valores mostrados (regra do [Field](../../../../../05-design/design-system/componentes/3-aprovado/Field/README.md#envio-pelo-teclado); decidido em 2026-12-09, revisão r01 do módulo). |
+| `RN-SAU-EXECUCAO-003` | **Série registrada:** as colunas seguem o tipo de registro do exercício (`RN-SAU-EXERCICIO-002`). Valores sugeridos, nesta ordem: o alvo da série no treino; se não houver alvo de carga, a carga da mesma série na última sessão concluída do exercício; senão, **a carga da série anterior já registrada nesta sessão** (DEC-525); senão, em branco. "Registrar série" grava os valores mostrados e marca a série como feita. Série feita pode ser corrigida até salvar a sessão, **na execução e também no resumo** (FB-EXE-04), com volume e recordes recalculados; depois, pela edição da sessão (`RF-SAU-TREINO-007`). |
+| `RN-SAU-EXECUCAO-004` | **Entrada de valores:** teclado numérico e botões de passo (carga: 2,5 kg ou 5 lb para barra e máquina, 1 kg ou 2 lb para halteres; repetições: 1); unidade da configuração do app, armazenamento em SI (PQ-147), com **duas casas decimais** na carga: o valor digitado é o valor guardado e mostrado, sem arredondar (DEC-525, FB-EXE-10). "Adicionar série" copia a última série e só leva o foco para o campo de carga se a nova for a série atual (FB-EXE-07). "Remover série", ao lado, tira a última série ainda não feita, sem confirmação e com "Desfazer"; sem série por fazer, o botão não aparece (FB-EXE-08). **Envio pelo teclado:** a tecla de envio do teclado (Enter, "Ir", "Concluído") em qualquer campo da série atual registra a série, como o botão "Registrar série" e o toque no check da linha; **fechar o teclado** com o campo da série atual em foco e os campos preenchidos faz o mesmo (DEC-528, FB-EXE-06); com campo vazio, só fecha. Numa série já feita, fechar o teclado grava a correção e não começa outro descanso. Todas as formas gravam os valores mostrados (regra do [Field](../../../../../05-design/design-system/componentes/3-aprovado/Field/README.md#envio-pelo-teclado); decidido em 2026-12-09, revisão r01 do módulo). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -69,6 +69,10 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C05 Registrar pelo check da linha | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-002.test.ts` |
 | C06 Peso corporal | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-002.test.ts` |
 | C07 Corrigir série já registrada | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-002.test.ts` |
+| C08 Registrar ao fechar o teclado | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-002.test.ts` |
+| C09 Fechar o teclado com campo vazio | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-002.test.ts` |
+| C10 Carga da série anterior | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-002.test.ts` |
+| C11 Carga com duas casas decimais | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-002.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-002] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-002 codigo/` achar todos.
 
@@ -86,14 +90,18 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-SAU-EXECUCAO-002` | `9c1e1d2447131193` |
 | Cenário | `Ajustar antes de registrar` | `a9316ee0dd76bb5f` |
+| Cenário | `Carga com duas casas decimais` | `8dfebf89d3a7a98b` |
+| Cenário | `Carga da série anterior` | `3da4c765606b5f30` |
 | Cenário | `Corrigir série já registrada` | `bb20b93a9a925e69` |
+| Cenário | `Fechar o teclado com campo vazio` | `20fa708927761f63` |
 | Cenário | `Peso corporal` | `1e7a27a2650c1b36` |
+| Cenário | `Registrar ao fechar o teclado` | `f642159246a90d5b` |
 | Cenário | `Registrar com um toque` | `b3dd4b6fba07f934` |
 | Cenário | `Registrar pela tecla de envio do teclado` | `01115bf4150e86b6` |
 | Cenário | `Registrar pelo check da linha` | `5e07f2dd2d71514f` |
 | Cenário | `Valores sugeridos` | `2b687e52fc98e342` |
-| RN | `RN-SAU-EXECUCAO-003` | `a882f56902726d9e` |
-| RN | `RN-SAU-EXECUCAO-004` | `c6bb68277c4da4df` |
+| RN | `RN-SAU-EXECUCAO-003` | `364cfee62a382190` |
+| RN | `RN-SAU-EXECUCAO-004` | `b89abd24b3b96d2f` |
 | Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `f1697900965aa96c` |
 <!-- gerado:fim -->
 
@@ -110,3 +118,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` (ca331648→f1697900) |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Cenário `Carga com duas casas decimais` (novo); Cenário `Carga da série anterior` (novo); Cenário `Fechar o teclado com campo vazio` (novo); Cenário `Registrar ao fechar o teclado` (novo); RN `RN-SAU-EXECUCAO-003` (a882f569→364cfee6); RN `RN-SAU-EXECUCAO-004` (c6bb6827→b89abd24) |

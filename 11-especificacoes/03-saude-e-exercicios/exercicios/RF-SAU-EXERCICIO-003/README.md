@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXERCICIO-003
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # RF-SAU-EXERCICIO-003 — Criar exercício personalizado da família
@@ -18,9 +18,9 @@ Requisito: [RF-SAU-EXERCICIO-003](../../../../01-requisitos-funcionais/03-saude-
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
-| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
-| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -34,4 +34,4 @@ Requisito: [RF-SAU-EXERCICIO-003](../../../../01-requisitos-funcionais/03-saude-
 
 ## Design
 
-[BibliotecaExercicios](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) · fluxos: [01-montar-plano](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/01-montar-plano/README.md) · componentes do design system: ActionDock, Badge, Banner, Button, Card, Chip, EmptyState, Field, IconButton, ListItem, MuscleMap, NavigationRail, SegmentedControl, TopBar
+[BibliotecaExercicios](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) · fluxos: [01-montar-plano](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/01-montar-plano/README.md) · componentes do design system: ActionDock, Badge, Banner, Button, Card, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, MuscleMap, NavigationRail, SegmentedControl, TopBar

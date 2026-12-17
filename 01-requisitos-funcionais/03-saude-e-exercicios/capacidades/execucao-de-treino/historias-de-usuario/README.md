@@ -3,7 +3,7 @@ id: HU-SAU-EXECUCAO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [app-android, app-ios, web-app, servico-saude]
-atualizado: 2026-12-09
+atualizado: 2026-12-16
 ---
 
 # historias-de-usuario — execucao-de-treino
@@ -35,6 +35,16 @@ Cenário: Já há uma sessão em andamento
   Dado que o membro tem uma sessão em andamento
   Quando toca em "Iniciar treino"
   Então o app oferece "Continuar a sessão" ou "Descartar e começar outra"
+
+Cenário: Abrir o treino sem iniciar
+  Quando o usuário toca em "Pullover com halter" no detalhe de "Puxar 1"
+  Então vê a execução parada nesse exercício, com as séries e os alvos, sem relógio e sem campos para registrar
+  E o botão "Iniciar treino" começa a sessão no primeiro exercício
+
+Cenário: Tocar num exercício com o treino em andamento
+  Dado que "Puxar 1" está em andamento
+  Quando o usuário toca em "Pullover com halter" no detalhe de "Puxar 1"
+  Então vai para a sessão em andamento, nesse exercício
 ```
 
 **Casos de teste**
@@ -45,6 +55,8 @@ Cenário: Já há uma sessão em andamento
 | C02 Iniciar outro treino | — | and, ios, web | — | and, ios, web |
 | C03 Treino livre | — | and, ios, web | and, ios, web | and, ios, web |
 | C04 Já há uma sessão em andamento | agente, sau | and, ios, web | — | and, ios, web |
+| C05 Abrir o treino sem iniciar | — | and, ios, web | and, ios, web | and, ios, web |
+| C06 Tocar num exercício com o treino em andamento | — | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-EXECUCAO-002 — Registrar série
 
@@ -83,6 +95,25 @@ Cenário: Peso corporal
 Cenário: Corrigir série já registrada
   Quando o usuário toca numa série já feita e muda a carga
   Então a série é atualizada e o volume e os recordes da sessão são recalculados
+
+Cenário: Registrar ao fechar o teclado
+  Dado que o usuário digitou 10 no campo de repetições da série 1 e a carga está preenchida
+  Quando fecha o teclado
+  Então a série 1 fica 14 kg × 10, marcada como feita, e o descanso começa
+
+Cenário: Fechar o teclado com campo vazio
+  Dado que o campo de carga da série 1 está vazio
+  Quando o usuário fecha o teclado
+  Então nada é registrado
+
+Cenário: Carga da série anterior
+  Dado um exercício sem alvo de carga e sem sessão anterior
+  Quando o usuário registra a série 1 com 20 kg
+  Então a série 2 aparece com 20 kg
+
+Cenário: Carga com duas casas decimais
+  Quando o usuário registra 23,75 kg
+  Então a série, o resumo e o histórico mostram 23,75 kg
 ```
 
 **Casos de teste**
@@ -96,6 +127,10 @@ Cenário: Corrigir série já registrada
 | C05 Registrar pelo check da linha | sau | and, ios, web | — | and, ios, web |
 | C06 Peso corporal | sau | and, ios, web | and, ios, web | and, ios, web |
 | C07 Corrigir série já registrada | sau | and, ios, web | — | and, ios, web |
+| C08 Registrar ao fechar o teclado | — | and, ios, web | — | and, ios |
+| C09 Fechar o teclado com campo vazio | — | and, ios, web | — | — |
+| C10 Carga da série anterior | and, ios, web | and, ios, web | — | and, ios, web |
+| C11 Carga com duas casas decimais | sau | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-EXECUCAO-003 — Ajustar séries durante a sessão
 
@@ -107,10 +142,11 @@ Cenário: Corrigir série já registrada
 Cenário: Acrescentar série
   Quando o usuário toca em "Adicionar série"
   Então surge uma série nova com os valores da última série
+  E o foco vai para o campo de carga só se ela for a série atual
 
 Cenário: Remover série
-  Quando o usuário remove uma série ainda não feita
-  Então ela some da sessão, sem confirmação, com "Desfazer" no Snackbar
+  Quando o usuário toca em "Remover série", ao lado de "Adicionar série"
+  Então a última série ainda não feita some da sessão, sem confirmação, com "Desfazer" no Snackbar
 
 Cenário: O treino não muda sozinho
   Então acrescentar ou remover séries vale só para esta sessão, até o usuário escolher atualizar o treino ao salvar (RF-SAU-EXECUCAO-008)
@@ -173,6 +209,27 @@ Cenário: Som nos últimos 3 segundos
 Cenário: Movimento reduzido
   Dado que o sistema pede movimento reduzido
   Então o contador muda sem animação e o fim do descanso é anunciado ao leitor de tela
+
+Cenário: Pausar o descanso
+  Quando o usuário toca em "Pausar" no contador com 00:40
+  Então o contador fica em 00:40, sem som nem aviso, até tocar em "Retomar"
+  E o relógio do treino continua
+
+Cenário: Guardar o novo descanso
+  Dado que o descanso do exercício é 1:00
+  Quando o usuário toca em "+15 s" e depois em "Usar 1:15 sempre"
+  Então as próximas séries do exercício descansam 1:15
+  E, ao salvar, "Atualizar o treino com essas mudanças" inclui o novo descanso
+
+Cenário: Som com o aparelho no silencioso
+  Dado que o aparelho está no modo silencioso e o som do fim do descanso está ligado
+  Quando o descanso termina
+  Então o som toca no volume de mídia, a música continua e o aparelho vibra
+
+Cenário: Som desligado
+  Dado que o usuário desligou "Som do fim do descanso"
+  Quando o descanso termina
+  Então o aparelho só vibra
 ```
 
 **Casos de teste**
@@ -187,12 +244,16 @@ Cenário: Movimento reduzido
 | C06 Superset | sau | and, ios, web | — | and, ios, web | — |
 | C07 Som nos últimos 3 segundos | — | and, ios, web | — | — | som fora do E2E |
 | C08 Movimento reduzido | — | and, ios, web | and, ios, web | — | — |
+| C09 Pausar o descanso | and, ios, web | and, ios, web | and, ios, web | and, ios, web | — |
+| C10 Guardar o novo descanso | and, ios, web | and, ios, web | and, ios, web | and, ios, web | — |
+| C11 Som com o aparelho no silencioso | — | and, ios | — | — | som fora do E2E; conferir em aparelho real |
+| C12 Som desligado | — | and, ios | — | — | som fora do E2E |
 
 ### RF-SAU-EXECUCAO-005 — Navegar, trocar, adicionar e pular exercícios durante a sessão
 
 **Como** membro, **quero** mudar a ordem, trocar um exercício quando o aparelho está ocupado ou acrescentar um que não estava no plano, **para** seguir treinando sem perder o registro.
 
-- Origem: pedido (2026-12-09; referência barra de progresso por exercício, "Swap" e "Add exercise"). Regras: `RN-SAU-EXECUCAO-006`; `RN-SAU-TREINO-014`.
+- Origem: pedido (2026-12-09; referência barra de progresso por exercício, "Swap" e "Add exercise"). Regras: `RN-SAU-EXECUCAO-006`; `RN-SAU-TREINO-013`, `-014`.
 
 ```gherkin
 Cenário: Ir para outro exercício
@@ -209,8 +270,26 @@ Cenário: Adicionar exercício na hora
   Então o exercício entra depois do atual, com 3 séries
 
 Cenário: Pular exercício
-  Quando o usuário escolhe "Pular exercício"
+  Quando o usuário toca em "Pular exercício", visível na tela, sem abrir menu
   Então o segmento fica marcado como pulado e o app vai para o próximo
+
+Cenário: Deslizar entre exercícios
+  Quando o usuário desliza para a esquerda no quarto exercício
+  Então vai para o quinto, e deslizar para a direita volta ao quarto
+  E os botões "Exercício anterior" e "Próximo exercício" e a barra de progresso fazem o mesmo, sem gesto
+
+Cenário: Exercício com registro e não concluído
+  Dado que o usuário fez 1 de 3 séries e foi para outro exercício
+  Então o segmento do exercício mostra o estado "com registro, não concluído", diferente de feito, atual, pendente e pulado
+
+Cenário: Mudar o superset na sessão
+  Quando o usuário liga "Rosca direta" e "Tríceps corda" em superset durante o treino
+  Então a tela mostra o superset na hora e o descanso passa a vir depois do tríceps
+  E, ao salvar, "Atualizar o treino com essas mudanças" inclui o superset
+
+Cenário: Ver o detalhe do exercício
+  Quando o usuário toca no nome do exercício
+  Então vê o detalhe com músculos e passos, os relógios continuam e "voltar" cai na mesma série
 ```
 
 **Casos de teste**
@@ -221,6 +300,10 @@ Cenário: Pular exercício
 | C02 Trocar na hora | — | and, ios, web | and, ios, web | and, ios, web |
 | C03 Adicionar exercício na hora | — | and, ios, web | — | and, ios, web |
 | C04 Pular exercício | — | and, ios, web | — | and, ios, web |
+| C05 Deslizar entre exercícios | — | and, ios, web | — | and, ios, web |
+| C06 Exercício com registro e não concluído | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
+| C07 Mudar o superset na sessão | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
+| C08 Ver o detalhe do exercício | — | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-EXECUCAO-006 — Anotações da sessão
 
@@ -254,8 +337,8 @@ Cenário: Nota geral
 
 ```gherkin
 Cenário: Resumo
-  Quando o usuário toca em "Concluir treino" com todas as séries feitas
-  Então vê o resumo com duração, volume, número de séries e número de recordes
+  Quando o usuário registra a última série do treino
+  Então vai para a última página da execução, o resumo, com duração, volume, número de séries e número de recordes
   E vê o mapa muscular com os grupos primários em destaque e os secundários em tom mais claro
   E vê cada exercício com as séries (carga × repetições) e o 1RM estimado
 
@@ -266,12 +349,21 @@ Cenário: Recordes em destaque
 
 Cenário: Séries não feitas
   Dado que faltam 3 séries
-  Quando o usuário toca em "Concluir treino"
+  Quando o usuário toca em "Salvar treino" na página do resumo
   Então o app pergunta "Concluir com 18 de 21 séries?" com "Concluir" e "Voltar ao treino"
 
 Cenário: Volume com halteres
   Dado 3 séries de 14 kg × 12 por halter no "Pullover com halter" (par)
   Então o volume desse exercício é 14 × 12 × 2 × 3 = 1.008 kg
+
+Cenário: Ir ao resumo e voltar
+  Dado que o usuário está no último exercício
+  Quando desliza para a esquerda ou toca em "Concluir treino" no rodapé
+  Então vê a página do resumo, e deslizar para a direita volta ao último exercício, sem perder nada
+
+Cenário: Corrigir uma série no resumo
+  Quando o usuário toca na série 1 do "Pullover com halter" no resumo e muda a carga para 16 kg
+  Então a série, o volume e os recordes do resumo são recalculados
 ```
 
 **Casos de teste**
@@ -282,6 +374,8 @@ Cenário: Volume com halteres
 | C02 Recordes em destaque | — | and, ios, web | and, ios, web | and, ios, web |
 | C03 Séries não feitas | — | and, ios, web | — | and, ios, web |
 | C04 Volume com halteres | agente, sau | and, ios, web | — | and, ios, web |
+| C05 Ir ao resumo e voltar | — | and, ios, web | — | and, ios, web |
+| C06 Corrigir uma série no resumo | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-SAU-EXECUCAO-008 — Salvar ou descartar a sessão e atualizar o treino
 
@@ -310,6 +404,11 @@ Cenário: Descartar
 Cenário: Sem séries
   Dado que nenhuma série foi registrada
   Então "Salvar treino" fica indisponível e o app oferece só "Descartar"
+
+Cenário: Voltar depois de salvar
+  Dado que o usuário salvou o treino
+  Quando toca em "voltar"
+  Então não reabre a execução nem o resumo desse treino
 ```
 
 **Casos de teste**
@@ -321,6 +420,7 @@ Cenário: Sem séries
 | C03 Atualizar as cargas alvo | sau | and, ios, web | — | and, ios, web |
 | C04 Descartar | sau | and, ios, web | — | and, ios, web |
 | C05 Sem séries | sau | and, ios, web | — | — |
+| C06 Voltar depois de salvar | — | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-EXECUCAO-009 — Retomar sessão interrompida
 
@@ -385,3 +485,73 @@ Cenário: Sessões simultâneas na família
 | C02 Dependente com conta | sau | and, ios, web | — | and, ios, web | — |
 | C03 Sessões simultâneas na família | sau | and, ios, web | — | — | dois aparelhos ao mesmo tempo, fora do E2E |
 
+### RF-SAU-EXECUCAO-011 — Pausar e retomar o treino
+
+**Como** membro, **quero** pausar o treino quando preciso parar, **para** que o tempo parado não conte e o descanso não acabe sem mim.
+
+- Origem: 1ª rodada de feedbacks (FB-EXE-02), DEC-528. Regras: `RN-SAU-EXECUCAO-014`, `-001`, `-005`.
+
+```gherkin
+Cenário: Pausar o treino
+  Dado um treino com 32:14 no relógio e 00:40 de descanso
+  Quando o usuário toca no relógio do treino e escolhe pausar
+  Então os dois relógios param e a tela mostra "Treino em pausa" com "Retomar"
+
+Cenário: Retomar
+  Dado um treino em pausa há 10 minutos
+  Quando o usuário toca em "Retomar" ou registra uma série
+  Então o relógio do treino volta de 32:14
+  E os 10 minutos não entram na duração do resumo
+
+Cenário: Pausa fora do app
+  Dado um treino em pausa no iOS ou no Android
+  Quando o usuário sai do app
+  Então a Live Activity ou a notificação fixa mostra "Em pausa", sem aviso de fim do descanso
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Pausar o treino | and, ios, web | and, ios, web | and, ios, web | and, ios, web | — |
+| C02 Retomar | and, ios, web, sau | and, ios, web | — | and, ios, web | — |
+| C03 Pausa fora do app | — | and, ios | — | — | Live Activity e notificação fixa fora do E2E |
+
+### RF-SAU-EXECUCAO-012 — Indicação de aumentar, manter ou diminuir a carga
+
+**Como** membro, **quero** saber se já posso mudar a carga, **para** progredir sem fazer conta no histórico.
+
+- Origem: 1ª rodada de feedbacks (FB-EXE-11), DEC-528. Regras: `RN-SAU-EXECUCAO-015`; `RN-SAU-EXERCICIO-006`.
+
+```gherkin
+Cenário: Aumentar
+  Dado "Pullover com halter" com alvo de 12 repetições
+  E que nas 3 últimas sessões todas as séries foram 14 kg × 12 ou mais
+  Então a execução mostra "Sugestão: aumentar para 15 kg"
+
+Cenário: Diminuir
+  Dado que nas 2 últimas sessões metade ou mais das séries ficou abaixo das repetições alvo
+  Então a execução mostra "Sugestão: diminuir para 13 kg"
+
+Cenário: Manter
+  Dado que nem todas as séries das 3 últimas sessões chegaram ao alvo, e menos da metade ficou abaixo
+  Então a execução mostra "Sugestão: manter 14 kg"
+
+Cenário: Histórico insuficiente
+  Dado um exercício com menos de 3 sessões
+  Então nenhuma indicação aparece
+
+Cenário: A sugestão não muda a carga
+  Quando a indicação aparece
+  Então o campo de carga continua com o valor sugerido pela RN-SAU-EXECUCAO-003, até a pessoa tocar na indicação
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Aumentar | and, ios, web | and, ios, web | and, ios, web | — | depende de 3 sessões anteriores, fora do E2E |
+| C02 Diminuir | and, ios, web | — | — | — | depende de sessões anteriores, fora do E2E |
+| C03 Manter | and, ios, web | — | — | — | depende de sessões anteriores, fora do E2E |
+| C04 Histórico insuficiente | and, ios, web | and, ios, web | — | and, ios, web | — |
+| C05 A sugestão não muda a carga | — | and, ios, web | — | — | depende de 3 sessões anteriores, fora do E2E |
