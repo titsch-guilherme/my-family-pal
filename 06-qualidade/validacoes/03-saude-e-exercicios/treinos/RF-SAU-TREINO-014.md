@@ -81,9 +81,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-16 | `a4df15f9` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS) | passou | [PR 244](https://github.com/titsch-guilherme/my-family-pal/pull/244), depois do merge da main com os PRs 251 e 255. Suítes: serviço 207+89, web-app 160+101+61, Android 460 JVM (200 capturas Roborazzi), iOS 86+163+92 swift test e 86 snapshots (682 capturas); todas passaram. Anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 | E6 | 2026-12-17 | `18819f63c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E7 | 2026-12-17 | `e9bb2a9e2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
-| E8 | 2026-12-17 | `14a35097b` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
-| E9 | 2026-12-17 | `47ebbae5e` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
-| E10 | 2026-12-17 | `e497788ac` | Local (JVM, Gradle) | passou | branch `claude/modulo-03-etapa-b-android` |
+| E8 | 2026-12-17 | `14a35097b` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
+| E9 | 2026-12-17 | `47ebbae5e` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
+| E10 | 2026-12-17 | `e497788ac` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 
 ## 3. RNF verificados junto
 
