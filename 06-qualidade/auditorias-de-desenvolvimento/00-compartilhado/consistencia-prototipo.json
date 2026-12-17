@@ -1,11 +1,11 @@
 {
   "modulo": "00-compartilhado",
-  "sha": "405ddd1d4",
-  "base": "eb83fad1c201fbb5b06716fc83ef1fbf52ae70d7",
-  "gerado_em": "2026-12-16T19:56:12",
+  "sha": "52c54e2ba",
+  "base": "8db57b24b9cbb32859ba340d467e6661d13272be",
+  "gerado_em": "2026-12-17T08:07:24",
   "telas": {
     "DadosEConexao": {
-      "hash": "47d790d61f4d2635",
+      "hash": "025b2951c1eb445e",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -23,42 +23,84 @@
         },
         "expanded": {
           "nav": "rail",
-          "paineis": 1,
-          "grade": 1,
+          "paineis": 2,
+          "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 0
+          "estados_diferentes": 1
         },
         "large": {
           "nav": "gaveta",
-          "paineis": 1,
-          "grade": 1,
+          "paineis": 2,
+          "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 0
+          "estados_diferentes": 2
         }
       },
       "mudou": {
         "atualizando": [
           "compact",
           "medium",
+          "expanded",
+          "large"
+        ],
+        "guardado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "primeiraVez": [
           "large",
+          "medium",
+          "compact",
           "expanded"
         ],
+        "voltouDaCriacao": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
         "puxando": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "meioDaLista": [
           "compact",
           "medium",
           "expanded",
           "large"
         ],
         "atualizado": [
-          "compact",
           "expanded",
-          "large",
-          "medium"
+          "compact",
+          "medium",
+          "large"
+        ],
+        "semConexao": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "puxarSemConexao": [
+          "medium",
+          "expanded",
+          "compact",
+          "large"
+        ],
+        "acaoIndisponivel": [
+          "expanded",
+          "compact",
+          "medium",
+          "large"
         ]
       }
     },
     "NavegacaoPrincipal": {
-      "hash": "5652c3e600c00a0d",
+      "hash": "e78f982bd0cc4fa4",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -79,33 +121,57 @@
           "paineis": 1,
           "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 3
+          "estados_diferentes": 5
         },
         "large": {
           "nav": "gaveta",
           "paineis": 1,
           "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 0
+          "estados_diferentes": 5
         }
       },
       "mudou": {
         "padrao": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "selo": [
+          "medium",
+          "compact",
+          "large",
+          "expanded"
+        ],
+        "secoes": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "secoesAlimentacao": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "salvo": [
           "compact",
           "medium",
           "expanded",
           "large"
         ],
-        "salvo": [
-          "medium",
+        "dependente": [
           "compact",
+          "medium",
           "expanded",
           "large"
         ]
       }
     },
     "TecladoEFolhas": {
-      "hash": "ba1e30eb159d1f73",
+      "hash": "5d77bc65d6cc0df2",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -126,14 +192,14 @@
           "paineis": 1,
           "grade": 3,
           "dock": "fim",
-          "estados_diferentes": 0
+          "estados_diferentes": 2
         },
         "large": {
           "nav": "gaveta",
           "paineis": 1,
           "grade": 1,
           "dock": "fim",
-          "estados_diferentes": 0
+          "estados_diferentes": 2
         }
       },
       "mudou": {}
@@ -195,6 +261,284 @@
       ],
       "ocorrencias": 40,
       "bloqueia": false
+    },
+    {
+      "checagem": "entrou",
+      "tela": "DadosEConexao",
+      "detalhe": "`mfp-empty-state` \"Escolha um membro O perfil aparece aqui, ao lado da lista.\" entrou em DadosEConexao: acaoIndisponivel@expanded, acaoIndisponivel@large, atualizado@expanded, atualizado@large, atualizando@expanded, atualizando@large (+14) e não em DadosEConexao: acaoIndisponivel@compact, acaoIndisponivel@medium, atualizado@compact, atualizado@medium, atualizando@compact, atualizando@medium (+14)",
+      "onde": [
+        "DadosEConexao:acaoIndisponivel@compact",
+        "DadosEConexao:acaoIndisponivel@medium",
+        "DadosEConexao:atualizado@compact",
+        "DadosEConexao:atualizado@medium",
+        "DadosEConexao:atualizando@compact",
+        "DadosEConexao:atualizando@medium",
+        "DadosEConexao:guardado@compact",
+        "DadosEConexao:guardado@medium",
+        "DadosEConexao:meioDaLista@compact",
+        "DadosEConexao:meioDaLista@medium",
+        "DadosEConexao:primeiraVez@compact",
+        "DadosEConexao:primeiraVez@medium"
+      ],
+      "ocorrencias": 20,
+      "bloqueia": true
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-button` \"Adicionar exercício\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-button` \"Desfazer superset\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Atualizar\" entrou em NavegacaoPrincipal: padrao@expanded, padrao@large, salvo@expanded, salvo@large, selo@expanded, selo@large e não em NavegacaoPrincipal: padrao@compact, padrao@medium, salvo@compact, salvo@medium, selo@compact, selo@medium",
+      "onde": [
+        "NavegacaoPrincipal:padrao@compact",
+        "NavegacaoPrincipal:padrao@medium",
+        "NavegacaoPrincipal:salvo@compact",
+        "NavegacaoPrincipal:salvo@medium",
+        "NavegacaoPrincipal:selo@compact",
+        "NavegacaoPrincipal:selo@medium"
+      ],
+      "ocorrencias": 6,
+      "bloqueia": true
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações de Abdominal supra\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações de Agachamento livre\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações de Cadeira extensora\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações de Elevação pélvica com barra\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações de Leg press 45°\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações de Mesa flexora\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações de Panturrilha em pé\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Ações do treino\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-icon-button` \"Músculos do dia\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-segmented` \"Visão do plano\" entrou em NavegacaoPrincipal: secoes@compact, secoes@medium e não em NavegacaoPrincipal: secoes@expanded, secoes@large",
+      "onde": [
+        "NavegacaoPrincipal:secoes@expanded",
+        "NavegacaoPrincipal:secoes@large"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "entrou",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "`mfp-text-body-sm` \"Cerca de 1 h 02 · 7 exercícios · descanso padrão 1:30\" entrou em NavegacaoPrincipal: secoes@expanded, secoes@large e não em NavegacaoPrincipal: secoes@compact, secoes@medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"3 × 10 · 60 kg\" entrou em expanded, large (1 estado(s): secoes); não em compact, medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"3 × 12 · 150 kg\" entrou em expanded, large (1 estado(s): secoes); não em compact, medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"3 × 12 · 35 kg\" entrou em expanded, large (1 estado(s): secoes); não em compact, medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"3 × 12 · 45 kg\" entrou em expanded, large (1 estado(s): secoes); não em compact, medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"4 × 10, 8, 8, 6 · 60 a 80 kg\" entrou em expanded, large (1 estado(s): secoes); não em compact, medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"4 × 15 · 50 kg\" entrou em expanded, large (1 estado(s): secoes); não em compact, medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"Dia 3 · Pernas 1\" entrou em compact, medium (1 estado(s): secoes); não em expanded, large",
+      "onde": [
+        "NavegacaoPrincipal:secoes@expanded",
+        "NavegacaoPrincipal:secoes@large"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"Superset · descanso no fim: 3:00 (1:30 + 1:30)\" entrou em expanded, large (1 estado(s): secoes); não em compact, medium",
+      "onde": [
+        "NavegacaoPrincipal:secoes@compact",
+        "NavegacaoPrincipal:secoes@medium"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
+    },
+    {
+      "checagem": "texto",
+      "tela": "NavegacaoPrincipal",
+      "detalhe": "\"Visão geral\" entrou em compact, medium (1 estado(s): secoes); não em expanded, large",
+      "onde": [
+        "NavegacaoPrincipal:secoes@expanded",
+        "NavegacaoPrincipal:secoes@large"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": true
     }
   ],
   "aceitos": [],
@@ -202,7 +546,7 @@
     "telas": 3,
     "celulas": 124,
     "telas_mudadas": 2,
-    "bloqueios": 0,
+    "bloqueios": 24,
     "conferir": 1,
     "aceitos": 0
   }

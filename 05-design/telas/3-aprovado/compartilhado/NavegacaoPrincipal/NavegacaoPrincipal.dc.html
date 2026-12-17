@@ -10,7 +10,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&amp;family=Fraunces:wght@600&amp;display=swap">
 <link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
 <link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
 <link rel="stylesheet" href="../../../_compartilhado/proto.css">
@@ -85,6 +85,9 @@
 .sx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .sx-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .sx-fab-space { height: 72px; }
+/* Mesma distância de Familia (celular) e FamiliaAdaptativa (a partir de 840 px) */
+.nav-about { margin-top: var(--mfp-space-3); }
+@container proto (min-width: 840px) { .nav-about { margin-top: 0; } }
 </style>
 </helmet>
 <div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
@@ -151,7 +154,7 @@
               </sc-for>
             </ul>
             <!-- Sobre o app (RF-IDF-SOBRE-001): para todos que veem a tela, depois da lista, como em Familia e FamiliaAdaptativa -->
-            <a class="mfp-list-item" href="#">
+            <a class="mfp-list-item nav-about" href="#">
               <span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5v.5"></path></svg></span></span>
               <span class="mfp-list-item__content"><span class="mfp-list-item__title">Sobre o app</span><span class="mfp-list-item__meta">Perguntas frequentes, termos e licenças</span></span>
               <span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>

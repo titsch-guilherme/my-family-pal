@@ -278,7 +278,7 @@
         "ios"
       ],
       "web": {
-        "rota": "workouts?persona=semfalha",
+        "rota": "workouts?state=visaoGeral&persona=semfalha",
         "tamanhos": [
           "compact"
         ]
@@ -649,7 +649,7 @@
         "ios"
       ],
       "web": {
-        "rota": "workouts?persona=semfalha",
+        "rota": "workouts?state=visaoGeral&persona=semfalha",
         "tamanhos": [
           "large"
         ]
