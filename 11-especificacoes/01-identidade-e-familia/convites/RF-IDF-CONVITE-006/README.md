@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-CONVITE-006
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # RF-IDF-CONVITE-006 — Compartilhar de novo um convite pendente
@@ -17,8 +17,8 @@ Requisito: [RF-IDF-CONVITE-006](../../../../01-requisitos-funcionais/01-identida
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 | `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)

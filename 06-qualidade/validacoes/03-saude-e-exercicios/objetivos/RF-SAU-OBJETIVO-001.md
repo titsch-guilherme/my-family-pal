@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-OBJETIVO-001
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-16
 ---
 
 # Validação — RF-SAU-OBJETIVO-001 Listar e ver os objetivos do membro
@@ -26,7 +26,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-SAU-OBJETIVO-001` | `12fc1cb159bee827` | E2 |
 | Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `b97dc54f31f3ebf6` | E2 |
 | Tela | `saude-e-exercicios/Objetivos` | `2e5e69d468e389ca` | E2 |
-| Componente | `ActionDock` | `8b6041c420c15255` | E2 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -40,7 +40,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `NavigationRail` | `4feab1921408b8f9` | E2 |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
-| Componente | `Sheet` | `d93df14393e5f570` | E2 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E3 |
 | Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
@@ -51,18 +51,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Lista | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Lista | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Lista | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-001.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Sem objetivos | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Sem objetivos | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C02 Sem objetivos | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-001.test.tsx` | Local (Vitest) | E1 | passou |
-| C03 Outro adulto | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Outro adulto | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001Test.kt` | Local (JVM, Gradle) | E1 | passou |
-| C03 Outro adulto | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-001.test.tsx` | Local (Vitest) | E1 | passou |
-| C01 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C02 Sem objetivos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C03 Outro adulto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Lista | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
+| C01 Lista | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Lista | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-001.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Sem objetivos | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
+| C02 Sem objetivos | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Sem objetivos | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-001.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Outro adulto | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
+| C03 Outro adulto | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Outro adulto | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-001.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C02 Sem objetivos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C03 Outro adulto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E3 | passou |
 
 ## 2. Execuções
 
@@ -72,6 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-12 | `23ebc0cd` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android) | passou | branch `claude/project-thread-22hh4j` (serviço, web-app e app-android do módulo 03 integrados); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+38, Android 376 JVM com 200 capturas Roborazzi; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 | E2 | 2026-12-13 | `0e9525a1` | Local (swift test, macOS) | passou | branch `claude/project-thread-22hh4j` (módulo 03 completo: serviço, web-app, app-android e app-ios; auditoria final de desenvolvimento); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+48, Android 385 JVM (200 Roborazzi) e 2 Maestro, iOS 42+124+69 swift test, 85 snapshots (680 capturas) e 3 Maestro; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
+| E3 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, ios, sau, web, depois da mudança do Sheet e do ActionDock |
 
 ## 3. RNF verificados junto
 
@@ -85,6 +86,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-13 | validação inicial | C01, C02, C03 | — | E2 |
+| V2 | 2026-12-16 | Componente `ActionDock` 8b6041c4→d67f7589; Componente `Sheet` d93df143→3bc0c698 | C01, C02, C03 | — | E3 |
 
 ## 5. Critérios retirados
 

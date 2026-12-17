@@ -35,7 +35,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `Field` | `d52ff7b13a7cc200` | E2 |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
-| Componente | `Sheet` | `d93df14393e5f570` | E3 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E6 |
 | Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` | E2 |
 
 ## 1. Critérios de aceite → testes
@@ -44,18 +44,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Usuário que já participa de uma família | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-005.test.ts` | Local (Vitest) | E5 | passou |
-| C01 Usuário que já participa de uma família | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E5 | passou |
-| C01 Usuário que já participa de uma família | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E5 | passou |
-| C01 Usuário que já participa de uma família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E5 | passou |
-| C02 Login iniciado pelo aceite de convite | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-005.test.ts` | Local (Vitest) | E5 | passou |
-| C02 Login iniciado pelo aceite de convite | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E5 | passou |
-| C02 Login iniciado pelo aceite de convite | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E5 | passou |
-| C02 Login iniciado pelo aceite de convite | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E5 | passou |
-| C03 Usuário sem família e sem convite | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-005.test.ts` | Local (Vitest) | E5 | passou |
-| C03 Usuário sem família e sem convite | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E5 | passou |
-| C03 Usuário sem família e sem convite | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E5 | passou |
-| C03 Usuário sem família e sem convite | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E5 | passou |
+| C01 Usuário que já participa de uma família | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-005.test.ts` | Local (Vitest) | E6 | passou |
+| C01 Usuário que já participa de uma família | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E6 | passou |
+| C01 Usuário que já participa de uma família | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C01 Usuário que já participa de uma família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C02 Login iniciado pelo aceite de convite | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-005.test.ts` | Local (Vitest) | E6 | passou |
+| C02 Login iniciado pelo aceite de convite | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E6 | passou |
+| C02 Login iniciado pelo aceite de convite | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C02 Login iniciado pelo aceite de convite | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C03 Usuário sem família e sem convite | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-005.test.ts` | Local (Vitest) | E6 | passou |
+| C03 Usuário sem família e sem convite | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E6 | passou |
+| C03 Usuário sem família e sem convite | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C03 Usuário sem família e sem convite | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E6 | passou |
 
 ## 2. Execuções
 
@@ -68,6 +68,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-13 | `94167b3e` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#73 (branch `claude/project-thread-llpxgm`, DIV-015, DEC-059); serviço 94 command-side + 42 query-side, web-app todos os módulos (family 87, goals 59), Android `testDebugUnitTest` de todos os módulos, iOS Family 87 e Goals 66; nenhum falhou. Maestro e snapshots não reexecutados nesta rodada (sem emulador ligado) |
 | E4 | 2026-12-13 | `279e4141` | Local macOS: Vitest (serviço command-side 94 e query-side 44; web-app family 121, account 17, shell 65, ui-web 49), Gradle JVM e Roborazzi (Android), swift test (iOS core 57, family 116, account 23) e snapshots (106); capturas do módulo refeitas no web, Android e iOS | passou | PR titsch-guilherme/my-family-pal#94 |
 | E5 | 2026-12-17 | `a3072a99` | Local macOS: Vitest, Gradle JVM (Android) e swift test (iOS) | passou | main depois do PR titsch-guilherme/my-family-pal#260; serviço command-side 166 e query-side 89; web-app family 155 e account 19; landing-page 176; Android family 307, account 39 e app 20; iOS `Core` 88, Account 30 e Family 168; nenhuma falha |
+| E6 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, id-fam, ios, web, depois da mudança do Sheet e do ActionDock |
 
 ## 3. RNF verificados junto
 
@@ -84,6 +85,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-13 | Componente `Sheet` 893ee580→d93df143 | C01, C02, C03 | — | E3 |
 | V3 | 2026-12-13 | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` d9f9324f→22df786f | C01, C02, C03 | — | E4 |
 | V4 | 2026-12-16 | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` 22df786f→90ef4685; Tela `identidade-e-familia/LoginComSenha` novo | C01, C02, C03 | — | E5 |
+| V5 | 2026-12-16 | Componente `Sheet` d93df143→3bc0c698 | C01, C02, C03 | — | E6 |
 
 ## 5. Critérios retirados
 

@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-IDF
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # Fila de `web-app` — 01-identidade-e-familia
@@ -18,7 +18,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | Accordion | [Accordion/web-app.md](../../00-design-system/Accordion/web-app.md) | a atualizar | pronta |
-| ActionDock | [ActionDock/web-app.md](../../00-design-system/ActionDock/web-app.md) | em implementação | pronta |
+| ActionDock | [ActionDock/web-app.md](../../00-design-system/ActionDock/web-app.md) | implementada | pronta |
 | Avatar | [Avatar/web-app.md](../../00-design-system/Avatar/web-app.md) | em implementação | pronta |
 | Badge | [Badge/web-app.md](../../00-design-system/Badge/web-app.md) | em implementação | pronta |
 | Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | em implementação | pronta |
@@ -31,7 +31,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | ListItem | [ListItem/web-app.md](../../00-design-system/ListItem/web-app.md) | em implementação | pronta |
 | NavigationRail | [NavigationRail/web-app.md](../../00-design-system/NavigationRail/web-app.md) | a atualizar | pronta |
 | ProgressBar | [ProgressBar/web-app.md](../../00-design-system/ProgressBar/web-app.md) | em implementação | pronta |
-| Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | a atualizar | pronta |
+| Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | implementada | pronta |
 | Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | em implementação | pronta |
 | TabBar | [TabBar/web-app.md](../../00-design-system/TabBar/web-app.md) | em implementação | pronta |
 | TopBar | [TopBar/web-app.md](../../00-design-system/TopBar/web-app.md) | em implementação | pronta |

@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-ActionDock-web-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: ActionDock
@@ -68,3 +68,4 @@ Falta: teste visual (captura) no PR.
 | 2026-12-08 | criada | gerada a partir do componente do design system |
 | 2026-12-10 | status a fazer → em implementação |  |
 | 2026-12-16 | base alterada; status em implementação → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589) |
+| 2026-12-16 | status a atualizar → implementada |  |

@@ -659,6 +659,7 @@ function QuickCaloriesSheet(props: { readonly busy: boolean; readonly error: str
       title={t.addFood.quickCalories}
       onClose={props.onClose}
       closeLabel={t.common.close}
+      dismissible={!props.busy}
       actions={
         <Button block busy={props.busy} onClick={submit}>
           {t.nutrition.log}
