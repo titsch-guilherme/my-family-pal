@@ -3,10 +3,10 @@
   "titulo": "00-compartilhado",
   "sigla": "APP",
   "data": "2026-12-16",
-  "gerado_em": "2026-12-16T19:56:13",
+  "gerado_em": "2026-12-16T20:03:20",
   "total_rf": 18,
-  "prontos": 5,
-  "percentual": 27.8,
+  "prontos": 18,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -624,8 +624,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "NavegacaoPrincipal (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -649,9 +649,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-DADOS-006",
@@ -882,8 +882,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "NavegacaoPrincipal (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -907,9 +907,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-NAV-002",
@@ -1011,8 +1011,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "NavegacaoPrincipal (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1036,9 +1036,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-NAV-003",
@@ -1140,8 +1140,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "NavegacaoPrincipal (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1165,9 +1165,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-NAV-004",
@@ -1269,8 +1269,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "NavegacaoPrincipal (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1294,9 +1294,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-NAV-005",
@@ -1398,8 +1398,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "NavegacaoPrincipal (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1423,9 +1423,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-NAV-006",
@@ -1527,8 +1527,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "NavegacaoPrincipal (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1552,9 +1552,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-NAV-007",
@@ -1656,8 +1656,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "NavegacaoPrincipal (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1681,9 +1681,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-NAV-008",
@@ -1785,8 +1785,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "NavegacaoPrincipal (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1810,9 +1810,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-NAV-009",
@@ -1914,8 +1914,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "NavegacaoPrincipal (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1939,9 +1939,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-NAV-010",
@@ -2043,8 +2043,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "NavegacaoPrincipal (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2068,9 +2068,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-APP-TELA-001",
@@ -2088,8 +2088,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "aviso",
-          "detalhe": "Aprovado na rodada 2026-12-16-r13; falta propagar o status na capacidade (`registrar --propagar`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -2172,8 +2172,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TecladoEFolhas (em revisão; aprovada na revisão, falta mover)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2197,9 +2197,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
-      "avisos": 2,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
     },
     {
       "id": "RF-APP-TELA-002",
@@ -2217,8 +2217,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "aviso",
-          "detalhe": "Aprovado na rodada 2026-12-16-r13; falta propagar o status na capacidade (`registrar --propagar`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -2301,8 +2301,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TecladoEFolhas (em revisão; aprovada na revisão, falta mover)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2326,54 +2326,12 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
-      "avisos": 2,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "TELA:compartilhado/NavegacaoPrincipal",
-      "tipo": "TELA",
-      "rotulo": "Tela NavegacaoPrincipal",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-APP-DADOS-005",
-        "RF-APP-NAV-001",
-        "RF-APP-NAV-002",
-        "RF-APP-NAV-003",
-        "RF-APP-NAV-004",
-        "RF-APP-NAV-005",
-        "RF-APP-NAV-006",
-        "RF-APP-NAV-007",
-        "RF-APP-NAV-008",
-        "RF-APP-NAV-009",
-        "RF-APP-NAV-010"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:compartilhado/TecladoEFolhas",
-      "tipo": "TELA",
-      "rotulo": "Tela TecladoEFolhas",
-      "situacao": "em revisão; aprovada na revisão, falta mover",
-      "rfs": [
-        "RF-APP-TELA-001",
-        "RF-APP-TELA-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:APP-P-15",
-      "tipo": "PQ",
-      "rotulo": "APP-P-15 — Qual desenho para o logo sem o F?",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
@@ -2385,11 +2343,11 @@
     },
     "PQ": {
       "total": 16,
-      "aprovado": 8,
-      "em_revisao": 8,
+      "aprovado": 9,
+      "em_revisao": 7,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 2,
+      "rev_aprovado": 3,
       "invalidado": 7
     },
     "RF": {
@@ -2426,12 +2384,11 @@
     },
     "TELA": {
       "total": 3,
-      "aprovado": 1,
-      "em_revisao": 2,
+      "aprovado": 3,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 2,
-      "invalidado": 1
+      "rev_aprovado": 3
     },
     "COMP": {
       "total": 19,
@@ -2443,24 +2400,15 @@
     },
     "ADR": {
       "total": 9,
-      "aprovado": 6,
-      "em_revisao": 3,
+      "aprovado": 9,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 6,
-      "invalidado": 1
+      "rev_aprovado": 8
     }
   },
-  "falhas_por_check": {
-    "Telas aprovadas": 13
-  },
-  "pqs_abertas": [
-    {
-      "id": "APP-P-15",
-      "titulo": "Qual desenho para o logo sem o F?",
-      "sugestao": "Opção A, quatro blocos: é a própria arte da marca em recorte quadrado. Opção B, disco e dois blocos, fica mais perto do ícone de hoje, mas lembra o desenho comum de \"pessoa\". [Comparar lado a lado](../../05-design/marca/propostas/2026-12-16-sem-f/index.html)"
-    }
-  ],
+  "falhas_por_check": {},
+  "pqs_abertas": [],
   "adiadas": [
     {
       "id": "ADI-008",
@@ -2515,24 +2463,6 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-16-r13",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "TELA:compartilhado/NavegacaoPrincipal",
-      "tipo": "TELA",
-      "id": "compartilhado/NavegacaoPrincipal",
-      "titulo": "Navegação principal",
-      "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ADR:ADR-0079",
-      "tipo": "ADR",
-      "id": "ADR-0079",
-      "titulo": "Tema escuro mais claro",
-      "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
-      "invalida_aprovacao": true
     }
   ],
   "telas_a_atualizar": [],
@@ -2548,10 +2478,11 @@
     "PQ:APP-P-08": "decidida (registrada no módulo)",
     "PQ:APP-P-09": "decidida (registrada no módulo)",
     "PQ:APP-P-10": "decidida (registrada no módulo)",
-    "PQ:APP-P-11": "sugestão aprovada na rodada 2026-12-16-r13; falta registrar como decidida no módulo",
-    "PQ:APP-P-12": "sugestão aprovada na rodada 2026-12-16-r13; falta registrar como decidida no módulo",
+    "PQ:APP-P-11": "decidida (registrada no módulo)",
+    "PQ:APP-P-12": "decidida (registrada no módulo)",
     "PQ:APP-P-13": "decidida (registrada no módulo)",
     "PQ:APP-P-14": "decidida (registrada no módulo)",
+    "PQ:APP-P-15": "decidida (registrada no módulo)",
     "PQ:APP-P-16": "decidida (registrada no módulo)",
     "RF:RF-APP-DADOS-001": "aprovado na rodada 2026-12-14-r11",
     "RF:RF-APP-DADOS-002": "aprovado na rodada 2026-12-11-r04",
@@ -2571,9 +2502,9 @@
     "RF:RF-APP-NAV-009": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-APP-NAV-010": "aprovado na rodada 2026-12-10-r02",
     "CAP:navegacao-principal": "aprovado na rodada 2026-12-12-r08",
-    "RF:RF-APP-TELA-001": "aprovado na rodada 2026-12-16-r13; falta propagar o status",
-    "RF:RF-APP-TELA-002": "aprovado na rodada 2026-12-16-r13; falta propagar o status",
-    "CAP:teclado-e-folhas": "aprovado na rodada 2026-12-16-r13; falta propagar o status",
+    "RF:RF-APP-TELA-001": "aprovado na rodada 2026-12-16-r13",
+    "RF:RF-APP-TELA-002": "aprovado na rodada 2026-12-16-r13",
+    "CAP:teclado-e-folhas": "aprovado na rodada 2026-12-16-r13",
     "ART:catalogo-de-textos": "aprovado na rodada 2026-12-16-r13",
     "ART:dados-de-exemplo": "aprovado na rodada 2026-12-16-r13",
     "CT:RF-APP-DADOS-001": "aprovado na rodada 2026-12-14-r11",
@@ -2594,8 +2525,9 @@
     "CT:RF-APP-NAV-010": "aprovado na rodada 2026-12-13-r09",
     "CT:RF-APP-TELA-001": "aprovado na rodada 2026-12-16-r13",
     "CT:RF-APP-TELA-002": "aprovado na rodada 2026-12-16-r13",
-    "TELA:compartilhado/TecladoEFolhas": "aprovado na rodada 2026-12-16-r13; falta propagar o status",
     "TELA:compartilhado/DadosEConexao": "aprovado na rodada 2026-12-16-r13",
+    "TELA:compartilhado/NavegacaoPrincipal": "aprovado na rodada 2026-12-16-r14",
+    "TELA:compartilhado/TecladoEFolhas": "aprovado na rodada 2026-12-16-r13",
     "COMP:ActionDock": "aprovado na rodada 2026-12-16-r13",
     "COMP:Avatar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
@@ -2621,6 +2553,8 @@
     "ADR:ADR-0032": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "ADR:ADR-0038": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
     "ADR:ADR-0042": "aprovado na rodada 2026-12-11-r04",
-    "ADR:ADR-0078": "aprovado na rodada 2026-12-16-r13; falta propagar o status"
+    "ADR:ADR-0078": "aprovado na rodada 2026-12-16-r13",
+    "ADR:ADR-0079": "aprovado na rodada 2026-12-16-r14",
+    "ADR:ADR-0080": "aprovado na rodada 2026-12-16-r14"
   }
 }

@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-APP-DADOS-005-app-ios
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-APP-DADOS-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
 afeta: [app-ios]
-base: 7697428e7293b842
-atualizado: 2026-12-11
+base: 7555e68f83247b5e
+atualizado: 2026-12-16
 ---
 
 # RF-APP-DADOS-005 · app-ios — Preferências e trabalho em andamento sem conexão
@@ -25,11 +25,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-11-r04 (2026-12-11) |
-| Auditoria de prontidão do RF | ⛔ | Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/compartilhado/ cita o RF. Matriz: n/p |
-| Telas em `3-aprovado` | ⚠️ | RF sem tela desenhada (confirme se a interface é do sistema) |
-| Componentes do design system em `3-aprovado` | ✅ | 0 componentes |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | NavegacaoPrincipal |
+| Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -44,7 +44,89 @@ Sem contrato próprio. Matriz: —.
 
 ## 4. Interface: telas, design system e fluxos
 
-Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem tela).
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [NavegacaoPrincipal](../../../../05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/README.md) | `padrao`, `selo`, `secoes`, `secoesAlimentacao`, `telaInterna`, `comMais`, `maisAberto`, `personalizar`, `personalizarAlterada`, `personalizarAtalhos`, `atalhosLimite`, `restaurar`, `salvo`, `perfilPreferencias`, `dependente` | compact, medium, expanded, large | [NavegacaoPrincipal.dc.html](../../../../05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html) | 3-aprovado |
+
+**Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
+
+| Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
+|---|---|---|---|---|---|---|
+| NavegacaoPrincipal | compact | TabBar (inferior) (7 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
+| NavegacaoPrincipal | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
+| NavegacaoPrincipal | expanded | NavigationRail (3 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| NavegacaoPrincipal | large | rail expandido (gaveta) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/app-ios.md](../../../00-design-system/ActionDock/app-ios.md) | 3-aprovado |
+| Avatar | [Avatar/app-ios.md](../../../00-design-system/Avatar/app-ios.md) | 3-aprovado |
+| Badge | [Badge/app-ios.md](../../../00-design-system/Badge/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-ios.md](../../../00-design-system/Checkbox/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/app-ios.md](../../../00-design-system/SegmentedControl/app-ios.md) | 3-aprovado |
+| Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
+| TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| NavegacaoPrincipal | `mfp-action-dock` | `with-tabbar` | `MfpActionDock` | ✓ |
+| NavegacaoPrincipal | `mfp-avatar` | `lg`, `tone-`, `tone-1`, `tone-2` | `MfpAvatar` | ✓ |
+| NavegacaoPrincipal | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
+| NavegacaoPrincipal | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| NavegacaoPrincipal | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| NavegacaoPrincipal | `mfp-card` | — | `MfpCard` | ✓ |
+| NavegacaoPrincipal | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| NavegacaoPrincipal | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| NavegacaoPrincipal | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| NavegacaoPrincipal | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| NavegacaoPrincipal | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| NavegacaoPrincipal | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| NavegacaoPrincipal | `mfp-segmented` | — | `MfpSegmented` | falta |
+| NavegacaoPrincipal | `mfp-sheet` | `contained` | `MfpSheet` | falta |
+| NavegacaoPrincipal | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| NavegacaoPrincipal | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| NavegacaoPrincipal | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- NavegacaoPrincipal: `.nav-sections`: gap 2px
+- NavegacaoPrincipal: `.nav-sections a`: padding 8px 12px · border-radius 999px · font 500 14px/1.3 "DM Sans"
+- NavegacaoPrincipal: `.nav-reorder`: gap 4px
+- NavegacaoPrincipal: `.nav-ld`: gap 24px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `nav-ordem-salva` | NavegacaoPrincipal `salvo` | compact | — |
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-031** (2026-12-12): A navegação principal e os estados de dados e conexão do `00-compartilhado` têm protótipos próprios (`compartilhado/NavegacaoPrincipal` e `compartilhado/DadosEConexao`, aprovados na rodada r05), que são a referência das specs, da implementação e das capturas desses RFs; as telas do módulo 01 continuam aprovadas sem…
+- **DEC-042** (2026-12-12): (Numerada como DEC-042 porque DEC-037 a DEC-041 são do módulo 03.) Fechamento visual do `00-compartilhado`. (1) Exceção de aderência para as capturas novas do PR 47 (selo, seções, dependente, atualizar e sem conexão no iOS), com a mesma causa da DEC-035: o conteúdo de Família ou da área dentro da moldura difere do e… _(vigente; voltou do arquivo em 2026-12-16 (DEC-475))_
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-236** (2026-12-13): A sessão que nasce do login por senha é renovada pela API do Cognito (`REFRESH_TOKEN_AUTH`), não por `/oauth2/token`, nos três clientes. O cliente guarda de onde veio a sessão junto dos tokens _(vigente até a revisão do ADR-0066 (escolha delegada; o responsável pode desfazer))_
+- **DEC-310** (2026-12-14): Módulo 07: não há tela aprovada do Início do adulto. Desenhar o protótipo `Inicio` em `05-design/telas/1-rascunho/inicio/` a partir do `Main.dc.html` arquivado e do padrão de cartões da InicioDependente (estados família nova, pilha de avisos, nada pendente, cartão com erro, sem conexão, carregando e sem atalhos; qua…
+- **DEC-314** (2026-12-14): A auditoria de prontidão (`revisao_requisitos.py auditar`) aceita como "Tela desenhada" uma tela **aprovada de outro módulo** (`05-design/telas/3-aprovado/<outro>/`) cuja linha "Requisitos" cita o RF, em vez de exigir uma cópia da tela no módulo do RF. A tela continua sendo revisada e aprovada no módulo dono; na aud… _(vigente; decidida pelo coordenador, a quem o Guilherme delegou as decisões de ferramenta (2026-12-14 04:38 UTC))_
+- **DEC-333** (2026-12-14): **"Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal).** Pedido do Guilherme na correção por capacidade: o `servico-alimentacao` deixa de decidir "data futura" (RN-ALI-DIARIO-005) e "semana passada" (RN-ALI-CARDAPIO-011) em UTC com um dia de folga. Como no `servico-saude` (…
+- **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
+- **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
+- **DEC-573** (2026-12-17): **O estado `padrao` do protótipo NavegacaoPrincipal fica sem selo;** só o estado `selo` tem convite expirado. As exceções visuais aceitas para as capturas do `padrao` deixam de valer, e essas capturas são refeitas na implementação
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -88,6 +170,20 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Preferência sem conexão` | `264a4de8fd45b7cd` |
 | Cenário | `Trabalho em andamento previsto em requisito` | `dd490598b5fdf95e` |
 | RN | `RN-APP-DADOS-006` | `e1a9960cab1bed1b` |
+| Tela | `compartilhado/NavegacaoPrincipal` | `5bd0f43fdfb465d7` |
+| Componente | `ActionDock` | `d67f7589857e9fd0` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `Sheet` | `3bc0c698c67722db` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -101,3 +197,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
+| 2026-12-16 | base alterada | Componente `ActionDock` (novo); Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Button` (novo); Componente `Checkbox` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `SegmentedControl` (novo); Componente `Sheet` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `compartilhado/NavegacaoPrincipal` (novo) |

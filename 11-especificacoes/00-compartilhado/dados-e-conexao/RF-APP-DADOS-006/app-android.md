@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-APP-DADOS-006-app-android
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread lote 1 (PRs 230 e 231)
 rf: RF-APP-DADOS-006
 componente: app-android
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
 afeta: [app-android]
-base: c0af4b0f6c9ea252
-atualizado: 2026-12-14
+base: 7e51e2dd7d974b61
+atualizado: 2026-12-16
 ---
 
 # RF-APP-DADOS-006 · app-android — Voltar de uma criação atualiza a tela de origem
@@ -57,8 +57,6 @@ Sem contrato próprio. Matriz: —.
 | DadosEConexao | expanded | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
 | DadosEConexao | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | o próprio |
 
-- DadosEConexao: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
-
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
@@ -105,14 +103,18 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - DadosEConexao: `.data-progress-slot`: min-height 4px · margin 0 16px
 - DadosEConexao: `.data-scrolled .mfp-list`: margin-top -40px
 
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `dados-voltou-da-criacao` | DadosEConexao `voltouDaCriacao` | compact | — |
+
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
 - **DEC-031** (2026-12-12): A navegação principal e os estados de dados e conexão do `00-compartilhado` têm protótipos próprios (`compartilhado/NavegacaoPrincipal` e `compartilhado/DadosEConexao`, aprovados na rodada r05), que são a referência das specs, da implementação e das capturas desses RFs; as telas do módulo 01 continuam aprovadas sem…
-- **DEC-042** (2026-12-12): (Numerada como DEC-042 porque DEC-037 a DEC-041 são do módulo 03.) Fechamento visual do `00-compartilhado`. (1) Exceção de aderência para as capturas novas do PR 47 (selo, seções, dependente, atualizar e sem conexão no iOS), com a mesma causa da DEC-035: o conteúdo de Família ou da área dentro da moldura difere do e…
-- **DEC-106** (2026-12-13): **Catálogo de alimentos no Android (módulo 02).** (1) Os nomes de referência (categorias, alérgenos, dietas, nutrientes, medidas, restrições) e os alimentos de exemplo do fake saem dos mesmos arquivos do web por um gerador (`codigo/apps/app-android/scripts/generate-nutrition-data.ts`, rodado com `node` em `codigo/`)… _(vigente; confirmada pelo responsável em 2026-12-13 21:51 UTC (thread do projeto, "De acordo com as decisões"))_
-- **DEC-109** (2026-12-13): **Cardápio no Android (módulo 02).** (1) `:feature:menu` deixa de ser exemplo: domínio com as regras do web (`mondayOf`, posição da semana, semana passada só leitura, avisos do serviço, porções de 0,5 a 3 em passos de 0,25, conflitos de restrição), porta `MenuGateway` com adaptador HTTP (contratos `GetWeeklyMenu`, `… _(vigente; confirmada pelo responsável em 2026-12-13 21:51 UTC (thread do projeto, "De acordo com as decisões"))_
+- **DEC-042** (2026-12-12): (Numerada como DEC-042 porque DEC-037 a DEC-041 são do módulo 03.) Fechamento visual do `00-compartilhado`. (1) Exceção de aderência para as capturas novas do PR 47 (selo, seções, dependente, atualizar e sem conexão no iOS), com a mesma causa da DEC-035: o conteúdo de Família ou da área dentro da moldura difere do e… _(vigente; voltou do arquivo em 2026-12-16 (DEC-475))_
 - **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
 - **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 - **DEC-170** (2026-12-13): Fechamento visual do módulo 01 depois da rodada r14 (protótipos Familia e FamiliaAdaptativa). (1) **Causa corrigida no código, não exceção:** a faixa de 4 dp do indicador discreto de atualização (DadosEConexao) ocupava espaço acima de toda tela de dados no Android e no iOS e empurrava o conteúdo 4 dp para baixo; ago…
@@ -167,8 +169,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `O serviço ainda não mostra o item novo` | `93a3ad25d8ec8562` |
 | Cenário | `Voltar sem criar` | `b9a30ebba00dbbe1` |
 | RN | `RN-APP-DADOS-008` | `24e3d9767c9f72ff` |
-| Tela | `compartilhado/DadosEConexao` | `6e40de8fe6813090` |
-| Componente | `ActionDock` | `8b6041c420c15255` |
+| Tela | `compartilhado/DadosEConexao` | `6ebdc28014d0d07b` |
+| Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -177,7 +179,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
-| Componente | `Skeleton` | `c8647067f71a50b5` |
+| Componente | `Skeleton` | `8c231d77db883013` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -197,3 +199,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | status a fazer → implementada | thread lote 1 (PRs 230 e 231) |
 | 2026-12-14 | base alterada; status implementada → a atualizar | Componente `ActionDock` (novo); Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `ProgressBar` (novo); Componente `Skeleton` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `compartilhado/DadosEConexao` (novo) |
 | 2026-12-14 | status a atualizar → implementada | thread lote 1 (PRs 230 e 231) |
+| 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Skeleton` (c8647067→8c231d77); Tela `compartilhado/DadosEConexao` (6e40de8f→6ebdc280) |

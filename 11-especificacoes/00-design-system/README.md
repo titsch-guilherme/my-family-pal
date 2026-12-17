@@ -3,7 +3,7 @@ id: ESP-DS
 status: gerado
 deriva_de: [05-design/design-system/componentes]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # Specs de implementação — design system
@@ -17,7 +17,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | Componente | `app-android` | `app-ios` | `web-app` |
 |---|---|---|---|
 | Accordion | [EI](Accordion/app-android.md) | [EI](Accordion/app-ios.md) | [AT](Accordion/web-app.md) |
-| ActionDock | [EI](ActionDock/app-android.md) | [EI](ActionDock/app-ios.md) | [EI](ActionDock/web-app.md) |
+| ActionDock | [AT](ActionDock/app-android.md) | [AT](ActionDock/app-ios.md) | [AT](ActionDock/web-app.md) |
 | Avatar | [EI](Avatar/app-android.md) | [EI](Avatar/app-ios.md) | [EI](Avatar/web-app.md) |
 | Badge | [EI](Badge/app-android.md) | [EI](Badge/app-ios.md) | [EI](Badge/web-app.md) |
 | Banner | [EI](Banner/app-android.md) | [EI](Banner/app-ios.md) | [EI](Banner/web-app.md) |

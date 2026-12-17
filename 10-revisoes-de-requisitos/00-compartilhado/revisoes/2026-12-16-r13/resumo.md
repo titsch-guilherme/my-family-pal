@@ -8,7 +8,7 @@ atualizado: 2026-12-16
 
 # Rodada 2026-12-16-r13 — 00-compartilhado
 
-Revisor: **Guilherme** · exportado em 2026-12-17T00:53:07Z · registrado em 2026-12-16T19:54:29
+Revisor: **Guilherme** · exportado em 2026-12-17T00:53:07Z · registrado em 2026-12-16T20:02:33
 
 Resultado: **19 aprovados**, **3 rejeitados (retrabalho)**, 2 sem decisão, de 24 itens.
 
@@ -52,4 +52,14 @@ Resultado: **19 aprovados**, **3 rejeitados (retrabalho)**, 2 sem decisão, de 2
 |---|---|---|---|
 | Pergunta em aberto | APP-P-15 | Qual desenho para o logo sem o F? | Não carregou as imagens de exemplo. |
 | ADR | ADR-0080 | Logo sem a letra, com versão clara e escura | Não carregou as imagens. |
+
+## Atenção
+
+Estes itens mudaram entre a geração da página e o registro; a decisão vale para a versão revisada e a próxima auditoria os marca como alterados:
+
+- PQ:APP-P-13
+- PQ:APP-P-14
+- PQ:APP-P-16
+- TELA:compartilhado/NavegacaoPrincipal
+- ADR:ADR-0079
 

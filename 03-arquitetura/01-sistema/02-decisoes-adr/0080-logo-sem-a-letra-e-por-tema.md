@@ -1,9 +1,10 @@
 ---
 id: ADR-0080
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/00-compartilhado, ADR-0027, 05-design/marca/README.md, "BL-APP-MARCA-01", "BL-APP-MARCA-02"]
 afeta: [05-design/marca, 05-design/design-system/plataformas.md, app-android, app-ios, web-app, web-admin-app, landing-page]
 atualizado: 2026-12-16
+aprovado_em: 2026-12-16   # revisão holística (00-compartilhado)
 ---
 
 # ADR-0080 — Logo sem a letra, com versão clara e escura

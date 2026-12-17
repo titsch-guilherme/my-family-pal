@@ -16,31 +16,28 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-16T19:56:13. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-16T20:03:20. Não edite à mão._
 
 ## Prontidão atual (2026-12-16)
 
-**5 de 18 RFs prontos para desenvolvimento (27.8%)**; 3 artefatos bloqueando.
+**18 de 18 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 18 | 18 | 0 |
-| Pergunta em aberto | 16 | 8 | 0 |
-| ADR | 9 | 6 | 0 |
+| Pergunta em aberto | 16 | 9 | 0 |
+| ADR | 9 | 9 | 0 |
 | Componente | 19 | 19 | 0 |
-| Tela | 3 | 1 | 0 |
+| Tela | 3 | 3 | 0 |
 
 Principais bloqueios:
 
-- Tela NavegacaoPrincipal — alterada depois da aprovação (11 RF)
-- Tela TecladoEFolhas — em revisão; aprovada na revisão, falta mover (2 RF)
-- APP-P-15 — Qual desenho para o logo sem o F? — a confirmar (0 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-16 | 5 / 18 | 27.8% | 3 | [2026-12-16-auditoria.html](auditorias/2026-12-16-auditoria.html) |
+| 2026-12-16 | 18 / 18 | 100.0% | 0 | [2026-12-16-auditoria.html](auditorias/2026-12-16-auditoria.html) |
 | 2026-12-14 | 14 / 15 | 93.3% | 1 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-10 | 0 / 15 | 0.0% | 4 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
 
@@ -48,7 +45,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-16-r14](revisoes/2026-12-16-r14/) | 2026-12-16 | — | — | — | — | — |
+| [2026-12-16-r14](revisoes/2026-12-16-r14/) | 2026-12-16 | 2026-12-16 | Guilherme | 4 | 0 | 0 |
 | [2026-12-16-r13](revisoes/2026-12-16-r13/) | 2026-12-16 | 2026-12-16 | Guilherme | 19 | 3 | 2 |
 | [2026-12-14-r12](revisoes/2026-12-14-r12/) | 2026-12-14 | 2026-12-14 | Guilherme | 2 | 0 | 0 |
 | [2026-12-14-r11](revisoes/2026-12-14-r11/) | 2026-12-14 | 2026-12-14 | Guilherme | 7 | 0 | 0 |

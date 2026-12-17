@@ -1,9 +1,10 @@
 ---
 id: ADR-0078
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao (RF-APP-DADOS-006, RN-APP-DADOS-008), ADR-0042, ADR-0049, ADR-0018, DEC-371, DEC-372, DEC-384, DEC-527, "PQ-343"]
 afeta: [servico-identidade-familia, codigo/contratos, codigo/pacotes/service-kit, codigo/pacotes/web-networking, app-android, app-ios, web-app]
 atualizado: 2026-12-16
+aprovado_em: 2026-12-16   # revisão holística (00-compartilhado)
 ---
 
 # ADR-0078 — Ler a própria escrita pela versão do agregado, começando pela família

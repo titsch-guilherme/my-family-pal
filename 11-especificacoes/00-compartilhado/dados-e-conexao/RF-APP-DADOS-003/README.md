@@ -4,7 +4,7 @@ status: gerado
 rf: RF-APP-DADOS-003
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # RF-APP-DADOS-003 — Sem conexão: a tela continua legível

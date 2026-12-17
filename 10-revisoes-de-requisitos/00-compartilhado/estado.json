@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-16T19:56:13",
+  "atualizado": "2026-12-16T20:03:20",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -968,14 +968,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "96221a369beb8ec3"
+        },
+        {
+          "rodada": "2026-12-16-r14",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5bd0f43fdfb465d7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
+      "rodada": "2026-12-16-r14",
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "96221a369beb8ec3",
+      "hash": "5bd0f43fdfb465d7",
       "rfs_hash": {
         "RF-APP-DADOS-005": "99b73486fa33a773",
         "RF-APP-NAV-001": "2f46711022f9d392",
@@ -1489,8 +1497,22 @@
           "decisao": "pendente",
           "feedback": "Não carregou as imagens de exemplo.",
           "hash": "44dce1515ac84ca5"
+        },
+        {
+          "rodada": "2026-12-16-r14",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "Opção A.",
+          "hash": "44dce1515ac84ca5"
         }
-      ]
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r14",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "Opção A.",
+      "hash": "44dce1515ac84ca5"
     },
     "PQ:APP-P-16": {
       "tipo": "PQ",
@@ -1739,14 +1761,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a66d059151908fc6"
+        },
+        {
+          "rodada": "2026-12-16-r14",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6abf646fda2998e4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
+      "rodada": "2026-12-16-r14",
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a66d059151908fc6"
+      "hash": "6abf646fda2998e4"
     },
     "ADR:ADR-0080": {
       "tipo": "ADR",
@@ -1760,8 +1790,22 @@
           "decisao": "pendente",
           "feedback": "Não carregou as imagens.",
           "hash": "81db952b83440d62"
+        },
+        {
+          "rodada": "2026-12-16-r14",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "Opção A.",
+          "hash": "81db952b83440d62"
         }
-      ]
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-16-r14",
+      "data": "2026-12-17",
+      "revisor": "Guilherme",
+      "feedback": "Opção A.",
+      "hash": "81db952b83440d62"
     }
   },
   "rodadas": [
@@ -1927,17 +1971,29 @@
       "rodada": "2026-12-16-r13",
       "gerada_em": "2026-12-16T17:30:52",
       "itens": 89,
-      "registrada_em": "2026-12-16T19:54:29",
+      "registrada_em": "2026-12-16T20:02:33",
       "revisor": "Guilherme",
       "aprovados": 19,
       "rejeitados": 3,
-      "pendentes": 2
+      "pendentes": 2,
+      "propagado": {
+        "em": "2026-12-16T20:02:33",
+        "confirmado_por": "Guilherme, thread \"Melhorar base e design system\", 2026-12-17 01:02 UTC"
+      }
     },
     {
       "rodada": "2026-12-16-r14",
       "gerada_em": "2026-12-16T19:56:13",
       "itens": 89,
-      "registrada_em": null
+      "registrada_em": "2026-12-16T20:02:47",
+      "revisor": "Guilherme",
+      "aprovados": 4,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-16T20:02:47",
+        "confirmado_por": "Guilherme, thread \"Melhorar base e design system\", 2026-12-17 01:02 UTC"
+      }
     }
   ],
   "auditorias": [
@@ -1979,22 +2035,22 @@
     },
     {
       "data": "2026-12-16",
-      "gerado_em": "2026-12-16T19:56:13",
+      "gerado_em": "2026-12-16T20:03:20",
       "total_rf": 18,
-      "prontos": 5,
-      "percentual": 27.8,
-      "bloqueios": 3,
+      "prontos": 18,
+      "percentual": 100.0,
+      "bloqueios": 0,
       "arquivo": "2026-12-16-auditoria.html",
       "aprovados": {
         "MOD": 1,
-        "PQ": 8,
+        "PQ": 9,
         "RF": 18,
         "CAP": 3,
         "ART": 2,
         "CT": 18,
-        "TELA": 1,
+        "TELA": 3,
         "COMP": 19,
-        "ADR": 6
+        "ADR": 9
       }
     }
   ]

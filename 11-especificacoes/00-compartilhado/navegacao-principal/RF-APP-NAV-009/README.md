@@ -4,7 +4,7 @@ status: gerado
 rf: RF-APP-NAV-009
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal]
 afeta: [app-android, web-app]
-atualizado: 2026-12-14
+atualizado: 2026-12-16
 ---
 
 # RF-APP-NAV-009 — Endereços no navegador e "voltar"

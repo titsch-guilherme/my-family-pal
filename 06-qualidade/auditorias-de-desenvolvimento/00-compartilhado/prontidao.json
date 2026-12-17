@@ -1,19 +1,16 @@
 {
   "modulo": "00-compartilhado",
-  "sha": "405ddd1d4",
-  "data": "2026-12-16T19:56:48",
-  "pronto": false,
-  "bloqueios": 3,
+  "sha": "e033c0754",
+  "data": "2026-12-16T20:04:01",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "13 RF(s) não prontos: RF-APP-DADOS-005, RF-APP-NAV-001, RF-APP-NAV-002, RF-APP-NAV-003, RF-APP-NAV-004, RF-APP-NAV-005, RF-APP-NAV-006, RF-APP-NAV-007…",
-        "2 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): compartilhado/NavegacaoPrincipal, ADR-0079"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "5 de 18 RFs prontos"
+      "resumo": "18 de 18 RFs prontos"
     },
     {
       "chave": "prototipo",
@@ -63,9 +60,7 @@
     {
       "chave": "specs",
       "titulo": "Specs geradas e verificadas",
-      "bloqueios": [
-        "`especificacao.py verificar` acusa erro: partilhado`) ERRO: 11-especificacoes/00-compartilhado/teclado-e-folhas/RF-APP-TELA-002/app-ios.md: spec faltando (rode `gerar 00-compartilhado`) ERRO: 11-especificacoes/00-compartilhado/teclado-e-folhas/RF-APP-TELA-002/web-app.md: spec faltando (rode `gerar 00-compartilhado`) 6 erro(s), 85 aviso(s)."
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": ""
     },

@@ -21,3 +21,5 @@ status: ativo
 - **r14** com 4 itens: APP-P-15, ADR-0079, ADR-0080 e a tela NavegacaoPrincipal.
 - A auditoria do protótipo do 00 passou sem bloqueio.
 - Pendente na propagação: tirar as marcas `sugestão APP-P-11` e `APP-P-12` das regras, mudar o status da capacidade `teclado-e-folhas` e gerar as specs.
+
+- **Aprovação (2026-12-17, 01:02 UTC):** r14 aprovada, com o logo na opção A (`DEC-574`), e as duas rodadas propagadas. Specs geradas, 18 de 18 RFs prontos e `pronto 00` passando. O que está acima como pendente na propagação foi feito.

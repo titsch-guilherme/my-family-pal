@@ -1,11 +1,12 @@
 ---
 id: TELA-APP-TELA
-status: proposto
+status: aprovado
 modulo: compartilhado
 componentes: [TopBar, IconButton, Field, SetRow, RestTimer, ActionDock, Button, Sheet, ListItem, Avatar, NavigationRail]
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/teclado-e-folhas]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-16
+aprovado_em: 2026-12-16
 ---
 
 # Teclado e folhas

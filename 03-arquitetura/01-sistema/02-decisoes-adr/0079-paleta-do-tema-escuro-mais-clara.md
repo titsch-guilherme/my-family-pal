@@ -1,9 +1,10 @@
 ---
 id: ADR-0079
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/00-compartilhado, ADR-0025, ADR-0027, RNF-USAB-002, RNF-USAB-003, DEC-528, DEC-571, DEC-572]
 afeta: [05-design/design-system/tokens, app-android, app-ios, web-app, web-admin-app, landing-page]
-atualizado: 2026-12-17
+atualizado: 2026-12-16
+aprovado_em: 2026-12-16   # revisão holística (00-compartilhado)
 ---
 
 # ADR-0079 — Tema escuro mais claro

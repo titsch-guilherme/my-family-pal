@@ -1,6 +1,6 @@
 ---
 id: CAP-APP-TELA
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/00-compartilhado, 08-governanca/backlog/revisoes/2026-12-16-primeira-rodada-de-feedbacks, 02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-16
@@ -20,8 +20,8 @@ Membro adulto e dependente com conta vinculada.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | `FB-EXE-05`, `FB-PLT-02`; `DEC-528`; `RNF-USAB-013` | proposto |
-| RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | `FB-PLT-01`, `FB-PLT-02`; `DEC-528`; `RNF-USAB-013` | proposto |
+| RF-APP-TELA-001 | Teclado aberto: campo e ação principal visíveis | `FB-EXE-05`, `FB-PLT-02`; `DEC-528`; `RNF-USAB-013` | aprovado |
+| RF-APP-TELA-002 | Folha que fecha ao arrastar e acompanha o teclado | `FB-PLT-01`, `FB-PLT-02`; `DEC-528`; `RNF-USAB-013` | aprovado |
 
 ## Documentos
 
@@ -37,6 +37,6 @@ Toda tela com campo de texto ou número, e toda folha, de todos os módulos. A c
 ## Relações
 
 - RNF: `RNF-USAB-013`, `RNF-USAB-005`, `RNF-USAB-006`.
-- Design: tela [TecladoEFolhas](../../../../05-design/telas/2-em-revisao/compartilhado/TecladoEFolhas/README.md).
+- Design: tela [TecladoEFolhas](../../../../05-design/telas/3-aprovado/compartilhado/TecladoEFolhas/README.md).
 - Navegação: a barra inferior continua escondida com o teclado aberto (`RN-APP-NAV-006`).
 - Validação: `06-qualidade/validacoes/00-compartilhado/teclado-e-folhas/`.
