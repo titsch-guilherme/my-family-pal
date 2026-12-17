@@ -323,16 +323,17 @@ class ProvaE2ETest(unittest.TestCase):
         ad.R = ad.raiz()
         ad.carregar_modulos()
 
-    def falta(self, casos, plat="web", comp="web-app", mudou=(), existe=True):
-        with tempfile.TemporaryDirectory() as raiz, mock.patch.object(ad, "R", raiz), \
-                mock.patch.object(ad, "mudou_desde", lambda sha, pastas, fora=(): bool(set(pastas) & set(mudou))):
+    def falta(self, casos, plat="web", comp="web-app", mudou=(), existe=True, publicado="def"):
+        mudou = mudou if isinstance(mudou, dict) else {"abc": mudou, "def": mudou}
+        with tempfile.TemporaryDirectory() as raiz, mock.patch.object(ad, "R", raiz):
             arq = self.WEB if plat == "web" else self.AND
             if existe:
                 Path(raiz, arq).parent.mkdir(parents=True)
                 Path(raiz, arq).write_text(f"test('{self.TITULO}', async () => {{}});" if plat == "web" else f'appId: x\nname: "{self.TITULO}"\n---\n',
                                            encoding="utf-8")
-            testes = {"por_rf": {RF_A: {comp: [{"nome": n, "status": s, "sha": "abc"} for n, s in casos]}}}
-            return ad.falta_da_jornada(RF_A, plat, arq, testes, (["app/module"], []))
+            testes = {"por_rf": {RF_A: {comp: [{"nome": n, "status": s, "sha": "abc", "sha_publicado": publicado} for n, s in casos]}}}
+            with mock.patch.object(ad, "mudou_desde", lambda sha, pastas, fora=(): bool(set(pastas) & set(mudou.get(sha, ())))):
+                return ad.falta_da_jornada(RF_A, plat, arq, testes, (["app/module"], []))
 
     def test_a_passing_run_of_the_journey_proves_the_case_on_each_platform(self):
         self.assertEqual(self.falta([(self.TITULO, "passou")]), "")
@@ -350,8 +351,21 @@ class ProvaE2ETest(unittest.TestCase):
             self.assertIn("não passou", self.falta([(self.TITULO, status)]))
 
     def test_a_run_older_than_the_journey_or_the_screen_does_not(self):
-        for mudou in (self.WEB, "app/module"):
-            self.assertIn("rodou antes", self.falta([(self.TITULO, "passou")], mudou=[mudou]))
+        self.assertIn("antes da última mudança nela", self.falta([(self.TITULO, "passou")], mudou=[self.WEB]))
+        self.assertIn("versão da tela anterior", self.falta([(self.TITULO, "passou")], mudou=["app/module"]))
+
+    def test_the_web_screen_is_compared_with_what_dev_published_not_with_the_worktree(self):
+        """Review of PR 289, finding 3: a run on the branch before the deploy opened the old screen."""
+        antes_do_deploy = {"abc": [], "def": ["app/module"]}
+        self.assertIn("publique em dev", self.falta([(self.TITULO, "passou")], mudou=antes_do_deploy))
+        self.assertEqual(self.falta([(self.TITULO, "passou")], plat="and", comp="app-android", mudou=antes_do_deploy), "")
+        self.assertIn("sem o SHA publicado", self.falta([(self.TITULO, "passou")], publicado=""))
+
+    def test_a_landing_case_ages_with_the_landing(self):
+        """Review of PR 289, finding 4."""
+        with mock.patch.object(ad, "ler_json", return_value={}):
+            self.assertEqual(ad.pastas_do_rf("06-landing-page", "RF-LAND-X-001", "x", "web", ["landing-page"]), (["codigo/apps/landing-page"], []))
+            self.assertEqual(ad.pastas_do_rf("01-x", RF_A, "x", "web", ["web-app", "landing-page"])[0], ad.RAIZ_PLAT["web"])
 
     def test_a_journey_without_file_is_named(self):
         self.assertIn("`01-x` não existe", self.falta([], existe=False))
