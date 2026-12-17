@@ -82,8 +82,10 @@ class SessionCase(
     val sizes: List<SessionSize> = listOf(SessionSize.compact),
     /** What the person does on the screen before the capture (keyboard, drag), after [SessionScreen.act]. */
     val gesture: (ComposeContentTestRule.() -> Unit)? = null,
+    /** The scenario the capture proves, when the name of the state does not say it. */
+    val scenario: String? = null,
 ) {
-    override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
+    override fun toString() = rfs.joinToString("") { "[$it]" } + " " + listOfNotNull(scenario, id).joinToString(" - ")
 }
 
 class SessionVariant(val case: SessionCase, val size: SessionSize, val dark: Boolean) {
@@ -297,6 +299,14 @@ class SessionScreenshotTest(private val v: SessionVariant) {
         val cases = listOf(
             // ExecucaoTreino
             SessionCase(listOf("RF-SAU-EXECUCAO-002", "RF-SAU-EXECUCAO-003", "RF-SAU-EXECUCAO-006"), "execucao-treino-serie", session { shortHistory(); atPullover() }, sizes = all),
+            // ExecucaoTreino · primeiraVez (DEC-642): the pullover never done before, resting after set 1; no "Recorde".
+            SessionCase(listOf("RF-SAU-EXERCICIO-006"), "execucao-treino-primeira-vez", session {
+                store.history.remove(GUILHERME to PULLOVER)
+                val s = atPullover(before = 2)
+                val logged = sessions.log(sessions.edit(s, PULLOVER_INDEX, 0, 14, 14.0), PULLOVER_INDEX, 0)
+                clock.advance(2)
+                logged
+            }, scenario = "C03 Primeira vez não é recorde"),
             SessionCase(listOf("RF-SAU-EXECUCAO-004"), "execucao-treino-permissao", session({ w -> w.alerts.asked = false; logCurrent() }) { atPullover() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-004"), "execucao-treino-descanso", session {
                 val s = atPullover(before = 2)
