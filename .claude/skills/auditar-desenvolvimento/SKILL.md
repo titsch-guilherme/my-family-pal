@@ -34,7 +34,7 @@ Antes de uma plataforma começar a implementar o módulo, rode `auditoria_dev.py
 ## Regras
 
 - `auditar`, `gate` e `pre-voo` não alteram registros, specs, requisitos nem designs; os HTML são gerados (mude a fonte ou o script).
-- Imagens, vídeos e XML ficam em `<modulo>/_local/` (fora do git, ADR-0036 §7). Versionados: roteiro, manifesto, relatório e histórico.
+- Imagens e vídeos ficam em `~/projects/my-family-pal-screenshots/<worktree>/<modulo>/` (`DEC-602`; `auditoria_dev.py pasta-imagens <modulo>` imprime o caminho) e o XML em `<modulo>/_local/`, tudo fora do git (ADR-0036 §7). Versionados: roteiro, manifesto, relatório e histórico.
 - Dados sempre sintéticos. Nunca faça login com conta real para capturar.
 - Não suba status nem marque nada como validado com base na auditoria: ela só lê.
 - Não baixe `aderencia_minima` sem decisão do responsável.

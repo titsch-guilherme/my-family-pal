@@ -3,7 +3,7 @@ id: QUAL-AUDITORIAS-DEV
 status: proposto
 deriva_de: [06-qualidade/README.md, 06-qualidade/validacoes/README.md, 03-arquitetura/01-sistema/02-decisoes-adr/0043-auditoria-de-desenvolvimento-por-rf.md, 03-arquitetura/01-sistema/02-decisoes-adr/0044-gate-de-auditoria-e-evidencias-moveis-automatizadas.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md]
 afeta: [06-qualidade/validacoes, 11-especificacoes, .claude/skills/auditar-desenvolvimento, .github/PULL_REQUEST_TEMPLATE, codigo/e2e-mobile]
-atualizado: 2026-12-10
+atualizado: 2026-12-16
 ---
 
 # Auditorias de desenvolvimento
@@ -43,8 +43,22 @@ A contraparte da [auditoria de requisitos](../../10-revisoes-de-requisitos/READM
     ├── historico.json              GERADO
     ├── AAAA-MM-DD-auditoria-dev.html   relatório (GERADO; não edite)
     ├── AAAA-MM-DD-auditoria-dev.json   os mesmos dados, para outras ferramentas
-    └── _local/                     FORA DO GIT: midia/ (png, webm, mp4), design/ (protótipos e diferenças), testes/ (JUnit XML), gate.json
+    └── _local/                     FORA DO GIT: testes/ (JUnit XML), gate.json e os links midia/ e design/ para a pasta de imagens
 ```
+
+**Pasta de imagens ([`DEC-602`](../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md)).** Todas as imagens e vídeos da auditoria ficam fora do repositório, ao lado do clone principal:
+
+```
+~/projects/my-family-pal-screenshots/
+└── <worktree>/                     nome da pasta da worktree (no clone principal, my-family-pal)
+    └── <modulo>/
+        ├── midia/                  capturas e vídeos
+        └── design/                 protótipos e mapas de diferença da aderência
+```
+
+- As ferramentas criam a pasta e gravam nela sozinhas. `_local/midia` e `_local/design` viram links para ela, e é por eles que o relatório abre as imagens. Imagens que já estavam em `_local/` são movidas na primeira execução; se o nome existe nos dois lugares, fica a mais nova.
+- `auditoria_dev.py pasta-imagens <modulo> [midia|design]` imprime o caminho. `MFP_AUDIT_IMAGES` troca a pasta raiz.
+- Há uma subpasta por worktree para que duas threads no mesmo módulo não sobrescrevam as capturas uma da outra. Apagar a worktree não apaga as imagens; a limpeza da pasta é manual, com o ok do responsável.
 
 ## Processo
 
@@ -137,7 +151,7 @@ python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev
 ## Regras
 
 1. A auditoria **não altera** registros, specs, requisitos nem designs. Ela aponta a fonte a corrigir (ex.: registro a revalidar → `/validar-requisito`).
-2. Imagens, vídeos e XML **nunca** entram no git (ADR-0036 §7). O manifesto e o roteiro sim: eles dizem o que foi capturado, de qual commit e com quais dados.
+2. Imagens, vídeos e XML **nunca** entram no git (ADR-0036 §7); imagens e vídeos ficam na pasta de imagens (`DEC-602`). O manifesto e o roteiro sim: eles dizem o que foi capturado, de qual commit e com quais dados.
 3. **Dados sempre sintéticos**: adaptadores simulados ou o seed do ambiente local. Nunca capture conta real, e-mail real ou dados de `dev`/`prod` com pessoas reais.
 4. Um teste só conta para o RF se cita o ID no nome (`[RF-IDF-CONVITE-001] C01 ...`), a mesma regra de [`validacoes`](../validacoes/README.md).
 5. Uma auditoria por dia por módulo: rodar de novo no mesmo dia substitui o relatório do dia.
