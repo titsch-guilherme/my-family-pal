@@ -53,21 +53,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Manter | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C04 Histórico insuficiente | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C05 A sugestão não muda a carga | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C01 Aumentar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-012.test.tsx` | Local (Vitest) | E2 | passou |
-| C04 Histórico insuficiente | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-012.test.tsx` | Local (Vitest) | E2 | passou |
-| C05 A sugestão não muda a carga | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-012.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Aumentar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-012.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Histórico insuficiente | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-012.test.tsx` | Local (Vitest) | E3 | passou |
+| C05 A sugestão não muda a carga | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-012.test.tsx` | Local (Vitest) | E3 | passou |
 | C05 A sugestão não muda a carga | ios |  |  |  |  |  |
 | C05 A sugestão não muda a carga | and |  |  |  |  |  |
-| C01 Aumentar | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Aumentar | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Aumentar | ios |  |  |  |  |  |
 | C01 Aumentar | and |  |  |  |  |  |
-| C02 Diminuir | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Diminuir | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Diminuir | ios |  |  |  |  |  |
 | C02 Diminuir | and |  |  |  |  |  |
-| C03 Manter | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Manter | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Manter | ios |  |  |  |  |  |
 | C03 Manter | and |  |  |  |  |  |
-| C04 Histórico insuficiente | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Histórico insuficiente | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E3 | passou |
 | C04 Histórico insuficiente | ios |  |  |  |  |  |
 | C04 Histórico insuficiente | and |  |  |  |  |  |
 
@@ -79,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-17 | `59386656a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E2 | 2026-12-17 | `18819f63c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
+| E3 | 2026-12-17 | `619df7b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#287 |
 
 ## 3. RNF verificados junto
 
