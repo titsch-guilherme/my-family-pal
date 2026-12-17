@@ -361,7 +361,7 @@
     "TEXTO:common.close": "cbaa13b245368cbc",
     "TEXTO:common.mainAction": "1a786801f1110792",
     "TEXTO:common.network": "ce30191133194b0d",
-    "TEXTO:common.retry": "db223d65a2aa4d10",
+    "TEXTO:common.retry": "3fce05e8f10c4ce2",
     "TEXTO:common.save": "e090a89e44fcd88c",
     "TEXTO:foods.allergensSaved": "7fc7c2cc67ad17b3",
     "TEXTO:foods.barcodeLine": "be0f4dec636ee3d2",
@@ -2307,6 +2307,15 @@
       "sha": "69d90187",
       "de": "658c6544d5165109",
       "para": "4a1177939f6f4462"
+    },
+    {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-172",
+      "em": "2026-12-17T17:15:00",
+      "sha": "26244b6e5",
+      "de": "db223d65a2aa4d10",
+      "para": "3fce05e8f10c4ce2"
     }
   ]
 }
