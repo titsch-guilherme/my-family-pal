@@ -57,10 +57,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Sugestões de troca | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E5 | passou |
 | C01 Sugestões de troca | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino014Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C01 Sugestões de troca | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-014.test.tsx` | Local (Vitest) | E9 | passou |
+| C01 Sugestões de troca | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-014.test.tsx` | Local (Vitest) | E10 | passou |
 | C02 Troca mantém as séries | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E5 | passou |
 | C02 Troca mantém as séries | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino014Test.kt` | Local (JVM, Gradle) | E5 | passou |
-| C02 Troca mantém as séries | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-014.test.tsx` | Local (Vitest) | E9 | passou |
+| C02 Troca mantém as séries | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-014.test.tsx` | Local (Vitest) | E10 | passou |
 | C01 Sugestões de troca | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino014Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C02 Troca mantém as séries | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino014Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C01 Sugestões de troca | and | mockado (Compose UI no Robolectric, store em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino014ScreenTest.kt` | Local (JVM, Gradle) | E5 | passou |
@@ -83,6 +83,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-17 | `e9bb2a9e2` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E8 | 2026-12-17 | `a290e7dd1` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#264 |
 | E9 | 2026-12-17 | `619df7b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#287 |
+| E10 | 2026-12-17 | `e92ea47c4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#287 |
 
 ## 3. RNF verificados junto
 

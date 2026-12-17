@@ -18010,8 +18010,8 @@
       "descricao": "Histórico de outro membro",
       "roteiro": "biblioteca-exercicios-historico-membro",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17949)",
-      "sha": "619df7bdf",
-      "capturado_em": "2026-12-17T16:31:38",
+      "sha": "9c670da3e",
+      "capturado_em": "2026-12-17T17:01:59",
       "origem": "playwright"
     },
     {
@@ -18924,8 +18924,8 @@
       "descricao": "Primeira vez do exercício: nenhuma série recebe \"Recorde\"",
       "roteiro": "execucao-treino-primeira-vez",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17949)",
-      "sha": "619df7bdf",
-      "capturado_em": "2026-12-17T16:31:44",
+      "sha": "9c670da3e",
+      "capturado_em": "2026-12-17T17:02:06",
       "origem": "playwright"
     },
     {
@@ -21630,8 +21630,8 @@
       "descricao": "Arrastar um exercício para mudar a ordem",
       "roteiro": "treinos-plano-arrastar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17949)",
-      "sha": "619df7bdf",
-      "capturado_em": "2026-12-17T16:31:40",
+      "sha": "9c670da3e",
+      "capturado_em": "2026-12-17T17:02:01",
       "origem": "playwright"
     },
     {
@@ -21672,8 +21672,8 @@
       "descricao": "Arrastar um exercício para mudar a ordem",
       "roteiro": "treinos-plano-arrastar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17949)",
-      "sha": "619df7bdf",
-      "capturado_em": "2026-12-17T16:31:42",
+      "sha": "9c670da3e",
+      "capturado_em": "2026-12-17T17:02:03",
       "origem": "playwright"
     },
     {
@@ -22592,5 +22592,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T16:56:36"
+  "atualizado": "2026-12-17T17:02:06"
 }
