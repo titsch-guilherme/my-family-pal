@@ -148,7 +148,6 @@
     "pausedSeconds": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 86400,
       "description": "Tempo em pausa já encerrado, em segundos; não entra na duração (RN-SAU-EXECUCAO-014)."
     },
     "pausedAt": {
