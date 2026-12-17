@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-16T20:18:46",
+  "atualizado": "2026-12-16T20:23:21",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -1009,13 +1009,13 @@
       "id": "saude-e-exercicios/TreinosPlano",
       "titulo": "Treinos: plano e dias",
       "decisao": "aprovado",
-      "rodada": "2026-12-15-r22",
+      "rodada": "2026-12-16-r25",
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "08eaf45a28dba42d",
       "rfs_hash": {
-        "RF-SAU-EXECUCAO-001": "0532b9c81697e3c3",
+        "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-TREINO-001": "c33ca4a39aa7db51",
         "RF-SAU-TREINO-002": "961253c8c4b81275",
         "RF-SAU-TREINO-003": "1564e25d5d68c1e2",
@@ -1106,6 +1106,14 @@
         },
         {
           "rodada": "2026-12-15-r22",
+          "data": "2026-12-17",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "08eaf45a28dba42d"
+        },
+        {
+          "rodada": "2026-12-16-r25",
           "data": "2026-12-17",
           "revisor": "Guilherme",
           "decisao": "aprovado",
@@ -4893,6 +4901,16 @@
       "aprovados": 2,
       "rejeitados": 0,
       "pendentes": -2
+    },
+    {
+      "rodada": "2026-12-16-r25",
+      "gerada_em": "2026-12-16T20:23:15",
+      "itens": 181,
+      "registrada_em": "2026-12-16T20:23:21",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": -1
     }
   ],
   "auditorias": [

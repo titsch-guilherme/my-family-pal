@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-16-r25",
+  "gerado_em": "2026-12-16T20:23:15",
+  "exportado_em": "2026-12-17T01:22:34Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado por mensagem na thread do projeto em 2026-12-17 01:22 UTC (\"1. sim\"): a tela Treinos continua valendo como está, sem mudança de desenho, depois de a r23 acrescentar em RF-SAU-EXECUCAO-001 o toque num exercício do dia, que abre a execução nele.",
+  "itens": {
+    "TELA:saude-e-exercicios/TreinosPlano": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "08eaf45a28dba42d",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/TreinosPlano",
+      "titulo": "Treinos: plano e dias"
+    }
+  }
+}
