@@ -175,10 +175,10 @@ Cenário: Continuar no navegador ou link aberto no computador
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 App instalado | id-fam | and | — | and, ios | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
+| C01 App instalado | id-fam, ios | and | — | and | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
 | C02 App não instalado em celular | — | — | land | land | — |
 | C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | — | and | — | — | depende de instalar o app, fora do E2E; estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
-| C04 O link funciona em qualquer ambiente | and, ios | — | — | and, ios, land | — |
+| C04 O link funciona em qualquer ambiente | and, ios | — | — | and, land | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
 | C05 App de outro ambiente instalado | and, ios | — | — | — | — |
 | C06 Continuar no navegador ou link aberto no computador | — | — | — | land | — |
 
@@ -254,10 +254,10 @@ Cenário: Link cancelado aberto depois
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Cancelar convite | id-fam | web | and, ios, web | and, ios, web |
-| C02 Link cancelado aberto depois | — | and, web | and, ios, web | and, ios, web |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Cancelar convite | id-fam | web | and, ios, web | and, ios, web | — |
+| C02 Link cancelado aberto depois | — | and, web | and, ios, web | and, web | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
 
 ### RF-IDF-CONVITE-008 — Gerar novo convite após expirar
 
@@ -304,10 +304,10 @@ Cenário: Sem recusa explícita (decidido em 2026-12-08, PQ-034)
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Convite válido | — | land, web | and, ios, land, web | and, ios, land, web |
-| C02 Sem recusa explícita (decidido em 2026-12-08, PQ-034) | — | — | and, ios, land, web | and, ios, land, web |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Convite válido | — | land, web | and, ios, land, web | and, land, web | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
+| C02 Sem recusa explícita (decidido em 2026-12-08, PQ-034) | — | — | and, ios, land, web | and, land, web | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
 
 ### RF-IDF-CONVITE-010 — Aceitar convite
 
@@ -341,8 +341,8 @@ Cenário: Convite expira entre a abertura e o aceite
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Aceite com login | id-fam | web | — | and, ios, web | — |
-| C02 Aceite com sessão já aberta e sem família | — | web | — | and, ios, web | — |
+| C01 Aceite com login | id-fam | and, ios, web | — | web | nos celulares, a tela de convite sem sessão só tem o botão do Google; a conta de teste não passa por ele |
+| C02 Aceite com sessão já aberta e sem família | — | ios, web | — | and, web | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
 | C03 Convite expira entre a abertura e o aceite | id-fam | and, web | — | — | estado que o ambiente de dev não produz; não automatizado (decisão do responsável, 2026-12-14) |
 
 ### RF-IDF-CONVITE-011 — Convite indisponível
@@ -367,10 +367,10 @@ Cenário: Token inexistente não revela nada
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Convite expirado, usado, cancelado ou inexistente | — | land, web | and, ios, land, web | and, ios, land, web |
-| C02 Token inexistente não revela nada | and, ios | land, web | and, ios, land, web | and, ios, land, web |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Convite expirado, usado, cancelado ou inexistente | — | land, web | and, ios, land, web | and, land, web | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
+| C02 Token inexistente não revela nada | and, ios | land, web | and, ios, land, web | and, land, web | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
 
 ### RF-IDF-CONVITE-012 — Convidado já é membro desta família
 
@@ -419,11 +419,11 @@ Cenário: Saída bloqueada
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Conta participa de outra família | — | web | — | and, ios, web |
-| C02 Trocar de família | id-fam | — | — | and, ios, web |
-| C03 Saída bloqueada | id-fam | — | — | and, ios, web |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Conta participa de outra família | — | ios, web | — | and, web | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
+| C02 Trocar de família | id-fam | ios | — | and, web | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
+| C03 Saída bloqueada | id-fam | ios | — | and, web | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
 
 ### RF-IDF-CONVITE-014 — Convite de vínculo de conta Google a perfil de dependente
 
@@ -454,11 +454,11 @@ Cenário: Conta já participa de família
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Criar convite de vínculo | id-fam | and | — | and, ios |
-| C02 Aceitar convite de vínculo | id-fam | — | — | and, ios |
-| C03 Conta já participa de família | — | — | — | and, ios |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Criar convite de vínculo | id-fam | and | — | and, ios | — |
+| C02 Aceitar convite de vínculo | id-fam | ios | — | and | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
+| C03 Conta já participa de família | — | ios | — | and | no iOS, volta ao E2E quando o app de dev receber o link do convite (conta paga da Apple) |
 
 ### RF-IDF-CONVITE-015 — Compartilhar convite no web-app (decidido em 2026-12-08, PQ-035)
 

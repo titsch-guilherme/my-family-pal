@@ -267,10 +267,10 @@ Cenário: Criação feita por outro caminho
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Criar e voltar | and, ios, web | and, ios, web | — | and, ios, web |
-| C02 A lista já tinha itens | and, ios, web | and, ios, web | and, ios, web | — |
-| C03 Voltar sem criar | and, ios, web | — | — | — |
-| C04 O serviço ainda não mostra o item novo | and, ios, web | and, ios, web | — | — |
-| C05 Criação feita por outro caminho | — | — | — | and, ios, web |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Criar e voltar | and, ios, web | and, ios, web | — | and, ios, web | — |
+| C02 A lista já tinha itens | and, ios, web | and, ios, web | and, ios, web | — | — |
+| C03 Voltar sem criar | and, ios, web | — | — | — | — |
+| C04 O serviço ainda não mostra o item novo | and, ios, web | and, ios, web | — | — | — |
+| C05 Criação feita por outro caminho | — | and, ios, web | — | — | volta ao E2E quando o Assistente for lançado em dev |
