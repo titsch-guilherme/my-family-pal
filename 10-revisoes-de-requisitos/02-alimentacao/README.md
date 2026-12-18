@@ -3,7 +3,7 @@ id: REV-ALI
 status: ativo
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/02-alimentacao, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # Revisões — 02-alimentacao (`02-alimentacao`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-17T22:03:38. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-18T07:55:44. Não edite à mão._
 
-## Prontidão atual (2026-12-17)
+## Prontidão atual (2026-12-18)
 
 **71 de 71 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
@@ -38,6 +38,7 @@ Principais bloqueios:
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-18 | 71 / 71 | 100.0% | 0 | [2026-12-18-auditoria.html](auditorias/2026-12-18-auditoria.html) |
 | 2026-12-14 | 71 / 71 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-12 | 71 / 71 | 100.0% | 0 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
 

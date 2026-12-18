@@ -167,6 +167,12 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
       if (!b) throw new FoodsError('food-not-found');
       return detail(b, 'base');
     },
+    async lookupFoodByBarcode(_familyId, barcode) {
+      await wait(latencyMs);
+      // The family's food first, then the base's (QRY-LookupFoodByBarcode); nobody with the code can be created.
+      const found = state.family.find((f) => f.barcode === barcode) ?? [...state.base, ...state.extra].find((b) => b.active !== false && b.barcode === barcode);
+      return { foodId: found?.foodId ?? null, canCreate: !found };
+    },
     async createFood(_familyId, input) {
       await wait(latencyMs);
       if (input.barcode && state.family.some((f) => f.barcode === input.barcode)) throw new FoodsError('barcode-in-family');

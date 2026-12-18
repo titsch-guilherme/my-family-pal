@@ -38,8 +38,13 @@ export const unitOf = (food: Pick<FoodDetail, 'state'> | Pick<FoodSummary, 'base
 
 export const amount = (value: number, unit: string) => `${num(value, 2)} ${unit}`;
 
-/** "12 de nov." style short date of `createdAt`, in the UI language. */
-export const shortDate = (iso: string) => new Intl.DateTimeFormat(lang(), { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso)).replace('.', '');
+/** "3 nov" ("Nov 3") short date of `createdAt`, in the UI language, as the prototypes write it. */
+export const shortDate = (iso: string) =>
+  new Intl.DateTimeFormat(lang(), { day: 'numeric', month: 'short', timeZone: 'UTC' })
+    .formatToParts(new Date(iso))
+    .filter((p) => p.type === 'day' || p.type === 'month')
+    .map((p) => p.value.replace('.', ''))
+    .join(' ');
 
 /** Allergen names joined as a sentence ("leite e ovo"). */
 export const joinNames = (names: readonly string[]) => new Intl.ListFormat(lang(), { style: 'long', type: 'conjunction' }).format(names);

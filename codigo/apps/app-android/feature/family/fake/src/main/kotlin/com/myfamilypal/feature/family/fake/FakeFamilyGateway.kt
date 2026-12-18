@@ -26,7 +26,7 @@ import java.time.Instant
  */
 class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway {
 
-    class FakeUser(val userId: String, val name: String, val email: String, var familyId: String? = null)
+    class FakeUser(val userId: String, val name: String, val email: String, var familyId: String? = null, var removedFromFamilyName: String? = null)
     class FakeMember(val memberId: String, var displayName: String, var kind: MemberKind, var role: MemberRole?, var status: MemberStatus, var userId: String? = null)
     class FakeInvite(val inviteId: String, val type: InviteType, val targetMemberId: String, val token: String, var status: String, val expiresAt: Instant)
     class FakeFamily(val familyId: String, var name: String, val members: MutableList<FakeMember>, val invites: MutableList<FakeInvite>)
@@ -147,6 +147,7 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
                 // Accepted at sign-up on the prototype day (Termos, 8 December).
                 termsAcceptedVersion = "terms-0.1+privacy-0.1",
                 termsAcceptedAt = "2026-12-08T14:00:00Z",
+                removedFromFamilyName = user.removedFromFamilyName.takeIf { member == null },
             ),
         )
     }
@@ -208,6 +209,7 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         val f = FakeFamily(nextId("f"), name(name), mutableListOf(FakeMember(nextId("m"), FamilyRules.firstName(user.name), MemberKind.Adult, MemberRole.Admin, MemberStatus.Active, user.userId)), mutableListOf())
         state.families[f.familyId] = f
         user.familyId = f.familyId
+        user.removedFromFamilyName = null
         f.familyId
     }
 
@@ -233,6 +235,8 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         val viewer = if (target.kind == MemberKind.Dependent) requireGuardian(f) else requireAdmin(f)
         if (viewer.memberId == memberId) fail(MfpError.Validation(code = "use-leave-family"))
         removeFromFamily(f, target)
+        target.userId?.let { state.users[it]?.removedFromFamilyName = f.name }
+        Unit
     }
 
     override suspend fun leaveFamily(familyId: String) = run { leave(familyOf(familyId)) }
@@ -337,6 +341,7 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         target.status = MemberStatus.Active
         invite.status = "accepted"
         user.familyId = f.familyId
+        user.removedFromFamilyName = null
     }
 
     override suspend fun registerUserAccount(termsVersion: String) = run {

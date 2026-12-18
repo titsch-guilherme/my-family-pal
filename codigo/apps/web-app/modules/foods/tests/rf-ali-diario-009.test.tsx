@@ -33,8 +33,11 @@ describe('RF-ALI-DIARIO-009 Favoritos e recentes', () => {
 
   it('[RF-ALI-DIARIO-009] C03 Favoritos são de cada membro', async () => {
     await renderFoods('/diary/add?member=marina');
-    fireEvent.click(await screen.findByRole('tab', { name: 'Favoritos' }));
-    await screen.findByText('Favoritos', { selector: '.mfp-nutri-group' });
+    // The lists load once for both tabs: wait for Recentes, then open Favoritos (no group title there, as in the prototype).
+    await screen.findByText('Recentes', { selector: '.mfp-nutri-group' });
+    fireEvent.click(screen.getByRole('tab', { name: 'Favoritos' }));
+    await waitFor(() => expect(screen.getByRole('tab', { name: 'Favoritos' }).getAttribute('aria-selected')).toBe('true'));
+    expect(screen.queryByText('Recentes', { selector: '.mfp-nutri-group' })).toBeNull();
     expect(names()).not.toContain('Pão italiano');
   });
 });

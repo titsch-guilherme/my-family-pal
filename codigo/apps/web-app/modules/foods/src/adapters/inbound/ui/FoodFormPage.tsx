@@ -7,9 +7,10 @@ import { ActionDock, Banner, Button, EmptyState, Field, Screen, SegmentedControl
 import { routes } from '@mfp/web-navigation';
 import { useEffect, useId, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
-import { emptyForm, formFromFood, kcalFromMacros, parseDecimal, servingToPer100, validateFoodForm, type FieldError, type FoodForm } from '../../../domain/food.ts';
+import { emptyForm, formFromFood, isBarcode, kcalFromMacros, parseDecimal, servingToPer100, validateFoodForm, type FieldError, type FoodForm } from '../../../domain/food.ts';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import { foodPaths } from './FoodDetailPage.tsx';
+import { diaryAddFrom } from './BarcodePage.tsx';
 import { FoodBar, Loading } from './FoodBar.tsx';
 import { amount, categoryOptions, nutrientName, nutrientUnit, num } from './format.ts';
 import { t } from './texts.ts';
@@ -48,11 +49,13 @@ export function recipeReturn(value: string | null): string | null {
 export function FoodFormPage() {
   const { foodId } = useParams();
   const editing = !!foodId;
+  const [searchParams] = useSearchParams();
+  const codeParam = isBarcode(searchParams.get('barcode') ?? '') ? searchParams.get('barcode')! : '';
   const context = useFoodsContext();
   const food = useFood(context.data, foodId ?? '');
-  const [params] = useSearchParams();
-  const returnTo = editing ? null : recipeReturn(params.get('returnTo'));
-  const back = editing ? routes.foods.food(foodId!) : (returnTo ?? routes.foods.root());
+  const returnTo = editing ? null : recipeReturn(searchParams.get('returnTo'));
+  const fromDiary = editing ? null : diaryAddFrom(searchParams);
+  const back = editing ? routes.foods.food(foodId!) : (returnTo ?? fromDiary ?? routes.foods.root());
   const title = editing ? t.foods.editFood : t.foods.createFood;
   if (context.isPending || (editing && food.isPending)) return <Screen centered topBar={<FoodBar title={title} back={back} />}><Loading /></Screen>;
   if (!context.data || (editing && (!food.data || food.data.source !== 'family')) || !context.data.canEdit) {
@@ -62,10 +65,10 @@ export function FoodFormPage() {
       </Screen>
     );
   }
-  return <FoodFormView key={foodId ?? 'new'} familyId={context.data.familyId} initial={editing ? formFromFood(food.data!) : emptyForm()} foodId={foodId} title={title} back={back} returnTo={returnTo} />;
+  return <FoodFormView key={foodId ?? 'new'} familyId={context.data.familyId} initial={editing ? formFromFood(food.data!) : emptyForm(codeParam)} foodId={foodId} title={title} back={back} returnTo={returnTo} done={fromDiary ? (id) => diaryAddFrom(searchParams, { food: id })! : undefined} />;
 }
 
-function FoodFormView(props: { readonly familyId: string; readonly initial: FoodForm; readonly foodId: string | undefined; readonly title: string; readonly back: string; readonly returnTo: string | null }) {
+function FoodFormView(props: { readonly familyId: string; readonly initial: FoodForm; readonly foodId: string | undefined; readonly title: string; readonly back: string; readonly returnTo: string | null; readonly done?: ((foodId: string) => string) | undefined }) {
   const navigate = useNavigate();
   const snackbar = useSnackbar();
   const gateway = useFoodsGateway();
@@ -107,7 +110,7 @@ function FoodFormView(props: { readonly familyId: string; readonly initial: Food
     if (!done) return;
     snackbar({ text: t.foods.saved });
     if (!editing && props.returnTo) void navigate(`${props.returnTo}?food=${encodeURIComponent(done)}`, { replace: true });
-    else void navigate(editing ? routes.foods.food(done) : routes.foods.root());
+    else void navigate(editing ? routes.foods.food(done) : (props.done?.(done) ?? routes.foods.root()));
   };
 
   const macroField = (key: 'kcal' | 'carbsG' | 'proteinG' | 'fatG', label: string, fieldUnit: string) => (
