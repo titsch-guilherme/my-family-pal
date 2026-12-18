@@ -25,7 +25,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "tamanhos": [
      "compact",
      "medium",
@@ -55,7 +55,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
       "preencher": {
@@ -242,7 +242,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
       "clicar": {
@@ -278,12 +278,12 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
       "preencher": {
        "campo": "Buscar alimento ou receita",
-       "valor": "xyzw"
+       "valor": "bolo de fubá da tia"
       }
      },
      {
