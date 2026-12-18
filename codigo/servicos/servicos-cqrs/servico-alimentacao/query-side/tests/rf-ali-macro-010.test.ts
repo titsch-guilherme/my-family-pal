@@ -116,14 +116,14 @@ describe('RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de pe
 describe('RF-ALI-MACRO-012 Avisar quando a meta sugerida ficou antiga', () => {
   it('[RF-ALI-MACRO-012] C01 Peso mudou', async () => {
     const h = await makeHarness();
-    await h.container.project(weight('E1', 72, '2026-12-05'));
+    for (const e of [weight('E1', 72, '2026-12-05'), weightGoal('G1', 68)]) await h.container.project(e);
     // Saved on 7 December with the 72 kg of then.
     await seedTargets(h.views, MEMBERS.marina, { kcal: 1800, proteinG: 113, carbsG: 203, fatG: 60, mode: 'percent', percent: { carbs: 45, protein: 25, fat: 30 }, origin: 'suggested' });
     const before = await h.get(PEOPLE.marina, 'GetMemberMacroTargets', { memberId: MEMBERS.marina });
     expect(before.body).toMatchObject({ staleSuggestion: false, suggestionWeightKg: 72, currentWeightKg: 72 });
     await h.container.project(weight('E2', 70, '2026-12-08'));
     const after = await h.get(PEOPLE.marina, 'GetMemberMacroTargets', { memberId: MEMBERS.marina });
-    expect(after.body).toMatchObject({ staleSuggestion: true, suggestionWeightKg: 72, currentWeightKg: 70, targets: { kcal: 1800 } });
+    expect(after.body).toMatchObject({ staleSuggestion: true, suggestionWeightKg: 72, currentWeightKg: 70, weightGoalTargetKg: 68, targets: { kcal: 1800 } });
   });
 
   it('[RF-ALI-MACRO-012] C02 Meta manual', async () => {

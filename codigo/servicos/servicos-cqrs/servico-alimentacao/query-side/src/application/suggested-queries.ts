@@ -41,11 +41,11 @@ export const weightAt = (health: MemberHealth | undefined, instant: string): num
 
 /** RN-ALI-MACRO-016: a calculated target goes stale when the weight moved by the catalog's delta or more. */
 export function staleness(targets: Targets | null, changedAt: string | undefined, health: MemberHealth | undefined) {
-  if (!targets || targets.origin !== 'suggested' || !changedAt) return { staleSuggestion: false, suggestionWeightKg: null, currentWeightKg: null };
+  if (!targets || targets.origin !== 'suggested' || !changedAt) return { staleSuggestion: false, suggestionWeightKg: null, currentWeightKg: null, weightGoalTargetKg: null };
   const used = weightAt(health, changedAt);
   const now = currentWeight(health)?.kg ?? null;
   const stale = used !== null && now !== null && Math.abs(now - used) >= STALE_WEIGHT_DELTA_KG - 1e-9;
-  return { staleSuggestion: stale, suggestionWeightKg: used, currentWeightKg: now };
+  return { staleSuggestion: stale, suggestionWeightKg: used, currentWeightKg: now, weightGoalTargetKg: activeWeightGoal(health)?.targetKg ?? null };
 }
 
 export function createSuggestionQueries(views: DirectoryStore & HealthStore, clock: Clock) {
