@@ -1,12 +1,17 @@
 // Blocks shared by the food detail: calorie panel with the split, nutrition facts and the allergen/diet badges.
 
-import { Badge, Banner, MacroSplit, NutritionFacts, type NutritionFactsRow } from '@mfp/ui';
+import { Badge, Banner, BannerIcon, MacroSplit, NutritionFacts, type NutritionFactsRow } from '@mfp/ui';
 import { hasSplit, scaleMacros, type FoodDetail, type Measure } from '../../../domain/food.ts';
 import { DIETS, RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { allergenName, amount, restrictionName, grams, lower, measureName, nutrientName, nutrientParent, nutrientUnit, num, percent, unitOf } from './format.ts';
+import { WARNING_PATH } from './icons.tsx';
 import { t } from './texts.ts';
 
 const CORE_ORDER = ['carbohydrate', 'protein', 'fat'] as const;
+
+/** Under "Gordura" the kinds go short ("Saturada", "Insaturada"), as in the prototypes and the diary. */
+const CHILD_NAMES: Record<string, () => string> = { 'saturated-fat': () => t.nutrition.saturated, 'unsaturated-fat': () => t.nutrition.unsaturated };
+export const childName = (id: string) => CHILD_NAMES[id]?.() ?? nutrientName(id);
 
 /** Rows of "Informação nutricional (por 100 g)": calories and macros in bold, children right under their parent, and
  * only the nutrients the food informs (RF-ALI-ALIMENTO-013 C02: never a 0 for a missing one). */
@@ -16,7 +21,7 @@ export function factsRows(food: Pick<FoodDetail, 'per100' | 'nutrientsPer100'>):
   const children = (parent: string) =>
     Object.keys(informed)
       .filter((id) => nutrientParent(id) === parent)
-      .map((id): NutritionFactsRow => ({ id, label: nutrientName(id), value: value(id, informed[id]!), level: 'child' }));
+      .map((id): NutritionFactsRow => ({ id, label: childName(id), value: value(id, informed[id]!), level: 'child' }));
   const core = { carbohydrate: food.per100.carbsG, protein: food.per100.proteinG, fat: food.per100.fatG };
   const rows: NutritionFactsRow[] = [{ id: 'energy', label: t.nutrition.calories, value: `${num(food.per100.kcal, 0)} kcal`, level: 'core' }];
   for (const id of CORE_ORDER) rows.push({ id, label: nutrientName(id), value: value(id, core[id]), level: 'core' }, ...children(id));
@@ -114,7 +119,7 @@ export function RestrictionNotes(props: {
         const restriction = restrictionOf(a, props.restrictions);
         const name = lower(allergenName(a));
         return (
-          <Banner key={a} tone="warning">
+          <Banner key={a} tone="warning" icon={<BannerIcon path={WARNING_PATH} circle={false} />}>
             {t.nutrition.restrictionWarning(name, restriction ? lower(restrictionName(restriction)) : name, props.memberName)}
           </Banner>
         );

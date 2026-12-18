@@ -7,7 +7,7 @@ rf: RF-IDF-CONVITE-003
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 89062f9697027e45
+base: c9c98d6ff742aa5f
 atualizado: 2026-12-17
 ---
 
@@ -145,7 +145,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
 | C01 Membro pendente aparece na lista | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite003Tests.swift` |
-| C02 Folha de compartilhamento fechada sem enviar | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite003Tests.swift` |
+| C02 Folha de compartilhamento fechada sem enviar | cobre | Unitário, E2E | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfConvite003Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-CONVITE-003] <título do cenário>`, para `grep -r RF-IDF-CONVITE-003 codigo/` achar todos.
 
@@ -166,7 +166,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Membro pendente aparece na lista` | `85fd0cebaab88d7f` |
 | RN | `RN-IDF-CONVITE-004` | `81931f5f10babfea` |
 | Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `0f942220e7b67379` |
-| Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `f70e0f035a50ea9a` |
+| Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `6aa6900c4ade182c` |
 | Tela | `identidade-e-familia/Familia` | `c992c05b7a94ade2` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -208,3 +208,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/family/queries/ListPendingInvites.v1.json` (f70e0f03→6aa6900c) |

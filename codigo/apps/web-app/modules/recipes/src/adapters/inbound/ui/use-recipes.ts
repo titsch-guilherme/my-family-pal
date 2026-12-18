@@ -45,14 +45,25 @@ export function useRecipeSearch(context: RecipesContext | null | undefined, text
   });
 }
 
-export function useRecipe(context: RecipesContext | null | undefined, recipeId: string) {
+/**
+ * A recipe or food saved a moment ago may not be readable yet: the read side is eventually consistent (DIV-192, E2E
+ * journey 02/02 against dev). Its "not found" is asked again for about 8 s, with the screen loading, before the app
+ * says it is gone. Any other "not found" is final at once.
+ */
+export const FRESH_RETRIES = 6;
+const freshRetry = (notFound: string, fresh: boolean) => (count: number, error: unknown) =>
+  errorCode(error) === notFound ? fresh && count < FRESH_RETRIES : count < 2;
+const freshDelay = (count: number) => Math.min(400 * 2 ** count, 1600);
+
+export function useRecipe(context: RecipesContext | null | undefined, recipeId: string, fresh = false) {
   const gateway = useRecipesGateway();
   const familyId = context?.familyId ?? '';
   return useQuery({
     queryKey: recipesKeys.recipe(familyId, recipeId),
     queryFn: ({ signal }) => gateway.getRecipe(familyId, recipeId, { signal }),
     enabled: !!familyId && !!recipeId,
-    retry: (count, error) => errorCode(error) !== 'recipe-not-found' && count < 2,
+    retry: freshRetry('recipe-not-found', fresh),
+    retryDelay: freshDelay,
   });
 }
 
@@ -88,16 +99,20 @@ export function useFoodSearch(context: RecipesContext | null | undefined, text: 
     queryFn: ({ signal }) => gateway.searchFoods(familyId, q, { signal }),
     enabled: !!familyId && !!q,
     placeholderData: keepPreviousData,
+    // Asked again every time the search opens: a food registered in the middle of the recipe must show up (DIV-197).
+    staleTime: 0,
   });
 }
 
-export function useFood(context: RecipesContext | null | undefined, foodId: string) {
+export function useFood(context: RecipesContext | null | undefined, foodId: string, fresh = false) {
   const gateway = useRecipesGateway();
   const familyId = context?.familyId ?? '';
   return useQuery({
     queryKey: recipesKeys.food(familyId, foodId),
     queryFn: ({ signal }) => gateway.getFood(familyId, foodId, { signal }),
     enabled: !!familyId && !!foodId,
+    retry: freshRetry('food-not-found', fresh),
+    retryDelay: freshDelay,
   });
 }
 

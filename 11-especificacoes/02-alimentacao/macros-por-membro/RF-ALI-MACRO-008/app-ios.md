@@ -7,8 +7,8 @@ rf: RF-ALI-MACRO-008
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 2cdee6400831d051
-atualizado: 2026-12-17
+base: 49e0754c40e93d6c
+atualizado: 2026-12-18
 ---
 
 # RF-ALI-MACRO-008 · app-ios — Histórico de alterações da meta
@@ -62,6 +62,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | MetaNutricional | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | MetaNutricional | expanded | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | MetaNutricional | large | rail expandido (gaveta) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+
+- MetaNutricional: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -196,7 +198,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Histórico` | `8218c680d47b5b8a` |
 | RN | `RN-ALI-MACRO-010` | `5be9b09ff5e38516` |
 | Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `b3159f1a81386462` |
-| Tela | `alimentacao/MetaNutricional` | `1ff9a10527704543` |
+| Tela | `alimentacao/MetaNutricional` | `709ba3232cf01bcd` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -232,3 +234,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Tela `alimentacao/MetaNutricional` (e807c5f8→1ff9a105) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-18 | base alterada | Tela `alimentacao/MetaNutricional` (1ff9a105→709ba323) |

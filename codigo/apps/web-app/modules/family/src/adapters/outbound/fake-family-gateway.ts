@@ -42,6 +42,7 @@ interface FakeUser {
   name: string;
   email: string;
   familyId?: string | undefined;
+  removedFromFamilyName?: string | undefined;
 }
 
 interface FakeFamily {
@@ -228,6 +229,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
           family && member
             ? { familyId: family.familyId, name: family.name, memberId: member.memberId, kind: member.kind, role: member.kind === 'adult' ? member.role : null }
             : null,
+        ...(!member && user.removedFromFamilyName ? { removedFromFamilyName: user.removedFromFamilyName } : {}),
         guardianOf: family && member && isGuardian(member) ? family.members.filter((m) => m.kind === 'dependent').map((m) => m.memberId) : [],
         termsAcceptedVersion: 'terms-0.1+privacy-0.1',
         // Sample family: accepted on December 8, 2026 (the prototype's "today", SobreApp `inicio`).
@@ -320,6 +322,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       };
       state.families.set(family.familyId, family);
       user.familyId = family.familyId;
+      user.removedFromFamilyName = undefined;
       return { familyId: family.familyId, memberId: family.members[0]!.memberId };
     },
     async renameFamily(familyId, rawName) {
@@ -346,6 +349,8 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       if (target === viewer) fail(409, 'cannot-remove-self');
       for (const invite of family.invites) if (invite.targetMemberId === memberId && invite.status === 'open') invite.status = 'revoked';
       leave(family, target);
+      const removed = target.userId ? state.users.get(target.userId) : undefined;
+      if (removed) removed.removedFromFamilyName = family.name;
     },
     async leaveFamily(familyId) {
       await wait();
@@ -450,6 +455,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       target.joinedAt = state.now().toISOString();
       invite.status = 'accepted';
       user.familyId = family.familyId;
+      user.removedFromFamilyName = undefined;
       return { familyId: family.familyId, memberId: target.memberId };
     },
     async registerUserAccount(termsVersion) {

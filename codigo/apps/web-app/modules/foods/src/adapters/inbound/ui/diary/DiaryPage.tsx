@@ -55,6 +55,32 @@ export function DaySummary({ diary, params }: { readonly diary: FoodDiary; reado
   const n = summaryNumbers(diary);
   const lines = macroLines(diary.targets, diary.totals);
   const targetsLink = `${routes.diary.targets()}${params.query()}`.replace(/[?&]date=[^&]*/, '');
+  const macros = lines.map((m) => ({
+    kind: m.kind,
+    label: m.label,
+    text: `${kcal(m.consumed)} / ${kcal(m.target)} g`,
+    percent: macroPercent(m),
+    ariaLabel: t.diary.macroOf(m.label, kcal(m.consumed), kcal(m.target)),
+  }));
+  // A target with some macros and no calories (grams without all three): what is left per macro, no calorie ring
+  // (RN-ALI-DIARIO-003; the meal ranges need calories, RN-ALI-DIARIO-004). DIV-214.
+  if (n.target === null && lines.length > 0) {
+    return (
+      <EnergySummary
+        label={t.diary.daySummary}
+        progress={0}
+        centerLabel={diary.estimated ? t.diary.estimated : t.diary.consumed}
+        centerValue={kcal(n.consumed)}
+        centerUnit={params.date === params.today ? t.diary.kcalToday : 'kcal'}
+        macros={macros}
+        action={
+          <Link to={targetsLink} className={energySummaryActionClass('text')}>
+            {t.diary.adjustTarget}
+          </Link>
+        }
+      />
+    );
+  }
   if (n.target === null) {
     return (
       <EnergySummary
@@ -82,13 +108,7 @@ export function DaySummary({ diary, params }: { readonly diary: FoodDiary; reado
       centerValue={n.over ? `+${kcal(-n.remaining!)}` : kcal(n.remaining!)}
       centerUnit="kcal"
       sides={{ start: { label: diary.estimated ? t.diary.estimated : t.diary.consumed, value: kcal(n.consumed) }, end: { label: t.diary.target, value: kcal(n.target) } }}
-      macros={lines.map((m) => ({
-        kind: m.kind,
-        label: m.label,
-        text: `${kcal(m.consumed)} / ${kcal(m.target)} g`,
-        percent: macroPercent(m),
-        ariaLabel: t.diary.macroOf(m.label, kcal(m.consumed), kcal(m.target)),
-      }))}
+      macros={macros}
       action={
         <Link to={targetsLink} className={energySummaryActionClass('text')}>
           {t.diary.adjustTarget}
@@ -97,6 +117,13 @@ export function DaySummary({ diary, params }: { readonly diary: FoodDiary; reado
     />
   );
 }
+
+/** Leading icon of a text button (prototype Diario: "Adicionar" and "Copiar de outro dia" of each meal). */
+const ButtonIcon = ({ d }: { readonly d: string }) => (
+  <svg className="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
 
 export function DiaryPage() {
   const params = useDiaryParams();
@@ -126,6 +153,8 @@ export function DiaryPage() {
   const topBar = (
     <FoodBar
       title={t.nav.diary}
+      // Prototype Diario `marina` and `lia`: another member's diary names them in the overline.
+      {...(!params.self && params.member ? { overline: `${t.nav.nutrition} · ${params.member.displayName}` } : {})}
       actions={
         <IconButton label={t.nutrition.moreActions} onClick={() => setMoreOpen(true)}>
           <MoreIcon />
@@ -197,6 +226,8 @@ export function DiaryPage() {
 
   const warnings = d.entries.flatMap((e) => (e.warnings ?? []).map((w) => ({ key: `${e.entryId}-${w}`, text: warningNote(e.name, w, memberLabel) })));
 
+  // RF-ALI-DIARIO-011: in someone else's diary, what a third adult logged says who (prototype Diario `lia`, "Marina registrou").
+  const loggedBy = (e: DiaryEntry) => (e.recordedBy && e.recordedBy !== context.memberId && e.recordedBy !== memberId ? t.diary.memberLogged(context.memberNames[e.recordedBy] ?? e.recordedBy) : '');
   const meals = MEALS.map((meal) => {
     const summary = d.meals.find((m) => m.meal === meal);
     const entries = d.entries.filter((e) => e.meal === meal);
@@ -206,7 +237,7 @@ export function DiaryPage() {
     const status = summary?.status && entries.length > 0 ? { text: summary.status === 'within' ? t.diary.withinRange : summary.status === 'below' ? t.diary.belowRange : t.diary.aboveRange, within: summary.status === 'within' } : undefined;
     const items = future
       ? planned.map((p) => ({ id: p.recipeId, name: p.recipeName, meta: plannedMeta(p.portion), kcal: `${kcal(p.kcal)} kcal` }))
-      : entries.map((e) => ({ id: e.entryId, name: e.name, meta: entryMeta(e) || undefined, kcal: `${kcal(e.values.kcal)} kcal`, onOpen: () => setItemOpen(e), label: [e.name, entryMeta(e), `${kcal(e.values.kcal)} kcal`].filter(Boolean).join(', ') }));
+      : entries.map((e) => ({ id: e.entryId, name: e.name, meta: [entryMeta(e), loggedBy(e)].filter(Boolean).join(' · ') || undefined, kcal: `${kcal(e.values.kcal)} kcal`, onOpen: () => setItemOpen(e), label: [e.name, entryMeta(e), `${kcal(e.values.kcal)} kcal`].filter(Boolean).join(', ') }));
     // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).
     const plan = !future && canLog && !entries.some((e) => e.kind === 'planned') ? planned[0] : undefined;
     return (
@@ -249,9 +280,11 @@ export function DiaryPage() {
           canLog ? (
             <>
               <Link to={addLink(meal)} className="mfp-button mfp-button--text mfp-button--sm">
+                <ButtonIcon d="M12 5v14M5 12h14" />
                 {t.nutrition.add}
               </Link>
               <button type="button" className="mfp-button mfp-button--text mfp-button--sm" onClick={() => setCopyTo(meal)}>
+                <ButtonIcon d="M8 8h11v12H8zM5 16V4h11" />
                 {t.diary.copyFromOtherDay}
               </button>
             </>

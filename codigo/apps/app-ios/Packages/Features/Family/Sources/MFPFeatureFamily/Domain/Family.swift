@@ -20,8 +20,11 @@ public struct MyContext: Equatable, Sendable, Codable {
     public let userId: String, displayName: String, family: ContextFamily?
     /// Accepted legal version (`terms-0.1+privacy-0.1`) and when (ISO 8601): "Sobre o app" (RF-IDF-SOBRE-003 C01).
     public let termsAcceptedVersion: String?, termsAcceptedAt: String?
-    public init(userId: String, displayName: String, family: ContextFamily?, termsAcceptedVersion: String? = nil, termsAcceptedAt: String? = nil) {
-        self.userId = userId; self.displayName = displayName; self.family = family
+    /// Family someone else removed this person from, until they create or join another (RF-IDF-FAMILIA-006 C01).
+    public let removedFromFamilyName: String?
+    public init(userId: String, displayName: String, family: ContextFamily?, termsAcceptedVersion: String? = nil, termsAcceptedAt: String? = nil,
+                removedFromFamilyName: String? = nil) {
+        self.userId = userId; self.displayName = displayName; self.family = family; self.removedFromFamilyName = removedFromFamilyName
         self.termsAcceptedVersion = termsAcceptedVersion; self.termsAcceptedAt = termsAcceptedAt
     }
 }

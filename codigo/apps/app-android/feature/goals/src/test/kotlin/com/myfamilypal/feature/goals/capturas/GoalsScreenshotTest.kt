@@ -231,6 +231,9 @@ class GoalsScreenshotTest(private val v: Variante) {
             }),
             Caso(listOf("RF-SAU-OBJETIVO-007"), "objetivos-dependente", objetivos("theo"), abas = true),
             Caso(listOf("RF-SAU-OBJETIVO-007"), "objetivos-aviso-dependente", objetivos("theo") { startCreate() }, abas = true),
+            // DEC-643: Marina sees Guilherme's goals; Theo, with an account of his own, sees only his.
+            Caso(listOf("RF-SAU-OBJETIVO-001"), "objetivos-outro-adulto", objetivos("guilherme"), abas = true, viewer = "marina"),
+            Caso(listOf("RF-SAU-OBJETIVO-007"), "objetivos-dependente-proprio", objetivos(), abas = true, viewer = "theo"),
             // ------------------------------------------------------------------ Progresso
             Caso(listOf("RF-SAU-PROGRESSO-002", "RF-SAU-PROGRESSO-005"), "progresso-medidas", medidas, abas = true, tamanhos = todos),
             Caso(listOf("RF-SAU-OBJETIVO-003", "RF-SAU-PROGRESSO-002"), "progresso-objetivo", objetivo("g-weight")),

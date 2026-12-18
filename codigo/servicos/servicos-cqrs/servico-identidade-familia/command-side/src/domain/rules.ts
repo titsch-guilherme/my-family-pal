@@ -302,7 +302,7 @@ export const removeMember = (d: Draft, userId: string, familyId: string, memberI
       i.targetMemberId === memberId && i.status === 'open' ? { ...i, status: 'revoked' } : i,
     ),
   }));
-  d.detachUser(target.userId);
+  d.detachUser(target.userId, acting.family.name);
   d.emitFamily('MemberRemoved', { memberId, kind: target.kind });
   return { kind: target.kind };
 };

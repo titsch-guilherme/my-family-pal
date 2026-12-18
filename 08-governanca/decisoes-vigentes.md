@@ -3,7 +3,7 @@ id: GOV-DECISOES-VIGENTES
 status: ativo
 deriva_de: [08-governanca/atas-e-decisoes/decisoes-de-implementacao.md, 03-arquitetura/01-sistema/02-decisoes-adr]
 afeta: [AGENTS.md, .claude/skills]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # Decisões vigentes
@@ -12,7 +12,7 @@ atualizado: 2026-12-17
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (224)
+## Decisões de implementação perenes (231)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -146,6 +146,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-341 | Pedidos do cardápio no serviço (`options.constraints`, PR 188, DEC-438): | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side` (`domain/menu.ts`, `application/menu-commands.ts`) |
 | DEC-342 | Alimentação no Android de dev: | `codigo/apps/app-android/app/src/{dev,prod,live}` |
 | DEC-343 | Alimentação no iOS de dev: | `codigo/apps/app-ios` (`MyFamilyPal/Live/LiveDependencies.swift`,… |
+| DEC-344 | Alimentação visível no web-app de prod, antes do G0 do 02. | `codigo/infra/envs/prod.ts`, `codigo/infra/test/web-app-modules.test.ts` |
 | DEC-350 | O login de teste vira o login por e-mail e senha do produto, ainda atrás de toggle, para reduzir o risco de recusa na App Store (Diretriz 4.8, RISCO-001). Promove `BL-IDF-AUTH-01`… | `01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha`, `login-de-teste`, ADR-0071 |
 | DEC-351 | Telas do login por e-mail e senha aprovadas (r26 do 01). | `05-design/telas/3-aprovado/identidade-e-familia`, `RN-IDF-SENHA-003`, `-005` |
 | DEC-352 | Textos dos e-mails aprovados (IDF-P-22, PQ-341): | `autenticacao-email-senha/regras-de-negocio` |
@@ -224,8 +225,10 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-614 | O PR 267 fica como entrou, sem três rodadas seguidas no iPhone. | `revisoes-de-pr/pr-267.md` |
 | DEC-616 | `RenewInvite` e `CreateAccountLinkInvite` listam também `EVT-InviteExpired`, com a nota "quando o convite anterior já venceu". | `codigo/contratos/family/commands/`; `catalogo-identidade-familia.md`; PQ-372 |
 | DEC-618 | A jornada `03-convites-com-aceite-pelo-web` do iOS volta à suíte no Xcode 27.3. | `codigo/e2e-mobile`; `cobertura-e2e.json` do módulo 01; backlog, EP-26 |
+| DEC-619 | O serviço diz ao app de qual família a pessoa foi removida. | `GetMyContext.v1.json`; `servico-identidade-familia`; módulo `family` do web, do Android e do iPhone;… |
 | DEC-641 | A tela em inglês da busca de exercícios está aprovada. | RF-SAU-EXERCICIO-001; protótipo `BibliotecaExercicios`; PR 264; DIV-169 |
 | DEC-642 | Três desenhos de treino aprovados. | RF-SAU-TREINO-012; RF-SAU-EXERCICIO-005, -006; protótipos `TreinosPlano`, `BibliotecaExercicios`, `ExecucaoTreino` |
+| DEC-643 | Dois desenhos de Objetivos aprovados. | RF-SAU-OBJETIVO-001, -007; RN-SAU-OBJETIVO-009; protótipo `Objetivos`; DIV-170 |
 | DEC-644 | Aviso ao sair do treino no web com algo ainda sendo salvo. | RF-SAU-EXECUCAO-009 C01; RN-SAU-EXECUCAO-010; cr01 SAU-007; web-app |
 | DEC-660 | As validações de código e de qualidade são por capacidade; a auditoria de requisito continua por módulo. Palavras dele: "as threads continuam trabalhando por modulo, mas as… | ADR-0081; `auditoria_dev.py gate`; `AGENTS.md`, regras 18 e 22 |
 | DEC-661 | No portão de código, só os RFs que o PR toca bloqueiam | ADR-0081, itens 3 e 4; `auditoria_dev.py gate` |
@@ -235,11 +238,15 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-671 | Ao terminar um build ou teste Android, encerrar o Gradle com `./gradlew --stop`. | `AGENTS.md`, seção 7, regra 27; `08-governanca/ways-of-working.md`, seção 6; `codigo/apps/app-android` |
 | DEC-672 | Seis regras do ways of working confirmadas. | `08-governanca/ways-of-working.md`; `AGENTS.md`, seção 7, regras 26 e 27; `.claude/skills/revisar-pr`;… |
 | DEC-673 | Quem implementa algo novo escreve o próprio E2E, e a feature só conta como implementada com ele; a thread do E2E cuida só do passivo. | `08-governanca/ways-of-working.md`; `AGENTS.md`, seção 7, regra 24; skill `/revisar-pr` |
+| DEC-720 | A recusa do serviço por falta de permissão continua com o erro genérico nos três apps. Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela… | módulo `family` do web, do Android e do iPhone; `revisoes-de-pr/pr-281.md` |
+| DEC-721 | A mensagem do convite traz o nome da família. | catálogo de textos (`share.message`); módulo `family` do web, do Android e do iPhone; RF-IDF-CONVITE-002 C01 |
 | DEC-730 | Fila de entrada na `main` e nada de branch empilhada. (1) Cada PR parte da `main` e traz só o seu trabalho: uma plataforma não parte da branch de outra, e o PR que depende de… | `08-governanca/ways-of-working.md` §3; `AGENTS.md`, seção 7, regras 17 e 28; skills `/implementar-rf`, `/merge-seguro`… |
 | DEC-731 | Capturas só no fim e só das telas tocadas. | `auditoria_dev.py` (`captura_velha`, `capturas_a_refazer` no `gate.json`); `08-governanca/ways-of-working.md` §3;… |
 | DEC-732 | PRs menores: um por RF ou por capacidade e plataforma, com teto de cerca de 1.500 linhas de código de produto escrito à mão | `08-governanca/ways-of-working.md` §3; `AGENTS.md`, seção 7, regra 28; skills `/implementar-rf` e `/revisar-pr`;… |
 | DEC-780 | Limpeza de worktrees. (1) A thread remove a própria worktree quando o trabalho acaba (PR mergeado ou fechado, nada sem commit, nada fora do remoto), sem pedir ok. (2) A limpeza… | `08-governanca/ways-of-working.md` §6, regra 7; `AGENTS.md`, seção 7, regra 27; skill `/iniciar-trabalho` |
 | DEC-740 | Protótipos do 02 ajustados no lugar da exceção do portão (r16). Palavras dele: "Vamos ajustar os protótipo e os screenshots" e "r16 aprovado". Quatro escolhas: (1) o detalhe do… | `05-design/telas/3-aprovado/alimentacao` (AdicionarAlimento, Alimentos, Diario); dados de exemplo do 02; web, Android e… |
+| DEC-741 | Leitor de código de barras no web: digitar o código. | Tabelas de casos dos três RFs; specs web-app; roteiro de captura do 02; web-app (foods) |
+| DEC-742 | Busca do Adicionar alimento: favoritos do membro primeiro. | `RF-ALI-ALIMENTO-001` (texto do cenário na rodada do 02, DIV-321); web-app (foods); Android e iPhone quando a tela for… |
 
 ## Decisões de implementação temporárias abertas (55)
 
@@ -303,7 +310,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-617 | `PR 281 mergeado` | O PR 281 entra com o caso RF-IDF-FAMILIA-006 C01 marcado como falho. |
 | DEC-640 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 262 (documentos das rodadas r22 a r25 do módulo 03). O PR entra na `main` com o portão bloqueado nos módulos… |
 
-## ADRs aprovados e propostos (77)
+## ADRs aprovados e propostos (78)
 
 ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), no próprio arquivo.
 
@@ -386,3 +393,4 @@ ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), 
 | [ADR-0079 — Tema escuro mais claro](../03-arquitetura/01-sistema/02-decisoes-adr/0079-paleta-do-tema-escuro-mais-clara.md) | aprovado |
 | [ADR-0080 — Logo sem a letra, com versão clara e escura](../03-arquitetura/01-sistema/02-decisoes-adr/0080-logo-sem-a-letra-e-por-tema.md) | aprovado |
 | [ADR-0081 — Portões de código e de qualidade por capacidade](../03-arquitetura/01-sistema/02-decisoes-adr/0081-portoes-por-capacidade.md) | aprovado |
+| [ADR-0082 — Idioma e unidades nas preferências do membro](../03-arquitetura/01-sistema/02-decisoes-adr/0082-idioma-e-unidades-nas-preferencias-do-membro.md) | aprovado |

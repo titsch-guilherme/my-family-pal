@@ -1161,14 +1161,16 @@
       "cenario": "C02",
       "titulo": "Filtrar por grupo muscular e equipamento",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
       "cenario": "C02",
       "titulo": "Filtrar por grupo muscular e equipamento",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
@@ -1205,14 +1207,16 @@
       "cenario": "C04",
       "titulo": "Nada encontrado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
       "cenario": "C04",
       "titulo": "Nada encontrado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
@@ -1227,7 +1231,8 @@
       "cenario": "C05",
       "titulo": "Escolher vários para o treino",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-adicionar-exercicios-ao-treino"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
@@ -1249,14 +1254,16 @@
       "cenario": "C01",
       "titulo": "Detalhe de um exercício base",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-002",
       "cenario": "C01",
       "titulo": "Detalhe de um exercício base",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-002",
@@ -1401,14 +1408,16 @@
       "cenario": "C03",
       "titulo": "Exercício base não é editável",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-004",
       "cenario": "C03",
       "titulo": "Exercício base não é editável",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-004",
@@ -1553,7 +1562,8 @@
       "cenario": "C01",
       "titulo": "Lista",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",
@@ -1575,14 +1585,16 @@
       "cenario": "C02",
       "titulo": "Sem objetivos",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",
       "cenario": "C02",
       "titulo": "Sem objetivos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",
@@ -1618,14 +1630,16 @@
       "cenario": "C01",
       "titulo": "Objetivo de peso",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
       "cenario": "C01",
       "titulo": "Objetivo de peso",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -1683,7 +1697,8 @@
       "cenario": "C04",
       "titulo": "Alvo igual ao valor atual",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -1726,14 +1741,16 @@
       "cenario": "C01",
       "titulo": "Andamento",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-003",
       "cenario": "C01",
       "titulo": "Andamento",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-003",
@@ -1942,7 +1959,8 @@
       "cenario": "C01",
       "titulo": "Responsável cria o objetivo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-007",
@@ -1964,7 +1982,8 @@
       "cenario": "C02",
       "titulo": "Aviso de saúde",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-007",
@@ -2007,7 +2026,8 @@
       "cenario": "C01",
       "titulo": "Registro válido",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2268,7 +2288,8 @@
       "cenario": "C01",
       "titulo": "Registro só no histórico",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-005",
@@ -2290,7 +2311,8 @@
       "cenario": "C02",
       "titulo": "Objetivo criado depois",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-005",
@@ -2433,7 +2455,8 @@
       "cenario": "C01",
       "titulo": "Avaliação de 3 dobras",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2454,7 +2477,8 @@
       "cenario": "C02",
       "titulo": "Avaliação de 7 dobras",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2475,7 +2499,8 @@
       "cenario": "C03",
       "titulo": "Circunferências",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2496,7 +2521,8 @@
       "cenario": "C04",
       "titulo": "Protocolo incompleto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2517,7 +2543,8 @@
       "cenario": "C05",
       "titulo": "Medida fora do limite",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2538,7 +2565,8 @@
       "cenario": "C06",
       "titulo": "Conta para os objetivos",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
@@ -2559,7 +2587,8 @@
       "cenario": "C01",
       "titulo": "Estimativa a partir de 3 dobras",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
@@ -2580,7 +2609,8 @@
       "cenario": "C02",
       "titulo": "Falta sexo ou data de nascimento",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
@@ -2601,7 +2631,8 @@
       "cenario": "C03",
       "titulo": "Perfil de saúde já preenchido",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
@@ -2622,7 +2653,8 @@
       "cenario": "C04",
       "titulo": "Dependente",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
@@ -2643,7 +2675,8 @@
       "cenario": "C05",
       "titulo": "Sempre estimado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-TREINO-001",
@@ -2672,14 +2705,16 @@
       "cenario": "C02",
       "titulo": "Sem treinos",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-TREINO-001",
       "cenario": "C02",
       "titulo": "Sem treinos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-TREINO-001",
@@ -2737,14 +2772,16 @@
       "cenario": "C01",
       "titulo": "Treino válido",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-novo-treino"
     },
     {
       "rf": "RF-SAU-TREINO-003",
       "cenario": "C01",
       "titulo": "Treino válido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-novo-treino"
     },
     {
       "rf": "RF-SAU-TREINO-003",
@@ -3552,5 +3589,5 @@
       "situacao": "a-cobrir"
     }
   ],
-  "atualizado": "2026-12-17"
+  "atualizado": "2026-12-18"
 }

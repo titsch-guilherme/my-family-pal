@@ -52,8 +52,14 @@ export const MIN_SEARCH_LENGTH = 2;
 export const normalize = (text: string): string =>
   text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 
+/**
+ * A name or a search text as the search compares them: normalized, with punctuation as a word break. "arroz," and
+ * "arroz, branco" search as "arroz" and "arroz branco", as the base catalog index already does word by word.
+ */
+export const searchText = (text: string): string => normalize(text).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
 export const matches = (food: FoodValues, needle: string): boolean =>
-  normalize(food.name).includes(needle) || (food.brand !== null && normalize(food.brand).includes(needle));
+  searchText(food.name).includes(needle) || (food.brand !== null && searchText(food.brand).includes(needle));
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const round2 = (n: number) => Math.round(n * 100) / 100;

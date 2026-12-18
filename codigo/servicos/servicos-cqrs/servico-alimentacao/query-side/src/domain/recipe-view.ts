@@ -2,7 +2,7 @@
 // command side's copy (values already derived from the ingredients, RN-ALI-RECEITA-004); here only the shape changes.
 
 import type { Macros } from './food-view.ts';
-import { normalize } from './food-view.ts';
+import { normalize, searchText } from './food-view.ts';
 
 export type Meal = 'breakfast' | 'lunch' | 'afternoon_snack' | 'dinner' | 'late_snack';
 
@@ -76,6 +76,6 @@ export const recipeItem = (r: RecipeRecord) => ({
 
 /** RN-ALI-RECEITA-008: by name, ignoring case and accents; no meal means every meal. */
 export const recipeMatches = (r: RecipeRecord, needle: string, meal: Meal | undefined) =>
-  (needle === '' || normalize(r.name).includes(needle)) && (meal === undefined || r.meals.includes(meal));
+  (needle === '' || searchText(r.name).includes(needle)) && (meal === undefined || r.meals.includes(meal));
 
 export const byRecipeName = (a: RecipeRecord, b: RecipeRecord) => normalize(a.name).localeCompare(normalize(b.name), 'pt-BR');

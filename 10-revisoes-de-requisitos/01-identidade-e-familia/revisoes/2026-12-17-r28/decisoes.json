@@ -1,0 +1,147 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-17-r28",
+  "gerado_em": "2026-12-17T22:09:10",
+  "exportado_em": "2026-12-18T03:12:34Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação da rodada inteira pela mensagem do Guilherme na thread (\"r28 aprovado\", 2026-12-18 03:12 UTC); arquivo montado a partir de itens.json",
+  "itens": {
+    "PQ:IDF-P-25": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "27429710b6334063",
+      "tipo": "PQ",
+      "id": "IDF-P-25",
+      "titulo": "Onde ficam o idioma e as unidades, e de quem são? (PQ-395; responde PQ-208 e PQ-211)"
+    },
+    "PQ:IDF-P-28": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2ca5048d735bbdc1",
+      "tipo": "PQ",
+      "id": "IDF-P-28",
+      "titulo": "O dependente com conta vinculada escolhe idioma e unidades? (PQ-398)"
+    },
+    "PQ:IDF-P-29": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "814825f658336f97",
+      "tipo": "PQ",
+      "id": "IDF-P-29",
+      "titulo": "O assistente muda o idioma e as unidades a pedido? (PQ-399)"
+    },
+    "PQ:IDF-P-32": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e9240264e2234b38",
+      "tipo": "PQ",
+      "id": "IDF-P-32",
+      "titulo": "A regra \"o que o app faz, o assistente também faz\" (IDF-P-29) tem exceções? (PQ-401)"
+    },
+    "RF:RF-IDF-MEMBRO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "daea5906474df9aa",
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-008",
+      "titulo": "Perfil de membro adulto"
+    },
+    "RF:RF-IDF-MEMBRO-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ae7d8fdff7de9219",
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-011",
+      "titulo": "Idioma do app escolhido pelo usuário"
+    },
+    "RF:RF-IDF-MEMBRO-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bf122086d3acd992",
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-012",
+      "titulo": "Unidades de medida do usuário (modos simples e granular)"
+    },
+    "CAP:cadastro-de-membros": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b90603f322e2e1a7",
+      "tipo": "CAP",
+      "id": "CAP-IDF-MEMBRO",
+      "titulo": "cadastro-de-membros"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "df91c34250636c3a",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "CT:RF-IDF-MEMBRO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0809e4dff5f309dc",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-008 · casos de teste",
+      "titulo": "Perfil de membro adulto"
+    },
+    "CT:RF-IDF-MEMBRO-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8295f818dd5ad744",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-011 · casos de teste",
+      "titulo": "Idioma do app escolhido pelo usuário"
+    },
+    "CT:RF-IDF-MEMBRO-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ac14c9283d6fddc3",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-012 · casos de teste",
+      "titulo": "Unidades de medida do usuário (modos simples e granular)"
+    },
+    "TELA:identidade-e-familia/Preferencias": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "13acab7c0159a51c",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Preferencias",
+      "titulo": "20. Preferências"
+    },
+    "TELA:identidade-e-familia/FamiliaAdaptativa": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0ebde563f3e3291b",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/FamiliaAdaptativa",
+      "titulo": "9. Família adaptativa: TabBar → NavigationRail → lista-detalhe"
+    },
+    "TELA:identidade-e-familia/InicioDependente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6a35252022f46420",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/InicioDependente",
+      "titulo": "13. Início do dependente com conta vinculada"
+    },
+    "TELA:identidade-e-familia/PerfilAdulto": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b56b3a4305d54ac9",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/PerfilAdulto",
+      "titulo": "7. Perfil de adulto (de outro e o próprio)"
+    },
+    "ADR:ADR-0082": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "86f046bf7c7bc69d",
+      "tipo": "ADR",
+      "id": "ADR-0082",
+      "titulo": "Idioma e unidades nas preferências do membro"
+    }
+  }
+}

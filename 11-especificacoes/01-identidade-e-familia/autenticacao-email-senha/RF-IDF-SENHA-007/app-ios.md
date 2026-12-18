@@ -7,7 +7,7 @@ rf: RF-IDF-SENHA-007
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 0a9d1abc7bed11b0
+base: 9ff7b1f84a81a5d3
 atualizado: 2026-12-17
 ---
 
@@ -27,7 +27,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r26 (2026-12-14) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | PerfilAdulto, TrocarSenha |
-| Componentes do design system em `3-aprovado` | ✅ | 10 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 11 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
 **Pronta.**
@@ -67,6 +67,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TrocarSenha | expanded | sem navegação | 2 (lado a lado) | — | — | o próprio |
 | TrocarSenha | large | sem navegação | 2 (lado a lado) | — | — | o próprio |
 
+- PerfilAdulto: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
@@ -78,6 +80,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Card | [Card/app-ios.md](../../../00-design-system/Card/app-ios.md) | 3-aprovado |
 | Field | [Field/app-ios.md](../../../00-design-system/Field/app-ios.md) | 3-aprovado |
 | IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
 | NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
 | Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
 | TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
@@ -90,7 +93,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | PerfilAdulto | `mfp-badge` | `success` | `MfpBadge` | ✓ |
 | PerfilAdulto | `mfp-banner` | `info` | `MfpBanner` | ✓ |
 | PerfilAdulto | `mfp-button` | `block`, `danger`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
-| PerfilAdulto | `mfp-card` | — | `MfpCard` | ✓ |
+| PerfilAdulto | `mfp-card` | `danger` | `MfpCard` | ✓ |
 | PerfilAdulto | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | PerfilAdulto | `mfp-field` | — | `MfpField` | ✓ |
 | PerfilAdulto | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
@@ -179,15 +182,16 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-SENHA-013` | `288683aa9569cb49` |
 | RN | `RN-IDF-SENHA-014` | `b968ff2343e43886` |
 | Contrato | `codigo/contratos/family/commands/ChangePassword.v1.json` | `f72f7049722544c7` |
-| Tela | `identidade-e-familia/PerfilAdulto` | `cef4b6dc3e53e052` |
+| Tela | `identidade-e-familia/PerfilAdulto` | `b56b3a4305d54ac9` |
 | Tela | `identidade-e-familia/TrocarSenha` | `1f41efc2dce10731` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -207,3 +211,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Field` (novo); Componente `IconButton` (novo); Componente `NavigationRail` (novo); Componente `Sheet` (novo); Componente `TopBar` (novo); Contrato `codigo/contratos/family/commands/ChangePassword.v1.json` (novo); RF `RF-IDF-SENHA-007` (a515b237→d0d3677e); Tela `identidade-e-familia/PerfilAdulto` (novo); Tela `identidade-e-familia/TrocarSenha` (novo) |
 | 2026-12-16 | base alterada | Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-17 | base alterada | Componente `Card` (b0220584→45548f54); Componente `ListItem` (novo); Tela `identidade-e-familia/PerfilAdulto` (cef4b6dc→b56b3a43) |

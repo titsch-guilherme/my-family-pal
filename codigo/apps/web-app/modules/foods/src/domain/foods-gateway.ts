@@ -18,6 +18,8 @@ export interface FoodsGateway {
   /** QRY-SearchFoods; without text it lists the catalog (DEC-071). */
   searchFoods(familyId: string, params: { readonly text?: string; readonly category?: string; readonly cursor?: string }, call?: Call): Promise<FoodPage>;
   getFood(familyId: string, foodId: string, call?: Call): Promise<FoodDetail>;
+  /** QRY-LookupFoodByBarcode: the family's or the base's food with the code; `canCreate` when nobody has it (DEC-741). */
+  lookupFoodByBarcode(familyId: string, barcode: string, call?: Call): Promise<{ readonly foodId: string | null; readonly canCreate: boolean }>;
   createFood(familyId: string, input: FoodInput): Promise<{ foodId: string }>;
   /** `defaultMeasure`: the portion picked on the detail (RF-ALI-ALIMENTO-004 C01); absent keeps the base item's. */
   addFoodToFamilyCatalog(familyId: string, baseFoodId: string, defaultMeasure?: NewMeasure): Promise<{ foodId: string }>;

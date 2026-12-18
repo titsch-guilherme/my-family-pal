@@ -27,6 +27,9 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
   page.setDefaultTimeout(30_000);
   const admin = await accounts.create('Ana Teste');
   const commands = watchCommands(page);
+  const cdp = await page.context().newCDPSession(page);
+  /** Every request takes 3 s more while on (Chromium's own network emulation; nothing is intercepted or changed). */
+  const slowNetwork = (on) => cdp.send('Network.emulateNetworkConditions', { offline: false, latency: on ? 3_000 : 0, downloadThroughput: -1, uploadThroughput: -1 });
 
   await test.step('conta vazia: família com um dependente e um treino de dois exercícios', async () => {
     await openSignIn(page, env);
@@ -125,6 +128,8 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await expect(title(page, 'Supino reto com barra')).toBeVisible();
     await page.getByRole('button', { name: 'Corrigir série 1' }).click();
     await page.getByRole('textbox', { name: 'Carga da série 1' }).fill('65');
+    // A slow network, as in a gym: the correction stays on its way while the person moves on and leaves (DEC-644).
+    await slowNetwork(true);
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(sets(page).nth(1)).toContainText('65');
     await expect(page.getByRole('button', { name: 'Corrigir série 1' })).toBeVisible();
@@ -134,6 +139,14 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
 
   await test.step('sair e voltar: o treino em andamento continua de onde parou, também depois de recarregar', async () => {
     await page.getByRole('link', { name: /^Sair da execução/ }).click();
+    // Out of the execution, with the correction still on its way: the browser asks before reloading, and staying keeps it.
+    const asked = page.waitForEvent('dialog');
+    const reload = page.reload().catch(() => undefined);
+    const leave = await asked;
+    expect(leave.type()).toBe('beforeunload');
+    await leave.dismiss();
+    await reload;
+    await slowNetwork(false);
     const ongoing = page.getByRole('status').filter({ hasText: 'Treino em andamento' });
     await expect(ongoing).toContainText(/Treino A · 1 de 2 exercícios · começou às \d{1,2}:\d{2}/);
     // The changes go to the service one after the other, after the screen shows them: reload only when the last one

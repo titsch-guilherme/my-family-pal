@@ -1,5 +1,5 @@
 {
- "descricao": "O que capturar para provar visualmente o módulo 02, um item por estado de protótipo (81). Mesmo formato do roteiro do módulo 01. `criterios` liga a captura ao cenário do RF (`C03`, ou `RF-…:C03` quando o item prova mais de um RF); os cenários sem estado próprio estão em `cenarios_sem_estado` da config.json, com o motivo. `web.rota` segue a proposta de módulos da spec (diário, metas e restrições em `foods`); `web.passos` entra com a implementação do web, que abre caminho (regra 22). O leitor de código de barras só existe nos apps. Dados sempre sintéticos: `01-requisitos-funcionais/_artefatos/dados-de-exemplo/02-alimentacao.json`.",
+ "descricao": "O que capturar para provar visualmente o módulo 02, um item por estado de protótipo (81). Mesmo formato do roteiro do módulo 01. `criterios` liga a captura ao cenário do RF (`C03`, ou `RF-…:C03` quando o item prova mais de um RF); os cenários sem estado próprio estão em `cenarios_sem_estado` da config.json, com o motivo. `web.rota` segue a proposta de módulos da spec (diário, metas e restrições em `foods`); `web.passos` entra com a implementação do web, que abre caminho (regra 22). O leitor pela câmera só existe nos apps; o web digita o código (DEC-741). Dados sempre sintéticos: `01-requisitos-funcionais/_artefatos/dados-de-exemplo/02-alimentacao.json`.",
  "capturas": [
   {
    "id": "adicionar-alimento-busca",
@@ -65,6 +65,9 @@
      },
      {
       "pausa": 600
+     },
+     {
+      "desfocar": true
      }
     ],
     "tamanhos": [
@@ -93,7 +96,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
       "clicar": "Favoritos"
@@ -125,8 +128,11 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
+     {
+      "clicar": "Favoritos"
+     },
      {
       "clicar": "Escolher Iogurte natural integral"
      },
@@ -135,6 +141,9 @@
      },
      {
       "clicar": "Escolhidos (2)"
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -163,13 +172,22 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
+     {
+      "clicar": "Favoritos"
+     },
      {
       "clicar": "Escolher Iogurte natural integral"
      },
      {
       "clicar": "Escolher Granola"
+     },
+     {
+      "clicar": "Escolhidos (2)"
+     },
+     {
+      "topo": true
      },
      {
       "clicar": "Voltar"
@@ -202,13 +220,19 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
-      "clicar": "Escolher Maçã"
+      "clicar": "Favoritos"
      },
      {
-      "clicar": "Registrar 1"
+      "clicar": "Escolher Iogurte natural integral"
+     },
+     {
+      "clicar": "Escolher Granola"
+     },
+     {
+      "clicar": "Registrar 2 itens"
      },
      {
       "pausa": 800
@@ -288,6 +312,9 @@
      },
      {
       "pausa": 600
+     },
+     {
+      "desfocar": true
      }
     ],
     "tamanhos": [
@@ -445,7 +472,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
       "preencher": {
@@ -513,10 +540,78 @@
    ],
    "descricao": "Digitar o código (web e sem câmera)",
    "plataformas": [
+    "web",
     "and",
     "ios"
    ],
-   "como_chegar": "AdicionarAlimento, estado `digitarCodigo` do protótipo: Digitar o código (web e sem câmera)"
+   "como_chegar": "AdicionarAlimento, estado `digitarCodigo` do protótipo: Digitar o código (web e sem câmera)",
+   "web": {
+    "rota": "diary/barcode?from=diary&meal=afternoon_snack",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Código de barras",
+       "valor": "7891000100103"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Digitar o código",
+       "exato": true
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   }
+  },
+  {
+   "id": "adicionar-alimento-codigo-invalido",
+   "tela": "AdicionarAlimento",
+   "estado": "codigoInvalido",
+   "rfs": [
+    "RF-ALI-ALIMENTO-002"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-002:C04"
+   ],
+   "descricao": "Código inválido",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "como_chegar": "AdicionarAlimento, estado `codigoInvalido` do protótipo: Código inválido",
+   "web": {
+    "rota": "diary/barcode?from=diary&meal=afternoon_snack",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Código de barras",
+       "valor": "12345"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Buscar",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 400
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   }
   },
   {
    "id": "adicionar-alimento-nao-encontrado",
@@ -532,10 +627,37 @@
    ],
    "descricao": "Código não encontrado",
    "plataformas": [
+    "web",
     "and",
     "ios"
    ],
-   "como_chegar": "AdicionarAlimento, estado `naoEncontrado` do protótipo: Código não encontrado"
+   "como_chegar": "AdicionarAlimento, estado `naoEncontrado` do protótipo: Código não encontrado",
+   "web": {
+    "rota": "diary/barcode?from=diary&meal=afternoon_snack",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Código de barras",
+       "valor": "7891000100103"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Buscar",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 600
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   }
   },
   {
    "id": "adicionar-alimento-calorias-rapidas",
@@ -555,10 +677,25 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
       "clicar": "Calorias rápidas"
+     },
+     {
+      "preencher": {
+       "campo": "Calorias",
+       "valor": "300"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Descrição (opcional)",
+       "valor": "Festa na escola"
+      }
+     },
+     {
+      "clicar": "Para quando não dá para achar o alimento"
      }
     ],
     "tamanhos": [
@@ -732,6 +869,83 @@
    "como_chegar": "Alimentos, estado `detalheFamilia` do protótipo: Alimento da família, com alérgenos"
   },
   {
+   "id": "alimentos-detalhe-sem-alergenos",
+   "tela": "Alimentos",
+   "estado": "detalheSemAlergenos",
+   "rfs": [
+    "RF-ALI-RESTRICAO-005"
+   ],
+   "criterios": [
+    "RF-ALI-RESTRICAO-005:C03"
+   ],
+   "descricao": "Alimento da família sem alérgenos informados",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "como_chegar": "Alimentos, estado `detalheSemAlergenos` do protótipo: cadastrar \"Bolo de fubá da tia\" sem alérgenos e abrir",
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Bolo de fubá da tia"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Calorias",
+       "valor": "340"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Carboidrato",
+       "valor": "52"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína",
+       "valor": "5"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura",
+       "valor": "12"
+      }
+     },
+     {
+      "tecla": "Enter"
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "clicar": {
+       "texto": "Bolo de fubá da tia",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Alérgenos não informados"
+     },
+     {
+      "pausa": 4500
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   }
+  },
+  {
    "id": "alimentos-acoes",
    "tela": "Alimentos",
    "estado": "acoes",
@@ -840,6 +1054,71 @@
     ]
    },
    "como_chegar": "Alimentos, estado `criar` do protótipo: Cadastrar alimento por 100 g ou 100 mL"
+  },
+  {
+   "id": "alimentos-criar-erro",
+   "tela": "Alimentos",
+   "estado": "criarErro",
+   "rfs": [
+    "RF-ALI-ALIMENTO-005"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-005:C02"
+   ],
+   "descricao": "Cadastro com dado obrigatório em branco",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Bolo de fubá da tia"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Calorias",
+       "valor": "340"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Carboidrato",
+       "valor": "52"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura",
+       "valor": "12"
+      }
+     },
+     {
+      "tecla": "Enter"
+     },
+     {
+      "esperar": "Informe o valor em gramas."
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `criarErro` do protótipo: cadastro com a proteína em branco"
   },
   {
    "id": "alimentos-criar-porcao",
@@ -1330,6 +1609,9 @@
       "esperar": "Rascunho. Ajuste o que quiser"
      },
      {
+      "pausa": 4500
+     },
+     {
       "clicar": {
        "texto": "Aprovar",
        "exato": true
@@ -1462,6 +1744,9 @@
      },
      {
       "clicar": "Quinta, 10"
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -1594,6 +1879,31 @@
     ]
    },
    "como_chegar": "Diario, estado `hoje` do protótipo: Hoje, com meta"
+  },
+  {
+   "id": "diario-vazio",
+   "tela": "Diario",
+   "estado": "vazio",
+   "rfs": [
+    "RF-ALI-DIARIO-001"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-001:C04"
+   ],
+   "descricao": "Dia sem registros",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "diary?persona=dia-vazio",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `vazio` do protótipo: dia sem registros (persona `dia-vazio` no web local)"
   },
   {
    "id": "diario-menu-add",
@@ -2067,6 +2377,33 @@
    "como_chegar": "Diario, estado `lia` do protótipo: Diário do dependente, sem meta, aviso de alergia"
   },
   {
+   "id": "diario-lia-propria",
+   "tela": "Diario",
+   "estado": "liaPropria",
+   "rfs": [
+    "RF-ALI-DIARIO-011"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-011:C03"
+   ],
+   "descricao": "Dependente com conta no próprio diário, sem seletor de membro",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "como_chegar": "Diario, estado `liaPropria` do protótipo: Lia entra com a própria conta",
+   "web": {
+    "rota": "diary?persona=dependente",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   }
+  },
+  {
    "id": "diario-sem-conexao",
    "tela": "Diario",
    "estado": "semConexao",
@@ -2330,7 +2667,21 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/targets?member=lia",
+    "rota": "diary/targets/edit?member=lia",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Proteína",
+       "valor": "30"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -2339,6 +2690,57 @@
     ]
    },
    "como_chegar": "MetaNutricional, estado `dependente` do protótipo: Meta do dependente"
+  },
+  {
+   "id": "meta-nutricional-dependente-propria",
+   "tela": "MetaNutricional",
+   "estado": "gramas",
+   "rfs": [
+    "RF-ALI-MACRO-002"
+   ],
+   "criterios": [
+    "RF-ALI-MACRO-002:C03"
+   ],
+   "descricao": "Dependente com conta vinculada altera a própria meta",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "diary/targets/edit?persona=dependente",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Carboidrato",
+       "valor": "250"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína",
+       "valor": "140"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura",
+       "valor": "70"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `gramas` do protótipo: a dependente com conta vinculada vê o mesmo formulário da própria meta (persona `dependente` no web local)"
   },
   {
    "id": "meta-nutricional-outro-adulto",
@@ -2750,7 +3152,8 @@
     "RF-ALI-RESTRICAO-002"
    ],
    "criterios": [
-    "RF-ALI-RESTRICAO-001:C03"
+    "RF-ALI-RESTRICAO-001:C03",
+    "RF-ALI-RESTRICAO-002:C03"
    ],
    "descricao": "Restrições do membro",
    "plataformas": [
@@ -2788,6 +3191,11 @@
    ],
    "web": {
     "rota": "diary/restrictions/diet",
+    "passos": [
+     {
+      "clicar": "Vegetariana"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -2805,7 +3213,8 @@
     "RF-ALI-RESTRICAO-002"
    ],
    "criterios": [
-    "C01"
+    "C01",
+    "RF-ALI-RESTRICAO-002:C02"
    ],
    "descricao": "Alergias e intolerâncias do catálogo",
    "plataformas": [
