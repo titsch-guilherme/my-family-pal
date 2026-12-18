@@ -93,9 +93,8 @@
       "cenario": "C01",
       "titulo": "Criar e voltar",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "01-navegacao-e-dados",
-      "nota": "A jornada do celular já tem o passo (PR titsch-guilherme/my-family-pal#266); falta rodá-la no emulador."
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
     },
     {
       "rf": "RF-APP-DADOS-006",
@@ -455,8 +454,7 @@
       "cenario": "C01",
       "titulo": "Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "nota": "A jornada do celular já tem o passo (PR titsch-guilherme/my-family-pal#266); falta rodá-la no emulador.",
+      "situacao": "coberto",
       "jornada": "01-navegacao-e-dados"
     },
     {
@@ -552,9 +550,8 @@
       "cenario": "C02",
       "titulo": "Ação principal com o teclado aberto",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "01-navegacao-e-dados",
-      "nota": "A jornada do celular já tem o passo (PR titsch-guilherme/my-family-pal#266); falta rodá-la no emulador."
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
     },
     {
       "rf": "RF-APP-TELA-001",
@@ -578,9 +575,8 @@
       "cenario": "C01",
       "titulo": "Arrastar para fechar",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "01-navegacao-e-dados",
-      "nota": "A jornada do celular já tem o passo (PR titsch-guilherme/my-family-pal#266); falta rodá-la no emulador."
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
     },
     {
       "rf": "RF-APP-TELA-002",

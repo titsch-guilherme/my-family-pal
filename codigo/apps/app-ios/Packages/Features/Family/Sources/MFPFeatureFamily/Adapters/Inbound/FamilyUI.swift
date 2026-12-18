@@ -167,10 +167,12 @@ struct ToastOverlay: ViewModifier {
                         Text(toast)
                             .font(MfpFont.bodySm)
                             .foregroundStyle(MfpColor.bgApp)
-                            .padding(MfpSpace.s3)
+                            .padding(.horizontal, MfpSpace.s3)
+                            .padding(.vertical, 14)
                             .background(MfpColor.textPrimary, in: .rect(cornerRadius: MfpRadius.md))
+                            .shadow(color: .black.opacity(0.12), radius: 6, y: 4)
                             .padding(MfpSpace.s4)
-                            .padding(.bottom, max((docks?.height ?? 0) - MfpSpace.s2, 0))
+                            .padding(.bottom, max((docks?.height ?? 0) - 6, 0))
                     }
                 }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
