@@ -57,7 +57,7 @@ export function RecipesListPage() {
   if (context.isError || search.isError || !context.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void (context.isError ? context.refetch() : search.refetch())}>{t.common.retry}</Button>} />
+        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void (context.isError || !context.data ? context.refetch() : search.refetch())}>{t.common.retry}</Button>} />
       </Screen>
     );
   }
