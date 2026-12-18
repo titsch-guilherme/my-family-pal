@@ -2783,7 +2783,8 @@
    "tela": "MetaNutricional",
    "estado": "outroAdulto",
    "rfs": [
-    "RF-ALI-MACRO-003"
+    "RF-ALI-MACRO-003",
+    "RF-ALI-MACRO-012"
    ],
    "criterios": [
     "RF-ALI-MACRO-012:C02"
