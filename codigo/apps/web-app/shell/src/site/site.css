@@ -3,3 +3,10 @@
 .mfp-consent-dock .mfp-banner { box-shadow: var(--mfp-shadow-overlay); background-color: var(--mfp-bg-surface-raised); background-image: linear-gradient(var(--_bg), var(--_bg)); }
 .mfp-consent-dock .mfp-checkbox { align-items: flex-start; margin-top: var(--mfp-space-2); }
 @media (min-width: 600px) { .mfp-consent-dock { right: auto; left: 24px; bottom: 24px; width: min(var(--mfp-size-form-max), calc(100% - 48px)); } }
+
+/* Brand fonts at the optical size the approved app prototypes draw (they load Google's Fraunces and DM Sans without the
+   opsz axis, an instance at opsz 14): with optical sizing the variable files set large titles narrower, and
+   "Pão de queijo da vó" fitted on one line where the prototype wraps it. The landing prototypes load the opsz axis and
+   keep optical sizing. On every element and !important: the `font` shorthand of the components resets
+   font-variation-settings, and nothing else in the web-app sets it. */
+*, ::before, ::after { font-variation-settings: 'opsz' 14 !important; }
