@@ -207,7 +207,8 @@
       "cenario": "C01",
       "titulo": "Trocar a receita",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-004",
