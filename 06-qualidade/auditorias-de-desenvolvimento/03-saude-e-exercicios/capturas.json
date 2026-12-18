@@ -1636,8 +1636,8 @@
       "descricao": "Fora do app: Live Activity e notificação fixa, só mobile",
       "roteiro": "execucao-treino-segundo-plano",
       "dados": "app com adaptadores simulados",
-      "sha": "da9ac7a82",
-      "capturado_em": "2026-12-18T17:27:37",
+      "sha": "94274ebd2",
+      "capturado_em": "2026-12-18T18:00:06",
       "origem": "maestro"
     },
     {
@@ -9563,8 +9563,8 @@
       "descricao": "Fora do app: Live Activity e notificação fixa, só mobile",
       "roteiro": "execucao-treino-segundo-plano",
       "dados": "app com adaptadores simulados",
-      "sha": "da9ac7a82",
-      "capturado_em": "2026-12-18T17:49:52",
+      "sha": "94274ebd2",
+      "capturado_em": "2026-12-18T18:01:52",
       "origem": "maestro"
     },
     {
@@ -25144,5 +25144,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T17:49:52"
+  "atualizado": "2026-12-18T18:01:52"
 }
