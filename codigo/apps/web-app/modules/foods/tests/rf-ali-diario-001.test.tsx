@@ -44,4 +44,15 @@ describe('RF-ALI-DIARIO-001 Ver o diário do dia', () => {
     expect(within(breakfast).queryAllByRole('listitem')).toHaveLength(0);
     expect(within(breakfast).getByRole('link', { name: 'Adicionar' })).toBeTruthy();
   });
+
+  it('[RF-ALI-DIARIO-001] C01 meta em gramas sem todos os macros: o resumo mostra o restante de cada macro, sem pedir meta (DIV-214, RN-ALI-DIARIO-003)', async () => {
+    const state = createFakeFoodsState();
+    state.diary.targets.guilherme = { targets: { mode: 'grams', kcal: null, carbsG: 200, proteinG: 120, fatG: null, origin: 'manual' }, history: [] };
+    await renderFoods('/diary', { state });
+    const text = await summaryText();
+    expect(text).not.toContain('Defina uma meta');
+    expect(text).toMatch(/Carboidrato.*\/ 200 g/);
+    expect(text).toMatch(/Proteína.*\/ 120 g/);
+    expect(screen.getByRole('link', { name: 'Ajustar meta' })).toBeTruthy();
+  });
 });
