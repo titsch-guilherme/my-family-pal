@@ -10,6 +10,7 @@ import type { RemoteRegistry } from '../remotes/remote-registry.ts';
 import { RemoteRoutes } from '../remotes/RemoteRoutes.tsx';
 import { CustomizeNavigationPage } from '../navigation/CustomizeNavigationPage.tsx';
 import { MemberPreferencesSync } from '../navigation/preferences-sync.tsx';
+import { useAccountLanguage } from '../navigation/account-language.ts';
 import { ConsentNotice } from '../site/ConsentNotice.tsx';
 import type { ConsentStore } from '@mfp/web-consent';
 import type { SiteLocale } from '@mfp/web-navigation';
@@ -68,6 +69,8 @@ export function App(props: {
   readonly locale: SiteLocale;
   readonly consentStore: ConsentStore;
 }) {
+  // The account's language (RF-IDF-MEMBRO-011): a change renders the routes again, so every text follows it at once.
+  const language = useAccountLanguage(props.locale);
   return (
     <ThemeProvider>
       <SheetTextsProvider value={t.sheet}>
@@ -75,8 +78,8 @@ export function App(props: {
           <BrowserRouter basename={props.basePath.replace(/\/$/, '')}>
             <PageViewTracker />
             <MemberPreferencesSync />
-            <AppRoutes />
-            <ConsentNotice store={props.consentStore} locale={props.locale} />
+            <AppRoutes key={language} />
+            <ConsentNotice store={props.consentStore} locale={language} />
           </BrowserRouter>
         </RemoteRegistryProvider>
       </SheetTextsProvider>

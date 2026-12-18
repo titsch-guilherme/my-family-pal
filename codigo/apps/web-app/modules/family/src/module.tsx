@@ -11,6 +11,7 @@ import { CreateFamilyPage } from './adapters/inbound/ui/CreateFamilyPage.tsx';
 import { FamilyBadgeEffect } from './adapters/inbound/ui/FamilyBadge.tsx';
 import { FamilyPage } from './adapters/inbound/ui/FamilyPage.tsx';
 import { MemberPage } from './adapters/inbound/ui/MemberPage.tsx';
+import { PreferencesPage } from './adapters/inbound/ui/PreferencesPage.tsx';
 import { AboutDependenciesProvider } from './di/about-dependencies.tsx';
 import { FamilyDependenciesProvider } from './di/family-dependencies.tsx';
 import { t } from './adapters/inbound/ui/texts.ts';
@@ -41,6 +42,8 @@ const familyModule: FeatureModule<'family'> = {
       element: layout,
       children: [
         { path: 'create', element: <CreateFamilyPage /> },
+        // Preferências (TELA-IDF-PREFERENCIAS): its own screen, with or without a family (IDF-P-25, IDF-P-28).
+        { path: 'preferences', element: <PreferencesPage /> },
         {
           element: <FamilyPage />,
           children: [

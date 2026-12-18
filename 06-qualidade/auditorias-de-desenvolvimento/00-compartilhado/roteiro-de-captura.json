@@ -153,19 +153,19 @@
       "criterios": [
         "C04"
       ],
-      "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
+      "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "plataformas": [
         "web",
         "and",
         "ios"
       ],
       "web": {
-        "rota": "family/members/m-guilherme",
+        "rota": "family/preferences",
         "tamanhos": [
           "compact"
         ]
       },
-      "como_chegar": "Família → próprio perfil (Seu perfil) → Personalizar navegação no fim"
+      "como_chegar": "Família → próprio perfil (Seu perfil) → Preferências → Personalizar navegação"
     },
     {
       "id": "dados-guardado",
@@ -711,6 +711,9 @@
             "clicar": "Guilherme (você)"
           },
           {
+            "clicar": "Preferências"
+          },
+          {
             "clicar": "Personalizar navegação"
           },
           {
@@ -721,10 +724,13 @@
           },
           {
             "clicar": "Voltar"
+          },
+          {
+            "clicar": "Voltar"
           }
         ]
       },
-      "como_chegar": "Personalizar navegação → mudar a ordem → Salvar"
+      "como_chegar": "Seu perfil → Preferências → Personalizar navegação → mudar a ordem → Salvar"
     },
     {
       "id": "tela-formulario",

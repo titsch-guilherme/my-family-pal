@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-CONVITE-003
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # RF-IDF-CONVITE-003 — Membro pendente após compartilhar

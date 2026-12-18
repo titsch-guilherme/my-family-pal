@@ -11,6 +11,7 @@ import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
 import { badgeOf, inviteOf, viewerOf, type MemberItem, type PendingInvite, type Viewer } from '../../../domain/family.ts';
 import { forgetAddMemberDraft } from './add-member-draft.ts';
 import { AboutEntry, usePrefetchLicenses } from './AboutPage.tsx';
+import { PreferencesEntry } from './PreferencesPage.tsx';
 import { useDataScreen } from './data-screen.tsx';
 import { NameDialog } from './dialogs.tsx';
 import { EditIcon, PeopleIcon, PlusIcon } from './icons.tsx';
@@ -259,6 +260,7 @@ export function FamilyPage() {
             <section className="mfp-list-detail__list" aria-label={t.family.listLabel}>
               {members.isPending ? null : data.status}
               {listBody}
+              {viewer.isDependent ? <PreferencesEntry /> : null}
               <AboutEntry />
             </section>
             <section className="mfp-list-detail__detail">
@@ -277,6 +279,7 @@ export function FamilyPage() {
       <Screen className="mfp-list-detail__list" aria-labelledby="family-title" topBar={topBar} dock={dock}>
         {members.isPending ? null : data.status}
         {listBody}
+        {viewer.isDependent ? <PreferencesEntry /> : null}
         <AboutEntry />
       </Screen>
       <section className="mfp-list-detail__detail">{detail ? <Outlet /> : null}</section>

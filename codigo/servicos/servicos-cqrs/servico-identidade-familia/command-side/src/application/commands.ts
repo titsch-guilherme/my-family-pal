@@ -179,9 +179,12 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         output: (result) => ({ aggregateId: result.userId, result }),
       }),
 
-    /** CMD-UpdateMyPreferences (ADR-0070): the account owner only, never the assistant (`x-assistant.exposed: false`). */
+    /**
+     * CMD-UpdateMyPreferences (ADR-0070): the account owner only, by themself or through the assistant
+     * (`update_my_preferences`, ADR-0082 §4); always their own account, never another member's.
+     */
     updateMyPreferences: (envelope: CommandEnvelope, body: PreferencesUpdate) => {
-      if (envelope.actor.type !== 'user') {
+      if (envelope.actor.type !== 'user' && envelope.actor.type !== 'assistant') {
         throw new ForbiddenError('Preferences are changed by the user themself.', 'user-required');
       }
       return run(deps, envelope, {
