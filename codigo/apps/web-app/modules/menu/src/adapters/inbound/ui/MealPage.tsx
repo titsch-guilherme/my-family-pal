@@ -14,7 +14,7 @@ import { SearchIcon, WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
 import { FamilyMealCard } from './menu-view.tsx';
 import { t } from './texts.ts';
-import { useMenuAction, useMenuContext, useRecipeInfo, useRecipeOptions, useRestrictions, useWeekParams, useWeeklyMenu } from './use-menu.ts';
+import { useMenuAction, useMenuContext, useRememberSavedServings, useRecipeInfo, useRecipeOptions, useRestrictions, useWeekParams, useWeeklyMenu } from './use-menu.ts';
 
 /** RN-ALI-RESTRICAO-006: "Contém leite: atenção à intolerância à lactose de Guilherme", per member who eats the meal. */
 export function restrictionWarnings(recipe: RecipeInfo | undefined, restrictions: ReadonlyArray<MemberRestrictions>, context: MenuContext, diets = true): string[] {
@@ -68,6 +68,7 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
   const gateway = useMenuGateway();
   const snackbar = useSnackbar();
   const action = useMenuAction();
+  const remember = useRememberSavedServings();
   const [recipeId, setRecipeId] = useState(meal.recipeId);
   const served = () => Object.fromEntries(context.members.map((m) => [m.memberId, servingText(servingOf(meal, m.memberId))]));
   const [texts, setTexts] = useState<Record<string, string>>(served);
@@ -106,6 +107,7 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
       gateway.updateMeal(context.familyId, menuId, { date: meal.date, meal: meal.meal, ...(recipeId !== meal.recipeId ? { recipeId } : {}), ...(changed.length ? { servings: changed } : {}) }),
     );
     if (done.ok) {
+      if (changed.length) remember(context.familyId, meal, changed);
       snackbar({ text: t.menu.mealSaved });
       void navigate(back);
     }

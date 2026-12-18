@@ -73,4 +73,27 @@ describe('RF-ALI-CARDAPIO-004 Ajustar uma refeição', () => {
     await waitFor(() => expect(((screen.getByLabelText('Marina')) as HTMLInputElement).value).toBe('1,5'));
     expect(((screen.getByLabelText('Lia')) as HTMLInputElement).value).toBe('0,5');
   });
+
+  it('[RF-ALI-CARDAPIO-004] C02 reabrir logo depois de salvar mostra a porção salva, ajustada à mão, antes da projeção (DIV-207)', async () => {
+    const state = await stateWithDraft();
+    const fake = createFakeMenuGateway(state);
+    // The read side lags: every read still has the portion of before the save.
+    const before = structuredClone(state.menus[NEXT_WEEK]!);
+    const h = await renderMenu(adjust, {
+      state,
+      gateway: { getWeeklyMenu: async (familyId, weekStart, call) => (weekStart === NEXT_WEEK ? structuredClone(before) : fake.getWeeklyMenu(familyId, weekStart, call)) },
+    });
+    fireEvent.change(await screen.findByLabelText('Marina'), { target: { value: '1,5' } });
+    await click('Salvar');
+    await waitFor(() => expect(h.location()).toBe(`/menu?week=${NEXT_WEEK}&day=${WED}`));
+    const open = await waitFor(() => {
+      const a = [...document.querySelectorAll<HTMLAnchorElement>('a[href*="/menu/meal"]')].find((x) => x.href.includes(`date=${WED}`) && x.href.includes('meal=dinner'));
+      expect(a).toBeTruthy();
+      return a!;
+    });
+    fireEvent.click(open);
+    const marina = (await screen.findByLabelText('Marina')) as HTMLInputElement;
+    await waitFor(() => expect(marina.value).toBe('1,5'));
+    expect(screen.getByText('ajustada à mão')).toBeTruthy();
+  });
 });
