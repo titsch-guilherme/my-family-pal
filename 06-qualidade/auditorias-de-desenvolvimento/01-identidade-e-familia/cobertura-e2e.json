@@ -848,6 +848,27 @@
       "jornada": "02-administrar-a-familia"
     },
     {
+      "rf": "RF-IDF-MEMBRO-008",
+      "cenario": "C03",
+      "titulo": "Zona de perigo separa as ações que apagam ou tiram o acesso",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-008",
+      "cenario": "C03",
+      "titulo": "Zona de perigo separa as ações que apagam ou tiram o acesso",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-008",
+      "cenario": "C03",
+      "titulo": "Zona de perigo separa as ações que apagam ou tiram o acesso",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-IDF-MEMBRO-009",
       "cenario": "C01",
       "titulo": "Adulto edita o próprio nome",
@@ -953,6 +974,125 @@
       "situacao": "a-cobrir",
       "jornada": "03-convites-entre-duas-contas",
       "nota": "O pedido ao assistente entra na jornada do módulo do assistente."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-011",
+      "cenario": "C02",
+      "titulo": "Escolher o idioma no Android e no web",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-011",
+      "cenario": "C02",
+      "titulo": "Escolher o idioma no Android e no web",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-011",
+      "cenario": "C04",
+      "titulo": "Escolha vale nos outros aparelhos que não têm escolha própria",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-011",
+      "cenario": "C04",
+      "titulo": "Escolha vale nos outros aparelhos que não têm escolha própria",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-011",
+      "cenario": "C07",
+      "titulo": "Dependente com conta vinculada escolhe o próprio idioma",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-011",
+      "cenario": "C07",
+      "titulo": "Dependente com conta vinculada escolhe o próprio idioma",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-011",
+      "cenario": "C08",
+      "titulo": "Assistente muda o idioma a pedido",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-012",
+      "cenario": "C02",
+      "titulo": "Modo simples",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-012",
+      "cenario": "C02",
+      "titulo": "Modo simples",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-012",
+      "cenario": "C02",
+      "titulo": "Modo simples",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-012",
+      "cenario": "C03",
+      "titulo": "Modo granular",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-012",
+      "cenario": "C03",
+      "titulo": "Modo granular",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-012",
+      "cenario": "C03",
+      "titulo": "Modo granular",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-012",
+      "cenario": "C04",
+      "titulo": "Mudar a unidade não muda o valor guardado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-012",
+      "cenario": "C04",
+      "titulo": "Mudar a unidade não muda o valor guardado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-012",
+      "cenario": "C04",
+      "titulo": "Mudar a unidade não muda o valor guardado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-012",
+      "cenario": "C07",
+      "titulo": "Assistente muda as unidades a pedido",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-IDF-CONVITE-001",
@@ -2379,5 +2519,5 @@
       "jornada": "04-sobre-o-app"
     }
   ],
-  "atualizado": "2026-12-14"
+  "atualizado": "2026-12-18"
 }

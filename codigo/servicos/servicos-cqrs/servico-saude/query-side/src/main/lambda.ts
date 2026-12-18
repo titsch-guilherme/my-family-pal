@@ -1,4 +1,5 @@
 import awsLambdaFastify from '@fastify/aws-lambda';
+import { LAMBDA_OPTIONS } from '@mfp/service-kit';
 import { buildApp } from './app.ts';
 import { loadConfig } from './config.ts';
 import { createContainer } from './container.ts';
@@ -8,4 +9,4 @@ import { resolveSecretVariables } from '@mfp/service-kit/secrets';
 // `request.awsLambda` expõe as claims do autorizador JWT ao plugin de autenticação do service-kit.
 const app = buildApp(await createContainer(loadConfig(await resolveSecretVariables(process.env))));
 
-export const handler = awsLambdaFastify(app);
+export const handler = awsLambdaFastify(app, LAMBDA_OPTIONS);
