@@ -59,11 +59,11 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 16 | RF-IDF-MEMBRO-002 | Perfil do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-002/web-app.md) | a atualizar | pronta |  |
 | 17 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-006/web-app.md) | a atualizar | pronta |  |
 | 18 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-007/web-app.md) | a atualizar | pronta |  |
-| 19 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-008/web-app.md) | a atualizar | pronta |  |
+| 19 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-008/web-app.md) | implementada | pronta | thread de configuração do 01 |
 | 20 | RF-IDF-MEMBRO-009 | Editar nome de exibição | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-009/web-app.md) | a atualizar | pronta |  |
 | 21 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/web-app.md) | a atualizar | pronta |  |
-| 22 | RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-011/web-app.md) | a fazer | pronta |  |
-| 23 | RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-012/web-app.md) | a fazer | pronta |  |
+| 22 | RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-011/web-app.md) | implementada | pronta | thread de configuração do 01 |
+| 23 | RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-012/web-app.md) | implementada | pronta | thread de configuração do 01 |
 | 24 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | [spec](../convites/RF-IDF-CONVITE-001/web-app.md) | a atualizar | pronta |  |
 | 25 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/web-app.md) | a atualizar | pronta |  |
 | 26 | RF-IDF-CONVITE-006 | Compartilhar de novo um convite pendente | [spec](../convites/RF-IDF-CONVITE-006/web-app.md) | a atualizar | pronta |  |
