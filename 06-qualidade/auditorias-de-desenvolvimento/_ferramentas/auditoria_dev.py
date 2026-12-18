@@ -1553,6 +1553,77 @@ def _mudou_desde(sha: str, pastas: tuple, fora: tuple = ()) -> bool:
     return bool(git("status", "--porcelain", "--untracked-files=normal", "--", *pastas).strip())
 
 
+# Portão de código (DEC-731): a captura só envelhece com o que o próprio PR mudou depois dela. O que veio da `main` ao
+# trazê-la já entrou com as capturas do PR que o mudou. `None` fora do portão de código (o de qualidade cobra tudo).
+BASE_DO_PR: str | None = None
+# Itens do roteiro que o portão de código achou sem captura ou com captura velha: (módulo, plataforma) -> ids.
+A_REFAZER: dict[tuple[str, str], set[str]] = {}
+
+
+def _arquivos_mudados(ref: str, pastas: list[str]) -> set[str] | None:
+    """Arquivos das `pastas` que diferem entre `ref` e a worktree, com os ainda sem commit. `None` se o git não acha `ref`."""
+    r = subprocess.run(["git", "diff", "--name-only", "--no-renames", ref, "--", *pastas], cwd=R, capture_output=True, text=True)
+    if r.returncode != 0:
+        return None
+    soltos = git("ls-files", "--others", "--exclude-standard", "--", *pastas).splitlines()
+    return set(r.stdout.splitlines()) | set(soltos)
+
+
+@functools.lru_cache(maxsize=None)
+def _mudou_no_pr(sha: str, base: str, pastas: tuple, fora: tuple = ()) -> bool:
+    """True se um arquivo das `pastas` mudou depois de `sha` **e** foi mudado pelo PR (desde `base`)."""
+    if not sha:
+        return True
+    pastas = [p for p in pastas if os.path.exists(os.path.join(R, p))]
+    if not pastas:
+        return False
+    pastas += [f":(exclude){p}" for p in fora]
+    depois, do_pr = _arquivos_mudados(sha, pastas), _arquivos_mudados(base, pastas)
+    if depois is None or do_pr is None:
+        return True
+    return bool(depois & do_pr)
+
+
+def captura_velha(sha: str, pastas, fora=()) -> bool:
+    """A captura é de antes da última mudança no módulo da tela ou na base comum do app.
+
+    No portão de código conta só a mudança do próprio PR (DEC-731): trazer a `main` não obriga a recapturar.
+    """
+    if not mudou_desde(sha, pastas, fora):
+        return False
+    if BASE_DO_PR is None:
+        return True
+    return _mudou_no_pr(sha, BASE_DO_PR, tuple(sorted(pastas)), tuple(sorted(fora)))
+
+
+def tamanho_do_pr(base: str, produto: list[str]) -> int:
+    """Linhas acrescentadas e removidas no código de produto escrito à mão, sem testes nem gerados (DEC-732)."""
+    if not produto:
+        return 0
+    total = 0
+    for l in git("diff", "--numstat", "--no-renames", base, "--", *produto).splitlines():
+        a, r, *_ = l.split("\t")
+        total += (int(a) if a.isdigit() else 0) + (int(r) if r.isdigit() else 0)
+    for f in produto:
+        if not git("ls-files", "--", f).strip() and os.path.isfile(os.path.join(R, f)):   # novo, sem commit
+            with open(os.path.join(R, f), encoding="utf-8", errors="ignore") as arq:
+                total += sum(1 for _ in arq)
+    return total
+
+
+def merges_do_pr(base_ref: str, merge_base: str) -> tuple[int, int]:
+    """(vezes que a base foi trazida, merges de outra branch que ainda não está na base) nos commits do PR (DEC-730)."""
+    da_base = outras = 0
+    for l in git("rev-list", "--merges", "--parents", f"{merge_base}..HEAD").splitlines():
+        for pai in l.split()[2:]:
+            dentro = subprocess.run(["git", "merge-base", "--is-ancestor", pai, base_ref], cwd=R).returncode == 0
+            da_base, outras = (da_base + 1, outras) if dentro else (da_base, outras + 1)
+    return da_base, outras
+
+
+TETO_DO_PR = 1500   # linhas de código de produto escrito à mão (DEC-732)
+
+
 CODIGO = "codigo/"
 PRODUTO = ("codigo/apps/", "codigo/servicos/", "codigo/pacotes/", "codigo/contratos/")
 TESTE = re.compile(r"(^|/)(tests?|__tests__|[A-Za-z]*Tests|androidTest\w*|test[A-Z]\w*)/|\.(test|spec)\.\w+$")
@@ -1878,8 +1949,10 @@ def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tupl
                 continue
             cs = [c for c in d["capturas"] if c.get("roteiro") == item["id"] and c["plataforma"] == plat]
             if not cs:
+                A_REFAZER.setdefault((d["modulo"], plat), set()).add(item["id"])
                 bloqueios.append(f"{rid}: falta captura `{item['id']}` ({ROTULO_PLAT[plat]})")
-            elif all(mudou_desde(c.get("sha", ""), RAIZ_PLAT[plat], modulos_de_outras_telas(item, plat, d)) for c in cs):
+            elif all(captura_velha(c.get("sha", ""), RAIZ_PLAT[plat], modulos_de_outras_telas(item, plat, d)) for c in cs):
+                A_REFAZER.setdefault((d["modulo"], plat), set()).add(item["id"])
                 bloqueios.append(f"{rid}: captura `{item['id']}` ({ROTULO_PLAT[plat]}) é de antes da última mudança no módulo da tela ou na base comum do app")
             else:
                 imgs = [] if plat in item.get("so_evidencia", []) else capturas_de_estado(cs)
@@ -1952,6 +2025,18 @@ def imprimir_resultado(bloqueios: list[str], avisos: list[str]) -> None:
         print(f"  ! {w}")
 
 
+def imprimir_capturas_a_refazer(refazer: dict[str, list[str]]) -> None:
+    """Só as capturas que faltam ou que o PR envelheceu, com o comando de cada plataforma (DEC-731)."""
+    if not refazer:
+        return
+    print("\nCapturas a refazer (só estas; o resto continua valendo):")
+    for chave, ids in refazer.items():
+        mod, plat = chave.split("/")
+        print(f"  {mod} ({ROTULO_PLAT.get(plat, plat)}): {', '.join(ids)}")
+        if plat == "web":
+            print(f"    node {PASTA}/_ferramentas/capturar-web.cjs {mod} --so {','.join(ids)}")
+
+
 def cmd_gate(a) -> None:
     (portao_de_qualidade if a.fechamento else portao_de_codigo)(a)
 
@@ -1991,6 +2076,9 @@ def portao_de_codigo(a) -> None:
                  f"Para fechar uma capacidade, `gate {a.alvo} --fechamento`.")
     mapa = mapa_de_capacidades()
     base = git("merge-base", a.base, "HEAD").strip() or a.base
+    global BASE_DO_PR
+    BASE_DO_PR = base
+    A_REFAZER.clear()
     novos = set(git("ls-files", "--others", "--exclude-standard").splitlines())
     alterados = set(git("diff", "--name-only", "--no-renames", base).splitlines()) | novos
     do_codigo = sorted(f for f in alterados if f.startswith(CODIGO))
@@ -2051,8 +2139,19 @@ def portao_de_codigo(a) -> None:
             q = qualidade_da_capacidade(mod, cap, d, cfgs[mod], sem_classe)
             resumo_caps.append({"id": nome_curto(q["capacidade"]), "rfs_tocados": sorted(r["id"] for r in meus if r["capacidade"] == cap),
                                 "completos": q["completos"], "total": q["total"], "faltam_para_fechar": len(q["bloqueios"])})
+    linhas = tamanho_do_pr(base, produto)
+    if linhas > TETO_DO_PR:
+        avisos.append(f"PR grande: {linhas} linhas de código de produto (teto de cerca de {TETO_DO_PR}, DEC-732). "
+                      "Divida por RF ou capacidade e plataforma, ou explique na descrição por que não dá")
+    vezes, outras = merges_do_pr(a.base, base)
+    if vezes > 1:
+        avisos.append(f"a base foi trazida {vezes} vezes para este PR; traga-a uma vez só, quando chegar a vez dele na fila (DEC-730)")
+    if outras:
+        avisos.append(f"{outras} merge(s) de branch que ainda não está em {a.base}: PR empilhado (DEC-730). "
+                      "Cada PR parte da base, depois que aquilo de que depende entrou")
+    refazer = {f"{m}/{p}": sorted(ids) for (m, p), ids in sorted(A_REFAZER.items())}
     bloqueios = list(dict.fromkeys(bloqueios))
-    res = {"sha": sha_atual(), "base": a.base, "data": agora(), "declarado": declarado, "capacidades": resumo_caps,
+    res = {"sha": sha_atual(), "base": a.base, "linhas_de_produto": linhas, "capturas_a_refazer": refazer, "data": agora(), "declarado": declarado, "capacidades": resumo_caps,
            "componentes_afetados": afetados, "plataformas_afetadas": sorted(plats), "rfs_tocados": sorted(tocados),
            "rfs_declarados": sorted(pedidos), "bloqueios": bloqueios, "avisos": avisos, "passou": not bloqueios}
     gravar_json(f"{PASTA}/{LOCAL}/gate.json", res)
@@ -2063,6 +2162,7 @@ def portao_de_codigo(a) -> None:
         print(f"  {c['id']}: toca {', '.join(c['rfs_tocados'])}; {c['completos']} de {c['total']} RFs completos; "
               f"faltam {c['faltam_para_fechar']} itens para fechar a capacidade")
     imprimir_resultado(bloqueios, avisos)
+    imprimir_capturas_a_refazer(refazer)
     relatorios_do_gate(a, mods_tocados)
     print("\nResultado: " + ("PASSOU — pode abrir o PR; anexe ou linke o relatório." if not bloqueios else f"BLOQUEADO ({len(bloqueios)})"))
     if bloqueios:

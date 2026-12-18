@@ -25,6 +25,33 @@ describe('RF-SAU-EXECUCAO-009 Retomar sessão interrompida', () => {
     expect(doneSetCount(sessionOf(fake))).toBe(10);
   });
 
+  it('[RF-SAU-EXECUCAO-009] C01 sair com uma série ainda a caminho do serviço: o navegador pergunta antes, também fora da execução', async () => {
+    // E2E journey 06 against dev (2026-12-17): a reload right after logging lost the changes still in the queue. The
+    // queue outlives the screen: logging a set and leaving the session at once still has it on its way (DEC-644).
+    let release = () => {};
+    const fake = await open('/workouts/session?state=serie', {
+      edit: (f) => {
+        const logSet = f.session.logSet.bind(f.session);
+        f.session.logSet = (...args) => new Promise((done) => (release = () => void logSet(...args).then(done)));
+      },
+    });
+    const leave = () => {
+      const event = new Event('beforeunload', { cancelable: true });
+      globalThis.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    await heading('Pullover com halter');
+    expect(leave()).toBe(false);
+    await click('Registrar série');
+    await waitFor(() => expect(leave()).toBe(true));
+    await click('Sair da execução (o treino continua em andamento)', 'link');
+    await heading('Treinos');
+    expect(leave()).toBe(true);
+    release();
+    await waitFor(() => expect(doneSetCount(sessionOf(fake))).toBe(10));
+    await waitFor(() => expect(leave()).toBe(false));
+  });
+
   it('[RF-SAU-EXECUCAO-009] C02 Sem rede', async () => {
     const fake = await open('/workouts/session/summary?state=resumo', { edit: (f) => (f.state.session.offline = true) });
     await heading('Treino concluído');

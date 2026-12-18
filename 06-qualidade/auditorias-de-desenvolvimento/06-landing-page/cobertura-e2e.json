@@ -1,0 +1,778 @@
+{
+  "modulo": "06-landing-page",
+  "plataformas": [
+    "and",
+    "ios",
+    "web"
+  ],
+  "motivos": [
+    "login-google",
+    "tempo",
+    "falha-induzida",
+    "sistema-operacional",
+    "segundo-aparelho",
+    "modulo-escondido",
+    "plataforma",
+    "so-visual"
+  ],
+  "linhas": [
+    {
+      "rf": "RF-LND-COOKIES-001",
+      "cenario": "C01",
+      "titulo": "Primeira visita",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-COOKIES-001",
+      "cenario": "C02",
+      "titulo": "Aviso não bloqueia a página",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-COOKIES-001",
+      "cenario": "C03",
+      "titulo": "Visita com escolha já feita",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-COOKIES-002",
+      "cenario": "C01",
+      "titulo": "Opções do aviso",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-COOKIES-002",
+      "cenario": "C02",
+      "titulo": "Recusar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-COOKIES-002",
+      "cenario": "C03",
+      "titulo": "Aceitar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-COOKIES-002",
+      "cenario": "C04",
+      "titulo": "Fechar sem escolher",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-COOKIES-003",
+      "cenario": "C01",
+      "titulo": "Antes da escolha",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-COOKIES-003",
+      "cenario": "C02",
+      "titulo": "Depois de aceitar",
+      "plataforma": "web",
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "o dev não tem o measurementId do GA4 (flag ga4.measurementId vazia): não há medição para observar depois do aceite. Volta a a-cobrir quando o dev tiver o measurementId (achado 1 do log do PR 297)."
+    },
+    {
+      "rf": "RF-LND-COOKIES-003",
+      "cenario": "C03",
+      "titulo": "Página de convite",
+      "plataforma": "web",
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "o dev não tem o measurementId do GA4: não há hit de medição para conferir a rota /invite/:token. Volta a a-cobrir quando o dev tiver o measurementId (achado 1 do log do PR 297)."
+    },
+    {
+      "rf": "RF-LND-COOKIES-004",
+      "cenario": "C01",
+      "titulo": "Abrir as preferências",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-COOKIES-004",
+      "cenario": "C02",
+      "titulo": "Retirar o consentimento",
+      "plataforma": "web",
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "o dev não tem o measurementId do GA4: não há medição nem cookie _ga para ver sumir ao retirar o consentimento. Volta a a-cobrir quando o dev tiver o measurementId (achado 1 do log do PR 297)."
+    },
+    {
+      "rf": "RF-LND-COOKIES-004",
+      "cenario": "C03",
+      "titulo": "Dar o consentimento depois",
+      "plataforma": "web",
+      "situacao": "nao-coberto",
+      "motivo": "modulo-escondido",
+      "nota": "o dev não tem o measurementId do GA4: não há medição para ver começar depois de dar o consentimento. Volta a a-cobrir quando o dev tiver o measurementId (achado 1 do log do PR 297)."
+    },
+    {
+      "rf": "RF-LND-COOKIES-005",
+      "cenario": "C01",
+      "titulo": "Escolha lembrada",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-COOKIES-005",
+      "cenario": "C03",
+      "titulo": "Mesma escolha no web-app",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-LEGAL-001",
+      "cenario": "C01",
+      "titulo": "Página pública",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-LEGAL-001",
+      "cenario": "C02",
+      "titulo": "Seção sobre dependentes",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-LEGAL-001",
+      "cenario": "C02",
+      "titulo": "Seção sobre dependentes",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-LEGAL-001",
+      "cenario": "C02",
+      "titulo": "Seção sobre dependentes",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-LEGAL-001",
+      "cenario": "C03",
+      "titulo": "Idiomas",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-LEGAL-001",
+      "cenario": "C04",
+      "titulo": "Mesmo comportamento em todos os ambientes",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-LEGAL-001",
+      "cenario": "C05",
+      "titulo": "Texto provisório identificado",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-LEGAL-002",
+      "cenario": "C01",
+      "titulo": "Página pública",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-LEGAL-002",
+      "cenario": "C02",
+      "titulo": "Link do aceite no primeiro acesso",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-LEGAL-002",
+      "cenario": "C02",
+      "titulo": "Link do aceite no primeiro acesso",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-LEGAL-002",
+      "cenario": "C02",
+      "titulo": "Link do aceite no primeiro acesso",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-termos-a-partir-do-app"
+    },
+    {
+      "rf": "RF-LND-LEGAL-003",
+      "cenario": "C01",
+      "titulo": "Versão visível",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-LEGAL-003",
+      "cenario": "C02",
+      "titulo": "Mesma versão nos canais",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-LEGAL-003",
+      "cenario": "C03",
+      "titulo": "Resumo das mudanças",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-LEGAL-004",
+      "cenario": "C01",
+      "titulo": "Conteúdo da página",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-LEGAL-004",
+      "cenario": "C02",
+      "titulo": "Excluir pelo navegador",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-LEGAL-004",
+      "cenario": "C03",
+      "titulo": "A página não exclui nada",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-LEGAL-004",
+      "cenario": "C04",
+      "titulo": "Perfil de dependente",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-LEGAL-004",
+      "cenario": "C05",
+      "titulo": "Sem acesso à conta Google",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-LEGAL-005",
+      "cenario": "C02",
+      "titulo": "Endereço mudou",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-LEGAL-005",
+      "cenario": "C03",
+      "titulo": "Indexação",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-001",
+      "cenario": "C01",
+      "titulo": "Páginas nos dois idiomas",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-001",
+      "cenario": "C02",
+      "titulo": "Atributo de idioma",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-001",
+      "cenario": "C03",
+      "titulo": "Nome e logotipo",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-002",
+      "cenario": "C01",
+      "titulo": "Endereço sem idioma, navegador em inglês",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-002",
+      "cenario": "C02",
+      "titulo": "Endereço sem idioma, navegador em português",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-002",
+      "cenario": "C03",
+      "titulo": "Escolha anterior",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-002",
+      "cenario": "C04",
+      "titulo": "Endereço com idioma explícito",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-002",
+      "cenario": "C05",
+      "titulo": "Outro idioma no navegador",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-003",
+      "cenario": "C01",
+      "titulo": "Trocar na página de recursos",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-003",
+      "cenario": "C02",
+      "titulo": "Nome dos idiomas",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-003",
+      "cenario": "C03",
+      "titulo": "Escolha lembrada",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-004",
+      "cenario": "C01",
+      "titulo": "Um endereço por idioma",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-004",
+      "cenario": "C02",
+      "titulo": "Indicação das versões",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-004",
+      "cenario": "C03",
+      "titulo": "Endereços que não têm idioma",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-004",
+      "cenario": "C04",
+      "titulo": "Sitemap",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-005",
+      "cenario": "C01",
+      "titulo": "Usar no navegador em pt-BR",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-IDIOMA-006",
+      "cenario": "C02",
+      "titulo": "Data de vigência",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-idiomas-e-escolhas"
+    },
+    {
+      "rf": "RF-LND-ESPERA-001",
+      "cenario": "C02",
+      "titulo": "Entrar continua disponível",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-ESPERA-001",
+      "cenario": "C03",
+      "titulo": "Troca de modo sem mudar o conteúdo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-ESPERA-002",
+      "cenario": "C01",
+      "titulo": "Inscrição enviada",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-ESPERA-002",
+      "cenario": "C02",
+      "titulo": "E-mail inválido",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-ESPERA-002",
+      "cenario": "C03",
+      "titulo": "E-mail já inscrito",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-ESPERA-002",
+      "cenario": "C05",
+      "titulo": "Funciona sem consentimento de cookies",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-ESPERA-003",
+      "cenario": "C01",
+      "titulo": "Texto junto ao campo",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-ESPERA-003",
+      "cenario": "C02",
+      "titulo": "Público adulto",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-001",
+      "cenario": "C01",
+      "titulo": "Itens do cabeçalho",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-INICIO-001",
+      "cenario": "C02",
+      "titulo": "Logotipo leva à página inicial",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-001",
+      "cenario": "C03",
+      "titulo": "Entrar leva ao web-app",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-001",
+      "cenario": "C04",
+      "titulo": "Entrar no ambiente dev",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-001",
+      "cenario": "C05",
+      "titulo": "Atalho de seção",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-001",
+      "cenario": "C06",
+      "titulo": "Tela pequena",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-002",
+      "cenario": "C01",
+      "titulo": "Conteúdo do hero",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-002",
+      "cenario": "C02",
+      "titulo": "Ação primária",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-003",
+      "cenario": "C05",
+      "titulo": "Usar no navegador",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-INICIO-003",
+      "cenario": "C06",
+      "titulo": "Dispositivo não identificado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-INICIO-004",
+      "cenario": "C01",
+      "titulo": "Os três passos",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-004",
+      "cenario": "C02",
+      "titulo": "Passo de módulo ainda não disponível",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-INICIO-005",
+      "cenario": "C01",
+      "titulo": "Cartões dos módulos",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-005",
+      "cenario": "C02",
+      "titulo": "Saiba mais",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-006",
+      "cenario": "C01",
+      "titulo": "Conteúdo da seção",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-006",
+      "cenario": "C02",
+      "titulo": "Exemplos fiéis à fase",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-INICIO-007",
+      "cenario": "C01",
+      "titulo": "Conteúdo da seção",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-INICIO-008",
+      "cenario": "C01",
+      "titulo": "Lista de módulos futuros",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-008",
+      "cenario": "C03",
+      "titulo": "Sem promessa",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-009",
+      "cenario": "C01",
+      "titulo": "Perguntas e respostas",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-INICIO-009",
+      "cenario": "C03",
+      "titulo": "Conteúdo indexável",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-011",
+      "cenario": "C01",
+      "titulo": "Itens do rodapé",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-011",
+      "cenario": "C02",
+      "titulo": "Contato",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INICIO-011",
+      "cenario": "C03",
+      "titulo": "Links legais",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INEXISTENTE-001",
+      "cenario": "C01",
+      "titulo": "Endereço inexistente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-INEXISTENTE-001",
+      "cenario": "C02",
+      "titulo": "Idioma do 404",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INEXISTENTE-001",
+      "cenario": "C03",
+      "titulo": "Não indexar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INEXISTENTE-002",
+      "cenario": "C01",
+      "titulo": "Link de convite",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-INEXISTENTE-002",
+      "cenario": "C02",
+      "titulo": "Endereço do app",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-RECURSOS-001",
+      "cenario": "C01",
+      "titulo": "Estrutura da página",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-RECURSOS-001",
+      "cenario": "C02",
+      "titulo": "Chegada por âncora",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-RECURSOS-001",
+      "cenario": "C03",
+      "titulo": "Funcionalidade não lançada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-RECURSOS-002",
+      "cenario": "C01",
+      "titulo": "Conteúdo da seção",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-LND-RECURSOS-003",
+      "cenario": "C01",
+      "titulo": "Conteúdo da seção",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-RECURSOS-004",
+      "cenario": "C01",
+      "titulo": "Conteúdo da seção",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
+    },
+    {
+      "rf": "RF-LND-RECURSOS-005",
+      "cenario": "C01",
+      "titulo": "Conteúdo da seção",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    }
+  ],
+  "atualizado": "2026-12-17"
+}
