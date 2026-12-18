@@ -8,7 +8,8 @@ name: tocar no nome do objetivo longe de "Criar objetivo" (iPhone)
     element: "Nome do objetivo"
     direction: DOWN
     centerElement: true
-- tapOn: "Nome do objetivo"
+# The label is not the field: touch the field itself, which holds the name the app suggested.
+- tapOn: "Reduzir Nadar para 400 m"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "space|espaço|Espaço"
