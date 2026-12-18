@@ -2,7 +2,7 @@
   "modulo": "01-identidade-e-familia",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-18T23:01:18",
+  "atualizado": "2026-12-18T23:04:00",
   "comparacoes": [
     {
       "arquivo": "and-aceitar-convite-compact-escuro-nativo.png",
@@ -2692,8 +2692,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1c3baaa8b",
-      "comparado_em": "2026-12-18T22:58:54"
+      "sha": "72bf5232c",
+      "comparado_em": "2026-12-18T23:03:51"
     },
     {
       "arquivo": "and-preferencias-unidades-compact-nativo.png",
@@ -2715,8 +2715,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1c3baaa8b",
-      "comparado_em": "2026-12-18T22:58:55"
+      "sha": "72bf5232c",
+      "comparado_em": "2026-12-18T23:03:52"
     },
     {
       "arquivo": "and-preferencias-unidades-granular-compact-escuro-nativo.png",
@@ -2729,17 +2729,17 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Preferencias/Preferencias.dc.html",
       "prototipo_img": "proto-Preferencias-unidadesGranular-compact-dark-and.png",
       "diff_img": "diff-and-preferencias-unidades-granular-compact-escuro-nativo.png",
-      "ssim": 0.9193,
+      "ssim": 0.9684,
       "layout": 1,
-      "cor": 0.9509,
-      "conteudo": 0.6387,
-      "aderencia": 0.9498,
-      "deslocamento": 4,
+      "cor": 0.9607,
+      "conteudo": 0.6246,
+      "aderencia": 0.9764,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "1c3baaa8b",
-      "comparado_em": "2026-12-18T22:58:56"
+      "status": "ok",
+      "sha": "72bf5232c",
+      "comparado_em": "2026-12-18T23:03:54"
     },
     {
       "arquivo": "and-preferencias-unidades-granular-compact-nativo.png",
@@ -2752,17 +2752,17 @@
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Preferencias/Preferencias.dc.html",
       "prototipo_img": "proto-Preferencias-unidadesGranular-compact-light-and.png",
       "diff_img": "diff-and-preferencias-unidades-granular-compact-nativo.png",
-      "ssim": 0.9182,
-      "layout": 0.9997,
-      "cor": 0.9945,
-      "conteudo": 0.6989,
-      "aderencia": 0.9579,
-      "deslocamento": 4,
+      "ssim": 0.9431,
+      "layout": 0.9998,
+      "cor": 0.9983,
+      "conteudo": 0.7007,
+      "aderencia": 0.9712,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1c3baaa8b",
-      "comparado_em": "2026-12-18T22:58:58"
+      "sha": "72bf5232c",
+      "comparado_em": "2026-12-18T23:03:55"
     },
     {
       "arquivo": "and-preferencias-unidades-granular-medium-escuro-nativo.png",
@@ -2784,8 +2784,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1c3baaa8b",
-      "comparado_em": "2026-12-18T22:58:59"
+      "sha": "72bf5232c",
+      "comparado_em": "2026-12-18T23:03:56"
     },
     {
       "arquivo": "and-preferencias-unidades-granular-medium-nativo.png",
@@ -2807,8 +2807,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1c3baaa8b",
-      "comparado_em": "2026-12-18T22:59:00"
+      "sha": "72bf5232c",
+      "comparado_em": "2026-12-18T23:03:57"
     },
     {
       "arquivo": "and-preferencias-unidades-medium-escuro-nativo.png",
@@ -2830,8 +2830,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1c3baaa8b",
-      "comparado_em": "2026-12-18T22:59:01"
+      "sha": "72bf5232c",
+      "comparado_em": "2026-12-18T23:03:58"
     },
     {
       "arquivo": "and-preferencias-unidades-medium-nativo.png",
@@ -2853,8 +2853,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "1c3baaa8b",
-      "comparado_em": "2026-12-18T22:59:02"
+      "sha": "72bf5232c",
+      "comparado_em": "2026-12-18T23:04:00"
     },
     {
       "arquivo": "and-promover-admin-compact-escuro-nativo.png",

@@ -75,6 +75,7 @@ onFlowComplete:
     visible: "Imperial \\(EUA\\) \\(lb, in, oz\\)"
     timeout: 10000
 - tapOn: "Unidades"
+- waitForAnimationToEnd
 - tapOn: "Personalizar por tipo de medida"
 - extendedWaitUntil:
     visible: "Carga dos treinos"
@@ -88,6 +89,7 @@ onFlowComplete:
 
 # A escolha é da conta: fechar e abrir o app de novo mantém o que a conta guardou.
 - tapOn: "Unidades"
+- waitForAnimationToEnd
 - tapOn: "Imperial \\(EUA\\)"
 - runFlow: ../../subflows/voltar.yaml
 - stopApp
@@ -106,17 +108,29 @@ onFlowComplete:
 
 # Idioma: English (US) vale na hora, com o idioma por app do sistema; "Idioma do sistema" volta ao português.
 - tapOn: "Idioma"
+# A folha sobe animada: o toque no meio da subida cai fora da opção.
+- waitForAnimationToEnd
 - tapOn: "English \\(US\\)"
+# A tela volta já em inglês, com a folha aberta (agora "Language"); fechar a folha mostra a tela por trás.
+- extendedWaitUntil:
+    visible: "System language"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
     visible: "Preferences"
-    timeout: 20000
+    timeout: 10000
 - assertVisible: "Imperial \\(US\\) \\(lb, in, oz\\)"
 - takeScreenshot: ${PLAT}-e2e-05-ingles
 - tapOn: "Language"
+- waitForAnimationToEnd
 - tapOn: "System language"
 - extendedWaitUntil:
-    visible: "Preferências"
+    visible: "Idioma do sistema"
     timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Preferências"
+    timeout: 10000
 - assertVisible: "Idioma do sistema · Português \\(Brasil\\)"
 
 # Personalizar navegação abre de dentro de Preferências.

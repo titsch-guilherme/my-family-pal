@@ -163,14 +163,15 @@ internal fun PreferencesContent(
         )
         if (dependent) Text(stringResource(R.string.preferences_dependent_note), style = MaterialTheme.typography.bodySmall.copy(lineHeight = 1.5.em), color = MfpTheme.colors.textSecondary)
     }
+    // Each pick is saved at once (no Salvar): closing never asks to discard (RN-APP-TELA-006 does not apply).
     when (sheet) {
-        PreferencesSheet.Language -> MfpSheet(onDismiss = { sheet = null }, title = stringResource(R.string.preferences_language), closeLabel = stringResource(R.string.common_close)) {
+        PreferencesSheet.Language -> MfpSheet(onDismiss = { sheet = null }, title = stringResource(R.string.preferences_language), closeLabel = stringResource(R.string.common_close), unsaved = false) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 MfpCheckboxCard(stringResource(R.string.preferences_language_system), language == null, { onLanguage(null) }, description = stringResource(R.string.preferences_language_system_now, languageName(system)), radio = true)
                 AppLanguage.entries.forEach { l -> MfpCheckboxCard(languageName(l), language == l, { onLanguage(l) }, radio = true) }
             }
         }
-        PreferencesSheet.Units -> MfpSheet(onDismiss = { sheet = null }, title = stringResource(R.string.preferences_units), closeLabel = stringResource(R.string.common_close)) {
+        PreferencesSheet.Units -> MfpSheet(onDismiss = { sheet = null }, title = stringResource(R.string.preferences_units), closeLabel = stringResource(R.string.common_close), unsaved = false) {
             val showGranular = granular || effective.system == null
             // mfp-sheet__body: 15/1.5; the sheet already spaces its children by 16.
             Text(stringResource(R.string.preferences_units_body), style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 1.5.em), color = MfpTheme.colors.textSecondary)

@@ -589,7 +589,7 @@ a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { backg
 .mfp-sheet--contained { position: absolute; }
 .mfp-sheet--static { position: relative; animation: none; }
 @keyframes mfp-sheet-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
-.mfp-sheet__handle { align-self: center; width: 36px; height: 4px; border-radius: var(--mfp-radius-full); background: var(--mfp-border-control); margin: 4px 0; }
+.mfp-sheet__handle { align-self: center; flex-shrink: 0; width: 36px; height: 4px; border-radius: var(--mfp-radius-full); background: var(--mfp-border-control); margin: 4px 0; }
 .mfp-sheet__header { display: flex; align-items: center; gap: var(--mfp-space-2); }
 .mfp-sheet__title { flex: 1; font: var(--mfp-type-h3-weight) var(--mfp-type-h3-size)/var(--mfp-type-h3-line) var(--mfp-font-display); margin: 0; }
 .mfp-sheet__body { font: 400 15px/1.5 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin: 0; }

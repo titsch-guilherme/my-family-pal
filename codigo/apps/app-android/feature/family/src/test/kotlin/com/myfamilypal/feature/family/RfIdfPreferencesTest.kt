@@ -6,6 +6,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -173,6 +174,11 @@ class RfIdfPreferencesTest {
         tap("Imperial (EUA)")
         assertEquals(UnitChoice.Imperial, backend.saved.last().units?.value)
         exists("Imperial (EUA) (lb, in, oz)")
+        // The pick is already saved: closing the sheet does not ask to discard it.
+        compose.onNodeWithContentDescription("Fechar").performClick()
+        compose.waitForIdle()
+        absent("Descartar o que você mudou?")
+        absent("Personalizar por tipo de medida")
     }
 
     @Test fun `(RF-IDF-MEMBRO-012) C03 Modo granular - uma unidade por tipo de medida, e as unidades fixas na nota`() {
