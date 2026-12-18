@@ -192,9 +192,11 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
 
     /** RF-SAU-OBJETIVO-004: edit title, target or deadline (never type, unit or the initial value). */
     fun startEdit(goalId: String, skipWarning: Boolean = false) {
-        val goal = ready()?.goal(goalId) ?: return
+        val s = ready() ?: return
+        val goal = s.goal(goalId) ?: return
         _sheetGoal.value = null
-        if (!skipWarning && member(goal.memberId)?.kind == MemberKind.Dependent && goal.memberId !in warned) {
+        // The guardian's warning (DEC-643): not for the dependent editing their own goal.
+        if (!skipWarning && member(goal.memberId)?.kind == MemberKind.Dependent && goal.memberId != s.viewerId && goal.memberId !in warned) {
             _dialog.value = GoalDialog.DependentWarning(goal.memberId, editGoalId = goalId)
             return
         }

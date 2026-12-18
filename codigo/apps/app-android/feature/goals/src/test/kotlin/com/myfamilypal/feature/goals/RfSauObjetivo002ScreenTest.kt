@@ -107,8 +107,8 @@ class RfSauObjetivo002ScreenTest {
         assertFalse(app.hasControl("Guilherme"))
         assertFalse(app.hasControl("Marina"))
         app.tap("Novo objetivo")
-        // The warning of a dependent's goals comes first, for him too (RN-SAU-OBJETIVO-009).
-        app.tap("Entendi")
+        // The warning of a dependent's goals is the guardian's: Theo goes straight to the type (DEC-643).
+        app.doesNotSee("Entendi")
         app.sees("Novo objetivo", "Peso corporal")
     }
 }

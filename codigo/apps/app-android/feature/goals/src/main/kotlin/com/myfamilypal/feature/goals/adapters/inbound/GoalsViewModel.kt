@@ -92,12 +92,15 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
 
     // ------------------------------------------------------------------------------------------ create
 
-    /** "Novo objetivo": for a dependent, the health warning comes first (RF-SAU-OBJETIVO-007 C02). */
+    /**
+     * "Novo objetivo": for a dependent, the health warning comes first (RF-SAU-OBJETIVO-007 C02). It is the guardian's:
+     * the dependent with an account of their own goes straight to the type (DEC-643, `dependenteProprio`).
+     */
     fun startCreate() {
         val s = ready() ?: return
         val member = selectedMember(s)
         if (!HealthAccess.canManageGoals(s.viewer, member)) return
-        if (member.kind == MemberKind.Dependent && member.id !in warned) {
+        if (member.kind == MemberKind.Dependent && member.id != s.viewerId && member.id !in warned) {
             _dialog.value = GoalDialog.DependentWarning(member.id)
             return
         }

@@ -57,10 +57,20 @@ class RfSauObjetivo007ScreenTest {
         app.goal("g-theo-swim")
         app.tap("Mais ações")
         app.tap("Editar nome, alvo ou prazo")
-        app.tap("Entendi")
+        // The health warning is the guardian's: Theo edits his own goal without it (DEC-643, DIV-170).
+        app.doesNotSee("Antes de criar um objetivo", "Entendi")
         app.type("Alvo", "60")
         app.tap("Salvar")
         assertEquals(60.0, app.world.goal("g-theo-swim").target)
         app.sees("60 m")
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-007) C03 Dependente com conta vinculada - Theo creates a goal without the guardian's warning`() {
+        val app = HealthScreens(compose, World(viewer = "theo"))
+        app.goals()
+        app.tap("Novo objetivo")
+        app.doesNotSee("Antes de criar um objetivo", "Entendi")
+        app.sees("Peso corporal", "Desempenho")
     }
 }
