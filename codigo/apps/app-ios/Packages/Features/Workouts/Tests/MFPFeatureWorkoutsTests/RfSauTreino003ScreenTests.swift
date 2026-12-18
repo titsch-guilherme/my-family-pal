@@ -11,26 +11,58 @@ import ViewInspector
 @MainActor @Suite(.serialized) struct RfSauTreino003ScreenTests {
     init() { T.portuguese = true }
 
-    @Test("[RF-SAU-TREINO-003] C01 Treino válido pela biblioteca do Novo treino")
-    func newWorkoutFromLibrary() async throws {
-        let w = await World(seed: .empty)
-        let training = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+    /// Opens the library of "Novo treino" for `member` (as `viewer`), chooses `picked` and taps the dock button
+    /// when there is one. Returns the training model and whether the button was there.
+    private func newWorkout(viewer: String = World.g, member: String = World.g, withLia: Bool = false,
+                            _ picked: [String]) async throws -> (TrainingModel, Bool) {
+        let w = await World(viewer: viewer, seed: .empty, withLia: withLia)
+        let training = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: member))
         await training.refresh()
         #expect(training.data?.workouts.isEmpty == true)
-        let model = LibraryModel(purpose: .newWorkout, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        let model = LibraryModel(purpose: .newWorkout, useCases: w.uc, flow: WorkoutsFlow(memberId: member))
         await model.refresh()
         var done = false
         let view = LibraryView(model: model, training: training, onBack: {}, onOpen: { _ in }, onDone: { done = true })
-        model.toggle("barbell-bench-press")
-        model.toggle("push-up")
-        try view.inspect().find(ViewType.Button.self, where: { button in
-            button.findAll(ViewType.Text.self).contains { (try? $0.string()) == "Adicionar 2" }
-        }).tap()
+        for id in picked { model.toggle(id) }
+        // Any "Adicionar N" in the dock (none at all without a choice).
+        guard let button = try? view.inspect().find(ViewType.Button.self, where: { button in
+            button.findAll(ViewType.Text.self).contains { (try? $0.string())?.hasPrefix("Adicionar ") == true }
+        }) else { return (training, false) }
+        #expect((try? button.find(text: T.exercisesAddCount(picked.count))) != nil)
+        try button.tap()
         for _ in 0..<400 where !done { try? await Task.sleep(for: .milliseconds(5)) }
         #expect(done)
+        #expect(model.selected.isEmpty)
+        return (training, true)
+    }
+
+    @Test("[RF-SAU-TREINO-003] C01 Treino válido pela biblioteca do Novo treino")
+    func newWorkoutFromLibrary() async throws {
+        let (training, shown) = try await newWorkout(["barbell-bench-press", "push-up"])
+        #expect(shown)
         let created = try #require(training.data?.workouts.first)
         #expect(created.name == "Novo treino")
         #expect(created.items.map(\.exercise.id) == ["barbell-bench-press", "push-up"])
-        #expect(model.selected.isEmpty)
+    }
+
+    @Test("[RF-SAU-TREINO-003] C02 Exercício por duração pela biblioteca")
+    func byDurationFromLibrary() async throws {
+        let (training, _) = try await newWorkout(["plank"])
+        let item = try #require(training.data?.workouts.first?.items.first)
+        #expect(item.sets.allSatisfy { $0.durationSeconds != nil && $0.reps == nil })
+    }
+
+    @Test("[RF-SAU-TREINO-003] C03 Treino sem exercícios: sem escolha, não há botão para criar")
+    func noExercisesNoButton() async throws {
+        let (training, shown) = try await newWorkout([])
+        #expect(!shown)
+        #expect(training.data?.workouts.isEmpty == true)
+    }
+
+    @Test("[RF-SAU-TREINO-003] C04 Dependente com conta vinculada cria o próprio pela biblioteca")
+    func dependentFromLibrary() async throws {
+        let (training, shown) = try await newWorkout(viewer: World.lia, member: World.lia, withLia: true, ["push-up"])
+        #expect(shown)
+        #expect(training.data?.workouts.first?.memberId == World.lia)
     }
 }
