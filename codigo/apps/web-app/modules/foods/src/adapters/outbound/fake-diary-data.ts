@@ -659,6 +659,9 @@ export const PLANNED_TODAY_LIA: PlannedMeal[] = [
 ];
 
 /** Approved menu of tomorrow for Guilherme (state `futuro`). */
+/** Estimated totals of following the menu tomorrow (GetFoodDiary `futuro`, RN-ALI-DIARIO-005). */
+export const PLANNED_TOMORROW_TOTALS = { kcal: 2165, proteinG: 136, carbsG: 244, fatG: 68 };
+
 export const PLANNED_TOMORROW: PlannedMeal[] = [
   {
     meal: "breakfast",

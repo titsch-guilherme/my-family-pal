@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-014
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 504e4663566256bc
+base: 2459a554010bcab4
 atualizado: 2026-12-18
 ---
 
@@ -135,7 +135,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-field` | `error`, `leading`, `unit` | `Field` | ✓ |
 | Alimentos | `mfp-food-item` | — | `FoodItem` | ✓ |
 | Alimentos | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
-| Alimentos | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
+| Alimentos | `mfp-list-item` | `interactive`, `selected` | `ListItem` | ✓ |
 | Alimentos | `mfp-macro-split` | — | `MacroSplit` | ✓ |
 | Alimentos | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | Alimentos | `mfp-nutrition-facts` | — | `NutritionFacts` | ✓ |
@@ -252,6 +252,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-740** (2026-12-18): (Faixa DEC-740 a DEC-759 da thread de alimentação.) **Protótipos do 02 ajustados no lugar da exceção do portão (r16).** Palavras dele: "Vamos ajustar os protótipo e os screenshots" e "r16 aprovado". Quatro escolhas: (1) o detalhe do alimento (Alimentos e Adicionar alimento) mostra o aviso de restrição com o texto `n…
 - **DEC-741** (2026-12-18): **Leitor de código de barras no web: digitar o código.** O web entra nos casos "Código digitado" e "Código inválido" do `RF-ALI-ALIMENTO-002`, "Código desconhecido" do `RF-ALI-ALIMENTO-008` e "Digitar o código" e "Produto não encontrado" do `RF-ALI-DIARIO-004` (camadas Mockado, Screenshot e E2E). Sem câmera no naveg…
 - **DEC-742** (2026-12-18): **Busca do Adicionar alimento: favoritos do membro primeiro.** Em cada grupo da busca (da família e catálogo base), os favoritos do membro do diário vêm antes; o resto segue a ordem do serviço, por nome. Vale onde há um membro (Adicionar alimento); a seção Alimentos, que é da família, continua por nome. A reordenaçã…
+- **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -295,7 +296,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-ALIMENTO-016` | `7c24d042188c8660` |
 | Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `7d3a5e7ecb70ccd2` |
 | Tela | `alimentacao/AdicionarAlimento` | `20a8dae28b756153` |
-| Tela | `alimentacao/Alimentos` | `3b04030834c4f086` |
+| Tela | `alimentacao/Alimentos` | `63c41b70891f46c6` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -342,3 +343,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Tela `alimentacao/AdicionarAlimento` (b75fabfb→20a8dae2); Tela `alimentacao/Alimentos` (72ef174f→97108a75) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (97108a75→3b040308) |
+| 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (3b040308→63c41b70) |
