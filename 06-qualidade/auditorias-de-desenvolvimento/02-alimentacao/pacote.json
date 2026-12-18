@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "2b995d5e319eee69",
-    "ROTEIRO": "610546c18cead53d",
+    "ROTEIRO": "3541db814217f62f",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
@@ -517,7 +517,8 @@
     "TEXTO:targets.saved": "674f3fc314c7bd20",
     "TEXTO:menu.dietFor": "41a07f838ab66004",
     "TEXTO:menu.noRestrictionsAtTable": "cc497dcc3d32e7fa",
-    "TEXTO:menu.withoutFor": "397fcee7594484c9"
+    "TEXTO:menu.withoutFor": "397fcee7594484c9",
+    "TEXTO:addFood.overline": "513866cd1bda88ba"
   },
   "mudancas": [
     {
@@ -2535,6 +2536,24 @@
       "sha": "496913b6c",
       "de": "ce30191133194b0d",
       "para": "9e078fad64284c9e"
+    },
+    {
+      "item": "TEXTO:addFood.overline",
+      "classe": "mecanica",
+      "ref": "DIV-300",
+      "em": "2026-12-17T20:56:34",
+      "sha": "d96e24023",
+      "de": "",
+      "para": "513866cd1bda88ba"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-301",
+      "em": "2026-12-17T20:56:40",
+      "sha": "d96e24023",
+      "de": "610546c18cead53d",
+      "para": "3541db814217f62f"
     }
   ]
 }
