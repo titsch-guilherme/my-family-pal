@@ -153,6 +153,13 @@
                 </a></li>
               </sc-for>
             </ul>
+            <sc-if value="{{isDependent}}">
+              <!-- Preferências da própria conta, como no InicioDependente (01, r27 IDF-P-28): idioma, unidades e navegação; nada de família -->
+              <a class="mfp-list-item" href="#">
+                <span class="mfp-list-item__content"><span class="mfp-list-item__title">Preferências</span><span class="mfp-list-item__meta">Idioma, unidades e navegação</span></span>
+                <span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+              </a>
+            </sc-if>
             <!-- Sobre o app (RF-IDF-SOBRE-001): para todos que veem a tela, depois da lista, como em Familia e FamiliaAdaptativa -->
             <a class="mfp-list-item nav-about" href="#">
               <span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5v.5"></path></svg></span></span>
@@ -196,6 +203,16 @@
           <sc-for list="{{profile.actions}}" as="a"><button type="button" class="{{a.cls}}">{{a.label}}</button></sc-for>
         </div>
         <sc-if value="{{profile.privacy}}"><p class="mfp-text-caption mfp-text-secondary" style="line-height:1.5">{{profile.privacy}}</p></sc-if>
+        <!-- Zona de perigo como no PerfilAdulto (01, r27: RN-IDF-MEMBRO-014): a última seção da tela -->
+        <section class="mfp-card mfp-card--danger" aria-labelledby="dz-t">
+          <p class="mfp-card__overline" id="dz-t">Zona de perigo</p>
+          <sc-for list="{{profile.danger}}" as="z">
+            <div class="mfp-card__danger-item">
+              <button type="button" class="mfp-button mfp-button--danger mfp-button--block">{{z.label}}</button>
+              <p class="mfp-card__danger-note">{{z.note}}</p>
+            </div>
+          </sc-for>
+        </section>
       </main>
       </sc-if>
 
@@ -462,7 +479,8 @@ class Component extends DCLogic {
     const B = (variant, label) => ({ cls: 'mfp-button ' + variant + ' mfp-button--block', label });
     const profile = { own: false, init: 'M', avatar: 'mfp-avatar mfp-avatar--lg mfp-avatar--tone-2', name: 'Marina', meta: 'Conta Google · Membro',
           facts: [{ k: 'Papel', v: 'Membro' }, { k: 'Status', v: 'Ativo' }], note: '',
-          actions: [B('mfp-button--secondary', 'Tornar administrador'), B('mfp-button--danger', 'Remover da família')],
+          actions: [B('mfp-button--secondary', 'Tornar administrador')],
+          danger: [{ label: 'Remover da família', note: 'Marina perde o acesso, e os dados pessoais de Marina deixam a família.' }],
           privacy: 'Os adultos da família veem e editam as informações uns dos outros, inclusive medidas. Perfis de dependentes ficam com os responsáveis.' };
     const members = isDependent ? dependentMembers : adultMembers;
     let title = 'Família', overline = 'Família de Guilherme';
