@@ -10,7 +10,7 @@ atualizado: 2026-12-18
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 49 de 49 RFs; a revalidar: 46.
+Registros: 49 de 49 RFs; a revalidar: 45.
 
 ### `execucao-de-treino`
 
@@ -71,7 +71,7 @@ Registros: 49 de 49 RFs; a revalidar: 46.
 |---|---|---|---|---|---|
 | RF-SAU-TREINO-001 | Listar os treinos do membro | automatizado ⚠ revalidar (5 artefato(s)) | 15/15 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-001.md](treinos/RF-SAU-TREINO-001.md) |
 | RF-SAU-TREINO-002 | Ver treino | automatizado ⚠ revalidar (6 artefato(s)) | 5/5 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-002.md](treinos/RF-SAU-TREINO-002.md) |
-| RF-SAU-TREINO-003 | Criar treino | automatizado ⚠ revalidar (8 artefato(s)) | 20/20 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-003.md](treinos/RF-SAU-TREINO-003.md) |
+| RF-SAU-TREINO-003 | Criar treino | automatizado | 24/24 | E12 2026-12-18 `0f3a8b3` Local macOS: Vitest (serviço, web-app), JVM (Gradle) e xcodebuild (simulador): passou | [RF-SAU-TREINO-003.md](treinos/RF-SAU-TREINO-003.md) |
 | RF-SAU-TREINO-004 | Editar treino | automatizado ⚠ revalidar (6 artefato(s)) | 6/6 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-004.md](treinos/RF-SAU-TREINO-004.md) |
 | RF-SAU-TREINO-005 | Excluir treino | automatizado ⚠ revalidar (5 artefato(s)) | 6/6 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-005.md](treinos/RF-SAU-TREINO-005.md) |
 | RF-SAU-TREINO-006 | Plano semanal de treinos | automatizado ⚠ revalidar (5 artefato(s)) | 23/23 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-006.md](treinos/RF-SAU-TREINO-006.md) |

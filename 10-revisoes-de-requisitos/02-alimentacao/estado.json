@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-18T10:06:02",
+  "atualizado": "2026-12-18T10:55:47",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -3803,6 +3803,20 @@
           "hash": "9ec41da8553271cf",
           "hash_anterior": "3be37d645121dfa3",
           "feedback": "correção mecânica (DEC-003: vale a regra RN-ALI-DIARIO-002 e os RFs RF-ALI-DIARIO-007 C01 e RF-ALI-DIARIO-011 C03); DIV-320, DIV-323"
+        },
+        {
+          "rodada": "2026-12-17-r16",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o requisito aprovado",
+          "divergencias": [
+            "DIV-325"
+          ],
+          "hash": "097654860d630e03",
+          "hash_anterior": "9ec41da8553271cf",
+          "feedback": "correção mecânica (DEC-003: vale o requisito aprovado); DIV-325"
         }
       ],
       "decisao": "aprovado",
@@ -3810,7 +3824,7 @@
       "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9ec41da8553271cf",
+      "hash": "097654860d630e03",
       "rfs_hash": {
         "RF-ALI-DIARIO-001": "f7efca01c7cbd3d4",
         "RF-ALI-DIARIO-002": "8682bf87445394d3",
@@ -3884,6 +3898,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1ff9a10527704543"
+        },
+        {
+          "rodada": "2026-12-13-r10",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o requisito aprovado",
+          "divergencias": [
+            "DIV-325"
+          ],
+          "hash": "709ba3232cf01bcd",
+          "hash_anterior": "1ff9a10527704543",
+          "feedback": "correção mecânica (DEC-003: vale o requisito aprovado); DIV-325"
         }
       ],
       "decisao": "aprovado",
@@ -3891,7 +3919,7 @@
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1ff9a10527704543",
+      "hash": "709ba3232cf01bcd",
       "rfs_hash": {
         "RF-ALI-MACRO-001": "2f2537589afbeda6",
         "RF-ALI-MACRO-002": "7c7637a3e2d37e8d",
@@ -6842,7 +6870,7 @@
     },
     {
       "data": "2026-12-18",
-      "gerado_em": "2026-12-18T10:06:02",
+      "gerado_em": "2026-12-18T10:55:47",
       "total_rf": 71,
       "prontos": 71,
       "percentual": 100.0,

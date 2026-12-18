@@ -7,8 +7,8 @@ rf: RF-ALI-MACRO-005
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 76d26c67c65de59f
-atualizado: 2026-12-17
+base: 8011e3f6e32cba18
+atualizado: 2026-12-18
 ---
 
 # RF-ALI-MACRO-005 · web-app — Remover meta de macros
@@ -224,7 +224,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-MACRO-008` | `d48de90e6805b885` |
 | Contrato | `codigo/contratos/nutrition/commands/DeleteMemberMacroTargets.v1.json` | `57e84e1bc956ed16` |
 | Contrato | `codigo/contratos/nutrition/events/MacroTargetsDeleted.v1.json` | `3a33dfdee6045f5b` |
-| Tela | `alimentacao/MetaNutricional` | `1ff9a10527704543` |
+| Tela | `alimentacao/MetaNutricional` | `709ba3232cf01bcd` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -260,3 +260,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Tela `alimentacao/MetaNutricional` (e807c5f8→1ff9a105) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-18 | base alterada | Tela `alimentacao/MetaNutricional` (1ff9a105→709ba323) |

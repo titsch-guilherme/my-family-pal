@@ -56,7 +56,7 @@ export const FAKE_MEMBERS = [
  * `aboveTarget`: Marina past her target today (prototype Diario, state `acima`); `noTarget`: Guilherme without a target
  * (MetaNutricional, `sem`); `alreadyInFamily`: the family already copied "Arroz branco cozido" (RF-ALI-ALIMENTO-004 C02).
  */
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'alreadyInFamily';
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'alreadyInFamily' | 'emptyDay';
 
 /** The family's copy of a base item, as CMD-AddFoodToFamilyCatalog writes it. */
 const copyOfBase = (baseFoodId: string): FakeFood[] => {
@@ -86,6 +86,8 @@ function diaryFor(persona: FakePersona): FakeDiaryState {
   const diary = createFakeDiaryState();
   if (persona === 'aboveTarget') diary.entries.push(...structuredClone(ABOVE_TARGET_ENTRIES));
   if (persona === 'noTarget') diary.targets['guilherme'] = { targets: null, history: [] };
+  // Nothing logged today by the person (RF-ALI-DIARIO-001 C04, "Dia vazio").
+  if (persona === 'emptyDay') diary.entries = diary.entries.filter((e) => !(e.memberId === 'guilherme' && e.date === '2026-12-12'));
   return diary;
 }
 

@@ -1,6 +1,6 @@
 import type { Actor } from '@mfp/service-kit';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
-import { MIN_SEARCH_LENGTH, foodDetail, matches, normalize, searchItem, type FoodDetail, type Locale, type SearchItem } from '../domain/food-view.ts';
+import { MIN_SEARCH_LENGTH, foodDetail, matches, normalize, searchItem, searchText, type FoodDetail, type Locale, type SearchItem } from '../domain/food-view.ts';
 import { memberOf } from '../domain/access.ts';
 import type { BaseCatalogSource, DirectoryStore, FoodReadModel } from '../ports/read-model.ts';
 import { decodePageToken, encodePageToken } from './page-token.ts';
@@ -50,7 +50,7 @@ export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 
     /** QRY-SearchFoods (RF-ALI-ALIMENTO-001, -012, -015; RN-ALI-ALIMENTO-007). Any member, dependents included. Without text it browses (DEC-071). */
     searchFoods: async (q: SearchFoodsQuery): Promise<SearchFoodsResult> => {
       await memberOf(views, q.actor, q.familyId);
-      const needle = q.text === undefined ? '' : normalize(q.text);
+      const needle = q.text === undefined ? '' : searchText(q.text);
       if (q.text !== undefined && needle.length < MIN_SEARCH_LENGTH) throw new DomainError('search-too-short', `Type at least ${MIN_SEARCH_LENGTH} characters.`);
       const inCategory = (c: string | null) => q.category === undefined || c === q.category;
       const family = await views.listFamilyFoods(q.familyId);

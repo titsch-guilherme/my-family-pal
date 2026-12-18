@@ -4,7 +4,7 @@
 import type { Actor } from '@mfp/service-kit';
 import { memberOf } from '../domain/access.ts';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
-import { normalize } from '../domain/food-view.ts';
+import { searchText } from '../domain/food-view.ts';
 import { byRecipeName, recipeDetail, recipeItem, recipeMatches, type Meal, type RecipeRecord } from '../domain/recipe-view.ts';
 import { addDays } from '../domain/dates.ts';
 import { localDateOf } from '../domain/local-date.ts';
@@ -36,7 +36,7 @@ export function createRecipeQueries(views: RecordMirror & Pick<DirectoryStore, '
     /** QRY-SearchRecipes (RF-ALI-RECEITA-001; RN-ALI-RECEITA-008): ordered by name; no text lists them all. */
     searchRecipes: async (q: SearchRecipesQuery) => {
       await memberOf(views, q.actor, q.familyId);
-      const needle = q.text === undefined ? '' : normalize(q.text);
+      const needle = q.text === undefined ? '' : searchText(q.text);
       const all = (await views.listRecords<RecipeRecord>(q.familyId, 'recipe', '')).filter((r) => recipeMatches(r, needle, q.meal)).sort(byRecipeName);
       const search = `${needle}|${q.meal ?? ''}`;
       let offset = 0;
