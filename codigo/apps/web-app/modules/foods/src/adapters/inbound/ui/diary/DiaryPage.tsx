@@ -5,6 +5,7 @@
 import {
   Badge,
   Banner,
+  BannerIcon,
   Button,
   EmptyState,
   EnergySummary,
@@ -32,6 +33,9 @@ import { CopyMealSheet } from './CopyMealSheet.tsx';
 import { dayTitle, entryMeta, kcal, macroLines, macroPercent, mealName, plannedMeta, plannedPortion, summaryNumbers, timeOf, warningNote } from './diary-format.ts';
 import { EditEntrySheet } from './EditEntrySheet.tsx';
 import { MemberChips } from './MemberChips.tsx';
+
+/** Calendar of the plan notice (prototype Diario `futuro`). */
+const CALENDAR_PATH = 'M5 5h14v15H5zM5 9h14M9 3v4M15 3v4';
 import { useDiaryParams, useFoodDiary, useQuickItems, type DiaryParams } from './use-diary.ts';
 
 const NextIcon = () => (
@@ -422,7 +426,6 @@ export function DiaryPage() {
           {t.nutrition.today}
         </Button>
       ) : null}
-      {future && (d.plannedMeals ?? []).length > 0 ? <Banner tone="info">{t.diary.plannedBanner}</Banner> : null}
       {future && (d.plannedMeals ?? []).length === 0 ? (
         <Banner tone="info" actions={<Link to={routes.menu.root()} className="mfp-button mfp-button--text mfp-button--sm">{t.diary.viewMenu}</Link>}>
           {t.diary.noMenuForDay}
@@ -438,6 +441,12 @@ export function DiaryPage() {
           <DaySummary diary={d} params={params} />
         </div>
         <div className="mfp-nutri-stack" aria-label={memberName}>
+          {/* Prototype Diario `futuro`: the plan notice heads the meals, with the way to the menu. */}
+          {future && (d.plannedMeals ?? []).length > 0 ? (
+            <Banner tone="info" icon={<BannerIcon path={CALENDAR_PATH} circle={false} />} actions={<Link to={routes.menu.root()} className="mfp-button mfp-button--secondary">{t.diary.viewMenu}</Link>}>
+              {t.diary.plannedBanner}
+            </Banner>
+          ) : null}
           {meals}
           {/* Restriction notes of the day's items come after the meals (prototype Diario). */}
           {warnings.map((w) => (
