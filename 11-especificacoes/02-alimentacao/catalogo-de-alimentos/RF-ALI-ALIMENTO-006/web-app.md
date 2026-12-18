@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-006
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 4e9f0291ad857805
+base: 1406431435b4f8e6
 atualizado: 2026-12-18
 ---
 
@@ -105,7 +105,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-field` | `error`, `leading`, `unit` | `Field` | ✓ |
 | Alimentos | `mfp-food-item` | — | `FoodItem` | ✓ |
 | Alimentos | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
-| Alimentos | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
+| Alimentos | `mfp-list-item` | `interactive`, `selected` | `ListItem` | ✓ |
 | Alimentos | `mfp-macro-split` | — | `MacroSplit` | ✓ |
 | Alimentos | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | Alimentos | `mfp-nutrition-facts` | — | `NutritionFacts` | ✓ |
@@ -244,7 +244,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-ALIMENTO-009` | `f475d9337bd55b4f` |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateFood.v1.json` | `0ee9e6df40cd8e37` |
 | Contrato | `codigo/contratos/nutrition/events/FoodUpdated.v1.json` | `a087d11024ea4bf7` |
-| Tela | `alimentacao/Alimentos` | `3b04030834c4f086` |
+| Tela | `alimentacao/Alimentos` | `63c41b70891f46c6` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -289,3 +289,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (72ef174f→97108a75) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (97108a75→3b040308) |
+| 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (3b040308→63c41b70) |

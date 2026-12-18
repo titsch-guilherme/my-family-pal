@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-015
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 03c04ded580be061
+base: 6e5864801069f23f
 atualizado: 2026-12-18
 ---
 
@@ -137,7 +137,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-field` | `error`, `leading`, `unit` | `MfpField` | ✓ |
 | Alimentos | `mfp-food-item` | — | `MfpFoodItem` | ✓ |
 | Alimentos | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
-| Alimentos | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
+| Alimentos | `mfp-list-item` | `interactive`, `selected` | `MfpListItem` | ✓ |
 | Alimentos | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
 | Alimentos | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | Alimentos | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | ✓ |
@@ -276,7 +276,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `7d3a5e7ecb70ccd2` |
 | Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `4e5891209fac20b1` |
 | Tela | `alimentacao/AdicionarAlimento` | `20a8dae28b756153` |
-| Tela | `alimentacao/Alimentos` | `3b04030834c4f086` |
+| Tela | `alimentacao/Alimentos` | `63c41b70891f46c6` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -323,3 +323,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Tela `alimentacao/AdicionarAlimento` (b75fabfb→20a8dae2); Tela `alimentacao/Alimentos` (72ef174f→97108a75) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (97108a75→3b040308) |
+| 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (3b040308→63c41b70) |
