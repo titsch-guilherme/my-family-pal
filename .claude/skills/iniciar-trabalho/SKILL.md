@@ -19,7 +19,7 @@ Regra no `AGENTS.md` (seção 7, regra 14) e decisão `DEC-009` em [`decisoes-de
    `<nome>` curto e do tema (`android-01`, `revisao-landing`). Se já existe uma worktree com a branch, reuse-a (`git worktree list`). Nunca crie um clone novo. Se as ferramentas de arquivo da sessão recusarem o caminho, edite pelo shell e diga isso no resumo.
 3. **Toolchain:** corrija o que o script marcou como `ERROR` antes de começar (o `WARN` pode esperar). Playwright e outras ferramentas de apoio ficam em `~/projects/.mfp-tools`, nunca no repositório nem globais.
 4. **Antes de implementar:** leia `09-memoria-multi-sessao/RESUMO.md`, os 3 logs mais recentes e o [registro de decisões](../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md).
-5. **Limpeza** (só com o ok do responsável, `AGENTS.md` regra 15): no fim, liste as worktrees do clone principal cujas branches já foram mergeadas e não têm nada a enviar (`git -C <worktree> status`, `git log @{u}..`). Apague só as que ele aprovar (`git worktree remove`).
+5. **Limpeza** (`DEC-780`, seção 6, regra 7 do [ways of working](../../../08-governanca/ways-of-working.md)): quando o trabalho da thread acaba, remova a própria worktree se ela não tem mudança sem commit nem commit fora do remoto (`git worktree remove`). A limpeza das worktrees de outras threads só roda com o ok do responsável e remove só as que cumprem as quatro condições de lá, arquivando antes os `_local/` ignorados em `my-family-pal-arquivo/worktrees-<data>/` e rodando `git worktree prune` no fim.
 
 ## Regras
 
