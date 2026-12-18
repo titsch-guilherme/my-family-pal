@@ -142,6 +142,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `meta-nutricional-antiga` | MetaNutricional `antiga` | compact | — |
+| `meta-nutricional-outro-adulto` | MetaNutricional `outroAdulto` | compact | — |
 
 **Fluxos:** [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
 
