@@ -7,8 +7,8 @@ rf: RF-IDF-AUTH-005
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 3bfa5bcd1ec8243e
-atualizado: 2026-12-14
+base: 28ad7b8bdad9c95f
+atualizado: 2026-12-18
 ---
 
 # RF-IDF-AUTH-005 · servico-identidade-familia — Destino após o login
@@ -86,7 +86,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Usuário sem família e sem convite` | `ad657db514481f59` |
 | RN | `RN-IDF-AUTH-004` | `08cea709e135a000` |
 | RN | `RN-IDF-AUTH-005` | `fcdacab553983b0f` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `90ef468514bccf94` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `743ad7f7ee967f27` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -105,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (d9f9324f→22df786f) |
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (22df786f→90ef4685) |
+| 2026-12-18 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (90ef4685→743ad7f7) |

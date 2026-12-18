@@ -3,14 +3,14 @@ id: ESP-IDF
 status: gerado
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app, landing-page]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # Specs de implementação — 01-identidade-e-familia
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 01-identidade-e-familia`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**217 specs** em 65 RFs, **217 prontas** para implementar (117 a atualizar, 70 a fazer, 30 implementada).
+**217 specs** em 65 RFs, **217 prontas** para implementar (119 a atualizar, 68 a fazer, 30 implementada).
 
 **Filas por componente:** [`servico-identidade-familia`](_por-componente/servico-identidade-familia.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · [`landing-page`](_por-componente/landing-page.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -47,8 +47,8 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-IDF-MEMBRO-008](cadastro-de-membros/RF-IDF-MEMBRO-008/README.md) | Perfil de membro adulto | [AT](cadastro-de-membros/RF-IDF-MEMBRO-008/servico-identidade-familia.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-008/app-android.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-008/app-ios.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-008/web-app.md) |  |
 | [RF-IDF-MEMBRO-009](cadastro-de-membros/RF-IDF-MEMBRO-009/README.md) | Editar nome de exibição | [OK](cadastro-de-membros/RF-IDF-MEMBRO-009/servico-identidade-familia.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-009/app-android.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-009/app-ios.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-009/web-app.md) |  |
 | [RF-IDF-MEMBRO-010](cadastro-de-membros/RF-IDF-MEMBRO-010/README.md) | Ações conforme papel, em todos os canais | [OK](cadastro-de-membros/RF-IDF-MEMBRO-010/servico-identidade-familia.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-010/app-android.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-010/app-ios.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-010/web-app.md) |  |
-| [RF-IDF-MEMBRO-011](cadastro-de-membros/RF-IDF-MEMBRO-011/README.md) | Idioma do app escolhido pelo usuário | [AF](cadastro-de-membros/RF-IDF-MEMBRO-011/servico-identidade-familia.md) | [AF](cadastro-de-membros/RF-IDF-MEMBRO-011/app-android.md) | [AF](cadastro-de-membros/RF-IDF-MEMBRO-011/app-ios.md) | [AF](cadastro-de-membros/RF-IDF-MEMBRO-011/web-app.md) |  |
-| [RF-IDF-MEMBRO-012](cadastro-de-membros/RF-IDF-MEMBRO-012/README.md) | Unidades de medida do usuário (modos simples e granular) | [AF](cadastro-de-membros/RF-IDF-MEMBRO-012/servico-identidade-familia.md) | [AF](cadastro-de-membros/RF-IDF-MEMBRO-012/app-android.md) | [AF](cadastro-de-membros/RF-IDF-MEMBRO-012/app-ios.md) | [AF](cadastro-de-membros/RF-IDF-MEMBRO-012/web-app.md) |  |
+| [RF-IDF-MEMBRO-011](cadastro-de-membros/RF-IDF-MEMBRO-011/README.md) | Idioma do app escolhido pelo usuário | [AT](cadastro-de-membros/RF-IDF-MEMBRO-011/servico-identidade-familia.md) | [AF](cadastro-de-membros/RF-IDF-MEMBRO-011/app-android.md) | [AF](cadastro-de-membros/RF-IDF-MEMBRO-011/app-ios.md) | [AF](cadastro-de-membros/RF-IDF-MEMBRO-011/web-app.md) |  |
+| [RF-IDF-MEMBRO-012](cadastro-de-membros/RF-IDF-MEMBRO-012/README.md) | Unidades de medida do usuário (modos simples e granular) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-012/servico-identidade-familia.md) | [AF](cadastro-de-membros/RF-IDF-MEMBRO-012/app-android.md) | [AF](cadastro-de-membros/RF-IDF-MEMBRO-012/app-ios.md) | [AF](cadastro-de-membros/RF-IDF-MEMBRO-012/web-app.md) |  |
 | [RF-IDF-CONVITE-001](convites/RF-IDF-CONVITE-001/README.md) | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) |  | [AT](convites/RF-IDF-CONVITE-001/app-android.md) | [AT](convites/RF-IDF-CONVITE-001/app-ios.md) | [AT](convites/RF-IDF-CONVITE-001/web-app.md) |  |
 | [RF-IDF-CONVITE-002](convites/RF-IDF-CONVITE-002/README.md) | Compartilhar convite pela folha nativa | [OK](convites/RF-IDF-CONVITE-002/servico-identidade-familia.md) | [AT](convites/RF-IDF-CONVITE-002/app-android.md) | [AT](convites/RF-IDF-CONVITE-002/app-ios.md) |  |  |
 | [RF-IDF-CONVITE-003](convites/RF-IDF-CONVITE-003/README.md) | Membro pendente após compartilhar | [AT](convites/RF-IDF-CONVITE-003/servico-identidade-familia.md) | [AT](convites/RF-IDF-CONVITE-003/app-android.md) | [AT](convites/RF-IDF-CONVITE-003/app-ios.md) | [AT](convites/RF-IDF-CONVITE-003/web-app.md) |  |

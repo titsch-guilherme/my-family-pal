@@ -1,0 +1,99 @@
+---
+id: VAL-RF-IDF-MEMBRO-011
+status: rascunho
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario]
+afeta: [servico-identidade-familia]
+rf: RF-IDF-MEMBRO-011
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-18
+---
+
+# Validação — RF-IDF-MEMBRO-011 Idioma do app escolhido pelo usuário
+
+Requisito: [RF-IDF-MEMBRO-011](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario/README.md#rf-idf-membro-011--idioma-do-app-escolhido-pelo-usuário) · capacidade `cadastro-de-membros` · matriz: [RF-IDF-MEMBRO-011](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IDF-MEMBRO-011` | `a7aee0c97de9ef4e` | — |
+| Cenário | `Padrão é o idioma do sistema` | `5c31e499bcf68f89` | — |
+| Cenário | `Escolher o idioma no Android e no web` | `3d832b4545ecd543` | — |
+| Cenário | `Escolher o idioma no iPhone` | `912aa0f2baed2576` | — |
+| Cenário | `Escolha vale nos outros aparelhos que não têm escolha própria` | `9276ca6ebb0f0fac` | — |
+| Cenário | `Voltar ao idioma do sistema` | `e437db25d22eaf34` | — |
+| Cenário | `Assistente responde no idioma escolhido` | `91d4c3f72f4e1d5f` | — |
+| Cenário | `Dependente com conta vinculada escolhe o próprio idioma` | `2a8bb309aeb916d5` | — |
+| Cenário | `Assistente muda o idioma a pedido` | `9192889151183525` | — |
+| RN | `RN-IDF-MEMBRO-015` | `2db7758faccaba07` | — |
+| RN | `RN-IDF-MEMBRO-016` | `497c86e35228a8f0` | — |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `9ec3e07a675f8509` | — |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `0064ea24c3086f5b` | — |
+| Tela | `identidade-e-familia/InicioDependente` | `6a35252022f46420` | — |
+| Tela | `identidade-e-familia/PerfilAdulto` | `b56b3a4305d54ac9` | — |
+| Tela | `identidade-e-familia/Preferencias` | `13acab7c0159a51c` | — |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `Card` | `45548f5420e11dbb` | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | — |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-IDF-MEMBRO-011` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Padrão é o idioma do sistema | id-fam |  |  |  |  |  |
+| C02 Escolher o idioma no Android e no web | id-fam |  |  |  |  |  |
+| C03 Escolher o idioma no iPhone | id-fam |  |  |  |  |  |
+| C04 Escolha vale nos outros aparelhos que não têm escolha própria | id-fam |  |  |  |  |  |
+| C05 Voltar ao idioma do sistema | id-fam |  |  |  |  |  |
+| C06 Assistente responde no idioma escolhido | id-fam |  |  |  |  |  |
+| C07 Dependente com conta vinculada escolhe o próprio idioma | id-fam |  |  |  |  |  |
+| C08 Assistente muda o idioma a pedido | id-fam |  |  |  |  |  |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.
