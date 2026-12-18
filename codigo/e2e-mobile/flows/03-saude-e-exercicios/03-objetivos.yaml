@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003] 03 objetivos"
+name: "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-005] 03 objetivos"
 tags:
   - 03-saude-e-exercicios
   - ios
@@ -15,8 +15,9 @@ onFlowComplete:
 #   RF-SAU-OBJETIVO-001 · C02 Sem objetivos
 #   RF-SAU-OBJETIVO-002 · C01 Objetivo de peso
 #   RF-SAU-OBJETIVO-003 · C01 Andamento
-# Fora desta lista: o aviso de alvo atingido e concluir (aparece só no toque seguinte, DIV-212), reativar (DIV-213) e
-# o alvo igual ao de partida (o botão fica desativado, sem a explicação que o C04 pede).
+#   RF-SAU-OBJETIVO-005 · C01 Alvo atingido
+#   RF-SAU-OBJETIVO-005 · C03 Reativar
+# Fora desta lista: o alvo igual ao de partida (o botão fica desativado, sem a explicação que o C04 pede).
 #
 # No iPhone as folhas de baixo (registrar, "Mais ações") não expõem os campos à acessibilidade: o campo do valor é
 # tocado pela posição. O teclado numérico não tem tecla de retorno; ele fecha com um toque no rótulo do passo.
@@ -109,7 +110,7 @@ onFlowComplete:
     direction: UP
 
 # Com o último registro em 82,4 kg: atual 82,4, alvo 78, 45% concluído, faltam 4,4 kg e o gráfico do histórico
-# (OBJETIVO-003 C01). O objetivo é aberto de novo a partir da lista.
+# (OBJETIVO-003 C01). O detalhe se atualiza sozinho depois de salvar, sem voltar à lista (nota da revisão do PR 319).
 - tapOn: "Registrar peso"
 - waitForAnimationToEnd
 - tapOn:
@@ -124,11 +125,6 @@ onFlowComplete:
     commands:
       - tapOn: "Salvar registro"
       - waitForAnimationToEnd
-- tapOn: "Voltar"
-- extendedWaitUntil:
-    visible: "Peso · sem prazo"
-    timeout: 20000
-- tapOn: "Peso · sem prazo"
 - extendedWaitUntil:
     visible: "Atual, 82,4 kg"
     timeout: 20000
@@ -137,3 +133,53 @@ onFlowComplete:
 - assertVisible: "Chegar a 78 kg: 45% concluído"
 - assertVisible: "Peso: de 86,0 kg em .* a 82,4 kg em .*; alvo 78 kg"
 - takeScreenshot: ${PLAT}-e2e-03-03-andamento-do-objetivo
+
+# Registrar 78 kg atinge o alvo: logo depois de salvar, o detalhe pergunta se conclui (OBJETIVO-005 C01, DIV-212).
+- tapOn: "Registrar peso"
+- waitForAnimationToEnd
+- tapOn:
+    point: "50%,63%"
+- inputText: "78"
+- waitForAnimationToEnd
+- repeat:
+    times: 2
+    while:
+      visible: "Salvar registro"
+    commands:
+      - tapOn: "Salvar registro"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Você chegou a 78 kg!"
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-03-03-alvo-atingido
+- tapOn: "Concluir objetivo"
+
+# Concluído, o objetivo sai de Ativos e fica em Concluídos. "Mais ações" abre a folha sobre o próprio detalhe, e
+# "Reativar" leva o objetivo de volta a Ativos (OBJETIVO-005 C03, DIV-213).
+- extendedWaitUntil:
+    visible: "Concluídos"
+    timeout: 20000
+- tapOn: "Concluídos"
+- extendedWaitUntil:
+    visible: "Chegar a 78 kg"
+    timeout: 20000
+- tapOn: "Chegar a 78 kg"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 20000
+- tapOn: "Mais ações"
+- extendedWaitUntil:
+    visible: "Reativar"
+    timeout: 10000
+- assertVisible: "Atual, 78,0 kg"
+- tapOn: "Reativar"
+- waitForAnimationToEnd
+- tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: "Peso · sem prazo"
+    timeout: 20000
+- tapOn: "Concluídos"
+- extendedWaitUntil:
+    notVisible: "Chegar a 78 kg"
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-03-03-objetivo-reativado

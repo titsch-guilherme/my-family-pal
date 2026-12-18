@@ -98,13 +98,13 @@ public struct GoalsRootView: View {
             }
         case .goal, .measure:
             if let progress {
-                ProgressDetailView(model: progress, sectionNav: sectionNav, onBack: pop, onMore: { g in list.actionsFor = g; pop() },
+                ProgressDetailView(model: progress, sectionNav: sectionNav, onBack: pop,
                                    onCreateGoal: { push(.create($0)) }) { action, g in
                     switch action {
                     case .edit: push(.edit(g.goalId))
                     case .complete: Task { if await list.complete(g) { pop() } }
                     case .archive: Task { if await list.archive(g) { pop() } }
-                    case .reactivate: Task { _ = await list.reactivate(g) }
+                    case .reactivate: Task { if await list.reactivate(g) { await progress.refresh() } }
                     case .delete: list.deleteAck = false; list.deleting = g; pop()
                     }
                 }

@@ -96,6 +96,45 @@ private let g = FakeGoalsGateway.self
         #expect(!form.needsHealthNotice)
     }
 
+    @Test("[RF-SAU-OBJETIVO-005] C03 Reativar: a lista espera a leitura e o objetivo sai de Concluídos (DIV-213)")
+    func reactivateWaitsForTheRead() async throws {
+        let w = World()
+        let model = GoalsListModel(useCases: w.useCases, session: GoalsSession())
+        await model.refresh()
+        model.skipReachedPrompt()
+        model.status = .completed
+        let done = try #require(model.goals.first)
+        await w.gateway.setLaggingReads(2)
+        #expect(await model.reactivate(done))
+        #expect(model.status == .active)
+        #expect(model.goals.contains { $0.goalId == done.goalId })
+        model.status = .completed
+        #expect(model.goals.isEmpty)
+    }
+
+    @Test("[RF-SAU-OBJETIVO-005] C01 Alvo atingido: o detalhe oferece concluir logo depois de salvar, uma vez (DIV-212)")
+    func reachedPromptOnDetail() async throws {
+        let w = World()
+        let session = GoalsSession()
+        let model = ProgressModel(useCases: w.useCases, session: session, subject: .goal(g.weightGoal))
+        await model.refresh()
+        #expect(model.reachedPrompt == nil)
+        model.openNew()
+        model.form?.valueText = "78"
+        #expect(await model.saveForm())
+        #expect(model.reachedPrompt?.goalId == g.weightGoal)
+        #expect(model.goal?.percentComplete == 100)
+        model.skipReachedPrompt()
+        // A lista não oferece de novo o que o detalhe já ofereceu.
+        let list = GoalsListModel(useCases: w.useCases, session: session)
+        await list.refresh()
+        #expect(list.reachedPrompt?.goalId != g.weightGoal)
+        model.openNew()
+        model.form?.valueText = "77,5"
+        #expect(await model.saveForm())
+        #expect(model.reachedPrompt == nil)
+    }
+
     @Test("[RF-SAU-PROGRESSO-001] C01 Registro válido: a folha salva e avisa quanto falta")
     func recordFlow() async throws {
         let session = GoalsSession()

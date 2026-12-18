@@ -188,8 +188,19 @@ public actor FakeGoalsGateway: GoalsGateway {
     public func members(_ familyId: String) async throws -> [HealthMember] { members }
     public func today() async -> Day { todayValue }
 
+    /// Leituras que ainda mostram os objetivos de antes da última mudança de situação, como o lado de leitura do serviço
+    /// em dev (DIV-213): os testes ligam para provar que a tela espera a leitura alcançar o comando.
+    public var laggingReads = 0
+    private var published: [Goal]?
+    public func setLaggingReads(_ n: Int) { laggingReads = n }
+
     public func listGoals(_ familyId: String, memberId: String) async throws -> [Goal] {
         guard HealthAccess.canView(viewerValue(), try member(memberId)) else { throw GoalsError.forbidden }
+        if laggingReads > 0, let published {
+            laggingReads -= 1
+            return published.filter { $0.memberId == memberId }
+        }
+        published = nil
         return goals.filter { $0.memberId == memberId }
     }
 
@@ -222,6 +233,7 @@ public actor FakeGoalsGateway: GoalsGateway {
         guard let i = goals.firstIndex(where: { $0.goalId == goalId }) else { throw GoalsError.notFound }
         try requireManage(goals[i].memberId)
         let c = try GoalRules.validate(change, of: goals[i])
+        if laggingReads > 0 { published = goals }
         if let t = c.targetValue { goals[i].targetValue = t }
         if let d = c.deadline { goals[i].deadline = d }
         if let t = c.title { goals[i].title = t }
