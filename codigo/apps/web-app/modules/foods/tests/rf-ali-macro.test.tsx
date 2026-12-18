@@ -75,6 +75,17 @@ describe('RF-ALI-MACRO-002 Definir a meta de macros de um dependente', () => {
     expect(screen.queryByRole('link', { name: 'Definir em gramas' })).toBeNull();
   });
 
+  it('[RF-ALI-MACRO-002] C01 só com proteína não mostra calorias derivadas e lembra que o app não sugere meta de dependente (RN-ALI-MACRO-002, -004, DIV-325)', async () => {
+    await renderFoods('/diary/targets/edit?member=lia');
+    await screen.findByText(/^Meta da Lia\./);
+    set(/^Proteína/, '30');
+    expect(screen.queryByText(/^Total:/)).toBeNull();
+    expect(screen.getByText(/^Para dependentes o app não calcula sugestão/)).toBeTruthy();
+    set(/^Carboidrato/, '100');
+    set(/^Gordura/, '20');
+    expect(screen.getByText(/^Total: 700 kcal/)).toBeTruthy();
+  });
+
   it('[RF-ALI-MACRO-002] C02 Outro adulto da família', async () => {
     await renderFoods('/diary/targets?member=lia');
     expect(await screen.findByText(/^Meta da Lia\. Todo adulto da família é responsável por ela/)).toBeTruthy();

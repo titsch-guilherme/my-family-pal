@@ -287,13 +287,6 @@
       "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
     },
     {
-      "rf": "RF-ALI-MACRO-002",
-      "criterios": [
-        "C03"
-      ],
-      "motivo": "Permissão: a tela é a mesma do estado capturado, sem as ações de edição; provado por teste de unidade do caso de uso e do serviço."
-    },
-    {
       "rf": "RF-ALI-MACRO-009",
       "criterios": [
         "C02"
@@ -319,13 +312,6 @@
       "rf": "RF-ALI-RESTRICAO-005",
       "criterios": [
         "C03"
-      ],
-      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
-    },
-    {
-      "rf": "RF-ALI-DIARIO-001",
-      "criterios": [
-        "C04"
       ],
       "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
     },

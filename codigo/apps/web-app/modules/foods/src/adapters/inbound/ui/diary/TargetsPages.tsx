@@ -231,14 +231,17 @@ export function TargetsEditPage() {
       topBar={topBar}
       dock={
         <ActionDock className="mfp-nutri-action-dock">
-          <Button busy={action.busy} disabled={m === 'percent' && sum !== 100} onClick={() => void save()}>
+          <Button size="lg" busy={action.busy} disabled={m === 'percent' && sum !== 100} onClick={() => void save()}>
             {t.common.save}
           </Button>
         </ActionDock>
       }
     >
       {banner}
-      <SegmentedControl
+      {/* Prototype MetaNutricional `gramas`, `percentual` and `dependente`: the mode, the fields and the notes in one
+          `sx-stack`, 12 px apart. */}
+      <div className="mfp-nutri-stack">
+        <SegmentedControl
         label={t.targets.howToSet}
         mode="radio"
         className="mfp-nutri-segmented"
@@ -256,9 +259,12 @@ export function TargetsEditPage() {
             <Field label={t.nutrition.protein} unit="g" inputMode="numeric" value={grams.protein} onChange={(e) => setG({ ...grams, protein: e.target.value })} />
             <Field label={t.nutrition.fat} unit="g" inputMode="numeric" value={grams.fat} onChange={(e) => setG({ ...grams, fat: e.target.value })} />
           </div>
-          <p className="mfp-nutri-note" aria-live="polite">
-            {t.targets.totalKcal(kcal(gramsKcal))}
-          </p>
+          {/* RN-ALI-MACRO-002: the derived calories show only when the three macros are set (DIV-325). */}
+          {typeof gc === 'number' && typeof gp === 'number' && typeof gf === 'number' && gramsOk ? (
+            <p className="mfp-nutri-note" aria-live="polite">
+              {t.targets.totalKcal(kcal(gramsKcal))}
+            </p>
+          ) : null}
           {tried && !gramsOk ? <Banner tone="danger" role="alert">{t.targets.gramsInvalid}</Banner> : null}
           {tried && gramsOk && !anyMacro ? <Banner tone="danger" role="alert">{t.targets.macroRequired}</Banner> : null}
         </>
@@ -286,6 +292,9 @@ export function TargetsEditPage() {
           ) : null}
         </>
       )}
+        {/* RN-ALI-MACRO-004: the app never suggests a dependent's target (prototype MetaNutricional `dependente`). */}
+        {params.member?.kind === 'dependent' && !params.self ? <p className="mfp-nutri-note">{t.targets.dependentNoSuggestion}</p> : null}
+      </div>
       {action.error ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}
     </Screen>
   );

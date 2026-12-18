@@ -59,12 +59,10 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
 |---|---|---|---|---|---|---|
-| Restricoes | compact | sem navegação (1 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
+| Restricoes | compact | sem navegação | 1 | — | botão de largura total | o próprio |
 | Restricoes | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
 | Restricoes | expanded | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
 | Restricoes | large | rail expandido (gaveta) | 1 | — | botão alinhado ao fim | o próprio |
-
-- Restricoes: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
