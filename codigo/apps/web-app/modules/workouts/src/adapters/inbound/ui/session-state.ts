@@ -104,6 +104,18 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
     await uc.inOrder(memberId, async () => undefined);
     return n === count.current && (failed.current === before || failed.current !== n);
   };
+  // A change still on its way is only in this page: leaving or reloading now would lose it (nothing of the session is
+  // kept in the browser, cr01 SAU-007). The browser asks first while one is being sent (DEC-644).
+  useEffect(() => {
+    if (!sending) return undefined;
+    const ask = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      // Older browsers ask only when the event carries a value; they show their own text.
+      event.returnValue = '';
+    };
+    globalThis.addEventListener('beforeunload', ask);
+    return () => globalThis.removeEventListener('beforeunload', ask);
+  }, [sending]);
   return { latest, show, run, settled, sending };
 }
 
