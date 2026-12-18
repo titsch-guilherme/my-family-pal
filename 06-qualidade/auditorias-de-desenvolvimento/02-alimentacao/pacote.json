@@ -3,10 +3,10 @@
   "carimbado_em": "2026-12-12T23:26:38",
   "sha": "2cf150e1",
   "itens": {
-    "TELA:AdicionarAlimento": "bce2f6fd9df408da",
-    "TELA:Alimentos": "5ad90d05602637d0",
+    "TELA:AdicionarAlimento": "072ca7197f504c7a",
+    "TELA:Alimentos": "2c6f213a330aa6bc",
     "TELA:Cardapio": "91c91e35d01b12c0",
-    "TELA:Diario": "6ae18fd53fa0ba4d",
+    "TELA:Diario": "9d83c26439c30894",
     "TELA:MetaNutricional": "a0614053ea169dda",
     "TELA:Receitas": "5d05522a030964a2",
     "TELA:Restricoes": "03f4311fbdfcf894",
@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "eab67c31600d0bb8",
-    "ROTEIRO": "610546c18cead53d",
+    "ROTEIRO": "3541db814217f62f",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
@@ -2574,6 +2574,42 @@
       "sha": "4413811c6",
       "de": "",
       "para": "0b5467239b385832"
+    },
+    {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "decisao",
+      "ref": "DEC-740",
+      "em": "2026-12-17T22:03:59",
+      "sha": "3b8ac2829",
+      "de": "bce2f6fd9df408da",
+      "para": "072ca7197f504c7a"
+    },
+    {
+      "item": "TELA:Alimentos",
+      "classe": "decisao",
+      "ref": "DEC-740",
+      "em": "2026-12-17T22:04:00",
+      "sha": "3b8ac2829",
+      "de": "5ad90d05602637d0",
+      "para": "2c6f213a330aa6bc"
+    },
+    {
+      "item": "TELA:Diario",
+      "classe": "decisao",
+      "ref": "DEC-740",
+      "em": "2026-12-17T22:04:01",
+      "sha": "3b8ac2829",
+      "de": "6ae18fd53fa0ba4d",
+      "para": "9d83c26439c30894"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-301",
+      "em": "2026-12-17T22:04:33",
+      "sha": "3b8ac2829",
+      "de": "610546c18cead53d",
+      "para": "3541db814217f62f"
     }
   ]
 }
