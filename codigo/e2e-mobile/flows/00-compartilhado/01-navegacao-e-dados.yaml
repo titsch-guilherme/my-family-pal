@@ -302,7 +302,7 @@ onFlowComplete:
     env:
       CAMPO: "Alvo.*"
       TEXTO: "400"
-# On the iPhone the name is reached by "Próximo" over the number pad (DEC-632): a touch on the field, low on the screen
+# On the iPhone the name field is centered before the touch: a touch on it, low on the screen
 # while the keyboard comes up, can land on "Criar objetivo" (2026-12-18: the goal was created with the suggested name).
 - runFlow:
     when:
@@ -318,12 +318,12 @@ onFlowComplete:
       platform: iOS
     commands:
       - runFlow:
-          file: ../../subflows/nome-pelo-proximo.yaml
+          file: ../../subflows/nome-do-objetivo.yaml
       - eraseText: 80
       - inputText: "Nadar 400 m"
       # The software keyboard can go away after typing (README): bring it back on the name the same way.
       - runFlow:
-          file: ../../subflows/nome-pelo-proximo.yaml
+          file: ../../subflows/nome-do-objetivo.yaml
 - tapOn: "Criar objetivo"
 - extendedWaitUntil:
     visible: "Nadar 400 m.*"
