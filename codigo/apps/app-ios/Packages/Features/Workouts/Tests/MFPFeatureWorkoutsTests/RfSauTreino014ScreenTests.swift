@@ -56,8 +56,11 @@ import ViewInspector
         let all = try texts(view)
         #expect(all.contains("Trocar \(item.exercise.name(.ptBR))"))
         #expect(all.contains { $0.lowercased().hasPrefix("mesmos músculos · ") })
-        // The suggestions of the rule, in its order.
-        #expect(all.filter { expected.map { $0.name(.ptBR) }.contains($0) } == expected.map { $0.name(.ptBR) })
+        // The suggestions of the rule, in its order. The inspector reads both versions of the sheet's content (the one that
+        // fits and the one that scrolls); the screen shows one of them.
+        let names = expected.map { $0.name(.ptBR) }
+        let shown = all.filter(names.contains)
+        #expect(stride(from: 0, to: shown.count, by: 3).allSatisfy { Array(shown[$0...].prefix(3)) == names } && !shown.isEmpty)
 
         try tap(view, "Buscar outro exercício")
         guard case .swap(_, let itemId, let exerciseId, _)? = opened.purposes.first else { Issue.record("the library did not open to swap"); return }

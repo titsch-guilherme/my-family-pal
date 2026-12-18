@@ -162,12 +162,13 @@ public struct ProgressDetailView: View {
                 }
             }
         }
-        .mfpDialog(isPresented: Binding(get: { model.form != nil }, set: { if !$0 { model.form = nil } })) { formSheet }
+        .mfpSheet(isPresented: model.form != nil) { formSheet }
         .task { if model.state == .loading { await model.refresh() } }
         .onChange(of: model.session.flash) { _, f in show(f) }
         .onAppear { show(model.session.flash) }
-        .mfpDialog(item: $model.deleting) { e in deleteDialog(e) }
-        .mfpDialog(item: $model.actionsFor) { g in
+        // With the entry open, the question goes over its sheet (see `formSheet`).
+        .mfpDialog(item: Binding(get: { model.form == nil ? model.deleting : nil }, set: { model.deleting = $0 })) { e in deleteDialog(e) }
+        .mfpSheet(item: model.actionsFor) { g in
             GoalActionsSheet(goal: g, onClose: { model.actionsFor = nil }) { action in model.actionsFor = nil; onGoalAction(action, g) }
         }
     }
@@ -380,7 +381,7 @@ public struct ProgressDetailView: View {
             let entry = f.entry
             let initial = entry?.isGoalInitial == true
             let title = entry.map { initial ? T.progressStartEntryTitle(GFmt.day($0.date)) : T.progressEntryTitle(GFmt.day($0.date)) } ?? recordTitle
-            MfpContainedSheet(title, closeLabel: T.commonClose, onDismiss: { model.form = nil }) {
+            MfpContainedSheet(title, closeLabel: T.commonClose, busy: model.busy, onDismiss: { model.form = nil }) {
                 VStack(alignment: .leading, spacing: 10) {  // sx-opt: 10 entre os campos
                     if let e = entry {
                         if initial {
@@ -399,29 +400,33 @@ public struct ProgressDetailView: View {
                     DateFieldRow(label: T.progressDate, day: Binding(get: { model.form?.date }, set: { if let d = $0 { model.form?.date = d } }),
                                  today: model.data?.today,
                                  error: model.dateInFuture ? T.progressErrorFutureDate : nil)
+                        .mfpSheetChoice("date", model.form?.date)
                     if !initial {
                         MfpField(T.healthNote, text: Binding(get: { model.form?.note ?? "" }, set: { model.form?.note = $0 }),
                                  placeholder: entry == nil ? T.progressNotePlaceholder : nil, optionalLabel: T.commonOptional,
                                  maxLength: ProgressRules.noteMaxLength)
                     }
-                    HStack(spacing: MfpSpace.s3) {
-                        if let e = entry, !initial, ProgressRules.canDelete(e) {
-                            Button { model.deleting = e } label: { MfpStrokeIcon("M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3", size: 20) }
-                                .buttonStyle(.mfpIconOutline)
-                                .accessibilityLabel(T.progressDeleteEntry)
-                        }
-                        // `sx-dock` na folha: largura toda no celular; a partir de 600 pt, no fim com no mínimo 280 pt.
-                        if sizeClass == .regular { Spacer(minLength: 0) }
-                        MfpButton(entry == nil ? T.progressSaveEntry : T.commonSave, busy: model.busy, large: true) { Task { _ = await model.saveForm() } }
-                            .frame(width: sizeClass == .regular ? 280 : nil)
-                            .disabled(!model.canSave)
-                    }
-                    .padding(.top, 22)  // a ação fica 32 abaixo do último campo
                 }
                 .padding(.horizontal, MfpSpace.s5)
                 // gap 16 do mfp-sheet (8 já vêm do cabeçalho) + `sx-opt` com padding-top: 4.
                 .padding(.top, MfpSpace.s2 + 4)
+            } actions: {
+                HStack(spacing: MfpSpace.s3) {
+                    if let e = entry, !initial, ProgressRules.canDelete(e) {
+                        Button { model.deleting = e } label: { MfpStrokeIcon("M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3", size: 20) }
+                            .buttonStyle(.mfpIconOutline)
+                            .accessibilityLabel(T.progressDeleteEntry)
+                            .disabled(model.busy)  // not in the middle of saving it (RN-APP-TELA-006)
+                    }
+                    // `sx-dock` na folha: largura toda no celular; a partir de 600 pt, no fim com no mínimo 280 pt.
+                    if sizeClass == .regular { Spacer(minLength: 0) }
+                    MfpButton(entry == nil ? T.progressSaveEntry : T.commonSave, busy: model.busy, large: true) { Task { _ = await model.saveForm() } }
+                        .frame(width: sizeClass == .regular ? 280 : nil)
+                        .disabled(!model.canSave)
+                }
+                .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s8)  // a ação fica 32 abaixo do último campo
             }
+            .mfpDialog(item: $model.deleting) { e in deleteDialog(e) }
         }
     }
 

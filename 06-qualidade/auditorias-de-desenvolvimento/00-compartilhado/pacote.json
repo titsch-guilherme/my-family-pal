@@ -115,9 +115,9 @@
     "TEXTO:password.signingIn": "15cecb5aee576b62",
     "TEXTO:password.tooMany": "118ee6893760bd18",
     "TEXTO:password.wrongCredentials": "865ff15fe85303b3",
-    "TEXTO:sheet.discard": "955ef2df5264fe70",
-    "TEXTO:sheet.discardTitle": "e34b269b92d19d7f",
-    "TEXTO:sheet.keepEditing": "584c5e5377b284c8",
+    "TEXTO:sheet.discard": "d851b56cb7b3ce19",
+    "TEXTO:sheet.discardTitle": "a81bca25eeb8202b",
+    "TEXTO:sheet.keepEditing": "309340dcb7c1174f",
     "TEXTO:shell.checkingSession": "d4c15815cb6a01a3",
     "TEXTO:shell.finishingSignIn": "87c58a094c980939",
     "TEXTO:shell.loadingModule": "54b9922dcbb00295",
@@ -128,7 +128,8 @@
     "TEXTO:shell.notFoundTitle": "03946c4a9bb01e42",
     "TEXTO:shell.signInFailedTitle": "27c3f2efcd998858",
     "DADOS": "fd09a2f14cc0e8fd",
-    "ROTEIRO": "f6ea4d9372050b28"
+    "ROTEIRO": "512766f6abb3e170",
+    "TEXTO:keyboard.next": "e65281752feb677d"
   },
   "mudancas": [
     {
@@ -229,6 +230,51 @@
       "sha": "1e483e05a",
       "de": "0c88321935ee3ee5",
       "para": "bf43d4fabbc0bb42"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-638",
+      "em": "2026-12-18T15:53:59",
+      "sha": "1e1c2e78b",
+      "de": "f6ea4d9372050b28",
+      "para": "512766f6abb3e170"
+    },
+    {
+      "item": "TEXTO:keyboard.next",
+      "classe": "mecanica",
+      "ref": "DIV-157",
+      "em": "2026-12-18T15:53:59",
+      "sha": "1e1c2e78b",
+      "de": "",
+      "para": "e65281752feb677d"
+    },
+    {
+      "item": "TEXTO:sheet.discard",
+      "classe": "mecanica",
+      "ref": "DIV-157",
+      "em": "2026-12-18T15:54:00",
+      "sha": "1e1c2e78b",
+      "de": "955ef2df5264fe70",
+      "para": "d851b56cb7b3ce19"
+    },
+    {
+      "item": "TEXTO:sheet.discardTitle",
+      "classe": "mecanica",
+      "ref": "DIV-157",
+      "em": "2026-12-18T15:54:00",
+      "sha": "1e1c2e78b",
+      "de": "e34b269b92d19d7f",
+      "para": "a81bca25eeb8202b"
+    },
+    {
+      "item": "TEXTO:sheet.keepEditing",
+      "classe": "mecanica",
+      "ref": "DIV-157",
+      "em": "2026-12-18T15:54:01",
+      "sha": "1e1c2e78b",
+      "de": "584c5e5377b284c8",
+      "para": "309340dcb7c1174f"
     }
   ]
 }

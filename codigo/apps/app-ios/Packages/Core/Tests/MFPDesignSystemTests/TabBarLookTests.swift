@@ -24,5 +24,6 @@ struct TabBarLookTests {
     func largeFont() {
         let look = MfpTabBarItemLook(item: family, active: false)
         #expect(look.labelSize >= 12 && look.lineLimit == 1 && look.minimumScaleFactor == 1 && look.largeContentViewer)
+        #expect(look.textSize == .large, "12 pt at any text size of the system")
     }
 }

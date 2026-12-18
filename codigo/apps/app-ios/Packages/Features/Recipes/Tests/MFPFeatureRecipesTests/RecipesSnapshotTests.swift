@@ -24,8 +24,8 @@ import UIKit
         }
     }
 
-    private func detalhe(_ id: String, _ m: RecipeDetailModel) async throws {
-        try await Captura.gravar(id, secao: 2) { RecipeDetailView(model: m, snackbar: snackbar, onBack: {}, onEdit: {}, onLog: {}) }
+    private func detalhe(_ id: String, _ m: RecipeDetailModel, sizes: [Captura.Tamanho] = Captura.Tamanho.allCases) async throws {
+        try await Captura.gravar(id, secao: 2, tamanhos: sizes) { RecipeDetailView(model: m, snackbar: snackbar, onBack: {}, onEdit: {}, onLog: {}) }
     }
 
     private func formulario(_ id: String, _ m: RecipeFormModel) async throws {
@@ -46,6 +46,16 @@ import UIKit
         let m = await RecipesWorld().detail()
         m.sheet = true
         try await detalhe("receitas-acoes", m)
+    }
+
+    /// The same sheet, as the example of the module 00 (its capture suite runs only this one from here), in the sizes
+    /// where it comes from the bottom: in a wide window the iPad shows the system's form sheet (Sheet, design system),
+    /// which a picture drawn inside the app does not have.
+    @Test("[RF-APP-TELA-002] tela-folha")
+    func telaFolha() async throws {
+        let m = await RecipesWorld().detail()
+        m.sheet = true
+        try await detalhe("tela-folha", m, sizes: [.compact, .medium])
     }
 
     @Test("[RF-ALI-RECEITA-003] receitas-criar")
