@@ -2925,9 +2925,9 @@
       "tema": "claro",
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível",
       "roteiro": "inicio-acao-sem-conexao",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:54:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:52:10",
       "origem": "playwright"
     },
     {
@@ -2947,9 +2947,9 @@
       "tema": "claro",
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe",
       "roteiro": "inicio-aviso-dispensado",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:53:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:51:38",
       "origem": "playwright"
     },
     {
@@ -2968,9 +2968,9 @@
       "tema": "claro",
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "inicio-carregando",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:54:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:52:12",
       "origem": "playwright"
     },
     {
@@ -2989,9 +2989,9 @@
       "tema": "claro",
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:54:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:51:57",
       "origem": "playwright"
     },
     {
@@ -3010,9 +3010,9 @@
       "tema": "claro",
       "descricao": "Atalhos escolhidos: Receitas e Medidas",
       "roteiro": "inicio-com-atalhos",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:54:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:52:00",
       "origem": "playwright"
     },
     {
@@ -3046,9 +3046,9 @@
       "tema": "claro",
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:53:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:51:29",
       "origem": "playwright"
     },
     {
@@ -3067,9 +3067,9 @@
       "tema": "claro",
       "descricao": "O serviço de saúde não responde: só o cartão do treino falha",
       "roteiro": "inicio-erro-treino",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:54:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:52:02",
       "origem": "playwright"
     },
     {
@@ -3103,9 +3103,9 @@
       "tema": "claro",
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:53:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:51:33",
       "origem": "playwright"
     },
     {
@@ -3131,9 +3131,9 @@
       "tema": "claro",
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:53:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:51:42",
       "origem": "playwright"
     },
     {
@@ -3159,9 +3159,9 @@
       "tema": "claro",
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:54:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:51:47",
       "origem": "playwright"
     },
     {
@@ -3187,9 +3187,9 @@
       "tema": "claro",
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:54:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:51:49",
       "origem": "playwright"
     },
     {
@@ -3215,9 +3215,9 @@
       "tema": "claro",
       "descricao": "9:00: família recém-criada com os quatro primeiros passos e a semana sem cardápio",
       "roteiro": "inicio-familia-nova",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:54:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:51:44",
       "origem": "playwright"
     },
     {
@@ -3238,9 +3238,9 @@
       "tema": "claro",
       "descricao": "23:00: lanche da noite no cardápio",
       "roteiro": "inicio-lanche-da-noite",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:54:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:51:55",
       "origem": "playwright"
     },
     {
@@ -3274,9 +3274,9 @@
       "tema": "claro",
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:53:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:51:35",
       "origem": "playwright"
     },
     {
@@ -3310,9 +3310,9 @@
       "tema": "claro",
       "descricao": "19:30: dois avisos (convite que falhou no topo, \"1 de 2\"), jantar em Rascunho, próximo treino amanhã 18:00",
       "roteiro": "inicio",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:53:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:51:31",
       "origem": "playwright"
     },
     {
@@ -3335,9 +3335,9 @@
       "tema": "claro",
       "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
       "roteiro": "inicio-nada-pendente",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:53:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:51:40",
       "origem": "playwright"
     },
     {
@@ -3356,9 +3356,9 @@
       "tema": "claro",
       "descricao": "A primeira receita foi cadastrada: o passo sai da lista",
       "roteiro": "inicio-passo-feito",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:54:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:51:52",
       "origem": "playwright"
     },
     {
@@ -3378,9 +3378,9 @@
       "tema": "claro",
       "descricao": "Sem conexão: o resumo carregado fica com a hora",
       "roteiro": "inicio-sem-conexao",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:54:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:52:06",
       "origem": "playwright"
     },
     {
@@ -3399,9 +3399,9 @@
       "tema": "claro",
       "descricao": "Personalizar navegação: Receitas e Medidas marcadas como atalhos do Início",
       "roteiro": "personalizar-atalhos",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:54:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:52:15",
       "origem": "playwright"
     },
     {
@@ -3420,11 +3420,11 @@
       "tema": "claro",
       "descricao": "Quatro atalhos marcados: as outras opções indisponíveis",
       "roteiro": "personalizar-atalhos-limite",
-      "dados": "adaptadores simulados do build local · localhost:3000: servidor desta worktree (pid 13499)",
-      "sha": "3a23798f",
-      "capturado_em": "2026-12-14T00:54:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4500: servidor desta worktree (pid 22645)",
+      "sha": "e33bb58dc",
+      "capturado_em": "2026-12-18T11:52:20",
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-16T22:43:41"
+  "atualizado": "2026-12-18T11:52:20"
 }
