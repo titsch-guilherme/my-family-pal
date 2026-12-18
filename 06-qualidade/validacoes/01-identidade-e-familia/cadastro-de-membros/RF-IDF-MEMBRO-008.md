@@ -19,25 +19,25 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por | Falta revalidar |
 |---|---|---|---|---|
-| RF | `RF-IDF-MEMBRO-008` | `dda1df554317878f` | E8 | and, ios |
-| Cenário | `Administrador abre perfil de adulto` | `d0baa30437a512ee` | E8 | and, ios |
-| Cenário | `Usuário abre o próprio perfil` | `96549a367b286858` | E8 | and, ios |
-| Cenário | `Zona de perigo separa as ações que apagam ou tiram o acesso` | `df0be92e7edea8ed` | E8 | and, ios |
-| Cenário | `Perfil sem ação destrutiva não mostra a zona` | `7ab5829bc4fc2357` | E8 | and, ios |
+| RF | `RF-IDF-MEMBRO-008` | `dda1df554317878f` | E9 | ios |
+| Cenário | `Administrador abre perfil de adulto` | `d0baa30437a512ee` | E9 | ios |
+| Cenário | `Usuário abre o próprio perfil` | `96549a367b286858` | E9 | ios |
+| Cenário | `Zona de perigo separa as ações que apagam ou tiram o acesso` | `df0be92e7edea8ed` | E9 | ios |
+| Cenário | `Perfil sem ação destrutiva não mostra a zona` | `7ab5829bc4fc2357` | E9 | ios |
 | RN | `RN-IDF-MEMBRO-011` | `6b3ed7c6c992ecee` | E1 | — |
-| RN | `RN-IDF-MEMBRO-014` | `66a84b6c262344b1` | E8 | and, ios |
+| RN | `RN-IDF-MEMBRO-014` | `66a84b6c262344b1` | E9 | ios |
 | Contrato | `codigo/contratos/family/queries/GetMemberProfile.v1.json` | `4c12e8e393560f1b` | E1 | — |
-| Tela | `identidade-e-familia/PerfilAdulto` | `b56b3a4305d54ac9` | E8 | and, ios |
+| Tela | `identidade-e-familia/PerfilAdulto` | `b56b3a4305d54ac9` | E9 | ios |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
 | Componente | `Button` | `14619664fcc3d575` | E1 | — |
-| Componente | `Card` | `45548f5420e11dbb` | E8 | and, ios |
+| Componente | `Card` | `45548f5420e11dbb` | E9 | ios |
 | Componente | `Field` | `d52ff7b13a7cc200` | E3 | — |
 | Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E8 | and, ios |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E7 | and |
-| Componente | `Sheet` | `3bc0c698c67722db` | E7 | and |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E9 | ios |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E9 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E9 | — |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
 | Fluxo | `identidade-e-familia/04-perfil-sair-e-excluir-conta` | `44ea7df83fd70f6b` | E1 | — |
 
@@ -49,20 +49,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Administrador abre perfil de adulto | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-membro-008.test.ts` | Local (Vitest) | E5 | passou |
 | C01 Administrador abre perfil de adulto | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E8 | passou |
-| C01 Administrador abre perfil de adulto | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C01 Administrador abre perfil de adulto | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C01 Administrador abre perfil de adulto | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C01 Administrador abre perfil de adulto | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 Usuário abre o próprio perfil | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-membro-008.test.ts` | Local (Vitest) | E5 | passou |
 | C02 Usuário abre o próprio perfil | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E8 | passou |
-| C02 Usuário abre o próprio perfil | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C02 Usuário abre o próprio perfil | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C02 Usuário abre o próprio perfil | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C02 Usuário abre o próprio perfil | and | mockado (tela Compose com Robolectric, família em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C03 Zona de perigo separa as ações que apagam ou tiram o acesso | id-fam | — | N/A — a zona de perigo é só da tela; o serviço não muda (RN-IDF-MEMBRO-014) | — | — | — |
 | C03 Zona de perigo separa as ações que apagam ou tiram o acesso | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E8 | passou |
-| C03 Zona de perigo separa as ações que apagam ou tiram o acesso | and |  |  |  |  |  |
+| C03 Zona de perigo separa as ações que apagam ou tiram o acesso | and | mockado (tela Compose com Robolectric, família em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C03 Zona de perigo separa as ações que apagam ou tiram o acesso | ios |  |  |  |  |  |
 | C04 Perfil sem ação destrutiva não mostra a zona | id-fam | — | N/A — a zona de perigo é só da tela; o serviço não muda (RN-IDF-MEMBRO-014) | — | — | — |
 | C04 Perfil sem ação destrutiva não mostra a zona | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E8 | passou |
-| C04 Perfil sem ação destrutiva não mostra a zona | and |  |  |  |  |  |
+| C04 Perfil sem ação destrutiva não mostra a zona | and | mockado (tela Compose com Robolectric, família em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C04 Perfil sem ação destrutiva não mostra a zona | ios |  |  |  |  |  |
 
 ## 2. Execuções
@@ -79,6 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-17 | `1b6c0ce78` | Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS família 213. Cada caso somado aqui foi visto falhar com a regra quebrada no app |
 | E7 | 2026-12-17 | `2d8cd1182` | Local macOS: Vitest, swift test e capturas no simulador (iOS) e no Playwright (web) | passou | PR titsch-guilherme/my-family-pal#281; iOS: família 213, conta 30 e 115 capturas (código de `edd68f184`, igual); web: família 162, conta 19, shell 131, web-auth 20 e ui-web 84, mais as capturas das telas do RF |
 | E8 | 2026-12-18 | `cecbec4f1` | Local macOS: Vitest (web-app família, conta, shell; ui-web; web-navigation) e capturas no Playwright (web) | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334), branch `claude/project-thread-x048ej` (zona de perigo e Preferências no web, r27/r28); capturas web do perfil a 95,7% ou mais |
+| E9 | 2026-12-18 | `f166f3090` | Local (JVM, Gradle) no Mac: testDebugUnitTest e testMockDebugUnitTest de todos os módulos, com as capturas do Roborazzi | passou | Android de Preferências e da zona de perigo; JVM do Android: 2148 testes passando |
 
 ## 3. RNF verificados junto
 
@@ -97,6 +99,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-17 | só ios, web: Tela `identidade-e-familia/PerfilAdulto` 2efc7bd7→cef4b6dc; Componente `NavigationRail` 4feab192→6018bfc4; Componente `Sheet` d93df143→3bc0c698 | C01, C02 | — | E7 |
 | V5 | 2026-12-18 | só web: RF `RF-IDF-MEMBRO-008` 7aaba40c→dda1df55; Cenário `Administrador abre perfil de adulto` fca70e89→d0baa304; Cenário `Usuário abre o próprio perfil` 9996e3e2→96549a36; Cenário `Zona de perigo separa as ações que apagam ou tiram o acesso` novo; Cenário `Perfil sem ação destrutiva não mostra a zona` novo; RN `RN-IDF-MEMBRO-014` novo; Tela `identidade-e-familia/PerfilAdulto` cef4b6dc→b56b3a43; Componente `Card` b0220584→45548f54; Componente `ListItem` novo; Componente `NavigationRail` falta em and; Componente `Sheet` falta em and | C01, C02, C03, C04 | — | E8 |
 | V6 | 2026-12-18 | só id-fam: RF `RF-IDF-MEMBRO-008` falta em and, id-fam, ios; Cenário `Administrador abre perfil de adulto` falta em and, id-fam, ios; Cenário `Usuário abre o próprio perfil` falta em and, id-fam, ios; Cenário `Zona de perigo separa as ações que apagam ou tiram o acesso` falta em and, id-fam, ios; Cenário `Perfil sem ação destrutiva não mostra a zona` falta em and, id-fam, ios; RN `RN-IDF-MEMBRO-014` falta em and, id-fam, ios; Tela `identidade-e-familia/PerfilAdulto` falta em and, ios; Componente `Card` falta em and, ios; Componente `ListItem` falta em and, ios; Componente `NavigationRail` falta em and; Componente `Sheet` falta em and | — | C01: a r27 mudou só a tela (zona de perigo, RN-IDF-MEMBRO-014), o serviço devolve o mesmo perfil; C02: só a tela mudou; C03: só da tela; C04: só da tela | E8 |
+| V7 | 2026-12-18 | só and: RF `RF-IDF-MEMBRO-008` falta em and, ios; Cenário `Administrador abre perfil de adulto` falta em and, ios; Cenário `Usuário abre o próprio perfil` falta em and, ios; Cenário `Zona de perigo separa as ações que apagam ou tiram o acesso` falta em and, ios; Cenário `Perfil sem ação destrutiva não mostra a zona` falta em and, ios; RN `RN-IDF-MEMBRO-014` falta em and, ios; Tela `identidade-e-familia/PerfilAdulto` falta em and, ios; Componente `Card` falta em and, ios; Componente `ListItem` falta em and, ios; Componente `NavigationRail` falta em and; Componente `Sheet` falta em and | C01, C02, C03, C04 | — | E9 |
 
 ## 5. Critérios retirados
 

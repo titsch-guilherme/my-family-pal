@@ -10,7 +10,7 @@ atualizado: 2026-12-18
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 18 de 18 RFs; a revalidar: 16.
+Registros: 18 de 18 RFs; a revalidar: 15.
 
 ### `dados-e-conexao`
 
@@ -36,7 +36,7 @@ Registros: 18 de 18 RFs; a revalidar: 16.
 | RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | automatizado ⚠ revalidar (4 artefato(s)) | 29/29 | E8 2026-12-18 `fc48844` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-007.md](navegacao-principal/RF-APP-NAV-007.md) |
 | RF-APP-NAV-008 | Mesma navegação para o dependente | automatizado ⚠ revalidar (4 artefato(s)) | 6/6 | E4 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-008.md](navegacao-principal/RF-APP-NAV-008.md) |
 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | automatizado ⚠ revalidar (4 artefato(s)) | 10/10 | E5 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-009.md](navegacao-principal/RF-APP-NAV-009.md) |
-| RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | automatizado ⚠ revalidar (1 artefato(s)) | 38/38 | E10 2026-12-18 `4624cac` Local macOS: Xcode, simulador de iPhone e swift test: passou | [RF-APP-NAV-010.md](navegacao-principal/RF-APP-NAV-010.md) |
+| RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | automatizado | 38/38 | E11 2026-12-18 `f166f30` Local (JVM, Gradle) no Mac (Robolectric e Roborazzi): passou | [RF-APP-NAV-010.md](navegacao-principal/RF-APP-NAV-010.md) |
 
 ### `teclado-e-folhas`
 
