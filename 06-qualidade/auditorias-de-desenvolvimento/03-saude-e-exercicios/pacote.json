@@ -614,7 +614,7 @@
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
     "ROTEIRO": "17882679becd5ecd",
-    "TEXTO:session.skipRestShort": "8b48a1ccf75753cb",
+    "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "3dc07b3f7e841a1f"
   },
   "mudancas": [
@@ -716,6 +716,15 @@
       "sha": "c1ce0f598",
       "de": "c0bb4174c3c72202",
       "para": "8b48a1ccf75753cb"
+    },
+    {
+      "item": "TEXTO:session.skipRestShort",
+      "classe": "mecanica",
+      "ref": "DIV-157",
+      "em": "2026-12-17T22:27:23",
+      "sha": "4e17b97b8",
+      "de": "8b48a1ccf75753cb",
+      "para": "c0bb4174c3c72202"
     }
   ]
 }
