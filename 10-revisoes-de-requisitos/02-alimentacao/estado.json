@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-17T22:17:56",
+  "atualizado": "2026-12-18T06:16:30",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -3455,6 +3455,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "81eef9a6b235de2d"
+        },
+        {
+          "rodada": "2026-12-17-r16",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado e as regras RN-ALI-DIARIO-009 e RN-ALI-ALIMENTO-016",
+          "divergencias": [
+            "DIV-319"
+          ],
+          "hash": "b843463c79562acb",
+          "hash_anterior": "81eef9a6b235de2d",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado e as regras RN-ALI-DIARIO-009 e RN-ALI-ALIMENTO-016); DIV-319"
         }
       ],
       "decisao": "aprovado",
@@ -3462,7 +3476,7 @@
       "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "81eef9a6b235de2d",
+      "hash": "b843463c79562acb",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "9d704fed67dc54b3",
         "RF-ALI-ALIMENTO-002": "4b61272f9dc3a054",
