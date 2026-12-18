@@ -37,11 +37,33 @@ const started = new Map<string, { readonly session: ActiveSession; readonly unti
  */
 const saving = new Map<string, Promise<unknown>>();
 
+/**
+ * How many changes are queued or on their way, for the whole page, and who wants to know when that changes. The queue
+ * outlives the screen that made the change (the person may leave the session right after logging a set), so what
+ * warns before leaving the page listens here, not to a screen (DEC-644).
+ */
+let queued = 0;
+const queueListeners = new Set<(queued: number) => void>();
+const setQueued = (n: number) => {
+  queued = n;
+  for (const listener of queueListeners) listener(n);
+};
+
+/** Changes of any session still to reach the service in this page. */
+export const changesOnTheirWay = (): number => queued;
+
+/** Calls `listener` whenever that count changes; returns how to stop. */
+export const onChangesOnTheirWay = (listener: (queued: number) => void): (() => void) => {
+  queueListeners.add(listener);
+  return () => void queueListeners.delete(listener);
+};
+
 /** A new page starts with nothing ended nor on its way (the tests render one page after another in the same process). */
 export const forgetEndedSessions = (): void => {
   ended.clear();
   started.clear();
   saving.clear();
+  setQueued(0);
 };
 
 /** For how long a read that still brings a session saved or discarded here is ignored. */
@@ -75,8 +97,10 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
 
     /** Runs the changes of a member's session one after the other (each one starts from what the previous one saved). */
     inOrder<T>(memberId: string, task: () => Promise<T>): Promise<T> {
+      setQueued(queued + 1);
       const next = (saving.get(memberId) ?? Promise.resolve()).then(task);
-      saving.set(memberId, next.catch(() => undefined));
+      const done = next.catch(() => undefined).finally(() => setQueued(Math.max(0, queued - 1)));
+      saving.set(memberId, done);
       return next;
     },
 

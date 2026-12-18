@@ -5,6 +5,7 @@
 import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
+import { warnBeforeLeavingWithChangesOnTheirWay } from '../adapters/inbound/leave-warning.ts';
 import { createBrowserSessionDevice } from '../adapters/outbound/browser-session-device.ts';
 import { createHttpHousehold } from '../adapters/outbound/http-household.ts';
 import { createHttpLibraryGateway } from '../adapters/outbound/http-library-gateway.ts';
@@ -39,6 +40,8 @@ const WorkoutsContext = createContext<WorkoutsContextValue | null>(null);
  * nested in another one reuses the outer value.
  */
 export function WorkoutsDependenciesProvider(props: { readonly gateways?: WorkoutsGateways; readonly protoStates?: boolean; readonly children?: ReactNode }) {
+  // Once per page, and it stays after this provider goes away: the queue of the session does (DEC-644).
+  warnBeforeLeavingWithChangesOnTheirWay();
   const outer = useContext(WorkoutsContext);
   const http = useHttpClient('api');
   const fakes = useLocalAdapters();
