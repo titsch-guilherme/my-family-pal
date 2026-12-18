@@ -107,7 +107,7 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
       gateway.updateMeal(context.familyId, menuId, { date: meal.date, meal: meal.meal, ...(recipeId !== meal.recipeId ? { recipeId } : {}), ...(changed.length ? { servings: changed } : {}) }),
     );
     if (done.ok) {
-      if (changed.length) remember(context.familyId, meal, changed);
+      if (changed.length || recipeId !== meal.recipeId) remember(context.familyId, menuId, meal, changed, recipeId !== meal.recipeId);
       snackbar({ text: t.menu.mealSaved });
       void navigate(back);
     }
@@ -115,6 +115,7 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
   const clear = async () => {
     const done = await action.run(() => gateway.updateMeal(context.familyId, menuId, { date: meal.date, meal: meal.meal }));
     if (done.ok) {
+      remember(context.familyId, menuId, meal, [], true);
       snackbar({ text: t.menu.mealCleared });
       void navigate(back);
     }

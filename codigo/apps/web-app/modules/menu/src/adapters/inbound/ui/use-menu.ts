@@ -42,10 +42,12 @@ export function useWeekParams() {
 
 /**
  * A portion saved on "Ajustar refeição" that the read side may not show yet (DIV-207): the projection takes seconds,
- * so each read of the week shows the saved portion, marked manual, until a read has it or 30 s pass.
+ * so each read of the week shows the saved portion, marked manual, until a read has it or 30 s pass. Only on the same
+ * menu: a replaced week (new menu) or a new recipe in the slot (portions recalculated) drops it.
  */
 interface PendingServing {
   readonly familyId: string;
+  readonly menuId: string;
   readonly weekStart: string;
   readonly date: string;
   readonly meal: string;
@@ -57,15 +59,25 @@ interface PendingServing {
 const PENDING_KEY = ['menu-pending-servings'] as const;
 const PENDING_FOR_MS = 30_000;
 
-/** Keeps the portions just saved, so the next screens show them before the projection does. */
+/**
+ * Keeps the portions just saved, so the next screens show them before the projection does. `resetSlot` (a new recipe or
+ * a cleared meal) first forgets every portion kept for that meal: the service recalculates them.
+ */
 export function useRememberSavedServings() {
   const client = useQueryClient();
   return useCallback(
-    (familyId: string, slot: { readonly date: string; readonly meal: string }, servings: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>) => {
+    (
+      familyId: string,
+      menuId: string,
+      slot: { readonly date: string; readonly meal: string },
+      servings: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>,
+      resetSlot = false,
+    ) => {
       const at = Date.now();
-      const added = servings.map((x) => ({ familyId, weekStart: mondayOf(slot.date), date: slot.date, meal: slot.meal, memberId: x.memberId, servings: x.servings, at }));
-      const same = (a: PendingServing, b: PendingServing) => a.familyId === b.familyId && a.date === b.date && a.meal === b.meal && a.memberId === b.memberId;
-      client.setQueryData<PendingServing[]>(PENDING_KEY, (now = []) => [...now.filter((p) => !added.some((a) => same(a, p))), ...added]);
+      const added = servings.map((x) => ({ familyId, menuId, weekStart: mondayOf(slot.date), date: slot.date, meal: slot.meal, memberId: x.memberId, servings: x.servings, at }));
+      const sameSlot = (p: PendingServing) => p.familyId === familyId && p.date === slot.date && p.meal === slot.meal;
+      const replaced = (p: PendingServing) => sameSlot(p) && (resetSlot || added.some((a) => a.memberId === p.memberId));
+      client.setQueryData<PendingServing[]>(PENDING_KEY, (now = []) => [...now.filter((p) => !replaced(p)), ...added]);
     },
     [client],
   );
@@ -79,7 +91,7 @@ function withPending(menu: WeeklyMenu | null | undefined, pending: ReadonlyArray
   return {
     ...menu,
     meals: menu.meals.map((m) => {
-      const mine = pending.filter((p) => p.date === m.date && p.meal === m.meal);
+      const mine = pending.filter((p) => p.menuId === menu.menuId && p.date === m.date && p.meal === m.meal);
       if (mine.length === 0) return m;
       const servings = m.servings.map((s) => {
         const p = mine.find((x) => x.memberId === s.memberId);
@@ -101,7 +113,8 @@ export function useWeeklyMenu(context: MenuContext | null | undefined, weekStart
   const all = useQuery<PendingServing[]>({ queryKey: PENDING_KEY, queryFn: () => client.getQueryData<PendingServing[]>(PENDING_KEY) ?? [], enabled: false, initialData: [] }).data;
   const ofWeek = (p: PendingServing) => p.familyId === familyId && p.weekStart === weekStart;
   const now = Date.now();
-  const pending = all.filter((p) => ofWeek(p) && now - p.at < PENDING_FOR_MS && !(query.data && shownAsSaved(query.data, p)));
+  const otherMenu = (p: PendingServing) => !!query.data && query.data.menuId !== p.menuId;
+  const pending = all.filter((p) => ofWeek(p) && now - p.at < PENDING_FOR_MS && !otherMenu(p) && !(query.data && shownAsSaved(query.data, p)));
   // Forget what a read already shows or what is too old.
   const done = all.filter((p) => ofWeek(p) && !pending.includes(p)).length;
   useEffect(() => {
