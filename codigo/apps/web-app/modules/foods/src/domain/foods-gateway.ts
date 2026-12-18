@@ -1,4 +1,4 @@
-import type { DietaryRestrictions, FoodDiary, LogItem, Meal, MemberTargets, RecentAndFavorites, RecipeHit, TargetsInput } from './diary.ts';
+import type { DietaryRestrictions, FoodDiary, LogItem, Meal, MemberTargets, RecentAndFavorites, RecipeHit, Suggestion, SuggestionHealthWrites, SuggestionParams, TargetsInput } from './diary.ts';
 import type { FoodDetail, FoodInput, FoodPage, FoodsContext, Macros, MeasureKind } from './food.ts';
 
 export interface NewMeasure {
@@ -44,6 +44,10 @@ export interface FoodsGateway {
   getMemberMacroTargets(familyId: string, memberId: string, includeHistory: boolean, call?: Call): Promise<MemberTargets>;
   setMemberMacroTargets(familyId: string, memberId: string, targets: TargetsInput): Promise<void>;
   deleteMemberMacroTargets(familyId: string, memberId: string): Promise<void>;
+  /** QRY-CalculateSuggestedMacroTargets (RF-ALI-MACRO-010): an adult's suggestion; never a dependent's. */
+  calculateSuggestedMacroTargets(familyId: string, memberId: string, params: SuggestionParams, call?: Call): Promise<Suggestion>;
+  /** Health area commands behind "Usar esta meta" (RN-ALI-MACRO-014, -015): weight record, weight goal and profile. */
+  writeSuggestionHealth(familyId: string, memberId: string, writes: SuggestionHealthWrites, today: string): Promise<void>;
   getDietaryRestrictions(familyId: string, memberId: string, call?: Call): Promise<DietaryRestrictions>;
   setDietaryRestrictions(familyId: string, memberId: string, diet: string | null, restrictions: readonly string[]): Promise<void>;
 }

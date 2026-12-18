@@ -3,7 +3,7 @@
 // `ver`, `vazio`, `editarGramas`, `editarPercent`, `lia`, `marina` and `historico`.
 // "Calcular uma meta sugerida" (RF-ALI-MACRO-010, -012) needs the weight goal of module 03: not offered yet (DEC-102).
 
-import { ActionDock, Banner, Button, Dialog, EmptyState, Field, ListItem, MacroSplit, Screen, SegmentedControl, useSnackbar } from '@mfp/ui';
+import { ActionDock, Banner, Button, Dialog, EmptyState, Field, ListItem, ListItemContent, MacroSplit, Screen, SegmentedControl, listItemClass, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -17,6 +17,7 @@ import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
 import { RestoreIcon, TargetIcon } from '../icons.tsx';
 import { kcal } from './diary-format.ts';
+import { MemberChips } from './MemberChips.tsx';
 import { useDiaryParams, useMemberTargets, useRememberSavedTargets } from './use-diary.ts';
 
 type Split = { readonly carbs: number; readonly protein: number; readonly fat: number };
@@ -59,7 +60,10 @@ export function TargetsPage() {
   const action = useFoodAction();
   const remember = useRememberSavedTargets();
   const [removeOpen, setRemoveOpen] = useState(false);
-  const topBar = <FoodBar title={t.targets.title} back={`${routes.diary.root()}${params.query()}`} />;
+  const navigate = useNavigate();
+  // Prototype MetaNutricional `outroAdulto`: another member's target names them in the overline.
+  const topBar = <FoodBar title={t.targets.title} back={`${routes.diary.root()}${params.query()}`} {...(!params.self && params.member ? { overline: `${t.nav.nutrition} · ${params.member.displayName}` } : {})} />;
+  const chips = params.context ? <MemberChips context={params.context} memberId={params.memberId} onPick={(m) => void navigate(`${routes.diary.targets()}${m === params.context!.memberId ? '' : `?member=${encodeURIComponent(m)}`}`)} /> : null;
   if (query.isError) return <Screen centered gap={4} topBar={topBar}><EmptyState role="alert" tone="danger" title={t.common.loadError} /></Screen>;
   if (!query.data || !params.context) return <Screen centered gap={4} topBar={topBar}><Loading /></Screen>;
   const targets = query.data.targets;
@@ -67,6 +71,7 @@ export function TargetsPage() {
   if (!targets) {
     return (
       <Screen centered gap={4} topBar={topBar}>
+        {chips}
         {banner}
         <EmptyState
           tone="alimentacao"
@@ -100,11 +105,19 @@ export function TargetsPage() {
       centered
       gap={4}
       topBar={topBar}
+      dock={
+        params.self ? undefined : (
+          <ActionDock className="mfp-nutri-action-dock">
+            <Link to={editLink} className="mfp-button mfp-button--primary mfp-button--lg">
+              {t.targets.changeOf(params.member?.displayName ?? '')}
+            </Link>
+          </ActionDock>
+        )
+      }
       overlays={
         <Dialog
           open={removeOpen}
           alert
-          danger
           title={t.targets.removeTitle}
           body={t.targets.removeBody}
           onClose={() => setRemoveOpen(false)}
@@ -114,39 +127,61 @@ export function TargetsPage() {
                 {t.common.cancel}
               </Button>
               <Button variant="danger" onClick={() => void remove()}>
-                {t.targets.remove}
+                {t.diary.remove}
               </Button>
             </>
           }
         />
       }
     >
+      {chips}
       {banner}
-      <section className="mfp-nutri-panel" aria-labelledby="t-daily">
-        <h2 id="t-daily">{t.targets.daily}</h2>
-        {total !== null ? (
-          <p className="mfp-nutri-big">
-            {kcal(total)}
-            <small>kcal</small>
-          </p>
+      {/* Prototype MetaNutricional `ver`: the target on the left and, from expanded, who sees it and the actions on the
+          right; `outroAdulto`: another adult's target alone, with its change in the dock. */}
+      <div className={params.self ? 'mfp-nutri-split' : 'mfp-nutri-stack'}>
+        <section className="mfp-nutri-panel" aria-label={t.targets.daily}>
+          <p className="mfp-nutri-note">{t.targets.daily}</p>
+          {total !== null ? (
+            <p className="mfp-nutri-big">
+              {kcal(total)}
+              <small>kcal</small>
+            </p>
+          ) : null}
+          <TargetsSplit targets={targets} />
+          {params.self && last ? <p className="mfp-nutri-note">{t.targets.lastChange(shortDate(last.changedAt), last.changedBy === params.context.memberId ? t.diary.youLower : (params.context.memberNames[last.changedBy] ?? last.changedBy))}</p> : null}
+        </section>
+        {params.self ? (
+          <div className="mfp-nutri-stack">
+            <section className="mfp-nutri-panel" aria-labelledby="t-who">
+              <h2 id="t-who">{t.targets.whoSees}</h2>
+              <p className="mfp-nutri-note">{t.targets.whoSeesBody}</p>
+            </section>
+            <ul className="mfp-list">
+              <li>
+                <Link to={editLink} className={listItemClass()}>
+                  <ListItemContent title={t.targets.change} />
+                </Link>
+              </li>
+              <li>
+                <Link to={`${routes.diary.targets()}/history${q}`} className={listItemClass()}>
+                  <ListItemContent title={t.targets.history} />
+                </Link>
+              </li>
+              <li>
+                <ListItem as="button" className="mfp-nutri-danger-row" title={t.targets.remove} onClick={() => setRemoveOpen(true)} />
+              </li>
+            </ul>
+          </div>
         ) : null}
-        <TargetsSplit targets={targets} />
-        {last ? <p className="mfp-nutri-note">{t.targets.lastChange(shortDate(last.changedAt), last.changedBy === params.context.memberId ? t.diary.youLower : (params.context.memberNames[last.changedBy] ?? last.changedBy))}</p> : null}
-        <p className="mfp-nutri-note">{t.targets.healthNotice}</p>
-      </section>
-      <section className="mfp-nutri-panel" aria-labelledby="t-who">
-        <h3 id="t-who">{t.targets.whoSees}</h3>
-        <p className="mfp-nutri-note">{t.targets.whoSeesBody}</p>
-      </section>
-      <Link to={editLink} className="mfp-button mfp-button--outline">
-        {params.self ? t.targets.change : t.targets.changeOf(params.member?.displayName ?? '')}
-      </Link>
-      <Link to={`${routes.diary.targets()}/history${q}`} className="mfp-button mfp-button--text">
-        {t.targets.history}
-      </Link>
-      <Button variant="text" className="mfp-button--danger-text" onClick={() => setRemoveOpen(true)}>
-        {t.targets.remove}
-      </Button>
+        {/* RF-ALI-MACRO-005: the responsible adult also removes a dependent's target. */}
+        {!params.self && params.member?.kind === 'dependent' ? (
+          <ul className="mfp-list">
+            <li>
+              <ListItem as="button" className="mfp-nutri-danger-row" title={t.targets.remove} onClick={() => setRemoveOpen(true)} />
+            </li>
+          </ul>
+        ) : null}
+      </div>
       {action.error ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}
     </Screen>
   );
