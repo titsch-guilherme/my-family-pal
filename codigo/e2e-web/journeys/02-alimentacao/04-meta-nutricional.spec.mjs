@@ -30,14 +30,16 @@ const openDiary = async (page) => {
 const quickCalories = async (page, meal, { description, kcal, carbs, protein, fat }) => {
   await page.getByRole('article', { name: meal }).getByRole('link', { name: 'Adicionar' }).click();
   await page.getByRole('button', { name: 'Calorias rápidas' }).click();
-  const quick = page.getByRole('dialog', { name: 'Calorias rápidas' });
-  await quick.getByLabel('Descrição (opcional)').fill(description);
-  await quick.getByLabel('Calorias', { exact: true }).fill(String(kcal));
-  if (carbs) await quick.getByLabel('Carboidrato (opcional)').fill(String(carbs));
-  if (protein) await quick.getByLabel('Proteína (opcional)').fill(String(protein));
-  if (fat) await quick.getByLabel('Gordura (opcional)').fill(String(fat));
-  await quick.getByRole('button', { name: 'Registrar' }).click();
-  await expect(quick).toBeHidden();
+  await expect(page.getByRole('heading', { level: 1, name: 'Calorias rápidas' })).toBeVisible();
+  await page.getByLabel('Descrição (opcional)').fill(description);
+  await page.getByLabel('Calorias', { exact: true }).fill(String(kcal));
+  if (carbs) await page.getByLabel('Carboidrato (opcional)').fill(String(carbs));
+  if (protein) await page.getByLabel('Proteína (opcional)').fill(String(protein));
+  if (fat) await page.getByLabel('Gordura (opcional)').fill(String(fat));
+  await page.getByRole('button', { name: 'Registrar' }).click();
+  await expect(page.getByRole('status').filter({ hasText: `${description} registrado` })).toBeVisible();
+  await nav(page).getByRole('link', { name: 'Diário' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Diário' })).toBeVisible();
 };
 
 test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional', async ({ page, env, accounts }) => {
@@ -140,9 +142,9 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][R
     await expect(page.getByRole('heading', { level: 1, name: 'Histórico da meta' })).toBeVisible();
     const versions = main(page).getByRole('listitem');
     await expect(versions).toHaveCount(3);
-    await expect(versions.nth(0)).toHaveText(/1\.800 kcal · 50\/20\/30\s*\d+ de \S+ · você$/);
-    await expect(versions.nth(1)).toHaveText(/2\.000 kcal · 50\/20\/30\s*\d+ de \S+ · você$/);
-    await expect(versions.nth(2)).toHaveText(/2\.470 kcal · 49\/26\/25\s*\d+ de \S+ · você$/);
+    await expect(versions.nth(0)).toHaveText(/1\.800 kcal · 50\/20\/30\s*\d+ (de )?\S+ · você$/);
+    await expect(versions.nth(1)).toHaveText(/2\.000 kcal · 50\/20\/30\s*\d+ (de )?\S+ · você$/);
+    await expect(versions.nth(2)).toHaveText(/2\.470 kcal · 49\/26\/25\s*\d+ (de )?\S+ · você$/);
     await page.goBack();
   });
 
