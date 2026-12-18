@@ -248,7 +248,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-741 | Leitor de código de barras no web: digitar o código. | Tabelas de casos dos três RFs; specs web-app; roteiro de captura do 02; web-app (foods) |
 | DEC-742 | Busca do Adicionar alimento: favoritos do membro primeiro. | `RF-ALI-ALIMENTO-001` (texto do cenário na rodada do 02, DIV-321); web-app (foods); Android e iPhone quando a tela for… |
 
-## Decisões de implementação temporárias abertas (55)
+## Decisões de implementação temporárias abertas (56)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -309,6 +309,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-615 | a jornada 03 do iOS religar | No iPhone, 23 casos da jornada 03 desativada ficam provados pelos testes do próprio app enquanto ela não volta. |
 | DEC-617 | `PR 281 mergeado` | O PR 281 entra com o caso RF-IDF-FAMILIA-006 C01 marcado como falho. |
 | DEC-640 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 262 (documentos das rodadas r22 a r25 do módulo 03). O PR entra na `main` com o portão bloqueado nos módulos… |
+| DEC-760 | PR 334 mergeado | PR 334 com o serviço e o web do idioma e das unidades juntos, e exceção à DEC-481 só para o Início. |
 
 ## ADRs aprovados e propostos (78)
 

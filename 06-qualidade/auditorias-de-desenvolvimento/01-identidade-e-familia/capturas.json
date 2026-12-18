@@ -9654,15 +9654,16 @@
       ],
       "criterios": [
         "RF-IDF-FAMILIA-002:C03",
-        "RF-IDF-MEMBRO-008:C01"
+        "RF-IDF-MEMBRO-008:C01",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
-      "sha": "2b5eae2db",
-      "capturado_em": "2026-12-18T12:10:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
+      "sha": "1531d43e0",
+      "capturado_em": "2026-12-18T12:44:29",
       "origem": "playwright"
     },
     {
@@ -9710,15 +9711,16 @@
       ],
       "criterios": [
         "RF-IDF-FAMILIA-002:C03",
-        "RF-IDF-MEMBRO-008:C01"
+        "RF-IDF-MEMBRO-008:C01",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
-      "sha": "2b5eae2db",
-      "capturado_em": "2026-12-18T12:10:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
+      "sha": "1531d43e0",
+      "capturado_em": "2026-12-18T12:44:33",
       "origem": "playwright"
     },
     {
@@ -9738,8 +9740,8 @@
       "descricao": "Quem não é administrador abre o perfil de outro adulto: sem ações e sem zona de perigo (no web, a Marina abre o perfil do Guilherme)",
       "roteiro": "membro-ve-outro",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
-      "sha": "26da0dd4a",
-      "capturado_em": "2026-12-18T12:40:05",
+      "sha": "1531d43e0",
+      "capturado_em": "2026-12-18T12:45:06",
       "origem": "playwright"
     },
     {
@@ -9781,15 +9783,16 @@
       ],
       "criterios": [
         "RF-IDF-AUTH-010:C01",
-        "RF-IDF-MEMBRO-008:C02"
+        "RF-IDF-MEMBRO-008:C02",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
-      "sha": "2b5eae2db",
-      "capturado_em": "2026-12-18T12:10:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
+      "sha": "1531d43e0",
+      "capturado_em": "2026-12-18T12:44:36",
       "origem": "playwright"
     },
     {
@@ -9831,15 +9834,16 @@
       ],
       "criterios": [
         "RF-IDF-AUTH-010:C01",
-        "RF-IDF-MEMBRO-008:C02"
+        "RF-IDF-MEMBRO-008:C02",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
-      "sha": "2b5eae2db",
-      "capturado_em": "2026-12-18T12:10:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
+      "sha": "1531d43e0",
+      "capturado_em": "2026-12-18T12:44:40",
       "origem": "playwright"
     },
     {
@@ -10029,9 +10033,9 @@
       "tema": "claro",
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
-      "sha": "2b5eae2db",
-      "capturado_em": "2026-12-18T12:10:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
+      "sha": "1531d43e0",
+      "capturado_em": "2026-12-18T12:44:43",
       "origem": "playwright"
     },
     {
@@ -10052,8 +10056,8 @@
       "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
       "roteiro": "preferencias-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
-      "sha": "50bc206c8",
-      "capturado_em": "2026-12-18T12:35:53",
+      "sha": "1531d43e0",
+      "capturado_em": "2026-12-18T12:45:03",
       "origem": "playwright"
     },
     {
@@ -10072,9 +10076,9 @@
       "tema": "claro",
       "descricao": "Folha de idioma: do sistema, English (US) ou Português (Brasil)",
       "roteiro": "preferencias-idioma",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
-      "sha": "2b5eae2db",
-      "capturado_em": "2026-12-18T12:11:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
+      "sha": "1531d43e0",
+      "capturado_em": "2026-12-18T12:44:50",
       "origem": "playwright"
     },
     {
@@ -10096,9 +10100,9 @@
       "tema": "claro",
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
-      "sha": "2b5eae2db",
-      "capturado_em": "2026-12-18T12:10:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
+      "sha": "1531d43e0",
+      "capturado_em": "2026-12-18T12:44:46",
       "origem": "playwright"
     },
     {
@@ -10117,9 +10121,9 @@
       "tema": "claro",
       "descricao": "Folha de unidades no modo simples",
       "roteiro": "preferencias-unidades",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
-      "sha": "2b5eae2db",
-      "capturado_em": "2026-12-18T12:11:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
+      "sha": "1531d43e0",
+      "capturado_em": "2026-12-18T12:44:54",
       "origem": "playwright"
     },
     {
@@ -10138,9 +10142,9 @@
       "tema": "claro",
       "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
       "roteiro": "preferencias-unidades-granular",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
-      "sha": "2b5eae2db",
-      "capturado_em": "2026-12-18T12:11:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
+      "sha": "1531d43e0",
+      "capturado_em": "2026-12-18T12:45:00",
       "origem": "playwright"
     },
     {
@@ -10876,5 +10880,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T12:40:05"
+  "atualizado": "2026-12-18T12:45:06"
 }

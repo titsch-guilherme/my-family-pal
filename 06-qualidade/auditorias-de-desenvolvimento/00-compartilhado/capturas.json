@@ -2191,9 +2191,9 @@
       "tema": "claro",
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "roteiro": "nav-mais-personalizar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 88458)",
-      "sha": "d0605c214",
-      "capturado_em": "2026-12-17T15:02:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
+      "sha": "1531d43e0",
+      "capturado_em": "2026-12-18T12:45:28",
       "origem": "playwright"
     },
     {
@@ -2237,9 +2237,9 @@
       "tema": "claro",
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 88458)",
-      "sha": "d0605c214",
-      "capturado_em": "2026-12-17T15:03:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
+      "sha": "1531d43e0",
+      "capturado_em": "2026-12-18T12:46:51",
       "origem": "playwright"
     },
     {
@@ -2281,9 +2281,9 @@
       "tema": "claro",
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 88458)",
-      "sha": "d0605c214",
-      "capturado_em": "2026-12-17T15:01:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
+      "sha": "1531d43e0",
+      "capturado_em": "2026-12-18T12:45:23",
       "origem": "playwright"
     },
     {
@@ -2325,9 +2325,9 @@
       "tema": "claro",
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 88458)",
-      "sha": "d0605c214",
-      "capturado_em": "2026-12-17T15:01:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
+      "sha": "1531d43e0",
+      "capturado_em": "2026-12-18T12:45:26",
       "origem": "playwright"
     },
     {
@@ -2711,5 +2711,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T07:52:40"
+  "atualizado": "2026-12-18T12:46:51"
 }

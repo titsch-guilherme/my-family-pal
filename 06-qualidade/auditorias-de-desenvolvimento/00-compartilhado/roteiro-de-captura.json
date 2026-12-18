@@ -711,6 +711,9 @@
             "clicar": "Guilherme (você)"
           },
           {
+            "clicar": "Preferências"
+          },
+          {
             "clicar": "Personalizar navegação"
           },
           {
@@ -724,7 +727,7 @@
           }
         ]
       },
-      "como_chegar": "Personalizar navegação → mudar a ordem → Salvar"
+      "como_chegar": "Seu perfil → Preferências → Personalizar navegação → mudar a ordem → Salvar"
     },
     {
       "id": "tela-formulario",
