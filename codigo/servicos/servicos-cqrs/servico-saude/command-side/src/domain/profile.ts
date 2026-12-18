@@ -34,7 +34,7 @@ export const missingForEstimate = (profile: HealthProfile | undefined): Array<'s
 ];
 
 /**
- * Applies a patch to the member's profile and emits `HealthProfileUpdated` (references only). Used by
+ * Applies a patch to the member's profile and emits `HealthProfileUpdated` with the values (DEC-744). Used by
  * CMD-UpdateHealthProfile and by CMD-RecordBodyAssessment (sex and birth date informed before the estimate).
  */
 export const writeProfile = (work: Work, actor: DirectoryMember, memberId: string, patch: HealthProfilePatch): HealthProfile => {
@@ -60,7 +60,12 @@ export const writeProfile = (work: Work, actor: DirectoryMember, memberId: strin
     updatedAt: work.now,
   };
   work.put(profile);
-  work.emit('HealthProfileUpdated', { memberId, updatedBy: actor.memberId, updatedAt: work.now }, memberId, memberId);
+  work.emit(
+    'HealthProfileUpdated',
+    { memberId, updatedBy: actor.memberId, updatedAt: work.now, sex: profile.sex, birthDate: profile.birthDate, heightCm: profile.heightCm, activityLevel: profile.activityLevel, restingEnergyKcal: profile.restingEnergyKcal },
+    memberId,
+    memberId,
+  );
   return profile;
 };
 

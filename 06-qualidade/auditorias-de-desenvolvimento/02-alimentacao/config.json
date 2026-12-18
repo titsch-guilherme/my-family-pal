@@ -875,6 +875,21 @@
       "decisao": "DEC-070",
       "gatilho": "servico-saude publica peso e objetivo de peso na main",
       "motivo": "O aviso de meta sugerida antiga só existe com a meta sugerida (RF-ALI-MACRO-010)."
+    },
+    {
+      "rf": "RF-ALI-MACRO-012",
+      "verificacoes": [
+        "casos"
+      ],
+      "casos": [
+        "C02"
+      ],
+      "componentes": [
+        "web-app"
+      ],
+      "decisao": "DEC-745",
+      "gatilho": "PR do web da meta sugerida (branch claude/meta-sugerida-web-u09xzi) na main",
+      "motivo": "Os contratos da meta sugerida mudam no PR do serviço e o portão conta o web como afetado; a captura do caso Meta manual no web chega no PR do web, que vem logo depois."
     }
   ]
 }

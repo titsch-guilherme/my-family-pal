@@ -9,7 +9,8 @@
     "type": "mfp.health.GoalUpdated.v1",
     "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
     "consumers": [
-      "projeções"
+      "projeções",
+      "servico-alimentacao"
     ],
     "requirements": [
       "RF-SAU-OBJETIVO-004",
@@ -43,12 +44,26 @@
       "type": "string",
       "format": "date-time",
       "description": "Instante UTC (ISO 8601) da última mudança de estado (concluir, arquivar, reativar); na criação, igual a `createdAt`."
+    },
+    "targetBodyWeightKg": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Alvo em kg de um objetivo de peso corporal de um adulto. DEC-744: só adultos; o serviço de alimentação usa na meta sugerida (RN-ALI-MACRO-014). Fora disso, null."
     }
   },
   "required": [
     "goalId",
     "memberId",
     "status",
-    "statusChangedAt"
+    "statusChangedAt",
+    "targetBodyWeightKg"
   ]
 }

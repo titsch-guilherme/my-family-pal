@@ -10,6 +10,7 @@ import {
   type ReadModel,
   type WriteModelSource,
 } from '../../../ports/read-model.ts';
+import type { MemberHealth } from '../../../domain/member-health.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
 const familyPk = (familyId: string) => `FAMILY#${familyId}`;
@@ -163,6 +164,34 @@ export class DynamoReadModel implements ReadModel {
 
   async deleteDirectory(familyId: string) {
     await this.#client.send(new DeleteCommand({ TableName: this.#table, Key: { PK: familyPk(familyId), SK: 'DIRECTORY' } }));
+  }
+
+  async getHealth(familyId: string, memberId: string) {
+    const out = (await this.#client.send(new GetCommand({ TableName: this.#table, Key: { PK: familyPk(familyId), SK: `HEALTH#${memberId}` }, ConsistentRead: true }))) as
+      | { Item?: { health: MemberHealth; healthVersion?: number } }
+      | undefined;
+    return out?.Item ? { health: out.Item.health, version: Number(out.Item.healthVersion ?? 0) } : undefined;
+  }
+
+  async putHealth(health: MemberHealth, expectedVersion: number | undefined) {
+    try {
+      await this.#client.send(
+        new PutCommand({
+          TableName: this.#table,
+          Item: { PK: familyPk(health.familyId), SK: `HEALTH#${health.memberId}`, entity: 'MemberHealth', health, healthVersion: (expectedVersion ?? 0) + 1 },
+          ...(expectedVersion === undefined
+            ? { ConditionExpression: 'attribute_not_exists(PK)' }
+            : { ConditionExpression: 'healthVersion = :v', ExpressionAttributeValues: { ':v': expectedVersion } }),
+        }),
+      );
+    } catch (error) {
+      if (conditionFailed(error)) throw new DirectoryConflictError();
+      throw error;
+    }
+  }
+
+  async deleteHealth(familyId: string, memberId: string) {
+    await this.#client.send(new DeleteCommand({ TableName: this.#table, Key: { PK: familyPk(familyId), SK: `HEALTH#${memberId}` } }));
   }
 }
 
