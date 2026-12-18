@@ -53,7 +53,7 @@ export const FAKE_MEMBERS = [
 ] as const;
 
 /** `aboveTarget`: Marina past her target today (prototype Diario, state `acima`); `noTarget`: Guilherme without a target (MetaNutricional, `sem`). */
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget';
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'emptyDay';
 
 export function createFakeFoodsState(persona: FakePersona = 'adult'): FakeFoodsState {
   return {
@@ -77,6 +77,8 @@ function diaryFor(persona: FakePersona): FakeDiaryState {
   const diary = createFakeDiaryState();
   if (persona === 'aboveTarget') diary.entries.push(...structuredClone(ABOVE_TARGET_ENTRIES));
   if (persona === 'noTarget') diary.targets['guilherme'] = { targets: null, history: [] };
+  // Nothing logged today by the person (RF-ALI-DIARIO-001 C04, "Dia vazio").
+  if (persona === 'emptyDay') diary.entries = diary.entries.filter((e) => !(e.memberId === 'guilherme' && e.date === '2026-12-12'));
   return diary;
 }
 

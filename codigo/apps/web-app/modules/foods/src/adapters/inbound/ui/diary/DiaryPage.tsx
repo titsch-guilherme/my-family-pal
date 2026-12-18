@@ -55,6 +55,32 @@ export function DaySummary({ diary, params }: { readonly diary: FoodDiary; reado
   const n = summaryNumbers(diary);
   const lines = macroLines(diary.targets, diary.totals);
   const targetsLink = `${routes.diary.targets()}${params.query()}`.replace(/[?&]date=[^&]*/, '');
+  const macros = lines.map((m) => ({
+    kind: m.kind,
+    label: m.label,
+    text: `${kcal(m.consumed)} / ${kcal(m.target)} g`,
+    percent: macroPercent(m),
+    ariaLabel: t.diary.macroOf(m.label, kcal(m.consumed), kcal(m.target)),
+  }));
+  // A target with some macros and no calories (grams without all three): what is left per macro, no calorie ring
+  // (RN-ALI-DIARIO-003; the meal ranges need calories, RN-ALI-DIARIO-004). DIV-214.
+  if (n.target === null && lines.length > 0) {
+    return (
+      <EnergySummary
+        label={t.diary.daySummary}
+        progress={0}
+        centerLabel={diary.estimated ? t.diary.estimated : t.diary.consumed}
+        centerValue={kcal(n.consumed)}
+        centerUnit={params.date === params.today ? t.diary.kcalToday : 'kcal'}
+        macros={macros}
+        action={
+          <Link to={targetsLink} className={energySummaryActionClass('text')}>
+            {t.diary.adjustTarget}
+          </Link>
+        }
+      />
+    );
+  }
   if (n.target === null) {
     return (
       <EnergySummary
@@ -82,13 +108,7 @@ export function DaySummary({ diary, params }: { readonly diary: FoodDiary; reado
       centerValue={n.over ? `+${kcal(-n.remaining!)}` : kcal(n.remaining!)}
       centerUnit="kcal"
       sides={{ start: { label: diary.estimated ? t.diary.estimated : t.diary.consumed, value: kcal(n.consumed) }, end: { label: t.diary.target, value: kcal(n.target) } }}
-      macros={lines.map((m) => ({
-        kind: m.kind,
-        label: m.label,
-        text: `${kcal(m.consumed)} / ${kcal(m.target)} g`,
-        percent: macroPercent(m),
-        ariaLabel: t.diary.macroOf(m.label, kcal(m.consumed), kcal(m.target)),
-      }))}
+      macros={macros}
       action={
         <Link to={targetsLink} className={energySummaryActionClass('text')}>
           {t.diary.adjustTarget}

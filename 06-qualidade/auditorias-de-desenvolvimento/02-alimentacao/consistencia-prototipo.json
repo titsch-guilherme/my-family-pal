@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "3895dd9ea",
-  "base": "9e6a0424f82b17cca447981fb44623c7501f9ecd",
-  "gerado_em": "2026-12-18T09:28:59",
+  "sha": "7c2c32317",
+  "base": "999c011c79daa9717f03e7065ec150a26ea636ff",
+  "gerado_em": "2026-12-18T10:21:16",
   "telas": {
     "AdicionarAlimento": {
       "hash": "aaba54c156d7bf5a",
@@ -107,7 +107,7 @@
       "mudou": {}
     },
     "Diario": {
-      "hash": "20301b349022ae89",
+      "hash": "e4d9a6c5bde15e5b",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -128,20 +128,33 @@
           "paineis": 2,
           "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 3
+          "estados_diferentes": 2
         },
         "large": {
           "nav": "gaveta",
           "paineis": 2,
           "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 3
+          "estados_diferentes": 2
         }
       },
-      "mudou": {}
+      "mudou": {
+        "acima": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "maisAcoes": [
+          "medium",
+          "expanded",
+          "large",
+          "compact"
+        ]
+      }
     },
     "MetaNutricional": {
-      "hash": "a0614053ea169dda",
+      "hash": "0ddb98749ce4d2f0",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -172,7 +185,14 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "dependente": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Receitas": {
       "hash": "5d05522a030964a2",
@@ -243,15 +263,192 @@
       "mudou": {}
     }
   },
-  "escopo": {},
-  "achados": [],
+  "escopo": {
+    "Diario": {
+      "rfs": [
+        "RF-ALI-RESTRICAO-005",
+        "RF-ALI-DIARIO-001",
+        "RF-ALI-DIARIO-002",
+        "RF-ALI-DIARIO-006",
+        "RF-ALI-DIARIO-008",
+        "RF-ALI-DIARIO-010",
+        "RF-ALI-DIARIO-011",
+        "RF-ALI-DIARIO-012",
+        "RF-ALI-DIARIO-013",
+        "RF-ALI-DIARIO-014",
+        "RF-ALI-DIARIO-015",
+        "RF-ALI-DIARIO-016"
+      ],
+      "capacidades": [
+        "preferencias-e-restricoes",
+        "diario-alimentar"
+      ],
+      "telas_sem_mudanca": [
+        "AdicionarAlimento",
+        "Alimentos",
+        "Cardapio",
+        "Receitas",
+        "Restricoes"
+      ]
+    },
+    "MetaNutricional": {
+      "rfs": [
+        "RF-ALI-MACRO-001",
+        "RF-ALI-MACRO-002",
+        "RF-ALI-MACRO-003",
+        "RF-ALI-MACRO-004",
+        "RF-ALI-MACRO-005",
+        "RF-ALI-MACRO-006",
+        "RF-ALI-MACRO-007",
+        "RF-ALI-MACRO-008",
+        "RF-ALI-MACRO-009",
+        "RF-ALI-MACRO-010",
+        "RF-ALI-MACRO-011",
+        "RF-ALI-MACRO-012"
+      ],
+      "capacidades": [
+        "macros-por-membro"
+      ],
+      "telas_sem_mudanca": [
+        "Cardapio"
+      ]
+    }
+  },
+  "achados": [
+    {
+      "checagem": "parcial",
+      "tela": "MetaNutricional",
+      "detalhe": "`mfp-avatar` \"G\": saiu em MetaNutricional: dependente@compact, dependente@expanded, dependente@large, dependente@medium; continua como era em MetaNutricional: antiga@compact, antiga@expanded, antiga@large, antiga@medium, outroAdulto@compact, outroAdulto@expanded (+14)",
+      "onde": [
+        "MetaNutricional:antiga@compact",
+        "MetaNutricional:antiga@expanded",
+        "MetaNutricional:antiga@large",
+        "MetaNutricional:antiga@medium",
+        "MetaNutricional:outroAdulto@compact",
+        "MetaNutricional:outroAdulto@expanded",
+        "MetaNutricional:outroAdulto@large",
+        "MetaNutricional:outroAdulto@medium",
+        "MetaNutricional:remover@compact",
+        "MetaNutricional:remover@expanded",
+        "MetaNutricional:remover@large",
+        "MetaNutricional:remover@medium"
+      ],
+      "ocorrencias": 20,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "MetaNutricional",
+      "detalhe": "`mfp-avatar` \"L\": saiu em MetaNutricional: dependente@compact, dependente@expanded, dependente@large, dependente@medium; continua como era em MetaNutricional: antiga@compact, antiga@expanded, antiga@large, antiga@medium, outroAdulto@compact, outroAdulto@expanded (+14)",
+      "onde": [
+        "MetaNutricional:antiga@compact",
+        "MetaNutricional:antiga@expanded",
+        "MetaNutricional:antiga@large",
+        "MetaNutricional:antiga@medium",
+        "MetaNutricional:outroAdulto@compact",
+        "MetaNutricional:outroAdulto@expanded",
+        "MetaNutricional:outroAdulto@large",
+        "MetaNutricional:outroAdulto@medium",
+        "MetaNutricional:remover@compact",
+        "MetaNutricional:remover@expanded",
+        "MetaNutricional:remover@large",
+        "MetaNutricional:remover@medium"
+      ],
+      "ocorrencias": 20,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "MetaNutricional",
+      "detalhe": "`mfp-avatar` \"M\": saiu em MetaNutricional: dependente@compact, dependente@expanded, dependente@large, dependente@medium; continua como era em MetaNutricional: antiga@compact, antiga@expanded, antiga@large, antiga@medium, outroAdulto@compact, outroAdulto@expanded (+14)",
+      "onde": [
+        "MetaNutricional:antiga@compact",
+        "MetaNutricional:antiga@expanded",
+        "MetaNutricional:antiga@large",
+        "MetaNutricional:antiga@medium",
+        "MetaNutricional:outroAdulto@compact",
+        "MetaNutricional:outroAdulto@expanded",
+        "MetaNutricional:outroAdulto@large",
+        "MetaNutricional:outroAdulto@medium",
+        "MetaNutricional:remover@compact",
+        "MetaNutricional:remover@expanded",
+        "MetaNutricional:remover@large",
+        "MetaNutricional:remover@medium"
+      ],
+      "ocorrencias": 20,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "MetaNutricional",
+      "detalhe": "`mfp-chip` \"Lia\": saiu em MetaNutricional: dependente@compact, dependente@expanded, dependente@large, dependente@medium; continua como era em MetaNutricional: antiga@compact, antiga@expanded, antiga@large, antiga@medium, outroAdulto@compact, outroAdulto@expanded (+14)",
+      "onde": [
+        "MetaNutricional:antiga@compact",
+        "MetaNutricional:antiga@expanded",
+        "MetaNutricional:antiga@large",
+        "MetaNutricional:antiga@medium",
+        "MetaNutricional:outroAdulto@compact",
+        "MetaNutricional:outroAdulto@expanded",
+        "MetaNutricional:outroAdulto@large",
+        "MetaNutricional:outroAdulto@medium",
+        "MetaNutricional:remover@compact",
+        "MetaNutricional:remover@expanded",
+        "MetaNutricional:remover@large",
+        "MetaNutricional:remover@medium"
+      ],
+      "ocorrencias": 20,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "MetaNutricional",
+      "detalhe": "`mfp-chip` \"Marina\": saiu em MetaNutricional: dependente@compact, dependente@expanded, dependente@large, dependente@medium; continua como era em MetaNutricional: antiga@compact, antiga@expanded, antiga@large, antiga@medium, outroAdulto@compact, outroAdulto@expanded (+14)",
+      "onde": [
+        "MetaNutricional:antiga@compact",
+        "MetaNutricional:antiga@expanded",
+        "MetaNutricional:antiga@large",
+        "MetaNutricional:antiga@medium",
+        "MetaNutricional:outroAdulto@compact",
+        "MetaNutricional:outroAdulto@expanded",
+        "MetaNutricional:outroAdulto@large",
+        "MetaNutricional:outroAdulto@medium",
+        "MetaNutricional:remover@compact",
+        "MetaNutricional:remover@expanded",
+        "MetaNutricional:remover@large",
+        "MetaNutricional:remover@medium"
+      ],
+      "ocorrencias": 20,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "MetaNutricional",
+      "detalhe": "`mfp-chip` \"Você\": saiu em MetaNutricional: dependente@compact, dependente@expanded, dependente@large, dependente@medium; continua como era em MetaNutricional: antiga@compact, antiga@expanded, antiga@large, antiga@medium, outroAdulto@compact, outroAdulto@expanded (+14)",
+      "onde": [
+        "MetaNutricional:antiga@compact",
+        "MetaNutricional:antiga@expanded",
+        "MetaNutricional:antiga@large",
+        "MetaNutricional:antiga@medium",
+        "MetaNutricional:outroAdulto@compact",
+        "MetaNutricional:outroAdulto@expanded",
+        "MetaNutricional:outroAdulto@large",
+        "MetaNutricional:outroAdulto@medium",
+        "MetaNutricional:remover@compact",
+        "MetaNutricional:remover@expanded",
+        "MetaNutricional:remover@large",
+        "MetaNutricional:remover@medium"
+      ],
+      "ocorrencias": 20,
+      "bloqueia": false
+    }
+  ],
   "aceitos": [],
   "resumo": {
     "telas": 7,
-    "celulas": 340,
-    "telas_mudadas": 0,
+    "celulas": 344,
+    "telas_mudadas": 2,
     "bloqueios": 0,
-    "conferir": 0,
+    "conferir": 6,
     "aceitos": 0
   }
 }
