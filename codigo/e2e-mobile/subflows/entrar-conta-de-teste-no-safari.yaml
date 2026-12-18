@@ -21,19 +21,29 @@ name: entrar no web-app pelo Safari com a conta de teste
 - tapOn:
     text: "OK"
     optional: true
-# Contorno do simulador, só para entrar com a conta de teste: se a senha não entrou, o botão fica desabilitado; apaga o
-# e-mail e preenche os dois campos de novo, uma única vez.
-- runFlow:
-    when:
+# Contorno do simulador, só para entrar com a conta de teste: se a senha não entrou, o botão fica desabilitado. Toca na
+# senha, espera o teclado estar na tela antes de digitar (a senha digitada com o teclado ainda subindo se perde) e
+# tenta até três vezes; o e-mail só é preenchido de novo se tiver saído do campo.
+- repeat:
+    times: 3
+    while:
       visible:
         text: "Entrar com e-mail"
         enabled: false
     commands:
-      - evalScript: ${console.log('CONTORNO DO TECLADO, a senha não entrou no Safari, campos preenchidos de novo (1 vez)')}
-      - tapOn: "E-mail"
-      - eraseText: 120
-      - inputText: ${EMAIL}
+      - evalScript: ${console.log('CONTORNO DO TECLADO, a senha não entrou no Safari, senha preenchida de novo')}
+      - runFlow:
+          when:
+            notVisible: ${EMAIL}
+          commands:
+            - tapOn: "E-mail"
+            - eraseText: 120
+            - inputText: ${EMAIL}
       - tapOn: "Senha"
+      - extendedWaitUntil:
+          visible: "space|espaço|Espaço"
+          timeout: 5000
+          optional: true
       - eraseText: 60
       - inputText: ${SENHA}
       - tapOn:
