@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-17T22:03:36",
+  "atualizado": "2026-12-18T06:16:06",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -3949,6 +3949,21 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "fe4279c265ab12c9"
+        },
+        {
+          "rodada": "2026-12-13-r10",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado; o catálogo de alergênicos decide a lista",
+          "divergencias": [
+            "DIV-316",
+            "DIV-317"
+          ],
+          "hash": "517b80015ec42db1",
+          "hash_anterior": "fe4279c265ab12c9",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado; o catálogo de alergênicos decide a lista); DIV-316, DIV-317"
         }
       ],
       "decisao": "aprovado",
@@ -3956,7 +3971,7 @@
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "fe4279c265ab12c9",
+      "hash": "517b80015ec42db1",
       "rfs_hash": {
         "RF-ALI-RESTRICAO-001": "872cd4b9080f3c25",
         "RF-ALI-RESTRICAO-002": "5dde5e5b8069fa20",
