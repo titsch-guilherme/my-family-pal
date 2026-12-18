@@ -1,7 +1,7 @@
 ---
 id: GOV-WAYS-OF-WORKING
 status: aprovado
-deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732, DEC-740]
+deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732, DEC-780]
 afeta: [AGENTS.md, .claude/skills, todas as pastas]
 atualizado: 2026-12-18
 aprovado_em: 2026-12-17   # regras confirmadas pelo responsável (DEC-672)
@@ -92,7 +92,7 @@ Todas as threads usam o mesmo Mac, que tem 16 GB de memória. Em 2026-12-17 ele 
    O `--stop` derruba os daemons da mesma versão do Gradle em todas as worktrees. Com um `BUSY` de outra thread, não encerre: avise o coordenador, e quem terminar por último limpa.
 5. **O Mac fica com a tampa aberta durante as rodadas de teste.** Fechado, ele suspende, e a rodada que atravessa a suspensão não conta.
 6. **Não mexa em arquivo nem encerre processo de outra thread.** Combine pelo coordenador.
-7. **Limpeza de worktrees (`DEC-740`).** Worktree parada ocupa disco: em 2026-12-18 havia 85, e a limpeza liberou 49 GiB.
+7. **Limpeza de worktrees (`DEC-780`).** Worktree parada ocupa disco: em 2026-12-18 havia 85, e a limpeza liberou 49 GiB.
    - **A própria thread** remove a sua worktree quando o trabalho dela acaba (PR mergeado ou fechado, nada sem commit, nada fora do remoto), sem pedir ok (regra 15).
    - **A limpeza geral**, das worktrees de outras threads, só roda com o ok do responsável e é feita por uma thread pedida pelo coordenador. Remove só a worktree que cumpre as **quatro condições**:
      1. não tem mudança sem commit (`git -C <worktree> status --porcelain` vazio);
