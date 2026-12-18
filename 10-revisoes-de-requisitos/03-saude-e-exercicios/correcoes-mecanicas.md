@@ -3,7 +3,7 @@ id: REV-SAU-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/03-saude-e-exercicios/estado.json]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # Correções mecânicas — 03-saude-e-exercicios
@@ -14,7 +14,9 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 |---|---|---|---|---|---|
 | 2026-12-13 | Artefato ART-TEXTOS | DIV-083 | DEC-122: mudanças do catálogo e dos dados de exemplo já decididas (PR 62, r07 do 02 e DEC-061, RN-SAU-PROGRESSO-010, r13 do 03) | Catálogo com chaves do 01 da main, assessment.errorUnder18 e sem assessment.age/ageUnit; dados de exemplo do 02 da r07 | `0c97799e` → `f9dafa35` |
 | 2026-12-17 | Artefato ART-TEXTOS | DIV-167 | DEC-565 (item k), DEC-575 e DEC-635: textos já decididos pelo responsável | Um texto do treino e os textos da r15 do módulo 00, vindos da main | `fcb73343` → `47f78f3e` |
+| 2026-12-17 | Artefato ART-TEXTOS | DIV-168 | DEC-565: textos do treino já decididos; o mesmo texto aprovado passou a existir também no Android | workouts.timeOf ganhou o destino Android; nenhum texto mudou | `47f78f3e` → `727b725c` |
 | 2026-12-17 | Tela saude-e-exercicios/BibliotecaExercicios | DIV-169 | DEC-641: tela em inglês aprovada pelo responsável | Estado ingles (busca com o aparelho em inglês), aprovado por Guilherme em 2026-12-17 18:08 UTC; os outros estados não mudam | `e66aab34` → `17035746` |
 | 2026-12-17 | Tela saude-e-exercicios/TreinosPlano | DIV-171 | DEC-642: três desenhos de treino aprovados pelo responsável | Estados arrastar, historicoMembro e primeiraVez, aprovados por Guilherme em 2026-12-17 21:02 UTC; os outros estados não mudam | `08eaf45a` → `b6970de6` |
 | 2026-12-17 | Tela saude-e-exercicios/BibliotecaExercicios | DIV-171 | DEC-642: três desenhos de treino aprovados pelo responsável | Estados arrastar, historicoMembro e primeiraVez, aprovados por Guilherme em 2026-12-17 21:02 UTC; os outros estados não mudam | `17035746` → `6186bb39` |
 | 2026-12-17 | Tela saude-e-exercicios/ExecucaoTreino | DIV-171 | DEC-642: três desenhos de treino aprovados pelo responsável | Estados arrastar, historicoMembro e primeiraVez, aprovados por Guilherme em 2026-12-17 21:02 UTC; os outros estados não mudam | `a8eae146` → `312d0c84` |
+| 2026-12-18 | Tela saude-e-exercicios/Objetivos | DIV-170 | DEC-643: estados outroAdulto e dependenteProprio desenhados e aprovados pelo Guilherme em 2026-12-17; o aviso de saúde é do responsável | — | `2e5e69d4` → `3f3266cf` |

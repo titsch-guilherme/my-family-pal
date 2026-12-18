@@ -1,5 +1,10 @@
 package com.myfamilypal.feature.workouts.adapters.inbound
 
+import androidx.compose.runtime.key
+import androidx.compose.ui.draw.shadow
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.height
 import com.myfamilypal.core.designsystem.components.mfpKeepInView
 import com.myfamilypal.core.designsystem.components.MfpTrackTyped
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -7,6 +12,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,7 +25,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -51,7 +57,9 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -118,6 +126,7 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
                     val r = snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_removed, n.name, where), actionLabel = res.getString(R.string.common_undo)))
                     if (r == SnackbarResult.ActionPerformed) viewModel.undoRemove()
                 }
+                PlanNotice.NotSaved -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.common_network)))
                 is PlanNotice.Copied -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_copied, n.targetName)))
             }
         }
@@ -134,7 +143,7 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
         back = false,
         snackbar = snackbar,
         snackbarAboveDock = true,
-        scrim = ui?.overlay.let { it is PlanOverlay.Actions || it is PlanOverlay.Sets || it is PlanOverlay.Swap || it is PlanOverlay.PlanMenu || it is PlanOverlay.WorkoutActions || it is PlanOverlay.CopyFrom },
+        scrim = ui?.overlay.let { it is PlanOverlay.Actions || it is PlanOverlay.Sets || it is PlanOverlay.Swap || it is PlanOverlay.PlanMenu || it is PlanOverlay.Weekly || it is PlanOverlay.WorkoutActions || it is PlanOverlay.CopyFrom },
         actions = { MfpIconButton(MfpHealthGlyphs.Search, stringResource(R.string.workouts_library_label), viewModel::library) },
         dock = if (ui != null && o != null && !o.empty && o.activeSession == null && ui.overlay == null && (o.nextDay?.workout != null || (ui.workoutId != null && ui.day != null))) ({
             val text = when {
@@ -171,7 +180,9 @@ private fun ColumnScope.PlanBody(ui: PlanUi, vm: WorkoutsPlanViewModel, wide: Bo
     // tp-members: the member chips (themself first, as "Você").
     if (o.members.size > 1) {
         Row(
-            Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 4.dp).semantics { contentDescription = "" },
+            // A long name scrolls sideways, as the member chips of the diary, instead of squeezing the last chip (feedback
+            // of 2026-12-18).
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 2.dp, bottom = 4.dp).semantics { contentDescription = "" },
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             o.members.forEach { m ->
@@ -344,8 +355,26 @@ private fun Overview(o: WorkoutsOverview, ui: PlanUi, vm: WorkoutsPlanViewModel)
     } else {
         Text(stringResource(R.string.workouts_plan_hint), style = body14(), color = MfpTheme.colors.textSecondary)
     }
+    // "Arraste para mudar a ordem" (RF-SAU-TREINO-010 C07); a weekly plan keeps its weekdays.
+    val order = rememberDragOrder()
+    val count = o.days.size
+    val movable = o.plan.model == PlanModel.Cycle && count > 1
+    val up = stringResource(R.string.workouts_move_up)
+    val down = stringResource(R.string.workouts_move_down)
     Column(Modifier.semantics { contentDescription = "" }, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        o.days.forEach { d -> DayRow(d, o, ui.vocabulary.let { it }, onOpen = { vm.openDay(d.position) }) }
+        o.days.forEach { d ->
+            val i = d.position
+            DayRow(
+                d, o, ui.vocabulary, onOpen = { vm.openDay(i) },
+                modifier = if (!movable) Modifier else Modifier.dragItem(order, i, count, vm::moveDay).semantics {
+                    customActions = listOfNotNull(
+                        CustomAccessibilityAction(up) { vm.moveDay(i, i - 1); true }.takeIf { i > 0 },
+                        CustomAccessibilityAction(down) { vm.moveDay(i, i + 1); true }.takeIf { i < count - 1 },
+                    )
+                },
+                handle = if (!movable) Modifier else Modifier.dragHandle(order, i, count, vm::moveDay),
+            )
+        }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         MfpButton(stringResource(R.string.workouts_add_workout), { vm.newWorkout(asPlan = false) }, style = MfpButtonStyle.Outline, icon = MfpGlyphs.Add)
@@ -384,7 +413,7 @@ private fun OtherWorkouts(title: String, o: WorkoutsOverview, ui: PlanUi, vm: Wo
     }
 }
 
-/** tp-week: the seven weekdays, each with the workout's short label (the first word of its name) or "–" for a rest. */
+/** tp-week: the seven weekdays, each with the workout's short label (the first letter of its name, as on the web) or "–" for a rest. */
 @Composable
 private fun WeekStrip(o: WorkoutsOverview) {
     val c = MfpTheme.colors
@@ -400,7 +429,7 @@ private fun WeekStrip(o: WorkoutsOverview) {
             ) {
                 val fg = if (w != null) c.moduleSaudeFg else c.textSecondary
                 Text(d.weekday?.let { weekdayShort(it) }.orEmpty(), color = fg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium))
-                Text(w?.name?.substringBefore(' ') ?: "–", color = fg, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 18.sp, lineHeight = 21.6.sp))
+                Text(w?.name?.take(1) ?: "–", color = fg, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 18.sp, lineHeight = 21.6.sp))
             }
         }
     }
@@ -408,14 +437,14 @@ private fun WeekStrip(o: WorkoutsOverview) {
 
 /** tp-day: handle, day number, name and meta, and the next badge or when it was last done. */
 @Composable
-private fun DayRow(d: PlanDay, o: WorkoutsOverview, vocabulary: com.myfamilypal.feature.workouts.domain.ExerciseVocabulary, onOpen: () -> Unit) {
+private fun DayRow(d: PlanDay, o: WorkoutsOverview, vocabulary: com.myfamilypal.feature.workouts.domain.ExerciseVocabulary, onOpen: () -> Unit, modifier: Modifier = Modifier, handle: Modifier = Modifier) {
     val c = MfpTheme.colors
     val w = d.workout
     val shape = RoundedCornerShape(16.dp)
     val rest = w == null
     val last = d.position == o.days.lastIndex
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .then(
                 when {
@@ -429,7 +458,7 @@ private fun DayRow(d: PlanDay, o: WorkoutsOverview, vocabulary: com.myfamilypal.
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(WorkoutGlyphs.Handle, contentDescription = null, tint = c.textSecondary.copy(alpha = .6f), modifier = Modifier.size(20.dp))
+        Icon(WorkoutGlyphs.Handle, contentDescription = null, tint = c.textSecondary.copy(alpha = .6f), modifier = handle.size(20.dp))
         val weekday = d.weekday
         if (weekday != null) WeekdayTile(weekday, d.time, rest) else DayNumber(d.position + 1, rest)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -519,25 +548,38 @@ private fun DayDetail(ui: PlanUi, vm: WorkoutsPlanViewModel) {
         MfpIconButton(WorkoutGlyphs.Body, stringResource(R.string.workouts_day_muscles), { muscles = true }, style = MfpIconButtonStyle.Outline)
         MfpIconButton(WorkoutGlyphs.MoreHorizontal, stringResource(R.string.workouts_workout_actions), vm::openWorkoutActions, style = MfpIconButtonStyle.Outline)
     }
+    val order = rememberDragOrder()
+    val blocks = Workouts.blocks(day.exercises)
     Column(Modifier.semantics { contentDescription = "" }) {
-        Workouts.blocks(day.exercises).forEach { block ->
-            if (block.size > 1) {
-                val group = block.first().supersetGroup ?: 0
-                Column(Modifier.drawBehind { drawRect(c.moduleSaudeFg, size = Size(3.dp.toPx(), size.height)) }.padding(start = 12.dp)) {
-                    Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        val total = clock(Workouts.supersetRest(block))
-                        val parts = block.joinToString(" + ") { clock(it.restSeconds) }
-                        Text(
-                            stringResource(R.string.workouts_superset_rest, total, parts).uppercase(appLocale()),
-                            color = c.moduleSaudeFg, modifier = Modifier.weight(1f),
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.48.sp),
-                        )
-                        MfpButton(stringResource(R.string.workouts_undo_superset), { vm.undoSuperset(group) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+        // While dragging, the list already shows the new order (TreinosPlano · arrastar, DEC-642).
+        order.preview(blocks.size).forEach { i ->
+            val block = blocks[i]
+            key(block.first().id) {
+                // The whole superset moves with any of its handles (RF-SAU-TREINO-012 C01, C03).
+                val item = if (blocks.size > 1) Modifier.dragItem(order, i, blocks.size, vm::moveExerciseTo, follow = false) else Modifier
+                val handle = if (blocks.size > 1) Modifier.dragHandle(order, i, blocks.size, vm::moveExerciseTo) else Modifier
+                val lifted = order.isDragging(i)
+                if (block.size > 1) {
+                    val group = block.first().supersetGroup ?: 0
+                    Column(item.drawBehind { drawRect(c.moduleSaudeFg, size = Size(3.dp.toPx(), size.height)) }.padding(start = 12.dp)) {
+                        Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            val total = clock(Workouts.supersetRest(block))
+                            val parts = block.joinToString(" + ") { clock(it.restSeconds) }
+                            Text(
+                                stringResource(R.string.workouts_superset_rest, total, parts).uppercase(appLocale()),
+                                color = c.moduleSaudeFg, modifier = Modifier.weight(1f),
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.48.sp),
+                            )
+                            MfpButton(stringResource(R.string.workouts_undo_superset), { vm.undoSuperset(group) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                        }
+                        block.forEach { ExerciseRow(it, vm, handle = handle) }
                     }
-                    block.forEach { ExerciseRow(it, vm) }
+                } else {
+                    // tp-drop: the dashed place where it goes, with the lifted row over it (tp-ex__item--lifted).
+                    Box(item.then(if (lifted) Modifier.height(73.dp).dropSlot() else Modifier)) {
+                        ExerciseRow(block.first(), vm, if (lifted) Modifier.liftedRow() else Modifier, handle, lifted)
+                    }
                 }
-            } else {
-                ExerciseRow(block.first(), vm)
             }
         }
     }
@@ -551,20 +593,50 @@ private fun DayDetail(ui: PlanUi, vm: WorkoutsPlanViewModel) {
 
 /** tp-ex__item: handle, glyph tile, name and target, and the actions. */
 @Composable
-private fun ExerciseRow(e: WorkoutExercise, vm: WorkoutsPlanViewModel) {
+private fun ExerciseRow(e: WorkoutExercise, vm: WorkoutsPlanViewModel, modifier: Modifier = Modifier, handle: Modifier = Modifier, lifted: Boolean = false) {
     val c = MfpTheme.colors
-    Column {
+    Column(modifier) {
         Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(WorkoutGlyphs.Handle, contentDescription = null, tint = c.textSecondary.copy(alpha = .6f), modifier = Modifier.size(20.dp))
-            ExerciseArt(exerciseGlyph(e.equipment), size = 52.dp, glyph = 28.dp)
-            Column(Modifier.weight(1f)) {
-                Text(e.name, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.Bold), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(targetText(e), style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.9.sp), color = c.textSecondary)
+            Icon(WorkoutGlyphs.Handle, contentDescription = null, tint = if (lifted) c.actionPrimaryBg else c.textSecondary.copy(alpha = .6f), modifier = handle.size(20.dp))
+            Row(Modifier.weight(1f).clickable(role = Role.Button) { vm.openExercise(e.id) }, horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                ExerciseArt(exerciseGlyph(e.equipment), size = 52.dp, glyph = 28.dp)
+                Column(Modifier.weight(1f)) {
+                    Text(e.name, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.Bold), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(targetText(e), style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.9.sp), color = c.textSecondary)
+                }
             }
             MfpIconButton(WorkoutGlyphs.MoreHorizontal, stringResource(R.string.workouts_exercise_actions, e.name), { vm.openActions(e.id) })
         }
-        HorizontalDivider(color = c.borderDefault)
+        if (!lifted) HorizontalDivider(color = c.borderDefault)
     }
+}
+
+/** tp-drop: 1.5 dashed in the primary action colour, radius md, on bg-subtle. */
+@Composable
+private fun Modifier.dropSlot(): Modifier {
+    val c = MfpTheme.colors
+    return drawBehind {
+        val r = CornerRadius(12.dp.toPx())
+        drawRoundRect(c.bgSubtle, cornerRadius = r)
+        val w = 1.5.dp.toPx()
+        drawRoundRect(
+            c.actionPrimaryBg, topLeft = Offset(w / 2, w / 2), size = Size(size.width - w, size.height - w), cornerRadius = r,
+            style = Stroke(w, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx()))),
+        )
+    }
+}
+
+/** tp-ex__item--lifted: 6 in from the top and the start of the slot, 1.5 solid border, radius md, surface, shadow-raised. */
+@Composable
+private fun Modifier.liftedRow(): Modifier {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(12.dp)
+    return offset(6.dp, 6.dp)
+        .wrapContentHeight(unbounded = true)
+        .shadow(6.dp, shape, ambientColor = Color(0x1F201F18), spotColor = Color(0x1F201F18))
+        .background(c.bgSurface, shape)
+        .border(1.5.dp, c.actionPrimaryBg, shape)
+        .padding(start = 4.dp, end = 8.dp)
 }
 
 // ------------------------------------------------------------------------------------------------ Sheets and dialogs
@@ -577,8 +649,14 @@ private fun PlanOverlays(ui: PlanUi, vm: WorkoutsPlanViewModel) {
         is PlanOverlay.Sets -> ui.exercise(o.exerciseId)?.let { e -> SetsSheet(e, o, ui, vm) }
         is PlanOverlay.Swap -> ui.exercise(o.exerciseId)?.let { e -> SwapSheet(e, o, ui, vm) }
         PlanOverlay.PlanMenu -> PlanSheet(vm::close, ui.overview.plan?.name.orEmpty()) {
-            ActionRow(WorkoutGlyphs.Swap, stringResource(R.string.workouts_copy_to), null, onClick = vm::openCopy)
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                ActionRow(WorkoutGlyphs.Copy, stringResource(R.string.workouts_copy_to), null, onClick = vm::openCopy)
+                // The other model of the plan (RF-SAU-TREINO-010 C08).
+                if (ui.overview.plan?.model == PlanModel.Cycle) ActionRow(MfpHealthGlyphs.Barbell, stringResource(R.string.workouts_plan_by_weekday), null, onClick = vm::openWeekly)
+                else ActionRow(MfpHealthGlyphs.Barbell, stringResource(R.string.workouts_plan_by_structure), null, onClick = vm::useStructure)
+            }
         }
+        is PlanOverlay.Weekly -> WeeklySheet(o, ui, vm)
         is PlanOverlay.Copy -> CopyDialog(o, ui, vm)
         is PlanOverlay.WorkoutActions -> PlanSheet(vm::close, ui.overview.workouts.firstOrNull { it.id == o.workoutId }?.name.orEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -648,6 +726,8 @@ private fun PlanOverlays(ui: PlanUi, vm: WorkoutsPlanViewModel) {
                 dismiss = stringResource(R.string.workouts_discard_and_start),
                 onConfirm = vm::continueSession,
                 onDismiss = vm::discardAndStart,
+                // Back and the scrim choose nothing: the workout in progress stays (RN-SAU-EXECUCAO-010).
+                dismissOnScrim = false,
             )
         }
     }
@@ -813,6 +893,32 @@ private fun SwapSheet(e: WorkoutExercise, o: PlanOverlay.Swap, ui: PlanUi, vm: W
             })
         }
         MfpButton(stringResource(R.string.workouts_search_other), vm::searchOther, style = MfpButtonStyle.Outline, icon = MfpHealthGlyphs.Search, modifier = Modifier.fillMaxWidth())
+    }
+}
+
+/** "Por dia da semana": each weekday with its workout or "Folga", and its time (RF-SAU-TREINO-006 C01, -010 C08). */
+@Composable
+private fun WeeklySheet(o: PlanOverlay.Weekly, ui: PlanUi, vm: WorkoutsPlanViewModel) {
+    val rest = stringResource(R.string.workouts_rest)
+    val names = ui.overview.workouts.map { it.id to it.name }
+    PlanSheet(
+        vm::close,
+        stringResource(R.string.workouts_plan_by_weekday),
+        actions = { MfpButton(stringResource(R.string.common_save), vm::saveWeekly, enabled = o.valid, modifier = Modifier.fillMaxWidth()) },
+    ) {
+        java.time.DayOfWeek.entries.forEach { d ->
+            val day = weekdayLong(d)
+            val workoutId = o.workouts[d]
+            // The boxes line up even where the label of the time takes two lines.
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
+                Box(Modifier.weight(2f)) {
+                    ChoiceSelect<String?>(day, names.firstOrNull { it.first == workoutId }?.second ?: rest, listOf<Pair<String?, String>>(null to rest) + names) { vm.setWeekday(d, it) }
+                }
+                Box(Modifier.weight(1f)) {
+                    MfpField(label = stringResource(R.string.workouts_time_of, day), value = o.times[d].orEmpty(), onValueChange = { vm.setWeekdayTime(d, it) }, maxLength = 5, enabled = workoutId != null)
+                }
+            }
+        }
     }
 }
 

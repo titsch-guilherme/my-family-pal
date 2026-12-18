@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.workouts
 
+import com.myfamilypal.core.common.MfpError
+import java.time.DayOfWeek
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.workouts.adapters.inbound.HealthEffect
@@ -47,7 +49,16 @@ class RfSauTreino010Test {
     }
 
     @Test
-    fun `(RF-SAU-TREINO-010) C03 Proximo treino pula a folga`() = runTest(main.dispatcher) {
+    fun `(RF-SAU-TREINO-010) C03 ciclo de tamanho dias`() {
+        mapOf("A B C folga A B C folga" to 8, "A B C D folga A B C D folga" to 10, "A B C D E" to 5).forEach { (structure, size) ->
+            val plan = WorkoutPlan("p", "m", "Exemplo", PlanModel.Cycle, cycle = structure.split(" ").map { it.takeIf { w -> w != "folga" } })
+            assertTrue(Plans.validate(plan), structure)
+            assertEquals(size, plan.cycle.size)
+        }
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-010) C04 Proximo treino pula a folga`() = runTest(main.dispatcher) {
         assertEquals(4, Plans.nextPosition(abc, lastDonePosition = 2), "position 4 is the suggested rest; position 5 is next")
         val world = HealthWorld()
         world.store.plans[GUILHERME] = world.store.plans.getValue(GUILHERME).copy(lastDonePosition = 2)
@@ -60,19 +71,19 @@ class RfSauTreino010Test {
     }
 
     @Test
-    fun `(RF-SAU-TREINO-010) C04 Dias livres`() = runTest {
+    fun `(RF-SAU-TREINO-010) C05 Dias livres`() = runTest {
         val later = FakeHealthStore.prototype(Clock.offset(FakeHealthStore.prototypeClock(), Duration.ofDays(3)))
         assertEquals(HealthWorld().workouts.overview(GUILHERME).ok().nextPosition, HealthWorld(later).workouts.overview(GUILHERME).ok().nextPosition, "no position skipped for the time passed")
     }
 
     @Test
-    fun `(RF-SAU-TREINO-010) C05 Volta ao inicio`() {
+    fun `(RF-SAU-TREINO-010) C06 Volta ao inicio`() {
         assertEquals(0, Plans.nextPosition(abc, lastDonePosition = 6))
         assertEquals(0, Plans.nextPosition(abc, lastDonePosition = 7))
     }
 
     @Test
-    fun `(RF-SAU-TREINO-010) C06 Reordenar o ciclo`() = runTest {
+    fun `(RF-SAU-TREINO-010) C07 Reordenar o ciclo`() = runTest {
         val world = HealthWorld()
         val sessions = world.store.history.toMap()
         val moved = world.workouts.movePlanDay(GUILHERME, 3, 1).ok()
@@ -82,11 +93,17 @@ class RfSauTreino010Test {
     }
 
     @Test
-    fun `(RF-SAU-TREINO-010) C07 Trocar o modelo do plano`() {
-        // TreinosPlano offers no model switch; the domain keeps the workouts and asks for the weekdays before it is valid.
-        val plan = WorkoutPlan("p", "m", "ABC", PlanModel.Cycle, cycle = abc)
-        val weekly = plan.copy(model = PlanModel.Weekly)
-        assertFalse(Plans.validate(weekly), "each workout needs a weekday")
-        assertEquals(plan.cycle, weekly.cycle, "the workouts stay")
+    fun `(RF-SAU-TREINO-010) C08 Trocar o modelo do plano`() = runTest {
+        val world = HealthWorld()
+        val before = world.store.workouts.keys.toSet()
+        val plan = world.store.plans.getValue(GUILHERME)
+        assertEquals(listOf("w-push1", "w-pull1", "w-legs1", null, "w-push2", "w-pull2", "w-legs2"), Plans.weekOf(plan).values.toList(), "the sheet starts from the structure")
+        assertIs<MfpError.Validation>(world.workouts.planByWeekday(GUILHERME, DayOfWeek.entries.associateWith { null }, emptyMap()).failed(), "each workout needs a weekday")
+        assertEquals(plan, world.store.plans.getValue(GUILHERME))
+        val weekly = world.workouts.planByWeekday(GUILHERME, mapOf(DayOfWeek.MONDAY to "w-push1"), emptyMap()).ok()
+        assertEquals(PlanModel.Weekly, weekly.model)
+        assertEquals(before, world.store.workouts.keys.toSet(), "the workouts stay")
+        val back = world.workouts.planByStructure(GUILHERME).ok()
+        assertEquals(listOf("w-push1") + List(6) { null }, back.cycle)
     }
 }

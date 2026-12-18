@@ -2,7 +2,7 @@
 id: ESP-FILA-ID-FAM-IDF
 status: gerado
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # Fila de `servico-identidade-familia` — 01-identidade-e-familia
@@ -40,30 +40,32 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 | 19 | RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-005/servico-identidade-familia.md) | implementada | pronta |  |
 | 20 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-006/servico-identidade-familia.md) | implementada | pronta |  |
 | 21 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-007/servico-identidade-familia.md) | implementada | pronta |  |
-| 22 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-008/servico-identidade-familia.md) | implementada | pronta |  |
+| 22 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-008/servico-identidade-familia.md) | a atualizar | pronta |  |
 | 23 | RF-IDF-MEMBRO-009 | Editar nome de exibição | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-009/servico-identidade-familia.md) | implementada | pronta |  |
 | 24 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/servico-identidade-familia.md) | implementada | pronta |  |
-| 25 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/servico-identidade-familia.md) | implementada | pronta |  |
-| 26 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/servico-identidade-familia.md) | a atualizar | pronta |  |
-| 27 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/servico-identidade-familia.md) | implementada | pronta |  |
-| 28 | RF-IDF-CONVITE-005 | Validade e uso único do convite | [spec](../convites/RF-IDF-CONVITE-005/servico-identidade-familia.md) | implementada | pronta |  |
-| 29 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/servico-identidade-familia.md) | implementada | pronta |  |
-| 30 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | [spec](../convites/RF-IDF-CONVITE-008/servico-identidade-familia.md) | implementada | pronta |  |
-| 31 | RF-IDF-CONVITE-010 | Aceitar convite | [spec](../convites/RF-IDF-CONVITE-010/servico-identidade-familia.md) | a atualizar | pronta |  |
-| 32 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/servico-identidade-familia.md) | a atualizar | pronta |  |
-| 33 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/servico-identidade-familia.md) | a atualizar | pronta |  |
-| 34 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | [spec](../convites/RF-IDF-CONVITE-014/servico-identidade-familia.md) | a atualizar | pronta |  |
-| 35 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | [spec](../sobre-o-app/RF-IDF-SOBRE-003/servico-identidade-familia.md) | a fazer | pronta |  |
-| 36 | RF-IDF-SENHA-001 | Criar conta com e-mail e senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-001/servico-identidade-familia.md) | a fazer | pronta |  |
-| 37 | RF-IDF-SENHA-002 | Confirmar o e-mail com código | [spec](../autenticacao-email-senha/RF-IDF-SENHA-002/servico-identidade-familia.md) | a fazer | pronta |  |
-| 38 | RF-IDF-SENHA-003 | Entrar com e-mail e senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-003/servico-identidade-familia.md) | a fazer | pronta |  |
-| 39 | RF-IDF-SENHA-004 | Esqueci minha senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-004/servico-identidade-familia.md) | a fazer | pronta |  |
-| 40 | RF-IDF-SENHA-005 | Regras de senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-005/servico-identidade-familia.md) | a fazer | pronta |  |
-| 41 | RF-IDF-SENHA-006 | Bloqueio por tentativas | [spec](../autenticacao-email-senha/RF-IDF-SENHA-006/servico-identidade-familia.md) | a fazer | pronta |  |
-| 42 | RF-IDF-SENHA-007 | Trocar a senha no perfil | [spec](../autenticacao-email-senha/RF-IDF-SENHA-007/servico-identidade-familia.md) | a fazer | pronta |  |
-| 43 | RF-IDF-SENHA-008 | Mesmo e-mail com Google e com senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-008/servico-identidade-familia.md) | a fazer | pronta |  |
-| 44 | RF-IDF-SENHA-009 | Toggle no servidor e na interface, em dev e prod | [spec](../autenticacao-email-senha/RF-IDF-SENHA-009/servico-identidade-familia.md) | a fazer | pronta |  |
-| 45 | RF-IDF-TESTE-001 | Criar conta de teste por API | [spec](../login-de-teste/RF-IDF-TESTE-001/servico-identidade-familia.md) | a fazer | pronta |  |
-| 46 | RF-IDF-TESTE-002 | Conta de teste entra pelo login de e-mail e senha do produto | [spec](../login-de-teste/RF-IDF-TESTE-002/servico-identidade-familia.md) | a fazer | pronta |  |
-| 47 | RF-IDF-TESTE-003 | Contas de teste só em dev e só com o toggle ligado | [spec](../login-de-teste/RF-IDF-TESTE-003/servico-identidade-familia.md) | a fazer | pronta |  |
-| 48 | RF-IDF-TESTE-004 | Apagar contas de teste | [spec](../login-de-teste/RF-IDF-TESTE-004/servico-identidade-familia.md) | a fazer | pronta |  |
+| 25 | RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-011/servico-identidade-familia.md) | a fazer | pronta |  |
+| 26 | RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-012/servico-identidade-familia.md) | a fazer | pronta |  |
+| 27 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/servico-identidade-familia.md) | implementada | pronta |  |
+| 28 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/servico-identidade-familia.md) | a atualizar | pronta |  |
+| 29 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/servico-identidade-familia.md) | implementada | pronta |  |
+| 30 | RF-IDF-CONVITE-005 | Validade e uso único do convite | [spec](../convites/RF-IDF-CONVITE-005/servico-identidade-familia.md) | implementada | pronta |  |
+| 31 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/servico-identidade-familia.md) | implementada | pronta |  |
+| 32 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | [spec](../convites/RF-IDF-CONVITE-008/servico-identidade-familia.md) | implementada | pronta |  |
+| 33 | RF-IDF-CONVITE-010 | Aceitar convite | [spec](../convites/RF-IDF-CONVITE-010/servico-identidade-familia.md) | a atualizar | pronta |  |
+| 34 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/servico-identidade-familia.md) | a atualizar | pronta |  |
+| 35 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/servico-identidade-familia.md) | a atualizar | pronta |  |
+| 36 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | [spec](../convites/RF-IDF-CONVITE-014/servico-identidade-familia.md) | a atualizar | pronta |  |
+| 37 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | [spec](../sobre-o-app/RF-IDF-SOBRE-003/servico-identidade-familia.md) | a fazer | pronta |  |
+| 38 | RF-IDF-SENHA-001 | Criar conta com e-mail e senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-001/servico-identidade-familia.md) | a fazer | pronta |  |
+| 39 | RF-IDF-SENHA-002 | Confirmar o e-mail com código | [spec](../autenticacao-email-senha/RF-IDF-SENHA-002/servico-identidade-familia.md) | a fazer | pronta |  |
+| 40 | RF-IDF-SENHA-003 | Entrar com e-mail e senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-003/servico-identidade-familia.md) | a fazer | pronta |  |
+| 41 | RF-IDF-SENHA-004 | Esqueci minha senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-004/servico-identidade-familia.md) | a fazer | pronta |  |
+| 42 | RF-IDF-SENHA-005 | Regras de senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-005/servico-identidade-familia.md) | a fazer | pronta |  |
+| 43 | RF-IDF-SENHA-006 | Bloqueio por tentativas | [spec](../autenticacao-email-senha/RF-IDF-SENHA-006/servico-identidade-familia.md) | a fazer | pronta |  |
+| 44 | RF-IDF-SENHA-007 | Trocar a senha no perfil | [spec](../autenticacao-email-senha/RF-IDF-SENHA-007/servico-identidade-familia.md) | a fazer | pronta |  |
+| 45 | RF-IDF-SENHA-008 | Mesmo e-mail com Google e com senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-008/servico-identidade-familia.md) | a fazer | pronta |  |
+| 46 | RF-IDF-SENHA-009 | Toggle no servidor e na interface, em dev e prod | [spec](../autenticacao-email-senha/RF-IDF-SENHA-009/servico-identidade-familia.md) | a fazer | pronta |  |
+| 47 | RF-IDF-TESTE-001 | Criar conta de teste por API | [spec](../login-de-teste/RF-IDF-TESTE-001/servico-identidade-familia.md) | a fazer | pronta |  |
+| 48 | RF-IDF-TESTE-002 | Conta de teste entra pelo login de e-mail e senha do produto | [spec](../login-de-teste/RF-IDF-TESTE-002/servico-identidade-familia.md) | a fazer | pronta |  |
+| 49 | RF-IDF-TESTE-003 | Contas de teste só em dev e só com o toggle ligado | [spec](../login-de-teste/RF-IDF-TESTE-003/servico-identidade-familia.md) | a fazer | pronta |  |
+| 50 | RF-IDF-TESTE-004 | Apagar contas de teste | [spec](../login-de-teste/RF-IDF-TESTE-004/servico-identidade-familia.md) | a fazer | pronta |  |

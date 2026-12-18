@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-IDF
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # Fila de `app-ios` — 01-identidade-e-familia
@@ -23,7 +23,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Badge | [Badge/app-ios.md](../../00-design-system/Badge/app-ios.md) | em implementação | pronta |
 | Banner | [Banner/app-ios.md](../../00-design-system/Banner/app-ios.md) | em implementação | pronta |
 | Button | [Button/app-ios.md](../../00-design-system/Button/app-ios.md) | em implementação | pronta |
-| Card | [Card/app-ios.md](../../00-design-system/Card/app-ios.md) | em implementação | pronta |
+| Card | [Card/app-ios.md](../../00-design-system/Card/app-ios.md) | a atualizar | pronta |
 | Checkbox | [Checkbox/app-ios.md](../../00-design-system/Checkbox/app-ios.md) | em implementação | pronta |
 | EmptyState | [EmptyState/app-ios.md](../../00-design-system/EmptyState/app-ios.md) | em implementação | pronta |
 | Field | [Field/app-ios.md](../../00-design-system/Field/app-ios.md) | em implementação | pronta |
@@ -31,6 +31,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | ListItem | [ListItem/app-ios.md](../../00-design-system/ListItem/app-ios.md) | em implementação | pronta |
 | NavigationRail | [NavigationRail/app-ios.md](../../00-design-system/NavigationRail/app-ios.md) | a atualizar | pronta |
 | ProgressBar | [ProgressBar/app-ios.md](../../00-design-system/ProgressBar/app-ios.md) | em implementação | pronta |
+| SegmentedControl | [SegmentedControl/app-ios.md](../../00-design-system/SegmentedControl/app-ios.md) | a fazer | pronta |
 | Sheet | [Sheet/app-ios.md](../../00-design-system/Sheet/app-ios.md) | a atualizar | pronta |
 | Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | em implementação | pronta |
 | TabBar | [TabBar/app-ios.md](../../00-design-system/TabBar/app-ios.md) | em implementação | pronta |
@@ -66,32 +67,34 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 24 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-008/app-ios.md) | a atualizar | pronta |  |
 | 25 | RF-IDF-MEMBRO-009 | Editar nome de exibição | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-009/app-ios.md) | a atualizar | pronta |  |
 | 26 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/app-ios.md) | a atualizar | pronta |  |
-| 27 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | [spec](../convites/RF-IDF-CONVITE-001/app-ios.md) | a atualizar | pronta |  |
-| 28 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/app-ios.md) | a atualizar | pronta |  |
-| 29 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/app-ios.md) | a atualizar | pronta |  |
-| 30 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/app-ios.md) | a atualizar | pronta |  |
-| 31 | RF-IDF-CONVITE-006 | Compartilhar de novo um convite pendente | [spec](../convites/RF-IDF-CONVITE-006/app-ios.md) | a atualizar | pronta |  |
-| 32 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/app-ios.md) | a atualizar | pronta |  |
-| 33 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | [spec](../convites/RF-IDF-CONVITE-008/app-ios.md) | a atualizar | pronta |  |
-| 34 | RF-IDF-CONVITE-009 | Tela de aceite: convite válido | [spec](../convites/RF-IDF-CONVITE-009/app-ios.md) | a atualizar | pronta |  |
-| 35 | RF-IDF-CONVITE-010 | Aceitar convite | [spec](../convites/RF-IDF-CONVITE-010/app-ios.md) | a atualizar | pronta |  |
-| 36 | RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | [spec](../convites/RF-IDF-CONVITE-011/app-ios.md) | a atualizar | pronta |  |
-| 37 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/app-ios.md) | a atualizar | pronta |  |
-| 38 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/app-ios.md) | a atualizar | pronta |  |
-| 39 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | [spec](../convites/RF-IDF-CONVITE-014/app-ios.md) | a atualizar | pronta |  |
-| 40 | RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | [spec](../sobre-o-app/RF-IDF-SOBRE-001/app-ios.md) | a fazer | pronta |  |
-| 41 | RF-IDF-SOBRE-002 | Tela Sobre o app | [spec](../sobre-o-app/RF-IDF-SOBRE-002/app-ios.md) | a fazer | pronta |  |
-| 42 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | [spec](../sobre-o-app/RF-IDF-SOBRE-003/app-ios.md) | a fazer | pronta |  |
-| 43 | RF-IDF-SOBRE-004 | Licenças de código aberto | [spec](../sobre-o-app/RF-IDF-SOBRE-004/app-ios.md) | a fazer | pronta |  |
-| 44 | RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | [spec](../sobre-o-app/RF-IDF-SOBRE-005/app-ios.md) | a fazer | pronta |  |
-| 45 | RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | [spec](../sobre-o-app/RF-IDF-SOBRE-006/app-ios.md) | a fazer | pronta |  |
-| 46 | RF-IDF-SENHA-001 | Criar conta com e-mail e senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-001/app-ios.md) | a fazer | pronta |  |
-| 47 | RF-IDF-SENHA-002 | Confirmar o e-mail com código | [spec](../autenticacao-email-senha/RF-IDF-SENHA-002/app-ios.md) | a fazer | pronta |  |
-| 48 | RF-IDF-SENHA-003 | Entrar com e-mail e senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-003/app-ios.md) | a fazer | pronta |  |
-| 49 | RF-IDF-SENHA-004 | Esqueci minha senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-004/app-ios.md) | a fazer | pronta |  |
-| 50 | RF-IDF-SENHA-005 | Regras de senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-005/app-ios.md) | a fazer | pronta |  |
-| 51 | RF-IDF-SENHA-006 | Bloqueio por tentativas | [spec](../autenticacao-email-senha/RF-IDF-SENHA-006/app-ios.md) | a fazer | pronta |  |
-| 52 | RF-IDF-SENHA-007 | Trocar a senha no perfil | [spec](../autenticacao-email-senha/RF-IDF-SENHA-007/app-ios.md) | a fazer | pronta |  |
-| 53 | RF-IDF-SENHA-009 | Toggle no servidor e na interface, em dev e prod | [spec](../autenticacao-email-senha/RF-IDF-SENHA-009/app-ios.md) | a fazer | pronta |  |
-| 54 | RF-IDF-TESTE-002 | Conta de teste entra pelo login de e-mail e senha do produto | [spec](../login-de-teste/RF-IDF-TESTE-002/app-ios.md) | a fazer | pronta |  |
-| 55 | RF-IDF-TESTE-003 | Contas de teste só em dev e só com o toggle ligado | [spec](../login-de-teste/RF-IDF-TESTE-003/app-ios.md) | a fazer | pronta |  |
+| 27 | RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-011/app-ios.md) | a fazer | pronta |  |
+| 28 | RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-012/app-ios.md) | a fazer | pronta |  |
+| 29 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | [spec](../convites/RF-IDF-CONVITE-001/app-ios.md) | a atualizar | pronta |  |
+| 30 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/app-ios.md) | a atualizar | pronta |  |
+| 31 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/app-ios.md) | a atualizar | pronta |  |
+| 32 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/app-ios.md) | a atualizar | pronta |  |
+| 33 | RF-IDF-CONVITE-006 | Compartilhar de novo um convite pendente | [spec](../convites/RF-IDF-CONVITE-006/app-ios.md) | a atualizar | pronta |  |
+| 34 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/app-ios.md) | a atualizar | pronta |  |
+| 35 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | [spec](../convites/RF-IDF-CONVITE-008/app-ios.md) | a atualizar | pronta |  |
+| 36 | RF-IDF-CONVITE-009 | Tela de aceite: convite válido | [spec](../convites/RF-IDF-CONVITE-009/app-ios.md) | a atualizar | pronta |  |
+| 37 | RF-IDF-CONVITE-010 | Aceitar convite | [spec](../convites/RF-IDF-CONVITE-010/app-ios.md) | a atualizar | pronta |  |
+| 38 | RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | [spec](../convites/RF-IDF-CONVITE-011/app-ios.md) | a atualizar | pronta |  |
+| 39 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/app-ios.md) | a atualizar | pronta |  |
+| 40 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/app-ios.md) | a atualizar | pronta |  |
+| 41 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | [spec](../convites/RF-IDF-CONVITE-014/app-ios.md) | a atualizar | pronta |  |
+| 42 | RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | [spec](../sobre-o-app/RF-IDF-SOBRE-001/app-ios.md) | a fazer | pronta |  |
+| 43 | RF-IDF-SOBRE-002 | Tela Sobre o app | [spec](../sobre-o-app/RF-IDF-SOBRE-002/app-ios.md) | a fazer | pronta |  |
+| 44 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | [spec](../sobre-o-app/RF-IDF-SOBRE-003/app-ios.md) | a fazer | pronta |  |
+| 45 | RF-IDF-SOBRE-004 | Licenças de código aberto | [spec](../sobre-o-app/RF-IDF-SOBRE-004/app-ios.md) | a fazer | pronta |  |
+| 46 | RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | [spec](../sobre-o-app/RF-IDF-SOBRE-005/app-ios.md) | a fazer | pronta |  |
+| 47 | RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | [spec](../sobre-o-app/RF-IDF-SOBRE-006/app-ios.md) | a fazer | pronta |  |
+| 48 | RF-IDF-SENHA-001 | Criar conta com e-mail e senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-001/app-ios.md) | a fazer | pronta |  |
+| 49 | RF-IDF-SENHA-002 | Confirmar o e-mail com código | [spec](../autenticacao-email-senha/RF-IDF-SENHA-002/app-ios.md) | a fazer | pronta |  |
+| 50 | RF-IDF-SENHA-003 | Entrar com e-mail e senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-003/app-ios.md) | a fazer | pronta |  |
+| 51 | RF-IDF-SENHA-004 | Esqueci minha senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-004/app-ios.md) | a fazer | pronta |  |
+| 52 | RF-IDF-SENHA-005 | Regras de senha | [spec](../autenticacao-email-senha/RF-IDF-SENHA-005/app-ios.md) | a fazer | pronta |  |
+| 53 | RF-IDF-SENHA-006 | Bloqueio por tentativas | [spec](../autenticacao-email-senha/RF-IDF-SENHA-006/app-ios.md) | a fazer | pronta |  |
+| 54 | RF-IDF-SENHA-007 | Trocar a senha no perfil | [spec](../autenticacao-email-senha/RF-IDF-SENHA-007/app-ios.md) | a fazer | pronta |  |
+| 55 | RF-IDF-SENHA-009 | Toggle no servidor e na interface, em dev e prod | [spec](../autenticacao-email-senha/RF-IDF-SENHA-009/app-ios.md) | a fazer | pronta |  |
+| 56 | RF-IDF-TESTE-002 | Conta de teste entra pelo login de e-mail e senha do produto | [spec](../login-de-teste/RF-IDF-TESTE-002/app-ios.md) | a fazer | pronta |  |
+| 57 | RF-IDF-TESTE-003 | Contas de teste só em dev e só com o toggle ligado | [spec](../login-de-teste/RF-IDF-TESTE-003/app-ios.md) | a fazer | pronta |  |

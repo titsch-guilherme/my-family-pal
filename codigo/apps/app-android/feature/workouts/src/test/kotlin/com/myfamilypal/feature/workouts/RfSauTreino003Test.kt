@@ -6,6 +6,7 @@ import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
 import com.myfamilypal.feature.workouts.application.WorkoutUseCases
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.Workout
+import com.myfamilypal.feature.workouts.domain.WorkoutRepository
 import com.myfamilypal.feature.workouts.domain.Workouts
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -28,6 +29,27 @@ class RfSauTreino003Test {
         val saved = world.workout(w.id)
         assertEquals(GUILHERME, saved.memberId)
         assertEquals(List(4) { SetTarget(reps = 10, loadKg = 60.0) }, saved.exercises.single().sets)
+    }
+
+    /** The read side lags: the first reads after the save do not list the new workout yet. */
+    private class LaggingList(private val real: WorkoutRepository, private var hiddenReads: Int) : WorkoutRepository by real {
+        var reads = 0
+        override suspend fun list(memberId: String) = run {
+            reads++
+            val r = real.list(memberId)
+            if (hiddenReads-- > 0 && r is com.myfamilypal.core.common.MfpResult.Success) com.myfamilypal.core.common.MfpResult.Success(r.value.dropLast(1)) else r
+        }
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-003) C01 Novo treino so volta com o treino ja listado`() = runTest {
+        val world = HealthWorld()
+        val lagging = LaggingList(world.store.workoutRepository, hiddenReads = 2)
+        var n = 0
+        val workouts = WorkoutUseCases(lagging, world.store.exercises, world.store.healthMembers, world.store.sessionProbe, world.store.clock) { "new-${n++}" }
+        val w = workouts.create(GUILHERME, "Treino novo", listOf("barbell-bench-press", "push-up")).ok()
+        assertEquals(3, lagging.reads, "read again until the new workout is listed")
+        assertTrue(world.workouts.overview(GUILHERME).ok().workouts.any { it.id == w.id })
     }
 
     @Test

@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-ALI
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # Fila de `app-ios` — 02-alimentacao
@@ -22,7 +22,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Badge | [Badge/app-ios.md](../../00-design-system/Badge/app-ios.md) | em implementação | pronta |
 | Banner | [Banner/app-ios.md](../../00-design-system/Banner/app-ios.md) | em implementação | pronta |
 | Button | [Button/app-ios.md](../../00-design-system/Button/app-ios.md) | em implementação | pronta |
-| Card | [Card/app-ios.md](../../00-design-system/Card/app-ios.md) | em implementação | pronta |
+| Card | [Card/app-ios.md](../../00-design-system/Card/app-ios.md) | a atualizar | pronta |
 | Checkbox | [Checkbox/app-ios.md](../../00-design-system/Checkbox/app-ios.md) | em implementação | pronta |
 | Chip | [Chip/app-ios.md](../../00-design-system/Chip/app-ios.md) | a fazer | pronta |
 | EmptyState | [EmptyState/app-ios.md](../../00-design-system/EmptyState/app-ios.md) | em implementação | pronta |

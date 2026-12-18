@@ -5,9 +5,11 @@ import { renderFoods } from './harness.tsx';
 
 afterEach(cleanup);
 
+// A page of its own, as the prototype AdicionarAlimento `caloriasRapidas` draws it.
 const openQuick = async () => {
   fireEvent.click(await screen.findByRole('button', { name: 'Calorias rápidas' }));
-  return screen.findByRole('dialog', { name: 'Calorias rápidas' });
+  await screen.findByRole('heading', { name: 'Calorias rápidas', level: 1 });
+  return document.body;
 };
 
 describe('RF-ALI-DIARIO-007 Registrar calorias rápidas', () => {
@@ -19,7 +21,8 @@ describe('RF-ALI-DIARIO-007 Registrar calorias rápidas', () => {
     fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar' }));
     await waitFor(() => expect(h.calls.logFood).toHaveBeenCalled());
     expect(h.calls.logFood.mock.calls[0]![1]).toMatchObject({ meal: 'afternoon_snack', items: [{ kind: 'quick', quickName: 'Café na padaria', quick: { kcal: 250, proteinG: 0, carbsG: 0, fatG: 0 } }] });
-    expect(await screen.findByText('Café na padaria')).toBeTruthy();
+    expect(await screen.findByText('Café na padaria registrado no lanche da tarde.')).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Adicionar alimento', level: 1 })).toBeTruthy();
   });
 
   it('[RF-ALI-DIARIO-007] C02 Com macros', async () => {

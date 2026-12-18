@@ -1,7 +1,7 @@
 // Journey 06 of module 03 — Running a workout, goals and measurements. Black box against the real dev environment
 // (ADR-0066): one empty test account creates its family with a dependent, builds a workout, runs it set by set, saves
 // the session, and then follows goals and measurements. Nothing is mocked or intercepted.
-import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
+import { expect, openSignIn, signInWithPassword, test, tick, watchCommands } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
 const dialog = (page) => page.locator('[role="dialog"], [role="alertdialog"]');
@@ -26,6 +26,10 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
   test.setTimeout(600_000);
   page.setDefaultTimeout(30_000);
   const admin = await accounts.create('Ana Teste');
+  const commands = watchCommands(page);
+  const cdp = await page.context().newCDPSession(page);
+  /** Every request takes 3 s more while on (Chromium's own network emulation; nothing is intercepted or changed). */
+  const slowNetwork = (on) => cdp.send('Network.emulateNetworkConditions', { offline: false, latency: on ? 3_000 : 0, downloadThroughput: -1, uploadThroughput: -1 });
 
   await test.step('conta vazia: família com um dependente e um treino de dois exercícios', async () => {
     await openSignIn(page, env);
@@ -40,15 +44,15 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await nav(page).getByRole('link', { name: 'Família', exact: true }).click();
     await page.getByRole('link', { name: 'Adicionar membro' }).click();
     await page.getByLabel('Nome', { exact: true }).fill('Leo');
-    await page.getByRole('checkbox', { name: /É dependente/ }).check();
+    await tick(page.getByRole('checkbox', { name: /É dependente/ }));
     await page.getByRole('button', { name: 'Adicionar à família' }).click();
     await expect(page).toHaveURL(/\/family\/members\//);
     await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
     await page.getByRole('link', { name: 'Novo treino' }).click();
     await search(page).fill('supino reto');
-    await page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }).check();
+    await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }));
     await search(page).fill('remada curvada');
-    await page.getByRole('checkbox', { name: 'Escolher Remada curvada com barra' }).check();
+    await tick(page.getByRole('checkbox', { name: 'Escolher Remada curvada com barra' }));
     await page.getByRole('button', { name: /^Adicionar 2/ }).click();
     await expect(dayExercises(page)).toHaveCount(2);
     await page.getByRole('textbox', { name: 'Nome do treino' }).fill('Treino A');
@@ -124,6 +128,8 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await expect(title(page, 'Supino reto com barra')).toBeVisible();
     await page.getByRole('button', { name: 'Corrigir série 1' }).click();
     await page.getByRole('textbox', { name: 'Carga da série 1' }).fill('65');
+    // A slow network, as in a gym: the correction stays on its way while the person moves on and leaves (DEC-644).
+    await slowNetwork(true);
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(sets(page).nth(1)).toContainText('65');
     await expect(page.getByRole('button', { name: 'Corrigir série 1' })).toBeVisible();
@@ -133,8 +139,19 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
 
   await test.step('sair e voltar: o treino em andamento continua de onde parou, também depois de recarregar', async () => {
     await page.getByRole('link', { name: /^Sair da execução/ }).click();
+    // Out of the execution, with the correction still on its way: the browser asks before reloading, and staying keeps it.
+    const asked = page.waitForEvent('dialog');
+    const reload = page.reload().catch(() => undefined);
+    const leave = await asked;
+    expect(leave.type()).toBe('beforeunload');
+    await leave.dismiss();
+    await reload;
+    await slowNetwork(false);
     const ongoing = page.getByRole('status').filter({ hasText: 'Treino em andamento' });
     await expect(ongoing).toContainText(/Treino A · 1 de 2 exercícios · começou às \d{1,2}:\d{2}/);
+    // The changes go to the service one after the other, after the screen shows them: reload only when the last one
+    // got there, as a person coming back later would.
+    await commands.settled();
     await page.reload();
     await expect(ongoing).toBeVisible();
     await ongoing.getByRole('link', { name: 'Continuar' }).click();
@@ -342,7 +359,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await warning.getByRole('button', { name: 'Entendi' }).click();
     await expect(title(page, 'Novo objetivo')).toBeVisible();
     await expect(main(page).getByText('Saúde · Leo', { exact: true })).toBeVisible();
-    await main(page).getByRole('radio', { name: /^Desempenho/ }).check();
+    await tick(main(page).getByRole('radio', { name: /^Desempenho/ }));
     await main(page).getByRole('button', { name: 'Continuar' }).click();
     await page.getByRole('textbox', { name: 'Nome do desempenho' }).fill('Nadar');
     await page.getByRole('textbox', { name: 'Unidade' }).fill('m');
@@ -379,7 +396,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     const ask = page.getByRole('dialog', { name: 'Excluir “Nadar 400 m”?' });
     await expect(ask).toContainText('Os 2 registros de');
     await expect(ask.getByRole('button', { name: 'Excluir', exact: true })).toBeDisabled();
-    await ask.getByRole('checkbox', { name: 'Entendo que os 2 registros serão apagados' }).check();
+    await tick(ask.getByRole('checkbox', { name: 'Entendo que os 2 registros serão apagados' }));
     await ask.getByRole('button', { name: 'Excluir', exact: true }).click();
     await expect(title(page, 'Objetivos')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Nenhum objetivo ainda' })).toBeVisible(SETTLED);

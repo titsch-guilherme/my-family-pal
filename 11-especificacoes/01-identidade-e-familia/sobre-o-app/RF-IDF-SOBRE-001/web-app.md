@@ -7,7 +7,7 @@ rf: RF-IDF-SOBRE-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: d904f0acb5d26b3a
+base: aedd4b4b986c0893
 atualizado: 2026-12-17
 ---
 
@@ -72,6 +72,9 @@ Sem contrato próprio. Matriz: —.
 | SobreApp | expanded | NavigationRail | 1 | — | — | o próprio |
 | SobreApp | large | rail expandido (gaveta) | 1 | — | — | o próprio |
 
+- FamiliaAdaptativa: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+- InicioDependente: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
@@ -115,8 +118,8 @@ Sem contrato próprio. Matriz: —.
 | FamiliaAdaptativa | `mfp-avatar` | `sm`, `tone-`, `tone-1` | `Avatar` | ✓ |
 | FamiliaAdaptativa | `mfp-badge` | `info`, `success`, `warning` | `Badge` | ✓ |
 | FamiliaAdaptativa | `mfp-banner` | `warning` | `Banner` | ✓ |
-| FamiliaAdaptativa | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
-| FamiliaAdaptativa | `mfp-card` | — | `Card` | ✓ |
+| FamiliaAdaptativa | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
+| FamiliaAdaptativa | `mfp-card` | `danger` | `Card` | ✓ |
 | FamiliaAdaptativa | `mfp-dialog` | — | `Dialog` | ✓ |
 | FamiliaAdaptativa | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | FamiliaAdaptativa | `mfp-field` | — | `Field` | ✓ |
@@ -230,6 +233,10 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-466** (2026-12-14): **Web: o perfil do membro segue a regra do app para leitura que falha.** A leitura do perfil (`QRY-GetMemberProfile`) era a única do app com `retry: false`, sem motivo registrado, desde a primeira versão do módulo. Em dev com a cota de Lambda em 5, uma resposta 5xx do serviço ocupado deixava "Não foi possível carreg…
 - **DEC-467** (2026-12-14): **Web, tela do treino: a leitura que confirma uma alteração tem de ser mais nova que a do começo.** Achado da jornada 05 contra dev depois do PR 173 (1 falha em 3 execuções): superset feito e desfeito em seguida, e a troca de exercício seguinte foi salva com o superset de volta. A tela guarda o que salvou até a leit…
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+- **DEC-619** (2026-12-17): **O serviço diz ao app de qual família a pessoa foi removida.** `GetMyContext` ganha o campo opcional `removedFromFamilyName`, com o nome que a família tinha na hora. Ele só vem para quem foi removido por outra pessoa e está sem família, e some quando ela cria ou entra em outra. Quem sai por conta própria não o rece…
+- **DEC-644** (2026-12-17): **Aviso ao sair do treino no web com algo ainda sendo salvo.** Cada mudança da sessão aparece na tela na hora e vai ao serviço depois, em fila, e nada da sessão fica no navegador (cr01 SAU-007). Fechar ou recarregar a aba nesse intervalo perdia o que ainda estava na fila. Enquanto houver mudança a caminho, o navegad…
+- **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
+- **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -276,8 +283,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Telas grandes` | `cf2993229e2fb649` |
 | RN | `RN-IDF-SOBRE-001` | `e46a8a568b8c1cd8` |
 | Tela | `identidade-e-familia/Familia` | `c992c05b7a94ade2` |
-| Tela | `identidade-e-familia/FamiliaAdaptativa` | `f29d7d815201484e` |
-| Tela | `identidade-e-familia/InicioDependente` | `775ed4c2e0026749` |
+| Tela | `identidade-e-familia/FamiliaAdaptativa` | `0ebde563f3e3291b` |
+| Tela | `identidade-e-familia/InicioDependente` | `6a35252022f46420` |
 | Tela | `identidade-e-familia/SobreApp` | `65fa328c165cfe67` |
 | Componente | `Accordion` | `ceea928c8d42482f` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -285,7 +292,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
@@ -313,3 +320,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Tela `identidade-e-familia/Familia` (461fe61e→c992c05b) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-17 | base alterada | Componente `Card` (b0220584→45548f54); Tela `identidade-e-familia/FamiliaAdaptativa` (f29d7d81→0ebde563); Tela `identidade-e-familia/InicioDependente` (775ed4c2→6a352520) |

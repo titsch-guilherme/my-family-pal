@@ -54,6 +54,7 @@ const userView = (u: UserView): UserView => ({
   ...(u.termsAcceptedAt ? { termsAcceptedAt: u.termsAcceptedAt } : {}),
   ...(u.familyId ? { familyId: u.familyId } : {}),
   ...(u.memberId ? { memberId: u.memberId } : {}),
+  ...(u.removedFromFamilyName ? { removedFromFamilyName: u.removedFromFamilyName } : {}),
   ...(u.preferences ? { preferences: u.preferences } : {}),
   version: u.version,
 });

@@ -68,6 +68,11 @@ export interface UserAccount {
   /** Current family (RN-IDF-FAMILIA-003: at most one at a time) and the member that represents the account. */
   readonly familyId?: string | undefined;
   readonly memberId?: string | undefined;
+  /**
+   * Name of the family someone else removed this person from, as it was then (RF-IDF-FAMILIA-006 C01): the app tells
+   * them on the next open. Gone when they create or join a family.
+   */
+  readonly removedFromFamilyName?: string | undefined;
   /** The account owner's own preferences (ADR-0070); absent until the first change. */
   readonly preferences?: MemberPreferences | undefined;
   readonly version: number;

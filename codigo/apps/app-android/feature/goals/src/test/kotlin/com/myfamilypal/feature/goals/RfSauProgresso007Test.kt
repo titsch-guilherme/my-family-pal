@@ -2,12 +2,16 @@ package com.myfamilypal.feature.goals
 
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.code
+import com.myfamilypal.feature.goals.domain.HealthSnapshot
+import com.myfamilypal.feature.goals.domain.HealthGateway
+import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.goals.adapters.inbound.AssessmentChoice
 import com.myfamilypal.feature.goals.adapters.inbound.AssessmentStep
 import com.myfamilypal.feature.goals.adapters.inbound.AssessmentViewModel
 import com.myfamilypal.feature.goals.adapters.inbound.GoalDialog
 import com.myfamilypal.feature.goals.adapters.inbound.GoalsViewModel
+import com.myfamilypal.feature.goals.adapters.inbound.MeasurementsViewModel
 import com.myfamilypal.feature.goals.adapters.inbound.ProgressSheet
 import com.myfamilypal.feature.goals.adapters.inbound.ProgressViewModel
 import com.myfamilypal.feature.goals.fake.FakeHealthGateway.FakeState
@@ -123,4 +127,55 @@ class RfSauProgresso007Test {
         vm.toggleCustom("circumference-waist")
         assertEquals(listOf("circumference-arm-relaxed-right"), vm.fieldIds())
     }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-007) C06 Conta para os objetivos - the saved assessment shows once the read side catches up`() = runTest(main.dispatcher) {
+        // Against dev the read side takes a moment: the first two readings after the command do not have it yet.
+        var hidden = 0
+        var recorded: String? = null
+        val w = World(service = { inner ->
+            object : HealthGateway by inner {
+                override suspend fun snapshot(): MfpResult<HealthSnapshot> = inner.snapshot().let { r ->
+                    if (r is MfpResult.Success && hidden > 0) {
+                        hidden--
+                        // First the assessment is missing, then only its entries (they reach the read side apart).
+                        val v = r.value
+                        MfpResult.Success(if (hidden == 1) v.copy(assessments = v.assessments.filter { it.id != recorded }) else v.copy(entries = v.entries.filter { it.assessmentId != recorded }))
+                    } else r
+                }
+                override suspend fun recordAssessment(command: RecordAssessmentCommand): MfpResult<String> =
+                    inner.recordAssessment(command).also { r -> if (r is MfpResult.Success) { recorded = r.value; hidden = 2 } }
+            }
+        })
+        val vm = AssessmentViewModel(w.useCases)
+        vm.start(null)
+        advanceUntilIdle()
+        vm.update { it.copy(choice = AssessmentChoice.Custom, customIds = listOf("circumference-waist")) }
+        vm.next()
+        vm.update { it.copy(values = mapOf("circumference-waist" to "92")) }
+        vm.requestSave()
+        vm.save()
+        advanceUntilIdle()
+        val id = assertIs<String>(vm.form.value.resultId)
+        assertEquals(AssessmentStep.Result, vm.form.value.step)
+        assertEquals(0, hidden)
+        assertEquals(id, vm.snapshotNow().assessment(id)?.id)
+        assertEquals(listOf(92.0), vm.snapshotNow().entries.filter { it.assessmentId == id }.map { it.value })
+    }
+
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-007) C06 Conta para os objetivos - back on Medidas, the measures of the assessment are there`() = runTest(main.dispatcher) {
+        val w = World()
+        val measures = MeasurementsViewModel(w.useCases)
+        measures.start(null)
+        advanceUntilIdle()
+        assertTrue(measures.latest(measures.snapshotNow()).none { (it.metric as CatalogMetric).measureId == "circumference-neck" })
+        w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", null, w.state.today, mapOf("circumference-neck" to 39.0))).ok()
+        // "Ver medidas" brings the same Medidas back (RN-APP-NAV-008): it reads again.
+        measures.start(null)
+        advanceUntilIdle()
+        assertEquals(39.0, measures.latest(measures.snapshotNow()).first { (it.metric as CatalogMetric).measureId == "circumference-neck" }.value)
+    }
+
 }

@@ -22,6 +22,7 @@ import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
 import com.myfamilypal.feature.workouts.domain.WorkoutRepository
 import com.myfamilypal.feature.workouts.domain.Workouts
+import kotlinx.coroutines.delay
 import java.time.Clock
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -54,6 +55,20 @@ data class WorkoutsOverview(
     val empty: Boolean get() = workouts.isEmpty() && plan == null
     /** Workouts outside the active plan (all of them without a plan): "Outros treinos" / "Treinos" (DEC-192). */
     val others: List<Workout> get() = days.mapNotNull { it.workout?.id }.toSet().let { inPlan -> workouts.filter { it.id !in inPlan } }
+    /** The overview with the exercises of a workout in another order, before the service answers. */
+    fun reordered(workoutId: String, exercises: List<WorkoutExercise>): WorkoutsOverview {
+        fun Workout.changed() = if (id == workoutId) copy(exercises = exercises) else this
+        return copy(workouts = workouts.map { it.changed() }, days = days.map { d -> d.copy(workout = d.workout?.changed()) })
+    }
+
+    /** The overview with the days of the structure in another order, before the service answers. */
+    fun withDayMoved(from: Int, to: Int): WorkoutsOverview {
+        val moved = plan?.let { Plans.moveDay(it, from, to) } ?: return this
+        val byId = workouts.associateBy { it.id }
+        val next = Plans.nextPosition(moved)
+        return copy(plan = moved, days = moved.cycle.mapIndexed { i, w -> PlanDay(i, w?.let(byId::get), i == next) }, nextPosition = next)
+    }
+
     val copyTargets: List<HealthMember> get() = HealthAccess.copyTargets(viewer, member.id)
 }
 
@@ -134,6 +149,9 @@ class WorkoutUseCases(
 
     suspend fun move(workoutId: String, exerciseId: String, up: Boolean) = edit(workoutId) { Workouts.move(it, exerciseId, up) }
 
+    /** Dragging: the exercise, or its whole superset, goes to the place of another block (RF-SAU-TREINO-012 C01). */
+    suspend fun moveBlock(workoutId: String, from: Int, to: Int) = edit(workoutId) { Workouts.moveBlock(it, from, to) }
+
     suspend fun superset(workoutId: String, exerciseId: String, withAbove: Boolean) = edit(workoutId) { Workouts.makeSuperset(it, exerciseId, withAbove) }
 
     suspend fun undoSuperset(workoutId: String, group: Int) = edit(workoutId) { Workouts.undoSuperset(it, group) }
@@ -187,6 +205,23 @@ class WorkoutUseCases(
         return workouts.savePlan(Plans.moveDay(plan, from, to))
     }
 
+    /**
+     * "Por dia da semana" (RF-SAU-TREINO-006 C01, -010 C08): each weekday gets a workout or a rest, and an optional time.
+     * The workouts stay as they are; a week without any workout is refused.
+     */
+    suspend fun planByWeekday(memberId: String, weekly: Map<DayOfWeek, String?>, times: Map<DayOfWeek, LocalTime>): MfpResult<WorkoutPlan> {
+        val plan = workouts.activePlan(memberId).orFail { return it } ?: return MfpResult.Failure(MfpError.NotFound())
+        val next = plan.copy(model = PlanModel.Weekly, weekly = weekly, times = times.filterKeys { weekly[it] != null }, cycle = emptyList(), lastDonePosition = null)
+        if (!Plans.validate(next)) return MfpResult.Failure(MfpError.Validation(code = INVALID))
+        return workouts.savePlan(next)
+    }
+
+    /** "Por estrutura": the week becomes a cycle of seven positions, Monday first. */
+    suspend fun planByStructure(memberId: String): MfpResult<WorkoutPlan> {
+        val plan = workouts.activePlan(memberId).orFail { return it } ?: return MfpResult.Failure(MfpError.NotFound())
+        return workouts.savePlan(plan.copy(model = PlanModel.Cycle, cycle = DayOfWeek.entries.map { plan.weekly[it] }, weekly = emptyMap(), times = emptyMap()))
+    }
+
     /** Before starting: an open session must be continued or discarded first (RN-SAU-EXECUCAO-001). */
     suspend fun openSession(memberId: String): ActiveSessionInfo? = sessions.active(memberId)
 
@@ -206,10 +241,26 @@ class WorkoutUseCases(
             else WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Cycle, cycle = listOf(saved.id))
             workouts.savePlan(plan).orFail { return it }
         }
+        awaitListed(memberId, saved.id, plan = asPlan)
         return MfpResult.Success(saved)
+    }
+
+    /**
+     * The read side of the service lags the command (E2E backlog against dev, 2026-12-18: "Adicionar 2" in Novo treino
+     * went back to an empty Treinos). Reads again over a few seconds until the new workout (and the plan) is listed, so
+     * the screen the member goes back to shows it; gives up quietly, the next read shows it.
+     */
+    private suspend fun awaitListed(memberId: String, workoutId: String, plan: Boolean) {
+        for (wait in listOf(0L) + LISTED_WAITS) {
+            if (wait > 0) delay(wait)
+            val listed = (workouts.list(memberId) as? MfpResult.Success)?.value?.any { it.id == workoutId } == true
+            val planned = !plan || (workouts.activePlan(memberId) as? MfpResult.Success)?.value != null
+            if (listed && planned) return
+        }
     }
 
     companion object {
         const val INVALID = "WORKOUT_INVALID"
+        private val LISTED_WAITS = listOf(300L, 700L, 1_000L, 2_000L, 3_000L, 3_000L)
     }
 }

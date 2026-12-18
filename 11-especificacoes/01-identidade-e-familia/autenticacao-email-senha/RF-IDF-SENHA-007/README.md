@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-SENHA-007
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # RF-IDF-SENHA-007 — Trocar a senha no perfil
@@ -34,4 +34,4 @@ Requisito: [RF-IDF-SENHA-007](../../../../01-requisitos-funcionais/01-identidade
 
 ## Design
 
-[PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md), [TrocarSenha](../../../../05-design/telas/3-aprovado/identidade-e-familia/TrocarSenha/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Field, IconButton, NavigationRail, Sheet, TopBar
+[PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md), [TrocarSenha](../../../../05-design/telas/3-aprovado/identidade-e-familia/TrocarSenha/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Field, IconButton, ListItem, NavigationRail, Sheet, TopBar

@@ -47,6 +47,8 @@ public enum LibraryPurpose: Equatable, Sendable {
     /// Trocar o exercício `itemId` do dia `position` por outro (mesmos músculos primeiro, RF-SAU-TREINO-014).
     /// `inWorkout`: exercícios que o treino já tem (não entram nas sugestões, RN-SAU-TREINO-014).
     case swap(position: Int, itemId: String, exerciseId: String, inWorkout: [String] = [])
+    /// "Novo treino" com os treinos vazios: os escolhidos viram um treino novo ("Adicionar 2", RF-SAU-TREINO-003).
+    case newWorkout
     /// Navegar.
     case browse
 }
@@ -477,6 +479,27 @@ public final class LibraryModel {
             try await useCases.updateWorkout(updated, member: d.member, viewer: d.viewer)
             selected = []
             await training.refresh()
+            return true
+        } catch { actionError = asWorkoutsError(error); return false }
+    }
+
+    /// "Adicionar N" de Novo treino: os escolhidos viram o treino "Novo treino" do membro (RF-SAU-TREINO-003, DIV-211).
+    /// O lado de leitura do serviço atrasa o comando: relê os treinos por alguns segundos até o novo aparecer, para os
+    /// Treinos voltarem com ele (passivo de E2E contra dev, 2026-12-18).
+    public func createWorkout(in training: TrainingModel) async -> Bool {
+        guard case .newWorkout = purpose, let d = training.data else { return false }
+        let picked = await selectedExercises
+        let ids = useCases.ids
+        do {
+            let w = try await useCases.createWorkout(name: T.workoutsNewWorkout,
+                                                     items: WorkoutRules.append(picked, to: []) { _ in ids.uuid() },
+                                                     for: d.member, viewer: d.viewer)
+            selected = []
+            for wait in [0, 300, 700, 1_000, 2_000, 3_000, 3_000] {
+                if wait > 0 { try? await Task.sleep(for: .milliseconds(wait)) }
+                await training.refresh()
+                if training.data?.workouts.contains(where: { $0.id == w.id }) == true { break }
+            }
             return true
         } catch { actionError = asWorkoutsError(error); return false }
     }

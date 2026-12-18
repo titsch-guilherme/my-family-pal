@@ -18,7 +18,7 @@ import type { Household, Member, Muscle } from '../../../domain/workouts.ts';
 import { ICON, Icon } from './session-icons.tsx';
 import { formatKg, formatNumber, formatRest, formatWeekdayDate, listAnd, parseNumber } from './session-format.ts';
 import { LoadError, Loading, withMember } from './SessionPages.tsx';
-import { keys } from './library-common.tsx';
+import { keys, settle, shownBy } from './library-common.tsx';
 import { useSessionChanges, useSessionData } from './session-state.ts';
 import { sessionSteps, useSwipe } from './session-steps.ts';
 import { t } from './texts.ts';
@@ -97,8 +97,10 @@ function Summary({ household, member, session, setSession }: { readonly househol
   // The list keeps what it last read: without this it showed "Treino em andamento", with "Continuar", for the
   // session just saved or discarded, until some other read replaced it (E2E journey 06 against dev, 2026-12-14).
   const ended = () => {
-    client.setQueryData([...keys.plan(member.memberId), 'session'], null);
-    void client.invalidateQueries({ queryKey: keys.plan(member.memberId) });
+    client.setQueryData(keys.session(member.memberId), null);
+    // The reads of the list arrive after the command: one read right away could miss the session ("hoje" did not show
+    // for 20 s, E2E journey 07 against dev, 2026-12-17).
+    void settle(client, shownBy(client));
   };
 
   const save = async () => {

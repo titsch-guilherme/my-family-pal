@@ -7,6 +7,7 @@
     <string name="common_back">Voltar</string>
     <string name="common_retry">Tentar de novo</string>
     <string name="common_name">Nome</string>
+    <string name="common_network">Não foi possível concluir. Verifique a conexão e tente de novo.</string>
     <string name="common_loading">Carregando…</string>
     <string name="workouts_error">Não foi possível carregar. Tente de novo em instantes.</string>
     <string name="common_main_action">Ação principal</string>
@@ -146,6 +147,7 @@
     <string name="workouts_plan_by_weekday">Por dia da semana</string>
     <string name="workouts_plan_model">Modelo do plano</string>
     <string name="workouts_week_label">Semana do plano</string>
+    <string name="workouts_time_of">Horário de %1$s</string>
     <string name="workouts_cycle_summary">Ciclo de %1$s dias · %2$s, %3$s</string>
     <string name="workouts_count_workouts">%1$s treinos</string>
     <string name="workouts_count_workouts_one">%1$s treino</string>
@@ -354,6 +356,7 @@
     <string name="session_suggest_keep">Sugestão: manter %1$s</string>
     <string name="session_suggest_lower">Sugestão: diminuir para %1$s</string>
     <string name="session_suggest_raise_why">Você fez todas as séries com %1$s nos 3 últimos treinos. Não substitui um profissional de educação física.</string>
+    <string name="session_suggest_keep_new_load_why">Suba depois de 3 treinos com todas as séries nesta carga. Não substitui um profissional de educação física.</string>
     <string name="session_suggest_keep_why">Nem todas as séries chegaram às repetições alvo. Não substitui um profissional de educação física.</string>
     <string name="session_suggest_lower_why">Metade ou mais das séries ficou abaixo do alvo nos 2 últimos treinos. Não substitui um profissional de educação física.</string>
     <string name="session_use_suggestion">Usar</string>

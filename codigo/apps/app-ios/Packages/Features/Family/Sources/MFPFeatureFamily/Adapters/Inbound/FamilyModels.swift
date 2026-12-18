@@ -344,6 +344,9 @@ public class FamilyActionModel {
         } catch {
             let e = asFamilyError(error)
             if !handle(e) { actionError = e }
+            // Removed by an administrator while the screen was open: reading again finds no family, and the person
+            // goes to "Criar sua família", which says which one it was (RF-IDF-FAMILIA-006 C01).
+            if e.kind == .forbidden, e.code == "not-a-family-member" { await refresh() }
             return nil
         }
     }
@@ -732,7 +735,9 @@ public final class CreateFamilyModel: FamilyActionModel {
         super.init(useCases: useCases, flash: flash)
     }
 
-    public var leftFamily: String? { flash.leftFamily }
+    /// The family the person is no longer in: the one just left here, or the one someone else removed them from.
+    public var leftFamily: String? { flash.leftFamily ?? removedFrom }
+    private var removedFrom: String?
 
     /// Whether an account created in this run still waits for a read, and how a read that shows it says so
     /// (`NewAccount`; the tests replace them).
@@ -762,6 +767,7 @@ public final class CreateFamilyModel: FamilyActionModel {
             // RF-IDF-FAMILIA-008: who has just left sees "Criar sua família", even while the context still names the family.
             if let family = context.family, !created, !flash.hasJustLeft(family.familyId) { next = .home; return }
             if name.isEmpty { name = T.createDefaultName(FamilyRules.firstName(context.displayName)) }
+            removedFrom = context.removedFromFamilyName
             state = .ready(context.displayName)
         } catch {
             state = .failed(asFamilyError(error))

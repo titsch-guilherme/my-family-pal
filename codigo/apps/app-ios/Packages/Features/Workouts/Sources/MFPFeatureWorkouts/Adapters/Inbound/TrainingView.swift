@@ -280,7 +280,7 @@ public struct TrainingView: View {
 
     private var empty: some View {
         HealthEmptyState(T.workoutsEmptyTitle, message: T.workoutsEmptyBody, glyph: HealthGlyph.dumbbell) {
-            MfpButton(T.workoutsNewWorkout) { onOpenLibrary(.browse) }
+            MfpButton(T.workoutsNewWorkout) { onOpenLibrary(.newWorkout) }
             MfpButton(T.workoutsCreatePlan, variant: .outline) { model.sheet = .createPlan }
             MfpButton(T.workoutsCopyFromFamily, variant: .text) { Task { await model.openCopyFrom() } }
             MfpButton(T.workoutsFreeWorkout, variant: .text) { Task { _ = await model.startFree() } }

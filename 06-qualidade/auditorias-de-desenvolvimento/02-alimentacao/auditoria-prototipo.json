@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "2cf150e1",
-  "gerado_em": "2026-12-13T04:23:54",
+  "sha": "4413811c6",
+  "gerado_em": "2026-12-18T02:40:48",
   "tamanhos": [
     "compact",
     "medium",
@@ -12,7 +12,7 @@
     "AdicionarAlimento": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/AdicionarAlimento.dc.html",
       "etapa": "3-aprovado",
-      "hash": "2a0d779710297f59",
+      "hash": "072ca7197f504c7a",
       "estados": [
         "busca",
         "resultados",
@@ -36,8 +36,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 93,
-        "dado": 43,
+        "catalogo": 132,
+        "dado": 10,
         "fora": 0
       },
       "bloqueios": 0
@@ -45,7 +45,7 @@
     "Alimentos": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html",
       "etapa": "3-aprovado",
-      "hash": "e7588481b01d2184",
+      "hash": "2c6f213a330aa6bc",
       "estados": [
         "lista",
         "vazioFamilia",
@@ -64,8 +64,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 71,
-        "dado": 51,
+        "catalogo": 105,
+        "dado": 20,
         "fora": 0
       },
       "bloqueios": 0
@@ -73,7 +73,7 @@
     "Cardapio": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "etapa": "3-aprovado",
-      "hash": "cad3242be2a3861c",
+      "hash": "91c91e35d01b12c0",
       "estados": [
         "semana",
         "vazio",
@@ -94,8 +94,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 80,
-        "dado": 38,
+        "catalogo": 144,
+        "dado": 2,
         "fora": 0
       },
       "bloqueios": 0
@@ -103,7 +103,7 @@
     "Diario": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
       "etapa": "3-aprovado",
-      "hash": "c4bb855147431342",
+      "hash": "9d83c26439c30894",
       "estados": [
         "hoje",
         "menuAdd",
@@ -128,8 +128,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 105,
-        "dado": 112,
+        "catalogo": 199,
+        "dado": 14,
         "fora": 0
       },
       "bloqueios": 0
@@ -137,7 +137,7 @@
     "MetaNutricional": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "etapa": "3-aprovado",
-      "hash": "87dcb62e6a0d7e4d",
+      "hash": "a0614053ea169dda",
       "estados": [
         "ver",
         "sem",
@@ -155,8 +155,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 68,
-        "dado": 16,
+        "catalogo": 85,
+        "dado": 3,
         "fora": 0
       },
       "bloqueios": 0
@@ -164,7 +164,7 @@
     "Receitas": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "etapa": "3-aprovado",
-      "hash": "8b69ae91a084a338",
+      "hash": "5d05522a030964a2",
       "estados": [
         "lista",
         "vazio",
@@ -181,8 +181,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 69,
-        "dado": 33,
+        "catalogo": 104,
+        "dado": 5,
         "fora": 0
       },
       "bloqueios": 0
@@ -190,7 +190,7 @@
     "Restricoes": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "etapa": "3-aprovado",
-      "hash": "719c704f85eeb639",
+      "hash": "03f4311fbdfcf894",
       "estados": [
         "ver",
         "dieta",
@@ -203,8 +203,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 25,
-        "dado": 19,
+        "catalogo": 34,
+        "dado": 14,
         "fora": 0
       },
       "bloqueios": 0
@@ -224,8 +224,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 511,
-      "dado": 312,
+      "catalogo": 803,
+      "dado": 68,
       "fora": 0
     }
   }

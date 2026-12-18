@@ -1851,6 +1851,54 @@
       "como_chegar": "Saúde → Objetivos, estado \"avisoDependente\" do protótipo: Aviso antes do primeiro objetivo do dependente"
     },
     {
+      "id": "objetivos-outro-adulto",
+      "tela": "Objetivos",
+      "estado": "outroAdulto",
+      "rfs": [
+        "RF-SAU-OBJETIVO-001"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-001:C03"
+      ],
+      "descricao": "Marina vê os objetivos do Guilherme",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "goals?state=outroAdulto",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"outroAdulto\" do protótipo: Marina vê os objetivos do Guilherme"
+    },
+    {
+      "id": "objetivos-dependente-proprio",
+      "tela": "Objetivos",
+      "estado": "dependenteProprio",
+      "rfs": [
+        "RF-SAU-OBJETIVO-007"
+      ],
+      "criterios": [
+        "RF-SAU-OBJETIVO-007:C03"
+      ],
+      "descricao": "Theo, com conta vinculada, nos próprios objetivos",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "goals?state=dependenteProprio",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"dependenteProprio\" do protótipo: Theo, com conta vinculada, nos próprios objetivos"
+    },
+    {
       "id": "progresso-medidas",
       "tela": "Progresso",
       "estado": "medidas",

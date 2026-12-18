@@ -50,6 +50,8 @@ export interface UserView {
   readonly termsAcceptedAt?: string | undefined;
   readonly familyId?: string | undefined;
   readonly memberId?: string | undefined;
+  /** Family someone else removed this person from, until they create or join another (RF-IDF-FAMILIA-006 C01). */
+  readonly removedFromFamilyName?: string | undefined;
   /** The account owner's preferences (ADR-0070), as the command side stores them; only `GetMyPreferences` reads them. */
   readonly preferences?: PreferencesView | undefined;
   readonly version: number;

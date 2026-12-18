@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-FAMILIA-005
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # RF-IDF-FAMILIA-005 — Deixar de ser administrador (rebaixar)
@@ -34,4 +34,4 @@ Requisito: [RF-IDF-FAMILIA-005](../../../../01-requisitos-funcionais/01-identida
 
 ## Design
 
-[PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) · fluxos: [04-perfil-sair-e-excluir-conta](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Field, IconButton, NavigationRail, Sheet, TopBar
+[PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) · fluxos: [04-perfil-sair-e-excluir-conta](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Field, IconButton, ListItem, NavigationRail, Sheet, TopBar

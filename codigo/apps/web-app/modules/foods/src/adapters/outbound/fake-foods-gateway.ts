@@ -53,7 +53,7 @@ export const FAKE_MEMBERS = [
 ] as const;
 
 /** `aboveTarget`: Marina past her target today (prototype Diario, state `acima`); `noTarget`: Guilherme without a target (MetaNutricional, `sem`). */
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget';
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'emptyDay';
 
 export function createFakeFoodsState(persona: FakePersona = 'adult'): FakeFoodsState {
   return {
@@ -77,6 +77,8 @@ function diaryFor(persona: FakePersona): FakeDiaryState {
   const diary = createFakeDiaryState();
   if (persona === 'aboveTarget') diary.entries.push(...structuredClone(ABOVE_TARGET_ENTRIES));
   if (persona === 'noTarget') diary.targets['guilherme'] = { targets: null, history: [] };
+  // Nothing logged today by the person (RF-ALI-DIARIO-001 C04, "Dia vazio").
+  if (persona === 'emptyDay') diary.entries = diary.entries.filter((e) => !(e.memberId === 'guilherme' && e.date === '2026-12-12'));
   return diary;
 }
 
@@ -166,6 +168,12 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
       const b = [...state.base, ...state.extra].find((x) => x.foodId === foodId);
       if (!b) throw new FoodsError('food-not-found');
       return detail(b, 'base');
+    },
+    async lookupFoodByBarcode(_familyId, barcode) {
+      await wait(latencyMs);
+      // The family's food first, then the base's (QRY-LookupFoodByBarcode); nobody with the code can be created.
+      const found = state.family.find((f) => f.barcode === barcode) ?? [...state.base, ...state.extra].find((b) => b.active !== false && b.barcode === barcode);
+      return { foodId: found?.foodId ?? null, canCreate: !found };
     },
     async createFood(_familyId, input) {
       await wait(latencyMs);

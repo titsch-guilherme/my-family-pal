@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-AUTH-010
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # RF-IDF-AUTH-010 — Excluir conta (item "Excluir conta" no perfil)
@@ -34,4 +34,4 @@ Requisito: [RF-IDF-AUTH-010](../../../../01-requisitos-funcionais/01-identidade-
 
 ## Design
 
-[PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Field, IconButton, NavigationRail, Sheet, TopBar
+[PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Field, IconButton, ListItem, NavigationRail, Sheet, TopBar

@@ -13,9 +13,11 @@ import com.myfamilypal.feature.workouts.domain.ActiveSessionInfo
 import com.myfamilypal.feature.workouts.domain.CopyScope
 import com.myfamilypal.feature.workouts.domain.Exercise
 import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
+import com.myfamilypal.feature.workouts.domain.Plans
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
+import com.myfamilypal.feature.workouts.domain.WorkoutPlan
 import com.myfamilypal.feature.workouts.domain.Workouts
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -24,6 +26,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.DayOfWeek
+import java.time.LocalTime
 import javax.inject.Inject
 
 /** Overlay of the Treinos screen: one sheet or dialog at a time. */
@@ -45,13 +49,18 @@ sealed interface PlanOverlay {
     data class CreatePlan(val name: String = "", val weekly: Boolean = false) : PlanOverlay
     /** "Copiar de alguém da família": the plans of the other adults (RF-SAU-TREINO-016). */
     data class CopyFrom(val sources: List<CopySource>) : PlanOverlay
+    /** "Por dia da semana": the workout (null is a rest) and the time of each weekday, as typed (RF-SAU-TREINO-006 C01, -010 C08). */
+    data class Weekly(val workouts: Map<DayOfWeek, String?>, val times: Map<DayOfWeek, String>) : PlanOverlay {
+        val valid: Boolean get() = workouts.values.any { it != null } && workouts.keys.all { workouts[it] == null || times[it].isNullOrBlank() || WorkoutsPlanViewModel.parseTime(times[it].orEmpty()) != null }
+    }
     data class Conflict(val session: ActiveSessionInfo, val workoutId: String) : PlanOverlay
 }
 
-/** Snackbars of the screen: what was removed (with undo) or where the plan was copied. */
+/** Snackbars of the screen: what was removed (with undo), where the plan was copied or a new order that was not saved. */
 sealed interface PlanNotice {
     data class Removed(val name: String, val dayNumber: Int?, val workoutName: String) : PlanNotice
     data class Copied(val targetName: String) : PlanNotice
+    data object NotSaved : PlanNotice
 }
 
 data class PlanUi(
@@ -68,6 +77,9 @@ data class PlanUi(
     val day: Workout? get() = workoutId?.let { id -> overview.workouts.firstOrNull { it.id == id } }
         ?: dayPosition?.let { overview.days.getOrNull(it)?.workout }
     val dayNumber: Int? get() = if (workoutId != null) null else dayPosition?.plus(1)
+    /** The overview read again: the detail tab follows the next workout, unless the person chose or opened a day. */
+    fun with(read: WorkoutsOverview): PlanUi = copy(overview = read, dayPosition = if (followsNext) read.nextPosition else dayPosition)
+    val followsNext: Boolean get() = !dayTab && workoutId == null && dayPosition == overview.nextPosition
     fun exercise(id: String): WorkoutExercise? = day?.exercises?.firstOrNull { it.id == id }
 }
 
@@ -96,7 +108,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         when (val r = workouts.overview(memberId)) {
             is MfpResult.Success -> {
                 val previous = ui?.takeIf { keepView && it.overview.member.id == r.value.member.id }
-                _state.value = Load.Ready(previous?.copy(overview = r.value) ?: PlanUi(r.value, v ?: ExerciseVocabulary(emptyMap(), emptyMap(), emptyMap())))
+                _state.value = Load.Ready(previous?.with(r.value) ?: PlanUi(r.value, v ?: ExerciseVocabulary(emptyMap(), emptyMap(), emptyMap())))
             }
             is MfpResult.Failure -> _state.value = Load.Failed(r.error)
         }
@@ -281,6 +293,21 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseLibrary(mode = "swap", workoutId = day.id, workoutExerciseId = o.exerciseId, memberId = s.overview.member.id)))
     }
 
+    /** The exercise dragged to another place: the list changes at once and the service keeps it (RF-SAU-TREINO-012 C01). */
+    fun moveExerciseTo(from: Int, to: Int) {
+        val day = ui?.day ?: return
+        edit { it.copy(overview = it.overview.reordered(day.id, Workouts.moveBlock(day.exercises, from, to))) }
+        saveOrder { workouts.moveBlock(day.id, from, to) }
+    }
+
+    /** The new order is already on screen: one that was not saved goes back to what the service has, and says so. */
+    private fun saveOrder(block: suspend () -> MfpResult<*>) {
+        viewModelScope.launch {
+            if (block() is MfpResult.Failure) notices.trySend(PlanNotice.NotSaved)
+            refresh()
+        }
+    }
+
     private fun change(block: suspend (Workout) -> MfpResult<Workout>) {
         val day = ui?.day ?: return
         viewModelScope.launch {
@@ -305,6 +332,48 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         viewModelScope.launch { if (workouts.addRest(s.overview.member.id) is MfpResult.Success) refresh() }
     }
 
+    /** A day of the structure dragged to another position (RF-SAU-TREINO-010 C07); the open detail follows its workout. */
+    fun moveDay(from: Int, to: Int) {
+        val s = ui ?: return
+        val shown = s.day?.id
+        edit { u ->
+            val moved = u.with(u.overview.withDayMoved(from, to))
+            // The day the person had chosen goes with its workout.
+            if (moved.followsNext) moved else moved.copy(dayPosition = moved.overview.days.firstOrNull { it.workout?.id == shown }?.position ?: moved.dayPosition)
+        }
+        saveOrder { workouts.movePlanDay(s.overview.member.id, from, to) }
+    }
+
+    fun openWeekly() = edit { s ->
+        val plan = s.overview.plan ?: return@edit s
+        s.copy(overlay = PlanOverlay.Weekly(Plans.weekOf(plan), plan.times.mapValues { (_, t) -> "%02d:%02d".format(t.hour, t.minute) }))
+    }
+    fun setWeekday(day: DayOfWeek, workoutId: String?) = edit { s -> (s.overlay as? PlanOverlay.Weekly)?.let { s.copy(overlay = it.copy(workouts = it.workouts + (day to workoutId))) } ?: s }
+    fun setWeekdayTime(day: DayOfWeek, text: String) = edit { s -> (s.overlay as? PlanOverlay.Weekly)?.let { s.copy(overlay = it.copy(times = it.times + (day to text))) } ?: s }
+
+    fun saveWeekly() {
+        val s = ui ?: return
+        val o = s.overlay as? PlanOverlay.Weekly ?: return
+        if (!o.valid) return
+        val times = o.times.mapNotNull { (d, t) -> parseTime(t)?.let { d to it } }.toMap()
+        changePlan { workouts.planByWeekday(s.overview.member.id, o.workouts, times) }
+    }
+
+    /** "Por estrutura", from a weekly plan. */
+    fun useStructure() {
+        val s = ui ?: return
+        changePlan { workouts.planByStructure(s.overview.member.id) }
+    }
+
+    private fun changePlan(block: suspend () -> MfpResult<WorkoutPlan>) {
+        viewModelScope.launch {
+            if (block() is MfpResult.Success) {
+                edit { it.copy(overlay = null) }
+                refresh(keepView = false)
+            }
+        }
+    }
+
     fun library() { ui?.let { effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseLibrary(memberId = it.overview.member.id))) } }
 
     /** Empty state: "Novo treino" and "Criar plano" pick the exercises of the first workout in the library. */
@@ -327,6 +396,14 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             if (open != null) edit { it.copy(overlay = PlanOverlay.Conflict(open, id)) }
             else effects.send(HealthEffect.Navigate(MfpRoute.WorkoutSession(workoutId = id, memberId = s.overview.member.id)))
         }
+    }
+
+    /** An exercise of the day tapped: its page in the session in progress, or the workout not started yet (RF-SAU-EXECUCAO-001 C05, C06). */
+    fun openExercise(exerciseId: String) {
+        val s = ui ?: return
+        val day = s.day ?: return
+        val index = day.exercises.indexOfFirst { it.id == exerciseId }.takeIf { it >= 0 } ?: return
+        effects.trySend(HealthEffect.Navigate(MfpRoute.WorkoutSession(workoutId = day.id, memberId = s.overview.member.id, exercise = index)))
     }
 
     fun discardAndStart() {
@@ -358,6 +435,12 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     companion object {
         /** "150" or "22,5" while editing (the field shows what the member types). */
         fun plain(kg: Double): String = if (kg % 1.0 == 0.0) kg.toInt().toString() else kg.toString().replace('.', ',')
+
+        /** "18:00" or "7:30"; null when it is not a time of the day. */
+        fun parseTime(text: String): LocalTime? {
+            val (h, m) = Regex("""(\d{1,2}):(\d{2})""").matchEntire(text.trim())?.destructured ?: return null
+            return if (h.toInt() in 0..23 && m.toInt() in 0..59) LocalTime.of(h.toInt(), m.toInt()) else null
+        }
 
         /** "1:30" or "90" → seconds, within 0 to 10 min. */
         fun parseRest(text: String): Int? {

@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-MEMBRO-008-servico-identidade-familia
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-008
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 75a51201e652da75
-atualizado: 2026-12-09
+base: 96de70c568a0edac
+atualizado: 2026-12-17
 ---
 
 # RF-IDF-MEMBRO-008 · servico-identidade-familia — Perfil de membro adulto
@@ -24,10 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-08-r02 (2026-12-08) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-17-r28 (2026-12-18) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-identidade-familia family` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-25, IDF-P-31 |
 
 **Pronta**, depois de tratar os avisos ⚠️ acima.
 
@@ -49,6 +50,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Regra | Texto |
 |---|---|
 | `RN-IDF-MEMBRO-011` | Avatar: foto da conta Google quando houver conta; caso contrário, inicial do nome sobre cor gerada pelo app. |
+| `RN-IDF-MEMBRO-014` | **Zona de perigo** (r27, `BL-IDF-PERFIL-01`; decidido pelo responsável em 2026-12-14): no perfil de um adulto, as ações que apagam dados ou tiram o acesso ficam juntas numa seção própria, a última da tela, com o título "Zona de perigo" na cor de perigo (Card `mfp-card--danger`) e, abaixo de cada botão, uma linha que diz o que ele apaga ou tira. No **próprio perfil**: "Sair da família" (`RF-IDF-FAMILIA-008`) e "Excluir conta" (`RF-IDF-AUTH-010`). No **perfil de outro adulto**, para o administrador: "Remover da família" (`RF-IDF-FAMILIA-005`). Não há a ação "Excluir família": a família só deixa de existir pelos casos já previstos (último adulto sai ou exclui a conta). "Sair da conta" não apaga nada e fica fora da zona; "Remover papel de administrador" também. Sem ação destrutiva para mostrar, a seção não aparece. A confirmação de cada ação não muda. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio/README.md).
 
@@ -63,6 +65,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Administrador abre perfil de adulto | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-membro-008.test.ts` |
 | C02 Usuário abre o próprio perfil | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-membro-008.test.ts` |
+| C03 Zona de perigo separa as ações que apagam ou tiram o acesso | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-membro-008.test.ts` |
+| C04 Perfil sem ação destrutiva não mostra a zona | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-membro-008.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-MEMBRO-008] <título do cenário>`, para `grep -r RF-IDF-MEMBRO-008 codigo/` achar todos.
 
@@ -78,10 +82,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IDF-MEMBRO-008` | `7aaba40c5e02da1e` |
-| Cenário | `Administrador abre perfil de adulto` | `fca70e8957d973e9` |
-| Cenário | `Usuário abre o próprio perfil` | `9996e3e28d158d0c` |
+| RF | `RF-IDF-MEMBRO-008` | `dda1df554317878f` |
+| Cenário | `Administrador abre perfil de adulto` | `d0baa30437a512ee` |
+| Cenário | `Perfil sem ação destrutiva não mostra a zona` | `7ab5829bc4fc2357` |
+| Cenário | `Usuário abre o próprio perfil` | `96549a367b286858` |
+| Cenário | `Zona de perigo separa as ações que apagam ou tiram o acesso` | `df0be92e7edea8ed` |
 | RN | `RN-IDF-MEMBRO-011` | `6b3ed7c6c992ecee` |
+| RN | `RN-IDF-MEMBRO-014` | `66a84b6c262344b1` |
 | Contrato | `codigo/contratos/family/queries/GetMemberProfile.v1.json` | `4c12e8e393560f1b` |
 <!-- gerado:fim -->
 
@@ -98,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Administrador abre perfil de adulto` (fca70e89→d0baa304); Cenário `Perfil sem ação destrutiva não mostra a zona` (novo); Cenário `Usuário abre o próprio perfil` (9996e3e2→96549a36); Cenário `Zona de perigo separa as ações que apagam ou tiram o acesso` (novo); RF `RF-IDF-MEMBRO-008` (7aaba40c→dda1df55); RN `RN-IDF-MEMBRO-014` (novo) |

@@ -263,6 +263,12 @@
         "CAP-IDF-FAMILIA"
       ]
     },
+    "preferences": {
+      "descricao": "Tela Preferências da própria conta: idioma do app, unidades de medida e a entrada de Personalizar navegação (RF-IDF-MEMBRO-011 e -012, r27; IDF-P-25 e IDF-P-28).",
+      "capacidades": [
+        "CAP-IDF-MEMBRO"
+      ]
+    },
     "dependent": {
       "descricao": "Perfil do dependente: conta vinculada, converter, remover.",
       "capacidades": [
@@ -659,6 +665,8 @@
         "ios:recipes",
         "web:recipes",
         "web:menu",
+        "web:workouts",
+        "web:goals",
         "android:foods",
         "android:menu",
         "ios:foods",
@@ -734,7 +742,8 @@
         "android:foods",
         "android:menu",
         "ios:foods",
-        "ios:menu"
+        "ios:menu",
+        "android:workouts"
       ]
     },
     "common.loading": {
@@ -3119,6 +3128,346 @@
       ],
       "nota": "Item da lista adult.deleteFamilyItems (web: montada em texts.ts; iOS: em MemberView)."
     },
+    "adult.dangerZone": {
+      "en-US": "Danger zone",
+      "pt-BR": "Zona de perigo",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Título da última seção do perfil, com as ações que apagam ou tiram o acesso (RN-IDF-MEMBRO-014, r27)."
+    },
+    "adult.leaveNote": {
+      "en-US": "You lose access to the family's menu, goals and records.",
+      "pt-BR": "Você perde o acesso ao cardápio, às metas e aos registros da família.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.leaveNoteLastAdmin": {
+      "en-US": "Before leaving, make another adult an admin.",
+      "pt-BR": "Antes de sair, torne outro adulto administrador.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.leaveNoteOnlyAdult": {
+      "en-US": "You're the only adult: leaving deletes the family and all its data.",
+      "pt-BR": "Você é o único adulto: sair exclui a família e todos os dados dela.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.deleteNote": {
+      "en-US": "Deletes your account and your data. This can't be undone.",
+      "pt-BR": "Apaga a sua conta e os seus dados. Não dá para desfazer.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.deleteNoteFamily": {
+      "en-US": "Deletes your account, your data and the family. This can't be undone.",
+      "pt-BR": "Apaga a sua conta, os seus dados e a família. Não dá para desfazer.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "adult.removeNote": {
+      "en-US": "{name} loses access, and their personal data leaves the family.",
+      "pt-BR": "{name} perde o acesso, e os dados pessoais de {name} deixam a família.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Linha abaixo de \"Remover da família\" na zona de perigo. Repete o nome em vez de \"dela\" ou \"dele\": o app não coleta gênero (RN-IDF-MEMBRO-002)."
+    },
+    "preferences.title": {
+      "en-US": "Preferences",
+      "pt-BR": "Preferências",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.entryMeta": {
+      "en-US": "Language, units, and navigation",
+      "pt-BR": "Idioma, unidades e navegação",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.entryMetaNoFamily": {
+      "en-US": "Language and units",
+      "pt-BR": "Idioma e unidades",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.subtitle": {
+      "en-US": "These apply to you, on all your devices.",
+      "pt-BR": "Valem para você, em todos os seus aparelhos.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.dependentNote": {
+      "en-US": "They only change what you see. The adults in your family still take care of your profile.",
+      "pt-BR": "Mudam só o que você vê. Os adultos da família continuam cuidando do seu perfil.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.navigationMeta": {
+      "en-US": "Tab order and Home shortcuts",
+      "pt-BR": "Ordem das abas e atalhos do Início",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.language": {
+      "en-US": "Language",
+      "pt-BR": "Idioma",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.languageSystem": {
+      "en-US": "System language",
+      "pt-BR": "Idioma do sistema",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.languageSystemNow": {
+      "en-US": "Now: {language}",
+      "pt-BR": "Agora: {language}",
+      "parametros": [
+        "language"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.languageSystemSummary": {
+      "en-US": "System language · {language}",
+      "pt-BR": "Idioma do sistema · {language}",
+      "parametros": [
+        "language"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.languageEnglish": {
+      "en-US": "English (US)",
+      "pt-BR": "English (US)",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Nome do idioma no próprio idioma: igual nas duas traduções."
+    },
+    "preferences.languagePortuguese": {
+      "en-US": "Português (Brasil)",
+      "pt-BR": "Português (Brasil)",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Nome do idioma no próprio idioma: igual nas duas traduções."
+    },
+    "preferences.languageOpensSettings": {
+      "en-US": "{language} · opens iPhone Settings",
+      "pt-BR": "{language} · abre os Ajustes do iPhone",
+      "parametros": [
+        "language"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.units": {
+      "en-US": "Units",
+      "pt-BR": "Unidades",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.unitsBody": {
+      "en-US": "They apply to everything you see and log, including other members' data. Saved values don't change.",
+      "pt-BR": "Valem para tudo o que você vê e registra, inclusive os dados dos outros membros. Os valores guardados não mudam.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.unitsInternational": {
+      "en-US": "International",
+      "pt-BR": "Internacional",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.unitsInternationalDetail": {
+      "en-US": "kg, cm, g and ml",
+      "pt-BR": "kg, cm, g e ml",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.unitsInternationalSummary": {
+      "en-US": "International (kg, cm, g)",
+      "pt-BR": "Internacional (kg, cm, g)",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.unitsImperial": {
+      "en-US": "Imperial (US)",
+      "pt-BR": "Imperial (EUA)",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.unitsImperialDetail": {
+      "en-US": "lb, in, oz and fl oz",
+      "pt-BR": "lb, in, oz e fl oz",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.unitsImperialSummary": {
+      "en-US": "Imperial (US) (lb, in, oz)",
+      "pt-BR": "Imperial (EUA) (lb, in, oz)",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.unitsCustom": {
+      "en-US": "Customize by type of measure",
+      "pt-BR": "Personalizar por tipo de medida",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.unitsCustomDetail": {
+      "en-US": "Pick a unit for each type",
+      "pt-BR": "Escolha uma unidade para cada tipo",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.unitsCustomSummary": {
+      "en-US": "Custom",
+      "pt-BR": "Personalizado",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.unitsBodyWeight": {
+      "en-US": "Body weight",
+      "pt-BR": "Peso corporal",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.unitsBodyMeasures": {
+      "en-US": "Body measurements",
+      "pt-BR": "Medidas do corpo",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.unitsTrainingLoad": {
+      "en-US": "Training load",
+      "pt-BR": "Carga dos treinos",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.unitsFood": {
+      "en-US": "Food",
+      "pt-BR": "Alimentos",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.unitsFixedNote": {
+      "en-US": "Energy is always in kcal, and skinfolds in mm.",
+      "pt-BR": "Energia fica sempre em kcal, e dobras cutâneas, em mm.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
     "dependent.meta": {
       "en-US": "Minor · managed by you",
       "pt-BR": "Menor de idade · gerenciado por você",
@@ -5369,6 +5718,16 @@
         "web:foods"
       ]
     },
+    "addFood.overline": {
+      "en-US": "Diary · {meal}",
+      "pt-BR": "Diário · {meal}",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
     "addFood.logCount": {
       "en-US": "Log {count} items",
       "pt-BR": "Registrar {count} itens",
@@ -6404,6 +6763,37 @@
       "destinos": [
         "android:foods",
         "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.partialItemsMany": {
+      "en-US": "* Partial: {count} items without this data",
+      "pt-BR": "* Parcial: {count} itens sem este dado",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "diary.partialItemOf": {
+      "en-US": "* Partial: 1 item without {nutrients}",
+      "pt-BR": "* Parcial: 1 item sem {nutrients}",
+      "parametros": [
+        "nutrients"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "diary.partialItemsOf": {
+      "en-US": "* Partial: {count} items without {nutrients}",
+      "pt-BR": "* Parcial: {count} itens sem {nutrients}",
+      "parametros": [
+        "count",
+        "nutrients"
+      ],
+      "destinos": [
         "web:foods"
       ]
     },
@@ -13605,7 +13995,8 @@
         "day:string"
       ],
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "android:workouts"
       ]
     },
     "workouts.cycleSummary": {
@@ -19200,6 +19591,7 @@
       "en-US": "Go up after 3 workouts with every set at this weight. This doesn’t replace a fitness professional.",
       "pt-BR": "Suba depois de 3 treinos com todas as séries nesta carga. Não substitui um profissional de educação física.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ]
     },

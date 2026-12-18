@@ -18,6 +18,8 @@ const TAB_OF: Record<string, GoalStatus> = { concluidos: 'completed', arquivados
 /** Member a prototype state shows (`?state=vazio` is Marina, the dependent states are Theo). */
 export function protoMember(household: Household | undefined, proto: string | null): Member | undefined {
   if (!household || !proto) return undefined;
+  // DEC-643: Marina sees Guilherme's goals.
+  if (proto === 'outroAdulto') return household.members.find((m) => m.kind === 'adult' && m.displayName === 'Guilherme');
   if (proto === 'vazio') return household.members.find((m) => m.kind === 'adult' && m.memberId !== household.viewerMemberId);
   if (proto === 'dependente' || proto === 'avisoDependente') return household.members.find((m) => m.kind === 'dependent');
   return undefined;
@@ -106,7 +108,7 @@ export function GoalsPage() {
     }
   }, [proto, all.data, snackbar]);
 
-  if (!household.data || !member) return <LoadState error={household.error} />;
+  if (!household.data || !member) return <LoadState of={[household]} />;
   const hh = household.data;
   const forMember = memberQuery(hh, member);
   const shown = goals.filter((g) => g.status === status);
@@ -160,7 +162,7 @@ export function GoalsPage() {
           onChange={(s) => navigate(statusHref(s))}
         />
       ) : null}
-      {all.isPending || all.error ? <LoadState error={all.error} /> : null}
+      {all.isPending || all.error ? <LoadState of={[all]} /> : null}
       {empty ? (
         <EmptyState className="mfp-goals-empty" tone="saude" illustration={<ChartIcon />} title={t.goals.emptyTitle} body={t.goals.emptyBody} />
       ) : (
