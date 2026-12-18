@@ -7,10 +7,10 @@
 //   RF-ALI-DIARIO-005 · C02 Receita na lista de busca, com adição rápida; C03 A receita muda depois
 //   RF-ALI-DIARIO-006 · C02 Comi diferente; C03 Sem cardápio para a refeição; C04 Membro sem meta
 //   RF-ALI-DIARIO-011 · C01 Responsável registra para o dependente
-//   RF-ALI-DIARIO-016 · C02 Ajustar a refeição; C03 Sem meta de calorias
-// Out of this list: with a dependent in the family, the diary and the target screen do not show a saved target, though
-// the menu uses it (DIV-214), so the meal below its range (DIARIO-016 C01) and the dependent's target (MACRO-002 C01)
-// stay out. Cases with a second adult or a dependent with an account stay for a journey with two accounts.
+//   RF-ALI-DIARIO-016 · C01 Refeição abaixo da faixa; C02 Ajustar a refeição; C03 Sem meta de calorias
+//   RF-ALI-MACRO-002  · C01 Responsável define a meta
+// The range per meal needs a target in calories (RN-ALI-DIARIO-004), so the person's target has the three macros.
+// Out of this list: cases with a second adult or a dependent with an account stay for a journey with two accounts.
 // DIARIO-005 C01 and DIARIO-006 C01 stay out too: the scenarios read "1,5 porção" and "1,25 porção", and the app writes
 // "1,5 porções" (DIV-215, review of PR 327); the steps still run, because the next ones need what they record.
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
@@ -55,7 +55,7 @@ const itemMenu = async (page, item, action) => {
 
 const CHICKEN = 'Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled';
 
-test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-016] 07 receita no diário e dependente', async ({ page, env, accounts }) => {
+test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-016][RF-ALI-MACRO-002] 07 receita no diário e dependente', async ({ page, env, accounts }) => {
   test.setTimeout(480_000);
 
   await test.step('pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e acrescenta a dependente Lia', async () => {
@@ -128,13 +128,16 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     await expect(meal(page, 'Almoço').getByRole('button', { name: /^Frango grelhado, 1,5 porç(ão|ões), 340 kcal$/ })).toBeVisible();
   });
 
-  await test.step('meta da pessoa: 200 g de carboidrato e 120 g de proteína', async () => {
+  await test.step('meta da pessoa: 200 g de carboidrato, 120 g de proteína e 60 g de gordura (1.820 kcal)', async () => {
     await summary(page).getByRole('link', { name: 'Definir meta' }).click();
     await main(page).getByRole('link', { name: 'Definir em gramas' }).click();
     await page.getByLabel('Carboidrato').fill('200');
     await page.getByLabel('Proteína').fill('120');
+    await page.getByLabel('Gordura').fill('60');
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Meta salva.' })).toBeVisible();
+    await openDiary(page);
+    await expect(summary(page)).toContainText('1.820');
   });
 
   await test.step('o cardápio desta semana é gerado e aprovado', async () => {
@@ -168,9 +171,25 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     await expect(meal(page, 'Jantar').getByRole('button', { name: /^Frango grelhado, 1 porção · do cardápio, 113 kcal$/ })).toBeVisible();
   });
 
-  await test.step('detalhe da refeição: total, distribuição, itens e nutrientes; "Adicionar à refeição" abre a busca dessa refeição (DIARIO-016 C02)', async () => {
+  await test.step('detalhe da refeição: itens, total de 340 kcal abaixo da faixa recomendada, distribuição em % e nutrientes somados; "Adicionar à refeição" abre a busca dessa refeição (DIARIO-016 C01 e C02)', async () => {
     await meal(page, 'Almoço').getByRole('link', { name: /^Almoço / }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Almoço' })).toBeVisible();
+    const total = page.getByRole('region', { name: 'Total da refeição' });
+    await expect(total).toContainText('340kcal');
+    await expect(total).toContainText(/Recomendado [\d.]+ a [\d.]+ kcal/);
+    const [, low] = (await total.innerText()).match(/Recomendado ([\d.]+) a [\d.]+ kcal/);
+    expect(Number(low.replace('.', ''))).toBeGreaterThan(340);
+    await expect(total).toContainText('Abaixo da faixa');
+    await expect(main(page)).toContainText(/Frango grelhado\s*1,5 porç(ão|ões) · 340 kcal/);
+    const split = page.getByRole('region', { name: 'Distribuição das calorias' });
+    for (const macro of ['Carboidrato', 'Proteína', 'Gordura']) {
+      await expect(split.getByRole('term').filter({ hasText: macro })).toBeVisible();
+    }
+    await expect(split.getByRole('definition').filter({ hasText: /^\d+%$/ })).toHaveCount(3);
+    const nutrients = page.getByRole('region', { name: 'Nutrientes da refeição' });
+    await expect(nutrients.getByRole('term').filter({ hasText: /^Calorias$/ }).locator('xpath=following-sibling::dd[1]')).toHaveText('340 kcal');
+    // Every food in the recipe has the data, so nothing is marked as partial here.
+    await expect(nutrients).not.toContainText(/parcia/i);
     await main(page).getByRole('link', { name: 'Adicionar à refeição' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Adicionar alimento' })).toBeVisible();
     await expect(page.getByRole('combobox', { name: 'Refeição' }).locator('option:checked')).toHaveText('Almoço');
@@ -201,6 +220,23 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     await expect(page.getByRole('region', { name: 'Nutrientes da refeição' }).getByRole('term').filter({ hasText: /^Calorias/ })).toBeVisible();
     await expect(main(page)).toContainText('1 porção · do cardápio · 113 kcal');
     await expect(main(page)).not.toContainText(/Recomendado|faixa/);
+  });
+
+  await test.step('a meta da Lia: proteína em 30 g, salva por um adulto sem aprovação de ninguém, e fica depois de recarregar (MACRO-002 C01)', async () => {
+    await openDiary(page);
+    await whose(page, DEPENDENT).click();
+    await summary(page).getByRole('link', { name: 'Definir meta' }).click();
+    await expect(main(page).getByRole('status').filter({ hasText: `Meta da ${DEPENDENT}.` })).toContainText('Todo adulto da família é responsável por ela.');
+    await main(page).getByRole('link', { name: 'Definir em gramas' }).click();
+    await page.getByLabel('Proteína').fill('30');
+    await page.getByRole('button', { name: 'Salvar' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Meta salva.' })).toBeVisible();
+    const protein = (p) => p.getByRole('region', { name: 'Meta diária' }).getByRole('term').filter({ hasText: 'Proteína' }).locator('xpath=following-sibling::dd[2]');
+    await expect(protein(page)).toHaveText('30 g');
+    await expect(page.getByRole('region', { name: 'Meta diária' })).toContainText(/Última alteração: \d+ \S+ · você/);
+    await expect(main(page)).not.toContainText(/aprova/i);
+    await page.reload();
+    await expect(protein(page)).toHaveText('30 g');
   });
 
 });
