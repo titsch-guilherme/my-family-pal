@@ -147,7 +147,12 @@ test('[RF-SAU-PROGRESSO-007][RF-SAU-PROGRESSO-008] 08 avaliação corporal', asy
     await expect(page.getByRole('dialog', { name: /^Salvar a avaliação/ })).toContainText('3 dobras: peitoral 12,0 mm, abdominal 22,5 mm e coxa 15,0 mm.');
     await confirmSave(page);
     const today = await main(page).getByRole('heading', { level: 1 }).innerText();
-    expect(today).toMatch(/^Avaliação de \d+ \S+$/);
+    // "Três registros são criados na data de hoje" (PROGRESSO-007 C01): the assessment is dated today, as the app writes it.
+    const todayLabel = await page.evaluate(() => {
+      const parts = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short' }).formatToParts(new Date());
+      return `${parts.find((p) => p.type === 'day')?.value} ${parts.find((p) => p.type === 'month')?.value.replace('.', '')}`;
+    });
+    expect(today).toBe(`Avaliação de ${todayLabel}`);
     const estimate = main(page).getByRole('status').filter({ hasText: 'Gordura corporal' });
     await expect(estimate).toContainText('Gordura corporal · estimado');
     await expect(estimate).toContainText('14,9%');
