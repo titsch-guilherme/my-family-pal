@@ -63,6 +63,18 @@ describe('RF-ALI-MACRO-002 Definir a meta de macros de um dependente', () => {
     expect(h.calls.setMemberMacroTargets.mock.calls[0]!.slice(1, 3)).toMatchObject(['lia', { proteinG: 30 }]);
   });
 
+  it('[RF-ALI-MACRO-002] C01 a meta salva aparece logo, antes da projeção (DIV-214)', async () => {
+    // The read side lags: every read still has no target for Lia.
+    await renderFoods('/diary/targets/edit?member=lia', {
+      gateway: { getMemberMacroTargets: async () => ({ targets: null, staleSuggestion: false, history: [] }) },
+    });
+    await screen.findByText(/^Meta da Lia\./);
+    set(/^Proteína/, '30');
+    await click('Salvar');
+    expect(await screen.findByText('30 g')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Definir em gramas' })).toBeNull();
+  });
+
   it('[RF-ALI-MACRO-002] C02 Outro adulto da família', async () => {
     await renderFoods('/diary/targets?member=lia');
     expect(await screen.findByText(/^Meta da Lia\. Todo adulto da família é responsável por ela/)).toBeTruthy();
