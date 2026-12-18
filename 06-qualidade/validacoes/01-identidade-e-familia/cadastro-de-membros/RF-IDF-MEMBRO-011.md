@@ -79,6 +79,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Dependente com conta vinculada escolhe o próprio idioma | web | mockado (tela com gateway em memória, jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) | E2 | passou |
 | C08 Assistente muda o idioma a pedido | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
 | C08 Assistente muda o idioma a pedido | web | — | N/A — o pedido ao assistente passa pelo api-agente e pelo serviço; no web a tela só lê o resultado (C04) | — | — | — |
+| C01 Padrão é o idioma do sistema | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/LanguageAndUnitsTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C03 Escolher o idioma no iPhone | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/LanguageAndUnitsTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C07 Dependente com conta vinculada escolhe o próprio idioma | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro011Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C02 Escolher o idioma no Android e no web | ios | — | N/A — no iPhone o idioma é escolhido nos Ajustes do sistema (C03, RN-IDF-MEMBRO-016) | — | — | — |
+| C03 Escolher o idioma no iPhone | ios | mockado (tela com gateway em memória, ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro011Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C03 Escolher o idioma no iPhone | ios | screenshot (swift-snapshot-testing no simulador, captura `preferencias` do roteiro) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilySnapshotTests.swift` | Local (xcodebuild, simulador iOS) | E3 | passou |
+| C04 Escolha vale nos outros aparelhos que não têm escolha própria | ios | — | N/A — no iPhone vale sempre o idioma do sistema (RN-IDF-MEMBRO-016); o app só envia à conta o idioma em uso (C03) | — | — | — |
+| C05 Voltar ao idioma do sistema | ios | — | N/A — no iPhone o app já segue o idioma do sistema; não há escolha própria para desfazer (RN-IDF-MEMBRO-016) | — | — | — |
+| C06 Assistente responde no idioma escolhido | ios | — | N/A — responder no idioma é do api-agente (camada `agente`) | — | — | — |
+| C07 Dependente com conta vinculada escolhe o próprio idioma | ios | mockado (tela com gateway em memória, ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro011Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C07 Dependente com conta vinculada escolhe o próprio idioma | ios | screenshot (swift-snapshot-testing no simulador, captura `preferencias-dependente` do roteiro) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilySnapshotTests.swift` | Local (xcodebuild, simulador iOS) | E3 | passou |
+| C08 Assistente muda o idioma a pedido | ios | — | N/A — o pedido ao assistente passa pelo api-agente e pelo serviço; no iPhone o idioma é o do sistema | — | — | — |
 
 ## 2. Execuções
 
@@ -88,6 +100,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-18 | 35aaf1313 | Local (Vitest, command-side 178 e query-side 97 testes) | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334) |
 | E2 | 2026-12-18 | `26da0dd4a` | Local (Vitest: web-app família, conta e shell; web-navigation) e capturas no Playwright (web) | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334) |
+| E3 | 2026-12-18 | `d7a5edd51` | Local macOS: swift test e xcodebuild no simulador iPhone 18 Pro Max | passou | PR-PREFERENCIAS-IOS; iPhone: swift test Core 112, Família 228 e Conta 30; capturas preferencias, preferencias-unidades, preferencias-unidades-granular, preferencias-dependente, membro-adulto e perfil-proprio, de 95,3% a 98,5%; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 
 ## 3. RNF verificados junto
 
