@@ -402,8 +402,17 @@ onFlowComplete:
 - assertVisible: "Leo"
 - assertVisible: "Ana Teste \\(você\\)"
 
-# Personalizar a navegação (no próprio perfil): Família em segundo, salvar; depois restaurar o padrão.
+# Personalizar a navegação (no próprio perfil; no iOS, em Preferências): Família em segundo, salvar; depois restaurar o padrão.
 - tapOn: "Ana Teste \\(você\\)"
+# iOS: "Personalizar navegação" fica em Preferências (DEC-761); o Android ainda a mostra no perfil.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Preferências"
+          direction: DOWN
+      - tapOn: "Preferências"
 - scrollUntilVisible:
     element: "Personalizar navegação"
     direction: DOWN
@@ -415,6 +424,14 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-00-personalizar
 - tapOn: "Mover Família para cima"
 - tapOn: "Salvar"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Idioma"
+          timeout: 15000
+      - tapOn: "Voltar"
 - extendedWaitUntil:
     visible: "Adicionar membro|Sair da conta"
     timeout: 15000
@@ -426,6 +443,15 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-00-ordem-personalizada
 # Restaurar a ordem padrão, com confirmação.
 - tapOn: "Ana Teste \\(você\\)"
+# iOS: "Personalizar navegação" fica em Preferências (DEC-761); o Android ainda a mostra no perfil.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Preferências"
+          direction: DOWN
+      - tapOn: "Preferências"
 - scrollUntilVisible:
     element: "Personalizar navegação"
     direction: DOWN
@@ -454,6 +480,14 @@ onFlowComplete:
     above: "Família"
     below: "Sempre em primeiro"
 - runFlow: ../../subflows/voltar.yaml
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Idioma"
+          timeout: 15000
+      - tapOn: "Voltar"
 - extendedWaitUntil:
     visible: "Adicionar membro|Sair da conta"
     timeout: 15000
@@ -466,6 +500,15 @@ onFlowComplete:
 
 # A ordem é de cada membro: Ana deixa Família em segundo; a conta do dependente, no mesmo aparelho, vê a ordem padrão.
 - tapOn: "Ana Teste \\(você\\)"
+# iOS: "Personalizar navegação" fica em Preferências (DEC-761); o Android ainda a mostra no perfil.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: "Preferências"
+          direction: DOWN
+      - tapOn: "Preferências"
 - scrollUntilVisible:
     element: "Personalizar navegação"
     direction: DOWN
@@ -475,6 +518,14 @@ onFlowComplete:
     timeout: 15000
 - tapOn: "Mover Família para cima"
 - tapOn: "Salvar"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Idioma"
+          timeout: 15000
+      - tapOn: "Voltar"
 - extendedWaitUntil:
     visible: "Adicionar membro|Sair da conta"
     timeout: 15000
