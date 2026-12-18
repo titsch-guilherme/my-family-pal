@@ -334,17 +334,19 @@ onFlowComplete:
     visible: "Mais ações"
     timeout: 20000
 - tapOn: "Mais ações"
+# "Excluir" is only in the sheet. On the iPhone the reader of the screen sometimes sees only the last row of the
+# sheet for a while (2026-12-18, two runs in a row without "Fechar" nor "Editar"), so the sheet is told by it.
 - extendedWaitUntil:
-    visible: "Fechar"
+    visible: "Excluir"
     timeout: 15000
 - takeScreenshot: ${PLAT}-e2e-00-folha-aberta
 - swipe:
     from:
-      text: "Editar.*"
+      text: "Excluir"
     direction: DOWN
     duration: 400
 - extendedWaitUntil:
-    notVisible: "Fechar"
+    notVisible: "Excluir"
     timeout: 10000
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
