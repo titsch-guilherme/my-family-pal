@@ -275,6 +275,7 @@ export const PT_BR = {
   targets: {
     title: 'Meta nutricional',
     daily: 'Meta diária',
+    fromWeightGoal: (goal: string) => `Seu objetivo de peso: “${goal}”.`,
     definedByPercentSuggested: (date: string, goal: string) => `Definida por calorias e %. Sugerida em ${date} a partir do objetivo “${goal}”.`,
     whoSees: 'Quem vê',
     whoSeesBody: 'Os adultos da família veem e alteram as metas uns dos outros. Os dependentes veem só a própria.',
@@ -651,6 +652,7 @@ export const EN_US: Texts = {
   targets: {
     title: 'Nutrition target',
     daily: 'Daily target',
+    fromWeightGoal: (goal: string) => `Your weight goal: “${goal}”.`,
     definedByPercentSuggested: (date: string, goal: string) => `Set by calories and %. Suggested on ${date} from the goal “${goal}”.`,
     whoSees: 'Who can see',
     whoSeesBody: "Adults in the family see and change each other's targets. Dependents only see their own.",

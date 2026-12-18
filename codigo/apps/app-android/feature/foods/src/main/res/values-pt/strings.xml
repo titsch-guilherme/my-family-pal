@@ -220,6 +220,7 @@
     <string name="restrictions_title">Dieta e alergias</string>
 
     <string name="targets_daily">Meta diária</string>
+    <string name="targets_from_weight_goal">Seu objetivo de peso: “%1$s”.</string>
     <string name="targets_defined_by_percent_suggested">Definida por calorias e %%. Sugerida em %1$s a partir do objetivo “%2$s”.</string>
     <string name="targets_who_sees">Quem vê</string>
     <string name="targets_who_sees_body">Os adultos da família veem e alteram as metas uns dos outros. Os dependentes veem só a própria.</string>

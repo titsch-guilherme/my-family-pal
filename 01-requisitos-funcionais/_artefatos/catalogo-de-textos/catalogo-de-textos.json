@@ -7161,6 +7161,19 @@
         "web:foods"
       ]
     },
+    "targets.fromWeightGoal": {
+      "en-US": "Your weight goal: “{goal}”.",
+      "pt-BR": "Seu objetivo de peso: “{goal}”.",
+      "parametros": [
+        "goal"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Calcular meta com o objetivo de peso ativo (RF-ALI-MACRO-010 C03, DIV-232): mostra o alvo que veio da saúde; goal como em goals.defaultNameReach."
+    },
     "targets.definedByPercentSuggested": {
       "en-US": "Set by calories and %. Suggested on {date} from the goal “{goal}”.",
       "pt-BR": "Definida por calorias e %. Sugerida em {date} a partir do objetivo “{goal}”.",
