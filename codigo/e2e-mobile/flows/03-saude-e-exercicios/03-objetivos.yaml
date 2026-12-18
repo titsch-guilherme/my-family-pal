@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003] 03 objetivos"
+name: "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-005] 03 objetivos"
 tags:
   - 03-saude-e-exercicios
   - and
@@ -14,8 +14,10 @@ onFlowComplete:
 #   RF-SAU-OBJETIVO-001 · C02 Sem objetivos
 #   RF-SAU-OBJETIVO-002 · C01 Objetivo de peso
 #   RF-SAU-OBJETIVO-003 · C01 Andamento
-# Fora desta lista: o aviso de alvo atingido e concluir (aparece só no toque seguinte, DIV-212), reativar (DIV-213) e
-# o alvo igual ao de partida (o botão fica desativado, sem a explicação que o C04 pede).
+#   RF-SAU-OBJETIVO-005 · C01 Alvo atingido (só iPhone)
+#   RF-SAU-OBJETIVO-005 · C03 Reativar (só iPhone)
+# O OBJETIVO-005 no Android depende das DIV-225 e DIV-226 (PR 341) e fica com a jornada do Android.
+# Fora desta lista: o alvo igual ao de partida (o botão fica desativado, sem a explicação que o C04 pede).
 #
 # No iPhone as folhas de baixo (registrar, "Mais ações") não expõem os campos à acessibilidade: o campo do valor é
 # tocado pela posição. O teclado numérico não tem tecla de retorno; ele fecha com um toque no rótulo do passo.
@@ -250,3 +252,95 @@ onFlowComplete:
 - assertVisible: "Chegar a 78 kg: 45% concluído"
 - assertVisible: "Peso: de 86,0 kg em .* a 82,4 kg em .*; alvo 78(,0)? kg"
 - takeScreenshot: ${PLAT}-e2e-03-03-andamento-do-objetivo
+
+# Só iPhone (OBJETIVO-005). Registrar 78 kg atinge o alvo: logo depois de salvar, o detalhe pergunta se conclui
+# (C01, DIV-212). "Agora não" deixa o objetivo em Ativos; ele só muda de estado quando a pessoa aceita, aqui pelo
+# "Concluir" de "Mais ações".
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Registrar peso"
+      - waitForAnimationToEnd
+      - tapOn:
+          point: "50%,63%"
+      - eraseText: 10
+      - inputText: "78,0"
+      - waitForAnimationToEnd
+      - repeat:
+          times: 2
+          while:
+            visible: "Salvar registro"
+          commands:
+            - tapOn: "Salvar registro"
+            - waitForAnimationToEnd
+      - extendedWaitUntil:
+          visible: "Você chegou a 78 kg!"
+          timeout: 20000
+      - takeScreenshot: ${PLAT}-e2e-03-03-alvo-atingido
+      - tapOn: "Agora não"
+      - extendedWaitUntil:
+          notVisible: "Você chegou a 78 kg!"
+          timeout: 10000
+      - tapOn: "Voltar"
+      - extendedWaitUntil:
+          visible: "Peso · sem prazo"
+          timeout: 20000
+      - assertVisible:
+          text: "Ativos"
+          selected: true
+      - assertVisible: "Chegar a 78 kg: 100% concluído"
+      - assertNotVisible: "Você chegou a 78 kg!"
+      - tapOn: "Peso · sem prazo"
+      - extendedWaitUntil:
+          visible: "Mais ações"
+          timeout: 20000
+      - tapOn: "Mais ações"
+      - waitForAnimationToEnd
+      # A folha não expõe os itens à acessibilidade: "Concluir" é o segundo de quatro, tocado pela posição.
+      - tapOn:
+          point: "50%,75%"
+      - waitForAnimationToEnd
+
+# Concluído, o objetivo sai de Ativos e fica em Concluídos. "Mais ações" abre a folha sobre o próprio detalhe, e
+# "Reativar" leva o objetivo de volta a Ativos (C03, DIV-213).
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Voltar"
+      - extendedWaitUntil:
+          visible: "Concluídos"
+          timeout: 20000
+      - tapOn: "Concluídos"
+      - extendedWaitUntil:
+          visible: "Chegar a 78 kg"
+          timeout: 20000
+      - tapOn: "Chegar a 78 kg"
+      - extendedWaitUntil:
+          visible: "Mais ações"
+          timeout: 20000
+      - assertVisible: "Atual, 78,0 kg"
+      - tapOn: "Mais ações"
+      - waitForAnimationToEnd
+      # "Reativar" é o segundo de três itens, tocado pela posição.
+      - takeScreenshot: ${PLAT}-e2e-03-03-mais-acoes-concluido
+      - tapOn:
+          point: "50%,83%"
+      - waitForAnimationToEnd
+      - tapOn: "Voltar"
+      - extendedWaitUntil:
+          visible: "Peso · sem prazo"
+          timeout: 20000
+      - tapOn: "Concluídos"
+      - extendedWaitUntil:
+          notVisible: "Chegar a 78 kg"
+          timeout: 20000
+      - tapOn: "Ativos"
+      - extendedWaitUntil:
+          visible: "Chegar a 78 kg.*"
+          timeout: 20000
+      - assertVisible:
+          text: "Ativos"
+          selected: true
+      - takeScreenshot: ${PLAT}-e2e-03-03-objetivo-reativado

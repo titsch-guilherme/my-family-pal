@@ -96,6 +96,108 @@ private let g = FakeGoalsGateway.self
         #expect(!form.needsHealthNotice)
     }
 
+    @Test("[RF-SAU-OBJETIVO-005] C03 Reativar: a lista espera a leitura e o objetivo sai de Concluídos (DIV-213)")
+    func reactivateWaitsForTheRead() async throws {
+        let w = World()
+        let model = GoalsListModel(useCases: w.useCases, session: GoalsSession())
+        await model.refresh()
+        model.skipReachedPrompt()
+        model.status = .completed
+        let done = try #require(model.goals.first)
+        await w.gateway.setLaggingReads(2)
+        #expect(await model.reactivate(done))
+        #expect(model.status == .active)
+        #expect(model.goals.contains { $0.goalId == done.goalId })
+        model.status = .completed
+        #expect(model.goals.isEmpty)
+    }
+
+    @Test("[RF-SAU-OBJETIVO-005] C02 Arquivar: o objetivo sai de Ativos e fica em Arquivados, com os registros")
+    func archiveWaitsForTheRead() async throws {
+        let w = World()
+        let session = GoalsSession()
+        let model = GoalsListModel(useCases: w.useCases, session: session)
+        await model.refresh()
+        model.skipReachedPrompt()
+        let goal = try #require(model.goals.first { $0.goalId == g.weightGoal })
+        let entries = try #require(model.data).history(of: goal).count
+        await w.gateway.setLaggingReads(2)
+        #expect(await model.archive(goal))
+        #expect(session.flash == .goalArchived(goal.title))
+        #expect(!model.goals.contains { $0.goalId == g.weightGoal })
+        model.status = .archived
+        #expect(model.goals.contains { $0.goalId == g.weightGoal })
+        #expect(try #require(model.data).history(of: goal).count == entries)
+    }
+
+    @Test("[RF-SAU-OBJETIVO-005] C01 Alvo atingido: o detalhe oferece concluir logo depois de salvar, uma vez (DIV-212)")
+    func reachedPromptOnDetail() async throws {
+        let w = World()
+        let session = GoalsSession()
+        let model = ProgressModel(useCases: w.useCases, session: session, subject: .goal(g.weightGoal))
+        await model.refresh()
+        #expect(model.reachedPrompt == nil)
+        model.openNew()
+        model.form?.valueText = "78"
+        #expect(await model.saveForm())
+        #expect(model.reachedPrompt?.goalId == g.weightGoal)
+        #expect(model.goal?.percentComplete == 100)
+        model.skipReachedPrompt()
+        // A lista não oferece de novo o que o detalhe já ofereceu.
+        let list = GoalsListModel(useCases: w.useCases, session: session)
+        await list.refresh()
+        #expect(list.reachedPrompt?.goalId != g.weightGoal)
+        model.openNew()
+        model.form?.valueText = "77,5"
+        #expect(await model.saveForm())
+        #expect(model.reachedPrompt == nil)
+    }
+
+    @Test("[RF-SAU-OBJETIVO-003] C01 Andamento: o detalhe mostra atual, alvo, quanto falta e o histórico")
+    func goalDetailProgress() async throws {
+        let model = ProgressModel(useCases: World().useCases, session: GoalsSession(), subject: .goal(g.weightGoal))
+        await model.refresh()
+        let goal = try #require(model.goal)
+        #expect(goal.currentValue == 81.4 && goal.targetValue == 78 && goal.initialValue == 86)
+        #expect(goal.remaining == GoalRules.remaining(initial: 86, current: 81.4, target: 78))
+        #expect(goal.percentComplete == GoalRules.percent(initial: 86, current: 81.4, target: 78))
+        #expect(model.current?.value == 81.4)
+        #expect(!model.chartPoints.isEmpty)
+    }
+
+    @Test("[RF-SAU-OBJETIVO-003] C02 Alvo ultrapassado: 100% e o app oferece concluir")
+    func goalOvershoot() async throws {
+        let model = ProgressModel(useCases: World().useCases, session: GoalsSession(), subject: .goal(g.weightGoal))
+        await model.refresh()
+        model.openNew()
+        model.form?.valueText = "77,5"
+        #expect(await model.saveForm())
+        #expect(model.goal?.percentComplete == 100)
+        #expect(model.goal?.remaining == 0)
+        #expect(model.reachedPrompt?.goalId == g.weightGoal)
+    }
+
+    @Test("[RF-SAU-OBJETIVO-003] C03 Prazo: o detalhe tem o prazo e os dias que faltam")
+    func goalDeadline() async throws {
+        let model = ProgressModel(useCases: World().useCases, session: GoalsSession(), subject: .goal(g.weightGoal))
+        await model.refresh()
+        let deadline = try #require(model.goal?.deadline)
+        #expect(deadline == Day(2027, 3, 31))
+        #expect(GoalRules.daysLeft(deadline, today: try #require(model.data).today) == 113)
+    }
+
+    @Test("[RF-SAU-OBJETIVO-003] C01 Andamento: depois de registrar, o detalhe mostra o valor novo mesmo com o objetivo projetado depois")
+    func recordWaitsForTheGoalRead() async throws {
+        let w = World()
+        let model = ProgressModel(useCases: w.useCases, session: GoalsSession(), subject: .goal(g.weightGoal))
+        await model.refresh()
+        await w.gateway.setLaggingReads(2)
+        model.openNew()
+        model.form?.valueText = "82,4"
+        #expect(await model.saveForm())
+        #expect(model.goal?.currentValue == 82.4)
+    }
+
     @Test("[RF-SAU-PROGRESSO-001] C01 Registro válido: a folha salva e avisa quanto falta")
     func recordFlow() async throws {
         let session = GoalsSession()

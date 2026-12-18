@@ -509,8 +509,18 @@ public struct MemberHealth: Equatable, Sendable {
 
     public init(viewer: HealthViewer, members: [HealthMember], member: HealthMember, goals: [Goal], entries: [ProgressEntry],
                 assessments: [BodyAssessment], today: Day) {
-        self.viewer = viewer; self.members = members; self.member = member; self.goals = goals; self.entries = entries
+        self.viewer = viewer; self.members = members; self.member = member; self.entries = entries
         self.assessments = assessments; self.today = today
+        // O valor atual de um objetivo ativo é o último registro da medida (RN-SAU-PROGRESSO-003/-004): lido dos registros, e
+        // não do resumo do objetivo, que o serviço projeta depois e pode chegar atrasado (jornada 03-objetivos contra dev).
+        self.goals = goals.map { goal in
+            guard goal.status == .active,
+                  let latest = ProgressRules.current(entries.filter { $0.memberId == goal.memberId && $0.measure.same(as: goal.measure) }),
+                  latest.unit == goal.unit else { return goal }
+            var g = goal
+            g.currentValue = latest.value
+            return g
+        }
     }
 
     public func goal(_ id: String) -> Goal? { goals.first { $0.goalId == id } }
