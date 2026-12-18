@@ -188,4 +188,11 @@ python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev
                    "decisao": "DEC-020", "gatilho": "início do módulo 07-inicio", "motivo": "..."}]
    ```
    `telas_por_plataforma`: a tela só existe nessas plataformas (`web`, `and`, `ios`); nas outras a captura não é cobrada. `adiamentos`: essas verificações do RF (e, em `visual` e `design`, só essas telas) ficam adiadas até o gatilho; o RF sai como `adiado (DEC-NNN)`. Ao chegar o gatilho, apague a entrada.
+
+   **Decisão que vale só numa plataforma declara o componente.** Em `casos`, `criterios`, `base`, `design` e `visual`, `"componentes": ["app-ios"]` limita o adiamento a esses componentes; em `design` e `visual`, às plataformas deles (`app-ios` → iOS) e às `telas` da entrada; em `casos` e `criterios`, `"casos": ["C03"]` limita também aos casos (cenários). O que o adiamento não cobre continua cobrado: uma base a revalidar no Android, ou uma captura do web abaixo do limiar, segue bloqueando mesmo com um adiamento só do iPhone. Mudança da base que não diz em quais componentes falta revalidar não é coberta por adiamento limitado.
+   ```json
+   {"rf": "RF-APP-NAV-005", "telas": ["NavegacaoPrincipal"], "verificacoes": ["base", "design"], "componentes": ["app-ios"],
+    "decisao": "DEC-800", "gatilho": "...", "motivo": "..."}
+   ```
+   No `gate` do PR, só o adiamento limitado deixa de bloquear, e só no que cobre (a base, os cenários e as capturas dessa plataforma viram aviso com a decisão); o adiamento sem `componentes` vale para o relatório e o veredito do RF, mas não tira bloqueio de base nem de aderência no portão. `componentes` numa verificação do RF inteiro (`requisito`, `specs`, `registro`, `status_teste`, `execucao`) ou com nome desconhecido é erro de config, e o gate bloqueia.
 9. **Captura só vale com origem provada** (regra 2 do processo): servidor de outra worktree, build antigo no emulador ou captura copiada de outra branch não provam o commit carimbado.
