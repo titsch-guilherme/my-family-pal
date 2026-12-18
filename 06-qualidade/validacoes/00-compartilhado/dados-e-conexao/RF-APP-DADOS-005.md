@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexa
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-DADOS-005
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # Validação — RF-APP-DADOS-005 Preferências e trabalho em andamento sem conexão
@@ -17,29 +17,29 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-APP-DADOS-005` | `074295231219b91c` | E1 |
-| Cenário | `Preferência sem conexão` | `264a4de8fd45b7cd` | E1 |
-| Cenário | `Conflito de preferência entre aparelhos` | `2f9bb0497f35794d` | E1 |
-| Cenário | `Trabalho em andamento previsto em requisito` | `dd490598b5fdf95e` | E1 |
-| RN | `RN-APP-DADOS-006` | `e1a9960cab1bed1b` | E1 |
-| Tela | `compartilhado/NavegacaoPrincipal` | `43a5408964662dd9` | E4 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
-| Componente | `Button` | `14619664fcc3d575` | E1 |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
-| Componente | `Chip` | `e8dd6477845bc4e8` | E4 |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E4 |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E4 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | E1 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-APP-DADOS-005` | `074295231219b91c` | E1 | — |
+| Cenário | `Preferência sem conexão` | `264a4de8fd45b7cd` | E1 | — |
+| Cenário | `Conflito de preferência entre aparelhos` | `2f9bb0497f35794d` | E1 | — |
+| Cenário | `Trabalho em andamento previsto em requisito` | `dd490598b5fdf95e` | E1 | — |
+| RN | `RN-APP-DADOS-006` | `e1a9960cab1bed1b` | E1 | — |
+| Tela | `compartilhado/NavegacaoPrincipal` | `716e1995c2e382ca` | E5 | and, ios |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
+| Componente | `Button` | `14619664fcc3d575` | E1 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 | — |
+| Componente | `Chip` | `e8dd6477845bc4e8` | E4 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E4 | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E4 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E1 | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -51,14 +51,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Preferência sem conexão | and | mockado (app mock inteiro na JVM: Robolectric + Compose, adaptadores em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/MainFlowMockedTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C01 Preferência sem conexão | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift` | Local (Xcode, simulador de iPhone) | E4 | passou |
 | C01 Preferência sem conexão | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/MemberPreferencesStoreTests.swift` | Local (swift test, macOS) | E4 | passou |
-| C01 Preferência sem conexão | web | unitário (Vitest) | `codigo/pacotes/web-navigation/tests/member-preferences.test.ts` | Local (Vitest) | E2 | passou |
-| C01 Preferência sem conexão | web | mockado (React + serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Preferência sem conexão | web | unitário (Vitest) | `codigo/pacotes/web-navigation/tests/member-preferences.test.ts` | Local (Vitest) | E5 | passou |
+| C01 Preferência sem conexão | web | mockado (React + serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E5 | passou |
 | C02 Conflito de preferência entre aparelhos | and | unitário (JUnit) | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MemberPreferencesStoreTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 Conflito de preferência entre aparelhos | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/MemberPreferencesStoreTests.swift` | Local (swift test, macOS) | E4 | passou |
-| C02 Conflito de preferência entre aparelhos | web | unitário (Vitest) | `codigo/pacotes/web-navigation/tests/member-preferences.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Conflito de preferência entre aparelhos | web | unitário (Vitest) | `codigo/pacotes/web-navigation/tests/member-preferences.test.ts` | Local (Vitest) | E5 | passou |
 | C03 Trabalho em andamento previsto em requisito | and | unitário (JUnit + Ktor MockEngine) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/HttpHealthStoreTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C03 Trabalho em andamento previsto em requisito | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E4 | passou |
-| C03 Trabalho em andamento previsto em requisito | web | unitário (Vitest) | `codigo/apps/web-app/modules/workouts/tests/http-session-gateway-sau.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Trabalho em andamento previsto em requisito | web | unitário (Vitest) | `codigo/apps/web-app/modules/workouts/tests/http-session-gateway-sau.test.ts` | Local (Vitest) | E5 | passou |
 
 ## 2. Execuções
 
@@ -70,6 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-17 | `1833398ad` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95% |
 | E3 | 2026-12-17 | `c851fd8da` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#265; Android unit-jvm neste SHA: módulo 00 com 903 testes e 01 com 1834; módulo 03 com 492 no SHA a7b700224, nenhuma falha; capturas Roborazzi refeitas, inclusive as escuras, e comparadas |
 | E4 | 2026-12-17 | `44f1de305` | Local macOS: Xcode, simulador de iPhone e swift test | passou | PR titsch-guilherme/my-family-pal#266; testes de interface do teclado, da folha e da navegação, telas hospedadas e swift test dos pacotes |
+| E5 | 2026-12-18 | `fc48844b9` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#266; web depois de trazer a main com o PR 334: shell 133, navegação 53, família 178, ui-web 90, receitas 35, alimentos 144 e teclado 16 testes |
 
 ## 3. RNF verificados junto
 
@@ -86,6 +87,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-17 | só web: Tela `compartilhado/NavegacaoPrincipal` 5bd0f43f→43a54089; Componente `Chip` novo; Componente `NavigationRail` 4feab192→6018bfc4; Componente `ProgressBar` novo | C01, C02, C03 | — | E2 |
 | V3 | 2026-12-17 | só and: Tela `compartilhado/NavegacaoPrincipal` falta em and, ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios | C01, C02, C03 | — | E3 |
 | V4 | 2026-12-17 | só ios: Tela `compartilhado/NavegacaoPrincipal` falta em ios; Componente `Chip` falta em ios; Componente `NavigationRail` falta em ios; Componente `ProgressBar` falta em ios | C01, C02, C03 | — | E4 |
+| V5 | 2026-12-18 | só web: Tela `compartilhado/NavegacaoPrincipal` 43a54089→716e1995 | C01, C02, C03 | — | E5 |
 
 ## 5. Critérios retirados
 
