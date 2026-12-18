@@ -2,14 +2,15 @@
 // screen with "Salvar" enabled only when something changed. Prototype Restricoes, states `ver`, `dieta`,
 // `alergias` and `lia`.
 
-import { ActionDock, Banner, Button, Checkbox, EmptyState, Screen, useSnackbar } from '@mfp/ui';
+import { ActionDock, Avatar, Badge, Banner, Button, Checkbox, EmptyState, Screen, useSnackbar, type AvatarTone } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { DIETS, RESTRICTIONS } from '../../../../domain/reference-names.generated.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
+import { EditIcon } from '../icons.tsx';
 import { allergenName, dietName } from '../format.ts';
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
@@ -34,45 +35,85 @@ function useRestrictionsScreen() {
   return { params, query, banner, viewLink };
 }
 
+const HEALTH_SEEN = 'mfp.restrictions.healthSeen';
+/** Avatar tones of the family, as in the prototypes (Você, Marina, Lia). */
+const TONES: readonly AvatarTone[] = [1, 2, 4, 3];
+
+/** The health notice shows on the first opening of "Dieta e alergias" in this browser (RN-ALI-RESTRICAO-007, RF-ALI-RESTRICAO-002 C03). */
+function useFirstOpening(): boolean {
+  const [first] = useState(() => {
+    try {
+      return localStorage.getItem(HEALTH_SEEN) === null;
+    } catch {
+      return true;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(HEALTH_SEEN, '1');
+    } catch {
+      // Private mode: the notice shows again next time, which is harmless.
+    }
+  }, []);
+  return first;
+}
+
 export function RestrictionsPage() {
   const { params, query, banner } = useRestrictionsScreen();
+  const firstOpening = useFirstOpening();
   const topBar = <FoodBar title={t.restrictions.title} back={`${routes.diary.root()}${params.query()}`} />;
   if (query.isError) return <Screen centered gap={4} topBar={topBar}><EmptyState role="alert" tone="danger" title={t.common.loadError} /></Screen>;
-  if (!query.data) return <Screen centered gap={4} topBar={topBar}><Loading /></Screen>;
+  if (!query.data || !params.context) return <Screen centered gap={4} topBar={topBar}><Loading /></Screen>;
   const r = query.data;
+  const context = params.context;
+  const members = context.members ?? [];
   const link = (sub: string) => `${routes.diary.restrictions()}/${sub}${params.query()}`;
+  const change = (to: string, what: string) => (
+    <Link to={to} className="mfp-button mfp-button--text" style={{ alignSelf: 'center' }} aria-label={`${t.restrictions.change}: ${what}`}>
+      <span className="mfp-button__icon"><EditIcon /></span>
+      {t.restrictions.change}
+    </Link>
+  );
+  // Prototype Restricoes, `ver` and `dependente`: member chips, one panel per kind with "Alterar" under it.
   return (
-    <Screen centered gap={4} topBar={topBar}>
+    <Screen centered gap={4} topBar={topBar} className="mfp-nutri-screen">
+      {members.length > 1 ? (
+        // Links, as in the prototype (`sx-members`): each member's restrictions have their own address.
+        <div role="group" aria-label={t.nutrition.whoseData} className="mfp-nutri-members">
+          {members.map((m, i) => (
+            <Link key={m.memberId} className="mfp-chip" aria-pressed={m.memberId === params.memberId} to={`${routes.diary.restrictions()}${m.memberId === context.memberId ? '' : `?member=${encodeURIComponent(m.memberId)}`}`}>
+              <Avatar name={m.displayName} size="sm" tone={TONES[i % TONES.length]!} />
+              {m.memberId === context.memberId ? t.nutrition.you : m.displayName}
+            </Link>
+          ))}
+        </div>
+      ) : null}
       {banner}
-      <section className="mfp-nutri-panel" aria-labelledby="r-diet">
-        <div className="mfp-nutri-row">
-          <div>
-            <h2 id="r-diet">{t.restrictions.diet}</h2>
-            <p className="mfp-nutri-note">{r.diet ? dietName(r.diet) : t.restrictions.noDiet}</p>
-          </div>
-          <Link to={link('diet')} className="mfp-button mfp-button--text" aria-label={`${t.restrictions.change}: ${t.restrictions.diet}`}>
-            {t.restrictions.change}
-          </Link>
-        </div>
-      </section>
-      <section className="mfp-nutri-panel" aria-labelledby="r-allergies">
-        <div className="mfp-nutri-row">
-          <div>
-            <h2 id="r-allergies">{t.restrictions.allergiesAndIntolerances}</h2>
-            {r.restrictions.length === 0 ? <p className="mfp-nutri-note">—</p> : null}
-            {r.restrictions.map((id) => (
-              <p key={id} className="mfp-nutri-note">
-                {restrictionName(id)}
-              </p>
-            ))}
-          </div>
-          <Link to={link('allergies')} className="mfp-button mfp-button--text" aria-label={`${t.restrictions.change}: ${t.restrictions.allergiesAndIntolerances}`}>
-            {t.restrictions.change}
-          </Link>
-        </div>
-      </section>
-      <p className="mfp-nutri-note">{t.restrictions.explain}</p>
-      <Banner tone="info">{t.restrictions.healthNotice}</Banner>
+      {firstOpening ? <Banner tone="info">{t.restrictions.healthNotice}</Banner> : null}
+      {/* Prototype `sx-stack`: the panels and the note 12 px apart. */}
+      <div className="mfp-nutri-stack">
+        <section className="mfp-nutri-panel" aria-labelledby="r-diet">
+          <h2 id="r-diet">{t.restrictions.diet}</h2>
+          <p className="mfp-nutri-note">{r.diet ? dietName(r.diet) : t.restrictions.noDiet}</p>
+          {change(link('diet'), t.restrictions.diet)}
+        </section>
+        <section className="mfp-nutri-panel" aria-labelledby="r-allergies">
+          <h2 id="r-allergies">{t.restrictions.allergiesAndIntolerances}</h2>
+          {r.restrictions.length === 0 ? (
+            <p className="mfp-nutri-note">—</p>
+          ) : (
+            <div className="mfp-nutri-chips">
+              {r.restrictions.map((id) => (
+                <Badge key={id} tone="warning">
+                  {restrictionName(id)}
+                </Badge>
+              ))}
+            </div>
+          )}
+          {change(link('allergies'), t.restrictions.allergiesAndIntolerances)}
+        </section>
+        {params.self || params.member?.kind !== 'dependent' ? <p className="mfp-nutri-note">{t.restrictions.explain}</p> : null}
+      </div>
     </Screen>
   );
 }
@@ -96,6 +137,7 @@ function useSave(viewLink: string) {
 }
 
 export function DietPage() {
+  useFirstOpening();
   const { viewLink, banner } = useRestrictionsScreen();
   const { query, action, save } = useSave(viewLink);
   const [choice, setChoice] = useState<string | null | undefined>(undefined);
@@ -136,6 +178,7 @@ export function DietPage() {
 }
 
 export function AllergiesPage() {
+  useFirstOpening();
   const { viewLink, banner } = useRestrictionsScreen();
   const { query, action, save } = useSave(viewLink);
   const [picked, setPicked] = useState<readonly string[] | null>(null);
@@ -149,7 +192,7 @@ export function AllergiesPage() {
     <fieldset className="mfp-nutri-checks">
       <legend className="mfp-nutri-group">{legend}</legend>
       {RESTRICTIONS.filter((r) => r.kind === kind).map((r) => (
-        <Checkbox key={r.id} card label={kind === 'allergy' ? allergenName(r.allergens[0] ?? '') : r[uiLocale()]} checked={value.includes(r.id)} onChange={() => toggle(r.id)} />
+        <Checkbox key={r.id} label={kind === 'allergy' ? allergenName(r.allergens[0] ?? '') : r[uiLocale()]} checked={value.includes(r.id)} onChange={() => toggle(r.id)} />
       ))}
     </fieldset>
   );
@@ -171,7 +214,6 @@ export function AllergiesPage() {
         {group('allergy', t.restrictions.allergies)}
         {group('intolerance', t.restrictions.intolerances)}
       </div>
-      <p className="mfp-nutri-note">{t.restrictions.explain}</p>
       {action.error ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}
     </Screen>
   );

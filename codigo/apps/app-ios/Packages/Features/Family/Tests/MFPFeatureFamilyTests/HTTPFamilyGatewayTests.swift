@@ -26,6 +26,7 @@ import Testing
     private let gateway = HTTPFamilyGateway(client: APIClient(
         baseURL: URL(string: "https://api.example.test")!,
         transport: RoutedTransport([
+            "/GetMyContext": #"{"userId":"u-1","displayName":"Marina","family":null,"removedFromFamilyName":"Silva","guardianOf":[]}"#,
             "/CreateFamily": reply(#"{"familyId":"f-9"}"#),
             "/AddDependent": reply(#"{"memberId":"m-9"}"#),
             "/CreateInvite": reply(#"{"inviteId":"i-9","memberId":"m-8","type":"adult","url":"https://dev.my-family-pal.com/invite/t","expiresAt":"2026-12-21T00:00:00Z","validityDays":7}"#),
@@ -35,6 +36,11 @@ import Testing
     @Test("[RF-IDF-FAMILIA-001] C02 CreateFamily lê o id da família em result")
     func createFamily() async throws {
         #expect(try await gateway.createFamily(name: "Silva") == "f-9")
+    }
+
+    @Test("[RF-IDF-FAMILIA-006] C01 GetMyContext traz a família de que a pessoa foi removida")
+    func removedFromFamily() async throws {
+        #expect(try await gateway.getMyContext()?.removedFromFamilyName == "Silva")
     }
 
     @Test("[RF-IDF-MEMBRO-001] C01 AddDependent lê o id do membro em result")
