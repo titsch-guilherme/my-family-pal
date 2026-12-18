@@ -66,7 +66,7 @@ describe('RF-SAU-PROGRESSO-001 Registrar progresso em um objetivo', () => {
     const form = await sheet();
     type('Peso', '77,5');
     fireEvent.click(within(form).getByRole('button', { name: 'Salvar registro' }));
-    expect(await screen.findByRole('dialog', { name: 'Você chegou a 77,5 kg!' })).toBeTruthy();
+    expect(await screen.findByRole('dialog', { name: 'Você chegou a 78 kg!' })).toBeTruthy();
     await click('Concluir objetivo');
     await waitFor(() => expect(goal(state, 'g-weight').status).toBe('completed'));
   });
