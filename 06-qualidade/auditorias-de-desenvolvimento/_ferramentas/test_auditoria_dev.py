@@ -646,12 +646,32 @@ class CapturaDoPrTest(unittest.TestCase):
         base = ad.BASE_DO_PR
         self.assertEqual(ad.tamanho_do_pr(base, ["app/a/x.ts"]), 2)
         self.assertEqual(ad.merges_do_pr("main", base), (1, 0))
+        # the PR's own remote copy (a review log pushed there) is not a stacked branch
+        self.git("update-ref", "refs/remotes/origin/pr", "HEAD")
+        self.git("checkout", "-q", "--detach", "origin/pr")
+        self.escrever("log.md", "1")
+        self.commit("review log")
+        self.git("update-ref", "refs/remotes/origin/pr", "HEAD")
+        self.git("checkout", "-q", "pr")
+        self.escrever("app/a/w.ts", "1")
+        self.commit("local work")
+        self.git("merge", "-q", "--no-edit", "origin/pr")
+        self.assertEqual(ad.merges_do_pr("main", base), (1, 0))
+        # another branch that is not in the base yet is
         self.git("checkout", "-qb", "outra", "main")
         self.escrever("app/c/z.ts", "1")
         self.commit("other branch")
+        self.git("update-ref", "refs/remotes/origin/outra", "HEAD")
         self.git("checkout", "-q", "pr")
         self.git("merge", "-q", "--no-edit", "outra")
         self.assertEqual(ad.merges_do_pr("main", base), (1, 1))
+
+    def test_the_quality_gate_clears_the_pr_base(self):
+        ad.BASE_DO_PR = "abc"
+        with mock.patch.object(ad.sys, "exit", side_effect=SystemExit):
+            with self.assertRaises(SystemExit):
+                ad.portao_de_qualidade(SimpleNamespace(alvo=None, rfs=None, capacidades=None))
+        self.assertIsNone(ad.BASE_DO_PR)
 
 
 class ItensMudadosPeloPrTest(unittest.TestCase):
