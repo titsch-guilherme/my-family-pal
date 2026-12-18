@@ -1261,7 +1261,8 @@
       ],
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "family/preferences",
@@ -1274,7 +1275,8 @@
       "criterios": [
         "RF-IDF-MEMBRO-011:C02",
         "RF-IDF-MEMBRO-012:C02"
-      ]
+      ],
+      "estado_movel": "iphone"
     },
     {
       "id": "preferencias-idioma",
@@ -1315,7 +1317,8 @@
       ],
       "descricao": "Folha de unidades no modo simples",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "family/preferences",
@@ -1345,7 +1348,8 @@
       ],
       "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "family/preferences",
@@ -1391,7 +1395,8 @@
       ],
       "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "family/preferences?persona=dependente",

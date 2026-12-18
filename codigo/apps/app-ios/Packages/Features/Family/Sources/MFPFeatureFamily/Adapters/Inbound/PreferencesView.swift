@@ -170,7 +170,8 @@ struct UnitsSheet: View {
         // Each pick is already saved: nothing to lose when it closes (RN-APP-TELA-006).
         MfpContainedSheet(T.preferencesUnits, closeLabel: T.commonClose, onDismiss: onClose) {
             VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                Text(T.preferencesUnitsBody).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 16)
+                // .mfp-sheet__body: 15/1.5.
+                Text(T.preferencesUnitsBody).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 15)
                 VStack(spacing: MfpSpace.s2) {
                     radio(T.preferencesUnitsInternational, T.preferencesUnitsInternationalDetail,
                           on: !showsGranular && units.system == .international) { granular = false; onPick(.international) }
@@ -202,14 +203,13 @@ struct UnitsSheet: View {
                 }
             }
             .padding(.horizontal, MfpSpace.s5)
-            .padding(.top, MfpSpace.s2)
-            .padding(.bottom, MfpSpace.s6)
+            .padding(.top, MfpSpace.s2)  // the sheet adds its own 24 pt below the content
         }
     }
 
     private func group(_ label: String, _ options: [String], selected: Int, pick: @escaping (Int) -> Void) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
+            Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.3, size: 13)  // .mfp-field__label
             MfpSegmentedControl(label, options: options, selected: selected, onSelect: pick)
         }
     }

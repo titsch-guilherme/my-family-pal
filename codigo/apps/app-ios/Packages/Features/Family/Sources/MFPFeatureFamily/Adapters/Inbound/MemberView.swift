@@ -159,7 +159,10 @@ struct MemberView: View {
                 }
             }
         }
-        if !c.own { Text(T.adultPrivacy).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 12) }
+        if !c.own {
+            // PerfilAdulto sets line-height 1.5; the FamiliaAdaptativa pane keeps the caption's own 1.3.
+            Text(T.adultPrivacy).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(pane ? 1.3 : 1.5, size: 12)
+        }
         // Zona de perigo (RN-IDF-MEMBRO-014, RF-IDF-MEMBRO-008 C03 and C04): the actions that delete data or take access
         // away leave the list and go to the last section of the profile, each with what it deletes.
         MfpDangerZone(T.adultDangerZone, actions: dangerActions(c))

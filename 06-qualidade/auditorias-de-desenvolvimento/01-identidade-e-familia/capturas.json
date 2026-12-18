@@ -6506,15 +6506,16 @@
       ],
       "criterios": [
         "RF-IDF-FAMILIA-002:C03",
-        "RF-IDF-MEMBRO-008:C01"
+        "RF-IDF-MEMBRO-008:C01",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "9752d4da8",
-      "capturado_em": "2026-12-17T20:17:30",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:22:39",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6534,15 +6535,16 @@
       ],
       "criterios": [
         "RF-IDF-FAMILIA-002:C03",
-        "RF-IDF-MEMBRO-008:C01"
+        "RF-IDF-MEMBRO-008:C01",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "9752d4da8",
-      "capturado_em": "2026-12-17T20:17:30",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:22:39",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6590,15 +6592,16 @@
       ],
       "criterios": [
         "RF-IDF-FAMILIA-002:C03",
-        "RF-IDF-MEMBRO-008:C01"
+        "RF-IDF-MEMBRO-008:C01",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "9752d4da8",
-      "capturado_em": "2026-12-17T20:17:30",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:22:39",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6618,15 +6621,16 @@
       ],
       "criterios": [
         "RF-IDF-FAMILIA-002:C03",
-        "RF-IDF-MEMBRO-008:C01"
+        "RF-IDF-MEMBRO-008:C01",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "9752d4da8",
-      "capturado_em": "2026-12-17T20:17:30",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:22:39",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6646,15 +6650,16 @@
       ],
       "criterios": [
         "RF-IDF-FAMILIA-002:C03",
-        "RF-IDF-MEMBRO-008:C01"
+        "RF-IDF-MEMBRO-008:C01",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "9752d4da8",
-      "capturado_em": "2026-12-17T20:17:30",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:22:39",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6674,15 +6679,16 @@
       ],
       "criterios": [
         "RF-IDF-FAMILIA-002:C03",
-        "RF-IDF-MEMBRO-008:C01"
+        "RF-IDF-MEMBRO-008:C01",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "9752d4da8",
-      "capturado_em": "2026-12-17T20:17:30",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:22:40",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6699,15 +6705,16 @@
       ],
       "criterios": [
         "RF-IDF-AUTH-010:C01",
-        "RF-IDF-MEMBRO-008:C02"
+        "RF-IDF-MEMBRO-008:C02",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "9752d4da8",
-      "capturado_em": "2026-12-17T20:17:31",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:20:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6724,15 +6731,16 @@
       ],
       "criterios": [
         "RF-IDF-AUTH-010:C01",
-        "RF-IDF-MEMBRO-008:C02"
+        "RF-IDF-MEMBRO-008:C02",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "9752d4da8",
-      "capturado_em": "2026-12-17T20:17:31",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:20:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6774,15 +6782,16 @@
       ],
       "criterios": [
         "RF-IDF-AUTH-010:C01",
-        "RF-IDF-MEMBRO-008:C02"
+        "RF-IDF-MEMBRO-008:C02",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "9752d4da8",
-      "capturado_em": "2026-12-17T20:17:31",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:20:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6799,15 +6808,16 @@
       ],
       "criterios": [
         "RF-IDF-AUTH-010:C01",
-        "RF-IDF-MEMBRO-008:C02"
+        "RF-IDF-MEMBRO-008:C02",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "9752d4da8",
-      "capturado_em": "2026-12-17T20:17:31",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:20:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6824,15 +6834,16 @@
       ],
       "criterios": [
         "RF-IDF-AUTH-010:C01",
-        "RF-IDF-MEMBRO-008:C02"
+        "RF-IDF-MEMBRO-008:C02",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "9752d4da8",
-      "capturado_em": "2026-12-17T20:17:31",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:20:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6849,15 +6860,16 @@
       ],
       "criterios": [
         "RF-IDF-AUTH-010:C01",
-        "RF-IDF-MEMBRO-008:C02"
+        "RF-IDF-MEMBRO-008:C02",
+        "RF-IDF-MEMBRO-008:C03"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "9752d4da8",
-      "capturado_em": "2026-12-17T20:17:31",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:20:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7069,6 +7081,230 @@
       "sha": "7640ce73",
       "capturado_em": "2026-12-13T22:32:57",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-preferencias-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Preferencias",
+      "estado": "adulto",
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012",
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-011:C02",
+        "RF-IDF-MEMBRO-012:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
+      "roteiro": "preferencias",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:20:43",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-preferencias-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Preferencias",
+      "estado": "adulto",
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012",
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-011:C02",
+        "RF-IDF-MEMBRO-012:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
+      "roteiro": "preferencias",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:20:43",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-preferencias-dependente-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Preferencias",
+      "estado": "dependente",
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-011:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
+      "roteiro": "preferencias-dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:20:43",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-preferencias-dependente-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Preferencias",
+      "estado": "dependente",
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-011:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
+      "roteiro": "preferencias-dependente",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:20:43",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-preferencias-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Preferencias",
+      "estado": "adulto",
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012",
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-011:C02",
+        "RF-IDF-MEMBRO-012:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
+      "roteiro": "preferencias",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:20:44",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-preferencias-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Preferencias",
+      "estado": "adulto",
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012",
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-011:C02",
+        "RF-IDF-MEMBRO-012:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
+      "roteiro": "preferencias",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:20:44",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-preferencias-unidades-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Preferencias",
+      "estado": "unidades",
+      "rfs": [
+        "RF-IDF-MEMBRO-012"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-012:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Folha de unidades no modo simples",
+      "roteiro": "preferencias-unidades",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:26:27",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-preferencias-unidades-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Preferencias",
+      "estado": "unidades",
+      "rfs": [
+        "RF-IDF-MEMBRO-012"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-012:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha de unidades no modo simples",
+      "roteiro": "preferencias-unidades",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:26:27",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-preferencias-unidades-granular-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Preferencias",
+      "estado": "unidadesGranular",
+      "rfs": [
+        "RF-IDF-MEMBRO-012"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-012:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
+      "roteiro": "preferencias-unidades-granular",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:26:27",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-preferencias-unidades-granular-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "Preferencias",
+      "estado": "unidadesGranular",
+      "rfs": [
+        "RF-IDF-MEMBRO-012"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-012:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
+      "roteiro": "preferencias-unidades-granular",
+      "dados": "app com adaptadores simulados",
+      "sha": "a7ed08d42",
+      "capturado_em": "2026-12-18T17:26:27",
+      "origem": "swift-snapshot-testing"
     },
     {
       "arquivo": "ios-sobre-faq-aberta-compact-escuro-nativo.png",
@@ -10880,5 +11116,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T15:29:05"
+  "atualizado": "2026-12-18T17:26:27"
 }

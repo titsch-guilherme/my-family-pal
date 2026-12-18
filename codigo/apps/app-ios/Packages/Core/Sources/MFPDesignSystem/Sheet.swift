@@ -268,6 +268,8 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
     }
 
     private var scrollsInside: Bool { maxHeightFraction < 1 }
+    /// Drawn sheet whose content scrolls on its own and has no actions below it.
+    private var endsInContent: Bool { !scrollsInside && Actions.self == EmptyView.self }
 
     private var padded: some View {
         VStack(alignment: .leading, spacing: 0) { content }
@@ -280,21 +282,23 @@ public struct MfpContainedSheet<Content: View, Actions: View>: View {
             MfpColor.scrim
                 .contentShape(.rect)
                 .ignoresSafeArea().onTapGesture(perform: close).accessibilityHidden(true)
-            HeightCap(fraction: maxHeightFraction) { VStack(alignment: .leading, spacing: 0) {
+            // .mfp-sheet: max-height 90% for every sheet; a content that does not fit scrolls.
+            HeightCap(fraction: min(maxHeightFraction, 0.9)) { VStack(alignment: .leading, spacing: 0) {
                 Capsule().fill(MfpColor.borderControl).frame(width: 36, height: 4).frame(maxWidth: .infinity)
                     .padding(.top, closeLabel == nil ? 8 : 12)  // mfp-sheet: 8 de respiro + 4 de margem da alça
                 header
                 if scrollsInside {
                     content
                 } else {
+                    // Without actions the 24 pt below the content scroll with it, as the CSS padding of the sheet does.
                     ViewThatFits(in: .vertical) {
-                        VStack(alignment: .leading, spacing: 0) { content }
-                        ScrollView { VStack(alignment: .leading, spacing: 0) { content } }
+                        VStack(alignment: .leading, spacing: 0) { content }.padding(.bottom, endsInContent ? MfpSpace.s6 : 0)
+                        ScrollView { VStack(alignment: .leading, spacing: 0) { content }.padding(.bottom, endsInContent ? MfpSpace.s6 : 0) }
                     }
                 }
                 actions
             }
-            .padding(.bottom, MfpSpace.s6)
+            .padding(.bottom, endsInContent ? 0 : MfpSpace.s6)
             .frame(maxWidth: 640, alignment: .leading)  // --mfp-size-sheet-max
             .background(MfpColor.bgSurfaceRaised, in: UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28))
             .accessibilityAddTraits(.isModal) }
