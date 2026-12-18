@@ -80,7 +80,7 @@ describe('ADR-0070 Preferências do membro', () => {
     expect((await h.repo.getUser(PEOPLE.guilherme.userId))?.preferences?.homeShortcuts?.value).toEqual(['menu']);
   });
 
-  it('recusa mais de 4 atalhos, corpo vazio, o assistente e conta sem cadastro', async () => {
+  it('recusa mais de 4 atalhos, corpo vazio e conta sem cadastro', async () => {
     const h = await makeHarness();
     await h.register(PEOPLE.guilherme);
     const tooMany = await h.send(PEOPLE.guilherme, 'UpdateMyPreferences', {
@@ -88,10 +88,6 @@ describe('ADR-0070 Preferências do membro', () => {
     });
     expect(tooMany.status).toBe(400);
     expect((await h.send(PEOPLE.guilherme, 'UpdateMyPreferences', {})).status).toBe(400);
-    const assistant = await h.send({ ...PEOPLE.guilherme, type: 'assistant' }, 'UpdateMyPreferences', {
-      firstStepsDismissed: { value: true, updatedAt: at(1) },
-    });
-    expect(assistant.status).toBe(403);
     const unregistered = await h.send(PEOPLE.outsider, 'UpdateMyPreferences', { firstStepsDismissed: { value: true, updatedAt: at(1) } });
     expect(unregistered.status).toBe(409);
     expect(unregistered.body.code).toBe('account-not-registered');

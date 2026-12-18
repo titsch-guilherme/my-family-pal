@@ -38,7 +38,9 @@
           "navigationOrder",
           "homeShortcuts",
           "firstStepsDismissed",
-          "dismissedNotices"
+          "dismissedNotices",
+          "language",
+          "units"
         ]
       }
     }

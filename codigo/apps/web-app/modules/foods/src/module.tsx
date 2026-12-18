@@ -14,10 +14,12 @@ import { FoodsListPage } from './adapters/inbound/ui/FoodsListPage.tsx';
 import { MeasuresPage } from './adapters/inbound/ui/MeasuresPage.tsx';
 import { AddFoodPage } from './adapters/inbound/ui/diary/AddFoodPage.tsx';
 import { MealDetailPage, NutrientsPage } from './adapters/inbound/ui/diary/DiaryDetailPages.tsx';
+import { EditEntryPage } from './adapters/inbound/ui/diary/EditEntryPage.tsx';
 import { DiaryPage } from './adapters/inbound/ui/diary/DiaryPage.tsx';
 import { QuickCaloriesPage } from './adapters/inbound/ui/diary/QuickCaloriesPage.tsx';
 import { AllergiesPage, DietPage, RestrictionsPage } from './adapters/inbound/ui/diary/RestrictionsPages.tsx';
 import { TargetsEditPage, TargetsHistoryPage, TargetsPage } from './adapters/inbound/ui/diary/TargetsPages.tsx';
+import { TargetsSuggestPage } from './adapters/inbound/ui/diary/TargetsSuggestPage.tsx';
 import { t } from './adapters/inbound/ui/texts.ts';
 import { FoodsDependenciesProvider } from './di/foods-dependencies.tsx';
 
@@ -62,9 +64,11 @@ const foodsModule: FeatureModule<'foods'> = {
         { path: 'quick', element: <QuickCaloriesPage /> },
         { path: 'nutrients', element: <NutrientsPage /> },
         { path: 'meal/:meal', element: <MealDetailPage /> },
+        { path: 'entry/:entryId', element: <EditEntryPage /> },
         { path: 'targets', element: <TargetsPage /> },
         { path: 'targets/edit', element: <TargetsEditPage /> },
         { path: 'targets/history', element: <TargetsHistoryPage /> },
+        { path: 'targets/suggest', element: <TargetsSuggestPage /> },
         { path: 'restrictions', element: <RestrictionsPage /> },
         { path: 'restrictions/diet', element: <DietPage /> },
         { path: 'restrictions/allergies', element: <AllergiesPage /> },

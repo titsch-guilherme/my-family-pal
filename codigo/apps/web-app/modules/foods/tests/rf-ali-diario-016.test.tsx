@@ -10,7 +10,7 @@ describe('RF-ALI-DIARIO-016 Detalhe da refeição registrada', () => {
     await renderFoods('/diary');
     fireEvent.click(within(await meal('Lanche da tarde')).getByRole('link', { name: /Lanche da tarde/ }));
     expect(await screen.findByRole('heading', { name: 'Lanche da tarde', level: 1 })).toBeTruthy();
-    expect(screen.getByText('Total da refeição')).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'Total da refeição' })).toBeTruthy();
     expect(screen.getByText('Abaixo da faixa')).toBeTruthy();
     expect(screen.getByText('Recomendado 110 a 330 kcal')).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Distribuição das calorias' })).toBeTruthy();
@@ -26,7 +26,7 @@ describe('RF-ALI-DIARIO-016 Detalhe da refeição registrada', () => {
 
   it('[RF-ALI-DIARIO-016] C03 Sem meta de calorias', async () => {
     await renderFoods('/diary/meal/breakfast?member=lia');
-    expect(await screen.findByText('Total da refeição')).toBeTruthy();
+    expect(await screen.findByRole('region', { name: 'Total da refeição' })).toBeTruthy();
     expect(screen.queryByText(/^Recomendado/)).toBeNull();
     expect(screen.queryByText(/da faixa$/)).toBeNull();
     expect(screen.getByRole('heading', { name: 'Nutrientes da refeição' })).toBeTruthy();

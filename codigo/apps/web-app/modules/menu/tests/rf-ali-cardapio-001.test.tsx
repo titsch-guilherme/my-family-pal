@@ -14,8 +14,8 @@ describe('RF-ALI-CARDAPIO-001 Ver o cardápio da semana', () => {
     expect(mealNames()).toEqual(['Pão com ovos mexidos', 'Frango ao curry com arroz', 'Iogurte com granola', 'Omelete de legumes']);
     const snack = screen.getByText('Iogurte com granola').closest('article')!;
     expect(words(snack)).toContain('234 kcal por porção');
-    expect(screen.getAllByLabelText('Marina, 1,75 porções').length).toBeGreaterThan(0);
-    expect(screen.getAllByLabelText('Guilherme, 1,5 porções').length).toBeGreaterThan(0);
+    expect(screen.getAllByLabelText('Marina, 1,75 porção').length).toBeGreaterThan(0);
+    expect(screen.getAllByLabelText('Guilherme, 1,5 porção').length).toBeGreaterThan(0);
   });
 
   it('[RF-ALI-CARDAPIO-001] C02 Semana sem cardápio: "Ainda não há cardápio para esta semana" e "Gerar cardápio" para adultos', async () => {

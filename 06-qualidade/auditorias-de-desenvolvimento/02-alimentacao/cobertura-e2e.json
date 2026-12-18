@@ -2887,7 +2887,8 @@
       "cenario": "C01",
       "titulo": "Refeição abaixo da faixa",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-016",
@@ -3060,7 +3061,8 @@
       "cenario": "C01",
       "titulo": "Responsável define a meta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-MACRO-002",

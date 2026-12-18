@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-016
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 8f192e4df3025ee6
+base: ac774d288bddcaa2
 atualizado: 2026-12-18
 ---
 
@@ -63,8 +63,6 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | expanded | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Alimentos | large | rail expandido (gaveta) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 
-- Alimentos: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
-
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
@@ -107,7 +105,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-field` | `error`, `leading`, `unit` | `MfpField` | ✓ |
 | Alimentos | `mfp-food-item` | — | `MfpFoodItem` | ✓ |
 | Alimentos | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
-| Alimentos | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
+| Alimentos | `mfp-list-item` | `interactive`, `selected` | `MfpListItem` | ✓ |
 | Alimentos | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
 | Alimentos | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
 | Alimentos | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | ✓ |
@@ -213,7 +211,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-ALIMENTO-013` | `02675badadaf9368` |
 | RN | `RN-ALI-ALIMENTO-018` | `453723f377d562fd` |
 | Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `12c4c7e39baab125` |
-| Tela | `alimentacao/Alimentos` | `3b04030834c4f086` |
+| Tela | `alimentacao/Alimentos` | `63c41b70891f46c6` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -257,3 +255,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (72ef174f→97108a75) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (97108a75→3b040308) |
+| 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (3b040308→63c41b70) |

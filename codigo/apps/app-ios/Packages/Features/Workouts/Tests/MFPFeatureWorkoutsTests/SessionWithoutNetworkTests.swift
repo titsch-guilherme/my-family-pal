@@ -230,6 +230,26 @@ import Testing
         #expect(await w.store.pendingUploads().count == 1)
     }
 
+    @Test("[RF-APP-DADOS-005] C03 Trabalho em andamento previsto em requisito: as séries sem conexão esperam no aparelho e vão quando ela volta")
+    func setsWaitAndGo() async throws {
+        let w = await World()
+        let (model, flow, i) = try await opened(w)
+        await w.gateway.setOffline(true)
+        model.logCurrentSet()
+        let id = try #require(flow.session?.id)
+        #expect(await eventually { await w.store.load(memberId: World.g)?.exercises[i].sets[0].done == true }, "a série fica no aparelho")
+        model.finish()
+        let summary = SummaryModel(useCases: w.uc, flow: flow)
+        _ = await summary.save()
+        #expect(summary.savedOffline)
+        #expect(await w.gateway.finished.isEmpty)
+        await w.gateway.setOffline(false)
+        await w.uc.syncPending()
+        #expect(await w.gateway.finished.map(\.id) == [id])
+        #expect(await w.gateway.finished.map(\.doneSets) == [1])
+        #expect(await w.store.pendingUploads().isEmpty)
+    }
+
     @Test("[RF-SAU-EXECUCAO-009] C01 Sessão de quem saiu da conta não abre para a conta seguinte")
     func signedOutSessionIsGone() async throws {
         let w = await World()

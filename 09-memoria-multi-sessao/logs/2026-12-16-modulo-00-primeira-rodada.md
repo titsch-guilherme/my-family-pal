@@ -33,6 +33,14 @@ status: ativo
 - **Esperam o responsável:** os 3 textos da pergunta de descarte (`sheet.*` no catálogo), o tratamento das capturas web da tela `TecladoEFolhas` e o caminho do PR com o portão.
 - **Não provado ainda:** aparelho real com Safari e Chrome; os E2E web (TELA-001 C02 e TELA-002 C01) rodam depois do deploy em `dev`.
 
+## 2026-12-17: iOS, teclado e folhas (PR 266, rascunho)
+
+- **Feito:** `Sheet.swift` (`mfpSheet`, `MfpSheetControl`, `MfpContainedSheet`) e `Keyboard.swift` em `MFPDesignSystem`. Todas as folhas desenhadas pelo app usam a do sistema; o botão principal das folhas com formulário fica fora da rolagem.
+- **Escolhas para o responsável rever:** a folha abre na altura do conteúdo; o descanso some quando sobram menos de 338 pt acima do teclado, dividido pela escala da fonte, como no Android; a pergunta de apagar um registro de medida abre por cima da folha dele; sem barra "Próximo" no teclado numérico (`PQ-370`).
+- **Não conferido:** nada disso rodou no simulador nem num iPhone. O modo automático recusou instalar o app no iPhone 18 Pro Max, usado também pelo E2E; falta o ok do responsável.
+- **Lacuna do módulo 03:** na execução do treino do iOS, carga e repetições ainda não são campos editáveis, então o RF-APP-TELA-001 C03 não tem como ser provado.
+- **Em testes de captura**, a folha é desenhada por cima da tela pelo `mfpDialogHost`, como antes.
+
 ## 2026-12-17: logo sem o F no web (ADR-0080, opção A)
 
 - Branch `claude/modulo-00-logo`, empilhada na do PR 256. Arquivos de `05-design/marca/logotipo/` trocados (os do F em `05-design/marca/_arquivo/`), `BrandSymbol` do `@mfp/ui` sem o quadrado atrás, e favicon no web-app, na landing e no backoffice, que não tinham.

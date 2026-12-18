@@ -47,17 +47,20 @@ export function RecipesListPage() {
   const restrictions = useMyRestrictions(context.data);
   const topBar = <RecipeBar title={t.nav.recipes} />;
 
-  if (context.isPending || (search.isPending && !!context.data)) {
+  // The first load fills the screen; later, a search in progress or failed shows in place of the list and keeps the
+  // search at hand (DIV-326).
+  const firstLoad = search.isPending && searchText(text) === '' && filter === '';
+  if (context.isPending || (firstLoad && !!context.data)) {
     return (
       <Screen centered gap={4} topBar={topBar}>
         <Loading />
       </Screen>
     );
   }
-  if (context.isError || search.isError || !context.data) {
+  if (context.isError || !context.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void (context.isError ? context.refetch() : search.refetch())}>{t.common.retry}</Button>} />
+        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void context.refetch()}>{t.common.retry}</Button>} />
       </Screen>
     );
   }
@@ -68,11 +71,18 @@ export function RecipesListPage() {
   const favoriteIds = new Set(favorites.data ?? []);
   const items = all.filter(inGroup).filter((r) => filter !== 'favorites' || favoriteIds.has(r.recipeId));
   const searching = searchText(text) !== '';
-  const emptyFamily = !searching && filter === '' && all.length === 0;
+  const emptyFamily = search.isSuccess && !searching && filter === '' && all.length === 0;
   const create = () => void navigate(`${routes.recipes.root()}/new`);
   const excluded = restrictions.data?.excludedAllergens ?? [];
 
-  const body = emptyFamily ? (
+  const searchFailed = (
+    <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void search.refetch()}>{t.common.retry}</Button>} />
+  );
+  const body = search.isError ? (
+    searchFailed
+  ) : search.isPending ? (
+    <Loading />
+  ) : emptyFamily ? (
     <EmptyState
       tone="alimentacao"
       illustration={<LeafIcon />}

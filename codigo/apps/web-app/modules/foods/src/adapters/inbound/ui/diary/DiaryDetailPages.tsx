@@ -2,8 +2,9 @@
 // the recommended range, the calorie split and the nutrients summed in catalog order, marked partial when an item
 // lacks the value. Prototype Diario, states `refeicao` and `nutrientes`.
 
-import { Button, EmptyState, FoodItem, Badge, MacroSplit, NutritionFacts, Screen, type NutritionFactsRow } from '@mfp/ui';
+import { Button, EmptyState, MacroSplit, NutritionFacts, ProgressBar, Screen, type NutritionFactsRow } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { calorieSplit, hasSplit, type Macros } from '../../../../domain/food.ts';
 import { isMeal, type DiaryEntry } from '../../../../domain/diary.ts';
@@ -12,7 +13,9 @@ import { FoodBar, Loading } from '../FoodBar.tsx';
 import { childName } from '../food-view.tsx';
 import { grams, joinNames, lower, nutrientName, nutrientParent, nutrientUnit, num, percent } from '../format.ts';
 import { t } from '../texts.ts';
-import { entryMeta, kcal, mealName } from './diary-format.ts';
+import { CopyIcon, PlusIcon } from '../icons.tsx';
+import { CopyMealSheet } from './CopyMealSheet.tsx';
+import { dayTitle, entryMeta, kcal, mealName } from './diary-format.ts';
 import { useDiaryParams, useFoodDiary } from './use-diary.ts';
 
 const CORE = new Set(['energy', 'carbohydrate', 'protein', 'fat']);
@@ -78,6 +81,7 @@ export function MealDetailPage() {
   const { context, memberId, date } = params;
   const diary = useFoodDiary(context?.familyId, memberId, date);
   const diaryLink = `${routes.diary.root()}${params.query()}`;
+  const [copying, setCopying] = useState(false);
   const meal = isMeal(mealParam) ? mealParam : null;
   const title = meal ? mealName(meal) : t.nav.diary;
   const topBar = <FoodBar title={title} back={diaryLink} />;
@@ -103,56 +107,80 @@ export function MealDetailPage() {
   const statusText = summary?.status === 'within' ? t.diary.withinRange : summary?.status === 'below' ? t.diary.belowRange : summary?.status === 'above' ? t.diary.aboveRange : null;
   const addLink = `${routes.diary.root()}/add${params.query({ meal })}`;
 
+  const range = summary?.range;
+  const progress = range && range.maxKcal > 0 ? Math.round((sum.kcal / range.maxKcal) * 100) : null;
+
+  // Prototype Diario `refeicao`: total and split on the left, from expanded the items, the nutrients and the actions on
+  // the right.
   return (
-    <Screen centered gap={4} topBar={topBar}>
-      <section className="mfp-nutri-panel" aria-label={t.diary.mealTotal}>
-        <p className="mfp-nutri-note">{t.diary.mealTotal}</p>
-        <div className="mfp-nutri-row">
-          <p className="mfp-nutri-big">
-            {kcal(sum.kcal)}
-            <small>kcal</small>
-          </p>
-          {statusText ? <Badge tone={summary?.status === 'within' ? 'success' : 'neutral'}>{statusText}</Badge> : null}
+    <Screen
+      centered
+      gap={4}
+      topBar={topBar}
+      overlays={copying ? <CopyMealSheet familyId={context.familyId} memberId={memberId} toDate={date} toMeal={meal} today={params.today} onClose={() => setCopying(false)} /> : null}
+    >
+      <div className="mfp-nutri-split">
+        <div className="mfp-nutri-stack">
+          <section className="mfp-nutri-panel" aria-label={t.diary.mealTotal}>
+            <p className="mfp-nutri-note">{`${mealName(meal)} · ${lower(dayTitle(date, params.today).title)}`}</p>
+            <p className="mfp-nutri-big">
+              {kcal(sum.kcal)}
+              <small>kcal</small>
+            </p>
+            {range || statusText ? (
+              <div className="mfp-nutri-row">
+                {range ? <span className="mfp-nutri-note">{t.diary.recommendedRange(kcal(range.minKcal), kcal(range.maxKcal))}</span> : <span />}
+                {statusText ? <span className={summary?.status === 'within' ? 'mfp-meal-log__status mfp-meal-log__status--within' : 'mfp-meal-log__status'}>{statusText}</span> : null}
+              </div>
+            ) : null}
+            {range && progress !== null ? <ProgressBar value={progress} label={t.diary.mealTotal} /> : null}
+          </section>
+          {hasSplit(split) ? (
+            <section className="mfp-nutri-panel" aria-labelledby="meal-split">
+              <h2 id="meal-split">{t.diary.calorieSplit}</h2>
+              <MacroSplit
+                label={t.nutrition.splitLabel(String(split.carbs), String(split.protein), String(split.fat))}
+                rows={[
+                  { kind: 'carbs', label: t.nutrition.carbs, percent: split.carbs, percentText: percent(split.carbs), amount: `${grams(sum.carbsG)} g` },
+                  { kind: 'protein', label: t.nutrition.protein, percent: split.protein, percentText: percent(split.protein), amount: `${grams(sum.proteinG)} g` },
+                  { kind: 'fat', label: t.nutrition.fat, percent: split.fat, percentText: percent(split.fat), amount: `${grams(sum.fatG)} g` },
+                ]}
+              />
+            </section>
+          ) : null}
         </div>
-        {summary?.range ? <p className="mfp-nutri-note">{t.diary.recommendedRange(kcal(summary.range.minKcal), kcal(summary.range.maxKcal))}</p> : null}
-      </section>
-      {hasSplit(split) ? (
-        <section className="mfp-nutri-panel" aria-labelledby="meal-split">
-          <h2 id="meal-split">{t.diary.calorieSplit}</h2>
-          <MacroSplit
-            label={t.nutrition.splitLabel(String(split.carbs), String(split.protein), String(split.fat))}
-            rows={[
-              { kind: 'carbs', label: t.nutrition.carbs, percent: split.carbs, percentText: percent(split.carbs), amount: `${grams(sum.carbsG)} g` },
-              { kind: 'protein', label: t.nutrition.protein, percent: split.protein, percentText: percent(split.protein), amount: `${grams(sum.proteinG)} g` },
-              { kind: 'fat', label: t.nutrition.fat, percent: split.fat, percentText: percent(split.fat), amount: `${grams(sum.fatG)} g` },
-            ]}
-          />
-        </section>
-      ) : null}
-      <p className="mfp-nutri-group">{t.diary.items}</p>
-      <div className="mfp-nutri-stack">
-        {entries.map((e) => (
-          <FoodItem
-            key={e.entryId}
-            name={e.name}
-            meta={[entryMeta(e), `${kcal(e.values.kcal)} kcal`].filter(Boolean).join(' · ')}
-            macrosLabel={t.nutrition.macros}
-            macros={[
-              { kind: 'carbs', text: t.foods.carbsShort(num(e.values.carbsG, 0)) },
-              { kind: 'protein', text: t.foods.proteinShort(num(e.values.proteinG, 0)) },
-              { kind: 'fat', text: t.foods.fatShort(num(e.values.fatG, 0)) },
-            ]}
-          />
-        ))}
+        <div className="mfp-nutri-stack">
+          <section className="mfp-nutri-panel" aria-labelledby="meal-items">
+            <h2 id="meal-items">{t.diary.items}</h2>
+            <ul className="mfp-meal-log__items mfp-nutri-items">
+              {entries.map((e) => (
+                <li key={e.entryId}>
+                  <div className="mfp-meal-log__item">
+                    <span className="mfp-meal-log__item-name">{e.name}</span>
+                    {entryMeta(e) ? <span className="mfp-meal-log__item-meta">{entryMeta(e)}</span> : null}
+                    <span className="mfp-meal-log__item-kcal">{`${kcal(e.values.kcal)} kcal`}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="mfp-nutri-panel" aria-labelledby="meal-nutrients">
+            <h2 id="meal-nutrients">{t.diary.mealNutrients}</h2>
+            <NutritionFacts rows={nutrientRows(sums, sum)} />
+            <PartialNotes sums={sums} />
+          </section>
+          <div className="mfp-nutri-chips">
+            <Link to={addLink} className="mfp-button mfp-button--secondary">
+              <PlusIcon />
+              {t.diary.addToMeal}
+            </Link>
+            {/* RF-ALI-DIARIO-010: copy a meal of another day into this one. */}
+            <Button variant="text" icon={<CopyIcon />} onClick={() => setCopying(true)}>
+              {t.diary.copyFromOtherDay}
+            </Button>
+          </div>
+        </div>
       </div>
-      <Link to={addLink} className="mfp-button mfp-button--outline">
-        {t.diary.addToMeal}
-      </Link>
-      <section className="mfp-nutri-panel" aria-labelledby="meal-nutrients">
-        <h2 id="meal-nutrients">{t.diary.mealNutrients}</h2>
-        <NutritionFacts rows={nutrientRows(sums, sum)} />
-        <PartialNotes sums={sums} />
-      </section>
     </Screen>
   );
 }

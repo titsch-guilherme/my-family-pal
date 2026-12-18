@@ -457,7 +457,7 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
       <Dialog
         open={overlay?.kind === 'reached'}
         alert={false}
-        title={overlay?.kind === 'reached' ? t.goals.reachedTitle(goalValue(overlay.goal, overlay.value, true)) : ''}
+        title={overlay?.kind === 'reached' ? t.goals.reachedTitle(goalValue(overlay.goal, overlay.goal.targetValue, true)) : ''}
         body={overlay?.kind === 'reached' ? t.goals.reachedBody(overlay.goal.title) : ''}
         onClose={() => setOverlay(null)}
         actions={

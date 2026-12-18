@@ -17,7 +17,7 @@ public actor FakeGoalsGateway: GoalsGateway {
     }
 
     public static let familyId = "familia-guilherme"
-    public static let guilherme = "guilherme", marina = "marina", theo = "theo"
+    public static let guilherme = "m-guilherme", marina = "m-marina1", theo = "m-theo"
     public static let weightGoal = "g-weight-78", swimGoal = "g-swim-1500", waistGoal = "g-waist-88", reachedGoal = "g-swim-2km"
     public static let completedGoal = "g-weight-82", archivedGoal = "g-bench-80", theoGoal = "g-theo-swim-50"
     public static let marinaEntry = "e-w-1201", initialWeightEntry = "e-w-1006", assessment1210 = "a-1210"
