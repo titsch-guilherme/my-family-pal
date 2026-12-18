@@ -1,0 +1,1887 @@
+{
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-17-r27",
+  "gerado_em": "2026-12-17T20:48:19",
+  "itens": {
+    "MOD:01-identidade-e-familia": {
+      "tipo": "MOD",
+      "id": "MOD-IDF",
+      "titulo": "01-identidade-e-familia",
+      "hash": "297ddd2d5e7d16aa",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "PQ:IDF-P-01": {
+      "tipo": "PQ",
+      "id": "IDF-P-01",
+      "titulo": "Qual a validade e quantos usos tem o link? O nome digitado por quem convida aparece para o convidado e pode ser alterado por ele?",
+      "hash": "de4b9f5b9df70a80",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-02": {
+      "tipo": "PQ",
+      "id": "IDF-P-02",
+      "titulo": "Link aberto sem o app instalado: deep link adiado (guardar o convite pela loja) ou página web de fallback?",
+      "hash": "bf8276977389b82d",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-03": {
+      "tipo": "PQ",
+      "id": "IDF-P-03",
+      "titulo": "Sem a escolha \"Membro/Administrador\" no convite, como alguém vira administrador? Um administrador pode rebaixar ou remover outro?",
+      "hash": "7b31a55a42228981",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-04": {
+      "tipo": "PQ",
+      "id": "IDF-P-04",
+      "titulo": "Menor que passa a ter conta Google: o responsável pode revogar o vínculo? O que acontece na maioridade?",
+      "hash": "09081c80a75682f9",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-05": {
+      "tipo": "PQ",
+      "id": "IDF-P-05",
+      "titulo": "Convidado que já está em outra família entra nas duas ou precisa sair antes?",
+      "hash": "ccfa29e74fa19507",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-06": {
+      "tipo": "PQ",
+      "id": "IDF-P-06",
+      "titulo": "Quem entra com Google sem ter sido convidado cria a própria família? (tela desenhada no protótipo como `CriarFamilia`)",
+      "hash": "12e488db5251fd0d",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-07": {
+      "tipo": "PQ",
+      "id": "IDF-P-07",
+      "titulo": "Quem é o responsável por um dependente: só quem o adicionou, todos os administradores ou adultos escolhidos? (ex.: mãe com papel Membro)",
+      "hash": "fa004b016c0e1f3a",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-08": {
+      "tipo": "PQ",
+      "id": "IDF-P-08",
+      "titulo": "Um membro que não é administrador pode convidar adultos ou adicionar dependentes?",
+      "hash": "55c1123c1ff5973e",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-09": {
+      "tipo": "PQ",
+      "id": "IDF-P-09",
+      "titulo": "O que um dependente com conta vinculada pode fazer sozinho? Pode usar o assistente? Pode sair da família?",
+      "hash": "f687dd432c4e170b",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-10": {
+      "tipo": "PQ",
+      "id": "IDF-P-10",
+      "titulo": "A família tem um nome próprio?",
+      "hash": "89bd76acc910c07d",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-11": {
+      "tipo": "PQ",
+      "id": "IDF-P-11",
+      "titulo": "O que acontece com os dados de quem sai ou é removido (metas, progresso, receitas criadas)? E com os dados de um dependente removido?",
+      "hash": "09f9c5dead191a21",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-12": {
+      "tipo": "PQ",
+      "id": "IDF-P-12",
+      "titulo": "Um administrador vê os dados de saúde (peso, medidas, progresso) de outro adulto?",
+      "hash": "b396a09221f6719b",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-13": {
+      "tipo": "PQ",
+      "id": "IDF-P-13",
+      "titulo": "Como funciona a exclusão da conta (direito do titular na LGPD)?",
+      "hash": "a90852d1e5ed0892",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-14": {
+      "tipo": "PQ",
+      "id": "IDF-P-14",
+      "titulo": "Existe limite de membros por família?",
+      "hash": "13d0f4492f0ec8ea",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-15": {
+      "tipo": "PQ",
+      "id": "IDF-P-15",
+      "titulo": "O convidado pode recusar o convite explicitamente?",
+      "hash": "755b5da14620aef8",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-16": {
+      "tipo": "PQ",
+      "id": "IDF-P-16",
+      "titulo": "Contas Google de dependentes (ex.: supervisionadas pelo Family Link) podem entrar como adultos? Há idade mínima para aceitar convite de adulto?",
+      "hash": "cd2c34d8ec5c02a4",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-17": {
+      "tipo": "PQ",
+      "id": "IDF-P-17",
+      "titulo": "No web-app (sem folha de compartilhamento em muitos navegadores de computador), como o convite é compartilhado?",
+      "hash": "eb16b0243ecbd795",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-18": {
+      "tipo": "PQ",
+      "id": "IDF-P-18",
+      "titulo": "A mensagem de convite indisponível pode citar quem convidou? (Citar o nome contradiz a regra de mensagem idêntica para todos os casos, já que o token inexistente não pode revelar nomes.)",
+      "hash": "89ba522f7d48c188",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-19": {
+      "tipo": "PQ",
+      "id": "IDF-P-19",
+      "titulo": "O que a lista de perguntas frequentes oferece quando a resposta não basta?",
+      "hash": "07b5fa5411dd7ca0",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-20": {
+      "tipo": "PQ",
+      "id": "IDF-P-20",
+      "titulo": "O conteúdo das perguntas frequentes vai dentro do app (catálogo de textos, muda a cada versão) ou é remoto e editável pelo backoffice sem nova versão?",
+      "hash": "90903eaecf64c377",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-21": {
+      "tipo": "PQ",
+      "id": "IDF-P-21",
+      "titulo": "Como cada plataforma gera a lista de licenças no build?",
+      "hash": "857bba4aa9ba28e3",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-22": {
+      "tipo": "PQ",
+      "id": "IDF-P-22",
+      "titulo": "Os textos dos e-mails do login por e-mail e senha (código de confirmação, código de nova senha e \"Você já tem uma conta\", en-US e pt-BR) estão bons? (PQ-341)",
+      "hash": "4e5f6c5241de920a",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-23": {
+      "tipo": "PQ",
+      "id": "IDF-P-23",
+      "titulo": "O limite de 5 códigos por e-mail por hora vale também para \"Reenviar código\" e \"Esqueci minha senha\", que hoje vão direto ao Cognito? (PQ-342)",
+      "hash": "fde54913265ca1a7",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-24": {
+      "tipo": "PQ",
+      "id": "IDF-P-24",
+      "titulo": "O risco RISCO-029 (com o toggle desligado, a resposta ao login por senha revela se o e-mail tem conta de senha) fica aceito?",
+      "hash": "5a110bcf80a380c4",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IDF-P-25": {
+      "tipo": "PQ",
+      "id": "IDF-P-25",
+      "titulo": "Onde ficam o idioma e as unidades, e de quem são? (PQ-395; responde PQ-208 e PQ-211)",
+      "hash": "c01d6f5c04837ec5",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:IDF-P-26": {
+      "tipo": "PQ",
+      "id": "IDF-P-26",
+      "titulo": "Como o iPhone troca o idioma, se a Apple só permite a troca nos Ajustes do sistema? (PQ-396)",
+      "hash": "ef51fa3d690f33a6",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:IDF-P-27": {
+      "tipo": "PQ",
+      "id": "IDF-P-27",
+      "titulo": "Quais grupos o modo granular separa? (PQ-397)",
+      "hash": "576fa663b027a995",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:IDF-P-28": {
+      "tipo": "PQ",
+      "id": "IDF-P-28",
+      "titulo": "O dependente com conta vinculada escolhe idioma e unidades? (PQ-398)",
+      "hash": "5bf4b23a234cdc70",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:IDF-P-29": {
+      "tipo": "PQ",
+      "id": "IDF-P-29",
+      "titulo": "O assistente muda o idioma e as unidades a pedido? (PQ-399)",
+      "hash": "61c66733dc3861cc",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:IDF-P-30": {
+      "tipo": "PQ",
+      "id": "IDF-P-30",
+      "titulo": "O padrão de unidade segue o idioma: Imperial em en-US e Internacional em pt-BR? (PQ-206)",
+      "hash": "1de0531710f8a261",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:IDF-P-31": {
+      "tipo": "PQ",
+      "id": "IDF-P-31",
+      "titulo": "No perfil de outro adulto, \"Remover da família\" também vai para a zona de perigo? (PQ-400)",
+      "hash": "7dbdc6088d101948",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "RF:RF-IDF-SENHA-001": {
+      "tipo": "RF",
+      "id": "RF-IDF-SENHA-001",
+      "titulo": "Criar conta com e-mail e senha",
+      "hash": "0e9501050a8b18e5",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "RF:RF-IDF-SENHA-002": {
+      "tipo": "RF",
+      "id": "RF-IDF-SENHA-002",
+      "titulo": "Confirmar o e-mail com código",
+      "hash": "9a1b85ecb496fb93",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "RF:RF-IDF-SENHA-003": {
+      "tipo": "RF",
+      "id": "RF-IDF-SENHA-003",
+      "titulo": "Entrar com e-mail e senha",
+      "hash": "2ebbe006c75c4de3",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "RF:RF-IDF-SENHA-004": {
+      "tipo": "RF",
+      "id": "RF-IDF-SENHA-004",
+      "titulo": "Esqueci minha senha",
+      "hash": "9a69d7aec86ed7ab",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "RF:RF-IDF-SENHA-005": {
+      "tipo": "RF",
+      "id": "RF-IDF-SENHA-005",
+      "titulo": "Regras de senha",
+      "hash": "e14cd98a370e9fa2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "RF:RF-IDF-SENHA-006": {
+      "tipo": "RF",
+      "id": "RF-IDF-SENHA-006",
+      "titulo": "Bloqueio por tentativas",
+      "hash": "0248061aae5a4de9",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r26"
+    },
+    "RF:RF-IDF-SENHA-007": {
+      "tipo": "RF",
+      "id": "RF-IDF-SENHA-007",
+      "titulo": "Trocar a senha no perfil",
+      "hash": "bbdc65d21b15e255",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r26"
+    },
+    "RF:RF-IDF-SENHA-008": {
+      "tipo": "RF",
+      "id": "RF-IDF-SENHA-008",
+      "titulo": "Mesmo e-mail com Google e com senha",
+      "hash": "9db79762a44d41d4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "RF:RF-IDF-SENHA-009": {
+      "tipo": "RF",
+      "id": "RF-IDF-SENHA-009",
+      "titulo": "Toggle no servidor e na interface, em dev e prod",
+      "hash": "1cd040b0e9a68545",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "CAP:autenticacao-email-senha": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-SENHA",
+      "titulo": "autenticacao-email-senha",
+      "hash": "ba04e818a836fa75",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r26"
+    },
+    "RF:RF-IDF-AUTH-001": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-001",
+      "titulo": "Splash padrão do sistema operacional",
+      "hash": "90bd0286c8bcfaf5",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-AUTH-002": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-002",
+      "titulo": "Tela de introdução",
+      "hash": "0c36b1ab06adfd15",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-AUTH-003": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-003",
+      "titulo": "Entrar com conta Google",
+      "hash": "7411c37ac71f9249",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-AUTH-004": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-004",
+      "titulo": "Criação da conta no primeiro acesso",
+      "hash": "704910ceb929cc00",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-AUTH-005": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-005",
+      "titulo": "Destino após o login",
+      "hash": "69bf446bd7007475",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-AUTH-006": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-006",
+      "titulo": "Sessão mantida entre aberturas",
+      "hash": "ebf057f2fbe53d2b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r20"
+    },
+    "RF:RF-IDF-AUTH-007": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-007",
+      "titulo": "Login cancelado ou com falha",
+      "hash": "c3a1a2038f3537bf",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-AUTH-008": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-008",
+      "titulo": "Sair da conta",
+      "hash": "893c5f4731f325cd",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-AUTH-009": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-009",
+      "titulo": "Login no web-app",
+      "hash": "e0ef766bc9da4473",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-AUTH-010": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-010",
+      "titulo": "Excluir conta (item \"Excluir conta\" no perfil)",
+      "hash": "a3395759c6777e9f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-AUTH-011": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-011",
+      "titulo": "Aceitar Termos de Uso e Política de Privacidade no primeiro acesso",
+      "hash": "be6fce651af8aab6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "CAP:autenticacao-google": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-AUTH",
+      "titulo": "autenticacao-google",
+      "hash": "7d59746d734c6637",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "RF:RF-IDF-MEMBRO-001": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-001",
+      "titulo": "Adicionar dependente (com aviso ao marcar \"dependente\", proposto)",
+      "hash": "83bf1b1d3dc9ea48",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r11"
+    },
+    "RF:RF-IDF-MEMBRO-002": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-002",
+      "titulo": "Perfil do dependente",
+      "hash": "c8501626f1def4e9",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-MEMBRO-003": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-003",
+      "titulo": "Autonomia total do responsável sobre os dados do dependente",
+      "hash": "d09b0f3f8c71ccbb",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r12"
+    },
+    "RF:RF-IDF-MEMBRO-004": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-004",
+      "titulo": "Conta Google opcional do dependente",
+      "hash": "29326104c78e8a25",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-MEMBRO-005": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-005",
+      "titulo": "Uso do app pelo dependente com conta vinculada",
+      "hash": "00366a0ecdf9eaef",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-MEMBRO-006": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-006",
+      "titulo": "Desvincular conta Google do dependente",
+      "hash": "598ccdf43462b1cb",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-MEMBRO-007": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-007",
+      "titulo": "Converter perfil de dependente em adulto",
+      "hash": "1198f131cb5bb909",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-MEMBRO-008": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-008",
+      "titulo": "Perfil de membro adulto",
+      "hash": "39b06b5636b434c9",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "RF:RF-IDF-MEMBRO-009": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-009",
+      "titulo": "Editar nome de exibição",
+      "hash": "ab379d2b12269178",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-MEMBRO-010": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-010",
+      "titulo": "Ações conforme papel, em todos os canais",
+      "hash": "9f995a00b703dcc2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-MEMBRO-011": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-011",
+      "titulo": "Idioma do app escolhido pelo usuário",
+      "hash": "baffdcb7b358e255",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-IDF-MEMBRO-012": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-012",
+      "titulo": "Unidades de medida do usuário (modos simples e granular)",
+      "hash": "f7a7e6452869200c",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CAP:cadastro-de-membros": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-MEMBRO",
+      "titulo": "cadastro-de-membros",
+      "hash": "adafc86761ce0dfb",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "RF:RF-IDF-CONVITE-001": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-001",
+      "titulo": "Adicionar membro: nome e \"É dependente\" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)",
+      "hash": "aadb7f37f96e4a09",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r11"
+    },
+    "RF:RF-IDF-CONVITE-002": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-002",
+      "titulo": "Compartilhar convite pela folha nativa",
+      "hash": "70f25ba67e199c4c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-CONVITE-003": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-003",
+      "titulo": "Membro pendente após compartilhar",
+      "hash": "afe073fc46dd1bc7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-CONVITE-004": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-004",
+      "titulo": "Abertura do link (app instalado ou não)",
+      "hash": "9fafb291f4777a71",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-CONVITE-005": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-005",
+      "titulo": "Validade e uso único do convite",
+      "hash": "b2731c84ce1e4a0e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-CONVITE-006": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-006",
+      "titulo": "Compartilhar de novo um convite pendente",
+      "hash": "c873ca473dd553bd",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-CONVITE-007": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-007",
+      "titulo": "Cancelar convite pendente",
+      "hash": "aa8a96eb73fbaad8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-CONVITE-008": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-008",
+      "titulo": "Gerar novo convite após expirar",
+      "hash": "77ad186a06ed8e04",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-CONVITE-009": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-009",
+      "titulo": "Tela de aceite: convite válido",
+      "hash": "5b2c6477431605d4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-CONVITE-010": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-010",
+      "titulo": "Aceitar convite",
+      "hash": "cb72813e4bdabef1",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-CONVITE-011": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-011",
+      "titulo": "Convite indisponível (expirado, usado, cancelado ou inexistente)",
+      "hash": "71b507842686a182",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-11-r09"
+    },
+    "RF:RF-IDF-CONVITE-012": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-012",
+      "titulo": "Convidado já é membro desta família",
+      "hash": "b52d45869f4bab82",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-CONVITE-013": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-013",
+      "titulo": "Convidado já é membro de outra família",
+      "hash": "4f1e765ed5786f58",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-CONVITE-014": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-014",
+      "titulo": "Convite de vínculo de conta Google a perfil de dependente",
+      "hash": "2d3affcc89ac0d87",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-CONVITE-015": {
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-015",
+      "titulo": "Compartilhar convite no web-app",
+      "hash": "963772ffc40c0887",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "CAP:convites": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-CONVITE",
+      "titulo": "convites",
+      "hash": "a773d3c2cf8df187",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r11"
+    },
+    "RF:RF-IDF-FAMILIA-001": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-001",
+      "titulo": "Criar a primeira família",
+      "hash": "4f9836560aef912a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-FAMILIA-002": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-002",
+      "titulo": "Tela Família (gerenciar membros)",
+      "hash": "a52c7f3a95255203",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r11"
+    },
+    "RF:RF-IDF-FAMILIA-003": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-003",
+      "titulo": "Nome da família",
+      "hash": "aad9e31a5b813d15",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-FAMILIA-004": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-004",
+      "titulo": "Promover membro a administrador",
+      "hash": "d19ad08fea0d77c8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-FAMILIA-005": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-005",
+      "titulo": "Deixar de ser administrador (rebaixar)",
+      "hash": "0c05ec1e179069c8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-FAMILIA-006": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-006",
+      "titulo": "Remover membro adulto",
+      "hash": "1f73b0ff5b8ddaac",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-FAMILIA-007": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-007",
+      "titulo": "Remover perfil de dependente",
+      "hash": "1cd8dd722e264637",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "RF:RF-IDF-FAMILIA-008": {
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-008",
+      "titulo": "Sair da família (item no perfil, ao lado de \"Excluir conta\", `RF-IDF-AUTH-010`)",
+      "hash": "119ecb71f477d9e7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "CAP:gestao-de-familia": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-FAMILIA",
+      "titulo": "gestao-de-familia",
+      "hash": "1411a135e384ba56",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r11"
+    },
+    "RF:RF-IDF-TESTE-001": {
+      "tipo": "RF",
+      "id": "RF-IDF-TESTE-001",
+      "titulo": "Criar conta de teste por API",
+      "hash": "cbd229a92a18fcc6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r17"
+    },
+    "RF:RF-IDF-TESTE-002": {
+      "tipo": "RF",
+      "id": "RF-IDF-TESTE-002",
+      "titulo": "Conta de teste entra pelo login de e-mail e senha do produto",
+      "hash": "9f7ea67914668eb4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "RF:RF-IDF-TESTE-003": {
+      "tipo": "RF",
+      "id": "RF-IDF-TESTE-003",
+      "titulo": "Contas de teste só em dev e só com o toggle ligado",
+      "hash": "f0746fc9fd6017b4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "RF:RF-IDF-TESTE-004": {
+      "tipo": "RF",
+      "id": "RF-IDF-TESTE-004",
+      "titulo": "Apagar contas de teste",
+      "hash": "5e379d3a4852e6e0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r17"
+    },
+    "CAP:login-de-teste": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-TESTE",
+      "titulo": "login-de-teste",
+      "hash": "900c191d1c0fec63",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "RF:RF-IDF-SOBRE-001": {
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-001",
+      "titulo": "Link \"Sobre o app\" na tela Família",
+      "hash": "1251bf011d860e52",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r13"
+    },
+    "RF:RF-IDF-SOBRE-002": {
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-002",
+      "titulo": "Tela Sobre o app",
+      "hash": "2992d877f875ea71",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r13"
+    },
+    "RF:RF-IDF-SOBRE-003": {
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-003",
+      "titulo": "Termos de Uso e Política de Privacidade a partir do app",
+      "hash": "95dcbc875741efb9",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r13"
+    },
+    "RF:RF-IDF-SOBRE-004": {
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-004",
+      "titulo": "Licenças de código aberto",
+      "hash": "226c8c52f7b67969",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r13"
+    },
+    "RF:RF-IDF-SOBRE-005": {
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-005",
+      "titulo": "Atribuições de dados e conteúdo",
+      "hash": "30317b9f1a811e27",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r13"
+    },
+    "RF:RF-IDF-SOBRE-006": {
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-006",
+      "titulo": "Perguntas frequentes sobre as funcionalidades",
+      "hash": "2682c33f36f96d6e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r13"
+    },
+    "CAP:sobre-o-app": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-SOBRE",
+      "titulo": "sobre-o-app",
+      "hash": "a9d8683ab10a7c50",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r13"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "hash": "92fa128b3502bc5d",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "ART:dados-de-exemplo": {
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos",
+      "hash": "c52561f604cd6733",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r15 de 00-compartilhado"
+    },
+    "CT:RF-IDF-SENHA-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-SENHA-001 · casos de teste",
+      "titulo": "Criar conta com e-mail e senha",
+      "hash": "c7f2f6f56448f55b",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "CT:RF-IDF-SENHA-002": {
+      "tipo": "CT",
+      "id": "RF-IDF-SENHA-002 · casos de teste",
+      "titulo": "Confirmar o e-mail com código",
+      "hash": "3cf562555ee39f91",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "CT:RF-IDF-SENHA-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-SENHA-003 · casos de teste",
+      "titulo": "Entrar com e-mail e senha",
+      "hash": "c5ab9a1d86d654bf",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "CT:RF-IDF-SENHA-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-SENHA-004 · casos de teste",
+      "titulo": "Esqueci minha senha",
+      "hash": "66033b0d084961c7",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "CT:RF-IDF-SENHA-005": {
+      "tipo": "CT",
+      "id": "RF-IDF-SENHA-005 · casos de teste",
+      "titulo": "Regras de senha",
+      "hash": "fe886e862d440ea4",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "CT:RF-IDF-SENHA-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-SENHA-006 · casos de teste",
+      "titulo": "Bloqueio por tentativas",
+      "hash": "bd8053025a2e30d5",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "CT:RF-IDF-SENHA-007": {
+      "tipo": "CT",
+      "id": "RF-IDF-SENHA-007 · casos de teste",
+      "titulo": "Trocar a senha no perfil",
+      "hash": "46d6db42b5e26999",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r26"
+    },
+    "CT:RF-IDF-SENHA-008": {
+      "tipo": "CT",
+      "id": "RF-IDF-SENHA-008 · casos de teste",
+      "titulo": "Mesmo e-mail com Google e com senha",
+      "hash": "a766ae8208438aa0",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "CT:RF-IDF-SENHA-009": {
+      "tipo": "CT",
+      "id": "RF-IDF-SENHA-009 · casos de teste",
+      "titulo": "Toggle no servidor e na interface, em dev e prod",
+      "hash": "2ee08b1ee5583aff",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "CT:RF-IDF-AUTH-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-001 · casos de teste",
+      "titulo": "Splash padrão do sistema operacional",
+      "hash": "02b851517e18cd42",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e"
+    },
+    "CT:RF-IDF-AUTH-002": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-002 · casos de teste",
+      "titulo": "Tela de introdução",
+      "hash": "829dc53662062400",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r22"
+    },
+    "CT:RF-IDF-AUTH-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-003 · casos de teste",
+      "titulo": "Entrar com conta Google",
+      "hash": "5611caa57b248db6",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r22"
+    },
+    "CT:RF-IDF-AUTH-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-004 · casos de teste",
+      "titulo": "Criação da conta no primeiro acesso",
+      "hash": "7a0c427c54d669ac",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r22"
+    },
+    "CT:RF-IDF-AUTH-005": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-005 · casos de teste",
+      "titulo": "Destino após o login",
+      "hash": "d84229ea8a16064c",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e"
+    },
+    "CT:RF-IDF-AUTH-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-006 · casos de teste",
+      "titulo": "Sessão mantida entre aberturas",
+      "hash": "5c0c30ab461e7328",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r23"
+    },
+    "CT:RF-IDF-AUTH-007": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-007 · casos de teste",
+      "titulo": "Login cancelado ou com falha",
+      "hash": "fe3c553db7c63878",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r22"
+    },
+    "CT:RF-IDF-AUTH-008": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-008 · casos de teste",
+      "titulo": "Sair da conta",
+      "hash": "caaf6399d2e8f395",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r22"
+    },
+    "CT:RF-IDF-AUTH-009": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-009 · casos de teste",
+      "titulo": "Login no web-app",
+      "hash": "bbe18b0f29f104ff",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r23"
+    },
+    "CT:RF-IDF-AUTH-010": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-010 · casos de teste",
+      "titulo": "Excluir conta (item \"Excluir conta\" no perfil)",
+      "hash": "0561a45d639ac79f",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r22"
+    },
+    "CT:RF-IDF-AUTH-011": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-011 · casos de teste",
+      "titulo": "Aceitar Termos de Uso e Política de Privacidade no primeiro acesso",
+      "hash": "e24f44d1d2c176cf",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r22"
+    },
+    "CT:RF-IDF-MEMBRO-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-001 · casos de teste",
+      "titulo": "Adicionar dependente (com aviso ao marcar \"dependente\", proposto)",
+      "hash": "ef80cb619403b594",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-MEMBRO-002": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-002 · casos de teste",
+      "titulo": "Perfil do dependente",
+      "hash": "4a4cc2501e640a0f",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r25"
+    },
+    "CT:RF-IDF-MEMBRO-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-003 · casos de teste",
+      "titulo": "Autonomia total do responsável sobre os dados do dependente",
+      "hash": "a121719a1257fb1c",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r22"
+    },
+    "CT:RF-IDF-MEMBRO-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-004 · casos de teste",
+      "titulo": "Conta Google opcional do dependente",
+      "hash": "6b328cc77642a866",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-MEMBRO-005": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-005 · casos de teste",
+      "titulo": "Uso do app pelo dependente com conta vinculada",
+      "hash": "c571eb8c379f6b14",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-MEMBRO-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-006 · casos de teste",
+      "titulo": "Desvincular conta Google do dependente",
+      "hash": "bdb1e28c15f6b63b",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-MEMBRO-007": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-007 · casos de teste",
+      "titulo": "Converter perfil de dependente em adulto",
+      "hash": "56ae381579ca0dcf",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-MEMBRO-008": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-008 · casos de teste",
+      "titulo": "Perfil de membro adulto",
+      "hash": "0809e4dff5f309dc",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-IDF-MEMBRO-009": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-009 · casos de teste",
+      "titulo": "Editar nome de exibição",
+      "hash": "25b7a213db1d3f8d",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r22"
+    },
+    "CT:RF-IDF-MEMBRO-010": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-010 · casos de teste",
+      "titulo": "Ações conforme papel, em todos os canais",
+      "hash": "815aa960585b6c07",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-MEMBRO-011": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-011 · casos de teste",
+      "titulo": "Idioma do app escolhido pelo usuário",
+      "hash": "68453f2c72247e6a",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-IDF-MEMBRO-012": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-012 · casos de teste",
+      "titulo": "Unidades de medida do usuário (modos simples e granular)",
+      "hash": "59907a36ded65e1d",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-IDF-CONVITE-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-001 · casos de teste",
+      "titulo": "Adicionar membro: nome e \"É dependente\" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)",
+      "hash": "aa53cc7236f18bd2",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-CONVITE-002": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-002 · casos de teste",
+      "titulo": "Compartilhar convite pela folha nativa",
+      "hash": "4cdcdcde48ed40be",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-CONVITE-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-003 · casos de teste",
+      "titulo": "Membro pendente após compartilhar",
+      "hash": "b55ce755af99a7eb",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-CONVITE-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-004 · casos de teste",
+      "titulo": "Abertura do link (app instalado ou não)",
+      "hash": "5ffeeee371f19f49",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e"
+    },
+    "CT:RF-IDF-CONVITE-005": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-005 · casos de teste",
+      "titulo": "Validade e uso único do convite",
+      "hash": "b95de1b99ee9e7c3",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r22"
+    },
+    "CT:RF-IDF-CONVITE-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-006 · casos de teste",
+      "titulo": "Compartilhar de novo um convite pendente",
+      "hash": "1237205543228f14",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-CONVITE-007": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-007 · casos de teste",
+      "titulo": "Cancelar convite pendente",
+      "hash": "9309fb6b62ad5970",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e"
+    },
+    "CT:RF-IDF-CONVITE-008": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-008 · casos de teste",
+      "titulo": "Gerar novo convite após expirar",
+      "hash": "9718546ea09d55fa",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r22"
+    },
+    "CT:RF-IDF-CONVITE-009": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-009 · casos de teste",
+      "titulo": "Tela de aceite: convite válido",
+      "hash": "df8d826722c5e3b3",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e"
+    },
+    "CT:RF-IDF-CONVITE-010": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-010 · casos de teste",
+      "titulo": "Aceitar convite",
+      "hash": "1dc1ecde38eb06c2",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e"
+    },
+    "CT:RF-IDF-CONVITE-011": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-011 · casos de teste",
+      "titulo": "Convite indisponível (expirado, usado, cancelado ou inexistente)",
+      "hash": "a982c4eba6e055ae",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e"
+    },
+    "CT:RF-IDF-CONVITE-012": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-012 · casos de teste",
+      "titulo": "Convidado já é membro desta família",
+      "hash": "f833b03bfbe28cca",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r22"
+    },
+    "CT:RF-IDF-CONVITE-013": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-013 · casos de teste",
+      "titulo": "Convidado já é membro de outra família",
+      "hash": "5fd9559f35753c7e",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e"
+    },
+    "CT:RF-IDF-CONVITE-014": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-014 · casos de teste",
+      "titulo": "Convite de vínculo de conta Google a perfil de dependente",
+      "hash": "da187ef0167df438",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-CONVITE-015": {
+      "tipo": "CT",
+      "id": "RF-IDF-CONVITE-015 · casos de teste",
+      "titulo": "Compartilhar convite no web-app",
+      "hash": "b4e1ffaad4afcd41",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r22"
+    },
+    "CT:RF-IDF-FAMILIA-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-001 · casos de teste",
+      "titulo": "Criar a primeira família",
+      "hash": "194d5cf11cf34437",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e"
+    },
+    "CT:RF-IDF-FAMILIA-002": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-002 · casos de teste",
+      "titulo": "Tela Família (gerenciar membros)",
+      "hash": "73fc932d94ab406b",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-FAMILIA-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-003 · casos de teste",
+      "titulo": "Nome da família",
+      "hash": "b23770bddc97a8dd",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-FAMILIA-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-004 · casos de teste",
+      "titulo": "Promover membro a administrador",
+      "hash": "604324754249790f",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-FAMILIA-005": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-005 · casos de teste",
+      "titulo": "Deixar de ser administrador (rebaixar)",
+      "hash": "113c2dd7b6b96e02",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-FAMILIA-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-006 · casos de teste",
+      "titulo": "Remover membro adulto",
+      "hash": "c833ae399ab75a15",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-FAMILIA-007": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-007 · casos de teste",
+      "titulo": "Remover perfil de dependente",
+      "hash": "e123443d710445d9",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r22"
+    },
+    "CT:RF-IDF-FAMILIA-008": {
+      "tipo": "CT",
+      "id": "RF-IDF-FAMILIA-008 · casos de teste",
+      "titulo": "Sair da família (item no perfil, ao lado de \"Excluir conta\", `RF-IDF-AUTH-010`)",
+      "hash": "ea2ae4f1aae75e31",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-casos-do-iphone"
+    },
+    "CT:RF-IDF-TESTE-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-TESTE-001 · casos de teste",
+      "titulo": "Criar conta de teste por API",
+      "hash": "7a0d8cde2e797d10",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r19"
+    },
+    "CT:RF-IDF-TESTE-002": {
+      "tipo": "CT",
+      "id": "RF-IDF-TESTE-002 · casos de teste",
+      "titulo": "Conta de teste entra pelo login de e-mail e senha do produto",
+      "hash": "9081fe2b38996c01",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "CT:RF-IDF-TESTE-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-TESTE-003 · casos de teste",
+      "titulo": "Contas de teste só em dev e só com o toggle ligado",
+      "hash": "424aba8caa5d77e9",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "CT:RF-IDF-TESTE-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-TESTE-004 · casos de teste",
+      "titulo": "Apagar contas de teste",
+      "hash": "398534801d5d2610",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r19"
+    },
+    "CT:RF-IDF-SOBRE-001": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-001 · casos de teste",
+      "titulo": "Link \"Sobre o app\" na tela Família",
+      "hash": "c3bbacd4fe488de4",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r19"
+    },
+    "CT:RF-IDF-SOBRE-002": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-002 · casos de teste",
+      "titulo": "Tela Sobre o app",
+      "hash": "26f08ef5e3998199",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r19"
+    },
+    "CT:RF-IDF-SOBRE-003": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-003 · casos de teste",
+      "titulo": "Termos de Uso e Política de Privacidade a partir do app",
+      "hash": "9299dc1cc1801b34",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e"
+    },
+    "CT:RF-IDF-SOBRE-004": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-004 · casos de teste",
+      "titulo": "Licenças de código aberto",
+      "hash": "b455494f1046051c",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r19"
+    },
+    "CT:RF-IDF-SOBRE-005": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-005 · casos de teste",
+      "titulo": "Atribuições de dados e conteúdo",
+      "hash": "59b0f124c84cc3fc",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r19"
+    },
+    "CT:RF-IDF-SOBRE-006": {
+      "tipo": "CT",
+      "id": "RF-IDF-SOBRE-006 · casos de teste",
+      "titulo": "Perguntas frequentes sobre as funcionalidades",
+      "hash": "0a2fe75dfd30807c",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-sobre-no-web"
+    },
+    "TELA:identidade-e-familia/AceitarConvite": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/AceitarConvite",
+      "titulo": "11. Aceitar convite (app ou web-app)",
+      "hash": "8e8304c384f8a8a0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r26"
+    },
+    "TELA:identidade-e-familia/CodigoEmail": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/CodigoEmail",
+      "titulo": "17. Código por e-mail (confirmar o e-mail ou criar nova senha)",
+      "hash": "f2a4c098c5e770ff",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r26"
+    },
+    "TELA:identidade-e-familia/Compartilhar": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Compartilhar",
+      "titulo": "5. Marcador da folha nativa; \"Copiar link\" no web-app",
+      "hash": "e72db56ee8751372",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-11-r05"
+    },
+    "TELA:identidade-e-familia/Convite": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Convite",
+      "titulo": "4. Adicionar membro (Nome + \"É dependente\")",
+      "hash": "fdbc3a887738c487",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r11"
+    },
+    "TELA:identidade-e-familia/ConviteWeb": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/ConviteWeb",
+      "titulo": "10. `my-family-pal.com/invite/{token}` aberto sem o app",
+      "hash": "7fa3b59ca508a76b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-11-r10"
+    },
+    "TELA:identidade-e-familia/CriarConta": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/CriarConta",
+      "titulo": "16. Criar conta com e-mail e senha",
+      "hash": "745131750beb544f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r26"
+    },
+    "TELA:identidade-e-familia/CriarFamilia": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/CriarFamilia",
+      "titulo": "2. Criar sua família (quem entra sem convite)",
+      "hash": "1cebb4dac0faaf0d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "TELA:identidade-e-familia/Dependente": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Dependente",
+      "titulo": "8. Perfil de dependente",
+      "hash": "b95613b41e591c9c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "TELA:identidade-e-familia/EsqueciSenha": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/EsqueciSenha",
+      "titulo": "18. Esqueci minha senha",
+      "hash": "accb4a3b42f5e1b3",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r26"
+    },
+    "TELA:identidade-e-familia/Familia": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Familia",
+      "titulo": "3. Família: lista de membros",
+      "hash": "c992c05b7a94ade2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r21"
+    },
+    "TELA:identidade-e-familia/FamiliaAdaptativa": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/FamiliaAdaptativa",
+      "titulo": "9. Família adaptativa: TabBar → NavigationRail → lista-detalhe",
+      "hash": "3d590b9bc39dff4b",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "TELA:identidade-e-familia/InicioDependente": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/InicioDependente",
+      "titulo": "13. Início do dependente com conta vinculada",
+      "hash": "775ed4c2e0026749",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r13"
+    },
+    "TELA:identidade-e-familia/Login": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Login",
+      "titulo": "1. Introdução e login Google",
+      "hash": "5671854831596d38",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "TELA:identidade-e-familia/LoginComSenha": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/LoginComSenha",
+      "titulo": "15. Introdução e login, com e-mail e senha ligado",
+      "hash": "e28487b56b3a69eb",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r26"
+    },
+    "TELA:identidade-e-familia/MembroPendente": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/MembroPendente",
+      "titulo": "6. Detalhe do membro pendente",
+      "hash": "21453ae31220c328",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-11-r06"
+    },
+    "TELA:identidade-e-familia/PerfilAdulto": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/PerfilAdulto",
+      "titulo": "7. Perfil de adulto (de outro e o próprio)",
+      "hash": "96312a1f7801c171",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "TELA:identidade-e-familia/SobreApp": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/SobreApp",
+      "titulo": "14. Sobre o app",
+      "hash": "65fa328c165cfe67",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r18"
+    },
+    "TELA:identidade-e-familia/Termos": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Termos",
+      "titulo": "12. Termos de Uso e Política de Privacidade",
+      "hash": "8e122878645c8ee7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "TELA:identidade-e-familia/TrocarSenha": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/TrocarSenha",
+      "titulo": "19. Trocar senha",
+      "hash": "1f41efc2dce10731",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r26"
+    },
+    "FLUXO:identidade-e-familia/01-entrada": {
+      "tipo": "FLUXO",
+      "id": "identidade-e-familia/01-entrada",
+      "titulo": "Fluxo 01. Entrada: splash, introdução, Google e início",
+      "hash": "478aeb6db7a07c68",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "FLUXO:identidade-e-familia/02-adicionar-membro-e-convidar": {
+      "tipo": "FLUXO",
+      "id": "identidade-e-familia/02-adicionar-membro-e-convidar",
+      "titulo": "Fluxo 02. Adicionar membro e compartilhar convite",
+      "hash": "4c52b2b7b395e6e6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r11"
+    },
+    "FLUXO:identidade-e-familia/03-aceitar-convite": {
+      "tipo": "FLUXO",
+      "id": "identidade-e-familia/03-aceitar-convite",
+      "titulo": "Fluxo 03. Aceitar convite pelo link",
+      "hash": "d0a130564255ab73",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "FLUXO:identidade-e-familia/04-perfil-sair-e-excluir-conta": {
+      "tipo": "FLUXO",
+      "id": "identidade-e-familia/04-perfil-sair-e-excluir-conta",
+      "titulo": "Fluxo 04. Perfil próprio: sair da família e excluir conta",
+      "hash": "44ea7df83fd70f6b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "COMP:Accordion": {
+      "tipo": "COMP",
+      "id": "Accordion",
+      "titulo": "Accordion",
+      "hash": "ceea928c8d42482f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r13"
+    },
+    "COMP:ActionDock": {
+      "tipo": "COMP",
+      "id": "ActionDock",
+      "titulo": "ActionDock",
+      "hash": "d67f7589857e9fd0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado"
+    },
+    "COMP:Avatar": {
+      "tipo": "COMP",
+      "id": "Avatar",
+      "titulo": "Avatar",
+      "hash": "6401c9f0d21fa338",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Badge": {
+      "tipo": "COMP",
+      "id": "Badge",
+      "titulo": "Badge",
+      "hash": "ee6d5a9ea892e214",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Banner": {
+      "tipo": "COMP",
+      "id": "Banner",
+      "titulo": "Banner",
+      "hash": "ccded58ba9b878c6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Button": {
+      "tipo": "COMP",
+      "id": "Button",
+      "titulo": "Button",
+      "hash": "14619664fcc3d575",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Card": {
+      "tipo": "COMP",
+      "id": "Card",
+      "titulo": "Card",
+      "hash": "45548f5420e11dbb",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "COMP:Checkbox": {
+      "tipo": "COMP",
+      "id": "Checkbox",
+      "titulo": "Checkbox",
+      "hash": "ea5728feccf3b51b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:EmptyState": {
+      "tipo": "COMP",
+      "id": "EmptyState",
+      "titulo": "EmptyState",
+      "hash": "e81b481a75b072a7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "COMP:Field": {
+      "tipo": "COMP",
+      "id": "Field",
+      "titulo": "Field",
+      "hash": "d52ff7b13a7cc200",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "COMP:IconButton": {
+      "tipo": "COMP",
+      "id": "IconButton",
+      "titulo": "IconButton",
+      "hash": "9f61e15a74322502",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:ListItem": {
+      "tipo": "COMP",
+      "id": "ListItem",
+      "titulo": "ListItem (e MemberRow)",
+      "hash": "e28783b7588ad6d2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:NavigationRail": {
+      "tipo": "COMP",
+      "id": "NavigationRail",
+      "titulo": "NavigationRail",
+      "hash": "6018bfc482d1154d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r15 de 00-compartilhado"
+    },
+    "COMP:ProgressBar": {
+      "tipo": "COMP",
+      "id": "ProgressBar",
+      "titulo": "ProgressBar (MacroBar e Spinner)",
+      "hash": "0eee6fe36a1ffd6d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:SegmentedControl": {
+      "tipo": "COMP",
+      "id": "SegmentedControl",
+      "titulo": "SegmentedControl (e Tabs)",
+      "hash": "7abe6fd2d73d2460",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "COMP:Sheet": {
+      "tipo": "COMP",
+      "id": "Sheet",
+      "titulo": "Sheet (e Dialog)",
+      "hash": "3bc0c698c67722db",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado"
+    },
+    "COMP:Snackbar": {
+      "tipo": "COMP",
+      "id": "Snackbar",
+      "titulo": "Snackbar (toast)",
+      "hash": "40edabe787a2d1cc",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "COMP:TabBar": {
+      "tipo": "COMP",
+      "id": "TabBar",
+      "titulo": "TabBar",
+      "hash": "09a5d97222cbf08e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "COMP:TopBar": {
+      "tipo": "COMP",
+      "id": "TopBar",
+      "titulo": "TopBar (AppBar)",
+      "hash": "b587f4f3dccd38b7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "ADR:ADR-0003": {
+      "tipo": "ADR",
+      "id": "ADR-0003",
+      "titulo": "Domínio `my-family-pal.com` e roteamento por path no CloudFront",
+      "hash": "f56601d9edb581ee",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "ADR:ADR-0013": {
+      "tipo": "ADR",
+      "id": "ADR-0013",
+      "titulo": "Feature toggles",
+      "hash": "f11f46951750b552",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "ADR:ADR-0015": {
+      "tipo": "ADR",
+      "id": "ADR-0015",
+      "titulo": "Identidade com Amazon Cognito, Google federado e claims de família",
+      "hash": "d26bb51bf8abee9c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "ADR:ADR-0017": {
+      "tipo": "ADR",
+      "id": "ADR-0017",
+      "titulo": "O assistente age com as capacidades do usuário (repasse do token no MVP)",
+      "hash": "8cf4ba2b1949b3f1",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0018": {
+      "tipo": "ADR",
+      "id": "ADR-0018",
+      "titulo": "Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema",
+      "hash": "c9a5e832254b1b6c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0019": {
+      "tipo": "ADR",
+      "id": "ADR-0019",
+      "titulo": "Eventos com EventBridge + SQS e outbox via DynamoDB Streams e EventBridge Pipes",
+      "hash": "3445c5f3111ef1b6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "ADR:ADR-0020": {
+      "tipo": "ADR",
+      "id": "ADR-0020",
+      "titulo": "Persistência: DynamoDB on-demand, tabelas por serviço, estado atual + outbox, chave por família",
+      "hash": "d9ce57425f441f86",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "ADR:ADR-0022": {
+      "tipo": "ADR",
+      "id": "ADR-0022",
+      "titulo": "Apps mobile nativos: Kotlin/Compose (minSdk 30) e Swift/SwiftUI (iOS 26), adaptativos",
+      "hash": "58ce35aa93eecab0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "ADR:ADR-0023": {
+      "tipo": "ADR",
+      "id": "ADR-0023",
+      "titulo": "Convites por link universal, share nativo e deferred deep link sem terceiros",
+      "hash": "7bfdd8d508d276e8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "ADR:ADR-0026": {
+      "tipo": "ADR",
+      "id": "ADR-0026",
+      "titulo": "Componentes nativos de cada plataforma, tematizados pelos tokens",
+      "hash": "e7536d6602448f31",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02"
+    },
+    "ADR:ADR-0029": {
+      "tipo": "ADR",
+      "id": "ADR-0029",
+      "titulo": "Iconografia única (Lucide) e fontes empacotadas (DM Sans e Fraunces)",
+      "hash": "f33d6c0acfae29b5",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (status `aprovado` no documento)"
+    },
+    "ADR:ADR-0032": {
+      "tipo": "ADR",
+      "id": "ADR-0032",
+      "titulo": "Frontends web: React 19.3.1 em Node 26.14.0, arquitetura hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2",
+      "hash": "07d4d751f4d7dd6c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "ADR:ADR-0041": {
+      "tipo": "ADR",
+      "id": "ADR-0041",
+      "titulo": "Token de convite guardado também cifrado com uma chave KMS do serviço, para compartilhar de novo o mesmo link",
+      "hash": "3c3fdbd80d5731d1",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (status `aprovado` no documento)"
+    },
+    "ADR:ADR-0043": {
+      "tipo": "ADR",
+      "id": "ADR-0043",
+      "titulo": "Auditoria de desenvolvimento por RF: um relatório holístico por módulo, com mídias fora do git",
+      "hash": "a009880ae6c19c52",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "ADR:ADR-0044": {
+      "tipo": "ADR",
+      "id": "ADR-0044",
+      "titulo": "Auditoria de desenvolvimento como portão antes do PR, evidências móveis automatizadas (testes de captura nativos e Maestro) e aderência ao design",
+      "hash": "9eab63d65f524693",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (status `aprovado` no documento)"
+    },
+    "ADR:ADR-0046": {
+      "tipo": "ADR",
+      "id": "ADR-0046",
+      "titulo": "Catálogo base de alimentos: cópia própria e versionada, USDA FoodData Central e Open Food Facts (banco separado sob ODbL)",
+      "hash": "7762de22c1f0254f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r03 de 02-alimentacao"
+    },
+    "ADR:ADR-0051": {
+      "tipo": "ADR",
+      "id": "ADR-0051",
+      "titulo": "Variantes `mock`, `dev` e `prod` nos apps nativos: adaptadores simulados fora do binário de dev e prod",
+      "hash": "1bbf4d280b60c18a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (status `aprovado` no documento)"
+    },
+    "ADR:ADR-0066": {
+      "tipo": "ADR",
+      "id": "ADR-0066",
+      "titulo": "E2E caixa preta contra o ambiente real e login de teste por e-mail e senha",
+      "hash": "ab8712001599f882",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "ADR:ADR-0068": {
+      "tipo": "ADR",
+      "id": "ADR-0068",
+      "titulo": "Lista de licenças de código aberto gerada no build de cada app",
+      "hash": "2299f420d98fc958",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r18"
+    },
+    "ADR:ADR-0070": {
+      "tipo": "ADR",
+      "id": "ADR-0070",
+      "titulo": "Preferências do membro no servidor",
+      "hash": "a8c6bd9681fbd43e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r07 de 07-inicio"
+    },
+    "ADR:ADR-0071": {
+      "tipo": "ADR",
+      "id": "ADR-0071",
+      "titulo": "Login por e-mail e senha do produto, atrás de toggle, a partir do login de teste",
+      "hash": "6f6ed1162b2a49e5",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24"
+    },
+    "ADR:ADR-0082": {
+      "tipo": "ADR",
+      "id": "ADR-0082",
+      "titulo": "Idioma e unidades nas preferências do membro",
+      "hash": "3e0636763633ff28",
+      "status_doc": "proposto",
+      "resolvido": ""
+    }
+  }
+}

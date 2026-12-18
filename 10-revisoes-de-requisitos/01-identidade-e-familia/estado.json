@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-17T10:49:01",
+  "atualizado": "2026-12-17T20:48:28",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -7619,6 +7619,12 @@
       "aprovados": 13,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-17-r27",
+      "gerada_em": "2026-12-17T20:48:19",
+      "itens": 235,
+      "registrada_em": null
     }
   ],
   "auditorias": [
@@ -7697,6 +7703,27 @@
         "ART": 2,
         "CT": 63,
         "TELA": 19,
+        "FLUXO": 4,
+        "COMP": 18,
+        "ADR": 20
+      }
+    },
+    {
+      "data": "2026-12-17",
+      "gerado_em": "2026-12-17T20:48:16",
+      "total_rf": 65,
+      "prontos": 35,
+      "percentual": 53.8,
+      "bloqueios": 15,
+      "arquivo": "2026-12-17-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 24,
+        "RF": 62,
+        "CAP": 6,
+        "ART": 1,
+        "CT": 62,
+        "TELA": 17,
         "FLUXO": 4,
         "COMP": 18,
         "ADR": 20

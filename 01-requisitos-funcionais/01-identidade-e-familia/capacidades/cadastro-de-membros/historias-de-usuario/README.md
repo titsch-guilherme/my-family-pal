@@ -238,18 +238,31 @@ Cenário: Sem transição automática
 
 **Como** membro, **quero** ver o perfil de um adulto da família, **para** saber o papel dele e, como administrador, gerenciá-lo.
 
-- Regras: `RN-IDF-MEMBRO-011`, `RN-IDF-MEMBRO-012`.
+- Regras: `RN-IDF-MEMBRO-011`, `RN-IDF-MEMBRO-012`, `RN-IDF-MEMBRO-014` (zona de perigo, acrescentada na r27 pelo pedido `BL-IDF-PERFIL-01`).
 
 ```gherkin
 Cenário: Administrador abre perfil de adulto
   Dado que o administrador abre o perfil de "Marina"
   Então vê avatar, nome, papel e status
   E, como adulto, pode ver e editar as informações dele nos módulos de alimentação e saúde (metas, treinos, objetivos, progresso, medidas), sem pedir permissão (decidido em 2026-12-07, PQ-028 e PQ-144)
-  E vê as ações "Tornar administrador" ou "Remover papel de administrador" e "Remover da família"
+  E vê a ação "Tornar administrador" ou "Remover papel de administrador"
+  E vê "Remover da família" na zona de perigo, no fim da tela
 
 Cenário: Usuário abre o próprio perfil
   Dado que o usuário abre o próprio perfil
-  Então vê nome, e-mail da conta Google, papel e as ações "Editar nome", "Sair da família", "Sair da conta" e "Excluir conta" (decidido em 2026-12-07, PQ-030; `RF-IDF-AUTH-010`)
+  Então vê nome, e-mail da conta, papel e as ações "Editar nome" e "Sair da conta" (decidido em 2026-12-07, PQ-030; `RF-IDF-AUTH-010`)
+  E vê a seção "Preferências", com "Idioma", "Unidades" e "Personalizar navegação" (RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012, RF-APP-NAV-010)
+  E vê "Sair da família" e "Excluir conta" na zona de perigo, no fim da tela
+
+Cenário: Zona de perigo separa as ações que apagam ou tiram o acesso
+  Dado que o perfil mostra pelo menos uma ação destrutiva
+  Então essas ações ficam juntas numa seção "Zona de perigo", depois de todas as outras seções
+  E a seção tem o título na cor de perigo e, abaixo de cada ação, uma linha que diz o que ela apaga ou tira
+  E a confirmação de cada ação continua a mesma (diálogo simples ou reforçado)
+
+Cenário: Perfil sem ação destrutiva não mostra a zona
+  Dado que um Membro abre o perfil de outro adulto
+  Então a tela não mostra a seção "Zona de perigo"
 ```
 
 **Casos de teste**
@@ -258,6 +271,8 @@ Cenário: Usuário abre o próprio perfil
 |---|---|---|---|---|
 | C01 Administrador abre perfil de adulto | id-fam | web | and, ios, web | and, ios, web |
 | C02 Usuário abre o próprio perfil | id-fam | web | and, ios, web | and, ios, web |
+| C03 Zona de perigo separa as ações que apagam ou tiram o acesso | — | and, ios, web | and, ios, web | and, ios, web |
+| C04 Perfil sem ação destrutiva não mostra a zona | — | and, ios, web | and, ios, web | — |
 
 ### RF-IDF-MEMBRO-009 — Editar nome de exibição
 
@@ -317,3 +332,112 @@ Cenário: Mesma regra no assistente
 | C02 Servidor recusa mesmo sem a interface | agente, id-fam | and, ios | — | web | nos celulares, pede dois aparelhos ao mesmo tempo |
 | C03 Mesma regra no assistente | agente, id-fam | — | — | and, ios, web | — |
 
+
+## Preferências do usuário
+
+Acrescentadas na rodada r27 (2026-12-18), pelos pedidos `BL-IDF-IDIOMA-01` e `BL-IDF-UNIDADES-01` da primeira rodada de feedbacks (CFG-01 e CFG-02). As preferências são da **conta** de quem usa o app, guardadas no servidor (ADR-0070 e ADR-0082), e valem para tudo o que essa pessoa vê, inclusive os dados de outros membros.
+
+### RF-IDF-MEMBRO-011 — Idioma do app escolhido pelo usuário
+
+**Como** usuário, **quero** escolher o idioma do app independente do idioma do aparelho, **para** usar o app em português num celular em inglês, ou o contrário.
+
+- Origem: pedido do responsável (`BL-IDF-IDIOMA-01`, CFG-02). Regras: `RN-IDF-MEMBRO-015`, `RN-IDF-MEMBRO-016`. ADR-0082 (campo `language`). RNF: `RNF-I18N-001`, `RNF-I18N-003`, `RNF-I18N-005`.
+
+```gherkin
+Cenário: Padrão é o idioma do sistema
+  Dado que o usuário nunca escolheu um idioma
+  Então o app aparece no idioma do aparelho (ou do navegador), se for en-US ou pt-BR
+  E em en-US se o idioma do aparelho for outro
+
+Cenário: Escolher o idioma no Android e no web
+  Dado que o usuário está no Android ou no web-app
+  Quando ele abre "Seu perfil > Preferências > Idioma" e escolhe "Português (Brasil)"
+  Então o app passa a mostrar os textos, as datas e os números em pt-BR, sem sair da tela
+  E a escolha é guardada na conta
+
+Cenário: Escolher o idioma no iPhone
+  Dado que o usuário está no iPhone
+  Quando ele toca em "Seu perfil > Preferências > Idioma"
+  Então o app abre os Ajustes do sistema na página do My Family Pal, onde o idioma do app é escolhido
+  E, de volta ao app, ele aparece no idioma escolhido lá
+
+Cenário: Escolha vale nos outros aparelhos que não têm escolha própria
+  Dado que o usuário escolheu "Português (Brasil)" no web-app
+  Quando ele entra no Android, num aparelho em que nunca escolheu idioma
+  Então o Android passa a usar pt-BR
+
+Cenário: Voltar ao idioma do sistema
+  Dado que o usuário tinha escolhido um idioma
+  Quando ele escolhe "Idioma do sistema"
+  Então o app volta a seguir o idioma do aparelho ou do navegador
+
+Cenário: Assistente responde no idioma escolhido
+  Dado que o usuário escolheu "Português (Brasil)"
+  Quando ele escreve ao assistente sem indicar idioma
+  Então o assistente responde em pt-BR (RNF-I18N-005)
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Padrão é o idioma do sistema | and, ios, web | — | — | — | — |
+| C02 Escolher o idioma no Android e no web | id-fam, and, web | and, web | and, web | and, web | — |
+| C03 Escolher o idioma no iPhone | ios | ios | ios | — | os Ajustes do sistema ficam fora do app: o E2E não alcança |
+| C04 Escolha vale nos outros aparelhos que não têm escolha própria | id-fam, and, web | — | — | and, web | duas plataformas com a mesma conta de teste |
+| C05 Voltar ao idioma do sistema | and, web | and, web | — | — | — |
+| C06 Assistente responde no idioma escolhido | agente | — | — | — | sinal `SIN-IA-12` na telemetria |
+
+### RF-IDF-MEMBRO-012 — Unidades de medida do usuário
+
+**Como** usuário, **quero** escolher em que unidades vejo e registro pesos, medidas, cargas e alimentos, **para** usar as unidades a que estou acostumado em cada coisa. Exemplo do responsável: mora nos EUA e é brasileiro; mede o corpo em cm e o peso em kg, mas registra as cargas da academia em lb.
+
+- Origem: pedido do responsável (`BL-IDF-UNIDADES-01`, CFG-01; PQ-147, PQ-206). Regras: `RN-IDF-MEMBRO-017`, `RN-IDF-MEMBRO-018`, `RN-IDF-MEMBRO-019`. ADR-0082 (campo `units`). RNF: `RNF-I18N-008`.
+
+```gherkin
+Cenário: Padrão segue o idioma
+  Dado que o usuário nunca escolheu unidades
+  Então ele vê o sistema Imperial (EUA) se o idioma do app for en-US
+  E o sistema Internacional se o idioma do app for pt-BR
+
+Cenário: Modo simples
+  Dado que o usuário abre "Seu perfil > Preferências > Unidades"
+  Quando ele escolhe "Internacional (kg, cm, g)"
+  Então todos os grupos passam a usar kg, cm e g/ml
+  E a escolha é guardada na conta e vale em todos os aparelhos
+
+Cenário: Modo granular
+  Dado que o usuário está em "Unidades"
+  Quando ele escolhe "Personalizar por tipo de medida"
+  E escolhe kg para "Peso corporal", cm para "Medidas do corpo", lb para "Carga dos treinos" e g para "Alimentos"
+  Então cada tela do app mostra e recebe os valores na unidade do grupo dela
+  E a tela de Unidades mostra "Personalizado" no lugar do sistema escolhido
+
+Cenário: Mudar a unidade não muda o valor guardado
+  Dado que o usuário registrou uma carga de 20 kg
+  Quando ele passa "Carga dos treinos" para lb
+  Então a carga aparece como 44,09 lb
+  E o valor guardado continua 20 kg
+
+Cenário: Ida e volta sem perda
+  Dado que o usuário usa lb na carga dos treinos
+  Quando ele registra 45 lb
+  Então o app guarda o valor em kg com duas casas
+  E a mesma série volta a aparecer como 45 lb
+
+Cenário: Unidade vale para os dados de outros membros
+  Dado que o usuário usa lb no peso corporal
+  Quando ele abre o progresso da Marina, que usa kg
+  Então ele vê o peso da Marina em lb
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Padrão segue o idioma | and, ios, web | — | — | — | — |
+| C02 Modo simples | id-fam, and, ios, web | and, ios, web | and, ios, web | and, ios, web | — |
+| C03 Modo granular | and, ios, web | and, ios, web | and, ios, web | and, ios, web | — |
+| C04 Mudar a unidade não muda o valor guardado | and, ios, web | — | — | and, ios, web | a carga só aparece em lb depois da conversão no módulo 03 |
+| C05 Ida e volta sem perda | and, ios, web | — | — | — | — |
+| C06 Unidade vale para os dados de outros membros | and, ios, web | — | — | — | — |

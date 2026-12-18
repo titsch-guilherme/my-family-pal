@@ -3,7 +3,7 @@ id: UA-IDF-MEMBRO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros, 01-requisitos-funcionais/04-assistente-ia]
 afeta: [api-agente]
-atualizado: 2026-12-07
+atualizado: 2026-12-18
 ---
 
 # uso-via-assistente — cadastro-de-membros
@@ -21,6 +21,8 @@ As permissões do assistente são as da matriz `RN-IDF-MEMBRO-012`, aplicadas ao
 | `unlink_dependent_account` | command | Desvincula a conta Google do dependente | responsável pelo dependente | simples | RF-IDF-MEMBRO-006 |
 | `convert_dependent_to_adult` | command | Converte perfil de dependente em adulto | responsável pelo dependente | reforçada | RF-IDF-MEMBRO-007 |
 
+Também não há ferramenta para o idioma e as unidades (`RF-IDF-MEMBRO-011` e `-012`): `CMD-UpdateMyPreferences` não é exposto ao assistente (ADR-0070 §5, ADR-0082 §4; IDF-P-29). O assistente responde no idioma escolhido (`RN-IDF-MEMBRO-015`) e mostra pesos, medidas, cargas e alimentos nas unidades do usuário do chat (`RN-IDF-MEMBRO-018`).
+
 Não há ferramenta para excluir conta (`delete_account` é só pela interface, `RF-IDF-AUTH-010`). O convite de vínculo (`create_dependent_link_invite`) está em `convites`. Ferramentas dos módulos 02 e 03 que recebem um membro-alvo (ex.: metas de macros da Lia) seguem `RN-IDF-MEMBRO-005`.
 
 ## Exemplos de pedidos
@@ -33,6 +35,8 @@ Não há ferramenta para excluir conta (`delete_account` é só pela interface, 
 | "Coloca a meta de proteína da Jessica em 120 g" | Adulto pedindo sobre outro adulto: usa a ferramenta de metas do módulo 02 com o membro-alvo Jessica, sem restrição (decidido em 2026-12-07, PQ-028). |
 | "Exclui minha conta" | O assistente não executa: explica que a exclusão é feita em Perfil > Excluir conta, com reautenticação (`RF-IDF-AUTH-010`; PQ-030, PQ-041). |
 | "Muda meu nome para Pedro Henrique" | `update_member_name` no próprio membro. |
+| "Quero ver as cargas em libras" | O assistente não muda a preferência: explica que é em Perfil > Preferências > Unidades e oferece o atalho para a tela (IDF-P-29). |
+| "Fala comigo em português" | Responde em pt-BR a partir dali, sem mudar o idioma do app, e diz que o idioma do app é escolhido em Perfil > Preferências > Idioma. |
 | "Tira a conta do Google da Lia" | Confirmação simples e `unlink_dependent_account`. |
 | "A Lia fez 18 anos, transforma em adulta" | Confirmação reforçada explicando a perda de gestão e a irreversibilidade; `convert_dependent_to_adult`. Se não houver conta vinculada, explica que é preciso vincular antes. |
 
@@ -72,4 +76,9 @@ Cenário: Dependente com conta tenta alterar a meta de outro membro
   Quando ela pede "aumenta a meta de proteína do papai"
   Então nenhuma alteração é feita
   E o assistente explica que ela só altera os próprios dados
+
+Cenário: Assistente mostra valores nas unidades de quem pergunta (r27)
+  Dado que o usuário do chat usa lb na "Carga dos treinos"
+  Quando ele pergunta "qual foi minha maior carga no supino?"
+  Então o assistente responde em lb, convertendo o valor guardado em kg
 ```

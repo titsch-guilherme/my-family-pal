@@ -3,7 +3,7 @@ id: MOD-IDF
 status: aprovado
 deriva_de: [00-visao/proposta-de-valor, 00-visao/personas-e-jornadas, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, landing-page, api-agente, servico-identidade-familia]
-atualizado: 2026-12-13
+atualizado: 2026-12-18
 ---
 
 # 01-identidade-e-familia
@@ -112,3 +112,10 @@ Os itens 1 a 6 vêm dos "pontos em aberto" do protótipo `05-design/telas/identi
 | IDF-P-22 | Os textos dos e-mails do login por e-mail e senha (código de confirmação, código de nova senha e "Você já tem uma conta", en-US e pt-BR) estão bons? (PQ-341) | (decidido em 2026-12-14, IDF-P-22) Aprovar a proposta da seção "Textos dos e-mails" das regras de `autenticacao-email-senha`. | RF-IDF-SENHA-001, -002, -004 |
 | IDF-P-23 | O limite de 5 códigos por e-mail por hora vale também para "Reenviar código" e "Esqueci minha senha", que hoje vão direto ao Cognito? (PQ-342) | (decidido em 2026-12-14, IDF-P-23) Sim: passar os dois pelo serviço, com o mesmo contador e a mesma resposta exista ou não a conta, num PR curto antes de ligar em prod. | RF-IDF-SENHA-002, -004, -006 |
 | IDF-P-24 | O risco RISCO-029 (com o toggle desligado, a resposta ao login por senha revela se o e-mail tem conta de senha) fica aceito? | (decidido em 2026-12-14, IDF-P-24) Aceitar, com as mitigações descritas no registro de riscos. | RF-IDF-SENHA-009 |
+| IDF-P-25 | Onde ficam o idioma e as unidades, e de quem são? (PQ-395; responde PQ-208 e PQ-211) | [sugestão IDF-P-25] Numa seção "Preferências" do próprio perfil, junto de "Personalizar navegação", também para quem ainda não tem família. São da conta de quem usa o app, guardadas no servidor (ADR-0070 e ADR-0082), e valem para tudo o que ela vê, inclusive os dados de outros membros | `RF-IDF-MEMBRO-008`, `-011`, `-012`, `RN-IDF-MEMBRO-015`, `-018` |
+| IDF-P-26 | Como o iPhone troca o idioma, se a Apple só permite a troca nos Ajustes do sistema? (PQ-396) | [sugestão IDF-P-26] "Idioma" mostra o idioma atual e abre os Ajustes na página do app. O app envia à conta o idioma que estiver valendo, mas não aplica sozinho o idioma da conta. No Android e no web a troca é feita no app | `RF-IDF-MEMBRO-011`, `RN-IDF-MEMBRO-016` |
+| IDF-P-27 | Quais grupos o modo granular separa? (PQ-397) | [sugestão IDF-P-27] Quatro: peso corporal (kg ou lb), medidas do corpo (cm ou in, com a altura em ft e in), carga dos treinos (kg ou lb) e alimentos (g e ml, ou oz e fl oz). Energia fica em kcal e dobras cutâneas em mm | `RF-IDF-MEMBRO-012`, `RN-IDF-MEMBRO-017` |
+| IDF-P-28 | O dependente com conta vinculada escolhe idioma e unidades? (PQ-398) | [sugestão IDF-P-28] Não nesta fase: ele segue o idioma do aparelho e o padrão desse idioma, porque ainda não há uma tela de perfil própria do dependente. Fica no backlog | `RN-IDF-MEMBRO-012` (matriz) |
+| IDF-P-29 | O assistente muda o idioma e as unidades a pedido? (PQ-399) | [sugestão IDF-P-29] Não: `CMD-UpdateMyPreferences` continua fora do assistente (ADR-0070 §5). Ele explica onde mudar e oferece o atalho para a tela; responde no idioma da mensagem e mostra os valores nas unidades do usuário | `UA-IDF-MEMBRO` |
+| IDF-P-30 | O padrão de unidade segue o idioma: Imperial em en-US e Internacional em pt-BR? (PQ-206) | [sugestão IDF-P-30] Sim, até a pessoa escolher. Quem troca o idioma sem ter escolhido unidades passa a ver o padrão do novo idioma | `RN-IDF-MEMBRO-018` |
+| IDF-P-31 | No perfil de outro adulto, "Remover da família" também vai para a zona de perigo? (PQ-400) | [sugestão IDF-P-31] Sim: a mesma seção, no fim da tela, só para o administrador. "Remover papel de administrador" e "Sair da conta" ficam fora, porque não apagam nada | `RF-IDF-MEMBRO-008`, `RN-IDF-MEMBRO-014` |

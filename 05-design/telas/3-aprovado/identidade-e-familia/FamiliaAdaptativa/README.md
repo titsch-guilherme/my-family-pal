@@ -5,8 +5,9 @@ modulo: identidade-e-familia
 componentes: [Button, IconButton, Field, Sheet, Badge, Avatar, ListItem, Card, EmptyState, TopBar, TabBar, NavigationRail, Banner, ActionDock]
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-18
 aprovado_em: 2026-12-13
+reaprovar: "2026-12-18 (rodada r27): no perfil de Guilherme e de Marina, zona de perigo no fim do painel (Sair da família e Excluir conta; Remover da família) e seção Preferências com Idioma e Unidades, como no PerfilAdulto"
 ---
 
 # 9. Família adaptativa: TabBar → NavigationRail → lista-detalhe

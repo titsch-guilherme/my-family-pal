@@ -16,28 +16,39 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-17T10:49:02. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-17T20:48:28. Não edite à mão._
 
 ## Prontidão atual (2026-12-17)
 
-**63 de 63 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**35 de 65 RFs prontos para desenvolvimento (53.8%)**; 15 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 63 | 63 | 0 |
-| Pergunta em aberto | 24 | 24 | 0 |
-| ADR | 20 | 19 | 0 |
-| Componente | 18 | 18 | 0 |
-| Tela | 19 | 19 | 0 |
+| Requisito | 65 | 62 | 0 |
+| Pergunta em aberto | 31 | 24 | 0 |
+| ADR | 22 | 20 | 0 |
+| Componente | 19 | 18 | 0 |
+| Tela | 19 | 17 | 0 |
 | Fluxo | 4 | 4 | 0 |
 
 Principais bloqueios:
 
+- Componente Card — alterado depois da aprovação (30 RF)
+- Tela PerfilAdulto — alterada depois da aprovação (12 RF)
+- Aprovação dos RFs da capacidade cadastro-de-membros — não aprovados (2 RF)
+- Aprovação dos casos de teste da capacidade cadastro-de-membros — não aprovados (2 RF)
+- ADR-0082 — Idioma e unidades nas preferências do membro — proposto (2 RF)
+- Tela FamiliaAdaptativa — alterada depois da aprovação (2 RF)
+- IDF-P-25 — Onde ficam o idioma e as unidades, e de quem são? (PQ-395; responde PQ-208 e PQ-211) — a confirmar (1 RF)
+- IDF-P-26 — Como o iPhone troca o idioma, se a Apple só permite a troca nos Ajustes do sistema? (PQ-39 — a confirmar (1 RF)
+- IDF-P-27 — Quais grupos o modo granular separa? (PQ-397) — a confirmar (1 RF)
+- IDF-P-31 — No perfil de outro adulto, "Remover da família" também vai para a zona de perigo? (PQ-400) — a confirmar (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-17 | 35 / 65 | 53.8% | 15 | [2026-12-17-auditoria.html](auditorias/2026-12-17-auditoria.html) |
 | 2026-12-14 | 63 / 63 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-13 | 54 / 63 | 85.7% | 7 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-08 | 44 / 44 | 100.0% | 0 | [2026-12-08-auditoria.html](auditorias/2026-12-08-auditoria.html) |
@@ -47,6 +58,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-17-r27](revisoes/2026-12-17-r27/) | 2026-12-17 | — | — | — | — | — |
 | [2026-12-17-portoes-e-casos-sem-e2e](revisoes/2026-12-17-portoes-e-casos-sem-e2e/) | 2026-12-17 | 2026-12-16 | Guilherme | 13 | 0 | 0 |
 | [2026-12-13-r25](revisoes/2026-12-13-r25/) | 2026-12-13 | 2026-12-14 | Guilherme | 2 | 0 | 0 |
 | [2026-12-13-r24](revisoes/2026-12-13-r24/) | 2026-12-13 | 2026-12-13 | Guilherme | 30 | 0 | 0 |

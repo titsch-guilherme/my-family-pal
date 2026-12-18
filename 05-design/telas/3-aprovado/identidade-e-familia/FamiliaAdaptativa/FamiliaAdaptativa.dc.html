@@ -138,7 +138,22 @@
                   <sc-for list="{{d.actions}}" as="a"><a class="{{a.cls}}" href="{{a.href}}"><sc-if value="{{a.share}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path></svg></sc-if>{{a.label}}</a></sc-for>
                 </div>
                 <sc-if value="{{d.privacy}}"><p class="mfp-text-caption mfp-text-secondary">{{d.privacy}}</p></sc-if>
-                <sc-if value="{{d.prefs}}"><a class="mfp-list-item" href="#personalizar-navegacao"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></sc-if>
+                <sc-if value="{{d.prefs}}">
+                  <!-- Preferências do próprio perfil (r27: RF-IDF-MEMBRO-011 e -012), como no PerfilAdulto -->
+                  <section class="mfp-stack" aria-labelledby="pref-t" style="gap:0">
+                    <p class="mfp-card__overline" id="pref-t" style="margin:0 0 4px">Preferências</p>
+                    <a class="mfp-list-item" href="../PerfilAdulto/PerfilAdulto.dc.html?state=idioma"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Idioma</span><span class="mfp-list-item__meta">Idioma do sistema · Português (Brasil)</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
+                    <a class="mfp-list-item" href="../PerfilAdulto/PerfilAdulto.dc.html?state=unidades"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Unidades</span><span class="mfp-list-item__meta">Internacional (kg, cm, g)</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
+                    <a class="mfp-list-item" href="#personalizar-navegacao"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
+                  </section>
+                </sc-if>
+                <sc-if value="{{d.hasDanger}}">
+                  <!-- Zona de perigo (r27: RN-IDF-MEMBRO-014), a última seção do perfil -->
+                  <section class="mfp-card mfp-card--danger" aria-labelledby="dz-t">
+                    <p class="mfp-card__overline" id="dz-t">Zona de perigo</p>
+                    <sc-for list="{{d.danger}}" as="z"><div class="mfp-card__danger-item"><a class="mfp-button mfp-button--danger mfp-button--block" href="{{z.href}}">{{z.label}}</a><p class="mfp-card__danger-note">{{z.note}}</p></div></sc-for>
+                  </section>
+                </sc-if>
               </div>
             </sc-if>
             <sc-if value="{{noSel}}">
@@ -238,10 +253,12 @@ class Component extends DCLogic {
     const M = [
       { id: 'guilherme', init: 'G', tone: 1, name: 'Guilherme (você)', meta: 'Conta Google · Administrador', ...ok,
         detail: { title: 'Seu perfil', facts: [{ k: 'E-mail', v: 'guilherme@example.test' }, { k: 'Papel', v: 'Administrador' }, { k: 'Status', v: 'Ativo' }],
-          actions: [btn('mfp-button--outline', 'Editar nome', '../PerfilAdulto/PerfilAdulto.dc.html?state=editarNome'), btn('mfp-button--danger', 'Sair da família', '../PerfilAdulto/PerfilAdulto.dc.html?state=sairBloqueado'), btn('mfp-button--text', 'Sair da conta', '../PerfilAdulto/PerfilAdulto.dc.html?state=confirmarSairConta')] } },
+          actions: [btn('mfp-button--outline', 'Editar nome', '../PerfilAdulto/PerfilAdulto.dc.html?state=editarNome'), btn('mfp-button--text', 'Sair da conta', '../PerfilAdulto/PerfilAdulto.dc.html?state=confirmarSairConta')],
+          danger: [{ label: 'Sair da família', href: '../PerfilAdulto/PerfilAdulto.dc.html?state=sairBloqueado', note: 'Antes de sair, torne outro adulto administrador.' }, { label: 'Excluir conta', href: '../PerfilAdulto/PerfilAdulto.dc.html?state=confirmarExcluirContaUltimoAdmin', note: 'Apaga a sua conta, os seus dados e a família. Não dá para desfazer.' }] } },
       { id: 'marina', init: 'M', tone: 2, name: 'Marina', meta: 'Conta Google · Membro', ...ok,
         detail: { title: 'Marina', facts: [{ k: 'Papel', v: 'Membro' }, { k: 'Status', v: 'Ativo' }],
-          actions: [btn('mfp-button--secondary', 'Tornar administrador', '../PerfilAdulto/PerfilAdulto.dc.html?state=confirmarPromover'), btn('mfp-button--danger', 'Remover da família', '../PerfilAdulto/PerfilAdulto.dc.html?state=confirmarRemover')],
+          actions: [btn('mfp-button--secondary', 'Tornar administrador', '../PerfilAdulto/PerfilAdulto.dc.html?state=confirmarPromover')],
+          danger: [{ label: 'Remover da família', href: '../PerfilAdulto/PerfilAdulto.dc.html?state=confirmarRemover', note: 'Marina perde o acesso, e os dados pessoais de Marina deixam a família.' }],
           privacy: 'Os adultos da família veem e editam as informações uns dos outros, inclusive medidas. Perfis de dependentes ficam com os responsáveis.' } },
       { id: 'pedro', init: 'P', tone: 3, name: 'Pedro', meta: 'Convite compartilhado · aguardando', ...wait,
         detail: { title: 'Pedro', facts: [{ k: 'Situação', v: 'Vale até 13 de dezembro' }, { k: 'Link', v: 'enviado no convite (por segurança, não fica guardado)' }],
@@ -260,7 +277,7 @@ class Component extends DCLogic {
     const d = cur ? {
       title: cur.detail.title, avatar: av(cur.tone, 'lg'), init: cur.init, name: cur.name, meta: cur.meta, badge: cur.badge, chip: cur.chip,
       facts: cur.detail.facts, hasBanner: !!cur.detail.hasBanner, isDependent: !!cur.detail.isDependent,
-      actions: cur.detail.actions, privacy: cur.detail.privacy || '', prefs: cur.id === 'guilherme'
+      actions: cur.detail.actions, privacy: cur.detail.privacy || '', prefs: cur.id === 'guilherme', danger: cur.detail.danger || [], hasDanger: !!(cur.detail.danger && cur.detail.danger.length)
     } : { facts: [], actions: [] };
     const states = [['nenhum', 'Nenhum membro aberto']].concat(M.map((m) => [m.id, m.name]), [['renomear', 'Renomear a família (diálogo)']]).map(([id, label]) => ({ id, label }));
     const familyName = st.familyName || 'Família de Guilherme';

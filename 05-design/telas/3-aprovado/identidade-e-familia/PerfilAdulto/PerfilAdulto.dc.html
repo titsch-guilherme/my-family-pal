@@ -75,8 +75,13 @@
       </sc-if>
 
       <sc-if value="{{hasPreferences}}">
-        <!-- Preferências do próprio perfil (RF-APP-NAV-010, APP-P-07), depois das ações da conta -->
-        <a class="mfp-list-item" href="#personalizar-navegacao"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
+        <!-- Preferências do próprio perfil (r27: RF-IDF-MEMBRO-011 e -012; RF-APP-NAV-010, APP-P-07), depois das ações da conta -->
+        <section class="mfp-stack" aria-labelledby="pref-t" style="gap:0">
+          <p class="mfp-card__overline" id="pref-t" style="margin:0 0 4px">Preferências</p>
+          <button type="button" class="mfp-list-item" onClick="{{openLanguage}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Idioma</span><span class="mfp-list-item__meta">{{languageMeta}}</span></span><span class="mfp-list-item__trailing"><sc-if value="{{languageExternal}}"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></sc-if><sc-if value="{{languageInApp}}"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></sc-if></span></button>
+          <button type="button" class="mfp-list-item" onClick="{{openUnits}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Unidades</span><span class="mfp-list-item__meta">{{unitsMeta}}</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button>
+          <sc-if value="{{hasNavPrefs}}"><a class="mfp-list-item" href="#personalizar-navegacao"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></sc-if>
+        </section>
       </sc-if>
 
       <sc-if value="{{hasPasswordItem}}">
@@ -87,7 +92,45 @@
       <sc-if value="{{hasPrivacy}}">
         <p class="mfp-text-caption mfp-text-secondary" style="line-height:1.5">{{privacy}}</p>
       </sc-if>
+
+      <sc-if value="{{hasDanger}}">
+        <!-- Zona de perigo (r27: RN-IDF-MEMBRO-014, BL-IDF-PERFIL-01): a última seção da tela -->
+        <section class="mfp-card mfp-card--danger" aria-labelledby="dz-t">
+          <p class="mfp-card__overline" id="dz-t">Zona de perigo</p>
+          <sc-for list="{{danger}}" as="z">
+            <div class="mfp-card__danger-item">
+              <button type="button" class="mfp-button mfp-button--danger mfp-button--block" onClick="{{z.act}}">{{z.label}}</button>
+              <p class="mfp-card__danger-note">{{z.note}}</p>
+            </div>
+          </sc-for>
+        </section>
+      </sc-if>
     </main>
+
+    <sc-if value="{{hasSheet}}">
+      <!-- Folhas de Idioma e Unidades (r27: RF-IDF-MEMBRO-011 C02/C05 e RF-IDF-MEMBRO-012 C02/C03). A escolha vale na hora, sem botão de salvar -->
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained" onClick="{{closeDialog}}"></div>
+        <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="sh-t">
+          <span class="mfp-sheet__handle" aria-hidden="true"></span>
+          <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="sh-t">{{sheetTitle}}</h2><button type="button" class="mfp-icon-button" aria-label="Fechar" onClick="{{closeDialog}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+          <sc-if value="{{sheetBody}}"><p class="mfp-sheet__body">{{sheetBody}}</p></sc-if>
+          <div class="mfp-stack" role="radiogroup" aria-labelledby="sh-t" style="gap:var(--mfp-space-2)">
+            <sc-for list="{{sheetOptions}}" as="o">
+              <label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="sh-o" checked="{{o.checked}}" onChange="{{o.pick}}"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{o.label}}</span><sc-if value="{{o.description}}"><span class="mfp-checkbox__description">{{o.description}}</span></sc-if></span></label>
+            </sc-for>
+          </div>
+          <sc-if value="{{sheetGranular}}">
+            <div class="mfp-stack" style="gap:var(--mfp-space-3)">
+              <sc-for list="{{groups}}" as="g">
+                <div><p class="mfp-field__label" style="margin:0 0 6px" id="{{g.id}}">{{g.label}}</p><div class="mfp-segmented" role="radiogroup" aria-labelledby="{{g.id}}"><sc-for list="{{g.options}}" as="u"><button type="button" class="mfp-segmented__item" role="radio" aria-checked="{{u.checked}}" onClick="{{u.pick}}">{{u.label}}</button></sc-for></div></div>
+              </sc-for>
+              <p class="mfp-text-caption mfp-text-secondary" style="margin:0;line-height:1.5">Energia fica sempre em kcal, e dobras cutâneas, em mm.</p>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+    </sc-if>
 
     <sc-if value="{{hasDialog}}">
       <div class="proto-overlay">
@@ -183,12 +226,17 @@ class Component extends DCLogic {
       ['confirmarExcluirConta', 'Confirmar: excluir conta (reforçada)'],
       ['confirmarExcluirContaUnico', 'Confirmar: excluir conta sendo o único administrador ou adulto (a família deixa de existir)'],
       ['confirmarExcluirContaUltimoAdmin', 'Confirmar: excluir conta sendo o único administrador, com outro adulto na família (a família deixa de existir)'],
-      ['editarNome', 'Editar o próprio nome']
+      ['editarNome', 'Editar o próprio nome'],
+      ['proprioIphone', 'Próprio perfil · iPhone (Idioma abre os Ajustes do sistema, r27)'],
+      ['idioma', 'Folha: idioma do app (Android e web, r27)'],
+      ['unidades', 'Folha: unidades, modo simples (r27)'],
+      ['unidadesGranular', 'Folha: unidades, personalizar por tipo de medida (r27)']
     ];
     const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
       id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
     }));
     const go = (s) => () => this.setState({ state: s, base: baseState, rename: undefined });
+    const goKeep = (s) => () => this.setState({ state: s, base: baseState });
     const B = (variant, label, act) => ({ cls: 'mfp-button ' + variant + ' mfp-button--block', label, act, isAction: true, isLink: false });
     const marina = { init: 'M', tone: 2, name: 'Marina' };
     const gui = { init: 'G', tone: 1, name: 'Guilherme' };
@@ -201,9 +249,10 @@ class Component extends DCLogic {
       proprioUnicoAdulto: { who: gui, own: true, role: 'Administrador', note: 'Você é o único adulto da família. Se sair, a família é excluída.', actions: () => [B('mfp-button--outline', 'Editar nome', go('editarNome')), B('mfp-button--danger', 'Sair da família', go('confirmarSairUnico')), B('mfp-button--text', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirContaUnico'))], tbc: '' },
       proprioMembro: { who: marina, own: true, role: 'Membro', actions: () => [B('mfp-button--outline', 'Editar nome', go('editarNome')), B('mfp-button--danger', 'Sair da família', go('confirmarSair')), B('mfp-button--text', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirConta'))], back: '../Familia/Familia.dc.html?state=membro', tbc: '' },
       semFamilia: { who: gui, own: true, noFamily: true, actions: () => [B('mfp-button--outline', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirConta'))], back: '../CriarFamilia/CriarFamilia.dc.html', tbc: ''},
+      proprioIphone: { who: gui, own: true, role: 'Administrador', iphone: true, actions: () => [B('mfp-button--outline', 'Editar nome', go('editarNome')), B('mfp-button--outline', 'Remover meu papel de administrador', go('confirmarRebaixar')), B('mfp-button--danger', 'Sair da família', go('confirmarSair')), B('mfp-button--text', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirConta'))], tbc: ''},
       proprioComSenha: { who: gui, own: true, role: 'Administrador', password: true, actions: () => [B('mfp-button--outline', 'Editar nome', go('editarNome')), B('mfp-button--outline', 'Remover meu papel de administrador', go('confirmarRebaixar')), B('mfp-button--danger', 'Sair da família', go('confirmarSair')), B('mfp-button--text', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirConta'))], tbc: ''}
     };
-    const baseFor = { confirmarPromover: 'adminVeMembro', confirmarRebaixar: 'adminVeAdmin', confirmarRemover: 'adminVeMembro', confirmarSair: 'proprioMembro', sairBloqueado: 'proprioUltimoAdmin', confirmarSairUnico: 'proprioUnicoAdulto', confirmarSairConta: 'proprioAdmin', confirmarSairContaUltimoAdmin: 'proprioUltimoAdmin', confirmarExcluirConta: 'proprioAdmin', confirmarExcluirContaUnico: 'proprioUnicoAdulto', confirmarExcluirContaUltimoAdmin: 'proprioUltimoAdmin', editarNome: 'proprioAdmin' };
+    const baseFor = { confirmarPromover: 'adminVeMembro', confirmarRebaixar: 'adminVeAdmin', confirmarRemover: 'adminVeMembro', confirmarSair: 'proprioMembro', sairBloqueado: 'proprioUltimoAdmin', confirmarSairUnico: 'proprioUnicoAdulto', confirmarSairConta: 'proprioAdmin', confirmarSairContaUltimoAdmin: 'proprioUltimoAdmin', confirmarExcluirConta: 'proprioAdmin', confirmarExcluirContaUnico: 'proprioUnicoAdulto', confirmarExcluirContaUltimoAdmin: 'proprioUltimoAdmin', editarNome: 'proprioAdmin', idioma: 'proprioAdmin', unidades: 'proprioAdmin', unidadesGranular: 'proprioAdmin' };
     const baseState = P[state] ? state : (st.base && P[st.base] ? st.base : baseFor[state]);
     const p = P[baseState];
     const who = p.who;
@@ -233,14 +282,47 @@ class Component extends DCLogic {
       confirmarExcluirConta: { danger: true, title: 'Excluir sua conta?', items: ['Sua conta e os seus dados dentro da família (metas, objetivos, progresso, treinos, medidas) serão excluídos.', 'Você sai da família agora e perde o acesso em todos os dispositivos e no assistente.', 'As receitas que você criou continuam na família.', 'Não dá para desfazer.'], confirm: 'Excluir minha conta', cls: 'mfp-button--danger', href: '../Login/Login.dc.html' },
       editarNome: { title: 'Editar nome', field: true, confirm: 'Salvar', cls: 'mfp-button--primary', href: '#' }
     };
-    const d = P[state] ? null : D[state];
+    // Preferências (r27): idioma e unidades da conta de quem vê a tela (RN-IDF-MEMBRO-015 a -018)
+    const lang = st.lang || 'system';
+    const LANGS = [['system', 'Idioma do sistema', 'Agora: Português (Brasil)'], ['en-US', 'English (US)', ''], ['pt-BR', 'Português (Brasil)', '']];
+    const langLabel = lang === 'system' ? 'Idioma do sistema · Português (Brasil)' : LANGS.find((l) => l[0] === lang)[1];
+    const GROUPS = [['bodyWeight', 'Peso corporal', ['kg', 'lb']], ['bodyMeasures', 'Medidas do corpo', ['cm', 'in']], ['trainingLoad', 'Carga dos treinos', ['kg', 'lb']], ['food', 'Alimentos', ['g, ml', 'oz, fl oz']]];
+    const SYS = { international: ['kg', 'cm', 'kg', 'g, ml'], imperial: ['lb', 'in', 'lb', 'oz, fl oz'] };
+    const unitsDefault = state === 'unidadesGranular' ? ['kg', 'cm', 'lb', 'g, ml'] : SYS.international;
+    const units = st.units || unitsDefault;
+    const sysOf = (u) => Object.keys(SYS).find((k) => SYS[k].every((x, i) => x === u[i]));
+    const unitSys = sysOf(units);
+    const granular = state === 'unidadesGranular' || (state === 'unidades' && st.granular) || (!unitSys && st.granular !== false && state !== 'unidades');
+    const unitsLabel = unitSys === 'international' ? 'Internacional (kg, cm, g)' : unitSys === 'imperial' ? 'Imperial (EUA) (lb, in, oz)' : 'Personalizado: ' + GROUPS.map((g, i) => g[1].toLowerCase() + ' em ' + units[i]).join(', ');
+    const SH = {
+      idioma: { title: 'Idioma', body: '', options: LANGS.map(([id, label, description]) => ({ label, description, checked: lang === id, pick: () => this.setState({ lang: id }) })) },
+      unidades: { title: 'Unidades', body: 'Valem para tudo o que você vê e registra, inclusive os dados dos outros membros. Os valores guardados não mudam.',
+        options: [
+          { label: 'Internacional', description: 'kg, cm, g e ml', checked: unitSys === 'international' && !granular, pick: () => this.setState({ units: SYS.international, granular: false, state: 'unidades' }) },
+          { label: 'Imperial (EUA)', description: 'lb, in, oz e fl oz', checked: unitSys === 'imperial' && !granular, pick: () => this.setState({ units: SYS.imperial, granular: false, state: 'unidades' }) },
+          { label: 'Personalizar por tipo de medida', description: 'Escolha uma unidade para cada tipo', checked: !!granular, pick: () => this.setState({ granular: true, state: 'unidadesGranular', units }) }
+        ] }
+    };
+    SH.unidadesGranular = SH.unidades;
+    const sh = SH[state] || null;
+    const groups = GROUPS.map(([id, label, opts], i) => ({ id: 'g-' + id, label, options: opts.map((u) => ({ label: u, checked: String(units[i] === u), pick: () => { const n = units.slice(); n[i] = u; this.setState({ units: n, granular: true }); } })) }));
+    const d = P[state] || sh ? null : D[state];
     const renameValue = st.rename !== undefined ? st.rename : displayName;
     const renameEmpty = renameValue.trim().length === 0;
-    const actions = p.actions();
+    const all = p.actions();
+    // Zona de perigo (r27, RN-IDF-MEMBRO-014): as ações destrutivas saem da lista e vão para a última seção
+    const isDanger = (a) => a.cls.indexOf('mfp-button--danger') >= 0;
+    const NOTES = {
+      'Sair da família': baseState === 'proprioUnicoAdulto' ? 'Você é o único adulto: sair exclui a família e todos os dados dela.' : (baseState === 'proprioUltimoAdmin' ? 'Antes de sair, torne outro adulto administrador.' : 'Você perde o acesso ao cardápio, às metas e aos registros da família.'),
+      'Excluir conta': (baseState === 'proprioUnicoAdulto' || baseState === 'proprioUltimoAdmin') ? 'Apaga a sua conta, os seus dados e a família. Não dá para desfazer.' : 'Apaga a sua conta e os seus dados. Não dá para desfazer.',
+      'Remover da família': 'Marina perde o acesso, e os dados pessoais de Marina deixam a família.'
+    };
+    const actions = all.filter((a) => !isDanger(a));
+    const danger = all.filter(isDanger).map((a) => ({ label: a.label, act: a.act, note: NOTES[a.label] || '' }));
     return {
       theme, themes, size, sizes, tabs, state,
       states: defs.map(([id, label]) => ({ id, label })),
-      onState: (e) => this.setState({ state: e.target.value, base: undefined, rename: undefined }),
+      onState: (e) => this.setState({ state: e.target.value, base: undefined, rename: undefined, units: undefined, granular: undefined }),
       tbc: p.tbc || '',
       backHref: p.back || '../Familia/Familia.dc.html',
       screenTitle: p.own ? 'Seu perfil' : who.name,
@@ -253,7 +335,16 @@ class Component extends DCLogic {
       hasNote: !!p.note, note: p.note || '',
       hasActions: actions.length > 0, actions,
       hasPrivacy: !!p.privacy,
-      hasPreferences: !!p.own && !p.noFamily,
+      hasPreferences: !!p.own,
+      hasNavPrefs: !!p.own && !p.noFamily,
+      languageMeta: p.iphone ? 'Português (Brasil) · abre os Ajustes do iPhone' : langLabel,
+      languageExternal: !!p.iphone, languageInApp: !p.iphone,
+      openLanguage: p.iphone ? () => {} : goKeep('idioma'),
+      unitsMeta: unitsLabel,
+      openUnits: goKeep(unitSys ? 'unidades' : 'unidadesGranular'),
+      hasDanger: danger.length > 0, danger,
+      hasSheet: !!sh, sheetTitle: sh ? sh.title : '', sheetBody: sh ? sh.body : '', sheetOptions: sh ? sh.options : [],
+      sheetGranular: !!(sh && granular), groups,
       hasPasswordItem: !!p.password,
       changePasswordHref: keep('../TrocarSenha/TrocarSenha.dc.html'),
       privacy: 'Os adultos da família veem e editam as informações uns dos outros, inclusive medidas. Perfis de dependentes ficam com os responsáveis.',
@@ -273,7 +364,7 @@ class Component extends DCLogic {
         if (d && d.field) { this.setState({ state: baseState, base: undefined, rename: undefined, ownName: renameValue.trim() }); return; }
         if (d) window.location.href = d.href;
       },
-      closeDialog: () => this.setState({ state: baseState, base: undefined, rename: undefined })
+      closeDialog: () => this.setState({ state: baseState, base: undefined, rename: undefined, granular: undefined })
     };
   }
 }
