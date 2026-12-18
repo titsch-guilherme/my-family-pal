@@ -144,7 +144,8 @@ import XCTest
     }
 
     func test_RF_APP_TELA_002_C05_sending() {
-        openQuickCalories(["-mfp.slow", "6"])
+        // A slow answer, long enough for the gestures below even on a busy machine.
+        openQuickCalories(["-mfp.slow", "15"])
         let calories = field("Calorias")
         calories.tap()
         calories.typeText("250")
@@ -152,11 +153,13 @@ import XCTest
         // While it sends: the drag, the touch outside and the close button do nothing, and nothing is asked.
         drag(app.staticTexts["Calorias rápidas"].firstMatch, by: 600)
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.04)).tap()
-        XCTAssertFalse(app.buttons["Fechar"].firstMatch.isEnabled)
+        let close = app.buttons["Fechar"].firstMatch
+        XCTAssertTrue(close.exists, "the sheet is still open while it sends")
+        XCTAssertFalse(close.isEnabled)
         XCTAssertTrue(calories.exists)
         XCTAssertFalse(question.exists)
         // The answer closes it.
-        XCTAssertTrue(calories.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(calories.waitForNonExistence(timeout: 25))
     }
 
     func test_RF_APP_TELA_002_C06_unsavedChange() {
