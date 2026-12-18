@@ -79,9 +79,9 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 27 | RF-ALI-MACRO-005 | Remover meta de macros | [spec](../macros-por-membro/RF-ALI-MACRO-005/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 28 | RF-ALI-MACRO-008 | Histórico de alterações da meta | [spec](../macros-por-membro/RF-ALI-MACRO-008/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 29 | RF-ALI-MACRO-009 | Definir a meta por calorias e distribuição em % | [spec](../macros-por-membro/RF-ALI-MACRO-009/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
-| 30 | RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | [spec](../macros-por-membro/RF-ALI-MACRO-010/web-app.md) | a fazer | pronta |  |
+| 30 | RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | [spec](../macros-por-membro/RF-ALI-MACRO-010/web-app.md) | em implementação | pronta |  |
 | 31 | RF-ALI-MACRO-011 | Restaurar a distribuição padrão | [spec](../macros-por-membro/RF-ALI-MACRO-011/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
-| 32 | RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | [spec](../macros-por-membro/RF-ALI-MACRO-012/web-app.md) | a fazer | pronta |  |
+| 32 | RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | [spec](../macros-por-membro/RF-ALI-MACRO-012/web-app.md) | em implementação | pronta |  |
 | 33 | RF-ALI-RESTRICAO-001 | Definir a dieta do membro | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-001/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 34 | RF-ALI-RESTRICAO-002 | Definir alergias e intolerâncias do membro | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-002/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 35 | RF-ALI-RESTRICAO-003 | Restrições de um dependente | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-003/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
