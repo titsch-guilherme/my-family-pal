@@ -93,7 +93,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
       "clicar": "Favoritos"
@@ -125,7 +125,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
       "clicar": "Escolher Iogurte natural integral"
@@ -163,7 +163,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
       "clicar": "Escolher Iogurte natural integral"
@@ -202,7 +202,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
       "clicar": "Escolher Maçã"
@@ -445,7 +445,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
       "preencher": {
@@ -606,7 +606,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/add?meal=breakfast",
+    "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
       "clicar": "Calorias rápidas"

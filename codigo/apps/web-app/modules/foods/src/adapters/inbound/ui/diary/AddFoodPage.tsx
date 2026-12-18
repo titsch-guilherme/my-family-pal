@@ -547,6 +547,12 @@ function HowMuchScreen(props: {
   const unitValues = food.data && measure ? scale(food.data.per100, measure.baseAmount / 100) : item.unitValues;
   const values = scale(unitValues, q ?? 0);
   const conflicts = (food.data?.allergens ?? item.allergens ?? []).filter((a) => excluded.includes(a));
+  // One warning per allergen, with the member's restriction (DEC-740, DIV-302): the banner and the confirmation title.
+  const warnings = conflicts.map((a) => {
+    const restriction = restrictionOf(a, props.restrictions);
+    const name = lower(allergenName(a));
+    return { allergen: a, text: t.nutrition.restrictionWarning(name, restriction ? lower(restrictionName(restriction)) : name, memberName) };
+  });
   const next = (): Chosen => ({
     ...item,
     unitValues,
@@ -605,7 +611,9 @@ function HowMuchScreen(props: {
         <Dialog
           open={confirm}
           alert
-          title={t.addFood.restrictionConfirm(item.name, lower(joinNames(conflicts.map(allergenName))))}
+          // Prototype AdicionarAlimento `aviso`: the warning as the title, the question below.
+          title={warnings.map((w) => w.text).join(' ')}
+          body={t.addFood.restrictionConfirm(item.name, lower(joinNames(conflicts.map(allergenName))))}
           onClose={() => setConfirm(false)}
           actions={
             <>
@@ -640,17 +648,12 @@ function HowMuchScreen(props: {
             <HeartIcon filled={props.favorite} />
           </IconButton>
         </div>
-        {/* The same warning as the food detail (DEC-740, DIV-302): one per allergen, with the member's restriction. */}
         {!recipeConflict
-          ? conflicts.map((a) => {
-              const restriction = restrictionOf(a, props.restrictions);
-              const name = lower(allergenName(a));
-              return (
-                <Banner key={a} tone="warning" icon={<BannerIcon path={WARNING_PATH} circle={false} />}>
-                  {t.nutrition.restrictionWarning(name, restriction ? lower(restrictionName(restriction)) : name, memberName)}
-                </Banner>
-              );
-            })
+          ? warnings.map((w) => (
+              <Banner key={w.allergen} tone="warning" icon={<BannerIcon path={WARNING_PATH} circle={false} />}>
+                {w.text}
+              </Banner>
+            ))
           : null}
         <div className="mfp-nutri-qty">
           <Field label={t.addFood.howMuch} inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} error={q === null ? t.addFood.quantityInvalid : undefined} />
