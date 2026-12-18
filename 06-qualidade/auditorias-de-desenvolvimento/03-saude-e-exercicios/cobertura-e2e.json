@@ -2755,14 +2755,16 @@
       "cenario": "C01",
       "titulo": "Treino válido",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-novo-treino"
     },
     {
       "rf": "RF-SAU-TREINO-003",
       "cenario": "C01",
       "titulo": "Treino válido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-novo-treino"
     },
     {
       "rf": "RF-SAU-TREINO-003",

@@ -179,19 +179,20 @@ public struct LibraryView: View {
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
-            HStack(spacing: MfpSpace.s2) {
+            // .mfp-list-item__trailing com gap de 10 e o controle em .bl-check (44 de largura, a caixa no centro).
+            HStack(spacing: 10) {
                 if e.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
                 if swapping != nil {
                     let chosen = currentSwapChoice == e.id
                     Button { swapChoice = e.id } label: { radio(chosen) }
                         .buttonStyle(.plain)
-                        .frame(width: 28, height: 44).contentShape(.rect.inset(by: -8))  // controle de 22 com 44 de toque
+                        .frame(width: 44, height: 44).contentShape(.rect)  // .bl-check: 44 × 44, a caixa no centro
                         .accessibilityLabel(e.name(Fmt.language))
                         .accessibilityAddTraits(chosen ? .isSelected : [])
                 } else {
                     Button { model.toggle(e) } label: { checkbox(on) }
                         .buttonStyle(.plain)
-                        .frame(width: 28, height: 44).contentShape(.rect.inset(by: -8))
+                        .frame(width: 44, height: 44).contentShape(.rect)
                         .accessibilityLabel(T.exercisesSelect(e.name(Fmt.language)))
                         .accessibilityAddTraits(on ? .isSelected : [])
                 }
@@ -305,6 +306,12 @@ public struct LibraryView: View {
         } else if let s = swapping, let training, let id = currentSwapChoice, let e = rows.first(where: { $0.id == id }) {
             MfpActionDock {
                 MfpButton(T.workoutsSwap, large: true) { Task { await training.swap(itemId: s.itemId, to: e); onDone() } }
+            }
+        } else if case .newWorkout = model.purpose, !model.selected.isEmpty {
+            MfpActionDock {
+                MfpButton(T.exercisesAddCount(model.selected.count), large: true) {
+                    Task { if let training, await model.createWorkout(in: training) { onDone() } }
+                }
             }
         } else if case .addToSession = model.purpose, !model.selected.isEmpty {
             MfpActionDock { MfpButton(T.exercisesAddCount(model.selected.count), large: true) { onDone() } }
