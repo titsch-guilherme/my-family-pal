@@ -1,6 +1,7 @@
 // HTTP adapter of RecipesGateway: servico-alimentacao (slug nutrition) over @mfp/web-networking; the user's family,
 // role and name come from the identity service (QRY-GetMyContext, QRY-ListFamilyMembers).
 
+import { uiLocale } from '@mfp/web-navigation';
 import { command, isHttpError, query, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
 import type { FoodDetail, MemberRestrictions, RecipeDetail, RecipePage, RecipesContext } from '../../domain/recipe.ts';
@@ -44,8 +45,8 @@ export function createHttpRecipesGateway(client: HttpClient): RecipesGateway {
     createRecipe: (familyId, input) => send<{ recipeId: string }>('CreateRecipe', { familyId, ...input }),
     updateRecipe: async (familyId, recipeId, changes) => void (await send('UpdateRecipe', { familyId, recipeId, ...changes })),
     deleteRecipe: async (familyId, recipeId) => void (await send('DeleteRecipe', { familyId, recipeId })),
-    searchFoods: (familyId, text, call) => get('nutrition', 'SearchFoods', { familyId, text }, call),
-    getFood: (familyId, foodId, call) => get<FoodDetail>('nutrition', 'GetFood', { familyId, foodId }, call),
+    searchFoods: (familyId, text, call) => get('nutrition', 'SearchFoods', { familyId, text, locale: uiLocale() }, call),
+    getFood: (familyId, foodId, call) => get<FoodDetail>('nutrition', 'GetFood', { familyId, foodId, locale: uiLocale() }, call),
     async listFavoriteRecipes(familyId, memberId, call) {
       const page = await get<{ favorites: Array<{ itemKind: string; itemId: string }> }>('nutrition', 'ListRecentAndFavoriteItems', { familyId, memberId }, call);
       return page.favorites.filter((f) => f.itemKind === 'recipe').map((f) => f.itemId);

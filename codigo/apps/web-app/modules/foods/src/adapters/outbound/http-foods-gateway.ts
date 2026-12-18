@@ -1,6 +1,7 @@
 // HTTP adapter of FoodsGateway: servico-alimentacao (slug nutrition) over @mfp/web-networking; the user's family and
 // role come from the identity service (QRY-GetMyContext), as the account module reads them.
 
+import { uiLocale } from '@mfp/web-navigation';
 import { command, isHttpError, query, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
 import type { DietaryRestrictions, FoodDiary, MemberTargets, RecentAndFavorites, RecipeHit } from '../../domain/diary.ts';
@@ -55,9 +56,10 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
       const context: FoodsContext = { familyId, memberId, canEdit: kind !== 'dependent' && role !== null, memberNames, members };
       return context;
     },
+    // The names of base items come in the app language (ADR-0075 option D), as the exercises do.
     searchFoods: (familyId, params, call) =>
-      get<FoodPage>('nutrition', 'SearchFoods', { familyId, ...Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined && v !== '')) }, call),
-    getFood: (familyId, foodId, call) => get<FoodDetail>('nutrition', 'GetFood', { familyId, foodId }, call),
+      get<FoodPage>('nutrition', 'SearchFoods', { familyId, ...Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined && v !== '')), locale: uiLocale() }, call),
+    getFood: (familyId, foodId, call) => get<FoodDetail>('nutrition', 'GetFood', { familyId, foodId, locale: uiLocale() }, call),
     createFood: (familyId, input) => send<{ foodId: string }>('CreateFood', { familyId, ...input }),
     addFoodToFamilyCatalog: (familyId, baseFoodId, defaultMeasure) =>
       send<{ foodId: string }>('AddFoodToFamilyCatalog', { familyId, baseFoodId, ...(defaultMeasure ? { defaultMeasure } : {}) }),

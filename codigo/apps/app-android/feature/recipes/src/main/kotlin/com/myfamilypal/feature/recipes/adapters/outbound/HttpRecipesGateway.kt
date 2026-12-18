@@ -35,6 +35,7 @@ import com.myfamilypal.feature.recipes.domain.RecipeInput
 import com.myfamilypal.feature.recipes.domain.RecipeSummary
 import com.myfamilypal.feature.recipes.domain.RecipesContext
 import com.myfamilypal.feature.recipes.domain.RecipesGateway
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -92,12 +93,12 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient) : Recip
         api.command<RecipeRefBody, CommandAck>(N.deleteRecipe, RecipeRefBody(familyId, recipeId)).map { }
 
     override suspend fun searchFoods(familyId: String, text: String) =
-        api.query<FoodPageDto>(N.searchFoods, mapOf("familyId" to familyId, "text" to text)).map { page ->
+        api.query<FoodPageDto>(N.searchFoods, mapOf("familyId" to familyId, "text" to text, "locale" to appLocale())).map { page ->
             page.items.map { FoodSummary(it.foodId, it.source == "family", it.name, it.verified, it.perDefault.toDomain(), it.baseAmount ?: 100.0, it.baseUnit == "mL") }
         }
 
     override suspend fun getFood(familyId: String, foodId: String) =
-        api.query<FoodDetailDto>(N.getFood, mapOf("familyId" to familyId, "foodId" to foodId)).map { it.toDomain() }
+        api.query<FoodDetailDto>(N.getFood, mapOf("familyId" to familyId, "foodId" to foodId, "locale" to appLocale())).map { it.toDomain() }
 
     override suspend fun listFavoriteRecipes(familyId: String, memberId: String) =
         api.query<RecentAndFavoritesDto>(N.listRecentAndFavoriteItems, mapOf("familyId" to familyId, "memberId" to memberId)).map { r ->
@@ -147,3 +148,6 @@ private fun FoodDetailDto.toDomain() = FoodDetail(
     allergens = allergens.orEmpty(),
     nutrientsPer100 = nutrientsPer100.orEmpty(),
 )
+
+/** Language of the base items' names (ADR-0075 option D): pt-BR unless the app runs in English, as the exercises. */
+internal fun appLocale(locale: Locale = Locale.getDefault()): String = if (locale.language == "en") "en-US" else "pt-BR"

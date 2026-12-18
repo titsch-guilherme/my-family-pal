@@ -1,6 +1,6 @@
 import type { Actor } from '@mfp/service-kit';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
-import { MIN_SEARCH_LENGTH, foodDetail, matches, normalize, searchItem, type FoodDetail, type SearchItem } from '../domain/food-view.ts';
+import { MIN_SEARCH_LENGTH, foodDetail, matches, normalize, searchItem, type FoodDetail, type Locale, type SearchItem } from '../domain/food-view.ts';
 import { memberOf } from '../domain/access.ts';
 import type { BaseCatalogSource, DirectoryStore, FoodReadModel } from '../ports/read-model.ts';
 import { decodePageToken, encodePageToken } from './page-token.ts';
@@ -14,12 +14,15 @@ export interface SearchFoodsQuery {
   readonly text?: string | undefined;
   readonly category?: string | undefined;
   readonly cursor?: string | undefined;
+  /** Language of the base items' names, in the results and in the search (ADR-0075 option D). */
+  readonly locale?: Locale | undefined;
 }
 
 export interface FoodQuery {
   readonly actor: Actor;
   readonly familyId: string;
   readonly foodId: string;
+  readonly locale?: Locale | undefined;
 }
 
 export interface BarcodeQuery {
@@ -57,13 +60,13 @@ export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 
       const own = family.filter((f) => inCategory(f.category) && matches(f, needle)).sort(byName).map((f) => searchItem(f, 'family'));
       // The cursor carries the offset and the search it belongs to: a cursor of another text or category, or a
       // broken one, is a 400 instead of a strange page.
-      const search = `${needle}|${q.category ?? ''}`;
+      const search = `${needle}|${q.category ?? ''}|${q.locale ?? ''}`;
       const offset = q.cursor ? cursorOffset(q.cursor, search) : 0;
       const fromOwn = own.slice(offset, offset + PAGE_SIZE);
       // The base catalog is paged by its index (ADR-0074): only the slice after the family's foods is read.
       const baseOffset = Math.max(0, offset - own.length);
-      const page = await base.search({ needle, category: q.category, exclude: copied, offset: baseOffset, limit: PAGE_SIZE - fromOwn.length });
-      const items = [...fromOwn, ...page.items.map((b) => searchItem(b, 'base'))];
+      const page = await base.search({ needle, category: q.category, exclude: copied, offset: baseOffset, limit: PAGE_SIZE - fromOwn.length, locale: q.locale });
+      const items = [...fromOwn, ...page.items.map((b) => searchItem(b, 'base', q.locale))];
       const next = offset + PAGE_SIZE;
       const total = own.length + page.total;
       return { items, nextCursor: next < total ? encodePageToken({ offset: next, search }) : null };
@@ -76,7 +79,7 @@ export function createQueryHandlers(views: FoodReadModel & Pick<DirectoryStore, 
       if (family) return foodDetail(family, 'family', family);
       const item = await base.get(q.foodId);
       if (!item) throw new NotFoundError('Food not found.', 'food-not-found');
-      return foodDetail(item, 'base');
+      return foodDetail(item, 'base', undefined, q.locale);
     },
 
     /** QRY-LookupFoodByBarcode (RF-ALI-ALIMENTO-002, -008; RN-ALI-ALIMENTO-006): the family's catalog first, then the base. */

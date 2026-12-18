@@ -1,6 +1,7 @@
 import type { CloudEvent } from '@mfp/contracts';
 import { MemoryReadModel, MemoryWriteModelSource } from '../src/adapters/outbound/memory/memory-read-model.ts';
 import type { FamilyFoodView } from '../src/domain/food-view.ts';
+import type { BaseCatalogSource } from '../src/ports/read-model.ts';
 import type { DirectoryMember, FamilyDirectory } from '../src/domain/members.ts';
 import { buildApp } from '../src/main/app.ts';
 import type { Config } from '../src/main/config.ts';
@@ -98,12 +99,12 @@ export const exampleDirectory = (): FamilyDirectory => ({
 
 export const NOW = new Date('2026-12-08T12:00:00.000Z');
 
-export const makeHarness = async (seed: FamilyFoodView[] = []) => {
+export const makeHarness = async (seed: FamilyFoodView[] = [], baseCatalog?: BaseCatalogSource) => {
   const views = new MemoryReadModel();
   const source = new MemoryWriteModelSource();
   for (const f of seed) await views.putFamilyFoodIfNewer(f);
   await views.putDirectory(exampleDirectory(), undefined);
-  const container = await createContainer(testConfig, { views, source, clock: { now: () => new Date(NOW) } });
+  const container = await createContainer(testConfig, { views, source, clock: { now: () => new Date(NOW) }, ...(baseCatalog ? { baseCatalog } : {}) });
   const app = buildApp(container);
   const get = async <T = Record<string, unknown>>(who: Person, name: string, params: Record<string, string>, headers: Record<string, string> = {}) => {
     const res = await app.inject({

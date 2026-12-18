@@ -1008,20 +1008,6 @@
       "decisao": "DEC-071",
       "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
       "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
-    },
-    {
-      "rf": "RF-ALI-ALIMENTO-017",
-      "telas": [],
-      "verificacoes": [
-        "criterios",
-        "registro",
-        "execucao",
-        "status_teste",
-        "specs"
-      ],
-      "decisao": "DEC-116",
-      "gatilho": "antes do módulo 02 ir para dev com usuários reais",
-      "motivo": "A carga inicial a partir do USDA e do Open Food Facts é uma tarefa única da equipe (ADR-0046); o serviço sobe com o catálogo sintético de exemplo até lá."
     }
   ]
 }

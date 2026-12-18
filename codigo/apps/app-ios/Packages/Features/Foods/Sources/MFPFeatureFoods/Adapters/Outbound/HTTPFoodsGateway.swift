@@ -1,4 +1,5 @@
 import Foundation
+import MFPCommon
 import MFPContracts
 import MFPNetworking
 
@@ -7,8 +8,13 @@ import MFPNetworking
 public actor HTTPFoodsGateway: FoodsGateway {
     private let client: APIClient
     private let encoder = JSONEncoder()
+    /// Language of the base items' names (ADR-0075 option D): the device language, as the nutrition catalogs.
+    private let locale: String
 
-    public init(client: APIClient) { self.client = client }
+    public init(client: APIClient, locale: String = nutritionPortuguese() ? "pt-BR" : "en-US") {
+        self.client = client
+        self.locale = locale
+    }
 
     // MARK: Transport
 
@@ -78,12 +84,13 @@ public actor HTTPFoodsGateway: FoodsGateway {
         if let text, !text.isEmpty { p["text"] = text }
         if let category, !category.isEmpty { p["category"] = category }
         if let cursor, !cursor.isEmpty { p["cursor"] = cursor }
+        p["locale"] = locale
         let page: FoodPageDTO = try await query(NutritionContracts.searchFoods, p)
         return FoodPage(items: page.items.map(Self.summary), nextCursor: page.nextCursor)
     }
 
     public func food(familyId: String, foodId: String) async throws -> FoodDetail {
-        Self.detail(try await query(NutritionContracts.getFood, ["familyId": familyId, "foodId": foodId]))
+        Self.detail(try await query(NutritionContracts.getFood, ["familyId": familyId, "foodId": foodId, "locale": locale]))
     }
 
     public func lookupFood(familyId: String, barcode: String) async throws -> BarcodeLookup {
