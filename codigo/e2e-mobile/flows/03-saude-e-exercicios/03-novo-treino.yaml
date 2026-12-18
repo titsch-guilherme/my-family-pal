@@ -1,0 +1,65 @@
+appId: ${APP_ID}
+name: "[RF-SAU-TREINO-003][RF-SAU-EXERCICIO-001] 03 novo treino"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 03 — Novo treino pela biblioteca (módulo 03). Caixa preta contra dev (ADR-0066): uma conta de teste vazia
+# cria a família, abre Treinos sem nenhum treino, escolhe dois exercícios na biblioteca e volta com o treino listado.
+# Achado do passivo de E2E em 2026-12-18: "Adicionar 2" voltava para Treinos vazio, porque o app voltava antes de o
+# serviço listar o treino novo.
+#
+# Só Android por enquanto.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-TREINO-003 · C01 Treino válido
+#   RF-SAU-EXERCICIO-001 · C05 Adicionar ao treino
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Lia Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+
+# Treinos sem nenhum treino: Novo treino abre a biblioteca para escolher.
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+- tapOn: "Novo treino"
+- extendedWaitUntil:
+    visible: "Escolher .*"
+    timeout: 30000
+- tapOn:
+    text: "Escolher .*"
+    index: 0
+- tapOn:
+    text: "Escolher .*"
+    index: 1
+- extendedWaitUntil:
+    visible: "Adicionar 2"
+    timeout: 10000
+- takeScreenshot: ${PLAT}-e2e-03-03-biblioteca
+- tapOn: "Adicionar 2"
+# De volta aos Treinos, o treino novo já está na lista, com os dois exercícios.
+- extendedWaitUntil:
+    visible: ".*2 exercícios.*"
+    timeout: 30000
+- assertNotVisible: "Nenhum treino ainda"
+- takeScreenshot: ${PLAT}-e2e-03-03-treino-listado
