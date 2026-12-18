@@ -3,12 +3,12 @@ id: REV-ALI-2026-12-17-r17
 status: registrado
 deriva_de: [10-revisoes-de-requisitos/02-alimentacao/revisoes/2026-12-17-r17/decisoes.json]
 afeta: [01-requisitos-funcionais/02-alimentacao]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # Rodada 2026-12-17-r17 — 02-alimentacao
 
-Revisor: **Guilherme** · exportado em 2026-12-18T03:16:43Z · registrado em 2026-12-17T22:17:56
+Revisor: **Guilherme** · exportado em 2026-12-18T03:16:43Z · registrado em 2026-12-18T07:55:43
 
 Resultado: **3 aprovados**, **0 rejeitados (retrabalho)**, 1 sem decisão, de 4 itens.
 

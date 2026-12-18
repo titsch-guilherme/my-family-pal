@@ -3,10 +3,10 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-18",
-  "gerado_em": "2026-12-18T07:32:07",
+  "gerado_em": "2026-12-18T07:55:44",
   "total_rf": 71,
-  "prontos": 68,
-  "percentual": 95.8,
+  "prontos": 71,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-ALI-CARDAPIO-001",
@@ -1593,8 +1593,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-14-r14 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 1, Mockado 2, Screenshot 3, E2E 3)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-17-r17; cenários por camada: Unitário 1, Mockado 2, Screenshot 3, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -1681,9 +1681,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-003",
@@ -2367,8 +2367,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-14-r12 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Mockado 1, Screenshot 1, E2E 1)"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-17-r17; cenários por camada: Mockado 1, Screenshot 1, E2E 1; componente(s) do RF sem nenhum caso: ali"
         },
         {
           "grupo": "Requisito",
@@ -2455,9 +2455,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
-      "avisos": 0,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-009",
@@ -5076,8 +5076,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-14-r14 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 3, Mockado 2, Screenshot 2, E2E 3)"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-17-r17; cenários por camada: Unitário 3, Mockado 2, Screenshot 2, E2E 3; C02: não automatizado, por decisão registrada na observação"
         },
         {
           "grupo": "Requisito",
@@ -5164,9 +5164,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
-      "avisos": 0,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-005",
@@ -9168,41 +9168,7 @@
       "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "CT:RF-ALI-ALIMENTO-002",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-ALI-ALIMENTO-002",
-      "situacao": "alterados depois da aprovação",
-      "rfs": [
-        "RF-ALI-ALIMENTO-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-ALI-ALIMENTO-008",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-ALI-ALIMENTO-008",
-      "situacao": "alterados depois da aprovação",
-      "rfs": [
-        "RF-ALI-ALIMENTO-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-ALI-DIARIO-004",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-ALI-DIARIO-004",
-      "situacao": "alterados depois da aprovação",
-      "rfs": [
-        "RF-ALI-DIARIO-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
@@ -9247,12 +9213,11 @@
     },
     "CT": {
       "total": 71,
-      "aprovado": 68,
-      "em_revisao": 3,
+      "aprovado": 71,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 68,
-      "invalidado": 3
+      "rev_aprovado": 71
     },
     "TELA": {
       "total": 7,
@@ -9287,9 +9252,7 @@
       "rev_aprovado": 13
     }
   },
-  "falhas_por_check": {
-    "Casos de teste com camada": 3
-  },
+  "falhas_por_check": {},
   "pqs_abertas": [],
   "adiadas": [
     {
@@ -9369,33 +9332,6 @@
       "titulo": "Catálogo de textos dos apps",
       "decisao": "aprovado",
       "rodada": "2026-12-17-r28",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CT:RF-ALI-ALIMENTO-002",
-      "tipo": "CT",
-      "id": "RF-ALI-ALIMENTO-002 · casos de teste",
-      "titulo": "Buscar alimento por código de barras",
-      "decisao": "aprovado",
-      "rodada": "2026-12-14-r14",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CT:RF-ALI-ALIMENTO-008",
-      "tipo": "CT",
-      "id": "RF-ALI-ALIMENTO-008 · casos de teste",
-      "titulo": "Código de barras não encontrado",
-      "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CT:RF-ALI-DIARIO-004",
-      "tipo": "CT",
-      "id": "RF-ALI-DIARIO-004 · casos de teste",
-      "titulo": "Registrar pelo leitor de código de barras",
-      "decisao": "aprovado",
-      "rodada": "2026-12-14-r14",
       "invalida_aprovacao": true
     }
   ],
@@ -9533,11 +9469,13 @@
     "CT:RF-ALI-CARDAPIO-012": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-011": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-001": "aprovado na rodada 2026-12-14-r12",
+    "CT:RF-ALI-ALIMENTO-002": "aprovado na rodada 2026-12-17-r17",
     "CT:RF-ALI-ALIMENTO-003": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-004": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-005": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-006": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-007": "aprovado na rodada 2026-12-14-r12",
+    "CT:RF-ALI-ALIMENTO-008": "aprovado na rodada 2026-12-17-r17",
     "CT:RF-ALI-ALIMENTO-009": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-010": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-011": "aprovado na rodada 2026-12-14-r12",
@@ -9558,6 +9496,7 @@
     "CT:RF-ALI-DIARIO-001": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-DIARIO-002": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-DIARIO-003": "aprovado na rodada 2026-12-14-r12",
+    "CT:RF-ALI-DIARIO-004": "aprovado na rodada 2026-12-17-r17",
     "CT:RF-ALI-DIARIO-005": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-DIARIO-006": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-DIARIO-007": "aprovado na rodada 2026-12-14-r12",
