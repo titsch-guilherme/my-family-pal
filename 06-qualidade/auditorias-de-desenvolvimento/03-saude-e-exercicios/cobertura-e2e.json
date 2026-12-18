@@ -1292,7 +1292,8 @@
       "cenario": "C02",
       "titulo": "Atalho para o histórico",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-planos-e-depois-do-treino"
     },
     {
       "rf": "RF-SAU-EXERCICIO-003",
@@ -1668,7 +1669,8 @@
       "cenario": "C02",
       "titulo": "Medida corporal",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-objetivos-prazo-e-historico"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -1779,7 +1781,8 @@
       "cenario": "C02",
       "titulo": "Alvo ultrapassado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-objetivos-prazo-e-historico"
     },
     {
       "rf": "RF-SAU-OBJETIVO-003",
@@ -1800,7 +1803,8 @@
       "cenario": "C03",
       "titulo": "Prazo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-objetivos-prazo-e-historico"
     },
     {
       "rf": "RF-SAU-OBJETIVO-004",
@@ -1843,7 +1847,8 @@
       "cenario": "C02",
       "titulo": "Tipo e unidade",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-objetivos-prazo-e-historico"
     },
     {
       "rf": "RF-SAU-OBJETIVO-005",
@@ -1930,7 +1935,8 @@
       "cenario": "C01",
       "titulo": "Objetivo sem registros além do inicial",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-objetivos-prazo-e-historico"
     },
     {
       "rf": "RF-SAU-OBJETIVO-006",
@@ -2063,7 +2069,8 @@
       "cenario": "C02",
       "titulo": "Data futura",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-objetivos-prazo-e-historico"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2106,7 +2113,8 @@
       "cenario": "C04",
       "titulo": "Registro em data anterior",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-objetivos-prazo-e-historico"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2919,7 +2927,8 @@
       "cenario": "C01",
       "titulo": "Montar o plano",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-planos-e-depois-do-treino"
     },
     {
       "rf": "RF-SAU-TREINO-006",
@@ -2940,7 +2949,8 @@
       "cenario": "C02",
       "titulo": "Próximo treino",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-planos-e-depois-do-treino"
     },
     {
       "rf": "RF-SAU-TREINO-006",
@@ -2961,7 +2971,8 @@
       "cenario": "C03",
       "titulo": "Folga",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-planos-e-depois-do-treino"
     },
     {
       "rf": "RF-SAU-TREINO-007",
@@ -3151,7 +3162,8 @@
       "cenario": "C04",
       "titulo": "Próximo treino pula a folga",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-planos-e-depois-do-treino"
     },
     {
       "rf": "RF-SAU-TREINO-010",
@@ -3172,7 +3184,8 @@
       "cenario": "C06",
       "titulo": "Volta ao início",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-planos-e-depois-do-treino"
     },
     {
       "rf": "RF-SAU-TREINO-010",
@@ -3193,7 +3206,8 @@
       "cenario": "C07",
       "titulo": "Reordenar o ciclo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-planos-e-depois-do-treino"
     },
     {
       "rf": "RF-SAU-TREINO-010",
@@ -3214,7 +3228,8 @@
       "cenario": "C08",
       "titulo": "Trocar o modelo do plano",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-planos-e-depois-do-treino"
     },
     {
       "rf": "RF-SAU-TREINO-011",
