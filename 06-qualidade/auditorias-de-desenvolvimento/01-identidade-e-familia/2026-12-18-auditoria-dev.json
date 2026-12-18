@@ -15011,7 +15011,7 @@
           "sha": "20d2f1160",
           "onde": "Local macOS: swift test e xcodebuild no simulador iPhone 18 Pro Max",
           "resultado": "passou",
-          "evidencia": "PR-PREFERENCIAS-IOS; iPhone: Família 228 e Conta 30 testes; zona de perigo no próprio perfil e no de outro adulto; capturas `membro-adulto`, `perfil-proprio` e `membro-ve-outro`, de 95,6% a 99,7%"
+          "evidencia": "PR titsch-guilherme/my-family-pal#355; iPhone: Família 228 e Conta 30 testes; zona de perigo no próprio perfil e no de outro adulto; capturas `membro-adulto`, `perfil-proprio` e `membro-ve-outro`, de 95,6% a 99,7%"
         }
       ],
       "a_revalidar": [
@@ -17368,7 +17368,7 @@
           "sha": "d7a5edd51",
           "onde": "Local macOS: swift test e xcodebuild no simulador iPhone 18 Pro Max",
           "resultado": "passou",
-          "evidencia": "PR-PREFERENCIAS-IOS; iPhone: swift test Core 112, Família 228 e Conta 30; capturas preferencias, preferencias-unidades, preferencias-unidades-granular, preferencias-dependente, membro-adulto e perfil-proprio, de 95,3% a 98,5%; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`"
+          "evidencia": "PR titsch-guilherme/my-family-pal#355; iPhone: swift test Core 112, Família 228 e Conta 30; capturas preferencias, preferencias-unidades, preferencias-unidades-granular, preferencias-dependente, membro-adulto e perfil-proprio, de 95,3% a 98,5%; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`"
         }
       ],
       "a_revalidar": null,
@@ -18531,7 +18531,7 @@
           "sha": "d7a5edd51",
           "onde": "Local macOS: swift test e xcodebuild no simulador iPhone 18 Pro Max",
           "resultado": "passou",
-          "evidencia": "PR-PREFERENCIAS-IOS; iPhone: swift test Core 112, Família 228 e Conta 30; capturas preferencias, preferencias-unidades, preferencias-unidades-granular, preferencias-dependente, membro-adulto e perfil-proprio, de 95,3% a 98,5%; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`"
+          "evidencia": "PR titsch-guilherme/my-family-pal#355; iPhone: swift test Core 112, Família 228 e Conta 30; capturas preferencias, preferencias-unidades, preferencias-unidades-granular, preferencias-dependente, membro-adulto e perfil-proprio, de 95,3% a 98,5%; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`"
         }
       ],
       "a_revalidar": null,

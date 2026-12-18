@@ -81,7 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-17 | `1b6c0ce78` | Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS família 213. Cada caso somado aqui foi visto falhar com a regra quebrada no app |
 | E7 | 2026-12-17 | `2d8cd1182` | Local macOS: Vitest, swift test e capturas no simulador (iOS) e no Playwright (web) | passou | PR titsch-guilherme/my-family-pal#281; iOS: família 213, conta 30 e 115 capturas (código de `edd68f184`, igual); web: família 162, conta 19, shell 131, web-auth 20 e ui-web 84, mais as capturas das telas do RF |
 | E8 | 2026-12-18 | `cecbec4f1` | Local macOS: Vitest (web-app família, conta, shell; ui-web; web-navigation) e capturas no Playwright (web) | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334), branch `claude/project-thread-x048ej` (zona de perigo e Preferências no web, r27/r28); capturas web do perfil a 95,7% ou mais |
-| E9 | 2026-12-18 | `20d2f1160` | Local macOS: swift test e xcodebuild no simulador iPhone 18 Pro Max | passou | PR-PREFERENCIAS-IOS; iPhone: Família 228 e Conta 30 testes; zona de perigo no próprio perfil e no de outro adulto; capturas `membro-adulto`, `perfil-proprio` e `membro-ve-outro`, de 95,6% a 99,7% |
+| E9 | 2026-12-18 | `20d2f1160` | Local macOS: swift test e xcodebuild no simulador iPhone 18 Pro Max | passou | PR titsch-guilherme/my-family-pal#355; iPhone: Família 228 e Conta 30 testes; zona de perigo no próprio perfil e no de outro adulto; capturas `membro-adulto`, `perfil-proprio` e `membro-ve-outro`, de 95,6% a 99,7% |
 
 ## 3. RNF verificados junto
 

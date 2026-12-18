@@ -3080,7 +3080,7 @@
           "sha": "f0f15d9c2",
           "onde": "Local macOS: Xcode, simulador iPhone 18 Pro Max e swift test",
           "resultado": "passou",
-          "evidencia": "PR-PREFERENCIAS-IOS; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` e interface `NavigationUITests` (8 de 8, agora abrindo Personalizar navegação por Preferências); capturas `nav-tela-interna`, `nav-tela-interna-larga`, `nav-mais-personalizar` e `nav-dependente` (claro e escuro) refeitas e comparadas com o protótipo, todas acima de 95% (96,4% a 99,0%)"
+          "evidencia": "PR titsch-guilherme/my-family-pal#355; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` e interface `NavigationUITests` (8 de 8, agora abrindo Personalizar navegação por Preferências); capturas `nav-tela-interna`, `nav-tela-interna-larga`, `nav-mais-personalizar` e `nav-dependente` (claro e escuro) refeitas e comparadas com o protótipo, todas acima de 95% (96,4% a 99,0%)"
         }
       ],
       "a_revalidar": [
@@ -5373,7 +5373,7 @@
           "sha": "f0f15d9c2",
           "onde": "Local macOS: Xcode, simulador iPhone 18 Pro Max e swift test",
           "resultado": "passou",
-          "evidencia": "PR-PREFERENCIAS-IOS; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` e interface `NavigationUITests` (8 de 8, agora abrindo Personalizar navegação por Preferências); capturas `nav-tela-interna`, `nav-tela-interna-larga`, `nav-mais-personalizar` e `nav-dependente` (claro e escuro) refeitas e comparadas com o protótipo, todas acima de 95% (96,4% a 99,0%)"
+          "evidencia": "PR titsch-guilherme/my-family-pal#355; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` e interface `NavigationUITests` (8 de 8, agora abrindo Personalizar navegação por Preferências); capturas `nav-tela-interna`, `nav-tela-interna-larga`, `nav-mais-personalizar` e `nav-dependente` (claro e escuro) refeitas e comparadas com o protótipo, todas acima de 95% (96,4% a 99,0%)"
         }
       ],
       "a_revalidar": [
@@ -7495,7 +7495,7 @@
           "sha": "f0f15d9c2",
           "onde": "Local macOS: Xcode, simulador iPhone 18 Pro Max e swift test",
           "resultado": "passou",
-          "evidencia": "PR-PREFERENCIAS-IOS; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` e interface `NavigationUITests` (8 de 8, agora abrindo Personalizar navegação por Preferências); capturas `nav-tela-interna`, `nav-tela-interna-larga`, `nav-mais-personalizar` e `nav-dependente` (claro e escuro) refeitas e comparadas com o protótipo, todas acima de 95% (96,4% a 99,0%)"
+          "evidencia": "PR titsch-guilherme/my-family-pal#355; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` e interface `NavigationUITests` (8 de 8, agora abrindo Personalizar navegação por Preferências); capturas `nav-tela-interna`, `nav-tela-interna-larga`, `nav-mais-personalizar` e `nav-dependente` (claro e escuro) refeitas e comparadas com o protótipo, todas acima de 95% (96,4% a 99,0%)"
         }
       ],
       "a_revalidar": [
@@ -9020,7 +9020,7 @@
           "sha": "f0f15d9c2",
           "onde": "Local macOS: Xcode, simulador iPhone 18 Pro Max e swift test",
           "resultado": "passou",
-          "evidencia": "PR-PREFERENCIAS-IOS; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` e interface `NavigationUITests` (8 de 8, agora abrindo Personalizar navegação por Preferências); capturas `nav-tela-interna`, `nav-tela-interna-larga`, `nav-mais-personalizar` e `nav-dependente` (claro e escuro) refeitas e comparadas com o protótipo, todas acima de 95% (96,4% a 99,0%)"
+          "evidencia": "PR titsch-guilherme/my-family-pal#355; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` e interface `NavigationUITests` (8 de 8, agora abrindo Personalizar navegação por Preferências); capturas `nav-tela-interna`, `nav-tela-interna-larga`, `nav-mais-personalizar` e `nav-dependente` (claro e escuro) refeitas e comparadas com o protótipo, todas acima de 95% (96,4% a 99,0%)"
         }
       ],
       "a_revalidar": [
@@ -11230,7 +11230,7 @@
           "sha": "f0f15d9c2",
           "onde": "Local macOS: Xcode, simulador iPhone 18 Pro Max e swift test",
           "resultado": "passou",
-          "evidencia": "PR-PREFERENCIAS-IOS; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` e interface `NavigationUITests` (8 de 8, agora abrindo Personalizar navegação por Preferências); capturas `nav-tela-interna`, `nav-tela-interna-larga`, `nav-mais-personalizar` e `nav-dependente` (claro e escuro) refeitas e comparadas com o protótipo, todas acima de 95% (96,4% a 99,0%)"
+          "evidencia": "PR titsch-guilherme/my-family-pal#355; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` e interface `NavigationUITests` (8 de 8, agora abrindo Personalizar navegação por Preferências); capturas `nav-tela-interna`, `nav-tela-interna-larga`, `nav-mais-personalizar` e `nav-dependente` (claro e escuro) refeitas e comparadas com o protótipo, todas acima de 95% (96,4% a 99,0%)"
         }
       ],
       "a_revalidar": [
