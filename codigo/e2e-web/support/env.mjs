@@ -23,13 +23,25 @@ export const parseDotenv = (text) => {
   return out;
 };
 
-/** Environment of a run. `vars` wins over the `.env` file. Throws on a prod host or a missing key. */
-export const loadEnv = (vars = process.env, dotenvPath = resolve(ROOT, '.env')) => {
+const reader = (vars, dotenvPath) => {
   const file = existsSync(dotenvPath) ? parseDotenv(readFileSync(dotenvPath, 'utf8')) : {};
-  const read = (name) => vars[name] || file[name] || '';
+  return (name) => vars[name] || file[name] || '';
+};
+
+const siteOf = (read) => {
   const baseUrl = (read('MFP_E2E_BASE_URL') || DEFAULT_BASE_URL).replace(/\/+$/, '');
   const host = new URL(baseUrl).hostname;
   if (FORBIDDEN_HOSTS.has(host)) throw new Error(`E2E never runs against prod (${host}). Set MFP_E2E_BASE_URL to the dev environment.`);
+  return { baseUrl, appUrl: `${baseUrl}/app/` };
+};
+
+/** Public pages only (the landing): the address of the environment, without the test key. Throws on a prod host. */
+export const loadSiteEnv = (vars = process.env, dotenvPath = resolve(ROOT, '.env')) => siteOf(reader(vars, dotenvPath));
+
+/** Environment of a run. `vars` wins over the `.env` file. Throws on a prod host or a missing key. */
+export const loadEnv = (vars = process.env, dotenvPath = resolve(ROOT, '.env')) => {
+  const read = reader(vars, dotenvPath);
+  const { baseUrl } = siteOf(read);
   const testKey = read('MFP_E2E_TEST_KEY');
   if (!testKey) {
     throw new Error('MFP_E2E_TEST_KEY is missing. Read it from Secrets Manager into the local .env (07-devops/ambientes/README.md).');
