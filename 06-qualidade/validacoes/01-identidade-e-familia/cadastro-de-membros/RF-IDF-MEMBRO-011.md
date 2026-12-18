@@ -81,12 +81,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Voltar ao idioma do sistema | and | mockado (tela Compose com Robolectric, família em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C06 Assistente responde no idioma escolhido | id-fam | — | N/A — responder no idioma é do api-agente (camada `agente`) | — | — | — |
 | C06 Assistente responde no idioma escolhido | web | — | N/A — responder no idioma é do api-agente (camada `agente`) | — | — | — |
+| C06 Assistente responde no idioma escolhido | and | — | N/A — responder no idioma é do api-agente (camada `agente`) | — | — | — |
 | C07 Dependente com conta vinculada escolhe o próprio idioma | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
 | C07 Dependente com conta vinculada escolhe o próprio idioma | web | unitário (lógica, Vitest) | `codigo/pacotes/web-navigation/tests/units.test.ts` | Local (Vitest) | E2 | passou |
 | C07 Dependente com conta vinculada escolhe o próprio idioma | web | mockado (tela com gateway em memória, jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) | E2 | passou |
 | C07 Dependente com conta vinculada escolhe o próprio idioma | and | mockado (tela Compose com Robolectric, família em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C07 Dependente com conta vinculada escolhe o próprio idioma | and | unidade (store de preferências e conversão) | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/LanguageAndUnitsTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C08 Assistente muda o idioma a pedido | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
 | C08 Assistente muda o idioma a pedido | web | — | N/A — o pedido ao assistente passa pelo api-agente e pelo serviço; no web a tela só lê o resultado (C04) | — | — | — |
+| C08 Assistente muda o idioma a pedido | and | — | N/A — o pedido ao assistente passa pelo api-agente e pelo serviço; no Android a tela só lê o resultado (C04) | — | — | — |
 
 ## 2. Execuções
 

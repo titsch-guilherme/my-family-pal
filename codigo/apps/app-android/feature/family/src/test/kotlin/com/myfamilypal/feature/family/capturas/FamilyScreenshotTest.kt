@@ -260,6 +260,8 @@ class FamilyScreenshotTest(private val v: Variante) {
                 onNodeWithText("É dependente").performClick()
             }, detalhe = true, soltarFoco = true),
             Caso(listOf("RF-IDF-MEMBRO-008", "RF-IDF-MEMBRO-010", "RF-IDF-FAMILIA-004", "RF-IDF-FAMILIA-006"), "membro-adulto", membro("m-marina1"), detalhe = true),
+            // A member (not admin) opens another adult: no destructive action, so no danger zone (RF-IDF-MEMBRO-008 C04).
+            Caso(listOf("RF-IDF-MEMBRO-008"), "membro-ve-outro", membro("m-guilherme"), usuario = "u-marina", detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-FAMILIA-004"), "promover-admin", membro("m-marina1"), toque("Tornar administrador"), detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-FAMILIA-006"), "remover-membro", membro("m-marina1"), toque("Remover da família"), detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005", "RF-IDF-CONVITE-006", "RF-IDF-CONVITE-007"), "pendente-valido", membro("m-pedro2"), detalhe = true),

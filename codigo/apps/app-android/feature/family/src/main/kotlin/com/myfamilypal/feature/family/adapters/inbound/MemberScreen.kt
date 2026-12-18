@@ -280,7 +280,8 @@ private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confir
     val demote = Confirm(stringResource(R.string.adult_demote_title, name), stringResource(R.string.adult_demote_confirm), { vm.changeRole(MemberRole.Member) }, body = stringResource(R.string.adult_demote_body, name))
     val remove = Confirm(stringResource(R.string.adult_remove_title, name), stringResource(R.string.adult_remove), vm::remove, items = listOf(stringResource(R.string.adult_remove_item1, name), stringResource(R.string.adult_remove_item2, name), stringResource(R.string.adult_remove_item3, name)))
 
-    Actions {
+    // A member viewing another adult has no action: no empty block (and no gap) above the privacy note (PerfilAdulto · membroVeOutro).
+    if (c.own || c.data.viewer.isAdmin) Actions {
         val full = actionWidth()
         if (c.own) {
             MfpButton(stringResource(R.string.adult_edit_name), onRename, full, MfpButtonStyle.Outline)

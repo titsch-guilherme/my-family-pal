@@ -1418,7 +1418,8 @@
       ],
       "descricao": "Quem não é administrador abre o perfil de outro adulto: sem ações e sem zona de perigo (no web, a Marina abre o perfil do Guilherme)",
       "plataformas": [
-        "web"
+        "web",
+        "and"
       ],
       "web": {
         "rota": "family/members/m-guilherme?persona=membro",

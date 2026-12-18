@@ -80,6 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Unidade vale para os dados de outros membros | and | unidade (store de preferências e conversão) | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/LanguageAndUnitsTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C07 Assistente muda as unidades a pedido | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
 | C07 Assistente muda as unidades a pedido | web | — | N/A — o pedido ao assistente passa pelo api-agente e pelo serviço; no web a tela só lê o resultado (C02) | — | — | — |
+| C07 Assistente muda as unidades a pedido | and | — | N/A — o pedido ao assistente passa pelo api-agente e pelo serviço; no Android a tela só lê o resultado (C02) | — | — | — |
 
 ## 2. Execuções
 

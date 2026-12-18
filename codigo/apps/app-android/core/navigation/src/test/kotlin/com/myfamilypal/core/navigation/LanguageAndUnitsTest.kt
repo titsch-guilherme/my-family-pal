@@ -42,6 +42,18 @@ class LanguageAndUnitsTest {
         assertEquals(Timed<AppLanguage?>(null, at.toString()), backend.saved.single().language)
     }
 
+    @Test fun `RF-IDF-MEMBRO-011 C07 Dependente com conta vinculada escolhe o próprio idioma - vai para a conta dele, não a do responsável`() = runTest {
+        val adult = Backend(MemberPreferences(language = Timed(AppLanguage.Portuguese, "2026-12-17T10:00:00Z")))
+        val dependent = Backend()
+        val store = MemberPreferencesStore { at }
+        store.configure(adult, "u-guilherme")
+        store.configure(dependent, "u-lia")
+        store.update(language = MemberPreferencesStore.Change.Set(AppLanguage.English))
+        assertEquals(AppLanguage.English, store.state.value.preferences.language?.value)
+        assertEquals(listOf(PreferencesUpdate(language = Timed(AppLanguage.English, at.toString()))), dependent.saved)
+        assertEquals(emptyList<PreferencesUpdate>(), adult.saved)
+    }
+
     @Test fun `RF-IDF-MEMBRO-011 C04 Escolha vale nos outros aparelhos - a da conta chega com a leitura, a mais nova por campo`() = runTest {
         val store = MemberPreferencesStore { at }
         store.configure(Backend(MemberPreferences(language = Timed(AppLanguage.Portuguese, "2026-12-17T10:00:00Z"), units = Timed(UnitChoice.Imperial, "2026-12-17T10:00:00Z"))))
