@@ -10,7 +10,7 @@ atualizado: 2026-12-18
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 49 de 49 RFs; a revalidar: 45.
+Registros: 49 de 49 RFs; a revalidar: 44.
 
 ### `execucao-de-treino`
 
@@ -48,7 +48,7 @@ Registros: 49 de 49 RFs; a revalidar: 45.
 | RF-SAU-OBJETIVO-002 | Criar objetivo | automatizado ⚠ revalidar (2 artefato(s)) | 25/25 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-002.md](objetivos/RF-SAU-OBJETIVO-002.md) |
 | RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | automatizado ⚠ revalidar (2 artefato(s)) | 15/15 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-003.md](objetivos/RF-SAU-OBJETIVO-003.md) |
 | RF-SAU-OBJETIVO-004 | Editar objetivo | automatizado ⚠ revalidar (2 artefato(s)) | 10/10 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-004.md](objetivos/RF-SAU-OBJETIVO-004.md) |
-| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | automatizado ⚠ revalidar (2 artefato(s)) | 15/15 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-005.md](objetivos/RF-SAU-OBJETIVO-005.md) |
+| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | automatizado | 18/18 | E15 2026-12-18 `8fe921e` Local macOS: xcodebuild (simulador) e Maestro contra dev: passou | [RF-SAU-OBJETIVO-005.md](objetivos/RF-SAU-OBJETIVO-005.md) |
 | RF-SAU-OBJETIVO-006 | Excluir objetivo | automatizado ⚠ revalidar (2 artefato(s)) | 10/10 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-006.md](objetivos/RF-SAU-OBJETIVO-006.md) |
 | RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | automatizado ⚠ revalidar (3 artefato(s)) | 16/16 | E15 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-007.md](objetivos/RF-SAU-OBJETIVO-007.md) |
 
