@@ -1,0 +1,3834 @@
+{
+  "modulo": "02-alimentacao",
+  "plataformas": [
+    "and",
+    "ios",
+    "web"
+  ],
+  "motivos": [
+    "login-google",
+    "tempo",
+    "falha-induzida",
+    "sistema-operacional",
+    "segundo-aparelho",
+    "modulo-escondido",
+    "plataforma",
+    "so-visual"
+  ],
+  "linhas": [
+    {
+      "rf": "RF-ALI-CARDAPIO-001",
+      "cenario": "C01",
+      "titulo": "Ver um dia",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-001",
+      "cenario": "C01",
+      "titulo": "Ver um dia",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-001",
+      "cenario": "C01",
+      "titulo": "Ver um dia",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-001",
+      "cenario": "C02",
+      "titulo": "Semana sem cardápio",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-001",
+      "cenario": "C02",
+      "titulo": "Semana sem cardápio",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-001",
+      "cenario": "C02",
+      "titulo": "Semana sem cardápio",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-002",
+      "cenario": "C01",
+      "titulo": "Geração",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-002",
+      "cenario": "C01",
+      "titulo": "Geração",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-002",
+      "cenario": "C01",
+      "titulo": "Geração",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-002",
+      "cenario": "C02",
+      "titulo": "Sem permissão",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-002",
+      "cenario": "C02",
+      "titulo": "Sem permissão",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-002",
+      "cenario": "C02",
+      "titulo": "Sem permissão",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-002",
+      "cenario": "C03",
+      "titulo": "Sem receitas",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-002",
+      "cenario": "C03",
+      "titulo": "Sem receitas",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-002",
+      "cenario": "C03",
+      "titulo": "Sem receitas",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-003",
+      "cenario": "C01",
+      "titulo": "Cobertura do dia",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-003",
+      "cenario": "C01",
+      "titulo": "Cobertura do dia",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-003",
+      "cenario": "C01",
+      "titulo": "Cobertura do dia",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-003",
+      "cenario": "C02",
+      "titulo": "Valores da meta não aparecem",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-003",
+      "cenario": "C02",
+      "titulo": "Valores da meta não aparecem",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-003",
+      "cenario": "C02",
+      "titulo": "Valores da meta não aparecem",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-003",
+      "cenario": "C03",
+      "titulo": "Membro sem meta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-003",
+      "cenario": "C03",
+      "titulo": "Membro sem meta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-003",
+      "cenario": "C03",
+      "titulo": "Membro sem meta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-004",
+      "cenario": "C01",
+      "titulo": "Trocar a receita",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-004",
+      "cenario": "C01",
+      "titulo": "Trocar a receita",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-004",
+      "cenario": "C01",
+      "titulo": "Trocar a receita",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-004",
+      "cenario": "C02",
+      "titulo": "Ajustar porção manualmente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-004",
+      "cenario": "C02",
+      "titulo": "Ajustar porção manualmente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-004",
+      "cenario": "C02",
+      "titulo": "Ajustar porção manualmente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-004",
+      "cenario": "C03",
+      "titulo": "Receita de categoria incompatível",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-004",
+      "cenario": "C03",
+      "titulo": "Receita de categoria incompatível",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-004",
+      "cenario": "C03",
+      "titulo": "Receita de categoria incompatível",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-005",
+      "cenario": "C01",
+      "titulo": "Aprovação",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-005",
+      "cenario": "C01",
+      "titulo": "Aprovação",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-005",
+      "cenario": "C01",
+      "titulo": "Aprovação",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-005",
+      "cenario": "C02",
+      "titulo": "Edição de cardápio aprovado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-005",
+      "cenario": "C02",
+      "titulo": "Edição de cardápio aprovado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-005",
+      "cenario": "C02",
+      "titulo": "Edição de cardápio aprovado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-006",
+      "cenario": "C01",
+      "titulo": "Substituição com confirmação",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-006",
+      "cenario": "C01",
+      "titulo": "Substituição com confirmação",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-006",
+      "cenario": "C01",
+      "titulo": "Substituição com confirmação",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-006",
+      "cenario": "C02",
+      "titulo": "Cancelar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-006",
+      "cenario": "C02",
+      "titulo": "Cancelar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-006",
+      "cenario": "C02",
+      "titulo": "Cancelar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-008",
+      "cenario": "C01",
+      "titulo": "Navegação",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-008",
+      "cenario": "C01",
+      "titulo": "Navegação",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-008",
+      "cenario": "C01",
+      "titulo": "Navegação",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-008",
+      "cenario": "C02",
+      "titulo": "Semana passada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-008",
+      "cenario": "C02",
+      "titulo": "Semana passada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-008",
+      "cenario": "C02",
+      "titulo": "Semana passada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-009",
+      "cenario": "C01",
+      "titulo": "Cobertura baixa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-009",
+      "cenario": "C01",
+      "titulo": "Cobertura baixa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-009",
+      "cenario": "C01",
+      "titulo": "Cobertura baixa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-009",
+      "cenario": "C02",
+      "titulo": "Ninguém tem meta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-009",
+      "cenario": "C02",
+      "titulo": "Ninguém tem meta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-009",
+      "cenario": "C02",
+      "titulo": "Ninguém tem meta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-009",
+      "cenario": "C03",
+      "titulo": "Poucas receitas",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-009",
+      "cenario": "C03",
+      "titulo": "Poucas receitas",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-009",
+      "cenario": "C03",
+      "titulo": "Poucas receitas",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-010",
+      "cenario": "C01",
+      "titulo": "Replicar uma refeição",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-010",
+      "cenario": "C01",
+      "titulo": "Replicar uma refeição",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-010",
+      "cenario": "C01",
+      "titulo": "Replicar uma refeição",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-010",
+      "cenario": "C02",
+      "titulo": "Cópia independente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-010",
+      "cenario": "C02",
+      "titulo": "Cópia independente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-010",
+      "cenario": "C02",
+      "titulo": "Cópia independente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-012",
+      "cenario": "C01",
+      "titulo": "Replicar a semana passada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-012",
+      "cenario": "C01",
+      "titulo": "Replicar a semana passada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-012",
+      "cenario": "C01",
+      "titulo": "Replicar a semana passada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-011",
+      "cenario": "C01",
+      "titulo": "Hoje",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-011",
+      "cenario": "C01",
+      "titulo": "Hoje",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-011",
+      "cenario": "C01",
+      "titulo": "Hoje",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-011",
+      "cenario": "C02",
+      "titulo": "Cardápio em rascunho",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-011",
+      "cenario": "C02",
+      "titulo": "Cardápio em rascunho",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-011",
+      "cenario": "C02",
+      "titulo": "Cardápio em rascunho",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-001",
+      "cenario": "C01",
+      "titulo": "Busca encontra itens do catálogo base e da família",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-001",
+      "cenario": "C01",
+      "titulo": "Busca encontra itens do catálogo base e da família",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-001",
+      "cenario": "C01",
+      "titulo": "Busca encontra itens do catálogo base e da família",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-001",
+      "cenario": "C02",
+      "titulo": "Busca sem resultado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-001",
+      "cenario": "C02",
+      "titulo": "Busca sem resultado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-001",
+      "cenario": "C02",
+      "titulo": "Busca sem resultado",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-001",
+      "cenario": "C03",
+      "titulo": "Busca curta demais",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-001",
+      "cenario": "C03",
+      "titulo": "Busca curta demais",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-001",
+      "cenario": "C03",
+      "titulo": "Busca curta demais",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-002",
+      "cenario": "C02",
+      "titulo": "Código digitado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-002",
+      "cenario": "C02",
+      "titulo": "Código digitado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-002",
+      "cenario": "C03",
+      "titulo": "Acesso à câmera negado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-002",
+      "cenario": "C03",
+      "titulo": "Acesso à câmera negado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-002",
+      "cenario": "C04",
+      "titulo": "Código inválido",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-002",
+      "cenario": "C04",
+      "titulo": "Código inválido",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-003",
+      "cenario": "C01",
+      "titulo": "Detalhes",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-003",
+      "cenario": "C01",
+      "titulo": "Detalhes",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-003",
+      "cenario": "C01",
+      "titulo": "Detalhes",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-003",
+      "cenario": "C02",
+      "titulo": "Dependente com conta vinculada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-003",
+      "cenario": "C02",
+      "titulo": "Dependente com conta vinculada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-003",
+      "cenario": "C02",
+      "titulo": "Dependente com conta vinculada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-004",
+      "cenario": "C01",
+      "titulo": "Adicionar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-004",
+      "cenario": "C01",
+      "titulo": "Adicionar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-004",
+      "cenario": "C01",
+      "titulo": "Adicionar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-004",
+      "cenario": "C02",
+      "titulo": "Já adicionado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-004",
+      "cenario": "C02",
+      "titulo": "Já adicionado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-004",
+      "cenario": "C02",
+      "titulo": "Já adicionado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-004",
+      "cenario": "C03",
+      "titulo": "Porção inválida",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-004",
+      "cenario": "C03",
+      "titulo": "Porção inválida",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-004",
+      "cenario": "C03",
+      "titulo": "Porção inválida",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-005",
+      "cenario": "C01",
+      "titulo": "Cadastro válido",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-005",
+      "cenario": "C01",
+      "titulo": "Cadastro válido",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-005",
+      "cenario": "C01",
+      "titulo": "Cadastro válido",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-005",
+      "cenario": "C02",
+      "titulo": "Dados obrigatórios ausentes",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-005",
+      "cenario": "C02",
+      "titulo": "Dados obrigatórios ausentes",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-005",
+      "cenario": "C02",
+      "titulo": "Dados obrigatórios ausentes",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-005",
+      "cenario": "C03",
+      "titulo": "Valores impossíveis",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-005",
+      "cenario": "C03",
+      "titulo": "Valores impossíveis",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-005",
+      "cenario": "C03",
+      "titulo": "Valores impossíveis",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-006",
+      "cenario": "C01",
+      "titulo": "Edição propaga para receitas",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-006",
+      "cenario": "C01",
+      "titulo": "Edição propaga para receitas",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-006",
+      "cenario": "C01",
+      "titulo": "Edição propaga para receitas",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-006",
+      "cenario": "C02",
+      "titulo": "Item do catálogo base",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-006",
+      "cenario": "C02",
+      "titulo": "Item do catálogo base",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-006",
+      "cenario": "C02",
+      "titulo": "Item do catálogo base",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-007",
+      "cenario": "C01",
+      "titulo": "Exclusão de alimento sem uso",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-007",
+      "cenario": "C01",
+      "titulo": "Exclusão de alimento sem uso",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-007",
+      "cenario": "C01",
+      "titulo": "Exclusão de alimento sem uso",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-007",
+      "cenario": "C02",
+      "titulo": "Alimento em uso",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-007",
+      "cenario": "C02",
+      "titulo": "Alimento em uso",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-007",
+      "cenario": "C02",
+      "titulo": "Alimento em uso",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-008",
+      "cenario": "C01",
+      "titulo": "Código desconhecido",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-008",
+      "cenario": "C01",
+      "titulo": "Código desconhecido",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-010",
+      "cenario": "C01",
+      "titulo": "Escolher a medida",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-010",
+      "cenario": "C01",
+      "titulo": "Escolher a medida",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-010",
+      "cenario": "C01",
+      "titulo": "Escolher a medida",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-010",
+      "cenario": "C02",
+      "titulo": "Medida de volume do catálogo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-010",
+      "cenario": "C02",
+      "titulo": "Medida de volume do catálogo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-010",
+      "cenario": "C02",
+      "titulo": "Medida de volume do catálogo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-010",
+      "cenario": "C03",
+      "titulo": "Adicionar uma medida a um alimento da família",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-010",
+      "cenario": "C03",
+      "titulo": "Adicionar uma medida a um alimento da família",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-010",
+      "cenario": "C03",
+      "titulo": "Adicionar uma medida a um alimento da família",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-011",
+      "cenario": "C01",
+      "titulo": "Cadastrar em mL",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-011",
+      "cenario": "C01",
+      "titulo": "Cadastrar em mL",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-011",
+      "cenario": "C01",
+      "titulo": "Cadastrar em mL",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-011",
+      "cenario": "C02",
+      "titulo": "Unidade imperial",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-011",
+      "cenario": "C02",
+      "titulo": "Unidade imperial",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-011",
+      "cenario": "C02",
+      "titulo": "Unidade imperial",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-012",
+      "cenario": "C01",
+      "titulo": "Escolher a categoria",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-012",
+      "cenario": "C01",
+      "titulo": "Escolher a categoria",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-012",
+      "cenario": "C01",
+      "titulo": "Escolher a categoria",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-012",
+      "cenario": "C02",
+      "titulo": "Filtrar a busca",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-012",
+      "cenario": "C02",
+      "titulo": "Filtrar a busca",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-012",
+      "cenario": "C02",
+      "titulo": "Filtrar a busca",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-013",
+      "cenario": "C01",
+      "titulo": "Detalhe com nutrientes",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-013",
+      "cenario": "C01",
+      "titulo": "Detalhe com nutrientes",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-013",
+      "cenario": "C01",
+      "titulo": "Detalhe com nutrientes",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-013",
+      "cenario": "C02",
+      "titulo": "Nutriente não informado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-013",
+      "cenario": "C02",
+      "titulo": "Nutriente não informado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-013",
+      "cenario": "C02",
+      "titulo": "Nutriente não informado",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-013",
+      "cenario": "C03",
+      "titulo": "Cadastrar nutrientes opcionais",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-013",
+      "cenario": "C03",
+      "titulo": "Cadastrar nutrientes opcionais",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-013",
+      "cenario": "C03",
+      "titulo": "Cadastrar nutrientes opcionais",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-014",
+      "cenario": "C01",
+      "titulo": "Distribuição no detalhe",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-014",
+      "cenario": "C01",
+      "titulo": "Distribuição no detalhe",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-014",
+      "cenario": "C01",
+      "titulo": "Distribuição no detalhe",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-014",
+      "cenario": "C02",
+      "titulo": "Alimento sem calorias de macros",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-014",
+      "cenario": "C02",
+      "titulo": "Alimento sem calorias de macros",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-014",
+      "cenario": "C02",
+      "titulo": "Alimento sem calorias de macros",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-015",
+      "cenario": "C01",
+      "titulo": "Item curado do catálogo base",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-015",
+      "cenario": "C01",
+      "titulo": "Item curado do catálogo base",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-015",
+      "cenario": "C01",
+      "titulo": "Item curado do catálogo base",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-015",
+      "cenario": "C02",
+      "titulo": "Alimento da família",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-015",
+      "cenario": "C02",
+      "titulo": "Alimento da família",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-015",
+      "cenario": "C02",
+      "titulo": "Alimento da família",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-016",
+      "cenario": "C01",
+      "titulo": "Valores por porção",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-016",
+      "cenario": "C01",
+      "titulo": "Valores por porção",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-016",
+      "cenario": "C01",
+      "titulo": "Valores por porção",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-016",
+      "cenario": "C02",
+      "titulo": "Etapas",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-016",
+      "cenario": "C02",
+      "titulo": "Etapas",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-016",
+      "cenario": "C02",
+      "titulo": "Etapas",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-016",
+      "cenario": "C03",
+      "titulo": "Nome da porção obrigatório na porção personalizada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-016",
+      "cenario": "C03",
+      "titulo": "Nome da porção obrigatório na porção personalizada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-016",
+      "cenario": "C03",
+      "titulo": "Nome da porção obrigatório na porção personalizada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-001",
+      "cenario": "C01",
+      "titulo": "Lista com filtro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-001",
+      "cenario": "C01",
+      "titulo": "Lista com filtro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-001",
+      "cenario": "C01",
+      "titulo": "Lista com filtro",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-001",
+      "cenario": "C02",
+      "titulo": "Busca por nome",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-001",
+      "cenario": "C02",
+      "titulo": "Busca por nome",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-001",
+      "cenario": "C02",
+      "titulo": "Busca por nome",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-001",
+      "cenario": "C03",
+      "titulo": "Catálogo vazio",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-001",
+      "cenario": "C03",
+      "titulo": "Catálogo vazio",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-001",
+      "cenario": "C03",
+      "titulo": "Catálogo vazio",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-002",
+      "cenario": "C01",
+      "titulo": "Detalhe",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-002",
+      "cenario": "C01",
+      "titulo": "Detalhe",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-002",
+      "cenario": "C01",
+      "titulo": "Detalhe",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-002",
+      "cenario": "C02",
+      "titulo": "Dependente com conta vinculada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-002",
+      "cenario": "C02",
+      "titulo": "Dependente com conta vinculada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-002",
+      "cenario": "C02",
+      "titulo": "Dependente com conta vinculada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C01",
+      "titulo": "Receita válida",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C01",
+      "titulo": "Receita válida",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C01",
+      "titulo": "Receita válida",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C02",
+      "titulo": "Sem ingredientes",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C02",
+      "titulo": "Sem ingredientes",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C02",
+      "titulo": "Sem ingredientes",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C03",
+      "titulo": "Sem refeição marcada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C03",
+      "titulo": "Sem refeição marcada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C03",
+      "titulo": "Sem refeição marcada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C04",
+      "titulo": "Receita em mais de uma refeição",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C04",
+      "titulo": "Receita em mais de uma refeição",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C04",
+      "titulo": "Receita em mais de uma refeição",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C05",
+      "titulo": "Ingrediente inexistente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C05",
+      "titulo": "Ingrediente inexistente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C05",
+      "titulo": "Ingrediente inexistente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C06",
+      "titulo": "Sem permissão",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C06",
+      "titulo": "Sem permissão",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "cenario": "C06",
+      "titulo": "Sem permissão",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-004",
+      "cenario": "C01",
+      "titulo": "Alterar ingrediente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-004",
+      "cenario": "C01",
+      "titulo": "Alterar ingrediente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-004",
+      "cenario": "C01",
+      "titulo": "Alterar ingrediente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-004",
+      "cenario": "C02",
+      "titulo": "Cardápios existentes",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-004",
+      "cenario": "C02",
+      "titulo": "Cardápios existentes",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-004",
+      "cenario": "C02",
+      "titulo": "Cardápios existentes",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-005",
+      "cenario": "C01",
+      "titulo": "Exclusão confirmada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-005",
+      "cenario": "C01",
+      "titulo": "Exclusão confirmada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-005",
+      "cenario": "C01",
+      "titulo": "Exclusão confirmada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-005",
+      "cenario": "C02",
+      "titulo": "Receita em cardápio vigente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-005",
+      "cenario": "C02",
+      "titulo": "Receita em cardápio vigente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-005",
+      "cenario": "C02",
+      "titulo": "Receita em cardápio vigente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-008",
+      "cenario": "C01",
+      "titulo": "Ingrediente em colher de sopa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-008",
+      "cenario": "C01",
+      "titulo": "Ingrediente em colher de sopa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-008",
+      "cenario": "C01",
+      "titulo": "Ingrediente em colher de sopa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-008",
+      "cenario": "C02",
+      "titulo": "Medida que o alimento não tem",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-008",
+      "cenario": "C02",
+      "titulo": "Medida que o alimento não tem",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-008",
+      "cenario": "C02",
+      "titulo": "Medida que o alimento não tem",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-009",
+      "cenario": "C01",
+      "titulo": "Conteúdo por porção",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-009",
+      "cenario": "C01",
+      "titulo": "Conteúdo por porção",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-009",
+      "cenario": "C01",
+      "titulo": "Conteúdo por porção",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-009",
+      "cenario": "C02",
+      "titulo": "Nutrientes por porção",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-009",
+      "cenario": "C02",
+      "titulo": "Nutrientes por porção",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RECEITA-009",
+      "cenario": "C02",
+      "titulo": "Nutrientes por porção",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-001",
+      "cenario": "C01",
+      "titulo": "Dia com registros e meta completa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-001",
+      "cenario": "C01",
+      "titulo": "Dia com registros e meta completa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-001",
+      "cenario": "C01",
+      "titulo": "Dia com registros e meta completa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-001",
+      "cenario": "C02",
+      "titulo": "Acima da meta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-001",
+      "cenario": "C02",
+      "titulo": "Acima da meta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-001",
+      "cenario": "C02",
+      "titulo": "Acima da meta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-001",
+      "cenario": "C03",
+      "titulo": "Membro sem meta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-001",
+      "cenario": "C03",
+      "titulo": "Membro sem meta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-001",
+      "cenario": "C03",
+      "titulo": "Membro sem meta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-001",
+      "cenario": "C04",
+      "titulo": "Dia vazio",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-001",
+      "cenario": "C04",
+      "titulo": "Dia vazio",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-001",
+      "cenario": "C04",
+      "titulo": "Dia vazio",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "cenario": "C01",
+      "titulo": "Dia anterior pelas setas",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "cenario": "C01",
+      "titulo": "Dia anterior pelas setas",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "cenario": "C01",
+      "titulo": "Dia anterior pelas setas",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "cenario": "C02",
+      "titulo": "Escolher a data no calendário",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "cenario": "C02",
+      "titulo": "Escolher a data no calendário",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "cenario": "C02",
+      "titulo": "Escolher a data no calendário",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "cenario": "C03",
+      "titulo": "Dia futuro mostra o planejado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "cenario": "C03",
+      "titulo": "Dia futuro mostra o planejado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "cenario": "C03",
+      "titulo": "Dia futuro mostra o planejado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "cenario": "C04",
+      "titulo": "Planejado não conta como consumido",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "cenario": "C04",
+      "titulo": "Planejado não conta como consumido",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "cenario": "C04",
+      "titulo": "Planejado não conta como consumido",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "cenario": "C05",
+      "titulo": "Dia futuro sem cardápio",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "cenario": "C05",
+      "titulo": "Dia futuro sem cardápio",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "cenario": "C05",
+      "titulo": "Dia futuro sem cardápio",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C01",
+      "titulo": "Registro com a medida do alimento",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C01",
+      "titulo": "Registro com a medida do alimento",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C01",
+      "titulo": "Registro com a medida do alimento",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C02",
+      "titulo": "Trocar a medida",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C02",
+      "titulo": "Trocar a medida",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C02",
+      "titulo": "Trocar a medida",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C03",
+      "titulo": "Escolher outra refeição",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C03",
+      "titulo": "Escolher outra refeição",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C03",
+      "titulo": "Escolher outra refeição",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C04",
+      "titulo": "Cadastrar a partir da busca",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C04",
+      "titulo": "Cadastrar a partir da busca",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C04",
+      "titulo": "Cadastrar a partir da busca",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C05",
+      "titulo": "Quantidade inválida",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C05",
+      "titulo": "Quantidade inválida",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C05",
+      "titulo": "Quantidade inválida",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C06",
+      "titulo": "Alimento com restrição do membro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C06",
+      "titulo": "Alimento com restrição do membro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "cenario": "C06",
+      "titulo": "Alimento com restrição do membro",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-004",
+      "cenario": "C03",
+      "titulo": "Digitar o código",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-004",
+      "cenario": "C03",
+      "titulo": "Digitar o código",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-004",
+      "cenario": "C04",
+      "titulo": "Produto não encontrado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-004",
+      "cenario": "C04",
+      "titulo": "Produto não encontrado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-004",
+      "cenario": "C05",
+      "titulo": "Dependente com conta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-004",
+      "cenario": "C05",
+      "titulo": "Dependente com conta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-005",
+      "cenario": "C01",
+      "titulo": "Registrar porções de uma receita",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-005",
+      "cenario": "C01",
+      "titulo": "Registrar porções de uma receita",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-005",
+      "cenario": "C01",
+      "titulo": "Registrar porções de uma receita",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-005",
+      "cenario": "C02",
+      "titulo": "Receita na lista de busca, com adição rápida",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-005",
+      "cenario": "C02",
+      "titulo": "Receita na lista de busca, com adição rápida",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-005",
+      "cenario": "C02",
+      "titulo": "Receita na lista de busca, com adição rápida",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-005",
+      "cenario": "C03",
+      "titulo": "A receita muda depois",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-005",
+      "cenario": "C03",
+      "titulo": "A receita muda depois",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-005",
+      "cenario": "C03",
+      "titulo": "A receita muda depois",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C01",
+      "titulo": "Comi o planejado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C01",
+      "titulo": "Comi o planejado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C01",
+      "titulo": "Comi o planejado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C02",
+      "titulo": "Comi diferente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C02",
+      "titulo": "Comi diferente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C02",
+      "titulo": "Comi diferente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C03",
+      "titulo": "Sem cardápio para a refeição",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C03",
+      "titulo": "Sem cardápio para a refeição",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C03",
+      "titulo": "Sem cardápio para a refeição",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C04",
+      "titulo": "Membro sem meta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C04",
+      "titulo": "Membro sem meta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "cenario": "C04",
+      "titulo": "Membro sem meta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-007",
+      "cenario": "C01",
+      "titulo": "Calorias rápidas",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-007",
+      "cenario": "C01",
+      "titulo": "Calorias rápidas",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-007",
+      "cenario": "C01",
+      "titulo": "Calorias rápidas",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-007",
+      "cenario": "C02",
+      "titulo": "Com macros",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-007",
+      "cenario": "C02",
+      "titulo": "Com macros",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-007",
+      "cenario": "C02",
+      "titulo": "Com macros",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-007",
+      "cenario": "C03",
+      "titulo": "Valor fora do limite",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-007",
+      "cenario": "C03",
+      "titulo": "Valor fora do limite",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-007",
+      "cenario": "C03",
+      "titulo": "Valor fora do limite",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-008",
+      "cenario": "C01",
+      "titulo": "Editar a quantidade",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-008",
+      "cenario": "C01",
+      "titulo": "Editar a quantidade",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-008",
+      "cenario": "C01",
+      "titulo": "Editar a quantidade",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-008",
+      "cenario": "C02",
+      "titulo": "Mover para outra refeição",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-008",
+      "cenario": "C02",
+      "titulo": "Mover para outra refeição",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-008",
+      "cenario": "C02",
+      "titulo": "Mover para outra refeição",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-008",
+      "cenario": "C03",
+      "titulo": "Remover",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-008",
+      "cenario": "C03",
+      "titulo": "Remover",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-008",
+      "cenario": "C03",
+      "titulo": "Remover",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-009",
+      "cenario": "C01",
+      "titulo": "Marcar favorito",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-009",
+      "cenario": "C01",
+      "titulo": "Marcar favorito",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-009",
+      "cenario": "C01",
+      "titulo": "Marcar favorito",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-009",
+      "cenario": "C02",
+      "titulo": "Recentes",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-009",
+      "cenario": "C02",
+      "titulo": "Recentes",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-009",
+      "cenario": "C02",
+      "titulo": "Recentes",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-009",
+      "cenario": "C03",
+      "titulo": "Favoritos são de cada membro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-009",
+      "cenario": "C03",
+      "titulo": "Favoritos são de cada membro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-009",
+      "cenario": "C03",
+      "titulo": "Favoritos são de cada membro",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-010",
+      "cenario": "C01",
+      "titulo": "Copiar o café da manhã de ontem",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-010",
+      "cenario": "C01",
+      "titulo": "Copiar o café da manhã de ontem",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-010",
+      "cenario": "C01",
+      "titulo": "Copiar o café da manhã de ontem",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-010",
+      "cenario": "C02",
+      "titulo": "Refeição de destino já tem itens",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-010",
+      "cenario": "C02",
+      "titulo": "Refeição de destino já tem itens",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-010",
+      "cenario": "C02",
+      "titulo": "Refeição de destino já tem itens",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-011",
+      "cenario": "C01",
+      "titulo": "Responsável registra para o dependente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-011",
+      "cenario": "C01",
+      "titulo": "Responsável registra para o dependente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-011",
+      "cenario": "C01",
+      "titulo": "Responsável registra para o dependente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-011",
+      "cenario": "C02",
+      "titulo": "Adulto vê o diário de outro adulto",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-011",
+      "cenario": "C02",
+      "titulo": "Adulto vê o diário de outro adulto",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-011",
+      "cenario": "C02",
+      "titulo": "Adulto vê o diário de outro adulto",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-011",
+      "cenario": "C03",
+      "titulo": "Dependente com conta vê só o próprio",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-011",
+      "cenario": "C03",
+      "titulo": "Dependente com conta vê só o próprio",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-011",
+      "cenario": "C03",
+      "titulo": "Dependente com conta vê só o próprio",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-011",
+      "cenario": "C04",
+      "titulo": "Outro adulto da família",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-011",
+      "cenario": "C04",
+      "titulo": "Outro adulto da família",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-011",
+      "cenario": "C04",
+      "titulo": "Outro adulto da família",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-012",
+      "cenario": "C01",
+      "titulo": "Nutrientes somados",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-012",
+      "cenario": "C01",
+      "titulo": "Nutrientes somados",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-012",
+      "cenario": "C01",
+      "titulo": "Nutrientes somados",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-012",
+      "cenario": "C02",
+      "titulo": "Nutriente com dado parcial",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-012",
+      "cenario": "C02",
+      "titulo": "Nutriente com dado parcial",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-012",
+      "cenario": "C02",
+      "titulo": "Nutriente com dado parcial",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-013",
+      "cenario": "C01",
+      "titulo": "Faixa no jantar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-013",
+      "cenario": "C01",
+      "titulo": "Faixa no jantar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-013",
+      "cenario": "C01",
+      "titulo": "Faixa no jantar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-013",
+      "cenario": "C02",
+      "titulo": "Lanche da noite desligado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-013",
+      "cenario": "C02",
+      "titulo": "Lanche da noite desligado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-013",
+      "cenario": "C02",
+      "titulo": "Lanche da noite desligado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-013",
+      "cenario": "C03",
+      "titulo": "Sem meta de calorias",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-013",
+      "cenario": "C03",
+      "titulo": "Sem meta de calorias",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-013",
+      "cenario": "C03",
+      "titulo": "Sem meta de calorias",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-014",
+      "cenario": "C01",
+      "titulo": "Resumo com meta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-014",
+      "cenario": "C01",
+      "titulo": "Resumo com meta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-014",
+      "cenario": "C01",
+      "titulo": "Resumo com meta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-014",
+      "cenario": "C02",
+      "titulo": "Ajustar a meta pelo resumo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-014",
+      "cenario": "C02",
+      "titulo": "Ajustar a meta pelo resumo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-014",
+      "cenario": "C02",
+      "titulo": "Ajustar a meta pelo resumo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-014",
+      "cenario": "C03",
+      "titulo": "Acima da meta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-014",
+      "cenario": "C03",
+      "titulo": "Acima da meta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-014",
+      "cenario": "C03",
+      "titulo": "Acima da meta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-014",
+      "cenario": "C04",
+      "titulo": "Sem meta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-014",
+      "cenario": "C04",
+      "titulo": "Sem meta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-014",
+      "cenario": "C04",
+      "titulo": "Sem meta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-014",
+      "cenario": "C05",
+      "titulo": "Resumo compacto ao adicionar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-014",
+      "cenario": "C05",
+      "titulo": "Resumo compacto ao adicionar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-014",
+      "cenario": "C05",
+      "titulo": "Resumo compacto ao adicionar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-015",
+      "cenario": "C01",
+      "titulo": "Escolher a refeição",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-015",
+      "cenario": "C01",
+      "titulo": "Escolher a refeição",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-015",
+      "cenario": "C01",
+      "titulo": "Escolher a refeição",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-015",
+      "cenario": "C02",
+      "titulo": "Lanche da noite desligado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-015",
+      "cenario": "C02",
+      "titulo": "Lanche da noite desligado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-015",
+      "cenario": "C02",
+      "titulo": "Lanche da noite desligado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-015",
+      "cenario": "C03",
+      "titulo": "Exercício",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-015",
+      "cenario": "C03",
+      "titulo": "Exercício",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-015",
+      "cenario": "C03",
+      "titulo": "Exercício",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-016",
+      "cenario": "C01",
+      "titulo": "Refeição abaixo da faixa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-016",
+      "cenario": "C01",
+      "titulo": "Refeição abaixo da faixa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-016",
+      "cenario": "C01",
+      "titulo": "Refeição abaixo da faixa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-016",
+      "cenario": "C02",
+      "titulo": "Ajustar a refeição",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-016",
+      "cenario": "C02",
+      "titulo": "Ajustar a refeição",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-016",
+      "cenario": "C02",
+      "titulo": "Ajustar a refeição",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-016",
+      "cenario": "C03",
+      "titulo": "Sem meta de calorias",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-016",
+      "cenario": "C03",
+      "titulo": "Sem meta de calorias",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-016",
+      "cenario": "C03",
+      "titulo": "Sem meta de calorias",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-017",
+      "cenario": "C01",
+      "titulo": "Juntar e registrar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-017",
+      "cenario": "C01",
+      "titulo": "Juntar e registrar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-017",
+      "cenario": "C01",
+      "titulo": "Juntar e registrar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-017",
+      "cenario": "C02",
+      "titulo": "Desistir",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-017",
+      "cenario": "C02",
+      "titulo": "Desistir",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-017",
+      "cenario": "C02",
+      "titulo": "Desistir",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-001",
+      "cenario": "C01",
+      "titulo": "Meta completa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-001",
+      "cenario": "C01",
+      "titulo": "Meta completa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-001",
+      "cenario": "C01",
+      "titulo": "Meta completa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-001",
+      "cenario": "C02",
+      "titulo": "Meta parcial",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-001",
+      "cenario": "C02",
+      "titulo": "Meta parcial",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-001",
+      "cenario": "C02",
+      "titulo": "Meta parcial",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-001",
+      "cenario": "C03",
+      "titulo": "Valor inválido",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-001",
+      "cenario": "C03",
+      "titulo": "Valor inválido",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-001",
+      "cenario": "C03",
+      "titulo": "Valor inválido",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-002",
+      "cenario": "C01",
+      "titulo": "Responsável define a meta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-002",
+      "cenario": "C01",
+      "titulo": "Responsável define a meta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-002",
+      "cenario": "C01",
+      "titulo": "Responsável define a meta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-002",
+      "cenario": "C02",
+      "titulo": "Outro adulto da família",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-002",
+      "cenario": "C02",
+      "titulo": "Outro adulto da família",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-002",
+      "cenario": "C02",
+      "titulo": "Outro adulto da família",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-002",
+      "cenario": "C03",
+      "titulo": "Dependente com conta vinculada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-002",
+      "cenario": "C03",
+      "titulo": "Dependente com conta vinculada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-002",
+      "cenario": "C03",
+      "titulo": "Dependente com conta vinculada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-003",
+      "cenario": "C01",
+      "titulo": "Ver a própria meta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-003",
+      "cenario": "C01",
+      "titulo": "Ver a própria meta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-003",
+      "cenario": "C01",
+      "titulo": "Ver a própria meta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-003",
+      "cenario": "C02",
+      "titulo": "Sem meta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-003",
+      "cenario": "C02",
+      "titulo": "Sem meta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-003",
+      "cenario": "C02",
+      "titulo": "Sem meta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-004",
+      "cenario": "C01",
+      "titulo": "Alteração",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-004",
+      "cenario": "C01",
+      "titulo": "Alteração",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-004",
+      "cenario": "C01",
+      "titulo": "Alteração",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-005",
+      "cenario": "C01",
+      "titulo": "Remoção",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-005",
+      "cenario": "C01",
+      "titulo": "Remoção",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-005",
+      "cenario": "C01",
+      "titulo": "Remoção",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-008",
+      "cenario": "C01",
+      "titulo": "Histórico",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-008",
+      "cenario": "C01",
+      "titulo": "Histórico",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-008",
+      "cenario": "C01",
+      "titulo": "Histórico",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "cenario": "C01",
+      "titulo": "Meta por calorias",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "cenario": "C01",
+      "titulo": "Meta por calorias",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "cenario": "C01",
+      "titulo": "Meta por calorias",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "cenario": "C02",
+      "titulo": "Soma diferente de 100%",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "cenario": "C02",
+      "titulo": "Soma diferente de 100%",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "cenario": "C02",
+      "titulo": "Soma diferente de 100%",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "cenario": "C03",
+      "titulo": "Mudar só as calorias",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "cenario": "C03",
+      "titulo": "Mudar só as calorias",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "cenario": "C03",
+      "titulo": "Mudar só as calorias",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "cenario": "C04",
+      "titulo": "Trocar de modo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "cenario": "C04",
+      "titulo": "Trocar de modo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "cenario": "C04",
+      "titulo": "Trocar de modo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C01",
+      "titulo": "Perder peso",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C01",
+      "titulo": "Perder peso",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C01",
+      "titulo": "Perder peso",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C02",
+      "titulo": "Usar a sugestão",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C02",
+      "titulo": "Usar a sugestão",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C02",
+      "titulo": "Usar a sugestão",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C03",
+      "titulo": "Objetivo de peso já existe",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C03",
+      "titulo": "Objetivo de peso já existe",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C03",
+      "titulo": "Objetivo de peso já existe",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C04",
+      "titulo": "Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15)",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C04",
+      "titulo": "Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15)",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C04",
+      "titulo": "Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15)",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C05",
+      "titulo": "Ritmos aceitos",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C05",
+      "titulo": "Ritmos aceitos",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C05",
+      "titulo": "Ritmos aceitos",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C06",
+      "titulo": "Manter o peso",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C06",
+      "titulo": "Manter o peso",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C06",
+      "titulo": "Manter o peso",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C07",
+      "titulo": "Piso de segurança",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C07",
+      "titulo": "Piso de segurança",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C07",
+      "titulo": "Piso de segurança",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C08",
+      "titulo": "Falta altura, sexo ou idade",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C08",
+      "titulo": "Falta altura, sexo ou idade",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C08",
+      "titulo": "Falta altura, sexo ou idade",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C09",
+      "titulo": "Dependente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C09",
+      "titulo": "Dependente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "cenario": "C09",
+      "titulo": "Dependente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-011",
+      "cenario": "C01",
+      "titulo": "Restaurar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-011",
+      "cenario": "C01",
+      "titulo": "Restaurar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-011",
+      "cenario": "C01",
+      "titulo": "Restaurar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-011",
+      "cenario": "C02",
+      "titulo": "Meta calculada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-011",
+      "cenario": "C02",
+      "titulo": "Meta calculada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-011",
+      "cenario": "C02",
+      "titulo": "Meta calculada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-012",
+      "cenario": "C01",
+      "titulo": "Peso mudou",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-012",
+      "cenario": "C01",
+      "titulo": "Peso mudou",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-012",
+      "cenario": "C01",
+      "titulo": "Peso mudou",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-012",
+      "cenario": "C02",
+      "titulo": "Meta manual",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-012",
+      "cenario": "C02",
+      "titulo": "Meta manual",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-MACRO-012",
+      "cenario": "C02",
+      "titulo": "Meta manual",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-001",
+      "cenario": "C01",
+      "titulo": "Escolher uma dieta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-001",
+      "cenario": "C01",
+      "titulo": "Escolher uma dieta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-001",
+      "cenario": "C01",
+      "titulo": "Escolher uma dieta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-001",
+      "cenario": "C02",
+      "titulo": "Uma dieta por vez",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-001",
+      "cenario": "C02",
+      "titulo": "Uma dieta por vez",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-001",
+      "cenario": "C02",
+      "titulo": "Uma dieta por vez",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-001",
+      "cenario": "C03",
+      "titulo": "Sem dieta",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-001",
+      "cenario": "C03",
+      "titulo": "Sem dieta",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-001",
+      "cenario": "C03",
+      "titulo": "Sem dieta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-002",
+      "cenario": "C01",
+      "titulo": "Marcar alergias",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-002",
+      "cenario": "C01",
+      "titulo": "Marcar alergias",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-002",
+      "cenario": "C01",
+      "titulo": "Marcar alergias",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-002",
+      "cenario": "C02",
+      "titulo": "Salvar só quando muda",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-002",
+      "cenario": "C02",
+      "titulo": "Salvar só quando muda",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-002",
+      "cenario": "C02",
+      "titulo": "Salvar só quando muda",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-002",
+      "cenario": "C03",
+      "titulo": "Aviso de saúde",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-002",
+      "cenario": "C03",
+      "titulo": "Aviso de saúde",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-002",
+      "cenario": "C03",
+      "titulo": "Aviso de saúde",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-003",
+      "cenario": "C01",
+      "titulo": "Responsável define",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-003",
+      "cenario": "C01",
+      "titulo": "Responsável define",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-003",
+      "cenario": "C01",
+      "titulo": "Responsável define",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-003",
+      "cenario": "C02",
+      "titulo": "Outro adulto da família",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-003",
+      "cenario": "C02",
+      "titulo": "Outro adulto da família",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-003",
+      "cenario": "C02",
+      "titulo": "Outro adulto da família",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-004",
+      "cenario": "C01",
+      "titulo": "Receita com alérgeno fica de fora",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-004",
+      "cenario": "C01",
+      "titulo": "Receita com alérgeno fica de fora",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-004",
+      "cenario": "C01",
+      "titulo": "Receita com alérgeno fica de fora",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-004",
+      "cenario": "C02",
+      "titulo": "Dieta de um membro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-004",
+      "cenario": "C02",
+      "titulo": "Dieta de um membro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-004",
+      "cenario": "C02",
+      "titulo": "Dieta de um membro",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-004",
+      "cenario": "C03",
+      "titulo": "Poucas receitas compatíveis",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-004",
+      "cenario": "C03",
+      "titulo": "Poucas receitas compatíveis",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-004",
+      "cenario": "C03",
+      "titulo": "Poucas receitas compatíveis",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-004",
+      "cenario": "C04",
+      "titulo": "Troca manual de receita",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-004",
+      "cenario": "C04",
+      "titulo": "Troca manual de receita",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-004",
+      "cenario": "C04",
+      "titulo": "Troca manual de receita",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-005",
+      "cenario": "C01",
+      "titulo": "Detalhe do alimento",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-005",
+      "cenario": "C01",
+      "titulo": "Detalhe do alimento",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-005",
+      "cenario": "C01",
+      "titulo": "Detalhe do alimento",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-005",
+      "cenario": "C02",
+      "titulo": "Receita",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-005",
+      "cenario": "C02",
+      "titulo": "Receita",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-005",
+      "cenario": "C02",
+      "titulo": "Receita",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-005",
+      "cenario": "C03",
+      "titulo": "Alimento sem informação",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-005",
+      "cenario": "C03",
+      "titulo": "Alimento sem informação",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-005",
+      "cenario": "C03",
+      "titulo": "Alimento sem informação",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-006",
+      "cenario": "C01",
+      "titulo": "Marcar ao cadastrar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-006",
+      "cenario": "C01",
+      "titulo": "Marcar ao cadastrar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-006",
+      "cenario": "C01",
+      "titulo": "Marcar ao cadastrar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-006",
+      "cenario": "C02",
+      "titulo": "Alimento do catálogo base",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-006",
+      "cenario": "C02",
+      "titulo": "Alimento do catálogo base",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-006",
+      "cenario": "C02",
+      "titulo": "Alimento do catálogo base",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    }
+  ],
+  "atualizado": "2026-12-17"
+}
