@@ -12,7 +12,7 @@ atualizado: 2026-12-18
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (229)
+## Decisões de implementação perenes (231)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -146,6 +146,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-341 | Pedidos do cardápio no serviço (`options.constraints`, PR 188, DEC-438): | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side` (`domain/menu.ts`, `application/menu-commands.ts`) |
 | DEC-342 | Alimentação no Android de dev: | `codigo/apps/app-android/app/src/{dev,prod,live}` |
 | DEC-343 | Alimentação no iOS de dev: | `codigo/apps/app-ios` (`MyFamilyPal/Live/LiveDependencies.swift`,… |
+| DEC-344 | Alimentação visível no web-app de prod, antes do G0 do 02. | `codigo/infra/envs/prod.ts`, `codigo/infra/test/web-app-modules.test.ts` |
 | DEC-350 | O login de teste vira o login por e-mail e senha do produto, ainda atrás de toggle, para reduzir o risco de recusa na App Store (Diretriz 4.8, RISCO-001). Promove `BL-IDF-AUTH-01`… | `01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha`, `login-de-teste`, ADR-0071 |
 | DEC-351 | Telas do login por e-mail e senha aprovadas (r26 do 01). | `05-design/telas/3-aprovado/identidade-e-familia`, `RN-IDF-SENHA-003`, `-005` |
 | DEC-352 | Textos dos e-mails aprovados (IDF-P-22, PQ-341): | `autenticacao-email-senha/regras-de-negocio` |
@@ -227,6 +228,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-619 | O serviço diz ao app de qual família a pessoa foi removida. | `GetMyContext.v1.json`; `servico-identidade-familia`; módulo `family` do web, do Android e do iPhone;… |
 | DEC-641 | A tela em inglês da busca de exercícios está aprovada. | RF-SAU-EXERCICIO-001; protótipo `BibliotecaExercicios`; PR 264; DIV-169 |
 | DEC-642 | Três desenhos de treino aprovados. | RF-SAU-TREINO-012; RF-SAU-EXERCICIO-005, -006; protótipos `TreinosPlano`, `BibliotecaExercicios`, `ExecucaoTreino` |
+| DEC-643 | Dois desenhos de Objetivos aprovados. | RF-SAU-OBJETIVO-001, -007; RN-SAU-OBJETIVO-009; protótipo `Objetivos`; DIV-170 |
 | DEC-644 | Aviso ao sair do treino no web com algo ainda sendo salvo. | RF-SAU-EXECUCAO-009 C01; RN-SAU-EXECUCAO-010; cr01 SAU-007; web-app |
 | DEC-660 | As validações de código e de qualidade são por capacidade; a auditoria de requisito continua por módulo. Palavras dele: "as threads continuam trabalhando por modulo, mas as… | ADR-0081; `auditoria_dev.py gate`; `AGENTS.md`, regras 18 e 22 |
 | DEC-661 | No portão de código, só os RFs que o PR toca bloqueiam | ADR-0081, itens 3 e 4; `auditoria_dev.py gate` |

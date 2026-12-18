@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.util.Locale
@@ -119,11 +120,6 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
      * The member chosen in another section may have joined the family after this screen read it (the screen stays alive
      * behind the others): when the screen shows again it reads again, so the member shows instead of the viewer.
      */
-    protected fun refreshIfUnknown(memberId: String?) {
-        val s = ready() ?: return
-        if (memberId != null && s.member(memberId) == null) refresh()
-    }
-
     open fun refresh() {
         viewModelScope.launch {
             _snapshot.value = when (val r = useCases.snapshot()) {
@@ -140,7 +136,17 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
         _actionError.value = null
     }
 
-    protected fun <T> act(block: suspend () -> MfpResult<T>, onFailure: (MfpError) -> Boolean = { false }, onSuccess: (T) -> Unit = {}) {
+    /**
+     * Runs a command and rereads the snapshot. With [settled], the reading is repeated a few times, a little longer
+     * each time, until what the command wrote shows: the service's read side catches up a moment after the command is
+     * accepted, and against dev the first reading may not have it yet.
+     */
+    protected fun <T> act(
+        block: suspend () -> MfpResult<T>,
+        onFailure: (MfpError) -> Boolean = { false },
+        settled: ((HealthSnapshot, T) -> Boolean)? = null,
+        onSuccess: (T) -> Unit = {},
+    ) {
         if (_busy.value) return
         viewModelScope.launch {
             _busy.value = true
@@ -148,9 +154,13 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
             val result = block()
             when (result) {
                 is MfpResult.Success -> {
-                    when (val r = useCases.snapshot()) {
-                        is MfpResult.Success -> _snapshot.value = Load.Ready(r.value)
-                        is MfpResult.Failure -> Unit
+                    for (wait in listOf(0L) + if (settled != null) SETTLE_WAITS else emptyList()) {
+                        if (wait > 0) delay(wait)
+                        val r = useCases.snapshot()
+                        if (r is MfpResult.Success) {
+                            _snapshot.value = Load.Ready(r.value)
+                            if (settled == null || settled(r.value, result.value)) break
+                        }
                     }
                     onSuccess(result.value)
                     onRefreshed()
@@ -192,9 +202,11 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
 
     /** RF-SAU-OBJETIVO-004: edit title, target or deadline (never type, unit or the initial value). */
     fun startEdit(goalId: String, skipWarning: Boolean = false) {
-        val goal = ready()?.goal(goalId) ?: return
+        val s = ready() ?: return
+        val goal = s.goal(goalId) ?: return
         _sheetGoal.value = null
-        if (!skipWarning && member(goal.memberId)?.kind == MemberKind.Dependent && goal.memberId !in warned) {
+        // The guardian's warning (DEC-643): not for the dependent editing their own goal.
+        if (!skipWarning && member(goal.memberId)?.kind == MemberKind.Dependent && goal.memberId != s.viewerId && goal.memberId !in warned) {
             _dialog.value = GoalDialog.DependentWarning(goal.memberId, editGoalId = goalId)
             return
         }
@@ -305,4 +317,10 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
     protected fun statusOf(goalId: String): GoalStatus? = ready()?.goal(goalId)?.status
 
     protected fun isFieldError(error: MfpError, code: String) = error.code == code
+
+    private companion object {
+        /** About 10 s in all before showing what there is (the read side usually takes under a second). */
+        val SETTLE_WAITS = listOf(300L, 700L, 1_000L, 2_000L, 3_000L, 3_000L)
+    }
+
 }

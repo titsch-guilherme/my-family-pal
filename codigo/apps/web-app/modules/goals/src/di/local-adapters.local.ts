@@ -23,7 +23,10 @@ export function variantOf(state: string | null): FakeVariant {
     case 'umRegistro':
       return 'singleWeight';
     case 'dependenteConta':
+    case 'dependenteProprio':
       return 'theoViewer';
+    case 'outroAdulto':
+      return 'marinaViewer';
     default:
       return 'default';
   }
