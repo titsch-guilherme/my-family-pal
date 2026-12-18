@@ -31419,8 +31419,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
-      "sha": "a095d59d3",
-      "capturado_em": "2026-12-18T08:55:59",
+      "sha": "98f734db0",
+      "capturado_em": "2026-12-18T09:05:59",
       "origem": "playwright"
     },
     {
@@ -31443,8 +31443,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
-      "sha": "a095d59d3",
-      "capturado_em": "2026-12-18T08:56:03",
+      "sha": "98f734db0",
+      "capturado_em": "2026-12-18T09:06:03",
       "origem": "playwright"
     },
     {
@@ -31467,8 +31467,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
-      "sha": "a095d59d3",
-      "capturado_em": "2026-12-18T08:56:05",
+      "sha": "98f734db0",
+      "capturado_em": "2026-12-18T09:06:06",
       "origem": "playwright"
     },
     {
@@ -31491,8 +31491,8 @@
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
-      "sha": "a095d59d3",
-      "capturado_em": "2026-12-18T08:56:01",
+      "sha": "98f734db0",
+      "capturado_em": "2026-12-18T09:06:01",
       "origem": "playwright"
     },
     {
@@ -34536,5 +34536,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T08:56:48"
+  "atualizado": "2026-12-18T09:06:06"
 }

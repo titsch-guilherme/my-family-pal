@@ -2,7 +2,7 @@
   "modulo": "02-alimentacao",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-18T13:57:52",
+  "atualizado": "2026-12-18T14:06:11",
   "comparacoes": [
     {
       "arquivo": "and-adicionar-alimento-aviso-compact-escuro-nativo.png",
@@ -43828,8 +43828,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a095d59d3",
-      "comparado_em": "2026-12-18T13:57:33"
+      "sha": "98f734db0",
+      "comparado_em": "2026-12-18T14:06:08"
     },
     {
       "arquivo": "web-cardapio-refeicao-expanded.png",
@@ -43851,8 +43851,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a095d59d3",
-      "comparado_em": "2026-12-18T13:57:34"
+      "sha": "98f734db0",
+      "comparado_em": "2026-12-18T14:06:09"
     },
     {
       "arquivo": "web-cardapio-refeicao-large.png",
@@ -43874,8 +43874,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a095d59d3",
-      "comparado_em": "2026-12-18T13:57:36"
+      "sha": "98f734db0",
+      "comparado_em": "2026-12-18T14:06:10"
     },
     {
       "arquivo": "web-cardapio-refeicao-medium.png",
@@ -43897,8 +43897,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "a095d59d3",
-      "comparado_em": "2026-12-18T13:57:37"
+      "sha": "98f734db0",
+      "comparado_em": "2026-12-18T14:06:11"
     },
     {
       "arquivo": "web-cardapio-semana-compact.png",
