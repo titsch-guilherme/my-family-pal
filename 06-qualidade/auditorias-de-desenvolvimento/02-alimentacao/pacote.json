@@ -3,10 +3,10 @@
   "carimbado_em": "2026-12-12T23:26:38",
   "sha": "2cf150e1",
   "itens": {
-    "TELA:AdicionarAlimento": "bce2f6fd9df408da",
-    "TELA:Alimentos": "5ad90d05602637d0",
+    "TELA:AdicionarAlimento": "072ca7197f504c7a",
+    "TELA:Alimentos": "2c6f213a330aa6bc",
     "TELA:Cardapio": "91c91e35d01b12c0",
-    "TELA:Diario": "6ae18fd53fa0ba4d",
+    "TELA:Diario": "9d83c26439c30894",
     "TELA:MetaNutricional": "a0614053ea169dda",
     "TELA:Receitas": "5d05522a030964a2",
     "TELA:Restricoes": "03f4311fbdfcf894",
@@ -354,8 +354,8 @@
     "TEXTO:targets.useThis": "a75c05071018cf85",
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
-    "DADOS": "2b995d5e319eee69",
-    "ROTEIRO": "610546c18cead53d",
+    "DADOS": "eab67c31600d0bb8",
+    "ROTEIRO": "3541db814217f62f",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
@@ -517,7 +517,10 @@
     "TEXTO:targets.saved": "674f3fc314c7bd20",
     "TEXTO:menu.dietFor": "41a07f838ab66004",
     "TEXTO:menu.noRestrictionsAtTable": "cc497dcc3d32e7fa",
-    "TEXTO:menu.withoutFor": "397fcee7594484c9"
+    "TEXTO:menu.withoutFor": "397fcee7594484c9",
+    "TEXTO:diary.partialItemOf": "0bdd3a41a670a167",
+    "TEXTO:diary.partialItemsMany": "e53a2551c2abee1a",
+    "TEXTO:diary.partialItemsOf": "0b5467239b385832"
   },
   "mudancas": [
     {
@@ -2535,6 +2538,78 @@
       "sha": "496913b6c",
       "de": "ce30191133194b0d",
       "para": "9e078fad64284c9e"
+    },
+    {
+      "item": "DADOS",
+      "classe": "mecanica",
+      "ref": "DIV-308",
+      "em": "2026-12-17T21:41:46",
+      "sha": "4413811c6",
+      "de": "2b995d5e319eee69",
+      "para": "eab67c31600d0bb8"
+    },
+    {
+      "item": "TEXTO:diary.partialItemOf",
+      "classe": "mecanica",
+      "ref": "DIV-199",
+      "em": "2026-12-17T21:41:48",
+      "sha": "4413811c6",
+      "de": "",
+      "para": "0bdd3a41a670a167"
+    },
+    {
+      "item": "TEXTO:diary.partialItemsMany",
+      "classe": "mecanica",
+      "ref": "DIV-199",
+      "em": "2026-12-17T21:41:49",
+      "sha": "4413811c6",
+      "de": "",
+      "para": "e53a2551c2abee1a"
+    },
+    {
+      "item": "TEXTO:diary.partialItemsOf",
+      "classe": "mecanica",
+      "ref": "DIV-199",
+      "em": "2026-12-17T21:41:50",
+      "sha": "4413811c6",
+      "de": "",
+      "para": "0b5467239b385832"
+    },
+    {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "decisao",
+      "ref": "DEC-740",
+      "em": "2026-12-17T22:03:59",
+      "sha": "3b8ac2829",
+      "de": "bce2f6fd9df408da",
+      "para": "072ca7197f504c7a"
+    },
+    {
+      "item": "TELA:Alimentos",
+      "classe": "decisao",
+      "ref": "DEC-740",
+      "em": "2026-12-17T22:04:00",
+      "sha": "3b8ac2829",
+      "de": "5ad90d05602637d0",
+      "para": "2c6f213a330aa6bc"
+    },
+    {
+      "item": "TELA:Diario",
+      "classe": "decisao",
+      "ref": "DEC-740",
+      "em": "2026-12-17T22:04:01",
+      "sha": "3b8ac2829",
+      "de": "6ae18fd53fa0ba4d",
+      "para": "9d83c26439c30894"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-301",
+      "em": "2026-12-17T22:04:33",
+      "sha": "3b8ac2829",
+      "de": "610546c18cead53d",
+      "para": "3541db814217f62f"
     }
   ]
 }

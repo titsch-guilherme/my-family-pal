@@ -1612,12 +1612,22 @@ def tamanho_do_pr(base: str, produto: list[str]) -> int:
 
 
 def merges_do_pr(base_ref: str, merge_base: str) -> tuple[int, int]:
-    """(vezes que a base foi trazida, merges de outra branch que ainda não está na base) nos commits do PR (DEC-730)."""
+    """(vezes que a base foi trazida, merges de outra branch que ainda não está na base) nos commits do PR (DEC-730).
+
+    Trazer a cópia remota da própria branch (`origin/<branch>`, como o log da revisão) não é empilhar: só conta o pai
+    que está numa branch remota que não é a base nem a do próprio PR.
+    """
+    propria = git("rev-parse", "--abbrev-ref", "HEAD").strip()
+    nome_base = base_ref.split("/", 1)[1] if base_ref.startswith("origin/") else base_ref
     da_base = outras = 0
     for l in git("rev-list", "--merges", "--parents", f"{merge_base}..HEAD").splitlines():
         for pai in l.split()[2:]:
-            dentro = subprocess.run(["git", "merge-base", "--is-ancestor", pai, base_ref], cwd=R).returncode == 0
-            da_base, outras = (da_base + 1, outras) if dentro else (da_base, outras + 1)
+            if subprocess.run(["git", "merge-base", "--is-ancestor", pai, base_ref], cwd=R).returncode == 0:
+                da_base += 1
+                continue
+            remotas = {x.strip().split("/", 1)[-1] for x in git("branch", "-r", "--contains", pai).splitlines() if "->" not in x}
+            if remotas - {propria, nome_base, "HEAD"}:
+                outras += 1
     return da_base, outras
 
 
@@ -2043,6 +2053,8 @@ def cmd_gate(a) -> None:
 
 def portao_de_qualidade(a) -> None:
     """`gate <modulo>/<capacidade> --fechamento`; com só o módulo, todas as capacidades dele (ADR-0081)."""
+    global BASE_DO_PR
+    BASE_DO_PR = None   # o de qualidade cobra qualquer mudança depois da captura (DEC-731)
     if not a.alvo:
         sys.exit("Diga a capacidade: `gate 03/execucao-de-treino --fechamento` (ou o módulo, para todas).")
     if a.rfs or a.capacidades:
