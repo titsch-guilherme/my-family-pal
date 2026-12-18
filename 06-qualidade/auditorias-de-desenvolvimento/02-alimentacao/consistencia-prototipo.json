@@ -1,11 +1,11 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "35a67d03",
-  "base": "35a67d0397e34aa0b6bd7cee0f89444414ca9f42",
-  "gerado_em": "2026-12-14T07:25:22",
+  "sha": "4413811c6",
+  "base": "4413811c696ec309660cfc4dd198ec432f6ee4fa",
+  "gerado_em": "2026-12-17T21:40:44",
   "telas": {
     "AdicionarAlimento": {
-      "hash": "bce2f6fd9df408da",
+      "hash": "072ca7197f504c7a",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -36,10 +36,35 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "cadastrar": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "detalhe": [
+          "medium",
+          "compact",
+          "large",
+          "expanded"
+        ],
+        "liquido": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "aviso": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Alimentos": {
-      "hash": "5ad90d05602637d0",
+      "hash": "2c6f213a330aa6bc",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -70,10 +95,47 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "lista": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "detalheBase": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "adicionado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "detalheFamilia": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "acoes": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "excluir": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Cardapio": {
-      "hash": "dcdf4f0aea50f067",
+      "hash": "91c91e35d01b12c0",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -94,20 +156,20 @@
           "paineis": 1,
           "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 4
+          "estados_diferentes": 6
         },
         "large": {
           "nav": "gaveta",
           "paineis": 1,
           "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 4
+          "estados_diferentes": 6
         }
       },
       "mudou": {}
     },
     "Diario": {
-      "hash": "6ae18fd53fa0ba4d",
+      "hash": "9d83c26439c30894",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -138,7 +200,14 @@
           "estados_diferentes": 3
         }
       },
-      "mudou": {}
+      "mudou": {
+        "nutrientes": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "MetaNutricional": {
       "hash": "a0614053ea169dda",
@@ -243,15 +312,111 @@
       "mudou": {}
     }
   },
-  "escopo": {},
-  "achados": [],
+  "escopo": {
+    "AdicionarAlimento": {
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-002",
+        "RF-ALI-ALIMENTO-003",
+        "RF-ALI-ALIMENTO-008",
+        "RF-ALI-ALIMENTO-010",
+        "RF-ALI-ALIMENTO-011",
+        "RF-ALI-ALIMENTO-013",
+        "RF-ALI-ALIMENTO-014",
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-RESTRICAO-005",
+        "RF-ALI-DIARIO-003",
+        "RF-ALI-DIARIO-004",
+        "RF-ALI-DIARIO-005",
+        "RF-ALI-DIARIO-007",
+        "RF-ALI-DIARIO-009",
+        "RF-ALI-DIARIO-017"
+      ],
+      "capacidades": [
+        "catalogo-de-alimentos",
+        "preferencias-e-restricoes",
+        "diario-alimentar"
+      ],
+      "telas_sem_mudanca": [
+        "Cardapio",
+        "Receitas",
+        "Restricoes"
+      ]
+    },
+    "Alimentos": {
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-003",
+        "RF-ALI-ALIMENTO-004",
+        "RF-ALI-ALIMENTO-005",
+        "RF-ALI-ALIMENTO-006",
+        "RF-ALI-ALIMENTO-007",
+        "RF-ALI-ALIMENTO-009",
+        "RF-ALI-ALIMENTO-010",
+        "RF-ALI-ALIMENTO-011",
+        "RF-ALI-ALIMENTO-012",
+        "RF-ALI-ALIMENTO-013",
+        "RF-ALI-ALIMENTO-014",
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-ALIMENTO-016",
+        "RF-ALI-RESTRICAO-006"
+      ],
+      "capacidades": [
+        "catalogo-de-alimentos",
+        "preferencias-e-restricoes"
+      ],
+      "telas_sem_mudanca": [
+        "Cardapio",
+        "Receitas",
+        "Restricoes"
+      ]
+    },
+    "Diario": {
+      "rfs": [
+        "RF-ALI-RESTRICAO-005",
+        "RF-ALI-DIARIO-001",
+        "RF-ALI-DIARIO-002",
+        "RF-ALI-DIARIO-006",
+        "RF-ALI-DIARIO-008",
+        "RF-ALI-DIARIO-010",
+        "RF-ALI-DIARIO-011",
+        "RF-ALI-DIARIO-012",
+        "RF-ALI-DIARIO-013",
+        "RF-ALI-DIARIO-014",
+        "RF-ALI-DIARIO-015",
+        "RF-ALI-DIARIO-016"
+      ],
+      "capacidades": [
+        "preferencias-e-restricoes",
+        "diario-alimentar"
+      ],
+      "telas_sem_mudanca": [
+        "Cardapio",
+        "Receitas",
+        "Restricoes"
+      ]
+    }
+  },
+  "achados": [
+    {
+      "checagem": "parcial",
+      "tela": "AdicionarAlimento",
+      "detalhe": "`mfp-button` \"Registrar\": largura/posição/fonte (18, 1, 16) → (12, 8, 16) (vigésimos da tela, px) em AdicionarAlimento: liquido@compact; continua como era em AdicionarAlimento: caloriasRapidas@compact, receita@compact",
+      "onde": [
+        "AdicionarAlimento:caloriasRapidas@compact",
+        "AdicionarAlimento:receita@compact"
+      ],
+      "ocorrencias": 2,
+      "bloqueia": false
+    }
+  ],
   "aceitos": [],
   "resumo": {
     "telas": 7,
     "celulas": 324,
-    "telas_mudadas": 0,
+    "telas_mudadas": 3,
     "bloqueios": 0,
-    "conferir": 0,
+    "conferir": 1,
     "aceitos": 0
   }
 }

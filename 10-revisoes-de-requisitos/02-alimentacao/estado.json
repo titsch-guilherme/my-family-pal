@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-14T18:22:29",
+  "atualizado": "2026-12-17T22:03:36",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -3447,14 +3447,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b75fabfbc27ad803"
+        },
+        {
+          "rodada": "2026-12-17-r16",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "81eef9a6b235de2d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r10",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-r16",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b75fabfbc27ad803",
+      "hash": "81eef9a6b235de2d",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "9d704fed67dc54b3",
         "RF-ALI-ALIMENTO-002": "4b61272f9dc3a054",
@@ -3530,14 +3538,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "72ef174f5c6f9414"
+        },
+        {
+          "rodada": "2026-12-17-r16",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4e6200108ae41a99"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r10",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-r16",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "72ef174f5c6f9414",
+      "hash": "4e6200108ae41a99",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "9d704fed67dc54b3",
         "RF-ALI-ALIMENTO-003": "aa2bf3132d41fe94",
@@ -3696,14 +3712,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2a95cedab8a7437f"
+        },
+        {
+          "rodada": "2026-12-17-r16",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3be37d645121dfa3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r10",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-r16",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2a95cedab8a7437f",
+      "hash": "3be37d645121dfa3",
       "rfs_hash": {
         "RF-ALI-DIARIO-001": "f7efca01c7cbd3d4",
         "RF-ALI-DIARIO-002": "8682bf87445394d3",
@@ -4273,14 +4297,22 @@
           "hash": "89436302932d65ac",
           "confirmado_por": "Guilherme, thread do projeto, \"Aprovado o r19\", 2026-12-14 23:22 UTC",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-14-r14 (8373b41d → 89436302)"
+        },
+        {
+          "rodada": "2026-12-17-r16",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c6efc1b41ae50fe4"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-14-r14",
-      "data": "2026-12-14",
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r16",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
-      "feedback": "aprovação de 2026-12-14-r14 invalidada por alteração",
-      "hash": "89436302932d65ac"
+      "feedback": "",
+      "hash": "c6efc1b41ae50fe4"
     },
     "CT:RF-ALI-CARDAPIO-001": {
       "tipo": "CT",
@@ -6378,14 +6410,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e6d54a5457427946"
+        },
+        {
+          "rodada": "2026-12-17-r16",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "422dcb18ed0b5b92"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r15",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-r16",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e6d54a5457427946"
+      "hash": "422dcb18ed0b5b92"
     }
   },
   "rodadas": [
@@ -6619,6 +6659,20 @@
       "propagado": {
         "em": "2026-12-14T17:02:32",
         "confirmado_por": "Guilherme, chat do projeto, \"r11 ok r15 ok\", 2026-12-14 22:01 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-17-r16",
+      "gerada_em": "2026-12-17T21:41:57",
+      "itens": 245,
+      "registrada_em": "2026-12-17T22:03:36",
+      "revisor": "Guilherme",
+      "aprovados": 5,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-17T22:03:36",
+        "confirmado_por": "Guilherme, thread Atender os feedbacks do 02, 2026-12-18 03:03 UTC"
       }
     }
   ],
