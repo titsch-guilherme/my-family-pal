@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-18T06:16:30",
+  "atualizado": "2026-12-18T06:30:03",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -3469,6 +3469,21 @@
           "hash": "b843463c79562acb",
           "hash_anterior": "81eef9a6b235de2d",
           "feedback": "correção mecânica (DEC-003: vale o RF aprovado e as regras RN-ALI-DIARIO-009 e RN-ALI-ALIMENTO-016); DIV-319"
+        },
+        {
+          "rodada": "2026-12-17-r16",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale a regra aprovada (RN-ALI-DIARIO-009 recentes pela ordem dos registros; RN-ALI-DIARIO-015 resumo do dia)",
+          "divergencias": [
+            "DIV-314",
+            "DIV-318"
+          ],
+          "hash": "fbdf358fce213abb",
+          "hash_anterior": "b843463c79562acb",
+          "feedback": "correção mecânica (DEC-003: vale a regra aprovada (RN-ALI-DIARIO-009 recentes pela ordem dos registros; RN-ALI-DIARIO-015 resumo do dia)); DIV-314, DIV-318"
         }
       ],
       "decisao": "aprovado",
@@ -3476,7 +3491,7 @@
       "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b843463c79562acb",
+      "hash": "fbdf358fce213abb",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "9d704fed67dc54b3",
         "RF-ALI-ALIMENTO-002": "4b61272f9dc3a054",
@@ -3734,6 +3749,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3be37d645121dfa3"
+        },
+        {
+          "rodada": "2026-12-17-r16",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale a regra aprovada (RN-ALI-DIARIO-002 cinco refeições) e o RF-ALI-DIARIO-007 C01",
+          "divergencias": [
+            "DIV-320"
+          ],
+          "hash": "5511b24a7dafd392",
+          "hash_anterior": "3be37d645121dfa3",
+          "feedback": "correção mecânica (DEC-003: vale a regra aprovada (RN-ALI-DIARIO-002 cinco refeições) e o RF-ALI-DIARIO-007 C01); DIV-320"
         }
       ],
       "decisao": "aprovado",
@@ -3741,7 +3770,7 @@
       "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3be37d645121dfa3",
+      "hash": "5511b24a7dafd392",
       "rfs_hash": {
         "RF-ALI-DIARIO-001": "f7efca01c7cbd3d4",
         "RF-ALI-DIARIO-002": "8682bf87445394d3",

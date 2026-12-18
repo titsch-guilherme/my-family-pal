@@ -3,10 +3,10 @@
   "carimbado_em": "2026-12-12T23:26:38",
   "sha": "2cf150e1",
   "itens": {
-    "TELA:AdicionarAlimento": "a5673d0bbbdbfc70",
+    "TELA:AdicionarAlimento": "2e41ed6d8cebe164",
     "TELA:Alimentos": "2c6f213a330aa6bc",
     "TELA:Cardapio": "91c91e35d01b12c0",
-    "TELA:Diario": "9d83c26439c30894",
+    "TELA:Diario": "84994c9c764dfbec",
     "TELA:MetaNutricional": "a0614053ea169dda",
     "TELA:Receitas": "5d05522a030964a2",
     "TELA:Restricoes": "03f4311fbdfcf894",
@@ -354,7 +354,7 @@
     "TEXTO:targets.useThis": "a75c05071018cf85",
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
-    "DADOS": "eab67c31600d0bb8",
+    "DADOS": "74060a958b99f6e9",
     "ROTEIRO": "0b4f590921c559c7",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
@@ -2656,6 +2656,33 @@
       "sha": "e4ca0afb1",
       "de": "68fd3ecb84a4c70d",
       "para": "0b4f590921c559c7"
+    },
+    {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "mecanica",
+      "ref": "DIV-318",
+      "em": "2026-12-18T06:26:53",
+      "sha": "26d2bb3fe",
+      "de": "a5673d0bbbdbfc70",
+      "para": "2e41ed6d8cebe164"
+    },
+    {
+      "item": "DADOS",
+      "classe": "mecanica",
+      "ref": "DIV-314",
+      "em": "2026-12-18T06:26:54",
+      "sha": "26d2bb3fe",
+      "de": "eab67c31600d0bb8",
+      "para": "74060a958b99f6e9"
+    },
+    {
+      "item": "TELA:Diario",
+      "classe": "mecanica",
+      "ref": "DIV-320",
+      "em": "2026-12-18T06:30:02",
+      "sha": "26d2bb3fe",
+      "de": "9d83c26439c30894",
+      "para": "84994c9c764dfbec"
     }
   ]
 }
