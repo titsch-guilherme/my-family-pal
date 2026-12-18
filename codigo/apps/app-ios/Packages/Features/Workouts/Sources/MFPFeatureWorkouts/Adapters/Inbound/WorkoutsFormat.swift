@@ -8,9 +8,9 @@ enum Fmt {
     nonisolated(unsafe) static var timeZone: TimeZone = .current
     static var calendar: Calendar { var c = Calendar(identifier: .gregorian); c.timeZone = timeZone; c.locale = locale; return c }
 
-    /// "14", "19,5" (sem zeros à direita).
+    /// "14", "19,5", "23,75" (sem zeros à direita; carga com duas casas, RN-SAU-EXECUCAO-004).
     static func number(_ v: Double) -> String {
-        v.formatted(.number.precision(.fractionLength(0...1)).locale(locale))
+        v.formatted(.number.precision(.fractionLength(0...2)).locale(locale))
     }
 
     /// "6.418" (milhar do idioma).
