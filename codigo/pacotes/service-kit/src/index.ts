@@ -1,5 +1,6 @@
 // API pública de @mfp/service-kit (ADR-0033).
 export { createServiceApp, type ServiceAppOptions } from './app.ts';
+export { LAMBDA_OPTIONS } from './lambda.ts';
 export type { Actor, ActorType, FamilyRole, LocalIdentity, RequestContext, ServiceApp, ServiceInfo, ServiceSide } from './context.ts';
 export { assertFamilyAdmin, assertFamilyMember, roleInFamily } from './authz.ts';
 export {
