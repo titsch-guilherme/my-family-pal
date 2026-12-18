@@ -66,7 +66,7 @@ Três capacidades do assistente produzem uma **proposta** que a pessoa revisa an
 <!-- gerado:ferramentas:family -->
 | Ferramenta | Tipo | Capacidade | Quem pode usar | Alvo | Confirmação | Disp. | Requisitos | Contrato |
 |---|---|---|---|---|---|---|---|---|
-| `get_current_user_context` | Q | autenticacao-google | self | — | nenhuma | — | RF-IDF-AUTH-003, RF-IDF-AUTH-005, RF-IDF-AUTH-009, RF-IA-CONVERSA-003 | `QRY-GetMyContext` |
+| `get_current_user_context` | Q | autenticacao-google | self | — | nenhuma | — | RF-IDF-AUTH-003, RF-IDF-AUTH-005, RF-IDF-AUTH-009, RF-IDF-FAMILIA-006, RF-IA-CONVERSA-003 | `QRY-GetMyContext` |
 | `get_member_profile` | Q | cadastro-de-membros | membro da família, conforme RN-IDF-MEMBRO-012 | sim | nenhuma | — | RF-IDF-MEMBRO-002, RF-IDF-MEMBRO-008 | `QRY-GetMemberProfile` |
 | `add_dependent_member` | C | cadastro-de-membros | adulto ativo (todo adulto ativo é guardian dos dependentes, RN-IDF-MEMBRO-004, DIV-015) | — | nenhuma | — | RF-IDF-MEMBRO-001 | `CMD-AddDependent` |
 | `convert_dependent_to_adult` | C | cadastro-de-membros | guardian do dependente; só com conta vinculada | sim | reforçada | — | RF-IDF-MEMBRO-007 | `CMD-ConvertDependentToAdult` |
