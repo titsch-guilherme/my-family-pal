@@ -7,14 +7,17 @@
 //   RF-ALI-CARDAPIO-001  · C02 Semana sem cardápio
 //   RF-ALI-CARDAPIO-002  · C01 Geração; C03 Sem receitas
 //   RF-ALI-CARDAPIO-003  · C03 Membro sem meta
-//   RF-ALI-CARDAPIO-004  · C03 Receita de categoria incompatível
+//   RF-ALI-CARDAPIO-004  · C01 Trocar a receita; C03 Receita de categoria incompatível
 //   RF-ALI-CARDAPIO-006  · C01 Substituição com confirmação; C02 Cancelar
 //   RF-ALI-CARDAPIO-008  · C01 Navegação
 //   RF-ALI-CARDAPIO-009  · C01 Cobertura baixa; C02 Ninguém tem meta; C03 Poucas receitas
-//   RF-ALI-RESTRICAO-004 · C01 Receita com alérgeno fica de fora; C02 Dieta de um membro; C03 Poucas receitas compatíveis
+//   RF-ALI-CARDAPIO-012  · C01 Replicar a semana passada
+//   RF-ALI-RESTRICAO-004 · C01 Receita com alérgeno fica de fora; C02 Dieta de um membro; C03 Poucas receitas compatíveis;
+//                          C04 Troca manual de receita
 // Out of this list: the time and the portions of each member on the menu card (DIV-204), replicating a meal into
-// another meal (DIV-205), repeating a week (DIV-206), the manual portion when the meal opens again (DIV-207) and the
-// member named in the allergy warning (DIV-208); approval, past weeks and today stay for a later journey.
+// another meal (DIV-205) and the manual portion when the meal opens again right after saving (DIV-207); approval, past weeks and today
+// stay for a later journey. Repeating a week copies this week's draft into the next one, the same rule as last week
+// into this one.
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const NAME = 'Marina Teste';
@@ -92,7 +95,7 @@ const recipesOfTheWeek = async (page) => {
   return seen;
 };
 
-test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-RESTRICAO-004] 06 cardápio da semana', async ({ page, env, accounts }) => {
+test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-RESTRICAO-004] 06 cardápio da semana', async ({ page, env, accounts }) => {
   await test.step('pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre o Cardápio', async () => {
     const account = await accounts.create(NAME);
     await openSignIn(page, env);
@@ -177,11 +180,12 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
     await page.getByRole('link', { name: 'Voltar' }).click();
   });
 
-  await test.step('trocar a receita do jantar e a porção recalculam a cobertura', async () => {
+  await test.step('trocar a receita do jantar recalcula a porção e a cobertura; a porção manual também recalcula a cobertura (CARDAPIO-004 C01)', async () => {
     const before = await coverage(page).innerText();
     const dinner = await meal(page, 'Jantar').getByRole('heading', { level: 3 }).innerText();
     const other = dinner === 'Arroz branco' ? 'Frango grelhado' : 'Arroz branco';
     await adjust(page, 'Jantar');
+    const portion = await page.getByRole('textbox', { name: 'Você' }).inputValue();
     await pick(page, other);
     await expect(main(page).getByRole('article').getByRole('heading', { level: 3 })).toHaveText(other);
     await page.getByRole('button', { name: 'Salvar' }).click();
@@ -190,13 +194,16 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
     await expect(coverage(page)).not.toHaveText(before);
     const swapped = await coverage(page).innerText();
     await adjust(page, 'Jantar');
+    // The new recipe brings its own portion, calculated by the target.
+    await expect(page.getByRole('textbox', { name: 'Você' })).not.toHaveValue(portion);
+    await expect(page.getByRole('region', { name: 'Porções' })).toContainText('Calculadas pela meta de cada um.');
     await page.getByRole('textbox', { name: 'Você' }).fill('1,5');
     await expect(page.getByRole('textbox', { name: 'Você' })).toHaveValue('1,5');
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Refeição salva.' })).toBeVisible();
     await expect(coverage(page)).not.toHaveText(swapped);
-    // Opening the meal again still shows the old portion, without "ajustada à mão" (DIV-207): the recalculated portion
-    // of CARDAPIO-004 C01 and the manual mark of C02 stay out.
+    // Opening the meal right after saving still shows the old portion, without "ajustada à mão"; only some seconds later
+    // the saved one comes (DIV-207): the manual mark of CARDAPIO-004 C02 stays out.
   });
 
   await test.step('receita de lanche no almoço: avisa que a categoria não combina e deixa usar (CARDAPIO-004 C03)', async () => {
@@ -218,7 +225,39 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
     await expect(main(page)).toContainText(/Esta semana\s*\d+ a \d+ de/);
   });
 
-  await test.step('vegetariana e alérgica a amendoim: o cardápio novo deixa de fora o frango e a pasta de amendoim e diz o que limitou; a troca manual pede confirmação (RESTRICAO-004 C01 a C03)', async () => {
+  await test.step('repetir esta semana na próxima: as refeições vêm copiadas, em rascunho, com a cobertura; repetir de novo pede confirmação (CARDAPIO-012 C01)', async () => {
+    // This week's draft against next week's, read again each time: the copy lands a few seconds after the choice.
+    const sameAsThisWeek = async () => {
+      await main(page).getByRole('button', { name: 'Semana anterior' }).click();
+      await expect(main(page)).toContainText(/Esta semana\s*\d+ a \d+ de/);
+      const source = await recipesOfTheWeek(page);
+      await main(page).getByRole('button', { name: 'Próxima semana' }).click();
+      await expect(main(page)).toContainText(/Próxima semana\s*\d+ a \d+ de/);
+      const copy = await recipesOfTheWeek(page);
+      return source.length > 0 && JSON.stringify(copy) === JSON.stringify(source);
+    };
+    await main(page).getByRole('button', { name: 'Próxima semana' }).click();
+    await expect(main(page).getByRole('heading', { name: 'Ainda não há cardápio para esta semana' })).toBeVisible();
+    await main(page).getByRole('button', { name: 'Repetir uma semana' }).click();
+    await page.getByRole('dialog', { name: 'Repetir qual semana?' }).getByRole('button', { name: /rascunho · \d+ refeições$/ }).first().click();
+    await expect(main(page)).toContainText(/Próxima semana\s*\d+ a \d+ de \S+ · rascunho/);
+    await expect.poll(sameAsThisWeek, { timeout: 60_000 }).toBe(true);
+    // A future week shows the coverage of each day under the day's heading.
+    await expect(main(page).getByText(/^Prot\. \d+% · Carb\. \d+%$/).first()).toBeVisible();
+    await main(page).getByRole('button', { name: 'Mais ações' }).click();
+    await page.getByRole('dialog', { name: 'Mais ações' }).getByRole('button', { name: /^Repetir uma semana/ }).click();
+    await page.getByRole('dialog', { name: 'Repetir qual semana?' }).getByRole('button', { name: /rascunho · \d+ refeições$/ }).first().click();
+    const confirm = page.getByRole('alertdialog', { name: /^Substituir o cardápio de \d+ a \d+ \S+\?$/ });
+    await expect(confirm).toContainText('O cardápio de agora é descartado e a cópia nasce em rascunho.');
+    await confirm.getByRole('button', { name: 'Substituir' }).click();
+    await expect(confirm).toBeHidden();
+    await expect(main(page)).toContainText(/Próxima semana\s*\d+ a \d+ de \S+ · rascunho/);
+    await expect.poll(sameAsThisWeek, { timeout: 60_000 }).toBe(true);
+    await main(page).getByRole('button', { name: 'Semana anterior' }).click();
+    await expect(main(page)).toContainText(/Esta semana\s*\d+ a \d+ de/);
+  });
+
+  await test.step('vegetariana e alérgica a amendoim: o cardápio novo deixa de fora o frango e a pasta de amendoim e diz o que limitou; a troca manual avisa quem tem a alergia e pede confirmação (RESTRICAO-004 C01 a C04)', async () => {
     await nav(page).getByRole('link', { name: 'Diário' }).click();
     await main(page).getByRole('button', { name: 'Mais ações' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Dieta e alergias' }).click();
@@ -241,8 +280,8 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
     await adjust(page, 'Lanche da tarde');
     await pick(page, 'Pasta de amendoim');
     const confirm = page.getByRole('alertdialog');
-    await expect(confirm).toContainText('atenção à alergia a amendoim');
-    // The warning names the member as "undefined" (DIV-208): RESTRICAO-004 C04 stays out.
+    await expect(confirm).toContainText(`atenção à alergia a amendoim de ${NAME}.`);
+    await expect(confirm.getByRole('button', { name: 'Usar mesmo assim' })).toBeVisible();
     await confirm.getByRole('button', { name: 'Cancelar' }).click();
     await expect(main(page).getByRole('article').getByRole('heading', { level: 3 })).not.toHaveText('Pasta de amendoim');
   });

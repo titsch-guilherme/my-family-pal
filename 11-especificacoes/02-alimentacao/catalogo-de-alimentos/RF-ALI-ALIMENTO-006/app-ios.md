@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-006
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: fafa57af9aa61bd1
-atualizado: 2026-12-17
+base: 081aa8e96ffcc6fe
+atualizado: 2026-12-18
 ---
 
 # RF-ALI-ALIMENTO-006 · app-ios — Editar alimento próprio
@@ -52,7 +52,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Alimentos](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/README.md) | `lista`, `vazioFamilia`, `detalheBase`, `adicionado`, `detalheFamilia`, `acoes`, `criar`, `criarPorcao`, `medidas`, `alergenos`, `excluir` | compact, medium, expanded, large | [Alimentos.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html) | 3-aprovado |
+| [Alimentos](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/README.md) | `lista`, `vazioFamilia`, `detalheBase`, `adicionado`, `detalheFamilia`, `detalheSemAlergenos`, `acoes`, `criar`, `criarPorcao`, `medidas`, `alergenos`, `excluir` | compact, medium, expanded, large | [Alimentos.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -95,7 +95,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | Alimentos | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
 | Alimentos | `mfp-badge` | `success`, `warning` | `MfpBadge` | ✓ |
-| Alimentos | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| Alimentos | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | Alimentos | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
 | Alimentos | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
 | Alimentos | `mfp-chip` | — | `MfpChip` | ✓ |
@@ -213,7 +213,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-ALIMENTO-009` | `f475d9337bd55b4f` |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateFood.v1.json` | `0ee9e6df40cd8e37` |
 | Contrato | `codigo/contratos/nutrition/events/FoodUpdated.v1.json` | `a087d11024ea4bf7` |
-| Tela | `alimentacao/Alimentos` | `72ef174f5c6f9414` |
+| Tela | `alimentacao/Alimentos` | `97108a75c476ff9c` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -255,3 +255,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Tela `alimentacao/Alimentos` (f586c877→72ef174f) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (72ef174f→97108a75) |

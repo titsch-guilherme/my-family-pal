@@ -317,7 +317,9 @@ class Component extends DCLogic {
       ['excluir', 'Excluir com outros registros: confirmação reforçada (RF-SAU-OBJETIVO-006)'],
       ['excluirSimples', 'Excluir só com o registro de partida: confirmação simples'],
       ['dependente', 'Objetivos do Theo (RF-SAU-OBJETIVO-007)'],
-      ['avisoDependente', 'Aviso antes do primeiro objetivo do dependente (RN-SAU-OBJETIVO-009)']
+      ['avisoDependente', 'Aviso antes do primeiro objetivo do dependente (RN-SAU-OBJETIVO-009)'],
+      ['outroAdulto', 'Marina vê os objetivos do Guilherme (RF-SAU-OBJETIVO-001, C03)'],
+      ['dependenteProprio', 'Theo, com conta vinculada, nos próprios objetivos (RF-SAU-OBJETIVO-007, C03)']
     ];
     const self = (s) => keep('Objetivos.dc.html?state=' + s);
     const go = (path, s) => keep(path + '?state=' + s);
@@ -336,14 +338,17 @@ class Component extends DCLogic {
     };
     const SECTION = 'objetivos';
     const MEMBER_STATE = { me: 'lista', marina: 'vazio', theo: 'dependente' };
-    const who = state === 'vazio' ? 'marina' : (['dependente', 'avisoDependente'].indexOf(state) >= 0 ? 'theo' : 'me');
-    const members = [['me', 'Você', 'G', 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-1'], ['marina', 'Marina', 'M', 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-2'], ['theo', 'Theo', 'T', 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-3']]
+    const who = state === 'vazio' ? 'marina' : (['dependente', 'avisoDependente', 'dependenteProprio'].indexOf(state) >= 0 ? 'theo' : 'me');
+    // Quem está usando o app: Guilherme; a Marina em `outroAdulto`; o Theo, que só vê o próprio perfil, em `dependenteProprio`.
+    const other = state === 'outroAdulto', ownDependent = state === 'dependenteProprio';
+    const members = [['me', other ? 'Guilherme' : 'Você', 'G', 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-1'], ['marina', other ? 'Você' : 'Marina', 'M', 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-2'], ['theo', ownDependent ? 'Você' : 'Theo', 'T', 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-3']]
+      .filter(([id]) => !ownDependent || id === 'theo')
       .map(([id, label, initial, avatar]) => ({ label, initial, avatar, pressed: String(id === who), href: self(MEMBER_STATE[id]) }));
     const plan = '../TreinosPlano/TreinosPlano.dc.html';
     const goalsF = 'Objetivos.dc.html', progF = '../Progresso/Progresso.dc.html', avalF = '../AvaliacaoCorporal/AvaliacaoCorporal.dc.html';
     const sections = [['Treinos', go(plan, 'visaoGeral'), 'treinos'], ['Objetivos', go(goalsF, 'lista'), 'objetivos'], ['Medidas', go(progF, 'medidas'), 'medidas']]
       .map(([label, href, id]) => ({ label, href, pressed: String(id === SECTION) }));
-    const listStates = ['lista', 'criado', 'alvoAtingido', 'acoes', 'excluir', 'excluirSimples', 'concluidos', 'arquivados', 'dependente', 'avisoDependente'];
+    const listStates = ['lista', 'criado', 'alvoAtingido', 'acoes', 'excluir', 'excluirSimples', 'concluidos', 'arquivados', 'dependente', 'avisoDependente', 'outroAdulto', 'dependenteProprio'];
     const isList = listStates.indexOf(state) >= 0;
     const tab = state === 'concluidos' ? 'done' : (state === 'arquivados' ? 'arch' : 'active');
     const statuses = [['Ativos', 'active', 'lista'], ['Concluídos', 'done', 'concluidos'], ['Arquivados', 'arch', 'arquivados']]
@@ -354,7 +359,8 @@ class Component extends DCLogic {
       lista: ['Novo objetivo', self('criarTipo')], vazio: ['Criar o primeiro objetivo', self('criarTipo')], criado: ['Novo objetivo', self('criarTipo')],
       criarTipo: ['Continuar', self('criarMedida')], criarMedida: ['Continuar', self('criarValores')], criarValores: ['Criar objetivo', self('criado')],
       editar: ['Salvar', self('lista')], concluidos: ['Novo objetivo', self('criarTipo')], arquivados: ['Novo objetivo', self('criarTipo')],
-      dependente: ['Novo objetivo para o Theo', self('avisoDependente')]
+      dependente: ['Novo objetivo para o Theo', self('avisoDependente')],
+      outroAdulto: ['Novo objetivo', self('criarTipo')], dependenteProprio: ['Novo objetivo', self('criarTipo')]
     };
     const d = docks[state] || ['', ''];
     const titles = { criarTipo: 'Novo objetivo', criarMedida: 'Novo objetivo', criarValores: 'Novo objetivo', editar: 'Editar objetivo' };
@@ -364,10 +370,10 @@ class Component extends DCLogic {
     return {
       ...common, railTabs, members, sections, statuses,
       tbc: 'SAU-P-06 (tipos), SAU-P-10 (concluir), SAU-P-11 (dependentes), SAU-P-12 (excluir)',
-      overline: who === 'theo' ? 'Saúde · Theo' : 'Saúde', title: titles[state] || 'Objetivos',
+      overline: other ? 'Saúde · Guilherme' : (who === 'theo' && !ownDependent ? 'Saúde · Theo' : 'Saúde'), title: titles[state] || 'Objetivos',
       backHref: create || state === 'editar' ? self('lista') : '', moreHref: '',
       showStatus: isList && who === 'me', isActive: isList && who === 'me' && tab === 'active', isDone: tab === 'done', isArchived: tab === 'arch',
-      isTheo: who === 'theo', isGuardian: who === 'theo', isEmpty: state === 'vazio',
+      isTheo: who === 'theo', isGuardian: who === 'theo' && !ownDependent, isEmpty: state === 'vazio',
       isCreate: create, createStep: steps[state] || '', isCreateType: state === 'criarTipo', isCreateMeasure: state === 'criarMedida', isCreateValues: state === 'criarValores',
       isEdit: state === 'editar', isActions: state === 'acoes', isReached: state === 'alvoAtingido', isDelete: state === 'excluir', isDeleteSimple: state === 'excluirSimples',
       isDependentWarning: state === 'avisoDependente',

@@ -82,6 +82,10 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
       for (const i of r.ingredients) for (const a of i.allergens ?? []) (allergenSources[a] ??= []).push(i.name);
       return { recipeId: r.recipeId, name: r.name, meals: r.meals, allergens: r.allergens, notForDiets: r.notForDiets, allergenSources };
     },
-    getRestrictions: (familyId, memberId, call) => get<MemberRestrictions>('nutrition', 'GetDietaryRestrictions', { familyId, memberId }, call),
+    // QRY-GetDietaryRestrictions answers only the lists; the member is the one asked (DIV-208: "de undefined").
+    getRestrictions: async (familyId, memberId, call) => ({
+      ...(await get<Omit<MemberRestrictions, 'memberId'>>('nutrition', 'GetDietaryRestrictions', { familyId, memberId }, call)),
+      memberId,
+    }),
   };
 }

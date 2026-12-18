@@ -5718,6 +5718,16 @@
         "web:foods"
       ]
     },
+    "addFood.overline": {
+      "en-US": "Diary · {meal}",
+      "pt-BR": "Diário · {meal}",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
     "addFood.logCount": {
       "en-US": "Log {count} items",
       "pt-BR": "Registrar {count} itens",
