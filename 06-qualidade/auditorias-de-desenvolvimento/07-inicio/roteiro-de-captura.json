@@ -329,7 +329,7 @@
     },
     {
       "id": "personalizar-atalhos",
-      "tela": "NavegacaoPrincipal",
+      "tela": "compartilhado/NavegacaoPrincipal",
       "estado": "personalizarAtalhos",
       "rfs": [
         "RF-INI-ATALHO-002"
@@ -356,6 +356,9 @@
             "clicar": "Medidas"
           },
           {
+            "topo": true
+          },
+          {
             "pausa": 200
           }
         ],
@@ -367,7 +370,7 @@
     },
     {
       "id": "personalizar-atalhos-limite",
-      "tela": "NavegacaoPrincipal",
+      "tela": "compartilhado/NavegacaoPrincipal",
       "estado": "atalhosLimite",
       "rfs": [
         "RF-INI-ATALHO-002"
@@ -398,6 +401,9 @@
           },
           {
             "clicar": "Diário"
+          },
+          {
+            "topo": true
           },
           {
             "pausa": 200
