@@ -35,7 +35,7 @@ import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { foodMacros, foodMeta } from '../FoodsListPage.tsx';
 import { allergenName, amount, restrictionName, categoryName, grams, joinNames, lower, measureName, num, percent } from '../format.ts';
-import { SearchIcon } from '../icons.tsx';
+import { BoltIcon, PlusIcon as ChipPlusIcon, SearchIcon } from '../icons.tsx';
 import { t } from '../texts.ts';
 import { searchText, useFood, useFoodAction, useFoodSearch, useRecipeHit, useRecipeSearch } from '../use-foods.ts';
 import { kcal, macroLines, macroPercent, mealName, measureLabel, summaryNumbers } from './diary-format.ts';
@@ -179,6 +179,7 @@ export function AddFoodPage() {
         </svg>
       </IconButton>
       <div className="mfp-top-bar__titles">
+        <p className="mfp-top-bar__overline">{t.addFood.overline(mealName(meal))}</p>
         <h1 className="mfp-top-bar__title">{t.addFood.title}</h1>
       </div>
     </header>
@@ -233,7 +234,7 @@ export function AddFoodPage() {
   const chooseButton = (c: Chosen) => {
     const on = isChosen(c.key);
     return (
-      <IconButton className="mfp-food-item__action" label={on ? t.addFood.unchoose(c.name) : t.addFood.choose(c.name)} aria-pressed={on} variant={on ? 'filled' : 'outline'} onClick={() => toggle(c)}>
+      <IconButton className="mfp-food-item__action" label={on ? t.addFood.unchoose(c.name) : t.addFood.choose(c.name)} aria-pressed={on} variant={on ? 'filled' : 'tonal'} onClick={() => toggle(c)}>
         {on ? <CheckIcon /> : <PlusIcon />}
       </IconButton>
     );
@@ -272,7 +273,12 @@ export function AddFoodPage() {
         key={c.key}
         name={item.name}
         meta={foodMeta(item)}
-        badges={item.verified ? <FoodBadge kind="verified">{t.foods.verified}</FoodBadge> : null}
+        badges={
+          <>
+            {item.verified ? <FoodBadge kind="verified">{t.foods.verified}</FoodBadge> : null}
+            {favorites.has(c.key) ? <FoodBadge kind="favorite">{t.nutrition.favorite}</FoodBadge> : null}
+          </>
+        }
         macrosLabel={t.nutrition.macros}
         macros={foodMacros(item)}
         selected={isChosen(c.key)}
@@ -317,12 +323,38 @@ export function AddFoodPage() {
       search.isPending ? (
         <Loading />
       ) : items.length === 0 && recipeItems.length === 0 ? (
-        <EmptyState title={t.addFood.nothingFound(text.trim())} body={t.addFood.nothingFoundBody} actions={<Button onClick={() => setCreateOpen(true)}>{t.addFood.create}</Button>} />
+        <EmptyState
+          title={t.addFood.nothingFound(text.trim())}
+          body={t.addFood.nothingFoundBody}
+          tone="alimentacao"
+          illustration={<SearchIcon />}
+          actions={
+            context.canEdit ? (
+              <>
+                <Button onClick={() => void navigate(`${routes.foods.root()}/new`)}>{t.foods.createFood}</Button>
+                <Button variant="outline" onClick={() => void navigate(`${routes.recipes.root()}/new`)}>{t.addFood.createRecipe}</Button>
+              </>
+            ) : undefined
+          }
+        />
       ) : (
-        <div className="mfp-nutri-stack">
-          {recipeItems.map(recipeRow)}
-          {items.map(searchRow)}
-        </div>
+        <>
+          {recipeItems.length > 0 || items.some((i) => i.source === 'family') ? (
+            <>
+              <p className="mfp-nutri-group">{t.foods.fromFamily}</p>
+              <div className="mfp-nutri-stack">
+                {recipeItems.map(recipeRow)}
+                {items.filter((i) => i.source === 'family').map(searchRow)}
+              </div>
+            </>
+          ) : null}
+          {items.some((i) => i.source === 'base') ? (
+            <>
+              <p className="mfp-nutri-group">{t.foods.baseCatalog}</p>
+              <div className="mfp-nutri-stack">{items.filter((i) => i.source === 'base').map(searchRow)}</div>
+            </>
+          ) : null}
+        </>
       );
   } else if (tab === 'chosen') {
     const total = chosen.reduce((a, c) => a + c.unitValues.kcal * c.quantity, 0);
@@ -364,7 +396,7 @@ export function AddFoodPage() {
   const tabs = (
     <div className="mfp-tabs" role="tablist" aria-label={t.addFood.title}>
       {(['recent', 'favorites', 'chosen'] as const).map((id) => (
-        <button key={id} type="button" role="tab" className="mfp-tabs__tab" aria-selected={tab === id && !searching} onClick={() => { setTab(id); setText(''); }}>
+        <button key={id} type="button" role="tab" className="mfp-tabs__tab" aria-selected={tab === id} onClick={() => { setTab(id); setText(''); }}>
           {id === 'recent' ? t.addFood.tabRecent : id === 'favorites' ? t.addFood.tabFavorites : chosen.length > 0 ? t.addFood.tabChosenCount(String(chosen.length)) : t.addFood.tabChosen}
         </button>
       ))}
@@ -446,8 +478,8 @@ export function AddFoodPage() {
       <SelectField label={t.nutrition.meal} value={meal} onChange={(e) => setMeal(e.target.value as Meal)} options={MEALS.map((m) => ({ value: m, label: mealName(m) }))} />
       <Field label={t.addFood.searchPlaceholder} hideLabel type="search" placeholder={t.addFood.searchPlaceholder} leading={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} />
       <div className="mfp-nutri-chips">
-        <Chip onClick={() => setQuickOpen(true)}>{t.addFood.quickCalories}</Chip>
-        {context.canEdit ? <Chip onClick={() => setCreateOpen(true)}>{t.addFood.create}</Chip> : null}
+        <Chip mode="action" icon={<BoltIcon />} onClick={() => setQuickOpen(true)}>{t.addFood.quickCalories}</Chip>
+        {context.canEdit ? <Chip mode="action" icon={<ChipPlusIcon />} onClick={() => setCreateOpen(true)}>{t.addFood.create}</Chip> : null}
       </div>
       {action.error && !detail && !quickOpen ? (
         <Banner tone="danger" role="alert">

@@ -17,3 +17,5 @@ export const MeasureIcon = icon('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 
 export const LeafIcon = icon('M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7');
 export const TargetIcon = icon('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01');
 export const TrashIcon = icon('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3');
+export const BoltIcon = icon('M13 3L5 14h6l-1 7 8-11h-6z');
+export const PlusIcon = icon('M12 5v14M5 12h14');
