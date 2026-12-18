@@ -42,9 +42,10 @@ export function render(): string {
       'en-US': r.name['en-US'],
     })),
     // Suggested target (RF-ALI-MACRO-010): the goals, with their paces, and the activity levels with their factor.
-    nutritionGoals: read('catalogo-de-objetivos-nutricionais').goals.map((g: Named & { description: Record<string, string>; paces: number[]; recommendedPace: number | null }) => ({
+    nutritionGoals: read('catalogo-de-objetivos-nutricionais').goals.map((g: Named & { description: Record<string, string>; paces: number[]; recommendedPace: number | null; macroSplit: Record<string, number> }) => ({
       id: g.id,
       paces: g.paces,
+      macroSplit: { carbs: g.macroSplit['carbohydrate'], protein: g.macroSplit['protein'], fat: g.macroSplit['fat'] },
       recommendedPace: g.recommendedPace,
       'pt-BR': g.name['pt-BR'],
       'en-US': g.name['en-US'],

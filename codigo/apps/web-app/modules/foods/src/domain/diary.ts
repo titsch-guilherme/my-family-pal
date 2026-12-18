@@ -109,6 +109,8 @@ export interface MemberTargets {
   /** Weight used by the suggested target in force and the latest weight record (RF-ALI-MACRO-012). */
   readonly suggestionWeightKg?: number | null;
   readonly currentWeightKg?: number | null;
+  /** Target of the active weight goal, for the note of a suggested target ("a partir do objetivo"). */
+  readonly weightGoalTargetKg?: number | null;
   readonly history?: readonly TargetsHistoryItem[];
 }
 

@@ -493,6 +493,11 @@ export const NUTRITION_GOALS = [
       0.75,
       1
     ],
+    "macroSplit": {
+      "carbs": 45,
+      "protein": 25,
+      "fat": 30
+    },
     "recommendedPace": 0.5,
     "pt-BR": "Perder peso",
     "en-US": "Lose weight",
@@ -502,6 +507,11 @@ export const NUTRITION_GOALS = [
   {
     "id": "maintain-weight",
     "paces": [],
+    "macroSplit": {
+      "carbs": 50,
+      "protein": 20,
+      "fat": 30
+    },
     "recommendedPace": null,
     "pt-BR": "Manter peso",
     "en-US": "Maintain weight",
@@ -515,6 +525,11 @@ export const NUTRITION_GOALS = [
       0.75,
       1
     ],
+    "macroSplit": {
+      "carbs": 45,
+      "protein": 25,
+      "fat": 30
+    },
     "recommendedPace": 0.5,
     "pt-BR": "Ganhar peso",
     "en-US": "Gain weight",

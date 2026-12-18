@@ -109,7 +109,8 @@ describe('RF-ALI-MACRO-003 Ver meta de macros', () => {
     await renderFoods('/diary/targets');
     expect(await screen.findByText('2.200')).toBeTruthy();
     expect(screen.getByText('248 g')).toBeTruthy();
-    expect(screen.getByText(/^Última alteração:/)).toBeTruthy();
+    // A suggested target says when and from which weight goal (prototype MetaNutricional `ver`).
+    expect(screen.getByText("Definida por calorias e %. Sugerida em 20 nov a partir do objetivo “Chegar a 78 kg”.")).toBeTruthy();
   });
 
   it('[RF-ALI-MACRO-003] C02 Sem meta', async () => {

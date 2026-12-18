@@ -364,6 +364,9 @@ export const PT_BR = {
     dependentBanner: (name: string) => `Restrições da ${name}. Todo adulto da família é responsável por ela e pode alterar.`,
     healthNotice: 'Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.',
   },
+  goals: {
+    defaultNameReach: (value: string) => `Chegar a ${value}`,
+  },
   assessment: {
     sex: 'Sexo para a equação',
     male: 'Masculino',
@@ -736,6 +739,9 @@ export const EN_US: Texts = {
     saved: 'Restrictions saved. The next menu already takes them into account.',
     dependentBanner: (name: string) => `${name}'s restrictions. Every adult in the family is responsible for them and can change them.`,
     healthNotice: 'Warnings depend on the data entered for each food and do not replace medical guidance.',
+  },
+  goals: {
+    defaultNameReach: (value: string) => `Reach ${value}`,
   },
   assessment: {
     sex: 'Sex for the formula',

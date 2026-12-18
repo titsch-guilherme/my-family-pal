@@ -16692,6 +16692,7 @@
       "destinos": [
         "android:goals",
         "ios:goals",
+        "web:foods",
         "web:goals"
       ],
       "nota": "Nome sugerido para objetivo de peso. Valor já formatado com a unidade de exibição (kg ou lb; cm ou in), a partir do valor em SI (ART-MEDIDAS, PQ-147)."
