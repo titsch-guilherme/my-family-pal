@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-MEMBRO-012
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # RF-IDF-MEMBRO-012 — Unidades de medida do usuário (modos simples e granular)
@@ -17,10 +17,10 @@ Requisito: [RF-IDF-MEMBRO-012](../../../../01-requisitos-funcionais/01-identidad
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a atualizar | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

@@ -7,8 +7,8 @@ rf: RF-IDF-AUTH-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 64b23baea7452e61
-atualizado: 2026-12-16
+base: 758101547d7cf1aa
+atualizado: 2026-12-18
 ---
 
 # RF-IDF-AUTH-005 · app-ios — Destino após o login
@@ -190,7 +190,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Usuário sem família e sem convite` | `ad657db514481f59` |
 | RN | `RN-IDF-AUTH-004` | `08cea709e135a000` |
 | RN | `RN-IDF-AUTH-005` | `fcdacab553983b0f` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `90ef468514bccf94` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `743ad7f7ee967f27` |
 | Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` |
 | Tela | `identidade-e-familia/Login` | `5671854831596d38` |
 | Tela | `identidade-e-familia/LoginComSenha` | `e28487b56b3a69eb` |
@@ -227,3 +227,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/LoginComSenha` (novo) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (22df786f→90ef4685) |
 | 2026-12-16 | base alterada | Componente `Sheet` (d93df143→3bc0c698) |
+| 2026-12-18 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (90ef4685→743ad7f7) |

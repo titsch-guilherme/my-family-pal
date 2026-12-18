@@ -3134,7 +3134,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:account"
       ],
       "nota": "Título da última seção do perfil, com as ações que apagam ou tiram o acesso (RN-IDF-MEMBRO-014, r27)."
     },
@@ -3171,7 +3172,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:account"
       ]
     },
     "adult.deleteNoteFamily": {
@@ -3202,7 +3204,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:account"
       ]
     },
     "preferences.entryMeta": {
@@ -3220,7 +3223,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:account"
       ]
     },
     "preferences.subtitle": {
