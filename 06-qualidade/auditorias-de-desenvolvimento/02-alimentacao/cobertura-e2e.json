@@ -508,7 +508,8 @@
       "cenario": "C01",
       "titulo": "Replicar a semana passada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-011",
@@ -3784,7 +3785,8 @@
       "cenario": "C04",
       "titulo": "Troca manual de receita",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-RESTRICAO-005",
