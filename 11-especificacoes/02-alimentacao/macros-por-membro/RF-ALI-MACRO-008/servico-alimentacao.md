@@ -7,7 +7,7 @@ rf: RF-ALI-MACRO-008
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: dd9a0ba38f165f9c
+base: 381e588fb22913e8
 atualizado: 2026-12-18
 ---
 
@@ -80,7 +80,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-ALI-MACRO-008` | `6e7b882c28f53fb5` |
 | Cenário | `Histórico` | `8218c680d47b5b8a` |
 | RN | `RN-ALI-MACRO-010` | `5be9b09ff5e38516` |
-| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `3b992fee41f0482c` |
+| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `784dd1e83e4caf81` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -96,4 +96,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-18 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (b3159f1a→3b992fee) |
+| 2026-12-18 | status a atualizar → em implementação |  |
+| 2026-12-18 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (3b992fee→784dd1e8) |
 | 2026-12-18 | status a atualizar → em implementação |  |

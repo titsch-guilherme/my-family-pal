@@ -334,6 +334,19 @@
             }
           ],
           "description": "Último registro de peso na Saúde, para o aviso de meta sugerida antiga (RN-ALI-MACRO-016)."
+        },
+        "weightGoalTargetKg": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 500
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Alvo do objetivo de peso ativo na Saúde, para a nota \"Sugerida a partir do objetivo\" da meta sugerida (DEC-744); null para meta manual ou sem objetivo de peso."
         }
       },
       "required": [
