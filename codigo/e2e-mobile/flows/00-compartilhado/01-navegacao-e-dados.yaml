@@ -321,7 +321,15 @@ onFlowComplete:
 
 # Arrastar para fechar (RF-APP-TELA-002 C01): as opções do objetivo abrem numa folha, que fecha
 # arrastando o conteúdo.
+- waitForAnimationToEnd
 - tapOn: "Nadar 400 m.*"
+- waitForAnimationToEnd
+# A touch while the list was still settling after the creation can be lost: touch the goal once more.
+- runFlow:
+    when:
+      notVisible: "Mais ações"
+    commands:
+      - tapOn: "Nadar 400 m.*"
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 20000

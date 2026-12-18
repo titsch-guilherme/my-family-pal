@@ -263,7 +263,6 @@ enum T {
     static var sessionLogSet: String { pick("Registrar série", "Log set") }
     static func sessionLogSetN(_ n: Int) -> String { pick("Registrar série \(n)", "Log set \(n)") }
     static var sessionSkipRest: String { pick("Pular descanso", "Skip rest") }
-    static var sessionSkipRestShort: String { pick("Pular", "Skip") }
     static var sessionRest: String { pick("Descanso", "Rest") }
     static func sessionRestTimer(_ seconds: Int) -> String { pick("Descanso: faltam \(seconds) segundos", "Rest: \(seconds) seconds left") }
     static func sessionMinusSeconds(_ seconds: Int) -> String { pick("−\(seconds) s", "−\(seconds)s") }
