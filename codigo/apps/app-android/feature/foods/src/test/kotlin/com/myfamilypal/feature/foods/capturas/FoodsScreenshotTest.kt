@@ -35,7 +35,11 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
 
     @Test
     fun captura() {
-        val persona = if (v.caso.id == "alimentos-vazio-familia") FakePersona.EmptyFamily else FakePersona.Adult
+        val persona = when (v.caso.id) {
+            "alimentos-vazio-familia" -> FakePersona.EmptyFamily
+            "alimentos-detalhe-dependente" -> FakePersona.Dependent
+            else -> FakePersona.Adult
+        }
         val s = FoodsScreens(compose, FoodsWorld(persona), Moldura.de(v))
         v.caso.roteiro(s)
         Moldura.gravar(compose, v)
@@ -202,6 +206,20 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 detail(ARROZ)
                 click("Adicionar ao catálogo da família")
                 detail(ARROZ)
+            },
+            // RF-ALI-ALIMENTO-004 C02: the family already copied the item; the add is refused, the action goes away.
+            alimentos("RF-ALI-ALIMENTO-004", "alimentos-ja-na-familia") {
+                world.state.family = world.state.family + world.state.base.first { it.foodId == ARROZ }.copy(foodId = "copia-arroz", fromBaseFoodId = ARROZ)
+                detail(ARROZ)
+                click("Adicionar ao catálogo da família")
+                exists("Já está no catálogo da família")
+                absent("Adicionar ao catálogo da família")
+            },
+            // RF-ALI-ALIMENTO-003 C02: Lia (dependent with a linked account) reads the base item, with no action.
+            alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-dependente") {
+                detail(ARROZ)
+                exists("Arroz branco cozido")
+                absent("Adicionar ao catálogo da família")
             },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-familia") { detail(PAO_DE_QUEIJO) },
             alimentos("RF-ALI-ALIMENTO-006", "alimentos-acoes") {

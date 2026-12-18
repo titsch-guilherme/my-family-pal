@@ -700,6 +700,92 @@
    "como_chegar": "Alimentos, estado `adicionado` do protótipo: Adicionado à família"
   },
   {
+   "id": "alimentos-ja-na-familia",
+   "tela": "Alimentos",
+   "estado": "adicionado",
+   "rfs": [
+    "RF-ALI-ALIMENTO-004"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Já está no catálogo da família: a ação some e o aviso aparece",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "so_evidencia": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/alimento-arroz-branco-cozido?persona=ja-na-familia",
+    "passos": [
+     {
+      "clicar": "Adicionar ao catálogo da família"
+     },
+     {
+      "esperar": "Já está no catálogo da família"
+     },
+     {
+      "ausente": "Adicionar ao catálogo da família"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, detalhe de um item do catálogo base que a família já copiou (persona `ja-na-familia`); tocar em \"Adicionar ao catálogo da família\". O protótipo não tem este estado: a captura é só evidência do cenário."
+  },
+  {
+   "id": "alimentos-detalhe-dependente",
+   "tela": "Alimentos",
+   "estado": "detalheBase",
+   "rfs": [
+    "RF-ALI-ALIMENTO-003"
+   ],
+   "criterios": [
+    "C02"
+   ],
+   "descricao": "Dependente com conta vinculada: detalhe só leitura, sem ações",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "so_evidencia": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/alimento-arroz-branco-cozido?persona=dependente",
+    "passos": [
+     {
+      "esperar": "Informação nutricional (por 100 g)"
+     },
+     {
+      "ausente": "Adicionar ao catálogo da família"
+     },
+     {
+      "ausente": "Mais ações"
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, detalhe de um item do catálogo base aberto pela Lia (persona `dependente`): sem \"Adicionar ao catálogo da família\" nem \"Mais ações\". O protótipo não tem este estado: a captura é só evidência do cenário."
+  },
+  {
    "id": "alimentos-detalhe-familia",
    "tela": "Alimentos",
    "estado": "detalheFamilia",
