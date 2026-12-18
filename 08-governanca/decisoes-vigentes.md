@@ -12,7 +12,7 @@ atualizado: 2026-12-17
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (219)
+## Decisões de implementação perenes (221)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -235,6 +235,8 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-671 | Ao terminar um build ou teste Android, encerrar o Gradle com `./gradlew --stop`. | `AGENTS.md`, seção 7, regra 27; `08-governanca/ways-of-working.md`, seção 6; `codigo/apps/app-android` |
 | DEC-672 | Seis regras do ways of working confirmadas. | `08-governanca/ways-of-working.md`; `AGENTS.md`, seção 7, regras 26 e 27; `.claude/skills/revisar-pr`;… |
 | DEC-673 | Quem implementa algo novo escreve o próprio E2E, e a feature só conta como implementada com ele; a thread do E2E cuida só do passivo. | `08-governanca/ways-of-working.md`; `AGENTS.md`, seção 7, regra 24; skill `/revisar-pr` |
+| DEC-720 | A recusa do serviço por falta de permissão continua com o erro genérico nos três apps. Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela… | módulo `family` do web, do Android e do iPhone; `revisoes-de-pr/pr-281.md` |
+| DEC-721 | A mensagem do convite traz o nome da família. | catálogo de textos (`share.message`); módulo `family` do web, do Android e do iPhone; RF-IDF-CONVITE-002 C01 |
 
 ## Decisões de implementação temporárias abertas (55)
 
