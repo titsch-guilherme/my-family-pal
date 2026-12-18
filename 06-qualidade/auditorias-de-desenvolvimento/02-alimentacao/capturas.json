@@ -31345,15 +31345,16 @@
         "RF-ALI-RESTRICAO-002"
       ],
       "criterios": [
-        "C01"
+        "C01",
+        "RF-ALI-RESTRICAO-002:C02"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Alergias e intolerâncias do catálogo",
       "roteiro": "restricoes-alergias",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:04:05",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:16",
       "origem": "playwright"
     },
     {
@@ -31366,15 +31367,16 @@
         "RF-ALI-RESTRICAO-002"
       ],
       "criterios": [
-        "C01"
+        "C01",
+        "RF-ALI-RESTRICAO-002:C02"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Alergias e intolerâncias do catálogo",
       "roteiro": "restricoes-alergias",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:04:10",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:21",
       "origem": "playwright"
     },
     {
@@ -31387,15 +31389,16 @@
         "RF-ALI-RESTRICAO-002"
       ],
       "criterios": [
-        "C01"
+        "C01",
+        "RF-ALI-RESTRICAO-002:C02"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Alergias e intolerâncias do catálogo",
       "roteiro": "restricoes-alergias",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:04:12",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:23",
       "origem": "playwright"
     },
     {
@@ -31408,15 +31411,16 @@
         "RF-ALI-RESTRICAO-002"
       ],
       "criterios": [
-        "C01"
+        "C01",
+        "RF-ALI-RESTRICAO-002:C02"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Alergias e intolerâncias do catálogo",
       "roteiro": "restricoes-alergias",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:04:08",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:19",
       "origem": "playwright"
     },
     {
@@ -31437,8 +31441,8 @@
       "descricao": "Restrições do dependente",
       "roteiro": "restricoes-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:01:49",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:42",
       "origem": "playwright"
     },
     {
@@ -31459,8 +31463,8 @@
       "descricao": "Restrições do dependente",
       "roteiro": "restricoes-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:01:53",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:48",
       "origem": "playwright"
     },
     {
@@ -31481,8 +31485,8 @@
       "descricao": "Restrições do dependente",
       "roteiro": "restricoes-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:01:56",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:51",
       "origem": "playwright"
     },
     {
@@ -31503,8 +31507,8 @@
       "descricao": "Restrições do dependente",
       "roteiro": "restricoes-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:01:51",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:45",
       "origem": "playwright"
     },
     {
@@ -31525,8 +31529,8 @@
       "descricao": "Escolher a dieta",
       "roteiro": "restricoes-dieta",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T22:58:00",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:06",
       "origem": "playwright"
     },
     {
@@ -31547,8 +31551,8 @@
       "descricao": "Escolher a dieta",
       "roteiro": "restricoes-dieta",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T22:58:06",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:11",
       "origem": "playwright"
     },
     {
@@ -31569,8 +31573,8 @@
       "descricao": "Escolher a dieta",
       "roteiro": "restricoes-dieta",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T22:58:09",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:14",
       "origem": "playwright"
     },
     {
@@ -31591,8 +31595,8 @@
       "descricao": "Escolher a dieta",
       "roteiro": "restricoes-dieta",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T22:58:03",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:09",
       "origem": "playwright"
     },
     {
@@ -31614,8 +31618,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:04:16",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:27",
       "origem": "playwright"
     },
     {
@@ -31637,8 +31641,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:04:24",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:35",
       "origem": "playwright"
     },
     {
@@ -31660,8 +31664,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:04:28",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:39",
       "origem": "playwright"
     },
     {
@@ -31683,8 +31687,8 @@
       "descricao": "Restrições salvas",
       "roteiro": "restricoes-salvo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:04:20",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:31",
       "origem": "playwright"
     },
     {
@@ -31698,15 +31702,16 @@
         "RF-ALI-RESTRICAO-002"
       ],
       "criterios": [
-        "RF-ALI-RESTRICAO-001:C03"
+        "RF-ALI-RESTRICAO-001:C03",
+        "RF-ALI-RESTRICAO-002:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Restrições do membro",
       "roteiro": "restricoes-ver",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:01:15",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:10:57",
       "origem": "playwright"
     },
     {
@@ -31720,15 +31725,16 @@
         "RF-ALI-RESTRICAO-002"
       ],
       "criterios": [
-        "RF-ALI-RESTRICAO-001:C03"
+        "RF-ALI-RESTRICAO-001:C03",
+        "RF-ALI-RESTRICAO-002:C03"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Restrições do membro",
       "roteiro": "restricoes-ver",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:01:19",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:01",
       "origem": "playwright"
     },
     {
@@ -31742,15 +31748,16 @@
         "RF-ALI-RESTRICAO-002"
       ],
       "criterios": [
-        "RF-ALI-RESTRICAO-001:C03"
+        "RF-ALI-RESTRICAO-001:C03",
+        "RF-ALI-RESTRICAO-002:C03"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Restrições do membro",
       "roteiro": "restricoes-ver",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:01:21",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:11:03",
       "origem": "playwright"
     },
     {
@@ -31764,17 +31771,18 @@
         "RF-ALI-RESTRICAO-002"
       ],
       "criterios": [
-        "RF-ALI-RESTRICAO-001:C03"
+        "RF-ALI-RESTRICAO-001:C03",
+        "RF-ALI-RESTRICAO-002:C03"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Restrições do membro",
       "roteiro": "restricoes-ver",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 4653)",
-      "sha": "0fb171160",
-      "capturado_em": "2026-12-17T23:01:17",
+      "sha": "6635e126f",
+      "capturado_em": "2026-12-17T23:10:59",
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T23:06:57"
+  "atualizado": "2026-12-17T23:11:51"
 }

@@ -2,7 +2,7 @@
   "modulo": "02-alimentacao",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-18T04:07:34",
+  "atualizado": "2026-12-18T04:12:16",
   "comparacoes": [
     {
       "arquivo": "and-adicionar-alimento-aviso-compact-escuro-nativo.png",
@@ -44121,8 +44121,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:04:30"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:11:54"
     },
     {
       "arquivo": "web-restricoes-alergias-expanded.png",
@@ -44144,8 +44144,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:04:32"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:11:55"
     },
     {
       "arquivo": "web-restricoes-alergias-large.png",
@@ -44167,8 +44167,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:04:33"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:11:56"
     },
     {
       "arquivo": "web-restricoes-alergias-medium.png",
@@ -44190,8 +44190,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:04:34"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:11:57"
     },
     {
       "arquivo": "web-restricoes-dependente-compact.png",
@@ -44213,8 +44213,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:02:02"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:11:59"
     },
     {
       "arquivo": "web-restricoes-dependente-expanded.png",
@@ -44236,8 +44236,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:02:03"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:12:00"
     },
     {
       "arquivo": "web-restricoes-dependente-large.png",
@@ -44259,8 +44259,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:02:05"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:12:01"
     },
     {
       "arquivo": "web-restricoes-dependente-medium.png",
@@ -44282,8 +44282,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:02:06"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:12:02"
     },
     {
       "arquivo": "web-restricoes-dieta-compact.png",
@@ -44305,8 +44305,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T03:58:54"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:12:03"
     },
     {
       "arquivo": "web-restricoes-dieta-expanded.png",
@@ -44328,8 +44328,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T03:58:55"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:12:05"
     },
     {
       "arquivo": "web-restricoes-dieta-large.png",
@@ -44351,8 +44351,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T03:58:57"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:12:06"
     },
     {
       "arquivo": "web-restricoes-dieta-medium.png",
@@ -44374,8 +44374,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T03:58:58"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:12:07"
     },
     {
       "arquivo": "web-restricoes-salvo-compact.png",
@@ -44397,8 +44397,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:04:35"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:12:08"
     },
     {
       "arquivo": "web-restricoes-salvo-expanded.png",
@@ -44420,8 +44420,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:04:36"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:12:09"
     },
     {
       "arquivo": "web-restricoes-salvo-large.png",
@@ -44443,8 +44443,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:04:38"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:12:10"
     },
     {
       "arquivo": "web-restricoes-salvo-medium.png",
@@ -44466,8 +44466,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:04:39"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:12:12"
     },
     {
       "arquivo": "web-restricoes-ver-compact.png",
@@ -44489,8 +44489,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:02:11"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:12:13"
     },
     {
       "arquivo": "web-restricoes-ver-expanded.png",
@@ -44512,8 +44512,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:02:13"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:12:14"
     },
     {
       "arquivo": "web-restricoes-ver-large.png",
@@ -44535,8 +44535,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:02:14"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:12:15"
     },
     {
       "arquivo": "web-restricoes-ver-medium.png",
@@ -44558,8 +44558,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "0fb171160",
-      "comparado_em": "2026-12-18T04:02:15"
+      "sha": "6635e126f",
+      "comparado_em": "2026-12-18T04:12:16"
     }
   ]
 }
