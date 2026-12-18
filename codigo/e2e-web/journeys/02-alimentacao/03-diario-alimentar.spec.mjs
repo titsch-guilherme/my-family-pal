@@ -118,6 +118,8 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
     await expect(page.getByRole('region', { name: 'Calorias' })).toContainText('71kcal');
     await registerButton.click();
     await expect(page.getByRole('status').filter({ hasText: 'Bananas, raw registrado no café da manhã.' })).toBeVisible();
+    // After registering, the screen stays on Adicionar alimento with the snackbar.
+    await nav(page).getByRole('link', { name: 'Diário' }).click();
   });
 
   await test.step('trocar a refeição antes de registrar: o item entra no lanche da tarde (DIARIO-003 C03)', async () => {
@@ -125,7 +127,7 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
     await page.getByRole('combobox', { name: 'Refeição' }).selectOption({ label: 'Lanche da tarde' });
     await chooseFood(page, 'yogurt', 'Yogurt, plain, nonfat');
     await register(page, { amount: 100, unit: 'gramas' });
-    await expect(page.getByRole('status').filter({ hasText: 'Yogurt, plain, nonfat registrado no lanche da tarde.' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Resumo do dia' })).toContainText('121');
     await nav(page).getByRole('link', { name: 'Diário' }).click();
     await expect(meal(page, 'Lanche da tarde').getByRole('button', { name: 'Yogurt, plain, nonfat, 100 g, 50 kcal' })).toBeVisible();
     await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Bananas, raw, 80 g, 71 kcal' })).toBeVisible();
@@ -145,18 +147,18 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
 
   await test.step('calorias rápidas: fora do limite não registra; 250 kcal com proteína entram no almoço (DIARIO-007 C03, C01 e C02)', async () => {
     await page.getByRole('button', { name: 'Calorias rápidas' }).click();
-    const quick = page.getByRole('dialog', { name: 'Calorias rápidas' });
-    await quick.getByLabel('Descrição (opcional)').fill('Café na padaria');
+    await expect(page.getByRole('heading', { level: 1, name: 'Calorias rápidas' })).toBeVisible();
+    await page.getByLabel('Descrição (opcional)').fill('Café na padaria');
     for (const kcal of ['0', '5001']) {
-      await quick.getByLabel('Calorias', { exact: true }).fill(kcal);
-      await quick.getByRole('button', { name: 'Registrar' }).click();
-      await expect(quick.getByRole('alert')).toBeVisible();
-      await expect(quick).toBeVisible();
+      await page.getByLabel('Calorias', { exact: true }).fill(kcal);
+      await page.getByRole('button', { name: 'Registrar' }).click();
+      await expect(main(page).getByRole('alert')).toHaveText('Informe de 1 a 5.000 kcal.');
+      await expect(page.getByRole('heading', { level: 1, name: 'Calorias rápidas' })).toBeVisible();
     }
-    await quick.getByLabel('Calorias', { exact: true }).fill('250');
-    await quick.getByLabel('Proteína (opcional)').fill('8');
-    await quick.getByRole('button', { name: 'Registrar' }).click();
-    await expect(quick).toBeHidden();
+    await page.getByLabel('Calorias', { exact: true }).fill('250');
+    await page.getByLabel('Proteína (opcional)').fill('8');
+    await page.getByRole('button', { name: 'Registrar' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Café na padaria registrado no almoço.' })).toBeVisible();
     await nav(page).getByRole('link', { name: 'Diário' }).click();
     await expect(meal(page, 'Almoço').getByRole('button', { name: /^Café na padaria, .*250 kcal$/ })).toBeVisible();
     await expect(total(page, 'Almoço')).toContainText(/(^|\D)250\s*kcal/);
