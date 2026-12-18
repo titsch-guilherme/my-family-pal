@@ -1,5 +1,6 @@
 // Preferences of the account owner (ADR-0070, DEC-311): navigation order (RN-APP-NAV-013), Home shortcuts
-// (RN-INI-ATALHO-002), first steps dismissed (RN-INI-PASSOS-003) and dismissed Home notices (RN-INI-RESUMO-010).
+// (RN-INI-ATALHO-002), first steps dismissed (RN-INI-PASSOS-003), dismissed Home notices (RN-INI-RESUMO-010) and, since
+// ADR-0082, the app language (RN-IDF-MEMBRO-015) and the units of measure (RN-IDF-MEMBRO-017, -018).
 // They follow the ADR-0042 preference pattern: the device applies them at once and sends them later, so the latest
 // change wins, field by field, by the time the device recorded it.
 
@@ -15,10 +16,26 @@ export interface NoticeState {
   readonly updatedAt: string;
 }
 
+/** `null`: the system language (RN-IDF-MEMBRO-015). */
+export type AppLanguage = 'en-US' | 'pt-BR';
+
+/**
+ * One unit per group (RN-IDF-MEMBRO-017). One field on purpose: the simple mode changes the four groups together, so two
+ * devices cannot leave a mix nobody chose (ADR-0082 §1). Values stay in SI everywhere else (RNF-I18N-008).
+ */
+export interface UnitChoice {
+  readonly bodyWeight: 'kg' | 'lb';
+  readonly bodyMeasures: 'cm' | 'in';
+  readonly trainingLoad: 'kg' | 'lb';
+  readonly food: 'metric' | 'us';
+}
+
 export interface MemberPreferences {
   readonly navigationOrder?: Timed<ReadonlyArray<string> | null> | undefined;
   readonly homeShortcuts?: Timed<ReadonlyArray<string> | null> | undefined;
   readonly firstStepsDismissed?: Timed<boolean> | undefined;
+  readonly language?: Timed<AppLanguage | null> | undefined;
+  readonly units?: Timed<UnitChoice | null> | undefined;
   readonly notices?: ReadonlyArray<NoticeState> | undefined;
 }
 
@@ -26,10 +43,15 @@ export interface PreferencesUpdate {
   readonly navigationOrder?: Timed<ReadonlyArray<string> | null> | undefined;
   readonly homeShortcuts?: Timed<ReadonlyArray<string> | null> | undefined;
   readonly firstStepsDismissed?: Timed<boolean> | undefined;
+  readonly language?: Timed<AppLanguage | null> | undefined;
+  readonly units?: Timed<UnitChoice | null> | undefined;
   readonly notices?: ReadonlyArray<NoticeState> | undefined;
 }
 
-export type PreferenceField = 'navigationOrder' | 'homeShortcuts' | 'firstStepsDismissed' | 'dismissedNotices';
+/** The fields kept as one timed value each (notices are kept per key). */
+export const TIMED_FIELDS = ['navigationOrder', 'homeShortcuts', 'firstStepsDismissed', 'language', 'units'] as const;
+
+export type PreferenceField = (typeof TIMED_FIELDS)[number] | 'dismissedNotices';
 
 /** Notice keys kept per account (the most recent changes). */
 export const MAX_NOTICE_KEYS = 50;
@@ -55,7 +77,7 @@ export const mergePreferences = (
   const changed: PreferenceField[] = [];
   let next: MemberPreferences = base;
 
-  for (const field of ['navigationOrder', 'homeShortcuts', 'firstStepsDismissed'] as const) {
+  for (const field of TIMED_FIELDS) {
     const incoming = update[field] as Timed<unknown> | undefined;
     if (newer(base[field] as Timed<unknown> | undefined, incoming)) {
       next = { ...next, [field]: { value: incoming.value, updatedAt: incoming.updatedAt } };
@@ -94,6 +116,8 @@ export const preferencesView = (preferences: MemberPreferences | undefined) => {
     ...(p.firstStepsDismissed
       ? { firstStepsDismissed: { value: p.firstStepsDismissed.value, updatedAt: p.firstStepsDismissed.updatedAt } }
       : {}),
+    ...(p.language ? { language: { value: p.language.value, updatedAt: p.language.updatedAt } } : {}),
+    ...(p.units ? { units: { value: p.units.value, updatedAt: p.units.updatedAt } } : {}),
     dismissedNotices: (p.notices ?? [])
       .filter((notice) => notice.dismissed)
       .map((notice) => ({ key: notice.key, dismissedAt: notice.updatedAt })),

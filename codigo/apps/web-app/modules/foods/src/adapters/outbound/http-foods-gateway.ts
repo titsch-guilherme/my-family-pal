@@ -3,7 +3,7 @@
 
 import { command, isHttpError, query, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
-import type { DietaryRestrictions, FoodDiary, MemberTargets, RecentAndFavorites, RecipeHit } from '../../domain/diary.ts';
+import type { DietaryRestrictions, FoodDiary, MemberTargets, RecentAndFavorites, RecipeHit, Suggestion } from '../../domain/diary.ts';
 import type { FoodDetail, FoodPage, FoodsContext } from '../../domain/food.ts';
 import { FoodsError, type Call, type FoodsGateway } from '../../domain/foods-gateway.ts';
 
@@ -24,9 +24,9 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
   const signal = (call?: Call) => (call?.signal ? { signal: call.signal } : {});
   const get = <T>(service: 'nutrition' | 'family', name: string, params: Record<string, string>, call?: Call) =>
     query<T>(http, { service, name, params, ...signal(call) });
-  const send = async <T = Record<string, unknown>>(name: string, body: object): Promise<T> => {
+  const send = async <T = Record<string, unknown>>(name: string, body: object, service: 'nutrition' | 'health' = 'nutrition'): Promise<T> => {
     try {
-      return ((await command<T>(http, { service: 'nutrition', name, body })).result ?? {}) as T;
+      return ((await command<T>(http, { service, name, body })).result ?? {}) as T;
     } catch (error) {
       const problem = isHttpError(error) ? error.problem : undefined;
       const code = problem?.code as string | undefined;
@@ -88,6 +88,18 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
       get<MemberTargets>('nutrition', 'GetMemberMacroTargets', { familyId, memberId, ...(includeHistory ? { includeHistory: 'true' } : {}) }, call),
     setMemberMacroTargets: async (familyId, memberId, targets) => void (await send('SetMemberMacroTargets', { familyId, memberId, targets })),
     deleteMemberMacroTargets: async (familyId, memberId) => void (await send('DeleteMemberMacroTargets', { familyId, memberId })),
+    calculateSuggestedMacroTargets: (familyId, memberId, params, call) =>
+      get<Suggestion>('nutrition', 'CalculateSuggestedMacroTargets', { familyId, memberId, ...Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined).map(([k, v]) => [k, String(v)])) }, call),
+    // The health area keeps the weight, the weight goal and the profile (RN-ALI-MACRO-014, -015): "Usar esta meta"
+    // writes there only what was missing, before the target, so the target's weight is the one in force (DEC-744).
+    writeSuggestionHealth: async (familyId, memberId, writes, today) => {
+      if (writes.profile && Object.keys(writes.profile).length > 0) await send('UpdateHealthProfile', { familyId, memberId, ...writes.profile }, 'health');
+      if (writes.weightGoal) {
+        await send('CreateGoal', { familyId, memberId, type: 'body_weight', measureId: 'body-weight', unit: 'kg', initialValue: writes.weightGoal.initialKg, targetValue: writes.weightGoal.targetKg }, 'health');
+      } else if (writes.weightKg !== undefined) {
+        await send('RecordProgress', { familyId, memberId, measureId: 'body-weight', unit: 'kg', value: writes.weightKg, date: today }, 'health');
+      }
+    },
     searchRecipes: (familyId, text, call) => get<{ items: RecipeHit[] }>('nutrition', 'SearchRecipes', { familyId, text }, call),
     getRecipe: (familyId, recipeId, call) => get<RecipeHit>('nutrition', 'GetRecipe', { familyId, recipeId }, call),
     getDietaryRestrictions: (familyId, memberId, call) => get<DietaryRestrictions>('nutrition', 'GetDietaryRestrictions', { familyId, memberId }, call),

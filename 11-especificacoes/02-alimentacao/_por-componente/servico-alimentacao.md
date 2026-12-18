@@ -53,9 +53,9 @@ Tudo o que `servico-alimentacao` precisa implementar neste módulo, na ordem sug
 | 32 | RF-ALI-MACRO-007 | Visibilidade da meta entre membros | [spec](../macros-por-membro/RF-ALI-MACRO-007/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 33 | RF-ALI-MACRO-008 | Histórico de alterações da meta | [spec](../macros-por-membro/RF-ALI-MACRO-008/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 34 | RF-ALI-MACRO-009 | Definir a meta por calorias e distribuição em % | [spec](../macros-por-membro/RF-ALI-MACRO-009/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
-| 35 | RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | [spec](../macros-por-membro/RF-ALI-MACRO-010/servico-alimentacao.md) | a fazer | pronta |  |
+| 35 | RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | [spec](../macros-por-membro/RF-ALI-MACRO-010/servico-alimentacao.md) | em implementação | pronta |  |
 | 36 | RF-ALI-MACRO-011 | Restaurar a distribuição padrão | [spec](../macros-por-membro/RF-ALI-MACRO-011/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
-| 37 | RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | [spec](../macros-por-membro/RF-ALI-MACRO-012/servico-alimentacao.md) | a fazer | pronta |  |
+| 37 | RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | [spec](../macros-por-membro/RF-ALI-MACRO-012/servico-alimentacao.md) | em implementação | pronta |  |
 | 38 | RF-ALI-RESTRICAO-001 | Definir a dieta do membro | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-001/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 39 | RF-ALI-RESTRICAO-002 | Definir alergias e intolerâncias do membro | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-002/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 40 | RF-ALI-RESTRICAO-003 | Restrições de um dependente | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-003/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |

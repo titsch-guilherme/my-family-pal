@@ -102,9 +102,11 @@ public actor FakeFoodsGateway: FoodsGateway {
     public private(set) var state: FakeFoodsState
     /// A failure every call throws while set (network or service down).
     public var failure: FoodsError?
+    /// How long logging takes to answer, to see the screen while it sends.
+    private let answersAfter: Duration
 
-    public init(state: FakeFoodsState = FakeFoodsState()) { self.state = state }
-    public init(persona: FakePersona) { self.state = FakeFoodsState(persona: persona) }
+    public init(state: FakeFoodsState = FakeFoodsState(), answersAfter: Duration = .zero) { self.state = state; self.answersAfter = answersAfter }
+    public init(persona: FakePersona) { self.state = FakeFoodsState(persona: persona); self.answersAfter = .zero }
 
     /// "Now" of the example data: 12 Dec 2026, 16:10 in São Paulo (the web-app's FAKE_NOW; the meal of the hour is the
     /// afternoon snack).
@@ -347,6 +349,7 @@ public actor FakeFoodsGateway: FoodsGateway {
         let me = try access(memberId)
         try assertNotFuture(date)
         guard !items.isEmpty, items.count <= 20 else { throw refused("invalid-items") }
+        if answersAfter > .zero { try await Task.sleep(for: answersAfter) }
         // All or nothing, as the service's transaction.
         let created = try items.map { try entry($0, member: memberId, date: date, meal: meal, by: me.memberId) }
         state.entries += created

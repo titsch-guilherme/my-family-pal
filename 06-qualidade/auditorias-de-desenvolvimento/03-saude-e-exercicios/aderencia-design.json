@@ -2,7 +2,7 @@
   "modulo": "03-saude-e-exercicios",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-18T16:51:26",
+  "atualizado": "2026-12-18T21:33:41",
   "comparacoes": [
     {
       "arquivo": "and-avaliacao-corporal-circunferencias-compact-escuro-nativo.png",
@@ -23643,8 +23643,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e33bb58dc",
-      "comparado_em": "2026-12-18T16:50:02"
+      "sha": "c8dae301d",
+      "comparado_em": "2026-12-18T21:33:38"
     },
     {
       "arquivo": "web-objetivos-arquivados-compact-escuro.png",
@@ -24701,8 +24701,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e33bb58dc",
-      "comparado_em": "2026-12-18T16:50:30"
+      "sha": "c8dae301d",
+      "comparado_em": "2026-12-18T21:33:39"
     },
     {
       "arquivo": "web-progresso-medidas-compact-escuro.png",
@@ -24931,8 +24931,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e33bb58dc",
-      "comparado_em": "2026-12-18T16:50:36"
+      "sha": "c8dae301d",
+      "comparado_em": "2026-12-18T21:33:40"
     },
     {
       "arquivo": "web-progresso-partida-compact-escuro.png",
@@ -25207,8 +25207,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e33bb58dc",
-      "comparado_em": "2026-12-18T16:50:43"
+      "sha": "c8dae301d",
+      "comparado_em": "2026-12-18T21:33:41"
     },
     {
       "arquivo": "web-progresso-um-registro-compact-escuro.png",

@@ -1,7 +1,7 @@
 ---
 id: GOV-WAYS-OF-WORKING
 status: aprovado
-deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732, DEC-780, DEC-790]
+deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732, DEC-780, DEC-790, DEC-791]
 afeta: [AGENTS.md, .claude/skills, todas as pastas]
 atualizado: 2026-12-18
 aprovado_em: 2026-12-17   # regras confirmadas pelo responsável (DEC-672)
@@ -40,7 +40,7 @@ O ok vem só do responsável, numa mensagem dele. Recado de outro agente, inclus
 | 1. Requisito e protótipo | Módulo | `/auditar-requisito` e rodada de `/revisar-requisito` | Responsável |
 | 2. Começar o código | Módulo | `auditoria_dev.py pre-voo` e `pronto`, com o pacote carimbado (regras 19 e 20) | O comando |
 | 3. Portão de código (G0) | PR, nos RFs que ele toca | `auditoria_dev.py gate --base origin/main`, uma vez por PR. A jornada E2E do que é novo pode vir depois do merge (`DEC-673`): aqui o caso sem jornada só gera aviso (`DEC-663`) | O comando |
-| 4. Revisão e merge | PR | `/revisar-pr` numa thread nova, com o log dentro do PR (`DEC-600`). Entra na vez da fila, com a `main` trazida uma vez (`DEC-730`) | Thread de revisão (`DEC-601`); a ordem é do coordenador |
+| 4. Revisão e merge | PR | `/revisar-pr` numa thread nova, com o log dentro do PR (`DEC-600`). Entra na vez da fila, com a `main` trazida uma vez (`DEC-730`) | Thread de revisão, sem pedir ok ao responsável (`DEC-601`, `DEC-791`); a ordem é do coordenador |
 | 5. Dev e E2E | Merge na `main` | `deploy-dev` automático, quando muda o que vai para a AWS; depois, a jornada E2E do que entrou, escrita por quem implementou e rodada no Mac contra dev. **Só então a feature conta como implementada** (`DEC-673`) | A CI, no deploy; a thread que implementou, na jornada |
 | 6. Portão de qualidade | Capacidade, em todas as plataformas | `auditoria_dev.py gate <modulo>/<capacidade> --fechamento`. Exige a jornada de cada caso E2E rodada e passando contra dev (`DEC-663`) | O comando |
 | 7. Prod | SHA aprovado em dev | `deploy-prod`, manual | **Só o responsável**, com um "sim" para aquele deploy |

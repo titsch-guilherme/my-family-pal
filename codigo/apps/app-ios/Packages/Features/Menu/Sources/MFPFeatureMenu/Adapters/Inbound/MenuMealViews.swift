@@ -50,9 +50,7 @@ struct MenuMealView: View {
             }
         }
         // Over the whole window, like the dialogs (Sheet README, item 1).
-        .mfpDialog(isPresented: Binding(get: { model.sheet != nil }, set: { if !$0 { model.sheet = nil } })) {
-            LiveSheet { if let s = model.content { sheets(s) } }
-        }
+        .mfpSheet(item: model.sheet) { kind in if let s = model.content { sheet(kind, s) } }
         .mfpDialog(isPresented: Binding(get: { model.confirm != nil }, set: { if !$0 { model.cancelPick() } })) { confirmDialog }
         .task { await model.load() }
     }
@@ -100,8 +98,8 @@ struct MenuMealView: View {
                         kind: .decimal)
     }
 
-    @ViewBuilder private func sheets(_ s: MenuMealModel.State) -> some View {
-        switch model.sheet {
+    @ViewBuilder private func sheet(_ kind: MenuMealModel.Sheet, _ s: MenuMealModel.State) -> some View {
+        switch kind {
         case .swap:
             MfpContainedSheet(T.menuChooseRecipe, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
                 VStack(spacing: 0) {
@@ -111,21 +109,18 @@ struct MenuMealView: View {
                     case .loading: MenuLoading()
                     case .failed: Note(T.commonLoadError).padding(.horizontal, MfpSpace.s4)
                     case .ready:
-                        ScrollView {
-                            VStack(spacing: 0) {
-                                ForEach(model.recipeOptions, id: \.recipeId) { o in
-                                    Button { Task { await model.pick(o) } } label: { MfpListItem(o.name, meta: recipeOptionMeta(o)) }
-                                        .buttonStyle(.plain)
-                                }
+                        VStack(spacing: 0) {
+                            ForEach(model.recipeOptions, id: \.recipeId) { o in
+                                Button { Task { await model.pick(o) } } label: { MfpListItem(o.name, meta: recipeOptionMeta(o)) }
+                                    .buttonStyle(.plain)
                             }
                         }
-                        .frame(maxHeight: 420)
                     }
                 }
                 .padding(.bottom, MfpSpace.s4)
             }
         case .repeatMeal:
-            MfpContainedSheet(repeatMealTitle(s.meal), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+            MfpContainedSheet(repeatMealTitle(s.meal), closeLabel: T.commonClose, busy: model.busy, onDismiss: { model.sheet = nil }) {
                 VStack(alignment: .leading, spacing: MfpSpace.s2) {
                     ForEach(model.repeatOptions, id: \.self) { d in
                         MfpCheckbox(MFmt.dayLong(d), isOn: Binding(get: { model.repeatDays.contains(d) }, set: { _ in model.toggleRepeatDay(d) }))
@@ -135,11 +130,11 @@ struct MenuMealView: View {
                     }
                     .disabled(model.repeatDays.isEmpty)
                 }
+                .mfpSheetChoice("days", model.repeatDays)
                 .padding(.horizontal, MfpSpace.s5 + MfpSpace.s4)  // sheet 20 + the block's 16 (prototype Cardapio, `duplicarRefeicao`)
                 .padding(.top, MfpSpace.s2)  // 16 under the header, which keeps 8
                 .padding(.bottom, MfpSpace.s4)
             }
-        case nil: EmptyView()
         }
     }
 

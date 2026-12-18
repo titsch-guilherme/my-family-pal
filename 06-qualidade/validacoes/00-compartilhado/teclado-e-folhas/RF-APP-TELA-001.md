@@ -47,11 +47,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Campo no fim do formulário | ios |  |  |  |  |  |
-| C02 Ação principal com o teclado aberto | ios |  |  |  |  |  |
+| C01 Campo no fim do formulário | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E5 | passou |
+| C02 Ação principal com o teclado aberto | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E5 | passou |
 | C03 Série do treino durante o descanso | ios |  |  |  |  |  |
-| C04 Passar para o próximo campo | ios |  |  |  |  |  |
-| C05 Fonte grande e tela baixa | ios |  |  |  |  |  |
+| C04 Passar para o próximo campo | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E5 | passou |
+| C05 Fonte grande e tela baixa | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/KeyboardAndSheetUITests.swift` | Local (Xcode, simulador de iPhone) | E5 | passou |
+| C05 Fonte grande e tela baixa | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/SheetAndKeyboardTests.swift` | Local (swift test, macOS) | E5 | passou |
 | C06 Avançar no teclado numérico do iPhone | ios |  |  |  |  |  |
 | C01 Campo no fim do formulário | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
 | C02 Ação principal com o teclado aberto | web | mockado | `codigo/apps/web-app/tooling/check-keyboard.mjs` | Local (Playwright, Chromium com toque) | E3 | passou |
@@ -77,6 +78,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: `check-keyboard.mjs` 16 de 16, com o treino em 360 × 640, 320 × 568 e 375 × 553 (revisão do PR) |
 | E3 | 2026-12-17 | `1833398ad` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95% |
 | E4 | 2026-12-17 | `c851fd8da` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#265; Android unit-jvm neste SHA: módulo 00 com 903 testes e 01 com 1834; módulo 03 com 492 no SHA a7b700224, nenhuma falha; capturas Roborazzi refeitas, inclusive as escuras, e comparadas |
+| E5 | 2026-12-17 | `44f1de305` | Local macOS: Xcode, simulador de iPhone e swift test | passou | PR titsch-guilherme/my-family-pal#266; testes de interface do teclado, da folha e da navegação, telas hospedadas e swift test dos pacotes |
 
 ## 3. RNF verificados junto
 
@@ -102,3 +104,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 Nenhum.
 
 - O Chromium não abre o teclado do celular: `check-keyboard.mjs` troca a `visualViewport` por uma que encolhe como a do celular; os toques são reais (protocolo do DevTools). A conferência num aparelho com Safari e com Chrome fica para o ambiente `dev`.
+- iOS: nenhum critério está validado. A regra do descanso em uma linha tem teste de unidade (`SheetAndKeyboardTests`), mas na tela de execução do iOS a carga e as repetições ainda não são campos editáveis, então o C03 não pode ser executado. Os demais dependem do simulador.

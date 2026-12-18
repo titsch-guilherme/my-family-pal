@@ -10,6 +10,8 @@ private typealias Destination = MFPNavigation.Tab
 /// (`personalizar` state, r05): Home with "Sempre em primeiro", up, down and handle; "Na barra"/"Em Mais" only with "Mais".
 struct CustomizeNavigationView: View {
     let router: AppRouter
+    /// After "Salvar": the screen behind says "Ordem da navegação salva".
+    let onSaved: () -> Void
     @State private var order: [Destination]
     @State private var confirmingRestore = false
     @State private var dragging: Destination?
@@ -23,8 +25,8 @@ struct CustomizeNavigationView: View {
     let inspection = ViewInspection<Self>()
     #endif
 
-    init(router: AppRouter) {
-        self.router = router
+    init(router: AppRouter, onSaved: @escaping () -> Void = {}) {
+        self.router = router; self.onSaved = onSaved
         _order = State(initialValue: router.navigationOrder)
         let shown = router.homeShortcuts.map(\.id)
         shownShortcuts = shown
@@ -35,21 +37,26 @@ struct CustomizeNavigationView: View {
 
     var body: some View {
         MfpScreen(spacing: MfpSpace.s3) {
-            Text(AppText.navigationCustomizeBody).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
+            Text(AppText.navigationCustomizeBody).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
             let split = Destination.arrange(order)
-            ForEach(Array(order.enumerated()), id: \.element) { index, d in
-                row(d, index: index, inBar: split.bar.contains(d), showsPlace: !split.more.isEmpty)
+            VStack(spacing: MfpSpace.s2) {
+                ForEach(Array(order.enumerated()), id: \.element) { index, d in
+                    row(d, index: index, inBar: split.bar.contains(d), showsPlace: !split.more.isEmpty)
+                }
             }
+            shortcuts
             MfpButton(AppText.navigationRestore, variant: .outline, fullWidth: false) { confirmingRestore = true }
                 .disabled(order == router.defaultOrder && router.navigationOrder == router.defaultOrder && chosenShortcuts == nil)
-            shortcuts
         } dock: {
-            MfpButton(AppText.commonSave) {
-                if order != router.navigationOrder { router.saveNavigationOrder(order == router.defaultOrder ? nil : order) }
-                if picked != shownShortcuts { router.saveHomeShortcuts(picked) }
-                dismiss()
+            MfpActionDock {
+                MfpButton(AppText.commonSave, large: true) {
+                    if order != router.navigationOrder { router.saveNavigationOrder(order == router.defaultOrder ? nil : order) }
+                    if picked != shownShortcuts { router.saveHomeShortcuts(picked) }
+                    dismiss()
+                    onSaved()
+                }
+                .disabled(order == router.navigationOrder && picked == shownShortcuts)
             }
-            .disabled(order == router.navigationOrder && picked == shownShortcuts)
         }
         .safeAreaInset(edge: .top, spacing: 0) {
             MfpTopBar(AppText.navigationCustomize, backLabel: AppText.commonBack, onBack: { dismiss() })
@@ -75,19 +82,19 @@ struct CustomizeNavigationView: View {
     /// "Atalhos no Início" (RF-INI-ATALHO-002): each section of a destination with sections, the destination otherwise, at
     /// most four; the others are disabled while four are checked.
     @ViewBuilder private var shortcuts: some View {
-        VStack(alignment: .leading, spacing: MfpSpace.s1) {
+        VStack(alignment: .leading, spacing: MfpSpace.s2) {
             Text(AppText.navigationHomeShortcutsTitle).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary)
                 .accessibilityAddTraits(.isHeader)
-            Text(AppText.navigationHomeShortcutsLimit).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
+            Text(AppText.navigationHomeShortcutsLimit).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
+            ForEach(HomeShortcuts.options(order)) { option in
+                let checked = picked.contains(option.id)
+                MfpCheckbox(option.section?.sectionLabel ?? option.destination.label,
+                            isOn: Binding(get: { checked }, set: { _ in picked = HomeShortcuts.toggle(picked, option.id) }),
+                            description: option.section == nil ? nil : option.destination.label)
+                    .disabled(!checked && picked.count >= HomeShortcuts.max)
+            }
         }
-        .padding(.top, MfpSpace.s3)
-        ForEach(HomeShortcuts.options(order)) { option in
-            let checked = picked.contains(option.id)
-            MfpCheckbox(option.section?.sectionLabel ?? option.destination.label,
-                        isOn: Binding(get: { checked }, set: { _ in picked = HomeShortcuts.toggle(picked, option.id) }),
-                        description: option.section == nil ? nil : option.destination.label)
-                .disabled(!checked && picked.count >= HomeShortcuts.max)
-        }
+        .padding(.top, MfpSpace.s4)
     }
 
     @ViewBuilder private func row(_ d: Destination, index: Int, inBar: Bool, showsPlace: Bool) -> some View {
@@ -99,15 +106,17 @@ struct CustomizeNavigationView: View {
             MfpListItemIcon(path: d.glyph, module: d.module)
         } trailing: {
             if !fixed {
-                MfpIconButton(AppText.navigationMoveUp(d.label), glyph: MfpGlyph.arrowUp) { move(d, by: -1) }
-                    .disabled(!canUp)
-                MfpIconButton(AppText.navigationMoveDown(d.label), glyph: MfpGlyph.arrowDown) { move(d, by: 1) }
-                    .disabled(!canDown)
-                StrokeGlyph(MfpGlyph.dragHandle, lineWidth: 2.4)
-                    .frame(width: 24, height: 24)
-                    .foregroundStyle(MfpColor.textSecondary)
-                    .frame(width: 44, height: 44)
-                    .accessibilityHidden(true)
+                HStack(spacing: MfpSpace.s1) {
+                    MfpIconButton(AppText.navigationMoveUp(d.label), glyph: MfpGlyph.arrowUp) { move(d, by: -1) }
+                        .disabled(!canUp)
+                    MfpIconButton(AppText.navigationMoveDown(d.label), glyph: MfpGlyph.arrowDown) { move(d, by: 1) }
+                        .disabled(!canDown)
+                    StrokeGlyph(MfpGlyph.dragHandle, lineWidth: 2.4)
+                        .frame(width: 24, height: 24)
+                        .foregroundStyle(MfpColor.textSecondary)
+                        .frame(width: 44, height: 44)
+                        .accessibilityHidden(true)
+                }
             }
         }
         .accessibilityActions {

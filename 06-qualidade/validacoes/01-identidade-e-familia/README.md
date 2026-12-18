@@ -10,7 +10,7 @@ atualizado: 2026-12-18
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 54 de 65 RFs; a revalidar: 44.
+Registros: 56 de 65 RFs; a revalidar: 44.
 
 ### `autenticacao-email-senha`
 
@@ -53,11 +53,11 @@ Registros: 54 de 65 RFs; a revalidar: 44.
 | RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | automatizado ⚠ revalidar (3 artefato(s)) | 13/13 | E7 2026-12-17 `2d8cd11` Local macOS: swift test e capturas no simulador (iOS): passou | [RF-IDF-MEMBRO-005.md](cadastro-de-membros/RF-IDF-MEMBRO-005.md) |
 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | automatizado ⚠ revalidar (2 artefato(s)) | 5/5 | E9 2026-12-17 `1b6c0ce` Local macOS: swift test (iOS): passou | [RF-IDF-MEMBRO-006.md](cadastro-de-membros/RF-IDF-MEMBRO-006.md) |
 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | automatizado ⚠ revalidar (2 artefato(s)) | 13/13 | E7 2026-12-17 `1b6c0ce` Local macOS: swift test (iOS): passou | [RF-IDF-MEMBRO-007.md](cadastro-de-membros/RF-IDF-MEMBRO-007.md) |
-| RF-IDF-MEMBRO-008 | Perfil de membro adulto | em andamento ⚠ revalidar (11 artefato(s)) | 9/15 | E7 2026-12-17 `2d8cd11` Local macOS: Vitest, swift test e capturas no simulador (iOS) e no Playwright (web): passou | [RF-IDF-MEMBRO-008.md](cadastro-de-membros/RF-IDF-MEMBRO-008.md) |
+| RF-IDF-MEMBRO-008 | Perfil de membro adulto | em andamento ⚠ revalidar (11 artefato(s)) | 13/17 | E8 2026-12-18 `cecbec4` Local macOS: Vitest (web-app família, conta, shell; ui-web; web-navigation) e capturas no Playwright (web): passou | [RF-IDF-MEMBRO-008.md](cadastro-de-membros/RF-IDF-MEMBRO-008.md) |
 | RF-IDF-MEMBRO-009 | Editar nome de exibição | automatizado ⚠ revalidar (5 artefato(s)) | 13/13 | E5 2026-12-17 `2d8cd11` Local macOS: Vitest, swift test e capturas no simulador (iOS) e no Playwright (web): passou | [RF-IDF-MEMBRO-009.md](cadastro-de-membros/RF-IDF-MEMBRO-009.md) |
 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | automatizado ⚠ revalidar (4 artefato(s)) | 14/14 | E7 2026-12-17 `879c7c6` Local macOS: Vitest, swift test e capturas no simulador (iOS): passou | [RF-IDF-MEMBRO-010.md](cadastro-de-membros/RF-IDF-MEMBRO-010.md) |
-| RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | não iniciado | — | — | — |
-| RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | não iniciado | — | — | — |
+| RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | em andamento | 20/20 | E2 2026-12-18 `26da0dd` Local (Vitest: web-app família, conta e shell; web-navigation) e capturas no Playwright (web): passou | [RF-IDF-MEMBRO-011.md](cadastro-de-membros/RF-IDF-MEMBRO-011.md) |
+| RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | em andamento | 17/17 | E2 2026-12-18 `26da0dd` Local (Vitest: web-app família, conta e shell; web-navigation) e capturas no Playwright (web): passou | [RF-IDF-MEMBRO-012.md](cadastro-de-membros/RF-IDF-MEMBRO-012.md) |
 
 ### `convites`
 
@@ -88,7 +88,7 @@ Registros: 54 de 65 RFs; a revalidar: 44.
 | RF-IDF-FAMILIA-003 | Nome da família | automatizado ⚠ revalidar (1 artefato(s)) | 9/9 | E10 2026-12-17 `2d8cd11` Local macOS: swift test e capturas no simulador (iOS): passou | [RF-IDF-FAMILIA-003.md](gestao-de-familia/RF-IDF-FAMILIA-003.md) |
 | RF-IDF-FAMILIA-004 | Promover membro a administrador | automatizado ⚠ revalidar (5 artefato(s)) | 10/10 | E5 2026-12-17 `2d8cd11` Local macOS: Vitest, swift test e capturas no simulador (iOS) e no Playwright (web): passou | [RF-IDF-FAMILIA-004.md](gestao-de-familia/RF-IDF-FAMILIA-004.md) |
 | RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | automatizado ⚠ revalidar (5 artefato(s)) | 10/10 | E5 2026-12-17 `2d8cd11` Local macOS: Vitest, swift test e capturas no simulador (iOS) e no Playwright (web): passou | [RF-IDF-FAMILIA-005.md](gestao-de-familia/RF-IDF-FAMILIA-005.md) |
-| RF-IDF-FAMILIA-006 | Remover membro adulto | automatizado ⚠ revalidar (3 artefato(s)) | 21/21 | E7 2026-12-18 `cbdadb5` Local macOS: swift test e capturas no simulador (iOS), Gradle JVM, Roborazzi e Maestro no emulador Android contra dev, teclado do web no Playwright: passou | [RF-IDF-FAMILIA-006.md](gestao-de-familia/RF-IDF-FAMILIA-006.md) |
+| RF-IDF-FAMILIA-006 | Remover membro adulto | automatizado ⚠ revalidar (3 artefato(s)) | 24/24 | E9 2026-12-18 `b0d0a90` Maestro no emulador Android e no simulador iOS contra dev, Playwright contra o web-app de dev: passou | [RF-IDF-FAMILIA-006.md](gestao-de-familia/RF-IDF-FAMILIA-006.md) |
 | RF-IDF-FAMILIA-007 | Remover perfil de dependente | automatizado ⚠ revalidar (2 artefato(s)) | 4/4 | E7 2026-12-17 `6d8a8cc` Local macOS: Vitest: passou | [RF-IDF-FAMILIA-007.md](gestao-de-familia/RF-IDF-FAMILIA-007.md) |
 | RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | automatizado ⚠ revalidar (3 artefato(s)) | 18/18 | E7 2026-12-18 `cbdadb5` Local macOS: swift test e capturas no simulador (iOS), Gradle JVM, Roborazzi e Maestro no emulador Android contra dev, teclado do web no Playwright: passou | [RF-IDF-FAMILIA-008.md](gestao-de-familia/RF-IDF-FAMILIA-008.md) |
 

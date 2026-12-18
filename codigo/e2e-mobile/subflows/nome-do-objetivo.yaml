@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: tocar no nome do objetivo longe de "Criar objetivo" (iPhone)
+---
+# With the number pad open, "Criar objetivo" sits over the name field, low on the screen (2026-12-18: a touch on the
+# field created the goal with the suggested name). The form is scrolled until the field is in the middle of the
+# screen, above the action, and only then touched.
+- scrollUntilVisible:
+    element: "Nome do objetivo"
+    direction: DOWN
+    centerElement: true
+# The label is not the field: touch the field itself, which holds the name the app suggested.
+- tapOn: "Reduzir Nadar para 400 m"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "space|espaço|Espaço"
+    timeout: 5000

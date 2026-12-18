@@ -8,7 +8,8 @@
 # (que citam os RFs). Simulador: $MFP_IOS_DEVICE (nome ou UDID); senão, o primeiro iPhone ligado; senão, o primeiro
 # iPhone disponível. Use o simulador em português (Brasil). $MFP_SNAPSHOT_PACKAGES (ex.: "Workouts Goals") limita os
 # pacotes; $MFP_SNAPSHOT_ONLY (ex.: "WorkoutsSnapshotTests/plano") limita os testes de um pacote.
-# O pacote "App" roda as capturas da moldura do app (MyFamilyPalMockTests, hospedado pelo app Mock; módulo 00).
+# O pacote "App" roda as capturas da moldura do app (MyFamilyPalMockTests, hospedado pelo app Mock; módulo 00) e os testes
+# de interface com toque, teclado e folhas do sistema (MyFamilyPalMockUITests).
 set -euo pipefail
 
 [ $# -eq 2 ] || { echo "uso: $0 <pasta_saida> <junit_saida>" >&2; exit 2; }
@@ -70,11 +71,19 @@ done
 
 # JUnit a partir dos .xcresult: um <testcase> por teste, com o nome de exibição (que cita os RFs).
 python3 -I - "$JUNIT" "${RESULTADOS[@]}" <<'PY'
-import json, subprocess, sys
+import json, re, subprocess, sys
 from xml.sax.saxutils import quoteattr, escape
 
 saida, bundles = sys.argv[1], sys.argv[2:]
 casos = []
+
+def exibicao(nome):
+    """XCTest has no display name: `test_RF_APP_TELA_002_C01_dragToClose()` reads `[RF-APP-TELA-002] C01 dragToClose`."""
+    m = re.match(r"test((?:_RF_[A-Z]+_[A-Z]+_\d{3})+)_(C\d{2})_(\w+)", nome)
+    if not m:
+        return nome
+    rfs = "".join(f"[{r.replace('_', '-')}]" for r in re.findall(r"RF_[A-Z]+_[A-Z]+_\d{3}", m[1]))
+    return f"{rfs} {m[2]} {m[3]}"
 
 def visitar(no, suite):
     tipo = no.get("nodeType")
@@ -83,7 +92,7 @@ def visitar(no, suite):
     if tipo == "Test Case":
         falhas = [f.get("name", "") for f in no.get("children", []) if f.get("nodeType") == "Failure Message"]
         dur = no.get("durationInSeconds", 0) or 0
-        casos.append((suite, no.get("name", ""), no.get("result", ""), falhas, dur))
+        casos.append((suite, exibicao(no.get("name", "")), no.get("result", ""), falhas, dur))
         return
     for f in no.get("children", []):
         visitar(f, suite)

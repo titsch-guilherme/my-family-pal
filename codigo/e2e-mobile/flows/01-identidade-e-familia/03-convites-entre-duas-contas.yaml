@@ -465,6 +465,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Remover Rui da família\\?"
     timeout: 10000
+- assertVisible: "Os dados pessoais de Rui \\(metas, objetivos, progresso, treinos\\) deixam a família\\."
+- assertVisible: "As receitas que Rui criou continuam na família\\."
 - assertVisible: "Rui perde o acesso agora, em todos os dispositivos e no assistente."
 - takeScreenshot: ${PLAT}-e2e-03-remover-adulto
 - tapOn:
@@ -513,7 +515,8 @@ onFlowComplete:
 - assertVisible: "Família de Ana"
 - assertVisible: "Conta Google.· Membro"
 
-# Quem foi removido perde o acesso: volta a "Criar família". Com o novo convite entra de novo e depois sai sozinho.
+# Quem foi removido perde o acesso: volta a "Criar família" e vê de qual família saiu. Com o novo convite entra de novo e
+# depois sai sozinho.
 - runFlow:
     file: ../../subflows/trocar-de-conta.yaml
     env:
@@ -523,6 +526,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Criar família"
     timeout: 30000
+- assertVisible: "Você não faz mais parte da família Família de Ana."
 - openLink: ${output.linkRui2}
 - extendedWaitUntil:
     visible: "Aceitar convite"
@@ -646,6 +650,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Remover Eva da família\\?"
     timeout: 10000
+- assertVisible: "Os dados pessoais de Eva \\(metas, objetivos, progresso, treinos\\) deixam a família\\."
+- assertVisible: "As receitas que Eva criou continuam na família\\."
 - tapOn:
     text: "Remover da família"
     below: "Eva perde o acesso agora, em todos os dispositivos e no assistente."
