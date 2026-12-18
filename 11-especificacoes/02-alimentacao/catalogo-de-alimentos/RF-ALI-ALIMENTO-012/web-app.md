@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-012
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 5ebea66f0bb6d992
+base: 0d9cd3462f80f335
 atualizado: 2026-12-18
 ---
 
@@ -54,7 +54,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Alimentos](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/README.md) | `lista`, `vazioFamilia`, `detalheBase`, `adicionado`, `detalheFamilia`, `detalheSemAlergenos`, `acoes`, `criar`, `criarPorcao`, `medidas`, `alergenos`, `excluir` | compact, medium, expanded, large | [Alimentos.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html) | 3-aprovado |
+| [Alimentos](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/README.md) | `lista`, `vazioFamilia`, `detalheBase`, `adicionado`, `detalheFamilia`, `detalheSemAlergenos`, `acoes`, `criar`, `criarErro`, `criarPorcao`, `medidas`, `alergenos`, `excluir` | compact, medium, expanded, large | [Alimentos.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -104,7 +104,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-dialog` | — | `Dialog` | ✓ |
 | Alimentos | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | Alimentos | `mfp-fab` | `floating` | `Fab` | ✓ |
-| Alimentos | `mfp-field` | `leading`, `unit` | `Field` | ✓ |
+| Alimentos | `mfp-field` | `error`, `leading`, `unit` | `Field` | ✓ |
 | Alimentos | `mfp-food-item` | — | `FoodItem` | ✓ |
 | Alimentos | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | Alimentos | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
@@ -243,7 +243,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `12c4c7e39baab125` |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateFood.v1.json` | `0ee9e6df40cd8e37` |
 | Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `4e5891209fac20b1` |
-| Tela | `alimentacao/Alimentos` | `97108a75c476ff9c` |
+| Tela | `alimentacao/Alimentos` | `3b04030834c4f086` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -288,3 +288,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (72ef174f→97108a75) |
+| 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (97108a75→3b040308) |

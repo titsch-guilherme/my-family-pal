@@ -22,6 +22,7 @@ import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
 import com.myfamilypal.feature.workouts.domain.WorkoutRepository
 import com.myfamilypal.feature.workouts.domain.Workouts
+import kotlinx.coroutines.delay
 import java.time.Clock
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -240,10 +241,26 @@ class WorkoutUseCases(
             else WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Cycle, cycle = listOf(saved.id))
             workouts.savePlan(plan).orFail { return it }
         }
+        awaitListed(memberId, saved.id, plan = asPlan)
         return MfpResult.Success(saved)
+    }
+
+    /**
+     * The read side of the service lags the command (E2E backlog against dev, 2026-12-18: "Adicionar 2" in Novo treino
+     * went back to an empty Treinos). Reads again over a few seconds until the new workout (and the plan) is listed, so
+     * the screen the member goes back to shows it; gives up quietly, the next read shows it.
+     */
+    private suspend fun awaitListed(memberId: String, workoutId: String, plan: Boolean) {
+        for (wait in listOf(0L) + LISTED_WAITS) {
+            if (wait > 0) delay(wait)
+            val listed = (workouts.list(memberId) as? MfpResult.Success)?.value?.any { it.id == workoutId } == true
+            val planned = !plan || (workouts.activePlan(memberId) as? MfpResult.Success)?.value != null
+            if (listed && planned) return
+        }
     }
 
     companion object {
         const val INVALID = "WORKOUT_INVALID"
+        private val LISTED_WAITS = listOf(300L, 700L, 1_000L, 2_000L, 3_000L, 3_000L)
     }
 }

@@ -37,6 +37,15 @@ const errorText = (error: FieldError | undefined): string | undefined => {
   }
 };
 
+/**
+ * Where a new food goes after "Salvar" when another screen sent the user here: only a recipe being written, which gets
+ * the food back as `?food=` to measure it as an ingredient (RF-ALI-RECEITA-003 C05, DIV-197). Anything else is ignored.
+ */
+export function recipeReturn(value: string | null): string | null {
+  const root = `${routes.recipes.root()}/`;
+  return value && value.startsWith(root) && /^\/[\w/-]+$/.test(value) ? value : null;
+}
+
 export function FoodFormPage() {
   const { foodId } = useParams();
   const editing = !!foodId;
@@ -44,8 +53,9 @@ export function FoodFormPage() {
   const codeParam = isBarcode(searchParams.get('barcode') ?? '') ? searchParams.get('barcode')! : '';
   const context = useFoodsContext();
   const food = useFood(context.data, foodId ?? '');
+  const returnTo = editing ? null : recipeReturn(searchParams.get('returnTo'));
   const fromDiary = editing ? null : diaryAddFrom(searchParams);
-  const back = editing ? routes.foods.food(foodId!) : (fromDiary ?? routes.foods.root());
+  const back = editing ? routes.foods.food(foodId!) : (returnTo ?? fromDiary ?? routes.foods.root());
   const title = editing ? t.foods.editFood : t.foods.createFood;
   if (context.isPending || (editing && food.isPending)) return <Screen centered topBar={<FoodBar title={title} back={back} />}><Loading /></Screen>;
   if (!context.data || (editing && (!food.data || food.data.source !== 'family')) || !context.data.canEdit) {
@@ -55,10 +65,10 @@ export function FoodFormPage() {
       </Screen>
     );
   }
-  return <FoodFormView key={foodId ?? 'new'} familyId={context.data.familyId} initial={editing ? formFromFood(food.data!) : emptyForm(codeParam)} foodId={foodId} title={title} back={back} done={fromDiary ? (id) => diaryAddFrom(searchParams, { food: id })! : undefined} />;
+  return <FoodFormView key={foodId ?? 'new'} familyId={context.data.familyId} initial={editing ? formFromFood(food.data!) : emptyForm(codeParam)} foodId={foodId} title={title} back={back} returnTo={returnTo} done={fromDiary ? (id) => diaryAddFrom(searchParams, { food: id })! : undefined} />;
 }
 
-function FoodFormView(props: { readonly familyId: string; readonly initial: FoodForm; readonly foodId: string | undefined; readonly title: string; readonly back: string; readonly done?: ((foodId: string) => string) | undefined }) {
+function FoodFormView(props: { readonly familyId: string; readonly initial: FoodForm; readonly foodId: string | undefined; readonly title: string; readonly back: string; readonly returnTo: string | null; readonly done?: ((foodId: string) => string) | undefined }) {
   const navigate = useNavigate();
   const snackbar = useSnackbar();
   const gateway = useFoodsGateway();
@@ -99,7 +109,8 @@ function FoodFormView(props: { readonly familyId: string; readonly initial: Food
     });
     if (!done) return;
     snackbar({ text: t.foods.saved });
-    void navigate(editing ? routes.foods.food(done) : (props.done?.(done) ?? routes.foods.root()));
+    if (!editing && props.returnTo) void navigate(`${props.returnTo}?food=${encodeURIComponent(done)}`, { replace: true });
+    else void navigate(editing ? routes.foods.food(done) : (props.done?.(done) ?? routes.foods.root()));
   };
 
   const macroField = (key: 'kcal' | 'carbsG' | 'proteinG' | 'fatG', label: string, fieldUnit: string) => (

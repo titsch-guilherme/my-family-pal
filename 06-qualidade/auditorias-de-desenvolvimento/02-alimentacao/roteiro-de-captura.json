@@ -1056,6 +1056,71 @@
    "como_chegar": "Alimentos, estado `criar` do protótipo: Cadastrar alimento por 100 g ou 100 mL"
   },
   {
+   "id": "alimentos-criar-erro",
+   "tela": "Alimentos",
+   "estado": "criarErro",
+   "rfs": [
+    "RF-ALI-ALIMENTO-005"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-005:C02"
+   ],
+   "descricao": "Cadastro com dado obrigatório em branco",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Bolo de fubá da tia"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Calorias",
+       "valor": "340"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Carboidrato",
+       "valor": "52"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura",
+       "valor": "12"
+      }
+     },
+     {
+      "tecla": "Enter"
+     },
+     {
+      "esperar": "Informe o valor em gramas."
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `criarErro` do protótipo: cadastro com a proteína em branco"
+  },
+  {
    "id": "alimentos-criar-porcao",
    "tela": "Alimentos",
    "estado": "criarPorcao",
@@ -1814,6 +1879,31 @@
     ]
    },
    "como_chegar": "Diario, estado `hoje` do protótipo: Hoje, com meta"
+  },
+  {
+   "id": "diario-vazio",
+   "tela": "Diario",
+   "estado": "vazio",
+   "rfs": [
+    "RF-ALI-DIARIO-001"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-001:C04"
+   ],
+   "descricao": "Dia sem registros",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "diary?persona=dia-vazio",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `vazio` do protótipo: dia sem registros (persona `dia-vazio` no web local)"
   },
   {
    "id": "diario-menu-add",
@@ -2577,7 +2667,21 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/targets?member=lia",
+    "rota": "diary/targets/edit?member=lia",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Proteína",
+       "valor": "30"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -2586,6 +2690,57 @@
     ]
    },
    "como_chegar": "MetaNutricional, estado `dependente` do protótipo: Meta do dependente"
+  },
+  {
+   "id": "meta-nutricional-dependente-propria",
+   "tela": "MetaNutricional",
+   "estado": "gramas",
+   "rfs": [
+    "RF-ALI-MACRO-002"
+   ],
+   "criterios": [
+    "RF-ALI-MACRO-002:C03"
+   ],
+   "descricao": "Dependente com conta vinculada altera a própria meta",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "diary/targets/edit?persona=dependente",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Carboidrato",
+       "valor": "250"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína",
+       "valor": "140"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura",
+       "valor": "70"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `gramas` do protótipo: a dependente com conta vinculada vê o mesmo formulário da própria meta (persona `dependente` no web local)"
   },
   {
    "id": "meta-nutricional-outro-adulto",
