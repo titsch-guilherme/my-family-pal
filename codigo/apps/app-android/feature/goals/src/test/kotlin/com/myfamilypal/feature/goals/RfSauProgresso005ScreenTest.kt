@@ -69,4 +69,17 @@ class RfSauProgresso005ScreenTest {
         app.goal("g-weight-80")
         app.sees("81,0 kg", "83% concluído")
     }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-005) C02 Objetivo criado depois - Criar objetivo on the measure opens the creation from the latest entry`() {
+        val app = withoutWaistGoal()
+        app.measure("circumference-waist")
+        app.tap("Criar objetivo de cintura")
+        app.follow()
+        app.field("Valor de partida").assertTextContains("90,5")
+        app.type("Alvo", "88")
+        app.tap("Criar objetivo")
+        assertEquals(88.0, app.state.goals.single { it.metric == FakeState.WAIST }.target)
+    }
+
 }

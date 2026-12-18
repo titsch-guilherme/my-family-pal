@@ -223,6 +223,8 @@ class AssessmentViewModel @Inject constructor(useCases: HealthUseCases) : Health
                 val saved = if (partial) useCases.updateHealthProfile(UpdateHealthProfileCommand(m.id, sex = sex, birthDate = birthDate)) else null
                 if (saved is MfpResult.Failure) saved else useCases.recordAssessment(command)
             },
+            // The assessment and its entries reach the read side apart: wait for both.
+            settled = { snapshot, id -> snapshot.assessment(id) != null && snapshot.entries.any { it.assessmentId == id } },
             onSuccess = { id -> _form.update { it.copy(step = AssessmentStep.Result, resultId = id) } },
         )
     }

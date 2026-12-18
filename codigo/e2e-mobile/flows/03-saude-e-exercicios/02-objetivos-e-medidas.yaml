@@ -1,0 +1,162 @@
+appId: ${APP_ID}
+name: "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-005] 02 objetivos e medidas"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 02 — Objetivos e Medidas (módulo 03). Caixa preta contra dev (ADR-0066): uma conta de teste vazia, com um
+# dependente, registra uma medida, cria o objetivo a partir dela, vê o andamento e cria um objetivo para o dependente
+# depois do aviso de saúde. Só Android por enquanto; o iPhone entra com os defeitos do Novo objetivo de desempenho.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-OBJETIVO-001   · C01 Lista; C02 Sem objetivos
+#   RF-SAU-OBJETIVO-002   · C01 Objetivo de peso; C04 Alvo igual ao valor atual
+#   RF-SAU-OBJETIVO-003   · C01 Andamento
+#   RF-SAU-OBJETIVO-007   · C01 Responsável cria o objetivo; C02 Aviso de saúde
+#   RF-SAU-PROGRESSO-001  · C01 Registro válido
+#   RF-SAU-PROGRESSO-005  · C01 Registro só no histórico; C02 Objetivo criado depois
+
+# Pré-voo: conta vazia, família e um dependente.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Lia Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Bia"
+- runFlow: ../../subflows/voltar-para-familia.yaml
+
+# Objetivos começam vazios.
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Objetivos"
+    timeout: 30000
+- tapOn: "Objetivos"
+- extendedWaitUntil:
+    visible: "Nenhum objetivo ainda"
+    timeout: 30000
+
+# Medidas: no Android a medida entra pela Nova avaliação, escolhendo só o peso; ela fica só no histórico.
+- tapOn: "Medidas"
+- extendedWaitUntil:
+    visible: "Registrar medida"
+    timeout: 30000
+- tapOn: "Registrar medida"
+- extendedWaitUntil:
+    visible: "Escolher as medidas"
+    timeout: 15000
+- tapOn: "Escolher as medidas"
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Peso"
+    timeout: 15000
+- tapOn: "Peso"
+- tapOn: "kg"
+- inputText: "80"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- scrollUntilVisible:
+    element: "Salvar avaliação"
+    direction: DOWN
+- tapOn: "Salvar avaliação"
+- runFlow:
+    when:
+      visible: "^Salvar$"
+    commands:
+      - tapOn: "^Salvar$"
+# A avaliação salva mostra o que foi registrado.
+- extendedWaitUntil:
+    visible: "Registrado em.*"
+    timeout: 30000
+- assertVisible: ".*80,0 kg.*"
+- tapOn: "Ver medidas"
+- extendedWaitUntil:
+    visible: ".*80,0 kg.*"
+    timeout: 30000
+- takeScreenshot: ${PLAT}-e2e-03-02-medidas
+
+# A medida com um registro: a sugestão de virar objetivo.
+- tapOn: "80,0 kg"
+- extendedWaitUntil:
+    visible: "Quer transformar isso em um objetivo?.*"
+    timeout: 30000
+
+# Criar o objetivo a partir da medida: alvo igual é recusado; com 78, ele entra na lista.
+- tapOn: "Criar objetivo de peso"
+- extendedWaitUntil:
+    visible: "Novo objetivo"
+    timeout: 15000
+# O campo Alvo: a segunda unidade "kg" da tela fica dentro dele.
+- tapOn:
+    text: "kg"
+    index: 1
+- inputText: "80"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- scrollUntilVisible:
+    element: "Criar objetivo"
+    direction: DOWN
+- tapOn: "Criar objetivo"
+- extendedWaitUntil:
+    visible: "O alvo precisa ser diferente do valor de partida."
+    timeout: 10000
+# O campo Alvo: a segunda unidade "kg" da tela fica dentro dele.
+- tapOn:
+    text: "kg"
+    index: 1
+- eraseText: 5
+- inputText: "78"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- scrollUntilVisible:
+    element: "Criar objetivo"
+    direction: DOWN
+- tapOn: "Criar objetivo"
+- extendedWaitUntil:
+    visible: "Chegar a 78 kg"
+    timeout: 30000
+- assertVisible: ".*0% concluído.*"
+- takeScreenshot: ${PLAT}-e2e-03-02-objetivo-criado
+
+# O objetivo: partida, alvo e o que falta.
+- tapOn: "Chegar a 78 kg"
+- extendedWaitUntil:
+    visible: "Faltam"
+    timeout: 30000
+- assertVisible: "78 kg"
+- assertVisible: "2 kg"
+- assertVisible: ".*partida: 80,0 kg.*"
+- runFlow: ../../subflows/voltar.yaml
+
+# O responsável cria um objetivo para o dependente depois do aviso de saúde.
+- extendedWaitUntil:
+    visible: "Bia"
+    timeout: 30000
+- tapOn: "Bia"
+- extendedWaitUntil:
+    visible: "Objetivos d. Bia.*"
+    timeout: 30000
+- tapOn: "Criar o primeiro objetivo"
+- extendedWaitUntil:
+    visible: "Antes de criar um objetivo para .*"
+    timeout: 15000
+- tapOn: "Entendi"
+- extendedWaitUntil:
+    visible: "Peso corporal"
+    timeout: 15000
+- takeScreenshot: ${PLAT}-e2e-03-02-objetivo-do-dependente
