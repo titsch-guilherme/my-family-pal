@@ -19889,9 +19889,9 @@
       "tema": "escuro",
       "descricao": "Treino esquecido aberto",
       "roteiro": "execucao-treino-retomar",
-      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 42859)",
-      "sha": "a290e7dd1",
-      "capturado_em": "2026-12-17T14:25:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17949)",
+      "sha": "cab09b068",
+      "capturado_em": "2026-12-17T19:25:33",
       "origem": "playwright"
     },
     {
@@ -19911,8 +19911,8 @@
       "descricao": "Treino esquecido aberto",
       "roteiro": "execucao-treino-retomar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17949)",
-      "sha": "12a89522c",
-      "capturado_em": "2026-12-17T17:06:07",
+      "sha": "cab09b068",
+      "capturado_em": "2026-12-17T19:25:27",
       "origem": "playwright"
     },
     {
@@ -22421,9 +22421,9 @@
       "tema": "escuro",
       "descricao": "Salvo sem rede",
       "roteiro": "resumo-treino-sem-rede",
-      "dados": "adaptadores simulados · localhost:3000: servidor desta worktree (pid 42859)",
-      "sha": "a290e7dd1",
-      "capturado_em": "2026-12-17T14:26:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17949)",
+      "sha": "cab09b068",
+      "capturado_em": "2026-12-17T19:25:36",
       "origem": "playwright"
     },
     {
@@ -22443,8 +22443,8 @@
       "descricao": "Salvo sem rede",
       "roteiro": "resumo-treino-sem-rede",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17949)",
-      "sha": "12a89522c",
-      "capturado_em": "2026-12-17T17:06:54",
+      "sha": "cab09b068",
+      "capturado_em": "2026-12-17T19:25:30",
       "origem": "playwright"
     },
     {
@@ -23516,5 +23516,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T17:47:20"
+  "atualizado": "2026-12-17T19:25:36"
 }
