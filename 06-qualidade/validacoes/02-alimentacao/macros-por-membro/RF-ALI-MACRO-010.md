@@ -93,7 +93,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-18 | `548e1ccf7` | Local (Vitest, Mac) | passou | PR titsch-guilherme/my-family-pal#343 |
-| E2 | 2026-12-18 | `45f721c0` | Local (Vitest e capturas do web) | passou | PR do web da meta sugerida; capturas `meta-nutricional-*` do roteiro do 02 de 95,7% a 99,9% de aderência; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-18 | `45f721c0` | Local (Vitest e capturas do web) | passou | PR titsch-guilherme/my-family-pal#345; capturas `meta-nutricional-*` do roteiro do 02 de 95,7% a 99,9% de aderência; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
