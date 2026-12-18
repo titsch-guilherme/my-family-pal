@@ -218,7 +218,6 @@ enum T {
     static var targetsTitle: String { pick("Meta nutricional", "Nutrition target") }
     static var restrictionsTitle: String { pick("Dieta e alergias", "Diet and allergies") }
     static var targetsDaily: String { pick("Meta diária", "Daily target") }
-    static func targetsFromWeightGoal(_ goal: String) -> String { pick("Seu objetivo de peso: “\(goal)”.", "Your weight goal: “\(goal)”.") }
     static func targetsDefinedByPercentSuggested(_ date: String, _ goal: String) -> String { pick("Definida por calorias e %. Sugerida em \(date) a partir do objetivo “\(goal)”.", "Set by calories and %. Suggested on \(date) from the goal “\(goal)”.") }
     static var targetsWhoSees: String { pick("Quem vê", "Who can see") }
     static var targetsWhoSeesBody: String { pick("Os adultos da família veem e alteram as metas uns dos outros. Os dependentes veem só a própria.", "Adults in the family see and change each other's targets. Dependents only see their own.") }

@@ -7168,8 +7168,6 @@
         "goal"
       ],
       "destinos": [
-        "android:foods",
-        "ios:foods",
         "web:foods"
       ],
       "nota": "Calcular meta com o objetivo de peso ativo (RF-ALI-MACRO-010 C03, DIV-232): mostra o alvo que veio da saúde; goal como em goals.defaultNameReach."

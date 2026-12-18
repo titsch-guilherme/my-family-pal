@@ -220,7 +220,6 @@
     <string name="restrictions_title">Diet and allergies</string>
 
     <string name="targets_daily">Daily target</string>
-    <string name="targets_from_weight_goal">Your weight goal: “%1$s”.</string>
     <string name="targets_defined_by_percent_suggested">Set by calories and %%. Suggested on %1$s from the goal “%2$s”.</string>
     <string name="targets_who_sees">Who can see</string>
     <string name="targets_who_sees_body">Adults in the family see and change each other\'s targets. Dependents only see their own.</string>
