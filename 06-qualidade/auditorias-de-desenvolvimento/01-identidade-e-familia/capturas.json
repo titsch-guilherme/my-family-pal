@@ -537,8 +537,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "a6cf4341a",
-      "capturado_em": "2026-12-18T15:42:52",
+      "sha": "b0d0a908a",
+      "capturado_em": "2026-12-18T17:15:14",
       "origem": "maestro"
     },
     {
@@ -558,8 +558,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "a6cf4341a",
-      "capturado_em": "2026-12-18T15:42:53",
+      "sha": "b0d0a908a",
+      "capturado_em": "2026-12-18T17:15:15",
       "origem": "maestro"
     },
     {
@@ -2966,8 +2966,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "a6cf4341a",
-      "capturado_em": "2026-12-18T15:42:52",
+      "sha": "b0d0a908a",
+      "capturado_em": "2026-12-18T17:15:15",
       "origem": "maestro"
     },
     {
@@ -4616,8 +4616,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "a6cf4341a",
-      "capturado_em": "2026-12-18T15:19:33",
+      "sha": "b0d0a908a",
+      "capturado_em": "2026-12-18T16:50:53",
       "origem": "maestro"
     },
     {
@@ -4637,8 +4637,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "a6cf4341a",
-      "capturado_em": "2026-12-18T15:19:33",
+      "sha": "b0d0a908a",
+      "capturado_em": "2026-12-18T16:50:53",
       "origem": "maestro"
     },
     {
@@ -6919,8 +6919,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "a6cf4341a",
-      "capturado_em": "2026-12-18T15:19:33",
+      "sha": "b0d0a908a",
+      "capturado_em": "2026-12-18T16:50:53",
       "origem": "maestro"
     },
     {
@@ -10880,5 +10880,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T15:42:53"
+  "atualizado": "2026-12-18T17:15:15"
 }
