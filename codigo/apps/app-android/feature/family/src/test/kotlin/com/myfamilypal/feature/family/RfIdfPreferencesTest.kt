@@ -38,7 +38,7 @@ import kotlin.test.assertTrue
 
 /**
  * Preferências and the danger zone on Android (r27/r28 of module 01): what each person reads, where each row leads and what
- * is saved (RF-IDF-MEMBRO-008 C03/C04, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012, RF-APP-NAV-010 C04). Rendered on the JVM
+ * is saved (RF-IDF-MEMBRO-008 C03/C04, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012; Personalizar navegação inside Preferências, IDF-P-25). Rendered on the JVM
  * with Robolectric, in pt-BR and compact, with the family in memory.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -84,7 +84,7 @@ class RfIdfPreferencesTest {
 
     private fun store(backend: Backend) = MemberPreferencesStore().also { runBlocking { it.configure(backend, "u-guilherme") } }
 
-    @Test fun `(RF-APP-NAV-010) C04 Preferências - Idioma, Unidades e Personalizar navegação, nesta ordem`() {
+    @Test fun `(RF-IDF-MEMBRO-011) Preferências reúne Idioma, Unidades e Personalizar navegação, nesta ordem (IDF-P-25)`() {
         preferences(World(), store(Backend()))
         val rows = listOf("Idioma", "Unidades", "Personalizar navegação").map { compose.onNodeWithText(it).fetchSemanticsNode().boundsInRoot.top }
         assertEquals(rows.sorted(), rows)
@@ -94,7 +94,7 @@ class RfIdfPreferencesTest {
         assertEquals(MfpRoute.NavigationSettings, routes.last())
     }
 
-    @Test fun `(RF-APP-NAV-010) C04 o próprio perfil abre Preferências, depois das ações da conta`() {
+    @Test fun `(RF-IDF-MEMBRO-008) C02 o próprio perfil abre Preferências, depois das ações da conta`() {
         val w = World()
         show { MemberRoute("m-guilherme", MemberViewModel(w.useCases, w.session, w.data)) }
         exists("Idioma, unidades e navegação")

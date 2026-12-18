@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-011][RF-IDF-MEMBRO-012][RF-APP-NAV-010] 05 preferências"
+name: "[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-011][RF-IDF-MEMBRO-012] 05 preferências"
 tags:
   - 01-identidade-e-familia
   - and
@@ -15,7 +15,7 @@ onFlowComplete:
 #   RF-IDF-MEMBRO-008 · C03 Zona de perigo separa as ações que apagam ou tiram o acesso
 #   RF-IDF-MEMBRO-011 · C02 Escolher o idioma no Android e no web; C05 Voltar ao idioma do sistema
 #   RF-IDF-MEMBRO-012 · C02 Modo simples; C03 Modo granular
-#   RF-APP-NAV-010    · C04 Personalizar navegação dentro de Preferências
+# E abre Personalizar navegação de dentro de Preferências (IDF-P-25, r27).
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
