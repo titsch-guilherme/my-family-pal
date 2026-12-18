@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario]
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-FAMILIA-006
-status_teste: regrediu   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-17
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-18
 ---
 
 # Validação — RF-IDF-FAMILIA-006 Remover membro adulto
@@ -53,7 +53,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Remover adulto ativo | id-fam | unidade (projeção + consulta em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-familia-006.test.ts` | Local (Vitest) | E6 | passou |
 | C01 Remover adulto ativo | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E6 | passou |
 | C01 Remover adulto ativo | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E6 | passou |
-| C01 Remover adulto ativo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E5 | falhou: falta o aviso para quem foi removido |
+| C01 Remover adulto ativo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C01 Remover adulto ativo | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C01 Remover adulto ativo | ios | unidade (adaptador HTTP) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/HTTPFamilyGatewayTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 Não remove a si mesmo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-006.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Não remove a si mesmo | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E5 | passou |
 | C02 Não remove a si mesmo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E6 | passou |
@@ -81,6 +83,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-17 | `1b6c0ce78` | Local macOS: swift test (iOS) | passou, com C01 em falta | PR titsch-guilherme/my-family-pal#281; iOS família 213. Cada caso somado aqui foi visto falhar com a regra quebrada no app. C01 não vale nos três apps: quem é removido por outro administrador não vê "Você não faz mais parte da família" (backlog, EP-26). No web e no Android isso foi lido no código, sem rodar testes |
 | E5 | 2026-12-17 | `2d8cd1182` | Local macOS: Vitest, swift test e capturas no simulador (iOS) e no Playwright (web) | passou, com C01 em falta | PR titsch-guilherme/my-family-pal#281; iOS: família 213, conta 30 e 115 capturas (código de `edd68f184`, igual); web: família 162, conta 19, shell 131, web-auth 20 e ui-web 84, mais as capturas das telas do RF |
 | E6 | 2026-12-17 | `d2e20ea62` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), Maestro no emulador Android contra dev | passou, com C01 do iOS em falta | PR do aviso a membro removido (branch `claude/project-thread-n2oaao`, DEC-619); serviço 170 command-side + 96 query-side, web família 168, conta 19, shell 131, ui-web 88, web-auth 20; Android 1.846 JVM e 4 jornadas Maestro do módulo 01. Cada teste novo do C01 foi visto falhar com o aviso tirado do app ou do serviço |
+| E7 | 2026-12-18 | `cbdadb5db` | Local macOS: swift test e capturas no simulador (iOS), Gradle JVM, Roborazzi e Maestro no emulador Android contra dev, teclado do web no Playwright | passou | PR do aviso a membro removido (branch `claude/project-thread-vhlxng`, DEC-619), com a `main` de 2026-12-18 e o logo novo do PR 259; iOS família 216 e 115 capturas; Android 2.035 JVM e 4 jornadas Maestro do módulo 01 (a jornada 03 falhou uma vez esperando "Rui (você)" e passou na rodada seguinte, sem mudança); web teclado 16/16. No iOS, cada teste novo do C01 foi visto falhar com o aviso tirado do app |
 
 ## 3. RNF verificados junto
 
@@ -108,4 +111,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 ## 6. Desvios e observações
 
 - **C01 (2026-12-17):** quem é removido por outro administrador chega a "Criar sua família" sem o aviso "Você não faz mais parte da família {nome}", nos três apps. Os testes citados provam a remoção e a confirmação, não o aviso; por isso o resultado é `falhou`. Conserto no backlog, EP-26.
-- **C01, aviso (2026-12-17, DEC-619):** `GetMyContext` passa a trazer `removedFromFamilyName` para quem foi removido e ainda não está em outra família, e os apps mostram o aviso com esse nome ao abrir e na próxima ação recusada. Provado no serviço, no web e no Android (E6); o iOS entra com a próxima execução. A jornada E2E do C01 vem depois do deploy em dev.
+- **C01, aviso (2026-12-17, DEC-619):** `GetMyContext` passa a trazer `removedFromFamilyName` para quem foi removido e ainda não está em outra família, e os apps mostram o aviso com esse nome ao abrir e na próxima ação recusada. Provado no serviço, no web e no Android (E6) e no iOS (E7). A jornada E2E do C01 vem depois do deploy em dev.
