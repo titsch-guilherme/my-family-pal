@@ -465,6 +465,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Remover Rui da família\\?"
     timeout: 10000
+- assertVisible: "Os dados pessoais de Rui \\(metas, objetivos, progresso, treinos\\) deixam a família\\."
+- assertVisible: "As receitas que Rui criou continuam na família\\."
 - assertVisible: "Rui perde o acesso agora, em todos os dispositivos e no assistente."
 - takeScreenshot: ${PLAT}-e2e-03-remover-adulto
 - tapOn:
@@ -648,6 +650,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Remover Eva da família\\?"
     timeout: 10000
+- assertVisible: "Os dados pessoais de Eva \\(metas, objetivos, progresso, treinos\\) deixam a família\\."
+- assertVisible: "As receitas que Eva criou continuam na família\\."
 - tapOn:
     text: "Remover da família"
     below: "Eva perde o acesso agora, em todos os dispositivos e no assistente."

@@ -346,6 +346,8 @@ test('[RF-IDF-AUTH-005][RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-006][R
     await page.getByRole('button', { name: 'Remover da família' }).click();
     await expect(dialog(page).getByRole('heading', { name: 'Remover Eva da família?' })).toBeVisible();
     await expect(dialog(page).getByText('Eva perde o acesso agora, em todos os dispositivos e no assistente.')).toBeVisible();
+    await expect(dialog(page).getByText('Os dados pessoais de Eva (metas, objetivos, progresso, treinos) deixam a família.')).toBeVisible();
+    await expect(dialog(page).getByText('As receitas que Eva criou continuam na família.')).toBeVisible();
     await confirm(page, 'Remover da família');
     await expect(members(page)).toHaveCount(3);
     await expect(async () => {
