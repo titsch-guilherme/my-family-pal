@@ -580,7 +580,6 @@ Módulos que passaram (ou quase) no gate e ficaram com registros "a revalidar" d
 | Identidade e família (01): revalidar o que o PR 62 tocar (correções do teste manual em `dev`) | PR 62 |
 | Teste de fonte grande no web (`RF-APP-NAV-004` C04) | DEC-035 |
 | **Teclado do simulador iOS some enquanto o Maestro digita** (Xcode 27.3; a troca do 27.2 pelo 27.3 é suspeita, não causa provada). A jornada do iOS `03-convites-com-aceite-pelo-web` voltou à suíte em 2026-12-17, depois de três rodadas seguidas, mas ainda pode falhar no login pelo Safari se a senha não entrar nas duas tentativas. Falta: medir de novo a cada versão do Xcode com `scripts/sonda-teclado.yaml` e, quando o teclado estiver estável, tirar os contornos de `salvar-dialogo.yaml` e `entrar-conta-de-teste-no-safari.yaml` | DEC-618; [relatório do defeito do teclado de 2026-12-16](../atas-e-decisoes/2026-12-16-defeito-teclado-simulador-ios.md) |
-| **Jornadas E2E do aviso a quem foi removido** (`RF-IDF-FAMILIA-006` C01, web, Android e iOS). O aviso foi feito nos três apps e no serviço (`GetMyContext.removedFromFamilyName`, DEC-619), com teste em cada um. Falta a prova contra dev: as asserções nas jornadas 03 do web e do Maestro já estão escritas e só passam depois do deploy do serviço. Até lá o caso fica `a-cobrir` na matriz E2E. **Pronto quando** as três jornadas passarem contra dev e a matriz marcar o C01 como coberto | DEC-619; PR do aviso a quem foi removido (branch `claude/project-thread-vhlxng`); DEC-673 |
 
 ## Ordem de dependência (resumo)
 
