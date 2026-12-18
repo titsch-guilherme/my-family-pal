@@ -11,7 +11,7 @@ const CORE_ORDER = ['carbohydrate', 'protein', 'fat'] as const;
 
 /** Under "Gordura" the kinds go short ("Saturada", "Insaturada"), as in the prototypes and the diary. */
 const CHILD_NAMES: Record<string, () => string> = { 'saturated-fat': () => t.nutrition.saturated, 'unsaturated-fat': () => t.nutrition.unsaturated };
-const childName = (id: string) => CHILD_NAMES[id]?.() ?? nutrientName(id);
+export const childName = (id: string) => CHILD_NAMES[id]?.() ?? nutrientName(id);
 
 /** Rows of "Informação nutricional (por 100 g)": calories and macros in bold, children right under their parent, and
  * only the nutrients the food informs (RF-ALI-ALIMENTO-013 C02: never a 0 for a missing one). */
