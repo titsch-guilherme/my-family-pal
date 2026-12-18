@@ -3,7 +3,7 @@
   "carimbado_em": "2026-12-12T23:26:38",
   "sha": "2cf150e1",
   "itens": {
-    "TELA:AdicionarAlimento": "072ca7197f504c7a",
+    "TELA:AdicionarAlimento": "a5673d0bbbdbfc70",
     "TELA:Alimentos": "2c6f213a330aa6bc",
     "TELA:Cardapio": "91c91e35d01b12c0",
     "TELA:Diario": "9d83c26439c30894",
@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "eab67c31600d0bb8",
-    "ROTEIRO": "68fd3ecb84a4c70d",
+    "ROTEIRO": "0b4f590921c559c7",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
@@ -2638,6 +2638,24 @@
       "sha": "87c3e9bea",
       "de": "2779c9af11510fdb",
       "para": "68fd3ecb84a4c70d"
+    },
+    {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "mecanica",
+      "ref": "DIV-319",
+      "em": "2026-12-17T23:56:43",
+      "sha": "e4ca0afb1",
+      "de": "072ca7197f504c7a",
+      "para": "a5673d0bbbdbfc70"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-315",
+      "em": "2026-12-17T23:56:44",
+      "sha": "e4ca0afb1",
+      "de": "68fd3ecb84a4c70d",
+      "para": "0b4f590921c559c7"
     }
   ]
 }

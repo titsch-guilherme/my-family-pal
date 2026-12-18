@@ -507,10 +507,10 @@ export function AddFoodPage() {
           <Sheet open={createOpen} title={t.addFood.createWhat} onClose={() => setCreateOpen(false)} closeLabel={t.common.close}>
             <ul className="mfp-list">
               <li>
-                <ListItem as="button" title={t.addFood.newFood} meta={t.addFood.newFoodHint} onClick={() => void navigate(`${routes.foods.root()}/new`)} />
+                <ListItem as="button" leading={<ChipPlusIcon />} title={t.addFood.newFood} meta={t.addFood.newFoodHint} onClick={() => void navigate(`${routes.foods.root()}/new`)} />
               </li>
               <li>
-                <ListItem as="button" title={t.addFood.newRecipe} meta={t.addFood.newRecipeHint} onClick={() => void navigate(`${routes.recipes.root()}/new`)} />
+                <ListItem as="button" leading={<ChipPlusIcon />} title={t.addFood.newRecipe} meta={t.addFood.newRecipeHint} onClick={() => void navigate(`${routes.recipes.root()}/new`)} />
               </li>
             </ul>
           </Sheet>

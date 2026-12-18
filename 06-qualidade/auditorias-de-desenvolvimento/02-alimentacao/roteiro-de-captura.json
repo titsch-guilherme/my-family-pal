@@ -65,6 +65,9 @@
      },
      {
       "pausa": 600
+     },
+     {
+      "desfocar": true
      }
     ],
     "tamanhos": [
@@ -309,6 +312,9 @@
      },
      {
       "pausa": 600
+     },
+     {
+      "desfocar": true
      }
     ],
     "tamanhos": [
