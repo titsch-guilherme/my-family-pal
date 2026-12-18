@@ -1,0 +1,109 @@
+---
+id: VAL-RF-ALI-MACRO-010
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario]
+afeta: [servico-alimentacao, app-android, app-ios, web-app]
+rf: RF-ALI-MACRO-010
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-18
+---
+
+# Validação — RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso
+
+Requisito: [RF-ALI-MACRO-010](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario/README.md#rf-ali-macro-010--calcular-uma-meta-sugerida-a-partir-do-objetivo-de-peso) · capacidade `macros-por-membro` · matriz: [RF-ALI-MACRO-010](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ALI-MACRO-010` | `fb0fa12e975a8c9f` | — |
+| Cenário | `Perder peso` | `44fbbfdb7a5042b2` | — |
+| Cenário | `Usar a sugestão` | `442c55ccc488c9cc` | — |
+| Cenário | `Objetivo de peso já existe` | `b1112384288d3409` | — |
+| Cenário | `Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15)` | `c4539f271c639e61` | — |
+| Cenário | `Ritmos aceitos` | `0b234707ae567402` | — |
+| Cenário | `Manter o peso` | `943a4253fc270198` | — |
+| Cenário | `Piso de segurança` | `9716a8e3d99b3d40` | — |
+| Cenário | `Falta altura, sexo ou idade` | `f0dbb4f1abe1986b` | — |
+| Cenário | `Dependente` | `c553654a519da5c9` | — |
+| RN | `RN-ALI-MACRO-004` | `b4d3843b8172995b` | — |
+| RN | `RN-ALI-MACRO-013` | `3dfe502e8c5d33f6` | — |
+| RN | `RN-ALI-MACRO-014` | `d9b3e0316d33c42f` | — |
+| RN | `RN-ALI-MACRO-015` | `7513b4dad4c9515c` | — |
+| Contrato | `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` | `125018780c392c14` | — |
+| Tela | `alimentacao/MetaNutricional` | `709ba3232cf01bcd` | — |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
+| Componente | `Chip` | `e8dd6477845bc4e8` | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | — |
+| Componente | `MacroSplit` | `86205948271f3231` | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| Fluxo | `alimentacao/03-meta-restricoes-e-catalogo` | `87786323bf578564` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-ALI-MACRO-010` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Perder peso | ali | integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Perder peso | and, ios, web |  |  |  |  |  |
+| C02 Usar a sugestão | ali | integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Usar a sugestão | and, ios, web |  |  |  |  |  |
+| C03 Objetivo de peso já existe | ali | integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Objetivo de peso já existe | and, ios, web |  |  |  |  |  |
+| C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | ali | integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | and, ios, web |  |  |  |  |  |
+| C05 Ritmos aceitos | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010-conta.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Ritmos aceitos | and, ios, web |  |  |  |  |  |
+| C06 Manter o peso | ali | integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Manter o peso | and, ios, web |  |  |  |  |  |
+| C07 Piso de segurança | ali | integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Piso de segurança | and, ios, web |  |  |  |  |  |
+| C08 Falta altura, sexo ou idade | ali | integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C08 Falta altura, sexo ou idade | and, ios, web |  |  |  |  |  |
+| C09 Dependente | ali | integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C09 Dependente | and, ios, web |  |  |  |  |  |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-18 | `548e1ccf7` | Local (Vitest, Mac) | passou | PR do serviço da meta sugerida |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.
