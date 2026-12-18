@@ -220,6 +220,46 @@ class FamilyAndMembersTest {
         assertEquals(FamilyEffect.Navigate(MfpRoute.Home, replace = true), effects.single())
     }
 
+    /** Guilherme removes Marina on his own device; the world then belongs to Marina's. */
+    private suspend fun World.marinaRemoved() {
+        state.currentUserId = "u-guilherme"
+        assertIs<MfpResult.Success<*>>(useCases.removeMember("f-1", "m-marina1"))
+        state.currentUserId = "u-marina"
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-006) C01 na abertura do app, quem foi removido vê de qual família`() = runTest(main.dispatcher) {
+        val w = World("u-marina")
+        val name = w.family().name
+        w.marinaRemoved()
+        val vm = CreateFamilyViewModel(w.useCases, w.session)
+        advanceUntilIdle()
+        assertEquals(name, assertIs<Load.Ready<CreateFamilyViewModel.Content>>(vm.state.value).value.leftFamily)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-006) C01 na próxima ação recusada, quem foi removido vai para Criar sua família`() = runTest(main.dispatcher) {
+        val w = World("u-marina")
+        val vm = FamilyViewModel(w.useCases, w.data)
+        val effects = effectsOf(vm)
+        advanceUntilIdle()
+        w.marinaRemoved()
+        vm.rename("Outro nome") {}
+        advanceUntilIdle()
+        assertEquals(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true), effects.single())
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-006) C01 quem criou outra família e nunca foi removido não vê o aviso`() = runTest(main.dispatcher) {
+        val w = World("u-marina")
+        w.marinaRemoved()
+        assertIs<MfpResult.Success<*>>(w.useCases.createFamily("Família de Marina"))
+        assertNull(assertIs<MfpResult.Success<com.myfamilypal.feature.family.domain.MyContext?>>(w.gateway.getMyContext()).value?.removedFromFamilyName)
+        val other = CreateFamilyViewModel(World("u-casey").let { it.useCases }, w.session)
+        advanceUntilIdle()
+        assertNull(assertIs<Load.Ready<CreateFamilyViewModel.Content>>(other.state.value).value.leftFamily)
+    }
+
     @Test
     fun `(RF-IDF-FAMILIA-001) quem já tem família vai para o início`() = runTest(main.dispatcher) {
         val w = World()

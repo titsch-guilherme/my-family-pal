@@ -21,6 +21,8 @@ data class MyContext(
     /** `terms-X+privacy-Y` and when it was accepted (RF-IDF-SOBRE-003). */
     val termsAcceptedVersion: String? = null,
     val termsAcceptedAt: String? = null,
+    /** Family someone else removed this person from, until they create or join another (RF-IDF-FAMILIA-006 C01). */
+    val removedFromFamilyName: String? = null,
 )
 
 data class FamilySummary(val familyId: String, val name: String, val adminMemberIds: List<String>, val activeMemberCount: Int)

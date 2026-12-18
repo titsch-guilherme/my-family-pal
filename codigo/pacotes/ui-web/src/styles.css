@@ -201,6 +201,8 @@ body,
 .mfp-nutri-day { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .mfp-nutri-day__label { margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; font: 700 16px/1.3 var(--mfp-font-sans); text-align: center; }
 .mfp-nutri-day__label small { display: block; font: 400 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+/* Prototype Cardapio: the warning of an unmet target or few recipes has its text right under the title. */
+.mfp-menu-warning .mfp-banner__body { margin-top: 0; }
 .mfp-nutri-members { display: flex; flex: none; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
 .mfp-nutri-members .mfp-chip .mfp-chip__check { display: none; }
 .mfp-nutri-members .mfp-avatar { width: 22px; height: 22px; font-size: 11px; }

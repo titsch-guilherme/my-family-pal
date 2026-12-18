@@ -1544,6 +1544,9 @@
       "esperar": "Rascunho. Ajuste o que quiser"
      },
      {
+      "pausa": 4500
+     },
+     {
       "clicar": {
        "texto": "Aprovar",
        "exato": true
@@ -1676,6 +1679,9 @@
      },
      {
       "clicar": "Quinta, 10"
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -2991,7 +2997,8 @@
     "RF-ALI-RESTRICAO-002"
    ],
    "criterios": [
-    "RF-ALI-RESTRICAO-001:C03"
+    "RF-ALI-RESTRICAO-001:C03",
+    "RF-ALI-RESTRICAO-002:C03"
    ],
    "descricao": "Restrições do membro",
    "plataformas": [
@@ -3029,6 +3036,11 @@
    ],
    "web": {
     "rota": "diary/restrictions/diet",
+    "passos": [
+     {
+      "clicar": "Vegetariana"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -3046,7 +3058,8 @@
     "RF-ALI-RESTRICAO-002"
    ],
    "criterios": [
-    "C01"
+    "C01",
+    "RF-ALI-RESTRICAO-002:C02"
    ],
    "descricao": "Alergias e intolerâncias do catálogo",
    "plataformas": [

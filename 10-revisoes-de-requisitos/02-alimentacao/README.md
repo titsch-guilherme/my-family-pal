@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-18T07:15:36. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-18T07:32:07. Não edite à mão._
 
 ## Prontidão atual (2026-12-18)
 
-**71 de 71 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**68 de 71 RFs prontos para desenvolvimento (95.8%)**; 3 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -33,11 +33,15 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-18T07:15:36. Não edite �
 
 Principais bloqueios:
 
+- Casos de teste de RF-ALI-ALIMENTO-002 — alterados depois da aprovação (1 RF)
+- Casos de teste de RF-ALI-ALIMENTO-008 — alterados depois da aprovação (1 RF)
+- Casos de teste de RF-ALI-DIARIO-004 — alterados depois da aprovação (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-18 | 68 / 71 | 95.8% | 3 | [2026-12-18-auditoria.html](auditorias/2026-12-18-auditoria.html) |
 | 2026-12-14 | 71 / 71 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-12 | 71 / 71 | 100.0% | 0 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
 
@@ -45,7 +49,6 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-17-r17](revisoes/2026-12-17-r17/) | 2026-12-17 | 2026-12-17 | Guilherme | 3 | 0 | 1 |
 | [2026-12-17-r16](revisoes/2026-12-17-r16/) | 2026-12-17 | 2026-12-17 | Guilherme | 5 | 0 | 0 |
 | [2026-12-14-r15](revisoes/2026-12-14-r15/) | 2026-12-14 | 2026-12-14 | Guilherme | 4 | 0 | 0 |
 | [2026-12-14-r14](revisoes/2026-12-14-r14/) | 2026-12-14 | 2026-12-14 | Guilherme | 3 | 0 | 0 |

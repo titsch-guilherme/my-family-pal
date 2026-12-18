@@ -5,11 +5,11 @@
   "itens": {
     "TELA:AdicionarAlimento": "aaba54c156d7bf5a",
     "TELA:Alimentos": "1b3725580facd505",
-    "TELA:Cardapio": "91c91e35d01b12c0",
+    "TELA:Cardapio": "c78ff9f353593f29",
     "TELA:Diario": "20301b349022ae89",
     "TELA:MetaNutricional": "a0614053ea169dda",
     "TELA:Receitas": "5d05522a030964a2",
-    "TELA:Restricoes": "03f4311fbdfcf894",
+    "TELA:Restricoes": "625f0f885fedd256",
     "TEXTO:addFood.barcode": "68e56d91bd871124",
     "TEXTO:addFood.choose": "6613f5fd7ba709d4",
     "TEXTO:addFood.chooseOne": "8b210e59bd5af087",
@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "74060a958b99f6e9",
-    "ROTEIRO": "ae71c10214e8b2cc",
+    "ROTEIRO": "6a0c2ed3161a215d",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
@@ -2640,6 +2640,33 @@
       "para": "68fd3ecb84a4c70d"
     },
     {
+      "item": "TELA:Restricoes",
+      "classe": "mecanica",
+      "ref": "DIV-317",
+      "em": "2026-12-17T23:08:23",
+      "sha": "0fb171160",
+      "de": "03f4311fbdfcf894",
+      "para": "625f0f885fedd256"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-317",
+      "em": "2026-12-17T23:08:25",
+      "sha": "0fb171160",
+      "de": "3541db814217f62f",
+      "para": "284f62fdd9796bab"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-317",
+      "em": "2026-12-17T23:10:53",
+      "sha": "6635e126f",
+      "de": "284f62fdd9796bab",
+      "para": "4cc47f943517d5f7"
+    },
+    {
       "item": "TELA:AdicionarAlimento",
       "classe": "mecanica",
       "ref": "DIV-319",
@@ -2685,6 +2712,24 @@
       "para": "84994c9c764dfbec"
     },
     {
+      "item": "TELA:Cardapio",
+      "classe": "mecanica",
+      "ref": "DIV-322",
+      "em": "2026-12-18T07:11:04",
+      "sha": "02aed5d02",
+      "de": "91c91e35d01b12c0",
+      "para": "c78ff9f353593f29"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-322",
+      "em": "2026-12-18T07:11:04",
+      "sha": "02aed5d02",
+      "de": "4cc47f943517d5f7",
+      "para": "271f27c821fb4252"
+    },
+    {
       "item": "TELA:AdicionarAlimento",
       "classe": "mecanica",
       "ref": "DIV-323",
@@ -2719,6 +2764,15 @@
       "sha": "7f3eb4881",
       "de": "0b4f590921c559c7",
       "para": "ae71c10214e8b2cc"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-323",
+      "em": "2026-12-18T07:31:28",
+      "sha": "c501e7b70",
+      "de": "271f27c821fb4252",
+      "para": "6a0c2ed3161a215d"
     }
   ]
 }

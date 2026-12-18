@@ -1,0 +1,91 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-17-r27",
+  "gerado_em": "2026-12-17T20:48:19",
+  "exportado_em": "2026-12-18T02:59:52.683Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "PQ:IDF-P-25": {
+      "decisao": "rejeitado",
+      "feedback": "mova personalizar navegação para dentro da tela de preferencias tambem",
+      "hash": "c01d6f5c04837ec5",
+      "tipo": "PQ",
+      "id": "IDF-P-25",
+      "titulo": "Onde ficam o idioma e as unidades, e de quem são? (PQ-395; responde PQ-208 e PQ-211)"
+    },
+    "PQ:IDF-P-26": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ef51fa3d690f33a6",
+      "tipo": "PQ",
+      "id": "IDF-P-26",
+      "titulo": "Como o iPhone troca o idioma, se a Apple só permite a troca nos Ajustes do sistema? (PQ-396)"
+    },
+    "PQ:IDF-P-27": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "576fa663b027a995",
+      "tipo": "PQ",
+      "id": "IDF-P-27",
+      "titulo": "Quais grupos o modo granular separa? (PQ-397)"
+    },
+    "PQ:IDF-P-28": {
+      "decisao": "rejeitado",
+      "feedback": "vamos adicionar a tela para o dependente alterar as preferencias, sem poder alterar a familia",
+      "hash": "5bf4b23a234cdc70",
+      "tipo": "PQ",
+      "id": "IDF-P-28",
+      "titulo": "O dependente com conta vinculada escolhe idioma e unidades? (PQ-398)"
+    },
+    "PQ:IDF-P-29": {
+      "decisao": "rejeitado",
+      "feedback": "tudo feito na app pode ser feito pelo assistente",
+      "hash": "61c66733dc3861cc",
+      "tipo": "PQ",
+      "id": "IDF-P-29",
+      "titulo": "O assistente muda o idioma e as unidades a pedido? (PQ-399)"
+    },
+    "PQ:IDF-P-30": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1de0531710f8a261",
+      "tipo": "PQ",
+      "id": "IDF-P-30",
+      "titulo": "O padrão de unidade segue o idioma: Imperial em en-US e Internacional em pt-BR? (PQ-206)"
+    },
+    "PQ:IDF-P-31": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7dbdc6088d101948",
+      "tipo": "PQ",
+      "id": "IDF-P-31",
+      "titulo": "No perfil de outro adulto, \"Remover da família\" também vai para a zona de perigo? (PQ-400)"
+    },
+    "ADR:ADR-0043": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a009880ae6c19c52",
+      "tipo": "ADR",
+      "id": "ADR-0043",
+      "titulo": "Auditoria de desenvolvimento por RF: um relatório holístico por módulo, com mídias fora do git"
+    },
+    "ADR:ADR-0082": {
+      "decisao": "rejeitado",
+      "feedback": "tudo feito na app pode ser feito via assistente",
+      "hash": "3e0636763633ff28",
+      "tipo": "ADR",
+      "id": "ADR-0082",
+      "titulo": "Idioma e unidades nas preferências do membro"
+    },
+    "COMP:Card": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "45548f5420e11dbb",
+      "tipo": "COMP",
+      "id": "Card",
+      "titulo": "Card"
+    }
+  }
+}

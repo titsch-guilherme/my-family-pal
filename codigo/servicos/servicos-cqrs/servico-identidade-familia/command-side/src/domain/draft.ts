@@ -101,17 +101,20 @@ export class Draft {
     this.#changedUsers.delete(userId);
   }
 
-  /** The account leaves its family (removed, left, unlinked, family deleted). */
-  detachUser(userId: string | undefined): void {
+  /**
+   * The account leaves its family (removed, left, unlinked, family deleted). `removedFrom`: the family's name, only
+   * when someone else removed the person, who is told about it (RF-IDF-FAMILIA-006 C01).
+   */
+  detachUser(userId: string | undefined, removedFrom?: string): void {
     if (!userId) return;
     const user = this.user(userId);
     if (!user) return;
     const { familyId: _family, memberId: _member, ...rest } = user;
-    this.putUser(rest);
+    this.putUser(removedFrom === undefined ? rest : { ...rest, removedFromFamilyName: removedFrom });
   }
 
   attachUser(userId: string, familyId: string, memberId: string): void {
-    const user = this.requireUser(userId);
+    const { removedFromFamilyName: _removed, ...user } = this.requireUser(userId);
     this.putUser({ ...user, familyId, memberId });
   }
 

@@ -71,7 +71,7 @@ Regras de domínio que o handler garante:
 
 | ID | Quem pode | Retorna | Ferramenta do assistente | Requisitos |
 |---|---|---|---|---|
-| `QRY-GetMyContext` | `self` | Usuário, família e papel, perfis de dependente sob sua responsabilidade; versão e data dos termos aceitos (`termsAcceptedVersion`, `termsAcceptedAt`, campo aditivo de 2026-12-13 para o Sobre o app) | `get_current_user_context` (contexto inicial da conversa) | RF-IA-CONVERSA-003, RF-IDF-SOBRE-003 |
+| `QRY-GetMyContext` | `self` | Usuário, família e papel, perfis de dependente sob sua responsabilidade; versão e data dos termos aceitos (`termsAcceptedVersion`, `termsAcceptedAt`, campo aditivo de 2026-12-13 para o Sobre o app); nome da família de que a pessoa foi removida por outra, até criar ou entrar em outra família (`removedFromFamilyName`, campo aditivo de 2026-12-17) | `get_current_user_context` (contexto inicial da conversa) | RF-IA-CONVERSA-003, RF-IDF-SOBRE-003, RF-IDF-FAMILIA-006 |
 | `QRY-GetFamily` | membro da família | Nome, administradores, contagem de membros | `get_family` | RF-IDF-FAMILIA-002 |
 | `QRY-ListFamilyMembers` | membro da família (pendentes só para `admin`) | Membros com `kind`, `role` e `status` (`active`/`pending`; dependente = `kind=dependent`, `status=active`) | `list_family_members` | RF-IDF-FAMILIA-002 |
 | `QRY-GetMemberProfile` | membro da família (conforme a matriz de `RN-IDF-MEMBRO-012`) | Perfil do membro; dados de saúde **não** fazem parte (ficam nos serviços de alimentação e saúde) | `get_member_profile` | RF-IDF-MEMBRO-002, -008 |

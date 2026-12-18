@@ -16,6 +16,8 @@ export interface MyContext {
     readonly kind: MemberKind;
     readonly role: MemberRole | null;
   } | null;
+  /** Family someone else removed this person from, until they create or join another (RF-IDF-FAMILIA-006 C01). */
+  readonly removedFromFamilyName?: string | undefined;
   readonly guardianOf: ReadonlyArray<string>;
   readonly termsAcceptedVersion: string | null;
   /** When that version was accepted (ISO 8601); absent from older services (RN-IDF-SOBRE-004). */

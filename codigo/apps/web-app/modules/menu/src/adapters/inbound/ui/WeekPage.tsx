@@ -209,6 +209,7 @@ export function WeekPage() {
             <Banner
               key={v.key}
               tone="warning"
+              className="mfp-menu-warning"
               icon={<BannerIcon path={WARNING_PATH} circle={false} />}
               title={v.title}
               actions={
@@ -338,7 +339,8 @@ function GenerateSheet(props: {
 
 function RepeatWeekSheet(props: { readonly open: boolean; readonly context: MenuContext; readonly weekStart: string; readonly today: string; readonly onClose: () => void; readonly onPick: (weekStart: string) => void }) {
   const gateway = useMenuGateway();
-  const weeks = Array.from({ length: PAST_WEEKS }, (_, i) => addDays(props.weekStart, -7 * (i + 1))).filter((w) => isPastWeek(w, props.today));
+  // The weeks before the one on screen, the current week included: next week repeats this one (DIV-206).
+  const weeks = Array.from({ length: PAST_WEEKS }, (_, i) => addDays(props.weekStart, -7 * (i + 1)));
   const results = useQueries({
     queries: weeks.map((w) => ({
       queryKey: menuKeys.week(props.context.familyId, w),
