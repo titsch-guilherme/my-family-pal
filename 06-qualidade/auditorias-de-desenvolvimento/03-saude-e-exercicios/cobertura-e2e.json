@@ -57,7 +57,8 @@
       "cenario": "C02",
       "titulo": "Iniciar outro treino",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-ciclos-e-sessao-fora-de-ordem"
     },
     {
       "rf": "RF-SAU-EXECUCAO-001",
@@ -3027,7 +3028,8 @@
       "cenario": "C02",
       "titulo": "Sessão com ajustes",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-ciclos-e-sessao-fora-de-ordem"
     },
     {
       "rf": "RF-SAU-TREINO-007",
@@ -3133,7 +3135,8 @@
       "cenario": "C02",
       "titulo": "Exemplos de estrutura",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-ciclos-e-sessao-fora-de-ordem"
     },
     {
       "rf": "RF-SAU-TREINO-010",
@@ -3154,7 +3157,8 @@
       "cenario": "C03",
       "titulo": "ciclo de <tamanho> dias",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "11-ciclos-e-sessao-fora-de-ordem"
     },
     {
       "rf": "RF-SAU-TREINO-010",
