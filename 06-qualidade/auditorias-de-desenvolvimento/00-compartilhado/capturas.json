@@ -2667,9 +2667,9 @@
       "tema": "claro",
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 73752)",
-      "sha": "f0adb65b0",
-      "capturado_em": "2026-12-18T07:52:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4200: servidor desta worktree (pid 94730)",
+      "sha": "5b8ccf1dc",
+      "capturado_em": "2026-12-18T11:27:11",
       "origem": "playwright"
     },
     {
@@ -2711,5 +2711,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T10:21:29"
+  "atualizado": "2026-12-18T11:27:11"
 }
