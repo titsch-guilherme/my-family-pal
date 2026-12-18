@@ -356,6 +356,30 @@ import UIKit
         try await detalhe("alimentos-adicionado", m, notice: w.changes.take())
     }
 
+    /// RF-ALI-ALIMENTO-004 C02: the family already copied the item; the add is refused and the action goes away.
+    @Test("[RF-ALI-ALIMENTO-004] alimentos-ja-na-familia")
+    func alimentosJaNaFamilia() async throws {
+        let w = FoodsWorld(edit: { s in
+            var copy = s.base.first { $0.foodId == "alimento-arroz-branco-cozido" }!
+            copy.foodId = "copia-arroz"; copy.fromBaseFoodId = "alimento-arroz-branco-cozido"
+            s.family.append(copy)
+        })
+        let m = await w.detail(arroz)
+        #expect(!(await m.addToFamily()))
+        let c = try #require(m.content)
+        #expect(c.alreadyInFamily && !c.offersAddToFamily)
+        try await detalhe("alimentos-ja-na-familia", m)
+    }
+
+    /// RF-ALI-ALIMENTO-003 C02: Lia (dependent with a linked account) reads the base item, with no action.
+    @Test("[RF-ALI-ALIMENTO-003] alimentos-detalhe-dependente")
+    func alimentosDetalheDependente() async throws {
+        let m = await FoodsWorld(persona: .dependent).detail(arroz)
+        let c = try #require(m.content)
+        #expect(!c.offersAddToFamily && !c.offersMoreActions)
+        try await detalhe("alimentos-detalhe-dependente", m)
+    }
+
     @Test("[RF-ALI-ALIMENTO-003] alimentos-detalhe-familia")
     func alimentosDetalheFamilia() async throws { try await detalhe("alimentos-detalhe-familia", await FoodsWorld().detail(paoDeQueijo)) }
 

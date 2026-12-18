@@ -262,6 +262,10 @@ public final class FoodDetailModel: FoodsCommandModel {
         /// A family food with nothing marked: "Alérgenos não informados" (RF-ALI-RESTRICAO-005 C03, DEC-115).
         public var allergensMissing: Bool { family && food.allergens.isEmpty && food.notForDiets.isEmpty }
         public var canEdit: Bool { context.canEdit }
+        /// "Adicionar ao catálogo da família": a base item, for whoever edits, not yet copied (RF-ALI-ALIMENTO-003 C02, -004 C02).
+        public var offersAddToFamily: Bool { !family && canEdit && !alreadyInFamily }
+        /// "Mais ações": a family food, for whoever edits (RF-ALI-ALIMENTO-003 C02).
+        public var offersMoreActions: Bool { family && canEdit }
         /// Measure the calorie panel shows: the default for a family food, the one picked for a base item.
         public var shownMeasure: Measure? {
             family ? food.defaultMeasure : choiceMeasure(chosen ?? food.defaultMeasure?.measureId ?? grams100) ?? food.defaultMeasure
