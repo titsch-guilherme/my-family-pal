@@ -2,7 +2,13 @@ package com.myfamilypal.feature.workouts
 
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.height
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performSemanticsAction
 import com.myfamilypal.core.navigation.MfpRoute
@@ -81,6 +87,21 @@ class WorkoutsScreenTest {
     fun `(RF-SAU-TREINO-001) C03 Outro adulto na tela`() {
         x.plan("Marina")
         x.sees("Saúde · Marina", "Semana ABC", "A — Peito e tríceps", "B — Pernas e glúteos", "C — Costas e ombros")
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-001) C03 Outro adulto com nome longo na tela`() {
+        // Feedback of 2026-12-18: with a long name before it, the last chip was squeezed and its name broke letter by
+        // letter. The chips keep their width and the row scrolls sideways, as the member chips of the diary.
+        val i = world.store.members.indexOfFirst { it.id == MARINA }
+        world.store.members[i] = world.store.members[i].copy(name = "Jessica Titschkoski de Almeida")
+        x.plan()
+        val theo = compose.onNodeWithText("Theo", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        // One line of the 14 sp label (16.8 sp of line height), not one letter per line.
+        assertTrue(theo.getUnclippedBoundsInRoot().height < 24.dp)
+        assertTrue(compose.onNodeWithText("Jessica Titschkoski de Almeida", useUnmergedTree = true).getUnclippedBoundsInRoot().height < 24.dp)
+        x.tap("Theo")
+        x.seesPart("Você é responsável por ele")
     }
 
     @Test
