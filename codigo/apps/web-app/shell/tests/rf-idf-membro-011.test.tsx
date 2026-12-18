@@ -7,7 +7,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { useAccountLanguage } from '../src/navigation/account-language.ts';
 
 beforeEach(() => {
-  configureMemberPreferences({ load: async () => ({ dismissedNotices: [] }), save: async () => undefined }, { member: 'u-1', storage: null });
+  // A clock that moves one second per change: two changes in the same millisecond would tie, and the newer one wins only
+  // when it is strictly newer (ADR-0070).
+  let tick = 0;
+  const now = () => new Date(Date.UTC(2026, 11, 18, 12, 0, tick++));
+  configureMemberPreferences({ load: async () => ({ dismissedNotices: [] }), save: async () => undefined }, { member: 'u-1', storage: null, now });
   document.documentElement.lang = 'pt-BR';
 });
 afterEach(() => {

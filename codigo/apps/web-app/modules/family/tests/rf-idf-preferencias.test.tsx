@@ -11,7 +11,9 @@ import { NOW, renderFamily } from './harness.tsx';
 let sent: PreferencesUpdate[] = [];
 beforeEach(() => {
   sent = [];
-  configureMemberPreferences({ load: async () => ({ dismissedNotices: [] }), save: async (update) => void sent.push(update) }, { member: 'u-guilherme', storage: null });
+  // One second per change, so two changes in a row never tie (the newer one wins only when strictly newer, ADR-0070)
+  let tick = 0;
+  configureMemberPreferences({ load: async () => ({ dismissedNotices: [] }), save: async (update) => void sent.push(update) }, { member: 'u-guilherme', storage: null, now: () => new Date(Date.UTC(2026, 11, 18, 12, 0, tick++)) });
 });
 afterEach(() => {
   cleanup();
