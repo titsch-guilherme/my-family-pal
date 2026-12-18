@@ -106,7 +106,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2026-12-17 | `1af13be4e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#293 |
 | E15 | 2026-12-17 | `5124bd9be` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E16 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
-| E17 | 2026-12-17 | `c90632518` | Local (Vitest) | passou | branch claude/modulo-03-aviso-ao-sair |
+| E17 | 2026-12-17 | `c90632518` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#296 |
 
 ## 3. RNF verificados junto
 
