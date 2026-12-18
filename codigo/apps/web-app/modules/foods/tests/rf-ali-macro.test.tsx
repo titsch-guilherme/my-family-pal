@@ -133,12 +133,11 @@ describe('RF-ALI-MACRO-004 Alterar meta de macros', () => {
 
 describe('RF-ALI-MACRO-005 Remover meta de macros', () => {
   it('[RF-ALI-MACRO-005] C01 Remoção', async () => {
-    // The owner removes their own target (prototype MetaNutricional `ver` and `remover`).
-    const h = await renderFoods('/diary/targets');
+    const h = await renderFoods('/diary/targets?member=marina');
     await click('Remover a meta');
     const dialog = await screen.findByRole('alertdialog');
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Remover' }));
-    await waitFor(() => expect(h.calls.deleteMemberMacroTargets).toHaveBeenCalledWith('familia-guilherme', 'guilherme'));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Remover a meta' }));
+    await waitFor(() => expect(h.calls.deleteMemberMacroTargets).toHaveBeenCalledWith('familia-guilherme', 'marina'));
     expect(await screen.findByText('Meta removida.')).toBeTruthy();
   });
 });
