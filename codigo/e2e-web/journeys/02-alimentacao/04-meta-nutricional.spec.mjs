@@ -6,14 +6,14 @@
 // Covers (requirement · case), as the coverage matrix of the module records:
 //   RF-ALI-MACRO-001   · C01 Meta completa; C02 Meta parcial; C03 Valor inválido
 //   RF-ALI-MACRO-003   · C01 Ver a própria meta
-//   RF-ALI-MACRO-005   · C01 Remoção
 //   RF-ALI-MACRO-008   · C01 Histórico
-//   RF-ALI-MACRO-009   · C01 Meta por calorias; C03 Mudar só as calorias; C04 Trocar de modo
+//   RF-ALI-MACRO-009   · C03 Mudar só as calorias; C04 Trocar de modo
 //   RF-ALI-MACRO-011   · C01 Restaurar
 //   RF-ALI-DIARIO-001  · C01 Dia com registros e meta completa; C02 Acima da meta
 //   RF-ALI-DIARIO-013  · C01 Faixa no jantar
-//   RF-ALI-DIARIO-014  · C01 Resumo com meta; C02 Ajustar a meta pelo resumo; C03 Acima da meta
-// Out of this list: the 105% of a split that does not add up (DIV-200) and the text without a target (DIV-201).
+//   RF-ALI-DIARIO-014  · C01 Resumo com meta; C02 Ajustar a meta pelo resumo
+// Out of this list: the 105% of a split that does not add up (DIV-200), the text without a target (DIV-201), the kcal
+// of each macro (DIV-202), the menu after removing the target and the color of "Acima" (no journey checks them yet).
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
@@ -40,7 +40,7 @@ const quickCalories = async (page, meal, { description, kcal, carbs, protein, fa
   await expect(quick).toBeHidden();
 };
 
-test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-005][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional', async ({ page, env, accounts }) => {
+test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional', async ({ page, env, accounts }) => {
   await test.step('pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre a meta pelo diário', async () => {
     const account = await accounts.create('Marina Teste');
     await openSignIn(page, env);
@@ -83,7 +83,7 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-005][RF-ALI-MACRO-008][R
     await expect(target(page)).toContainText('não substitui a orientação de um profissional de saúde');
   });
 
-  await test.step('calorias e %: soma diferente de 100% trava o Salvar; 2.000 kcal em 50/20/30 vira 250/100/67 g (MACRO-009 C01)', async () => {
+  await test.step('calorias e %: soma diferente de 100% trava o Salvar; 2.000 kcal em 50/20/30 vira 250/100/67 g', async () => {
     await main(page).getByRole('link', { name: 'Alterar a meta' }).click();
     await page.getByRole('radio', { name: 'Calorias e %' }).check();
     await page.getByLabel('Calorias por dia').fill('2000');
@@ -100,6 +100,8 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-005][RF-ALI-MACRO-008][R
     await expect(macro(target(page), 'Carboidrato')).toHaveText('250 g');
     await expect(macro(target(page), 'Proteína')).toHaveText('100 g');
     await expect(macro(target(page), 'Gordura')).toHaveText('67 g');
+    await expect(target(page).getByRole('img', { name: 'Carboidrato 50%, proteína 20%, gordura 30% das calorias' })).toBeVisible();
+    // The kcal of each macro are not shown (DIV-202): MACRO-009 C01 stays out.
   });
 
   await test.step('mudar só as calorias mantém 50/20/30; voltar a Gramas mostra os gramas atuais (MACRO-009 C03 e C04)', async () => {
@@ -128,12 +130,19 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-005][RF-ALI-MACRO-008][R
     await expect(page.getByLabel('Calorias por dia')).toHaveValue('1800');
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(target(page)).toContainText('1.800kcal');
+    await expect(macro(target(page), 'Carboidrato')).toHaveText('225 g');
+    await expect(macro(target(page), 'Proteína')).toHaveText('90 g');
+    await expect(macro(target(page), 'Gordura')).toHaveText('60 g');
   });
 
   await test.step('histórico com cada versão, data, valores e quem alterou (MACRO-008 C01)', async () => {
     await main(page).getByRole('link', { name: 'Histórico de alterações' }).click();
-    for (const kcal of ['1.800', '2.000', '2.470']) await expect(main(page).getByText(new RegExp(kcal)).first()).toBeVisible();
-    await expect(main(page)).toContainText('você');
+    await expect(page.getByRole('heading', { level: 1, name: 'Histórico da meta' })).toBeVisible();
+    const versions = main(page).getByRole('listitem');
+    await expect(versions).toHaveCount(3);
+    await expect(versions.nth(0)).toHaveText(/1\.800 kcal · 50\/20\/30\s*\d+ de \S+ · você$/);
+    await expect(versions.nth(1)).toHaveText(/2\.000 kcal · 50\/20\/30\s*\d+ de \S+ · você$/);
+    await expect(versions.nth(2)).toHaveText(/2\.470 kcal · 49\/26\/25\s*\d+ de \S+ · você$/);
     await page.goBack();
   });
 
@@ -148,14 +157,19 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-005][RF-ALI-MACRO-008][R
     await expect(summary(page).getByRole('progressbar', { name: 'Proteína: 25 de 90 g' })).toBeVisible();
     await expect(summary(page).getByRole('progressbar', { name: 'Gordura: 12 de 60 g' })).toBeVisible();
     await expect(summary(page)).toContainText('50 / 225 g');
+    await expect(summary(page)).toContainText('25 / 90 g');
+    await expect(summary(page)).toContainText('12 / 60 g');
     for (const meal of ['Café da manhã', 'Almoço', 'Lanche da tarde', 'Jantar', 'Lanche da noite']) await expect(page.getByRole('article', { name: meal })).toBeVisible();
     await expect(page.getByRole('article', { name: 'Café da manhã' }).getByRole('button', { name: /^Café da padaria, .*420 kcal$/ })).toBeVisible();
+    for (const [meal, kcal] of [['Café da manhã', 420], ['Almoço', 0], ['Lanche da tarde', 0], ['Lanche da noite', 0]]) {
+      await expect(page.getByRole('article', { name: meal }).getByRole('link', { name: new RegExp(`^${meal} `) })).toHaveAccessibleName(new RegExp(` ${kcal} kcal( .*)?$`));
+    }
     await expect(page.getByRole('article', { name: 'Jantar' })).toContainText('Recomendado 450 a 630 kcal');
     await summary(page).getByRole('link', { name: 'Ajustar meta' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Meta nutricional' })).toBeVisible();
   });
 
-  await test.step('acima da meta: o centro mostra Acima e +150 kcal (DIARIO-001 C02, DIARIO-014 C03)', async () => {
+  await test.step('acima da meta: Acima e +150 kcal no lugar de Restam (DIARIO-001 C02)', async () => {
     await openDiary(page);
     await quickCalories(page, 'Jantar', { description: 'Pizza', kcal: 1530 });
     await openDiary(page);
@@ -177,7 +191,7 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-005][RF-ALI-MACRO-008][R
     await expect(target(page)).not.toContainText('kcal');
   });
 
-  await test.step('remover a meta com confirmação (MACRO-005 C01)', async () => {
+  await test.step('remover a meta com confirmação', async () => {
     await main(page).getByRole('button', { name: 'Remover a meta' }).click();
     await page.getByRole('alertdialog').getByRole('button', { name: /Remover/ }).click();
     await expect(page.getByRole('heading', { name: 'Você ainda não tem meta' })).toBeVisible();

@@ -2704,8 +2704,7 @@
       "cenario": "C03",
       "titulo": "Acima da meta",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "04-meta-nutricional"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-DIARIO-014",
@@ -3131,8 +3130,7 @@
       "cenario": "C01",
       "titulo": "Remoção",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "04-meta-nutricional"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-MACRO-008",
@@ -3175,8 +3173,7 @@
       "cenario": "C01",
       "titulo": "Meta por calorias",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "04-meta-nutricional"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-MACRO-009",
