@@ -20,7 +20,7 @@ import {
 import type { Macros, Measure } from '../../domain/food.ts';
 import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
 import { RESTRICTIONS as RESTRICTION_NAMES, UNIVERSAL_MEASURES } from '../../domain/reference-names.generated.ts';
-import { DIARY_ENTRIES, DIARY_TODAY, FAVORITES, PLANNED_TODAY, PLANNED_TODAY_LIA, PLANNED_TOMORROW, RESTRICTIONS, TARGETS, type StoredEntry } from './fake-diary-data.ts';
+import { DIARY_ENTRIES, DIARY_TODAY, FAVORITES, PLANNED_TODAY, PLANNED_TODAY_LIA, PLANNED_TOMORROW, PLANNED_TOMORROW_TOTALS, RESTRICTIONS, TARGETS, type StoredEntry } from './fake-diary-data.ts';
 import type { FakeFood } from './fake-foods-gateway.ts';
 
 export interface FakeRecipe {
@@ -209,10 +209,14 @@ export function fakeDiaryMethods(
         const planned = state.planned[memberId]?.[date] ?? [];
         const totals = Object.fromEntries(MEALS.map((m) => [m, planned.filter((p) => p.meal === m).reduce((a, p) => a + p.kcal, 0)])) as Record<Meal, number>;
         const kcal = planned.reduce((a, p) => a + p.kcal, 0);
+        // The estimate counts the macros too (RN-ALI-DIARIO-005); the fake keeps the example data's totals for its one
+        // planned day and scales them for others.
+        const k = PLANNED_TOMORROW_TOTALS.kcal > 0 ? kcal / PLANNED_TOMORROW_TOTALS.kcal : 0;
+        const estimate = { kcal, proteinG: round1(PLANNED_TOMORROW_TOTALS.proteinG * k), carbsG: round1(PLANNED_TOMORROW_TOTALS.carbsG * k), fatG: round1(PLANNED_TOMORROW_TOTALS.fatG * k) };
         return {
           date,
           entries: [],
-          totals: { ...ZERO, kcal },
+          totals: kcal > 0 ? estimate : { ...ZERO, kcal },
           targets,
           remainingKcal: target === null ? null : Math.round(target - kcal),
           meals: mealSummaries(totals, target, state.lateSnack, true),
