@@ -85,7 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-17 | `950a3033b` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E10 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E11 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
-| E12 | 2026-12-18 | `6bc94d9a4` | Local macOS: xcodebuild (simulador) e Maestro contra dev | passou | DIV-212 e DIV-213 (iPhone): app-ios goals 95, snapshots 86, core 88; jornada 03-objetivos do iPhone contra dev |
+| E12 | 2026-12-18 | `6bc94d9a4` | Local macOS: xcodebuild (simulador) e Maestro contra dev | passou | PR titsch-guilherme/my-family-pal#322: DIV-212 e DIV-213 (iPhone): app-ios goals 95, snapshots 86, core 88; jornada 03-objetivos do iPhone contra dev |
 
 ## 3. RNF verificados junto
 
