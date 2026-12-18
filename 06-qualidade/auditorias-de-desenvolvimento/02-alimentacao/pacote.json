@@ -9,7 +9,7 @@
     "TELA:Diario": "9d83c26439c30894",
     "TELA:MetaNutricional": "a0614053ea169dda",
     "TELA:Receitas": "5d05522a030964a2",
-    "TELA:Restricoes": "03f4311fbdfcf894",
+    "TELA:Restricoes": "625f0f885fedd256",
     "TEXTO:addFood.barcode": "68e56d91bd871124",
     "TEXTO:addFood.choose": "6613f5fd7ba709d4",
     "TEXTO:addFood.chooseOne": "8b210e59bd5af087",
@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "eab67c31600d0bb8",
-    "ROTEIRO": "3541db814217f62f",
+    "ROTEIRO": "284f62fdd9796bab",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
@@ -2610,6 +2610,24 @@
       "sha": "3b8ac2829",
       "de": "610546c18cead53d",
       "para": "3541db814217f62f"
+    },
+    {
+      "item": "TELA:Restricoes",
+      "classe": "mecanica",
+      "ref": "DIV-317",
+      "em": "2026-12-17T23:08:23",
+      "sha": "0fb171160",
+      "de": "03f4311fbdfcf894",
+      "para": "625f0f885fedd256"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-317",
+      "em": "2026-12-17T23:08:25",
+      "sha": "0fb171160",
+      "de": "3541db814217f62f",
+      "para": "284f62fdd9796bab"
     }
   ]
 }

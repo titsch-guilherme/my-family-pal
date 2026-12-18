@@ -60,9 +60,15 @@ describe('RF-ALI-RESTRICAO-002 Definir alergias e intolerâncias do membro', () 
     expect(saveButton().disabled).toBe(true);
   });
 
-  it('[RF-ALI-RESTRICAO-002] C03 Aviso de saúde', async () => {
+  it('[RF-ALI-RESTRICAO-002] C03 Aviso de saúde: só na primeira abertura (RN-ALI-RESTRICAO-007)', async () => {
+    localStorage.clear();
+    const notice = 'Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.';
     await renderFoods('/diary/restrictions');
-    expect(await screen.findByText('Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.')).toBeTruthy();
+    expect(await screen.findByText(notice)).toBeTruthy();
+    cleanup();
+    await renderFoods('/diary/restrictions');
+    await screen.findByRole('heading', { name: 'Dieta' });
+    expect(screen.queryByText(notice)).toBeNull();
   });
 });
 
