@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-17T22:12:54",
+  "atualizado": "2026-12-17T22:15:48",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -8027,21 +8027,29 @@
       "rodada": "2026-12-17-r27",
       "gerada_em": "2026-12-17T20:48:19",
       "itens": 235,
-      "registrada_em": "2026-12-17T22:03:32",
+      "registrada_em": "2026-12-17T22:13:39",
       "revisor": "Guilherme",
       "aprovados": 6,
       "rejeitados": 4,
-      "pendentes": 10
+      "pendentes": 10,
+      "propagado": {
+        "em": "2026-12-17T22:13:39",
+        "confirmado_por": "Guilherme, thread de configuração do 01, 2026-12-18 03:13 UTC (\"sim pode\")"
+      }
     },
     {
       "rodada": "2026-12-17-r28",
       "gerada_em": "2026-12-17T22:09:10",
       "itens": 237,
-      "registrada_em": "2026-12-17T22:12:54",
+      "registrada_em": "2026-12-17T22:13:45",
       "revisor": "Guilherme",
       "aprovados": 17,
       "rejeitados": 0,
-      "pendentes": 0
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-17T22:13:45",
+        "confirmado_por": "Guilherme, thread de configuração do 01, 2026-12-18 03:13 UTC (\"sim pode\")"
+      }
     }
   ],
   "auditorias": [
@@ -8127,23 +8135,23 @@
     },
     {
       "data": "2026-12-17",
-      "gerado_em": "2026-12-17T22:09:10",
+      "gerado_em": "2026-12-17T22:15:48",
       "total_rf": 65,
-      "prontos": 50,
-      "percentual": 76.9,
-      "bloqueios": 13,
+      "prontos": 65,
+      "percentual": 100.0,
+      "bloqueios": 0,
       "arquivo": "2026-12-17-auditoria.html",
       "aprovados": {
         "MOD": 1,
-        "PQ": 28,
-        "RF": 62,
-        "CAP": 6,
-        "ART": 1,
-        "CT": 62,
-        "TELA": 16,
+        "PQ": 32,
+        "RF": 65,
+        "CAP": 7,
+        "ART": 2,
+        "CT": 65,
+        "TELA": 20,
         "FLUXO": 4,
         "COMP": 19,
-        "ADR": 21
+        "ADR": 22
       }
     }
   ]

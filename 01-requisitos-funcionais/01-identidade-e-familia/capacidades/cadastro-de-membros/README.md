@@ -3,7 +3,7 @@ id: CAP-IDF-MEMBRO
 status: aprovado   # aprovada na r02 (2026-12-08)
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, api-agente, servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-18
+atualizado: 2026-12-17
 ---
 
 # cadastro-de-membros
@@ -30,8 +30,8 @@ Administrador e membro adulto (os dois são responsáveis pelos dependentes (rev
 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | derivado | aprovado |
 | RF-IDF-MEMBRO-009 | Editar nome de exibição | derivado; (decidido em 2026-12-07, PQ-020) | aprovado |
 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | pedido (item 4.1.2) | aprovado |
-| RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | pedido (`BL-IDF-IDIOMA-01`, CFG-02), ADR-0070, ADR-0082; rodada r27 | proposto |
-| RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | pedido (`BL-IDF-UNIDADES-01`, CFG-01), PQ-147, PQ-206; rodada r27 | proposto |
+| RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | pedido (`BL-IDF-IDIOMA-01`, CFG-02), ADR-0070, ADR-0082; rodada r27 | aprovado |
+| RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | pedido (`BL-IDF-UNIDADES-01`, CFG-01), PQ-147, PQ-206; rodada r27 | aprovado |
 
 ## Documentos
 

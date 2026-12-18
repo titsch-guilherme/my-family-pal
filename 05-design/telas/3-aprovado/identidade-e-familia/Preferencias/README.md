@@ -1,16 +1,17 @@
 ---
 id: TELA-IDF-PREFERENCIAS
-status: proposto
+status: aprovado
 modulo: identidade-e-familia
 componentes: [IconButton, ListItem, TopBar, NavigationRail, Sheet, Checkbox, SegmentedControl]
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-18
+atualizado: 2026-12-17
+aprovado_em: 2026-12-17
 ---
 
 # 20. Preferências
 
-Protótipo: [`Preferencias.dc.html`](Preferencias.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). Nova na rodada r27, a pedido do responsável (IDF-P-25 e IDF-P-28): uma tela própria com as preferências da conta de quem usa o app. O adulto a abre pelo item "Preferências" do próprio perfil ([PerfilAdulto](../../../3-aprovado/identidade-e-familia/PerfilAdulto/README.md), [FamiliaAdaptativa](../../../3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md)); o dependente com conta vinculada, pelo mesmo item na aba Família ([InicioDependente](../../../3-aprovado/identidade-e-familia/InicioDependente/README.md), estado `familia`).
+Protótipo: [`Preferencias.dc.html`](Preferencias.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). Nova na rodada r27, a pedido do responsável (IDF-P-25 e IDF-P-28): uma tela própria com as preferências da conta de quem usa o app. O adulto a abre pelo item "Preferências" do próprio perfil ([PerfilAdulto](../PerfilAdulto/README.md), [FamiliaAdaptativa](../FamiliaAdaptativa/README.md)); o dependente com conta vinculada, pelo mesmo item na aba Família ([InicioDependente](../InicioDependente/README.md), estado `familia`).
 
 | | |
 |---|---|

@@ -8,7 +8,7 @@ atualizado: 2026-12-17
 
 # Rodada 2026-12-17-r27 — 01-identidade-e-familia
 
-Revisor: **Guilherme** · exportado em 2026-12-18T02:59:52.683Z · registrado em 2026-12-17T22:03:32
+Revisor: **Guilherme** · exportado em 2026-12-18T02:59:52.683Z · registrado em 2026-12-17T22:13:39
 
 Resultado: **6 aprovados**, **4 rejeitados (retrabalho)**, 10 sem decisão, de 20 itens.
 
@@ -31,4 +31,13 @@ Resultado: **6 aprovados**, **4 rejeitados (retrabalho)**, 10 sem decisão, de 2
 | Pergunta em aberto | IDF-P-31 | No perfil de outro adulto, "Remover da família" também vai para a zona de perigo? (PQ-400) | — |
 | ADR | ADR-0043 | Auditoria de desenvolvimento por RF: um relatório holístico por módulo, com mídias fora do git | — |
 | Componente | Card | Card | — |
+
+## Atenção
+
+Estes itens mudaram entre a geração da página e o registro; a decisão vale para a versão revisada e a próxima auditoria os marca como alterados:
+
+- PQ:IDF-P-25
+- PQ:IDF-P-28
+- PQ:IDF-P-29
+- ADR:ADR-0082
 

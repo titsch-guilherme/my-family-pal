@@ -16,31 +16,29 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-17T22:12:57. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-17T22:15:48. Não edite à mão._
 
 ## Prontidão atual (2026-12-17)
 
-**63 de 65 RFs prontos para desenvolvimento (96.9%)**; 2 artefatos bloqueando.
+**65 de 65 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 65 | 65 | 0 |
 | Pergunta em aberto | 32 | 32 | 0 |
-| ADR | 22 | 21 | 0 |
+| ADR | 22 | 22 | 0 |
 | Componente | 19 | 19 | 0 |
-| Tela | 20 | 19 | 0 |
+| Tela | 20 | 20 | 0 |
 | Fluxo | 4 | 4 | 0 |
 
 Principais bloqueios:
 
-- ADR-0082 — Idioma e unidades nas preferências do membro — proposto; aprovado na revisão, falta propagar (2 RF)
-- Tela Preferencias — em revisão; aprovada na revisão, falta mover (2 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-17 | 50 / 65 | 76.9% | 13 | [2026-12-17-auditoria.html](auditorias/2026-12-17-auditoria.html) |
+| 2026-12-17 | 65 / 65 | 100.0% | 0 | [2026-12-17-auditoria.html](auditorias/2026-12-17-auditoria.html) |
 | 2026-12-14 | 63 / 63 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-13 | 54 / 63 | 85.7% | 7 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-08 | 44 / 44 | 100.0% | 0 | [2026-12-08-auditoria.html](auditorias/2026-12-08-auditoria.html) |

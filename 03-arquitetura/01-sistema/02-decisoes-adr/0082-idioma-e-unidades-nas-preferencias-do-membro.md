@@ -1,10 +1,11 @@
 ---
 id: ADR-0082
-status: proposto
+status: aprovado
 deriva_de: [ADR-0070, ADR-0042, RNF-I18N-001, RNF-I18N-003, RNF-I18N-005, RNF-I18N-008, PQ-147, PQ-206, PQ-211, RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012]
 relaciona: [ADR-0038 (armazenamento local), ADR-0018 (contratos em JSON Schema)]
 afeta: [servico-identidade-familia, codigo/contratos/family, app-android, app-ios, web-app, api-agente, 04-assistente-ia]
-atualizado: 2026-12-18
+atualizado: 2026-12-17
+aprovado_em: 2026-12-17   # revisão holística (01-identidade-e-familia)
 ---
 
 # ADR-0082 — Idioma e unidades nas preferências do membro
