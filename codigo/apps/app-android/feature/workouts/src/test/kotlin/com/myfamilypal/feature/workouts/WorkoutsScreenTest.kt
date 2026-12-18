@@ -402,6 +402,31 @@ class WorkoutsScreenTest {
         x.sees("3 × 12 · 160 kg")
     }
 
+    @Test
+    fun `(RF-SAU-TREINO-011) C03 Ajuste em lote na tela - the load typed before ticking the box goes to the following sets (DIV-229)`() {
+        day("Pernas 1")
+        x.tapLabel("Ações de Leg press 45°")
+        x.tap("Editar séries e descanso")
+        x.type("Carga da série 1", "160")
+        x.tap("Aplicar às séries seguintes")
+        x.tap("Pronto")
+        x.sees("3 × 12 · 160 kg")
+        assertEquals(List(3) { 160.0 }, exercises(LEGS1).first { it.exerciseId == "leg-press-45" }.sets.map { it.loadKg })
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-011) C03 Ajuste em lote na tela - with the service still reading the old sets, the screen keeps the new ones (DIV-228)`() {
+        day("Pernas 1")
+        x.tapLabel("Ações de Leg press 45°")
+        x.tap("Editar séries e descanso")
+        x.tap("Aplicar às séries seguintes")
+        x.type("Carga da série 1", "160")
+        world.store.laggingReads = 2
+        x.tap("Pronto")
+        x.settle()
+        x.sees("3 × 12 · 160 kg")
+    }
+
     // ------------------------------------------------------------------------------------ RF-SAU-TREINO-012 and -013
 
     @Test
@@ -453,6 +478,26 @@ class WorkoutsScreenTest {
         x.tap("Fazer superset com…")
         x.seesPart("SUPERSET")
         assertEquals(listOf("barbell-curl", "triceps-rope-pushdown"), exercises(PULL1).filter { it.supersetGroup != null }.map { it.exerciseId })
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-013) C01 Criar superset na tela - with the service still reading the old workout, the superset stays (DIV-228)`() {
+        world.store.workouts[PULL1] = world.workout(PULL1).let { w -> w.copy(exercises = w.exercises.map { it.copy(supersetGroup = null) }) }
+        day("Puxar 1")
+        x.tapLabel("Ações de Rosca direta")
+        world.store.laggingReads = 2
+        x.tap("Fazer superset com…")
+        x.settle()
+        x.seesPart("SUPERSET")
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-013) C02 Desfazer superset na tela - with the service still reading the old workout, it stays undone (DIV-228)`() {
+        day("Puxar 1")
+        world.store.laggingReads = 2
+        x.tap("Desfazer superset")
+        x.settle()
+        x.doesNotSee("SUPERSET")
     }
 
     @Test
