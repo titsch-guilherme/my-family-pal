@@ -249,6 +249,8 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
                     initialValue = goal.initialValue,
                 )
             },
+            // The goal is read again until it shows the new target, title and deadline (DIV-225).
+            settled = { after, _ -> after.goal(goalId)?.let { it.target == target && it.title == form.title && it.deadline == form.deadline } ?: true },
             onSuccess = {
                 _edit.value = null
                 emit(HealthEffect.Snackbar(HealthMessage.Saved))
@@ -260,20 +262,20 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
     fun complete(goalId: String) {
         _sheetGoal.value = null
         _dialog.value = null
-        act({ useCases.completeGoal(goalId) })
+        act({ useCases.completeGoal(goalId) }, settled = statusIs(goalId, GoalStatus.Completed))
     }
 
     /** RF-SAU-OBJETIVO-005 C02 */
     fun archive(goalId: String) {
         _sheetGoal.value = null
         _dialog.value = null
-        act({ useCases.archiveGoal(goalId) })
+        act({ useCases.archiveGoal(goalId) }, settled = statusIs(goalId, GoalStatus.Archived))
     }
 
     /** RF-SAU-OBJETIVO-005 C03 */
     fun reactivate(goalId: String) {
         _sheetGoal.value = null
-        act({ useCases.reactivateGoal(goalId) })
+        act({ useCases.reactivateGoal(goalId) }, settled = statusIs(goalId, GoalStatus.Active), onSuccess = { onReactivated(goalId) })
     }
 
     /** RF-SAU-OBJETIVO-006: open the simple or reinforced confirmation. */
@@ -293,10 +295,17 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
         val goal = ready()?.goal(d.goalId) ?: return
         if (GoalRules.deleteConfirmation(deleteCount(goal)) == GoalRules.DeleteConfirmation.Reinforced && !d.understood) return
         _dialog.value = null
-        act({ useCases.deleteGoal(d.goalId) }, onSuccess = { onGoalDeleted(goal) })
+        act({ useCases.deleteGoal(d.goalId) }, settled = { after, _ -> after.goal(d.goalId) == null }, onSuccess = { onGoalDeleted(goal) })
     }
 
     protected open fun onGoalDeleted(goal: Goal) = Unit
+
+    /** After "Reativar": the list goes back to the active goals, where the goal now is (DIV-226). */
+    protected open fun onReactivated(goalId: String) = Unit
+
+    /** The goal reads with [status] (or is gone): what a status command waits for before showing the screen again. */
+    protected fun <T> statusIs(goalId: String, status: GoalStatus): (HealthSnapshot, T) -> Boolean =
+        { after, _ -> after.goal(goalId)?.status?.let { it == status } ?: true }
 
     /** "Entendi" on the health warning of a dependent: create or edit goes on (RN-SAU-OBJETIVO-009). */
     fun acceptWarning() {

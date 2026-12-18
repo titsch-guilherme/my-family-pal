@@ -35,6 +35,19 @@ class RfSauProgresso003ScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-PROGRESSO-003) C01 Correção - with the service still reading the old entry, the screen waits for it (DIV-225)`() {
+        val app = HealthScreens(compose)
+        app.goal("g-weight")
+        app.tap("81,4 kg")
+        app.world.gateway.laggingReads = 2
+        app.type("Peso", "80,8")
+        app.tap("Salvar")
+        app.settle()
+        app.sees("80,8 kg", "65% concluído")
+        app.doesNotSee("81,4 kg")
+    }
+
+    @Test
     fun `(RF-SAU-PROGRESSO-003) C02 Dependente com conta vinculada - reads his entries and does not open them`() {
         val app = HealthScreens(compose, World(viewer = "theo"))
         app.goal("g-theo-swim")

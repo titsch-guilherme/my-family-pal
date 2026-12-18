@@ -97,6 +97,13 @@ class HealthScreens(private val compose: ComposeContentTestRule, val world: Worl
     fun control(t: String): SemanticsNodeInteraction = compose.onNode((hasText(t) or hasContentDescription(t)) and hasClickAction())
     fun hasControl(t: String): Boolean = compose.onAllNodes((hasText(t) or hasContentDescription(t)) and hasClickAction()).fetchSemanticsNodes().isNotEmpty()
     fun tap(t: String) { control(t).performClick(); compose.waitForIdle() }
+    /** Lets the rereads after a command run (they wait up to about 10 s while the read side catches up). */
+    fun settle() {
+        repeat(12) {
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1))
+            compose.waitForIdle()
+        }
+    }
 
     /** A text field, by its visible label, with or without the unit. */
     fun field(label: String): SemanticsNodeInteraction =
