@@ -101,6 +101,50 @@ import XCTest
         XCTAssertEqual(order, ["Início", "Alimentação", "Saúde", "Assistente", "Família"])
     }
 
+    func test_RF_APP_NAV_005_C05_keyboardHidesTheBar() {
+        launch()
+        tap("Alimentação")
+        tap("Receitas")
+        let search = app.textFields.matching(NSPredicate(format: "label BEGINSWITH 'Buscar'")).firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 6))
+        XCTAssertTrue(navigation.exists, "a barra numa tela raiz")
+        search.tap()
+        search.typeText("frango")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 3))
+        XCTAssertFalse(navigation.exists, "a barra fica escondida enquanto o teclado está aberto")
+        search.typeText("\n")
+        XCTAssertTrue(navigation.waitForExistence(timeout: 5), "a barra volta quando o teclado fecha")
+    }
+
+    func test_RF_APP_NAV_007_C02_memberFollowsTheSection() {
+        launch()
+        tap("Saúde")
+        tap("Treinos")
+        tap("Theo")
+        XCTAssertTrue(button("Theo").isSelected)
+        tap("Objetivos")
+        // A goal of the example data reached its target: the app asks once whether to conclude it.
+        let notNow = app.buttons["Agora não"].firstMatch
+        if notNow.waitForExistence(timeout: 3) { notNow.tap() }
+        let theo = button("Theo")
+        XCTAssertTrue(theo.waitForExistence(timeout: 6))
+        XCTAssertTrue(theo.isSelected, "Objetivos abre com o Theo selecionado")
+        tap("Você")
+    }
+
+    func test_RF_APP_NAV_007_C03_sectionRememberedWhenComingBack() {
+        launch()
+        tap("Saúde")
+        tap("Medidas")
+        XCTAssertTrue(button("Medidas").isSelected)
+        tap("Início")
+        tap("Saúde")
+        let measures = button("Medidas")
+        XCTAssertTrue(measures.waitForExistence(timeout: 6))
+        XCTAssertTrue(measures.isSelected, "Saúde abre em Medidas")
+        tap("Treinos")
+    }
+
     private let standard = ["Início", "Alimentação", "Saúde", "Assistente", "Família"]
 
     /// The saved order outlives the app, so a test that stopped halfway must not change the next one.

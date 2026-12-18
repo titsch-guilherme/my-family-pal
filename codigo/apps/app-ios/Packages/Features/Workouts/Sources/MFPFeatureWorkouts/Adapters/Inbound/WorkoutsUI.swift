@@ -128,6 +128,13 @@ extension View {
     }
 }
 
+/// Camada apresentada (folha sobre a tela inteira) que volta a ler o modelo a cada mudança: o conteúdo é montado no
+/// `body` daqui, então a troca de folha (ações → séries) aparece sem reapresentar.
+struct LiveLayer<Content: View>: View {
+    let content: () -> Content
+    var body: some View { content() }
+}
+
 extension View {
     /// Teclado numérico com vírgula nos campos de carga (só no iOS).
     @ViewBuilder func decimalKeyboard() -> some View {

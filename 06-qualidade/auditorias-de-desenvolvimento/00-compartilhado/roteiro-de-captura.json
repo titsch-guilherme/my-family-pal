@@ -930,10 +930,12 @@
       ],
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "plataformas": [
-        "and"
+        "and",
+        "ios"
       ],
       "so_evidencia": [
-        "and"
+        "and",
+        "ios"
       ],
       "como_chegar": "Teste com sete destinos: Mais → Saúde"
     },
@@ -949,10 +951,12 @@
       ],
       "descricao": "Tela de entrada (convite recebido) sem barra, rail nem gaveta",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "so_evidencia": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "invite/token-pedro-0000000000000",

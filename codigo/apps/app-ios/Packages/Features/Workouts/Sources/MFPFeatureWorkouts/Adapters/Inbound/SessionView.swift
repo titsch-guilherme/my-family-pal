@@ -25,7 +25,7 @@ public struct SessionView: View {
             }
         }
         .background(MfpColor.bgApp)
-        .mfpSheet(item: model.sheet) { sheet($0) }
+        .mfpDialog(isPresented: Binding(get: { model.sheet != nil }, set: { if !$0 { model.sheet = nil } })) { LiveLayer { sheets } }
         .mfpDialog(isPresented: Binding(get: { model.isForgotten && !model.resumeHandled }, set: { if !$0 { model.resumeHandled = true } })) { resumeDialog }
         .task {
             #if canImport(ActivityKit) && os(iOS)
@@ -334,16 +334,17 @@ public struct SessionView: View {
 
     // MARK: Folhas e diálogos
 
-    @ViewBuilder private func sheet(_ kind: SessionModel.Sheet) -> some View {
+    @ViewBuilder private var sheets: some View {
         if let s = model.session, let e = s.current {
-            switch kind {
-            case .menu: menu(e)
-            case .history: history(e)
-            case .swap(let list): swap(e, list)
-            case .add: addSheet(e)
-            case .permission: permission(e, s)
+            switch model.sheet {
+            case .menu?: menu(e)
+            case .history?: history(e)
+            case .swap(let list)?: swap(e, list)
+            case .add?: addSheet(e)
+            case .permission?: permission(e, s)
+            case nil: EmptyView()
             }
-        } else if case .permission = kind, let s = model.session, let e = s.exercises.last {
+        } else if case .permission? = model.sheet, let s = model.session, let e = s.exercises.last {
             permission(e, s)
         }
     }

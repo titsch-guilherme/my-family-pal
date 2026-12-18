@@ -208,6 +208,51 @@ import UIKit
         } press: { $0.contains("Pernas 1") }
     }
 
+    /// Wide window: the drawer lists the sections of Saúde, and touching one opens Saúde in it.
+    @Test("[RF-APP-NAV-007] C04 Seções na gaveta")
+    func sectionsInTheDrawer() async throws {
+        let d = await app()
+        try await capture("nav-secoes-gaveta-objetivos", .large, .light, { RootView(dependencies: d, router: d.router) },
+                          after: { d.router.select(.health) }, press: { $0 == "Objetivos" })
+        #expect(d.router.selectedTab == .health)
+        #expect(d.router.section(of: .health) == .goals)
+    }
+
+    /// Without a connection, touching "Adicionar membro": the notice, and nothing kept to send later.
+    @Test("[RF-APP-DADOS-004] C01 dados-acao-indisponivel")
+    func dadosAcaoIndisponivel() async throws {
+        let online = await app()
+        try await capture("dados-acao-indisponivel") { RootView(dependencies: online, router: online.router) } after: { online.router.select(.family) }
+        let offline = await app(offline: true, keepCache: true)
+        try await capture("dados-acao-indisponivel") { RootView(dependencies: offline, router: offline.router) } after: {
+            offline.router.select(.family)
+        } press: { $0 == "Adicionar membro" }
+        #expect(offline.router.familyPath.isEmpty, "the form does not open")
+    }
+
+    /// The opening screen before an account: no bar, rail or drawer (only on the web is it a received invite).
+    @Test("[RF-APP-NAV-005] C01 nav-entrada")
+    func navEntrada() async throws {
+        let d = await app()
+        try await capture("nav-entrada") { RootView(dependencies: d, router: d.router) } after: { d.router.go(to: .intro) }
+        #expect(d.router.entry == .intro)
+    }
+
+    /// Seven destinations (the app has five): Saúde opened from "Mais" leaves "Mais" current in the bar.
+    @Test("[RF-APP-NAV-010] C05 nav-mais-atual")
+    func navMaisAtual() async throws {
+        let order = ["Início", "Calendário", "Tarefas", "Alimentação", "Saúde", "Assistente", "Família"]
+        let glyphs = [MfpGlyph.home, MfpGlyph.document, MfpGlyph.check, MfpGlyph.food, MfpGlyph.health, MfpGlyph.assistant, MfpGlyph.family]
+        let arranged = MFPNavigation.Tab.arrange(zip(order, glyphs).map { MfpNavItem(id: $0, label: $0, glyph: $1) })
+        let bar = MfpTabBar(items: MoreDestinations.barItems(arranged.bar, more: arranged.more),
+                            selected: MFPNavigation.Tab.barCurrent("Saúde", in: order) ?? MoreDestinations.id,
+                            label: AppText.shellMainNavigation, onSelect: { _ in })
+        #expect(bar.selected == MoreDestinations.id)
+        try await capture("nav-mais-atual") {
+            VStack(spacing: 0) { Spacer(); bar }.background(MfpColor.bgApp).ignoresSafeArea()
+        }
+    }
+
     @Test("[RF-APP-NAV-005] nav-tela-interna-larga")
     func navTelaInternaLarga() async throws { try await family("nav-tela-interna-larga", .medium, path: [.familyMember(id: "m-marina1")]) }
 
