@@ -30,7 +30,7 @@ import { BackIcon, MoreIcon } from '../icons.tsx';
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
 import { CopyMealSheet } from './CopyMealSheet.tsx';
-import { dayTitle, entryMeta, kcal, macroLines, macroPercent, mealName, plannedMeta, plannedPortion, summaryNumbers, timeOf, warningNote } from './diary-format.ts';
+import { dayTitle, entryMeta, kcal, macroLines, macroPercent, mealName, plannedPortion, summaryNumbers, timeOf, warningNote } from './diary-format.ts';
 import { MemberChips } from './MemberChips.tsx';
 
 /** Calendar of the plan notice (prototype Diario `futuro`). */
@@ -235,7 +235,17 @@ export function DiaryPage() {
     // The situation shows once the meal has records (prototype Diario: the dinner still ahead has the range only).
     const status = summary?.status && entries.length > 0 ? { text: summary.status === 'within' ? t.diary.withinRange : summary.status === 'below' ? t.diary.belowRange : t.diary.aboveRange, within: summary.status === 'within' } : undefined;
     const items = future
-      ? planned.map((p) => ({ id: p.recipeId, name: p.recipeName, meta: plannedMeta(p.portion), kcal: `${kcal(p.kcal)} kcal` }))
+      ? planned.map((p) => ({
+          id: p.recipeId,
+          name: p.recipeName,
+          // MealLog's planned item (3-aprovado): the portion, then "Planejado" in semibold.
+          meta: (
+            <>
+              {plannedPortion(p.portion)} · <span className="mfp-nutri-planned">{t.diary.planned}</span>
+            </>
+          ),
+          kcal: `${kcal(p.kcal)} kcal`,
+        }))
       : entries.map((e) => ({ id: e.entryId, name: e.name, meta: [entryMeta(e), loggedBy(e)].filter(Boolean).join(' · ') || undefined, kcal: `${kcal(e.values.kcal)} kcal`, onOpen: () => setItemOpen(e), label: [e.name, entryMeta(e), `${kcal(e.values.kcal)} kcal`].filter(Boolean).join(', ') }));
     // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).
     const plan = !future && canLog && !entries.some((e) => e.kind === 'planned') ? planned[0] : undefined;

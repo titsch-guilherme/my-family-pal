@@ -163,6 +163,8 @@ body,
 .mfp-nutri-danger-row, .mfp-nutri-danger-row .mfp-list-item__title { color: var(--mfp-danger-fg); }
 /* Items of a meal inside a panel (prototype Diario `refeicao`): the MealLog rows without their top rule. */
 .mfp-nutri-items { border-top: 0; margin: 0; padding: 0; list-style: none; }
+/* "Planejado" of a planned item (MealLog `.mfp-meal-log__item--planned`, with the word from the catalog). */
+.mfp-nutri-planned { font-weight: 600; }
 .mfp-nutri-panel { display: flex; flex-direction: column; gap: var(--mfp-space-3); padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); }
 .mfp-nutri-panel h2, .mfp-nutri-panel h3 { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); }
 .mfp-nutri-note { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
