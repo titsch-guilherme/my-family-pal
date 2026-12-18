@@ -153,6 +153,39 @@ private let g = FakeGoalsGateway.self
         #expect(model.reachedPrompt == nil)
     }
 
+    @Test("[RF-SAU-OBJETIVO-003] C01 Andamento: o detalhe mostra atual, alvo, quanto falta e o histórico")
+    func goalDetailProgress() async throws {
+        let model = ProgressModel(useCases: World().useCases, session: GoalsSession(), subject: .goal(g.weightGoal))
+        await model.refresh()
+        let goal = try #require(model.goal)
+        #expect(goal.currentValue == 81.4 && goal.targetValue == 78 && goal.initialValue == 86)
+        #expect(goal.remaining == GoalRules.remaining(initial: 86, current: 81.4, target: 78))
+        #expect(goal.percentComplete == GoalRules.percent(initial: 86, current: 81.4, target: 78))
+        #expect(model.current?.value == 81.4)
+        #expect(!model.chartPoints.isEmpty)
+    }
+
+    @Test("[RF-SAU-OBJETIVO-003] C02 Alvo ultrapassado: 100% e o app oferece concluir")
+    func goalOvershoot() async throws {
+        let model = ProgressModel(useCases: World().useCases, session: GoalsSession(), subject: .goal(g.weightGoal))
+        await model.refresh()
+        model.openNew()
+        model.form?.valueText = "77,5"
+        #expect(await model.saveForm())
+        #expect(model.goal?.percentComplete == 100)
+        #expect(model.goal?.remaining == 0)
+        #expect(model.reachedPrompt?.goalId == g.weightGoal)
+    }
+
+    @Test("[RF-SAU-OBJETIVO-003] C03 Prazo: o detalhe tem o prazo e os dias que faltam")
+    func goalDeadline() async throws {
+        let model = ProgressModel(useCases: World().useCases, session: GoalsSession(), subject: .goal(g.weightGoal))
+        await model.refresh()
+        let deadline = try #require(model.goal?.deadline)
+        #expect(deadline == Day(2027, 3, 31))
+        #expect(GoalRules.daysLeft(deadline, today: try #require(model.data).today) == 113)
+    }
+
     @Test("[RF-SAU-OBJETIVO-003] C01 Andamento: depois de registrar, o detalhe mostra o valor novo mesmo com o objetivo projetado depois")
     func recordWaitsForTheGoalRead() async throws {
         let w = World()
