@@ -79,7 +79,7 @@ import XCTest
         XCTAssertLessThanOrEqual(action.frame.maxY, keyboardTop() + 1)
     }
 
-    /// In the sheet of the sets. The set of the running workout gets its fields with the module 03 (RF-SAU-EXECUCAO-002).
+    /// In the sheet of the sets. The set of the running workout gets its fields with stage B of module 03.
     func test_RF_APP_TELA_001_C06_nextOverTheNumberPad() {
         openSets()
         let load = field("Carga da série 1"), reps = field("Repetições da série 1")
