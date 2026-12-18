@@ -9,7 +9,9 @@
 //                         C08 Trocar o modelo do plano
 //   RF-SAU-EXERCICIO-002 · C02 Atalho para o histórico
 // Stays out of the assertions: the records of the exercise do not list "mais repetições numa série" (DIV-220), and
-// its sessions are named "Treino livre" although they ran from a plan workout (DIV-221).
+// its sessions are named "Treino livre" although they ran from a plan workout (DIV-221). The second and third workouts are
+// made from "Adicionar treino" of the plan, the only place with "Novo treino" once a workout exists (DIV-222), and they
+// do not enter the cycle until chosen again (DIV-223).
 import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
