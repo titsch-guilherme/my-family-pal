@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-18T15:02:02",
-  "sha": "bce291fe1",
+  "gerado_em": "2026-12-18T15:02:58",
+  "sha": "ad049339a",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -17740,19 +17740,19 @@
       "id": "00/dados-e-conexao",
       "completos": 0,
       "total": 6,
-      "faltam": 133
+      "faltam": 134
     },
     {
       "id": "00/navegacao-principal",
       "completos": 0,
       "total": 10,
-      "faltam": 205
+      "faltam": 206
     },
     {
       "id": "00/teclado-e-folhas",
       "completos": 0,
       "total": 2,
-      "faltam": 72
+      "faltam": 73
     }
   ]
 }
