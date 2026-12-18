@@ -109,7 +109,8 @@ describe('RF-ALI-MACRO-003 Ver meta de macros', () => {
     await renderFoods('/diary/targets');
     expect(await screen.findByText('2.200')).toBeTruthy();
     expect(screen.getByText('248 g')).toBeTruthy();
-    expect(screen.getByText(/^Última alteração:/)).toBeTruthy();
+    // A suggested target says when and from which weight goal (prototype MetaNutricional `ver`).
+    expect(screen.getByText("Definida por calorias e %. Sugerida em 20 nov a partir do objetivo “Chegar a 78 kg”.")).toBeTruthy();
   });
 
   it('[RF-ALI-MACRO-003] C02 Sem meta', async () => {
@@ -133,11 +134,12 @@ describe('RF-ALI-MACRO-004 Alterar meta de macros', () => {
 
 describe('RF-ALI-MACRO-005 Remover meta de macros', () => {
   it('[RF-ALI-MACRO-005] C01 Remoção', async () => {
-    const h = await renderFoods('/diary/targets?member=marina');
+    // The owner removes their own target (prototype MetaNutricional `ver` and `remover`).
+    const h = await renderFoods('/diary/targets');
     await click('Remover a meta');
     const dialog = await screen.findByRole('alertdialog');
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Remover a meta' }));
-    await waitFor(() => expect(h.calls.deleteMemberMacroTargets).toHaveBeenCalledWith('familia-guilherme', 'marina'));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Remover' }));
+    await waitFor(() => expect(h.calls.deleteMemberMacroTargets).toHaveBeenCalledWith('familia-guilherme', 'guilherme'));
     expect(await screen.findByText('Meta removida.')).toBeTruthy();
   });
 });

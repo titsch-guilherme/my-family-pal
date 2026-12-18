@@ -5748,6 +5748,9 @@
       "origin": "suggested"
      },
      "staleSuggestion": false,
+     "suggestionWeightKg": 80,
+     "currentWeightKg": 80,
+     "weightGoalTargetKg": 78,
      "history": [
       {
        "targets": {
@@ -5823,7 +5826,10 @@
       },
       "origin": "suggested"
      },
-     "staleSuggestion": true
+     "staleSuggestion": true,
+     "suggestionWeightKg": 84,
+     "currentWeightKg": 81.4,
+     "weightGoalTargetKg": 78
     }
    },
    {
@@ -5838,7 +5844,10 @@
     },
     "result": {
      "targets": null,
-     "staleSuggestion": false
+     "staleSuggestion": false,
+     "suggestionWeightKg": null,
+     "currentWeightKg": null,
+     "weightGoalTargetKg": null
     }
    },
    {
@@ -5860,7 +5869,10 @@
       "percent": null,
       "origin": "manual"
      },
-     "staleSuggestion": false
+     "staleSuggestion": false,
+     "suggestionWeightKg": null,
+     "currentWeightKg": null,
+     "weightGoalTargetKg": null
     }
    },
    {
@@ -5874,7 +5886,10 @@
     },
     "result": {
      "targets": null,
-     "staleSuggestion": false
+     "staleSuggestion": false,
+     "suggestionWeightKg": null,
+     "currentWeightKg": null,
+     "weightGoalTargetKg": null
     }
    }
   ],
@@ -5909,9 +5924,19 @@
       "bmrKcal": 1703,
       "factor": 1.55,
       "adjustmentKcal": -440,
-      "floorApplied": false
+      "floorApplied": false,
+      "maintenanceKcal": 2640
      },
-     "missingProfile": []
+     "missingProfile": [],
+     "prefill": {
+      "goal": "lose",
+      "currentWeightKg": 80,
+      "targetWeightKg": 78,
+      "hasWeightGoal": true,
+      "activityLevel": "moderate",
+      "restingKcal": null
+     },
+     "problem": null
     }
    },
    {
@@ -5928,7 +5953,16 @@
      "missingProfile": [
       "height",
       "birthDate"
-     ]
+     ],
+     "prefill": {
+      "goal": null,
+      "currentWeightKg": 72,
+      "targetWeightKg": null,
+      "hasWeightGoal": false,
+      "activityLevel": "light",
+      "restingKcal": null
+     },
+     "problem": null
     }
    }
   ],
