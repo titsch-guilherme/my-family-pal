@@ -60,7 +60,7 @@ public struct LibraryView: View {
                 .padding(.bottom, 96)
                 .frame(maxWidth: .infinity)
             }
-            .scrollDismissesKeyboard(.immediately)
+            .mfpScrollsWithKeyboard()
             .safeAreaInset(edge: .bottom, spacing: 0) { dock }
         }
         .background(MfpColor.bgApp)

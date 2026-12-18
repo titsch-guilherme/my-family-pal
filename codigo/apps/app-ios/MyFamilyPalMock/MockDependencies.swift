@@ -31,16 +31,17 @@ extension AppDependencies {
         // The prototypes' clock (8 Dec 2026, 8:14) so the health screens match the sample data.
         let clock = FakeWorkoutsGateway.prototypeClock()
         let sessionProvider = InMemorySessionProvider(defaultsKey: "mfp.session.user")
+        let offline = launchArgument("mfp.offline") == "1"
         return AppDependencies(config: config, session: sessionProvider,
                                available: MFPNavigation.Tab.defaultOrder,
                                launchLink: launchArgument("mfp.link").flatMap { URL(string: $0) },
-                               offline: launchArgument("mfp.offline") == "1",
-                               preferences: { _ in DeviceMemberPreferences(session: sessionProvider) }) { _, session, data in
+                               offline: offline,
+                               preferences: { _ in DeviceMemberPreferences(session: sessionProvider, offline: offline) }) { _, session, data in
             FeatureModules(
                 account: .fake(session: session, environment: environment, persona: persona),
                 family: .fake(session: session, environment: environment, persona: persona, data: data),
                 home: HomeModule(gateway: FakeHomeGateway(), clock: { FakeHomeGateway.timeOf(nil) }),
-                foods: .fake(),
+                foods: .fake(gateway: FakeFoodsGateway(answersAfter: .seconds(launchArgument("mfp.slow").flatMap(Int.init) ?? 0))),
                 recipes: .fake(),
                 menu: .fake(),
                 workouts: .fake(alerts: WorkoutsModule.systemRestAlerts(now: clock), now: clock),
@@ -51,7 +52,7 @@ extension AppDependencies {
     }
 
     /// Argumentos de lançamento dos testes E2E (Maestro, ADR-0044): `mfp.persona` (`admin`, `nova` ou `dependente`),
-    /// `mfp.link` (link de convite) e `mfp.offline` (`1`: sem conexão). Aceita `-chave valor`, `chave=valor` e `chave valor`.
+    /// `mfp.link` (link de convite), `mfp.offline` (`1`: sem conexão) e `mfp.slow` (segundos até registrar um alimento responder). Aceita `-chave valor`, `chave=valor` e `chave valor`.
     static func launchArgument(_ key: String, arguments: [String] = ProcessInfo.processInfo.arguments) -> String? {
         for (i, arg) in arguments.enumerated() {
             let bare = arg.hasPrefix("-") ? String(arg.drop { $0 == "-" }) : arg
@@ -63,20 +64,23 @@ extension AppDependencies {
 }
 
 /// Member preferences of the Mock variant (ADR-0051): the "service" is this device's `UserDefaults`, one entry per
-/// member of the simulated session, so they survive relaunching the app in the E2E tests like the real service does.
+/// member of the simulated session, so they survive relaunching the app in the E2E tests like the real service does. `offline`: it does not answer, so the app
+/// keeps the change and sends it later (RF-APP-DADOS-005).
 struct DeviceMemberPreferences: PreferencesBackend, @unchecked Sendable {
     let session: InMemorySessionProvider
+    let offline: Bool
     private var defaults: UserDefaults { .standard }
 
     private func key() async -> String { "mfp.mock.preferences.\(await session.currentSession()?.userId ?? "none")" }
 
     func load() async throws -> MemberPreferences {
+        if offline { throw URLError(.notConnectedToInternet) }
         guard let data = defaults.data(forKey: await key()) else { return MemberPreferences() }
         return (try? JSONDecoder().decode(MemberPreferences.self, from: data)) ?? MemberPreferences()
     }
 
     func save(_ update: PreferencesUpdate) async throws {
-        let next = try await load().applying(update)
+        let next = try await load().applying(update)  // throws without connection
         defaults.set(try JSONEncoder().encode(next), forKey: await key())
     }
 }

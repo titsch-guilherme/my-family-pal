@@ -120,10 +120,8 @@ struct PreferencesView: View {
         }
         .modifier(PreferencesTopBar(onBack: onBack))
         .task { await model.load() }
-        .sheet(isPresented: $unitsOpen) {
+        .mfpSheet(isPresented: unitsOpen) {
             UnitsSheet(units: units, onPick: { preferences.update(units: .set($0)) }, onClose: { unitsOpen = false })
-                .presentationDetents([.medium, .large])
-                .presentationDragIndicator(.visible)
         }
     }
 
@@ -169,13 +167,9 @@ struct UnitsSheet: View {
     }
 
     var body: some View {
-        ScrollView {
+        // Each pick is already saved: nothing to lose when it closes (RN-APP-TELA-006).
+        MfpContainedSheet(T.preferencesUnits, closeLabel: T.commonClose, onDismiss: onClose) {
             VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                HStack(alignment: .center) {
-                    Text(T.preferencesUnits).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
-                    Spacer()
-                    MfpIconButton(T.commonClose, glyph: "M6 6l12 12M18 6 6 18", action: onClose)
-                }
                 Text(T.preferencesUnitsBody).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 16)
                 VStack(spacing: MfpSpace.s2) {
                     radio(T.preferencesUnitsInternational, T.preferencesUnitsInternationalDetail,
@@ -208,10 +202,9 @@ struct UnitsSheet: View {
                 }
             }
             .padding(.horizontal, MfpSpace.s5)
-            .padding(.top, MfpSpace.s5)
+            .padding(.top, MfpSpace.s2)
             .padding(.bottom, MfpSpace.s6)
         }
-        .background(MfpColor.bgSurface)
     }
 
     private func group(_ label: String, _ options: [String], selected: Int, pick: @escaping (Int) -> Void) -> some View {

@@ -4,7 +4,7 @@
 import { calorieSplit, round2, scaleMacros, servingToPer100, type FoodDetail, type FoodState, type FoodSummary, type FoodsContext, type Macros, type Measure } from '../../domain/food.ts';
 import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
 import { createFakeDiaryState, fakeDiaryMethods, type FakeDiaryState } from './fake-diary.ts';
-import { ABOVE_TARGET_ENTRIES } from './fake-diary-data.ts';
+import { ABOVE_TARGET_ENTRIES, STALE_WEIGHTS } from './fake-diary-data.ts';
 import { DIARY_FOODS } from './fake-diary-foods.ts';
 import { BASE_FOODS, FAMILY_FOODS } from './fake-foods-data.ts';
 
@@ -53,7 +53,7 @@ export const FAKE_MEMBERS = [
 ] as const;
 
 /** `aboveTarget`: Marina past her target today (prototype Diario, state `acima`); `noTarget`: Guilherme without a target (MetaNutricional, `sem`). */
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'emptyDay';
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'emptyDay' | 'staleTarget';
 
 export function createFakeFoodsState(persona: FakePersona = 'adult'): FakeFoodsState {
   return {
@@ -77,6 +77,8 @@ function diaryFor(persona: FakePersona): FakeDiaryState {
   const diary = createFakeDiaryState();
   if (persona === 'aboveTarget') diary.entries.push(...structuredClone(ABOVE_TARGET_ENTRIES));
   if (persona === 'noTarget') diary.targets['guilherme'] = { targets: null, history: [] };
+  // MetaNutricional `antiga`: the weight moved 2,6 kg since the suggestion (RF-ALI-MACRO-012 C01).
+  if (persona === 'staleTarget') diary.health['guilherme']!.weights = structuredClone(STALE_WEIGHTS);
   // Nothing logged today by the person (RF-ALI-DIARIO-001 C04, "Dia vazio").
   if (persona === 'emptyDay') diary.entries = diary.entries.filter((e) => !(e.memberId === 'guilherme' && e.date === '2026-12-12'));
   return diary;

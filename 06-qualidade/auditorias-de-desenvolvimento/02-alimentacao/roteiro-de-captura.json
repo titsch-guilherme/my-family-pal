@@ -2646,7 +2646,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/targets",
+    "rota": "diary/targets/suggest",
     "tamanhos": [
      "compact",
      "medium",
@@ -2673,7 +2673,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/targets",
+    "rota": "diary/targets?persona=meta-antiga",
     "tamanhos": [
      "compact",
      "medium",
@@ -2783,9 +2783,12 @@
    "tela": "MetaNutricional",
    "estado": "outroAdulto",
    "rfs": [
-    "RF-ALI-MACRO-003"
+    "RF-ALI-MACRO-003",
+    "RF-ALI-MACRO-012"
    ],
-   "criterios": [],
+   "criterios": [
+    "RF-ALI-MACRO-012:C02"
+   ],
    "descricao": "Meta de outro adulto",
    "plataformas": [
     "web",

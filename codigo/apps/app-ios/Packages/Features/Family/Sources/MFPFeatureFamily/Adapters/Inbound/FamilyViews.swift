@@ -76,7 +76,7 @@ struct FamilyListView: View {
                                 // RF-APP-DADOS-004 C01: unavailable offline; tapping explains.
                                 Button { model.requireOnline() } label: { addLabel }
                                     .buttonStyle(.mfp(.primary, large: true))
-                                    .opacity(0.4)
+                                    .mfpUnavailable(true)
                                     .accessibilityAddTraits(.isButton)
                                     .accessibilityValue(T.dataOfflineAction)
                             }
@@ -90,14 +90,15 @@ struct FamilyListView: View {
             }
         }
         .background(MfpColor.bgApp)
+        // Below the TopBar, as in the prototype.
+        .dataStatus(model, hasData: model.state.value != nil)
         // Large TopBar of the root screen: the family name as overline and "Renomear" (pencil) for admins.
         .mfpTopBar(T.familyTitle, overline: model.state.value?.family.name, large: true, back: false) {
             if model.state.value?.viewer.isAdmin == true {
                 MfpIconButton(T.familyRename, glyph: MfpGlyph.edit) { if model.requireOnline() { renaming = true } }
-                    .opacity(model.isOnline ? 1 : 0.4)
+                    .mfpUnavailable(!model.isOnline)
             }
         }
-        .dataStatus(model, hasData: model.state.value != nil)
         .modifier(ToastOverlay(flash: model.flash))
         .task { await model.load() }
         .onChange(of: model.noFamily) { _, none in if none { navigator.go(to: .familyCreate) } }

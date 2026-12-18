@@ -182,7 +182,7 @@ export function GoalsPage() {
       <Dialog
         open={overlay?.kind === 'reached'}
         alert={false}
-        title={overlay?.kind === 'reached' ? t.goals.reachedTitle(goalValue(overlay.goal, overlay.goal.currentValue, true)) : ''}
+        title={overlay?.kind === 'reached' ? t.goals.reachedTitle(goalValue(overlay.goal, overlay.goal.targetValue, true)) : ''}
         body={overlay?.kind === 'reached' ? t.goals.reachedBody(overlay.goal.title) : ''}
         onClose={close}
         actions={

@@ -1655,7 +1655,8 @@
       "cenario": "C02",
       "titulo": "Medida corporal",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -1767,7 +1768,8 @@
       "cenario": "C02",
       "titulo": "Alvo ultrapassado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-003",
@@ -1789,7 +1791,8 @@
       "cenario": "C03",
       "titulo": "Prazo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-003",
@@ -1833,7 +1836,8 @@
       "cenario": "C02",
       "titulo": "Tipo e unidade",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-004",
@@ -1855,7 +1859,8 @@
       "cenario": "C01",
       "titulo": "Alvo atingido",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-005",
@@ -1877,7 +1882,8 @@
       "cenario": "C02",
       "titulo": "Arquivar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-005",
@@ -1921,7 +1927,8 @@
       "cenario": "C01",
       "titulo": "Objetivo sem registros além do inicial",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-006",
@@ -1943,7 +1950,8 @@
       "cenario": "C02",
       "titulo": "Objetivo com histórico",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-006",
@@ -2055,7 +2063,8 @@
       "cenario": "C02",
       "titulo": "Data futura",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2099,7 +2108,8 @@
       "cenario": "C04",
       "titulo": "Registro em data anterior",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2121,7 +2131,8 @@
       "cenario": "C05",
       "titulo": "Alvo atingido",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2187,7 +2198,8 @@
       "cenario": "C03",
       "titulo": "Poucos dados",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-002",
@@ -2274,7 +2286,8 @@
       "cenario": "C02",
       "titulo": "Registro inicial",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-004",
