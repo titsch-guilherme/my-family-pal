@@ -235,6 +235,15 @@ Achadas pelas jornadas E2E do PR 297, que deixaram os casos `a-cobrir` na matriz
 | DIV-184 | app x requisito | `RF-LND-IDIOMA-001` C01: nenhum texto visível no idioma errado | Publicado em dev: num navegador pt-BR, a página `/invite/{token}` mostra o texto em português e o aviso de cookies em inglês | 2026-12-18, jornadas E2E da landing contra dev (PR 297) | aberta | — | — |
 | DIV-185 | app x requisito | `RF-APP-NAV-*` (navegação principal só com sessão) e `RF-LND-INEXISTENTE-002` C02 | Web-app publicado em dev: `/app/qualquer-coisa` sem sessão mostra "Página não encontrada" com a navegação principal do app (Início, Alimentação, Saúde, Família) | 2026-12-18, jornadas E2E da landing contra dev (PR 297) | aberta | — | — |
 
+## Módulo 07 — início
+
+Achadas em 2026-12-18 pela jornada E2E do Início do adulto contra o web-app de dev, que deixou os casos `a-cobrir` na matriz do 07. A thread dona decide se o app muda ou se o cenário é ajustado.
+
+| ID | Tipo | Ponta A | Ponta B | Achada em | Estado | Decisão | Correção |
+|---|---|---|---|---|---|---|---|
+| DIV-209 | app x requisito | `RF-INI-PASSOS-001` C01 e `RF-INI-RESUMO-005` C01: os primeiros passos incluem "Falar com o assistente", e o Início tem "Peça algo ao assistente…" que abre o destino Assistente | Web-app em dev: três primeiros passos (sem o do assistente), nenhum atalho do assistente no Início e nenhum destino Assistente na navegação | 2026-12-18, jornada E2E 07/01 | aberta | — | — |
+| DIV-210 | app x requisito | `RF-INI-PASSOS-002` C01 e C02: depois de cadastrar a primeira receita ou o primeiro treino, ao voltar ao Início o passo não aparece mais | Web-app em dev: ao voltar ao Início pela navegação, o passo continua lá por mais de 30 s; só some depois de sair e voltar de novo, ou ao recarregar a página | 2026-12-18, jornada E2E 07/01 | aberta | — | — |
+
 ## Histórico: módulo 01
 
 As três divergências da rodada final do módulo 01 foram achadas antes deste registro existir. Ficam aqui para referência, já decididas.
