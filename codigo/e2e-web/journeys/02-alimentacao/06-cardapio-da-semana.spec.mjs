@@ -7,7 +7,7 @@
 //   RF-ALI-CARDAPIO-001  · C02 Semana sem cardápio
 //   RF-ALI-CARDAPIO-002  · C01 Geração; C03 Sem receitas
 //   RF-ALI-CARDAPIO-003  · C03 Membro sem meta
-//   RF-ALI-CARDAPIO-004  · C01 Trocar a receita; C03 Receita de categoria incompatível
+//   RF-ALI-CARDAPIO-004  · C01 Trocar a receita; C02 Ajustar porção manualmente; C03 Receita de categoria incompatível
 //   RF-ALI-CARDAPIO-006  · C01 Substituição com confirmação; C02 Cancelar
 //   RF-ALI-CARDAPIO-008  · C01 Navegação
 //   RF-ALI-CARDAPIO-009  · C01 Cobertura baixa; C02 Ninguém tem meta; C03 Poucas receitas
@@ -15,9 +15,8 @@
 //   RF-ALI-RESTRICAO-004 · C01 Receita com alérgeno fica de fora; C02 Dieta de um membro; C03 Poucas receitas compatíveis;
 //                          C04 Troca manual de receita
 // Out of this list: the time and the portions of each member on the menu card (DIV-204), replicating a meal into
-// another meal (DIV-205) and the manual portion when the meal opens again right after saving (DIV-207); approval, past weeks and today
-// stay for a later journey. Repeating a week copies this week's draft into the next one, the same rule as last week
-// into this one.
+// another meal (DIV-205); approval, past weeks and today stay for a later journey. Repeating a week copies this week's
+// draft into the next one, the same rule as last week into this one.
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const NAME = 'Marina Teste';
@@ -180,7 +179,7 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
     await page.getByRole('link', { name: 'Voltar' }).click();
   });
 
-  await test.step('trocar a receita do jantar recalcula a porção e a cobertura; a porção manual também recalcula a cobertura (CARDAPIO-004 C01)', async () => {
+  await test.step('trocar a receita do jantar recalcula a porção e a cobertura; a porção manual fica marcada e também recalcula a cobertura (CARDAPIO-004 C01 e C02)', async () => {
     const before = await coverage(page).innerText();
     const dinner = await meal(page, 'Jantar').getByRole('heading', { level: 3 }).innerText();
     const other = dinner === 'Arroz branco' ? 'Frango grelhado' : 'Arroz branco';
@@ -202,8 +201,10 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CAR
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Refeição salva.' })).toBeVisible();
     await expect(coverage(page)).not.toHaveText(swapped);
-    // Opening the meal right after saving still shows the old portion, without "ajustada à mão"; only some seconds later
-    // the saved one comes (DIV-207): the manual mark of CARDAPIO-004 C02 stays out.
+    await adjust(page, 'Jantar');
+    await expect(page.getByRole('textbox', { name: 'Você' })).toHaveValue('1,5');
+    await expect(page.getByRole('region', { name: 'Porções' })).toContainText('ajustada à mão');
+    await page.getByRole('link', { name: 'Voltar' }).click();
   });
 
   await test.step('receita de lanche no almoço: avisa que a categoria não combina e deixa usar (CARDAPIO-004 C03)', async () => {

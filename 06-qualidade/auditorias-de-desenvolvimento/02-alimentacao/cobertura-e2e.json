@@ -229,7 +229,8 @@
       "cenario": "C02",
       "titulo": "Ajustar porção manualmente",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-004",
