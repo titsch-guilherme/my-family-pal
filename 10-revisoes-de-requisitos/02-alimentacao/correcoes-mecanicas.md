@@ -3,7 +3,7 @@ id: REV-ALI-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/02-alimentacao/estado.json]
-atualizado: 2026-12-12
+atualizado: 2026-12-18
 ---
 
 # Correções mecânicas — 02-alimentacao
@@ -52,3 +52,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-12 | Fluxo alimentacao/01-registrar-no-diario | DIV-081 | DEC-060: o cenário passou a usar a redação da tela; a tela não muda | cenários dos RFs ajustados para a redação já aprovada nas telas (r07); telas e fluxos conferidos, sem mudança | `13ded205` → `13ded205` |
 | 2026-12-12 | Fluxo alimentacao/02-planejar-a-semana | DIV-081 | DEC-060: o cenário passou a usar a redação da tela; a tela não muda | cenários dos RFs ajustados para a redação já aprovada nas telas (r07); telas e fluxos conferidos, sem mudança | `16f825fa` → `16f825fa` |
 | 2026-12-12 | Fluxo alimentacao/03-meta-restricoes-e-catalogo | DIV-081 | DEC-060: o cenário passou a usar a redação da tela; a tela não muda | cenários dos RFs ajustados para a redação já aprovada nas telas (r07); telas e fluxos conferidos, sem mudança | `87786323` → `87786323` |
+| 2026-12-18 | Tela alimentacao/Cardapio | DIV-322 | DEC-003: vale o RF aprovado (RF-ALI-CARDAPIO-012 C01) e o estado irmão refeicao | Cardapio: semana de 7 a 13 dez em Repetir uma semana; voltar e Salvar no duplicarRefeicao | `7fbc12ef` → `4754c5a3` |

@@ -29247,9 +29247,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:42:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:53:08",
       "origem": "playwright"
     },
     {
@@ -29268,9 +29268,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:42:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:53:23",
       "origem": "playwright"
     },
     {
@@ -29289,9 +29289,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:42:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:53:31",
       "origem": "playwright"
     },
     {
@@ -29310,9 +29310,9 @@
       "tema": "claro",
       "descricao": "Cardápio aprovado",
       "roteiro": "cardapio-aprovado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:42:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:53:16",
       "origem": "playwright"
     },
     {
@@ -29331,9 +29331,9 @@
       "tema": "claro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:41:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:54:15",
       "origem": "playwright"
     },
     {
@@ -29352,9 +29352,9 @@
       "tema": "claro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:42:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:54:39",
       "origem": "playwright"
     },
     {
@@ -29373,9 +29373,9 @@
       "tema": "claro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:42:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:54:51",
       "origem": "playwright"
     },
     {
@@ -29394,9 +29394,9 @@
       "tema": "claro",
       "descricao": "Aprovar o cardápio",
       "roteiro": "cardapio-aprovar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:41:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:54:27",
       "origem": "playwright"
     },
     {
@@ -29417,9 +29417,9 @@
       "tema": "claro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:41:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:51:58",
       "origem": "playwright"
     },
     {
@@ -29440,9 +29440,9 @@
       "tema": "claro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:41:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:52:20",
       "origem": "playwright"
     },
     {
@@ -29463,9 +29463,9 @@
       "tema": "claro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:41:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:52:32",
       "origem": "playwright"
     },
     {
@@ -29486,9 +29486,9 @@
       "tema": "claro",
       "descricao": "Metas não atendidas",
       "roteiro": "cardapio-avisos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:41:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:52:09",
       "origem": "playwright"
     },
     {
@@ -29507,9 +29507,9 @@
       "tema": "claro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:42:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:50:11",
       "origem": "playwright"
     },
     {
@@ -29528,9 +29528,9 @@
       "tema": "claro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:43:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:50:17",
       "origem": "playwright"
     },
     {
@@ -29549,9 +29549,9 @@
       "tema": "claro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:43:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:50:20",
       "origem": "playwright"
     },
     {
@@ -29570,9 +29570,9 @@
       "tema": "claro",
       "descricao": "Repetir uma refeição em outros dias",
       "roteiro": "cardapio-duplicar-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:42:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:50:14",
       "origem": "playwright"
     },
     {
@@ -29591,9 +29591,9 @@
       "tema": "claro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:43:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:35:56",
       "origem": "playwright"
     },
     {
@@ -29612,9 +29612,9 @@
       "tema": "claro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:43:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:36:01",
       "origem": "playwright"
     },
     {
@@ -29633,9 +29633,9 @@
       "tema": "claro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:43:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:36:04",
       "origem": "playwright"
     },
     {
@@ -29654,9 +29654,9 @@
       "tema": "claro",
       "descricao": "Repetir uma semana anterior",
       "roteiro": "cardapio-duplicar-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:43:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:35:59",
       "origem": "playwright"
     },
     {
@@ -29675,9 +29675,9 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:39:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:32:52",
       "origem": "playwright"
     },
     {
@@ -29696,9 +29696,9 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:40:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:32:58",
       "origem": "playwright"
     },
     {
@@ -29717,9 +29717,9 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:40:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:33:01",
       "origem": "playwright"
     },
     {
@@ -29738,9 +29738,9 @@
       "tema": "claro",
       "descricao": "Gerando",
       "roteiro": "cardapio-gerando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:40:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:32:55",
       "origem": "playwright"
     },
     {
@@ -29765,9 +29765,9 @@
       "tema": "claro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:39:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:32:12",
       "origem": "playwright"
     },
     {
@@ -29792,9 +29792,9 @@
       "tema": "claro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:39:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:32:36",
       "origem": "playwright"
     },
     {
@@ -29819,9 +29819,9 @@
       "tema": "claro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:39:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:32:49",
       "origem": "playwright"
     },
     {
@@ -29846,9 +29846,9 @@
       "tema": "claro",
       "descricao": "Gerar e substituir o rascunho",
       "roteiro": "cardapio-gerar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:39:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:32:24",
       "origem": "playwright"
     },
     {
@@ -29867,9 +29867,9 @@
       "tema": "claro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:43:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:36:15",
       "origem": "playwright"
     },
     {
@@ -29888,9 +29888,9 @@
       "tema": "claro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:43:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:36:20",
       "origem": "playwright"
     },
     {
@@ -29909,9 +29909,9 @@
       "tema": "claro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:43:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:36:22",
       "origem": "playwright"
     },
     {
@@ -29930,9 +29930,9 @@
       "tema": "claro",
       "descricao": "Cardápio de hoje e amanhã",
       "roteiro": "cardapio-hoje",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:43:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:36:18",
       "origem": "playwright"
     },
     {
@@ -29951,9 +29951,9 @@
       "tema": "claro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:40:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:51:12",
       "origem": "playwright"
     },
     {
@@ -29972,9 +29972,9 @@
       "tema": "claro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:40:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:51:35",
       "origem": "playwright"
     },
     {
@@ -29993,9 +29993,9 @@
       "tema": "claro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:40:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:51:46",
       "origem": "playwright"
     },
     {
@@ -30014,9 +30014,9 @@
       "tema": "claro",
       "descricao": "Rascunho para aprovar",
       "roteiro": "cardapio-rascunho",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:40:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:51:24",
       "origem": "playwright"
     },
     {
@@ -30038,9 +30038,9 @@
       "tema": "claro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:42:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:35:34",
       "origem": "playwright"
     },
     {
@@ -30062,9 +30062,9 @@
       "tema": "claro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:42:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:35:39",
       "origem": "playwright"
     },
     {
@@ -30086,9 +30086,9 @@
       "tema": "claro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:42:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:35:41",
       "origem": "playwright"
     },
     {
@@ -30110,9 +30110,9 @@
       "tema": "claro",
       "descricao": "Ajustar uma refeição, restrição de quem come",
       "roteiro": "cardapio-refeicao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:42:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:35:36",
       "origem": "playwright"
     },
     {
@@ -30137,9 +30137,9 @@
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:38:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:31:42",
       "origem": "playwright"
     },
     {
@@ -30164,9 +30164,9 @@
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:38:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:31:47",
       "origem": "playwright"
     },
     {
@@ -30191,9 +30191,9 @@
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:38:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:31:49",
       "origem": "playwright"
     },
     {
@@ -30218,9 +30218,9 @@
       "tema": "claro",
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:38:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:31:45",
       "origem": "playwright"
     },
     {
@@ -30239,9 +30239,9 @@
       "tema": "claro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:43:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:36:06",
       "origem": "playwright"
     },
     {
@@ -30260,9 +30260,9 @@
       "tema": "claro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:43:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:36:11",
       "origem": "playwright"
     },
     {
@@ -30281,9 +30281,9 @@
       "tema": "claro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:43:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:36:13",
       "origem": "playwright"
     },
     {
@@ -30302,9 +30302,9 @@
       "tema": "claro",
       "descricao": "Semana passada, só consulta",
       "roteiro": "cardapio-semana-passada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:43:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:36:09",
       "origem": "playwright"
     },
     {
@@ -30325,9 +30325,9 @@
       "tema": "claro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:38:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:31:52",
       "origem": "playwright"
     },
     {
@@ -30348,9 +30348,9 @@
       "tema": "claro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:38:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:31:57",
       "origem": "playwright"
     },
     {
@@ -30371,9 +30371,9 @@
       "tema": "claro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:39:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:31:59",
       "origem": "playwright"
     },
     {
@@ -30394,9 +30394,9 @@
       "tema": "claro",
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 94321)",
-      "sha": "054603fb7",
-      "capturado_em": "2026-12-17T22:38:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4000: servidor desta worktree (pid 12630)",
+      "sha": "5c696e004",
+      "capturado_em": "2026-12-18T06:31:54",
       "origem": "playwright"
     },
     {
@@ -31740,5 +31740,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T22:44:40"
+  "atualizado": "2026-12-18T06:54:51"
 }

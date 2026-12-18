@@ -1330,6 +1330,9 @@
       "esperar": "Rascunho. Ajuste o que quiser"
      },
      {
+      "pausa": 4500
+     },
+     {
       "clicar": {
        "texto": "Aprovar",
        "exato": true
@@ -1462,6 +1465,9 @@
      },
      {
       "clicar": "Quinta, 10"
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [

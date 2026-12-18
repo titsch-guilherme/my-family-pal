@@ -209,6 +209,7 @@ export function WeekPage() {
             <Banner
               key={v.key}
               tone="warning"
+              className="mfp-menu-warning"
               icon={<BannerIcon path={WARNING_PATH} circle={false} />}
               title={v.title}
               actions={
