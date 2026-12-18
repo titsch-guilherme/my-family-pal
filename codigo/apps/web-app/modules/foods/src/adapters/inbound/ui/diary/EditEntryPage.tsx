@@ -1,18 +1,23 @@
 // "Alterar registro" (RF-ALI-DIARIO-008 C01, C02): quantity, measure and meal of an entry, with the calories
-// recomputed while typing. A food entry lists the food's measures; other entries scale their frozen values.
+// recomputed while typing. A food entry lists the food's measures; other entries scale their frozen values. A page of
+// its own, as in the prototype Diario `editar`.
 
-import { Banner, Button, Field, SelectField, Sheet } from '@mfp/ui';
+import { ActionDock, Banner, Button, EmptyState, Field, Screen, SelectField } from '@mfp/ui';
+import { routes } from '@mfp/web-navigation';
 import { uiLocale } from '@mfp/web-navigation';
 import { useState } from 'react';
+import { useNavigate, useParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { MEALS, type DiaryEntry, type Meal } from '../../../../domain/diary.ts';
 import type { FoodDetail, Macros, Measure } from '../../../../domain/food.ts';
 import { UNIVERSAL_MEASURES } from '../../../../domain/reference-names.generated.ts';
 import { commandErrorText } from '../error-text.ts';
+import { FoodBar, Loading } from '../FoodBar.tsx';
 import { grams, num } from '../format.ts';
 import { t } from '../texts.ts';
 import { useFood, useFoodAction, useFoodsContext } from '../use-foods.ts';
-import { kcal, mealName, measureLabel } from './diary-format.ts';
+import { kcal, mealName, measureLabel, timeOf } from './diary-format.ts';
+import { useDiaryParams, useFoodDiary } from './use-diary.ts';
 
 /** Measures a food is recorded in: its own, then the universal ones of its unit (grams or milliliters first). */
 export function recordableMeasures(food: Pick<FoodDetail, 'measures' | 'state'>): Measure[] {
@@ -35,8 +40,35 @@ export const parseQuantity = (text: string): number | null => {
 
 const scale = (m: Macros, k: number): Macros => ({ kcal: m.kcal * k, proteinG: m.proteinG * k, carbsG: m.carbsG * k, fatG: m.fatG * k });
 
-export function EditEntrySheet({ entry, familyId, onClose }: { readonly entry: DiaryEntry; readonly familyId: string; readonly onClose: () => void }) {
+export function EditEntryPage() {
+  const { entryId = '' } = useParams();
+  const params = useDiaryParams();
+  const { context, memberId, date } = params;
+  const diary = useFoodDiary(context?.familyId, memberId, date);
+  const diaryLink = `${routes.diary.root()}${params.query()}`;
+  const topBar = <FoodBar title={t.diary.editEntry} back={diaryLink} />;
+  const entry = diary.data?.entries.find((e) => e.entryId === entryId);
+  if (diary.isError || (diary.data && !entry)) {
+    return (
+      <Screen centered gap={4} topBar={topBar}>
+        <EmptyState role="alert" tone="danger" title={t.common.loadError} />
+      </Screen>
+    );
+  }
+  if (!context || !entry) {
+    return (
+      <Screen centered gap={4} topBar={topBar}>
+        <Loading />
+      </Screen>
+    );
+  }
+  const nameOf = (id: string) => (id === context.memberId ? t.diary.youLower : (context.memberNames[id] ?? id));
+  return <EditEntryForm key={entry.entryId} entry={entry} familyId={context.familyId} topBar={topBar} meta={t.diary.entryLoggedBy(mealName(entry.meal), nameOf(entry.recordedBy), timeOf(entry.recordedAt))} back={diaryLink} />;
+}
+
+function EditEntryForm({ entry, familyId, topBar, meta, back }: { readonly entry: DiaryEntry; readonly familyId: string; readonly topBar: React.ReactNode; readonly meta: string; readonly back: string }) {
   const gateway = useFoodsGateway();
+  const navigate = useNavigate();
   const context = useFoodsContext();
   const isFood = entry.kind === 'food' && !!entry.sourceId;
   const food = useFood(isFood ? context.data : null, entry.sourceId ?? '');
@@ -61,28 +93,35 @@ export function EditEntrySheet({ entry, familyId, onClose }: { readonly entry: D
       ...(hasQuantity && q !== null && q !== entry.quantity ? { quantity: q } : {}),
       ...(measureId && measureId !== entry.measureId ? { measureId } : {}),
     };
-    if (Object.keys(changes).length === 0) return onClose();
+    if (Object.keys(changes).length === 0) return void navigate(back);
     const done = await action.run(async () => {
       await gateway.updateDiaryEntry(familyId, entry.entryId, changes);
       return true;
     });
-    if (done) onClose();
+    if (done) void navigate(back);
   };
 
   return (
-    <Sheet
-      open
-      title={entry.name}
-      onClose={onClose}
-      closeLabel={t.common.close}
-      dismissible={!action.busy}
-      actions={
-        <Button block busy={action.busy} disabled={hasQuantity && q === null} onClick={() => void save()}>
-          {t.common.save}
-        </Button>
+    <Screen
+      centered
+      gap={4}
+      topBar={topBar}
+      dock={
+        <ActionDock className="mfp-nutri-action-dock">
+          <Button size="lg" busy={action.busy} disabled={hasQuantity && q === null} onClick={() => void save()}>
+            {t.common.save}
+          </Button>
+        </ActionDock>
       }
     >
-      <div className="mfp-nutri-stack" style={{ padding: '0 16px 8px' }}>
+      {action.error ? (
+        <Banner tone="danger" role="alert">
+          {commandErrorText(action.error)}
+        </Banner>
+      ) : null}
+      <section className="mfp-nutri-panel" aria-labelledby="entry-name">
+        <h2 id="entry-name">{entry.name}</h2>
+        <p className="mfp-nutri-note">{meta}</p>
         {hasQuantity ? (
           <div className="mfp-nutri-qty">
             <Field label={t.diary.quantity} inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} error={q === null ? t.addFood.quantityInvalid : undefined} />
@@ -99,12 +138,7 @@ export function EditEntrySheet({ entry, familyId, onClose }: { readonly entry: D
         <p className="mfp-nutri-note">
           {t.foods.carbsShort(grams(values.carbsG))} · {t.foods.proteinShort(grams(values.proteinG))} · {t.foods.fatShort(grams(values.fatG))}
         </p>
-        {action.error ? (
-          <Banner tone="danger" role="alert">
-            {commandErrorText(action.error)}
-          </Banner>
-        ) : null}
-      </div>
-    </Sheet>
+      </section>
+    </Screen>
   );
 }

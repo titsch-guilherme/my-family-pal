@@ -39,6 +39,16 @@ class RfSauObjetivo004ScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-OBJETIVO-004) C01 Alterar alvo - with the service still reading the old goal, the screen waits for the new target (DIV-225)`() {
+        val app = edit()
+        app.world.gateway.laggingReads = 2
+        app.type("Alvo", "80")
+        app.tap("Salvar")
+        app.settle()
+        app.sees("77% concluído", "80 kg")
+    }
+
+    @Test
     fun `(RF-SAU-OBJETIVO-004) C02 Tipo e unidade - not offered, and the start is locked`() {
         val app = edit()
         app.sees("Editar objetivo", "Valor de partida", "Para corrigir, edite o primeiro registro no histórico.")
