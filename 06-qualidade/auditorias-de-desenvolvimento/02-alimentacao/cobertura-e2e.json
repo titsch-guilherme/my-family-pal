@@ -2129,8 +2129,7 @@
       "cenario": "C01",
       "titulo": "Registrar porções de uma receita",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-receita-no-diario-e-dependente"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-DIARIO-005",
@@ -2195,8 +2194,7 @@
       "cenario": "C01",
       "titulo": "Comi o planejado",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "07-receita-no-diario-e-dependente"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-DIARIO-006",

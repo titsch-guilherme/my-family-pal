@@ -4,14 +4,15 @@
 // planned, opens the meal detail and then records for the dependent. Nothing is mocked.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
-//   RF-ALI-DIARIO-005 · C01 Registrar porções de uma receita; C02 Receita na lista de busca, com adição rápida;
-//                       C03 A receita muda depois
-//   RF-ALI-DIARIO-006 · C01 Comi o planejado; C02 Comi diferente; C03 Sem cardápio para a refeição; C04 Membro sem meta
+//   RF-ALI-DIARIO-005 · C02 Receita na lista de busca, com adição rápida; C03 A receita muda depois
+//   RF-ALI-DIARIO-006 · C02 Comi diferente; C03 Sem cardápio para a refeição; C04 Membro sem meta
 //   RF-ALI-DIARIO-011 · C01 Responsável registra para o dependente
 //   RF-ALI-DIARIO-016 · C02 Ajustar a refeição; C03 Sem meta de calorias
 // Out of this list: with a dependent in the family, the diary and the target screen do not show a saved target, though
 // the menu uses it (DIV-214), so the meal below its range (DIARIO-016 C01) and the dependent's target (MACRO-002 C01)
 // stay out. Cases with a second adult or a dependent with an account stay for a journey with two accounts.
+// DIARIO-005 C01 and DIARIO-006 C01 stay out too: the scenarios read "1,5 porção" and "1,25 porção", and the app writes
+// "1,5 porções" (DIV-215, review of PR 327); the steps still run, because the next ones need what they record.
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const NAME = 'Marina Teste';
@@ -102,7 +103,7 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     await expect(page.getByRole('combobox', { name: 'Medida' }).locator('option:checked')).toHaveText('porção');
   });
 
-  await test.step('1,5 porção da receita entra no almoço com as kcal multiplicadas (DIARIO-005 C01)', async () => {
+  await test.step('1,5 porção da receita entra no almoço com as kcal multiplicadas (DIARIO-005 C01 fica de fora: DIV-215)', async () => {
     await page.getByLabel('Quanto?').fill('1,5');
     await expect(page.getByRole('region', { name: 'Calorias' })).toContainText('340kcal');
     await page.getByRole('button', { name: 'Registrar' }).click();
@@ -147,7 +148,7 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     await expect(main(page)).not.toContainText('· rascunho');
   });
 
-  await test.step('comi o planejado: o jantar ganha a receita com a porção do cardápio e a marca "do cardápio"; o lanche da noite, sem cardápio, não oferece (DIARIO-006 C01 e C03)', async () => {
+  await test.step('comi o planejado: o jantar ganha a receita com a porção do cardápio e a marca "do cardápio"; o lanche da noite, sem cardápio, não oferece (DIARIO-006 C03; C01 fica de fora: DIV-215)', async () => {
     await openDiary(page);
     const plan = /No cardápio:\s*Frango grelhado\s*· (\d+(,\d+)?) porç(ão|ões) · (\d+) kcal/;
     await expect(meal(page, 'Jantar')).toContainText(plan);
