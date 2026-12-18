@@ -112,6 +112,24 @@ private let g = FakeGoalsGateway.self
         #expect(model.goals.isEmpty)
     }
 
+    @Test("[RF-SAU-OBJETIVO-005] C02 Arquivar: o objetivo sai de Ativos e fica em Arquivados, com os registros")
+    func archiveWaitsForTheRead() async throws {
+        let w = World()
+        let session = GoalsSession()
+        let model = GoalsListModel(useCases: w.useCases, session: session)
+        await model.refresh()
+        model.skipReachedPrompt()
+        let goal = try #require(model.goals.first { $0.goalId == g.weightGoal })
+        let entries = try #require(model.data).history(of: goal).count
+        await w.gateway.setLaggingReads(2)
+        #expect(await model.archive(goal))
+        #expect(session.flash == .goalArchived(goal.title))
+        #expect(!model.goals.contains { $0.goalId == g.weightGoal })
+        model.status = .archived
+        #expect(model.goals.contains { $0.goalId == g.weightGoal })
+        #expect(try #require(model.data).history(of: goal).count == entries)
+    }
+
     @Test("[RF-SAU-OBJETIVO-005] C01 Alvo atingido: o detalhe oferece concluir logo depois de salvar, uma vez (DIV-212)")
     func reachedPromptOnDetail() async throws {
         let w = World()

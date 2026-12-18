@@ -60,10 +60,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Arquivar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-005.test.tsx` | Local (Vitest) | E4 | passou |
 | C03 Reativar | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Reativar | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005Test.kt` | Local (JVM, Gradle) | E11 | passou |
-| C03 Reativar | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-005.test.tsx` | Local (Vitest) | E4 | passou |
+| C03 Reativar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-005.test.tsx` | Local (Vitest) | E4 | passou |
 | C01 Alvo atingido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo005Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Arquivar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo005Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C03 Reativar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo005Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Alvo atingido | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (xcodebuild, simulador) | E12 | passou |
+| C02 Arquivar | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (xcodebuild, simulador) | E12 | passou |
+| C03 Reativar | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (xcodebuild, simulador) | E12 | passou |
 
 ## 2. Execuções
 
