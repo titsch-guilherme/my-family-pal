@@ -255,9 +255,14 @@ onFlowComplete:
 # atualizar, e o estado vazio não aparece.
 - tapOn: "Criar o primeiro objetivo"
 - extendedWaitUntil:
-    visible: "Entendi"
+    visible: "Entendi|Passo 1 de .*"
     timeout: 15000
-- tapOn: "Entendi"
+# A explicação de objetivo de dependente aparece só na primeira vez neste aparelho.
+- runFlow:
+    when:
+      visible: "Entendi"
+    commands:
+      - tapOn: "Entendi"
 - extendedWaitUntil:
     visible: "Novo objetivo"
     timeout: 15000
