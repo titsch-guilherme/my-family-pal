@@ -33,6 +33,8 @@ const SLUG = 'nutrition';
 const SOURCE = eventSource(SERVICE);
 /** Identity events: the projector keeps the family directory the service authorizes on (DEC-070 item 5). */
 const IDENTITY_SOURCE = eventSource('identidade-familia');
+/** Health events carry what the suggested target uses (DEC-744): the projector keeps a minimal copy per member. */
+const HEALTH_SOURCE = eventSource('saude');
 
 export class AlimentacaoStack extends Stack {
   constructor(scope: Construct, id: string, config: EnvConfig, props: AlimentacaoStackProps) {
@@ -90,11 +92,11 @@ export class AlimentacaoStack extends Stack {
     props.writeTable.grantReadData(projector);
 
     const { queue, dlq } = projectorQueue(this, prefix, projector);
-    // One rule for both sources (its own events and the identity events), so `subscribe` (one source) does not fit.
+    // One rule for the three sources (its own events, the identity events and the health events, DEC-744), so `subscribe` (one source) does not fit.
     const projectorRule = new events.Rule(this, 'NutritionEvents', {
       ruleName: `${prefix}-projector`,
       eventBus: props.bus,
-      eventPattern: { source: [SOURCE, IDENTITY_SOURCE], detailType: [{ prefix: `mfp.${SLUG}.` }, { prefix: 'mfp.family.' }] as unknown as string[] },
+      eventPattern: { source: [SOURCE, IDENTITY_SOURCE, HEALTH_SOURCE], detailType: [{ prefix: `mfp.${SLUG}.` }, { prefix: 'mfp.family.' }, { prefix: 'mfp.health.' }] as unknown as string[] },
       targets: [new targets.SqsQueue(queue)],
     });
 
