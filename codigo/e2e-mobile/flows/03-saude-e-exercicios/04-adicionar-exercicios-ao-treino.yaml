@@ -11,9 +11,11 @@ onFlowComplete:
 # na biblioteca de uma vez. Nada é simulado.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
-#   RF-SAU-EXERCICIO-001 · C05 Escolher vários para o treino
+#   RF-SAU-EXERCICIO-001 · C05 Escolher vários para o treino (Android)
 #
-# Só Android por enquanto: o iPhone roda depois da correção da DIV-211, com um build de dev da main.
+# Só Android: no iPhone os três entram no fim com 3 séries, mas o descanso de cada um fica numa folha que a
+# acessibilidade não lê (DIV-218), e numa de três rodadas os três não apareceram no treino (DIV-219). Os passos do iPhone
+# ficam prontos para quando a etiqueta `ios` voltar.
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
@@ -89,11 +91,16 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Escolher Agachamento livre"
 - hideKeyboard
-- tapOn: "Adicionar 3"
-- extendedWaitUntil:
-    visible: ".* · cerca de .* · 4 exercícios"
-    timeout: 30000
-- tapOn: ".* · cerca de .* · 4 exercícios"
+- tapOn: "Adicionar 3.*"
+# O Android volta à lista de treinos; o iPhone fica no treino.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: ".* · cerca de .* · 4 exercícios"
+          timeout: 30000
+      - tapOn: ".* · cerca de .* · 4 exercícios"
 - extendedWaitUntil:
     visible: "Cerca de .* · 4 exercícios · descanso padrão 1:30"
     timeout: 20000
@@ -106,25 +113,32 @@ onFlowComplete:
 - assertVisible:
     text: "Agachamento livre"
     below: "Remada curvada com barra"
+# As repetições e o tempo padrão de cada série variam por plataforma (DIV-217); o caso pede 3 séries.
 - assertVisible:
-    text: "3 × 60s"
+    text: "3 × .*"
     below: "Prancha"
     above: "Remada curvada com barra"
 - assertVisible:
-    text: "3 × 12"
+    text: "3 × .*"
     below: "Remada curvada com barra"
     above: "Agachamento livre"
 - assertVisible:
-    text: "3 × 12"
+    text: "3 × .*"
     below: "Agachamento livre"
 - takeScreenshot: ${PLAT}-e2e-03-04-exercicios-adicionados
-- tapOn: "Ações de Agachamento livre"
-- tapOn: "Editar séries e descanso.*"
-- extendedWaitUntil:
-    visible: "Agachamento livre · séries"
-    timeout: 10000
-- assertVisible: "Repetições da série 3"
-- assertNotVisible: "Repetições da série 4"
-- assertVisible:
-    text: "1:30"
-    below: "Descanso entre séries"
+# O descanso de cada exercício está na folha "Editar séries e descanso". No iPhone a folha não expõe o conteúdo à
+# acessibilidade (DIV-218), então a conferência é só no Android.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Ações de Agachamento livre"
+      - tapOn: "Editar séries e descanso.*"
+      - extendedWaitUntil:
+          visible: "Agachamento livre · séries"
+          timeout: 10000
+      - assertVisible: "Repetições da série 3"
+      - assertNotVisible: "Repetições da série 4"
+      - assertVisible:
+          text: "1:30"
+          below: "Descanso entre séries"
