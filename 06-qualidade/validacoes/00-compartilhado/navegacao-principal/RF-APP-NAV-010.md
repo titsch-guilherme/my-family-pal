@@ -109,7 +109,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-18 | `be9b39bcd` | Local macOS: Vitest e Chromium | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334); web: shell 133, família 178, ui-web 90, navegação 53 e teclado 16 testes; capturas `nav-*` do web a 100% com "Personalizar navegação" dentro de Preferências (DIV-331, DEC-761) |
 | E9 | 2026-12-18 | `7b10e0347` | Local macOS: Vitest e Chromium | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334); depois da main com o PR 335: web shell 133, família 178, teclado 16; capturas `nav-*` do web de novo a 95% ou mais, com a zona de perigo e a entrada Preferências do dependente (DIV-331, DEC-761) |
 | E10 | 2026-12-18 | `4624cac65` | Local macOS: Xcode, simulador de iPhone e swift test | passou | PR titsch-guilherme/my-family-pal#266; iPhone depois de trazer a main: Core 102, Família 216, capturas do 00 47 e do 02 81, Treinos 172; interface e telas hospedadas da navegação |
-| E11 | 2026-12-18 | `f166f3090` | Local (JVM, Gradle) no Mac (Robolectric e Roborazzi) | passou | Android: Personalizar navegação agora abre de dentro de Preferências (IDF-P-25); JVM do Android: 2148 testes passando |
+| E11 | 2026-12-18 | `f166f3090` | Local (JVM, Gradle) no Mac (Robolectric e Roborazzi) | passou | [PR 354](https://github.com/titsch-guilherme/my-family-pal/pull/354); Android: Personalizar navegação agora abre de dentro de Preferências (IDF-P-25); JVM do Android: 2148 testes passando |
 
 ## 3. RNF verificados junto
 

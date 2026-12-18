@@ -99,7 +99,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-18 | 35aaf1313 | Local (Vitest, command-side 178 e query-side 97 testes) | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334) |
 | E2 | 2026-12-18 | `26da0dd4a` | Local (Vitest: web-app família, conta e shell; web-navigation) e capturas no Playwright (web) | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334) |
-| E3 | 2026-12-18 | `f166f3090` | Local (JVM, Gradle) no Mac: testDebugUnitTest e testMockDebugUnitTest de todos os módulos, com as capturas do Roborazzi | passou | Android de Preferências e da zona de perigo; JVM do Android: 2148 testes passando |
+| E3 | 2026-12-18 | `f166f3090` | Local (JVM, Gradle) no Mac: testDebugUnitTest e testMockDebugUnitTest de todos os módulos, com as capturas do Roborazzi | passou | [PR 354](https://github.com/titsch-guilherme/my-family-pal/pull/354); Android de Preferências e da zona de perigo; JVM do Android: 2148 testes passando |
 
 ## 3. RNF verificados junto
 
