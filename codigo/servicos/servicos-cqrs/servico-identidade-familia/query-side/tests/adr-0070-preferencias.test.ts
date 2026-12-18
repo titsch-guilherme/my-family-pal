@@ -22,4 +22,21 @@ describe('ADR-0070 Preferências do membro (leitura)', () => {
     const unknown = await h.get({ userId: 'U-NEW', email: '', name: '' }, 'GetMyPreferences');
     expect(unknown.status).toBe(404);
   });
+
+  it('[RF-IDF-MEMBRO-011] C04 [RF-IDF-MEMBRO-012] C02 devolve o idioma e as unidades da conta, com o momento de cada um (ADR-0082)', async () => {
+    const h = await makeHarness();
+    await h.commands.familyWithMembers();
+    const units = { bodyWeight: 'kg', bodyMeasures: 'cm', trainingLoad: 'lb', food: 'metric' };
+    await h.commands.ok(PEOPLE.guilherme, 'UpdateMyPreferences', {
+      language: { value: 'pt-BR', updatedAt: '2026-12-08T11:00:00.000Z' },
+      units: { value: units, updatedAt: '2026-12-08T11:01:00.000Z' },
+    });
+    await h.sync();
+    expect(await h.read(PEOPLE.guilherme, 'GetMyPreferences')).toEqual({
+      language: { value: 'pt-BR', updatedAt: '2026-12-08T11:00:00.000Z' },
+      units: { value: units, updatedAt: '2026-12-08T11:01:00.000Z' },
+      dismissedNotices: [],
+    });
+    expect(await h.read(PEOPLE.marina, 'GetMyPreferences')).toEqual({ dismissedNotices: [] });
+  });
 });

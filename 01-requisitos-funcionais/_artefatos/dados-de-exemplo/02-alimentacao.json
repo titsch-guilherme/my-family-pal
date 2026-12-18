@@ -265,8 +265,8 @@
        "meal": "dinner",
        "recipeId": "receita-omelete-de-legumes",
        "recipeName": "Omelete de legumes",
-       "portion": 1,
-       "kcal": 410
+       "portion": 1.25,
+       "kcal": 512.5
       }
      ]
     }

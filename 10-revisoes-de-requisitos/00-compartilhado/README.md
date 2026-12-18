@@ -3,7 +3,7 @@ id: REV-APP
 status: ativo
 deriva_de: [01-requisitos-funcionais/00-compartilhado, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/00-compartilhado, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # Revisões — 00-compartilhado (`00-compartilhado`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-17T17:03:30. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-18T14:46:42. Não edite à mão._
 
-## Prontidão atual (2026-12-17)
+## Prontidão atual (2026-12-18)
 
 **18 de 18 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 

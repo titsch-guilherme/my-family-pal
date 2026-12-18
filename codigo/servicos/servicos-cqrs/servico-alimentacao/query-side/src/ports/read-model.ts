@@ -1,4 +1,5 @@
 import type { BaseFoodView, FamilyFoodView } from '../domain/food-view.ts';
+import type { MemberHealth } from '../domain/member-health.ts';
 import type { FamilyDirectory } from '../domain/members.ts';
 
 /**
@@ -75,6 +76,14 @@ export interface DirectoryStore {
   deleteDirectory(familyId: string): Promise<void>;
 }
 
+/** The minimal copy of each member's health data (DEC-744), with an optimistic version like the directory. */
+export interface HealthStore {
+  getHealth(familyId: string, memberId: string): Promise<{ health: MemberHealth; version: number } | undefined>;
+  /** Throws DirectoryConflictError when the stored version is not `expectedVersion` (undefined: must not exist). */
+  putHealth(health: MemberHealth, expectedVersion: number | undefined): Promise<void>;
+  deleteHealth(familyId: string, memberId: string): Promise<void>;
+}
+
 /** Current state an event points to, read from the service's own write table (the events stay thin, RNF-PRIV-004). */
 export interface WriteModelSource {
   getFamilyFood(familyId: string, foodId: string): Promise<FamilyFoodView | undefined>;
@@ -83,4 +92,4 @@ export interface WriteModelSource {
 }
 
 /** Everything the query side keeps in its `-read` table. */
-export type ReadModel = FoodReadModel & RecordMirror & DirectoryStore;
+export type ReadModel = FoodReadModel & RecordMirror & DirectoryStore & HealthStore;

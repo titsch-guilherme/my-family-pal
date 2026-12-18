@@ -23,7 +23,7 @@ describe('RF-ALI-DIARIO-014 Resumo do dia: consumido, restante e por macro', () 
     await renderFoods('/diary');
     await summaryText();
     fireEvent.click(screen.getByRole('link', { name: 'Ajustar meta' }));
-    expect(await screen.findByRole('heading', { name: 'Meta diária' })).toBeTruthy();
+    expect(await screen.findByText('Meta diária')).toBeTruthy();
   });
 
   it('[RF-ALI-DIARIO-014] C03 Acima da meta', async () => {

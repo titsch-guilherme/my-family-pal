@@ -4,10 +4,10 @@
   "sha": "2cf150e1",
   "itens": {
     "TELA:AdicionarAlimento": "aaba54c156d7bf5a",
-    "TELA:Alimentos": "1a879a9e38936182",
+    "TELA:Alimentos": "a2a2a6dc61c98ba4",
     "TELA:Cardapio": "c78ff9f353593f29",
-    "TELA:Diario": "e4d9a6c5bde15e5b",
-    "TELA:MetaNutricional": "0ddb98749ce4d2f0",
+    "TELA:Diario": "3f8b5c66e169616b",
+    "TELA:MetaNutricional": "da90120bae3ebd22",
     "TELA:Receitas": "5d05522a030964a2",
     "TELA:Restricoes": "625f0f885fedd256",
     "TEXTO:addFood.barcode": "68e56d91bd871124",
@@ -354,8 +354,8 @@
     "TEXTO:targets.useThis": "a75c05071018cf85",
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
-    "DADOS": "74060a958b99f6e9",
-    "ROTEIRO": "0f427459cdb3aa3b",
+    "DADOS": "a95d4fd32ef09f02",
+    "ROTEIRO": "3384e65f3c1b39e8",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
@@ -2818,6 +2818,60 @@
       "sha": "7c2c32317",
       "de": "25c1d2dd53e4f811",
       "para": "0f427459cdb3aa3b"
+    },
+    {
+      "item": "TELA:Diario",
+      "classe": "mecanica",
+      "ref": "DIV-328",
+      "em": "2026-12-18T12:31:15",
+      "sha": "fd9715169",
+      "de": "e4d9a6c5bde15e5b",
+      "para": "3f8b5c66e169616b"
+    },
+    {
+      "item": "TELA:MetaNutricional",
+      "classe": "mecanica",
+      "ref": "DIV-328",
+      "em": "2026-12-18T12:31:17",
+      "sha": "fd9715169",
+      "de": "0ddb98749ce4d2f0",
+      "para": "c79a6dafa2d92e8f"
+    },
+    {
+      "item": "TELA:Alimentos",
+      "classe": "mecanica",
+      "ref": "DIV-328",
+      "em": "2026-12-18T12:31:18",
+      "sha": "fd9715169",
+      "de": "1a879a9e38936182",
+      "para": "a2a2a6dc61c98ba4"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-328",
+      "em": "2026-12-18T12:31:19",
+      "sha": "fd9715169",
+      "de": "0f427459cdb3aa3b",
+      "para": "3384e65f3c1b39e8"
+    },
+    {
+      "item": "DADOS",
+      "classe": "mecanica",
+      "ref": "DIV-328",
+      "em": "2026-12-18T12:31:25",
+      "sha": "fd9715169",
+      "de": "74060a958b99f6e9",
+      "para": "a95d4fd32ef09f02"
+    },
+    {
+      "item": "TELA:MetaNutricional",
+      "classe": "mecanica",
+      "ref": "DIV-328",
+      "em": "2026-12-18T12:33:49",
+      "sha": "fd9715169",
+      "de": "c79a6dafa2d92e8f",
+      "para": "da90120bae3ebd22"
     }
   ]
 }
