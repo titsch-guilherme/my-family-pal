@@ -1,9 +1,11 @@
 // "Alterar registro" (RF-ALI-DIARIO-008 C01, C02): quantity, measure and meal of an entry, with the calories
 // recomputed while typing. A food entry lists the food's measures; other entries scale their frozen values.
+// A screen of its own, as the approved prototype Diario (state `editar`) draws it: back, the entry, Salvar in the dock.
 
-import { Banner, Button, Field, SelectField, Sheet } from '@mfp/ui';
-import { uiLocale } from '@mfp/web-navigation';
-import { useState } from 'react';
+import { ActionDock, Banner, Button, EmptyState, Field, Screen, SelectField, useOnlineStatus, useSnackbar } from '@mfp/ui';
+import { routes, uiLocale } from '@mfp/web-navigation';
+import { useState, type ReactNode } from 'react';
+import { useNavigate, useParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { MEALS, type DiaryEntry, type Meal } from '../../../../domain/diary.ts';
 import type { FoodDetail, Macros, Measure } from '../../../../domain/food.ts';
@@ -11,8 +13,10 @@ import { UNIVERSAL_MEASURES } from '../../../../domain/reference-names.generated
 import { commandErrorText } from '../error-text.ts';
 import { grams, num } from '../format.ts';
 import { t } from '../texts.ts';
+import { FoodBar, Loading } from '../FoodBar.tsx';
 import { useFood, useFoodAction, useFoodsContext } from '../use-foods.ts';
-import { kcal, mealName, measureLabel } from './diary-format.ts';
+import { kcal, mealName, measureLabel, timeOf } from './diary-format.ts';
+import { useDiaryParams, useFoodDiary } from './use-diary.ts';
 
 /** Measures a food is recorded in: its own, then the universal ones of its unit (grams or milliliters first). */
 export function recordableMeasures(food: Pick<FoodDetail, 'measures' | 'state'>): Measure[] {
@@ -35,9 +39,41 @@ export const parseQuantity = (text: string): number | null => {
 
 const scale = (m: Macros, k: number): Macros => ({ kcal: m.kcal * k, proteinG: m.proteinG * k, carbsG: m.carbsG * k, fatG: m.fatG * k });
 
-export function EditEntrySheet({ entry, familyId, onClose }: { readonly entry: DiaryEntry; readonly familyId: string; readonly onClose: () => void }) {
+/** Address of the "Alterar registro" screen of an entry, keeping the member and the day of the diary. */
+export const editEntryPath = (entryId: string, query: string) => `${routes.diary.root()}/entry/${encodeURIComponent(entryId)}${query}`;
+
+export function EditEntryPage() {
+  const { entryId = '' } = useParams();
+  const params = useDiaryParams();
+  const { context, memberId, date } = params;
+  const diary = useFoodDiary(context?.familyId, memberId, date);
+  const back = `${routes.diary.root()}${params.query()}`;
+  const topBar = <FoodBar title={t.diary.editEntry} back={back} />;
+  const entry = diary.data?.entries.find((e) => e.entryId === entryId);
+  if (diary.isError || (diary.data && !entry)) {
+    return (
+      <Screen centered gap={4} topBar={topBar}>
+        <EmptyState role="alert" tone="danger" title={t.common.loadError} />
+      </Screen>
+    );
+  }
+  if (!context || !entry) {
+    return (
+      <Screen centered gap={4} topBar={topBar}>
+        <Loading />
+      </Screen>
+    );
+  }
+  const nameOf = (id: string) => (id === context.memberId ? t.diary.youLower : (context.memberNames[id] ?? id));
+  return <EditEntryForm key={entry.entryId} entry={entry} familyId={context.familyId} topBar={topBar} back={back} loggedBy={t.diary.entryLoggedBy(mealName(entry.meal), nameOf(entry.recordedBy), timeOf(entry.recordedAt))} />;
+}
+
+function EditEntryForm({ entry, familyId, topBar, back, loggedBy }: { readonly entry: DiaryEntry; readonly familyId: string; readonly topBar: ReactNode; readonly back: string; readonly loggedBy: string }) {
   const gateway = useFoodsGateway();
   const context = useFoodsContext();
+  const navigate = useNavigate();
+  const snackbar = useSnackbar();
+  const online = useOnlineStatus();
   const isFood = entry.kind === 'food' && !!entry.sourceId;
   const food = useFood(isFood ? context.data : null, entry.sourceId ?? '');
   const action = useFoodAction();
@@ -56,33 +92,37 @@ export function EditEntrySheet({ entry, familyId, onClose }: { readonly entry: D
   }
 
   const save = async () => {
+    // RN-ALI-DIARIO-019: without connection the entry stays as it is.
+    if (!online) return snackbar({ text: t.data.offlineAction });
     const changes = {
       ...(meal !== entry.meal ? { meal } : {}),
       ...(hasQuantity && q !== null && q !== entry.quantity ? { quantity: q } : {}),
       ...(measureId && measureId !== entry.measureId ? { measureId } : {}),
     };
-    if (Object.keys(changes).length === 0) return onClose();
+    if (Object.keys(changes).length === 0) return void navigate(back);
     const done = await action.run(async () => {
       await gateway.updateDiaryEntry(familyId, entry.entryId, changes);
       return true;
     });
-    if (done) onClose();
+    if (done) void navigate(back);
   };
 
   return (
-    <Sheet
-      open
-      title={entry.name}
-      onClose={onClose}
-      closeLabel={t.common.close}
-      dismissible={!action.busy}
-      actions={
-        <Button block busy={action.busy} disabled={hasQuantity && q === null} onClick={() => void save()}>
-          {t.common.save}
-        </Button>
+    <Screen
+      centered
+      gap={4}
+      topBar={topBar}
+      dock={
+        <ActionDock className="mfp-nutri-action-dock">
+          <Button busy={action.busy} disabled={hasQuantity && q === null} onClick={() => void save()}>
+            {t.common.save}
+          </Button>
+        </ActionDock>
       }
     >
-      <div className="mfp-nutri-stack" style={{ padding: '0 16px 8px' }}>
+      <section className="mfp-nutri-panel" aria-labelledby="edit-entry-name">
+        <h2 id="edit-entry-name">{entry.name}</h2>
+        <p className="mfp-nutri-note">{loggedBy}</p>
         {hasQuantity ? (
           <div className="mfp-nutri-qty">
             <Field label={t.diary.quantity} inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} error={q === null ? t.addFood.quantityInvalid : undefined} />
@@ -104,7 +144,7 @@ export function EditEntrySheet({ entry, familyId, onClose }: { readonly entry: D
             {commandErrorText(action.error)}
           </Banner>
         ) : null}
-      </div>
-    </Sheet>
+      </section>
+    </Screen>
   );
 }

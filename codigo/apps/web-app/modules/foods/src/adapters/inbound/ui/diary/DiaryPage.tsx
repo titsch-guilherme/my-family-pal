@@ -30,12 +30,12 @@ import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { MEALS, addDays, type DiaryEntry, type FoodDiary, type LogItem, type Meal, type PlannedMeal } from '../../../../domain/diary.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
-import { BackIcon, MoreIcon } from '../icons.tsx';
+import { BackIcon, EditIcon, HeartIcon, InfoIcon, MoreIcon, TrashIcon } from '../icons.tsx';
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
 import { CopyMealSheet } from './CopyMealSheet.tsx';
 import { dayTitle, entryMeta, kcal, macroLines, macroPercent, mealName, plannedMeta, plannedPortion, summaryNumbers, timeOf, warningNote } from './diary-format.ts';
-import { EditEntrySheet } from './EditEntrySheet.tsx';
+import { editEntryPath } from './EditEntryPage.tsx';
 import { useDiaryParams, useFoodDiary, useQuickItems, type DiaryParams } from './use-diary.ts';
 
 const NextIcon = () => (
@@ -118,7 +118,6 @@ export function DiaryPage() {
   const [addOpen, setAddOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [itemOpen, setItemOpen] = useState<DiaryEntry | null>(null);
-  const [editing, setEditing] = useState<DiaryEntry | null>(null);
   const [copyTo, setCopyTo] = useState<Meal | null>(null);
   const dateInput = useRef<HTMLInputElement>(null);
   // RN-ALI-DIARIO-019: offline the diary is read only, with the days already on this device; changing it says so and
@@ -301,30 +300,27 @@ export function DiaryPage() {
         <li>
           <ListItem
             as="button"
+            leading={<EditIcon />}
             title={itemOpen.kind === 'quick' || !itemOpen.sourceId ? t.diary.editEntry : t.diary.editEntryHint}
-            meta={t.diary.entryLoggedBy(mealName(itemOpen.meal), nameOf(itemOpen.recordedBy), timeOf(itemOpen.recordedAt))}
-            onClick={whenOnline(() => {
-              setEditing(itemOpen);
-              setItemOpen(null);
-            })}
+            onClick={whenOnline(() => void navigate(editEntryPath(itemOpen.entryId, params.query())))}
           />
         </li>
         {itemOpen.kind === 'food' && itemOpen.sourceId ? (
           <li>
-            <ListItem as="button" title={t.diary.viewFood} onClick={() => void navigate(routes.foods.food(itemOpen.sourceId!))} />
+            <ListItem as="button" leading={<InfoIcon />} title={t.diary.viewFood} onClick={() => void navigate(routes.foods.food(itemOpen.sourceId!))} />
           </li>
         ) : null}
         {itemOpen.sourceId ? (
           <li>
             {favorites.has(`${itemOpen.kind === 'food' ? 'food' : 'recipe'}#${itemOpen.sourceId}`) ? (
-              <ListItem as="button" title={t.nutrition.unmarkFavorite} onClick={whenOnline(() => void toggleFavorite(itemOpen, false))} />
+              <ListItem as="button" leading={<HeartIcon />} title={t.nutrition.unmarkFavorite} onClick={whenOnline(() => void toggleFavorite(itemOpen, false))} />
             ) : (
-              <ListItem as="button" title={t.nutrition.markFavorite} onClick={whenOnline(() => void toggleFavorite(itemOpen, true))} />
+              <ListItem as="button" leading={<HeartIcon />} title={t.nutrition.markFavorite} onClick={whenOnline(() => void toggleFavorite(itemOpen, true))} />
             )}
           </li>
         ) : null}
         <li>
-          <ListItem as="button" title={t.diary.remove} style={{ color: 'var(--mfp-danger-fg)' }} onClick={whenOnline(() => void remove(itemOpen))} />
+          <ListItem as="button" leading={<TrashIcon />} title={t.diary.remove} style={{ color: 'var(--mfp-danger-fg)' }} onClick={whenOnline(() => void remove(itemOpen))} />
         </li>
       </ul>
     </Sheet>
@@ -394,7 +390,6 @@ export function DiaryPage() {
           {addSheet}
           {moreSheet}
           {itemSheet}
-          {editing ? <EditEntrySheet entry={editing} familyId={context.familyId} onClose={() => setEditing(null)} /> : null}
           {copyTo ? <CopyMealSheet familyId={context.familyId} memberId={memberId} toDate={date} toMeal={copyTo} today={today} onClose={() => setCopyTo(null)} /> : null}
         </>
       }
