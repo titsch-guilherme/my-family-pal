@@ -52,17 +52,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Gráfico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Gráfico | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002Test.kt` | Local (JVM, Gradle) | E11 | passou |
-| C01 Gráfico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-002.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Gráfico | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002Test.kt` | Local (JVM, Gradle) | E13 | passou |
+| C01 Gráfico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-002.test.tsx` | Local (Vitest) | E13 | passou |
 | C02 Lista | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Lista | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002Test.kt` | Local (JVM, Gradle) | E11 | passou |
-| C02 Lista | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-002.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Lista | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002Test.kt` | Local (JVM, Gradle) | E13 | passou |
+| C02 Lista | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-002.test.tsx` | Local (Vitest) | E13 | passou |
 | C03 Poucos dados | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Poucos dados | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002Test.kt` | Local (JVM, Gradle) | E11 | passou |
-| C01 Gráfico | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002ScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C02 Lista | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002ScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C03 Poucos dados | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002ScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C03 Poucos dados | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-002.test.tsx` | Local (Vitest) | E4 | passou |
+| C03 Poucos dados | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002Test.kt` | Local (JVM, Gradle) | E13 | passou |
+| C01 Gráfico | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002ScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C02 Lista | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002ScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C03 Poucos dados | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002ScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C03 Poucos dados | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-002.test.tsx` | Local (Vitest) | E13 | passou |
 | C01 Gráfico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso002Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso002Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C03 Poucos dados | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso002Tests.swift` | Local (swift test, macOS) | E3 | passou |
@@ -85,6 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E11 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E12 | 2026-12-17 | `ee0a1db28` | Local (JVM, Gradle) | passou | branch claude/modulo-03-objetivos-medidas-android (testes de tela de Objetivos e Medidas) |
+| E13 | 2026-12-18 | `d47c12ac3` | Local macOS: JVM (Gradle) e Vitest/Chromium | passou | branch claude/modulo-03-objetivos-medidas-android: app-android unit-jvm 743, web-app goals 104, workouts 248, ui-web 88 |
 
 ## 3. RNF verificados junto
 

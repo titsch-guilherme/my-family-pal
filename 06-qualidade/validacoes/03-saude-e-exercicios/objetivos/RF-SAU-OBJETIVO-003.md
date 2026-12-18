@@ -54,17 +54,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Andamento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Andamento | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003Test.kt` | Local (JVM, Gradle) | E11 | passou |
-| C01 Andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-003.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Andamento | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003Test.kt` | Local (JVM, Gradle) | E13 | passou |
+| C01 Andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-003.test.tsx` | Local (Vitest) | E13 | passou |
 | C02 Alvo ultrapassado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Alvo ultrapassado | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003Test.kt` | Local (JVM, Gradle) | E11 | passou |
-| C02 Alvo ultrapassado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-003.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Alvo ultrapassado | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003Test.kt` | Local (JVM, Gradle) | E13 | passou |
+| C02 Alvo ultrapassado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-003.test.tsx` | Local (Vitest) | E13 | passou |
 | C03 Prazo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Prazo | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003Test.kt` | Local (JVM, Gradle) | E11 | passou |
-| C01 Andamento | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003ScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C02 Alvo ultrapassado | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003ScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C03 Prazo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003ScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C03 Prazo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-003.test.tsx` | Local (Vitest) | E4 | passou |
+| C03 Prazo | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003Test.kt` | Local (JVM, Gradle) | E13 | passou |
+| C01 Andamento | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003ScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C02 Alvo ultrapassado | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003ScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C03 Prazo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003ScreenTest.kt` | Local (JVM, Gradle) | E13 | passou |
+| C03 Prazo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-003.test.tsx` | Local (Vitest) | E13 | passou |
 | C01 Andamento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo003Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Alvo ultrapassado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo003Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C03 Prazo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo003Tests.swift` | Local (swift test, macOS) | E3 | passou |
@@ -87,6 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E11 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E12 | 2026-12-17 | `ee0a1db28` | Local (JVM, Gradle) | passou | branch claude/modulo-03-objetivos-medidas-android (testes de tela de Objetivos e Medidas) |
+| E13 | 2026-12-18 | `d47c12ac3` | Local macOS: JVM (Gradle) e Vitest/Chromium | passou | branch claude/modulo-03-objetivos-medidas-android: app-android unit-jvm 743, web-app goals 104, workouts 248, ui-web 88 |
 
 ## 3. RNF verificados junto
 
