@@ -98,7 +98,7 @@ public struct GoalsRootView: View {
             }
         case .goal, .measure:
             if let progress {
-                ProgressDetailView(model: progress, sectionNav: sectionNav, onBack: pop,
+                ProgressDetailView(model: progress, sectionNav: sectionNav, onBack: pop, onMore: { _ in },
                                    onCreateGoal: { push(.create($0)) }) { action, g in
                     switch action {
                     case .edit: push(.edit(g.goalId))

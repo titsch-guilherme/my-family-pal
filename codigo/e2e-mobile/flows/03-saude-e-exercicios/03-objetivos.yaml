@@ -139,7 +139,8 @@ onFlowComplete:
 - waitForAnimationToEnd
 - tapOn:
     point: "50%,63%"
-- inputText: "78"
+- eraseText: 10
+- inputText: "78,0"
 - waitForAnimationToEnd
 - repeat:
     times: 2
@@ -167,12 +168,13 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Mais ações"
     timeout: 20000
-- tapOn: "Mais ações"
-- extendedWaitUntil:
-    visible: "Reativar"
-    timeout: 10000
 - assertVisible: "Atual, 78,0 kg"
-- tapOn: "Reativar"
+- tapOn: "Mais ações"
+- waitForAnimationToEnd
+# A folha não expõe os itens à acessibilidade: "Reativar" é o segundo item, tocado pela posição.
+- takeScreenshot: ${PLAT}-e2e-03-03-mais-acoes-concluido
+- tapOn:
+    point: "50%,83%"
 - waitForAnimationToEnd
 - tapOn: "Voltar"
 - extendedWaitUntil:
