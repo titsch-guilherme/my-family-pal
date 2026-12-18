@@ -173,6 +173,14 @@ export function TargetsPage() {
             </ul>
           </div>
         ) : null}
+        {/* RF-ALI-MACRO-005: the responsible adult also removes a dependent's target. */}
+        {!params.self && params.member?.kind === 'dependent' ? (
+          <ul className="mfp-list">
+            <li>
+              <ListItem as="button" className="mfp-nutri-danger-row" title={t.targets.remove} onClick={() => setRemoveOpen(true)} />
+            </li>
+          </ul>
+        ) : null}
       </div>
       {action.error ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}
     </Screen>
@@ -325,6 +333,8 @@ export function TargetsEditPage() {
       )}
         {/* RN-ALI-MACRO-004: the app never suggests a dependent's target (prototype MetaNutricional `dependente`). */}
         {params.member?.kind === 'dependent' && !params.self ? <p className="mfp-nutri-note">{t.targets.dependentNoSuggestion}</p> : null}
+        {/* RN-ALI-MACRO-004: the notice shows on the first definition and on every edit (DIV-327). */}
+        <p className="mfp-nutri-note">{t.targets.healthNotice}</p>
       </div>
       {action.error ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}
     </Screen>

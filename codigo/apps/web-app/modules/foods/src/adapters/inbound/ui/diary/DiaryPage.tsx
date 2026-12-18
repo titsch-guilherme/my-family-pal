@@ -31,7 +31,6 @@ import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
 import { CopyMealSheet } from './CopyMealSheet.tsx';
 import { dayTitle, entryMeta, kcal, macroLines, macroPercent, mealName, plannedMeta, plannedPortion, summaryNumbers, timeOf, warningNote } from './diary-format.ts';
-import { EditEntrySheet } from './EditEntrySheet.tsx';
 import { MemberChips } from './MemberChips.tsx';
 
 /** Calendar of the plan notice (prototype Diario `futuro`). */
@@ -76,6 +75,7 @@ export function DaySummary({ diary, params }: { readonly diary: FoodDiary; reado
         macros={macros}
         action={
           <Link to={targetsLink} className={energySummaryActionClass('text')}>
+            <ButtonIcon d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" />
             {t.diary.adjustTarget}
           </Link>
         }
@@ -112,6 +112,7 @@ export function DaySummary({ diary, params }: { readonly diary: FoodDiary; reado
       macros={macros}
       action={
         <Link to={targetsLink} className={energySummaryActionClass('text')}>
+          <ButtonIcon d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" />
           {t.diary.adjustTarget}
         </Link>
       }
@@ -138,7 +139,6 @@ export function DiaryPage() {
   const [addOpen, setAddOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [itemOpen, setItemOpen] = useState<DiaryEntry | null>(null);
-  const [editing, setEditing] = useState<DiaryEntry | null>(null);
   const [copyTo, setCopyTo] = useState<Meal | null>(null);
   const dateInput = useRef<HTMLInputElement>(null);
 
@@ -181,7 +181,6 @@ export function DiaryPage() {
 
   const d = diary.data;
   const memberName = params.self ? t.nutrition.you : (params.member?.displayName ?? '');
-  const nameOf = (id: string) => (id === context.memberId ? t.diary.youLower : (context.memberNames[id] ?? id));
   const future = date > today;
   const canLog = !future && date <= addDays(today, 1);
   const day = dayTitle(date, today);
@@ -301,11 +300,7 @@ export function DiaryPage() {
           <ListItem
             as="button"
             title={itemOpen.kind === 'quick' || !itemOpen.sourceId ? t.diary.editEntry : t.diary.editEntryHint}
-            meta={t.diary.entryLoggedBy(mealName(itemOpen.meal), nameOf(itemOpen.recordedBy), timeOf(itemOpen.recordedAt))}
-            onClick={() => {
-              setEditing(itemOpen);
-              setItemOpen(null);
-            }}
+            onClick={() => void navigate(`${routes.diary.root()}/entry/${encodeURIComponent(itemOpen.entryId)}${params.query()}`)}
           />
         </li>
         {itemOpen.kind === 'food' && itemOpen.sourceId ? (
@@ -393,7 +388,6 @@ export function DiaryPage() {
           {addSheet}
           {moreSheet}
           {itemSheet}
-          {editing ? <EditEntrySheet entry={editing} familyId={context.familyId} onClose={() => setEditing(null)} /> : null}
           {copyTo ? <CopyMealSheet familyId={context.familyId} memberId={memberId} toDate={date} toMeal={copyTo} today={today} onClose={() => setCopyTo(null)} /> : null}
         </>
       }

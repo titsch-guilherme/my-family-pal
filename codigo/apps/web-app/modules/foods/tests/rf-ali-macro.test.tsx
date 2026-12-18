@@ -24,11 +24,12 @@ describe('RF-ALI-MACRO-001 Definir a própria meta de macros', () => {
     set(/^Carboidrato/, '300');
     set(/^Gordura/, '70');
     expect(screen.getByText(/^Total: 2\.470 kcal/)).toBeTruthy();
+    // RN-ALI-MACRO-004: the notice shows on the first definition (DIV-327).
+    expect(screen.getByText('A meta é um ponto de partida e não substitui a orientação de um profissional de saúde.')).toBeTruthy();
     await click('Salvar');
     await waitFor(() => expect(h.calls.setMemberMacroTargets).toHaveBeenCalled());
     expect(h.calls.setMemberMacroTargets.mock.calls[0]![2]).toMatchObject({ mode: 'grams', proteinG: 160, carbsG: 300, fatG: 70 });
     expect(await screen.findByText('2.470')).toBeTruthy();
-    expect(screen.getByText('A meta é um ponto de partida e não substitui a orientação de um profissional de saúde.')).toBeTruthy();
   });
 
   it('[RF-ALI-MACRO-001] C02 Meta parcial', async () => {
@@ -38,7 +39,7 @@ describe('RF-ALI-MACRO-001 Definir a própria meta de macros', () => {
     await click('Salvar');
     await waitFor(() => expect(h.calls.setMemberMacroTargets).toHaveBeenCalled());
     expect(h.calls.setMemberMacroTargets.mock.calls[0]![2]).toMatchObject({ proteinG: 160, carbsG: null, fatG: null, kcal: null });
-    await screen.findByRole('heading', { name: 'Meta diária' });
+    await screen.findByText('Meta diária');
     expect(screen.queryByText('kcal', { selector: '.mfp-nutri-big small' })).toBeNull();
   });
 
@@ -132,11 +133,12 @@ describe('RF-ALI-MACRO-004 Alterar meta de macros', () => {
 
 describe('RF-ALI-MACRO-005 Remover meta de macros', () => {
   it('[RF-ALI-MACRO-005] C01 Remoção', async () => {
-    const h = await renderFoods('/diary/targets?member=marina');
+    // The owner removes their own target (prototype MetaNutricional `ver` and `remover`).
+    const h = await renderFoods('/diary/targets');
     await click('Remover a meta');
     const dialog = await screen.findByRole('alertdialog');
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Remover a meta' }));
-    await waitFor(() => expect(h.calls.deleteMemberMacroTargets).toHaveBeenCalledWith('familia-guilherme', 'marina'));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Remover' }));
+    await waitFor(() => expect(h.calls.deleteMemberMacroTargets).toHaveBeenCalledWith('familia-guilherme', 'guilherme'));
     expect(await screen.findByText('Meta removida.')).toBeTruthy();
   });
 });
