@@ -17,6 +17,7 @@ import {
   Sheet,
   energySummaryActionClass,
   useSnackbar,
+  useOnlineStatus,
 } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { DestinationSectionNav } from '@mfp/web-navigation/react';
@@ -136,6 +137,7 @@ export function DiaryPage() {
   const action = useFoodAction();
   const diary = useFoodDiary(context?.familyId, memberId, date);
   const quick = useQuickItems(context?.familyId, memberId);
+  const online = useOnlineStatus();
   const [addOpen, setAddOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [itemOpen, setItemOpen] = useState<DiaryEntry | null>(null);
@@ -405,6 +407,7 @@ export function DiaryPage() {
       <DestinationSectionNav className="mfp-nutri-sections" />
       <MemberChips context={context} memberId={memberId} onPick={(m) => go({ member: m })} />
       {!params.self && params.member ? <Banner tone="info">{params.member.kind === 'dependent' ? t.diary.dependentBanner(params.member.displayName) : t.diary.otherAdultBanner(params.member.displayName)}</Banner> : null}
+      {online ? null : <Banner tone="warning">{t.diary.offlineBanner}</Banner>}
       <div className="mfp-nutri-day">
         <IconButton label={t.diary.previousDay} onClick={() => go({ date: addDays(date, -1) })}>
           <BackIcon />
