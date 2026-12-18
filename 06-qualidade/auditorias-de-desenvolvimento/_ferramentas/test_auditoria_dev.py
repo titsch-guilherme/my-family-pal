@@ -574,6 +574,86 @@ class CapturaVelhaTest(unittest.TestCase):
                 ad._mudou_desde.cache_clear()
 
 
+class CapturaDoPrTest(unittest.TestCase):
+    """DEC-731: in the code gate a capture grows old only with what the PR itself changed after it, not with the base it brought."""
+
+    def setUp(self):
+        self.antes = ad.R
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = self.tmp.name
+        ad._mudou_desde.cache_clear()
+        ad._mudou_no_pr.cache_clear()
+
+    def tearDown(self):
+        ad.R = self.antes
+        ad.BASE_DO_PR = None
+        ad._mudou_desde.cache_clear()
+        ad._mudou_no_pr.cache_clear()
+        self.tmp.cleanup()
+
+    def git(self, *a):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *a], cwd=self.dir, check=True,
+                              capture_output=True, text=True).stdout.strip()
+
+    def escrever(self, rel, texto):
+        os.makedirs(os.path.join(self.dir, os.path.dirname(rel)), exist_ok=True)
+        Path(self.dir, rel).write_text(texto)
+
+    def commit(self, msg):
+        self.git("add", ".")
+        self.git("commit", "-qm", msg)
+        return self.git("rev-parse", "HEAD")
+
+    def preparar(self):
+        """main: a and b; the PR changes a and captures; main changes b and is merged into the PR."""
+        self.git("init", "-q", "-b", "main")
+        self.escrever("app/a/x.ts", "1")
+        self.escrever("app/b/y.ts", "1")
+        self.commit("base")
+        self.git("checkout", "-qb", "pr")
+        self.escrever("app/a/x.ts", "2")
+        captura = self.commit("pr changes a")
+        self.git("checkout", "-q", "main")
+        self.escrever("app/b/y.ts", "2")
+        self.commit("main changes b")
+        self.git("checkout", "-q", "pr")
+        self.git("merge", "-q", "--no-edit", "main")
+        ad.R = self.dir
+        ad.BASE_DO_PR = self.git("merge-base", "main", "HEAD")
+        return captura
+
+    def test_bringing_the_base_does_not_age_the_capture(self):
+        captura = self.preparar()
+        self.assertTrue(ad.mudou_desde(captura, ["app"]))
+        self.assertFalse(ad.captura_velha(captura, ["app"]))
+
+    def test_a_change_of_the_pr_after_the_capture_ages_it(self):
+        captura = self.preparar()
+        self.escrever("app/a/x.ts", "3")
+        self.assertTrue(ad.captura_velha(captura, ["app"]))
+
+    def test_the_quality_gate_still_charges_every_change(self):
+        captura = self.preparar()
+        ad.BASE_DO_PR = None
+        self.assertTrue(ad.captura_velha(captura, ["app"]))
+
+    def test_an_unknown_capture_commit_is_old(self):
+        self.preparar()
+        self.assertTrue(ad.captura_velha("0" * 40, ["app"]))
+
+    def test_the_size_counts_only_the_product_code_and_the_merges_are_told_apart(self):
+        self.preparar()
+        base = ad.BASE_DO_PR
+        self.assertEqual(ad.tamanho_do_pr(base, ["app/a/x.ts"]), 2)
+        self.assertEqual(ad.merges_do_pr("main", base), (1, 0))
+        self.git("checkout", "-qb", "outra", "main")
+        self.escrever("app/c/z.ts", "1")
+        self.commit("other branch")
+        self.git("checkout", "-q", "pr")
+        self.git("merge", "-q", "--no-edit", "outra")
+        self.assertEqual(ad.merges_do_pr("main", base), (1, 1))
+
+
 class ItensMudadosPeloPrTest(unittest.TestCase):
     ITENS = ["DADOS", "ROTEIRO", "TELA:Chat", "TELA:Saiu", "TEXTO:a.b", "TEXTO:a.c", "TEXTO:a.novo"]
 

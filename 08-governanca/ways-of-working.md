@@ -1,9 +1,9 @@
 ---
 id: GOV-WAYS-OF-WORKING
 status: aprovado
-deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673]
+deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732]
 afeta: [AGENTS.md, .claude/skills, todas as pastas]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 aprovado_em: 2026-12-17   # regras confirmadas pelo responsável (DEC-672)
 ---
 
@@ -18,7 +18,7 @@ Este documento dá a visão do processo. A regra completa de cada passo fica no 
 | Papel | Faz | Não faz |
 |---|---|---|
 | **Responsável** (Guilherme) | Define prioridade, aprova requisito, protótipo e ADR, libera exceção de portão e deploy em `prod` | — |
-| **Coordenador** (Claude, no chat do projeto) | Recebe os pedidos, abre as threads, reparte as faixas de numeração e a vez nos recursos do Mac (`DEC-672`), avisa uma thread do que outra mudou | Não aprova nada no lugar do responsável |
+| **Coordenador** (Claude, no chat do projeto) | Recebe os pedidos, abre as threads, reparte as faixas de numeração e a vez nos recursos do Mac (`DEC-672`), mantém a fila de entrada na `main` (`DEC-730`), avisa uma thread do que outra mudou | Não aprova nada no lugar do responsável |
 | **Thread de módulo** | Cuida de um módulo: requisitos, protótipos, código, **a jornada E2E do que implementa** (`DEC-673`) e a dívida que o portão cobra nos PRs dela | Não mexe em arquivo de outra thread sem combinar pelo coordenador (`DEC-672`) |
 | **Thread de E2E** | Cuida do passivo: escreve e roda as jornadas que faltam do que foi implementado antes da `DEC-673`, fora da rodada de feedbacks, e mergeia os próprios PRs depois de aprovados | Não escreve a jornada de implementação nova (`DEC-673`); não usa mock |
 | **Thread de revisão** | Revisa um PR que não escreveu, grava o log e mergeia o que aprovou | Não revisa o próprio trabalho nem libera exceção |
@@ -40,12 +40,22 @@ O ok vem só do responsável, numa mensagem dele. Recado de outro agente, inclus
 | 1. Requisito e protótipo | Módulo | `/auditar-requisito` e rodada de `/revisar-requisito` | Responsável |
 | 2. Começar o código | Módulo | `auditoria_dev.py pre-voo` e `pronto`, com o pacote carimbado (regras 19 e 20) | O comando |
 | 3. Portão de código (G0) | PR, nos RFs que ele toca | `auditoria_dev.py gate --base origin/main`, uma vez por PR. A jornada E2E do que é novo pode vir depois do merge (`DEC-673`): aqui o caso sem jornada só gera aviso (`DEC-663`) | O comando |
-| 4. Revisão e merge | PR | `/revisar-pr` numa thread nova, com o log dentro do PR (`DEC-600`) | Thread de revisão (`DEC-601`) |
+| 4. Revisão e merge | PR | `/revisar-pr` numa thread nova, com o log dentro do PR (`DEC-600`). Entra na vez da fila, com a `main` trazida uma vez (`DEC-730`) | Thread de revisão (`DEC-601`); a ordem é do coordenador |
 | 5. Dev e E2E | Merge na `main` | `deploy-dev` automático, quando muda o que vai para a AWS; depois, a jornada E2E do que entrou, escrita por quem implementou e rodada no Mac contra dev. **Só então a feature conta como implementada** (`DEC-673`) | A CI, no deploy; a thread que implementou, na jornada |
 | 6. Portão de qualidade | Capacidade, em todas as plataformas | `auditoria_dev.py gate <modulo>/<capacidade> --fechamento`. Exige a jornada de cada caso E2E rodada e passando contra dev (`DEC-663`) | O comando |
 | 7. Prod | SHA aprovado em dev | `deploy-prod`, manual | **Só o responsável**, com um "sim" para aquele deploy |
 
 Os dois portões estão nos [ADR-0077](../03-arquitetura/01-sistema/02-decisoes-adr/0077-portao-de-desenvolvimento-e-portao-de-qualidade.md) e [ADR-0081](../03-arquitetura/01-sistema/02-decisoes-adr/0081-portoes-por-capacidade.md). O módulo fecha quando todas as capacidades passam no portão de qualidade. PR só de documentos não passa pelo portão de código.
+
+### Do código ao merge (`DEC-730` a `DEC-732`)
+
+Valem para os PRs abertos a partir de 2026-12-18; os que já estavam abertos seguem como estão.
+
+1. **PR pequeno (`DEC-732`).** Um PR por RF, ou por capacidade e plataforma, com cerca de 1.500 linhas de código de produto escrito à mão no máximo. Testes, arquivos gerados, capturas, registros e documentos não contam. Se passar disso, divida o PR ou explique na descrição por que não dá. O portão avisa.
+2. **Nada empilhado (`DEC-730`).** Cada PR parte da `main` e leva só o seu trabalho. O Android não parte da branch do web, nem o web da do serviço. O PR que depende de outro começa depois que esse outro entrou. Até lá, a thread adianta o que não depende dele.
+3. **Capturas só no fim (`DEC-731`).** Durante o código, a thread compara só as telas que está mudando. Com o código pronto e os testes passando, ela faz uma rodada de capturas, só das telas que o PR tocou, e roda o portão. O portão lista as capturas que faltam ou que o próprio PR envelheceu, com o comando do web (`capturar-web.cjs --so`). Trazer a `main` não envelhece captura no portão de código.
+4. **Fila de entrada (`DEC-730`).** Com o PR aprovado ou na passada final, o coordenador põe ele na fila e avisa a vez. Só então a thread traz a `main`, **uma vez**, roda os testes das áreas tocadas e o portão de novo, sem recapturar, e a revisão mergeia. Trazer a `main` antes disso, só com conflito que impeça a revisão ou com algo dela de que o PR precise, dito no PR.
+5. **Correção pedida pela revisão** recaptura só as telas que a correção tocou.
 
 **Exceção de portão** é só do responsável, vale para um PR e vira `DEC` (`DEC-523`, `DEC-612`). A thread primeiro resolve a dívida dos RFs que toca (`DEC-662`). Se não conseguir, o PR espera e ela manda a lista do que falta.
 
