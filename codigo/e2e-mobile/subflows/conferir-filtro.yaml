@@ -1,0 +1,38 @@
+appId: ${APP_ID}
+name: conferir um filtro em chip
+---
+# Confere se o chip de filtro FILTRO está marcado (MARCADO "true") ou não ("false"). O Android expõe o chip como
+# marcável (checked) com o texto num filho; o iOS, como botão selecionado com o próprio texto.
+# Desmarcado é "nenhum chip FILTRO marcado": no iOS o rótulo dentro do botão também tem o texto e nunca é selecionado.
+- runFlow:
+    when:
+      platform: Android
+      true: ${MARCADO == "true"}
+    commands:
+      - assertVisible:
+          containsChild: ${FILTRO}
+          checked: true
+- runFlow:
+    when:
+      platform: Android
+      true: ${MARCADO == "false"}
+    commands:
+      - assertNotVisible:
+          containsChild: ${FILTRO}
+          checked: true
+- runFlow:
+    when:
+      platform: iOS
+      true: ${MARCADO == "true"}
+    commands:
+      - assertVisible:
+          text: ${FILTRO}
+          selected: true
+- runFlow:
+    when:
+      platform: iOS
+      true: ${MARCADO == "false"}
+    commands:
+      - assertNotVisible:
+          text: ${FILTRO}
+          selected: true
