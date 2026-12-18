@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { createFakeRecipesGateway } from '../src/adapters/outbound/fake-recipes-gateway.ts';
+import { createFakeRecipesGateway, createFakeRecipesState } from '../src/adapters/outbound/fake-recipes-gateway.ts';
 import { button, cardTitles, CURRY, renderRecipes, words } from './harness.tsx';
 
 describe('RF-ALI-RECEITA-001 Listar e buscar receitas da família', () => {
@@ -40,5 +40,21 @@ describe('RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem', (
     await createFakeRecipesGateway(state).createRecipe('f-1', { name: 'Sopa de abóbora', servings: 4, meals: ['dinner'], ingredients: curry!.ingredients.flatMap(({ foodId, measureId, quantity }) => (measureId ? [{ foodId, measureId, quantity }] : [])) });
     await renderRecipes('/recipes', { state });
     expect(await screen.findByText('Sopa de abóbora')).toBeTruthy();
+  });
+});
+
+describe('RF-ALI-RECEITA-001 erro da busca (DIV-326)', () => {
+  it('[RF-ALI-RECEITA-001] um erro da busca aparece no lugar da lista e a busca fica à mão', async () => {
+    const failed = { current: true };
+    const state = createFakeRecipesState();
+    const fake = createFakeRecipesGateway(state);
+    await renderRecipes('/recipes', { state, gateway: { searchRecipes: (familyId, params, call) => (failed.current ? Promise.reject(new Error('offline')) : fake.searchRecipes(familyId, params, call)) } });
+    expect(await screen.findByRole('alert')).toBeTruthy();
+    expect(screen.getByText('Não foi possível carregar')).toBeTruthy();
+    const field = screen.getByRole('searchbox', { name: 'Buscar receita' });
+    failed.current = false;
+    fireEvent.change(field, { target: { value: 'curry' } });
+    expect(await screen.findByText('Frango ao curry com arroz')).toBeTruthy();
+    await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
   });
 });
