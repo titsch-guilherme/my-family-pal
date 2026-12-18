@@ -214,4 +214,16 @@ import Testing
         #expect(r.section(of: .nutrition) == .diary)
         #expect(r.nutritionEntry == .memberTargets(memberId: "marina"))
     }
+
+    @Test("[RF-APP-NAV-010] C04 Preferências opens over the own profile, and from elsewhere as the Family root's next screen")
+    func preferencesRoute() {
+        let r = router()
+        r.go(to: .familyMember(id: "m-guilherme"))
+        r.go(to: .familyPreferences)
+        #expect(r.selectedTab == .family && r.familyPath == [.familyMember(id: "m-guilherme"), .familyPreferences])
+        r.go(to: .home)
+        r.go(to: .familyPreferences)
+        #expect(r.selectedTab == .family && r.familyPath == [.familyPreferences])
+        #expect(Tab.of(.familyPreferences) == .family)
+    }
 }

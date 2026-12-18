@@ -10,6 +10,7 @@ struct FamilyRootView: View {
     let module: FamilyModule
     @Binding var path: [Route]
     let navigator: any Navigator
+    let preferences: MemberPreferencesStore
     @State private var wide = false
     /// One About model for the hub and its screens while they are open (the license list is read once).
     @State private var about = AboutCache()
@@ -29,7 +30,8 @@ struct FamilyRootView: View {
         Group {
             if wide {
                 FamilyWideView(list: module.listModel(), path: $path, makeMember: module.memberModel, makeAdd: module.addModel,
-                               makeAbout: module.aboutModel, legal: module.legal, navigator: navigator)
+                               makeAbout: module.aboutModel, legal: module.legal, navigator: navigator,
+                               makePreferences: { PreferencesView(model: module.preferencesModel(), preferences: preferences, navigator: navigator, onBack: $0) })
             } else {
                 NavigationStack(path: $path) {
                     FamilyListView(model: module.listModel(), navigator: navigator)
@@ -41,6 +43,8 @@ struct FamilyRootView: View {
                                 AddMemberView(model: module.addModel(), legal: module.legal) { id in path = [.familyMember(id: id)] }
                             case .familyAbout, .familyAboutFaq, .familyAboutLicenses, .familyAboutLicense:
                                 aboutDestination(route, model: aboutModel(), navigator: navigator)
+                            case .familyPreferences:
+                                PreferencesView(model: module.preferencesModel(), preferences: preferences, navigator: navigator)
                             default:
                                 EmptyView()
                             }
@@ -64,6 +68,8 @@ struct FamilyWideView: View {
     var makeAbout: (() -> AboutModel)? = nil
     let legal: LegalLinks
     let navigator: any Navigator
+    /// Preferências in the detail pane, over the own profile (it shows from the profile's entry).
+    var makePreferences: ((@escaping () -> Void) -> PreferencesView)? = nil
     /// Models already loaded (capture tests); in the app they are created on selection.
     var member: MemberModel? = nil
     var add: AddMemberModel? = nil
@@ -76,8 +82,11 @@ struct FamilyWideView: View {
 
     private var selected: String? {
         if case .familyMember(let id) = path.last { return id }
+        // Preferências open over the own profile: the profile stays selected in the list.
+        if path.last == .familyPreferences, path.count > 1, case .familyMember(let id) = path[path.count - 2] { return id }
         return nil
     }
+    private var isPreferences: Bool { path.last == .familyPreferences }
     private var isAdding: Bool { path.last == .familyAdd }
     /// "Sobre o app" open on the right, with the item selected in the list (RF-IDF-SOBRE-001 C03).
     private var isAbout: Bool { path.first == .familyAbout }
@@ -113,7 +122,9 @@ struct FamilyWideView: View {
             .frame(width: 360)
             .accessibilityLabel(T.familyListLabel)
             Group {
-                if isAbout, let model = aboutModel() {
+                if isPreferences, let makePreferences {
+                    makePreferences { path.removeLast() }
+                } else if isAbout, let model = aboutModel() {
                     NavigationStack(path: Binding(get: { Array(path.dropFirst()) }, set: { path = [.familyAbout] + $0 })) {
                         AboutView(model: model, pane: true)
                             .navigationDestination(for: Route.self) { aboutDestination($0, model: model, navigator: navigator) }
@@ -196,6 +207,11 @@ struct FamilyWideView: View {
                     } else {
                         row
                     }
+                }
+                if !newMember && data.viewer.isDependent {
+                    // Preferências of the dependent with a linked account (r27, IDF-P-28), before "Sobre o app".
+                    Button { path = [.familyPreferences] } label: { PreferencesEntry() }.buttonStyle(.plain)
+                        .padding(.top, MfpSpace.s1)
                 }
                 if !newMember {
                     // 12 below the last member (FamiliaAdaptativa): the 8 of the stack plus 4.

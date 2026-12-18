@@ -220,7 +220,7 @@ struct RootView: View {
             }
         case .family:
             // Telas do módulo 01: a TopBar própria em cada uma fica com a implementação do módulo no iOS.
-            dependencies.family.makeStack(path: $router.familyPath, navigator: router)
+            dependencies.family.makeStack(path: $router.familyPath, navigator: router, preferences: router.preferences)
         }
     }
 

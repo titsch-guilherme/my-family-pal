@@ -43,7 +43,7 @@ extension Tab {
         case .workouts, .goals, .measurements: .health
         case .assistant: .assistant
         case .family, .familyAdd, .familyMember, .account, .navigationSettings,
-             .familyAbout, .familyAboutFaq, .familyAboutLicenses, .familyAboutLicense: .family
+             .familyAbout, .familyAboutFaq, .familyAboutLicenses, .familyAboutLicense, .familyPreferences: .family
         default: nil
         }
     }
