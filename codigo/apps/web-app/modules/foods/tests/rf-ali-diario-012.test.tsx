@@ -21,7 +21,8 @@ describe('RF-ALI-DIARIO-012 Nutrientes do dia', () => {
   it('[RF-ALI-DIARIO-012] C02 Nutriente com dado parcial', async () => {
     await renderFoods('/diary/nutrients');
     expect((await screen.findAllByText(/^\* Parcial: \d+ (item sem|itens sem) /)).length).toBeGreaterThan(0);
-    expect([...document.querySelectorAll('.mfp-nutrition-facts dt')].some((el) => el.textContent?.endsWith('*'))).toBe(true);
+    // The " *" is the component's (`.is-partial`), as in the prototype Diario `nutrientes` (DIV-307).
+    expect([...document.querySelectorAll('.mfp-nutrition-facts dt.is-partial')].length).toBeGreaterThan(0);
   });
 
   it('[RF-ALI-DIARIO-012] C02 Nutriente com dado parcial: a nota conta os itens de cada nutriente, no singular ou no plural (DIV-199)', () => {

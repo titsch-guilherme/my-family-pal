@@ -29783,6 +29783,90 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-alimentos-criar-erro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-005"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cadastro com dado obrigatório em branco",
+      "roteiro": "alimentos-criar-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 40634)",
+      "sha": "3895dd9ea",
+      "capturado_em": "2026-12-18T09:26:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-erro-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-005"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-005:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Cadastro com dado obrigatório em branco",
+      "roteiro": "alimentos-criar-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 40634)",
+      "sha": "3895dd9ea",
+      "capturado_em": "2026-12-18T09:26:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-erro-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-005"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-005:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Cadastro com dado obrigatório em branco",
+      "roteiro": "alimentos-criar-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 40634)",
+      "sha": "3895dd9ea",
+      "capturado_em": "2026-12-18T09:26:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-erro-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-005"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-005:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Cadastro com dado obrigatório em branco",
+      "roteiro": "alimentos-criar-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 40634)",
+      "sha": "3895dd9ea",
+      "capturado_em": "2026-12-18T09:26:49",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-alimentos-criar-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -32981,8 +33065,8 @@
       "descricao": "Nutrientes do dia com parcial",
       "roteiro": "diario-nutrientes",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 40634)",
-      "sha": "861133e3e",
-      "capturado_em": "2026-12-18T09:15:31",
+      "sha": "3895dd9ea",
+      "capturado_em": "2026-12-18T09:25:30",
       "origem": "playwright"
     },
     {
@@ -33003,8 +33087,8 @@
       "descricao": "Nutrientes do dia com parcial",
       "roteiro": "diario-nutrientes",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 40634)",
-      "sha": "861133e3e",
-      "capturado_em": "2026-12-18T09:15:37",
+      "sha": "3895dd9ea",
+      "capturado_em": "2026-12-18T09:25:35",
       "origem": "playwright"
     },
     {
@@ -33025,8 +33109,8 @@
       "descricao": "Nutrientes do dia com parcial",
       "roteiro": "diario-nutrientes",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 40634)",
-      "sha": "861133e3e",
-      "capturado_em": "2026-12-18T09:15:39",
+      "sha": "3895dd9ea",
+      "capturado_em": "2026-12-18T09:25:37",
       "origem": "playwright"
     },
     {
@@ -33047,8 +33131,8 @@
       "descricao": "Nutrientes do dia com parcial",
       "roteiro": "diario-nutrientes",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 40634)",
-      "sha": "861133e3e",
-      "capturado_em": "2026-12-18T09:15:34",
+      "sha": "3895dd9ea",
+      "capturado_em": "2026-12-18T09:25:32",
       "origem": "playwright"
     },
     {
@@ -34536,5 +34620,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T09:18:38"
+  "atualizado": "2026-12-18T09:26:59"
 }

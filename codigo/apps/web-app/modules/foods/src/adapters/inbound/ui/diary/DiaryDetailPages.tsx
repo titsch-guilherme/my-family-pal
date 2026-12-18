@@ -9,6 +9,7 @@ import { calorieSplit, hasSplit, type Macros } from '../../../../domain/food.ts'
 import { isMeal, type DiaryEntry } from '../../../../domain/diary.ts';
 import { NUTRIENTS } from '../../../../domain/reference-names.generated.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
+import { childName } from '../food-view.tsx';
 import { grams, joinNames, lower, nutrientName, nutrientParent, nutrientUnit, num, percent } from '../format.ts';
 import { t } from '../texts.ts';
 import { entryMeta, kcal, mealName } from './diary-format.ts';
@@ -28,17 +29,16 @@ export function sumNutrients(entries: readonly Pick<DiaryEntry, 'nutrients' | 'k
 }
 
 function nutrientRows(sums: ReturnType<typeof sumNutrients>, totals: Macros): NutritionFactsRow[] {
-  const mark = (s: { missing: number }) => (s.missing > 0 ? '*' : '');
   const rows: NutritionFactsRow[] = [
     { id: 'energy', label: t.nutrition.calories, value: `${kcal(totals.kcal)} kcal`, level: 'core' },
     { id: 'carbohydrate', label: t.nutrition.carbs, value: `${grams(totals.carbsG)} g`, level: 'core' },
   ];
   const children = (parent: string) =>
-    sums.filter((s) => nutrientParent(s.id) === parent).map((s): NutritionFactsRow => ({ id: s.id, label: `${nutrientName(s.id)}${mark(s)}`, value: `${num(s.value)} ${nutrientUnit(s.id)}`, level: 'child' }));
+    sums.filter((s) => nutrientParent(s.id) === parent).map((s): NutritionFactsRow => ({ id: s.id, label: childName(s.id), value: `${num(s.value)} ${nutrientUnit(s.id)}`, level: 'child', partial: s.missing > 0 }));
   rows.push(...children('carbohydrate'));
   rows.push({ id: 'protein', label: t.nutrition.protein, value: `${grams(totals.proteinG)} g`, level: 'core' }, ...children('protein'));
   rows.push({ id: 'fat', label: t.nutrition.fat, value: `${grams(totals.fatG)} g`, level: 'core' }, ...children('fat'));
-  for (const s of sums) if (nutrientParent(s.id) === null) rows.push({ id: s.id, label: `${nutrientName(s.id)}${mark(s)}`, value: `${num(s.value)} ${nutrientUnit(s.id)}` });
+  for (const s of sums) if (nutrientParent(s.id) === null) rows.push({ id: s.id, label: nutrientName(s.id), value: `${num(s.value)} ${nutrientUnit(s.id)}`, partial: s.missing > 0 });
   return rows;
 }
 
@@ -61,7 +61,7 @@ function PartialNotes(props: { readonly sums: readonly { id: string; missing: nu
   return (
     <>
       {partialNotes(props.sums).map((note) => (
-        <p key={note} className="mfp-nutri-note">
+        <p key={note} className="mfp-nutrition-facts__note">
           {note}
         </p>
       ))}
@@ -183,8 +183,8 @@ export function NutrientsPage() {
         <h2 id="day-nutrients">{t.diary.nutrientsToday}</h2>
         <NutritionFacts rows={nutrientRows(sums, diary.data.totals)} />
         <PartialNotes sums={sums} />
-        <p className="mfp-nutri-note">{t.diary.valuesFrozen}</p>
       </section>
+      <p className="mfp-nutri-note">{t.diary.valuesFrozen}</p>
     </Screen>
   );
 }
