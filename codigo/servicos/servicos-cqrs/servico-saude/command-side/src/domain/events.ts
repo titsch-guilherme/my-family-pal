@@ -53,8 +53,16 @@ export interface EventDataMap {
     readonly type: GoalType;
     readonly measureId: string | null;
     readonly createdAt: string;
+    /** Target of a body weight goal in kg, for the nutrition service's suggested target (DEC-744); null otherwise. */
+    readonly targetBodyWeightKg: number | null;
   };
-  readonly GoalUpdated: { readonly goalId: string; readonly memberId: string; readonly status: GoalStatus; readonly statusChangedAt: string };
+  readonly GoalUpdated: {
+    readonly goalId: string;
+    readonly memberId: string;
+    readonly status: GoalStatus;
+    readonly statusChangedAt: string;
+    readonly targetBodyWeightKg: number | null;
+  };
   readonly GoalDeleted: { readonly goalId: string; readonly memberId: string; readonly deletedEntryCount: number };
   readonly ProgressRecorded: {
     readonly entryId: string;
@@ -66,6 +74,8 @@ export interface EventDataMap {
     readonly goalIds: ReadonlyArray<string>;
     readonly recordedBy: string;
     readonly createdAt: string;
+    /** The value of a body weight entry in kg (DEC-744); null for any other measure. */
+    readonly bodyWeightKg: number | null;
   };
   readonly ProgressEntryUpdated: {
     readonly entryId: string;
@@ -73,6 +83,8 @@ export interface EventDataMap {
     readonly editedBy: string;
     readonly createdAt: string;
     readonly editedAt: string;
+    readonly date: string;
+    readonly bodyWeightKg: number | null;
   };
   readonly ProgressEntryDeleted: { readonly entryId: string; readonly memberId: string };
   readonly BodyAssessmentRecorded: {
@@ -88,8 +100,20 @@ export interface EventDataMap {
     readonly memberId: string;
     readonly deletedEntryIds: ReadonlyArray<string>;
   };
-  /** References only: never a value of the profile. */
-  readonly HealthProfileUpdated: { readonly memberId: string; readonly updatedBy: string; readonly updatedAt: string };
+  /**
+   * The profile the nutrition service's suggested target uses (DEC-744): its values travel on the internal bus and land
+   * only in that service's minimal copy.
+   */
+  readonly HealthProfileUpdated: {
+    readonly memberId: string;
+    readonly updatedBy: string;
+    readonly updatedAt: string;
+    readonly sex: 'male' | 'female' | null;
+    readonly birthDate: string | null;
+    readonly heightCm: number | null;
+    readonly activityLevel: string | null;
+    readonly restingEnergyKcal: number | null;
+  };
 }
 
 export type EventName = keyof EventDataMap;

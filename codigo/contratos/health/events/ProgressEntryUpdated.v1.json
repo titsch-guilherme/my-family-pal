@@ -9,7 +9,8 @@
     "type": "mfp.health.ProgressEntryUpdated.v1",
     "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
     "consumers": [
-      "projeções"
+      "projeções",
+      "servico-alimentacao"
     ],
     "requirements": [
       "RF-SAU-PROGRESSO-003"
@@ -45,6 +46,24 @@
       "type": "string",
       "format": "date-time",
       "description": "Instante UTC (ISO 8601) desta edição (RN-SAU-PROGRESSO-006)."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data do registro depois da edição (YYYY-MM-DD)."
+    },
+    "bodyWeightKg": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Valor do registro em kg depois da edição, quando a medida é o peso corporal de um adulto. DEC-744: só adultos; o serviço de alimentação usa na meta sugerida (RN-ALI-MACRO-014). Fora disso, null."
     }
   },
   "required": [
@@ -52,6 +71,8 @@
     "memberId",
     "editedBy",
     "createdAt",
-    "editedAt"
+    "editedAt",
+    "date",
+    "bodyWeightKg"
   ]
 }
