@@ -111,6 +111,41 @@ describe('RF-IDF-MEMBRO-008 Perfil de membro adulto', () => {
     await screen.findByText(/Os adultos da família veem/);
     expect(screen.queryByText('marina@example.test')).toBeNull();
   });
+
+  it('[RF-IDF-MEMBRO-008] C03 a zona de perigo reúne Sair da família e Excluir conta no fim do próprio perfil, com o que cada uma apaga', async () => {
+    await renderFamily('/family/members/m-guilherme');
+    const zone = await screen.findByRole('region', { name: 'Zona de perigo' });
+    expect(within(zone).getAllByRole('button').map((b) => b.textContent)).toEqual(['Sair da família', 'Excluir conta']);
+    expect(within(zone).getByText('Antes de sair, torne outro adulto administrador.')).toBeTruthy();
+    expect(within(zone).getByText('Apaga a sua conta, os seus dados e a família. Não dá para desfazer.')).toBeTruthy();
+    // The last section of the screen, after the Preferências entry
+    const preferences = screen.getByRole('link', { name: /Preferências/ });
+    expect(preferences.compareDocumentPosition(zone) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // The confirmation stays the same
+    fireEvent.click(within(zone).getByRole('button', { name: 'Excluir conta' }));
+    expect(within(await dialog()).getByText('Excluir sua conta e a família?')).toBeTruthy();
+  });
+
+  it('[RF-IDF-MEMBRO-008] C03 o administrador vê Remover da família na zona de perigo do perfil de outro adulto', async () => {
+    await renderFamily('/family/members/m-marina1');
+    const zone = await screen.findByRole('region', { name: 'Zona de perigo' });
+    expect(within(zone).getByRole('button', { name: 'Remover da família' })).toBeTruthy();
+    expect(within(zone).getByText('Marina perde o acesso, e os dados pessoais de Marina deixam a família.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Tornar administrador' }).closest('section')).not.toBe(zone);
+  });
+
+  it('[RF-IDF-MEMBRO-008] C04 o membro que abre o perfil de outro adulto não vê a zona de perigo', async () => {
+    await renderFamily('/family/members/m-guilherme', { as: 'u-marina' });
+    await screen.findByText(/Os adultos da família veem/);
+    expect(screen.queryByRole('region', { name: 'Zona de perigo' })).toBeNull();
+  });
+
+  it('[RF-IDF-MEMBRO-008] C01 o próprio perfil tem a entrada Preferências, que abre a tela de preferências', async () => {
+    await renderFamily('/family/members/m-guilherme');
+    fireEvent.click(await screen.findByRole('link', { name: /Preferências.*Idioma, unidades e navegação/ }));
+    expect(await screen.findByText('Valem para você, em todos os seus aparelhos.')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Personalizar navegação/ }).getAttribute('href')).toBe('/settings/navigation');
+  });
 });
 
 describe('RF-IDF-MEMBRO-009 Editar nome de exibição', () => {

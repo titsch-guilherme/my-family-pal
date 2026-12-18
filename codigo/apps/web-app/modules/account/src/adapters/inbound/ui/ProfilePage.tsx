@@ -1,7 +1,7 @@
 // `/account/profile`: with a family, the profile is the member profile of the family module; without one,
 // this screen keeps "Sair da conta" (RF-IDF-AUTH-008) and "Excluir conta" (RF-IDF-AUTH-010) reachable.
 // Layout: PerfilAdulto, state `semFamilia` (05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto).
-import { Avatar, Banner, Button, Card, Dialog, ProgressBar, Screen, TopBar, avatarToneFor, iconButtonClass } from '@mfp/ui';
+import { Avatar, Banner, Button, Card, DangerZone, Dialog, ProgressBar, Screen, TopBar, avatarToneFor, iconButtonClass } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { isHttpError } from '@mfp/web-networking';
@@ -96,10 +96,12 @@ export function ProfilePage() {
         <Button variant="outline" block onClick={() => setStep('sign-out')}>
           {t.profile.signOut}
         </Button>
-        <Button variant="danger" block onClick={() => setStep('delete')}>
-          {t.profile.deleteAccount}
-        </Button>
       </div>
+      {/* Zona de perigo (RN-IDF-MEMBRO-014, RF-IDF-MEMBRO-008 C03): "Excluir conta" in the last section, with what it deletes */}
+      <DangerZone
+        title={t.adult.dangerZone}
+        actions={[{ key: 'delete', label: t.profile.deleteAccount, note: t.adult.deleteNote, onClick: () => setStep('delete') }]}
+      />
       <Dialog
         open={step === 'sign-out'}
         title={t.profile.signOutTitle}

@@ -51,6 +51,10 @@ export const PT_BR = {
   nav: {
     account: 'Conta',
   },
+  adult: {
+    dangerZone: 'Zona de perigo',
+    deleteNote: 'Apaga a sua conta e os seus dados. Não dá para desfazer.',
+  },
   password: {
     showPassword: 'Mostrar senha',
     hidePassword: 'Ocultar senha',
@@ -122,6 +126,10 @@ export const EN_US: Texts = {
   },
   nav: {
     account: 'Account',
+  },
+  adult: {
+    dangerZone: 'Danger zone',
+    deleteNote: "Deletes your account and your data. This can't be undone.",
   },
   password: {
     showPassword: 'Show password',
