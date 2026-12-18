@@ -123,7 +123,15 @@ export function FoodsListPage() {
         illustration={<LeafIcon />}
         title={t.foods.emptyFamilyTitle}
         body={t.foods.emptyFamilyBody}
-        actions={canEdit ? <Button onClick={create}>{t.foods.createFood}</Button> : undefined}
+        // Prototype Alimentos `vazioFamilia`: the barcode reader is the empty state's second action, not a chip.
+        actions={
+          <>
+            {canEdit ? <Button onClick={create}>{t.foods.createFood}</Button> : null}
+            <Button variant="outline" onClick={() => void navigate(barcodeLink())}>
+              {t.addFood.scanTitle}
+            </Button>
+          </>
+        }
       />
     );
   } else if (items.length === 0) {
@@ -179,11 +187,13 @@ export function FoodsListPage() {
     >
       <DestinationSectionNav className="mfp-nutri-sections" />
       {searchField}
-      <div className="mfp-nutri-chips">
-        <Chip mode="action" icon={<BarcodeIcon />} onClick={() => void navigate(barcodeLink())}>
-          {t.addFood.scanTitle}
-        </Chip>
-      </div>
+      {emptyFamily ? null : (
+        <div className="mfp-nutri-chips">
+          <Chip mode="action" icon={<BarcodeIcon />} onClick={() => void navigate(barcodeLink())}>
+            {t.addFood.scanTitle}
+          </Chip>
+        </div>
+      )}
       {emptyFamily ? null : (
         <ChipGroup label={t.foods.category} single className="mfp-nutri-chips">
           <Chip mode="radio" selected={category === ''} onClick={() => setCategory('')}>
