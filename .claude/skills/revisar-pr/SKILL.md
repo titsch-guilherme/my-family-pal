@@ -57,7 +57,7 @@ gh pr checks <N>
 | Catálogo de textos | `catalogo_de_textos.py verificar` |
 | Arquivo gerado | rode o gerador e confirme que não sobra diferença |
 
-Uma suíte pesada por vez: outras threads usam o mesmo Mac. O `emulator-5554` é reservado para o E2E. Teste que falha: rode também na `main` pura antes de culpar o PR.
+O Mac é dividido (`AGENTS.md`, regra 27; `DEC-672`): um build do Android ou do iOS por vez, com a vez pedida ao coordenador; os demais podem rodar junto. O `emulator-5554` e o simulador iOS são por revezamento, com prioridade do E2E, e não se abre emulador extra. Depois do Gradle, `./gradlew --status` e, sem daemon `BUSY`, `./gradlew --stop`. Teste que falha: rode também na `main` pura antes de culpar o PR.
 
 ## 3. Ler o código
 
@@ -65,6 +65,7 @@ Procure bug, não estilo. Para cada achado, descreva a entrada ou o estado e o r
 
 - **Requisito:** o comportamento é o do RF, da RN e do protótipo aprovados; nada foi inventado.
 - **Teste que prova:** o teste novo falha com o código antigo. Verifique nos casos que importam.
+- **E2E do que é novo (`DEC-673`):** liste os casos da camada E2E que o PR cria ou muda (tabela **Casos de teste** dos RFs tocados) e ainda não têm jornada. Eles não seguram o PR: entram nas pendências do log, com a thread que implementou como dona, e a feature só conta como implementada quando a jornada passar contra dev. Caso antigo, que o PR não muda, é passivo da thread de E2E.
 - **As três plataformas:** o mesmo defeito existe no web, no Android, no iOS ou no serviço?
 - **Segurança e privacidade:** permissão conferida no serviço; nada pessoal em log, evento ou URL; nenhum segredo no repositório nem em variável de Lambda; IAM restrito.
 - **Nada simulado** em dev ou prod (regra 23) e **E2E só caixa preta** (regra 24). Fluxo com app Mock, `mfp.*` ou dado simulado é recusado, mesmo verde.
@@ -90,6 +91,7 @@ Um PR que implementa ou muda RF só entra com o portão de código ok (ADR-0081)
 - **Confira, não acredite no texto do PR:** leia `06-qualidade/auditorias-de-desenvolvimento/_local/gate.json` na worktree do autor (`git worktree list`). Precisa ter `passou: true`, a `base` certa e um `sha` depois do qual só mudaram documentos. Sem esse arquivo, ou com ele velho, peça ao autor para rodar o gate.
 - **Confira as capacidades.** `capacidades` e `rfs_tocados` do `gate.json` têm de bater com o que o código muda e com a linha `Capacidades:` do PR. A ferramenta só acha o RF citado numa linha mudada do código; mudança de comportamento sem citação depende de você. RF que falta: peça para rodar de novo com `--rfs`. `compartilhado` só vale para design system e base comum.
 - Registre, por capacidade, `X de Y` RFs completos e quantos itens faltam para fechar.
+- **Avisos de forma (`DEC-730` a `DEC-732`, PRs abertos a partir de 2026-12-18):** PR acima de cerca de 1.500 linhas de produto sem justificativa na descrição, branch empilhada ou `main` trazida mais de uma vez pedem `mudanças pedidas`, salvo motivo escrito no PR. `capturas_a_refazer` do `gate.json` tem de estar vazio. Achado que muda código pede recaptura só das telas que a correção toca.
 - Gate bloqueado sem exceção escrita: veredito `bloqueado`, mesmo com CI verde. Decisão do coordenador ou de outra thread não é exceção.
 - PR só de documento, ferramenta, infraestrutura ou E2E: `N/A`, com o motivo no log.
 
@@ -123,7 +125,7 @@ Com o veredito `aprovado`, mergeie: a `DEC-601` é a autorização permanente do
 
 1. **Antes:** PR que muda tela ou navegação coberta por jornada E2E, ou os destinos visíveis em dev ou prod, é avisado à thread de E2E, pelo coordenador, antes do merge.
 2. **PR da thread de E2E:** só aprove. Ela tira do rascunho e mergeia.
-3. Confira: não é rascunho; CI verde no head atual; entre o SHA revisado e o head só entraram as suas correções já testadas e o log; a `main` não andou em área que o PR toca (se andou, repita a seção 2).
+3. Confira: não é rascunho; CI verde no head atual; entre o SHA revisado e o head só entraram as suas correções já testadas e o log; a `main` não andou em área que o PR toca (se andou, repita a seção 2). A ordem de entrada é a da fila do coordenador (`DEC-730`): mergeie só o PR da vez, com a `main` trazida uma vez pela thread autora.
 4. Rode o merge sozinho, sem pipe nem encadeamento, com o SHA completo:
    ```sh
    gh pr merge <N> --merge --admin --match-head-commit <sha>

@@ -7,7 +7,7 @@ rf: RF-IDF-CONVITE-008
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: ed4c4987dbd26d72
+base: 3cbedc55bff6ebf8
 atualizado: 2026-12-17
 ---
 
@@ -182,7 +182,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Gerar novo convite` | `92c328e2a46b4e94` |
 | RN | `RN-IDF-CONVITE-009` | `cc3fe8a0a3f44935` |
 | RN | `RN-IDF-CONVITE-012` | `b7bb1a56aa1b48c3` |
-| Contrato | `codigo/contratos/family/commands/RenewInvite.v1.json` | `b55620cef2809798` |
+| Contrato | `codigo/contratos/family/commands/RenewInvite.v1.json` | `8eaf969762dc9590` |
 | Contrato | `codigo/contratos/family/events/InviteCreated.v1.json` | `df66881664bfc5c7` |
 | Tela | `identidade-e-familia/MembroPendente` | `21453ae31220c328` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -222,3 +222,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-16 | status a atualizar → implementada |  |
 | 2026-12-17 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-17 | base alterada | Contrato `codigo/contratos/family/commands/RenewInvite.v1.json` (b55620ce→8eaf9697) |

@@ -659,6 +659,8 @@
         "ios:recipes",
         "web:recipes",
         "web:menu",
+        "web:workouts",
+        "web:goals",
         "android:foods",
         "android:menu",
         "ios:foods",
@@ -6405,6 +6407,37 @@
       "destinos": [
         "android:foods",
         "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.partialItemsMany": {
+      "en-US": "* Partial: {count} items without this data",
+      "pt-BR": "* Parcial: {count} itens sem este dado",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "diary.partialItemOf": {
+      "en-US": "* Partial: 1 item without {nutrients}",
+      "pt-BR": "* Parcial: 1 item sem {nutrients}",
+      "parametros": [
+        "nutrients"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "diary.partialItemsOf": {
+      "en-US": "* Partial: {count} items without {nutrients}",
+      "pt-BR": "* Parcial: {count} itens sem {nutrients}",
+      "parametros": [
+        "count",
+        "nutrients"
+      ],
+      "destinos": [
         "web:foods"
       ]
     },

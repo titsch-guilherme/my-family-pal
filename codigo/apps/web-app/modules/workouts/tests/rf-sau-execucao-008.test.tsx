@@ -36,6 +36,23 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino
     expect(screen.queryByText('Treino em andamento')).toBeNull();
   });
 
+  it('[RF-SAU-EXECUCAO-008] C01 depois de salvar, a lista lida antes da projeção é lida de novo', async () => {
+    // E2E journey 07 against dev (2026-12-17): the list read right after saving stayed without the new session.
+    const fake = await open('/workouts/session/summary?state=resumo');
+    await heading('Treino concluído');
+    const list = fake.library.listWorkouts.bind(fake.library);
+    let reads = 0;
+    fake.library.listWorkouts = async (...args) => {
+      reads += 1;
+      const items = await list(...args);
+      return reads < 2 ? items : items.map((w) => ({ ...w, name: `${w.name} (novo)` }));
+    };
+    await click('Salvar treino');
+    await heading('Treinos');
+    await waitFor(() => expect(reads).toBe(1));
+    expect((await screen.findAllByText(/\(novo\)/, {}, { timeout: 3000 })).length).toBeGreaterThan(0);
+  });
+
   it('[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças', async () => {
     const fake = await open('/workouts/session/summary?state=resumo');
     await heading('Treino concluído');

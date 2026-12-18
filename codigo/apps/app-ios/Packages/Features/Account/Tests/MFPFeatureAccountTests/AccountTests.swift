@@ -138,7 +138,7 @@ import MFPAuthFakes
         #expect(model.next == .intro)
     }
 
-    @Test("[RF-IDF-AUTH-010] C01 exclui a conta e sai")
+    @Test("[RF-IDF-AUTH-010] C02 exclui a conta e sai")
     func deletes() async {
         let gateway = FakeAccountGateway(context: noFamily)
         let session = FakeSessionProvider()

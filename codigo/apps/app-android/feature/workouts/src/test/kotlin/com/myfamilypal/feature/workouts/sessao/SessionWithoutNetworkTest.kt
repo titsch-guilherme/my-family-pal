@@ -66,6 +66,23 @@ class SessionWithoutNetworkTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-002) C03 Ajustar antes de registrar, a carga chega depois das repetições digitadas`() {
+        w.history.gate = CompletableDeferred()
+        val h = SessionVmHarness(w)
+        h.vm.load(MfpRoute.WorkoutSession(workoutId = PULL1, memberId = GUILHERME))
+        h.vm.goTo(pullover)
+        h.vm.setReps("7")
+        h.vm.goTo(0)
+        h.vm.goTo(pullover)
+        assertEquals("" to "7", h.vm.ui!!.load to h.vm.ui!!.reps)
+        w.history.gate!!.complete(Unit)
+        assertEquals("14" to "7", h.vm.ui!!.load to h.vm.ui!!.reps, "the last load comes, what was typed stays")
+        h.vm.logCurrent()
+        val set = h.session().exercises[pullover].sets[0]
+        assertEquals(14.0 to 7, set.loadKg to set.reps)
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-002) C07 Corrigir série já registrada, sem esperar o histórico`() {
         val h = SessionVmHarness(w)
         h.open(atPullover())

@@ -231,8 +231,8 @@
       "cenario": "C03",
       "titulo": "Tela interna no celular",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "nota": "A jornada do web roda em janela larga; falta um trecho em janela estreita."
+      "situacao": "coberto",
+      "jornada": "01-navegacao-e-dados"
     },
     {
       "rf": "RF-APP-NAV-007",
@@ -546,7 +546,49 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "01-navegacao-e-dados"
+    },
+    {
+      "rf": "RF-APP-TELA-001",
+      "cenario": "C02",
+      "titulo": "Ação principal com o teclado aberto",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-APP-TELA-001",
+      "cenario": "C02",
+      "titulo": "Ação principal com o teclado aberto",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-APP-TELA-001",
+      "cenario": "C02",
+      "titulo": "Ação principal com o teclado aberto",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-APP-TELA-002",
+      "cenario": "C01",
+      "titulo": "Arrastar para fechar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-APP-TELA-002",
+      "cenario": "C01",
+      "titulo": "Arrastar para fechar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-APP-TELA-002",
+      "cenario": "C01",
+      "titulo": "Arrastar para fechar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
     }
   ],
-  "atualizado": "2026-12-14"
+  "atualizado": "2026-12-17"
 }

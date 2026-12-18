@@ -14,6 +14,7 @@ Junta numa ordem só o que as threads do módulo 01 fizeram em quatro rodadas. O
 ## Antes de escrever código
 
 1. `/iniciar-trabalho <área>`: worktree no clone principal e toolchain. Código de Android e iOS só no Mac, onde compila.
+1a. **Tamanho e ponto de partida (`DEC-730`, `DEC-732`):** a branch parte da `origin/main`, nunca da branch de outro PR. Se o trabalho depende de um PR que ainda não entrou (serviço, documentos, o web da mesma capacidade), adiante o que não depende dele e comece o resto depois do merge. Planeje um PR por RF, ou por capacidade e plataforma, com cerca de 1.500 linhas de código de produto escrito à mão no máximo; trabalho maior vira PRs em sequência.
 2. **O pacote está fechado?** (`AGENTS.md`, seção 7, regras 20 a 22)
    ```sh
    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pronto <modulo>
@@ -39,6 +40,7 @@ Junta numa ordem só o que as threads do módulo 01 fizeram em quatro rodadas. O
 - **Textos só do catálogo** (`01-requisitos-funcionais/_artefatos/catalogo-de-textos`): falta chave → acrescente no JSON e rode `catalogo_de_textos.py gerar` e `verificar`. Nunca texto fixo no código; nunca edite arquivo gerado.
 - **Dados de exemplo** iguais aos do protótipo (família semente, "hoje" = 8 de dezembro), nos fakes, snapshots e fluxos Maestro.
 - **Cada caso de teste na camada declarada:** a tabela **Casos de teste** do RF (coluna "Camada" da spec) diz se o cenário é provado em unitário, mockado, screenshot ou E2E em cada componente. Escreva o teste nessa camada, e no registro a coluna `Nível` começa pelo nome dela (`mockado (Compose + gateway em memória)`). Se a camada declarada não der, não troque por conta própria: leve a mudança da tabela ao responsável (é item de revisão).
+- **A jornada E2E é sua (`DEC-673`):** a thread que implementa escreve também a jornada dos casos da camada E2E que cria ou muda, em `codigo/e2e-mobile` ou `codigo/e2e-web`, pelas regras da [estratégia de testes](../../../06-qualidade/estrategia-de-testes/README.md) §2.7. Ela pode vir depois do merge (seção "Fechar", passo 6). A thread de E2E cuida só do passivo.
 - **Testes citam o RF e o cenário** no nome (`[RF-IDF-CONVITE-001] C01 <cenário>`), um por critério de aceite da spec, **em cada componente do RF** (app, serviço, landing). É o `Cnn` no nome que deixa a ferramenta ligar o teste ao cenário no registro; cenário que não é daquele componente entra no registro como `N/A — motivo`.
 
 ### Por plataforma
@@ -53,6 +55,8 @@ Junta numa ordem só o que as threads do módulo 01 fizeram em quatro rodadas. O
 
 ## Medir e iterar até 95%
 
+Capturas só no fim (`DEC-731`): enquanto o código muda, compare só a tela em que está trabalhando. Com o código pronto e os testes passando, faça **uma** rodada de capturas das telas que o PR tocou. O `gate` (seção "Fechar") lista as que faltam ou que o próprio PR envelheceu, com o comando do web (`capturar-web.cjs <modulo> --so <ids>`). Não recapture o módulo inteiro, e nunca recapture só porque trouxe a `main`.
+
 1. `auditoria_dev.py testes <modulo> --executar` e `importar-capturas`.
 2. `node .../comparar-design.cjs <modulo> --plataforma <and|ios|web>` (Playwright via `NODE_PATH=~/projects/.mfp-tools/node_modules`).
 3. Para cada captura abaixo de 95% ou com divergência localizada, **da pior para a melhor**: abra a captura, o protótipo e o diff na pasta de imagens (`auditoria_dev.py pasta-imagens <modulo> design`, `DEC-602`), ache a causa (prop do componente, espaçamento, ancoragem, dado, texto) e corrija **no app**. Recapture só o que mudou.
@@ -62,10 +66,11 @@ Junta numa ordem só o que as threads do módulo 01 fizeram em quatro rodadas. O
 ## Fechar
 
 1. Registro de validação: `auditoria_dev.py ligar <modulo>` mostra cada cenário × componente sem linha e o teste executado que o prova; `ligar <modulo> --aplicar --evidencia "PR <repo>#<n>"` escreve as linhas e a execução com o SHA. O que sobra (cenário sem teste, `N/A`, status do registro) segue por `/validar-requisito`.
-2. `auditoria_dev.py gate --base origin/<base> --publicar <worktree>/06-qualidade/auditorias-de-desenvolvimento/_local/relatorio-publicado`, uma vez por PR (ADR-0081). O gate acha os RFs citados nas linhas que o código muda; some com `--rfs` o que ele não achou e copie as capacidades para a linha `Capacidades:` do PR. Ele cobra esses RFs nos componentes que o PR muda e diz, por capacidade, quantos RFs estão completos e quantos itens faltam: G0 verde no PR não é capacidade completa. RF a revalidar: `validacao.py revalidar <RF> --execucao E<n> --componentes <componente>` fecha só a sua plataforma.
-3. Base atualizada com `/merge-seguro`; commit e push na branch da thread (regra 15).
+2. `auditoria_dev.py gate --base origin/<base> --publicar <worktree>/06-qualidade/auditorias-de-desenvolvimento/_local/relatorio-publicado`, uma vez por PR (ADR-0081). Ele avisa PR acima de cerca de 1.500 linhas de produto, base trazida mais de uma vez e branch empilhada (`DEC-730`, `DEC-732`), e lista em `capturas_a_refazer` só as capturas que faltam. O gate acha os RFs citados nas linhas que o código muda; some com `--rfs` o que ele não achou e copie as capacidades para a linha `Capacidades:` do PR. Ele cobra esses RFs nos componentes que o PR muda e diz, por capacidade, quantos RFs estão completos e quantos itens faltam: G0 verde no PR não é capacidade completa. RF a revalidar: `validacao.py revalidar <RF> --execucao E<n> --componentes <componente>` fecha só a sua plataforma.
+3. Commit e push na branch da thread (regra 15). **Não traga a `main` agora:** ela vem uma vez, quando o coordenador disser que é a vez do PR na fila de entrada (`DEC-730`). Nessa hora, `/merge-seguro`, testes das áreas tocadas e `gate` de novo, sem recapturar. Se a revisão pedir mudança no código, recapture só as telas que a correção tocou.
 4. PR com o template do componente (`.github/PULL_REQUEST_TEMPLATE/<componente>.md`) e o relatório do gate como evidência. Spec `implementada` só com o código na base: `auditoria_dev.py specs <modulo>` lista as que o registro já prova, e `--aplicar` marca.
-5. Resposta ao responsável: antes e depois por tela, o resultado do G0, `X de Y` RFs completos, o que ainda bloqueia e por quê, e o caminho absoluto do relatório (`/preparar-revisao`).
+5. Resposta ao responsável: antes e depois por tela, o resultado do G0, `X de Y` RFs completos, o que ainda bloqueia e por quê, e o caminho absoluto do relatório (`/preparar-revisao`). Sem a jornada E2E, diga "na `main`, falta o E2E", e não "implementado".
+6. **Depois do merge, o E2E (`DEC-673`):** com a mudança em dev, escreva a jornada dos casos E2E que você criou ou mudou, aponte os casos para ela (`coberto`) em `cobertura-e2e.json`, rode `auditoria_dev.py testes <modulo> --executar --componentes web-app/e2e` (ou `app-android/e2e`, `app-ios/e2e`), conserte o que falhar e abra o PR dela. O portão de qualidade lê esse resultado: sem ele, o RF não fica `completo` nem a spec `implementada` (`DEC-663`). Só então a feature conta como implementada. Não encerre a thread antes disso.
 
 ## Fechar a capacidade e o módulo
 

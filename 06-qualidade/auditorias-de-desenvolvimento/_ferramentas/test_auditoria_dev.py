@@ -83,12 +83,12 @@ class EvidenciaScreenshotTest(unittest.TestCase):
 
     def test_scoped_capture_proves_the_screenshot_case(self):
         caps = [{"plataforma": "and", "tipo": "imagem", "rfs": [RF_A, RF_B], "criterios": [f"{RF_A}:C01"]}]
-        ev = ad.evidencia_casos(self.rf(), [], caps, set(), [])
+        ev = ad.evidencia_casos(self.rf(), [], caps, {}, [])
         self.assertNotIn(("C01", "screenshot"), {(f["caso"], f["camada"]) for f in ev["faltas"]})
 
     def test_capture_of_another_rf_does_not_prove_it(self):
         caps = [{"plataforma": "and", "tipo": "imagem", "rfs": [RF_A, RF_B], "criterios": [f"{RF_B}:C01"]}]
-        ev = ad.evidencia_casos(self.rf(), [], caps, set(), [])
+        ev = ad.evidencia_casos(self.rf(), [], caps, {}, [])
         self.assertIn(("C01", "screenshot"), {(f["caso"], f["camada"]) for f in ev["faltas"]})
 
 
@@ -236,6 +236,16 @@ class SuitesDoPrTest(unittest.TestCase):
         self.assertEqual(self.suites(e, alterados=["codigo/e2e-mobile/flows/01-b/x.yaml"], afetados=[]), ["01 maestro velha"])
         self.assertEqual(self.suites(e, alterados=["codigo/e2e-mobile/flows/b/x.yaml"], afetados=[]), ["01 maestro velha"])
 
+    def test_the_web_journeys_wait_for_the_merge(self):
+        """DEC-663: they open the published app, which does not have the PR yet; only a changed journey owes its run."""
+        s = {"componente": "web-app", "nome": "e2e", "pasta": "codigo/e2e-web"}
+
+        def run(alterado):
+            return ad.suites_do_pr({"03-a": {"suites": [s]}}, ["web-app"], {"03-a"}, {alterado}, lambda m, x: (["web sem resultado"], False), lambda m: True)
+        self.assertEqual(run("codigo/apps/web-app/src/a.ts"), [])
+        self.assertEqual(run("codigo/e2e-web/journeys/03-a/01-x.spec.mjs"), ["web sem resultado"])
+        self.assertEqual(run("codigo/e2e-mobile/flows/03-a/01-x.yaml"), [])
+
     def test_a_module_without_journeys_does_not_owe_the_journey_suite(self):
         """DEC-662: the E2E that does not exist yet waits for the quality gate."""
         e = {("02-c", "maestro"): (["02 maestro sem resultado"], False)}
@@ -303,6 +313,137 @@ class AreasDaSuiteTest(unittest.TestCase):
         self.assertEqual(self.suites(["feature/foods/README.md"], m02=(["02 sem resultado"], False), m03=([], False)), [])
 
 
+class ProvaE2ETest(unittest.TestCase):
+    """DEC-663: a `coberto` line of the matrix names the journey; only its run against dev proves the case."""
+
+    MOD, WEB, AND = "03-a", "codigo/e2e-web/journeys/03-a/01-x.spec.mjs", "codigo/e2e-mobile/flows/03-a/01-x.yaml"
+    TITULO = f"[{RF_A}][{RF_B}] 01 the journey"
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+
+    def falta(self, casos, plat="web", comp="web-app", mudou=(), existe=True, publicado="def"):
+        mudou = mudou if isinstance(mudou, dict) else {"abc": mudou, "def": mudou}
+        with tempfile.TemporaryDirectory() as raiz, mock.patch.object(ad, "R", raiz):
+            arq = self.WEB if plat == "web" else self.AND
+            if existe:
+                Path(raiz, arq).parent.mkdir(parents=True)
+                Path(raiz, arq).write_text(f"test('{self.TITULO}', async () => {{}});" if plat == "web" else f'appId: x\nname: "{self.TITULO}"\n---\n',
+                                           encoding="utf-8")
+            testes = {"por_rf": {RF_A: {comp: [{"nome": n, "status": s, "sha": "abc", "sha_publicado": publicado} for n, s in casos]}}}
+            with mock.patch.object(ad, "mudou_desde", lambda sha, pastas, fora=(): bool(set(pastas) & set(mudou.get(sha, ())))):
+                return ad.falta_da_jornada(RF_A, plat, arq, testes, (["app/module"], []))
+
+    def test_a_passing_run_of_the_journey_proves_the_case_on_each_platform(self):
+        self.assertEqual(self.falta([(self.TITULO, "passou")]), "")
+        self.assertEqual(self.falta([(self.TITULO, "passou")], plat="and", comp="app-android"), "")
+
+    def test_a_journey_that_never_ran_does_not(self):
+        self.assertIn("sem resultado contra dev", self.falta([]))
+
+    def test_the_run_of_another_platform_or_of_another_test_does_not(self):
+        self.assertIn("sem resultado", self.falta([(self.TITULO, "passou")], comp="app-android"))
+        self.assertIn("sem resultado", self.falta([(f"[{RF_A}] C01 a unit test", "passou")]))
+
+    def test_a_failed_or_skipped_run_does_not(self):
+        for status in ("falhou", "pulou"):
+            self.assertIn("não passou", self.falta([(self.TITULO, status)]))
+
+    def test_a_run_older_than_the_journey_or_the_screen_does_not(self):
+        self.assertIn("antes da última mudança nela", self.falta([(self.TITULO, "passou")], mudou=[self.WEB]))
+        self.assertIn("versão da tela anterior", self.falta([(self.TITULO, "passou")], mudou=["app/module"]))
+
+    def test_the_web_screen_is_compared_with_what_dev_published_not_with_the_worktree(self):
+        """Review of PR 289, finding 3: a run on the branch before the deploy opened the old screen."""
+        antes_do_deploy = {"abc": [], "def": ["app/module"]}
+        self.assertIn("publique em dev", self.falta([(self.TITULO, "passou")], mudou=antes_do_deploy))
+        self.assertEqual(self.falta([(self.TITULO, "passou")], plat="and", comp="app-android", mudou=antes_do_deploy), "")
+        self.assertIn("sem o SHA publicado", self.falta([(self.TITULO, "passou")], publicado=""))
+
+    def test_a_deploy_run_with_the_deploy_job_skipped_is_not_what_dev_serves(self):
+        """Review of PR 290: a run with every job skipped also ends `success`."""
+        novo, velho = "a" * 40, "b" * 40
+        def gh(cmd, **kw):
+            a = cmd[1:]
+            saida = (f"2 {novo}\n1 {velho}" if a[:2] == ["run", "list"] else
+                     "skipped" if a[:3] == ["run", "view", "2"] else "success" if a[:3] == ["run", "view", "1"] else "")
+            return mock.Mock(stdout=saida, returncode=0)
+        with mock.patch.object(ad.subprocess, "run", side_effect=gh):
+            self.assertEqual(ad.sha_em_dev(), velho)
+
+    def test_a_landing_case_ages_with_the_landing(self):
+        """Review of PR 289, finding 4."""
+        with mock.patch.object(ad, "ler_json", return_value={}):
+            self.assertEqual(ad.pastas_do_rf("06-landing-page", "RF-LAND-X-001", "x", "web", ["landing-page"]), (["codigo/apps/landing-page", "codigo/pacotes/ui-web"], []))
+            self.assertEqual(ad.pastas_do_rf("01-x", RF_A, "x", "web", ["web-app", "landing-page"])[0], ad.RAIZ_PLAT["web"])
+
+    def test_a_journey_without_file_is_named(self):
+        self.assertIn("`01-x` não existe", self.falta([], existe=False))
+
+    def test_the_matrix_says_what_each_case_lacks(self):
+        linhas = [{"rf": RF_A, "cenario": "C01", "plataforma": "web", "situacao": "coberto", "jornada": "01-x"},
+                  {"rf": RF_A, "cenario": "C02", "plataforma": "web", "situacao": "a-cobrir"},
+                  {"rf": RF_A, "cenario": "C03", "plataforma": "web", "situacao": "nao-coberto", "motivo": "tempo"}]
+        with mock.patch.object(ad, "ler_json", return_value={"linhas": linhas}), mock.patch.object(ad, "falta_da_jornada", return_value=""):
+            e2e = ad.cobertura_e2e("01-identidade-e-familia", {"por_rf": {}}, {})
+        self.assertEqual((e2e[(RF_A, "C01", "web")], e2e[(RF_A, "C02", "web")]), ("", ad.SEM_JORNADA))
+        self.assertIn("`tempo`", e2e[(RF_A, "C03", "web")])
+
+    def evidencia(self, e2e, crit=(), execs=None):
+        rf = {"id": RF_A, "historia": "Cenário: Ver\n  Dado a\n  Quando b\n  Então c\n", "comps_abrev": ["web"], "casos_aprovados": True,
+              "casos_bloco": "**Casos de teste**\n\n| Caso de teste | Unitário | Mockado | Screenshot | E2E |\n|---|---|---|---|---|\n| C01 Ver |  |  |  | web |\n"}
+        return ad.evidencia_casos(rf, list(crit), [], e2e, [], execs)["faltas"]
+
+    def test_the_case_is_complete_only_with_the_journey_run(self):
+        self.assertEqual(self.evidencia({(RF_A, "C01", "web"): ""}), [])
+        self.assertEqual(self.evidencia({(RF_A, "C01", "web"): "jornada `01-x` não passou"})[0]["motivo"], "jornada `01-x` não passou")
+        self.assertEqual(self.evidencia({})[0]["motivo"], ad.SEM_JORNADA)
+
+    def test_a_validation_record_counts_only_for_a_journey_run_against_dev(self):
+        def linha(**x):
+            return {"criterio": "C01 Ver", "componente": "web", "nivel": "E2E", "teste": f"`{self.WEB}`", "onde": "dev", "execucao": "E1",
+                    "resultado": "passou", **x}
+        self.assertEqual(self.evidencia({}, [linha()]), [])
+        self.assertEqual(self.evidencia({}, [linha(onde="")], {"E1": {"onde": "dev: Playwright"}}), [])
+        self.assertEqual(len(self.evidencia({}, [linha(onde="local")], {"E1": {"onde": "Local macOS: Maestro, variante mock"}})), 1)
+        self.assertEqual(len(self.evidencia({}, [linha(teste="`codigo/apps/web-app/x.test.ts`")])), 1)
+
+
+class SuitesDeJornadaTest(unittest.TestCase):
+    """A module gets its E2E suites from the journeys it has, so writing the first journey needs no configuration."""
+
+    def setUp(self):
+        ad.R = ad.raiz()
+        ad.carregar_modulos()
+
+    def suites(self, arquivos, declaradas=()):
+        with tempfile.TemporaryDirectory() as raiz, mock.patch.object(ad, "R", raiz), \
+                mock.patch.object(ad.rr, "ler", lambda p: Path(raiz, p).read_text(encoding="utf-8")):
+            for nome, texto in arquivos.items():
+                Path(raiz, nome).parent.mkdir(parents=True, exist_ok=True)
+                Path(raiz, nome).write_text(texto, encoding="utf-8")
+            return ad.suites_de_jornada("03-a", list(declaradas))
+
+    def test_each_platform_with_a_journey_gets_one(self):
+        fluxo = {"codigo/e2e-mobile/flows/03-a/01-x.yaml": "name: x\ntags:\n  - and\n---\n- tapOn: ios\n"}
+        web = {"codigo/e2e-web/journeys/03-a/01-x.spec.mjs": ""}
+        self.assertEqual(self.suites({}), [])
+        self.assertEqual([s["componente"] for s in self.suites({**fluxo, **web})], ["web-app", "app-android"])
+
+    def test_a_declared_suite_whose_flows_do_not_exist_is_ignored(self):
+        def suite(pasta):
+            return {"pasta": "codigo/e2e-mobile", "comando": f"maestro --platform android test flows/{pasta} --config config.yaml"}
+        self.assertTrue(ad.sem_fluxos(suite("no-such-module")))
+        self.assertFalse(ad.sem_fluxos(suite("00-compartilhado")))
+        self.assertFalse(ad.sem_fluxos({"pasta": "codigo/apps/app-ios", "comando": "swift test"}))
+
+    def test_the_suite_the_module_already_declares_is_not_repeated(self):
+        fluxo = {"codigo/e2e-mobile/flows/03-a/01-x.yaml": "name: x\ntags:\n  - and\n  - ios\n---\n"}
+        declarada = {"componente": "app-android", "nome": "maestro", "comando": "sh scripts/rodar.sh and 03-a saida"}
+        self.assertEqual([s["componente"] for s in self.suites(fluxo, [declarada])], ["app-ios"])
+
+
 class CobrarRfTest(unittest.TestCase):
     """What one RF owes: only in the components the PR changes, and the missing E2E case waits for the quality gate."""
 
@@ -330,7 +471,7 @@ class CobrarRfTest(unittest.TestCase):
                   {"caso": "C01", "titulo": "Ver", "componente": "web-app", "camada": "unitário"}]
         bloqueios, avisos = self.cobrar(casos_faltas=faltas)
         self.assertEqual(len(bloqueios), 1)
-        self.assertIn("1 caso(s) E2E sem jornada", avisos[0])
+        self.assertIn("falta o E2E contra dev de C01 (Web: sem jornada)", avisos[0])
         self.assertEqual(len(self.cobrar(com_e2e=True, casos_faltas=faltas)[0]), 2)
 
     def test_the_revalidation_is_charged_only_in_the_changed_component(self):
@@ -344,6 +485,16 @@ class CobrarRfTest(unittest.TestCase):
 
     def test_a_failing_test_blocks_in_any_component(self):
         testes = {"web-app": [{"nome": "t", "status": "passou"}], "app-ios": [{"nome": "u", "status": "falhou"}]}
+        self.assertEqual(len(self.cobrar(testes=testes)[0]), 1)
+
+    def test_a_failing_web_journey_warns_in_the_code_gate_and_blocks_in_the_quality_gate(self):
+        """DEC-663: the journey opened the published app, so the PR that fixes the screen still sees it fail."""
+        testes = {"web-app": [{"nome": "t", "status": "passou"}, {"nome": "07 x", "status": "falhou", "suite": "e2e"}]}
+        bloqueios, avisos = self.cobrar(testes=testes)
+        self.assertEqual(bloqueios, [])
+        self.assertIn("07 x", avisos[0])
+        self.assertEqual(len(self.cobrar(com_e2e=True, testes=testes)[0]), 1)
+        testes = {"web-app": [{"nome": "t", "status": "passou"}], "app-android": [{"nome": "07 x", "status": "falhou", "suite": "e2e"}]}
         self.assertEqual(len(self.cobrar(testes=testes)[0]), 1)
 
 
@@ -421,6 +572,106 @@ class CapturaVelhaTest(unittest.TestCase):
             finally:
                 ad.R = antes
                 ad._mudou_desde.cache_clear()
+
+
+class CapturaDoPrTest(unittest.TestCase):
+    """DEC-731: in the code gate a capture grows old only with what the PR itself changed after it, not with the base it brought."""
+
+    def setUp(self):
+        self.antes = ad.R
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = self.tmp.name
+        ad._mudou_desde.cache_clear()
+        ad._mudou_no_pr.cache_clear()
+
+    def tearDown(self):
+        ad.R = self.antes
+        ad.BASE_DO_PR = None
+        ad._mudou_desde.cache_clear()
+        ad._mudou_no_pr.cache_clear()
+        self.tmp.cleanup()
+
+    def git(self, *a):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *a], cwd=self.dir, check=True,
+                              capture_output=True, text=True).stdout.strip()
+
+    def escrever(self, rel, texto):
+        os.makedirs(os.path.join(self.dir, os.path.dirname(rel)), exist_ok=True)
+        Path(self.dir, rel).write_text(texto)
+
+    def commit(self, msg):
+        self.git("add", ".")
+        self.git("commit", "-qm", msg)
+        return self.git("rev-parse", "HEAD")
+
+    def preparar(self):
+        """main: a and b; the PR changes a and captures; main changes b and is merged into the PR."""
+        self.git("init", "-q", "-b", "main")
+        self.escrever("app/a/x.ts", "1")
+        self.escrever("app/b/y.ts", "1")
+        self.commit("base")
+        self.git("checkout", "-qb", "pr")
+        self.escrever("app/a/x.ts", "2")
+        captura = self.commit("pr changes a")
+        self.git("checkout", "-q", "main")
+        self.escrever("app/b/y.ts", "2")
+        self.commit("main changes b")
+        self.git("checkout", "-q", "pr")
+        self.git("merge", "-q", "--no-edit", "main")
+        ad.R = self.dir
+        ad.BASE_DO_PR = self.git("merge-base", "main", "HEAD")
+        return captura
+
+    def test_bringing_the_base_does_not_age_the_capture(self):
+        captura = self.preparar()
+        self.assertTrue(ad.mudou_desde(captura, ["app"]))
+        self.assertFalse(ad.captura_velha(captura, ["app"]))
+
+    def test_a_change_of_the_pr_after_the_capture_ages_it(self):
+        captura = self.preparar()
+        self.escrever("app/a/x.ts", "3")
+        self.assertTrue(ad.captura_velha(captura, ["app"]))
+
+    def test_the_quality_gate_still_charges_every_change(self):
+        captura = self.preparar()
+        ad.BASE_DO_PR = None
+        self.assertTrue(ad.captura_velha(captura, ["app"]))
+
+    def test_an_unknown_capture_commit_is_old(self):
+        self.preparar()
+        self.assertTrue(ad.captura_velha("0" * 40, ["app"]))
+
+    def test_the_size_counts_only_the_product_code_and_the_merges_are_told_apart(self):
+        self.preparar()
+        base = ad.BASE_DO_PR
+        self.assertEqual(ad.tamanho_do_pr(base, ["app/a/x.ts"]), 2)
+        self.assertEqual(ad.merges_do_pr("main", base), (1, 0))
+        # the PR's own remote copy (a review log pushed there) is not a stacked branch
+        self.git("update-ref", "refs/remotes/origin/pr", "HEAD")
+        self.git("checkout", "-q", "--detach", "origin/pr")
+        self.escrever("log.md", "1")
+        self.commit("review log")
+        self.git("update-ref", "refs/remotes/origin/pr", "HEAD")
+        self.git("checkout", "-q", "pr")
+        self.escrever("app/a/w.ts", "1")
+        self.commit("local work")
+        self.git("merge", "-q", "--no-edit", "origin/pr")
+        self.assertEqual(ad.merges_do_pr("main", base), (1, 0))
+        # another branch that is not in the base yet is
+        self.git("checkout", "-qb", "outra", "main")
+        self.escrever("app/c/z.ts", "1")
+        self.commit("other branch")
+        self.git("update-ref", "refs/remotes/origin/outra", "HEAD")
+        self.git("checkout", "-q", "pr")
+        self.git("merge", "-q", "--no-edit", "outra")
+        self.assertEqual(ad.merges_do_pr("main", base), (1, 1))
+
+    def test_the_quality_gate_clears_the_pr_base(self):
+        ad.BASE_DO_PR = "abc"
+        with mock.patch.object(ad.sys, "exit", side_effect=SystemExit):
+            with self.assertRaises(SystemExit):
+                ad.portao_de_qualidade(SimpleNamespace(alvo=None, rfs=None, capacidades=None))
+        self.assertIsNone(ad.BASE_DO_PR)
 
 
 class ItensMudadosPeloPrTest(unittest.TestCase):

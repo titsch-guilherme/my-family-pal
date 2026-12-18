@@ -53,19 +53,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Responsável registra | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
-| C01 Responsável registra | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E10 | passou |
+| C01 Responsável registra | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E12 | passou |
 | C01 Responsável registra | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E5 | passou |
 | C02 Dependente com conta registra o próprio | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
-| C02 Dependente com conta registra o próprio | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E10 | passou |
+| C02 Dependente com conta registra o próprio | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E12 | passou |
 | C02 Dependente com conta registra o próprio | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E5 | passou |
 | C03 Dependente não registra de outro | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
-| C03 Dependente não registra de outro | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E10 | passou |
+| C03 Dependente não registra de outro | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E12 | passou |
 | C03 Dependente não registra de outro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E5 | passou |
 | C01 Responsável registra | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso006Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C02 Dependente com conta registra o próprio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso006Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C03 Dependente não registra de outro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso006Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C04 Quem não é da família | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
-| C04 Quem não é da família | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E10 | passou |
+| C04 Quem não é da família | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso006Test.kt` | Local (JVM, Gradle) | E12 | passou |
 | C04 Quem não é da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso006Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C04 Quem não é da família | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-006.test.tsx` | Local (Vitest) | E5 | passou |
 
@@ -85,6 +85,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-17 | `e497788ac` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E9 | 2026-12-17 | `9d19388ca` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E10 | 2026-12-17 | `950a3033b` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
+| E11 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
+| E12 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 
 ## 3. RNF verificados junto
 

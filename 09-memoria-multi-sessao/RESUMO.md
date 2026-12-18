@@ -22,6 +22,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 
 - **Módulo 00, primeira rodada de feedbacks (2026-12-16):** r13 respondida (`DEC-570` a `DEC-573`), r13 e r14 aprovadas e propagadas em 2026-12-17 (`DEC-574`: logo na opção A), `pronto 00` passando. Web do teclado, das folhas e do esqueleto pronto na branch `claude/project-thread-9rlr9x`; faltam tema escuro, logo, Android e iOS. Log: `logs/2026-12-16-modulo-00-primeira-rodada.md`.
 - **Portões por capacidade (2026-12-17, ADR-0081, `DEC-660` a `DEC-662`):** o portão de código roda uma vez por PR (`gate --base origin/main`) e cobra os RFs que o código toca, nos componentes que ele muda; o de qualidade, por capacidade (`gate 03/execucao-de-treino --fechamento`). A auditoria de requisito continua por módulo. Log: `logs/2026-12-17-portoes-por-capacidade.md`.
+- **Ways of working (2026-12-17, `DEC-670` a `DEC-673`):** [`08-governanca/ways-of-working.md`](../08-governanca/ways-of-working.md) reúne papéis, caminho do pedido ao `prod`, portões, uso do Mac e o que espera o ok do responsável. Aprovado pelo responsável, com as seis regras confirmadas. Quem implementa escreve o próprio E2E, e a feature só conta como implementada com ele; a thread do E2E cuida só do passivo (`DEC-673`). Log: `logs/2026-12-17-ways-of-working.md`.
 
 ## Decisões vigentes do responsável
 
@@ -45,7 +46,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | Assistente | Confirmação só por botão (5 min); lote > 5 com lista; exclusão em massa só pela interface; histórico por usuário, 90 dias | it. 07 |
 | Qualidade e CI | Emulador/simulador e builds de loja só locais, com evidência no PR; template de PR por aplicação (Definition of Done); MCP do Xcode; ambiente local completo; GA4 com consentimento nos frontends web | it. 07 |
 | Cores do design system | Ações primárias em abeto (rosé virou acento afetivo `accent-*`); sucesso em sálvia; marca sálvia escura; latão só atenção; cereja só erro | it. 08 |
-| Logotipo e ícone | Símbolo "F na bola rosé" (K3): F em Fraunces sálvia escura num disco rosé, sobre quadrado `salvia-700`; arquivos em `05-design/marca/logotipo` | it. 10 |
+| Logotipo e ícone | Símbolo de quatro blocos, sem letra (sálvia, rosé, abeto e nogueira), sem quadrado atrás, com cores por tema (ADR-0080, DEC-574, DEC-633, DEC-637); arquivos em `05-design/marca/logotipo`. O "F na bola rosé" (it. 10) está em `05-design/marca/_arquivo` | 2026-12-17 |
 | Módulo 01 (r01) | "Dependente" (`Dependent`) no lugar de "Menor"; ação primária no ActionDock fixo no rodapé; toda tela em quatro tamanhos (celular, foldable, tablet, web); dependente com conta altera as próprias metas, objetivos e treinos | it. 14 |
 | Licença do repositório | Proprietária, todos os direitos reservados: repositório público só para consulta; `LICENSE` bilíngue e `"license": "UNLICENSED"` nos `package.json` | it. 20 |
 | Módulo 03 (r01) | Plano semanal ou por estrutura (ciclo de treinos e folgas); progresso sem objetivo permitido; planos sugeridos pela IA são requisito do assistente; superset descansa no fim com a soma; Enter e check registram a série; som de três pulsos num canal separado da música; catálogo de exercícios definido nos requisitos (`_artefatos`) | it. 23 |

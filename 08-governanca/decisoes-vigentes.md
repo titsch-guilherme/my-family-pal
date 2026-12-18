@@ -12,7 +12,7 @@ atualizado: 2026-12-17
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (209)
+## Decisões de implementação perenes (224)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -215,18 +215,33 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-634 | Escolhas de implementação da primeira rodada do 00 confirmadas: | PRs 256, 259, 265 e 266 |
 | DEC-635 | Rodada r15 do módulo 00 aprovada, com a pergunta de descarte "Descartar o que você mudou?" | APP-P-17; RF-APP-TELA-002, RN-APP-TELA-006; `sheet.discardTitle`; telas DadosEConexao, NavegacaoPrincipal e… |
 | DEC-636 | As capturas com o teclado aberto, no Android e no iPhone, valem só como evidência, sem nota de aderência. | PQ-374; RF-APP-TELA-001 e 002; `so_evidencia` no roteiro de captura do 00; DEC-006 e DEC-039 |
+| DEC-637 | O ícone do app Android também muda com o tema, | Android; ADR-0080; PR 259 |
 | DEC-600 | Revisão de PR com skill, log no próprio PR e thread nova. | `AGENTS.md`, seção 7, regra 25; `.claude/skills/revisar-pr`; `08-governanca/atas-e-decisoes/revisoes-de-pr` |
 | DEC-601 | A thread de revisão pode mergear sozinha o PR que ela aprovou. | `AGENTS.md`, seção 7, regras 15 e 25; `.claude/skills/revisar-pr`, seção 7 |
 | DEC-602 | As imagens das auditorias de desenvolvimento ficam em `~/projects/my-family-pal-screenshots/`, no Mac do responsável, fora do repositório. | `06-qualidade/auditorias-de-desenvolvimento` (`auditoria_dev.py pasta-imagens`) |
 | DEC-611 | Só o convite mais recente de cada pessoa pode ser cancelado. | `command-side/src/domain/rules.ts` do serviço de identidade e família; RN-IDF-CONVITE-011; PQ-372 |
 | DEC-612 | Exceção de portão vale só para o PR que o responsável liberar. | ADR-0077; DEC-476, DEC-481 |
 | DEC-614 | O PR 267 fica como entrou, sem três rodadas seguidas no iPhone. | `revisoes-de-pr/pr-267.md` |
+| DEC-616 | `RenewInvite` e `CreateAccountLinkInvite` listam também `EVT-InviteExpired`, com a nota "quando o convite anterior já venceu". | `codigo/contratos/family/commands/`; `catalogo-identidade-familia.md`; PQ-372 |
+| DEC-618 | A jornada `03-convites-com-aceite-pelo-web` do iOS volta à suíte no Xcode 27.3. | `codigo/e2e-mobile`; `cobertura-e2e.json` do módulo 01; backlog, EP-26 |
 | DEC-641 | A tela em inglês da busca de exercícios está aprovada. | RF-SAU-EXERCICIO-001; protótipo `BibliotecaExercicios`; PR 264; DIV-169 |
+| DEC-642 | Três desenhos de treino aprovados. | RF-SAU-TREINO-012; RF-SAU-EXERCICIO-005, -006; protótipos `TreinosPlano`, `BibliotecaExercicios`, `ExecucaoTreino` |
+| DEC-644 | Aviso ao sair do treino no web com algo ainda sendo salvo. | RF-SAU-EXECUCAO-009 C01; RN-SAU-EXECUCAO-010; cr01 SAU-007; web-app |
 | DEC-660 | As validações de código e de qualidade são por capacidade; a auditoria de requisito continua por módulo. Palavras dele: "as threads continuam trabalhando por modulo, mas as… | ADR-0081; `auditoria_dev.py gate`; `AGENTS.md`, regras 18 e 22 |
 | DEC-661 | No portão de código, só os RFs que o PR toca bloqueiam | ADR-0081, itens 3 e 4; `auditoria_dev.py gate` |
 | DEC-662 | A dívida antiga do RF tocado bloqueia o PR nos componentes que ele muda, e a thread do PR resolve; o caso planejado para E2E que ainda não tem jornada só bloqueia o portão de… | ADR-0081, item 4; `auditoria_dev.py gate` |
+| DEC-663 | A feature só conta como implementada com o E2E dela passando contra dev; o PR entra antes, sem bloquear por isso. | ADR-0081, itens 4 e 5; `auditoria_dev.py gate`, `testes` e `specs`; `06-qualidade/estrategia-de-testes`, §2.7 e §2.9;… |
+| DEC-670 | O jeito de trabalhar no projeto fica num documento de governança, "Ways of working", e o `AGENTS.md` aponta para ele. Palavras dele: "Adicione na pasta de governança um 'Ways of… | `08-governanca/ways-of-working.md`; `AGENTS.md`, seção 7, regra 26 |
+| DEC-671 | Ao terminar um build ou teste Android, encerrar o Gradle com `./gradlew --stop`. | `AGENTS.md`, seção 7, regra 27; `08-governanca/ways-of-working.md`, seção 6; `codigo/apps/app-android` |
+| DEC-672 | Seis regras do ways of working confirmadas. | `08-governanca/ways-of-working.md`; `AGENTS.md`, seção 7, regras 26 e 27; `.claude/skills/revisar-pr`;… |
+| DEC-673 | Quem implementa algo novo escreve o próprio E2E, e a feature só conta como implementada com ele; a thread do E2E cuida só do passivo. | `08-governanca/ways-of-working.md`; `AGENTS.md`, seção 7, regra 24; skill `/revisar-pr` |
+| DEC-730 | Fila de entrada na `main` e nada de branch empilhada. (1) Cada PR parte da `main` e traz só o seu trabalho: uma plataforma não parte da branch de outra, e o PR que depende de… | `08-governanca/ways-of-working.md` §3; `AGENTS.md`, seção 7, regras 17 e 28; skills `/implementar-rf`, `/merge-seguro`… |
+| DEC-731 | Capturas só no fim e só das telas tocadas. | `auditoria_dev.py` (`captura_velha`, `capturas_a_refazer` no `gate.json`); `08-governanca/ways-of-working.md` §3;… |
+| DEC-732 | PRs menores: um por RF ou por capacidade e plataforma, com teto de cerca de 1.500 linhas de código de produto escrito à mão | `08-governanca/ways-of-working.md` §3; `AGENTS.md`, seção 7, regra 28; skills `/implementar-rf` e `/revisar-pr`;… |
+| DEC-780 | Limpeza de worktrees. (1) A thread remove a própria worktree quando o trabalho acaba (PR mergeado ou fechado, nada sem commit, nada fora do remoto), sem pedir ok. (2) A limpeza… | `08-governanca/ways-of-working.md` §6, regra 7; `AGENTS.md`, seção 7, regra 27; skill `/iniciar-trabalho` |
+| DEC-740 | Protótipos do 02 ajustados no lugar da exceção do portão (r16). Palavras dele: "Vamos ajustar os protótipo e os screenshots" e "r16 aprovado". Quatro escolhas: (1) o detalhe do… | `05-design/telas/3-aprovado/alimentacao` (AdicionarAlimento, Alimentos, Diario); dados de exemplo do 02; web, Android e… |
 
-## Decisões de implementação temporárias abertas (53)
+## Decisões de implementação temporárias abertas (55)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -284,6 +299,8 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-579 | PR 256 mergeado | Exceção ao portão dos módulos 01, 02, 03, 04, 06 e 07, só para o PR 256, |
 | DEC-610 | o Assistente ser lançado em dev | "Pergunte ao assistente" no web sai do E2E até o Assistente existir em dev. O caso C05 do RF-IDF-SOBRE-006 passa a ser provado no web pelo… |
 | DEC-613 | a jornada passar três rodadas seguidas | A jornada `03-convites-com-aceite-pelo-web` do iOS fica desativada e vira item pendente do backlog. |
+| DEC-615 | a jornada 03 do iOS religar | No iPhone, 23 casos da jornada 03 desativada ficam provados pelos testes do próprio app enquanto ela não volta. |
+| DEC-617 | `PR 281 mergeado` | O PR 281 entra com o caso RF-IDF-FAMILIA-006 C01 marcado como falho. |
 | DEC-640 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 262 (documentos das rodadas r22 a r25 do módulo 03). O PR entra na `main` com o portão bloqueado nos módulos… |
 
 ## ADRs aprovados e propostos (77)

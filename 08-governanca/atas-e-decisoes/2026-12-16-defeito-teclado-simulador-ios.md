@@ -1,7 +1,7 @@
 ---
 id: ATA-2026-12-16-DEFEITO-TECLADO-SIMULADOR-IOS
 status: registro
-deriva_de: [codigo/e2e-mobile/README.md, DEC-613]
+deriva_de: [codigo/e2e-mobile/README.md, DEC-618]
 afeta: [codigo/e2e-mobile, 08-governanca/backlog/README.md]
 atualizado: 2026-12-17
 ---
@@ -163,3 +163,7 @@ Resultado: 2 de 4, 4 de 4, 3 de 4, 3 de 4, 4 de 4. Todas as falhas da jornada 03
 ## Situação em 2026-12-17
 
 O responsável mandou desativar a jornada `03-convites-com-aceite-pelo-web` do iOS ([DEC-613](decisoes-de-implementacao.md)). A pendência e a condição para religar estão no [backlog](../backlog/README.md), EP-26. Sem a jornada 03, os módulos 00 (1 de 1) e 01 (3 de 3) passaram numa rodada em 17/12, no commit `cc7aab6df`.
+
+## Jornada 03 religada em 2026-12-17
+
+Com o login pelo Safari que toca no campo "Senha" em vez da tecla "Seguinte", a jornada passou três rodadas seguidas no Xcode 27.3 (10 min 23 s, 12 min 17 s e 9 min 56 s). Na segunda, a senha não entrou na primeira vez e o contorno a preencheu de novo, uma única vez. O responsável mandou religá-la ([DEC-618](decisoes-de-implementacao.md)). O defeito do teclado não foi corrigido: segue no [backlog](../backlog/README.md), EP-26.

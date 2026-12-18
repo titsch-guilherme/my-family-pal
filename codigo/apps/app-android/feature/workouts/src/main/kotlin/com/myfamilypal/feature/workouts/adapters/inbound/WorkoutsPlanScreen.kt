@@ -1,5 +1,10 @@
 package com.myfamilypal.feature.workouts.adapters.inbound
 
+import androidx.compose.runtime.key
+import androidx.compose.ui.draw.shadow
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.height
 import com.myfamilypal.core.designsystem.components.mfpKeepInView
 import com.myfamilypal.core.designsystem.components.MfpTrackTyped
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -7,6 +12,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -173,7 +180,9 @@ private fun ColumnScope.PlanBody(ui: PlanUi, vm: WorkoutsPlanViewModel, wide: Bo
     // tp-members: the member chips (themself first, as "Você").
     if (o.members.size > 1) {
         Row(
-            Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 4.dp).semantics { contentDescription = "" },
+            // A long name scrolls sideways, as the member chips of the diary, instead of squeezing the last chip (feedback
+            // of 2026-12-18).
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 2.dp, bottom = 4.dp).semantics { contentDescription = "" },
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             o.members.forEach { m ->
@@ -542,27 +551,35 @@ private fun DayDetail(ui: PlanUi, vm: WorkoutsPlanViewModel) {
     val order = rememberDragOrder()
     val blocks = Workouts.blocks(day.exercises)
     Column(Modifier.semantics { contentDescription = "" }) {
-        blocks.forEachIndexed { i, block ->
-            // The whole superset moves with any of its handles (RF-SAU-TREINO-012 C01, C03).
-            val item = if (blocks.size > 1) Modifier.dragItem(order, i, blocks.size, vm::moveExerciseTo) else Modifier
-            val handle = if (blocks.size > 1) Modifier.dragHandle(order, i, blocks.size, vm::moveExerciseTo) else Modifier
-            if (block.size > 1) {
-                val group = block.first().supersetGroup ?: 0
-                Column(item.drawBehind { drawRect(c.moduleSaudeFg, size = Size(3.dp.toPx(), size.height)) }.padding(start = 12.dp)) {
-                    Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        val total = clock(Workouts.supersetRest(block))
-                        val parts = block.joinToString(" + ") { clock(it.restSeconds) }
-                        Text(
-                            stringResource(R.string.workouts_superset_rest, total, parts).uppercase(appLocale()),
-                            color = c.moduleSaudeFg, modifier = Modifier.weight(1f),
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.48.sp),
-                        )
-                        MfpButton(stringResource(R.string.workouts_undo_superset), { vm.undoSuperset(group) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+        // While dragging, the list already shows the new order (TreinosPlano · arrastar, DEC-642).
+        order.preview(blocks.size).forEach { i ->
+            val block = blocks[i]
+            key(block.first().id) {
+                // The whole superset moves with any of its handles (RF-SAU-TREINO-012 C01, C03).
+                val item = if (blocks.size > 1) Modifier.dragItem(order, i, blocks.size, vm::moveExerciseTo, follow = false) else Modifier
+                val handle = if (blocks.size > 1) Modifier.dragHandle(order, i, blocks.size, vm::moveExerciseTo) else Modifier
+                val lifted = order.isDragging(i)
+                if (block.size > 1) {
+                    val group = block.first().supersetGroup ?: 0
+                    Column(item.drawBehind { drawRect(c.moduleSaudeFg, size = Size(3.dp.toPx(), size.height)) }.padding(start = 12.dp)) {
+                        Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            val total = clock(Workouts.supersetRest(block))
+                            val parts = block.joinToString(" + ") { clock(it.restSeconds) }
+                            Text(
+                                stringResource(R.string.workouts_superset_rest, total, parts).uppercase(appLocale()),
+                                color = c.moduleSaudeFg, modifier = Modifier.weight(1f),
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.48.sp),
+                            )
+                            MfpButton(stringResource(R.string.workouts_undo_superset), { vm.undoSuperset(group) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                        }
+                        block.forEach { ExerciseRow(it, vm, handle = handle) }
                     }
-                    block.forEach { ExerciseRow(it, vm, handle = handle) }
+                } else {
+                    // tp-drop: the dashed place where it goes, with the lifted row over it (tp-ex__item--lifted).
+                    Box(item.then(if (lifted) Modifier.height(73.dp).dropSlot() else Modifier)) {
+                        ExerciseRow(block.first(), vm, if (lifted) Modifier.liftedRow() else Modifier, handle, lifted)
+                    }
                 }
-            } else {
-                ExerciseRow(block.first(), vm, item, handle)
             }
         }
     }
@@ -576,11 +593,11 @@ private fun DayDetail(ui: PlanUi, vm: WorkoutsPlanViewModel) {
 
 /** tp-ex__item: handle, glyph tile, name and target, and the actions. */
 @Composable
-private fun ExerciseRow(e: WorkoutExercise, vm: WorkoutsPlanViewModel, modifier: Modifier = Modifier, handle: Modifier = Modifier) {
+private fun ExerciseRow(e: WorkoutExercise, vm: WorkoutsPlanViewModel, modifier: Modifier = Modifier, handle: Modifier = Modifier, lifted: Boolean = false) {
     val c = MfpTheme.colors
     Column(modifier) {
         Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(WorkoutGlyphs.Handle, contentDescription = null, tint = c.textSecondary.copy(alpha = .6f), modifier = handle.size(20.dp))
+            Icon(WorkoutGlyphs.Handle, contentDescription = null, tint = if (lifted) c.actionPrimaryBg else c.textSecondary.copy(alpha = .6f), modifier = handle.size(20.dp))
             Row(Modifier.weight(1f).clickable(role = Role.Button) { vm.openExercise(e.id) }, horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 ExerciseArt(exerciseGlyph(e.equipment), size = 52.dp, glyph = 28.dp)
                 Column(Modifier.weight(1f)) {
@@ -590,8 +607,36 @@ private fun ExerciseRow(e: WorkoutExercise, vm: WorkoutsPlanViewModel, modifier:
             }
             MfpIconButton(WorkoutGlyphs.MoreHorizontal, stringResource(R.string.workouts_exercise_actions, e.name), { vm.openActions(e.id) })
         }
-        HorizontalDivider(color = c.borderDefault)
+        if (!lifted) HorizontalDivider(color = c.borderDefault)
     }
+}
+
+/** tp-drop: 1.5 dashed in the primary action colour, radius md, on bg-subtle. */
+@Composable
+private fun Modifier.dropSlot(): Modifier {
+    val c = MfpTheme.colors
+    return drawBehind {
+        val r = CornerRadius(12.dp.toPx())
+        drawRoundRect(c.bgSubtle, cornerRadius = r)
+        val w = 1.5.dp.toPx()
+        drawRoundRect(
+            c.actionPrimaryBg, topLeft = Offset(w / 2, w / 2), size = Size(size.width - w, size.height - w), cornerRadius = r,
+            style = Stroke(w, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx()))),
+        )
+    }
+}
+
+/** tp-ex__item--lifted: 6 in from the top and the start of the slot, 1.5 solid border, radius md, surface, shadow-raised. */
+@Composable
+private fun Modifier.liftedRow(): Modifier {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(12.dp)
+    return offset(6.dp, 6.dp)
+        .wrapContentHeight(unbounded = true)
+        .shadow(6.dp, shape, ambientColor = Color(0x1F201F18), spotColor = Color(0x1F201F18))
+        .background(c.bgSurface, shape)
+        .border(1.5.dp, c.actionPrimaryBg, shape)
+        .padding(start = 4.dp, end = 8.dp)
 }
 
 // ------------------------------------------------------------------------------------------------ Sheets and dialogs

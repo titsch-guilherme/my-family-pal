@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { check, parseArgs } from '../scripts/check-black-box.mjs';
-import { loadEnv, parseDotenv } from '../support/env.mjs';
+import { loadEnv, loadSiteEnv, parseDotenv } from '../support/env.mjs';
 import { createTestAccount, deleteTestAccount, randomPassword } from '../support/test-accounts.mjs';
 
 test('the environment comes from variables or the .env, defaults to dev and refuses prod and a missing key', () => {
@@ -12,6 +12,11 @@ test('the environment comes from variables or the .env, defaults to dev and refu
   assert.equal(env.appUrl, 'https://dev.my-family-pal.com/app/');
   assert.throws(() => loadEnv({ MFP_E2E_TEST_KEY: 'k', MFP_E2E_BASE_URL: 'https://my-family-pal.com' }, '/nonexistent/.env'), /never runs against prod/);
   assert.throws(() => loadEnv({}, '/nonexistent/.env'), /MFP_E2E_TEST_KEY is missing/);
+});
+
+test('the public pages need only the address: no key, still dev by default and never prod', () => {
+  assert.deepEqual(loadSiteEnv({}, '/nonexistent/.env'), { baseUrl: 'https://dev.my-family-pal.com', appUrl: 'https://dev.my-family-pal.com/app/' });
+  assert.throws(() => loadSiteEnv({ MFP_E2E_BASE_URL: 'https://www.my-family-pal.com/' }, '/nonexistent/.env'), /never runs against prod/);
 });
 
 test('each run draws a new password that fits the contract and the pool policy', () => {

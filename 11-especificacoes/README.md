@@ -100,7 +100,7 @@ A spec de cada componente em `00-design-system` ganha **Medidas do protótipo**:
 |---|---|---|---|
 | `a fazer` | AF | gerador | Spec criada |
 | `em implementação` | EI | quem implementa (`status`) | Alguém pegou a spec. Use `--responsavel` |
-| `implementada` | OK | quem implementa (`status`) | Código no `main`, os critérios do componente com teste no registro de validação |
+| `implementada` | OK | quem implementa (`status`) | Código no `main`, os critérios do componente com teste no registro de validação e a jornada de cada caso E2E passando contra dev (`DEC-663`) |
 | `a atualizar` | AT | gerador | A base mudou depois de a spec estar em implementação ou implementada: o código precisa acompanhar (e a validação fica **⚠ revalidar** pelo mesmo hash) |
 | `obsoleta` | OB | quem remove | RF ou componente saiu. A spec fica com o motivo nas notas |
 

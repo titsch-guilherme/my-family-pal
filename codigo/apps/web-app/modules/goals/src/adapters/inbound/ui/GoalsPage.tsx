@@ -106,7 +106,7 @@ export function GoalsPage() {
     }
   }, [proto, all.data, snackbar]);
 
-  if (!household.data || !member) return <LoadState error={household.error} />;
+  if (!household.data || !member) return <LoadState of={[household]} />;
   const hh = household.data;
   const forMember = memberQuery(hh, member);
   const shown = goals.filter((g) => g.status === status);
@@ -160,7 +160,7 @@ export function GoalsPage() {
           onChange={(s) => navigate(statusHref(s))}
         />
       ) : null}
-      {all.isPending || all.error ? <LoadState error={all.error} /> : null}
+      {all.isPending || all.error ? <LoadState of={[all]} /> : null}
       {empty ? (
         <EmptyState className="mfp-goals-empty" tone="saude" illustration={<ChartIcon />} title={t.goals.emptyTitle} body={t.goals.emptyBody} />
       ) : (

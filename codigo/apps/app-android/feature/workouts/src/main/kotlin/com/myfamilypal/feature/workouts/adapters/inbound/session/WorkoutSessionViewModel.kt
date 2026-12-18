@@ -240,20 +240,25 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         }
     }
 
-    /** What was typed and not logged yet, by exercise and set: going to another exercise and back keeps it. */
-    private val typed = mutableMapOf<Pair<String, Int>, Pair<String, String>>()
+    /** The fields the person typed in a set; null where nothing was typed, so the value of the set goes on showing. */
+    private data class TypedFields(val load: String? = null, val reps: String? = null)
 
-    private fun keepTyped() {
-        val u = ui ?: return
-        val e = u.session.currentExercise ?: return
-        e.pendingSet?.let { typed[e.item.id to it] = u.load to u.reps }
+    /** What was typed and not logged yet, by exercise and set: going to another exercise and back keeps it. */
+    private val typed = mutableMapOf<Pair<String, Int>, TypedFields>()
+
+    private fun keepTyped(change: (TypedFields) -> TypedFields) {
+        val e = ui?.session?.currentExercise ?: return
+        val key = e.item.id to (e.pendingSet ?: return)
+        typed[key] = change(typed[key] ?: TypedFields())
     }
 
     private fun forgetTyped(itemId: String) { typed.keys.removeAll { it.first == itemId } }
 
     private fun fieldsOf(s: WorkoutSession): Pair<String, String> {
-        val item = s.currentExercise ?: return "" to ""
-        return typed[item.item.id to (item.pendingSet ?: return "" to "")] ?: valuesOf(s)
+        val e = s.currentExercise ?: return "" to ""
+        val kept = typed[e.item.id to (e.pendingSet ?: return "" to "")]
+        val (load, reps) = valuesOf(s)
+        return (kept?.load ?: load) to (kept?.reps ?: reps)
     }
 
     private fun valuesOf(s: WorkoutSession): Pair<String, String> {
@@ -326,8 +331,8 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
 
     // --------------------------------------------------------------------------------------------- logging
 
-    fun setLoad(text: String) = edit { it.copy(load = text.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(6), typed = true) }.also { keepTyped() }
-    fun setReps(text: String) = edit { it.copy(reps = text.filter(Char::isDigit).take(4), typed = true) }.also { keepTyped() }
+    fun setLoad(text: String) = edit { it.copy(load = text.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(6), typed = true) }.also { keepTyped { it.copy(load = ui?.load) } }
+    fun setReps(text: String) = edit { it.copy(reps = text.filter(Char::isDigit).take(4), typed = true) }.also { keepTyped { it.copy(reps = ui?.reps) } }
 
     /**
      * "Registrar série", the keyboard send key or the row check (RN-SAU-EXECUCAO-002): logs the current set with the
@@ -419,7 +424,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     fun useSuggestion() {
         val load = ui?.suggestion?.loadKg ?: return
         // Only the load is the suggested one: the repetitions typed stay.
-        typed.entries.filter { it.key.first == ui?.session?.currentExercise?.item?.id }.forEach { it.setValue(plain(load) to it.value.second) }
+        typed.entries.filter { it.key.first == ui?.session?.currentExercise?.item?.id }.forEach { it.setValue(it.value.copy(load = null)) }
         apply { sessions.applyLoad(it, it.current, load) }
     }
 
