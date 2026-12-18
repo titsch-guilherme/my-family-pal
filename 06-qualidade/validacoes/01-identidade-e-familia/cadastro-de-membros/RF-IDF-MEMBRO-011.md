@@ -59,14 +59,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Padrão é o idioma do sistema | id-fam |  |  |  |  |  |
-| C02 Escolher o idioma no Android e no web | id-fam |  |  |  |  |  |
-| C03 Escolher o idioma no iPhone | id-fam |  |  |  |  |  |
-| C04 Escolha vale nos outros aparelhos que não têm escolha própria | id-fam |  |  |  |  |  |
-| C05 Voltar ao idioma do sistema | id-fam |  |  |  |  |  |
-| C06 Assistente responde no idioma escolhido | id-fam |  |  |  |  |  |
-| C07 Dependente com conta vinculada escolhe o próprio idioma | id-fam |  |  |  |  |  |
-| C08 Assistente muda o idioma a pedido | id-fam |  |  |  |  |  |
+| C01 Padrão é o idioma do sistema | id-fam | — | N/A — o padrão é aplicado no cliente (idioma do aparelho ou do navegador); o serviço só guarda `null` | — | — | — |
+| C02 Escolher o idioma no Android e no web | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Escolher o idioma no iPhone | id-fam | — | N/A — no iPhone a troca é nos Ajustes do sistema, sem o serviço (RN-IDF-MEMBRO-016) | — | — | — |
+| C04 Escolha vale nos outros aparelhos que não têm escolha própria | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/adr-0070-preferencias.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Voltar ao idioma do sistema | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Assistente responde no idioma escolhido | id-fam | — | N/A — responder no idioma é do api-agente (camada `agente`) | — | — | — |
+| C07 Dependente com conta vinculada escolhe o próprio idioma | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
+| C08 Assistente muda o idioma a pedido | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -74,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-18 | 35aaf1313 | Local (Vitest, command-side 178 e query-side 97 testes) | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334) |
 
 ## 3. RNF verificados junto
 

@@ -54,13 +54,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Padrão segue o idioma | id-fam |  |  |  |  |  |
-| C02 Modo simples | id-fam |  |  |  |  |  |
-| C03 Modo granular | id-fam |  |  |  |  |  |
-| C04 Mudar a unidade não muda o valor guardado | id-fam |  |  |  |  |  |
-| C05 Ida e volta sem perda | id-fam |  |  |  |  |  |
-| C06 Unidade vale para os dados de outros membros | id-fam |  |  |  |  |  |
-| C07 Assistente muda as unidades a pedido | id-fam |  |  |  |  |  |
+| C01 Padrão segue o idioma | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Modo simples | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/adr-0070-preferencias.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Modo granular | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Mudar a unidade não muda o valor guardado | id-fam | — | N/A — a conversão é só na apresentação, nos apps (RN-IDF-MEMBRO-019); o serviço guarda só a escolha | — | — | — |
+| C05 Ida e volta sem perda | id-fam | — | N/A — a ida e volta é dos pacotes de unidades dos apps (ADR-0082 §3) | — | — | — |
+| C06 Unidade vale para os dados de outros membros | id-fam | — | N/A — a unidade vale na apresentação de cada app; o serviço não converte valores | — | — | — |
+| C07 Assistente muda as unidades a pedido | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -68,6 +68,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-18 | 35aaf1313 | Local (Vitest, command-side 178 e query-side 97 testes) | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334) |
 
 ## 3. RNF verificados junto
 

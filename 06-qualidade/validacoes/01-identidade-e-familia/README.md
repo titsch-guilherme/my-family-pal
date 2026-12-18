@@ -10,7 +10,7 @@ atualizado: 2026-12-18
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 54 de 65 RFs; a revalidar: 46.
+Registros: 56 de 65 RFs; a revalidar: 46.
 
 ### `autenticacao-email-senha`
 
@@ -56,8 +56,8 @@ Registros: 54 de 65 RFs; a revalidar: 46.
 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | em andamento ⚠ revalidar (11 artefato(s)) | 9/15 | E7 2026-12-17 `2d8cd11` Local macOS: Vitest, swift test e capturas no simulador (iOS) e no Playwright (web): passou | [RF-IDF-MEMBRO-008.md](cadastro-de-membros/RF-IDF-MEMBRO-008.md) |
 | RF-IDF-MEMBRO-009 | Editar nome de exibição | automatizado ⚠ revalidar (5 artefato(s)) | 13/13 | E5 2026-12-17 `2d8cd11` Local macOS: Vitest, swift test e capturas no simulador (iOS) e no Playwright (web): passou | [RF-IDF-MEMBRO-009.md](cadastro-de-membros/RF-IDF-MEMBRO-009.md) |
 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | automatizado ⚠ revalidar (4 artefato(s)) | 14/14 | E7 2026-12-17 `879c7c6` Local macOS: Vitest, swift test e capturas no simulador (iOS): passou | [RF-IDF-MEMBRO-010.md](cadastro-de-membros/RF-IDF-MEMBRO-010.md) |
-| RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | não iniciado | — | — | — |
-| RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | não iniciado | — | — | — |
+| RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | em andamento | 8/8 | E1 2026-12-18 `35aaf13` Local (Vitest, command-side 178 e query-side 97 testes): passou | [RF-IDF-MEMBRO-011.md](cadastro-de-membros/RF-IDF-MEMBRO-011.md) |
+| RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | em andamento | 7/7 | E1 2026-12-18 `35aaf13` Local (Vitest, command-side 178 e query-side 97 testes): passou | [RF-IDF-MEMBRO-012.md](cadastro-de-membros/RF-IDF-MEMBRO-012.md) |
 
 ### `convites`
 
