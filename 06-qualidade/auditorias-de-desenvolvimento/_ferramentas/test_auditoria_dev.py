@@ -169,6 +169,68 @@ class DeferredCasesTest(unittest.TestCase):
         self.assertFalse(ad.adiamento_limitado(self.deferral()))
 
 
+class DeferralScopeTest(unittest.TestCase):
+    """A base, design or visual deferral that names components covers only them: an iPhone-only decision
+    does not waive Android or the web."""
+
+    IOS = {"rf": RF_A, "telas": ["Nav"], "verificacoes": ["base", "design"], "componentes": ["app-ios"],
+           "decisao": "DEC-901", "gatilho": "x"}
+    WHOLE = {"rf": RF_A, "verificacoes": ["base"], "decisao": "DEC-901", "gatilho": "x"}
+
+    def test_a_scoped_deferral_covers_only_its_component_platform_and_screen(self):
+        self.assertTrue(ad.adiamento_cobre(self.IOS, "design", plataforma="ios", tela="Nav"))
+        self.assertFalse(ad.adiamento_cobre(self.IOS, "design", plataforma="and", tela="Nav"))
+        self.assertFalse(ad.adiamento_cobre(self.IOS, "design", plataforma="ios", tela="Other"))
+        self.assertFalse(ad.adiamento_cobre(self.IOS, "visual", plataforma="ios", tela="Nav"))
+        self.assertTrue(ad.adiamento_cobre(self.IOS, "base", componente="app-ios"))
+        self.assertFalse(ad.adiamento_cobre(self.IOS, "base", componente="app-android"))
+
+    @staticmethod
+    def dif(*componentes):
+        return {"tipo": "Tela", "artefato": "Nav", "antes": "a" * 8, "depois": "b" * 8, "mudanca": "alterado",
+                "componentes": list(componentes)}
+
+    def test_the_base_of_the_named_component_is_deferred_and_the_others_still_owe_it(self):
+        check = {"chave": "base", "status": ad.FALHA, "detalhe": ""}
+        resto = ad.adiar_base(check, [self.dif("ios", "and"), self.dif("ios")], [self.IOS])
+        self.assertEqual(resto, [self.dif("and")])
+        self.assertEqual(check["status"], ad.FALHA)
+        self.assertIn("DEC-901", check["detalhe"])
+
+    def test_the_base_check_is_deferred_when_only_the_named_component_is_left(self):
+        check = {"chave": "base", "status": ad.FALHA, "detalhe": ""}
+        self.assertEqual(ad.adiar_base(check, [self.dif("ios")], [self.IOS]), [])
+        self.assertEqual(check["status"], ad.ADIADO)
+
+    def test_a_change_that_does_not_name_its_components_is_not_deferred_by_a_scoped_decision(self):
+        check = {"chave": "base", "status": ad.FALHA, "detalhe": ""}
+        self.assertEqual(ad.adiar_base(check, [self.dif()], [self.IOS]), [self.dif()])
+
+    def test_a_deferral_without_components_is_left_to_the_whole_requirement(self):
+        check = {"chave": "base", "status": ad.FALHA, "detalhe": ""}
+        self.assertEqual(ad.adiar_base(check, [self.dif("and")], [self.WHOLE]), [self.dif("and")])
+        self.assertFalse(ad.adiamento_limitado(self.WHOLE, "base"))
+        self.assertTrue(ad.adiamento_limitado(self.IOS, "base"))
+
+    def test_a_criteria_deferral_covers_only_its_component_and_scenarios(self):
+        ios = {**self.IOS, "verificacoes": ["casos", "criterios"], "casos": ["C03"]}
+        self.assertIs(ad.criterio_adiado([ios], "app-ios", "C03"), ios)
+        self.assertIsNone(ad.criterio_adiado([ios], "app-android", "C03"))
+        self.assertIsNone(ad.criterio_adiado([ios], "app-ios", "C01"))
+        self.assertIsNone(ad.criterio_adiado([{**self.WHOLE, "verificacoes": ["criterios"]}], "app-ios", "C03"))
+
+    def test_components_are_only_accepted_where_the_check_is_per_component(self):
+        cfg = {"adiamentos": [{**self.WHOLE, "verificacoes": ["status_teste"], "componentes": ["app-ios"]},
+                              {**self.IOS, "componentes": ["app-iphone"]}, self.IOS]}
+        with mock.patch.object(ad, "config", return_value=cfg), \
+                mock.patch.object(ad, "decisoes_registradas", return_value={"DEC-901"}):
+            regras = ad.regras_de_cobranca("00-x")
+        self.assertEqual(regras["adiamentos"], {RF_A: [self.IOS]})
+        self.assertEqual(len(regras["erros"]), 2)
+        self.assertIn("status_teste", regras["erros"][0])
+        self.assertIn("app-iphone", regras["erros"][1])
+
+
 class EstadoDoModuloTest(unittest.TestCase):
     """The package and the config belong to the module: only what the PR changes, or what is of its RFs and screens, blocks."""
 
@@ -479,6 +541,43 @@ class CobrarRfTest(unittest.TestCase):
         bloqueios, avisos = self.cobrar(a_revalidar=["app-ios"])
         self.assertEqual(bloqueios, [])
         self.assertIn("ainda a revalidar em", avisos[0])
+
+    def test_a_scoped_base_deferral_waives_only_its_component_in_the_gate(self):
+        testes = {c: [{"nome": "t", "status": "passou"}] for c in ("web-app", "app-ios")}
+        bloqueios, avisos = self.cobrar(afetados=["web-app", "app-ios"], testes=testes, a_revalidar=["web-app"],
+                                        base_adiada={"app-ios": "DEC-901, retoma em: x"})
+        self.assertEqual(len(bloqueios), 1)
+        self.assertIn("Web", bloqueios[0])
+        bloqueios, avisos = self.cobrar(afetados=["app-ios"], testes=testes, a_revalidar=None,
+                                        base_adiada={"app-ios": "DEC-901, retoma em: x"})
+        self.assertEqual(bloqueios, [])
+        self.assertIn("DEC-901", avisos[0])
+
+    def test_a_scoped_criteria_deferral_waives_only_its_component_and_scenario_in_the_gate(self):
+        testes = {c: [{"nome": "t", "status": "passou"}] for c in ("web-app", "app-ios")}
+        sem_linha = [{"cenario": "C03", "titulo": "x", "componente": c} for c in ("web-app", "app-ios")]
+        bloqueios, avisos = self.cobrar(afetados=["web-app", "app-ios"], testes=testes, sem_linha=sem_linha,
+                                        criterios_adiados={"app-ios|C03": "DEC-901, retoma em: x"})
+        self.assertEqual(len(bloqueios), 1)
+        self.assertIn("Web", bloqueios[0])
+        self.assertIn("C03 em iOS adiado (DEC-901", avisos[0])
+
+    def test_a_scoped_design_deferral_waives_only_its_platform_in_the_gate(self):
+        adi = [{"rf": self.RID, "telas": ["Nav"], "verificacoes": ["design"], "componentes": ["app-ios"],
+                "decisao": "DEC-901", "gatilho": "x"}]
+        item = {"id": "nav", "tela": "Nav", "rfs": [self.RID], "plataformas": ["web", "ios"]}
+        caps = [{"arquivo": f"{p}-nav.png", "tipo": "imagem", "plataforma": p, "roteiro": "nav", "sha": "", "origem": "x"} for p in ("web", "ios")]
+        cmp = [{"arquivo": f"{p}-nav.png", "plataforma": p, "tela": "Nav", "aderencia": 0.8, "regioes": []} for p in ("web", "ios")]
+        d = {"modulo": "04-x", "aderencia": {"comparacoes": cmp, "limiar": 0.95}, "roteiro": [item], "capturas": caps}
+        r = {"id": self.RID, "componentes": ["web-app", "app-ios"], "plataformas_ui": ["web", "ios"], "a_revalidar": None,
+             "testes": {c: [{"nome": "t", "status": "passou"}] for c in ("web-app", "app-ios")}, "sem_linha": [], "cenarios": [],
+             "casos_faltas": [], "adiamentos": adi, "checks": [{"chave": k, "status": ad.OK, "detalhe": ""}
+                                                              for k in ("registro", "base", "criterios", "execucao", "casos")]}
+        with mock.patch.object(ad, "captura_velha", return_value=False), mock.patch.object(ad, "modulos_de_outras_telas", return_value=[]):
+            bloqueios, avisos = ad.cobrar_rf(r, d, ["web-app", "app-ios"], {"web", "ios"}, False)
+        self.assertEqual(len(bloqueios), 1)
+        self.assertIn("web-nav.png", bloqueios[0])
+        self.assertTrue(any("ios-nav.png" in w and "DEC-901" in w for w in avisos))
 
     def test_a_record_that_does_not_name_the_component_is_charged_everywhere(self):
         self.assertEqual(len(self.cobrar(a_revalidar=[])[0]), 1)

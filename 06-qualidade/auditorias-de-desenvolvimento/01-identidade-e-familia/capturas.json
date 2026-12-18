@@ -537,8 +537,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "944585bf2",
-      "capturado_em": "2026-12-18T00:15:06",
+      "sha": "b0d0a908a",
+      "capturado_em": "2026-12-18T17:15:14",
       "origem": "maestro"
     },
     {
@@ -558,8 +558,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "944585bf2",
-      "capturado_em": "2026-12-18T00:15:06",
+      "sha": "b0d0a908a",
+      "capturado_em": "2026-12-18T17:15:15",
       "origem": "maestro"
     },
     {
@@ -2966,8 +2966,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "944585bf2",
-      "capturado_em": "2026-12-18T00:15:06",
+      "sha": "b0d0a908a",
+      "capturado_em": "2026-12-18T17:15:15",
       "origem": "maestro"
     },
     {
@@ -4616,8 +4616,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "b36f116a8",
-      "capturado_em": "2026-12-17T23:48:32",
+      "sha": "b0d0a908a",
+      "capturado_em": "2026-12-18T16:50:53",
       "origem": "maestro"
     },
     {
@@ -4637,8 +4637,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "b36f116a8",
-      "capturado_em": "2026-12-17T23:48:32",
+      "sha": "b0d0a908a",
+      "capturado_em": "2026-12-18T16:50:53",
       "origem": "maestro"
     },
     {
@@ -6514,8 +6514,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:22:39",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:34",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6543,8 +6543,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:22:39",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:34",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6600,8 +6600,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:22:39",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:34",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6629,8 +6629,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:22:39",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:35",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6658,8 +6658,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:22:39",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:35",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6687,8 +6687,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:22:40",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:35",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6713,8 +6713,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:20:43",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:32",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6739,8 +6739,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:20:43",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:32",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6790,8 +6790,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:20:43",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:32",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6816,8 +6816,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:20:43",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:33",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6842,8 +6842,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:20:43",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:33",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6868,8 +6868,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:20:43",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:33",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6931,8 +6931,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "b36f116a8",
-      "capturado_em": "2026-12-17T23:48:32",
+      "sha": "b0d0a908a",
+      "capturado_em": "2026-12-18T16:50:53",
       "origem": "maestro"
     },
     {
@@ -7102,8 +7102,8 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:20:43",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:33",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7126,8 +7126,8 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:20:43",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:33",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7148,8 +7148,8 @@
       "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
       "roteiro": "preferencias-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:20:43",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:33",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7170,8 +7170,8 @@
       "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
       "roteiro": "preferencias-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:20:43",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:33",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7194,8 +7194,8 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:20:44",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:33",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7218,8 +7218,8 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:20:44",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:33",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7239,8 +7239,8 @@
       "descricao": "Folha de unidades no modo simples",
       "roteiro": "preferencias-unidades",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:26:27",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:35",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7260,8 +7260,8 @@
       "descricao": "Folha de unidades no modo simples",
       "roteiro": "preferencias-unidades",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:26:27",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7281,8 +7281,8 @@
       "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
       "roteiro": "preferencias-unidades-granular",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:26:27",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7302,8 +7302,8 @@
       "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
       "roteiro": "preferencias-unidades-granular",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:26:27",
+      "sha": "6881ec0a0",
+      "capturado_em": "2026-12-18T17:29:36",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11116,5 +11116,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T17:26:27"
+  "atualizado": "2026-12-18T17:29:36"
 }
