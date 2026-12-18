@@ -21,6 +21,14 @@ describe('RF-ALI-ALIMENTO-001 Buscar alimento por nome', () => {
     expect(labels).toEqual(['Da família (2)', 'Catálogo base']);
   });
 
+  it('[RF-ALI-ALIMENTO-001] C01 No Adicionar alimento, os favoritos do membro vêm primeiro em cada grupo (DEC-742)', async () => {
+    await renderFoods('/diary/add?meal=afternoon_snack');
+    await screen.findByRole('tab', { name: 'Recentes' });
+    type('Buscar alimento ou receita', 'iogurte');
+    // The favorite first, then the order of the search, by name.
+    await waitFor(() => expect(groupItems('Catálogo base')).toEqual(['Iogurte natural integral', 'Iogurte desnatado', 'Iogurte grego natural']));
+  });
+
   it('[RF-ALI-ALIMENTO-001] C02 Busca sem resultado', async () => {
     await renderFoods('/foods');
     await screen.findByText('Da família (3)');

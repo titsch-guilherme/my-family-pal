@@ -361,8 +361,10 @@ export function AddFoodPage() {
   const searching = searchText(text) !== '';
   let list;
   if (searching) {
-    const items = search.data?.items ?? [];
-    const recipeItems = recipes.data?.items ?? [];
+    // DEC-742: in each group, the member's favorites come first, then the order of the search (by name).
+    const favFirst = <T,>(list: readonly T[], key: (x: T) => string) => [...list.filter((x) => favorites.has(key(x))), ...list.filter((x) => !favorites.has(key(x)))];
+    const items = favFirst(search.data?.items ?? [], (i) => chosenFromSearch(i).key);
+    const recipeItems = favFirst(recipes.data?.items ?? [], (r) => chosenFromRecipe(r).key);
     list =
       search.isPending ? (
         <Loading />

@@ -29251,8 +29251,8 @@
       "descricao": "Resultados: família e catálogo base, com selo verificado",
       "roteiro": "adicionar-alimento-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 73752)",
-      "sha": "0cdc7f63d",
-      "capturado_em": "2026-12-18T00:21:59",
+      "sha": "6d5b29183",
+      "capturado_em": "2026-12-18T06:38:23",
       "origem": "playwright"
     },
     {
@@ -29275,8 +29275,8 @@
       "descricao": "Resultados: família e catálogo base, com selo verificado",
       "roteiro": "adicionar-alimento-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 73752)",
-      "sha": "0cdc7f63d",
-      "capturado_em": "2026-12-18T00:22:07",
+      "sha": "6d5b29183",
+      "capturado_em": "2026-12-18T06:38:30",
       "origem": "playwright"
     },
     {
@@ -29299,8 +29299,8 @@
       "descricao": "Resultados: família e catálogo base, com selo verificado",
       "roteiro": "adicionar-alimento-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 73752)",
-      "sha": "0cdc7f63d",
-      "capturado_em": "2026-12-18T00:22:11",
+      "sha": "6d5b29183",
+      "capturado_em": "2026-12-18T06:38:34",
       "origem": "playwright"
     },
     {
@@ -29323,8 +29323,8 @@
       "descricao": "Resultados: família e catálogo base, com selo verificado",
       "roteiro": "adicionar-alimento-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 73752)",
-      "sha": "0cdc7f63d",
-      "capturado_em": "2026-12-18T00:22:03",
+      "sha": "6d5b29183",
+      "capturado_em": "2026-12-18T06:38:27",
       "origem": "playwright"
     },
     {
@@ -34276,5 +34276,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T06:29:11"
+  "atualizado": "2026-12-18T06:38:34"
 }
