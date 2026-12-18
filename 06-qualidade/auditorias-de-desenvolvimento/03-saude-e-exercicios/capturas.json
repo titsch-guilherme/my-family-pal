@@ -9479,8 +9479,8 @@
       "descricao": "Fora do app: Live Activity e notificação fixa, só mobile",
       "roteiro": "execucao-treino-segundo-plano",
       "dados": "app com adaptadores simulados",
-      "sha": "92c6302d6",
-      "capturado_em": "2026-12-18T06:51:53",
+      "sha": "ce45e7bed",
+      "capturado_em": "2026-12-18T08:35:29",
       "origem": "maestro"
     },
     {
@@ -25018,5 +25018,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T08:31:22"
+  "atualizado": "2026-12-18T08:35:29"
 }
