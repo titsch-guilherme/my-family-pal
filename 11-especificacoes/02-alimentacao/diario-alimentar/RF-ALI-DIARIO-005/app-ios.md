@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 3dace11418b426e8
-atualizado: 2026-12-17
+base: a4613186f1ffe357
+atualizado: 2026-12-18
 ---
 
 # RF-ALI-DIARIO-005 · app-ios — Registrar uma receita da família
@@ -91,6 +91,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|
 | AdicionarAlimento | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | AdicionarAlimento | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
+| AdicionarAlimento | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
 | AdicionarAlimento | `mfp-button` | `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
 | AdicionarAlimento | `mfp-chip` | — | `MfpChip` | ✓ |
 | AdicionarAlimento | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
@@ -207,8 +208,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Registrar porções de uma receita` | `3f9f0b3fd69aa74c` |
 | RN | `RN-ALI-DIARIO-001` | `43da9884d87b2d92` |
 | RN | `RN-ALI-DIARIO-006` | `ba91b933545abcdf` |
-| Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `f8bab0cf0a46df0a` |
-| Tela | `alimentacao/AdicionarAlimento` | `b75fabfbc27ad803` |
+| Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `3cbc3a0d4493ae13` |
+| Tela | `alimentacao/AdicionarAlimento` | `81eef9a6b235de2d` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -246,3 +247,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Tela `alimentacao/AdicionarAlimento` (c690642d→b75fabfb) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-18 | base alterada | Contrato `codigo/contratos/nutrition/commands/LogFood.v1.json` (f8bab0cf→3cbc3a0d); Tela `alimentacao/AdicionarAlimento` (b75fabfb→81eef9a6) |

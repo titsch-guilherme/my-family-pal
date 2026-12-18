@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: ebe315858eb47174
-atualizado: 2026-12-17
+base: 62532a161988b91f
+atualizado: 2026-12-18
 ---
 
 # RF-ALI-ALIMENTO-002 · app-ios — Buscar alimento por código de barras
@@ -91,6 +91,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|
 | AdicionarAlimento | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | AdicionarAlimento | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
+| AdicionarAlimento | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
 | AdicionarAlimento | `mfp-button` | `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
 | AdicionarAlimento | `mfp-chip` | — | `MfpChip` | ✓ |
 | AdicionarAlimento | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
@@ -212,7 +213,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-ALIMENTO-008` | `947745bb1e41f6d5` |
 | RN | `RN-ALI-ALIMENTO-012` | `e28eee5fdee080a2` |
 | Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `92e08ab374cf4bc5` |
-| Tela | `alimentacao/AdicionarAlimento` | `b75fabfbc27ad803` |
+| Tela | `alimentacao/AdicionarAlimento` | `81eef9a6b235de2d` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -250,3 +251,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Tela `alimentacao/AdicionarAlimento` (c690642d→b75fabfb) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-18 | base alterada | Tela `alimentacao/AdicionarAlimento` (b75fabfb→81eef9a6) |

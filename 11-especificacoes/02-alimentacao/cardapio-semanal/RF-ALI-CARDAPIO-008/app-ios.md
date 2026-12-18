@@ -61,10 +61,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|---|---|
 | Cardapio | compact | TabBar (inferior) (3 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
 | Cardapio | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| Cardapio | expanded | NavigationRail (4 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| Cardapio | large | rail expandido (gaveta) (4 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-
-- Cardapio: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+| Cardapio | expanded | NavigationRail (6 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| Cardapio | large | rail expandido (gaveta) (6 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 

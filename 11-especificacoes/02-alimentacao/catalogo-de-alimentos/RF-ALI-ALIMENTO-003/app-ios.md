@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-003
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: d60d196855ca57f4
-atualizado: 2026-12-17
+base: a06eb6d1427689ba
+atualizado: 2026-12-18
 ---
 
 # RF-ALI-ALIMENTO-003 · app-ios — Ver detalhes do alimento
@@ -101,6 +101,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|
 | AdicionarAlimento | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | AdicionarAlimento | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
+| AdicionarAlimento | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
 | AdicionarAlimento | `mfp-button` | `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
 | AdicionarAlimento | `mfp-chip` | — | `MfpChip` | ✓ |
 | AdicionarAlimento | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
@@ -124,7 +125,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | Alimentos | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
 | Alimentos | `mfp-badge` | `success`, `warning` | `MfpBadge` | ✓ |
-| Alimentos | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| Alimentos | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | Alimentos | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
 | Alimentos | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
 | Alimentos | `mfp-chip` | — | `MfpChip` | ✓ |
@@ -205,6 +206,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 |---|---|---|---|
 | `adicionar-alimento-detalhe` | AdicionarAlimento `detalhe` | compact | — |
 | `alimentos-detalhe-base` | Alimentos `detalheBase` | compact | — |
+| `alimentos-detalhe-dependente` | Alimentos `detalheBase` | compact | só evidência, sem nota |
 | `alimentos-detalhe-familia` | Alimentos `detalheFamilia` | compact | — |
 
 **Fluxos:** [01-registrar-no-diario](../../../../05-design/fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md).
@@ -264,9 +266,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Detalhes` | `33d0ee7938d27e83` |
 | RN | `RN-ALI-ALIMENTO-004` | `58034c7999f5e246` |
 | RN | `RN-ALI-ALIMENTO-011` | `a3c7eb168b5735e0` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `7d3a5e7ecb70ccd2` |
-| Tela | `alimentacao/AdicionarAlimento` | `b75fabfbc27ad803` |
-| Tela | `alimentacao/Alimentos` | `72ef174f5c6f9414` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `89efab50bdec2d27` |
+| Tela | `alimentacao/AdicionarAlimento` | `81eef9a6b235de2d` |
+| Tela | `alimentacao/Alimentos` | `4e6200108ae41a99` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -310,3 +312,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Tela `alimentacao/AdicionarAlimento` (c690642d→b75fabfb); Tela `alimentacao/Alimentos` (f586c877→72ef174f) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-18 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (7d3a5e7e→89efab50); Tela `alimentacao/AdicionarAlimento` (b75fabfb→81eef9a6); Tela `alimentacao/Alimentos` (72ef174f→4e620010) |

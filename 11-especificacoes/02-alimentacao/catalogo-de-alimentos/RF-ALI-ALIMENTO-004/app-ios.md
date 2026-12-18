@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-004
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: bbd782f68f2f8763
-atualizado: 2026-12-17
+base: cccbc57d529c3409
+atualizado: 2026-12-18
 ---
 
 # RF-ALI-ALIMENTO-004 · app-ios — Adicionar alimento do catálogo base ao catálogo da família
@@ -96,7 +96,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | Alimentos | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
 | Alimentos | `mfp-badge` | `success`, `warning` | `MfpBadge` | ✓ |
-| Alimentos | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| Alimentos | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | Alimentos | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
 | Alimentos | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
 | Alimentos | `mfp-chip` | — | `MfpChip` | ✓ |
@@ -151,6 +151,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `alimentos-adicionado` | Alimentos `adicionado` | compact | — |
+| `alimentos-ja-na-familia` | Alimentos `adicionado` | compact | só evidência, sem nota |
 
 **Fluxos:** [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
 
@@ -209,9 +210,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Já adicionado` | `99808c9aa627dd40` |
 | Cenário | `Porção inválida` | `e0da64935906f0ac` |
 | RN | `RN-ALI-ALIMENTO-003` | `2b266d82b74ae8ac` |
-| Contrato | `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` | `ac34e0a11b4b42c1` |
+| Contrato | `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` | `c0a34c6246897d96` |
 | Contrato | `codigo/contratos/nutrition/events/FoodCreated.v1.json` | `7b697268b624609c` |
-| Tela | `alimentacao/Alimentos` | `72ef174f5c6f9414` |
+| Tela | `alimentacao/Alimentos` | `4e6200108ae41a99` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -252,3 +253,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Tela `alimentacao/Alimentos` (f586c877→72ef174f) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-18 | base alterada | Contrato `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` (ac34e0a1→c0a34c62); Tela `alimentacao/Alimentos` (72ef174f→4e620010) |

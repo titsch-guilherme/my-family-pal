@@ -7,8 +7,8 @@ rf: RF-ALI-RESTRICAO-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 75073a66000dde9e
-atualizado: 2026-12-17
+base: 0c3cfe17b5fc7361
+atualizado: 2026-12-18
 ---
 
 # RF-ALI-RESTRICAO-005 · app-ios — Avisos de restrição no alimento, na receita e no diário
@@ -111,6 +111,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|
 | AdicionarAlimento | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | AdicionarAlimento | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
+| AdicionarAlimento | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
 | AdicionarAlimento | `mfp-button` | `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
 | AdicionarAlimento | `mfp-chip` | — | `MfpChip` | ✓ |
 | AdicionarAlimento | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
@@ -328,8 +329,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-RESTRICAO-003` | `e32d3dc0a386967a` |
 | RN | `RN-ALI-RESTRICAO-006` | `d853da11709ec804` |
 | Contrato | `codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json` | `7f323bbd548ddbb0` |
-| Tela | `alimentacao/AdicionarAlimento` | `b75fabfbc27ad803` |
-| Tela | `alimentacao/Diario` | `2a95cedab8a7437f` |
+| Tela | `alimentacao/AdicionarAlimento` | `81eef9a6b235de2d` |
+| Tela | `alimentacao/Diario` | `3be37d645121dfa3` |
 | Tela | `alimentacao/Receitas` | `4d0241429c31f748` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -379,3 +380,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Tela `alimentacao/AdicionarAlimento` (c690642d→b75fabfb); Tela `alimentacao/Diario` (c656e297→2a95ceda); Tela `alimentacao/Receitas` (ad599d63→4d024142) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-18 | base alterada | Tela `alimentacao/AdicionarAlimento` (b75fabfb→81eef9a6); Tela `alimentacao/Diario` (2a95ceda→3be37d64) |

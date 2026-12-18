@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-17T22:56:26",
+  "atualizado": "2026-12-18T06:19:39",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -1507,14 +1507,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "97c0b330defe55c6"
+        },
+        {
+          "rodada": "2026-12-17-r17",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d5e0ee97263b7a13"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r15",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-r17",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "97c0b330defe55c6"
+      "hash": "d5e0ee97263b7a13"
     },
     "RF:RF-ALI-ALIMENTO-001": {
       "tipo": "RF",
@@ -6679,7 +6687,15 @@
       "rodada": "2026-12-17-r17",
       "gerada_em": "2026-12-17T22:56:25",
       "itens": 245,
-      "registrada_em": null
+      "registrada_em": "2026-12-18T06:19:39",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-18T06:19:39",
+        "confirmado_por": "Guilherme, chat do projeto em 2026-12-18 11:18 UTC (\"R17 pode aprovar\", cmsg_01BhvHafZXCXoX3zaoHyXggyWcpZxc6fKLbkn8nZngEFq1)"
+      }
     }
   ],
   "auditorias": [

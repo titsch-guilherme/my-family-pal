@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-014
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 005f8b2fe2fdd0ca
-atualizado: 2026-12-17
+base: 69f8f9892a634a17
+atualizado: 2026-12-18
 ---
 
 # RF-ALI-DIARIO-014 · app-ios — Resumo do dia: consumido, restante e por macro
@@ -217,7 +217,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem meta` | `b520b8dd9feed070` |
 | RN | `RN-ALI-DIARIO-015` | `b8319e449e1ccee2` |
 | Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `e06243270f6424b9` |
-| Tela | `alimentacao/Diario` | `2a95cedab8a7437f` |
+| Tela | `alimentacao/Diario` | `3be37d645121dfa3` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -262,3 +262,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Tela `alimentacao/Diario` (c656e297→2a95ceda) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-18 | base alterada | Tela `alimentacao/Diario` (2a95ceda→3be37d64) |

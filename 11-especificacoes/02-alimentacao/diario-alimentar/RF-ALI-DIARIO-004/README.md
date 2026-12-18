@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-DIARIO-004
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar]
 afeta: [servico-alimentacao, app-android, app-ios]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # RF-ALI-DIARIO-004 — Registrar pelo leitor de código de barras
