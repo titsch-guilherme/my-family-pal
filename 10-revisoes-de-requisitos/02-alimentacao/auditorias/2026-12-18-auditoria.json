@@ -3,7 +3,7 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-18",
-  "gerado_em": "2026-12-18T07:12:49",
+  "gerado_em": "2026-12-18T07:55:44",
   "total_rf": 71,
   "prontos": 71,
   "percentual": 100.0,
@@ -1594,7 +1594,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-14-r14; cenários por camada: Unitário 1, Screenshot 2, E2E 3"
+          "detalhe": "aprovados na rodada 2026-12-17-r17; cenários por camada: Unitário 1, Mockado 2, Screenshot 3, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -2368,7 +2368,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "aviso",
-          "detalhe": "aprovados na rodada 2026-12-14-r12; cenários por camada: Screenshot 1, E2E 1; componente(s) do RF sem nenhum caso: ali"
+          "detalhe": "aprovados na rodada 2026-12-17-r17; cenários por camada: Mockado 1, Screenshot 1, E2E 1; componente(s) do RF sem nenhum caso: ali"
         },
         {
           "grupo": "Requisito",
@@ -5077,7 +5077,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "aviso",
-          "detalhe": "aprovados na rodada 2026-12-14-r14; cenários por camada: Unitário 3, E2E 3; C02: não automatizado, por decisão registrada na observação"
+          "detalhe": "aprovados na rodada 2026-12-17-r17; cenários por camada: Unitário 3, Mockado 2, Screenshot 2, E2E 3; C02: não automatizado, por decisão registrada na observação"
         },
         {
           "grupo": "Requisito",
@@ -9469,13 +9469,13 @@
     "CT:RF-ALI-CARDAPIO-012": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-011": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-001": "aprovado na rodada 2026-12-14-r12",
-    "CT:RF-ALI-ALIMENTO-002": "aprovado na rodada 2026-12-14-r14",
+    "CT:RF-ALI-ALIMENTO-002": "aprovado na rodada 2026-12-17-r17",
     "CT:RF-ALI-ALIMENTO-003": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-004": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-005": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-006": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-007": "aprovado na rodada 2026-12-14-r12",
-    "CT:RF-ALI-ALIMENTO-008": "aprovado na rodada 2026-12-14-r12",
+    "CT:RF-ALI-ALIMENTO-008": "aprovado na rodada 2026-12-17-r17",
     "CT:RF-ALI-ALIMENTO-009": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-010": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-011": "aprovado na rodada 2026-12-14-r12",
@@ -9496,7 +9496,7 @@
     "CT:RF-ALI-DIARIO-001": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-DIARIO-002": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-DIARIO-003": "aprovado na rodada 2026-12-14-r12",
-    "CT:RF-ALI-DIARIO-004": "aprovado na rodada 2026-12-14-r14",
+    "CT:RF-ALI-DIARIO-004": "aprovado na rodada 2026-12-17-r17",
     "CT:RF-ALI-DIARIO-005": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-DIARIO-006": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-DIARIO-007": "aprovado na rodada 2026-12-14-r12",

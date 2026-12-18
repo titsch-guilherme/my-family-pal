@@ -204,7 +204,7 @@ body,
 /* Prototype Cardapio: the warning of an unmet target or few recipes has its text right under the title. */
 .mfp-menu-warning .mfp-banner__body { margin-top: 0; }
 .mfp-nutri-members { display: flex; flex: none; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
-.mfp-nutri-members .mfp-chip__check { display: none; }
+.mfp-nutri-members .mfp-chip .mfp-chip__check { display: none; }
 .mfp-nutri-members .mfp-avatar { width: 22px; height: 22px; font-size: 11px; }
 .mfp-nutri-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
 .mfp-nutri-fab-space { height: 72px; flex: none; }

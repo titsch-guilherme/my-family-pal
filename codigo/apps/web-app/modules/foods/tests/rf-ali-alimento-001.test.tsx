@@ -21,6 +21,14 @@ describe('RF-ALI-ALIMENTO-001 Buscar alimento por nome', () => {
     expect(labels).toEqual(['Da família (2)', 'Catálogo base']);
   });
 
+  it('[RF-ALI-ALIMENTO-001] C01 No Adicionar alimento, os favoritos do membro vêm primeiro em cada grupo (DEC-742)', async () => {
+    await renderFoods('/diary/add?meal=afternoon_snack');
+    await screen.findByRole('tab', { name: 'Recentes' });
+    type('Buscar alimento ou receita', 'iogurte');
+    // The favorite first, then the order of the search, by name.
+    await waitFor(() => expect(groupItems('Catálogo base')).toEqual(['Iogurte natural integral', 'Iogurte desnatado', 'Iogurte grego natural']));
+  });
+
   it('[RF-ALI-ALIMENTO-001] C02 Busca sem resultado', async () => {
     await renderFoods('/foods');
     await screen.findByText('Da família (3)');
@@ -40,6 +48,21 @@ describe('RF-ALI-ALIMENTO-001 Buscar alimento por nome', () => {
 });
 
 describe('RF-ALI-ALIMENTO-001 paginação da lista (QRY-SearchFoods, 25 por página)', () => {
+  it('[RF-ALI-ALIMENTO-001] lista: alimentos da família em ordem de nome, com o selo Favorito do membro (DEC-740)', async () => {
+    await renderFoods('/foods', {
+      gateway: {
+        listRecentAndFavoriteItems: async () => ({
+          recent: [],
+          favorites: [{ itemKind: 'food', itemId: 'alimento-granola-caseira', name: 'Granola caseira', lastQuantity: 3, measureName: 'colheres de sopa', values: { kcal: 130, proteinG: 3, carbsG: 20, fatG: 4 } }],
+        }),
+      },
+    });
+    await waitFor(() => expect(groupItems(/^Da família/)).toEqual(['Granola caseira', 'Iogurte de morango da Lia', 'Pão de queijo da vó']));
+    const granola = screen.getByText('Granola caseira').closest('.mfp-food-item') as HTMLElement;
+    await waitFor(() => expect(granola.textContent).toContain('Favorito'));
+    expect((screen.getByText('Pão de queijo da vó').closest('.mfp-food-item') as HTMLElement).textContent).not.toContain('Favorito');
+  });
+
   it('família com 30 alimentos: "Carregar mais" traz o 26º em diante', async () => {
     const state = createFakeFoodsState();
     state.family = Array.from({ length: 30 }, (_, i) => extraFood({ foodId: `f-${i}`, name: `Alimento ${String(i + 1).padStart(2, '0')}` }));

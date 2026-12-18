@@ -73,9 +73,9 @@ Cenário: Código inválido
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
 | C01 Produto encontrado pela câmera | — | — | and, ios | — | câmera fora do E2E; o código digitado (C02) cobre a busca |
-| C02 Código digitado | — | — | — | and, ios | — |
+| C02 Código digitado | — | web | web | and, ios, web | no web só se digita o código (ADR-0048, DEC-741) |
 | C03 Acesso à câmera negado | — | — | — | and, ios | o E2E nega a permissão da câmera no aparelho (DEC-340) |
-| C04 Código inválido | ali | — | and, ios | and, ios | — |
+| C04 Código inválido | ali | web | and, ios, web | and, ios, web | — |
 
 ## Consulta e catálogo da família
 
@@ -232,7 +232,7 @@ Cenário: Código desconhecido
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Código desconhecido | — | — | and, ios | and, ios |
+| C01 Código desconhecido | — | web | and, ios, web | and, ios, web |
 
 ### RF-ALI-ALIMENTO-009 — Catálogo base somente leitura para a família
 
