@@ -165,6 +165,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 | `nav-personalizar` | NavegacaoPrincipal `personalizar` | compact | — |
 | `nav-mais-personalizar` | NavegacaoPrincipal `perfilPreferencias` | compact | — |
 | `nav-ordem-salva` | NavegacaoPrincipal `salvo` | compact | — |
+| `nav-mais-atual` | NavegacaoPrincipal `comMais` | compact | só evidência, sem nota |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 

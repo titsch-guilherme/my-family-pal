@@ -201,7 +201,8 @@ public struct MfpFieldMessage: View {
 /// Campo de texto: rótulo sempre visível acima (13 pt 700; o exemplo nunca o substitui), "(opcional)" quando for o
 /// caso, 48 pt, cantos de 12 pt, borda `border-control` e foco `border-focus`. O erro substitui a ajuda no mesmo lugar e
 /// diz como corrigir. `unit` aparece dentro do campo e entra no nome acessível. Com `onSubmit`, a tecla de retorno
-/// dispara a ação principal da tela; `.decimalPad` não tem essa tecla, então a tela põe a ação na barra do teclado.
+/// dispara a ação principal da tela; sem ele, vai ao próximo campo. O teclado numérico não tem essa tecla: com outro campo
+/// depois, uma barra sobre ele mostra "Próximo" (RN-APP-TELA-008).
 public struct MfpField: View {
     let label: String
     @Binding var text: String
@@ -214,17 +215,17 @@ public struct MfpField: View {
     let systemImage: String?
     let maxLength: Int?
     let readOnly: Bool
-    let submitLabel: SubmitLabel
     let onSubmit: (() -> Void)?
     @FocusState private var focused: Bool
     @Environment(\.isEnabled) private var enabled
+    @Environment(\.mfpSheetControl) private var sheet
 
     public init(_ label: String, text: Binding<String>, help: String? = nil, error: String? = nil, placeholder: String? = nil,
                 optionalLabel: String? = nil, kind: MfpFieldKind = .text, unit: String? = nil, systemImage: String? = nil,
-                maxLength: Int? = nil, readOnly: Bool = false, submitLabel: SubmitLabel = .done, onSubmit: (() -> Void)? = nil) {
+                maxLength: Int? = nil, readOnly: Bool = false, onSubmit: (() -> Void)? = nil) {
         self.label = label; self._text = text; self.help = help; self.error = error; self.placeholder = placeholder
         self.optionalLabel = optionalLabel; self.kind = kind; self.unit = unit; self.systemImage = systemImage
-        self.maxLength = maxLength; self.readOnly = readOnly; self.submitLabel = submitLabel; self.onSubmit = onSubmit
+        self.maxLength = maxLength; self.readOnly = readOnly; self.onSubmit = onSubmit
     }
 
     private var border: Color {
@@ -265,11 +266,12 @@ public struct MfpField: View {
                     .textContentType(kind == .email ? .emailAddress : kind == .name ? .name : kind == .password ? .oneTimeCode : nil)
                     .autocorrectionDisabled(kind == .email || kind == .password)
                     #endif
-                    .onChange(of: text) { _, next in
+                    .onChange(of: text) { previous, next in
+                        // Only what the person types counts as unsaved in a sheet, not a value the screen fills in.
+                        if focused { sheet?.typed(label, from: previous, to: next) }
                         if let maxLength, next.count > maxLength { text = String(next.prefix(maxLength)) }
                     }
-                    // Envio pelo teclado: the return key runs the screen's main action (`.next` in long forms).
-                    .submitLabel(submitLabel)
+                    // Envio pelo teclado: the return key runs the screen's main action, or goes to the next field (`mfpAdvances`).
                     .onSubmit { onSubmit?() }
                     .accessibilityLabel(unit.map { "\(label), \($0)" } ?? label)
                     .accessibilityHint(error ?? help ?? "")
@@ -292,6 +294,9 @@ public struct MfpField: View {
             if let error { MfpFieldMessage(error, error: true) }
             else if let help { MfpFieldMessage(help) }
         }
+        .mfpKeptInView(focused)
+        .mfpAdvances($focused, numeric: kind == .integer || kind == .decimal, reachable: enabled && !readOnly,
+                     submits: onSubmit != nil || kind == .longText)
     }
 
     #if canImport(UIKit)
@@ -304,34 +309,6 @@ public struct MfpField: View {
         }
     }
     #endif
-}
-
-// MARK: - Sheet
-
-extension View {
-    /// Folha inferior do design system: `bg-surface-raised`, alça visível, alturas média e grande; no iPad vira folha
-    /// de formulário. Diálogos de confirmação usam `.alert`/`.confirmationDialog` do sistema com `role: .destructive`.
-    public func mfpSheet<Content: View>(isPresented: Binding<Bool>, title: String? = nil, closeLabel: String = "Fechar",
-                                        @ViewBuilder content: @escaping () -> Content) -> some View {
-        sheet(isPresented: isPresented) {
-            NavigationStack {
-                ScrollView { VStack(alignment: .leading, spacing: MfpSpace.s3) { content() }.padding(MfpSpace.s6) }
-                    .navigationTitle(title ?? "")
-                    #if canImport(UIKit)
-                    .navigationBarTitleDisplayMode(.inline)
-                    #endif
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button(closeLabel, systemImage: "xmark") { isPresented.wrappedValue = false }.labelStyle(.iconOnly)
-                        }
-                    }
-            }
-            .presentationDetents([.medium, .large])
-            .presentationDragIndicator(.visible)
-            .presentationSizing(.form)
-            .presentationBackground(MfpColor.bgSurfaceRaised)
-        }
-    }
 }
 
 // MARK: - Dialog
@@ -601,10 +578,12 @@ struct MfpSnackbarView: View {
 
 extension View {
     /// Mostra a Snackbar de `center` acima da área segura inferior, com transição de baixo para cima.
-    public func mfpSnackbar(_ center: MfpSnackbarCenter) -> some View {
+    /// `above`: the action docks on screen, when they are drawn by the screens below this one (the app's own messages).
+    public func mfpSnackbar(_ center: MfpSnackbarCenter, above docks: MfpDocks? = nil) -> some View {
         overlay(alignment: .bottom) {
             if let message = center.current {
                 MfpSnackbarView(message: message, center: center)
+                    .padding(.bottom, docks?.height ?? 0)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .id(message.id)
             }

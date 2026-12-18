@@ -85,7 +85,7 @@ struct MenuPage<Content: View, Dock: View>: View {
                 .padding(.bottom, MfpSpace.s6)
                 .frame(maxWidth: .infinity)
             }
-            .scrollDismissesKeyboard(.immediately)
+            .mfpScrollsWithKeyboard()
             .mfpScrollsToTopOnReselect()
             .environment(\.menuViewportWidth, viewport)
             // Without a dock the Snackbar floats over the content, as proto.css `.proto-snackbar`: 84 pt from the bottom

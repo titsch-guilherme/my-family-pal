@@ -40,7 +40,7 @@ Variantes (ADR-0051), cada uma com seu esquema:
 
 | Esquema | Target e configuração | Bundle | Login e dados | Destinos |
 |---|---|---|---|---|
-| `MyFamilyPal-Mock` | `MyFamilyPalMock`, `Mock` | `com.myfamilypal.app.mock` | sessão simulada e adaptadores em memória (produtos `*Fakes`); argumentos `mfp.persona`, `mfp.link`, `mfp.offline` | todos |
+| `MyFamilyPal-Mock` | `MyFamilyPalMock`, `Mock` | `com.myfamilypal.app.mock` | sessão simulada e adaptadores em memória (produtos `*Fakes`); argumentos `mfp.persona`, `mfp.link`, `mfp.offline`, `mfp.slow` | todos |
 | `MyFamilyPal-Dev` | `MyFamilyPal`, `Dev` | `com.myfamilypal.app.dev` | Cognito de dev (Google) e `https://dev.my-family-pal.com` (`MFP_API_BASE_URL=` troca a API) | só os que têm serviço: Início e Família |
 | `MyFamilyPal-Prod` | `MyFamilyPal`, `Prod` | `com.myfamilypal.app` | Cognito de prod; build para aparelho ou arquivo não sai sem ele | só os que têm serviço |
 

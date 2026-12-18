@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003] 01 navegação e dados"
+name: "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados"
 tags:
   - 00-compartilhado
   - and
@@ -20,10 +20,14 @@ onFlowComplete:
 #                    vale o voltar da navegação principal; C09 Trocar de seção pelo seletor também empilha
 #   RF-APP-NAV-008 · C01 Mesmos destinos; C02 O conteúdo segue as permissões do módulo
 #   RF-APP-NAV-009 · C04 Voltar do Android numa tela interna; C05 Voltar do Android na raiz de um destino
-#   RF-APP-NAV-010 · C04 Cinco destinos ou menos; C07 Restaurar a ordem padrão; C08 A ordem é de cada membro
+#   RF-APP-NAV-010 · C01 Reordenar os destinos (e a mesma ordem noutro aparelho da pessoa); C04 Cinco destinos ou menos;
+#                    C07 Restaurar a ordem padrão; C08 A ordem é de cada membro
 #   RF-APP-DADOS-001 · C01 Abrir com o que está guardado
 #   RF-APP-DADOS-002 · C01 Puxar para atualizar no celular
 #   RF-APP-DADOS-003 · C03 Com conexão, sem aviso de dado antigo
+#   RF-APP-DADOS-006 · C01 Criar e voltar
+#   RF-APP-TELA-001 · C02 Ação principal com o teclado aberto
+#   RF-APP-TELA-002 · C01 Arrastar para fechar
 # O app de dev tem quatro destinos (Início, Alimentação, Saúde e Família; DEC-342 no Android, DEC-343 no iOS); o
 # Assistente não foi lançado nele. A jornada confere
 # o que aparece e o que não aparece; os casos que precisam deles ficam sem cobertura aqui, com o motivo na matriz. No celular a
@@ -191,15 +195,13 @@ onFlowComplete:
 - tapOn: "É dependente.*"
 - tapOn: "Como a família vai ver"
 - inputText: "Leo"
-- runFlow: ../../subflows/fechar-teclado.yaml
+# O teclado fica aberto: a ação principal do rodapé aparece acima dele e funciona no primeiro toque (RF-APP-TELA-001 C02).
 - runFlow:
-    when:
-      platform: Android
-    commands:
-      - scrollUntilVisible:
-          element: "Adicionar à família"
-          direction: DOWN
-      - tapOn: "Adicionar à família"
+    file: ../../subflows/teclado-aberto.yaml
+    env:
+      CAMPO: "Nome"
+- takeScreenshot: ${PLAT}-e2e-00-acao-com-teclado
+- tapOn: "Adicionar à família"
 - extendedWaitUntil:
     visible: "Você controla tudo"
     timeout: 30000
@@ -248,6 +250,147 @@ onFlowComplete:
     timeout: 30000
 - assertVisible: "Saúde.· Leo"
 - takeScreenshot: ${PLAT}-e2e-00-saude-objetivos-leo
+
+# Criar e voltar (RF-APP-DADOS-006 C01): o objetivo criado a partir da lista vazia está nela na volta, sem puxar para
+# atualizar, e o estado vazio não aparece.
+- tapOn: "Criar o primeiro objetivo"
+- extendedWaitUntil:
+    visible: "Entendi|Passo 1 de .*"
+    timeout: 15000
+# A explicação de objetivo de dependente aparece só na primeira vez neste aparelho.
+- runFlow:
+    when:
+      visible: "Entendi"
+    commands:
+      - tapOn: "Entendi"
+- extendedWaitUntil:
+    visible: "Novo objetivo"
+    timeout: 15000
+# The explanation can still be coming up when "Passo 1" shows: wait for the screen to settle and close it if it came.
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Entendi"
+    commands:
+      - tapOn: "Entendi"
+      - waitForAnimationToEnd
+- tapOn: "Desempenho.*"
+- waitForAnimationToEnd
+- tapOn: "Continuar"
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Nome do desempenho"
+      TEXTO: "Nadar"
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Unidade"
+      TEXTO: "m"
+- runFlow:
+    file: ../../subflows/teclado-aberto.yaml
+    env:
+      CAMPO: "Unidade"
+- tapOn: "Continuar"
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Valor de partida.*"
+      TEXTO: "100"
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Alvo.*"
+      TEXTO: "400"
+# On the iPhone the name field is centered before the touch: a touch on it, low on the screen
+# while the keyboard comes up, can land on "Criar objetivo" (2026-12-18: the goal was created with the suggested name).
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/preencher.yaml
+          env:
+            CAMPO: "Nome do objetivo"
+            TEXTO: "Nadar 400 m"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          file: ../../subflows/nome-do-objetivo.yaml
+      - eraseText: 80
+      - inputText: "Nadar 400 m"
+# "Criar objetivo" is touched where it is now, above the keyboard or at the bottom if the keyboard went away.
+- tapOn: "Criar objetivo"
+- waitForAnimationToEnd
+# On the iPhone the first touch can only close the keyboard (the action moves down with it): touch it once more.
+- runFlow:
+    when:
+      visible: "Criar objetivo"
+    commands:
+      - tapOn: "Criar objetivo"
+- extendedWaitUntil:
+    visible: "Saúde.· Leo"
+    timeout: 10000
+- assertVisible: "Nadar 400 m.*"
+- assertNotVisible: "Nenhum objetivo ainda"
+- takeScreenshot: ${PLAT}-e2e-00-criar-e-voltar
+
+# Arrastar para fechar (RF-APP-TELA-002 C01): as opções do objetivo abrem numa folha, que fecha
+# arrastando o conteúdo.
+- waitForAnimationToEnd
+- tapOn: "Nadar 400 m.*"
+- waitForAnimationToEnd
+# A touch while the list was still settling after the creation can be lost: touch the goal once more.
+- runFlow:
+    when:
+      notVisible: "Mais ações"
+    commands:
+      - tapOn: "Nadar 400 m.*"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 20000
+- tapOn: "Mais ações"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Fechar"
+          timeout: 15000
+      - takeScreenshot: ${PLAT}-e2e-00-folha-aberta
+      - swipe:
+          from:
+            text: "Editar.*"
+          direction: DOWN
+          duration: 400
+      - extendedWaitUntil:
+          notVisible: "Fechar"
+          timeout: 10000
+# On the iPhone the reader of the screen sometimes sees only the last row of this sheet (2026-12-18, three runs:
+# no "Fechar" nor "Editar"), and a swipe that starts on a row is a touch. The sheet is told by "Excluir", which is only
+# in it, and dragged down from its title, above the rows.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Excluir"
+          timeout: 15000
+      - waitForAnimationToEnd
+      - takeScreenshot: ${PLAT}-e2e-00-folha-aberta
+      - swipe:
+          start: "40%, 60%"
+          end: "40%, 97%"
+          duration: 400
+      - extendedWaitUntil:
+          notVisible: "Excluir"
+          timeout: 10000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Novo objetivo.*"
+    timeout: 15000
 - tapOn: "Medidas"
 - extendedWaitUntil:
     visible: "Registrar medida"
@@ -429,3 +572,21 @@ onFlowComplete:
 - assertNotVisible: "Adicionar membro"
 - assertNotVisible: "Adicionar dependente"
 - takeScreenshot: ${PLAT}-e2e-00-dependente-familia
+
+# A mesma ordem nos outros aparelhos da pessoa (RF-APP-NAV-010 C01): o app limpo, como num aparelho novo, mostra a Ana a
+# ordem que ela salvou antes.
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.ana.email}
+      SENHA: ${output.ana.senha}
+- extendedWaitUntil:
+    visible: "Família"
+    timeout: 30000
+- extendedWaitUntil:
+    visible:
+      text: "Família"
+      leftOf: "Saúde"
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-00-ordem-noutro-aparelho

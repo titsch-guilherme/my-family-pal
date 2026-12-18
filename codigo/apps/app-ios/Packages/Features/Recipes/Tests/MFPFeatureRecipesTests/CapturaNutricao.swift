@@ -62,11 +62,11 @@ enum Captura {
     }
 
     /// `secao`: a seção de Alimentação da tela (0 Cardápio, 1 Diário, 2 Receitas, 3 Alimentos), em destaque na gaveta.
-    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, secao: Int = 0, largo: (() -> AnyView)? = nil,
+    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, secao: Int = 0, tamanhos: [Tamanho] = Tamanho.allCases, largo: (() -> AnyView)? = nil,
                                 @ViewBuilder _ tela: () -> V) async throws {
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
         if let pasta { try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true) }
-        for tamanho in Tamanho.allCases {
+        for tamanho in tamanhos {
             for escuro in [false, true] {
                 let traits = UITraitCollection { t in
                     t.horizontalSizeClass = tamanho == .compact ? .compact : .regular

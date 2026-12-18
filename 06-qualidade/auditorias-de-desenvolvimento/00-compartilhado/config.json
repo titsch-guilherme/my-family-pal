@@ -105,7 +105,7 @@
       "nome": "snapshots",
       "pasta": "codigo/apps/app-ios",
       "requer": "xcrun",
-      "comando": "MFP_SNAPSHOT_PACKAGES=App scripts/snapshots.sh {saida_dir} {saida}",
+      "comando": "MFP_SNAPSHOT_PACKAGES='App Recipes' MFP_SNAPSHOT_ONLY='RecipesSnapshotTests/telaFolha()' scripts/snapshots.sh {saida_dir} {saida}",
       "capturas": {
         "pasta": "{saida_dir}",
         "plataforma": "ios",
@@ -187,6 +187,103 @@
       ],
       "componentes": [
         "web-app"
+      ]
+    },
+    {
+      "rf": "RF-APP-TELA-001",
+      "telas": [
+        "TecladoEFolhas"
+      ],
+      "verificacoes": [
+        "casos",
+        "criterios",
+        "capturas"
+      ],
+      "casos": [
+        "C03",
+        "C06"
+      ],
+      "componentes": [
+        "app-ios"
+      ],
+      "decisao": "DEC-638",
+      "gatilho": "PR do iPhone da etapa B do módulo 03 (RF-SAU-EXECUCAO-002)",
+      "motivo": "Na sessão de treino do iPhone a carga e as repetições da série ainda são texto, sem campo para digitar. A barra \"Próximo\" está provada na folha \"Editar séries e descanso\". Confirmado pelo Guilherme em 2026-12-17."
+    },
+    {
+      "rf": "RF-APP-DADOS-005",
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
+      "verificacoes": [
+        "base"
+      ],
+      "decisao": "DEC-800",
+      "gatilho": "PR do iPhone com a tela Preferências (configuração do 01, DEC-761), na thread aberta em 2026-12-18 no segundo Mac",
+      "motivo": "O PR 334 levou \"Personalizar navegação\" para Preferências no protótipo aprovado da navegação (DIV-328, DEC-761); o iPhone ainda não tem a tela Preferências. Só no iPhone e só para o PR 266; o web foi revalidado neste PR. Confirmado pelo Guilherme em 2026-12-18.",
+      "componentes": [
+        "app-ios"
+      ]
+    },
+    {
+      "rf": "RF-APP-NAV-002",
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
+      "verificacoes": [
+        "base"
+      ],
+      "decisao": "DEC-800",
+      "gatilho": "PR do iPhone com a tela Preferências (configuração do 01, DEC-761), na thread aberta em 2026-12-18 no segundo Mac",
+      "motivo": "O PR 334 levou \"Personalizar navegação\" para Preferências no protótipo aprovado da navegação (DIV-328, DEC-761); o iPhone ainda não tem a tela Preferências. Só no iPhone e só para o PR 266; o web foi revalidado neste PR. Confirmado pelo Guilherme em 2026-12-18.",
+      "componentes": [
+        "app-ios"
+      ]
+    },
+    {
+      "rf": "RF-APP-NAV-005",
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
+      "verificacoes": [
+        "base",
+        "design"
+      ],
+      "decisao": "DEC-800",
+      "gatilho": "PR do iPhone com a tela Preferências (configuração do 01, DEC-761), na thread aberta em 2026-12-18 no segundo Mac",
+      "motivo": "O PR 334 levou \"Personalizar navegação\" para Preferências no protótipo aprovado da navegação (DIV-328, DEC-761); o iPhone ainda não tem a tela Preferências. Só no iPhone e só para o PR 266; o web foi revalidado neste PR. Confirmado pelo Guilherme em 2026-12-18.",
+      "componentes": [
+        "app-ios"
+      ]
+    },
+    {
+      "rf": "RF-APP-NAV-007",
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
+      "verificacoes": [
+        "base"
+      ],
+      "decisao": "DEC-800",
+      "gatilho": "PR do iPhone com a tela Preferências (configuração do 01, DEC-761), na thread aberta em 2026-12-18 no segundo Mac",
+      "motivo": "O PR 334 levou \"Personalizar navegação\" para Preferências no protótipo aprovado da navegação (DIV-328, DEC-761); o iPhone ainda não tem a tela Preferências. Só no iPhone e só para o PR 266; o web foi revalidado neste PR. Confirmado pelo Guilherme em 2026-12-18.",
+      "componentes": [
+        "app-ios"
+      ]
+    },
+    {
+      "rf": "RF-APP-NAV-010",
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
+      "verificacoes": [
+        "design"
+      ],
+      "decisao": "DEC-800",
+      "gatilho": "PR do iPhone com a tela Preferências (configuração do 01, DEC-761), na thread aberta em 2026-12-18 no segundo Mac",
+      "motivo": "O PR 334 levou \"Personalizar navegação\" para Preferências no protótipo aprovado da navegação (DIV-328, DEC-761); o iPhone ainda não tem a tela Preferências. Só no iPhone e só para o PR 266; o web foi revalidado neste PR. Confirmado pelo Guilherme em 2026-12-18.",
+      "componentes": [
+        "app-ios"
       ]
     }
   ],
