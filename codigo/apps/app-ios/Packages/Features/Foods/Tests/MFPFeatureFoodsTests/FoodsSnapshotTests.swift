@@ -1,6 +1,7 @@
 #if canImport(UIKit)
 import Foundation
 import MFPDesignSystem
+import MFPNetworking
 import SnapshotTesting
 import SwiftUI
 import Testing
@@ -54,6 +55,15 @@ import UIKit
     }
 
     // MARK: Diário
+
+    /// RN-ALI-DIARIO-019: offline the day stays readable, with the notice and without the add button.
+    @Test("[RF-ALI-DIARIO-003] diario-sem-conexao")
+    func diarioSemConexao() async throws {
+        let m = await FoodsWorld().diary()
+        m.connectivity = FixedConnectivity(online: false)
+        #expect(!m.isOnline && !m.canChange())
+        try await dia("diario-sem-conexao", m)
+    }
 
     @Test("[RF-ALI-DIARIO-001] diario-hoje")
     func diarioHoje() async throws { try await dia("diario-hoje", await FoodsWorld().diary()) }

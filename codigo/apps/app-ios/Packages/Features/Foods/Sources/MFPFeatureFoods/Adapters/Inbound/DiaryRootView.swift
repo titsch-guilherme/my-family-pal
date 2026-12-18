@@ -1,5 +1,6 @@
 import MFPDesignSystem
 import MFPNavigation
+import MFPNetworking
 import SwiftUI
 
 /// Root of Food → Diário: the day with the section selector, and the meal detail, nutrients, add food, targets,
@@ -23,11 +24,13 @@ public struct DiaryRootView: View {
     @State private var snackbar = MfpSnackbarCenter()
 
     public init(useCases: FoodsUseCases, changes: FoodsChanges, flow: FoodsFlow = FoodsFlow(), sectionNav: AnyView? = nil,
-                navigator: (any Navigator)? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+                navigator: (any Navigator)? = nil, connectivity: (any ConnectivityMonitor)? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
         self.useCases = useCases; self.changes = changes; self.sectionNav = sectionNav; self.navigator = navigator
         self.onDepthChange = onDepthChange
         _flow = State(initialValue: flow)
-        _model = State(initialValue: DiaryModel(useCases: useCases, changes: changes))
+        let model = DiaryModel(useCases: useCases, changes: changes)
+        model.connectivity = connectivity
+        _model = State(initialValue: model)
     }
 
     public var body: some View {

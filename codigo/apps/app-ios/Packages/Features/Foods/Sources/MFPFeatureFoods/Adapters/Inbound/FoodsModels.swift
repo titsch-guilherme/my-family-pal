@@ -31,6 +31,8 @@ public enum FoodsNotice: Equatable, Sendable {
     case restrictionsSaved
     /// "Pão italiano registrado no café da manhã." or "2 itens registrados no café da manhã."
     case logged(count: Int, name: String?, meal: Meal)
+    /// A change tapped offline (RN-ALI-DIARIO-019): "Sem conexão. Tente quando estiver online"; nothing is queued.
+    case offline
 }
 
 /// A refused command: the problem+json `code` (or `network`) and what the refusal names.

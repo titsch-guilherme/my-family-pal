@@ -15,6 +15,8 @@
 //   RF-ALI-DIARIO-013 · C03 Sem meta de calorias
 //   RF-ALI-DIARIO-014 · C04 Sem meta
 //   RF-ALI-DIARIO-015 · C01 Escolher a refeição
+// It also walks RN-ALI-DIARIO-019 (offline, the diary is read only), a rule of RF-ALI-DIARIO-003 and -008 without a
+// scenario of its own: the browser goes offline (Playwright's network emulation, no request is intercepted).
 // The account has no target, so the cases with a target wait for the journey of the targets. The partial note of the
 // nutrients does not read as the scenario says (DIV-199).
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
@@ -220,5 +222,25 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
     await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Bananas, raw, 100 g, 89 kcal' })).toBeVisible();
     await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Yogurt, plain, nonfat, 100 g, 50 kcal' })).toBeVisible();
     await expect(total(page, 'Café da manhã')).toContainText(/(^|\D)139\s*kcal/);
+  });
+
+  await test.step('sem conexão o diário fica só leitura: o dia guardado com o aviso, sem o botão de adicionar; remover e Adicionar avisam e não enviam; com a conexão de volta, remove (RN-ALI-DIARIO-019)', async () => {
+    const banner = main(page).getByText('Sem conexão. Você vê o diário guardado neste aparelho; para registrar ou alterar, conecte-se.');
+    const offlineNotice = page.getByRole('status').filter({ hasText: 'Sem conexão. Tente quando estiver online' });
+    const yogurt = meal(page, 'Café da manhã').getByRole('button', { name: 'Yogurt, plain, nonfat, 100 g, 50 kcal' });
+    await page.context().setOffline(true);
+    await expect(banner).toBeVisible();
+    await expect(yogurt).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Adicionar', exact: true })).toHaveCount(0);
+    await itemMenu(page, 'Yogurt, plain, nonfat, 100 g, 50 kcal', 'Remover');
+    await expect(offlineNotice).toBeVisible();
+    await expect(yogurt).toBeVisible();
+    await meal(page, 'Almoço').getByRole('link', { name: 'Adicionar' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Diário' })).toBeVisible();
+    await page.context().setOffline(false);
+    await expect(banner).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Adicionar', exact: true })).toBeVisible();
+    await itemMenu(page, 'Yogurt, plain, nonfat, 100 g, 50 kcal', 'Remover');
+    await expect(yogurt).toHaveCount(0);
   });
 });

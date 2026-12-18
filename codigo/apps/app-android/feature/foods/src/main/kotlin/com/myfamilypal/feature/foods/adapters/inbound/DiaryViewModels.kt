@@ -2,6 +2,7 @@ package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.networking.ConnectivityMonitor
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.DiaryEntry
@@ -30,7 +31,12 @@ data class CopySource(val date: LocalDate, val entries: List<DiaryEntry>)
 
 /** RF-ALI-DIARIO-001, -002, -006, -008, -010, -011, -013, -014, -015: the day of a member. */
 @HiltViewModel
-class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
+class DiaryViewModel @Inject constructor(
+    private val diary: DiaryUseCases,
+    useCases: FoodsUseCases,
+    changes: FoodsChanges,
+    private val connectivity: ConnectivityMonitor,
+) : FoodsBaseViewModel(useCases, changes) {
     data class Day(
         val context: FoodsContext,
         val memberId: String,
@@ -67,6 +73,19 @@ class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCa
     }
 
     fun takeNotice() = changes.take()
+
+    /** The connection (ADR-0042): offline the diary is read only (RN-ALI-DIARIO-019). */
+    val online: StateFlow<Boolean> = connectivity.online
+
+    /**
+     * RN-ALI-DIARIO-019: logging, changing, removing, "Comi o planejado" and copying need the connection; offline they say so
+     * and nothing is queued. True when the change may go on.
+     */
+    fun canChange(): Boolean {
+        if (connectivity.online.value) return true
+        emit(FoodsEffect.Snackbar(FoodsNotice.Offline))
+        return false
+    }
 
     fun load(memberId: String?, date: String?) {
         if (asked == memberId to date) return
@@ -141,6 +160,7 @@ class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCa
     /** RF-ALI-DIARIO-006: "Comi o planejado" logs the menu's recipe with the member's portion; the Snackbar undoes it. */
     fun atePlanned(plan: PlannedMeal) {
         val day = current() ?: return
+        if (!canChange()) return
         run({ diary.logPlanned(day.context, day.memberId, day.date, plan.meal) }) { result ->
             changed()
             val entryId = result.entryIds.firstOrNull()
@@ -155,6 +175,7 @@ class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCa
     /** RF-ALI-DIARIO-008 C03: removes the entry; "Desfazer" logs it again from its source. */
     fun remove(entry: DiaryEntry) {
         val day = current() ?: return
+        if (!canChange()) return
         run({ diary.remove(day.context, entry.entryId) }) {
             changed()
             val again = DiaryUseCases.relogItem(entry)
@@ -176,6 +197,7 @@ class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCa
     /** RF-ALI-DIARIO-009 C01 from an entry of the day. */
     fun setFavorite(entry: DiaryEntry, favorite: Boolean) {
         val day = current() ?: return
+        if (!canChange()) return
         if (entry.sourceId == null) return
         run({ diary.setFavorite(day.context, day.memberId, entry, favorite) }) { changed() }
     }
@@ -194,6 +216,7 @@ class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCa
     /** RF-ALI-DIARIO-008 C01, C02: quantity, measure and meal; nothing changed closes without a command. */
     fun saveEdit(entry: DiaryEntry, meal: Meal, measureId: String?, quantity: Double?, onDone: () -> Unit) {
         val day = current() ?: return
+        if (!canChange()) return
         val newMeal = meal.takeIf { it != entry.meal }
         val newQuantity = quantity?.takeIf { entry.kind != EntryKind.Quick && it != entry.quantity }
         val newMeasure = measureId?.takeIf { it.isNotEmpty() && it != entry.measureId }
@@ -221,6 +244,7 @@ class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCa
     /** CMD-CopyDiaryMeal: the copied items add to the ones already there. */
     fun copy(fromDate: LocalDate, fromMeal: Meal, toMeal: Meal, onDone: () -> Unit) {
         val day = current() ?: return
+        if (!canChange()) return
         run({ diary.copy(day.context, day.memberId, fromDate, fromMeal, day.date, toMeal) }) { result ->
             changed()
             onDone()

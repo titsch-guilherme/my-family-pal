@@ -267,5 +267,6 @@ func noticeText(_ notice: FoodsNotice) -> String {
     case .logged(let count, let name, let meal):
         name.map { T.addFoodLoggedOne($0, Fmt.lower(DiaryFmt.mealName(meal))) } ?? T.addFoodLoggedCount(String(count), Fmt.lower(DiaryFmt.mealName(meal)))
     case .copied(let count, let meal): T.diaryCopiedCount(String(count), Fmt.lower(DiaryFmt.mealName(meal)))
+    case .offline: T.dataOfflineAction
     }
 }

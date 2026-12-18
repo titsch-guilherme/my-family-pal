@@ -73,11 +73,13 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
     val error by viewModel.error.collectAsStateWithLifecycle()
     val copySources by viewModel.copySources.collectAsStateWithLifecycle()
     val editFood by viewModel.editFood.collectAsStateWithLifecycle()
+    val online by viewModel.online.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
     DiaryScreen(
         state = state,
+        online = online,
         busy = busy,
         error = error,
         snackbar = snackbar,
@@ -94,6 +96,7 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
             loadCopySources = viewModel::loadCopySources,
             copy = viewModel::copy,
             clearError = viewModel::clearError,
+            canChange = viewModel::canChange,
         ),
     )
 }
@@ -110,11 +113,14 @@ internal class DiaryActions(
     val loadCopySources: (Meal) -> Unit,
     val copy: (LocalDate, Meal, Meal, () -> Unit) -> Unit,
     val clearError: () -> Unit,
+    /** RN-ALI-DIARIO-019: false (with the offline notice) when there is no connection. */
+    val canChange: () -> Boolean = { true },
 )
 
 @Composable
 internal fun DiaryScreen(
     state: Load<DiaryViewModel.Day>,
+    online: Boolean = true,
     busy: Boolean,
     error: ActionError?,
     snackbar: SnackbarHostState,
@@ -139,15 +145,17 @@ internal fun DiaryScreen(
         back = false,
         large = true,
         actions = { MfpIconButton(FoodIcons.More, stringResource(R.string.nutrition_more_actions), { moreOpen = true }) },
-        fab = if (day?.canLog == true && day.diary is Load.Ready) ({ MfpFab(addLabel, { addOpen = true }) }) else null,
+        fab = if (day?.canLog == true && day.diary is Load.Ready && online) ({ MfpFab(addLabel, { addOpen = true }) }) else null,
     ) {
         SectionNav()
         when {
             state is Load.Loading -> FoodsLoading()
             state is Load.Failed -> FoodsLoadError(actions.retry)
-            day != null -> DayContent(day, busy, error, actions, onOpen = { itemOpen = it }, onCopy = {
-                actions.loadCopySources(it)
-                copyTo = it
+            day != null -> DayContent(day, online, busy, error, actions, onOpen = { itemOpen = it }, onCopy = {
+                if (actions.canChange()) {
+                    actions.loadCopySources(it)
+                    copyTo = it
+                }
             }, onPickDate = { pickDate = true })
         }
     }
@@ -201,8 +209,10 @@ internal fun DiaryScreen(
             if (day.canLog) {
                 MfpListItem(title = stringResource(R.string.diary_copy_meal_from_other_day), onClick = {
                     moreOpen = false
-                    actions.loadCopySources(day.meal)
-                    copyTo = day.meal
+                    if (actions.canChange()) {
+                        actions.loadCopySources(day.meal)
+                        copyTo = day.meal
+                    }
                 })
             }
         }
@@ -217,8 +227,10 @@ internal fun DiaryScreen(
                 meta = stringResource(R.string.diary_entry_logged_by, DiaryFormat.mealName(res, entry.meal), who, DiaryFormat.timeOf(entry.recordedAt)),
                 onClick = {
                     itemOpen = null
-                    actions.startEdit(entry)
-                    editing = entry
+                    if (actions.canChange()) {
+                        actions.startEdit(entry)
+                        editing = entry
+                    }
                 },
             )
             if (entry.kind == EntryKind.Food && entry.sourceId != null) {
@@ -256,6 +268,7 @@ internal fun DiaryScreen(
 @Composable
 private fun DayContent(
     day: DiaryViewModel.Day,
+    online: Boolean,
     busy: Boolean,
     error: ActionError?,
     actions: DiaryActions,
@@ -284,6 +297,7 @@ private fun DayContent(
             }
         }
     }
+    if (!online) MfpBanner(stringResource(R.string.diary_offline_banner), tone = MfpTone.Warning)
     val member = day.member
     if (!day.self && member != null) {
         MfpBanner(stringResource(if (member.dependent) R.string.diary_dependent_banner else R.string.diary_other_adult_banner, member.displayName))
@@ -439,7 +453,7 @@ private fun MealBlock(
         plannedAction = plan?.let { p -> { MfpButton(stringResource(R.string.diary_ate_planned), { actions.atePlanned(p) }, style = MfpButtonStyle.Secondary, size = MfpButtonSize.Small, enabled = !busy) } },
         actions = if (day.canLog) ({
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                MfpButton(stringResource(R.string.nutrition_add), { navigator.navigate(MfpRoute.DiaryAdd(day.memberId, day.date.toString(), meal.wire)) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                MfpButton(stringResource(R.string.nutrition_add), { if (actions.canChange()) navigator.navigate(MfpRoute.DiaryAdd(day.memberId, day.date.toString(), meal.wire)) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
                 MfpButton(stringResource(R.string.diary_copy_from_other_day), { onCopy(meal) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
             }
         }) else null,

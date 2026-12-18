@@ -180,7 +180,7 @@ struct RootView: View {
                         default: []
                         }
                         dependencies.foods.makeDiaryView(sectionNav: AnyView(nutritionSections), navigator: router, initial: initial,
-                                                         onDepthChange: { router.foodsDeep = $0 })
+                                                         connectivity: dependencies.connectivity, onDepthChange: { router.foodsDeep = $0 })
                     case .recipes:
                         dependencies.recipes.makeRootView(
                             sectionNav: AnyView(nutritionSections),
@@ -260,7 +260,7 @@ struct RootView: View {
         switch route {
         case .menu: dependencies.menu.makeRootView()
         case .recipes: dependencies.recipes.makeRootView()
-        case .diary: dependencies.foods.makeDiaryView()
+        case .diary: dependencies.foods.makeDiaryView(connectivity: dependencies.connectivity)
         case .foods: dependencies.foods.makeRootView()
         case .workouts: dependencies.workouts.makeRootView()
         case .goals: dependencies.goals.makeRootView()

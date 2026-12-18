@@ -19,6 +19,7 @@ import {
   Screen,
   Sheet,
   energySummaryActionClass,
+  useOnlineStatus,
   useSnackbar,
 } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
@@ -113,6 +114,11 @@ export function DiaryPage() {
   const [editing, setEditing] = useState<DiaryEntry | null>(null);
   const [copyTo, setCopyTo] = useState<Meal | null>(null);
   const dateInput = useRef<HTMLInputElement>(null);
+  // RN-ALI-DIARIO-019: offline the diary is read only, with the days already on this device; changing it says so and
+  // nothing is queued.
+  const online = useOnlineStatus();
+  const offlineNotice = () => snackbar({ text: t.data.offlineAction });
+  const whenOnline = (run: () => void) => () => (online ? run() : offlineNotice());
 
   const go = (next: { date?: string; member?: string }) => {
     const q = new URLSearchParams();
@@ -134,6 +140,13 @@ export function DiaryPage() {
     />
   );
 
+  if (!online && (contextQuery.isPending || (diary.isPending && !!context))) {
+    return (
+      <Screen centered gap={4} topBar={topBar}>
+        <EmptyState role="status" title={t.diary.offlineBanner} />
+      </Screen>
+    );
+  }
   if (contextQuery.isPending || (diary.isPending && !!context)) {
     return (
       <Screen centered gap={4} topBar={topBar}>
@@ -141,7 +154,7 @@ export function DiaryPage() {
       </Screen>
     );
   }
-  if (contextQuery.isError || diary.isError || !context || !diary.data) {
+  if ((contextQuery.isError && !context) || (diary.isError && !diary.data) || !context || !diary.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
         <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void (contextQuery.isError ? contextQuery.refetch() : diary.refetch())}>{t.common.retry}</Button>} />
@@ -224,7 +237,7 @@ export function DiaryPage() {
                   </>
                 ),
                 action: (
-                  <button type="button" className="mfp-button mfp-button--secondary mfp-button--sm" disabled={action.busy} onClick={() => void atePlanned(plan)}>
+                  <button type="button" className="mfp-button mfp-button--secondary mfp-button--sm" disabled={action.busy} onClick={whenOnline(() => void atePlanned(plan))}>
                     {t.diary.atePlanned}
                   </button>
                 ),
@@ -248,10 +261,18 @@ export function DiaryPage() {
         actions={
           canLog ? (
             <>
-              <Link to={addLink(meal)} className="mfp-button mfp-button--text mfp-button--sm">
+              <Link
+                to={addLink(meal)}
+                className="mfp-button mfp-button--text mfp-button--sm"
+                onClick={(e) => {
+                  if (online) return;
+                  e.preventDefault();
+                  offlineNotice();
+                }}
+              >
                 {t.nutrition.add}
               </Link>
-              <button type="button" className="mfp-button mfp-button--text mfp-button--sm" onClick={() => setCopyTo(meal)}>
+              <button type="button" className="mfp-button mfp-button--text mfp-button--sm" onClick={whenOnline(() => setCopyTo(meal))}>
                 {t.diary.copyFromOtherDay}
               </button>
             </>
@@ -269,10 +290,10 @@ export function DiaryPage() {
             as="button"
             title={itemOpen.kind === 'quick' || !itemOpen.sourceId ? t.diary.editEntry : t.diary.editEntryHint}
             meta={t.diary.entryLoggedBy(mealName(itemOpen.meal), nameOf(itemOpen.recordedBy), timeOf(itemOpen.recordedAt))}
-            onClick={() => {
+            onClick={whenOnline(() => {
               setEditing(itemOpen);
               setItemOpen(null);
-            }}
+            })}
           />
         </li>
         {itemOpen.kind === 'food' && itemOpen.sourceId ? (
@@ -283,14 +304,14 @@ export function DiaryPage() {
         {itemOpen.sourceId ? (
           <li>
             {favorites.has(`${itemOpen.kind === 'food' ? 'food' : 'recipe'}#${itemOpen.sourceId}`) ? (
-              <ListItem as="button" title={t.nutrition.unmarkFavorite} onClick={() => void toggleFavorite(itemOpen, false)} />
+              <ListItem as="button" title={t.nutrition.unmarkFavorite} onClick={whenOnline(() => void toggleFavorite(itemOpen, false))} />
             ) : (
-              <ListItem as="button" title={t.nutrition.markFavorite} onClick={() => void toggleFavorite(itemOpen, true)} />
+              <ListItem as="button" title={t.nutrition.markFavorite} onClick={whenOnline(() => void toggleFavorite(itemOpen, true))} />
             )}
           </li>
         ) : null}
         <li>
-          <ListItem as="button" title={t.diary.remove} style={{ color: 'var(--mfp-danger-fg)' }} onClick={() => void remove(itemOpen)} />
+          <ListItem as="button" title={t.diary.remove} style={{ color: 'var(--mfp-danger-fg)' }} onClick={whenOnline(() => void remove(itemOpen))} />
         </li>
       </ul>
     </Sheet>
@@ -337,10 +358,10 @@ export function DiaryPage() {
             <ListItem
               as="button"
               title={t.diary.copyMealFromOtherDay}
-              onClick={() => {
+              onClick={whenOnline(() => {
                 setMoreOpen(false);
                 setCopyTo(params.meal);
-              }}
+              })}
             />
           </li>
         ) : null}
@@ -356,7 +377,7 @@ export function DiaryPage() {
       topBar={topBar}
       overlays={
         <>
-          {canLog ? <Fab floating label={t.nutrition.add} onClick={() => setAddOpen(true)} /> : null}
+          {canLog && online ? <Fab floating label={t.nutrition.add} onClick={() => setAddOpen(true)} /> : null}
           {addSheet}
           {moreSheet}
           {itemSheet}
@@ -378,6 +399,7 @@ export function DiaryPage() {
         </ChipGroup>
       ) : null}
       {!params.self && params.member ? <Banner tone="info">{params.member.kind === 'dependent' ? t.diary.dependentBanner(params.member.displayName) : t.diary.otherAdultBanner(params.member.displayName)}</Banner> : null}
+      {!online ? <Banner tone="warning">{t.diary.offlineBanner}</Banner> : null}
       <div className="mfp-nutri-day">
         <IconButton label={t.diary.previousDay} onClick={() => go({ date: addDays(date, -1) })}>
           <BackIcon />
@@ -426,7 +448,7 @@ export function DiaryPage() {
               {w.text}
             </Banner>
           ))}
-          {canLog ? <div className="mfp-nutri-fab-space" /> : null}
+          {canLog && online ? <div className="mfp-nutri-fab-space" /> : null}
         </div>
       </div>
     </Screen>

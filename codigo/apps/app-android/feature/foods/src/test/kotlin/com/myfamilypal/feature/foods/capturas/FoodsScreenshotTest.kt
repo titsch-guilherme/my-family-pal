@@ -63,6 +63,11 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
         val casos: List<Caso<FoodsScreens>> = listOf(
             // ------------------------------------------------------------------ Diário
             diario("RF-ALI-DIARIO-001", "diario-hoje") { diary() },
+            // RN-ALI-DIARIO-019: offline, the day kept on the device with the notice and no add button.
+            diario("RF-ALI-DIARIO-003", "diario-sem-conexao") {
+                world.connectivity.set(false)
+                diary()
+            },
             diario("RF-ALI-DIARIO-015", "diario-menu-add") {
                 diary()
                 clickLast("Adicionar")

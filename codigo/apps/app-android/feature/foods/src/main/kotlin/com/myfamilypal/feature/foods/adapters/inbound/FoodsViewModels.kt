@@ -62,6 +62,9 @@ sealed interface FoodsNotice {
     data object TargetsRemoved : FoodsNotice
     data object RestrictionsSaved : FoodsNotice
     data class Logged(val count: Int, val name: String?, val meal: com.myfamilypal.feature.foods.domain.Meal) : FoodsNotice
+
+    /** A change tapped offline (RN-ALI-DIARIO-019): "Sem conexão. Tente quando estiver online"; nothing is queued. */
+    data object Offline : FoodsNotice
 }
 
 sealed interface FoodsEffect {
