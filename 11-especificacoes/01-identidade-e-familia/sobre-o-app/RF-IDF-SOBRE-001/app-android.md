@@ -7,7 +7,7 @@ rf: RF-IDF-SOBRE-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: d904f0acb5d26b3a
+base: aedd4b4b986c0893
 atualizado: 2026-12-17
 ---
 
@@ -72,6 +72,9 @@ Sem contrato próprio. Matriz: —.
 | SobreApp | expanded | NavigationRail | 1 | — | — | o próprio |
 | SobreApp | large | rail expandido (gaveta) | 1 | — | — | o próprio |
 
+- FamiliaAdaptativa: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+- InicioDependente: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
@@ -115,8 +118,8 @@ Sem contrato próprio. Matriz: —.
 | FamiliaAdaptativa | `mfp-avatar` | `sm`, `tone-`, `tone-1` | `MfpAvatar` | ✓ |
 | FamiliaAdaptativa | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
 | FamiliaAdaptativa | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
-| FamiliaAdaptativa | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
-| FamiliaAdaptativa | `mfp-card` | — | `MfpCard` | ✓ |
+| FamiliaAdaptativa | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| FamiliaAdaptativa | `mfp-card` | `danger` | `MfpCard` | ✓ |
 | FamiliaAdaptativa | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | FamiliaAdaptativa | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | FamiliaAdaptativa | `mfp-field` | — | `MfpField` | ✓ |
@@ -210,6 +213,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
 - **DEC-633** (2026-12-17): **Abertura do app Android no tema escuro: fundo escuro com o ícone num disco creme**
+- **DEC-637** (2026-12-17): **O ícone do app Android também muda com o tema,** com os recursos `-night` do sistema. Corrige a linha do Android na tabela do ADR-0080, que dizia que ele não fazia isso; o texto do ADR muda na próxima rodada de revisão. Visto no emulador (API 37), na lista de apps
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -256,8 +260,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Telas grandes` | `cf2993229e2fb649` |
 | RN | `RN-IDF-SOBRE-001` | `e46a8a568b8c1cd8` |
 | Tela | `identidade-e-familia/Familia` | `c992c05b7a94ade2` |
-| Tela | `identidade-e-familia/FamiliaAdaptativa` | `f29d7d815201484e` |
-| Tela | `identidade-e-familia/InicioDependente` | `775ed4c2e0026749` |
+| Tela | `identidade-e-familia/FamiliaAdaptativa` | `0ebde563f3e3291b` |
+| Tela | `identidade-e-familia/InicioDependente` | `6a35252022f46420` |
 | Tela | `identidade-e-familia/SobreApp` | `65fa328c165cfe67` |
 | Componente | `Accordion` | `ceea928c8d42482f` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -265,7 +269,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
@@ -293,3 +297,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Tela `identidade-e-familia/Familia` (461fe61e→c992c05b) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-17 | base alterada | Componente `Card` (b0220584→45548f54); Tela `identidade-e-familia/FamiliaAdaptativa` (f29d7d81→0ebde563); Tela `identidade-e-familia/InicioDependente` (775ed4c2→6a352520) |
