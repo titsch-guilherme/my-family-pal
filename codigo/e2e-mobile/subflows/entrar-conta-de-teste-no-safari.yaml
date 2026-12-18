@@ -13,6 +13,10 @@ name: entrar no web-app pelo Safari com a conta de teste
     text: "Recusar"
     optional: true
 - tapOn: "E-mail"
+- extendedWaitUntil:
+    visible: "space|espaço|Espaço"
+    timeout: 5000
+    optional: true
 - inputText: ${EMAIL}
 # O teclado do simulador some enquanto o Maestro digita (README, "Teclado do simulador iOS"): a jornada não depende das
 # teclas "Seguinte" e "OK". Vai para a senha tocando no campo e fecha o teclado só se ele estiver na tela.
@@ -46,6 +50,23 @@ name: entrar no web-app pelo Safari com a conta de teste
           optional: true
       - eraseText: 60
       - inputText: ${SENHA}
+      - tapOn:
+          text: "OK"
+          optional: true
+# O e-mail também pode sair cortado (2026-12-18: só "e2" ficou no campo): confere e redigita até duas vezes.
+- repeat:
+    times: 2
+    while:
+      notVisible: ${EMAIL}
+    commands:
+      - evalScript: ${console.log('CONTORNO DO TECLADO, o e-mail saiu cortado no Safari, e-mail preenchido de novo')}
+      - tapOn: "E-mail"
+      - extendedWaitUntil:
+          visible: "space|espaço|Espaço"
+          timeout: 5000
+          optional: true
+      - eraseText: 120
+      - inputText: ${EMAIL}
       - tapOn:
           text: "OK"
           optional: true
