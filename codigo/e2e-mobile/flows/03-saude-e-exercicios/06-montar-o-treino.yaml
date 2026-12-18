@@ -1,0 +1,211 @@
+appId: ${APP_ID}
+name: "[RF-SAU-TREINO-002][RF-SAU-TREINO-011][RF-SAU-TREINO-013][RF-SAU-TREINO-014] 06 montar o treino"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 06 — Montar o treino (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria
+# um exercício da família pela busca sem resultado, monta um treino com ele e três exercícios base, define séries
+# diferentes e iguais, aplica a carga às séries seguintes (marcando a caixa depois da carga, DIV-229), faz e desfaz um superset e troca um exercício. Nada é
+# simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-TREINO-002 · C01 Detalhe
+#   RF-SAU-TREINO-011 · C01 Séries diferentes; C02 Séries iguais; C03 Ajuste em lote
+#   RF-SAU-TREINO-013 · C01 Criar superset; C02 Desfazer superset
+#   RF-SAU-TREINO-014 · C02 Troca mantém as séries
+# Roda depois da correção da DIV-228: antes dela, o detalhe do treino não mostrava o último comando.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Rui Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+
+# A busca sem resultado leva ao exercício da família, com o nome já preenchido; ele volta marcado "Da família".
+- tapOn: "Novo treino"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 30000
+- tapOn: "Buscar por nome"
+- inputText: "Subida no caixote"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Nenhum exercício com esse nome"
+    timeout: 10000
+- tapOn: "Criar exercício da família"
+- extendedWaitUntil:
+    visible: "Novo exercício da família"
+    timeout: 10000
+- assertVisible: "Subida no caixote"
+- tapOn: "Quadríceps"
+- tapOn: "Salvar e adicionar"
+- extendedWaitUntil:
+    visible: "Adicionar 1"
+    timeout: 20000
+- assertVisible: "Da família"
+- tapOn: "Buscar por nome"
+- inputText: "remada curvada"
+- hideKeyboard
+- tapOn: "Escolher Remada curvada com barra"
+- tapOn: "remada curvada"
+- eraseText: 20
+- inputText: "rosca direta"
+- hideKeyboard
+- tapOn: "Escolher Rosca direta"
+- tapOn: "rosca direta"
+- eraseText: 20
+- inputText: "triceps corda"
+- hideKeyboard
+- tapOn: "Escolher Tríceps corda"
+- tapOn: "Adicionar 4"
+- extendedWaitUntil:
+    visible: ".*4 exercícios.*"
+    timeout: 30000
+- tapOn: ".*4 exercícios.*"
+
+# O detalhe mostra os exercícios na ordem, com séries × repetições, e as ações de iniciar e editar (TREINO-002 C01).
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 20000
+- assertVisible:
+    text: "Remada curvada com barra"
+    below: "Subida no caixote"
+- assertVisible:
+    text: "Rosca direta"
+    below: "Remada curvada com barra"
+- assertVisible:
+    text: "Tríceps corda"
+    below: "Rosca direta"
+- assertVisible:
+    text: "3 × 12"
+    below: "Tríceps corda"
+- tapOn: "Ações do treino"
+- extendedWaitUntil:
+    visible: "Editar treino"
+    timeout: 10000
+- tapOn: "Fechar"
+- waitForAnimationToEnd
+
+# Séries diferentes, com a carga da primeira aplicada às seguintes (TREINO-011 C01 e C03).
+- tapOn: "Ações de Remada curvada com barra"
+- waitForAnimationToEnd
+- tapOn: "Editar séries e descanso"
+- extendedWaitUntil:
+    visible: "Remada curvada com barra · séries"
+    timeout: 10000
+- tapOn: "Adicionar série"
+- tapOn: "Carga da série 1"
+- inputText: "40"
+- hideKeyboard
+- waitForAnimationToEnd
+- tapOn: "Aplicar às séries seguintes"
+- tapOn: "Repetições da série 1"
+- eraseText: 4
+- inputText: "13"
+- tapOn: "Repetições da série 2"
+- eraseText: 4
+- inputText: "9"
+- tapOn: "Repetições da série 3"
+- eraseText: 4
+- inputText: "11"
+- tapOn: "Repetições da série 4"
+- eraseText: 4
+- inputText: "11"
+- hideKeyboard
+- waitForAnimationToEnd
+- assertVisible:
+    text: "40"
+    below: "Remada curvada com barra · séries"
+    rightOf: "4"
+- tapOn: "Pronto"
+- extendedWaitUntil:
+    visible: "4 × 13, 9, 11, 11 · 40 kg"
+    timeout: 20000
+
+# Séries iguais aparecem na forma curta (TREINO-011 C02).
+- tapOn: "Ações de Rosca direta"
+- waitForAnimationToEnd
+- tapOn: "Editar séries e descanso"
+- extendedWaitUntil:
+    visible: "Rosca direta · séries"
+    timeout: 10000
+- tapOn: "Carga da série 1"
+- inputText: "14"
+- hideKeyboard
+- waitForAnimationToEnd
+- tapOn: "Aplicar às séries seguintes"
+- tapOn: "Pronto"
+- extendedWaitUntil:
+    visible: "3 × 12 · 14 kg"
+    timeout: 20000
+
+# Superset com o exercício de baixo, e desfeito na mesma ordem (TREINO-013 C01 e C02).
+- tapOn: "Ações de Rosca direta"
+- waitForAnimationToEnd
+- tapOn: "Fazer superset com…"
+- extendedWaitUntil:
+    visible: "SUPERSET.*"
+    timeout: 20000
+- assertVisible:
+    text: "Rosca direta"
+    below: "SUPERSET.*"
+- assertVisible:
+    text: "Tríceps corda"
+    below: "Rosca direta"
+- tapOn: "Desfazer superset"
+- extendedWaitUntil:
+    notVisible: "SUPERSET.*"
+    timeout: 20000
+- assertVisible:
+    text: "Rosca direta"
+    below: "Remada curvada com barra"
+- assertVisible:
+    text: "Tríceps corda"
+    below: "Rosca direta"
+
+# A troca mantém as séries e as repetições e deixa a carga em branco, porque o equipamento mudou (TREINO-014 C02).
+- tapOn: "Ações de Remada curvada com barra"
+- waitForAnimationToEnd
+- tapOn: "Trocar por outro"
+- extendedWaitUntil:
+    visible: "Buscar outro exercício"
+    timeout: 10000
+- tapOn: "Buscar outro exercício"
+- extendedWaitUntil:
+    visible: "Remada unilateral com halter"
+    timeout: 10000
+- tapOn: "Remada unilateral com halter"
+- tapOn: "Trocar"
+- extendedWaitUntil:
+    visible: "Novo treino"
+    timeout: 20000
+- tapOn: ".*4 exercícios.*"
+- extendedWaitUntil:
+    visible: "Remada unilateral com halter"
+    timeout: 20000
+- assertVisible: "4 × 13, 9, 11, 11"
+- assertNotVisible: "Remada curvada com barra"

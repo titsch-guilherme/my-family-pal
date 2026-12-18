@@ -1,0 +1,365 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXECUCAO-004][RF-SAU-EXECUCAO-005][RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008] 07 executar o treino"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 07 — Executar o treino (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia
+# monta um treino com "Rosca direta" e "Barra fixa", inicia e registra as séries de cada jeito que o app oferece
+# (botão, tecla de envio, fechar o teclado), com o descanso entre elas: pausar, somar 15 s, guardar o novo descanso e
+# pular. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-EXECUCAO-002 · C02 Registrar com um toque; C04 Registrar pela tecla de envio do teclado; C06 Peso corporal;
+#                         C08 Registrar ao fechar o teclado; C10 Carga da série anterior
+#   RF-SAU-EXECUCAO-002 · C01 Valores sugeridos
+#   RF-SAU-EXECUCAO-003 · C02 Remover série
+#   RF-SAU-EXECUCAO-004 · C01 Descanso automático; C02 Ajustar e pular; C09 Pausar o descanso
+#   RF-SAU-EXECUCAO-005 · C01 Ir para outro exercício; C02 Trocar na hora; C04 Pular exercício
+#   RF-SAU-EXECUCAO-007 · C01 Resumo; C03 Séries não feitas; C05 Ir ao resumo e voltar
+#   RF-SAU-EXECUCAO-008 · C03 Atualizar as cargas alvo; C06 Voltar depois de salvar
+# Fora desta lista: "Usar 1:45 sempre" vale nas séries seguintes da sessão, mas "Atualizar o treino com essas
+# mudanças" não leva o novo descanso ao treino (DIV-230), então EXECUCAO-004 C10 fica de fora.
+#
+# Os valores do Gherkin (14 kg, descanso de 1:00) são do exemplo; aqui valem a carga digitada e o descanso padrão de
+# 1:30 do treino novo.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Eva Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+
+# Treino com um exercício de carga e um de peso corporal, sem alvo de carga e sem sessão anterior.
+- tapOn: "Novo treino"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 30000
+- tapOn: "Buscar por nome"
+- inputText: "rosca direta"
+- hideKeyboard
+- tapOn: "Escolher Rosca direta"
+- tapOn: "rosca direta"
+- eraseText: 20
+- inputText: "barra fixa"
+- hideKeyboard
+- tapOn: "Escolher Barra fixa"
+- tapOn: "Adicionar 2"
+- extendedWaitUntil:
+    visible: ".*2 exercícios.*"
+    timeout: 30000
+- tapOn: ".*2 exercícios.*"
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 30000
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2"
+    timeout: 30000
+- assertVisible: "Descanso 1:30"
+
+# Série 1 com 20 kg por um toque: fica feita, a série 2 vira a atual com 20 kg e o descanso começa
+# (EXECUCAO-002 C02 e C10, EXECUCAO-004 C01).
+- tapOn: "Carga da série 1"
+- inputText: "20"
+- tapOn: "Registrar série"
+- runFlow:
+    when:
+      visible: "Quer um aviso quando o descanso acabar?"
+    commands:
+      - tapOn: "Agora não"
+- extendedWaitUntil:
+    visible: "DESCANSO"
+    timeout: 10000
+- assertVisible: "01:[0-3][0-9]"
+- assertVisible: "Depois: série 2 · 20 kg × 12"
+- assertVisible: "Registrar série 2"
+- assertVisible:
+    text: "20"
+    rightOf: "1"
+    above: "Registrar série 2"
+- assertVisible:
+    text: "Feita"
+    above: "Registrar série 2"
+
+# Pausado, o descanso para e o relógio do treino segue (EXECUCAO-004 C09); "+15 s" soma 15 segundos (C02).
+- tapOn: "Pausar"
+- extendedWaitUntil:
+    visible: "DESCANSO EM PAUSA"
+    timeout: 5000
+- copyTextFrom:
+    text: "0[0-9]:[0-5][0-9]"
+- evalScript: ${output.pausado = maestro.copiedText}
+- copyTextFrom:
+    text: "[0-9]+:[0-9]{2} de treino"
+- evalScript: ${output.relogio = maestro.copiedText}
+# Três segundos parados antes de comparar.
+- extendedWaitUntil:
+    visible: "Descanso acabou"
+    timeout: 3000
+    optional: true
+- copyTextFrom:
+    text: "0[0-9]:[0-5][0-9]"
+- assertTrue: ${maestro.copiedText == output.pausado}
+- copyTextFrom:
+    text: "[0-9]+:[0-9]{2} de treino"
+- assertTrue: ${maestro.copiedText != output.relogio}
+- tapOn: "Mais 15 segundos"
+- copyTextFrom:
+    text: "0[0-9]:[0-5][0-9]"
+- assertTrue: ${(Number(maestro.copiedText.split(':')[0]) * 60 + Number(maestro.copiedText.split(':')[1])) - (Number(output.pausado.split(':')[0]) * 60 + Number(output.pausado.split(':')[1])) == 15}
+- assertVisible: "Retomar"
+- tapOn: "Usar 1:45 sempre"
+- extendedWaitUntil:
+    visible: "Descanso 1:45"
+    timeout: 5000
+- tapOn: "Pular descanso"
+- extendedWaitUntil:
+    notVisible: "DESCANSO( EM PAUSA)?"
+    timeout: 5000
+- assertVisible: "Registrar série"
+
+# Série 2 com 10 repetições pela tecla de envio (EXECUCAO-002 C04).
+- tapOn: "Repetições da série 2"
+- eraseText: 4
+- inputText: "10"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "DESCANSO"
+    timeout: 10000
+- assertVisible: "Depois: série 3 · 20 kg × 12"
+- assertVisible:
+    text: "10"
+    rightOf: "20"
+    above: "Registrar série 3"
+- tapOn: "Pular descanso"
+
+# Série 3 com 8 repetições ao fechar o teclado: fica feita, o descanso começa e o app passa à Barra fixa, de peso
+# corporal, que só tem a coluna de repetições (EXECUCAO-002 C08 e C06).
+- tapOn: "Repetições da série 3"
+- eraseText: 4
+- inputText: "8"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "DESCANSO"
+    timeout: 10000
+- assertVisible: "Exercício 2 de 2"
+- assertVisible: "Barra fixa"
+- assertVisible: "Repetições"
+- assertNotVisible:
+    text: "kg"
+    below: "Pular exercício"
+    above: "Adicionar série"
+- tapOn: "Pular descanso"
+- tapOn: "Exercício anterior"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2"
+    timeout: 5000
+- assertVisible:
+    text: "8"
+    rightOf: "20"
+- assertNotVisible: "Registrar série 3"
+
+# Na Barra fixa: uma série feita; "Adicionar série" e "Remover série" mexem só na sessão, a remoção sem confirmação e
+# com "Desfazer" (EXECUCAO-003 C02).
+- tapOn: "Próximo exercício"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2"
+    timeout: 5000
+- tapOn: "Registrar série"
+- extendedWaitUntil:
+    visible: "DESCANSO"
+    timeout: 10000
+- tapOn: "Pular descanso"
+- tapOn: "Adicionar série"
+- extendedWaitUntil:
+    visible: "Série 4"
+    timeout: 5000
+- tapOn: "Remover série"
+- tapOn: "Desfazer"
+- extendedWaitUntil:
+    visible: "Série 4"
+    timeout: 5000
+- tapOn: "Remover série"
+- extendedWaitUntil:
+    notVisible: "Série 4"
+    timeout: 5000
+- assertVisible: "Desfazer"
+- tapOn: "Adicionar série"
+- extendedWaitUntil:
+    visible: "Série 4"
+    timeout: 5000
+
+# No resumo com séries faltando, "Salvar treino" pergunta antes (EXECUCAO-007 C03; o botão é "Salvar assim", DIV-162).
+# Deslizar leva do último exercício ao resumo e de volta, sem perder nada (EXECUCAO-007 C05).
+- swipe:
+    start: "85%,60%"
+    end: "15%,60%"
+- extendedWaitUntil:
+    visible: "Resumo do treino"
+    timeout: 5000
+- assertVisible: "4 de 7 séries feitas"
+- tapOn: "Salvar treino"
+- extendedWaitUntil:
+    visible: "Concluir com 4 de 7 séries?"
+    timeout: 5000
+- assertVisible: "Salvar assim"
+- tapOn: "Voltar ao treino"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2"
+    timeout: 5000
+- swipe:
+    start: "85%,60%"
+    end: "15%,60%"
+- extendedWaitUntil:
+    visible: "Resumo do treino"
+    timeout: 5000
+- swipe:
+    start: "15%,60%"
+    end: "85%,60%"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2"
+    timeout: 5000
+- assertVisible: "Registrar série 2"
+- assertVisible: "Série 4"
+
+# A última série leva ao resumo: duração, volume (20 × 12 + 20 × 10 + 20 × 8 = 600 kg), séries, recordes, o mapa
+# muscular e cada exercício com as séries e o 1RM estimado (EXECUCAO-007 C01).
+- repeat:
+    times: 3
+    commands:
+      - tapOn: "Registrar série"
+      - runFlow:
+          when:
+            visible: "Pular descanso"
+          commands:
+            - tapOn: "Pular descanso"
+- extendedWaitUntil:
+    visible: "Treino concluído"
+    timeout: 10000
+- assertVisible: "Duração"
+- assertVisible: "600 kg"
+- assertVisible:
+    text: "7"
+    below: "Séries"
+- assertVisible:
+    text: "0"
+    below: "Recordes"
+- assertVisible: "Músculos trabalhados"
+- assertVisible: "Principal"
+- assertVisible: "Auxiliar"
+- scrollUntilVisible:
+    element: "20 kg × 8"
+    direction: DOWN
+- assertVisible: "1RM est."
+- assertVisible:
+    text: "28 kg"
+    rightOf: "20 kg × 12"
+- assertVisible:
+    text: "26,5 kg"
+    rightOf: "20 kg × 10"
+- assertVisible:
+    text: "25,5 kg"
+    rightOf: "20 kg × 8"
+
+# Salvar com as cargas de hoje como alvo: o treino passa a ter 20 kg na rosca e a série a mais da Barra fixa
+# (EXECUCAO-008 C03); voltar depois de salvar não reabre a execução nem o resumo (EXECUCAO-008 C06).
+- scrollUntilVisible:
+    element: "Usar as cargas de hoje como alvo"
+    direction: DOWN
+- tapOn: "Atualizar o treino com essas mudanças"
+- tapOn: "Usar as cargas de hoje como alvo"
+- tapOn: "Salvar treino"
+- extendedWaitUntil:
+    visible: "Visão geral"
+    timeout: 20000
+- assertVisible: "hoje"
+- back
+- extendedWaitUntil:
+    visible: "Boa .*"
+    timeout: 10000
+- assertNotVisible: "Resumo do treino"
+- assertNotVisible: "Treino concluído"
+- tapOn: "Saúde"
+- tapOn: ".*2 exercícios.*"
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 20000
+- assertVisible: "3 × 12 · 20 kg"
+- assertVisible: "4 × 12"
+
+# Segunda sessão: a carga vem do alvo novo (EXECUCAO-002 C01); tocar no segmento da Barra fixa leva a ela e a série da
+# rosca fica guardada (EXECUCAO-005 C01); trocar na hora segue a sessão com a Puxada na polia (EXECUCAO-005 C02);
+# "Pular exercício" marca o segmento como pulado e vai ao exercício que falta (EXECUCAO-005 C04). Descartada a sessão,
+# o treino continua com a Barra fixa.
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2"
+    timeout: 20000
+- assertVisible:
+    text: "20"
+    below: "kg"
+    leftOf: "12"
+- tapOn: "Registrar série"
+- extendedWaitUntil:
+    visible: "DESCANSO"
+    timeout: 10000
+- tapOn: "Exercício 2 de 2: Barra fixa"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2"
+    timeout: 5000
+- tapOn: "Trocar"
+- extendedWaitUntil:
+    visible: "Trocar Barra fixa"
+    timeout: 5000
+- tapOn: "Puxada na polia"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2: Puxada na polia.*"
+    timeout: 5000
+- assertVisible: "Costas, bíceps · cabo"
+- tapOn: "Pular exercício"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2: Puxada na polia \\(pulado\\)"
+    timeout: 5000
+- assertVisible: "Exercício 1 de 2"
+- assertVisible:
+    text: "Feita"
+    above: "Registrar série 2"
+- tapOn: "Última página: resumo do treino"
+- tapOn: "Descartar treino"
+- extendedWaitUntil:
+    visible: "Descartar este treino?"
+    timeout: 5000
+- tapOn: "Descartar"
+- extendedWaitUntil:
+    visible: "Visão geral"
+    timeout: 20000
+- tapOn: ".*2 exercícios.*"
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 20000
+- assertVisible: "Barra fixa"
+- assertNotVisible: "Puxada na polia"
