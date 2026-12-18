@@ -128,7 +128,7 @@
     "TEXTO:shell.notFoundTitle": "03946c4a9bb01e42",
     "TEXTO:shell.signInFailedTitle": "27c3f2efcd998858",
     "DADOS": "fd09a2f14cc0e8fd",
-    "ROTEIRO": "72ef2ed7f21bde8e",
+    "ROTEIRO": "610a49a7bf12aa4d",
     "TEXTO:keyboard.next": "e65281752feb677d"
   },
   "mudancas": [
@@ -248,6 +248,15 @@
       "sha": "91c248273",
       "de": "bbe52bbd3a1b03b0",
       "para": "72ef2ed7f21bde8e"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-638",
+      "em": "2026-12-17T22:29:23",
+      "sha": "dd55d0d4b",
+      "de": "72ef2ed7f21bde8e",
+      "para": "610a49a7bf12aa4d"
     }
   ]
 }
