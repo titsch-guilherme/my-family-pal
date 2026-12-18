@@ -2668,8 +2668,8 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 73752)",
-      "sha": "1470181c8",
-      "capturado_em": "2026-12-18T00:14:11",
+      "sha": "0cdc7f63d",
+      "capturado_em": "2026-12-18T00:33:40",
       "origem": "playwright"
     },
     {
@@ -2706,10 +2706,10 @@
       "descricao": "Formulário sem teclado: ação principal no rodapé",
       "roteiro": "tela-formulario",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 73752)",
-      "sha": "1470181c8",
-      "capturado_em": "2026-12-18T00:14:09",
+      "sha": "0cdc7f63d",
+      "capturado_em": "2026-12-18T00:33:37",
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T00:14:11"
+  "atualizado": "2026-12-18T00:33:40"
 }
