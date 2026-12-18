@@ -12,7 +12,7 @@ atualizado: 2026-12-17
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (221)
+## Decisões de implementação perenes (226)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -237,6 +237,11 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-671 | Ao terminar um build ou teste Android, encerrar o Gradle com `./gradlew --stop`. | `AGENTS.md`, seção 7, regra 27; `08-governanca/ways-of-working.md`, seção 6; `codigo/apps/app-android` |
 | DEC-672 | Seis regras do ways of working confirmadas. | `08-governanca/ways-of-working.md`; `AGENTS.md`, seção 7, regras 26 e 27; `.claude/skills/revisar-pr`;… |
 | DEC-673 | Quem implementa algo novo escreve o próprio E2E, e a feature só conta como implementada com ele; a thread do E2E cuida só do passivo. | `08-governanca/ways-of-working.md`; `AGENTS.md`, seção 7, regra 24; skill `/revisar-pr` |
+| DEC-730 | Fila de entrada na `main` e nada de branch empilhada. (1) Cada PR parte da `main` e traz só o seu trabalho: uma plataforma não parte da branch de outra, e o PR que depende de… | `08-governanca/ways-of-working.md` §3; `AGENTS.md`, seção 7, regras 17 e 28; skills `/implementar-rf`, `/merge-seguro`… |
+| DEC-731 | Capturas só no fim e só das telas tocadas. | `auditoria_dev.py` (`captura_velha`, `capturas_a_refazer` no `gate.json`); `08-governanca/ways-of-working.md` §3;… |
+| DEC-732 | PRs menores: um por RF ou por capacidade e plataforma, com teto de cerca de 1.500 linhas de código de produto escrito à mão | `08-governanca/ways-of-working.md` §3; `AGENTS.md`, seção 7, regra 28; skills `/implementar-rf` e `/revisar-pr`;… |
+| DEC-780 | Limpeza de worktrees. (1) A thread remove a própria worktree quando o trabalho acaba (PR mergeado ou fechado, nada sem commit, nada fora do remoto), sem pedir ok. (2) A limpeza… | `08-governanca/ways-of-working.md` §6, regra 7; `AGENTS.md`, seção 7, regra 27; skill `/iniciar-trabalho` |
+| DEC-740 | Protótipos do 02 ajustados no lugar da exceção do portão (r16). Palavras dele: "Vamos ajustar os protótipo e os screenshots" e "r16 aprovado". Quatro escolhas: (1) o detalhe do… | `05-design/telas/3-aprovado/alimentacao` (AdicionarAlimento, Alimentos, Diario); dados de exemplo do 02; web, Android e… |
 
 ## Decisões de implementação temporárias abertas (55)
 

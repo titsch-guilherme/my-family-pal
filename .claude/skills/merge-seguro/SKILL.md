@@ -11,6 +11,8 @@ Regra no `AGENTS.md` (seção 7, regra 17). Origem: atrito A6 da [análise de 20
 
 A branch a atualizar (padrão: a atual) e a base (`origin/main`, `origin/claude/project-thread-<integração>`…). Sem base, use a base do PR da branch (`gh pr view --json baseRefName`).
 
+**Quando (`DEC-730`):** num PR aberto a partir de 2026-12-18, a `main` é trazida **uma vez**, quando o coordenador diz que é a vez dele na fila de entrada. Antes disso, só com conflito que impeça a revisão ou com algo da `main` de que o PR precise, dito no PR. Não traga outra branch que ainda não entrou: PR empilhado não é aceito. Trazer a `main` não envelhece captura no portão de código (`DEC-731`): depois do merge, rode os testes e o `gate`, sem recapturar.
+
 ## Passos
 
 1. **Estado limpo.** `git status` sem mudanças; trabalhe na worktree da thread (`/iniciar-trabalho`). Nunca use `git stash` sem tag (o stash é compartilhado entre worktrees).

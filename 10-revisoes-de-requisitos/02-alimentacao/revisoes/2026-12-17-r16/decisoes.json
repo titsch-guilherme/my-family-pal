@@ -1,0 +1,51 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-17-r16",
+  "gerado_em": "2026-12-17T21:41:57",
+  "exportado_em": "2026-12-18T03:03:23Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread de alimentação em 2026-12-18 03:03 UTC (\"r16 aprovado\"), com as quatro escolhas do resumo.md como recomendadas.",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c6efc1b41ae50fe4",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "TELA:alimentacao/AdicionarAlimento": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "81eef9a6b235de2d",
+      "tipo": "TELA",
+      "id": "alimentacao/AdicionarAlimento",
+      "titulo": "Adicionar alimento"
+    },
+    "TELA:alimentacao/Alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4e6200108ae41a99",
+      "tipo": "TELA",
+      "id": "alimentacao/Alimentos",
+      "titulo": "Alimentos"
+    },
+    "TELA:alimentacao/Diario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3be37d645121dfa3",
+      "tipo": "TELA",
+      "id": "alimentacao/Diario",
+      "titulo": "Diário"
+    },
+    "ADR:ADR-0074": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "422dcb18ed0b5b92",
+      "tipo": "ADR",
+      "id": "ADR-0074",
+      "titulo": "Cargas de dados como artefato versionado aplicado no deploy"
+    }
+  }
+}

@@ -272,7 +272,7 @@ internal fun MemberChip(name: String, initial: String, tone: Int, selected: Bool
         Box(Modifier.size(22.dp).background(avatarBg, CircleShape), contentAlignment = Alignment.Center) {
             Text(initial, color = avatarFg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 13.sp, fontWeight = FontWeight.Bold))
         }
-        Text(name, color = if (selected) c.actionSecondaryFg else c.textPrimary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 16.8.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium))
+        Text(name, color = if (selected) c.actionSecondaryFg else c.textPrimary, maxLines = 1, softWrap = false, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 16.8.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium))
     }
 }
 

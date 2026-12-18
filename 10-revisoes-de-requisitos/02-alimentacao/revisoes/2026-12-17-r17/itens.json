@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
   "rodada": "2026-12-17-r17",
-  "gerado_em": "2026-12-17T21:42:09",
+  "gerado_em": "2026-12-17T22:56:25",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -967,9 +967,9 @@
       "tipo": "ART",
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
-      "hash": "dbaaf718a57d24cc",
+      "hash": "c6efc1b41ae50fe4",
       "status_doc": "aprovado",
-      "resolvido": ""
+      "resolvido": "aprovado na rodada 2026-12-17-r16"
     },
     "CT:RF-ALI-CARDAPIO-001": {
       "tipo": "CT",
@@ -1543,17 +1543,17 @@
       "tipo": "TELA",
       "id": "alimentacao/AdicionarAlimento",
       "titulo": "Adicionar alimento",
-      "hash": "b75fabfbc27ad803",
+      "hash": "81eef9a6b235de2d",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-13-r10"
+      "resolvido": "aprovado na rodada 2026-12-17-r16"
     },
     "TELA:alimentacao/Alimentos": {
       "tipo": "TELA",
       "id": "alimentacao/Alimentos",
       "titulo": "Alimentos",
-      "hash": "72ef174f5c6f9414",
+      "hash": "4e6200108ae41a99",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-13-r10"
+      "resolvido": "aprovado na rodada 2026-12-17-r16"
     },
     "TELA:alimentacao/Cardapio": {
       "tipo": "TELA",
@@ -1567,9 +1567,9 @@
       "tipo": "TELA",
       "id": "alimentacao/Diario",
       "titulo": "Diário",
-      "hash": "2a95cedab8a7437f",
+      "hash": "3be37d645121dfa3",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-13-r10"
+      "resolvido": "aprovado na rodada 2026-12-17-r16"
     },
     "TELA:alimentacao/MetaNutricional": {
       "tipo": "TELA",
@@ -1953,7 +1953,7 @@
       "titulo": "Cargas de dados como artefato versionado aplicado no deploy",
       "hash": "422dcb18ed0b5b92",
       "status_doc": "aprovado",
-      "resolvido": ""
+      "resolvido": "aprovado na rodada 2026-12-17-r16"
     },
     "ADR:ADR-0075": {
       "tipo": "ADR",
