@@ -10,8 +10,9 @@ import MFPFeatureFamilyFakes
 
 // Flows of the family on iOS, mocked layer: the test walks the scenario on the hosted screen (taps the button, reads the
 // confirmation, confirms) over the in-memory service, and checks what the person sees and what changed. Like
-// FamilyCaseScreenTests, they prove the cases of the E2E journey `03-convites-com-aceite-pelo-web` while it is off on iOS
-// (DEC-613). Each one was seen failing with its rule broken in the app (PR 281).
+// FamilyCaseScreenTests, they were written while the E2E journey `03-convites-com-aceite-pelo-web` was off on iOS
+// (DEC-613) and stay as the mocked layer of those cases now that it is back (DEC-618). Each one was seen failing with its
+// rule broken in the app (PR 281).
 
 extension ViewInspection: InspectionEmissary {}
 
