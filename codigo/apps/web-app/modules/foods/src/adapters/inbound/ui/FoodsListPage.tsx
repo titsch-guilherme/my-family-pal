@@ -9,8 +9,10 @@ import { Link, useNavigate } from 'react-router';
 import type { FoodSummary } from '../../../domain/food.ts';
 import { FoodBar, Loading } from './FoodBar.tsx';
 import { amount, categoryName, measureKindName, nutrientName, nutrientUnit, num } from './format.ts';
+import { BarcodeIcon, barcodeLink } from './BarcodePage.tsx';
 import { LeafIcon, SearchIcon } from './icons.tsx';
 import { t } from './texts.ts';
+import { useQuickItems } from './diary/use-diary.ts';
 import { searchText, useFoodSearch, useFoodsContext } from './use-foods.ts';
 
 /** Category chips of the list, as in the approved prototype (DEC-071). */
@@ -41,14 +43,21 @@ const KIND_NAMES: Record<string, () => string> = Object.fromEntries(
   ['serving', 'unit', 'slice', 'piece', 'small', 'medium', 'large'].map((k) => [k, () => measureKindName(k).toLocaleLowerCase()]),
 );
 
-function FoodRow({ item }: { readonly item: FoodSummary }) {
+function FoodRow({ item, favorite = false }: { readonly item: FoodSummary; readonly favorite?: boolean }) {
   return (
     <FoodItem
       name={item.name}
       meta={foodMeta(item)}
       macrosLabel={t.nutrition.macros}
       macros={foodMacros(item)}
-      badges={item.verified ? <FoodBadge kind="verified">{t.foods.verified}</FoodBadge> : null}
+      badges={
+        item.verified || favorite ? (
+          <>
+            {item.verified ? <FoodBadge kind="verified">{t.foods.verified}</FoodBadge> : null}
+            {favorite ? <FoodBadge kind="favorite">{t.nutrition.favorite}</FoodBadge> : null}
+          </>
+        ) : null
+      }
       link={(content) => (
         <Link to={routes.foods.food(item.foodId)} style={foodItemLinkStyle}>
           {content}
@@ -64,6 +73,9 @@ export function FoodsListPage() {
   const [text, setText] = useState('');
   const [category, setCategory] = useState('');
   const search = useFoodSearch(context.data, text, category);
+  // The user's own favorites carry the badge on the list too (DEC-740, DIV-304).
+  const quick = useQuickItems(context.data?.familyId, context.data?.memberId ?? '');
+  const favorites = new Set((quick.data?.favorites ?? []).filter((f) => f.itemKind === 'food').map((f) => f.itemId));
   const canEdit = context.data?.canEdit ?? false;
   const topBar = <FoodBar title={t.nav.foods} />;
 
@@ -83,9 +95,11 @@ export function FoodsListPage() {
   }
 
   const items = search.data?.items ?? [];
-  const family = items.filter((i) => i.source === 'family');
-  const base = items.filter((i) => i.source === 'base');
   const searching = searchText(text) !== '';
+  // Without a search, the family's foods come in name order (DEC-740, DIV-304); a search keeps the service's relevance.
+  const family = items.filter((i) => i.source === 'family');
+  if (!searching) family.sort((a, b) => a.name.localeCompare(b.name, document.documentElement.lang || undefined));
+  const base = items.filter((i) => i.source === 'base');
   const emptyFamily = !searching && !category && family.length === 0;
   const create = () => void navigate(`${routes.foods.root()}/new`);
 
@@ -109,7 +123,15 @@ export function FoodsListPage() {
         illustration={<LeafIcon />}
         title={t.foods.emptyFamilyTitle}
         body={t.foods.emptyFamilyBody}
-        actions={canEdit ? <Button onClick={create}>{t.foods.createFood}</Button> : undefined}
+        // Prototype Alimentos `vazioFamilia`: the barcode reader is the empty state's second action, not a chip.
+        actions={
+          <>
+            {canEdit ? <Button onClick={create}>{t.foods.createFood}</Button> : null}
+            <Button variant="outline" onClick={() => void navigate(barcodeLink())}>
+              {t.addFood.scanTitle}
+            </Button>
+          </>
+        }
       />
     );
   } else if (items.length === 0) {
@@ -130,7 +152,7 @@ export function FoodsListPage() {
             <p className="mfp-nutri-group">{t.foods.fromFamilyCount(String(family.length))}</p>
             <div className="mfp-nutri-stack">
               {family.map((item) => (
-                <FoodRow key={item.foodId} item={item} />
+                <FoodRow key={item.foodId} item={item} favorite={favorites.has(item.foodId)} />
               ))}
             </div>
           </>
@@ -140,7 +162,7 @@ export function FoodsListPage() {
             <p className="mfp-nutri-group">{t.foods.baseCatalog}</p>
             <div className="mfp-nutri-stack">
               {base.map((item) => (
-                <FoodRow key={item.foodId} item={item} />
+                <FoodRow key={item.foodId} item={item} favorite={favorites.has(item.foodId)} />
               ))}
             </div>
           </>
@@ -165,6 +187,13 @@ export function FoodsListPage() {
     >
       <DestinationSectionNav className="mfp-nutri-sections" />
       {searchField}
+      {emptyFamily ? null : (
+        <div className="mfp-nutri-chips">
+          <Chip mode="action" icon={<BarcodeIcon />} onClick={() => void navigate(barcodeLink())}>
+            {t.addFood.scanTitle}
+          </Chip>
+        </div>
+      )}
       {emptyFamily ? null : (
         <ChipGroup label={t.foods.category} single className="mfp-nutri-chips">
           <Chip mode="radio" selected={category === ''} onClick={() => setCategory('')}>

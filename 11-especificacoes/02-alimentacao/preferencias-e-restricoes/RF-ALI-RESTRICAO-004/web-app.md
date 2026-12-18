@@ -7,8 +7,8 @@ rf: RF-ALI-RESTRICAO-004
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 56b323906f0d6e80
-atualizado: 2026-12-17
+base: 266f9396c52f6877
+atualizado: 2026-12-18
 ---
 
 # RF-ALI-RESTRICAO-004 · web-app — Cardápio respeita as restrições de quem come
@@ -62,6 +62,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Cardapio | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Cardapio | expanded | NavigationRail (6 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Cardapio | large | rail expandido (gaveta) (6 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+
+- Cardapio: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -191,7 +193,10 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-467** (2026-12-14): **Web, tela do treino: a leitura que confirma uma alteração tem de ser mais nova que a do começo.** Achado da jornada 05 contra dev depois do PR 173 (1 falha em 3 execuções): superset feito e desfeito em seguida, e a troca de exercício seguinte foi salva com o superset de volta. A tela guarda o que salvou até a leit…
 - **DEC-477** (2026-12-16): **Exceção do portão de desenvolvimento, só para o PR 249.** O responsável aceitou 32 bloqueios que já existiam na `main` para o PR entrar. Módulo 00 (4): entrada `adiamentos` de RF-APP-DADOS-005, que cita a DEC-034 arquivada; RF-APP-NAV-003, RF-APP-NAV-004 e RF-APP-NAV-009 a revalidar. Módulo 02 (24): entrada `adiam…
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+- **DEC-619** (2026-12-17): **O serviço diz ao app de qual família a pessoa foi removida.** `GetMyContext` ganha o campo opcional `removedFromFamilyName`, com o nome que a família tinha na hora. Ele só vem para quem foi removido por outra pessoa e está sem família, e some quando ela cria ou entra em outra. Quem sai por conta própria não o rece…
 - **DEC-644** (2026-12-17): **Aviso ao sair do treino no web com algo ainda sendo salvo.** Cada mudança da sessão aparece na tela na hora e vai ao serviço depois, em fila, e nada da sessão fica no navegador (cr01 SAU-007). Fechar ou recarregar a aba nesse intervalo perdia o que ainda estava na fila. Enquanto houver mudança a caminho, o navegad…
+- **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
+- **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -240,13 +245,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-RESTRICAO-004` | `a3ac75127e827f05` |
 | RN | `RN-ALI-RESTRICAO-005` | `cab1be7c239b0a6e` |
 | Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3b1200bd9756da4f` |
-| Tela | `alimentacao/Cardapio` | `7fbc12ef7ca67859` |
+| Tela | `alimentacao/Cardapio` | `4754c5a37ca6e502` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
 | Componente | `Chip` | `e8dd6477845bc4e8` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
@@ -283,3 +288,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada | Tela `alimentacao/Cardapio` (50b0e982→7fbc12ef) |
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54); Tela `alimentacao/Cardapio` (7fbc12ef→4754c5a3) |

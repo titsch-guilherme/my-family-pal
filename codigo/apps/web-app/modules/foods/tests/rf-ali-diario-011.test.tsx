@@ -19,6 +19,15 @@ describe('RF-ALI-DIARIO-011 Diário de outro membro (adulto e dependente)', () =
     expect(stored?.recordedBy).toBe('guilherme');
   });
 
+  it('[RF-ALI-DIARIO-011] C01 O diário do dependente mostra quem registrou', async () => {
+    await renderFoods('/diary?member=lia');
+    // Prototype Diario `lia`: the overline names her, and what Marina logged says so; what the viewer logged does not.
+    expect(await screen.findByText('Alimentação · Lia')).toBeTruthy();
+    const snack = await meal('Lanche da tarde');
+    expect(within(snack).getByText(/Marina registrou/)).toBeTruthy();
+    expect(within(await meal('Café da manhã')).queryByText(/registrou/)).toBeNull();
+  });
+
   it('[RF-ALI-DIARIO-011] C02 Adulto vê o diário de outro adulto', async () => {
     await renderFoods('/diary');
     fireEvent.click(await screen.findByRole('radio', { name: 'Marina' }));

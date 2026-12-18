@@ -22,7 +22,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Badge | [Badge/app-android.md](../../00-design-system/Badge/app-android.md) | em implementação | pronta |
 | Banner | [Banner/app-android.md](../../00-design-system/Banner/app-android.md) | em implementação | pronta |
 | Button | [Button/app-android.md](../../00-design-system/Button/app-android.md) | em implementação | pronta |
-| Card | [Card/app-android.md](../../00-design-system/Card/app-android.md) | em implementação | pronta |
+| Card | [Card/app-android.md](../../00-design-system/Card/app-android.md) | a atualizar | pronta |
 | Checkbox | [Checkbox/app-android.md](../../00-design-system/Checkbox/app-android.md) | em implementação | pronta |
 | Chip | [Chip/app-android.md](../../00-design-system/Chip/app-android.md) | a fazer | pronta |
 | EmptyState | [EmptyState/app-android.md](../../00-design-system/EmptyState/app-android.md) | em implementação | pronta |

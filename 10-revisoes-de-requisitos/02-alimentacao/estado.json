@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-18T06:19:39",
+  "atualizado": "2026-12-18T08:42:58",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -1509,7 +1509,7 @@
           "hash": "97c0b330defe55c6"
         },
         {
-          "rodada": "2026-12-17-r17",
+          "rodada": "2026-12-17-r18",
           "data": "2026-12-18",
           "revisor": "Guilherme",
           "decisao": "aprovado",
@@ -1518,7 +1518,7 @@
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r17",
+      "rodada": "2026-12-17-r18",
       "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
@@ -3463,6 +3463,23 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "81eef9a6b235de2d"
+        },
+        {
+          "rodada": "2026-12-17-r16",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado e as regras RN-ALI-DIARIO-009, RN-ALI-DIARIO-015 e RN-ALI-ALIMENTO-016; RF-ALI-ALIMENTO-002 C04",
+          "divergencias": [
+            "DIV-314",
+            "DIV-318",
+            "DIV-319",
+            "DIV-323"
+          ],
+          "hash": "20a8dae28b756153",
+          "hash_anterior": "81eef9a6b235de2d",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado e as regras RN-ALI-DIARIO-009, RN-ALI-DIARIO-015 e RN-ALI-ALIMENTO-016; RF-ALI-ALIMENTO-002 C04); DIV-314, DIV-318, DIV-319, DIV-323"
         }
       ],
       "decisao": "aprovado",
@@ -3470,7 +3487,7 @@
       "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "81eef9a6b235de2d",
+      "hash": "20a8dae28b756153",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "9d704fed67dc54b3",
         "RF-ALI-ALIMENTO-002": "4b61272f9dc3a054",
@@ -3554,6 +3571,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4e6200108ae41a99"
+        },
+        {
+          "rodada": "2026-12-17-r16",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado (RF-ALI-RESTRICAO-005 C03)",
+          "divergencias": [
+            "DIV-323"
+          ],
+          "hash": "97108a75c476ff9c",
+          "hash_anterior": "4e6200108ae41a99",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado (RF-ALI-RESTRICAO-005 C03)); DIV-323"
         }
       ],
       "decisao": "aprovado",
@@ -3561,7 +3592,7 @@
       "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4e6200108ae41a99",
+      "hash": "97108a75c476ff9c",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "9d704fed67dc54b3",
         "RF-ALI-ALIMENTO-003": "aa2bf3132d41fe94",
@@ -3646,6 +3677,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7fbc12ef7ca67859"
+        },
+        {
+          "rodada": "2026-12-14-r11",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado (RF-ALI-CARDAPIO-012 C01) e o estado irmão refeicao",
+          "divergencias": [
+            "DIV-322"
+          ],
+          "hash": "4754c5a37ca6e502",
+          "hash_anterior": "7fbc12ef7ca67859",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado (RF-ALI-CARDAPIO-012 C01) e o estado irmão refeicao); DIV-322"
         }
       ],
       "decisao": "aprovado",
@@ -3653,7 +3698,7 @@
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7fbc12ef7ca67859",
+      "hash": "4754c5a37ca6e502",
       "rfs_hash": {
         "RF-ALI-CARDAPIO-001": "910fcd6acee61dc7",
         "RF-ALI-CARDAPIO-002": "d174b440ba1c9baa",
@@ -3661,6 +3706,7 @@
         "RF-ALI-CARDAPIO-004": "7567126819bbfde0",
         "RF-ALI-CARDAPIO-005": "c41ad4d8ef08dcc8",
         "RF-ALI-CARDAPIO-006": "9e54b9eba1012a77",
+        "RF-ALI-CARDAPIO-007": null,
         "RF-ALI-CARDAPIO-008": "618d7b30272c1a60",
         "RF-ALI-CARDAPIO-009": "c63f5ca25bbe3bb0",
         "RF-ALI-CARDAPIO-010": "526086b2feba473b",
@@ -3728,6 +3774,21 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3be37d645121dfa3"
+        },
+        {
+          "rodada": "2026-12-17-r16",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale a regra RN-ALI-DIARIO-002 e os RFs RF-ALI-DIARIO-007 C01 e RF-ALI-DIARIO-011 C03",
+          "divergencias": [
+            "DIV-320",
+            "DIV-323"
+          ],
+          "hash": "9ec41da8553271cf",
+          "hash_anterior": "3be37d645121dfa3",
+          "feedback": "correção mecânica (DEC-003: vale a regra RN-ALI-DIARIO-002 e os RFs RF-ALI-DIARIO-007 C01 e RF-ALI-DIARIO-011 C03); DIV-320, DIV-323"
         }
       ],
       "decisao": "aprovado",
@@ -3735,7 +3796,7 @@
       "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3be37d645121dfa3",
+      "hash": "9ec41da8553271cf",
       "rfs_hash": {
         "RF-ALI-DIARIO-001": "f7efca01c7cbd3d4",
         "RF-ALI-DIARIO-002": "8682bf87445394d3",
@@ -3957,6 +4018,21 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "fe4279c265ab12c9"
+        },
+        {
+          "rodada": "2026-12-13-r10",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado; o catálogo de alergênicos decide a lista",
+          "divergencias": [
+            "DIV-316",
+            "DIV-317"
+          ],
+          "hash": "517b80015ec42db1",
+          "hash_anterior": "fe4279c265ab12c9",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado; o catálogo de alergênicos decide a lista); DIV-316, DIV-317"
         }
       ],
       "decisao": "aprovado",
@@ -3964,7 +4040,7 @@
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "fe4279c265ab12c9",
+      "hash": "517b80015ec42db1",
       "rfs_hash": {
         "RF-ALI-RESTRICAO-001": "872cd4b9080f3c25",
         "RF-ALI-RESTRICAO-002": "5dde5e5b8069fa20",
@@ -4698,14 +4774,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "430d22443c783987"
+        },
+        {
+          "rodada": "2026-12-17-r17",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "75d3cbfdd94f711f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r14",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-r17",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "430d22443c783987"
+      "hash": "75d3cbfdd94f711f"
     },
     "CT:RF-ALI-ALIMENTO-003": {
       "tipo": "CT",
@@ -4872,14 +4956,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "deb1001d5e8b4125"
+        },
+        {
+          "rodada": "2026-12-17-r17",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0d20c3accb5dd485"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-r17",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "deb1001d5e8b4125"
+      "hash": "0d20c3accb5dd485"
     },
     "CT:RF-ALI-ALIMENTO-009": {
       "tipo": "CT",
@@ -5498,14 +5590,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "489a62883b7f0ca0"
+        },
+        {
+          "rodada": "2026-12-17-r17",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8a92028e717ebb13"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r14",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-r17",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "489a62883b7f0ca0"
+      "hash": "8a92028e717ebb13"
     },
     "CT:RF-ALI-DIARIO-005": {
       "tipo": "CT",
@@ -6682,20 +6782,6 @@
         "em": "2026-12-17T22:03:36",
         "confirmado_por": "Guilherme, thread Atender os feedbacks do 02, 2026-12-18 03:03 UTC"
       }
-    },
-    {
-      "rodada": "2026-12-17-r17",
-      "gerada_em": "2026-12-17T22:56:25",
-      "itens": 245,
-      "registrada_em": "2026-12-18T06:19:39",
-      "revisor": "Guilherme",
-      "aprovados": 1,
-      "rejeitados": 0,
-      "pendentes": 0,
-      "propagado": {
-        "em": "2026-12-18T06:19:39",
-        "confirmado_por": "Guilherme, chat do projeto em 2026-12-18 11:18 UTC (\"R17 pode aprovar\", cmsg_01BhvHafZXCXoX3zaoHyXggyWcpZxc6fKLbkn8nZngEFq1)"
-      }
     }
   ],
   "auditorias": [
@@ -6738,6 +6824,27 @@
         "FLUXO": 3,
         "COMP": 28,
         "ADR": 12
+      }
+    },
+    {
+      "data": "2026-12-18",
+      "gerado_em": "2026-12-18T08:42:58",
+      "total_rf": 71,
+      "prontos": 71,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-18-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 36,
+        "RF": 71,
+        "CAP": 6,
+        "ART": 6,
+        "CT": 71,
+        "TELA": 7,
+        "FLUXO": 3,
+        "COMP": 28,
+        "ADR": 14
       }
     }
   ]

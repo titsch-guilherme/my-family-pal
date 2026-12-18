@@ -172,6 +172,42 @@ enum T {
     static func adultDeleteFamilyDeleted(_ dependents: String) -> String { pick("São excluídos: \(dependents), os convites e todos os dados da família.", "Deleted: \(dependents), the invites and all of the family's data.") }
     static var adultDeleteFamilyDeletedNoDependents: String { pick("São excluídos os convites e todos os dados da família.", "The invites and all of the family's data are deleted.") }
     static var adultDeleteFamilyCantUndo: String { pick("Não dá para desfazer.", "This can't be undone.") }
+    static var adultDangerZone: String { pick("Zona de perigo", "Danger zone") }
+    static var adultLeaveNote: String { pick("Você perde o acesso ao cardápio, às metas e aos registros da família.", "You lose access to the family's menu, goals and records.") }
+    static var adultLeaveNoteLastAdmin: String { pick("Antes de sair, torne outro adulto administrador.", "Before leaving, make another adult an admin.") }
+    static var adultLeaveNoteOnlyAdult: String { pick("Você é o único adulto: sair exclui a família e todos os dados dela.", "You're the only adult: leaving deletes the family and all its data.") }
+    static var adultDeleteNote: String { pick("Apaga a sua conta e os seus dados. Não dá para desfazer.", "Deletes your account and your data. This can't be undone.") }
+    static var adultDeleteNoteFamily: String { pick("Apaga a sua conta, os seus dados e a família. Não dá para desfazer.", "Deletes your account, your data and the family. This can't be undone.") }
+    static func adultRemoveNote(_ name: String) -> String { pick("\(name) perde o acesso, e os dados pessoais de \(name) deixam a família.", "\(name) loses access, and their personal data leaves the family.") }
+    static var preferencesTitle: String { pick("Preferências", "Preferences") }
+    static var preferencesEntryMeta: String { pick("Idioma, unidades e navegação", "Language, units, and navigation") }
+    static var preferencesEntryMetaNoFamily: String { pick("Idioma e unidades", "Language and units") }
+    static var preferencesSubtitle: String { pick("Valem para você, em todos os seus aparelhos.", "These apply to you, on all your devices.") }
+    static var preferencesDependentNote: String { pick("Mudam só o que você vê. Os adultos da família continuam cuidando do seu perfil.", "They only change what you see. The adults in your family still take care of your profile.") }
+    static var preferencesNavigationMeta: String { pick("Ordem das abas e atalhos do Início", "Tab order and Home shortcuts") }
+    static var preferencesLanguage: String { pick("Idioma", "Language") }
+    static var preferencesLanguageSystem: String { pick("Idioma do sistema", "System language") }
+    static func preferencesLanguageSystemNow(_ language: String) -> String { pick("Agora: \(language)", "Now: \(language)") }
+    static func preferencesLanguageSystemSummary(_ language: String) -> String { pick("Idioma do sistema · \(language)", "System language · \(language)") }
+    static var preferencesLanguageEnglish: String { pick("English (US)", "English (US)") }
+    static var preferencesLanguagePortuguese: String { pick("Português (Brasil)", "Português (Brasil)") }
+    static func preferencesLanguageOpensSettings(_ language: String) -> String { pick("\(language) · abre os Ajustes do iPhone", "\(language) · opens iPhone Settings") }
+    static var preferencesUnits: String { pick("Unidades", "Units") }
+    static var preferencesUnitsBody: String { pick("Valem para tudo o que você vê e registra, inclusive os dados dos outros membros. Os valores guardados não mudam.", "They apply to everything you see and log, including other members' data. Saved values don't change.") }
+    static var preferencesUnitsInternational: String { pick("Internacional", "International") }
+    static var preferencesUnitsInternationalDetail: String { pick("kg, cm, g e ml", "kg, cm, g and ml") }
+    static var preferencesUnitsInternationalSummary: String { pick("Internacional (kg, cm, g)", "International (kg, cm, g)") }
+    static var preferencesUnitsImperial: String { pick("Imperial (EUA)", "Imperial (US)") }
+    static var preferencesUnitsImperialDetail: String { pick("lb, in, oz e fl oz", "lb, in, oz and fl oz") }
+    static var preferencesUnitsImperialSummary: String { pick("Imperial (EUA) (lb, in, oz)", "Imperial (US) (lb, in, oz)") }
+    static var preferencesUnitsCustom: String { pick("Personalizar por tipo de medida", "Customize by type of measure") }
+    static var preferencesUnitsCustomDetail: String { pick("Escolha uma unidade para cada tipo", "Pick a unit for each type") }
+    static var preferencesUnitsCustomSummary: String { pick("Personalizado", "Custom") }
+    static var preferencesUnitsBodyWeight: String { pick("Peso corporal", "Body weight") }
+    static var preferencesUnitsBodyMeasures: String { pick("Medidas do corpo", "Body measurements") }
+    static var preferencesUnitsTrainingLoad: String { pick("Carga dos treinos", "Training load") }
+    static var preferencesUnitsFood: String { pick("Alimentos", "Food") }
+    static var preferencesUnitsFixedNote: String { pick("Energia fica sempre em kcal, e dobras cutâneas, em mm.", "Energy is always in kcal, and skinfolds in mm.") }
     static var dependentMeta: String { pick("Menor de idade · gerenciado por você", "Minor · managed by you") }
     static var dependentMetaOther: String { pick("Menor de idade", "Minor") }
     static var dependentControlTitle: String { pick("Você controla tudo", "You're in control") }

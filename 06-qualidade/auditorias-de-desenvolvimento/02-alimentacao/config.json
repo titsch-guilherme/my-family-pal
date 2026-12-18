@@ -317,20 +317,6 @@
       "motivo": "Regra de dados sem efeito visual próprio (cópia de valores, cálculo, propriedade por membro); provado por teste do serviço."
     },
     {
-      "rf": "RF-ALI-RESTRICAO-002",
-      "criterios": [
-        "C02"
-      ],
-      "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
-    },
-    {
-      "rf": "RF-ALI-RESTRICAO-002",
-      "criterios": [
-        "C03"
-      ],
-      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
-    },
-    {
       "rf": "RF-ALI-RESTRICAO-005",
       "criterios": [
         "C03"
@@ -904,110 +890,6 @@
       "decisao": "DEC-070",
       "gatilho": "servico-saude publica peso e objetivo de peso na main",
       "motivo": "O aviso de meta sugerida antiga só existe com a meta sugerida (RF-ALI-MACRO-010)."
-    },
-    {
-      "rf": "RF-ALI-ALIMENTO-001",
-      "telas": [
-        "AdicionarAlimento"
-      ],
-      "verificacoes": [
-        "visual",
-        "design"
-      ],
-      "decisao": "DEC-071",
-      "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
-      "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
-    },
-    {
-      "rf": "RF-ALI-ALIMENTO-003",
-      "telas": [
-        "AdicionarAlimento"
-      ],
-      "verificacoes": [
-        "visual",
-        "design"
-      ],
-      "decisao": "DEC-071",
-      "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
-      "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
-    },
-    {
-      "rf": "RF-ALI-ALIMENTO-005",
-      "telas": [
-        "AdicionarAlimento"
-      ],
-      "verificacoes": [
-        "visual",
-        "design"
-      ],
-      "decisao": "DEC-071",
-      "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
-      "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
-    },
-    {
-      "rf": "RF-ALI-ALIMENTO-010",
-      "telas": [
-        "AdicionarAlimento"
-      ],
-      "verificacoes": [
-        "visual",
-        "design"
-      ],
-      "decisao": "DEC-071",
-      "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
-      "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
-    },
-    {
-      "rf": "RF-ALI-ALIMENTO-011",
-      "telas": [
-        "AdicionarAlimento"
-      ],
-      "verificacoes": [
-        "visual",
-        "design"
-      ],
-      "decisao": "DEC-071",
-      "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
-      "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
-    },
-    {
-      "rf": "RF-ALI-ALIMENTO-013",
-      "telas": [
-        "AdicionarAlimento"
-      ],
-      "verificacoes": [
-        "visual",
-        "design"
-      ],
-      "decisao": "DEC-071",
-      "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
-      "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
-    },
-    {
-      "rf": "RF-ALI-ALIMENTO-014",
-      "telas": [
-        "AdicionarAlimento"
-      ],
-      "verificacoes": [
-        "visual",
-        "design"
-      ],
-      "decisao": "DEC-071",
-      "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
-      "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
-    },
-    {
-      "rf": "RF-ALI-ALIMENTO-015",
-      "telas": [
-        "AdicionarAlimento"
-      ],
-      "verificacoes": [
-        "visual",
-        "design"
-      ],
-      "decisao": "DEC-071",
-      "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
-      "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
     }
   ]
 }

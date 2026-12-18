@@ -7,7 +7,7 @@ rf: RF-IDF-MEMBRO-008
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 7c1258bb52860e98
+base: f05721dd2262a01e
 atualizado: 2026-12-17
 ---
 
@@ -24,12 +24,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-08-r02 (2026-12-08) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-17-r28 (2026-12-18) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | PerfilAdulto |
-| Componentes do design system em `3-aprovado` | ✅ | 10 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 11 componentes |
 | Fluxos em `3-aprovado` | ✅ | 04-perfil-sair-e-excluir-conta |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-25, IDF-P-31 |
 
 **Pronta.**
 
@@ -63,6 +64,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | PerfilAdulto | expanded | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | FamiliaAdaptativa |
 | PerfilAdulto | large | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | FamiliaAdaptativa |
 
+- PerfilAdulto: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
 | Componente | Spec na plataforma | Etapa do design |
@@ -74,6 +77,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Card | [Card/app-android.md](../../../00-design-system/Card/app-android.md) | 3-aprovado |
 | Field | [Field/app-android.md](../../../00-design-system/Field/app-android.md) | 3-aprovado |
 | IconButton | [IconButton/app-android.md](../../../00-design-system/IconButton/app-android.md) | 3-aprovado |
+| ListItem | [ListItem/app-android.md](../../../00-design-system/ListItem/app-android.md) | 3-aprovado |
 | NavigationRail | [NavigationRail/app-android.md](../../../00-design-system/NavigationRail/app-android.md) | 3-aprovado |
 | Sheet | [Sheet/app-android.md](../../../00-design-system/Sheet/app-android.md) | 3-aprovado |
 | TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
@@ -86,7 +90,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | PerfilAdulto | `mfp-badge` | `success` | `MfpBadge` | ✓ |
 | PerfilAdulto | `mfp-banner` | `info` | `MfpBanner` | ✓ |
 | PerfilAdulto | `mfp-button` | `block`, `danger`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
-| PerfilAdulto | `mfp-card` | — | `MfpCard` | ✓ |
+| PerfilAdulto | `mfp-card` | `danger` | `MfpCard` | ✓ |
 | PerfilAdulto | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | PerfilAdulto | `mfp-field` | — | `MfpField` | ✓ |
 | PerfilAdulto | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
@@ -123,6 +127,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
 - **DEC-633** (2026-12-17): **Abertura do app Android no tema escuro: fundo escuro com o ícone num disco creme**
+- **DEC-637** (2026-12-17): **O ícone do app Android também muda com o tema,** com os recursos `-night` do sistema. Corrige a linha do Android na tabela do ADR-0080, que dizia que ele não fazia isso; o texto do ADR muda na próxima rodada de revisão. Visto no emulador (API 37), na lista de apps
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -131,6 +136,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 | Regra | Texto |
 |---|---|
 | `RN-IDF-MEMBRO-011` | Avatar: foto da conta Google quando houver conta; caso contrário, inicial do nome sobre cor gerada pelo app. |
+| `RN-IDF-MEMBRO-014` | **Zona de perigo** (r27, `BL-IDF-PERFIL-01`; decidido pelo responsável em 2026-12-14): no perfil de um adulto, as ações que apagam dados ou tiram o acesso ficam juntas numa seção própria, a última da tela, com o título "Zona de perigo" na cor de perigo (Card `mfp-card--danger`) e, abaixo de cada botão, uma linha que diz o que ele apaga ou tira. No **próprio perfil**: "Sair da família" (`RF-IDF-FAMILIA-008`) e "Excluir conta" (`RF-IDF-AUTH-010`). No **perfil de outro adulto**, para o administrador: "Remover da família" (`RF-IDF-FAMILIA-005`). Não há a ação "Excluir família": a família só deixa de existir pelos casos já previstos (último adulto sai ou exclui a conta). "Sair da conta" não apaga nada e fica fora da zona; "Remover papel de administrador" também. Sem ação destrutiva para mostrar, a seção não aparece. A confirmação de cada ação não muda. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio/README.md).
 
@@ -145,6 +151,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Administrador abre perfil de adulto | cobre | Screenshot, E2E | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfMembro008Test.kt` |
 | C02 Usuário abre o próprio perfil | cobre | Screenshot, E2E | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfMembro008Test.kt` |
+| C03 Zona de perigo separa as ações que apagam ou tiram o acesso | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfMembro008Test.kt` |
+| C04 Perfil sem ação destrutiva não mostra a zona | cobre | Mockado, Screenshot | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfMembro008Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-MEMBRO-008] <título do cenário>`, para `grep -r RF-IDF-MEMBRO-008 codigo/` achar todos.
 
@@ -160,19 +168,23 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IDF-MEMBRO-008` | `7aaba40c5e02da1e` |
-| Cenário | `Administrador abre perfil de adulto` | `fca70e8957d973e9` |
-| Cenário | `Usuário abre o próprio perfil` | `9996e3e28d158d0c` |
+| RF | `RF-IDF-MEMBRO-008` | `dda1df554317878f` |
+| Cenário | `Administrador abre perfil de adulto` | `d0baa30437a512ee` |
+| Cenário | `Perfil sem ação destrutiva não mostra a zona` | `7ab5829bc4fc2357` |
+| Cenário | `Usuário abre o próprio perfil` | `96549a367b286858` |
+| Cenário | `Zona de perigo separa as ações que apagam ou tiram o acesso` | `df0be92e7edea8ed` |
 | RN | `RN-IDF-MEMBRO-011` | `6b3ed7c6c992ecee` |
+| RN | `RN-IDF-MEMBRO-014` | `66a84b6c262344b1` |
 | Contrato | `codigo/contratos/family/queries/GetMemberProfile.v1.json` | `4c12e8e393560f1b` |
-| Tela | `identidade-e-familia/PerfilAdulto` | `cef4b6dc3e53e052` |
+| Tela | `identidade-e-familia/PerfilAdulto` | `b56b3a4305d54ac9` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -201,3 +213,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/PerfilAdulto` (2efc7bd7→cef4b6dc) |
 | 2026-12-16 | base alterada | Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-17 | base alterada | Cenário `Administrador abre perfil de adulto` (fca70e89→d0baa304); Cenário `Perfil sem ação destrutiva não mostra a zona` (novo); Cenário `Usuário abre o próprio perfil` (9996e3e2→96549a36); Cenário `Zona de perigo separa as ações que apagam ou tiram o acesso` (novo); Componente `Card` (b0220584→45548f54); Componente `ListItem` (novo); RF `RF-IDF-MEMBRO-008` (7aaba40c→dda1df55); RN `RN-IDF-MEMBRO-014` (novo); Tela `identidade-e-familia/PerfilAdulto` (cef4b6dc→b56b3a43) |

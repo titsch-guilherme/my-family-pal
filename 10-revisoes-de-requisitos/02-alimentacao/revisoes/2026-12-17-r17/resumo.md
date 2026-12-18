@@ -8,15 +8,17 @@ atualizado: 2026-12-18
 
 # Rodada 2026-12-17-r17 — 02-alimentacao
 
-Revisor: **Guilherme** · exportado em 2026-12-18T11:18:54Z · registrado em 2026-12-18T06:19:39
+Revisor: **Guilherme** · exportado em 2026-12-18T03:16:43Z · registrado em 2026-12-18T07:55:43
 
-Resultado: **1 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 1 itens.
+Resultado: **3 aprovados**, **0 rejeitados (retrabalho)**, 1 sem decisão, de 4 itens.
 
-> Aprovado no chat do projeto em 2026-12-18 11:18 UTC ("R17 pode aprovar", mensagem cmsg_01BhvHafZXCXoX3zaoHyXggyWcpZxc6fKLbkn8nZngEFq1).
+> Aprovado no chat do projeto em 2026-12-18 03:16 UTC ("Pode seguir com a recomendaçao"), respondendo à recomendação de incluir a digitação do código no web nos casos do leitor (DEC-741). Só os três casos de teste; o catálogo de textos fica fora desta aprovação.
 
 ## Aprovados
 
 | Tipo | Item | Título | Feedback |
 |---|---|---|---|
-| Capacidade | CAP-ALI-ALIMENTO | catalogo-de-alimentos | — |
+| Casos de teste | RF-ALI-ALIMENTO-002 · casos de teste | Buscar alimento por código de barras | — |
+| Casos de teste | RF-ALI-ALIMENTO-008 · casos de teste | Código de barras não encontrado | — |
+| Casos de teste | RF-ALI-DIARIO-004 · casos de teste | Registrar pelo leitor de código de barras | — |
 

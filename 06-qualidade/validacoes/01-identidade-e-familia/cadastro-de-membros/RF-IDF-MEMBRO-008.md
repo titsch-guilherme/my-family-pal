@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario]
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-MEMBRO-008
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-17
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-18
 ---
 
 # Validação — RF-IDF-MEMBRO-008 Perfil de membro adulto
@@ -52,6 +52,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Usuário abre o próprio perfil | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E7 | passou |
 | C02 Usuário abre o próprio perfil | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C02 Usuário abre o próprio perfil | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C03 Zona de perigo separa as ações que apagam ou tiram o acesso | web |  |  |  |  |  |
+| C03 Zona de perigo separa as ações que apagam ou tiram o acesso | and |  |  |  |  |  |
+| C03 Zona de perigo separa as ações que apagam ou tiram o acesso | ios |  |  |  |  |  |
+| C04 Perfil sem ação destrutiva não mostra a zona | web |  |  |  |  |  |
+| C04 Perfil sem ação destrutiva não mostra a zona | and |  |  |  |  |  |
+| C04 Perfil sem ação destrutiva não mostra a zona | ios |  |  |  |  |  |
 
 ## 2. Execuções
 

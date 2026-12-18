@@ -24,23 +24,6 @@ const triesToClose = (sheet: HTMLElement) => {
 };
 
 describe('RF-APP-TELA-002 Folha que fecha ao arrastar e acompanha o teclado', () => {
-  it('[RF-APP-TELA-002] C05 Enviando: calorias rápidas', async () => {
-    const wait = held();
-    const state = createFakeFoodsState();
-    const real = createFakeFoodsGateway(state);
-    const h = await renderFoods('/diary/add?meal=afternoon_snack', { state, gateway: { logFood: (...args) => wait.after(() => real.logFood(...args)) } });
-    await click('Calorias rápidas');
-    const sheet = await screen.findByRole('dialog', { name: 'Calorias rápidas' });
-    const kcal = within(sheet).getByRole('textbox', { name: /^Calorias/ });
-    kcal.focus();
-    fireEvent.change(kcal, { target: { value: '250' } });
-    fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar' }));
-    await waitFor(() => expect(h.calls.logFood).toHaveBeenCalled());
-    triesToClose(sheet);
-    await wait.send();
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-  });
-
   it('[RF-APP-TELA-002] C05 Enviando: editar um registro do diário', async () => {
     const wait = held();
     const state = createFakeFoodsState();

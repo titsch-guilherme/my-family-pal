@@ -99,6 +99,13 @@ export function DaySummary({ diary, params }: { readonly diary: FoodDiary; reado
   );
 }
 
+/** Leading icon of a text button (prototype Diario: "Adicionar" and "Copiar de outro dia" of each meal). */
+const ButtonIcon = ({ d }: { readonly d: string }) => (
+  <svg className="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
 export function DiaryPage() {
   const params = useDiaryParams();
   const { context, memberId, date, today, contextQuery } = params;
@@ -132,6 +139,8 @@ export function DiaryPage() {
   const topBar = (
     <FoodBar
       title={t.nav.diary}
+      // Prototype Diario `marina` and `lia`: another member's diary names them in the overline.
+      {...(!params.self && params.member ? { overline: `${t.nav.nutrition} · ${params.member.displayName}` } : {})}
       actions={
         <IconButton label={t.nutrition.moreActions} onClick={() => setMoreOpen(true)}>
           <MoreIcon />
@@ -210,6 +219,8 @@ export function DiaryPage() {
 
   const warnings = d.entries.flatMap((e) => (e.warnings ?? []).map((w) => ({ key: `${e.entryId}-${w}`, text: warningNote(e.name, w, memberLabel) })));
 
+  // RF-ALI-DIARIO-011: in someone else's diary, what a third adult logged says who (prototype Diario `lia`, "Marina registrou").
+  const loggedBy = (e: DiaryEntry) => (e.recordedBy && e.recordedBy !== context.memberId && e.recordedBy !== memberId ? t.diary.memberLogged(context.memberNames[e.recordedBy] ?? e.recordedBy) : '');
   const meals = MEALS.map((meal) => {
     const summary = d.meals.find((m) => m.meal === meal);
     const entries = d.entries.filter((e) => e.meal === meal);
@@ -219,7 +230,7 @@ export function DiaryPage() {
     const status = summary?.status && entries.length > 0 ? { text: summary.status === 'within' ? t.diary.withinRange : summary.status === 'below' ? t.diary.belowRange : t.diary.aboveRange, within: summary.status === 'within' } : undefined;
     const items = future
       ? planned.map((p) => ({ id: p.recipeId, name: p.recipeName, meta: plannedMeta(p.portion), kcal: `${kcal(p.kcal)} kcal` }))
-      : entries.map((e) => ({ id: e.entryId, name: e.name, meta: entryMeta(e) || undefined, kcal: `${kcal(e.values.kcal)} kcal`, onOpen: () => setItemOpen(e), label: [e.name, entryMeta(e), `${kcal(e.values.kcal)} kcal`].filter(Boolean).join(', ') }));
+      : entries.map((e) => ({ id: e.entryId, name: e.name, meta: [entryMeta(e), loggedBy(e)].filter(Boolean).join(' · ') || undefined, kcal: `${kcal(e.values.kcal)} kcal`, onOpen: () => setItemOpen(e), label: [e.name, entryMeta(e), `${kcal(e.values.kcal)} kcal`].filter(Boolean).join(', ') }));
     // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).
     const plan = !future && canLog && !entries.some((e) => e.kind === 'planned') ? planned[0] : undefined;
     return (
@@ -270,9 +281,11 @@ export function DiaryPage() {
                   offlineNotice();
                 }}
               >
+                <ButtonIcon d="M12 5v14M5 12h14" />
                 {t.nutrition.add}
               </Link>
               <button type="button" className="mfp-button mfp-button--text mfp-button--sm" onClick={whenOnline(() => setCopyTo(meal))}>
+                <ButtonIcon d="M8 8h11v12H8zM5 16V4h11" />
                 {t.diary.copyFromOtherDay}
               </button>
             </>

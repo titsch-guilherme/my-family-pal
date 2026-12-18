@@ -5,8 +5,9 @@ modulo: identidade-e-familia
 componentes: [Button, IconButton, Field, Badge, Avatar, ListItem, Card, EmptyState, TopBar, TabBar, NavigationRail, Banner, Snackbar, ActionDock]
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-18
 aprovado_em: 2026-12-08
+reaprovar: "2026-12-18 (r27, IDF-P-28): no estado familia, item \"Preferências\" antes de \"Sobre o app\", que abre a tela Preferências no estado dependente (idioma, unidades e navegação, sem ação de família)."
 ---
 
 # 13. Início do dependente com conta vinculada
@@ -17,7 +18,7 @@ Protótipo: [`InicioDependente.dc.html`](InicioDependente.dc.html) (abrir por um
 |---|---|
 | Estados (`?state=`) | `inicio`, `salvo` (Snackbar depois de salvar metas), `familia` (aba Família só leitura), `editarMeta` (ajustar as próprias metas), `semPermissao` (perfil de outro membro) |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): TabBar no celular; NavigationRail a partir do foldable; cartões em duas colunas a partir do tablet; rail expandido no web |
-| Requisitos | RF-IDF-MEMBRO-005; RF-IDF-SOBRE-001 (estado `familia`) |
+| Requisitos | RF-IDF-MEMBRO-005; RF-IDF-SOBRE-001 (estado `familia`); RF-IDF-MEMBRO-011 C07 (item Preferências no estado `familia`, r27) |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md) |
 | Classes usadas | `proto-shell` (TabBar < 600, `mfp-nav-rail` ≥ 600), `mfp-top-bar--large`, `mfp-card` (metas, cardápio, objetivos e treinos; duas colunas ≥ 840), `mfp-field--unit` (kcal, g; i18n do [Field](../../../../design-system/componentes/3-aprovado/Field/README.md)), `mfp-banner--info` (o responsável também pode alterar), `mfp-action-dock` ("Salvar metas"), `mfp-empty-state` (sem permissão), `mfp-snackbar` |
 

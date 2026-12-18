@@ -20,6 +20,10 @@ describe('RF-ALI-DIARIO-017 Adicionar vários alimentos de uma vez', () => {
     expect(input.meal).toBe('breakfast');
     expect(input.items.map((i: { foodId: string }) => i.foodId)).toEqual(['alimento-pao-italiano', 'alimento-banana']);
     expect(await screen.findByText('2 itens registrados no café da manhã.')).toBeTruthy();
+    // Prototype `registrado`: the person stays on Adicionar alimento; "Ver diário" goes back to the diary.
+    expect(screen.getByRole('heading', { name: 'Adicionar alimento', level: 1 })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Ver diário' }));
+    expect(await screen.findByRole('heading', { name: 'Diário', level: 1 })).toBeTruthy();
   });
 
   it('[RF-ALI-DIARIO-017] C02 Desistir', async () => {

@@ -10,8 +10,9 @@ import MFPFeatureFamilyFakes
 
 // Flows of the family on iOS, mocked layer: the test walks the scenario on the hosted screen (taps the button, reads the
 // confirmation, confirms) over the in-memory service, and checks what the person sees and what changed. Like
-// FamilyCaseScreenTests, they prove the cases of the E2E journey `03-convites-com-aceite-pelo-web` while it is off on iOS
-// (DEC-613). Each one was seen failing with its rule broken in the app (PR 281).
+// FamilyCaseScreenTests, they were written while the E2E journey `03-convites-com-aceite-pelo-web` was off on iOS
+// (DEC-613) and stay as the mocked layer of those cases now that it is back (DEC-618). Each one was seen failing with its
+// rule broken in the app (PR 281).
 
 extension ViewInspection: InspectionEmissary {}
 
@@ -219,6 +220,42 @@ private struct StepFailed: Error, CustomStringConvertible { let description: Str
             #expect(try await p.shows("Cancelar convite"))
             #expect(try await p.hides("Remover da família"))
         }
+    }
+
+    /// Guilherme removes Marina on his own device; the world then belongs to Marina's.
+    private func removeMarina(in w: World) async throws {
+        await w.gateway.setCurrentUser("u-guilherme")
+        try await w.gateway.removeMember("f-1", memberId: "m-marina1")
+        await w.gateway.setCurrentUser("u-marina")
+    }
+
+    @Test("[RF-IDF-FAMILIA-006] C01 Opening the app, who was removed sees which family it was, until creating another")
+    func removedPersonIsTold() async throws {
+        let notice = "Você não faz mais parte da família Família de Guilherme."
+        let w = World("u-marina")
+        try await removeMarina(in: w)
+        let create = CreateFamilyModel(useCases: w.useCases, flash: w.flash, session: w.session)
+        await create.refresh()
+        #expect(try CreateFamilyView(model: create, navigator: NoNavigation()).inspect().texts.contains(notice))
+        await create.create()
+        #expect(create.next == .home)
+        #expect(try await w.gateway.getMyContext()?.removedFromFamilyName == nil)
+        // Someone who was never removed sees no notice.
+        let casey = World("u-casey")
+        let other = CreateFamilyModel(useCases: casey.useCases, flash: casey.flash, session: casey.session)
+        await other.refresh()
+        #expect(other.leftFamily == nil)
+    }
+
+    @Test("[RF-IDF-FAMILIA-006] C01 On the next refused action, who was removed goes to \"Criar sua família\"")
+    func removedPersonActs() async throws {
+        let w = World("u-marina")
+        let model = await w.loaded("m-marina1")
+        model.settleSleep = { _ in }
+        try await removeMarina(in: w)
+        #expect(!model.noFamily)
+        #expect(await model.rename("Marina Lima") == false)
+        #expect(model.noFamily)
     }
 
     // MARK: RF-IDF-FAMILIA-008

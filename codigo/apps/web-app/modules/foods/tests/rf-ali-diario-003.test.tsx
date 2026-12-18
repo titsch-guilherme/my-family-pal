@@ -63,7 +63,8 @@ describe('RF-ALI-DIARIO-003 Registrar um alimento numa refeição', () => {
   it('[RF-ALI-DIARIO-003] C06 Alimento com restrição do membro', async () => {
     const h = await renderFoods('/diary/add?member=lia');
     const sheet = await openFood('paçoca', 'Paçoca');
-    expect(await within(sheet).findByText('Contém amendoim, que está nas alergias de Lia')).toBeTruthy();
+    // DEC-740: the same warning as the food detail; the scenario's text goes to the 02 requirements round (DIV-310).
+    expect(await within(sheet).findByText('Contém amendoim: atenção à alergia a amendoim de Lia')).toBeTruthy();
     fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar' }));
     const confirm = await screen.findByRole('alertdialog');
     fireEvent.click(within(confirm).getByRole('button', { name: 'Registrar' }));

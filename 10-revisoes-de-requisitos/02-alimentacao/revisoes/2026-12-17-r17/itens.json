@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
   "rodada": "2026-12-17-r17",
-  "gerado_em": "2026-12-17T22:56:25",
+  "gerado_em": "2026-12-17T22:17:43",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -535,9 +535,9 @@
       "tipo": "CAP",
       "id": "CAP-ALI-ALIMENTO",
       "titulo": "catalogo-de-alimentos",
-      "hash": "d5e0ee97263b7a13",
+      "hash": "97c0b330defe55c6",
       "status_doc": "aprovado",
-      "resolvido": ""
+      "resolvido": "aprovado na rodada 2026-12-14-r15"
     },
     "RF:RF-ALI-RECEITA-001": {
       "tipo": "RF",
@@ -967,9 +967,9 @@
       "tipo": "ART",
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
-      "hash": "c6efc1b41ae50fe4",
+      "hash": "3e4a053698bce1d3",
       "status_doc": "aprovado",
-      "resolvido": "aprovado na rodada 2026-12-17-r16"
+      "resolvido": ""
     },
     "CT:RF-ALI-CARDAPIO-001": {
       "tipo": "CT",
@@ -1071,9 +1071,9 @@
       "tipo": "CT",
       "id": "RF-ALI-ALIMENTO-002 · casos de teste",
       "titulo": "Buscar alimento por código de barras",
-      "hash": "430d22443c783987",
+      "hash": "75d3cbfdd94f711f",
       "status_doc": "proposto",
-      "resolvido": "aprovado na rodada 2026-12-14-r14"
+      "resolvido": ""
     },
     "CT:RF-ALI-ALIMENTO-003": {
       "tipo": "CT",
@@ -1119,9 +1119,9 @@
       "tipo": "CT",
       "id": "RF-ALI-ALIMENTO-008 · casos de teste",
       "titulo": "Código de barras não encontrado",
-      "hash": "deb1001d5e8b4125",
+      "hash": "0d20c3accb5dd485",
       "status_doc": "proposto",
-      "resolvido": "aprovado na rodada 2026-12-14-r12"
+      "resolvido": ""
     },
     "CT:RF-ALI-ALIMENTO-009": {
       "tipo": "CT",
@@ -1287,9 +1287,9 @@
       "tipo": "CT",
       "id": "RF-ALI-DIARIO-004 · casos de teste",
       "titulo": "Registrar pelo leitor de código de barras",
-      "hash": "489a62883b7f0ca0",
+      "hash": "8a92028e717ebb13",
       "status_doc": "proposto",
-      "resolvido": "aprovado na rodada 2026-12-14-r14"
+      "resolvido": ""
     },
     "CT:RF-ALI-DIARIO-005": {
       "tipo": "CT",
@@ -1959,7 +1959,7 @@
       "tipo": "ADR",
       "id": "ADR-0075",
       "titulo": "Relevância na busca do catálogo base de alimentos",
-      "hash": "6607c2a83ce87b46",
+      "hash": "376ddcc4df3dd0e9",
       "status_doc": "aprovado",
       "resolvido": "aprovado (status `aprovado` no documento)"
     }

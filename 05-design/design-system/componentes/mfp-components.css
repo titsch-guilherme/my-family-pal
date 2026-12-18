@@ -356,6 +356,12 @@ a.mfp-list-item:active, button.mfp-list-item:active, .mfp-list-item--interactive
 .mfp-card--filled { background: var(--mfp-bg-subtle); border-color: transparent; }
 .mfp-card--elevated { background: var(--mfp-bg-surface-raised); border-color: transparent; box-shadow: var(--mfp-shadow-raised); }
 .mfp-card--brand { background: var(--mfp-bg-brand); color: var(--mfp-text-on-brand); border-color: transparent; border-radius: var(--mfp-radius-2xl); padding: var(--mfp-space-5); }
+/* Zona de perigo (r27 do 01, RN-IDF-MEMBRO-014): última seção da tela, com as ações que apagam ou tiram o acesso */
+.mfp-card--danger { border-color: color-mix(in srgb, var(--mfp-danger-fg) 45%, transparent); }
+.mfp-card--danger .mfp-card__overline { color: var(--mfp-danger-fg); }
+.mfp-card__danger-item { display: flex; flex-direction: column; gap: var(--mfp-space-2); margin-top: var(--mfp-space-4); }
+.mfp-card__danger-item + .mfp-card__danger-item { padding-top: var(--mfp-space-4); border-top: 1px solid var(--mfp-border-default); }
+.mfp-card__danger-note { font: 400 var(--mfp-type-caption-size)/1.45 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin: 0; }
 a.mfp-card, button.mfp-card, .mfp-card--interactive { cursor: pointer; font: inherit; text-align: left; width: 100%; }
 a.mfp-card:hover, button.mfp-card:hover, .mfp-card--interactive:hover { background-image: linear-gradient(var(--mfp-state-hover), var(--mfp-state-hover)); }
 a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { background-image: linear-gradient(var(--mfp-state-pressed), var(--mfp-state-pressed)); }

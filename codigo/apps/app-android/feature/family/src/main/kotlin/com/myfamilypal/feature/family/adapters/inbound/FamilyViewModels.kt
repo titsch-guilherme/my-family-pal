@@ -76,6 +76,9 @@ sealed interface Load<out T> {
 /** Sem família no contexto (a conta existe). */
 internal val NoFamily: MfpError = MfpError.NotFound("no-family")
 
+/** What the service answers to who is no longer in the family. */
+internal val NotAMember: MfpError = MfpError.Forbidden("not-a-family-member")
+
 internal suspend fun FamilyUseCases.loadFamily(): MfpResult<FamilyData> {
     val context = when (val r = gateway.getMyContext()) {
         is MfpResult.Failure -> return r
@@ -272,7 +275,12 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
                         settle(before, if (optimistic) shown() else null, confirmed = confirmed)
                     }
                 }
-                is MfpResult.Failure -> if (!onFailure(result.error)) _actionError.value = result.error
+                is MfpResult.Failure -> {
+                    if (!onFailure(result.error)) _actionError.value = result.error
+                    // Removed by an administrator while the screen was open: reading again finds no family, and the
+                    // person goes to "Criar sua família", which says which one it was (RF-IDF-FAMILIA-006 C01).
+                    if (result.error == NotAMember) refresh()
+                }
             }
         }
     }
@@ -757,7 +765,7 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
                         // command): the person has just left it, so the screen stays. Any other family (an invite
                         // accepted since) goes to the start as usual.
                         context.family != null && !_busy.value && context.family.familyId != LeftFamily.familyId -> emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
-                        else -> _state.value = Load.Ready(Content(context.displayName, LeftFamily.name))
+                        else -> _state.value = Load.Ready(Content(context.displayName, LeftFamily.name ?: context.removedFromFamilyName))
                     }
                 }
             }

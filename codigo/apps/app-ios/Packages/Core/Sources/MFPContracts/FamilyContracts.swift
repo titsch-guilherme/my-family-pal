@@ -20,6 +20,8 @@ public struct MyContextDTO: Codable, Equatable, Sendable {
     public let userId: String
     public let displayName: String
     public let family: MyContextFamilyDTO?
+    /// Family someone else removed this person from, until they create or join another (RF-IDF-FAMILIA-006 C01).
+    public let removedFromFamilyName: String?
     public let guardianOf: [String]?
     public let termsAcceptedVersion: String?
     /// When the accepted version was accepted (ISO 8601), for "Sobre o app" (RF-IDF-SOBRE-003).

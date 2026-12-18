@@ -3,7 +3,7 @@
 
 import { ActionDock, Banner, BannerIcon, Button, Checkbox, Dialog, EmptyState, Field, ListItem, Screen, Sheet, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
 import { isDate, isPastWeek, MEALS, mondayOf, parseServing, servingOf, weekDays, type Meal, type MemberRestrictions, type MenuContext, type MenuMeal, type RecipeInfo, type RecipeOption } from '../../../domain/menu.ts';
@@ -69,7 +69,19 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
   const snackbar = useSnackbar();
   const action = useMenuAction();
   const [recipeId, setRecipeId] = useState(meal.recipeId);
-  const [texts, setTexts] = useState<Record<string, string>>(() => Object.fromEntries(context.members.map((m) => [m.memberId, servingText(servingOf(meal, m.memberId))])));
+  const served = () => Object.fromEntries(context.members.map((m) => [m.memberId, servingText(servingOf(meal, m.memberId))]));
+  const [texts, setTexts] = useState<Record<string, string>>(served);
+  // The menu is read again after a save (the projection lags, DIV-207): a newer serving replaces the field only where
+  // the person has not typed, so a late read never overwrites what was typed (revisão do PR 310).
+  const seeded = useRef<Record<string, string>>(texts);
+  const fresh = served();
+  const freshKey = JSON.stringify(fresh);
+  useEffect(() => {
+    const before = seeded.current;
+    seeded.current = fresh;
+    setTexts((now) => Object.fromEntries(Object.entries(now).map(([id, text]) => [id, text === before[id] && fresh[id] !== undefined ? fresh[id]! : text])));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `freshKey` is the content of `fresh`
+  }, [freshKey]);
   const [sheet, setSheet] = useState<'swap' | 'repeat' | null>(null);
   const [confirm, setConfirm] = useState<{ readonly recipe: RecipeOption; readonly reasons: string[] } | null>(null);
   const recipes = useRecipeOptions(context, sheet === 'swap' || recipeId !== meal.recipeId);
