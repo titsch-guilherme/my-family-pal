@@ -85,7 +85,7 @@
       "plataforma": "web",
       "situacao": "nao-coberto",
       "motivo": "modulo-escondido",
-      "nota": "o dev não tem o measurementId do GA4 (flag ga4.measurementId vazia): não há medição para observar depois do aceite"
+      "nota": "o dev não tem o measurementId do GA4 (flag ga4.measurementId vazia): não há medição para observar depois do aceite. Volta a a-cobrir quando o dev tiver o measurementId (achado 1 do log do PR 297)."
     },
     {
       "rf": "RF-LND-COOKIES-003",
@@ -94,7 +94,7 @@
       "plataforma": "web",
       "situacao": "nao-coberto",
       "motivo": "modulo-escondido",
-      "nota": "o dev não tem o measurementId do GA4: não há hit de medição para conferir a rota /invite/:token"
+      "nota": "o dev não tem o measurementId do GA4: não há hit de medição para conferir a rota /invite/:token. Volta a a-cobrir quando o dev tiver o measurementId (achado 1 do log do PR 297)."
     },
     {
       "rf": "RF-LND-COOKIES-004",
@@ -111,7 +111,7 @@
       "plataforma": "web",
       "situacao": "nao-coberto",
       "motivo": "modulo-escondido",
-      "nota": "o dev não tem o measurementId do GA4: não há medição nem cookie _ga para ver sumir ao retirar o consentimento"
+      "nota": "o dev não tem o measurementId do GA4: não há medição nem cookie _ga para ver sumir ao retirar o consentimento. Volta a a-cobrir quando o dev tiver o measurementId (achado 1 do log do PR 297)."
     },
     {
       "rf": "RF-LND-COOKIES-004",
@@ -120,7 +120,7 @@
       "plataforma": "web",
       "situacao": "nao-coberto",
       "motivo": "modulo-escondido",
-      "nota": "o dev não tem o measurementId do GA4: não há medição para ver começar depois de dar o consentimento"
+      "nota": "o dev não tem o measurementId do GA4: não há medição para ver começar depois de dar o consentimento. Volta a a-cobrir quando o dev tiver o measurementId (achado 1 do log do PR 297)."
     },
     {
       "rf": "RF-LND-COOKIES-005",
