@@ -49,9 +49,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Peso mudou | ali | integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Peso mudou | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Peso mudou | and, ios, web |  |  |  |  |  |
-| C02 Meta manual | ali | integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Meta manual | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Meta manual | and, ios, web |  |  |  |  |  |
 
 ## 2. Execuções
