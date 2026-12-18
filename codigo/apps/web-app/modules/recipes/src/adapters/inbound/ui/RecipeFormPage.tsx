@@ -1,11 +1,12 @@
 // RF-ALI-RECEITA-003, -004, -006, -008: create or edit a recipe (prototype Receitas, states "criar", "editar" and
 // "ingrediente"). Values per serving are computed from the ingredients as they are added (no field to type them,
-// RF-006 C02). The recipe being written survives a trip to register a missing food (RF-003 C05).
+// RF-006 C02). The recipe being written survives a trip to register a missing food, and the food registered comes
+// back as the ingredient to measure (RF-003 C05, DIV-197).
 
 import { ActionDock, Banner, Button, Checkbox, EmptyState, Field, FoodBadge, FoodItem, ListItem, Screen, SelectField, foodItemLinkStyle, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useEffect, useId, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useRecipesGateway } from '../../../di/recipes-dependencies.tsx';
 import {
   EMPTY_FORM,
@@ -30,7 +31,10 @@ import { clearDraft, loadDraft, saveDraft } from './recipe-draft.ts';
 import { t } from './texts.ts';
 import { searchText, useFood, useFoodSearch, useRecipe, useRecipeAction, useRecipesContext } from './use-recipes.ts';
 
-type Step = { readonly kind: 'form' } | { readonly kind: 'search' } | { readonly kind: 'quantity'; readonly foodId: string; readonly editing?: RecipeIngredient };
+type Step = { readonly kind: 'form' } | { readonly kind: 'search' } | { readonly kind: 'quantity'; readonly foodId: string; readonly editing?: RecipeIngredient; readonly fresh?: boolean };
+
+/** The food the registration form sends back (`?food=`), with `returnTo` given by this form (RF-003 C05). */
+export const REGISTERED_FOOD = 'food';
 
 const FIELD_TEXT: Record<FormField, () => string> = {
   name: () => t.recipes.nameRequired,
@@ -80,8 +84,16 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
   const snackbar = useSnackbar();
   const context = useRecipesContext();
   const action = useRecipeAction();
+  const location = useLocation();
+  const [params, setParams] = useSearchParams();
+  const registered = params.get(REGISTERED_FOOD);
   const [form, setForm] = useState<RecipeForm>(props.initial);
-  const [step, setStep] = useState<Step>({ kind: 'form' });
+  const [step, setStep] = useState<Step>(registered ? { kind: 'quantity', foodId: registered, fresh: true } : { kind: 'form' });
+
+  // The food registered for this recipe is now the open step; the address goes back to the plain form.
+  useEffect(() => {
+    if (registered) setParams((p) => (p.delete(REGISTERED_FOOD), p), { replace: true });
+  }, [registered, setParams]);
   const [showErrors, setShowErrors] = useState(false);
   const mealsHelpId = useId();
 
@@ -100,7 +112,7 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
     if (!done.ok) return;
     clearDraft(draftId);
     snackbar({ text: t.recipes.saved });
-    void navigate(routes.recipes.recipe(done.value), { replace: true });
+    void navigate(routes.recipes.recipe(done.value), { replace: true, state: { fresh: true } });
   };
 
   if (step.kind === 'search') {
@@ -110,7 +122,7 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
         onChoose={(food) => setStep({ kind: 'quantity', foodId: food.foodId })}
         onCreateFood={() => {
           saveDraft(draftId, form);
-          void navigate(`${routes.foods.root()}/new`);
+          void navigate(`${routes.foods.root()}/new?returnTo=${encodeURIComponent(location.pathname)}`);
         }}
       />
     );
@@ -120,6 +132,7 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
     return (
       <IngredientQuantity
         foodId={step.foodId}
+        fresh={step.fresh === true}
         editing={step.editing}
         duplicate={taken}
         onBack={() => setStep(step.editing ? { kind: 'form' } : { kind: 'search' })}
@@ -275,6 +288,7 @@ function IngredientSearch(props: { readonly onBack: () => void; readonly onChoos
 
 function IngredientQuantity(props: {
   readonly foodId: string;
+  readonly fresh: boolean;
   readonly editing: RecipeIngredient | undefined;
   readonly duplicate: boolean;
   readonly onBack: () => void;
@@ -282,7 +296,7 @@ function IngredientQuantity(props: {
   readonly onRemove: () => void;
 }) {
   const context = useRecipesContext();
-  const food = useFood(context.data, props.foodId);
+  const food = useFood(context.data, props.foodId, props.fresh);
   const topBar = <RecipeBar title={props.editing?.name ?? t.recipes.ingredient} onBack={props.onBack} />;
   if (!food.data) {
     return (

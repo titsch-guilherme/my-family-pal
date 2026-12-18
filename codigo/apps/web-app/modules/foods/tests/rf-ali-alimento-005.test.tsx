@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { recipeReturn } from '../src/adapters/inbound/ui/FoodFormPage.tsx';
 import { click, family, formReady, heading, renderFoods, type } from './harness.tsx';
 
 afterEach(cleanup);
@@ -42,5 +43,11 @@ describe('RF-ALI-ALIMENTO-005 Cadastrar alimento próprio', () => {
     await click('Salvar');
     expect(await screen.findByText('Proteína, carboidrato e gordura somam no máximo 100 g a cada 100 g.')).toBeTruthy();
     expect(h.calls.createFood).not.toHaveBeenCalled();
+  });
+
+  it('[RF-ALI-ALIMENTO-005] C01 Cadastro válido, vindo de uma receita em edição: volta para ela com o alimento (RF-ALI-RECEITA-003 C05, DIV-197)', () => {
+    expect(recipeReturn('/recipes/new')).toBe('/recipes/new');
+    expect(recipeReturn('/recipes/receita-feijoada/edit')).toBe('/recipes/receita-feijoada/edit');
+    for (const outside of [null, '', '/foods', '//evil.example/recipes/x', '/recipes', 'https://evil.example/recipes/x', '/recipes/x?y=1']) expect(recipeReturn(outside)).toBeNull();
   });
 });
