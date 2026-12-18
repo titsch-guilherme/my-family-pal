@@ -491,7 +491,7 @@ private struct StepFailed: Error, CustomStringConvertible { let description: Str
             let share = try #require(request)
             let url = try #require(share.url)
             #expect(url.absoluteString.hasPrefix("https://dev.my-family-pal.com/invite/"))
-            #expect(share.message == "Guilherme convidou você para a família no My Family Pal. Toque para entrar: \(url.absoluteString)")
+            #expect(share.message == "Guilherme convidou você para a família Família de Guilherme no My Family Pal. Toque para entrar: \(url.absoluteString)")
         }
         let rafa = await w.gateway.families["f-1"]?.members.first { $0.displayName == "Rafa" }
         #expect(rafa?.status == .pending && rafa?.kind == .adult)
