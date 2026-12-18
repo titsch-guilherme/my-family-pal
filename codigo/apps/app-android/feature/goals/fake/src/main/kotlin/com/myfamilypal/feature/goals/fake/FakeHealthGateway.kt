@@ -142,7 +142,19 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
 
     override fun today(): LocalDate = state.today
 
+    /**
+     * Reads that still show the service as the previous read saw it, as the read side does for a moment after a command
+     * (DIV-225, journeys against dev). Each read while it is above 0 spends one.
+     */
+    var laggingReads = 0
+    private var published: HealthSnapshot? = null
+
     override suspend fun snapshot(): MfpResult<HealthSnapshot> {
+        val previous = published
+        if (laggingReads > 0 && previous != null) {
+            laggingReads--
+            return MfpResult.Success(previous)
+        }
         val viewer = viewer()
         val visible = state.members.filter { HealthAccess.canView(viewer, it) }.map { it.id }.toSet()
         return MfpResult.Success(
@@ -154,7 +166,7 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
                 goals = state.goals.filter { it.memberId in visible },
                 entries = state.entries.filter { it.memberId in visible },
                 assessments = state.assessments.filter { it.memberId in visible },
-            ),
+            ).also { published = it },
         )
     }
 
