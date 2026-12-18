@@ -207,7 +207,8 @@
       "cenario": "C01",
       "titulo": "Trocar a receita",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-004",
@@ -508,7 +509,8 @@
       "cenario": "C01",
       "titulo": "Replicar a semana passada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-011",
@@ -634,6 +636,13 @@
     },
     {
       "rf": "RF-ALI-ALIMENTO-002",
+      "cenario": "C02",
+      "titulo": "Código digitado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-002",
       "cenario": "C03",
       "titulo": "Acesso à câmera negado",
       "plataforma": "and",
@@ -658,6 +667,13 @@
       "cenario": "C04",
       "titulo": "Código inválido",
       "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-002",
+      "cenario": "C04",
+      "titulo": "Código inválido",
+      "plataforma": "web",
       "situacao": "a-cobrir"
     },
     {
@@ -930,6 +946,13 @@
       "cenario": "C01",
       "titulo": "Código desconhecido",
       "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-008",
+      "cenario": "C01",
+      "titulo": "Código desconhecido",
+      "plataforma": "web",
       "situacao": "a-cobrir"
     },
     {
@@ -2046,6 +2069,13 @@
     },
     {
       "rf": "RF-ALI-DIARIO-004",
+      "cenario": "C03",
+      "titulo": "Digitar o código",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-004",
       "cenario": "C04",
       "titulo": "Produto não encontrado",
       "plataforma": "and",
@@ -2056,6 +2086,13 @@
       "cenario": "C04",
       "titulo": "Produto não encontrado",
       "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-004",
+      "cenario": "C04",
+      "titulo": "Produto não encontrado",
+      "plataforma": "web",
       "situacao": "a-cobrir"
     },
     {
@@ -3784,7 +3821,8 @@
       "cenario": "C04",
       "titulo": "Troca manual de receita",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-RESTRICAO-005",

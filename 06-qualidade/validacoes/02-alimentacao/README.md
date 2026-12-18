@@ -3,7 +3,7 @@ id: VAL-MOD-ALI
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # Validações — 02-alimentacao
@@ -33,13 +33,13 @@ Registros: 69 de 71 RFs; a revalidar: 0.
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-ALI-ALIMENTO-001 | Buscar alimento por nome | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-001.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-001.md) |
-| RF-ALI-ALIMENTO-002 | Buscar alimento por código de barras | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-002.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-002.md) |
+| RF-ALI-ALIMENTO-002 | Buscar alimento por código de barras | em andamento | 16/16 | E3 2026-12-18 `7f3eb48` Local (Vitest): passou | [RF-ALI-ALIMENTO-002.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-002.md) |
 | RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-003.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-003.md) |
 | RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-004.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-004.md) |
 | RF-ALI-ALIMENTO-005 | Cadastrar alimento próprio | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-005.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-005.md) |
 | RF-ALI-ALIMENTO-006 | Editar alimento próprio | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-006.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-006.md) |
 | RF-ALI-ALIMENTO-007 | Excluir alimento próprio | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-007.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-007.md) |
-| RF-ALI-ALIMENTO-008 | Código de barras não encontrado | em andamento | 3/3 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-008.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-008.md) |
+| RF-ALI-ALIMENTO-008 | Código de barras não encontrado | em andamento | 4/4 | E3 2026-12-18 `7f3eb48` Local (Vitest): passou | [RF-ALI-ALIMENTO-008.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-008.md) |
 | RF-ALI-ALIMENTO-009 | Catálogo base somente leitura para a família | em andamento | 2/2 | E1 2026-12-13 `5ce50c1` Local (Vitest): passou | [RF-ALI-ALIMENTO-009.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-009.md) |
 | RF-ALI-ALIMENTO-010 | Medidas do alimento ("Quanto?") | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-010.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-010.md) |
 | RF-ALI-ALIMENTO-011 | Alimento líquido em mililitros | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-011.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-011.md) |
@@ -70,7 +70,7 @@ Registros: 69 de 71 RFs; a revalidar: 0.
 | RF-ALI-DIARIO-001 | Ver o diário do dia | em andamento | 16/16 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-DIARIO-001.md](diario-alimentar/RF-ALI-DIARIO-001.md) |
 | RF-ALI-DIARIO-002 | Navegar entre dias (passado e planejado no futuro) | em andamento | 20/20 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-DIARIO-002.md](diario-alimentar/RF-ALI-DIARIO-002.md) |
 | RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | em andamento | 24/24 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-DIARIO-003.md](diario-alimentar/RF-ALI-DIARIO-003.md) |
-| RF-ALI-DIARIO-004 | Registrar pelo leitor de código de barras | em andamento | 15/15 | E2 2026-12-13 `d1d4c9c` Local (Vitest): passou | [RF-ALI-DIARIO-004.md](diario-alimentar/RF-ALI-DIARIO-004.md) |
+| RF-ALI-DIARIO-004 | Registrar pelo leitor de código de barras | em andamento | 20/20 | E3 2026-12-18 `7f3eb48` Local (Vitest): passou | [RF-ALI-DIARIO-004.md](diario-alimentar/RF-ALI-DIARIO-004.md) |
 | RF-ALI-DIARIO-005 | Registrar uma receita da família | em andamento | 12/12 | E2 2026-12-13 `d1d4c9c` Local (Vitest): passou | [RF-ALI-DIARIO-005.md](diario-alimentar/RF-ALI-DIARIO-005.md) |
 | RF-ALI-DIARIO-006 | Registrar a refeição planejada no cardápio ("Comi o planejado") | em andamento | 16/16 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-DIARIO-006.md](diario-alimentar/RF-ALI-DIARIO-006.md) |
 | RF-ALI-DIARIO-007 | Registrar calorias rápidas | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-DIARIO-007.md](diario-alimentar/RF-ALI-DIARIO-007.md) |
