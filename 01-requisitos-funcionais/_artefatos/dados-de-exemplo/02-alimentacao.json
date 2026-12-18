@@ -249,22 +249,16 @@
       }
      ],
      "nutrients": {
-      "fiber": 14,
-      "sugars": 38,
-      "saturated-fat": 15,
-      "unsaturated-fat": 17,
-      "cholesterol": 160,
-      "sodium": 1480,
-      "potassium": 1920
+      "fiber": 10.5,
+      "sugars": 43,
+      "saturated-fat": 17.1,
+      "sodium": 938
      },
      "partialNutrients": [
       "fiber",
       "sugars",
       "saturated-fat",
-      "unsaturated-fat",
-      "cholesterol",
-      "sodium",
-      "potassium"
+      "sodium"
      ],
      "plannedMeals": [
       {
@@ -1783,9 +1777,9 @@
       }
      ],
      "split": {
-      "carbs": 31,
-      "protein": 23,
-      "fat": 46
+      "carbs": 32,
+      "protein": 24,
+      "fat": 44
      },
      "allergens": [
       "milk"
@@ -1835,9 +1829,9 @@
       }
      ],
      "split": {
-      "carbs": 91,
+      "carbs": 90,
       "protein": 6,
-      "fat": 3
+      "fat": 4
      },
      "allergens": [],
      "verified": false,
@@ -1885,9 +1879,9 @@
       }
      ],
      "split": {
-      "carbs": 89,
+      "carbs": 91,
       "protein": 8,
-      "fat": 3
+      "fat": 1
      },
      "allergens": [],
      "verified": true,
@@ -1931,9 +1925,9 @@
       }
      ],
      "split": {
-      "carbs": 47,
+      "carbs": 46,
       "protein": 10,
-      "fat": 43
+      "fat": 44
      },
      "allergens": [
       "milk",
