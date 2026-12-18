@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-17T22:09:13",
+  "atualizado": "2026-12-17T22:12:54",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -487,14 +487,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4b296fa9abfc1b45"
+        },
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b90603f322e2e1a7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r11",
-      "data": "2026-12-13",
+      "rodada": "2026-12-17-r28",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4b296fa9abfc1b45"
+      "hash": "b90603f322e2e1a7"
     },
     "RF:RF-IDF-MEMBRO-001": {
       "tipo": "RF",
@@ -775,14 +783,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1b36f8b35a260417"
+        },
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "daea5906474df9aa"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-17-r28",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1b36f8b35a260417"
+      "hash": "daea5906474df9aa"
     },
     "RF:RF-IDF-MEMBRO-009": {
       "tipo": "RF",
@@ -3652,17 +3668,23 @@
           "hash": "f29d7d815201484e",
           "hash_anterior": "30e086d92b593540",
           "feedback": "correção mecânica (DEC-151: o merge junta duas versões aprovadas sem sobreposição); DIV-150"
+        },
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0ebde563f3e3291b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r13",
-      "data": "2026-12-13",
+      "rodada": "2026-12-17-r28",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f29d7d815201484e",
+      "hash": "0ebde563f3e3291b",
       "rfs_hash": {
-        "RF-APP-DADOS-002": null,
-        "RF-APP-NAV-006": null,
         "RF-IDF-FAMILIA-002": "a52c7f3a95255203",
         "RF-IDF-SOBRE-001": "1251bf011d860e52"
       }
@@ -3877,14 +3899,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cef4b6dc3e53e052"
+        },
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b56b3a4305d54ac9"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r26",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-r28",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "cef4b6dc3e53e052",
+      "hash": "b56b3a4305d54ac9",
       "rfs_hash": {
         "RF-IDF-AUTH-008": "893c5f4731f325cd",
         "RF-IDF-AUTH-010": "a3395759c6777e9f",
@@ -3892,9 +3922,11 @@
         "RF-IDF-FAMILIA-005": "0c05ec1e179069c8",
         "RF-IDF-FAMILIA-006": "1f73b0ff5b8ddaac",
         "RF-IDF-FAMILIA-008": "119ecb71f477d9e7",
-        "RF-IDF-MEMBRO-008": "1b36f8b35a260417",
+        "RF-IDF-MEMBRO-008": "daea5906474df9aa",
         "RF-IDF-MEMBRO-009": "ab379d2b12269178",
         "RF-IDF-MEMBRO-010": "9f995a00b703dcc2",
+        "RF-IDF-MEMBRO-011": "ae7d8fdff7de9219",
+        "RF-IDF-MEMBRO-012": "bf122086d3acd992",
         "RF-IDF-SENHA-007": "bbdc65d21b15e255"
       }
     },
@@ -4132,16 +4164,25 @@
           "hash": "775ed4c2e0026749",
           "hash_anterior": "241e06e472c52238",
           "feedback": "correção mecânica (DEC-151: o merge junta duas versões aprovadas sem sobreposição); DIV-150"
+        },
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6a35252022f46420"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r13",
-      "data": "2026-12-13",
+      "rodada": "2026-12-17-r28",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "775ed4c2e0026749",
+      "hash": "6a35252022f46420",
       "rfs_hash": {
         "RF-IDF-MEMBRO-005": "00366a0ecdf9eaef",
+        "RF-IDF-MEMBRO-011": "ae7d8fdff7de9219",
         "RF-IDF-SOBRE-001": "1251bf011d860e52"
       }
     },
@@ -4357,14 +4398,22 @@
           "hash": "e2027342da946a0a",
           "hash_anterior": "451a91a9213e27fb",
           "feedback": "correção mecânica (DEC-290 e DEC-334: união mecânica de duas versões aprovadas); DIV-153"
+        },
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "df91c34250636c3a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r26",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-r28",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e2027342da946a0a"
+      "hash": "df91c34250636c3a"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -5546,14 +5595,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6af6c7bf273074c2"
+        },
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0809e4dff5f309dc"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r25",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-r28",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6af6c7bf273074c2"
+      "hash": "0809e4dff5f309dc"
     },
     "CT:RF-IDF-MEMBRO-009": {
       "tipo": "CT",
@@ -7396,14 +7453,22 @@
           "decisao": "rejeitado",
           "feedback": "mova personalizar navegação para dentro da tela de preferencias tambem",
           "hash": "c01d6f5c04837ec5"
+        },
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "27429710b6334063"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-17-r27",
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r28",
       "data": "2026-12-18",
       "revisor": "Guilherme",
-      "feedback": "mova personalizar navegação para dentro da tela de preferencias tambem",
-      "hash": "c01d6f5c04837ec5"
+      "feedback": "",
+      "hash": "27429710b6334063"
     },
     "PQ:IDF-P-26": {
       "tipo": "PQ",
@@ -7459,14 +7524,22 @@
           "decisao": "rejeitado",
           "feedback": "vamos adicionar a tela para o dependente alterar as preferencias, sem poder alterar a familia",
           "hash": "5bf4b23a234cdc70"
+        },
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2ca5048d735bbdc1"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-17-r27",
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r28",
       "data": "2026-12-18",
       "revisor": "Guilherme",
-      "feedback": "vamos adicionar a tela para o dependente alterar as preferencias, sem poder alterar a familia",
-      "hash": "5bf4b23a234cdc70"
+      "feedback": "",
+      "hash": "2ca5048d735bbdc1"
     },
     "PQ:IDF-P-29": {
       "tipo": "PQ",
@@ -7480,14 +7553,22 @@
           "decisao": "rejeitado",
           "feedback": "tudo feito na app pode ser feito pelo assistente",
           "hash": "61c66733dc3861cc"
+        },
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "814825f658336f97"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-17-r27",
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r28",
       "data": "2026-12-18",
       "revisor": "Guilherme",
-      "feedback": "tudo feito na app pode ser feito pelo assistente",
-      "hash": "61c66733dc3861cc"
+      "feedback": "",
+      "hash": "814825f658336f97"
     },
     "PQ:IDF-P-30": {
       "tipo": "PQ",
@@ -7543,14 +7624,152 @@
           "decisao": "rejeitado",
           "feedback": "tudo feito na app pode ser feito via assistente",
           "hash": "3e0636763633ff28"
+        },
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "86f046bf7c7bc69d"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-17-r27",
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r28",
       "data": "2026-12-18",
       "revisor": "Guilherme",
-      "feedback": "tudo feito na app pode ser feito via assistente",
-      "hash": "3e0636763633ff28"
+      "feedback": "",
+      "hash": "86f046bf7c7bc69d"
+    },
+    "PQ:IDF-P-32": {
+      "tipo": "PQ",
+      "id": "IDF-P-32",
+      "titulo": "A regra \"o que o app faz, o assistente também faz\" (IDF-P-29) tem exceções? (PQ-401)",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e9240264e2234b38"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r28",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e9240264e2234b38"
+    },
+    "RF:RF-IDF-MEMBRO-011": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-011",
+      "titulo": "Idioma do app escolhido pelo usuário",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ae7d8fdff7de9219"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r28",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ae7d8fdff7de9219"
+    },
+    "RF:RF-IDF-MEMBRO-012": {
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-012",
+      "titulo": "Unidades de medida do usuário (modos simples e granular)",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bf122086d3acd992"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r28",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "bf122086d3acd992"
+    },
+    "CT:RF-IDF-MEMBRO-011": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-011 · casos de teste",
+      "titulo": "Idioma do app escolhido pelo usuário",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8295f818dd5ad744"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r28",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8295f818dd5ad744"
+    },
+    "CT:RF-IDF-MEMBRO-012": {
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-012 · casos de teste",
+      "titulo": "Unidades de medida do usuário (modos simples e granular)",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ac14c9283d6fddc3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r28",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ac14c9283d6fddc3"
+    },
+    "TELA:identidade-e-familia/Preferencias": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Preferencias",
+      "titulo": "20. Preferências",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r28",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "13acab7c0159a51c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r28",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "13acab7c0159a51c",
+      "rfs_hash": {
+        "RF-IDF-MEMBRO-011": "ae7d8fdff7de9219",
+        "RF-IDF-MEMBRO-012": "bf122086d3acd992"
+      }
     }
   },
   "rodadas": [
@@ -7818,7 +8037,11 @@
       "rodada": "2026-12-17-r28",
       "gerada_em": "2026-12-17T22:09:10",
       "itens": 237,
-      "registrada_em": null
+      "registrada_em": "2026-12-17T22:12:54",
+      "revisor": "Guilherme",
+      "aprovados": 17,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [

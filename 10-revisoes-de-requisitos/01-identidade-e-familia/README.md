@@ -16,33 +16,25 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-17T22:09:13. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-17T22:12:57. Não edite à mão._
 
 ## Prontidão atual (2026-12-17)
 
-**50 de 65 RFs prontos para desenvolvimento (76.9%)**; 13 artefatos bloqueando.
+**63 de 65 RFs prontos para desenvolvimento (96.9%)**; 2 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 65 | 62 | 0 |
-| Pergunta em aberto | 32 | 28 | 0 |
+| Requisito | 65 | 65 | 0 |
+| Pergunta em aberto | 32 | 32 | 0 |
 | ADR | 22 | 21 | 0 |
 | Componente | 19 | 19 | 0 |
-| Tela | 20 | 16 | 0 |
+| Tela | 20 | 19 | 0 |
 | Fluxo | 4 | 4 | 0 |
 
 Principais bloqueios:
 
-- Tela PerfilAdulto — alterada depois da aprovação (12 RF)
-- Tela InicioDependente — alterada depois da aprovação (3 RF)
-- IDF-P-29 — O assistente muda o idioma e as unidades a pedido? (PQ-399) — a confirmar (2 RF)
-- Aprovação dos RFs da capacidade cadastro-de-membros — não aprovados (2 RF)
-- Aprovação dos casos de teste da capacidade cadastro-de-membros — não aprovados (2 RF)
-- ADR-0082 — Idioma e unidades nas preferências do membro — proposto (2 RF)
-- Tela FamiliaAdaptativa — alterada depois da aprovação (2 RF)
-- Tela Preferencias — em revisão (2 RF)
-- IDF-P-25 — Onde ficam o idioma e as unidades, e de quem são? (PQ-395; responde PQ-208 e PQ-211) — a confirmar (1 RF)
-- IDF-P-28 — O dependente com conta vinculada escolhe idioma e unidades? (PQ-398) — a confirmar (1 RF)
+- ADR-0082 — Idioma e unidades nas preferências do membro — proposto; aprovado na revisão, falta propagar (2 RF)
+- Tela Preferencias — em revisão; aprovada na revisão, falta mover (2 RF)
 
 ## Auditorias
 
@@ -58,7 +50,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-17-r28](revisoes/2026-12-17-r28/) | 2026-12-17 | — | — | — | — | — |
+| [2026-12-17-r28](revisoes/2026-12-17-r28/) | 2026-12-17 | 2026-12-17 | Guilherme | 17 | 0 | 0 |
 | [2026-12-17-r27](revisoes/2026-12-17-r27/) | 2026-12-17 | 2026-12-17 | Guilherme | 6 | 4 | 10 |
 | [2026-12-17-portoes-e-casos-sem-e2e](revisoes/2026-12-17-portoes-e-casos-sem-e2e/) | 2026-12-17 | 2026-12-16 | Guilherme | 13 | 0 | 0 |
 | [2026-12-13-r25](revisoes/2026-12-13-r25/) | 2026-12-13 | 2026-12-14 | Guilherme | 2 | 0 | 0 |
