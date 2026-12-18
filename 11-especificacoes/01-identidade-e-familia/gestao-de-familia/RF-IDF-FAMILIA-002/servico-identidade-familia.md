@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-FAMILIA-002-servico-identidade-familia
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-FAMILIA-002
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 42e737777db7871f
-atualizado: 2026-12-13
+base: 84e0be08763ce924
+atualizado: 2026-12-17
 ---
 
 # RF-IDF-FAMILIA-002 · servico-identidade-familia — Tela Família (gerenciar membros)
@@ -88,7 +88,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-FAMILIA-010` | `7b97a7ee482d8d00` |
 | Contrato | `codigo/contratos/family/queries/GetFamily.v1.json` | `0cb02caa6deee1dc` |
 | Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `0f942220e7b67379` |
-| Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `f70e0f035a50ea9a` |
+| Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `6aa6900c4ade182c` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -107,3 +107,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada; status implementada → a atualizar | Cenário `Lista vista por um membro sem papel de administrador` (2795ed96→a78092a8); RN `RN-IDF-FAMILIA-010` (603965ed→7b97a7ee) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/family/queries/ListPendingInvites.v1.json` (89ce610b→f70e0f03) |
 | 2026-12-13 | status a atualizar → implementada |  |
+| 2026-12-17 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/ListPendingInvites.v1.json` (f70e0f03→6aa6900c) |

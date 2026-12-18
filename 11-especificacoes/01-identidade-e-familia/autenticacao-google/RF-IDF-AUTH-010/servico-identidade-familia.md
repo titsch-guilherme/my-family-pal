@@ -28,7 +28,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-identidade-familia family` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-13 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-13, IDF-P-32 |
 
 **Pronta**, depois de tratar os avisos ⚠️ acima.
 
