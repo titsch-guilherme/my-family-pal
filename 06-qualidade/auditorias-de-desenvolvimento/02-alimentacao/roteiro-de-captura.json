@@ -128,6 +128,9 @@
     "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
+      "clicar": "Favoritos"
+     },
+     {
       "clicar": "Escolher Iogurte natural integral"
      },
      {
@@ -135,6 +138,9 @@
      },
      {
       "clicar": "Escolhidos (2)"
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -166,10 +172,19 @@
     "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
+      "clicar": "Favoritos"
+     },
+     {
       "clicar": "Escolher Iogurte natural integral"
      },
      {
       "clicar": "Escolher Granola"
+     },
+     {
+      "clicar": "Escolhidos (2)"
+     },
+     {
+      "topo": true
      },
      {
       "clicar": "Voltar"
@@ -205,10 +220,16 @@
     "rota": "diary/add?meal=afternoon_snack",
     "passos": [
      {
-      "clicar": "Escolher Maçã"
+      "clicar": "Favoritos"
      },
      {
-      "clicar": "Registrar 1"
+      "clicar": "Escolher Iogurte natural integral"
+     },
+     {
+      "clicar": "Escolher Granola"
+     },
+     {
+      "clicar": "Registrar 2 itens"
      },
      {
       "pausa": 800
@@ -610,6 +631,21 @@
     "passos": [
      {
       "clicar": "Calorias rápidas"
+     },
+     {
+      "preencher": {
+       "campo": "Calorias",
+       "valor": "300"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Descrição (opcional)",
+       "valor": "Festa na escola"
+      }
+     },
+     {
+      "clicar": "Para quando não dá para achar o alimento"
      }
     ],
     "tamanhos": [

@@ -26,7 +26,7 @@ import {
   type FoodItemMacro,
 } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { MEALS, type LogItem, type Meal, type QuickItem, type RecipeHit } from '../../../../domain/diary.ts';
@@ -35,7 +35,7 @@ import { FactsPanel, restrictionOf } from '../food-view.tsx';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { foodMacros, foodMeta } from '../FoodsListPage.tsx';
-import { allergenName, amount, restrictionName, categoryName, grams, joinNames, lower, measureName, num, percent } from '../format.ts';
+import { allergenName, amount, restrictionName, categoryName, grams, joinNames, lower, measureName, nutrientName, nutrientUnit, num, percent } from '../format.ts';
 import { BarcodeIcon, barcodeLink } from '../BarcodePage.tsx';
 import { BoltIcon, PlusIcon as ChipPlusIcon, SearchIcon, WARNING_PATH } from '../icons.tsx';
 import { t } from '../texts.ts';
@@ -61,6 +61,10 @@ export interface Chosen {
   readonly allergens?: readonly string[];
   /** Servings a recipe yields, for its line in "Quanto?". */
   readonly servings?: number;
+  /** For the line in "Escolhidos", as in the other tabs: verified seal, weight and fiber of one unit. */
+  readonly verified?: boolean;
+  readonly unitBase?: { readonly amount: number; readonly unit: 'g' | 'mL' };
+  readonly unitFiber?: number;
 }
 
 const HeartIcon = ({ filled }: { readonly filled: boolean }) => (
@@ -93,6 +97,9 @@ export const chosenFromQuick = (item: QuickItem): Chosen => {
     quantity: q,
     ...(item.lastMeasureId ? { measureId: item.lastMeasureId } : {}),
     ...(item.measureName ? { measureName: item.measureName } : {}),
+    ...(item.verified ? { verified: true } : {}),
+    ...(item.baseAmount !== undefined ? { unitBase: { amount: item.baseAmount / q, unit: item.baseUnit ?? 'g' } } : {}),
+    ...(item.nutrients?.fiber ? { unitFiber: item.nutrients.fiber / q } : {}),
   };
 };
 
@@ -110,10 +117,10 @@ export const chosenFromRecipe = (item: RecipeHit): Chosen => ({
 });
 
 export const chosenFromSearch = (item: FoodSummary): Chosen => {
-  const base = { key: `food#${item.foodId}`, kind: 'food' as const, id: item.foodId, name: item.name };
+  const base = { key: `food#${item.foodId}`, kind: 'food' as const, id: item.foodId, name: item.name, ...(item.verified ? { verified: true } : {}) };
   if (item.defaultMeasure) {
     const q = item.defaultQuantity ?? 1;
-    return { ...base, unitValues: per(item.perDefault, q), quantity: q, measureName: item.defaultMeasure };
+    return { ...base, unitValues: per(item.perDefault, q), quantity: q, measureName: item.defaultMeasure, ...(item.nutrients?.fiber ? { unitFiber: item.nutrients.fiber / q } : {}) };
   }
   // No measure: grams (or milliliters) of the base amount.
   const universal = item.baseUnit === 'mL' ? 'milliliter' : 'gram';
@@ -142,10 +149,23 @@ const quickMeta = (item: QuickItem) => {
   return parts.join(' · ');
 };
 
-const macrosOf = (m: Macros): FoodItemMacro[] => [
+/** Scrolls the area that holds `el` back to its top (the screen body, or the page). */
+function scrollToTop(el: HTMLElement | null) {
+  for (let e = el?.parentElement; e; e = e.parentElement) {
+    if (e.scrollTop > 0) {
+      e.scrollTop = 0;
+      return;
+    }
+  }
+  if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+}
+
+/** Macros of a line, with fiber when the food has it, as the prototype and the food list draw it. */
+const macrosOf = (m: Macros, fiber?: number): FoodItemMacro[] => [
   { kind: 'carbs', text: t.foods.carbsShort(num(m.carbsG, 0)) },
   { kind: 'protein', text: t.foods.proteinShort(num(m.proteinG, 0)) },
   { kind: 'fat', text: t.foods.fatShort(num(m.fatG, 0)) },
+  ...(fiber ? [{ text: `${nutrientName('fiber')} ${num(fiber, 0)} ${nutrientUnit('fiber')}` }] : []),
 ];
 
 export function AddFoodPage() {
@@ -166,10 +186,10 @@ export function AddFoodPage() {
   const fromRecipe = useRecipeHit(context, searchParams.get('recipe') ?? '');
   const fromCode = useFood(context, searchParams.get('food') ?? '');
   const [tab, setTab] = useState<Tab>('recent');
+  const tabsRef = useRef<HTMLDivElement>(null);
   const [chosen, setChosen] = useState<readonly Chosen[]>([]);
   const [detail, setDetail] = useState<Chosen | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
-  const [quickOpen, setQuickOpen] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
   const diaryLink = `${routes.diary.root()}${params.query()}`;
   // Opened from a recipe ("Registrar no diário"): its "Quanto?" opens with 1 serving.
@@ -228,8 +248,11 @@ export function AddFoodPage() {
     const result = await action.run(() => gateway.logFood(context.familyId, { memberId, date, meal, items: items.map(toLogItem) }));
     if (!result) return false;
     setChosen((list) => list.filter((c) => !items.some((i) => i.key === c.key)));
+    // Prototype AdicionarAlimento `registrado`: the person stays here to add more; "Ver diário" in the snackbar goes back.
+    setTab('recent');
+    // Back to the top, where the day's summary already counts what was just logged.
+    scrollToTop(tabsRef.current);
     logged(items.length, items.length === 1 ? items[0]!.name : null);
-    void navigate(diaryLink);
     return true;
   };
 
@@ -276,7 +299,7 @@ export function AddFoodPage() {
         meta={quickMeta(item)}
         badges={badges}
         macrosLabel={t.nutrition.macros}
-        macros={macrosOf(item.values)}
+        macros={macrosOf(item.values, item.nutrients?.fiber)}
         selected={isChosen(c.key)}
         link={(content) => (
           <button type="button" style={{ ...foodItemLinkStyle, background: 'none', border: 0, padding: 0, font: 'inherit', textAlign: 'start', cursor: 'pointer' }} onClick={() => setDetail(chosen.find((x) => x.key === c.key) ?? c)}>
@@ -379,17 +402,31 @@ export function AddFoodPage() {
       );
   } else if (tab === 'chosen') {
     const total = chosen.reduce((a, c) => a + c.unitValues.kcal * c.quantity, 0);
+    const chosenMeta = (c: Chosen) => {
+      const unit = measureLabel(c.measureName, c.quantity);
+      const parts = [`${num(c.quantity, 2)} ${unit}`.trim()];
+      if (c.unitBase && unit !== 'g' && unit !== 'mL') parts.push(`${num(c.unitBase.amount * c.quantity, 0)} ${c.unitBase.unit}`);
+      parts.push(`${kcal(c.unitValues.kcal * c.quantity)} kcal`);
+      return parts.join(' · ');
+    };
+    // Prototype AdicionarAlimento `escolhidos`: the lines as in the other tabs, the summary under them.
     list = (
       <>
-        <p className="mfp-nutri-note">{t.addFood.chosenSummary(String(chosen.length), kcal(total))}</p>
         <div className="mfp-nutri-stack">
           {chosen.map((c) => (
             <FoodItem
               key={c.key}
               name={c.name}
-              meta={`${num(c.quantity, 2)} ${measureLabel(c.measureName, c.quantity)} · ${kcal(c.unitValues.kcal * c.quantity)} kcal`}
+              meta={chosenMeta(c)}
+              badges={
+                <>
+                  {c.verified ? <FoodBadge kind="verified">{t.foods.verified}</FoodBadge> : null}
+                  {c.kind === 'recipe' ? <FoodBadge kind="recipe">{t.nutrition.recipe}</FoodBadge> : null}
+                  {favorites.has(c.key) ? <FoodBadge kind="favorite">{t.nutrition.favorite}</FoodBadge> : null}
+                </>
+              }
               macrosLabel={t.nutrition.macros}
-              macros={macrosOf(scale(c.unitValues, c.quantity))}
+              macros={macrosOf(scale(c.unitValues, c.quantity), c.unitFiber === undefined ? undefined : c.unitFiber * c.quantity)}
               selected
               link={(content) => (
                 <button type="button" style={{ ...foodItemLinkStyle, background: 'none', border: 0, padding: 0, font: 'inherit', textAlign: 'start', cursor: 'pointer' }} onClick={() => setDetail(c)}>
@@ -400,6 +437,7 @@ export function AddFoodPage() {
             />
           ))}
         </div>
+        <p className="mfp-nutri-note">{t.addFood.chosenSummary(String(chosen.length), kcal(total))}</p>
       </>
     );
   } else {
@@ -408,14 +446,15 @@ export function AddFoodPage() {
       <Loading />
     ) : (
       <>
-        <p className="mfp-nutri-group">{tab === 'recent' ? t.addFood.tabRecent : t.addFood.tabFavorites}</p>
+        {/* Prototype: the group title only on Recentes; Favoritos goes straight to the list. */}
+        {tab === 'recent' ? <p className="mfp-nutri-group">{t.addFood.tabRecent}</p> : null}
         <div className="mfp-nutri-stack">{items.map(quickRow)}</div>
       </>
     );
   }
 
   const tabs = (
-    <div className="mfp-tabs" role="tablist" aria-label={t.addFood.title}>
+    <div ref={tabsRef} className="mfp-tabs" role="tablist" aria-label={t.addFood.title}>
       {(['recent', 'favorites', 'chosen'] as const).map((id) => (
         <button key={id} type="button" role="tab" className="mfp-tabs__tab" aria-selected={tab === id} onClick={() => { setTab(id); setText(''); }}>
           {id === 'recent' ? t.addFood.tabRecent : id === 'favorites' ? t.addFood.tabFavorites : chosen.length > 0 ? t.addFood.tabChosenCount(String(chosen.length)) : t.addFood.tabChosen}
@@ -427,7 +466,7 @@ export function AddFoodPage() {
   const dock =
     chosen.length > 0 ? (
       <ActionDock className="mfp-nutri-action-dock">
-        <Button busy={action.busy} onClick={() => void log(chosen)}>
+        <Button size="lg" busy={action.busy} onClick={() => void log(chosen)}>
           {t.addFood.logCount(String(chosen.length))}
         </Button>
       </ActionDock>
@@ -458,6 +497,7 @@ export function AddFoodPage() {
 
   return (
     <Screen
+      className="mfp-nutri-screen"
       centered
       gap={4}
       topBar={topBar}
@@ -474,7 +514,6 @@ export function AddFoodPage() {
               </li>
             </ul>
           </Sheet>
-          {quickOpen ? <QuickCaloriesSheet busy={action.busy} error={action.error} onClose={() => setQuickOpen(false)} onLog={(item) => void action.run(() => gateway.logFood(context.familyId, { memberId, date, meal, items: [item] })).then((r) => { if (r) { setQuickOpen(false); logged(1, item.quickName ?? t.addFood.quickCalories); void navigate(diaryLink); } })} /> : null}
           <Dialog
             open={discardOpen}
             alert
@@ -486,7 +525,8 @@ export function AddFoodPage() {
                 <Button variant="text" onClick={() => setDiscardOpen(false)}>
                   {t.addFood.keepChoosing}
                 </Button>
-                <Button variant="danger" onClick={() => void navigate(diaryLink)}>
+                {/* Prototype `descartar`: the chosen items are not logged yet, so leaving is not a destructive action. */}
+                <Button onClick={() => void navigate(diaryLink)}>
                   {t.addFood.discard}
                 </Button>
               </>
@@ -502,10 +542,10 @@ export function AddFoodPage() {
         <Chip mode="action" icon={<BarcodeIcon />} onClick={() => void navigate(barcodeLink(Object.fromEntries(new URLSearchParams(params.query({ meal })))))}>
           {t.addFood.barcode}
         </Chip>
-        <Chip mode="action" icon={<BoltIcon />} onClick={() => setQuickOpen(true)}>{t.addFood.quickCalories}</Chip>
+        <Chip mode="action" icon={<BoltIcon />} onClick={() => void navigate(`${routes.diary.root()}/quick${params.query({ meal })}`)}>{t.addFood.quickCalories}</Chip>
         {context.canEdit ? <Chip mode="action" icon={<ChipPlusIcon />} onClick={() => setCreateOpen(true)}>{t.addFood.create}</Chip> : null}
       </div>
-      {action.error && !detail && !quickOpen ? (
+      {action.error && !detail ? (
         <Banner tone="danger" role="alert">
           {commandErrorText(action.error)}
         </Banner>
@@ -695,62 +735,3 @@ function HowMuchScreen(props: {
 
 /* ---------------------------------------------------------------------------------- calorias rápidas */
 
-const parseNumber = (text: string): number | null => {
-  if (text.trim() === '') return null;
-  const n = Number(text.replace(',', '.'));
-  return Number.isFinite(n) ? n : Number.NaN;
-};
-
-function QuickCaloriesSheet(props: { readonly busy: boolean; readonly error: string | undefined; readonly onClose: () => void; readonly onLog: (item: LogItem) => void }) {
-  const [name, setName] = useState('');
-  const [kcalText, setKcal] = useState('');
-  const [carbs, setCarbs] = useState('');
-  const [protein, setProtein] = useState('');
-  const [fat, setFat] = useState('');
-  const [tried, setTried] = useState(false);
-  const k = parseNumber(kcalText);
-  const kcalOk = k !== null && Number.isInteger(k) && k >= 1 && k <= 5000;
-  const macro = (s: string) => {
-    const v = parseNumber(s);
-    return { value: v ?? 0, ok: v === null || (!Number.isNaN(v) && v >= 0 && v <= 500) };
-  };
-  const c = macro(carbs);
-  const p = macro(protein);
-  const f = macro(fat);
-  const valid = kcalOk && c.ok && p.ok && f.ok && name.trim().length <= 60;
-  const submit = () => {
-    setTried(true);
-    if (!valid) return;
-    props.onLog({ kind: 'quick', ...(name.trim() ? { quickName: name.trim() } : {}), quick: { kcal: k!, carbsG: c.value, proteinG: p.value, fatG: f.value } });
-  };
-  return (
-    <Sheet
-      open
-      title={t.addFood.quickCalories}
-      onClose={props.onClose}
-      closeLabel={t.common.close}
-      dismissible={!props.busy}
-      actions={
-        <Button block busy={props.busy} onClick={submit}>
-          {t.nutrition.log}
-        </Button>
-      }
-    >
-      <div className="mfp-nutri-stack" style={{ padding: '0 16px 8px' }}>
-        <p className="mfp-nutri-note">{t.addFood.quickHint}</p>
-        <Field label={t.addFood.description} optionalLabel={t.nutrition.optional} help={t.addFood.descriptionHint} maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />
-        <Field label={t.nutrition.calories} unit="kcal" inputMode="numeric" value={kcalText} onChange={(e) => setKcal(e.target.value)} error={tried && !kcalOk ? t.addFood.quickLimit : undefined} />
-        <div className="mfp-nutri-fields">
-          <Field label={t.nutrition.carbs} optionalLabel={t.nutrition.optional} unit="g" inputMode="decimal" value={carbs} onChange={(e) => setCarbs(e.target.value)} error={tried && !c.ok ? t.addFood.macroLimit : undefined} />
-          <Field label={t.nutrition.protein} optionalLabel={t.nutrition.optional} unit="g" inputMode="decimal" value={protein} onChange={(e) => setProtein(e.target.value)} error={tried && !p.ok ? t.addFood.macroLimit : undefined} />
-          <Field label={t.nutrition.fat} optionalLabel={t.nutrition.optional} unit="g" inputMode="decimal" value={fat} onChange={(e) => setFat(e.target.value)} error={tried && !f.ok ? t.addFood.macroLimit : undefined} />
-        </div>
-        {props.error ? (
-          <Banner tone="danger" role="alert">
-            {commandErrorText(props.error)}
-          </Banner>
-        ) : null}
-      </div>
-    </Sheet>
-  );
-}

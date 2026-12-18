@@ -15,6 +15,7 @@ import { MeasuresPage } from './adapters/inbound/ui/MeasuresPage.tsx';
 import { AddFoodPage } from './adapters/inbound/ui/diary/AddFoodPage.tsx';
 import { MealDetailPage, NutrientsPage } from './adapters/inbound/ui/diary/DiaryDetailPages.tsx';
 import { DiaryPage } from './adapters/inbound/ui/diary/DiaryPage.tsx';
+import { QuickCaloriesPage } from './adapters/inbound/ui/diary/QuickCaloriesPage.tsx';
 import { AllergiesPage, DietPage, RestrictionsPage } from './adapters/inbound/ui/diary/RestrictionsPages.tsx';
 import { TargetsEditPage, TargetsHistoryPage, TargetsPage } from './adapters/inbound/ui/diary/TargetsPages.tsx';
 import { t } from './adapters/inbound/ui/texts.ts';
@@ -58,6 +59,7 @@ const foodsModule: FeatureModule<'foods'> = {
         { index: true, element: <DiaryPage /> },
         { path: 'add', element: <AddFoodPage /> },
         { path: 'barcode', element: <BarcodePage /> },
+        { path: 'quick', element: <QuickCaloriesPage /> },
         { path: 'nutrients', element: <NutrientsPage /> },
         { path: 'meal/:meal', element: <MealDetailPage /> },
         { path: 'targets', element: <TargetsPage /> },

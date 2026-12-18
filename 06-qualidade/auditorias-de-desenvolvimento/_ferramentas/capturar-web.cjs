@@ -13,7 +13,7 @@
 // `web.pagina_inteira` (captura a página inteira, não só a primeira tela: páginas longas como a landing).
 // No roteiro, por item: `web.cookies` = "recusar" (padrão: fecha o aviso), "aceitar" ou "manter" (o aviso é o estado
 // capturado); `web.flags` = flags somadas ao /config.json só nesta captura; `web.userAgent` = navegador simulado (ex.: celular Android, para a página que muda por aparelho); `web.idioma` = idioma do navegador (padrão pt-BR; ex.: en-US, ou pt-BR numa página en-US para a sugestão de idioma).
-// Passos: clicar, preencher, marcar, esperar, tecla, pausa, ir; `capturar` marca onde a imagem é tirada num fluxo com vídeo.
+// Passos: clicar, preencher, marcar, esperar, tecla, pausa, topo, ir; `capturar` marca onde a imagem é tirada num fluxo com vídeo.
 // Precisa do pacote `playwright` resolvível (global, NODE_PATH ou `pnpm dlx`). Dados sempre sintéticos.
 //
 // Prova de origem: antes de capturar, o script confere que o servidor em `localhost` roda a partir DESTA worktree
@@ -125,6 +125,8 @@ async function passo(page, p, base) {
   if (p.esperar) return page.getByText(p.esperar).first().waitFor({ timeout: 8000 });
   if (p.tecla) return page.keyboard.press(p.tecla);
   if (p.pausa) return page.waitForTimeout(p.pausa);
+  // `{"topo": true}`: volta ao topo a página e cada área rolada (um clique pode ter rolado a tela para alcançar o alvo).
+  if (p.topo) return page.evaluate(() => { window.scrollTo(0, 0); document.querySelectorAll('*').forEach((e) => { if (e.scrollTop > 0) e.scrollTop = 0; }); });
   // `{"offline": true}` corta a rede da página (estados sem conexão, RF-APP-DADOS-003); `false` religa.
   if (p.offline !== undefined) return page.context().setOffline(!!p.offline);
   // `{"sessao": {"chave": "valor"}}` grava no sessionStorage da aba (ex.: a demora dos dados simulados, para ver a primeira carga).
