@@ -1415,8 +1415,7 @@
       "cenario": "C01",
       "titulo": "Receita válida",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "02-receitas-da-familia"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-RECEITA-003",
