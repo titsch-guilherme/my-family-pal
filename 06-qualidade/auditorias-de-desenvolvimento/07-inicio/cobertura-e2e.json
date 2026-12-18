@@ -1,0 +1,683 @@
+{
+  "modulo": "07-inicio",
+  "plataformas": [
+    "and",
+    "ios",
+    "web"
+  ],
+  "motivos": [
+    "login-google",
+    "tempo",
+    "falha-induzida",
+    "sistema-operacional",
+    "segundo-aparelho",
+    "modulo-escondido",
+    "plataforma",
+    "so-visual"
+  ],
+  "linhas": [
+    {
+      "rf": "RF-INI-ATALHO-001",
+      "cenario": "C01",
+      "titulo": "Atalho abre o destino",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-001",
+      "cenario": "C01",
+      "titulo": "Atalho abre o destino",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-001",
+      "cenario": "C01",
+      "titulo": "Atalho abre o destino",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-001",
+      "cenario": "C02",
+      "titulo": "Atalho para uma seção",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-001",
+      "cenario": "C02",
+      "titulo": "Atalho para uma seção",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-001",
+      "cenario": "C02",
+      "titulo": "Atalho para uma seção",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-001",
+      "cenario": "C03",
+      "titulo": "Sem atalhos",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-001",
+      "cenario": "C03",
+      "titulo": "Sem atalhos",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-001",
+      "cenario": "C03",
+      "titulo": "Sem atalhos",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
+    },
+    {
+      "rf": "RF-INI-ATALHO-002",
+      "cenario": "C01",
+      "titulo": "Escolher atalhos",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-002",
+      "cenario": "C01",
+      "titulo": "Escolher atalhos",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-002",
+      "cenario": "C01",
+      "titulo": "Escolher atalhos",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-002",
+      "cenario": "C02",
+      "titulo": "Limite de atalhos (decidido em 2026-12-10, INI-P-09)",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-002",
+      "cenario": "C02",
+      "titulo": "Limite de atalhos (decidido em 2026-12-10, INI-P-09)",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-002",
+      "cenario": "C02",
+      "titulo": "Limite de atalhos (decidido em 2026-12-10, INI-P-09)",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-002",
+      "cenario": "C03",
+      "titulo": "Atalhos valem em todos os aparelhos do membro",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-002",
+      "cenario": "C03",
+      "titulo": "Atalhos valem em todos os aparelhos do membro",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-002",
+      "cenario": "C03",
+      "titulo": "Atalhos valem em todos os aparelhos do membro",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-003",
+      "cenario": "C02",
+      "titulo": "Cinco destinos ou menos",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-003",
+      "cenario": "C02",
+      "titulo": "Cinco destinos ou menos",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-003",
+      "cenario": "C02",
+      "titulo": "Cinco destinos ou menos",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
+    },
+    {
+      "rf": "RF-INI-ATALHO-003",
+      "cenario": "C03",
+      "titulo": "Restaurar padrão",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-003",
+      "cenario": "C03",
+      "titulo": "Restaurar padrão",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-ATALHO-003",
+      "cenario": "C03",
+      "titulo": "Restaurar padrão",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-001",
+      "cenario": "C01",
+      "titulo": "Família recém-criada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-001",
+      "cenario": "C01",
+      "titulo": "Família recém-criada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-001",
+      "cenario": "C01",
+      "titulo": "Família recém-criada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-001",
+      "cenario": "C02",
+      "titulo": "Cada passo leva à tela certa",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-001",
+      "cenario": "C02",
+      "titulo": "Cada passo leva à tela certa",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-001",
+      "cenario": "C02",
+      "titulo": "Cada passo leva à tela certa",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
+    },
+    {
+      "rf": "RF-INI-PASSOS-001",
+      "cenario": "C03",
+      "titulo": "Membro que entra numa família já organizada",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-001",
+      "cenario": "C03",
+      "titulo": "Membro que entra numa família já organizada",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-001",
+      "cenario": "C03",
+      "titulo": "Membro que entra numa família já organizada",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-002",
+      "cenario": "C01",
+      "titulo": "Passo concluído",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-002",
+      "cenario": "C01",
+      "titulo": "Passo concluído",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-002",
+      "cenario": "C01",
+      "titulo": "Passo concluído",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-002",
+      "cenario": "C02",
+      "titulo": "Treino cadastrado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-002",
+      "cenario": "C02",
+      "titulo": "Treino cadastrado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-002",
+      "cenario": "C02",
+      "titulo": "Treino cadastrado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-002",
+      "cenario": "C03",
+      "titulo": "Todos os passos concluídos",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-002",
+      "cenario": "C03",
+      "titulo": "Todos os passos concluídos",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-002",
+      "cenario": "C03",
+      "titulo": "Todos os passos concluídos",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-003",
+      "cenario": "C01",
+      "titulo": "Dispensar",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-003",
+      "cenario": "C01",
+      "titulo": "Dispensar",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-003",
+      "cenario": "C01",
+      "titulo": "Dispensar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
+    },
+    {
+      "rf": "RF-INI-PASSOS-003",
+      "cenario": "C02",
+      "titulo": "Dispensar vale só para quem dispensou",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-003",
+      "cenario": "C02",
+      "titulo": "Dispensar vale só para quem dispensou",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-003",
+      "cenario": "C02",
+      "titulo": "Dispensar vale só para quem dispensou",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-001",
+      "cenario": "C07",
+      "titulo": "Data por extenso no idioma do app",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-001",
+      "cenario": "C07",
+      "titulo": "Data por extenso no idioma do app",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-001",
+      "cenario": "C07",
+      "titulo": "Data por extenso no idioma do app",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
+    },
+    {
+      "rf": "RF-INI-RESUMO-001",
+      "cenario": "C08",
+      "titulo": "Avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06)",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-001",
+      "cenario": "C08",
+      "titulo": "Avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06)",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-001",
+      "cenario": "C08",
+      "titulo": "Avatar leva ao próprio perfil (decidido em 2026-12-10, INI-P-06)",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "cenario": "C01",
+      "titulo": "Cardápio da semana em rascunho",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "cenario": "C01",
+      "titulo": "Cardápio da semana em rascunho",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "cenario": "C01",
+      "titulo": "Cardápio da semana em rascunho",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "cenario": "C02",
+      "titulo": "Pilha com mais de um aviso",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "cenario": "C02",
+      "titulo": "Pilha com mais de um aviso",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "cenario": "C02",
+      "titulo": "Pilha com mais de um aviso",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "cenario": "C03",
+      "titulo": "Dispensar mostra o próximo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "cenario": "C03",
+      "titulo": "Dispensar mostra o próximo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "cenario": "C03",
+      "titulo": "Dispensar mostra o próximo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "cenario": "C04",
+      "titulo": "Resolver mostra o próximo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "cenario": "C04",
+      "titulo": "Resolver mostra o próximo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "cenario": "C04",
+      "titulo": "Resolver mostra o próximo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "cenario": "C06",
+      "titulo": "Nada pendente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "cenario": "C06",
+      "titulo": "Nada pendente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "cenario": "C06",
+      "titulo": "Nada pendente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-003",
+      "cenario": "C07",
+      "titulo": "Cardápio ainda em rascunho",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-003",
+      "cenario": "C07",
+      "titulo": "Cardápio ainda em rascunho",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-003",
+      "cenario": "C07",
+      "titulo": "Cardápio ainda em rascunho",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
+    },
+    {
+      "rf": "RF-INI-RESUMO-003",
+      "cenario": "C08",
+      "titulo": "Semana sem cardápio",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-003",
+      "cenario": "C08",
+      "titulo": "Semana sem cardápio",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-003",
+      "cenario": "C08",
+      "titulo": "Semana sem cardápio",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C01",
+      "titulo": "Próximo treino",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C01",
+      "titulo": "Próximo treino",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C01",
+      "titulo": "Próximo treino",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C02",
+      "titulo": "Sem plano de treino",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C02",
+      "titulo": "Sem plano de treino",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C02",
+      "titulo": "Sem plano de treino",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C03",
+      "titulo": "Só o próprio treino",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C03",
+      "titulo": "Só o próprio treino",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C03",
+      "titulo": "Só o próprio treino",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-005",
+      "cenario": "C01",
+      "titulo": "Abrir o assistente pelo Início",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-005",
+      "cenario": "C01",
+      "titulo": "Abrir o assistente pelo Início",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-005",
+      "cenario": "C01",
+      "titulo": "Abrir o assistente pelo Início",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-006",
+      "cenario": "C01",
+      "titulo": "Módulos futuros não aparecem",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-006",
+      "cenario": "C01",
+      "titulo": "Módulos futuros não aparecem",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-006",
+      "cenario": "C01",
+      "titulo": "Módulos futuros não aparecem",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
+    },
+    {
+      "rf": "RF-INI-RESUMO-007",
+      "cenario": "C03",
+      "titulo": "Abrir já mostra o que estava guardado",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-007",
+      "cenario": "C03",
+      "titulo": "Abrir já mostra o que estava guardado",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-007",
+      "cenario": "C03",
+      "titulo": "Abrir já mostra o que estava guardado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    }
+  ],
+  "atualizado": "2026-12-17"
+}

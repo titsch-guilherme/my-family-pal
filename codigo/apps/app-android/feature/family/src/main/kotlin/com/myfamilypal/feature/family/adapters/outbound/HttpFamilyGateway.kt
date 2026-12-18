@@ -173,4 +173,5 @@ internal fun MyContextDto.toDomain() = MyContext(
     guardianOf = guardianOf,
     termsAcceptedVersion = termsAcceptedVersion,
     termsAcceptedAt = termsAcceptedAt,
+    removedFromFamilyName = removedFromFamilyName,
 )

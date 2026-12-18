@@ -3,8 +3,9 @@ id: DS-COMP-CARD
 status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/_arquivo/0-prototipo-inicial/Main.dc.html, 05-design/telas/3-aprovado/identidade-e-familia/Dependente/Dependente.dc.html]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page]
-atualizado: 2026-12-08
+atualizado: 2026-12-18
 aprovado_em: 2026-12-08
+reaprovar: "2026-12-18: variante Perigo (mfp-card--danger), para a zona de perigo do perfil (RN-IDF-MEMBRO-014, rodada r27 do 01)"
 ---
 
 # Card
@@ -39,6 +40,7 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 | Preenchido | `mfp-card--filled` | Explicações e grupos secundários dentro de uma tela | `bg-subtle` |
 | Elevado | `mfp-card--elevated` | O item em foco da tela (próximo treino); no máximo um por vista | `bg-surface-raised`, `shadow-raised` |
 | Marca | `mfp-card--brand` | Destaque da semana no Início ("O rascunho do cardápio está pronto"); um por tela | `bg-brand`, `text-on-brand`, `radius-2xl` |
+| Perigo | `mfp-card--danger`, com `__danger-item` (botão `mfp-button--danger` + `__danger-note`) | A **zona de perigo**: última seção da tela, só com as ações que apagam dados ou tiram o acesso ("Sair da família", "Excluir conta", "Remover da família"). Sobretítulo "Zona de perigo"; uma linha abaixo de cada botão diz o que ele apaga. No máximo uma por tela; sem ação destrutiva, não aparece (`RN-IDF-MEMBRO-014`) | `bg-surface`, borda `danger-fg` a 45%, `danger-fg` no sobretítulo, `border-default` entre os itens, `text-secondary` e tipografia `caption` na nota |
 | Interativo | `<a class="mfp-card">`, `<button class="mfp-card">` ou `mfp-card--interactive` | O cartão inteiro leva a outra tela ("Próxima refeição") | `state-hover`, `state-pressed` |
 
 Dentro do cartão de marca, o `mfp-button--secondary` passa a usar `bg-surface` + `text-primary` (regra já na folha), porque o abeto claro sobre sálvia perde força.
@@ -57,7 +59,7 @@ Dentro do cartão de marca, o `mfp-button--secondary` passa a usar `bg-surface` 
 
 ## Tokens usados
 
-`bg-surface`, `bg-subtle`, `bg-surface-raised`, `bg-brand`, `text-primary`, `text-secondary`, `text-on-brand`, `border-default`, `border-focus`, `shadow-raised`, `state-hover`, `state-pressed`, `radius-lg`, `radius-2xl`, `space-4`, `space-5`, tipografia `title`, `h3`, `body-sm`, `overline`.
+`bg-surface`, `bg-subtle`, `bg-surface-raised`, `bg-brand`, `danger-fg`, `text-primary`, `text-secondary`, `text-on-brand`, `border-default`, `border-focus`, `shadow-raised`, `state-hover`, `state-pressed`, `radius-lg`, `radius-2xl`, `space-4`, `space-5`, tipografia `title`, `h3`, `body-sm`, `overline`, `caption`.
 
 ## Acessibilidade
 

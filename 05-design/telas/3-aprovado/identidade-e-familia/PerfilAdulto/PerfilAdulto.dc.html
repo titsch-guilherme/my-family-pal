@@ -75,8 +75,8 @@
       </sc-if>
 
       <sc-if value="{{hasPreferences}}">
-        <!-- Preferências do próprio perfil (RF-APP-NAV-010, APP-P-07), depois das ações da conta -->
-        <a class="mfp-list-item" href="#personalizar-navegacao"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
+        <!-- Preferências da conta (r27, IDF-P-25): uma entrada que abre a tela Preferências, com Idioma, Unidades e Personalizar navegação (RF-IDF-MEMBRO-011 e -012; RF-APP-NAV-010) -->
+        <a class="mfp-list-item" href="{{preferencesHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Preferências</span><span class="mfp-list-item__meta">{{preferencesMeta}}</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
       </sc-if>
 
       <sc-if value="{{hasPasswordItem}}">
@@ -86,6 +86,19 @@
 
       <sc-if value="{{hasPrivacy}}">
         <p class="mfp-text-caption mfp-text-secondary" style="line-height:1.5">{{privacy}}</p>
+      </sc-if>
+
+      <sc-if value="{{hasDanger}}">
+        <!-- Zona de perigo (r27: RN-IDF-MEMBRO-014, BL-IDF-PERFIL-01): a última seção da tela -->
+        <section class="mfp-card mfp-card--danger" aria-labelledby="dz-t">
+          <p class="mfp-card__overline" id="dz-t">Zona de perigo</p>
+          <sc-for list="{{danger}}" as="z">
+            <div class="mfp-card__danger-item">
+              <button type="button" class="mfp-button mfp-button--danger mfp-button--block" onClick="{{z.act}}">{{z.label}}</button>
+              <p class="mfp-card__danger-note">{{z.note}}</p>
+            </div>
+          </sc-for>
+        </section>
       </sc-if>
     </main>
 
@@ -183,12 +196,13 @@ class Component extends DCLogic {
       ['confirmarExcluirConta', 'Confirmar: excluir conta (reforçada)'],
       ['confirmarExcluirContaUnico', 'Confirmar: excluir conta sendo o único administrador ou adulto (a família deixa de existir)'],
       ['confirmarExcluirContaUltimoAdmin', 'Confirmar: excluir conta sendo o único administrador, com outro adulto na família (a família deixa de existir)'],
-      ['editarNome', 'Editar o próprio nome']
+      ['editarNome', 'Editar o próprio nome'],
     ];
     const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
       id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
     }));
     const go = (s) => () => this.setState({ state: s, base: baseState, rename: undefined });
+    const goKeep = (s) => () => this.setState({ state: s, base: baseState });
     const B = (variant, label, act) => ({ cls: 'mfp-button ' + variant + ' mfp-button--block', label, act, isAction: true, isLink: false });
     const marina = { init: 'M', tone: 2, name: 'Marina' };
     const gui = { init: 'G', tone: 1, name: 'Guilherme' };
@@ -203,7 +217,7 @@ class Component extends DCLogic {
       semFamilia: { who: gui, own: true, noFamily: true, actions: () => [B('mfp-button--outline', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirConta'))], back: '../CriarFamilia/CriarFamilia.dc.html', tbc: ''},
       proprioComSenha: { who: gui, own: true, role: 'Administrador', password: true, actions: () => [B('mfp-button--outline', 'Editar nome', go('editarNome')), B('mfp-button--outline', 'Remover meu papel de administrador', go('confirmarRebaixar')), B('mfp-button--danger', 'Sair da família', go('confirmarSair')), B('mfp-button--text', 'Sair da conta', go('confirmarSairConta')), B('mfp-button--danger', 'Excluir conta', go('confirmarExcluirConta'))], tbc: ''}
     };
-    const baseFor = { confirmarPromover: 'adminVeMembro', confirmarRebaixar: 'adminVeAdmin', confirmarRemover: 'adminVeMembro', confirmarSair: 'proprioMembro', sairBloqueado: 'proprioUltimoAdmin', confirmarSairUnico: 'proprioUnicoAdulto', confirmarSairConta: 'proprioAdmin', confirmarSairContaUltimoAdmin: 'proprioUltimoAdmin', confirmarExcluirConta: 'proprioAdmin', confirmarExcluirContaUnico: 'proprioUnicoAdulto', confirmarExcluirContaUltimoAdmin: 'proprioUltimoAdmin', editarNome: 'proprioAdmin' };
+    const baseFor = { confirmarPromover: 'adminVeMembro', confirmarRebaixar: 'adminVeAdmin', confirmarRemover: 'adminVeMembro', confirmarSair: 'proprioMembro', sairBloqueado: 'proprioUltimoAdmin', confirmarSairUnico: 'proprioUnicoAdulto', confirmarSairConta: 'proprioAdmin', confirmarSairContaUltimoAdmin: 'proprioUltimoAdmin', confirmarExcluirConta: 'proprioAdmin', confirmarExcluirContaUnico: 'proprioUnicoAdulto', confirmarExcluirContaUltimoAdmin: 'proprioUltimoAdmin', editarNome: 'proprioAdmin', idioma: 'proprioAdmin', unidades: 'proprioAdmin', unidadesGranular: 'proprioAdmin' };
     const baseState = P[state] ? state : (st.base && P[st.base] ? st.base : baseFor[state]);
     const p = P[baseState];
     const who = p.who;
@@ -236,7 +250,16 @@ class Component extends DCLogic {
     const d = P[state] ? null : D[state];
     const renameValue = st.rename !== undefined ? st.rename : displayName;
     const renameEmpty = renameValue.trim().length === 0;
-    const actions = p.actions();
+    const all = p.actions();
+    // Zona de perigo (r27, RN-IDF-MEMBRO-014): as ações destrutivas saem da lista e vão para a última seção
+    const isDanger = (a) => a.cls.indexOf('mfp-button--danger') >= 0;
+    const NOTES = {
+      'Sair da família': baseState === 'proprioUnicoAdulto' ? 'Você é o único adulto: sair exclui a família e todos os dados dela.' : (baseState === 'proprioUltimoAdmin' ? 'Antes de sair, torne outro adulto administrador.' : 'Você perde o acesso ao cardápio, às metas e aos registros da família.'),
+      'Excluir conta': (baseState === 'proprioUnicoAdulto' || baseState === 'proprioUltimoAdmin') ? 'Apaga a sua conta, os seus dados e a família. Não dá para desfazer.' : 'Apaga a sua conta e os seus dados. Não dá para desfazer.',
+      'Remover da família': 'Marina perde o acesso, e os dados pessoais de Marina deixam a família.'
+    };
+    const actions = all.filter((a) => !isDanger(a));
+    const danger = all.filter(isDanger).map((a) => ({ label: a.label, act: a.act, note: NOTES[a.label] || '' }));
     return {
       theme, themes, size, sizes, tabs, state,
       states: defs.map(([id, label]) => ({ id, label })),
@@ -253,7 +276,10 @@ class Component extends DCLogic {
       hasNote: !!p.note, note: p.note || '',
       hasActions: actions.length > 0, actions,
       hasPrivacy: !!p.privacy,
-      hasPreferences: !!p.own && !p.noFamily,
+      hasPreferences: !!p.own,
+      preferencesHref: keep('../Preferencias/Preferencias.dc.html'),
+      preferencesMeta: p.noFamily ? 'Idioma e unidades' : 'Idioma, unidades e navegação',
+      hasDanger: danger.length > 0, danger,
       hasPasswordItem: !!p.password,
       changePasswordHref: keep('../TrocarSenha/TrocarSenha.dc.html'),
       privacy: 'Os adultos da família veem e editam as informações uns dos outros, inclusive medidas. Perfis de dependentes ficam com os responsáveis.',
@@ -273,7 +299,7 @@ class Component extends DCLogic {
         if (d && d.field) { this.setState({ state: baseState, base: undefined, rename: undefined, ownName: renameValue.trim() }); return; }
         if (d) window.location.href = d.href;
       },
-      closeDialog: () => this.setState({ state: baseState, base: undefined, rename: undefined })
+      closeDialog: () => this.setState({ state: baseState, base: undefined, rename: undefined, granular: undefined })
     };
   }
 }

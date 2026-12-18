@@ -17,7 +17,7 @@ export function CreateFamilyPage() {
   const useCases = useFamilyUseCases();
   const session = useSessionProvider();
   const navigate = useNavigate();
-  const left = leftFamilyName(useQueryClient());
+  const left = leftFamilyName(useQueryClient(), context.data);
   const [name, setName] = useState<string | null>(null);
   const create = useAction(useCases.createFamily, (created, client) => enterFamily(client, created, normalizeName(name ?? '')));
   const [signingOut, setSigningOut] = useState(false);

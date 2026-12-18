@@ -103,6 +103,17 @@ const whileSettling = (client: QueryClient) => {
   };
 };
 
+/**
+ * A command refused because the viewer is no longer a member (removed by an administrator while the app was open): the
+ * context is read again, as every screen does when it opens, and with no family in it the screens go to "Criar sua
+ * família", which says which family it was (RF-IDF-FAMILIA-006 C01). Not while the read models catch up with a command
+ * of this visit (`whileSettling`).
+ */
+const lostAccess = (client: QueryClient, error: unknown): void => {
+  if (problemCode(error) !== 'not-a-family-member' || Date.now() < (settlingUntil.get(client) ?? 0)) return;
+  void client.invalidateQueries({ queryKey: familyKeys.context });
+};
+
 export function useFamilySummary(familyId: string | undefined) {
   const { queries } = useFamilyUseCases();
   const client = useQueryClient();
@@ -354,6 +365,7 @@ export function useAction<A extends unknown[], R>(
         return { ok: true, value: result };
       } catch (caught) {
         setError(caught);
+        lostAccess(client, caught);
         return { ok: false, error: caught };
       } finally {
         setBusy(false);
@@ -383,12 +395,14 @@ export const forgetFamily = (client: QueryClient, leftFamilyName: string): void 
 export const enterFamily = (client: QueryClient, created: { readonly familyId: string; readonly memberId: string }, name: string): void => {
   client.removeQueries({ queryKey: LEFT_FAMILY });
   client.setQueryData<MyContext>(familyKeys.context, (old) =>
-    old ? { ...old, family: { familyId: created.familyId, name, memberId: created.memberId, kind: 'adult', role: 'admin' }, guardianOf: [] } : old,
+    old ? { ...old, removedFromFamilyName: undefined, family: { familyId: created.familyId, name, memberId: created.memberId, kind: 'adult', role: 'admin' }, guardianOf: [] } : old,
   );
   expectFamily(client, created.familyId);
 };
 
-export const leftFamilyName = (client: QueryClient): string | undefined => client.getQueryData<string>(LEFT_FAMILY);
+/** The family the person is no longer in: the one just left here, or the one someone else removed them from. */
+export const leftFamilyName = (client: QueryClient, context: MyContext | undefined): string | undefined =>
+  client.getQueryData<string>(LEFT_FAMILY) ?? context?.removedFromFamilyName;
 
 /**
  * A member's new display name, written into the profile and the member list right after CMD-UpdateMemberProfile

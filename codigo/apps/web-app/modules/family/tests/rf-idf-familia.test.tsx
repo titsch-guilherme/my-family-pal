@@ -312,6 +312,48 @@ describe('RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção', () => {
     fireEvent.click(within(box).getByRole('button', { name: 'Remover da família' }));
     await waitFor(() => expect(member(state, 'm-marina1')).toBeUndefined());
   });
+
+  /** Guilherme removes Marina on his own device; `state` then belongs to Marina's. */
+  const marinaRemoved = async (state: ReturnType<typeof createFakeState>) => {
+    const viewer = state.currentUserId;
+    state.currentUserId = 'u-guilherme';
+    await createFakeFamilyGateway(state).removeMember('f-1', 'm-marina1');
+    state.currentUserId = viewer;
+  };
+  const NOTICE = 'Você não faz mais parte da família Família de Guilherme.';
+
+  it('[RF-IDF-FAMILIA-006] C01 na abertura do app, quem foi removido vê o aviso e "Criar sua família"', async () => {
+    const state = createFakeState(() => NOW);
+    state.currentUserId = 'u-marina';
+    await marinaRemoved(state);
+    await renderFamily('/family', { state });
+    expect(await screen.findByText(NOTICE)).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Criar sua família' })).toBeTruthy();
+  });
+
+  it('[RF-IDF-FAMILIA-006] C01 na próxima ação, com o app já aberto na lista, quem foi removido vê o aviso', async () => {
+    const { state } = await renderFamily('/family', { as: 'u-marina' });
+    await screen.findByText('Marina (você)');
+    await marinaRemoved(state);
+    fireEvent.click((await screen.findAllByRole('button', { name: 'Atualizar' }))[0]!);
+    expect(await screen.findByText(NOTICE)).toBeTruthy();
+    expect(screen.queryByText('Você não tem acesso a esta família')).toBeNull();
+  });
+
+  it('[RF-IDF-FAMILIA-006] C01 na próxima ação, com o próprio perfil aberto, quem foi removido vê o aviso', async () => {
+    const { state } = await renderFamily('/family/members/m-marina1', { as: 'u-marina' });
+    const leaveButton = await button('Sair da família');
+    await marinaRemoved(state);
+    fireEvent.click(leaveButton);
+    fireEvent.click(within(await dialog()).getByRole('button', { name: 'Sair da família' }));
+    expect(await screen.findByText(NOTICE)).toBeTruthy();
+  });
+
+  it('[RF-IDF-FAMILIA-006] C01 quem nunca foi removido não vê o aviso', async () => {
+    await renderFamily('/family/create', { as: 'u-casey' });
+    expect(await screen.findByRole('heading', { name: 'Criar sua família' })).toBeTruthy();
+    expect(screen.queryByText(/Você não faz mais parte/)).toBeNull();
+  });
 });
 
 describe('RF-IDF-FAMILIA-008 Sair da família', () => {

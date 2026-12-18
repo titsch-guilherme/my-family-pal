@@ -55,6 +55,8 @@ export interface MyContext {
     readonly kind: 'adult' | 'dependent';
     readonly role: MemberRole | null;
   } | null;
+  /** Only for who was removed from a family by someone else and has none now (RF-IDF-FAMILIA-006 C01). */
+  readonly removedFromFamilyName?: string;
   readonly guardianOf: ReadonlyArray<string>;
   readonly termsAcceptedVersion: string | null;
   readonly termsAcceptedAt: string | null;
@@ -105,6 +107,7 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
         family && member
           ? { familyId: family.familyId, name: family.name, memberId: member.memberId, kind: member.kind, role: roleOf(member) }
           : null,
+      ...(!member && user.removedFromFamilyName ? { removedFromFamilyName: user.removedFromFamilyName } : {}),
       guardianOf:
         family && member && isActiveAdult(member)
           ? family.members.filter((m) => m.kind === 'dependent' && m.status === 'active').map((m) => m.memberId)
