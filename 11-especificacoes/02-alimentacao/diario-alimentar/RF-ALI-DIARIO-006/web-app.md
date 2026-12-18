@@ -7,7 +7,7 @@ rf: RF-ALI-DIARIO-006
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 01264ef1596b374f
+base: 86f0711aebb54be2
 atualizado: 2026-12-18
 ---
 
@@ -60,10 +60,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|---|---|
 | Diario | compact | TabBar (inferior) (3 estado(s) diferem) | 1 | 2 colunas | botão de largura total | o próprio |
 | Diario | medium | NavigationRail | 1 | 3 colunas | botão alinhado ao fim | o próprio |
-| Diario | expanded | NavigationRail (3 estado(s) diferem) | 2 (lado a lado) | 2 colunas | botão alinhado ao fim | o próprio |
-| Diario | large | rail expandido (gaveta) (3 estado(s) diferem) | 2 (lado a lado) | 2 colunas | botão alinhado ao fim | o próprio |
-
-- Diario: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+| Diario | expanded | NavigationRail (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | botão alinhado ao fim | o próprio |
+| Diario | large | rail expandido (gaveta) (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -196,6 +194,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
 - **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
 - **DEC-740** (2026-12-18): (Faixa DEC-740 a DEC-759 da thread de alimentação.) **Protótipos do 02 ajustados no lugar da exceção do portão (r16).** Palavras dele: "Vamos ajustar os protótipo e os screenshots" e "r16 aprovado". Quatro escolhas: (1) o detalhe do alimento (Alimentos e Adicionar alimento) mostra o aviso de restrição com o texto `n…
+- **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -243,7 +242,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-DIARIO-007` | `222a23a6b75f66c1` |
 | Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `1e5d8a306cb5c3dd` |
 | Contrato | `codigo/contratos/nutrition/events/DiaryEntriesLogged.v1.json` | `8438bf70eb8ab719` |
-| Tela | `alimentacao/Diario` | `097654860d630e03` |
+| Tela | `alimentacao/Diario` | `4f03bd4aa9b6c710` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -287,3 +286,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Diario` (2a95ceda→9ec41da8) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Diario` (9ec41da8→09765486) |
+| 2026-12-18 | base alterada | Tela `alimentacao/Diario` (09765486→4f03bd4a) |

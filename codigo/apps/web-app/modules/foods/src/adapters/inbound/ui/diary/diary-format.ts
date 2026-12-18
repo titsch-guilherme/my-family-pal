@@ -52,7 +52,9 @@ function plural(name: string): string {
 /** Name of the measure of an entry: the custom name, a kind ("fatia") or a universal one ("g", "xícara"). */
 export function measureLabel(measureName: string | undefined, quantity: number | undefined): string {
   if (!measureName) return '';
-  const many = quantity !== undefined && quantity !== 1;
+  // The language decides where the plural starts: 2 in pt-BR ("1,5 porção", RF-ALI-DIARIO-005 C01; DIV-215), anything
+  // but 1 in en-US ("1.5 servings").
+  const many = quantity !== undefined && new Intl.PluralRules(lang()).select(quantity) !== 'one';
   if (measureName === 'serving') return many ? lower(t.nutrition.servings) : t.nutrition.serving;
   const kind = MEASURE_KINDS.find((k) => k.id === measureName);
   if (kind) {
@@ -91,10 +93,8 @@ export function warningNote(entryName: string, code: string, memberName: string)
   return `${entryName}: ${warningText(code, memberName)}.`;
 }
 
-/** "1,5 porções · Planejado" of a planned meal on a future day. */
 /** "1,25 porção" of the menu strip and the snackbar. */
 export const plannedPortion = (portion: number) => `${num(portion, 2)} ${measureLabel('serving', portion)}`;
-export const plannedMeta = (portion: number) => `${num(portion, 2)} ${measureLabel('serving', portion)} · ${t.diary.planned}`;
 
 export interface SummaryNumbers {
   readonly target: number | null;

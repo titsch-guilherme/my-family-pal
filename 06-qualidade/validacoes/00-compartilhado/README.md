@@ -3,7 +3,7 @@ id: VAL-MOD-APP
 status: rascunho
 deriva_de: [01-requisitos-funcionais/00-compartilhado, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # Validações — 00-compartilhado
@@ -36,7 +36,7 @@ Registros: 18 de 18 RFs; a revalidar: 16.
 | RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | automatizado ⚠ revalidar (4 artefato(s)) | 27/27 | E6 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-007.md](navegacao-principal/RF-APP-NAV-007.md) |
 | RF-APP-NAV-008 | Mesma navegação para o dependente | automatizado ⚠ revalidar (4 artefato(s)) | 6/6 | E4 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-008.md](navegacao-principal/RF-APP-NAV-008.md) |
 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | automatizado ⚠ revalidar (4 artefato(s)) | 10/10 | E5 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-009.md](navegacao-principal/RF-APP-NAV-009.md) |
-| RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | automatizado ⚠ revalidar (4 artefato(s)) | 32/32 | E7 2026-12-17 `c851fd8` Local (JVM, Gradle): passou | [RF-APP-NAV-010.md](navegacao-principal/RF-APP-NAV-010.md) |
+| RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | automatizado ⚠ revalidar (4 artefato(s)) | 32/32 | E9 2026-12-18 `7b10e03` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-010.md](navegacao-principal/RF-APP-NAV-010.md) |
 
 ### `teclado-e-folhas`
 

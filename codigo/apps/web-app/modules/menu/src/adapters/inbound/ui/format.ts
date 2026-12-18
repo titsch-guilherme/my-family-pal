@@ -53,7 +53,8 @@ export function relativeDay(date: string, today: string): string | null {
 }
 
 export const servingText = (servings: number) => num(servings);
-export const servingUnit = (servings: number) => (servings === 1 ? t.nutrition.serving : t.nutrition.servings);
+// The language decides where the plural starts: 2 in pt-BR ("1,5 porção"; DIV-215), anything but 1 in en-US.
+export const servingUnit = (servings: number) => (new Intl.PluralRules(uiLocale()).select(servings) === 'one' ? t.nutrition.serving : t.nutrition.servings);
 
 /** The bar of the meal card: share of the calories of protein, carbs and fat (as the prototype's aria-label). */
 export function macroShares(m: Macros): { readonly macros: Macro[]; readonly label: string } {

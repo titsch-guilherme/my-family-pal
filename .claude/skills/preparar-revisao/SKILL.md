@@ -21,7 +21,7 @@ Origem: atritos A7, A8, A9 e A11 da [análise de 2026-12-11](../../../08-governa
    Confira que a URL responde 200 e anote o PID.
 4. **Standalone** (para abrir sem servidor, mandar para outra máquina ou guardar): `empacotar_standalone.py` de `10-revisoes-de-requisitos/_ferramentas`, quando existir na branch (veio no PR 32). Gere ao lado do HTML original, em `_local/` quando houver mídia.
 5. **Responder** em uma mensagem curta:
-   - caminho absoluto do arquivo (`/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/<nome>/...`);
+   - caminho absoluto do arquivo (`<clone>/.claude/worktrees/<nome>/...`, com o `<clone>` da máquina);
    - URL `http://localhost:<porta>/...` (protótipos só carregam pelo servidor);
    - caminho do standalone, se gerou;
    - quantos itens pedem decisão e quais (ex.: "6: 5 telas e o catálogo de textos");

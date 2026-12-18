@@ -4,7 +4,7 @@
   "sha": "0d8c8a972",
   "itens": {
     "TELA:DadosEConexao": "025b2951c1eb445e",
-    "TELA:NavegacaoPrincipal": "e78f982bd0cc4fa4",
+    "TELA:NavegacaoPrincipal": "bf43d4fabbc0bb42",
     "TELA:TecladoEFolhas": "5d77bc65d6cc0df2",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
@@ -128,7 +128,7 @@
     "TEXTO:shell.notFoundTitle": "03946c4a9bb01e42",
     "TEXTO:shell.signInFailedTitle": "27c3f2efcd998858",
     "DADOS": "fd09a2f14cc0e8fd",
-    "ROTEIRO": "644c53d59fbde5e5"
+    "ROTEIRO": "f6ea4d9372050b28"
   },
   "mudancas": [
     {
@@ -202,6 +202,33 @@
       "sha": "26244b6e5",
       "de": "9e9b184bba5d00df",
       "para": "3fce05e8f10c4ce2"
+    },
+    {
+      "item": "TELA:NavegacaoPrincipal",
+      "classe": "mecanica",
+      "ref": "DIV-331",
+      "em": "2026-12-18T12:54:29",
+      "sha": "be9b39bcd",
+      "de": "e78f982bd0cc4fa4",
+      "para": "0c88321935ee3ee5"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-331",
+      "em": "2026-12-18T12:54:30",
+      "sha": "be9b39bcd",
+      "de": "644c53d59fbde5e5",
+      "para": "f6ea4d9372050b28"
+    },
+    {
+      "item": "TELA:NavegacaoPrincipal",
+      "classe": "mecanica",
+      "ref": "DIV-331",
+      "em": "2026-12-18T14:46:43",
+      "sha": "1e483e05a",
+      "de": "0c88321935ee3ee5",
+      "para": "bf43d4fabbc0bb42"
     }
   ]
 }

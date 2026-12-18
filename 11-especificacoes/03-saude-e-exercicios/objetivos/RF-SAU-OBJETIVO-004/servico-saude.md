@@ -7,8 +7,8 @@ rf: RF-SAU-OBJETIVO-004
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: c52d2c9086e30b17
-atualizado: 2026-12-12
+base: cca4b657dc4b0611
+atualizado: 2026-12-18
 ---
 
 # RF-SAU-OBJETIVO-004 · servico-saude — Editar objetivo
@@ -87,7 +87,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-OBJETIVO-002` | `aa107af6e4c94add` |
 | RN | `RN-SAU-OBJETIVO-006` | `0964cbb296bf884d` |
 | Contrato | `codigo/contratos/health/commands/UpdateGoal.v1.json` | `a708c794582bf815` |
-| Contrato | `codigo/contratos/health/events/GoalUpdated.v1.json` | `7c24eb80186835d7` |
+| Contrato | `codigo/contratos/health/events/GoalUpdated.v1.json` | `d702f34616478f4c` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -104,3 +104,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/events/GoalUpdated.v1.json` (5eb77109→7c24eb80) |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/UpdateGoal.v1.json` (14b73bd7→a708c794) |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-18 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/events/GoalUpdated.v1.json` (7c24eb80→d702f346) |
+| 2026-12-18 | status a atualizar → implementada |  |

@@ -3,11 +3,16 @@
 # (skill /iniciar-trabalho, AGENTS.md section 7, rule 14). Read-only.
 # Usage: sh 07-devops/ci-cd/_ferramentas/verificar_ambiente.sh [android|ios|web|servicos|docs]...
 #        sh 07-devops/ci-cd/_ferramentas/verificar_ambiente.sh --sessao   (SessionStart hook in .claude/settings.json)
-MAIN_CLONE="/Users/jessicatitschkoski/projects/my-family-pal"
+# One main clone per Mac (DEC-790): the MacBook Pro (default) and the MacBook Air. The first one present here wins.
+MAIN_CLONE=""
+for c in /Users/gcastro/projects/my-family-pal /Users/jessicatitschkoski/projects/my-family-pal; do
+  [ -d "$c/.git" ] && { MAIN_CLONE="$c"; break; }
+done
+[ -n "$MAIN_CLONE" ] || MAIN_CLONE="/Users/gcastro/projects/my-family-pal"
 TOOLS_DIR="$HOME/projects/.mfp-tools"
 fail=0
 
-# --sessao: one short warning when a session opens on the owner's Mac outside the main clone. Silent everywhere
+# --sessao: one short warning when a session opens on one of the owner's Macs outside that Mac's main clone. Silent everywhere
 # else (cloud sessions, the main clone and its worktrees), so the hook adds nothing to a session that is in place.
 if [ "$1" = "--sessao" ]; then
   [ -d "$MAIN_CLONE/.git" ] || exit 0

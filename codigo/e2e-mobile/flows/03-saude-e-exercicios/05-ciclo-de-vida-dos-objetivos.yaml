@@ -1,0 +1,327 @@
+appId: ${APP_ID}
+name: "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 05 — Ciclo de vida dos objetivos (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de teste
+# vazia cria e exclui um objetivo de cintura; depois cria um objetivo de peso com prazo, registra com data futura e com
+# data antiga, passa do alvo e arquiva o objetivo a partir do aviso de excluir com histórico. Nada é
+# simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-OBJETIVO-002  · C02 Medida corporal
+#   RF-SAU-OBJETIVO-003  · C02 Alvo ultrapassado; C03 Prazo
+#   RF-SAU-OBJETIVO-004  · C02 Tipo e unidade
+#   RF-SAU-OBJETIVO-005  · C01 Alvo atingido; C02 Arquivar
+#   RF-SAU-OBJETIVO-006  · C01 Objetivo sem registros além do inicial; C02 Objetivo com histórico
+#   RF-SAU-PROGRESSO-001 · C02 Data futura; C04 Registro em data anterior; C05 Alvo atingido
+#   RF-SAU-PROGRESSO-002 · C03 Poucos dados
+#   RF-SAU-PROGRESSO-004 · C02 Registro inicial
+# Fora desta lista: mudar o alvo, corrigir e excluir um registro, porque o detalhe continua com o valor de antes depois de salvar
+# (DIV-225), e reativar, porque depois de reativar o único arquivado Objetivos fica na vista de Arquivados, vazia e sem
+# as abas (DIV-226).
+#
+# Datas: o seletor abre no modo de calendário; "Usar o modo de entrada de texto" aceita DDMMAAAA, e as datas são
+# calculadas a partir de hoje.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Bia Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Objetivos"
+    timeout: 30000
+- tapOn: "Objetivos"
+- extendedWaitUntil:
+    visible: "Criar o primeiro objetivo"
+    timeout: 30000
+
+# Cintura 96 → 86 cm cria "Reduzir a cintura para 86 cm" (OBJETIVO-002 C02); com só a partida, excluir pede só uma
+# confirmação simples, e o objetivo e o registro de partida somem: a Cintura, que estava em Medidas, sai de lá
+# (OBJETIVO-006 C01).
+- tapOn: "Criar o primeiro objetivo"
+- tapOn: "Medida corporal"
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "PASSO 2 DE 3.*"
+    timeout: 5000
+- tapOn: "Cintura"
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "PASSO 3 DE 3.*"
+    timeout: 5000
+- tapOn: "Valor de partida, cm"
+- inputText: "96"
+- tapOn: "Alvo, cm"
+- inputText: "86"
+- hideKeyboard
+- assertVisible: "Reduzir 10 cm."
+- assertVisible: "Reduzir a cintura para 86 cm"
+- tapOn: "Criar objetivo"
+- extendedWaitUntil:
+    visible: "Cintura · sem prazo"
+    timeout: 20000
+- assertVisible: "Reduzir a cintura para 86 cm: 0% concluído"
+- tapOn: "Medidas"
+- extendedWaitUntil:
+    visible: "Cintura"
+    timeout: 20000
+- assertVisible:
+    text: "96,0 cm"
+    rightOf: "Cintura"
+- tapOn: "Objetivos"
+- tapOn: "Cintura · sem prazo"
+- tapOn: "Mais ações"
+- tapOn: "Excluir"
+- extendedWaitUntil:
+    visible: "Excluir “Reduzir a cintura para 86 cm”?"
+    timeout: 10000
+- assertVisible: "O objetivo só tem o registro de partida, que também será apagado."
+- assertNotVisible: "Entendo que .*"
+- tapOn: "Excluir"
+- extendedWaitUntil:
+    visible: "Nenhum objetivo ainda"
+    timeout: 20000
+- tapOn: "Medidas"
+- extendedWaitUntil:
+    visible: "Registrar medida"
+    timeout: 20000
+- assertNotVisible: "Cintura"
+- assertNotVisible: "96,0 cm"
+- tapOn: "Objetivos"
+- extendedWaitUntil:
+    visible: "Nenhum objetivo ainda"
+    timeout: 20000
+
+# Peso 86 → 78 kg com prazo daqui a 90 dias: o objetivo mostra o prazo e "faltam 90 dias" (OBJETIVO-003 C03). Com só o
+# registro de partida, o gráfico tem um ponto e pede mais registros (PROGRESSO-002 C03).
+- tapOn: "Criar o primeiro objetivo"
+- extendedWaitUntil:
+    visible: "PASSO 1 DE 3.*"
+    timeout: 20000
+- tapOn: "Peso corporal"
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "PASSO 3 DE 3.*"
+    timeout: 5000
+- tapOn: "Valor de partida, kg"
+- inputText: "86"
+- tapOn: "Alvo, kg"
+- inputText: "78"
+- hideKeyboard
+- tapOn: "Prazo, "
+- tapOn: "Usar o modo de entrada de texto"
+- evalScript: ${var d = new Date(); d.setDate(d.getDate() + 90); var m = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']; output.prazo = ('0' + d.getDate()).slice(-2) + ('0' + (d.getMonth() + 1)).slice(-2) + d.getFullYear(); output.prazoCurto = d.getDate() + ' ' + m[d.getMonth()]}
+- inputText: ${output.prazo}
+- tapOn: "OK"
+- assertVisible: "Prazo, ${output.prazoCurto} .*"
+- tapOn: "Criar objetivo"
+- extendedWaitUntil:
+    visible: "Peso · prazo ${output.prazoCurto}"
+    timeout: 20000
+- tapOn: "Peso · prazo ${output.prazoCurto}"
+- extendedWaitUntil:
+    visible: "faltam 90 dias"
+    timeout: 20000
+- assertVisible:
+    text: "${output.prazoCurto}"
+    childOf:
+      containsChild: "Prazo"
+- assertVisible: "Peso: um registro, 86,0 kg em .*"
+- assertVisible: "Registre mais valores para ver a evolução"
+
+# Amanhã é recusado com "A data não pode ser no futuro." e nada é salvo (PROGRESSO-001 C02).
+- tapOn: "Registrar peso"
+- tapOn: "Peso, kg"
+- inputText: "85"
+- hideKeyboard
+- tapOn: "Data, .*"
+- tapOn: "Usar o modo de entrada de texto"
+- eraseText: 12
+- inputText: ${var d = new Date(); d.setDate(d.getDate() + 1); ('0' + d.getDate()).slice(-2) + ('0' + (d.getMonth() + 1)).slice(-2) + d.getFullYear()}
+- tapOn: "OK"
+- assertVisible: "A data não pode ser no futuro."
+- tapOn: "Salvar registro"
+- assertVisible: "A data não pode ser no futuro."
+- assertVisible: "Salvar registro"
+
+# Com a partida três semanas atrás e 84 kg hoje, um registro de duas semanas atrás entra entre os dois, e o atual
+# continua 84,0 kg (PROGRESSO-001 C04).
+- tapOn: "Fechar"
+- tapOn:
+    text: "Descartar"
+    optional: true
+- assertNotVisible: "Salvar registro"
+- scrollUntilVisible:
+    element: ".* · valor de partida"
+    direction: DOWN
+- tapOn: ".* · valor de partida"
+- extendedWaitUntil:
+    visible: "Partida do objetivo · .*"
+    timeout: 10000
+- tapOn: "Data, .*"
+- tapOn: "Usar o modo de entrada de texto"
+- eraseText: 12
+- inputText: ${var d = new Date(); d.setDate(d.getDate() - 21); ('0' + d.getDate()).slice(-2) + ('0' + (d.getMonth() + 1)).slice(-2) + d.getFullYear()}
+- tapOn: "OK"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    notVisible: "Partida do objetivo · .*"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Registrar peso"
+    direction: DOWN
+- tapOn: "Registrar peso"
+- tapOn: "Peso, kg"
+- inputText: "84"
+- hideKeyboard
+- waitForAnimationToEnd
+- repeat:
+    times: 2
+    while:
+      visible: "Salvar registro"
+    commands:
+      - tapOn: "Salvar registro"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Chegar a 78 kg: 25% concluído"
+    timeout: 20000
+- tapOn: "Registrar peso"
+- tapOn: "Peso, kg"
+- inputText: "85"
+- hideKeyboard
+- tapOn: "Data, .*"
+- tapOn: "Usar o modo de entrada de texto"
+- eraseText: 12
+- evalScript: ${var d = new Date(); d.setDate(d.getDate() - 14); var m = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']; output.antigo = ('0' + d.getDate()).slice(-2) + ('0' + (d.getMonth() + 1)).slice(-2) + d.getFullYear(); output.antigoCurto = d.getDate() + ' ' + m[d.getMonth()]}
+- inputText: ${output.antigo}
+- tapOn: "OK"
+- assertVisible: "Data, ${output.antigoCurto} .*"
+- tapOn: "Salvar registro"
+- extendedWaitUntil:
+    visible: "Peso: de 86,0 kg em .* a 84,0 kg em .*; alvo 78,0 kg"
+    timeout: 20000
+- assertVisible:
+    text: "84,0 kg"
+    childOf:
+      containsChild: "Atual"
+- assertVisible: "Chegar a 78 kg: 25% concluído"
+- scrollUntilVisible:
+    element: ".* · partida do objetivo"
+    direction: DOWN
+- assertVisible:
+    text: "85,0 kg"
+    below:
+      text: "84,0 kg"
+      below: "Registros"
+    above: ".* · partida do objetivo"
+- scrollUntilVisible:
+    element: "Atual"
+    direction: UP
+
+# 77,5 kg passa do alvo: 100% concluído e "Você chegou a 78 kg!" com "Concluir objetivo"; com "Agora não" ele continua
+# ativo (OBJETIVO-003 C02, OBJETIVO-005 C01, PROGRESSO-001 C05).
+- tapOn: "Registrar peso"
+- tapOn: "Peso, kg"
+- inputText: "77,5"
+- hideKeyboard
+- waitForAnimationToEnd
+# Um toque só: o aviso abre sobre a folha, e um segundo toque cairia nele.
+- tapOn: "Salvar registro"
+- extendedWaitUntil:
+    visible: "Você chegou a 78 kg!"
+    timeout: 20000
+- assertVisible: "“Chegar a 78 kg” atingiu o alvo. Quer concluir o objetivo? Ele continua com o histórico em Concluídos."
+- assertVisible: "Concluir objetivo"
+- tapOn: "Agora não"
+- assertVisible: "Chegar a 78 kg: 100% concluído"
+- assertVisible:
+    text: "77,5 kg"
+    childOf:
+      containsChild: "Atual"
+
+# Editar: alvo, prazo e nome mudam; a partida fica travada, e não há tipo nem unidade para trocar (OBJETIVO-004 C02).
+- tapOn: "Mais ações"
+- tapOn: "Editar nome, alvo ou prazo"
+- extendedWaitUntil:
+    visible: "Editar objetivo"
+    timeout: 10000
+- assertVisible:
+    text: "86,0 kg"
+    enabled: false
+- assertVisible: "Para corrigir, edite o primeiro registro no histórico."
+- assertVisible: "Alvo, kg"
+- assertNotVisible: "Peso corporal"
+- assertNotVisible: "Medida corporal"
+- assertNotVisible: "Unidade"
+- tapOn: "Voltar"
+
+# A partida não se exclui: a folha explica e não tem "Excluir registro" (PROGRESSO-004 C02).
+- scrollUntilVisible:
+    element: ".* · partida do objetivo"
+    direction: DOWN
+- tapOn: ".* · partida do objetivo"
+- extendedWaitUntil:
+    visible: "Este é o registro de partida de “Chegar a 78 kg”. Dá para corrigir o valor ou a data; para apagá-lo, exclua o objetivo."
+    timeout: 10000
+- assertNotVisible: "Excluir registro"
+- tapOn: "Fechar"
+
+# Excluir com histórico avisa quantos registros vão junto, oferece arquivar e pede a confirmação marcada; arquivado,
+# ele sai dos Ativos e fica em Arquivados com o histórico (OBJETIVO-006 C02, OBJETIVO-005 C02).
+- scrollUntilVisible:
+    element: "Mais ações"
+    direction: UP
+- tapOn: "Mais ações"
+- tapOn: "Excluir"
+- extendedWaitUntil:
+    visible: "Excluir “Chegar a 78 kg”?"
+    timeout: 10000
+- assertVisible: "Os 4 registros de peso deste objetivo também serão apagados, e isso não pode ser desfeito. Se quiser só tirar da lista, arquive."
+- assertVisible: "Entendo que os 4 registros serão apagados"
+- tapOn: "Excluir"
+- assertVisible: "Excluir “Chegar a 78 kg”?"
+- tapOn: "Arquivar"
+- tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: "Arquivados"
+    timeout: 20000
+- assertNotVisible: "Peso · prazo .*"
+- tapOn: "Arquivados"
+- extendedWaitUntil:
+    visible: "Peso · arquivado em .*"
+    timeout: 20000
+- assertVisible: "Chegar a 78 kg: 100% concluído"
+- assertVisible: "Objetivos arquivados guardam o histórico. Abra um para reativar."
+- tapOn: "Peso · arquivado em .*"
+- extendedWaitUntil:
+    visible: "Objetivo · peso"
+    timeout: 20000
+- scrollUntilVisible:
+    element: ".* · partida do objetivo"
+    direction: DOWN
+- assertVisible:
+    text: "77,5 kg"
+    below: "Registros"

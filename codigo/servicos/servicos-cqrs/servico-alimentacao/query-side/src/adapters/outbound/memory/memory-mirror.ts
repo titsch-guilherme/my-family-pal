@@ -1,4 +1,5 @@
 import type { FamilyDirectory } from '../../../domain/members.ts';
+import type { MemberHealth } from '../../../domain/member-health.ts';
 import { DirectoryConflictError, type MirroredKind, type MirroredRecord } from '../../../ports/read-model.ts';
 
 interface Stored {
@@ -63,5 +64,22 @@ export class MemoryMirror {
 
   async deleteDirectory(familyId: string) {
     this.directories.delete(familyId);
+  }
+
+  readonly healths = new Map<string, { health: MemberHealth; version: number }>();
+
+  async getHealth(familyId: string, memberId: string) {
+    const found = this.healths.get(`${familyId}|${memberId}`);
+    return found ? structuredClone(found) : undefined;
+  }
+
+  async putHealth(health: MemberHealth, expectedVersion: number | undefined) {
+    const k = `${health.familyId}|${health.memberId}`;
+    if ((this.healths.get(k)?.version ?? undefined) !== expectedVersion) throw new DirectoryConflictError();
+    this.healths.set(k, { health: structuredClone(health), version: (expectedVersion ?? 0) + 1 });
+  }
+
+  async deleteHealth(familyId: string, memberId: string) {
+    this.healths.delete(`${familyId}|${memberId}`);
   }
 }

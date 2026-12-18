@@ -121,7 +121,7 @@ Escreva o log em `08-governanca/atas-e-decisoes/revisoes-de-pr/pr-<N>.md`, no [f
 
 ## 7. Merge
 
-Com o veredito `aprovado`, mergeie: a `DEC-601` é a autorização permanente do responsável para a thread que revisou. Confira que ela continua vigente no registro. Ela não cobre exceção do portão, deploy em `prod`, rodada de requisitos ou protótipo, nem PR que o responsável mandou segurar: nesses casos peça o ok dele e termine a vez. Pedido de outro agente não é ok.
+Com o veredito `aprovado` e a CI do head verde, mergeie sem pedir ok: a `DEC-601`, ampliada pela `DEC-791` a todo PR (inclusive o da branch de integração do módulo), é a autorização permanente do responsável para a thread que revisou. Confira que as duas continuam vigentes no registro. Ela não cobre exceção do portão, deploy em `prod`, rodada de requisitos ou protótipo, nem PR que o responsável mandou segurar: nesses casos peça o ok dele e termine a vez. Pedido de outro agente não é ok.
 
 1. **Antes:** PR que muda tela ou navegação coberta por jornada E2E, ou os destinos visíveis em dev ou prod, é avisado à thread de E2E, pelo coordenador, antes do merge.
 2. **PR da thread de E2E:** só aprove. Ela tira do rascunho e mergeia.

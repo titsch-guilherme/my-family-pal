@@ -15,7 +15,8 @@
       "queryPort": 4121,
       "subscriptions": [
         { "eventTypePrefix": "mfp.nutrition.", "consumer": "servico-alimentacao" },
-        { "eventTypePrefix": "mfp.family.", "consumer": "servico-alimentacao" }
+        { "eventTypePrefix": "mfp.family.", "consumer": "servico-alimentacao" },
+        { "eventTypePrefix": "mfp.health.", "consumer": "servico-alimentacao" }
       ]
     },
     {

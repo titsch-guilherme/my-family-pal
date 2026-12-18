@@ -1930,6 +1930,9 @@
        "texto": "Adicionar",
        "exato": true
       }
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -1990,6 +1993,9 @@
     "passos": [
      {
       "clicar": "Requeijão, 1 colher de sopa"
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -2026,6 +2032,18 @@
      },
      {
       "clicar": "Alterar quantidade, medida ou refeição"
+     },
+     {
+      "preencher": {
+       "campo": "Quantidade",
+       "valor": "2"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -2067,6 +2085,9 @@
      },
      {
       "esperar": "Desfazer"
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -2102,6 +2123,9 @@
      },
      {
       "pausa": 800
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -2134,7 +2158,13 @@
     "rota": "diary",
     "passos": [
      {
-      "clicar": "Copiar de outro dia"
+      "clicar": {
+       "texto": "Copiar de outro dia",
+       "indice": 2
+      }
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -2166,13 +2196,19 @@
     "rota": "diary",
     "passos": [
      {
-      "clicar": "Copiar de outro dia"
+      "clicar": {
+       "texto": "Copiar de outro dia",
+       "indice": 2
+      }
      },
      {
-      "clicar": "Ontem · Café da manhã"
+      "clicar": "Ontem · Lanche da tarde"
      },
      {
       "pausa": 800
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -2610,7 +2646,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/targets",
+    "rota": "diary/targets/suggest",
     "tamanhos": [
      "compact",
      "medium",
@@ -2637,7 +2673,7 @@
     "ios"
    ],
    "web": {
-    "rota": "diary/targets",
+    "rota": "diary/targets?persona=meta-antiga",
     "tamanhos": [
      "compact",
      "medium",
@@ -2747,9 +2783,12 @@
    "tela": "MetaNutricional",
    "estado": "outroAdulto",
    "rfs": [
-    "RF-ALI-MACRO-003"
+    "RF-ALI-MACRO-003",
+    "RF-ALI-MACRO-012"
    ],
-   "criterios": [],
+   "criterios": [
+    "RF-ALI-MACRO-012:C02"
+   ],
    "descricao": "Meta de outro adulto",
    "plataformas": [
     "web",

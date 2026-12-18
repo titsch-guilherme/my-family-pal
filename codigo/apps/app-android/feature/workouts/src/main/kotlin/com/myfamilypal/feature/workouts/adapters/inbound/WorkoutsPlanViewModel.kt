@@ -21,6 +21,7 @@ import com.myfamilypal.feature.workouts.domain.WorkoutPlan
 import com.myfamilypal.feature.workouts.domain.Workouts
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -112,6 +113,26 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             }
             is MfpResult.Failure -> _state.value = Load.Failed(r.error)
         }
+    }
+
+    /**
+     * After a command that changed a workout: the workout as the command left it shows at once, and the service is read
+     * again, a little longer each time, until the read has it too. The read side catches up a moment after the command,
+     * and a read taken before that showed the previous state, or the one of the command before (DIV-228, against dev).
+     * A read that never catches up in about 10 s is shown as it is.
+     */
+    private suspend fun showUpdated(updated: Workout) {
+        edit { it.copy(overview = it.overview.reordered(updated.id, updated.exercises)) }
+        for (wait in SETTLE_WAITS) {
+            delay(wait)
+            val r = workouts.overview(memberId)
+            if (r is MfpResult.Success && r.value.workouts.firstOrNull { it.id == updated.id }?.exercises == updated.exercises) {
+                val previous = ui?.takeIf { it.overview.member.id == r.value.member.id }
+                if (previous != null) _state.value = Load.Ready(previous.with(r.value))
+                return
+            }
+        }
+        refresh()
     }
 
     private fun edit(change: (PlanUi) -> PlanUi) = _state.update { s -> if (s is Load.Ready) Load.Ready(change(s.value)) else s }
@@ -217,7 +238,15 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     fun setRest(text: String) = editSetsOverlay { it.copy(rest = text) }
     /** The set being edited (the highlighted row; "Aplicar às séries seguintes" copies its load). */
     fun focusSet(index: Int) = editSetsOverlay { it.copy(current = index, focused = true) }
-    fun toggleApply() = editSetsOverlay { it.copy(applyToNext = !it.applyToNext) }
+    /**
+     * "Aplicar às séries seguintes": turning it on copies the load of the set being edited to the following ones at once,
+     * so the load typed before the box was ticked counts too (RF-SAU-TREINO-007, DIV-229).
+     */
+    fun toggleApply() = editSetsOverlay { o ->
+        val on = !o.applyToNext
+        val load = o.loads.getOrNull(o.current)
+        o.copy(applyToNext = on, loads = if (on && load != null) o.loads.mapIndexed { i, l -> if (i > o.current) load else l } else o.loads)
+    }
     fun addSet() = editSetsOverlay { o -> if (o.loads.size >= Workouts.MAX_SETS) o else o.copy(loads = o.loads + o.loads.lastOrNull().orEmpty(), reps = o.reps + o.reps.lastOrNull().orEmpty()) }
     fun removeSet(index: Int) = editSetsOverlay { o -> if (o.loads.size <= 1) o else o.copy(loads = o.loads.filterIndexed { i, _ -> i != index }, reps = o.reps.filterIndexed { i, _ -> i != index }) }
 
@@ -235,9 +264,10 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val rest = parseRest(o.rest) ?: e.restSeconds
         editSetsOverlay { it.copy(saving = true) }
         viewModelScope.launch {
-            if (workouts.updateSets(day.id, e.id, sets, rest) is MfpResult.Success) {
+            val r = workouts.updateSets(day.id, e.id, sets, rest)
+            if (r is MfpResult.Success) {
                 edit { it.copy(overlay = null) }
-                refresh()
+                showUpdated(r.value)
             } else {
                 editSetsOverlay { it.copy(saving = false) }
             }
@@ -311,9 +341,10 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     private fun change(block: suspend (Workout) -> MfpResult<Workout>) {
         val day = ui?.day ?: return
         viewModelScope.launch {
-            if (block(day) is MfpResult.Success) {
+            val r = block(day)
+            if (r is MfpResult.Success) {
                 edit { it.copy(overlay = null) }
-                refresh()
+                showUpdated(r.value)
             }
         }
     }
@@ -433,6 +464,9 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     }
 
     companion object {
+        /** Waits between the reads after a command, about 10 s in all (the same as the goals screens, DIV-225). */
+        val SETTLE_WAITS = listOf(300L, 700L, 1000L, 2000L, 3000L, 3000L)
+
         /** "150" or "22,5" while editing (the field shows what the member types). */
         fun plain(kg: Double): String = if (kg % 1.0 == 0.0) kg.toInt().toString() else kg.toString().replace('.', ',')
 

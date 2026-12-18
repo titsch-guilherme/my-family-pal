@@ -104,8 +104,56 @@ export interface TargetsHistoryItem {
 
 export interface MemberTargets {
   readonly targets: Targets | null;
+  /** RN-ALI-MACRO-016: the weight moved 2 kg or more since the suggested target was calculated. */
   readonly staleSuggestion: boolean;
+  /** Weight used by the suggested target in force and the latest weight record (RF-ALI-MACRO-012). */
+  readonly suggestionWeightKg?: number | null;
+  readonly currentWeightKg?: number | null;
+  /** Target of the active weight goal, for the note of a suggested target ("a partir do objetivo"). */
+  readonly weightGoalTargetKg?: number | null;
   readonly history?: readonly TargetsHistoryItem[];
+}
+
+export type WeightGoal = 'lose' | 'maintain' | 'gain';
+export type ActivityLevel = 'sedentary' | 'light' | 'moderate' | 'active' | 'very_active';
+export type ProfileField = 'weight' | 'height' | 'sex' | 'birthDate';
+
+/** QRY-CalculateSuggestedMacroTargets params: without goal and level, the query only returns `prefill`. */
+export interface SuggestionParams {
+  readonly goal?: WeightGoal;
+  readonly activityLevel?: ActivityLevel;
+  readonly pacePercentPerWeek?: number;
+  readonly restingKcal?: number;
+  readonly weightKg?: number;
+  readonly targetWeightKg?: number;
+  readonly heightCm?: number;
+  readonly sex?: 'male' | 'female';
+  readonly birthDate?: string;
+}
+
+/** What the health area already knows of the member (DEC-744), so the screen asks only the rest (C03). */
+export interface SuggestionPrefill {
+  readonly goal: WeightGoal | null;
+  readonly currentWeightKg: number | null;
+  readonly targetWeightKg: number | null;
+  readonly hasWeightGoal: boolean;
+  readonly activityLevel: ActivityLevel | null;
+  readonly restingKcal: number | null;
+}
+
+export interface Suggestion {
+  readonly suggested?: Targets;
+  readonly explanation?: { readonly bmrKcal: number; readonly factor: number; readonly adjustmentKcal: number; readonly floorApplied: boolean; readonly maintenanceKcal?: number };
+  readonly missingProfile: readonly ProfileField[];
+  readonly prefill?: SuggestionPrefill;
+  readonly problem?: 'target-not-below-current' | 'target-not-above-current' | null;
+}
+
+/** What "Usar esta meta" writes in the health area first (RN-ALI-MACRO-014, -015): only what was missing there. */
+export interface SuggestionHealthWrites {
+  readonly weightKg?: number;
+  readonly weightGoal?: { readonly initialKg: number; readonly targetKg: number };
+  readonly profile?: { readonly heightCm?: number; readonly sex?: 'male' | 'female'; readonly birthDate?: string; readonly activityLevel?: ActivityLevel; readonly restingEnergyKcal?: number };
 }
 
 export interface DietaryRestrictions {

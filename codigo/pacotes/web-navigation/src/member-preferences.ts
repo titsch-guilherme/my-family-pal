@@ -13,10 +13,23 @@ export interface Timed<T> {
   readonly updatedAt: string;
 }
 
+/** App language of the account (RF-IDF-MEMBRO-011, ADR-0082); `null` follows the system (the browser). */
+export type AppLanguage = 'en-US' | 'pt-BR';
+
+/** Units of the account (RF-IDF-MEMBRO-012, ADR-0082): one choice per group; `null` follows the language. */
+export interface UnitChoice {
+  readonly bodyWeight: 'kg' | 'lb';
+  readonly bodyMeasures: 'cm' | 'in';
+  readonly trainingLoad: 'kg' | 'lb';
+  readonly food: 'metric' | 'us';
+}
+
 export interface MemberPreferences {
   readonly navigationOrder?: Timed<readonly string[] | null>;
   readonly homeShortcuts?: Timed<readonly string[] | null>;
   readonly firstStepsDismissed?: Timed<boolean>;
+  readonly language?: Timed<AppLanguage | null>;
+  readonly units?: Timed<UnitChoice | null>;
   /** Dismissed notice keys (`failed-invite:<id>`, `draft-menu:<menuId>`, `no-menu:<weekStart>`). */
   readonly dismissedNotices: readonly { readonly key: string; readonly dismissedAt: string }[];
 }
@@ -25,6 +38,8 @@ export interface PreferencesUpdate {
   readonly navigationOrder?: Timed<readonly string[] | null>;
   readonly homeShortcuts?: Timed<readonly string[] | null>;
   readonly firstStepsDismissed?: Timed<boolean>;
+  readonly language?: Timed<AppLanguage | null>;
+  readonly units?: Timed<UnitChoice | null>;
   readonly notices?: readonly { readonly key: string; readonly dismissed: boolean; readonly updatedAt: string }[];
 }
 
@@ -137,10 +152,14 @@ export function applyUpdate(base: MemberPreferences, update: PreferencesUpdate):
   const navigationOrder = newer(base.navigationOrder, update.navigationOrder);
   const homeShortcuts = newer(base.homeShortcuts, update.homeShortcuts);
   const firstStepsDismissed = newer(base.firstStepsDismissed, update.firstStepsDismissed);
+  const language = newer(base.language, update.language);
+  const units = newer(base.units, update.units);
   return {
     ...(navigationOrder ? { navigationOrder } : {}),
     ...(homeShortcuts ? { homeShortcuts } : {}),
     ...(firstStepsDismissed ? { firstStepsDismissed } : {}),
+    ...(language ? { language } : {}),
+    ...(units ? { units } : {}),
     dismissedNotices: dismissed,
   };
 }
@@ -155,6 +174,8 @@ function joinUpdates(a: PreferencesUpdate | null, b: PreferencesUpdate): Prefere
     ...(b.navigationOrder ? { navigationOrder: b.navigationOrder } : {}),
     ...(b.homeShortcuts ? { homeShortcuts: b.homeShortcuts } : {}),
     ...(b.firstStepsDismissed ? { firstStepsDismissed: b.firstStepsDismissed } : {}),
+    ...(b.language ? { language: b.language } : {}),
+    ...(b.units ? { units: b.units } : {}),
     ...(notices.size ? { notices: [...notices.values()] } : {}),
   };
 }
@@ -205,6 +226,8 @@ export function updateMemberPreferences(change: {
   readonly navigationOrder?: readonly string[] | null;
   readonly homeShortcuts?: readonly string[] | null;
   readonly firstStepsDismissed?: boolean;
+  readonly language?: AppLanguage | null;
+  readonly units?: UnitChoice | null;
   readonly dismissNotice?: string;
   readonly restoreNotice?: string;
 }): void {
@@ -213,6 +236,8 @@ export function updateMemberPreferences(change: {
     ...('navigationOrder' in change ? { navigationOrder: { value: change.navigationOrder ?? null, updatedAt } } : {}),
     ...('homeShortcuts' in change ? { homeShortcuts: { value: change.homeShortcuts ?? null, updatedAt } } : {}),
     ...(change.firstStepsDismissed !== undefined ? { firstStepsDismissed: { value: change.firstStepsDismissed, updatedAt } } : {}),
+    ...('language' in change ? { language: { value: change.language ?? null, updatedAt } } : {}),
+    ...('units' in change ? { units: { value: change.units ?? null, updatedAt } } : {}),
     ...(change.dismissNotice || change.restoreNotice
       ? {
           notices: [
@@ -246,6 +271,8 @@ const toUpdate = (p: MemberPreferences): PreferencesUpdate => ({
   ...(p.navigationOrder ? { navigationOrder: p.navigationOrder } : {}),
   ...(p.homeShortcuts ? { homeShortcuts: p.homeShortcuts } : {}),
   ...(p.firstStepsDismissed ? { firstStepsDismissed: p.firstStepsDismissed } : {}),
+  ...(p.language ? { language: p.language } : {}),
+  ...(p.units ? { units: p.units } : {}),
   ...(p.dismissedNotices.length ? { notices: p.dismissedNotices.map((n) => ({ key: n.key, dismissed: true, updatedAt: n.dismissedAt })) } : {}),
 });
 

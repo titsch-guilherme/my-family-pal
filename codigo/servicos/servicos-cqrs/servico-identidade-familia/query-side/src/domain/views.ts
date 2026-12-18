@@ -66,6 +66,15 @@ export interface PreferencesView {
   readonly navigationOrder?: TimedView<ReadonlyArray<string> | null> | undefined;
   readonly homeShortcuts?: TimedView<ReadonlyArray<string> | null> | undefined;
   readonly firstStepsDismissed?: TimedView<boolean> | undefined;
+  readonly language?: TimedView<'en-US' | 'pt-BR' | null> | undefined;
+  readonly units?:
+    | TimedView<{
+        readonly bodyWeight: 'kg' | 'lb';
+        readonly bodyMeasures: 'cm' | 'in';
+        readonly trainingLoad: 'kg' | 'lb';
+        readonly food: 'metric' | 'us';
+      } | null>
+    | undefined;
   readonly notices?: ReadonlyArray<{ readonly key: string; readonly dismissed: boolean; readonly updatedAt: string }> | undefined;
 }
 
@@ -76,6 +85,8 @@ export const myPreferences = (p: PreferencesView | undefined) => ({
   ...(p?.firstStepsDismissed
     ? { firstStepsDismissed: { value: p.firstStepsDismissed.value, updatedAt: p.firstStepsDismissed.updatedAt } }
     : {}),
+  ...(p?.language ? { language: { value: p.language.value, updatedAt: p.language.updatedAt } } : {}),
+  ...(p?.units ? { units: { value: p.units.value, updatedAt: p.units.updatedAt } } : {}),
   dismissedNotices: (p?.notices ?? []).filter((n) => n.dismissed).map((n) => ({ key: n.key, dismissedAt: n.updatedAt })),
 });
 
