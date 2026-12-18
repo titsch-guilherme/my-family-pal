@@ -1229,16 +1229,14 @@
       "cenario": "C05",
       "titulo": "Escolher vários para o treino",
       "plataforma": "and",
-      "situacao": "coberto",
-      "jornada": "03-novo-treino"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
       "cenario": "C05",
       "titulo": "Escolher vários para o treino",
       "plataforma": "ios",
-      "situacao": "coberto",
-      "jornada": "03-novo-treino"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",

@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-SAU-TREINO-003][RF-SAU-EXERCICIO-001] 03 novo treino"
+name: "[RF-SAU-TREINO-003] 03 novo treino"
 tags:
   - 03-saude-e-exercicios
   - and
@@ -16,7 +16,10 @@ onFlowComplete:
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-SAU-TREINO-003 · C01 Treino válido
-#   RF-SAU-EXERCICIO-001 · C05 Adicionar ao treino
+#
+# RF-SAU-EXERCICIO-001 C05 fica de fora: o cenário parte de "Adicionar exercício" de um treino que já existe e pede
+# que os escolhidos entrem no fim dele com 3 séries e o descanso padrão; esta jornada cria o treino pelo Novo treino e
+# só confere o número de exercícios (revisão do PR 318).
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
