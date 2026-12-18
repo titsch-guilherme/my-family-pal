@@ -204,6 +204,11 @@ export const PT_BR = {
   },
   preferences: {
     title: 'Preferências',
+    entryMeta: 'Idioma, unidades e navegação',
+    entryMetaNoFamily: 'Idioma e unidades',
+    subtitle: 'Valem para você, em todos os seus aparelhos.',
+    dependentNote: 'Mudam só o que você vê. Os adultos da família continuam cuidando do seu perfil.',
+    navigationMeta: 'Ordem das abas e atalhos do Início',
     language: 'Idioma',
     languageSystem: 'Idioma do sistema',
     languageSystemNow: (language: string) => `Agora: ${language}`,
@@ -566,6 +571,11 @@ export const EN_US: Texts = {
   },
   preferences: {
     title: 'Preferences',
+    entryMeta: 'Language, units, and navigation',
+    entryMetaNoFamily: 'Language and units',
+    subtitle: 'These apply to you, on all your devices.',
+    dependentNote: 'They only change what you see. The adults in your family still take care of your profile.',
+    navigationMeta: 'Tab order and Home shortcuts',
     language: 'Language',
     languageSystem: 'System language',
     languageSystemNow: (language: string) => `Now: ${language}`,

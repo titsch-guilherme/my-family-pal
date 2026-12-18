@@ -180,6 +180,11 @@ enum T {
     static var adultDeleteNoteFamily: String { pick("Apaga a sua conta, os seus dados e a família. Não dá para desfazer.", "Deletes your account, your data and the family. This can't be undone.") }
     static func adultRemoveNote(_ name: String) -> String { pick("\(name) perde o acesso, e os dados pessoais de \(name) deixam a família.", "\(name) loses access, and their personal data leaves the family.") }
     static var preferencesTitle: String { pick("Preferências", "Preferences") }
+    static var preferencesEntryMeta: String { pick("Idioma, unidades e navegação", "Language, units, and navigation") }
+    static var preferencesEntryMetaNoFamily: String { pick("Idioma e unidades", "Language and units") }
+    static var preferencesSubtitle: String { pick("Valem para você, em todos os seus aparelhos.", "These apply to you, on all your devices.") }
+    static var preferencesDependentNote: String { pick("Mudam só o que você vê. Os adultos da família continuam cuidando do seu perfil.", "They only change what you see. The adults in your family still take care of your profile.") }
+    static var preferencesNavigationMeta: String { pick("Ordem das abas e atalhos do Início", "Tab order and Home shortcuts") }
     static var preferencesLanguage: String { pick("Idioma", "Language") }
     static var preferencesLanguageSystem: String { pick("Idioma do sistema", "System language") }
     static func preferencesLanguageSystemNow(_ language: String) -> String { pick("Agora: \(language)", "Now: \(language)") }

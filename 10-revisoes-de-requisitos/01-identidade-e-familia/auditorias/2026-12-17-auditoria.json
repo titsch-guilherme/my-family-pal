@@ -3,10 +3,10 @@
   "titulo": "01-identidade-e-familia",
   "sigla": "IDF",
   "data": "2026-12-17",
-  "gerado_em": "2026-12-17T20:48:16",
+  "gerado_em": "2026-12-17T22:09:10",
   "total_rf": 65,
-  "prontos": 35,
-  "percentual": 53.8,
+  "prontos": 50,
+  "percentual": 76.9,
   "rfs": [
     {
       "id": "RF-IDF-SENHA-001",
@@ -896,8 +896,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -907,7 +907,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -2186,8 +2186,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2197,7 +2197,7 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 0,
       "pronto": false
     },
@@ -2444,8 +2444,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2455,7 +2455,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -2702,8 +2702,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2713,9 +2713,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-002",
@@ -2831,8 +2831,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2842,9 +2842,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-003",
@@ -3089,8 +3089,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3100,9 +3100,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-005",
@@ -3204,8 +3204,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "ok",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "InicioDependente (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -3218,8 +3218,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3347,8 +3347,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3358,9 +3358,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-007",
@@ -3476,8 +3476,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3487,9 +3487,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-008",
@@ -3605,8 +3605,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3616,7 +3616,7 @@
           "detalhe": ""
         }
       ],
-      "falhas": 4,
+      "falhas": 3,
       "avisos": 0,
       "pronto": false
     },
@@ -3734,8 +3734,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3745,7 +3745,7 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 0,
       "pronto": false
     },
@@ -3863,8 +3863,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3874,7 +3874,7 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -3916,7 +3916,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 6, Mockado 3, Screenshot 2, E2E 2"
+          "detalhe": "a aprovar; cenários por camada: Unitário 8, Mockado 4, Screenshot 3, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -3972,14 +3972,14 @@
           "chave": "tela",
           "rotulo": "Tela desenhada",
           "status": "ok",
-          "detalhe": "PerfilAdulto"
+          "detalhe": "InicioDependente, PerfilAdulto, Preferencias"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "PerfilAdulto (alterada depois da aprovação)"
+          "detalhe": "InicioDependente (alterada depois da aprovação), PerfilAdulto (alterada depois da aprovação), Preferencias (em revisão)"
         },
         {
           "grupo": "Design",
@@ -3992,8 +3992,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4003,7 +4003,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -4037,15 +4037,15 @@
           "grupo": "Requisito",
           "chave": "assistente",
           "rotulo": "Uso via assistente",
-          "status": "aviso",
-          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 6, Mockado 2, Screenshot 2, E2E 3"
+          "detalhe": "a aprovar; cenários por camada: Unitário 7, Mockado 2, Screenshot 2, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -4101,14 +4101,14 @@
           "chave": "tela",
           "rotulo": "Tela desenhada",
           "status": "ok",
-          "detalhe": "PerfilAdulto"
+          "detalhe": "PerfilAdulto, Preferencias"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "PerfilAdulto (alterada depois da aprovação)"
+          "detalhe": "PerfilAdulto (alterada depois da aprovação), Preferencias (em revisão)"
         },
         {
           "grupo": "Design",
@@ -4121,8 +4121,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4132,8 +4132,8 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
-      "avisos": 2,
+      "falhas": 4,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -4895,8 +4895,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4906,9 +4906,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-007",
@@ -5024,8 +5024,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5035,9 +5035,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-008",
@@ -5153,8 +5153,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5164,9 +5164,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-009",
@@ -5927,8 +5927,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5938,9 +5938,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-CONVITE-015",
@@ -6314,8 +6314,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6325,7 +6325,7 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 0,
       "pronto": false
     },
@@ -6572,8 +6572,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6583,7 +6583,7 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 0,
       "pronto": false
     },
@@ -6701,8 +6701,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6712,7 +6712,7 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 0,
       "pronto": false
     },
@@ -6830,8 +6830,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6841,7 +6841,7 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 0,
       "pronto": false
     },
@@ -6959,8 +6959,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6970,9 +6970,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-FAMILIA-008",
@@ -7088,8 +7088,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -7099,7 +7099,7 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 0,
       "pronto": false
     },
@@ -7720,7 +7720,7 @@
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
           "status": "falha",
-          "detalhe": "FamiliaAdaptativa (alterada depois da aprovação)"
+          "detalhe": "FamiliaAdaptativa (alterada depois da aprovação), InicioDependente (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -7733,8 +7733,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -7744,7 +7744,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -7862,8 +7862,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -7873,9 +7873,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-SOBRE-003",
@@ -7991,8 +7991,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -8002,9 +8002,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-SOBRE-004",
@@ -8120,8 +8120,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -8131,9 +8131,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-SOBRE-005",
@@ -8249,8 +8249,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -8260,9 +8260,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-SOBRE-006",
@@ -8378,8 +8378,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Card (alterado depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -8389,52 +8389,12 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     }
   ],
   "bloqueios": [
-    {
-      "chave": "COMP:Card",
-      "tipo": "COMP",
-      "rotulo": "Componente Card",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-SENHA-007",
-        "RF-IDF-AUTH-008",
-        "RF-IDF-AUTH-010",
-        "RF-IDF-MEMBRO-001",
-        "RF-IDF-MEMBRO-002",
-        "RF-IDF-MEMBRO-004",
-        "RF-IDF-MEMBRO-005",
-        "RF-IDF-MEMBRO-006",
-        "RF-IDF-MEMBRO-007",
-        "RF-IDF-MEMBRO-008",
-        "RF-IDF-MEMBRO-009",
-        "RF-IDF-MEMBRO-010",
-        "RF-IDF-MEMBRO-011",
-        "RF-IDF-MEMBRO-012",
-        "RF-IDF-CONVITE-006",
-        "RF-IDF-CONVITE-007",
-        "RF-IDF-CONVITE-008",
-        "RF-IDF-CONVITE-014",
-        "RF-IDF-FAMILIA-002",
-        "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-005",
-        "RF-IDF-FAMILIA-006",
-        "RF-IDF-FAMILIA-007",
-        "RF-IDF-FAMILIA-008",
-        "RF-IDF-SOBRE-001",
-        "RF-IDF-SOBRE-002",
-        "RF-IDF-SOBRE-003",
-        "RF-IDF-SOBRE-004",
-        "RF-IDF-SOBRE-005",
-        "RF-IDF-SOBRE-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
     {
       "chave": "TELA:identidade-e-familia/PerfilAdulto",
       "tipo": "TELA",
@@ -8456,6 +8416,30 @@
       ],
       "ausente": false,
       "detalhes": []
+    },
+    {
+      "chave": "TELA:identidade-e-familia/InicioDependente",
+      "tipo": "TELA",
+      "rotulo": "Tela InicioDependente",
+      "situacao": "alterada depois da aprovação",
+      "rfs": [
+        "RF-IDF-MEMBRO-005",
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-SOBRE-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IDF-P-29",
+      "tipo": "PQ",
+      "rotulo": "IDF-P-29 — O assistente muda o idioma e as unidades a pedido? (PQ-399)",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012"
+      ],
+      "ausente": false
     },
     {
       "chave": "RFCAP:cadastro-de-membros",
@@ -8509,6 +8493,18 @@
       "detalhes": []
     },
     {
+      "chave": "TELA:identidade-e-familia/Preferencias",
+      "tipo": "TELA",
+      "rotulo": "Tela Preferencias",
+      "situacao": "em revisão",
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
       "chave": "PQ:IDF-P-25",
       "tipo": "PQ",
       "rotulo": "IDF-P-25 — Onde ficam o idioma e as unidades, e de quem são? (PQ-395; responde PQ-208 e PQ-211)",
@@ -8519,9 +8515,9 @@
       "ausente": false
     },
     {
-      "chave": "PQ:IDF-P-26",
+      "chave": "PQ:IDF-P-28",
       "tipo": "PQ",
-      "rotulo": "IDF-P-26 — Como o iPhone troca o idioma, se a Apple só permite a troca nos Ajustes do sistema? (PQ-39",
+      "rotulo": "IDF-P-28 — O dependente com conta vinculada escolhe idioma e unidades? (PQ-398)",
       "situacao": "a confirmar",
       "rfs": [
         "RF-IDF-MEMBRO-011"
@@ -8529,22 +8525,12 @@
       "ausente": false
     },
     {
-      "chave": "PQ:IDF-P-27",
+      "chave": "PQ:IDF-P-32",
       "tipo": "PQ",
-      "rotulo": "IDF-P-27 — Quais grupos o modo granular separa? (PQ-397)",
+      "rotulo": "IDF-P-32 — A regra \"o que o app faz, o assistente também faz\" (IDF-P-29) tem exceções? (PQ-401)",
       "situacao": "a confirmar",
       "rfs": [
-        "RF-IDF-MEMBRO-012"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:IDF-P-31",
-      "tipo": "PQ",
-      "rotulo": "IDF-P-31 — No perfil de outro adulto, \"Remover da família\" também vai para a zona de perigo? (PQ-400)",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-IDF-MEMBRO-008"
+        "RF-IDF-AUTH-010"
       ],
       "ausente": false
     },
@@ -8569,30 +8555,6 @@
       ],
       "ausente": false,
       "detalhes": []
-    },
-    {
-      "chave": "PQ:IDF-P-28",
-      "tipo": "PQ",
-      "rotulo": "IDF-P-28 — O dependente com conta vinculada escolhe idioma e unidades? (PQ-398)",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:IDF-P-29",
-      "tipo": "PQ",
-      "rotulo": "IDF-P-29 — O assistente muda o idioma e as unidades a pedido? (PQ-399)",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:IDF-P-30",
-      "tipo": "PQ",
-      "rotulo": "IDF-P-30 — O padrão de unidade segue o idioma: Imperial em en-US e Internacional em pt-BR? (PQ-206)",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
     }
   ],
   "por_tipo": {
@@ -8605,12 +8567,12 @@
       "rev_aprovado": 1
     },
     "PQ": {
-      "total": 31,
-      "aprovado": 24,
-      "em_revisao": 7,
+      "total": 32,
+      "aprovado": 28,
+      "em_revisao": 4,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 24
+      "rev_aprovado": 28
     },
     "RF": {
       "total": 65,
@@ -8649,13 +8611,13 @@
       "invalidado": 1
     },
     "TELA": {
-      "total": 19,
-      "aprovado": 17,
-      "em_revisao": 2,
+      "total": 20,
+      "aprovado": 16,
+      "em_revisao": 4,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 17,
-      "invalidado": 2
+      "rev_aprovado": 16,
+      "invalidado": 3
     },
     "FLUXO": {
       "total": 4,
@@ -8667,26 +8629,23 @@
     },
     "COMP": {
       "total": 19,
-      "aprovado": 18,
-      "em_revisao": 1,
+      "aprovado": 19,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 18,
-      "invalidado": 1
+      "rev_aprovado": 19
     },
     "ADR": {
       "total": 22,
-      "aprovado": 20,
-      "em_revisao": 2,
+      "aprovado": 21,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 16,
-      "invalidado": 1
+      "rev_aprovado": 17
     }
   },
   "falhas_por_check": {
-    "Telas aprovadas": 14,
-    "Componentes aprovados": 30,
+    "Telas aprovadas": 15,
     "Requisito aprovado": 3,
     "Casos de teste com camada": 3,
     "ADRs aprovados": 2
@@ -8695,37 +8654,22 @@
     {
       "id": "IDF-P-25",
       "titulo": "Onde ficam o idioma e as unidades, e de quem são? (PQ-395; responde PQ-208 e PQ-211)",
-      "sugestao": "[sugestão IDF-P-25] Numa seção \"Preferências\" do próprio perfil, junto de \"Personalizar navegação\", também para quem ainda não tem família. São da conta de quem usa o app, guardadas no servidor (ADR-0070 e ADR-0082), e valem para tudo o que ela vê, inclusive os dados de outros membros"
-    },
-    {
-      "id": "IDF-P-26",
-      "titulo": "Como o iPhone troca o idioma, se a Apple só permite a troca nos Ajustes do sistema? (PQ-396)",
-      "sugestao": "[sugestão IDF-P-26] \"Idioma\" mostra o idioma atual e abre os Ajustes na página do app. O app envia à conta o idioma que estiver valendo, mas não aplica sozinho o idioma da conta. No Android e no web a troca é feita no app"
-    },
-    {
-      "id": "IDF-P-27",
-      "titulo": "Quais grupos o modo granular separa? (PQ-397)",
-      "sugestao": "[sugestão IDF-P-27] Quatro: peso corporal (kg ou lb), medidas do corpo (cm ou in, com a altura em ft e in), carga dos treinos (kg ou lb) e alimentos (g e ml, ou oz e fl oz). Energia fica em kcal e dobras cutâneas em mm"
+      "sugestao": "[sugestão IDF-P-25] Revista na r27, a pedido do responsável: numa tela própria, **Preferências**, com \"Idioma\", \"Unidades\" e \"Personalizar navegação\". O próprio perfil do adulto mostra só o item \"Preferências\", que abre a tela, também para quem ainda não tem família (aí sem \"Personalizar navegação\"). São da conta de quem usa o app, guardadas no servidor (ADR-0070 e ADR-0082), e valem para tudo o que ela vê, inclusive os dados de outros membros"
     },
     {
       "id": "IDF-P-28",
       "titulo": "O dependente com conta vinculada escolhe idioma e unidades? (PQ-398)",
-      "sugestao": "[sugestão IDF-P-28] Não nesta fase: ele segue o idioma do aparelho e o padrão desse idioma, porque ainda não há uma tela de perfil própria do dependente. Fica no backlog"
+      "sugestao": "[sugestão IDF-P-28] Revista na r27, a pedido do responsável: sim. Ele abre a mesma tela Preferências pela aba Família (item \"Preferências\", antes de \"Sobre o app\") e muda só as próprias preferências; a tela não tem nenhuma ação de família"
     },
     {
       "id": "IDF-P-29",
       "titulo": "O assistente muda o idioma e as unidades a pedido? (PQ-399)",
-      "sugestao": "[sugestão IDF-P-29] Não: `CMD-UpdateMyPreferences` continua fora do assistente (ADR-0070 §5). Ele explica onde mudar e oferece o atalho para a tela; responde no idioma da mensagem e mostra os valores nas unidades do usuário"
+      "sugestao": "[sugestão IDF-P-29] Revista na r27, a pedido do responsável (\"tudo feito na app pode ser feito pelo assistente\"): sim. `update_my_preferences` e `get_my_preferences` viram ferramentas, só para as preferências de quem conversa, sem confirmação, e a resposta diz o que mudou (ADR-0082 §4, que substitui o §5 do ADR-0070). No iPhone, o idioma continua nos Ajustes: o assistente oferece o atalho, como a tela"
     },
     {
-      "id": "IDF-P-30",
-      "titulo": "O padrão de unidade segue o idioma: Imperial em en-US e Internacional em pt-BR? (PQ-206)",
-      "sugestao": "[sugestão IDF-P-30] Sim, até a pessoa escolher. Quem troca o idioma sem ter escolhido unidades passa a ver o padrão do novo idioma"
-    },
-    {
-      "id": "IDF-P-31",
-      "titulo": "No perfil de outro adulto, \"Remover da família\" também vai para a zona de perigo? (PQ-400)",
-      "sugestao": "[sugestão IDF-P-31] Sim: a mesma seção, no fim da tela, só para o administrador. \"Remover papel de administrador\" e \"Sair da conta\" ficam fora, porque não apagam nada"
+      "id": "IDF-P-32",
+      "titulo": "A regra \"o que o app faz, o assistente também faz\" (IDF-P-29) tem exceções? (PQ-401)",
+      "sugestao": "[sugestão IDF-P-32] Sim, as três que já são só da tela por segurança: \"Excluir conta\" (pede reautenticação e não se desfaz; PQ-030, PQ-041, `RF-IDF-AUTH-010`), \"Trocar senha\" (`RF-IDF-SENHA-007`) e \"Sair da conta\". Nelas o assistente explica o caminho e oferece o atalho. As outras ações do módulo, inclusive as da zona de perigo que já são ferramentas (`remove_member`, `leave_family`), continuam com a confirmação reforçada"
     }
   ],
   "adiadas": [
@@ -8754,6 +8698,33 @@
   "avisos": [],
   "revisao_adiada": false,
   "alterados_desde_decisao": [
+    {
+      "chave": "PQ:IDF-P-25",
+      "tipo": "PQ",
+      "id": "IDF-P-25",
+      "titulo": "Onde ficam o idioma e as unidades, e de quem são? (PQ-395; responde PQ-208 e PQ-211)",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-17-r27",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "PQ:IDF-P-28",
+      "tipo": "PQ",
+      "id": "IDF-P-28",
+      "titulo": "O dependente com conta vinculada escolhe idioma e unidades? (PQ-398)",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-17-r27",
+      "invalida_aprovacao": false
+    },
+    {
+      "chave": "PQ:IDF-P-29",
+      "tipo": "PQ",
+      "id": "IDF-P-29",
+      "titulo": "O assistente muda o idioma e as unidades a pedido? (PQ-399)",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-17-r27",
+      "invalida_aprovacao": false
+    },
     {
       "chave": "RF:RF-IDF-MEMBRO-008",
       "tipo": "RF",
@@ -8800,6 +8771,15 @@
       "invalida_aprovacao": true
     },
     {
+      "chave": "TELA:identidade-e-familia/InicioDependente",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/InicioDependente",
+      "titulo": "13. Início do dependente com conta vinculada",
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r13",
+      "invalida_aprovacao": true
+    },
+    {
       "chave": "TELA:identidade-e-familia/PerfilAdulto",
       "tipo": "TELA",
       "id": "identidade-e-familia/PerfilAdulto",
@@ -8809,22 +8789,13 @@
       "invalida_aprovacao": true
     },
     {
-      "chave": "COMP:Card",
-      "tipo": "COMP",
-      "id": "Card",
-      "titulo": "Card",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ADR:ADR-0043",
+      "chave": "ADR:ADR-0082",
       "tipo": "ADR",
-      "id": "ADR-0043",
-      "titulo": "Auditoria de desenvolvimento por RF: um relatório holístico por módulo, com mídias fora do git",
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r03",
-      "invalida_aprovacao": true
+      "id": "ADR-0082",
+      "titulo": "Idioma e unidades nas preferências do membro",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-17-r27",
+      "invalida_aprovacao": false
     }
   ],
   "telas_a_atualizar": [
@@ -8897,6 +8868,10 @@
     "PQ:IDF-P-22": "decidida (registrada no módulo)",
     "PQ:IDF-P-23": "decidida (registrada no módulo)",
     "PQ:IDF-P-24": "decidida (registrada no módulo)",
+    "PQ:IDF-P-26": "sugestão aprovada na rodada 2026-12-17-r27; falta registrar como decidida no módulo",
+    "PQ:IDF-P-27": "sugestão aprovada na rodada 2026-12-17-r27; falta registrar como decidida no módulo",
+    "PQ:IDF-P-30": "sugestão aprovada na rodada 2026-12-17-r27; falta registrar como decidida no módulo",
+    "PQ:IDF-P-31": "sugestão aprovada na rodada 2026-12-17-r27; falta registrar como decidida no módulo",
     "RF:RF-IDF-SENHA-001": "aprovado na rodada 2026-12-13-r24",
     "RF:RF-IDF-SENHA-002": "aprovado na rodada 2026-12-13-r24",
     "RF:RF-IDF-SENHA-003": "aprovado na rodada 2026-12-13-r24",
@@ -9038,7 +9013,6 @@
     "TELA:identidade-e-familia/Dependente": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/EsqueciSenha": "aprovado na rodada 2026-12-13-r26",
     "TELA:identidade-e-familia/Familia": "aprovado na rodada 2026-12-13-r21",
-    "TELA:identidade-e-familia/InicioDependente": "aprovado na rodada 2026-12-13-r13",
     "TELA:identidade-e-familia/Login": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/LoginComSenha": "aprovado na rodada 2026-12-13-r26",
     "TELA:identidade-e-familia/MembroPendente": "aprovado na rodada 2026-12-11-r06",
@@ -9055,6 +9029,7 @@
     "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Banner": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Button": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Card": "aprovado na rodada 2026-12-17-r27",
     "COMP:Checkbox": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:EmptyState": "aprovado na rodada 2026-12-08-r02",
     "COMP:Field": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
@@ -9080,6 +9055,7 @@
     "ADR:ADR-0029": "aprovado (status `aprovado` no documento)",
     "ADR:ADR-0032": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "ADR:ADR-0041": "aprovado (status `aprovado` no documento)",
+    "ADR:ADR-0043": "aprovado na rodada 2026-12-17-r27",
     "ADR:ADR-0044": "aprovado (status `aprovado` no documento)",
     "ADR:ADR-0046": "aprovado na rodada 2026-12-12-r03 de 02-alimentacao",
     "ADR:ADR-0051": "aprovado (status `aprovado` no documento)",

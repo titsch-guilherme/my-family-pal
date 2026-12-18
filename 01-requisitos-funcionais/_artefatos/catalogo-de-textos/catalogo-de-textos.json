@@ -264,7 +264,7 @@
       ]
     },
     "preferences": {
-      "descricao": "Preferências do próprio perfil: idioma do app e unidades de medida (RF-IDF-MEMBRO-011 e -012, r27).",
+      "descricao": "Tela Preferências da própria conta: idioma do app, unidades de medida e a entrada de Personalizar navegação (RF-IDF-MEMBRO-011 e -012, r27; IDF-P-25 e IDF-P-28).",
       "capacidades": [
         "CAP-IDF-MEMBRO"
       ]
@@ -3199,6 +3199,51 @@
     "preferences.title": {
       "en-US": "Preferences",
       "pt-BR": "Preferências",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.entryMeta": {
+      "en-US": "Language, units, and navigation",
+      "pt-BR": "Idioma, unidades e navegação",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.entryMetaNoFamily": {
+      "en-US": "Language and units",
+      "pt-BR": "Idioma e unidades",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.subtitle": {
+      "en-US": "These apply to you, on all your devices.",
+      "pt-BR": "Valem para você, em todos os seus aparelhos.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.dependentNote": {
+      "en-US": "They only change what you see. The adults in your family still take care of your profile.",
+      "pt-BR": "Mudam só o que você vê. Os adultos da família continuam cuidando do seu perfil.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.navigationMeta": {
+      "en-US": "Tab order and Home shortcuts",
+      "pt-BR": "Ordem das abas e atalhos do Início",
       "destinos": [
         "android:family",
         "ios:family",

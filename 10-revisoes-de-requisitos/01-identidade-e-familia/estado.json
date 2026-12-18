@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-17T20:48:28",
+  "atualizado": "2026-12-17T22:09:13",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -2815,14 +2815,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b02205848c0fef54"
+        },
+        {
+          "rodada": "2026-12-17-r27",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "45548f5420e11dbb"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-17-r27",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b02205848c0fef54"
+      "hash": "45548f5420e11dbb"
     },
     "COMP:Checkbox": {
       "tipo": "COMP",
@@ -4370,14 +4378,22 @@
           "decisao": "aprovado",
           "feedback": "1. sim adicionar como gate do desenvolvimento para antes de abrir um pull request, e substituir as evidencias espalhadas em qualidade por esse relatorio consolidado \n2. sim gerar de forma automatizada, alem de ter os screenshots com os testes das stacks nativas , adicione uma stack para fazer teste E2E focado em mobile, minha ferramenta de escolha é o maestro https://github.com/mobile-dev-inc/maestro https://docs.maestro.dev/",
           "hash": "35bb12968a6e10c2"
+        },
+        {
+          "rodada": "2026-12-17-r27",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a009880ae6c19c52"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r03",
-      "data": "2026-12-10",
-      "revisor": "Guilherme Titschkoski",
-      "feedback": "1. sim adicionar como gate do desenvolvimento para antes de abrir um pull request, e substituir as evidencias espalhadas em qualidade por esse relatorio consolidado \n2. sim gerar de forma automatizada, alem de ter os screenshots com os testes das stacks nativas , adicione uma stack para fazer teste E2E focado em mobile, minha ferramenta de escolha é o maestro https://github.com/mobile-dev-inc/maestro https://docs.maestro.dev/",
-      "hash": "35bb12968a6e10c2"
+      "rodada": "2026-12-17-r27",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a009880ae6c19c52"
     },
     "ART:dados-de-exemplo": {
       "tipo": "ART",
@@ -7367,6 +7383,174 @@
         "RF-IDF-SENHA-005": "e14cd98a370e9fa2",
         "RF-IDF-SENHA-007": "bbdc65d21b15e255"
       }
+    },
+    "PQ:IDF-P-25": {
+      "tipo": "PQ",
+      "id": "IDF-P-25",
+      "titulo": "Onde ficam o idioma e as unidades, e de quem são? (PQ-395; responde PQ-208 e PQ-211)",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r27",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "mova personalizar navegação para dentro da tela de preferencias tambem",
+          "hash": "c01d6f5c04837ec5"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-17-r27",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
+      "feedback": "mova personalizar navegação para dentro da tela de preferencias tambem",
+      "hash": "c01d6f5c04837ec5"
+    },
+    "PQ:IDF-P-26": {
+      "tipo": "PQ",
+      "id": "IDF-P-26",
+      "titulo": "Como o iPhone troca o idioma, se a Apple só permite a troca nos Ajustes do sistema? (PQ-396)",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r27",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ef51fa3d690f33a6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r27",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ef51fa3d690f33a6"
+    },
+    "PQ:IDF-P-27": {
+      "tipo": "PQ",
+      "id": "IDF-P-27",
+      "titulo": "Quais grupos o modo granular separa? (PQ-397)",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r27",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "576fa663b027a995"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r27",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "576fa663b027a995"
+    },
+    "PQ:IDF-P-28": {
+      "tipo": "PQ",
+      "id": "IDF-P-28",
+      "titulo": "O dependente com conta vinculada escolhe idioma e unidades? (PQ-398)",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r27",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "vamos adicionar a tela para o dependente alterar as preferencias, sem poder alterar a familia",
+          "hash": "5bf4b23a234cdc70"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-17-r27",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
+      "feedback": "vamos adicionar a tela para o dependente alterar as preferencias, sem poder alterar a familia",
+      "hash": "5bf4b23a234cdc70"
+    },
+    "PQ:IDF-P-29": {
+      "tipo": "PQ",
+      "id": "IDF-P-29",
+      "titulo": "O assistente muda o idioma e as unidades a pedido? (PQ-399)",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r27",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "tudo feito na app pode ser feito pelo assistente",
+          "hash": "61c66733dc3861cc"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-17-r27",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
+      "feedback": "tudo feito na app pode ser feito pelo assistente",
+      "hash": "61c66733dc3861cc"
+    },
+    "PQ:IDF-P-30": {
+      "tipo": "PQ",
+      "id": "IDF-P-30",
+      "titulo": "O padrão de unidade segue o idioma: Imperial em en-US e Internacional em pt-BR? (PQ-206)",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r27",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1de0531710f8a261"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r27",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1de0531710f8a261"
+    },
+    "PQ:IDF-P-31": {
+      "tipo": "PQ",
+      "id": "IDF-P-31",
+      "titulo": "No perfil de outro adulto, \"Remover da família\" também vai para a zona de perigo? (PQ-400)",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r27",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7dbdc6088d101948"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-17-r27",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7dbdc6088d101948"
+    },
+    "ADR:ADR-0082": {
+      "tipo": "ADR",
+      "id": "ADR-0082",
+      "titulo": "Idioma e unidades nas preferências do membro",
+      "historico": [
+        {
+          "rodada": "2026-12-17-r27",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "tudo feito na app pode ser feito via assistente",
+          "hash": "3e0636763633ff28"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-17-r27",
+      "data": "2026-12-18",
+      "revisor": "Guilherme",
+      "feedback": "tudo feito na app pode ser feito via assistente",
+      "hash": "3e0636763633ff28"
     }
   },
   "rodadas": [
@@ -7624,6 +7808,16 @@
       "rodada": "2026-12-17-r27",
       "gerada_em": "2026-12-17T20:48:19",
       "itens": 235,
+      "registrada_em": "2026-12-17T22:03:32",
+      "revisor": "Guilherme",
+      "aprovados": 6,
+      "rejeitados": 4,
+      "pendentes": 10
+    },
+    {
+      "rodada": "2026-12-17-r28",
+      "gerada_em": "2026-12-17T22:09:10",
+      "itens": 237,
       "registrada_em": null
     }
   ],
@@ -7710,23 +7904,23 @@
     },
     {
       "data": "2026-12-17",
-      "gerado_em": "2026-12-17T20:48:16",
+      "gerado_em": "2026-12-17T22:09:10",
       "total_rf": 65,
-      "prontos": 35,
-      "percentual": 53.8,
-      "bloqueios": 15,
+      "prontos": 50,
+      "percentual": 76.9,
+      "bloqueios": 13,
       "arquivo": "2026-12-17-auditoria.html",
       "aprovados": {
         "MOD": 1,
-        "PQ": 24,
+        "PQ": 28,
         "RF": 62,
         "CAP": 6,
         "ART": 1,
         "CT": 62,
-        "TELA": 17,
+        "TELA": 16,
         "FLUXO": 4,
-        "COMP": 18,
-        "ADR": 20
+        "COMP": 19,
+        "ADR": 21
       }
     }
   ]

@@ -251,7 +251,7 @@ Cenário: Administrador abre perfil de adulto
 Cenário: Usuário abre o próprio perfil
   Dado que o usuário abre o próprio perfil
   Então vê nome, e-mail da conta, papel e as ações "Editar nome" e "Sair da conta" (decidido em 2026-12-07, PQ-030; `RF-IDF-AUTH-010`)
-  E vê a seção "Preferências", com "Idioma", "Unidades" e "Personalizar navegação" (RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012, RF-APP-NAV-010)
+  E vê o item "Preferências", que abre a tela Preferências com "Idioma", "Unidades" e "Personalizar navegação" (RF-IDF-MEMBRO-011, RF-IDF-MEMBRO-012, RF-APP-NAV-010; IDF-P-25)
   E vê "Sair da família" e "Excluir conta" na zona de perigo, no fim da tela
 
 Cenário: Zona de perigo separa as ações que apagam ou tiram o acesso
@@ -335,7 +335,7 @@ Cenário: Mesma regra no assistente
 
 ## Preferências do usuário
 
-Acrescentadas na rodada r27 (2026-12-18), pelos pedidos `BL-IDF-IDIOMA-01` e `BL-IDF-UNIDADES-01` da primeira rodada de feedbacks (CFG-01 e CFG-02). As preferências são da **conta** de quem usa o app, guardadas no servidor (ADR-0070 e ADR-0082), e valem para tudo o que essa pessoa vê, inclusive os dados de outros membros.
+Acrescentadas na rodada r27 (2026-12-18), pelos pedidos `BL-IDF-IDIOMA-01` e `BL-IDF-UNIDADES-01` da primeira rodada de feedbacks (CFG-01 e CFG-02). As preferências são da **conta** de quem usa o app, guardadas no servidor (ADR-0070 e ADR-0082), e valem para tudo o que essa pessoa vê, inclusive os dados de outros membros. Ficam na tela **Preferências**, junto com "Personalizar navegação": o adulto a abre pelo próprio perfil, e o dependente com conta vinculada, pela aba Família (IDF-P-25 e IDF-P-28, revistas na r27). O assistente faz o mesmo que a tela, a pedido (IDF-P-29, `UA-IDF-MEMBRO`).
 
 ### RF-IDF-MEMBRO-011 — Idioma do app escolhido pelo usuário
 
@@ -375,6 +375,18 @@ Cenário: Assistente responde no idioma escolhido
   Dado que o usuário escolheu "Português (Brasil)"
   Quando ele escreve ao assistente sem indicar idioma
   Então o assistente responde em pt-BR (RNF-I18N-005)
+
+Cenário: Dependente com conta vinculada escolhe o próprio idioma
+  Dado que a Lia é dependente com conta vinculada
+  Quando ela abre "Família > Preferências > Idioma" e escolhe "English (US)"
+  Então o app dela passa a aparecer em en-US
+  E a tela Preferências não mostra nenhuma ação de família
+
+Cenário: Assistente muda o idioma a pedido
+  Dado que o usuário está no Android ou no web-app
+  Quando ele pede ao assistente "muda o idioma do app para inglês"
+  Então o assistente muda o idioma da conta para en-US e o app passa a aparecer em en-US
+  E, no iPhone, o assistente oferece o atalho para os Ajustes do sistema, como a tela faz
 ```
 
 **Casos de teste**
@@ -387,6 +399,8 @@ Cenário: Assistente responde no idioma escolhido
 | C04 Escolha vale nos outros aparelhos que não têm escolha própria | id-fam, and, web | — | — | and, web | duas plataformas com a mesma conta de teste |
 | C05 Voltar ao idioma do sistema | and, web | and, web | — | — | — |
 | C06 Assistente responde no idioma escolhido | agente | — | — | — | sinal `SIN-IA-12` na telemetria |
+| C07 Dependente com conta vinculada escolhe o próprio idioma | id-fam, and, ios, web | and, ios, web | and, ios, web | and, web | no iPhone, o idioma é dos Ajustes (C03) |
+| C08 Assistente muda o idioma a pedido | id-fam, agente | — | — | web | — |
 
 ### RF-IDF-MEMBRO-012 — Unidades de medida do usuário
 
@@ -429,6 +443,12 @@ Cenário: Unidade vale para os dados de outros membros
   Dado que o usuário usa lb no peso corporal
   Quando ele abre o progresso da Marina, que usa kg
   Então ele vê o peso da Marina em lb
+
+Cenário: Assistente muda as unidades a pedido
+  Dado que o usuário usa o sistema Internacional
+  Quando ele pede ao assistente "quero ver as cargas em libras"
+  Então o assistente passa só "Carga dos treinos" para lb e diz o que mudou
+  E a tela Unidades passa a mostrar "Personalizado"
 ```
 
 **Casos de teste**
@@ -441,3 +461,4 @@ Cenário: Unidade vale para os dados de outros membros
 | C04 Mudar a unidade não muda o valor guardado | and, ios, web | — | — | and, ios, web | a carga só aparece em lb depois da conversão no módulo 03 |
 | C05 Ida e volta sem perda | and, ios, web | — | — | — | — |
 | C06 Unidade vale para os dados de outros membros | and, ios, web | — | — | — | — |
+| C07 Assistente muda as unidades a pedido | id-fam, agente | — | — | web | — |

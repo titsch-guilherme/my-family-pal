@@ -183,6 +183,11 @@
     <string name="adult_remove_note">%1$s loses access, and their personal data leaves the family.</string>
 
     <string name="preferences_title">Preferences</string>
+    <string name="preferences_entry_meta">Language, units, and navigation</string>
+    <string name="preferences_entry_meta_no_family">Language and units</string>
+    <string name="preferences_subtitle">These apply to you, on all your devices.</string>
+    <string name="preferences_dependent_note">They only change what you see. The adults in your family still take care of your profile.</string>
+    <string name="preferences_navigation_meta">Tab order and Home shortcuts</string>
     <string name="preferences_language">Language</string>
     <string name="preferences_language_system">System language</string>
     <string name="preferences_language_system_now">Now: %1$s</string>

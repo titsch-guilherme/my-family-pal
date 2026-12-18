@@ -131,8 +131,8 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | and, ios, web, id-fam | QRY-GetMemberProfile | RNF-PRIV-004 | ADR-0020 | 7 | AUT 9/9 ⚠ revalidar (3) ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-008.md)) |
 | RF-IDF-MEMBRO-009 | Editar nome de exibição | and, ios, web, id-fam | CMD-UpdateMemberProfile, EVT-MemberProfileUpdated | RNF-CQRS-SEG-001 | ADR-0018 | 7 `editarNome`; 8 `editarNome`; 6 `corrigirNome` | AUT 13/13 ⚠ revalidar (4) ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-009.md)) |
 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | id-fam, agente, apps | autorização em todos os CMD/QRY | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-004 | ADR-0017 | 3 `membro` (sem Adicionar, sem pendentes); 7 `membroVeOutro` (sem ações) | AUT 14/14 ⚠ revalidar (1) ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-010.md)) |
-| RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | and, ios, web, id-fam, agente | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-I18N-001, RNF-I18N-003, RNF-I18N-005 | ADR-0070, ADR-0082 | 7 `idioma`, `proprioIphone` | — |
-| RF-IDF-MEMBRO-012 | Unidades de medida do usuário | and, ios, web, id-fam | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-I18N-008 | ADR-0070, ADR-0082 | 7 `unidades`, `unidadesGranular` | — |
+| RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | and, ios, web, id-fam, agente | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-I18N-001, RNF-I18N-003, RNF-I18N-005 | ADR-0070, ADR-0082 | Preferências (`idioma`, `iphone`, `dependente`) | — |
+| RF-IDF-MEMBRO-012 | Unidades de medida do usuário | and, ios, web, id-fam, agente | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-I18N-008 | ADR-0070, ADR-0082 | Preferências (`unidades`, `unidadesGranular`) | — |
 
 #### Convites (`convites`)
 

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Preferências</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+   <div class="proto-shell">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main">
+    <header class="mfp-top-bar proto-center">
+      <a class="mfp-icon-button mfp-icon-button--outline" href="{{backHref}}" aria-label="Voltar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+      </a>
+      <div class="mfp-top-bar__titles"><h1 class="mfp-top-bar__title">Preferências</h1></div>
+    </header>
+
+    <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
+      <!-- Preferências da conta de quem usa o app (RF-IDF-MEMBRO-011, -012; RF-APP-NAV-010; IDF-P-25 e IDF-P-28). Valem em todos os aparelhos e para tudo o que a pessoa vê -->
+      <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Valem para você, em todos os seus aparelhos.</p>
+      <ul class="mfp-list mfp-list--divided" aria-label="Preferências">
+        <li><button type="button" class="mfp-list-item" onClick="{{openLanguage}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Idioma</span><span class="mfp-list-item__meta">{{languageMeta}}</span></span><span class="mfp-list-item__trailing"><sc-if value="{{languageExternal}}"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></sc-if><sc-if value="{{languageInApp}}"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></sc-if></span></button></li>
+        <li><button type="button" class="mfp-list-item" onClick="{{openUnits}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Unidades</span><span class="mfp-list-item__meta">{{unitsMeta}}</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button></li>
+        <li><a class="mfp-list-item" href="#personalizar-navegacao"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span><span class="mfp-list-item__meta">Ordem das abas e atalhos do Início</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li>
+      </ul>
+      <sc-if value="{{isDependent}}">
+        <!-- Dependente com conta vinculada (IDF-P-28): só as próprias preferências; nada de família aqui -->
+        <p class="mfp-text-caption mfp-text-secondary" style="margin:0;line-height:1.5">Mudam só o que você vê. Os adultos da família continuam cuidando do seu perfil.</p>
+      </sc-if>
+    </main>
+
+    <sc-if value="{{hasSheet}}">
+      <!-- Folhas de Idioma e Unidades (RF-IDF-MEMBRO-011 C02/C05, RF-IDF-MEMBRO-012 C02/C03). A escolha vale na hora, sem botão de salvar -->
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained" onClick="{{closeSheet}}"></div>
+        <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="sh-t">
+          <span class="mfp-sheet__handle" aria-hidden="true"></span>
+          <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="sh-t">{{sheetTitle}}</h2><button type="button" class="mfp-icon-button" aria-label="Fechar" onClick="{{closeSheet}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+          <sc-if value="{{sheetBody}}"><p class="mfp-sheet__body">{{sheetBody}}</p></sc-if>
+          <div class="mfp-stack" role="radiogroup" aria-labelledby="sh-t" style="gap:var(--mfp-space-2)">
+            <sc-for list="{{sheetOptions}}" as="o">
+              <label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="sh-o" checked="{{o.checked}}" onChange="{{o.pick}}"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{o.label}}</span><sc-if value="{{o.description}}"><span class="mfp-checkbox__description">{{o.description}}</span></sc-if></span></label>
+            </sc-for>
+          </div>
+          <sc-if value="{{sheetGranular}}">
+            <div class="mfp-stack" style="gap:var(--mfp-space-3)">
+              <sc-for list="{{groups}}" as="g">
+                <div><p class="mfp-field__label" style="margin:0 0 6px" id="{{g.id}}">{{g.label}}</p><div class="mfp-segmented" role="radiogroup" aria-labelledby="{{g.id}}"><sc-for list="{{g.options}}" as="u"><button type="button" class="mfp-segmented__item" role="radio" aria-checked="{{u.checked}}" onClick="{{u.pick}}">{{u.label}}</button></sc-for></div></div>
+              </sc-for>
+              <p class="mfp-text-caption mfp-text-secondary" style="margin:0;line-height:1.5">Energia fica sempre em kcal, e dobras cutâneas, em mm.</p>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+    </sc-if>
+    </div>
+   </div>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const base = '../../../../_arquivo/0-prototipo-inicial/';
+    const state = st.state || q.get('state') || 'adulto';
+    const defs = [
+      ['adulto', 'Adulto (aberto pelo próprio perfil)'],
+      ['iphone', 'iPhone: Idioma abre os Ajustes do sistema (IDF-P-26)'],
+      ['dependente', 'Dependente com conta vinculada (IDF-P-28)'],
+      ['idioma', 'Folha: idioma do app (Android e web)'],
+      ['unidades', 'Folha: unidades, modo simples'],
+      ['unidadesGranular', 'Folha: unidades, personalizar por tipo de medida']
+    ];
+    const baseFor = { idioma: 'adulto', unidades: 'adulto', unidadesGranular: 'adulto' };
+    const baseState = baseFor[state] ? (st.base || baseFor[state]) : state;
+    const isDependent = baseState === 'dependente';
+    const iphone = baseState === 'iphone';
+    const tabs = [
+      { id: 'home', label: 'Início', href: isDependent ? keep('../../../3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html') : base + 'Main.dc.html', module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', href: base + 'Cardapio.dc.html', module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
+      { id: 'health', label: 'Saúde', href: base + 'Saude.dc.html', module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
+      { id: 'family', label: 'Família', href: isDependent ? keep('../../../3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html?state=familia') : keep('../../../3-aprovado/identidade-e-familia/Familia/Familia.dc.html'), module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, current: t.id === 'family' ? 'page' : 'false' }));
+    const go = (s) => () => this.setState({ state: s, base: baseState });
+    // Idioma e unidades da conta de quem vê a tela (RN-IDF-MEMBRO-015 a -018)
+    const lang = st.lang || 'system';
+    const LANGS = [['system', 'Idioma do sistema', 'Agora: Português (Brasil)'], ['en-US', 'English (US)', ''], ['pt-BR', 'Português (Brasil)', '']];
+    const langLabel = lang === 'system' ? 'Idioma do sistema · Português (Brasil)' : LANGS.find((l) => l[0] === lang)[1];
+    const GROUPS = [['bodyWeight', 'Peso corporal', ['kg', 'lb']], ['bodyMeasures', 'Medidas do corpo', ['cm', 'in']], ['trainingLoad', 'Carga dos treinos', ['kg', 'lb']], ['food', 'Alimentos', ['g, ml', 'oz, fl oz']]];
+    const SYS = { international: ['kg', 'cm', 'kg', 'g, ml'], imperial: ['lb', 'in', 'lb', 'oz, fl oz'] };
+    const units = st.units || (state === 'unidadesGranular' ? ['kg', 'cm', 'lb', 'g, ml'] : SYS.international);
+    const unitSys = Object.keys(SYS).find((k) => SYS[k].every((x, i) => x === units[i]));
+    const granular = state === 'unidadesGranular' || (state === 'unidades' && !!st.granular) || (!unitSys && st.granular !== false && state !== 'unidades');
+    const unitsLabel = unitSys === 'international' ? 'Internacional (kg, cm, g)' : unitSys === 'imperial' ? 'Imperial (EUA) (lb, in, oz)' : 'Personalizado: ' + GROUPS.map((g, i) => g[1].toLowerCase() + ' em ' + units[i]).join(', ');
+    const SH = {
+      idioma: { title: 'Idioma', body: '', options: LANGS.map(([id, label, description]) => ({ label, description, checked: lang === id, pick: () => this.setState({ lang: id }) })) },
+      unidades: { title: 'Unidades', body: 'Valem para tudo o que você vê e registra, inclusive os dados dos outros membros. Os valores guardados não mudam.',
+        options: [
+          { label: 'Internacional', description: 'kg, cm, g e ml', checked: unitSys === 'international' && !granular, pick: () => this.setState({ units: SYS.international, granular: false, state: 'unidades' }) },
+          { label: 'Imperial (EUA)', description: 'lb, in, oz e fl oz', checked: unitSys === 'imperial' && !granular, pick: () => this.setState({ units: SYS.imperial, granular: false, state: 'unidades' }) },
+          { label: 'Personalizar por tipo de medida', description: 'Escolha uma unidade para cada tipo', checked: granular, pick: () => this.setState({ granular: true, state: 'unidadesGranular', units }) }
+        ] }
+    };
+    SH.unidadesGranular = SH.unidades;
+    const sh = SH[state] || null;
+    const groups = GROUPS.map(([id, label, opts], i) => ({ id: 'g-' + id, label, options: opts.map((u) => ({ label: u, checked: String(units[i] === u), pick: () => { const n = units.slice(); n[i] = u; this.setState({ units: n, granular: true }); } })) }));
+    return {
+      theme, themes, size, sizes, tabs, state, tbc: '',
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value, base: undefined, units: undefined, granular: undefined }),
+      backHref: isDependent ? keep('../../../3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html?state=familia') : keep('../../../3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html?state=proprioAdmin'),
+      isDependent,
+      languageMeta: iphone ? 'Português (Brasil) · abre os Ajustes do iPhone' : langLabel,
+      languageExternal: iphone, languageInApp: !iphone,
+      openLanguage: iphone ? () => {} : go('idioma'),
+      unitsMeta: unitsLabel,
+      openUnits: go(unitSys ? 'unidades' : 'unidadesGranular'),
+      hasSheet: !!sh, sheetTitle: sh ? sh.title : '', sheetBody: sh ? sh.body : '', sheetOptions: sh ? sh.options : [],
+      sheetGranular: !!(sh && granular), groups,
+      closeSheet: () => this.setState({ state: baseState, base: undefined, granular: undefined })
+    };
+  }
+}
+</script>
+</body>
+</html>

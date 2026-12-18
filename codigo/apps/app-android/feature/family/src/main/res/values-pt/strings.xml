@@ -183,6 +183,11 @@
     <string name="adult_remove_note">%1$s perde o acesso, e os dados pessoais de %1$s deixam a família.</string>
 
     <string name="preferences_title">Preferências</string>
+    <string name="preferences_entry_meta">Idioma, unidades e navegação</string>
+    <string name="preferences_entry_meta_no_family">Idioma e unidades</string>
+    <string name="preferences_subtitle">Valem para você, em todos os seus aparelhos.</string>
+    <string name="preferences_dependent_note">Mudam só o que você vê. Os adultos da família continuam cuidando do seu perfil.</string>
+    <string name="preferences_navigation_meta">Ordem das abas e atalhos do Início</string>
     <string name="preferences_language">Idioma</string>
     <string name="preferences_language_system">Idioma do sistema</string>
     <string name="preferences_language_system_now">Agora: %1$s</string>

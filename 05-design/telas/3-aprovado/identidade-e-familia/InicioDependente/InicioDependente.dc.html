@@ -94,6 +94,11 @@
             <li><a class="mfp-list-item" href="{{otherHref}}"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-2" aria-hidden="true">M</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Marina</span><span class="mfp-list-item__meta">Membro · seu responsável</span></span></a></li>
             <li><div class="mfp-list-item"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-4" aria-hidden="true">L</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Lia (você)</span><span class="mfp-list-item__meta">Dependente · conta vinculada</span></span><span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--info">Dependente</span></span></div></li>
           </ul>
+          <!-- Preferências da própria conta (r27, IDF-P-28): idioma, unidades e navegação; nada de família -->
+          <a class="mfp-list-item" href="{{preferencesHref}}" style="margin-top:var(--mfp-space-3)">
+            <span class="mfp-list-item__content"><span class="mfp-list-item__title">Preferências</span><span class="mfp-list-item__meta">Idioma, unidades e navegação</span></span>
+            <span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+          </a>
           <!-- Sobre o app (RF-IDF-SOBRE-001): para todos que veem a tela, depois da lista -->
           <a class="mfp-list-item" href="{{aboutHref}}" style="margin-top:var(--mfp-space-3)">
             <span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5v.5"></path></svg></span></span>
@@ -217,6 +222,7 @@ class Component extends DCLogic {
       isInicio: state === 'inicio' || state === 'salvo',
       isSaved: state === 'salvo',
       isFamilia: state === 'familia',
+      preferencesHref: '../../../2-em-revisao/identidade-e-familia/Preferencias/Preferencias.dc.html?state=dependente',
       isEdit: edit,
       isDenied: state === 'semPermissao',
       showTabs: !edit,
