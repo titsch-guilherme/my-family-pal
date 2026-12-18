@@ -185,8 +185,8 @@ Cenário: Dependente com conta
 |---|---|---|---|---|---|
 | C01 Produto encontrado | ali | — | — | — | câmera fora do E2E; o código digitado (C03) cobre o registro |
 | C02 Pouca luz | — | — | — | — | não automatizado: a leitura do código pela câmera fica fora do E2E (DEC-340) |
-| C03 Digitar o código | — | — | — | and, ios | — |
-| C04 Produto não encontrado | ali | — | — | and, ios | — |
+| C03 Digitar o código | — | web | web | and, ios, web | no web só se digita o código (ADR-0048, DEC-741) |
+| C04 Produto não encontrado | ali | web | web | and, ios, web | — |
 | C05 Dependente com conta | ali | — | — | and, ios | — |
 
 ### RF-ALI-DIARIO-005 — Registrar uma receita da família

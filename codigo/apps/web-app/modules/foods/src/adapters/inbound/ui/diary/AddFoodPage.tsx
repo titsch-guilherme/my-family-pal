@@ -30,12 +30,13 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { MEALS, type LogItem, type Meal, type QuickItem, type RecipeHit } from '../../../../domain/diary.ts';
-import { calorieSplit, hasSplit, type FoodSummary, type Macros } from '../../../../domain/food.ts';
+import { calorieSplit, hasSplit, type FoodDetail, type FoodSummary, type Macros } from '../../../../domain/food.ts';
 import { FactsPanel, restrictionOf } from '../food-view.tsx';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { foodMacros, foodMeta } from '../FoodsListPage.tsx';
 import { allergenName, amount, restrictionName, categoryName, grams, joinNames, lower, measureName, num, percent } from '../format.ts';
+import { BarcodeIcon, barcodeLink } from '../BarcodePage.tsx';
 import { BoltIcon, PlusIcon as ChipPlusIcon, SearchIcon, WARNING_PATH } from '../icons.tsx';
 import { t } from '../texts.ts';
 import { searchText, useFood, useFoodAction, useFoodSearch, useRecipeHit, useRecipeSearch } from '../use-foods.ts';
@@ -120,6 +121,15 @@ export const chosenFromSearch = (item: FoodSummary): Chosen => {
   return { ...base, unitValues: per(item.perDefault, amount), quantity: amount, measureId: universal, measureName: universal };
 };
 
+/** A food found by its code opens with its default measure, else in grams (mL) of 100 (DEC-741). */
+export const chosenFromFood = (food: FoodDetail): Chosen => {
+  const base = { key: `food#${food.foodId}`, kind: 'food' as const, id: food.foodId, name: food.name };
+  const measure = food.measures.find((m) => m.measureId === food.defaultMeasureId);
+  if (measure) return { ...base, unitValues: scale(food.per100, measure.baseAmount / 100), quantity: 1, measureId: measure.measureId, measureName: measure.name ?? measure.kind };
+  const universal = food.state === 'liquid' ? 'milliliter' : 'gram';
+  return { ...base, unitValues: scale(food.per100, 1 / 100), quantity: 100, measureId: universal, measureName: universal };
+};
+
 const toLogItem = (c: Chosen): LogItem =>
   c.kind === 'food' ? { kind: 'food', foodId: c.id, quantity: c.quantity, ...(c.measureId ? { measureId: c.measureId } : {}) } : { kind: 'recipe', recipeId: c.id, quantity: c.quantity };
 
@@ -154,6 +164,7 @@ export function AddFoodPage() {
   const recipes = useRecipeSearch(context, text);
   const [searchParams, setSearchParams] = useSearchParams();
   const fromRecipe = useRecipeHit(context, searchParams.get('recipe') ?? '');
+  const fromCode = useFood(context, searchParams.get('food') ?? '');
   const [tab, setTab] = useState<Tab>('recent');
   const [chosen, setChosen] = useState<readonly Chosen[]>([]);
   const [detail, setDetail] = useState<Chosen | null>(null);
@@ -170,6 +181,15 @@ export function AddFoodPage() {
       return p;
     }, { replace: true });
   }, [fromRecipe.data, setSearchParams]);
+  // Back from "Digitar o código" with the food found: its "Quanto?" (RF-ALI-DIARIO-004 C03).
+  useEffect(() => {
+    if (!fromCode.data) return;
+    setDetail(chosenFromFood(fromCode.data));
+    setSearchParams((p) => {
+      p.delete('food');
+      return p;
+    }, { replace: true });
+  }, [fromCode.data, setSearchParams]);
 
   const back = () => (chosen.length > 0 ? setDiscardOpen(true) : void navigate(diaryLink));
   const topBar = (
@@ -479,6 +499,9 @@ export function AddFoodPage() {
       <SelectField label={t.nutrition.meal} value={meal} onChange={(e) => setMeal(e.target.value as Meal)} options={MEALS.map((m) => ({ value: m, label: mealName(m) }))} />
       <Field label={t.addFood.searchPlaceholder} hideLabel type="search" placeholder={t.addFood.searchPlaceholder} leading={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} />
       <div className="mfp-nutri-chips">
+        <Chip mode="action" icon={<BarcodeIcon />} onClick={() => void navigate(barcodeLink(Object.fromEntries(new URLSearchParams(params.query({ meal })))))}>
+          {t.addFood.barcode}
+        </Chip>
         <Chip mode="action" icon={<BoltIcon />} onClick={() => setQuickOpen(true)}>{t.addFood.quickCalories}</Chip>
         {context.canEdit ? <Chip mode="action" icon={<ChipPlusIcon />} onClick={() => setCreateOpen(true)}>{t.addFood.create}</Chip> : null}
       </div>

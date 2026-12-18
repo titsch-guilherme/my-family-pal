@@ -9,6 +9,7 @@ import { Link, useNavigate } from 'react-router';
 import type { FoodSummary } from '../../../domain/food.ts';
 import { FoodBar, Loading } from './FoodBar.tsx';
 import { amount, categoryName, measureKindName, nutrientName, nutrientUnit, num } from './format.ts';
+import { BarcodeIcon, barcodeLink } from './BarcodePage.tsx';
 import { LeafIcon, SearchIcon } from './icons.tsx';
 import { t } from './texts.ts';
 import { useQuickItems } from './diary/use-diary.ts';
@@ -178,6 +179,11 @@ export function FoodsListPage() {
     >
       <DestinationSectionNav className="mfp-nutri-sections" />
       {searchField}
+      <div className="mfp-nutri-chips">
+        <Chip mode="action" icon={<BarcodeIcon />} onClick={() => void navigate(barcodeLink())}>
+          {t.addFood.scanTitle}
+        </Chip>
+      </div>
       {emptyFamily ? null : (
         <ChipGroup label={t.foods.category} single className="mfp-nutri-chips">
           <Chip mode="radio" selected={category === ''} onClick={() => setCategory('')}>

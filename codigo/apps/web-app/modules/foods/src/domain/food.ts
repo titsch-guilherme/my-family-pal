@@ -153,6 +153,9 @@ export interface FoodForm {
   readonly servingName: string;
 }
 
+/** EAN/UPC as the contract takes it: 8 to 14 digits (QRY-LookupFoodByBarcode, CMD-CreateFood). */
+export const isBarcode = (text: string) => /^[0-9]{8,14}$/.test(text);
+
 export const emptyForm = (barcode = ''): FoodForm => ({
   name: '',
   category: '',
@@ -210,7 +213,7 @@ export function validateFoodForm(form: FoodForm): { errors: FormErrors; input?: 
     errors.fatG = 'macrosOver100';
   }
   const barcode = form.barcode.trim();
-  if (barcode && !/^[0-9]{8,14}$/.test(barcode)) errors.barcode = 'barcode';
+  if (barcode && !isBarcode(barcode)) errors.barcode = 'barcode';
   if (Object.keys(errors).length > 0) return { errors };
   const values: Macros = { kcal: round1(kcalTyped ?? kcalFromMacros({ carbsG, proteinG, fatG })), proteinG: round1(proteinG), carbsG: round1(carbsG), fatG: round1(fatG) };
   const nutrients: Record<string, number> = {};

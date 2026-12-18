@@ -1,5 +1,5 @@
 {
- "descricao": "O que capturar para provar visualmente o módulo 02, um item por estado de protótipo (81). Mesmo formato do roteiro do módulo 01. `criterios` liga a captura ao cenário do RF (`C03`, ou `RF-…:C03` quando o item prova mais de um RF); os cenários sem estado próprio estão em `cenarios_sem_estado` da config.json, com o motivo. `web.rota` segue a proposta de módulos da spec (diário, metas e restrições em `foods`); `web.passos` entra com a implementação do web, que abre caminho (regra 22). O leitor de código de barras só existe nos apps. Dados sempre sintéticos: `01-requisitos-funcionais/_artefatos/dados-de-exemplo/02-alimentacao.json`.",
+ "descricao": "O que capturar para provar visualmente o módulo 02, um item por estado de protótipo (81). Mesmo formato do roteiro do módulo 01. `criterios` liga a captura ao cenário do RF (`C03`, ou `RF-…:C03` quando o item prova mais de um RF); os cenários sem estado próprio estão em `cenarios_sem_estado` da config.json, com o motivo. `web.rota` segue a proposta de módulos da spec (diário, metas e restrições em `foods`); `web.passos` entra com a implementação do web, que abre caminho (regra 22). O leitor pela câmera só existe nos apps; o web digita o código (DEC-741). Dados sempre sintéticos: `01-requisitos-funcionais/_artefatos/dados-de-exemplo/02-alimentacao.json`.",
  "capturas": [
   {
    "id": "adicionar-alimento-busca",
@@ -513,10 +513,34 @@
    ],
    "descricao": "Digitar o código (web e sem câmera)",
    "plataformas": [
+    "web",
     "and",
     "ios"
    ],
-   "como_chegar": "AdicionarAlimento, estado `digitarCodigo` do protótipo: Digitar o código (web e sem câmera)"
+   "como_chegar": "AdicionarAlimento, estado `digitarCodigo` do protótipo: Digitar o código (web e sem câmera)",
+   "web": {
+    "rota": "diary/barcode?from=diary&meal=afternoon_snack",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Código de barras",
+       "valor": "7891000100103"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Digitar o código",
+       "exato": true
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   }
   },
   {
    "id": "adicionar-alimento-nao-encontrado",
@@ -532,10 +556,37 @@
    ],
    "descricao": "Código não encontrado",
    "plataformas": [
+    "web",
     "and",
     "ios"
    ],
-   "como_chegar": "AdicionarAlimento, estado `naoEncontrado` do protótipo: Código não encontrado"
+   "como_chegar": "AdicionarAlimento, estado `naoEncontrado` do protótipo: Código não encontrado",
+   "web": {
+    "rota": "diary/barcode?from=diary&meal=afternoon_snack",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Código de barras",
+       "valor": "7891000100103"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Buscar",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 600
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   }
   },
   {
    "id": "adicionar-alimento-calorias-rapidas",

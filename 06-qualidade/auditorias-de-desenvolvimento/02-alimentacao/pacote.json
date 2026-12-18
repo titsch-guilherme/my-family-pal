@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "eab67c31600d0bb8",
-    "ROTEIRO": "3541db814217f62f",
+    "ROTEIRO": "2779c9af11510fdb",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
@@ -2620,6 +2620,15 @@
       "sha": "0d2f2f508",
       "de": "",
       "para": "513866cd1bda88ba"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-741",
+      "em": "2026-12-17T22:36:13",
+      "sha": "2938cabef",
+      "de": "3541db814217f62f",
+      "para": "2779c9af11510fdb"
     }
   ]
 }

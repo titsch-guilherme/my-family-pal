@@ -7,6 +7,7 @@ import { SnackbarProvider } from '@mfp/ui';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
 import { AllergensPage } from './adapters/inbound/ui/AllergensPage.tsx';
+import { BarcodePage } from './adapters/inbound/ui/BarcodePage.tsx';
 import { FoodDetailPage } from './adapters/inbound/ui/FoodDetailPage.tsx';
 import { FoodFormPage } from './adapters/inbound/ui/FoodFormPage.tsx';
 import { FoodsListPage } from './adapters/inbound/ui/FoodsListPage.tsx';
@@ -37,6 +38,7 @@ const foodsModule: FeatureModule<'foods'> = {
       children: [
         { index: true, element: <FoodsListPage /> },
         { path: 'new', element: <FoodFormPage /> },
+        { path: 'barcode', element: <BarcodePage /> },
         { path: ':foodId', element: <FoodDetailPage /> },
         { path: ':foodId/edit', element: <FoodFormPage /> },
         { path: ':foodId/measures', element: <MeasuresPage /> },
@@ -55,6 +57,7 @@ const foodsModule: FeatureModule<'foods'> = {
       children: [
         { index: true, element: <DiaryPage /> },
         { path: 'add', element: <AddFoodPage /> },
+        { path: 'barcode', element: <BarcodePage /> },
         { path: 'nutrients', element: <NutrientsPage /> },
         { path: 'meal/:meal', element: <MealDetailPage /> },
         { path: 'targets', element: <TargetsPage /> },
