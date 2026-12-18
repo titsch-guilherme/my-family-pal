@@ -418,9 +418,15 @@ public final class ProgressModel: GoalsActionModel {
             return ok
         }
         let unit = self.unit
+        // O objetivo é outra leitura, projetada depois do registro: espera também os objetivos ligados contarem o
+        // registro novo, ou os cartões (atual, faltam) ficam com o valor de antes (jornada 03-objetivos contra dev).
+        let before = Dictionary((data?.goals ?? []).map { ($0.goalId, $0.entryCount) }, uniquingKeysWith: { a, _ in a })
         let result = await act({ d in
             try await useCases.record(d, EntryDraft(memberId: d.member.memberId, measure: measure, unit: unit, value: formValue, date: f.date, note: f.note))
-        }, settled: { d, r in d.entries.contains { $0.entryId == r.entryId } })
+        }, settled: { d, r in
+            d.entries.contains { $0.entryId == r.entryId }
+                && r.goalIds.allSatisfy { id in (d.goal(id)?.entryCount ?? 0) > (before[id] ?? 0) }
+        })
         guard let result else { return false }
         form = nil
         if let g = goal, g.status == .active, result.reachedGoalIds.contains(g.goalId) || g.targetReached,

@@ -153,6 +153,18 @@ private let g = FakeGoalsGateway.self
         #expect(model.reachedPrompt == nil)
     }
 
+    @Test("[RF-SAU-OBJETIVO-003] C01 Andamento: depois de registrar, o detalhe mostra o valor novo mesmo com o objetivo projetado depois")
+    func recordWaitsForTheGoalRead() async throws {
+        let w = World()
+        let model = ProgressModel(useCases: w.useCases, session: GoalsSession(), subject: .goal(g.weightGoal))
+        await model.refresh()
+        await w.gateway.setLaggingReads(2)
+        model.openNew()
+        model.form?.valueText = "82,4"
+        #expect(await model.saveForm())
+        #expect(model.goal?.currentValue == 82.4)
+    }
+
     @Test("[RF-SAU-PROGRESSO-001] C01 Registro válido: a folha salva e avisa quanto falta")
     func recordFlow() async throws {
         let session = GoalsSession()

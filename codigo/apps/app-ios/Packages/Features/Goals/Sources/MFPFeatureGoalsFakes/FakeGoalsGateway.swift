@@ -270,6 +270,8 @@ public actor FakeGoalsGateway: GoalsGateway {
         try requireManage(draft.memberId)
         let d = try ProgressRules.validate(draft, today: todayValue)
         let id = nextId("e")
+        // Como no serviço: os objetivos são projetados depois do registro.
+        if laggingReads > 0 { published = goals }
         entries.append(ProgressEntry(entryId: id, memberId: d.memberId, measure: d.measure, value: d.value!, unit: d.unit, date: d.date,
                                      note: d.note.isEmpty ? nil : d.note, createdBy: viewerId, createdAt: now()))
         recompute()
