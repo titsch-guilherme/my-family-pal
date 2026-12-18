@@ -22,7 +22,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | Badge | [EI](Badge/app-android.md) | [EI](Badge/app-ios.md) | [EI](Badge/web-app.md) |
 | Banner | [EI](Banner/app-android.md) | [EI](Banner/app-ios.md) | [EI](Banner/web-app.md) |
 | Button | [EI](Button/app-android.md) | [EI](Button/app-ios.md) | [EI](Button/web-app.md) |
-| Card | [EI](Card/app-android.md) | [EI](Card/app-ios.md) | [EI](Card/web-app.md) |
+| Card | [AT](Card/app-android.md) | [AT](Card/app-ios.md) | [AT](Card/web-app.md) |
 | ChatBubble | [AF](ChatBubble/app-android.md) | [AF](ChatBubble/app-ios.md) | [AF](ChatBubble/web-app.md) |
 | Checkbox | [EI](Checkbox/app-android.md) | [EI](Checkbox/app-ios.md) | [EI](Checkbox/web-app.md) |
 | Chip | [AF](Chip/app-android.md) | [AF](Chip/app-ios.md) | [AF](Chip/web-app.md) |
