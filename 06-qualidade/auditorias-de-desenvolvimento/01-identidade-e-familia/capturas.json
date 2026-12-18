@@ -9722,6 +9722,27 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-membro-ve-outro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "PerfilAdulto",
+      "estado": "membroVeOutro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-008:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Quem não é administrador abre o perfil de outro adulto: sem ações e sem zona de perigo (no web, a Marina abre o perfil do Guilherme)",
+      "roteiro": "membro-ve-outro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
+      "sha": "26da0dd4a",
+      "capturado_em": "2026-12-18T12:40:05",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-perfil-proprio-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -10855,5 +10876,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T12:35:53"
+  "atualizado": "2026-12-18T12:40:05"
 }

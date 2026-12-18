@@ -512,7 +512,8 @@
       },
       "criterios": [
         "RF-IDF-FAMILIA-002:C03",
-        "RF-IDF-MEMBRO-008:C01"
+        "RF-IDF-MEMBRO-008:C01",
+        "RF-IDF-MEMBRO-008:C03"
       ]
     },
     {
@@ -919,7 +920,8 @@
       "como_chegar": "Avatar/Seu perfil",
       "criterios": [
         "RF-IDF-AUTH-010:C01",
-        "RF-IDF-MEMBRO-008:C02"
+        "RF-IDF-MEMBRO-008:C02",
+        "RF-IDF-MEMBRO-008:C03"
       ]
     },
     {
@@ -1400,6 +1402,28 @@
       "como_chegar": "Família → Preferências (dependente)",
       "criterios": [
         "RF-IDF-MEMBRO-011:C07"
+      ]
+    },
+    {
+      "id": "membro-ve-outro",
+      "tela": "PerfilAdulto",
+      "estado": "membroVeOutro",
+      "rfs": [
+        "RF-IDF-MEMBRO-008"
+      ],
+      "descricao": "Quem não é administrador abre o perfil de outro adulto: sem ações e sem zona de perigo (no web, a Marina abre o perfil do Guilherme)",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-guilherme?persona=membro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família → Guilherme",
+      "criterios": [
+        "RF-IDF-MEMBRO-008:C04"
       ]
     }
   ]
