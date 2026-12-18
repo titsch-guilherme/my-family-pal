@@ -2694,8 +2694,7 @@
       "cenario": "C03",
       "titulo": "Outro adulto",
       "plataforma": "and",
-      "situacao": "coberto",
-      "jornada": "01-seletor-de-membros"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-SAU-TREINO-001",
