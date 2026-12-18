@@ -52,7 +52,25 @@ export interface BaseFood extends FoodValues {
   readonly origin: 'usda' | 'open-food-facts' | 'seed';
   readonly verified: boolean;
   readonly active: boolean;
+  /** The pt-BR name (machine translation, ADR-0075 option D); `name` is the en-US one. */
+  readonly names?: { readonly 'pt-BR'?: string } | undefined;
 }
+
+/** Language of the app that sent a command (ADR-0075 option D, DEC-347). */
+export type Locale = 'pt-BR' | 'en-US';
+
+/**
+ * DEC-347: what is recorded from a base item (diary entry, recipe ingredient, family copy) keeps its name in the
+ * language of the app that recorded it: pt-BR when the item has one, else the USDA name. Family foods have one name.
+ */
+export const nameIn = <T extends FoodValues & { readonly names?: BaseFood['names'] }>(food: T, locale: Locale | undefined): string =>
+  (locale === 'pt-BR' ? food.names?.['pt-BR'] : undefined) ?? food.name;
+
+/** The food as recorded in `locale`: only the name changes. */
+export const named = <T extends FoodValues & { readonly names?: BaseFood['names'] }>(food: T, locale: Locale | undefined): T => {
+  const name = nameIn(food, locale);
+  return name === food.name ? food : { ...food, name };
+};
 
 export interface FamilyFood extends FoodValues {
   readonly foodId: string;
@@ -232,6 +250,8 @@ export function copyBaseFood(input: {
   readonly foodId: string;
   readonly familyId: string;
   readonly defaultMeasure?: MeasureInput | undefined;
+  /** Language of the copy's name (DEC-347). */
+  readonly locale?: Locale | undefined;
   readonly createdBy: string;
   readonly now: Date;
   readonly nextId: () => string;
@@ -249,7 +269,7 @@ export function copyBaseFood(input: {
   return {
     foodId: input.foodId,
     familyId: input.familyId,
-    name: base.name,
+    name: nameIn(base, input.locale),
     brand: base.brand,
     barcode: base.barcode,
     state: base.state,

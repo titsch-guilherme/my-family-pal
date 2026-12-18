@@ -1,4 +1,5 @@
 import Foundation
+import MFPCommon
 import MFPContracts
 import MFPNetworking
 
@@ -7,8 +8,13 @@ import MFPNetworking
 public actor HTTPRecipesGateway: RecipesGateway {
     private let client: APIClient
     private let encoder = JSONEncoder()
+    /// Language of the base items' names (ADR-0075 option D): the device language, as the nutrition catalogs.
+    private let locale: String
 
-    public init(client: APIClient) { self.client = client }
+    public init(client: APIClient, locale: String = nutritionPortuguese() ? "pt-BR" : "en-US") {
+        self.client = client
+        self.locale = locale
+    }
 
     // MARK: Transport
 
@@ -86,7 +92,7 @@ public actor HTTPRecipesGateway: RecipesGateway {
 
     public func createRecipe(familyId: String, input: RecipeInput) async throws -> String {
         let body = CreateRecipeBody(familyId: familyId, name: input.name, servings: input.servings, meals: input.meals.map(\.rawValue),
-                                    ingredients: input.ingredients.map(Self.ingredient), instructions: input.instructions, prepMinutes: input.prepMinutes)
+                                    ingredients: input.ingredients.map(Self.ingredient), instructions: input.instructions, prepMinutes: input.prepMinutes, locale: locale)
         let data = try await command(NutritionContracts.createRecipe, body)
         guard let r = try? JSONDecoder().decode(CommandReply<RecipeIdResult>.self, from: data) else { throw RecipesError(.network, "invalid-response") }
         return r.result.recipeId
@@ -99,7 +105,7 @@ public actor HTTPRecipesGateway: RecipesGateway {
         // An empty method clears it (the update keeps the fields it does not receive).
         try await command(NutritionContracts.updateRecipe, UpdateRecipeBody(
             familyId: familyId, recipeId: recipeId, name: input.name, servings: input.servings, meals: input.meals.map(\.rawValue),
-            ingredients: input.ingredients.map(Self.ingredient), instructions: input.instructions ?? "", prepMinutes: input.prepMinutes))
+            ingredients: input.ingredients.map(Self.ingredient), instructions: input.instructions ?? "", prepMinutes: input.prepMinutes, locale: locale))
     }
 
     public func deleteRecipe(familyId: String, recipeId: String) async throws {
@@ -109,7 +115,7 @@ public actor HTTPRecipesGateway: RecipesGateway {
     // MARK: Foods of the ingredients
 
     public func searchFoods(familyId: String, text: String) async throws -> [FoodSummary] {
-        let page: FoodPageDTO = try await query(NutritionContracts.searchFoods, ["familyId": familyId, "text": text])
+        let page: FoodPageDTO = try await query(NutritionContracts.searchFoods, ["familyId": familyId, "text": text, "locale": locale])
         return page.items.map {
             FoodSummary(foodId: $0.foodId, family: $0.source == "family", name: $0.name, verified: $0.verified == true,
                         perDefault: Self.macros($0.perDefault), baseAmount: $0.baseAmount ?? 100, liquid: $0.baseUnit == "mL")
@@ -117,7 +123,7 @@ public actor HTTPRecipesGateway: RecipesGateway {
     }
 
     public func food(familyId: String, foodId: String) async throws -> FoodDetail {
-        let f: FoodDetailDTO = try await query(NutritionContracts.getFood, ["familyId": familyId, "foodId": foodId])
+        let f: FoodDetailDTO = try await query(NutritionContracts.getFood, ["familyId": familyId, "foodId": foodId, "locale": locale])
         return FoodDetail(foodId: f.foodId, family: f.source == "family", name: f.name, liquid: f.state == "liquid", per100: Self.macros(f.per100),
                           measures: (f.measures ?? []).map { Measure($0.measureId, kind: $0.kind, name: $0.name, baseAmount: $0.baseAmount) },
                           verified: f.verified == true, defaultMeasureId: f.defaultMeasureId, allergens: f.allergens ?? [],

@@ -40,6 +40,14 @@
           "minLength": 1,
           "maxLength": 64,
           "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+        },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "pt-BR",
+            "en-US"
+          ],
+          "description": "Idioma do nome dos itens do catálogo base (ADR-0075, opção D): pt-BR traz o nome traduzido e, na busca, procura nele primeiro, com o nome em inglês como sinônimo; en-US ou ausente, o nome do USDA. Os alimentos da família têm um nome só."
         }
       },
       "required": [

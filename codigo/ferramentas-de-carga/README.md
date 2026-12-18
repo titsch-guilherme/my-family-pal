@@ -16,7 +16,15 @@ Geradores dos artefatos de carga dos catálogos base (ADR-0074). Cada pasta é u
 node codigo/ferramentas-de-carga/alimentos/gerar.ts --fontes <pasta dos zips> --versao 2026-12-14.1
 ```
 
-3. Confira o `relatorio.md` e rode os testes do `servico-alimentacao` (`rf-ali-alimento-017`). O mesmo artefato vai para `dev` no merge e para `prod` no deploy aprovado.
+3. Confira o `relatorio.md` e rode os testes do `servico-alimentacao` (`rf-ali-alimento-017`, `busca-relevancia`). O mesmo artefato vai para `dev` no merge e para `prod` no deploy aprovado.
+
+O nome em pt-BR de cada item vem de tradução automática do nome inteiro (ADR-0075, `DEC-346`): o gerador usa o mesmo `exercicios/traduzir.swift` dos exercícios (Translation da Apple, no aparelho; macOS 26 ou mais novo com o pacote pt-BR), traduz só o que ainda não está em `alimentos/traducoes.pt-BR.json` e marca o item `translation: machine` até a revisão por amostra. Para corrigir uma tradução, mude o cache e refaça o artefato sem baixar o USDA de novo:
+
+```bash
+node codigo/ferramentas-de-carga/alimentos/gerar.ts --do-artefato --versao AAAA-MM-DD.N
+```
+
+`--do-artefato` lê os itens do `artefato/alimentos-base.jsonl.gz` atual e os descartes do `relatorio.md` anterior.
 
 ## Exercícios
 

@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-003
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 9d6f85a70d1d6c00
+base: 3d8560a4511300ed
 atualizado: 2026-12-18
 ---
 
@@ -206,6 +206,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 |---|---|---|---|
 | `adicionar-alimento-detalhe` | AdicionarAlimento `detalhe` | compact | — |
 | `alimentos-detalhe-base` | Alimentos `detalheBase` | compact | — |
+| `alimentos-detalhe-dependente` | Alimentos `detalheBase` | compact | só evidência, sem nota |
 | `alimentos-detalhe-familia` | Alimentos `detalheFamilia` | compact | — |
 
 **Fluxos:** [01-registrar-no-diario](../../../../05-design/fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md).
@@ -265,7 +266,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Detalhes` | `33d0ee7938d27e83` |
 | RN | `RN-ALI-ALIMENTO-004` | `58034c7999f5e246` |
 | RN | `RN-ALI-ALIMENTO-011` | `a3c7eb168b5735e0` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `7d3a5e7ecb70ccd2` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `89efab50bdec2d27` |
 | Tela | `alimentacao/AdicionarAlimento` | `20a8dae28b756153` |
 | Tela | `alimentacao/Alimentos` | `3b04030834c4f086` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -313,3 +314,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Tela `alimentacao/AdicionarAlimento` (b75fabfb→20a8dae2); Tela `alimentacao/Alimentos` (72ef174f→97108a75) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (97108a75→3b040308) |
+| 2026-12-18 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (7d3a5e7e→89efab50) |

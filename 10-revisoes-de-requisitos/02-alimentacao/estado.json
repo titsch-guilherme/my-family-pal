@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-18T10:21:17",
+  "atualizado": "2026-12-18T10:55:47",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -1507,14 +1507,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "97c0b330defe55c6"
+        },
+        {
+          "rodada": "2026-12-17-r18",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d5e0ee97263b7a13"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-14-r15",
-      "data": "2026-12-14",
+      "rodada": "2026-12-17-r18",
+      "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "97c0b330defe55c6"
+      "hash": "d5e0ee97263b7a13"
     },
     "RF:RF-ALI-ALIMENTO-001": {
       "tipo": "RF",
@@ -6862,7 +6870,7 @@
     },
     {
       "data": "2026-12-18",
-      "gerado_em": "2026-12-18T10:21:17",
+      "gerado_em": "2026-12-18T10:55:47",
       "total_rf": 71,
       "prontos": 71,
       "percentual": 100.0,

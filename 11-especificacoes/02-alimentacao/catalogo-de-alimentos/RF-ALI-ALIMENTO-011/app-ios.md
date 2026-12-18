@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-011
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 4e036ea1b6223117
+base: fd54cf966532db68
 atualizado: 2026-12-18
 ---
 
@@ -265,7 +265,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Unidade imperial` | `f80883f0a885bbdb` |
 | RN | `RN-ALI-ALIMENTO-013` | `02675badadaf9368` |
 | Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `12c4c7e39baab125` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `7d3a5e7ecb70ccd2` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `89efab50bdec2d27` |
 | Tela | `alimentacao/AdicionarAlimento` | `20a8dae28b756153` |
 | Tela | `alimentacao/Alimentos` | `3b04030834c4f086` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -313,3 +313,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Tela `alimentacao/AdicionarAlimento` (b75fabfb→20a8dae2); Tela `alimentacao/Alimentos` (72ef174f→97108a75) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (97108a75→3b040308) |
+| 2026-12-18 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (7d3a5e7e→89efab50) |

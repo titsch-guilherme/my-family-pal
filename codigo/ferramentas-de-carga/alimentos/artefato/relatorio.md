@@ -1,4 +1,4 @@
-# Relatório da carga alimentos-base 2026-12-14.1
+# Relatório da carga alimentos-base 2026-12-17.1
 
 Gerado por `codigo/ferramentas-de-carga/alimentos/gerar.ts` (ADR-0074). 8157 itens, 60 descartados.
 
@@ -14,7 +14,7 @@ Gerado por `codigo/ferramentas-de-carga/alimentos/gerar.ts` (ADR-0074). 8157 ite
 - **Alérgenos e dietas:** o USDA não traz alérgenos nesses conjuntos. O gerador marca por palavras do nome e pelo grupo do USDA (`allergensOf` e `notForDietsOf` em `mapeamento.ts`), errando para o lado de marcar.
 - **Estado:** bebidas e nomes de suco, leite, caldo e bebida são líquidos; o resto é sólido.
 - **Medidas:** as porções do USDA viram medidas próprias do item (grama por unidade da porção), sem a RACC.
-- **Nomes:** em inglês, como no USDA (mercado primário dos EUA).
+- **Nomes:** em inglês, como no USDA (mercado primário dos EUA), e em pt-BR por tradução automática do nome inteiro (Translation da Apple, no aparelho; cache em `traducoes.pt-BR.json`), marcada `translation: machine` até a revisão por amostra (ADR-0075, opção D). Para corrigir uma tradução, mude o cache e rode com `--do-artefato`.
 
 ## Itens descartados
 

@@ -52,8 +52,17 @@ export const FAKE_MEMBERS = [
   { memberId: 'lia', displayName: 'Lia', kind: 'dependent' },
 ] as const;
 
-/** `aboveTarget`: Marina past her target today (prototype Diario, state `acima`); `noTarget`: Guilherme without a target (MetaNutricional, `sem`). */
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'emptyDay';
+/**
+ * `aboveTarget`: Marina past her target today (prototype Diario, state `acima`); `noTarget`: Guilherme without a target
+ * (MetaNutricional, `sem`); `alreadyInFamily`: the family already copied "Arroz branco cozido" (RF-ALI-ALIMENTO-004 C02).
+ */
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'alreadyInFamily' | 'emptyDay';
+
+/** The family's copy of a base item, as CMD-AddFoodToFamilyCatalog writes it. */
+const copyOfBase = (baseFoodId: string): FakeFood[] => {
+  const base = BASE_FOODS.find((f) => f.foodId === baseFoodId);
+  return base ? [{ ...structuredClone(base), foodId: `copia-${baseFoodId}`, fromBaseFoodId: baseFoodId, createdBy: 'marina', createdAt: '2026-12-08T12:00:00.000Z' }] : [];
+};
 
 export function createFakeFoodsState(persona: FakePersona = 'adult'): FakeFoodsState {
   return {
@@ -65,7 +74,7 @@ export function createFakeFoodsState(persona: FakePersona = 'adult'): FakeFoodsS
       members: persona === 'dependent' ? FAKE_MEMBERS.filter((m) => m.memberId === 'lia') : [...FAKE_MEMBERS],
     },
     base: structuredClone(BASE_FOODS),
-    family: persona === 'emptyFamily' ? [] : structuredClone(FAMILY_FOODS),
+    family: persona === 'emptyFamily' ? [] : [...structuredClone(FAMILY_FOODS), ...(persona === 'alreadyInFamily' ? copyOfBase('alimento-arroz-branco-cozido') : [])],
     extra: structuredClone(DIARY_FOODS),
     diary: diaryFor(persona),
     recipesUsing: { 'alimento-pao-de-queijo-da-vo': ['Café colonial de domingo'] },

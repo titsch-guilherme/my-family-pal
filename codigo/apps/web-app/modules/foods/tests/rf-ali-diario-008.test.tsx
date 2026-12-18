@@ -12,6 +12,9 @@ describe('RF-ALI-DIARIO-008 Editar e remover um registro', () => {
     const h = await renderFoods('/diary');
     await openItem('Café da manhã', /^Pão italiano/);
     await click(/^Alterar quantidade, medida ou refeição/);
+    // A screen of its own, as the prototype Diario draws the state `editar`: who logged it and when, under the name.
+    expect(await screen.findByRole('heading', { level: 1, name: 'Alterar registro' })).toBeTruthy();
+    expect(screen.getByText(/^Café da manhã · registrado por você às/)).toBeTruthy();
     const qty = await screen.findByLabelText('Quantidade');
     fireEvent.change(qty, { target: { value: '1' } });
     expect(await screen.findByText('114')).toBeTruthy();

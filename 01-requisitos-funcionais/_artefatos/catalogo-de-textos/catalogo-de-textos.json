@@ -4903,14 +4903,17 @@
     "data.offlineAction": {
       "en-US": "Offline. Try again when you're online",
       "pt-BR": "Sem conexão. Tente quando estiver online",
-      "nota": "Ação que muda dados da família tocada sem conexão (RN-APP-DADOS-005).",
+      "nota": "Ação que muda dados da família tocada sem conexão (RN-APP-DADOS-005); no diário, ação que muda o registro tocada sem conexão (RN-ALI-DIARIO-019).",
       "destinos": [
         "android:family",
         "ios:family",
         "web:family",
         "android:home",
         "ios:home",
-        "web:home"
+        "web:home",
+        "android:foods",
+        "ios:foods",
+        "web:foods"
       ]
     },
     "nutrition.breakfast": {

@@ -39,7 +39,7 @@ struct DiaryDayView: View {
     var body: some View {
         let day = model.day
         FoodsPage(title: T.navDiary, large: true, onMore: day == nil ? nil : { moreOpen = true }, sectionNav: sectionNav,
-                  fab: day?.canLog == true && day?.diary.value != nil ? (T.nutritionAdd, { addOpen = true }) : nil, snackbar: snackbar) {
+                  fab: day?.canLog == true && day?.diary.value != nil && model.isOnline ? (T.nutritionAdd, { addOpen = true }) : nil, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError { Task { await model.retry() } }
@@ -52,6 +52,7 @@ struct DiaryDayView: View {
     }
 
     private func copy(_ meal: Meal) {
+        guard model.canChange() else { return }
         copyTo = meal
         Task { await model.loadCopySources(meal) }
     }
@@ -105,6 +106,7 @@ struct DiaryDayView: View {
                 TapRow(title: entry.kind == .quick || entry.sourceId == nil ? T.diaryEditEntry : T.diaryEditEntryHint,
                        meta: T.diaryEntryLoggedBy(DiaryFmt.mealName(entry.meal), who, DiaryFmt.timeOf(entry.recordedAt))) {
                     itemOpen = nil
+                    guard model.canChange() else { return }
                     editing = entry
                     Task { await model.startEdit(entry) }
                 }
@@ -156,6 +158,7 @@ private struct DiaryDayContent: View {
         if !day.isSelf, let member = day.member {
             MfpBanner(member.dependent ? T.diaryDependentBanner(member.displayName) : T.diaryOtherAdultBanner(member.displayName))
         }
+        if !model.isOnline { MfpBanner(T.diaryOfflineBanner, tone: .warning) }
         DayNavigation(day: day, onPickDate: onPickDate) { d in Task { await model.go(date: d) } }
         switch day.diary {
         case .loading: FoodsLoading()
@@ -290,7 +293,7 @@ private struct MealBlock: View {
             }
         } actions: {
             HStack(spacing: 4) {
-                MfpButton(T.nutritionAdd, variant: .text, size: .small, fullWidth: false) { onNavigate(.add(meal: meal)) }
+                MfpButton(T.nutritionAdd, variant: .text, size: .small, fullWidth: false) { if model.canChange() { onNavigate(.add(meal: meal)) } }
                 MfpButton(T.diaryCopyFromOtherDay, variant: .text, size: .small, fullWidth: false) { onCopy(meal) }
             }
         }
@@ -578,7 +581,7 @@ struct MealDetailView: View {
                 }
             }
             if day.canLog {
-                MfpButton(T.diaryAddToMeal, variant: .outline) { onNavigate(.add(meal: meal)) }
+                MfpButton(T.diaryAddToMeal, variant: .outline) { if model.canChange() { onNavigate(.add(meal: meal)) } }
             }
             Panel {
                 PanelHeading(T.diaryMealNutrients)

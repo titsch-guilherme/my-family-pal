@@ -24,19 +24,18 @@ const triesToClose = (sheet: HTMLElement) => {
 };
 
 describe('RF-APP-TELA-002 Folha que fecha ao arrastar e acompanha o teclado', () => {
-  it('[RF-APP-TELA-002] C05 Enviando: editar um registro do diário', async () => {
+  it('[RF-APP-TELA-002] C05 Enviando: copiar uma refeição de outro dia', async () => {
+    // "Alterar registro" is a screen of its own (prototype Diario, state `editar`); the copy sheet is the diary sheet
+    // that sends.
     const wait = held();
     const state = createFakeFoodsState();
     const real = createFakeFoodsGateway(state);
-    const h = await renderFoods('/diary', { state, gateway: { updateDiaryEntry: (...args) => wait.after(() => real.updateDiaryEntry(...args)) } });
-    fireEvent.click(within(await meal('Café da manhã')).getByRole('button', { name: /^Pão italiano/ }));
-    await click(/^Alterar quantidade, medida ou refeição/);
-    const quantity = await screen.findByLabelText('Quantidade');
-    const sheet = quantity.closest<HTMLElement>('[role="dialog"]')!;
-    quantity.focus();
-    fireEvent.change(quantity, { target: { value: '1' } });
-    await click('Salvar');
-    await waitFor(() => expect(h.calls.updateDiaryEntry).toHaveBeenCalled());
+    const h = await renderFoods('/diary?date=2026-12-12', { state, gateway: { copyDiaryMeal: (...args) => wait.after(() => real.copyDiaryMeal(...args)) } });
+    fireEvent.click(within(await meal('Lanche da tarde')).getByRole('button', { name: 'Copiar de outro dia' }));
+    const option = await screen.findByRole('button', { name: /^Ontem · Lanche da tarde/ });
+    const sheet = option.closest<HTMLElement>('[role="dialog"]')!;
+    fireEvent.click(option);
+    await waitFor(() => expect(h.calls.copyDiaryMeal).toHaveBeenCalled());
     triesToClose(sheet);
     await wait.send();
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());

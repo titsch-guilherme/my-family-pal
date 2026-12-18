@@ -808,8 +808,8 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "e8230ba98",
-      "capturado_em": "2026-12-17T10:53:44",
+      "sha": "89146f85f",
+      "capturado_em": "2026-12-18T10:21:28",
       "origem": "xctest-render"
     },
     {
@@ -848,8 +848,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "e8230ba98",
-      "capturado_em": "2026-12-17T10:53:44",
+      "sha": "89146f85f",
+      "capturado_em": "2026-12-18T10:21:28",
       "origem": "xctest-render"
     },
     {
@@ -890,8 +890,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "e8230ba98",
-      "capturado_em": "2026-12-17T10:53:44",
+      "sha": "89146f85f",
+      "capturado_em": "2026-12-18T10:21:28",
       "origem": "xctest-render"
     },
     {
@@ -941,8 +941,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "e8230ba98",
-      "capturado_em": "2026-12-17T10:53:44",
+      "sha": "89146f85f",
+      "capturado_em": "2026-12-18T10:21:29",
       "origem": "xctest-render"
     },
     {
@@ -984,8 +984,8 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "e8230ba98",
-      "capturado_em": "2026-12-17T10:53:44",
+      "sha": "89146f85f",
+      "capturado_em": "2026-12-18T10:21:29",
       "origem": "xctest-render"
     },
     {
@@ -1031,8 +1031,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "e8230ba98",
-      "capturado_em": "2026-12-17T10:53:44",
+      "sha": "89146f85f",
+      "capturado_em": "2026-12-18T10:21:29",
       "origem": "xctest-render"
     },
     {
@@ -1077,8 +1077,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "e8230ba98",
-      "capturado_em": "2026-12-17T10:53:44",
+      "sha": "89146f85f",
+      "capturado_em": "2026-12-18T10:21:29",
       "origem": "xctest-render"
     },
     {
@@ -1119,8 +1119,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "e8230ba98",
-      "capturado_em": "2026-12-17T10:53:44",
+      "sha": "89146f85f",
+      "capturado_em": "2026-12-18T10:21:29",
       "origem": "xctest-render"
     },
     {
@@ -1160,8 +1160,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "e8230ba98",
-      "capturado_em": "2026-12-17T10:53:44",
+      "sha": "89146f85f",
+      "capturado_em": "2026-12-18T10:21:29",
       "origem": "xctest-render"
     },
     {
@@ -1205,8 +1205,8 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "app com adaptadores simulados",
-      "sha": "e8230ba98",
-      "capturado_em": "2026-12-17T10:53:44",
+      "sha": "89146f85f",
+      "capturado_em": "2026-12-18T10:21:29",
       "origem": "xctest-render"
     },
     {
@@ -1247,8 +1247,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "e8230ba98",
-      "capturado_em": "2026-12-17T10:53:44",
+      "sha": "89146f85f",
+      "capturado_em": "2026-12-18T10:21:29",
       "origem": "xctest-render"
     },
     {
@@ -1287,8 +1287,8 @@
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
       "dados": "app com adaptadores simulados",
-      "sha": "e8230ba98",
-      "capturado_em": "2026-12-17T10:53:44",
+      "sha": "89146f85f",
+      "capturado_em": "2026-12-18T10:21:29",
       "origem": "xctest-render"
     },
     {
@@ -1329,8 +1329,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "e8230ba98",
-      "capturado_em": "2026-12-17T10:53:44",
+      "sha": "89146f85f",
+      "capturado_em": "2026-12-18T10:21:29",
       "origem": "xctest-render"
     },
     {
@@ -2667,9 +2667,9 @@
       "tema": "claro",
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 73752)",
-      "sha": "f0adb65b0",
-      "capturado_em": "2026-12-18T07:52:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4200: servidor desta worktree (pid 94730)",
+      "sha": "5b8ccf1dc",
+      "capturado_em": "2026-12-18T11:27:11",
       "origem": "playwright"
     },
     {
@@ -2711,5 +2711,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T07:52:40"
+  "atualizado": "2026-12-18T11:27:11"
 }

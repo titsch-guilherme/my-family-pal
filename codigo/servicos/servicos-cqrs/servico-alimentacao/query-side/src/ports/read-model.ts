@@ -21,6 +21,8 @@ export interface BaseSearch {
   readonly exclude: ReadonlySet<string>;
   readonly offset: number;
   readonly limit: number;
+  /** pt-BR searches the pt-BR names first, with the en-US ones as synonyms; en-US (or absent) only the en-US names. */
+  readonly locale?: 'pt-BR' | 'en-US' | undefined;
 }
 
 /**

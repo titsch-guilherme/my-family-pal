@@ -1,4 +1,5 @@
 import Foundation
+import MFPCommon
 import MFPContracts
 import MFPNetworking
 
@@ -7,8 +8,13 @@ import MFPNetworking
 public actor HTTPFoodsGateway: FoodsGateway {
     private let client: APIClient
     private let encoder = JSONEncoder()
+    /// Language of the base items' names (ADR-0075 option D): the device language, as the nutrition catalogs.
+    private let locale: String
 
-    public init(client: APIClient) { self.client = client }
+    public init(client: APIClient, locale: String = nutritionPortuguese() ? "pt-BR" : "en-US") {
+        self.client = client
+        self.locale = locale
+    }
 
     // MARK: Transport
 
@@ -78,12 +84,13 @@ public actor HTTPFoodsGateway: FoodsGateway {
         if let text, !text.isEmpty { p["text"] = text }
         if let category, !category.isEmpty { p["category"] = category }
         if let cursor, !cursor.isEmpty { p["cursor"] = cursor }
+        p["locale"] = locale
         let page: FoodPageDTO = try await query(NutritionContracts.searchFoods, p)
         return FoodPage(items: page.items.map(Self.summary), nextCursor: page.nextCursor)
     }
 
     public func food(familyId: String, foodId: String) async throws -> FoodDetail {
-        Self.detail(try await query(NutritionContracts.getFood, ["familyId": familyId, "foodId": foodId]))
+        Self.detail(try await query(NutritionContracts.getFood, ["familyId": familyId, "foodId": foodId, "locale": locale]))
     }
 
     public func lookupFood(familyId: String, barcode: String) async throws -> BarcodeLookup {
@@ -103,7 +110,7 @@ public actor HTTPFoodsGateway: FoodsGateway {
 
     public func addFoodToFamily(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure?) async throws -> String {
         try await command(NutritionContracts.addFoodToFamilyCatalog,
-                          AddFoodToFamilyCatalogBody(familyId: familyId, baseFoodId: baseFoodId, defaultMeasure: defaultMeasure.map(Self.dto)),
+                          AddFoodToFamilyCatalogBody(familyId: familyId, baseFoodId: baseFoodId, defaultMeasure: defaultMeasure.map(Self.dto), locale: locale),
                           as: FoodIdResult.self).foodId
     }
 
@@ -137,7 +144,7 @@ public actor HTTPFoodsGateway: FoodsGateway {
 
     public func logFood(familyId: String, memberId: String, date: DiaryDay, meal: Meal, items: [LogItem]) async throws -> LogResult {
         let r = try await command(NutritionContracts.logFood, LogFoodBody(familyId: familyId, memberId: memberId, date: date.iso, meal: meal.rawValue,
-                                                                           items: items.map(Self.dto)), as: EntryIdsResult.self)
+                                                                           items: items.map(Self.dto), locale: locale), as: EntryIdsResult.self)
         return LogResult(entryIds: r.entryIds ?? [], warnings: r.warnings ?? [])
     }
 

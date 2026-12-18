@@ -22,6 +22,7 @@ interface SearchParams {
   readonly text?: string;
   readonly category?: string;
   readonly cursor?: string;
+  readonly locale?: 'pt-BR' | 'en-US';
 }
 
 /** HTTP inbound adapter: query string -> use case. No business rule here. */
@@ -33,7 +34,7 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     querySchema: params(searchFoods),
     handler: ({ actor, query }) => handlers.searchFoods({ actor, ...query }),
   });
-  registerQuery<{ familyId: string; foodId: string }, unknown>(app, {
+  registerQuery<{ familyId: string; foodId: string; locale?: 'pt-BR' | 'en-US' }, unknown>(app, {
     ...base,
     name: 'GetFood',
     querySchema: params(getFood),

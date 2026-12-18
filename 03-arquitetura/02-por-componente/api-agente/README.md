@@ -3,7 +3,7 @@ id: ARQ-COMP-API-AGENTE
 status: proposto
 deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0007, ADR-0016, ADR-0017, ADR-0024, ADR-0033, ADR-0072]
 afeta: [api-agente]
-atualizado: 2026-12-14
+atualizado: 2026-12-18
 ---
 
 # Arquitetura — `api-agente`
@@ -91,6 +91,7 @@ No AgentCore Runtime todas chegam em `/invocations` (reescrita de path no CloudF
 - Chama somente `https://<api do ambiente>/api/<servico>/v1/...` (lista de hosts permitidos); sem ferramenta HTTP genérica.
 - Cabeçalhos: `Authorization` (token do usuário), `Idempotency-Key` (uma por ação confirmada/executada), `X-Correlation-Id`, `X-Conversation-Id`, `traceparent`. O serviço grava `actor.via=agent` e o `conversationId` a partir de `X-Conversation-Id` (`RNF-AGENTE-SEG-016`, ADR-0072 §1).
 - Resultados das queries entram no contexto do modelo delimitados como dados; campos sensíveis só quando a tarefa exige.
+- **Idioma fixado pelo executor (DEC-347):** as ferramentas cujo contrato tem `locale` (`search_foods`, `get_food`, `log_food`, `create_recipe`, `update_recipe`, `add_food_to_family_catalog`) recebem o `locale` da conversa (`CMD-SendMessage`), fixado pelo executor como o `familyId`; o modelo não o escolhe. Assim a busca acha "ovo" pelo nome pt-BR e o que o assistente registra guarda o nome no idioma de quem conversa, como nos apps (ADR-0075 opção D).
 
 ## Estado e cache
 

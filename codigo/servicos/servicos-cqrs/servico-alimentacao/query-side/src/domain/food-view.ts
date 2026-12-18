@@ -3,6 +3,8 @@
 
 export type FoodState = 'solid' | 'liquid';
 export type Source = 'base' | 'family';
+/** Language of the names of base items (ADR-0075 option D), as in GetExercise. */
+export type Locale = 'pt-BR' | 'en-US';
 
 export interface Macros {
   readonly kcal: number;
@@ -36,7 +38,13 @@ export interface FoodValues {
 
 export interface BaseFoodView extends FoodValues {
   readonly active: boolean;
+  /** The pt-BR name of a base item (machine translation, `translation: machine`); `name` is the en-US one. */
+  readonly names?: { readonly 'pt-BR'?: string } | undefined;
 }
+
+/** The name of a food in the app language: a base item's pt-BR name when it has one; a family food has only its own. */
+export const nameIn = (food: FoodValues & { readonly names?: BaseFoodView['names'] }, locale: Locale | undefined): string =>
+  (locale === 'pt-BR' ? food.names?.['pt-BR'] : undefined) ?? food.name;
 
 export interface FamilyFoodView extends FoodValues {
   readonly familyId: string;
@@ -58,8 +66,10 @@ export const normalize = (text: string): string =>
  */
 export const searchText = (text: string): string => normalize(text).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
-export const matches = (food: FoodValues, needle: string): boolean =>
-  searchText(food.name).includes(needle) || (food.brand !== null && searchText(food.brand).includes(needle));
+export const matches = (food: FoodValues & { readonly names?: BaseFoodView['names'] }, needle: string): boolean =>
+  searchText(food.name).includes(needle) ||
+  (food.names?.['pt-BR'] !== undefined && searchText(food.names['pt-BR']).includes(needle)) ||
+  (food.brand !== null && searchText(food.brand).includes(needle));
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -92,13 +102,13 @@ const scale = (per100: Macros, amount: number): Macros => ({
 });
 
 /** Line of the search results (QRY-SearchFoods): values for one default measure, or 100 g/mL. */
-export function searchItem(food: FoodValues, source: Source) {
+export function searchItem(food: FoodValues, source: Source, locale?: Locale) {
   const measure = defaultMeasureOf(food);
   const amount = measure?.baseAmount ?? 100;
   return {
     foodId: food.foodId,
     source,
-    name: food.name,
+    name: nameIn(food, locale),
     brand: food.brand,
     verified: source === 'base' ? food.verified : food.verified,
     ...(measure ? { defaultMeasure: measure.name ?? measure.kind, defaultQuantity: 1 } : {}),
@@ -117,11 +127,11 @@ function nutrientsFor(per100: Readonly<Record<string, number>> | undefined, amou
 }
 
 /** QRY-GetFood. */
-export function foodDetail(food: FoodValues, source: Source, family?: FamilyFoodView) {
+export function foodDetail(food: FoodValues, source: Source, family?: FamilyFoodView, locale?: Locale) {
   return {
     foodId: food.foodId,
     source,
-    name: food.name,
+    name: nameIn(food, locale),
     brand: food.brand,
     state: food.state,
     category: food.category,
