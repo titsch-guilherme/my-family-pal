@@ -5,7 +5,7 @@
 import { ActionDock, Banner, BannerIcon, Button, Dialog, EmptyState, IconButton, ListItem, NutritionFacts, Screen, Sheet, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useRecipesGateway } from '../../../di/recipes-dependencies.tsx';
 import { ingredientPerServing, restrictionConflicts, type RecipeIngredient } from '../../../domain/recipe.ts';
 import { commandErrorText } from './error-text.ts';
@@ -26,7 +26,9 @@ export function RecipeDetailPage() {
   const gateway = useRecipesGateway();
   const snackbar = useSnackbar();
   const context = useRecipesContext();
-  const recipe = useRecipe(context.data, recipeId);
+  // Opened right after "Salvar": the recipe may take a moment to be readable (DIV-192).
+  const fresh = (useLocation().state as { fresh?: boolean } | null)?.fresh === true;
+  const recipe = useRecipe(context.data, recipeId, fresh);
   const favorites = useFavoriteRecipes(context.data);
   const restrictions = useMyRestrictions(context.data);
   const action = useRecipeAction();

@@ -2,6 +2,8 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { addIngredient } from './form-steps.ts';
+import { createFakeRecipesGateway, createFakeRecipesState } from '../src/adapters/outbound/fake-recipes-gateway.ts';
+import { RecipesError } from '../src/domain/recipes-gateway.ts';
 import { click, renderRecipes, type, words } from './harness.tsx';
 
 describe('RF-ALI-RECEITA-003 Criar receita', () => {
@@ -58,7 +60,7 @@ describe('RF-ALI-RECEITA-003 Criar receita', () => {
     fireEvent.change(await screen.findByRole('searchbox', { name: 'Buscar alimento' }), { target: { value: 'fubá' } });
     expect(await screen.findByText('Nada encontrado para “fubá”')).toBeTruthy();
     await click('Cadastrar alimento');
-    await waitFor(() => expect(h.location()).toBe('/foods/new'));
+    await waitFor(() => expect(h.location()).toBe('/foods/new?returnTo=%2Frecipes%2Fnew'));
     expect(JSON.parse(sessionStorage.getItem('mfp.recipes.draft.new')!).name).toBe('Bolo de fubá');
   });
 
@@ -66,5 +68,42 @@ describe('RF-ALI-RECEITA-003 Criar receita', () => {
     await renderRecipes('/recipes', { persona: 'dependent' });
     await screen.findByText('Feijoada');
     expect(screen.queryByRole('button', { name: 'Adicionar' })).toBeNull();
+  });
+
+  it('[RF-ALI-RECEITA-003] C05 Ingrediente inexistente: o alimento cadastrado volta para a receita como o ingrediente a medir, mesmo antes de a leitura o ter (DIV-197)', async () => {
+    let misses = 2;
+    const fake = createFakeRecipesGateway(createFakeRecipesState());
+    const h = await renderRecipes('/recipes/new?food=alimento-banana', {
+      gateway: { getFood: (familyId, foodId, call) => (misses-- > 0 ? Promise.reject(new RecipesError('food-not-found')) : fake.getFood(familyId, foodId, call)) },
+    });
+    expect(await screen.findByRole('heading', { name: 'Ingrediente', level: 1 }, { timeout: 5000 })).toBeTruthy();
+    expect(await screen.findByText(/Banana/, undefined, { timeout: 5000 })).toBeTruthy();
+    expect(h.calls.getFood).toHaveBeenCalledTimes(3);
+    await waitFor(() => expect(h.location()).toBe('/recipes/new'));
+  });
+
+  it('[RF-ALI-RECEITA-003] C01 Receita válida: logo depois de salvar o detalhe espera a leitura e mostra a receita (DIV-192)', async () => {
+    let misses = 2;
+    const state = createFakeRecipesState();
+    const fake = createFakeRecipesGateway(state);
+    const h = await renderRecipes('/recipes/new', {
+      state,
+      gateway: { getRecipe: (familyId, recipeId, call) => (misses-- > 0 ? Promise.reject(new RecipesError('recipe-not-found')) : fake.getRecipe(familyId, recipeId, call)) },
+    });
+    await screen.findByRole('button', { name: 'Adicionar ingrediente' });
+    type('Nome', 'Panqueca de banana e aveia');
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Café da manhã' }));
+    type('Rende (porções)', '3');
+    await addIngredient('banana', 'Banana', '240', 'gram');
+    await click('Salvar receita');
+    expect(await screen.findByRole('heading', { name: 'Panqueca de banana e aveia', level: 1 }, { timeout: 5000 })).toBeTruthy();
+    expect(screen.queryByText('Esta receita não está mais na família.')).toBeNull();
+    expect(h.calls.getRecipe.mock.calls.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('[RF-ALI-RECEITA-003] C01 Receita válida: uma receita que não existe, aberta sem ter sido salva agora, diz logo que não está mais na família', async () => {
+    const h = await renderRecipes('/recipes/receita-que-nao-existe');
+    expect(await screen.findByText('Esta receita não está mais na família.')).toBeTruthy();
+    expect(h.calls.getRecipe).toHaveBeenCalledTimes(1);
   });
 });

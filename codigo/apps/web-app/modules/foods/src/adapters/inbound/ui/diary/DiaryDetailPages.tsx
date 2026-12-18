@@ -9,7 +9,7 @@ import { calorieSplit, hasSplit, type Macros } from '../../../../domain/food.ts'
 import { isMeal, type DiaryEntry } from '../../../../domain/diary.ts';
 import { NUTRIENTS } from '../../../../domain/reference-names.generated.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
-import { grams, nutrientName, nutrientParent, nutrientUnit, num, percent } from '../format.ts';
+import { grams, joinNames, lower, nutrientName, nutrientParent, nutrientUnit, num, percent } from '../format.ts';
 import { t } from '../texts.ts';
 import { entryMeta, kcal, mealName } from './diary-format.ts';
 import { useDiaryParams, useFoodDiary } from './use-diary.ts';
@@ -42,10 +42,32 @@ function nutrientRows(sums: ReturnType<typeof sumNutrients>, totals: Macros): Nu
   return rows;
 }
 
-const partialNote = (sums: ReturnType<typeof sumNutrients>) => {
-  const missing = Math.max(0, ...sums.map((s) => s.missing));
-  return missing > 0 ? t.diary.partialItems(String(missing)) : null;
-};
+/**
+ * The note under the starred values: how many items lack the data, per nutrient (RN-ALI-DIARIO-013, DIV-199). When all
+ * starred nutrients lack it in the same number of items, one note as the prototype draws it ("1 item", "2 itens");
+ * otherwise one line per count, naming its nutrients ("1 item sem sódio", "2 itens sem fibras e açúcares").
+ */
+export function partialNotes(sums: readonly { id: string; missing: number }[]): string[] {
+  const counts = [...new Set(sums.filter((s) => s.missing > 0).map((s) => s.missing))].sort((a, b) => a - b);
+  if (counts.length === 0) return [];
+  if (counts.length === 1) return [counts[0] === 1 ? t.diary.partialItems('1') : t.diary.partialItemsMany(String(counts[0]))];
+  return counts.map((n) => {
+    const names = joinNames(sums.filter((s) => s.missing === n).map((s) => lower(nutrientName(s.id))));
+    return n === 1 ? t.diary.partialItemOf(names) : t.diary.partialItemsOf(String(n), names);
+  });
+}
+
+function PartialNotes(props: { readonly sums: readonly { id: string; missing: number }[] }) {
+  return (
+    <>
+      {partialNotes(props.sums).map((note) => (
+        <p key={note} className="mfp-nutri-note">
+          {note}
+        </p>
+      ))}
+    </>
+  );
+}
 
 const total = (entries: readonly DiaryEntry[]): Macros =>
   entries.reduce((a, e) => ({ kcal: a.kcal + e.values.kcal, carbsG: a.carbsG + e.values.carbsG, proteinG: a.proteinG + e.values.proteinG, fatG: a.fatG + e.values.fatG }), { kcal: 0, carbsG: 0, proteinG: 0, fatG: 0 });
@@ -129,7 +151,7 @@ export function MealDetailPage() {
       <section className="mfp-nutri-panel" aria-labelledby="meal-nutrients">
         <h2 id="meal-nutrients">{t.diary.mealNutrients}</h2>
         <NutritionFacts rows={nutrientRows(sums, sum)} />
-        {partialNote(sums) ? <p className="mfp-nutri-note">{partialNote(sums)}</p> : null}
+        <PartialNotes sums={sums} />
       </section>
     </Screen>
   );
@@ -160,7 +182,7 @@ export function NutrientsPage() {
       <section className="mfp-nutri-panel" aria-labelledby="day-nutrients">
         <h2 id="day-nutrients">{t.diary.nutrientsToday}</h2>
         <NutritionFacts rows={nutrientRows(sums, diary.data.totals)} />
-        {partialNote(sums) ? <p className="mfp-nutri-note">{partialNote(sums)}</p> : null}
+        <PartialNotes sums={sums} />
         <p className="mfp-nutri-note">{t.diary.valuesFrozen}</p>
       </section>
     </Screen>
