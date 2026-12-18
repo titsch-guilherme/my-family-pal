@@ -195,11 +195,19 @@
         <div class="mfp-stack">
           <sc-for list="{{profile.actions}}" as="a"><button type="button" class="{{a.cls}}">{{a.label}}</button></sc-for>
         </div>
-        <sc-if value="{{profile.own}}">
-          <!-- Preferências do próprio perfil (RF-APP-NAV-010, APP-P-07), depois das ações da conta -->
-          <a class="mfp-list-item" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a>
-        </sc-if>
         <sc-if value="{{profile.privacy}}"><p class="mfp-text-caption mfp-text-secondary" style="line-height:1.5">{{profile.privacy}}</p></sc-if>
+      </main>
+      </sc-if>
+
+      <sc-if value="{{isPrefs}}">
+      <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
+        <!-- Preferências do próprio perfil (RF-APP-NAV-010, APP-P-07): desde a r27 do 01 (IDF-P-25), "Personalizar navegação" fica na tela Preferências, como no protótipo Preferencias (01) -->
+        <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Valem para você, em todos os seus aparelhos.</p>
+        <ul class="mfp-list mfp-list--divided" aria-label="Preferências">
+          <li><button type="button" class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Idioma</span><span class="mfp-list-item__meta">Idioma do sistema · Português (Brasil)</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button></li>
+          <li><button type="button" class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Unidades</span><span class="mfp-list-item__meta">Internacional (kg, cm, g)</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button></li>
+          <li><a class="mfp-list-item" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span><span class="mfp-list-item__meta">Ordem das abas e atalhos do Início</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li>
+        </ul>
       </main>
       </sc-if>
 
@@ -353,7 +361,7 @@ class Component extends DCLogic {
       ['atalhosLimite', 'Personalizar navegação: quatro atalhos, as outras opções indisponíveis'],
       ['restaurar', 'Restaurar a ordem padrão (confirmação)'],
       ['salvo', 'Ordem salva (Snackbar)'],
-      ['perfilPreferencias', 'Seu perfil: Personalizar navegação depois das ações da conta'],
+      ['perfilPreferencias', 'Preferências do próprio perfil: Personalizar navegação junto de Idioma e Unidades'],
       ['dependente', 'Dependente com conta vinculada (Lia): mesmos destinos']
     ];
 
@@ -450,14 +458,9 @@ class Component extends DCLogic {
       { init: 'M', avatar: av(2), name: 'Marina', meta: 'Membro · seu responsável', ...plain },
       { init: 'L', avatar: av(4), name: 'Lia (você)', meta: 'Dependente · conta vinculada', ...kid }
     ];
-    // Perfis como no protótipo PerfilAdulto (01): adminVeMembro e proprioUltimoAdmin
+    // Perfil como no protótipo PerfilAdulto (01): adminVeMembro
     const B = (variant, label) => ({ cls: 'mfp-button ' + variant + ' mfp-button--block', label });
-    const profile = isPrefs
-      ? { own: true, init: 'G', avatar: 'mfp-avatar mfp-avatar--lg mfp-avatar--tone-1', name: 'Guilherme (você)', meta: 'Conta Google · Administrador',
-          facts: [{ k: 'E-mail', v: 'guilherme@example.test' }, { k: 'Papel', v: 'Administrador' }, { k: 'Status', v: 'Ativo' }, { k: 'Família', v: 'Família de Guilherme' }],
-          note: 'Você é o único administrador. A família precisa de pelo menos um; para deixar o papel ou sair, torne outro adulto administrador antes.',
-          actions: [B('mfp-button--outline', 'Editar nome'), B('mfp-button--danger', 'Sair da família'), B('mfp-button--text', 'Sair da conta'), B('mfp-button--danger', 'Excluir conta')], privacy: '' }
-      : { own: false, init: 'M', avatar: 'mfp-avatar mfp-avatar--lg mfp-avatar--tone-2', name: 'Marina', meta: 'Conta Google · Membro',
+    const profile = { own: false, init: 'M', avatar: 'mfp-avatar mfp-avatar--lg mfp-avatar--tone-2', name: 'Marina', meta: 'Conta Google · Membro',
           facts: [{ k: 'Papel', v: 'Membro' }, { k: 'Status', v: 'Ativo' }], note: '',
           actions: [B('mfp-button--secondary', 'Tornar administrador'), B('mfp-button--danger', 'Remover da família')],
           privacy: 'Os adultos da família veem e editam as informações uns dos outros, inclusive medidas. Perfis de dependentes ficam com os responsáveis.' };
@@ -466,7 +469,7 @@ class Component extends DCLogic {
     if (isInternal) { title = 'Marina'; overline = ''; }
     if (isCustomize) { title = 'Personalizar navegação'; overline = ''; }
     if (withMore) { title = 'Calendário'; overline = 'Destino futuro (exemplo)'; }
-    if (isPrefs) { title = 'Seu perfil'; overline = ''; }
+    if (isPrefs) { title = 'Preferências'; overline = ''; }
     if (isDependent) { overline = 'Família de Guilherme'; }
 
     return {
@@ -480,7 +483,7 @@ class Component extends DCLogic {
       isWorkouts: isSections && !isFoodSections, isMenu: isFoodSections, hasTopBar: !isSections,
       showRefresh: wide && !['and', 'ios'].includes(q.get('plataforma')),
       isFamily, isCustomize,
-      isProfile: isInternal || isPrefs, profile,
+      isProfile: isInternal, isPrefs, profile,
       isOther: !isFamily && !isInternal && !isPrefs && !isSections,
       isAdminFamily: isFamily && !isDependent, isDependent, canRename: isFamily && !isDependent,
       isMoreOpen: state === 'maisAberto',

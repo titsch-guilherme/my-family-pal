@@ -2189,11 +2189,11 @@
       ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
+      "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
-      "sha": "1531d43e0",
-      "capturado_em": "2026-12-18T12:45:28",
+      "sha": "be9b39bcd",
+      "capturado_em": "2026-12-18T12:53:23",
       "origem": "playwright"
     },
     {
@@ -2238,8 +2238,8 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
-      "sha": "1531d43e0",
-      "capturado_em": "2026-12-18T12:46:51",
+      "sha": "be9b39bcd",
+      "capturado_em": "2026-12-18T12:53:43",
       "origem": "playwright"
     },
     {
@@ -2711,5 +2711,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T12:46:51"
+  "atualizado": "2026-12-18T12:53:43"
 }

@@ -3,7 +3,7 @@ id: REV-APP-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/00-compartilhado/estado.json]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # Correções mecânicas — 00-compartilhado
@@ -25,3 +25,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-17 | Artefato ART-TEXTOS | DIV-157, DIV-167 | DEC-565, DEC-575 e DEC-635: junção dos textos já aprovados dos PRs 264 e 265 | Junção dos destinos e textos já aprovados no catálogo (PR 264 com a main do PR 265) | `5acb9f8a` → `abeb51a9` |
 | 2026-12-17 | Artefato ART-TEXTOS | DIV-157, DIV-167, DIV-168 | DEC-003, DEC-565, DEC-575 e DEC-635: junção dos textos já aprovados dos PRs 264, 265 e 282 | Junção do catálogo dos PRs 264 e 282; nenhum texto muda | `abeb51a9` → `72cce8f6` |
 | 2026-12-17 | Artefato ART-TEXTOS | DIV-172 | DEC-003: o texto já estava aprovado e só ganhou destino no web | common.retry (Tentar de novo) também vai para treinos e objetivos do web; nenhum texto mudou | `abeb51a9` → `dbf5b237` |
+| 2026-12-18 | Tela compartilhado/NavegacaoPrincipal | DIV-328 | DEC-761: Personalizar navegação fica dentro de Preferências (IDF-P-25 da r27, Preferencias aprovado na r28) | Estado perfilPreferencias passa a mostrar a tela Preferências (Idioma, Unidades, Personalizar navegação) como no protótipo do 01 | `43a54089` → `2660f4a6` |
