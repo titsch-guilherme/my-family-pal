@@ -6420,6 +6420,37 @@
         "web:foods"
       ]
     },
+    "diary.partialItemsMany": {
+      "en-US": "* Partial: {count} items without this data",
+      "pt-BR": "* Parcial: {count} itens sem este dado",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "diary.partialItemOf": {
+      "en-US": "* Partial: 1 item without {nutrients}",
+      "pt-BR": "* Parcial: 1 item sem {nutrients}",
+      "parametros": [
+        "nutrients"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "diary.partialItemsOf": {
+      "en-US": "* Partial: {count} items without {nutrients}",
+      "pt-BR": "* Parcial: {count} itens sem {nutrients}",
+      "parametros": [
+        "count",
+        "nutrients"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
     "diary.partialItemsFamilyFood": {
       "en-US": "* Partial: {count} item without this data ({name}, created by the family with calories and macros only).",
       "pt-BR": "* Parcial: {count} item sem este dado ({name}, cadastrada pela família só com calorias e macros).",

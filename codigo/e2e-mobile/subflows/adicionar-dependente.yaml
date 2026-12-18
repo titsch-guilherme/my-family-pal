@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: adicionar dependente
+---
+# Na tela Família, adiciona um dependente com o nome ${NOME} (RF-IDF-MEMBRO-001 C01) e espera o perfil dele abrir.
+# Primeiro a marca, depois o nome: no iOS a tecla de retorno do teclado envia o formulário.
+- tapOn: "Adicionar membro"
+- extendedWaitUntil:
+    visible: "Compartilhar convite"
+    timeout: 15000
+- tapOn: "É dependente.*"
+- scrollUntilVisible:
+    element: "Como a família vai ver"
+    direction: UP
+- tapOn: "Como a família vai ver"
+- inputText: ${NOME}
+- runFlow: fechar-teclado.yaml
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Adicionar à família"
+          direction: DOWN
+      - tapOn: "Adicionar à família"
+- extendedWaitUntil:
+    visible: "Você controla tudo"
+    timeout: 30000
