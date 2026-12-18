@@ -256,7 +256,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Tela `alimentacao/MetaNutricional` (1ff9a105→709ba323) |
-| 2026-12-18 | base alterada | Contrato `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` (13d445b3→12501878) |
 | 2026-12-18 | base alterada | Tela `alimentacao/MetaNutricional` (709ba323→1011dd1d) |
 | 2026-12-18 | base alterada | Tela `alimentacao/MetaNutricional` (1011dd1d→38dbbf3a) |
 | 2026-12-18 | base alterada | Contrato `codigo/contratos/nutrition/queries/CalculateSuggestedMacroTargets.v1.json` (13d445b3→12501878) |
