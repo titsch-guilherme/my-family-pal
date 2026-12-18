@@ -59,7 +59,8 @@ onFlowComplete:
     timeout: 30000
 
 # Cintura 96 → 86 cm cria "Reduzir a cintura para 86 cm" (OBJETIVO-002 C02); com só a partida, excluir pede só uma
-# confirmação simples, e o objetivo some (OBJETIVO-006 C01).
+# confirmação simples, e o objetivo e o registro de partida somem: a Cintura, que estava em Medidas, sai de lá
+# (OBJETIVO-006 C01).
 - tapOn: "Criar o primeiro objetivo"
 - tapOn: "Medida corporal"
 - tapOn: "Continuar"
@@ -83,6 +84,14 @@ onFlowComplete:
     visible: "Cintura · sem prazo"
     timeout: 20000
 - assertVisible: "Reduzir a cintura para 86 cm: 0% concluído"
+- tapOn: "Medidas"
+- extendedWaitUntil:
+    visible: "Cintura"
+    timeout: 20000
+- assertVisible:
+    text: "96,0 cm"
+    rightOf: "Cintura"
+- tapOn: "Objetivos"
 - tapOn: "Cintura · sem prazo"
 - tapOn: "Mais ações"
 - tapOn: "Excluir"
@@ -92,6 +101,16 @@ onFlowComplete:
 - assertVisible: "O objetivo só tem o registro de partida, que também será apagado."
 - assertNotVisible: "Entendo que .*"
 - tapOn: "Excluir"
+- extendedWaitUntil:
+    visible: "Nenhum objetivo ainda"
+    timeout: 20000
+- tapOn: "Medidas"
+- extendedWaitUntil:
+    visible: "Registrar medida"
+    timeout: 20000
+- assertNotVisible: "Cintura"
+- assertNotVisible: "96,0 cm"
+- tapOn: "Objetivos"
 - extendedWaitUntil:
     visible: "Nenhum objetivo ainda"
     timeout: 20000
