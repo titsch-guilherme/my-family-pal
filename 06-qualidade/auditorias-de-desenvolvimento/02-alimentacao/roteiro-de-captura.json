@@ -570,6 +570,50 @@
    }
   },
   {
+   "id": "adicionar-alimento-codigo-invalido",
+   "tela": "AdicionarAlimento",
+   "estado": "codigoInvalido",
+   "rfs": [
+    "RF-ALI-ALIMENTO-002"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-002:C04"
+   ],
+   "descricao": "Código inválido",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "como_chegar": "AdicionarAlimento, estado `codigoInvalido` do protótipo: Código inválido",
+   "web": {
+    "rota": "diary/barcode?from=diary&meal=afternoon_snack",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Código de barras",
+       "valor": "12345"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Buscar",
+       "exato": true
+      }
+     },
+     {
+      "pausa": 400
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   }
+  },
+  {
    "id": "adicionar-alimento-nao-encontrado",
    "tela": "AdicionarAlimento",
    "estado": "naoEncontrado",
@@ -823,6 +867,83 @@
     ]
    },
    "como_chegar": "Alimentos, estado `detalheFamilia` do protótipo: Alimento da família, com alérgenos"
+  },
+  {
+   "id": "alimentos-detalhe-sem-alergenos",
+   "tela": "Alimentos",
+   "estado": "detalheSemAlergenos",
+   "rfs": [
+    "RF-ALI-RESTRICAO-005"
+   ],
+   "criterios": [
+    "RF-ALI-RESTRICAO-005:C03"
+   ],
+   "descricao": "Alimento da família sem alérgenos informados",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "como_chegar": "Alimentos, estado `detalheSemAlergenos` do protótipo: cadastrar \"Bolo de fubá da tia\" sem alérgenos e abrir",
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Bolo de fubá da tia"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Calorias",
+       "valor": "340"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Carboidrato",
+       "valor": "52"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína",
+       "valor": "5"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura",
+       "valor": "12"
+      }
+     },
+     {
+      "tecla": "Enter"
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "clicar": {
+       "texto": "Bolo de fubá da tia",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Alérgenos não informados"
+     },
+     {
+      "pausa": 4500
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   }
   },
   {
    "id": "alimentos-acoes",
@@ -2158,6 +2279,33 @@
     ]
    },
    "como_chegar": "Diario, estado `lia` do protótipo: Diário do dependente, sem meta, aviso de alergia"
+  },
+  {
+   "id": "diario-lia-propria",
+   "tela": "Diario",
+   "estado": "liaPropria",
+   "rfs": [
+    "RF-ALI-DIARIO-011"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-011:C03"
+   ],
+   "descricao": "Dependente com conta no próprio diário, sem seletor de membro",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "como_chegar": "Diario, estado `liaPropria` do protótipo: Lia entra com a própria conta",
+   "web": {
+    "rota": "diary?persona=dependente",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   }
   },
   {
    "id": "diario-sem-conexao",

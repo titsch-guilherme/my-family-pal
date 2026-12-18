@@ -71,6 +71,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Digitar o código | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-004.test.ts` | Local (Vitest) | E2 | passou |
 | C04 Produto não encontrado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-004.test.ts` | Local (Vitest) | E2 | passou |
 | C05 Dependente com conta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-004.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Digitar o código | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-codigo-de-barras.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Produto não encontrado | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-codigo-de-barras.test.tsx` | Local (Vitest) | E3 | passou |
+| C05 Dependente com conta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-codigo-de-barras.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -80,6 +83,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `d1d4c9c3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-18 | `7f3eb4881` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#320; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
