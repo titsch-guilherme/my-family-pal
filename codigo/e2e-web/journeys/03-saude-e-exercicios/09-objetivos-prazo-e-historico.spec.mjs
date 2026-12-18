@@ -9,6 +9,8 @@
 //   RF-SAU-OBJETIVO-004  · C02 Tipo e unidade
 //   RF-SAU-OBJETIVO-006  · C01 Objetivo sem registros além do inicial
 //   RF-SAU-PROGRESSO-001 · C02 Data futura; C04 Registro em data anterior
+// Stays out of the assertions: the title of the notice says the value recorded, not the target ("Você chegou a 77,5 kg!",
+// DIV-227), so only its start is checked.
 import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
