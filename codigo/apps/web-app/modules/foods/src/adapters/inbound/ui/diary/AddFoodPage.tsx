@@ -6,6 +6,7 @@
 import {
   ActionDock,
   Banner,
+  BannerIcon,
   Button,
   Chip,
   Dialog,
@@ -35,7 +36,7 @@ import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { foodMacros, foodMeta } from '../FoodsListPage.tsx';
 import { allergenName, amount, restrictionName, categoryName, grams, joinNames, lower, measureName, num, percent } from '../format.ts';
-import { BoltIcon, PlusIcon as ChipPlusIcon, SearchIcon } from '../icons.tsx';
+import { BoltIcon, PlusIcon as ChipPlusIcon, SearchIcon, WARNING_PATH } from '../icons.tsx';
 import { t } from '../texts.ts';
 import { searchText, useFood, useFoodAction, useFoodSearch, useRecipeHit, useRecipeSearch } from '../use-foods.ts';
 import { kcal, macroLines, macroPercent, mealName, measureLabel, summaryNumbers } from './diary-format.ts';
@@ -616,7 +617,18 @@ function HowMuchScreen(props: {
             <HeartIcon filled={props.favorite} />
           </IconButton>
         </div>
-        {conflicts.length > 0 && !recipeConflict ? <Banner tone="warning">{t.diary.allergyWarning(lower(joinNames(conflicts.map(allergenName))), memberName)}</Banner> : null}
+        {/* The same warning as the food detail (DEC-740, DIV-302): one per allergen, with the member's restriction. */}
+        {!recipeConflict
+          ? conflicts.map((a) => {
+              const restriction = restrictionOf(a, props.restrictions);
+              const name = lower(allergenName(a));
+              return (
+                <Banner key={a} tone="warning" icon={<BannerIcon path={WARNING_PATH} circle={false} />}>
+                  {t.nutrition.restrictionWarning(name, restriction ? lower(restrictionName(restriction)) : name, memberName)}
+                </Banner>
+              );
+            })
+          : null}
         <div className="mfp-nutri-qty">
           <Field label={t.addFood.howMuch} inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} error={q === null ? t.addFood.quantityInvalid : undefined} />
           {measures.length > 0 ? (

@@ -19,3 +19,6 @@ export const TargetIcon = icon('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 
 export const TrashIcon = icon('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3');
 export const BoltIcon = icon('M13 3L5 14h6l-1 7 8-11h-6z');
 export const PlusIcon = icon('M12 5v14M5 12h14');
+
+/** Triangle of the restriction warnings (Banner `warning` with the allergen), as in Alimentos, AdicionarAlimento and Receitas. */
+export const WARNING_PATH = 'M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z';
