@@ -1,7 +1,7 @@
 ---
 id: GOV-WAYS-OF-WORKING
 status: aprovado
-deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732]
+deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732, DEC-740]
 afeta: [AGENTS.md, .claude/skills, todas as pastas]
 atualizado: 2026-12-18
 aprovado_em: 2026-12-17   # regras confirmadas pelo responsável (DEC-672)
@@ -76,7 +76,7 @@ Valem para os PRs abertos a partir de 2026-12-18; os que já estavam abertos seg
 
 ## 6. O Mac é dividido
 
-Todas as threads usam o mesmo Mac, que tem 16 GB de memória. Em 2026-12-17 ele travou com um segundo emulador aberto, e o trabalho de todas parou. As regras abaixo são da `DEC-672`, salvo a 4.
+Todas as threads usam o mesmo Mac, que tem 16 GB de memória. Em 2026-12-17 ele travou com um segundo emulador aberto, e o trabalho de todas parou. As regras abaixo são da `DEC-672`, salvo a 4 e a 7.
 
 1. **Um build do Android (Gradle) ou do iOS (Xcode) por vez.** Os testes que compilam o app contam como build. Peça a vez ao coordenador e devolva quando terminar. O resto, como web, serviços e documentos, pode rodar junto.
 2. **Aparelhos por revezamento.** São dois: o `emulator-5554` (Android) e o simulador iPhone 18 Pro Max, UDID `06B3C5C0-A415-4D71-A870-5671E622A809` (iOS). O coordenador dá a vez, e o E2E tem prioridade (dito pelo responsável à thread de E2E em 2026-12-13).
@@ -92,6 +92,17 @@ Todas as threads usam o mesmo Mac, que tem 16 GB de memória. Em 2026-12-17 ele 
    O `--stop` derruba os daemons da mesma versão do Gradle em todas as worktrees. Com um `BUSY` de outra thread, não encerre: avise o coordenador, e quem terminar por último limpa.
 5. **O Mac fica com a tampa aberta durante as rodadas de teste.** Fechado, ele suspende, e a rodada que atravessa a suspensão não conta.
 6. **Não mexa em arquivo nem encerre processo de outra thread.** Combine pelo coordenador.
+7. **Limpeza de worktrees (`DEC-740`).** Worktree parada ocupa disco: em 2026-12-18 havia 85, e a limpeza liberou 49 GiB.
+   - **A própria thread** remove a sua worktree quando o trabalho dela acaba (PR mergeado ou fechado, nada sem commit, nada fora do remoto), sem pedir ok (regra 15).
+   - **A limpeza geral**, das worktrees de outras threads, só roda com o ok do responsável e é feita por uma thread pedida pelo coordenador. Remove só a worktree que cumpre as **quatro condições**:
+     1. não tem mudança sem commit (`git -C <worktree> status --porcelain` vazio);
+     2. não tem commit fora do remoto e da `main` (`git -C <worktree> rev-list HEAD --not --remotes=origin origin/main` vazio);
+     3. não está em uso por thread ativa: nenhuma sessão viva na pasta (lista de sessões do app), nenhum processo com o `cwd` nela (`lsof -a -d cwd`), e não é a worktree de uma thread que o coordenador lista como ativa;
+     4. não aparece como "não apagar" numa passagem de thread em `99-temp/`.
+
+     Na dúvida, mantenha. Antes do `git worktree remove --force`, copie os `_local/` e `relatorios-standalone/` ignorados (`git ls-files -o -i --exclude-standard --directory`) para `/Users/jessicatitschkoski/projects/my-family-pal-arquivo/worktrees-<data>/<worktree>/`, com a lista das removidas num `LEIA-ME-conteudo.txt`. No fim, rode `git worktree prune`. Branches não são apagadas.
+   - **Processos órfãos** (pai `1`: `webpack`, `pnpm`, daemons do Gradle, `xcodebuild`, emulador extra além do `emulator-5554`) só são encerrados quando a pasta deles não é de thread ativa. O `adb` e o `codegraph serve` são compartilhados e ficam.
+   - A thread manda ao coordenador o que removeu, o que manteve e por quê, e o espaço liberado.
 
 ## 7. Como falar com o responsável
 
@@ -106,7 +117,7 @@ Todas as threads usam o mesmo Mac, que tem 16 GB de memória. Em 2026-12-17 ele 
 - Exceção de portão.
 - Deploy e qualquer mudança em `prod`; domínio e DNS.
 - Merge que não seja o da thread de revisão ou o da thread de E2E, depois de aprovado.
-- Push direto na `main` ou numa branch de integração, force-push (salvo a exceção da regra 15) e apagar worktree, clone ou branch de outra thread.
+- Push direto na `main` ou numa branch de integração, force-push (salvo a exceção da regra 15) e apagar worktree, clone ou branch de outra thread (a limpeza geral segue a regra 7 da seção 6).
 
 A lista do que **não** pede ok está na regra 15 do `AGENTS.md`.
 
