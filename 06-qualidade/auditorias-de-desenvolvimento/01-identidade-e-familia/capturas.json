@@ -10014,6 +10014,28 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-preferencias-dependente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Preferencias",
+      "estado": "dependente",
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-011:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
+      "roteiro": "preferencias-dependente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 33076)",
+      "sha": "50bc206c8",
+      "capturado_em": "2026-12-18T12:35:53",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-preferencias-idioma-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -10833,5 +10855,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T12:11:11"
+  "atualizado": "2026-12-18T12:35:53"
 }

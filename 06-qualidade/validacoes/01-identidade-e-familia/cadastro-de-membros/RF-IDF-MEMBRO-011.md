@@ -2,7 +2,7 @@
 id: VAL-RF-IDF-MEMBRO-011
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario]
-afeta: [servico-identidade-familia]
+afeta: [servico-identidade-familia, web-app]
 rf: RF-IDF-MEMBRO-011
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-18
@@ -60,12 +60,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Padrão é o idioma do sistema | id-fam | — | N/A — o padrão é aplicado no cliente (idioma do aparelho ou do navegador); o serviço só guarda `null` | — | — | — |
+| C01 Padrão é o idioma do sistema | web | unitário (lógica, Vitest) | `codigo/apps/web-app/shell/tests/rf-idf-membro-011.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Escolher o idioma no Android e no web | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Escolher o idioma no Android e no web | web | unitário (lógica, Vitest) | `codigo/pacotes/web-navigation/tests/units.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Escolher o idioma no Android e no web | web | mockado (tela com gateway em memória, jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Escolher o idioma no iPhone | id-fam | — | N/A — no iPhone a troca é nos Ajustes do sistema, sem o serviço (RN-IDF-MEMBRO-016) | — | — | — |
 | C04 Escolha vale nos outros aparelhos que não têm escolha própria | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/adr-0070-preferencias.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Escolha vale nos outros aparelhos que não têm escolha própria | web | unitário (lógica, Vitest) | `codigo/apps/web-app/shell/tests/rf-idf-membro-011.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Escolha vale nos outros aparelhos que não têm escolha própria | web | unitário (lógica, Vitest) | `codigo/pacotes/web-navigation/tests/units.test.ts` | Local (Vitest) | E2 | passou |
 | C05 Voltar ao idioma do sistema | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Voltar ao idioma do sistema | web | unitário (lógica, Vitest) | `codigo/pacotes/web-navigation/tests/units.test.ts` | Local (Vitest) | E2 | passou |
+| C05 Voltar ao idioma do sistema | web | mockado (tela com gateway em memória, jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Assistente responde no idioma escolhido | id-fam | — | N/A — responder no idioma é do api-agente (camada `agente`) | — | — | — |
 | C07 Dependente com conta vinculada escolhe o próprio idioma | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Dependente com conta vinculada escolhe o próprio idioma | web | unitário (lógica, Vitest) | `codigo/pacotes/web-navigation/tests/units.test.ts` | Local (Vitest) | E2 | passou |
+| C07 Dependente com conta vinculada escolhe o próprio idioma | web | mockado (tela com gateway em memória, jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) | E2 | passou |
 | C08 Assistente muda o idioma a pedido | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
@@ -75,6 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-18 | 35aaf1313 | Local (Vitest, command-side 178 e query-side 97 testes) | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334) |
+| E2 | 2026-12-18 | `SHA_E2` | Local (Vitest: web-app família, conta e shell; web-navigation) e capturas no Playwright (web) | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334) |
 
 ## 3. RNF verificados junto
 

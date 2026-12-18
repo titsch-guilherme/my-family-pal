@@ -1378,6 +1378,29 @@
       "criterios": [
         "RF-IDF-MEMBRO-012:C03"
       ]
+    },
+    {
+      "id": "preferencias-dependente",
+      "tela": "Preferencias",
+      "estado": "dependente",
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012"
+      ],
+      "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/preferences?persona=dependente",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família → Preferências (dependente)",
+      "criterios": [
+        "RF-IDF-MEMBRO-011:C07"
+      ]
     }
   ]
 }

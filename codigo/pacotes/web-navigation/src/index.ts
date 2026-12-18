@@ -49,7 +49,7 @@ export {
   type PreferencesState,
   type PreferencesUpdate,
 } from './member-preferences.ts';
-export { IMPERIAL_UNITS, INTERNATIONAL_UNITS, UNIT_GROUPS, UNIT_OPTIONS, effectiveUnits, unitSystem, type UnitGroup } from './units.ts';
+export { IMPERIAL_UNITS, INTERNATIONAL_UNITS, UNIT_GROUPS, UNIT_OPTIONS, effectiveUnits, fromSi, toSi, unitSystem, type ShownUnit, type UnitGroup } from './units.ts';
 export { MAX_HOME_SHORTCUTS, resolveShortcuts, shortcutOptions, toggleShortcut, type ShortcutOption } from './shortcuts.ts';
 export { arrangeNavItems, MAX_PRIMARY_DESTINATIONS, type NavAccent, type NavIcon, type NavItem } from './nav-item.ts';
 export {

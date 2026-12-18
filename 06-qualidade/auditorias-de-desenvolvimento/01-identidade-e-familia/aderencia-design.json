@@ -2,7 +2,7 @@
   "modulo": "01-identidade-e-familia",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-18T17:11:26",
+  "atualizado": "2026-12-18T17:35:59",
   "comparacoes": [
     {
       "arquivo": "and-aceitar-convite-compact-escuro-nativo.png",
@@ -8278,6 +8278,29 @@
       "status": "ok",
       "sha": "2b5eae2db",
       "comparado_em": "2026-12-18T17:11:21"
+    },
+    {
+      "arquivo": "web-preferencias-dependente-compact.png",
+      "plataforma": "web",
+      "roteiro": "preferencias-dependente",
+      "tela": "Preferencias",
+      "estado": "dependente",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Preferencias/Preferencias.dc.html",
+      "prototipo_img": "proto-Preferencias-dependente-compact-light-web.png",
+      "diff_img": "diff-web-preferencias-dependente-compact.png",
+      "ssim": 0.997,
+      "layout": 1,
+      "cor": 0.9996,
+      "conteudo": 0.2993,
+      "aderencia": 0.9984,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "50bc206c8",
+      "comparado_em": "2026-12-18T17:35:59"
     },
     {
       "arquivo": "web-preferencias-idioma-compact.png",
