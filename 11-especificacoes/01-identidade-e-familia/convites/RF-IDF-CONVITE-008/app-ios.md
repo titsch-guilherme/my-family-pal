@@ -7,7 +7,7 @@ rf: RF-IDF-CONVITE-008
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 3cbedc55bff6ebf8
+base: 6933e714c379b7cd
 atualizado: 2026-12-17
 ---
 
@@ -167,7 +167,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
@@ -199,3 +199,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-17 | base alterada | Contrato `codigo/contratos/family/commands/RenewInvite.v1.json` (b55620ce→8eaf9697) |
+| 2026-12-17 | base alterada | Componente `Card` (b0220584→45548f54) |

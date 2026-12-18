@@ -7,6 +7,7 @@ public actor FakeFamilyGateway: FamilyGateway {
     public final class User: @unchecked Sendable {
         public let userId: String, name: String, email: String
         public var familyId: String?
+        public var removedFromFamilyName: String?
         public init(_ userId: String, _ name: String, _ email: String, familyId: String? = nil) {
             self.userId = userId; self.name = name; self.email = email; self.familyId = familyId
         }
@@ -183,7 +184,8 @@ public actor FakeFamilyGateway: FamilyGateway {
         let ctx = f.flatMap { f in m.map { ContextFamily(familyId: f.familyId, name: f.name, memberId: $0.memberId, kind: $0.kind, role: $0.role) } }
         // Accepted on the prototype's day (SobreApp): terms and policy 0.1 on 8 December.
         return MyContext(userId: user.userId, displayName: user.name, family: ctx,
-                         termsAcceptedVersion: acceptedTerms.version, termsAcceptedAt: acceptedTerms.at)
+                         termsAcceptedVersion: acceptedTerms.version, termsAcceptedAt: acceptedTerms.at,
+                         removedFromFamilyName: m == nil ? user.removedFromFamilyName : nil)
     }
 
     public func getFamily(_ familyId: String) async throws -> FamilySummary {
@@ -242,6 +244,7 @@ public actor FakeFamilyGateway: FamilyGateway {
         let f = Family(nextId("f"), try name(raw), [Member(nextId("m"), FamilyRules.firstName(user.name), .adult, .admin, .active, userId: user.userId)], [])
         families[f.familyId] = f
         user.familyId = f.familyId
+        user.removedFromFamilyName = nil
         return f.familyId
     }
 
@@ -266,6 +269,7 @@ public actor FakeFamilyGateway: FamilyGateway {
         let v = target.kind == .dependent ? try requireGuardian(f) : try requireAdmin(f)
         if v.memberId == memberId { throw FamilyError(.validation, "use-leave-family") }
         remove(target, from: f)
+        if let user = target.userId { users[user]?.removedFromFamilyName = f.name }
     }
 
     public func leaveFamily(_ familyId: String) async throws { try leave(try family(familyId)) }
@@ -367,6 +371,7 @@ public actor FakeFamilyGateway: FamilyGateway {
         target.status = .active
         invite.status = "accepted"
         user.familyId = f.familyId
+        user.removedFromFamilyName = nil
     }
 
     public func registerUserAccount(termsVersion: String) async throws {

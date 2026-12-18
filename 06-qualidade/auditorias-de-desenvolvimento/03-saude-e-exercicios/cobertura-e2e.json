@@ -1168,7 +1168,8 @@
       "cenario": "C02",
       "titulo": "Filtrar por grupo muscular e equipamento",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
@@ -1212,7 +1213,8 @@
       "cenario": "C04",
       "titulo": "Nada encontrado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
@@ -1258,7 +1260,8 @@
       "cenario": "C01",
       "titulo": "Detalhe de um exercício base",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-002",
@@ -1410,7 +1413,8 @@
       "cenario": "C03",
       "titulo": "Exercício base não é editável",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-EXERCICIO-004",
@@ -1584,7 +1588,8 @@
       "cenario": "C02",
       "titulo": "Sem objetivos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",
@@ -1627,7 +1632,8 @@
       "cenario": "C01",
       "titulo": "Objetivo de peso",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -1735,7 +1741,8 @@
       "cenario": "C01",
       "titulo": "Andamento",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-003",
@@ -2681,7 +2688,8 @@
       "cenario": "C02",
       "titulo": "Sem treinos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-biblioteca-de-exercicios"
     },
     {
       "rf": "RF-SAU-TREINO-001",

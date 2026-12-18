@@ -207,7 +207,9 @@ body,
 .mfp-nutri-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
 .mfp-nutri-fab-space { height: 72px; flex: none; }
 /* Alimentação prototypes keep the snackbar centred above the FAB on wide screens too (proto.css .proto-snackbar). */
-@media (min-width: 840px) { body:has(.mfp-nutri-sections) .mfp-snackbar-host { justify-content: center; left: var(--mfp-space-4); bottom: 84px; } }
+/* `mfp-nutri-screen`: an Alimentação screen without the section nav (Dieta e alergias), same snackbar as the prototypes. */
+body:has(.mfp-nutri-sections, .mfp-nutri-screen) .mfp-snackbar-host { bottom: 84px; }
+@media (min-width: 840px) { body:has(.mfp-nutri-sections, .mfp-nutri-screen) .mfp-snackbar-host { justify-content: center; left: var(--mfp-space-4); bottom: 84px; } }
 @media (min-width: 840px) {
   .mfp-nutri-split { grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr); align-items: start; }
 }

@@ -8,7 +8,8 @@ import ViewInspector
 import MFPFeatureFamilyFakes
 
 // Screens of the family on iOS, mocked layer: what each role reads on the screen and which buttons exist. They prove the
-// cases of the E2E journey `03-convites-com-aceite-pelo-web` while it is off on iOS (DEC-613). The texts are written
+// cases of the E2E journey `03-convites-com-aceite-pelo-web`, written while it was off on iOS (DEC-613) and kept now that
+// it is back (DEC-618). The texts are written
 // here as the person reads them, so a button that loses its text or its rule fails.
 
 private struct NoNavigation: Navigator {

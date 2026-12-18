@@ -1,0 +1,118 @@
+appId: ${APP_ID}
+name: "[RF-SAU-TREINO-001][RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-004] 02 biblioteca de exercícios"
+tags:
+  - 03-saude-e-exercicios
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 02 — Biblioteca de exercícios (módulo 03). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria a
+# família, vê os Treinos vazios, busca e filtra a biblioteca, abre um exercício base e cria um exercício da família a
+# partir de uma busca sem resultado. Nada é simulado.
+#
+# Só iPhone por enquanto: o Android ainda não rodou esta jornada contra dev; os passos dele ficam prontos.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-TREINO-001    · C02 Sem treinos
+#   RF-SAU-EXERCICIO-001 · C02 Filtrar por grupo muscular e equipamento; C04 Nada encontrado
+#   RF-SAU-EXERCICIO-002 · C01 Detalhe de um exercício base
+#   RF-SAU-EXERCICIO-004 · C03 Exercício base não é editável
+# Fora desta lista: criar o exercício da família (EXERCICIO-003; a lista da biblioteca nem sempre mostra o exercício
+# novo depois de salvar, como a DIV-174 viu no web) e a ordem por relevância da busca (o Maestro não compara posições
+# na lista).
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Ana Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+
+# Sem treinos: "Nenhum treino ainda" e a ação "Novo treino" (TREINO-001 C02).
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+- assertVisible: "Novo treino"
+
+# Costas e Halteres: só exercícios de costas com halteres; os dois filtros ficam marcados e saem com um toque
+# (EXERCICIO-001 C02).
+- tapOn: "Biblioteca de exercícios"
+- extendedWaitUntil:
+    visible: "Filtrar por grupo muscular"
+    timeout: 20000
+- tapOn: "Costas"
+- tapOn: "Halteres"
+- runFlow:
+    file: ../../subflows/conferir-filtro.yaml
+    env: { FILTRO: "Costas", MARCADO: "true" }
+- runFlow:
+    file: ../../subflows/conferir-filtro.yaml
+    env: { FILTRO: "Halteres", MARCADO: "true" }
+- extendedWaitUntil:
+    visible: "Pullover com halter"
+    timeout: 20000
+- assertNotVisible: "Remada curvada com barra"
+- assertNotVisible: "Supino reto com barra"
+- tapOn: "Halteres"
+- runFlow:
+    file: ../../subflows/conferir-filtro.yaml
+    env: { FILTRO: "Halteres", MARCADO: "false" }
+- tapOn: "Todos"
+- runFlow:
+    file: ../../subflows/conferir-filtro.yaml
+    env: { FILTRO: "Costas", MARCADO: "false" }
+
+# Exercício base: ilustração, músculos principais e auxiliares no mapa, equipamento, passos e o aviso; sem editar nem
+# excluir, com "Duplicar como exercício da família" (EXERCICIO-002 C01, EXERCICIO-004 C03).
+- tapOn: "Buscar por nome"
+- inputText: "supino reto"
+- hideKeyboard
+- tapOn: "Supino reto com barra"
+- extendedWaitUntil:
+    visible: "Ilustração do exercício"
+    timeout: 20000
+- assertVisible: "Biblioteca do My Family Pal"
+- assertVisible: "Barra"
+- assertVisible: "Duplicar como exercício da família"
+- assertNotVisible: "Editar"
+- assertNotVisible: "Excluir"
+- scrollUntilVisible:
+    element: "Este app não substitui orientação de um profissional de educação física."
+    direction: DOWN
+- assertVisible: "Principal: peito"
+- assertVisible: "Auxiliar: tríceps, ombros"
+- assertVisible: "Como fazer"
+- assertVisible: "Deite no banco.*"
+- tapOn: "Voltar"
+
+# Nada encontrado: o aviso e "Criar exercício da família" com o nome preenchido (EXERCICIO-001 C04).
+- tapOn: "supino reto"
+- eraseText: 20
+- inputText: "Subida no caixote"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Nenhum exercício com esse nome"
+    timeout: 20000
+- tapOn: "Criar exercício da família"
+- extendedWaitUntil:
+    visible: "Novo exercício da família"
+    timeout: 20000
+- assertVisible: "Subida no caixote"
+- takeScreenshot: ${PLAT}-e2e-03-02-novo-exercicio-da-familia
