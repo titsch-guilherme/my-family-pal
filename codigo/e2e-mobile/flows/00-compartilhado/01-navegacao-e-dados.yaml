@@ -317,14 +317,13 @@ onFlowComplete:
     when:
       platform: iOS
     commands:
-      - tapOn: "Próximo"
-      - waitForAnimationToEnd
+      - runFlow:
+          file: ../../subflows/nome-pelo-proximo.yaml
       - eraseText: 80
       - inputText: "Nadar 400 m"
-- runFlow:
-    file: ../../subflows/teclado-aberto.yaml
-    env:
-      CAMPO: "Nome do objetivo"
+      # The software keyboard can go away after typing (README): bring it back on the name the same way.
+      - runFlow:
+          file: ../../subflows/nome-pelo-proximo.yaml
 - tapOn: "Criar objetivo"
 - extendedWaitUntil:
     visible: "Nadar 400 m.*"
