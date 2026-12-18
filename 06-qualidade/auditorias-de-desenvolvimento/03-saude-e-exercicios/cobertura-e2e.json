@@ -1235,7 +1235,8 @@
       "cenario": "C05",
       "titulo": "Escolher vários para o treino",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-novo-treino"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
@@ -2746,7 +2747,8 @@
       "cenario": "C01",
       "titulo": "Treino válido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-novo-treino"
     },
     {
       "rf": "RF-SAU-TREINO-003",
