@@ -3,6 +3,7 @@ name: "[RF-SAU-TREINO-003][RF-SAU-EXERCICIO-001] 03 novo treino"
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -11,7 +12,7 @@ onFlowComplete:
 # Achado do passivo de E2E em 2026-12-18: "Adicionar 2" voltava para Treinos vazio, porque o app voltava antes de o
 # serviço listar o treino novo.
 #
-# Só Android por enquanto.
+# No iPhone (DIV-211), a biblioteca do Novo treino não mostrava botão para seguir.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-SAU-TREINO-003 · C01 Treino válido

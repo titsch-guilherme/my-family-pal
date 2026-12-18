@@ -306,6 +306,12 @@ public struct LibraryView: View {
             MfpActionDock {
                 MfpButton(T.workoutsSwap, large: true) { Task { await training.swap(itemId: s.itemId, to: e); onDone() } }
             }
+        } else if case .newWorkout = model.purpose, !model.selected.isEmpty {
+            MfpActionDock {
+                MfpButton(T.exercisesAddCount(model.selected.count), large: true) {
+                    Task { if let training, await model.createWorkout(in: training) { onDone() } }
+                }
+            }
         } else if case .addToSession = model.purpose, !model.selected.isEmpty {
             MfpActionDock { MfpButton(T.exercisesAddCount(model.selected.count), large: true) { onDone() } }
         }
