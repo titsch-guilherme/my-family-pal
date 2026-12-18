@@ -9604,9 +9604,9 @@
       "tema": "claro",
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 88458); localhost:3300: servidor desta worktree (pid 95674)",
-      "sha": "d0605c214",
-      "capturado_em": "2026-12-17T15:21:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
+      "sha": "2b5eae2db",
+      "capturado_em": "2026-12-18T12:10:46",
       "origem": "playwright"
     },
     {
@@ -9660,9 +9660,9 @@
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 14721)",
-      "sha": "d460ee13c",
-      "capturado_em": "2026-12-17T18:48:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
+      "sha": "2b5eae2db",
+      "capturado_em": "2026-12-18T12:10:31",
       "origem": "playwright"
     },
     {
@@ -9716,9 +9716,9 @@
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 14721)",
-      "sha": "d460ee13c",
-      "capturado_em": "2026-12-17T18:48:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
+      "sha": "2b5eae2db",
+      "capturado_em": "2026-12-18T12:10:33",
       "origem": "playwright"
     },
     {
@@ -9766,9 +9766,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 14721)",
-      "sha": "d460ee13c",
-      "capturado_em": "2026-12-17T18:48:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
+      "sha": "2b5eae2db",
+      "capturado_em": "2026-12-18T12:10:36",
       "origem": "playwright"
     },
     {
@@ -9816,9 +9816,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3400: servidor desta worktree (pid 14721)",
-      "sha": "d460ee13c",
-      "capturado_em": "2026-12-17T18:48:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
+      "sha": "2b5eae2db",
+      "capturado_em": "2026-12-18T12:10:39",
       "origem": "playwright"
     },
     {
@@ -9984,9 +9984,120 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 88458); localhost:3300: servidor desta worktree (pid 95674)",
-      "sha": "d0605c214",
-      "capturado_em": "2026-12-17T15:21:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
+      "sha": "2b5eae2db",
+      "capturado_em": "2026-12-18T12:10:52",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-preferencias-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Preferencias",
+      "estado": "adulto",
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012",
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-011:C02",
+        "RF-IDF-MEMBRO-012:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
+      "roteiro": "preferencias",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
+      "sha": "2b5eae2db",
+      "capturado_em": "2026-12-18T12:10:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-preferencias-idioma-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Preferencias",
+      "estado": "idioma",
+      "rfs": [
+        "RF-IDF-MEMBRO-011"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-011:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha de idioma: do sistema, English (US) ou Português (Brasil)",
+      "roteiro": "preferencias-idioma",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
+      "sha": "2b5eae2db",
+      "capturado_em": "2026-12-18T12:11:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-preferencias-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Preferencias",
+      "estado": "adulto",
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012",
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-011:C02",
+        "RF-IDF-MEMBRO-012:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
+      "roteiro": "preferencias",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
+      "sha": "2b5eae2db",
+      "capturado_em": "2026-12-18T12:10:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-preferencias-unidades-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Preferencias",
+      "estado": "unidades",
+      "rfs": [
+        "RF-IDF-MEMBRO-012"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-012:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha de unidades no modo simples",
+      "roteiro": "preferencias-unidades",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
+      "sha": "2b5eae2db",
+      "capturado_em": "2026-12-18T12:11:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-preferencias-unidades-granular-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Preferencias",
+      "estado": "unidadesGranular",
+      "rfs": [
+        "RF-IDF-MEMBRO-012"
+      ],
+      "criterios": [
+        "RF-IDF-MEMBRO-012:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
+      "roteiro": "preferencias-unidades-granular",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 94255)",
+      "sha": "2b5eae2db",
+      "capturado_em": "2026-12-18T12:11:11",
       "origem": "playwright"
     },
     {
@@ -10722,5 +10833,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T00:15:06"
+  "atualizado": "2026-12-18T12:11:11"
 }
