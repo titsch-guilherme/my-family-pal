@@ -92,7 +92,7 @@ public actor HTTPRecipesGateway: RecipesGateway {
 
     public func createRecipe(familyId: String, input: RecipeInput) async throws -> String {
         let body = CreateRecipeBody(familyId: familyId, name: input.name, servings: input.servings, meals: input.meals.map(\.rawValue),
-                                    ingredients: input.ingredients.map(Self.ingredient), instructions: input.instructions, prepMinutes: input.prepMinutes)
+                                    ingredients: input.ingredients.map(Self.ingredient), instructions: input.instructions, prepMinutes: input.prepMinutes, locale: locale)
         let data = try await command(NutritionContracts.createRecipe, body)
         guard let r = try? JSONDecoder().decode(CommandReply<RecipeIdResult>.self, from: data) else { throw RecipesError(.network, "invalid-response") }
         return r.result.recipeId
@@ -105,7 +105,7 @@ public actor HTTPRecipesGateway: RecipesGateway {
         // An empty method clears it (the update keeps the fields it does not receive).
         try await command(NutritionContracts.updateRecipe, UpdateRecipeBody(
             familyId: familyId, recipeId: recipeId, name: input.name, servings: input.servings, meals: input.meals.map(\.rawValue),
-            ingredients: input.ingredients.map(Self.ingredient), instructions: input.instructions ?? "", prepMinutes: input.prepMinutes))
+            ingredients: input.ingredients.map(Self.ingredient), instructions: input.instructions ?? "", prepMinutes: input.prepMinutes, locale: locale))
     }
 
     public func deleteRecipe(familyId: String, recipeId: String) async throws {

@@ -75,7 +75,7 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient) : Recip
         api.query<RecipeDetailDto>(N.getRecipe, mapOf("familyId" to familyId, "recipeId" to recipeId)).map { it.toDomain() }
 
     override suspend fun createRecipe(familyId: String, input: RecipeInput): MfpResult<String> {
-        val body = CreateRecipeBody(familyId, input.name, input.servings, input.meals.map { it.wire }, input.ingredients.map { IngredientInputDto(it.foodId, it.measureId, it.quantity) }, input.instructions, input.prepMinutes)
+        val body = CreateRecipeBody(familyId, input.name, input.servings, input.meals.map { it.wire }, input.ingredients.map { IngredientInputDto(it.foodId, it.measureId, it.quantity) }, input.instructions, input.prepMinutes, appLocale())
         return api.command<CreateRecipeBody, CommandResult<RecipeIdResult>>(N.createRecipe, body).map { it.result.recipeId }
     }
 
@@ -84,7 +84,7 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient) : Recip
             familyId, recipeId, input.name, input.servings, input.meals.map { it.wire },
             input.ingredients.map { IngredientInputDto(it.foodId, it.measureId, it.quantity) },
             // An emptied text is sent as "" so the service clears it.
-            input.instructions.orEmpty(), input.prepMinutes,
+            input.instructions.orEmpty(), input.prepMinutes, appLocale(),
         )
         return api.command<UpdateRecipeBody, CommandAck>(N.updateRecipe, body).map { }
     }

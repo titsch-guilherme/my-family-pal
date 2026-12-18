@@ -110,7 +110,7 @@ public actor HTTPFoodsGateway: FoodsGateway {
 
     public func addFoodToFamily(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure?) async throws -> String {
         try await command(NutritionContracts.addFoodToFamilyCatalog,
-                          AddFoodToFamilyCatalogBody(familyId: familyId, baseFoodId: baseFoodId, defaultMeasure: defaultMeasure.map(Self.dto)),
+                          AddFoodToFamilyCatalogBody(familyId: familyId, baseFoodId: baseFoodId, defaultMeasure: defaultMeasure.map(Self.dto), locale: locale),
                           as: FoodIdResult.self).foodId
     }
 
@@ -144,7 +144,7 @@ public actor HTTPFoodsGateway: FoodsGateway {
 
     public func logFood(familyId: String, memberId: String, date: DiaryDay, meal: Meal, items: [LogItem]) async throws -> LogResult {
         let r = try await command(NutritionContracts.logFood, LogFoodBody(familyId: familyId, memberId: memberId, date: date.iso, meal: meal.rawValue,
-                                                                           items: items.map(Self.dto)), as: EntryIdsResult.self)
+                                                                           items: items.map(Self.dto), locale: locale), as: EntryIdsResult.self)
         return LogResult(entryIds: r.entryIds ?? [], warnings: r.warnings ?? [])
     }
 

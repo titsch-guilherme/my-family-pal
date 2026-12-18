@@ -62,7 +62,7 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
     getFood: (familyId, foodId, call) => get<FoodDetail>('nutrition', 'GetFood', { familyId, foodId, locale: uiLocale() }, call),
     createFood: (familyId, input) => send<{ foodId: string }>('CreateFood', { familyId, ...input }),
     addFoodToFamilyCatalog: (familyId, baseFoodId, defaultMeasure) =>
-      send<{ foodId: string }>('AddFoodToFamilyCatalog', { familyId, baseFoodId, ...(defaultMeasure ? { defaultMeasure } : {}) }),
+      send<{ foodId: string }>('AddFoodToFamilyCatalog', { familyId, baseFoodId, ...(defaultMeasure ? { defaultMeasure } : {}), locale: uiLocale() }),
     updateFood: async (familyId, foodId, changes) => void (await send('UpdateFood', { familyId, foodId, ...changes })),
     deleteFood: async (familyId, foodId) => void (await send('DeleteFood', { familyId, foodId })),
     addFoodMeasure: async (familyId, foodId, measure) => void (await send('AddFoodMeasure', { familyId, foodId, measure })),
@@ -71,7 +71,7 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
     getFoodDiary: (familyId, memberId, date, call) => get<FoodDiary>('nutrition', 'GetFoodDiary', { familyId, memberId, date }, call),
     listRecentAndFavoriteItems: (familyId, memberId, call) => get<RecentAndFavorites>('nutrition', 'ListRecentAndFavoriteItems', { familyId, memberId }, call),
     logFood: async (familyId, input) => {
-      const result = await send<{ entryIds?: string[]; warnings?: string[] }>('LogFood', { familyId, ...input, items: [...input.items] });
+      const result = await send<{ entryIds?: string[]; warnings?: string[] }>('LogFood', { familyId, ...input, items: [...input.items], locale: uiLocale() });
       return { entryIds: result.entryIds ?? [], warnings: result.warnings ?? [] };
     },
     updateDiaryEntry: async (familyId, entryId, changes) => void (await send('UpdateDiaryEntry', { familyId, entryId, ...changes })),

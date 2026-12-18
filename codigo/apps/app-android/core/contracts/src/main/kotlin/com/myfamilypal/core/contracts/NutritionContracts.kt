@@ -73,7 +73,7 @@ data class CreateFoodBody(
 )
 
 @Serializable data class FoodIdResult(val foodId: String)
-@Serializable data class AddFoodToFamilyCatalogBody(val familyId: String, val baseFoodId: String, val defaultMeasure: NewMeasureDto? = null)
+@Serializable data class AddFoodToFamilyCatalogBody(val familyId: String, val baseFoodId: String, val defaultMeasure: NewMeasureDto? = null, val locale: String? = null)
 @Serializable data class UpdateFoodBody(val familyId: String, val foodId: String, val name: String? = null, val category: String? = null, val values: MacrosDto? = null, val nutrients: Map<String, Double>? = null)
 @Serializable data class FoodRefBody(val familyId: String, val foodId: String)
 @Serializable data class AddFoodMeasureBody(val familyId: String, val foodId: String, val measure: NewMeasureDto)
@@ -151,7 +151,7 @@ data class QuickItemDto(
 @Serializable data class RecentAndFavoritesDto(val recent: List<QuickItemDto> = emptyList(), val favorites: List<QuickItemDto> = emptyList())
 
 @Serializable data class LogItemDto(val kind: String, val foodId: String? = null, val recipeId: String? = null, val measureId: String? = null, val quantity: Double? = null, val quickName: String? = null, val quick: MacrosDto? = null)
-@Serializable data class LogFoodBody(val familyId: String, val memberId: String, val date: String, val meal: String, val items: List<LogItemDto>)
+@Serializable data class LogFoodBody(val familyId: String, val memberId: String, val date: String, val meal: String, val items: List<LogItemDto>, val locale: String? = null)
 @Serializable data class EntryIdsResult(val entryIds: List<String> = emptyList(), val warnings: List<String> = emptyList())
 @Serializable data class UpdateDiaryEntryBody(val familyId: String, val entryId: String, val meal: String? = null, val measureId: String? = null, val quantity: Double? = null)
 @Serializable data class DiaryEntryRefBody(val familyId: String, val entryId: String)
@@ -214,6 +214,8 @@ data class CreateRecipeBody(
     val ingredients: List<IngredientInputDto>,
     val instructions: String? = null,
     val prepMinutes: Int? = null,
+    /** Language of the app (DEC-347): base-catalog ingredients keep their name in it. */
+    val locale: String? = null,
 )
 
 @Serializable
@@ -226,6 +228,7 @@ data class UpdateRecipeBody(
     val ingredients: List<IngredientInputDto>? = null,
     val instructions: String? = null,
     val prepMinutes: Int? = null,
+    val locale: String? = null,
 )
 
 @Serializable data class RecipeRefBody(val familyId: String, val recipeId: String)

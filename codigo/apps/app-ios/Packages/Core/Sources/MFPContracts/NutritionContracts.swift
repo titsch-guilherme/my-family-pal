@@ -108,7 +108,11 @@ public struct FoodIdResult: Codable, Equatable, Sendable { public let foodId: St
 
 public struct AddFoodToFamilyCatalogBody: Codable, Equatable, Sendable {
     public let familyId: String, baseFoodId: String, defaultMeasure: NewMeasureDTO?
-    public init(familyId: String, baseFoodId: String, defaultMeasure: NewMeasureDTO?) { self.familyId = familyId; self.baseFoodId = baseFoodId; self.defaultMeasure = defaultMeasure }
+    /// Language of the app (DEC-347): the family's copy keeps the base item's name in it.
+    public let locale: String?
+    public init(familyId: String, baseFoodId: String, defaultMeasure: NewMeasureDTO?, locale: String? = nil) {
+        self.familyId = familyId; self.baseFoodId = baseFoodId; self.defaultMeasure = defaultMeasure; self.locale = locale
+    }
 }
 
 public struct UpdateFoodBody: Codable, Equatable, Sendable {
@@ -187,8 +191,10 @@ public struct LogItemDTO: Codable, Equatable, Sendable {
 
 public struct LogFoodBody: Codable, Equatable, Sendable {
     public let familyId: String, memberId: String, date: String, meal: String, items: [LogItemDTO]
-    public init(familyId: String, memberId: String, date: String, meal: String, items: [LogItemDTO]) {
-        self.familyId = familyId; self.memberId = memberId; self.date = date; self.meal = meal; self.items = items
+    /// Language of the app (DEC-347): entries of base items keep the name in it.
+    public let locale: String?
+    public init(familyId: String, memberId: String, date: String, meal: String, items: [LogItemDTO], locale: String? = nil) {
+        self.familyId = familyId; self.memberId = memberId; self.date = date; self.meal = meal; self.items = items; self.locale = locale
     }
 }
 
@@ -277,18 +283,21 @@ public struct IngredientInputDTO: Codable, Equatable, Sendable {
 
 public struct CreateRecipeBody: Codable, Equatable, Sendable {
     public let familyId: String, name: String, servings: Int, meals: [String], ingredients: [IngredientInputDTO], instructions: String?, prepMinutes: Int?
-    public init(familyId: String, name: String, servings: Int, meals: [String], ingredients: [IngredientInputDTO], instructions: String?, prepMinutes: Int?) {
+    /// Language of the app (DEC-347): base-catalog ingredients keep their name in it.
+    public let locale: String?
+    public init(familyId: String, name: String, servings: Int, meals: [String], ingredients: [IngredientInputDTO], instructions: String?, prepMinutes: Int?, locale: String? = nil) {
         self.familyId = familyId; self.name = name; self.servings = servings; self.meals = meals; self.ingredients = ingredients
-        self.instructions = instructions; self.prepMinutes = prepMinutes
+        self.instructions = instructions; self.prepMinutes = prepMinutes; self.locale = locale
     }
 }
 
 public struct UpdateRecipeBody: Codable, Equatable, Sendable {
     public let familyId: String, recipeId: String, name: String?, servings: Int?, meals: [String]?, ingredients: [IngredientInputDTO]?
     public let instructions: String?, prepMinutes: Int?
-    public init(familyId: String, recipeId: String, name: String?, servings: Int?, meals: [String]?, ingredients: [IngredientInputDTO]?, instructions: String?, prepMinutes: Int?) {
+    public let locale: String?
+    public init(familyId: String, recipeId: String, name: String?, servings: Int?, meals: [String]?, ingredients: [IngredientInputDTO]?, instructions: String?, prepMinutes: Int?, locale: String? = nil) {
         self.familyId = familyId; self.recipeId = recipeId; self.name = name; self.servings = servings; self.meals = meals; self.ingredients = ingredients
-        self.instructions = instructions; self.prepMinutes = prepMinutes
+        self.instructions = instructions; self.prepMinutes = prepMinutes; self.locale = locale
     }
 }
 

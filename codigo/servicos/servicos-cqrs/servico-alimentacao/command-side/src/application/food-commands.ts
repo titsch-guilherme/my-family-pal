@@ -11,6 +11,7 @@ import {
   setAllergens,
   updateFamilyFood,
   type BaseFood,
+  type Locale,
   type FamilyFood,
   type FoodChanges,
   type FoodState,
@@ -45,6 +46,8 @@ export interface AddFoodToFamilyCatalogBody {
   readonly familyId: string;
   readonly baseFoodId: string;
   readonly defaultMeasure?: MeasureInput;
+  /** Language of the app (DEC-347): the copy keeps the name in it. */
+  readonly locale?: Locale;
 }
 
 export interface UpdateFoodBody extends FoodChanges {
@@ -159,7 +162,7 @@ export function foodCommands(deps: FoodDeps) {
         const foods = await listFoods(deps, body.familyId);
         const existing = foods.find((f) => f.fromBaseFoodId === base.foodId);
         if (existing) throw new ConflictError('This base food is already in the family catalog.', 'already-in-family');
-        const food = copyBaseFood({ base, foodId: nextId(), familyId: body.familyId, defaultMeasure: body.defaultMeasure, createdBy: member.memberId, now: deps.clock.now(), nextId });
+        const food = copyBaseFood({ base, foodId: nextId(), familyId: body.familyId, defaultMeasure: body.defaultMeasure, locale: body.locale, createdBy: member.memberId, now: deps.clock.now(), nextId });
         assertBarcodeFree(foods, food.barcode);
         return {
           puts: [put(food, 0), ...guardsOf(food).map((g) => putGuard(food.familyId, g, food.foodId))],

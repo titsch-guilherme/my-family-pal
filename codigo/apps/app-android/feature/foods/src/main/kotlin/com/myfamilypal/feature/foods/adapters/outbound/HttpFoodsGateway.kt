@@ -149,7 +149,7 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
     }
 
     override suspend fun addFoodToFamilyCatalog(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure?) =
-        api.command<AddFoodToFamilyCatalogBody, CommandResult<FoodIdResult>>(N.addFoodToFamilyCatalog, AddFoodToFamilyCatalogBody(familyId, baseFoodId, defaultMeasure?.dto())).map { it.result.foodId }
+        api.command<AddFoodToFamilyCatalogBody, CommandResult<FoodIdResult>>(N.addFoodToFamilyCatalog, AddFoodToFamilyCatalogBody(familyId, baseFoodId, defaultMeasure?.dto(), appLocale())).map { it.result.foodId }
 
     override suspend fun updateFood(familyId: String, foodId: String, changes: FoodChanges) =
         api.command<UpdateFoodBody, CommandAck>(N.updateFood, UpdateFoodBody(familyId, foodId, changes.name, changes.category, changes.values?.dto(), changes.nutrients)).map { }
@@ -171,7 +171,7 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
         }
 
     override suspend fun logFood(familyId: String, memberId: String, date: LocalDate, meal: Meal, items: List<LogItem>): MfpResult<LogResult> {
-        val body = LogFoodBody(familyId, memberId, date.toString(), meal.wire, items.map { it.dto() })
+        val body = LogFoodBody(familyId, memberId, date.toString(), meal.wire, items.map { it.dto() }, appLocale())
         return api.command<LogFoodBody, CommandResult<EntryIdsResult>>(N.logFood, body).map { LogResult(it.result.entryIds, it.result.warnings) }
     }
 

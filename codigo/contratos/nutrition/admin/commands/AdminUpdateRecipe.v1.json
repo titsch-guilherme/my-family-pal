@@ -132,6 +132,14 @@
       "maximum": 600,
       "description": "Tempo de preparo em minutos (RN-ALI-RECEITA-002)."
     },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "pt-BR",
+        "en-US"
+      ],
+      "description": "Idioma do app (DEC-347, ADR-0075 opção D): os ingredientes do catálogo base passam a guardar o nome nesse idioma. Ausente: cada ingrediente mantém o nome com que foi registrado; um novo recebe o nome do USDA."
+    },
     "reason": {
       "type": "object",
       "additionalProperties": false,
