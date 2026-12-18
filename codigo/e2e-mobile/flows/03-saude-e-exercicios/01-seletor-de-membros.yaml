@@ -3,7 +3,6 @@ name: "[RF-SAU-TREINO-001] 01 seletor de membros"
 tags:
   - 03-saude-e-exercicios
   - and
-  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -11,6 +10,8 @@ onFlowComplete:
 # cria a família com dois dependentes, o primeiro com nome longo, e abre os Treinos de cada um pelo seletor.
 # Feedback de 2026-12-18: no Android o último chip encolhia e o nome quebrava letra por letra; agora a linha rola para
 # o lado, como no Diário.
+#
+# Só Android por enquanto: o iPhone já rolava e ainda não foi percorrido contra dev.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-SAU-TREINO-001 · C03 Outro adulto (aqui, os membros da família pelo seletor, com nome longo)
