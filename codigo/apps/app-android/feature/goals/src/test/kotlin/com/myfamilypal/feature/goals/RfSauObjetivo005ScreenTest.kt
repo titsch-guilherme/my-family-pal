@@ -60,4 +60,21 @@ class RfSauObjetivo005ScreenTest {
         app.goals()
         app.sees("Chegar a 82 kg", "Supino com 80 kg")
     }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-005) C03 Reativar - the only archived goal goes back to the active list, with no closed tab left open (DIV-226)`() {
+        val app = HealthScreens(compose, World(prepare = { goals.replaceAll { if (it.id == "g-weight-82") it.copy(status = GoalStatus.Active, statusChangedAt = null) else it } }))
+        app.goals()
+        app.tap("Arquivados")
+        app.sees("Supino com 80 kg")
+        // The card's "Mais ações" is an accessibility action, as TalkBack offers it.
+        app.control("Supino com 80 kg").fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsActions.CustomActions].first().action()
+        app.settle()
+        app.world.gateway.laggingReads = 1
+        app.tap("Reativar")
+        app.settle()
+        assertEquals(GoalStatus.Active, app.world.goal("g-bench").status)
+        app.sees("Supino com 80 kg", "Chegar a 78 kg")
+        app.doesNotSee("Objetivos arquivados guardam o histórico. Abra um para reativar.")
+    }
 }

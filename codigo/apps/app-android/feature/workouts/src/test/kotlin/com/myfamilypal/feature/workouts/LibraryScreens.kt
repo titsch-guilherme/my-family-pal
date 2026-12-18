@@ -98,6 +98,13 @@ class LibraryScreens(private val compose: ComposeContentTestRule, val world: Hea
     fun label(l: String): SemanticsNodeInteraction = compose.onNodeWithContentDescription(l, useUnmergedTree = true)
     fun noLabel(l: String) { compose.onAllNodesWithContentDescription(l, useUnmergedTree = true).assertCountEquals(0) }
     fun tap(t: String) { text(t).performClick(); compose.waitForIdle() }
+    /** Lets the rereads after a command run (they wait up to about 10 s while the read side catches up). */
+    fun settle() {
+        repeat(12) {
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1))
+            compose.waitForIdle()
+        }
+    }
     fun tapLabel(l: String) { label(l).performClick(); compose.waitForIdle() }
     /** Marks an exercise of the library, wherever it is in the list. */
     fun pick(name: String) { label("Escolher $name").performScrollTo().performClick(); compose.waitForIdle() }

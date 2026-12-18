@@ -36,6 +36,19 @@ class RfSauProgresso004ScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-PROGRESSO-004) C01 Exclusão confirmada - with the service still reading the entry, the screen waits for it to go (DIV-225)`() {
+        val app = HealthScreens(compose)
+        app.goal("g-weight")
+        app.tap("81,4 kg")
+        app.tap("Excluir registro")
+        app.world.gateway.laggingReads = 2
+        app.tap("Excluir")
+        app.settle()
+        app.sees("81,6 kg", "55% concluído")
+        app.doesNotSee("81,4 kg")
+    }
+
+    @Test
     fun `(RF-SAU-PROGRESSO-004) C02 Registro inicial - only corrected here, with the way to delete the goal`() {
         val app = HealthScreens(compose)
         app.goal("g-weight")

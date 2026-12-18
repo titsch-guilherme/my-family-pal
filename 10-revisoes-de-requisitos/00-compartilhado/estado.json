@@ -1145,11 +1145,11 @@
           "classe": "mecanica",
           "regra": "DEC-761: Personalizar navegação fica dentro de Preferências (IDF-P-25 da r27, Preferencias aprovado na r28)",
           "divergencias": [
-            "DIV-328"
+            "DIV-331"
           ],
           "hash": "2660f4a6f80643cc",
           "hash_anterior": "43a5408964662dd9",
-          "feedback": "correção mecânica (DEC-761: Personalizar navegação fica dentro de Preferências (IDF-P-25 da r27, Preferencias aprovado na r28)); DIV-328"
+          "feedback": "correção mecânica (DEC-761: Personalizar navegação fica dentro de Preferências (IDF-P-25 da r27, Preferencias aprovado na r28)); DIV-331"
         },
         {
           "rodada": "2026-12-17-r15",
@@ -1159,11 +1159,11 @@
           "classe": "mecanica",
           "regra": "DEC-761: as telas do 01 aprovadas na r27/r28 valem nos protótipos que as repetem",
           "divergencias": [
-            "DIV-328"
+            "DIV-331"
           ],
           "hash": "716e1995c2e382ca",
           "hash_anterior": "2660f4a6f80643cc",
-          "feedback": "correção mecânica (DEC-761: as telas do 01 aprovadas na r27/r28 valem nos protótipos que as repetem); DIV-328"
+          "feedback": "correção mecânica (DEC-761: as telas do 01 aprovadas na r27/r28 valem nos protótipos que as repetem); DIV-331"
         }
       ],
       "decisao": "aprovado",

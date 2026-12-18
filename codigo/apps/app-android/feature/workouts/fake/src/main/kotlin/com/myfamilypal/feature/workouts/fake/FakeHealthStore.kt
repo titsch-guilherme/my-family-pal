@@ -196,8 +196,22 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
 
     private fun workoutsUsingNow(exerciseId: String) = workouts.values.count { w -> w.exercises.any { it.exerciseId == exerciseId } }
 
+    /**
+     * Reads of the workouts that still show them as the previous read saw them, as the read side does for a moment after
+     * a command (DIV-228, journeys against dev). Each read while it is above 0 spends one.
+     */
+    var laggingReads = 0
+    private val published = mutableMapOf<String, List<Workout>>()
+
     val workoutRepository: WorkoutRepository = object : WorkoutRepository {
-        override suspend fun list(memberId: String) = MfpResult.Success(workouts.values.filter { it.memberId == memberId })
+        override suspend fun list(memberId: String): MfpResult<List<Workout>> {
+            val previous = published[memberId]
+            if (laggingReads > 0 && previous != null) {
+                laggingReads--
+                return MfpResult.Success(previous)
+            }
+            return MfpResult.Success(workouts.values.filter { it.memberId == memberId }.also { published[memberId] = it })
+        }
         override suspend fun get(workoutId: String): MfpResult<Workout> = workouts[workoutId]?.let { MfpResult.Success(it) } ?: MfpResult.Failure(MfpError.NotFound())
         override suspend fun save(workout: Workout): MfpResult<Workout> {
             workouts[workout.id] = workout
