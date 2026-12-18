@@ -91,7 +91,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-17 | `ee0a1db28` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#317 (testes de tela de Objetivos e Medidas) |
 | E13 | 2026-12-18 | `d47c12ac3` | Local macOS: JVM (Gradle) e Vitest/Chromium | passou | PR titsch-guilherme/my-family-pal#317: app-android unit-jvm 743, web-app goals 104, workouts 248, ui-web 88 |
 | E14 | 2026-12-18 | `7f6c61bf0` | Local macOS: JVM (Gradle) e Vitest | passou | PR titsch-guilherme/my-family-pal#317: depois da main com o Card novo; app-android unit-jvm 743, web-app goals 104, ui-web 88 |
-| E15 | 2026-12-18 | `8fe921e3f` | Local macOS: xcodebuild (simulador) e Maestro contra dev | passou | PR titsch-guilherme/my-family-pal#322: DIV-212 e DIV-213 (iPhone), depois da main com os PRs 317 e 318; app-ios goals 96, snapshots 86, core 88, workouts 171; jornada 03-objetivos do iPhone contra dev |
+| E15 | 2026-12-18 | `dad62189b` | Local macOS: xcodebuild (simulador) e Maestro contra dev | passou | PR titsch-guilherme/my-family-pal#322: DIV-212 e DIV-213 (iPhone), depois da main com os PRs 317 e 318; app-ios goals 96, snapshots 86, maestro 3, core 88, workouts 171; jornadas 03 do iPhone 3/3 contra dev (valor atual do objetivo lido do último registro) do iPhone contra dev |
 
 ## 3. RNF verificados junto
 
