@@ -3,13 +3,9 @@
 // and copying a meal from another day. Prototype 05-design/telas/3-aprovado/alimentacao/Diario.
 
 import {
-  Avatar,
-  type AvatarTone,
   Badge,
   Banner,
   Button,
-  Chip,
-  ChipGroup,
   EmptyState,
   EnergySummary,
   Fab,
@@ -35,6 +31,7 @@ import { useFoodAction } from '../use-foods.ts';
 import { CopyMealSheet } from './CopyMealSheet.tsx';
 import { dayTitle, entryMeta, kcal, macroLines, macroPercent, mealName, plannedMeta, plannedPortion, summaryNumbers, timeOf, warningNote } from './diary-format.ts';
 import { EditEntrySheet } from './EditEntrySheet.tsx';
+import { MemberChips } from './MemberChips.tsx';
 import { useDiaryParams, useFoodDiary, useQuickItems, type DiaryParams } from './use-diary.ts';
 
 const NextIcon = () => (
@@ -179,7 +176,6 @@ export function DiaryPage() {
   }
 
   const d = diary.data;
-  const members = context.members ?? [];
   const memberName = params.self ? t.nutrition.you : (params.member?.displayName ?? '');
   const nameOf = (id: string) => (id === context.memberId ? t.diary.youLower : (context.memberNames[id] ?? id));
   const future = date > today;
@@ -399,17 +395,7 @@ export function DiaryPage() {
       }
     >
       <DestinationSectionNav className="mfp-nutri-sections" />
-      {members.length > 1 ? (
-        <ChipGroup label={t.nutrition.whoseData} single className="mfp-nutri-members">
-          {members.map((m, i) => (
-            <Chip key={m.memberId} mode="radio" selected={m.memberId === memberId} onClick={() => go({ member: m.memberId })}>
-              {/* Avatar tone by the member's place in the list, as in the health sections (prototype Diario). */}
-              <Avatar name={m.displayName} size="sm" tone={((i % 4) + 1) as AvatarTone} />
-              {m.memberId === context.memberId ? t.nutrition.you : m.displayName}
-            </Chip>
-          ))}
-        </ChipGroup>
-      ) : null}
+      <MemberChips context={context} memberId={memberId} onPick={(m) => go({ member: m })} />
       {!params.self && params.member ? <Banner tone="info">{params.member.kind === 'dependent' ? t.diary.dependentBanner(params.member.displayName) : t.diary.otherAdultBanner(params.member.displayName)}</Banner> : null}
       <div className="mfp-nutri-day">
         <IconButton label={t.diary.previousDay} onClick={() => go({ date: addDays(date, -1) })}>
