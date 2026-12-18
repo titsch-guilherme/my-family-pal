@@ -1625,7 +1625,8 @@
       "cenario": "C03",
       "titulo": "Outro adulto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -1738,7 +1739,8 @@
       "cenario": "C05",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-OBJETIVO-003",
@@ -2765,7 +2767,8 @@
       "cenario": "C03",
       "titulo": "Outro adulto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-002",
@@ -2876,7 +2879,8 @@
       "cenario": "C04",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-004",
@@ -3093,7 +3097,8 @@
       "cenario": "C02",
       "titulo": "Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-008",
