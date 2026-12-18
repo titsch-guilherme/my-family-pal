@@ -109,9 +109,9 @@ public enum WorkoutRules {
     /// Descanso de um superset: a soma dos descansos do grupo (RN-SAU-TREINO-013).
     public static func supersetRest(_ group: [WorkoutItem]) -> Int { group.map(\.restSeconds).reduce(0, +) }
 
-    /// Novo exercício no treino: 3 séries e descanso padrão (RF-SAU-EXERCICIO-001 C05, RF-SAU-TREINO-015 C01).
+    /// Novo exercício no treino: 3 séries de 12 repetições (ou 60 s) e descanso padrão (RN-SAU-TREINO-015, DEC-645).
     public static func newItem(id: String, exercise: Exercise, sets: Int = defaultNewSets) -> WorkoutItem {
-        let target = exercise.logType.hasDuration ? SetTarget(durationSeconds: 45) : SetTarget(reps: 10)
+        let target = exercise.logType.hasDuration ? SetTarget(durationSeconds: 60) : SetTarget(reps: 12)
         return WorkoutItem(id: id, exercise: exercise, sets: Array(repeating: target, count: sets))
     }
 
