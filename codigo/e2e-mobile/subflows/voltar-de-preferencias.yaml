@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: depois de salvar a navegação, de Preferências de volta ao próprio perfil
+---
+- extendedWaitUntil:
+    visible: "Adicionar membro|Sair da conta|Idioma"
+    timeout: 15000
+- runFlow:
+    when:
+      visible: "Idioma"
+    file: voltar.yaml
+- extendedWaitUntil:
+    visible: "Adicionar membro|Sair da conta"
+    timeout: 15000

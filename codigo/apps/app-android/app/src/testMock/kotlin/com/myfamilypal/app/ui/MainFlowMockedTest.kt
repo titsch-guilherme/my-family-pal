@@ -212,11 +212,13 @@ class MainFlowMockedTest {
         assertEquals(ASSISTANT_SECOND, barOrder())
     }
 
-    /** From Família: own profile → Personalizar navegação → Assistente up twice → Salvar, back to a screen with the bar. */
+    /** From Família: own profile → Preferências → Personalizar navegação → Assistente up twice → Salvar, back to a screen with the bar. */
     private fun putAssistantSecond() {
         tap("Guilherme (você)")
+        see("Preferências")
+        app.onAllNodesWithText("Preferências").onLast().performScrollTo().performClick()
         see("Personalizar navegação")
-        app.onAllNodesWithText("Personalizar navegação").onLast().performScrollTo().performClick()
+        app.onAllNodesWithText("Personalizar navegação").onLast().performClick()
         repeat(2) { app.onNode(hasContentDescription("Mover Assistente para cima")).performClick() }
         tap("Salvar")
         app.waitUntil(WAIT) { app.onAllNodes(hasContentDescription("Mover Assistente para cima")).fetchSemanticsNodes().isEmpty() }

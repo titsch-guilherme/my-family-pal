@@ -12,6 +12,7 @@ import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -208,7 +209,16 @@ class FamilyScreenshotTest(private val v: Variante) {
             }
             tela
         }
-        private fun toque(texto: String): ComposeContentTestRule.() -> Unit = { onNodeWithText(texto).performScrollTo().performClick() }
+        /** Taps where the text already shows, as the prototype does; scrolls (with the clock running) only when it is off screen. */
+        private fun toque(texto: String): ComposeContentTestRule.() -> Unit = {
+            val node = onNodeWithText(texto)
+            if (!node.isDisplayed()) {
+                mainClock.autoAdvance = true
+                node.performScrollTo()
+                mainClock.autoAdvance = false
+            }
+            node.performClick()
+        }
 
         /** Network that never answers: the refresh stays in progress (Familia · carregando). */
         private class SemResposta(d: FamilyGateway) : FamilyGateway by d {
@@ -281,7 +291,7 @@ class FamilyScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-IDF-MEMBRO-011", "RF-IDF-MEMBRO-012", "RF-APP-NAV-010"), "preferencias", preferencias(), detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-MEMBRO-011"), "preferencias-idioma", preferencias(PreferencesSheet.Language), detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-MEMBRO-012"), "preferencias-unidades", preferencias(PreferencesSheet.Units), detalhe = true, tamanhos = semListaDetalhe),
-            Caso(listOf("RF-IDF-MEMBRO-012"), "preferencias-unidades-granular", preferencias(PreferencesSheet.Units, granular = true), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-MEMBRO-012"), "preferencias-unidades-granular", preferencias(PreferencesSheet.Units, granular = true, unidades = UnitChoice.International.copy(trainingLoad = UnitChoice.Mass.Lb)), detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-MEMBRO-011", "RF-IDF-MEMBRO-012"), "preferencias-dependente", preferencias(dependente = true), detalhe = true, tamanhos = semListaDetalhe),
             // Persona "nova": Guilherme ainda sem família; o nome sugerido vem do primeiro nome.
             Caso(listOf("RF-IDF-FAMILIA-001", "RF-IDF-AUTH-005"), "criar-familia", { w -> { CreateFamilyRoute(CreateFamilyViewModel(w.useCases, w.session)) } }, usuario = "u-nova"),

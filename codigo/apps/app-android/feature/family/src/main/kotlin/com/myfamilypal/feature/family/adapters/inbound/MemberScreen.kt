@@ -294,7 +294,8 @@ private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confir
     // Preferências (r27, IDF-P-25): language, units and "Personalizar navegação", after the account actions and before the
     // danger zone (PerfilAdulto, FamiliaAdaptativa).
     if (c.own) PreferencesEntry()
-    if (!c.own) Text(stringResource(R.string.adult_privacy), style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp), color = MfpTheme.colors.textSecondary)
+    // The adult's own profile screen gives the note 18 of line height; the list-detail uses the plain caption (12/1.3).
+    if (!c.own) Text(stringResource(R.string.adult_privacy), style = if (LocalWideDetail.current) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp), color = MfpTheme.colors.textSecondary)
     // Zona de perigo (RN-IDF-MEMBRO-014, RF-IDF-MEMBRO-008 C03 and C04): the actions that delete data or take access away
     // leave the list and go to the last section, each with what it deletes. Nothing for whoever has no such action.
     val danger = when {

@@ -199,13 +199,13 @@ class NavigationScreenshotTest(private val case: Case) {
                 tap("Personalizar navegação")
                 onNodeWithContentDescription("Mover Assistente para cima").performClick()
                 tap("Salvar")
-                see("Ordem da navegação salva")
-                // The prototype shows the notice over Família, above its button.
-                // Saving goes back to Preferências; two backs reach Família (Preferências → Seu perfil → Família).
+                // The prototype shows the notice over Família, above its button. Saving goes back to Preferências; two
+                // backs reach Família (Preferências → Seu perfil → Família) while the notice still shows.
                 runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
-                see("Guilherme (você)")
+                waitForIdle()
                 runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
                 see("Adicionar membro")
+                see("Ordem da navegação salva")
             },
             Case(listOf("RF-APP-DADOS-001"), "dados-guardado") {
                 family()

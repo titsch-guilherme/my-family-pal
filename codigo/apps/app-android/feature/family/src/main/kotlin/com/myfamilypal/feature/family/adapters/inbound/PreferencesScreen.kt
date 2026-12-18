@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -171,8 +172,9 @@ internal fun PreferencesContent(
         }
         PreferencesSheet.Units -> MfpSheet(onDismiss = { sheet = null }, title = stringResource(R.string.preferences_units), closeLabel = stringResource(R.string.common_close)) {
             val showGranular = granular || effective.system == null
-            Text(stringResource(R.string.preferences_units_body), style = MaterialTheme.typography.bodyLarge, color = MfpTheme.colors.textSecondary)
-            Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            // mfp-sheet__body: 15/1.5; the sheet already spaces its children by 16.
+            Text(stringResource(R.string.preferences_units_body), style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 1.5.em), color = MfpTheme.colors.textSecondary)
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 MfpCheckboxCard(stringResource(R.string.preferences_units_international), !showGranular && effective.system == UnitChoice.System.International, {
                     granular = false
                     onUnits(UnitChoice.International)
@@ -183,7 +185,7 @@ internal fun PreferencesContent(
                 }, description = stringResource(R.string.preferences_units_imperial_detail), radio = true)
                 MfpCheckboxCard(stringResource(R.string.preferences_units_custom), showGranular, { granular = true }, description = stringResource(R.string.preferences_units_custom_detail), radio = true)
             }
-            if (showGranular) Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (showGranular) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 UnitGroup(stringResource(R.string.preferences_units_body_weight), listOf("kg", "lb"), effective.bodyWeight.ordinal) { onUnits(effective.copy(bodyWeight = UnitChoice.Mass.entries[it])) }
                 UnitGroup(stringResource(R.string.preferences_units_body_measures), listOf("cm", "in"), effective.bodyMeasures.ordinal) { onUnits(effective.copy(bodyMeasures = UnitChoice.Length.entries[it])) }
                 UnitGroup(stringResource(R.string.preferences_units_training_load), listOf("kg", "lb"), effective.trainingLoad.ordinal) { onUnits(effective.copy(trainingLoad = UnitChoice.Mass.entries[it])) }
