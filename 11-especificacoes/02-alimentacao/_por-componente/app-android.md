@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-ALI
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # Fila de `app-android` — 02-alimentacao
@@ -22,7 +22,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Badge | [Badge/app-android.md](../../00-design-system/Badge/app-android.md) | em implementação | pronta |
 | Banner | [Banner/app-android.md](../../00-design-system/Banner/app-android.md) | em implementação | pronta |
 | Button | [Button/app-android.md](../../00-design-system/Button/app-android.md) | em implementação | pronta |
-| Card | [Card/app-android.md](../../00-design-system/Card/app-android.md) | em implementação | pronta |
+| Card | [Card/app-android.md](../../00-design-system/Card/app-android.md) | a atualizar | pronta |
 | Checkbox | [Checkbox/app-android.md](../../00-design-system/Checkbox/app-android.md) | em implementação | pronta |
 | Chip | [Chip/app-android.md](../../00-design-system/Chip/app-android.md) | a fazer | pronta |
 | EmptyState | [EmptyState/app-android.md](../../00-design-system/EmptyState/app-android.md) | em implementação | pronta |
@@ -51,13 +51,13 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
 | 1 | RF-ALI-ALIMENTO-001 | Buscar alimento por nome | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-001/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
-| 2 | RF-ALI-ALIMENTO-002 | Buscar alimento por código de barras | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-002/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
+| 2 | RF-ALI-ALIMENTO-002 | Buscar alimento por código de barras | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-002/app-android.md) | a atualizar | bloqueada | Thread Implementar módulo de alimentação |
 | 3 | RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-003/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 4 | RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-004/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 5 | RF-ALI-ALIMENTO-005 | Cadastrar alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-005/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 6 | RF-ALI-ALIMENTO-006 | Editar alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-006/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 7 | RF-ALI-ALIMENTO-007 | Excluir alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-007/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
-| 8 | RF-ALI-ALIMENTO-008 | Código de barras não encontrado | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-008/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
+| 8 | RF-ALI-ALIMENTO-008 | Código de barras não encontrado | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-008/app-android.md) | a atualizar | bloqueada | Thread Implementar módulo de alimentação |
 | 9 | RF-ALI-ALIMENTO-010 | Medidas do alimento ("Quanto?") | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-010/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 10 | RF-ALI-ALIMENTO-011 | Alimento líquido em mililitros | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-011/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 11 | RF-ALI-ALIMENTO-012 | Categoria do alimento | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-012/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
@@ -91,7 +91,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 39 | RF-ALI-DIARIO-001 | Ver o diário do dia | [spec](../diario-alimentar/RF-ALI-DIARIO-001/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 40 | RF-ALI-DIARIO-002 | Navegar entre dias (passado e planejado no futuro) | [spec](../diario-alimentar/RF-ALI-DIARIO-002/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 41 | RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | [spec](../diario-alimentar/RF-ALI-DIARIO-003/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
-| 42 | RF-ALI-DIARIO-004 | Registrar pelo leitor de código de barras | [spec](../diario-alimentar/RF-ALI-DIARIO-004/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
+| 42 | RF-ALI-DIARIO-004 | Registrar pelo leitor de código de barras | [spec](../diario-alimentar/RF-ALI-DIARIO-004/app-android.md) | a atualizar | bloqueada | Thread Implementar módulo de alimentação |
 | 43 | RF-ALI-DIARIO-005 | Registrar uma receita da família | [spec](../diario-alimentar/RF-ALI-DIARIO-005/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 44 | RF-ALI-DIARIO-006 | Registrar a refeição planejada no cardápio ("Comi o planejado") | [spec](../diario-alimentar/RF-ALI-DIARIO-006/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
 | 45 | RF-ALI-DIARIO-007 | Registrar calorias rápidas | [spec](../diario-alimentar/RF-ALI-DIARIO-007/app-android.md) | a atualizar | pronta | Thread Implementar módulo de alimentação |
