@@ -1919,27 +1919,24 @@
       "cenario": "C01",
       "titulo": "Remover adulto ativo",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "A jornada confere que a pessoa removida perde o acesso, mas não o aviso \"Você não faz mais parte da família\", que o app ainda não mostra nesse caso (backlog, EP-26)."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
       "cenario": "C01",
       "titulo": "Remover adulto ativo",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-com-aceite-pelo-web",
-      "nota": "A jornada confere que a pessoa removida perde o acesso, mas não o aviso \"Você não faz mais parte da família\", que o app ainda não mostra nesse caso (backlog, EP-26)."
+      "situacao": "coberto",
+      "jornada": "03-convites-com-aceite-pelo-web"
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
       "cenario": "C01",
       "titulo": "Remover adulto ativo",
       "plataforma": "web",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "A jornada confere que a pessoa removida perde o acesso, mas não o aviso \"Você não faz mais parte da família\", que o app ainda não mostra nesse caso (backlog, EP-26)."
+      "situacao": "coberto",
+      "jornada": "03-convites-entre-duas-contas"
     },
     {
       "rf": "RF-IDF-FAMILIA-006",
