@@ -144,6 +144,7 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
     fun createGoalFromMeasure() {
         val s = ready() ?: return
         val m = member(s)
+        (metric(s) as? CatalogMetric)?.let { GoalFromMeasure.ask(it.measureId) }
         emit(HealthEffect.Navigate(if (m.id == s.viewerId) MfpRoute.Goals else MfpRoute.MemberGoals(m.id)))
     }
 
@@ -190,6 +191,7 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
         val before = s.history(member(s).id, metric).map { it.id }.toSet()
         act(
             block = { useCases.recordProgress(RecordProgressCommand(member(s).id, metric, value!!, sheet.form.date, sheet.form.note)) },
+            settled = { after, _ -> after.history(member(after).id, metric).any { it.id !in before } },
             onSuccess = {
                 _sheet.value = null
                 val after = ready() ?: return@act
@@ -260,7 +262,8 @@ class MeasurementsViewModel @Inject constructor(useCases: HealthUseCases) : Heal
     private var started = false
 
     fun start(memberId: String?) {
-        if (started) return refreshIfUnknown(_memberId.value)
+        // Back on the screen (from an assessment, a goal or another section): read again, what changed there shows here.
+        if (started) return refresh()
         started = true
         // RN-APP-NAV-008: the member chosen in another section of Saúde is the one shown here.
         if (memberId != null) MfpDestinationMember.select(memberId)

@@ -39,7 +39,7 @@ export const THEO = 'm-theo';
 export const TODAY = '2026-12-08';
 
 /** Prototype states that need data other than the default. */
-export type FakeVariant = 'default' | 'noWaistGoal' | 'singleWeight' | 'waistStartOnly' | 'theoViewer' | 'error';
+export type FakeVariant = 'default' | 'noWaistGoal' | 'singleWeight' | 'waistStartOnly' | 'theoViewer' | 'marinaViewer' | 'error';
 
 interface StoredGoal {
   readonly goalId: string;
@@ -87,7 +87,7 @@ type Seed = Omit<ProgressEntry, 'entryId' | 'source' | 'createdBy' | 'unit'> & {
 
 export function createFakeState(variant: FakeVariant = 'default'): FakeState {
   const state: FakeState = {
-    viewerMemberId: variant === 'theoViewer' ? THEO : GUILHERME,
+    viewerMemberId: variant === 'theoViewer' ? THEO : variant === 'marinaViewer' ? MARINA : GUILHERME,
     members: [
       member(GUILHERME, 'Guilherme', 'adult'),
       member(MARINA, 'Marina', 'adult'),

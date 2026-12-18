@@ -1557,7 +1557,8 @@
       "cenario": "C01",
       "titulo": "Lista",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",
@@ -1579,7 +1580,8 @@
       "cenario": "C02",
       "titulo": "Sem objetivos",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",
@@ -1623,7 +1625,8 @@
       "cenario": "C01",
       "titulo": "Objetivo de peso",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -1689,7 +1692,8 @@
       "cenario": "C04",
       "titulo": "Alvo igual ao valor atual",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -1732,7 +1736,8 @@
       "cenario": "C01",
       "titulo": "Andamento",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-003",
@@ -1951,7 +1956,8 @@
       "cenario": "C01",
       "titulo": "Responsável cria o objetivo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-007",
@@ -1973,7 +1979,8 @@
       "cenario": "C02",
       "titulo": "Aviso de saúde",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-007",
@@ -2016,7 +2023,8 @@
       "cenario": "C01",
       "titulo": "Registro válido",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2277,7 +2285,8 @@
       "cenario": "C01",
       "titulo": "Registro só no histórico",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-005",
@@ -2299,7 +2308,8 @@
       "cenario": "C02",
       "titulo": "Objetivo criado depois",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-005",
@@ -2747,14 +2757,16 @@
       "cenario": "C01",
       "titulo": "Treino válido",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-novo-treino"
     },
     {
       "rf": "RF-SAU-TREINO-003",
       "cenario": "C01",
       "titulo": "Treino válido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-novo-treino"
     },
     {
       "rf": "RF-SAU-TREINO-003",

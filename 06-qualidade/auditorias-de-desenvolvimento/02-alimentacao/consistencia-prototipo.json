@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "7f3eb4881",
-  "base": "c98ad661ba105eed67faebb26b7be19a26650a49",
-  "gerado_em": "2026-12-18T07:17:02",
+  "sha": "3895dd9ea",
+  "base": "9e6a0424f82b17cca447981fb44623c7501f9ecd",
+  "gerado_em": "2026-12-18T09:28:59",
   "telas": {
     "AdicionarAlimento": {
       "hash": "aaba54c156d7bf5a",
@@ -36,47 +36,10 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "busca": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ],
-        "descartar": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ],
-        "registrado": [
-          "compact",
-          "large",
-          "expanded",
-          "medium"
-        ],
-        "cadastrar": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ],
-        "receita": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ],
-        "aviso": [
-          "expanded",
-          "medium",
-          "large",
-          "compact"
-        ]
-      }
+      "mudou": {}
     },
     "Alimentos": {
-      "hash": "1b3725580facd505",
+      "hash": "1a879a9e38936182",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -110,7 +73,7 @@
       "mudou": {}
     },
     "Cardapio": {
-      "hash": "91c91e35d01b12c0",
+      "hash": "c78ff9f353593f29",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -175,14 +138,7 @@
           "estados_diferentes": 3
         }
       },
-      "mudou": {
-        "lia": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "MetaNutricional": {
       "hash": "a0614053ea169dda",
@@ -253,14 +209,14 @@
       "mudou": {}
     },
     "Restricoes": {
-      "hash": "03f4311fbdfcf894",
+      "hash": "625f0f885fedd256",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
           "paineis": 1,
           "grade": 1,
           "dock": "total",
-          "estados_diferentes": 1
+          "estados_diferentes": 0
         },
         "medium": {
           "nav": "rail",
@@ -287,118 +243,15 @@
       "mudou": {}
     }
   },
-  "escopo": {
-    "AdicionarAlimento": {
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-002",
-        "RF-ALI-ALIMENTO-003",
-        "RF-ALI-ALIMENTO-008",
-        "RF-ALI-ALIMENTO-010",
-        "RF-ALI-ALIMENTO-011",
-        "RF-ALI-ALIMENTO-013",
-        "RF-ALI-ALIMENTO-014",
-        "RF-ALI-ALIMENTO-015",
-        "RF-ALI-RESTRICAO-005",
-        "RF-ALI-DIARIO-003",
-        "RF-ALI-DIARIO-004",
-        "RF-ALI-DIARIO-005",
-        "RF-ALI-DIARIO-007",
-        "RF-ALI-DIARIO-009",
-        "RF-ALI-DIARIO-017"
-      ],
-      "capacidades": [
-        "catalogo-de-alimentos",
-        "preferencias-e-restricoes",
-        "diario-alimentar"
-      ],
-      "telas_sem_mudanca": [
-        "Alimentos",
-        "Cardapio",
-        "Receitas",
-        "Restricoes"
-      ]
-    },
-    "Diario": {
-      "rfs": [
-        "RF-ALI-RESTRICAO-005",
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-002",
-        "RF-ALI-DIARIO-006",
-        "RF-ALI-DIARIO-008",
-        "RF-ALI-DIARIO-010",
-        "RF-ALI-DIARIO-011",
-        "RF-ALI-DIARIO-012",
-        "RF-ALI-DIARIO-013",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-DIARIO-015",
-        "RF-ALI-DIARIO-016"
-      ],
-      "capacidades": [
-        "preferencias-e-restricoes",
-        "diario-alimentar"
-      ],
-      "telas_sem_mudanca": [
-        "Alimentos",
-        "Cardapio",
-        "Receitas",
-        "Restricoes"
-      ]
-    }
-  },
-  "achados": [
-    {
-      "checagem": "parcial",
-      "tela": "Diario",
-      "detalhe": "`mfp-button` \"Adicionar\": 2× → 5×, ou com outra forma em Diario: lia@compact, lia@expanded, lia@large, lia@medium; continua como era em Diario: marina@compact, marina@expanded, marina@large, marina@medium, ontem@compact, ontem@expanded (+2)",
-      "onde": [
-        "Diario:marina@compact",
-        "Diario:marina@expanded",
-        "Diario:marina@large",
-        "Diario:marina@medium",
-        "Diario:ontem@compact",
-        "Diario:ontem@expanded",
-        "Diario:ontem@large",
-        "Diario:ontem@medium"
-      ],
-      "ocorrencias": 8,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "Diario",
-      "detalhe": "`mfp-button` \"Copiar de outro dia\": 2× → 5×, ou com outra forma em Diario: lia@compact, lia@expanded, lia@large, lia@medium; continua como era em Diario: marina@compact, marina@expanded, marina@large, marina@medium, ontem@compact, ontem@expanded (+2)",
-      "onde": [
-        "Diario:marina@compact",
-        "Diario:marina@expanded",
-        "Diario:marina@large",
-        "Diario:marina@medium",
-        "Diario:ontem@compact",
-        "Diario:ontem@expanded",
-        "Diario:ontem@large",
-        "Diario:ontem@medium"
-      ],
-      "ocorrencias": 8,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "AdicionarAlimento",
-      "detalhe": "`mfp-button` \"Registrar\": largura/posição/fonte (18, 1, 16) → (12, 8, 16) (vigésimos da tela, px) em AdicionarAlimento: receita@compact; continua como era em AdicionarAlimento: caloriasRapidas@compact",
-      "onde": [
-        "AdicionarAlimento:caloriasRapidas@compact"
-      ],
-      "ocorrencias": 1,
-      "bloqueia": false
-    }
-  ],
+  "escopo": {},
+  "achados": [],
   "aceitos": [],
   "resumo": {
     "telas": 7,
-    "celulas": 336,
-    "telas_mudadas": 2,
+    "celulas": 340,
+    "telas_mudadas": 0,
     "bloqueios": 0,
-    "conferir": 3,
+    "conferir": 0,
     "aceitos": 0
   }
 }
