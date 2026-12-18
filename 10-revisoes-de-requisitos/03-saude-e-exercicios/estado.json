@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-17T16:21:20",
+  "atualizado": "2026-12-18T06:37:52",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -3168,6 +3168,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2e5e69d468e389ca"
+        },
+        {
+          "rodada": "2026-12-12-r12",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-643: estados outroAdulto e dependenteProprio desenhados e aprovados pelo Guilherme em 2026-12-17; o aviso de saúde é do responsável",
+          "divergencias": [
+            "DIV-170"
+          ],
+          "hash": "3f3266cf048c2cf1",
+          "hash_anterior": "2e5e69d468e389ca",
+          "feedback": "correção mecânica (DEC-643: estados outroAdulto e dependenteProprio desenhados e aprovados pelo Guilherme em 2026-12-17; o aviso de saúde é do responsável); DIV-170"
         }
       ],
       "decisao": "aprovado",
@@ -3175,8 +3189,9 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2e5e69d468e389ca",
+      "hash": "3f3266cf048c2cf1",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-OBJETIVO-001": "060df55050e770a8",
         "RF-SAU-OBJETIVO-002": "0113a7f7dfb832d0",
         "RF-SAU-OBJETIVO-004": "500c5e86e69e2ae5",

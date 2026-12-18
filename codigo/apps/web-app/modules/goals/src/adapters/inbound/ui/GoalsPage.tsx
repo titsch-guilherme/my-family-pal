@@ -18,6 +18,8 @@ const TAB_OF: Record<string, GoalStatus> = { concluidos: 'completed', arquivados
 /** Member a prototype state shows (`?state=vazio` is Marina, the dependent states are Theo). */
 export function protoMember(household: Household | undefined, proto: string | null): Member | undefined {
   if (!household || !proto) return undefined;
+  // DEC-643: Marina sees Guilherme's goals.
+  if (proto === 'outroAdulto') return household.members.find((m) => m.kind === 'adult' && m.displayName === 'Guilherme');
   if (proto === 'vazio') return household.members.find((m) => m.kind === 'adult' && m.memberId !== household.viewerMemberId);
   if (proto === 'dependente' || proto === 'avisoDependente') return household.members.find((m) => m.kind === 'dependent');
   return undefined;
