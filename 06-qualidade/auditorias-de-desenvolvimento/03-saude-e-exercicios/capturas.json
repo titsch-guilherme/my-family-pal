@@ -9067,14 +9067,16 @@
       "rfs": [
         "RF-SAU-EXECUCAO-004"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C04"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Fora do app: Live Activity e notificação fixa, só mobile",
       "roteiro": "execucao-treino-segundo-plano",
       "dados": "app com adaptadores simulados",
-      "sha": "5a06018a",
-      "capturado_em": "2026-12-13T11:06:37",
+      "sha": "25e69c24a",
+      "capturado_em": "2026-12-17T21:11:48",
       "origem": "maestro"
     },
     {
@@ -23516,5 +23518,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-17T21:04:11"
+  "atualizado": "2026-12-17T21:11:48"
 }
