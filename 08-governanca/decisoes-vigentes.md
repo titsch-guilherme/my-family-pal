@@ -12,7 +12,7 @@ atualizado: 2026-12-18
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (230)
+## Decisões de implementação perenes (231)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -146,6 +146,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-341 | Pedidos do cardápio no serviço (`options.constraints`, PR 188, DEC-438): | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side` (`domain/menu.ts`, `application/menu-commands.ts`) |
 | DEC-342 | Alimentação no Android de dev: | `codigo/apps/app-android/app/src/{dev,prod,live}` |
 | DEC-343 | Alimentação no iOS de dev: | `codigo/apps/app-ios` (`MyFamilyPal/Live/LiveDependencies.swift`,… |
+| DEC-344 | Alimentação visível no web-app de prod, antes do G0 do 02. | `codigo/infra/envs/prod.ts`, `codigo/infra/test/web-app-modules.test.ts` |
 | DEC-350 | O login de teste vira o login por e-mail e senha do produto, ainda atrás de toggle, para reduzir o risco de recusa na App Store (Diretriz 4.8, RISCO-001). Promove `BL-IDF-AUTH-01`… | `01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha`, `login-de-teste`, ADR-0071 |
 | DEC-351 | Telas do login por e-mail e senha aprovadas (r26 do 01). | `05-design/telas/3-aprovado/identidade-e-familia`, `RN-IDF-SENHA-003`, `-005` |
 | DEC-352 | Textos dos e-mails aprovados (IDF-P-22, PQ-341): | `autenticacao-email-senha/regras-de-negocio` |
