@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-18T10:21:17",
+  "atualizado": "2026-12-18T12:36:36",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -3591,6 +3591,21 @@
           "hash": "3b04030834c4f086",
           "hash_anterior": "97108a75c476ff9c",
           "feedback": "correção mecânica (DEC-003: vale o requisito aprovado); DIV-324"
+        },
+        {
+          "rodada": "2026-12-17-r16",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o requisito aprovado",
+          "divergencias": [
+            "DIV-313",
+            "DIV-328"
+          ],
+          "hash": "63c41b70891f46c6",
+          "hash_anterior": "3b04030834c4f086",
+          "feedback": "correção mecânica (DEC-003: vale o requisito aprovado); DIV-313, DIV-328"
         }
       ],
       "decisao": "aprovado",
@@ -3598,7 +3613,7 @@
       "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3b04030834c4f086",
+      "hash": "63c41b70891f46c6",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "9d704fed67dc54b3",
         "RF-ALI-ALIMENTO-003": "aa2bf3132d41fe94",
@@ -3809,6 +3824,20 @@
           "hash": "097654860d630e03",
           "hash_anterior": "9ec41da8553271cf",
           "feedback": "correção mecânica (DEC-003: vale o requisito aprovado); DIV-325"
+        },
+        {
+          "rodada": "2026-12-17-r16",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o requisito aprovado",
+          "divergencias": [
+            "DIV-328"
+          ],
+          "hash": "4f03bd4aa9b6c710",
+          "hash_anterior": "097654860d630e03",
+          "feedback": "correção mecânica (DEC-003: vale o requisito aprovado); DIV-328"
         }
       ],
       "decisao": "aprovado",
@@ -3816,7 +3845,7 @@
       "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "097654860d630e03",
+      "hash": "4f03bd4aa9b6c710",
       "rfs_hash": {
         "RF-ALI-DIARIO-001": "f7efca01c7cbd3d4",
         "RF-ALI-DIARIO-002": "8682bf87445394d3",
@@ -3904,6 +3933,36 @@
           "hash": "709ba3232cf01bcd",
           "hash_anterior": "1ff9a10527704543",
           "feedback": "correção mecânica (DEC-003: vale o requisito aprovado); DIV-325"
+        },
+        {
+          "rodada": "2026-12-13-r10",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o requisito aprovado",
+          "divergencias": [
+            "DIV-327",
+            "DIV-328"
+          ],
+          "hash": "1011dd1d3a6848d2",
+          "hash_anterior": "709ba3232cf01bcd",
+          "feedback": "correção mecânica (DEC-003: vale o requisito aprovado); DIV-327, DIV-328"
+        },
+        {
+          "rodada": "2026-12-13-r10",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o requisito aprovado",
+          "divergencias": [
+            "DIV-327",
+            "DIV-328"
+          ],
+          "hash": "38dbbf3ab930ca75",
+          "hash_anterior": "1011dd1d3a6848d2",
+          "feedback": "correção mecânica (DEC-003: vale o requisito aprovado); DIV-327, DIV-328"
         }
       ],
       "decisao": "aprovado",
@@ -3911,7 +3970,7 @@
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "709ba3232cf01bcd",
+      "hash": "38dbbf3ab930ca75",
       "rfs_hash": {
         "RF-ALI-MACRO-001": "2f2537589afbeda6",
         "RF-ALI-MACRO-002": "7c7637a3e2d37e8d",
@@ -6862,7 +6921,7 @@
     },
     {
       "data": "2026-12-18",
-      "gerado_em": "2026-12-18T10:21:17",
+      "gerado_em": "2026-12-18T12:36:36",
       "total_rf": 71,
       "prontos": 71,
       "percentual": 100.0,

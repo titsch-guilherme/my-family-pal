@@ -1,9 +1,17 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { click, meal, renderFoods } from './harness.tsx';
 
-afterEach(cleanup);
+const setOnline = async (value: boolean) => {
+  Object.defineProperty(navigator, 'onLine', { configurable: true, value });
+  await act(async () => void window.dispatchEvent(new Event(value ? 'online' : 'offline')));
+};
+
+afterEach(async () => {
+  await setOnline(true);
+  cleanup();
+});
 
 const openItem = async (mealName: string, item: RegExp) => fireEvent.click(within(await meal(mealName)).getByRole('button', { name: item }));
 
@@ -43,5 +51,14 @@ describe('RF-ALI-DIARIO-008 Editar e remover um registro', () => {
     await waitFor(() => expect(h.calls.logFood).toHaveBeenCalled());
     expect(h.calls.logFood.mock.calls[0]![1]).toMatchObject({ meal: 'breakfast', items: [{ kind: 'food', quantity: 1 }] });
     expect(await within(await meal('Café da manhã')).findByText('Requeijão')).toBeTruthy();
+  });
+
+  it('[RF-ALI-DIARIO-008] RN-ALI-DIARIO-019 sem conexão, o diário guardado fica à mostra com o aviso', async () => {
+    await renderFoods('/diary');
+    await meal('Café da manhã');
+    expect(screen.queryByText(/^Sem conexão\./)).toBeNull();
+    await setOnline(false);
+    expect(await screen.findByText(/^Sem conexão\. Você vê o diário guardado neste aparelho/)).toBeTruthy();
+    expect(await meal('Café da manhã')).toBeTruthy();
   });
 });

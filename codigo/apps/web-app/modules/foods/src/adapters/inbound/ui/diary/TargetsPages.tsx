@@ -15,7 +15,7 @@ import { FoodBar, Loading } from '../FoodBar.tsx';
 import { percent, shortDate } from '../format.ts';
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
-import { TargetIcon } from '../icons.tsx';
+import { RestoreIcon, TargetIcon } from '../icons.tsx';
 import { kcal } from './diary-format.ts';
 import { useDiaryParams, useMemberTargets, useRememberSavedTargets } from './use-diary.ts';
 
@@ -277,16 +277,20 @@ export function TargetsEditPage() {
             <Field label={t.nutrition.fat} unit="%" inputMode="numeric" value={pct.fat} onChange={(e) => setP({ ...pct, fat: e.target.value })} />
           </div>
           {sum === 100 ? (
-            <p className="mfp-nutri-note" aria-live="polite">
-              {t.targets.sum100(kcal(fromPct?.carbsG ?? 0), kcal(fromPct?.proteinG ?? 0), kcal(fromPct?.fatG ?? 0))}
-            </p>
+            <>
+              <p className="mfp-nutri-note" aria-live="polite">
+                {t.targets.sum100(kcal(fromPct?.carbsG ?? 0), kcal(fromPct?.proteinG ?? 0), kcal(fromPct?.fatG ?? 0))}
+              </p>
+              {/* Prototype MetaNutricional `percentual`: the split as a donut under the fields. */}
+              {fromPct ? <TargetsSplit targets={{ mode: 'percent', percent: split, kcal: pk as number, carbsG: fromPct.carbsG, proteinG: fromPct.proteinG, fatG: fromPct.fatG } as Targets} /> : null}
+            </>
           ) : (
             <p className="mfp-nutri-note" role="alert" style={{ color: 'var(--mfp-danger-fg)' }}>
               {t.targets.sumNot100}
             </p>
           )}
           {restorable ? (
-            <Button variant="text" onClick={() => setP({ ...pct, carbs: String(DEFAULT_SPLIT.carbs), protein: String(DEFAULT_SPLIT.protein), fat: String(DEFAULT_SPLIT.fat) })}>
+            <Button variant="text" icon={<RestoreIcon />} onClick={() => setP({ ...pct, carbs: String(DEFAULT_SPLIT.carbs), protein: String(DEFAULT_SPLIT.protein), fat: String(DEFAULT_SPLIT.fat) })}>
               {t.targets.restoreSplit(splitText(DEFAULT_SPLIT))}
             </Button>
           ) : null}
@@ -294,6 +298,8 @@ export function TargetsEditPage() {
       )}
         {/* RN-ALI-MACRO-004: the app never suggests a dependent's target (prototype MetaNutricional `dependente`). */}
         {params.member?.kind === 'dependent' && !params.self ? <p className="mfp-nutri-note">{t.targets.dependentNoSuggestion}</p> : null}
+        {/* RN-ALI-MACRO-004: the notice shows on the first definition and on every edit (DIV-327). */}
+        <p className="mfp-nutri-note">{t.targets.healthNotice}</p>
       </div>
       {action.error ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}
     </Screen>

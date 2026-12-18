@@ -12,13 +12,13 @@ describe('RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi
     const h = await renderFoods('/diary');
     const dinner = await meal('Jantar');
     expect(within(dinner).getByText('Omelete de legumes')).toBeTruthy();
-    expect(dinner.textContent).toContain('No cardápio: Omelete de legumes · 1,25 porções');
+    expect(dinner.textContent).toContain('No cardápio: Omelete de legumes · 1,25 porção');
     fireEvent.click(within(dinner).getByRole('button', { name: 'Comi o planejado' }));
-    expect(await screen.findByText('Jantar registrado: Omelete de legumes, 1,25 porções.')).toBeTruthy();
+    expect(await screen.findByText('Jantar registrado: Omelete de legumes, 1,25 porção.')).toBeTruthy();
     expect(h.calls.logPlannedMeal).toHaveBeenCalledWith(expect.any(String), { memberId: 'guilherme', date: '2026-12-12', meal: 'dinner' });
     await waitFor(async () => expect(within(await meal('Jantar')).queryByRole('button', { name: 'Comi o planejado' })).toBeNull());
     const after = await meal('Jantar');
-    expect(after.textContent).toContain('1,25 porções · do cardápio');
+    expect(after.textContent).toContain('1,25 porção · do cardápio');
     expect(plannedEntries(h, 'guilherme')).toHaveLength(1);
   });
 
