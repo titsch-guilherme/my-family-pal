@@ -149,6 +149,8 @@ struct ToastOverlay: ViewModifier {
     /// Internal screens without the TabBar (About): the `.mfp-snackbar` box, 16 pt from the sides and 24 pt from the
     /// bottom, filling the width once the text wraps (SobreApp `semConexao`, RF-APP-DADOS-004).
     var internalScreen = false
+    /// The action dock of the screen ("Adicionar membro"): the notice sits above the main button, never over it (DEC-630).
+    @Environment(\.mfpDocks) private var docks
 
     func body(content: Content) -> some View {
         content.overlay(alignment: .bottom) {
@@ -168,6 +170,7 @@ struct ToastOverlay: ViewModifier {
                             .padding(MfpSpace.s3)
                             .background(MfpColor.textPrimary, in: .rect(cornerRadius: MfpRadius.md))
                             .padding(MfpSpace.s4)
+                            .padding(.bottom, max((docks?.height ?? 0) - MfpSpace.s2, 0))
                     }
                 }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
