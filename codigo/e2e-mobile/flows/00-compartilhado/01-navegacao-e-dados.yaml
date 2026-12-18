@@ -302,11 +302,25 @@ onFlowComplete:
     env:
       CAMPO: "Alvo.*"
       TEXTO: "400"
+# On the iPhone the name is reached by "Próximo" over the number pad (DEC-632): a touch on the field, low on the screen
+# while the keyboard comes up, can land on "Criar objetivo" (2026-12-18: the goal was created with the suggested name).
 - runFlow:
-    file: ../../subflows/preencher.yaml
-    env:
-      CAMPO: "Nome do objetivo"
-      TEXTO: "Nadar 400 m"
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/preencher.yaml
+          env:
+            CAMPO: "Nome do objetivo"
+            TEXTO: "Nadar 400 m"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Próximo"
+      - waitForAnimationToEnd
+      - eraseText: 80
+      - inputText: "Nadar 400 m"
 - runFlow:
     file: ../../subflows/teclado-aberto.yaml
     env:
