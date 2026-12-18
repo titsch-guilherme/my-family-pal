@@ -43,7 +43,9 @@ export function useWeekParams() {
 export function useWeeklyMenu(context: MenuContext | null | undefined, weekStart: string) {
   const gateway = useMenuGateway();
   const familyId = context?.familyId ?? '';
-  return useQuery({ queryKey: menuKeys.week(familyId, weekStart), queryFn: ({ signal }) => gateway.getWeeklyMenu(familyId, weekStart, { signal }), enabled: !!familyId });
+  // Read on every open: a save is seen by the projection a moment later, and the 30 s of the runtime would keep the
+  // portion of before on "Ajustar refeição" until a reload (DIV-207).
+  return useQuery({ queryKey: menuKeys.week(familyId, weekStart), queryFn: ({ signal }) => gateway.getWeeklyMenu(familyId, weekStart, { signal }), enabled: !!familyId, staleTime: 0 });
 }
 
 export function useRecipeOptions(context: MenuContext | null | undefined, enabled = true) {
@@ -80,7 +82,8 @@ export function useMenuAction() {
       try {
         const value = await action();
         await client.invalidateQueries({ queryKey: menuKeys.all });
-        setTimeout(() => void client.invalidateQueries({ queryKey: menuKeys.all }), 1500);
+        // The projection may take a few seconds (a menu generated with restrictions): read again at 1,5 s and 4 s.
+        for (const ms of [1500, 4000]) setTimeout(() => void client.invalidateQueries({ queryKey: menuKeys.all }), ms);
         return { ok: true, value };
       } catch (e) {
         const code = errorCode(e) ?? 'network';
