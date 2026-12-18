@@ -95,7 +95,7 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
     writeSuggestionHealth: async (familyId, memberId, writes, today) => {
       if (writes.profile && Object.keys(writes.profile).length > 0) await send('UpdateHealthProfile', { familyId, memberId, ...writes.profile }, 'health');
       if (writes.weightGoal) {
-        await send('CreateGoal', { familyId, memberId, type: 'body_weight', measureId: 'body-weight', unit: 'kg', initialValue: writes.weightGoal.initialKg, targetValue: writes.weightGoal.targetKg }, 'health');
+        await send('CreateGoal', { familyId, memberId, type: 'body_weight', measureId: 'body-weight', unit: 'kg', title: writes.weightGoal.title, initialValue: writes.weightGoal.initialKg, targetValue: writes.weightGoal.targetKg }, 'health');
       } else if (writes.weightKg !== undefined) {
         await send('RecordProgress', { familyId, memberId, measureId: 'body-weight', unit: 'kg', value: writes.weightKg, date: today }, 'health');
       }
