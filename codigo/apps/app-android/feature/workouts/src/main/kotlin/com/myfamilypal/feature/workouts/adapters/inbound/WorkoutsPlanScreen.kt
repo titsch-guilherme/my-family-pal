@@ -12,6 +12,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -178,7 +180,9 @@ private fun ColumnScope.PlanBody(ui: PlanUi, vm: WorkoutsPlanViewModel, wide: Bo
     // tp-members: the member chips (themself first, as "Você").
     if (o.members.size > 1) {
         Row(
-            Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 4.dp).semantics { contentDescription = "" },
+            // A long name scrolls sideways, as the member chips of the diary, instead of squeezing the last chip (feedback
+            // of 2026-12-18).
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 2.dp, bottom = 4.dp).semantics { contentDescription = "" },
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             o.members.forEach { m ->
