@@ -34,3 +34,31 @@ export const signInWithPassword = async (page, account, password = account.passw
   await page.getByLabel('Senha', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Entrar com e-mail' }).click();
 };
+
+/**
+ * Ticks a checkbox or radio the way a person does: on its label. The box drawn by the design system covers the native
+ * input, which `check()` aims at.
+ */
+export const tick = async (control) => {
+  await control.locator('xpath=ancestor::label').click();
+  await expect(control).toBeChecked();
+};
+
+/**
+ * Commands the page sends to the services, watched from outside (no interception): the apps show a change at once and
+ * send it after, one after the other. `settled()` waits until none is on its way for a second, as a person who comes
+ * back later finds them all saved.
+ */
+export const watchCommands = (page) => {
+  const open = new Set();
+  const isCommand = (request) => request.method() === 'POST' && /\/v1\/commands\//.test(request.url());
+  page.on('request', (r) => { if (isCommand(r)) open.add(r); });
+  for (const event of ['requestfinished', 'requestfailed']) page.on(event, (r) => open.delete(r));
+  return {
+    settled: () => expect.poll(async () => {
+      if (open.size > 0) return open.size;
+      await page.waitForTimeout(1_000);
+      return open.size;
+    }, { timeout: 30_000 }).toBe(0),
+  };
+};
