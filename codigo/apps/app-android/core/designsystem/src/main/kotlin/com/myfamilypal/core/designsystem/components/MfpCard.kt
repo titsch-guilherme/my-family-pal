@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
@@ -111,6 +112,37 @@ fun MfpCardBody(text: String, modifier: Modifier = Modifier) {
 fun MfpCardActions(modifier: Modifier = Modifier, stacked: Boolean = false, content: @Composable () -> Unit) {
     if (stacked) Column(modifier.padding(top = 12.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
     else Row(modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+}
+
+/** One action of a danger zone: the button and the line saying what it deletes or takes away (`mfp-card__danger-note`). */
+data class MfpDangerAction(val key: String, val label: String, val note: String, val busy: Boolean = false, val onClick: () -> Unit)
+
+/**
+ * Danger zone (Card `mfp-card--danger`, RN-IDF-MEMBRO-014): the last section of a screen, only with the actions that
+ * delete data or take access away, each with a line saying what it deletes. Nothing is drawn without actions.
+ * Border `danger-fg` at 45%, overline in `danger-fg`; each item 16 below, the next one after a rule 16 above.
+ */
+@Composable
+fun MfpDangerZone(title: String, actions: List<MfpDangerAction>, modifier: Modifier = Modifier) {
+    if (actions.isEmpty()) return
+    val c = MfpTheme.colors
+    OutlinedCard(
+        modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.outlinedCardColors(containerColor = c.bgSurface, contentColor = c.textPrimary),
+        border = BorderStroke(1.dp, c.dangerFg.copy(alpha = 0.45f)),
+    ) {
+        Column(Modifier.padding(17.dp)) {
+            MfpCardOverline(title, Modifier.semantics { heading() }, color = c.dangerFg)
+            actions.forEachIndexed { i, a ->
+                if (i > 0) HorizontalDivider(Modifier.padding(top = 16.dp), thickness = 1.dp, color = c.borderDefault)
+                Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    MfpButton(a.label, a.onClick, Modifier.fillMaxWidth(), MfpButtonStyle.Danger, busy = a.busy)
+                    Text(a.note, style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Normal, lineHeight = 1.45.em), color = c.textSecondary)
+                }
+            }
+        }
+    }
 }
 
 @Preview

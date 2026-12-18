@@ -17,6 +17,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.components.MfpCardActions
+import com.myfamilypal.core.designsystem.components.MfpDangerAction
+import com.myfamilypal.core.designsystem.components.MfpDangerZone
 import com.myfamilypal.core.designsystem.components.MfpCardBody
 import com.myfamilypal.core.designsystem.components.MfpCardTitle
 import com.myfamilypal.core.designsystem.components.MfpDividedList
@@ -283,18 +285,35 @@ private fun AdultProfile(c: MemberViewModel.Content, vm: MemberViewModel, confir
         if (c.own) {
             MfpButton(stringResource(R.string.adult_edit_name), onRename, full, MfpButtonStyle.Outline)
             if (m.role == MemberRole.Admin && !onlyAdmin) MfpButton(stringResource(R.string.adult_demote_self), { confirm.value = demoteSelf }, full, MfpButtonStyle.Outline)
-            MfpButton(stringResource(R.string.adult_leave), { confirm.value = if (onlyAdmin && !onlyAdult) leaveBlocked else if (onlyAdult) leaveOnly else leave }, full, MfpButtonStyle.Danger)
             MfpButton(stringResource(R.string.common_sign_out), { confirm.value = signOut }, full, MfpButtonStyle.Text)
-            MfpButton(stringResource(R.string.adult_delete_account), { confirm.value = if (onlyAdmin || onlyAdult) deleteFamily else delete }, full, MfpButtonStyle.Danger)
         } else if (c.data.viewer.isAdmin) {
             if (m.role == MemberRole.Admin) MfpButton(stringResource(R.string.adult_demote), { confirm.value = demote }, full, MfpButtonStyle.Outline)
             else MfpButton(stringResource(R.string.adult_promote), { confirm.value = promote }, full, MfpButtonStyle.Secondary)
-            MfpButton(stringResource(R.string.adult_remove), { confirm.value = remove }, full, MfpButtonStyle.Danger)
         }
     }
-    // Preferências do próprio perfil, depois das ações da conta: Personalizar navegação (RF-APP-NAV-010, APP-P-07).
-    if (c.own) MfpListItem(stringResource(R.string.navigation_customize), chevron = true, onClick = { navigator.navigate(MfpRoute.NavigationSettings) })
+    // Preferências (r27, IDF-P-25): language, units and "Personalizar navegação", after the account actions and before the
+    // danger zone (PerfilAdulto, FamiliaAdaptativa).
+    if (c.own) PreferencesEntry()
     if (!c.own) Text(stringResource(R.string.adult_privacy), style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp), color = MfpTheme.colors.textSecondary)
+    // Zona de perigo (RN-IDF-MEMBRO-014, RF-IDF-MEMBRO-008 C03 and C04): the actions that delete data or take access away
+    // leave the list and go to the last section, each with what it deletes. Nothing for whoever has no such action.
+    val danger = when {
+        c.own -> listOf(
+            MfpDangerAction(
+                "leave",
+                stringResource(R.string.adult_leave),
+                stringResource(if (onlyAdult) R.string.adult_leave_note_only_adult else if (onlyAdmin) R.string.adult_leave_note_last_admin else R.string.adult_leave_note),
+            ) { confirm.value = if (onlyAdmin && !onlyAdult) leaveBlocked else if (onlyAdult) leaveOnly else leave },
+            MfpDangerAction(
+                "delete",
+                stringResource(R.string.adult_delete_account),
+                stringResource(if (onlyAdmin || onlyAdult) R.string.adult_delete_note_family else R.string.adult_delete_note),
+            ) { confirm.value = if (onlyAdmin || onlyAdult) deleteFamily else delete },
+        )
+        c.data.viewer.isAdmin -> listOf(MfpDangerAction("remove", stringResource(R.string.adult_remove), stringResource(R.string.adult_remove_note, name)) { confirm.value = remove })
+        else -> emptyList()
+    }
+    MfpDangerZone(stringResource(R.string.adult_danger_zone), danger)
 }
 
 /** Glyphs of the dependent's "Você controla tudo" list (prototype Dependente). */
