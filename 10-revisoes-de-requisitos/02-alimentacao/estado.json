@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-18T08:42:58",
+  "atualizado": "2026-12-18T10:06:02",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -3585,6 +3585,20 @@
           "hash": "97108a75c476ff9c",
           "hash_anterior": "4e6200108ae41a99",
           "feedback": "correção mecânica (DEC-003: vale o RF aprovado (RF-ALI-RESTRICAO-005 C03)); DIV-323"
+        },
+        {
+          "rodada": "2026-12-17-r16",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o requisito aprovado",
+          "divergencias": [
+            "DIV-324"
+          ],
+          "hash": "3b04030834c4f086",
+          "hash_anterior": "97108a75c476ff9c",
+          "feedback": "correção mecânica (DEC-003: vale o requisito aprovado); DIV-324"
         }
       ],
       "decisao": "aprovado",
@@ -3592,7 +3606,7 @@
       "data": "2026-12-18",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "97108a75c476ff9c",
+      "hash": "3b04030834c4f086",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "9d704fed67dc54b3",
         "RF-ALI-ALIMENTO-003": "aa2bf3132d41fe94",
@@ -6828,7 +6842,7 @@
     },
     {
       "data": "2026-12-18",
-      "gerado_em": "2026-12-18T08:42:58",
+      "gerado_em": "2026-12-18T10:06:02",
       "total_rf": 71,
       "prontos": 71,
       "percentual": 100.0,

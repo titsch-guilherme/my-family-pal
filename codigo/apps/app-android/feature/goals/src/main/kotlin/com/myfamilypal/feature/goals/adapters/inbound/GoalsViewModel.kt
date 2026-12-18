@@ -46,7 +46,8 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
     private var started = false
 
     fun start(memberId: String?) {
-        if (started) return refreshIfUnknown(_memberId.value)
+        // Back on the screen (from an assessment, a goal or another section): read again, what changed there shows here.
+        if (started) return refresh()
         started = true
         // RN-APP-NAV-008: the member chosen in another section of Saúde is the one shown here, and a later choice
         // there reaches this screen too.
@@ -54,6 +55,13 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
         _memberId.value = memberId ?: MfpDestinationMember.selected.value
         viewModelScope.launch { MfpDestinationMember.selected.collect { id -> if (id != null && id != _memberId.value) show(id) } }
         refresh()
+    }
+
+    /** "Criar objetivo de <medida>" on a measure: the creation opens on the values, from the latest entry (RF-SAU-PROGRESSO-005 C02). */
+    override fun onRefreshed() {
+        val measureId = GoalFromMeasure.take() ?: return
+        val form = if (measureId == WEIGHT) GoalForm(type = GoalType.BodyWeight) else GoalForm(type = GoalType.BodyMeasure, measureId = measureId)
+        toValues(form)
     }
 
     fun selectedMember(s: HealthSnapshot): HealthMember = s.member(_memberId.value ?: s.viewerId) ?: s.viewer
@@ -92,12 +100,15 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
 
     // ------------------------------------------------------------------------------------------ create
 
-    /** "Novo objetivo": for a dependent, the health warning comes first (RF-SAU-OBJETIVO-007 C02). */
+    /**
+     * "Novo objetivo": for a dependent, the health warning comes first (RF-SAU-OBJETIVO-007 C02). It is the guardian's:
+     * the dependent with an account of their own goes straight to the type (DEC-643, `dependenteProprio`).
+     */
     fun startCreate() {
         val s = ready() ?: return
         val member = selectedMember(s)
         if (!HealthAccess.canManageGoals(s.viewer, member)) return
-        if (member.kind == MemberKind.Dependent && member.id !in warned) {
+        if (member.kind == MemberKind.Dependent && member.id != s.viewerId && member.id !in warned) {
             _dialog.value = GoalDialog.DependentWarning(member.id)
             return
         }
@@ -175,6 +186,7 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
         act(
             block = { useCases.createGoal(command) },
             onFailure = { e -> fieldError(e)?.let { (field, code) -> _create.update { it?.copy(errors = mapOf(field to code)) } } != null },
+            settled = { snapshot, goalId -> snapshot.goal(goalId) != null },
             onSuccess = {
                 _create.value = null
                 _tab.value = GoalStatus.Active
@@ -199,4 +211,14 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
         /** Shortlist of the measure step, as in the prototype; "Ver as 25 medidas" opens the whole catalog. */
         val SHORTLIST = listOf("circumference-waist", "circumference-abdomen", "circumference-arm-flexed-right", "body-fat-percentage", "skinfold-abdominal")
     }
+}
+
+
+/** The measure whose "Criar objetivo" was tapped, for Objetivos to open the creation on it once. */
+internal object GoalFromMeasure {
+    @Volatile private var measureId: String? = null
+
+    fun ask(id: String) { measureId = id }
+
+    fun take(): String? = measureId.also { measureId = null }
 }

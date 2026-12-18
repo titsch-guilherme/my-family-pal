@@ -203,7 +203,6 @@
     {
       "rf": "RF-ALI-ALIMENTO-005",
       "criterios": [
-        "C02",
         "C03"
       ],
       "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."

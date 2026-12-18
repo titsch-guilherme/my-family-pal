@@ -3,10 +3,10 @@
 
 import { isHttpError } from '@mfp/web-networking';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useMenuGateway, useNow } from '../../../di/menu-dependencies.tsx';
-import { isDate, localDate, mondayOf, type MenuContext } from '../../../domain/menu.ts';
+import { isDate, localDate, mondayOf, type MenuContext, type WeeklyMenu } from '../../../domain/menu.ts';
 import { MenuError } from '../../../domain/menu-gateway.ts';
 
 export const menuKeys = {
@@ -40,12 +40,91 @@ export function useWeekParams() {
   return { today, weekStart, day, params, setParams } as const;
 }
 
+/**
+ * A portion saved on "Ajustar refeição" that the read side may not show yet (DIV-207): the projection takes seconds,
+ * so each read of the week shows the saved portion, marked manual, until a read has it or 30 s pass. Only on the same
+ * menu: a replaced week (new menu) or a new recipe in the slot (portions recalculated) drops it.
+ */
+interface PendingServing {
+  readonly familyId: string;
+  readonly menuId: string;
+  readonly weekStart: string;
+  readonly date: string;
+  readonly meal: string;
+  readonly memberId: string;
+  readonly servings: number;
+  readonly at: number;
+}
+
+const PENDING_KEY = ['menu-pending-servings'] as const;
+const PENDING_FOR_MS = 30_000;
+
+/**
+ * Keeps the portions just saved, so the next screens show them before the projection does. `resetSlot` (a new recipe or
+ * a cleared meal) first forgets every portion kept for that meal: the service recalculates them.
+ */
+export function useRememberSavedServings() {
+  const client = useQueryClient();
+  return useCallback(
+    (
+      familyId: string,
+      menuId: string,
+      slot: { readonly date: string; readonly meal: string },
+      servings: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>,
+      resetSlot = false,
+    ) => {
+      const at = Date.now();
+      const added = servings.map((x) => ({ familyId, menuId, weekStart: mondayOf(slot.date), date: slot.date, meal: slot.meal, memberId: x.memberId, servings: x.servings, at }));
+      const sameSlot = (p: PendingServing) => p.familyId === familyId && p.date === slot.date && p.meal === slot.meal;
+      const replaced = (p: PendingServing) => sameSlot(p) && (resetSlot || added.some((a) => a.memberId === p.memberId));
+      client.setQueryData<PendingServing[]>(PENDING_KEY, (now = []) => [...now.filter((p) => !replaced(p)), ...added]);
+    },
+    [client],
+  );
+}
+
+const shownAsSaved = (menu: WeeklyMenu, p: PendingServing) =>
+  menu.meals.some((m) => m.date === p.date && m.meal === p.meal && m.servings.some((s) => s.memberId === p.memberId && s.servings === p.servings && s.manual));
+
+function withPending(menu: WeeklyMenu | null | undefined, pending: ReadonlyArray<PendingServing>): WeeklyMenu | null | undefined {
+  if (!menu || pending.length === 0) return menu;
+  return {
+    ...menu,
+    meals: menu.meals.map((m) => {
+      const mine = pending.filter((p) => p.menuId === menu.menuId && p.date === m.date && p.meal === m.meal);
+      if (mine.length === 0) return m;
+      const servings = m.servings.map((s) => {
+        const p = mine.find((x) => x.memberId === s.memberId);
+        return p ? { ...s, servings: p.servings, manual: true } : s;
+      });
+      const missing = mine.filter((p) => !m.servings.some((s) => s.memberId === p.memberId)).map((p) => ({ memberId: p.memberId, servings: p.servings, manual: true }));
+      return { ...m, servings: [...servings, ...missing] };
+    }),
+  };
+}
+
 export function useWeeklyMenu(context: MenuContext | null | undefined, weekStart: string) {
   const gateway = useMenuGateway();
+  const client = useQueryClient();
   const familyId = context?.familyId ?? '';
   // Read on every open: a save is seen by the projection a moment later, and the 30 s of the runtime would keep the
   // portion of before on "Ajustar refeição" until a reload (DIV-207).
-  return useQuery({ queryKey: menuKeys.week(familyId, weekStart), queryFn: ({ signal }) => gateway.getWeeklyMenu(familyId, weekStart, { signal }), enabled: !!familyId, staleTime: 0 });
+  const query = useQuery({ queryKey: menuKeys.week(familyId, weekStart), queryFn: ({ signal }) => gateway.getWeeklyMenu(familyId, weekStart, { signal }), enabled: !!familyId, staleTime: 0 });
+  const all = useQuery<PendingServing[]>({ queryKey: PENDING_KEY, queryFn: () => client.getQueryData<PendingServing[]>(PENDING_KEY) ?? [], enabled: false, initialData: [] }).data;
+  const ofWeek = (p: PendingServing) => p.familyId === familyId && p.weekStart === weekStart;
+  const now = Date.now();
+  const otherMenu = (p: PendingServing) => !!query.data && query.data.menuId !== p.menuId;
+  const pending = all.filter((p) => ofWeek(p) && now - p.at < PENDING_FOR_MS && !otherMenu(p) && !(query.data && shownAsSaved(query.data, p)));
+  // Forget what a read already shows or what is too old.
+  const done = all.filter((p) => ofWeek(p) && !pending.includes(p)).length;
+  useEffect(() => {
+    if (done > 0) client.setQueryData<PendingServing[]>(PENDING_KEY, (list = []) => list.filter((p) => !ofWeek(p) || pending.includes(p)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when something was done
+  }, [done]);
+  const pendingKey = JSON.stringify(pending);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `pendingKey` is the content of `pending`
+  const data = useMemo(() => withPending(query.data, pending), [query.data, pendingKey]);
+  return { ...query, data } as typeof query;
 }
 
 export function useRecipeOptions(context: MenuContext | null | undefined, enabled = true) {

@@ -1142,6 +1142,71 @@
    "como_chegar": "Alimentos, estado `criar` do protótipo: Cadastrar alimento por 100 g ou 100 mL"
   },
   {
+   "id": "alimentos-criar-erro",
+   "tela": "Alimentos",
+   "estado": "criarErro",
+   "rfs": [
+    "RF-ALI-ALIMENTO-005"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-005:C02"
+   ],
+   "descricao": "Cadastro com dado obrigatório em branco",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Bolo de fubá da tia"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Calorias",
+       "valor": "340"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Carboidrato",
+       "valor": "52"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura",
+       "valor": "12"
+      }
+     },
+     {
+      "tecla": "Enter"
+     },
+     {
+      "esperar": "Informe o valor em gramas."
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `criarErro` do protótipo: cadastro com a proteína em branco"
+  },
+  {
    "id": "alimentos-criar-porcao",
    "tela": "Alimentos",
    "estado": "criarPorcao",

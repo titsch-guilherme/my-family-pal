@@ -136,6 +136,8 @@ export interface NutritionFactsRow {
   readonly value: string;
   /** `core`: calories and the three macros (bold); `child`: indented under its parent (fiber under carbs). */
   readonly level?: 'core' | 'child';
+  /** Some item lacks the value: the label gets the " *" of the component (RN-ALI-DIARIO-007). */
+  readonly partial?: boolean;
 }
 
 export function NutritionFacts({ rows, className }: { readonly rows: ReadonlyArray<NutritionFactsRow>; readonly className?: string }) {
@@ -144,7 +146,7 @@ export function NutritionFacts({ rows, className }: { readonly rows: ReadonlyArr
     <dl className={cx('mfp-nutrition-facts', className)}>
       {rows.map((r) => (
         <div key={r.id} style={{ display: 'contents' }}>
-          <dt className={cls(r)}>{r.label}</dt>
+          <dt className={cx(cls(r), r.partial && 'is-partial') || undefined}>{r.label}</dt>
           <dd className={cls(r)}>{r.value}</dd>
         </div>
       ))}

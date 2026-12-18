@@ -207,7 +207,8 @@
       "cenario": "C01",
       "titulo": "Trocar a receita",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-004",
@@ -228,7 +229,8 @@
       "cenario": "C02",
       "titulo": "Ajustar porção manualmente",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-004",
@@ -635,6 +637,13 @@
     },
     {
       "rf": "RF-ALI-ALIMENTO-002",
+      "cenario": "C02",
+      "titulo": "Código digitado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-002",
       "cenario": "C03",
       "titulo": "Acesso à câmera negado",
       "plataforma": "and",
@@ -659,6 +668,13 @@
       "cenario": "C04",
       "titulo": "Código inválido",
       "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-002",
+      "cenario": "C04",
+      "titulo": "Código inválido",
+      "plataforma": "web",
       "situacao": "a-cobrir"
     },
     {
@@ -931,6 +947,13 @@
       "cenario": "C01",
       "titulo": "Código desconhecido",
       "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-008",
+      "cenario": "C01",
+      "titulo": "Código desconhecido",
+      "plataforma": "web",
       "situacao": "a-cobrir"
     },
     {
@@ -2047,6 +2070,13 @@
     },
     {
       "rf": "RF-ALI-DIARIO-004",
+      "cenario": "C03",
+      "titulo": "Digitar o código",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-004",
       "cenario": "C04",
       "titulo": "Produto não encontrado",
       "plataforma": "and",
@@ -2057,6 +2087,13 @@
       "cenario": "C04",
       "titulo": "Produto não encontrado",
       "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-DIARIO-004",
+      "cenario": "C04",
+      "titulo": "Produto não encontrado",
+      "plataforma": "web",
       "situacao": "a-cobrir"
     },
     {
@@ -2113,7 +2150,8 @@
       "cenario": "C02",
       "titulo": "Receita na lista de busca, com adição rápida",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-005",
@@ -2134,7 +2172,8 @@
       "cenario": "C03",
       "titulo": "A receita muda depois",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -2176,7 +2215,8 @@
       "cenario": "C02",
       "titulo": "Comi diferente",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -2197,7 +2237,8 @@
       "cenario": "C03",
       "titulo": "Sem cardápio para a refeição",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -2218,7 +2259,8 @@
       "cenario": "C04",
       "titulo": "Membro sem meta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-007",
@@ -2480,7 +2522,8 @@
       "cenario": "C01",
       "titulo": "Responsável registra para o dependente",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-011",
@@ -2865,7 +2908,8 @@
       "cenario": "C02",
       "titulo": "Ajustar a refeição",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-016",
@@ -2886,7 +2930,8 @@
       "cenario": "C03",
       "titulo": "Sem meta de calorias",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-017",
