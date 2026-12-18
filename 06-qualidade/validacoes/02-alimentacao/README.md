@@ -10,7 +10,7 @@ atualizado: 2026-12-18
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 69 de 71 RFs; a revalidar: 0.
+Registros: 71 de 71 RFs; a revalidar: 0.
 
 ### `cardapio-semanal`
 
@@ -98,9 +98,9 @@ Registros: 69 de 71 RFs; a revalidar: 0.
 | RF-ALI-MACRO-007 | Visibilidade da meta entre membros | em andamento | 2/2 | E1 2026-12-13 `5ce50c1` Local (Vitest): passou | [RF-ALI-MACRO-007.md](macros-por-membro/RF-ALI-MACRO-007.md) |
 | RF-ALI-MACRO-008 | Histórico de alterações da meta | em andamento | 4/4 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-MACRO-008.md](macros-por-membro/RF-ALI-MACRO-008.md) |
 | RF-ALI-MACRO-009 | Definir a meta por calorias e distribuição em % | em andamento | 16/16 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-MACRO-009.md](macros-por-membro/RF-ALI-MACRO-009.md) |
-| RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | não iniciado | — | — | — |
+| RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | em andamento | 9/18 | E1 2026-12-18 `548e1cc` Local (Vitest, Mac): passou | [RF-ALI-MACRO-010.md](macros-por-membro/RF-ALI-MACRO-010.md) |
 | RF-ALI-MACRO-011 | Restaurar a distribuição padrão | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-MACRO-011.md](macros-por-membro/RF-ALI-MACRO-011.md) |
-| RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | não iniciado | — | — | — |
+| RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | em andamento | 2/4 | E1 2026-12-18 `548e1cc` Local (Vitest, Mac): passou | [RF-ALI-MACRO-012.md](macros-por-membro/RF-ALI-MACRO-012.md) |
 
 ### `preferencias-e-restricoes`
 

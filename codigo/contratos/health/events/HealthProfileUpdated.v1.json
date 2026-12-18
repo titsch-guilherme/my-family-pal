@@ -2,16 +2,19 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/health/events/HealthProfileUpdated.v1.json",
   "title": "HealthProfileUpdated",
-  "description": "Perfil de saúde do membro alterado (UpdateHealthProfile, ou sexo e data de nascimento informados numa avaliação de dobras). Só referências: nenhum valor do perfil. Schema do campo `data` do envelope.",
+  "description": "Perfil de saúde do membro alterado (UpdateHealthProfile, ou sexo e data de nascimento informados numa avaliação de dobras). Leva os valores do perfil, que só o serviço de alimentação guarda, numa cópia mínima para a meta sugerida (DEC-744, RN-ALI-MACRO-015). Schema do campo `data` do envelope.",
   "x-contract": {
     "id": "EVT-HealthProfileUpdated",
     "service": "health",
     "type": "mfp.health.HealthProfileUpdated.v1",
     "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
     "consumers": [
-      "projeções"
+      "projeções",
+      "servico-alimentacao"
     ],
     "requirements": [
+      "RF-ALI-MACRO-010",
+      "RF-ALI-MACRO-012",
       "RF-SAU-PROGRESSO-008"
     ]
   },
@@ -34,11 +37,82 @@
       "type": "string",
       "format": "date-time",
       "description": "Instante UTC (ISO 8601) da alteração."
+    },
+    "sex": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "male",
+            "female"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Sexo informado para os cálculos."
+    },
+    "birthDate": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Data de nascimento (YYYY-MM-DD)."
+    },
+    "heightCm": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 50,
+          "maximum": 272
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Altura em cm."
+    },
+    "activityLevel": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Nível de atividade (id do catálogo de objetivos nutricionais)."
+    },
+    "restingEnergyKcal": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 10000
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Gasto em repouso informado (kcal por dia)."
     }
   },
   "required": [
     "memberId",
     "updatedBy",
-    "updatedAt"
+    "updatedAt",
+    "sex",
+    "birthDate",
+    "heightCm",
+    "activityLevel",
+    "restingEnergyKcal"
   ]
 }

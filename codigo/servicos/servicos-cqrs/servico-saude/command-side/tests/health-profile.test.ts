@@ -18,11 +18,11 @@ describe('UpdateHealthProfile (RN-SAU-PROGRESSO-011)', () => {
     expect(profile(h)).toMatchObject({ sex: 'male', birthDate: '1996-03-14', heightCm: null, activityLevel: 'light', restingEnergyKcal: 1750, version: 2 });
   });
 
-  it('emits HealthProfileUpdated with references only', async () => {
+  it('emits HealthProfileUpdated with the values the suggested target uses (DEC-744)', async () => {
     const h = await makeHarness();
     await h.ok(PEOPLE.marina, 'UpdateHealthProfile', { memberId: 'guilherme', sex: 'male', birthDate: '1996-03-14' });
     expect(h.events()).toEqual(['HealthProfileUpdated']);
-    expect(h.lastEvent()?.data).toEqual({ memberId: 'guilherme', updatedBy: 'marina', updatedAt: '2026-12-08T12:00:00.000Z' });
+    expect(h.lastEvent()?.data).toEqual({ memberId: 'guilherme', updatedBy: 'marina', updatedAt: '2026-12-08T12:00:00.000Z', sex: 'male', birthDate: '1996-03-14', heightCm: null, activityLevel: null, restingEnergyKcal: null });
   });
 
   it('refuses a birth date after today in the client time zone, a level out of the catalog and values out of the contract', async () => {
