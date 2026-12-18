@@ -33,7 +33,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Card` | `b02205848c0fef54` | E2 | — |
+| Componente | `Card` | `45548f5420e11dbb` | E15 | ios |
 | Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
 | Componente | `Chip` | `e8dd6477845bc4e8` | E2 | — |
 | Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
@@ -57,21 +57,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Responsável cria o objetivo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Responsável cria o objetivo | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007Test.kt` | Local (JVM, Gradle) | E14 | passou |
-| C01 Responsável cria o objetivo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E14 | passou |
+| C01 Responsável cria o objetivo | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C01 Responsável cria o objetivo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E15 | passou |
 | C02 Aviso de saúde | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Aviso de saúde | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007Test.kt` | Local (JVM, Gradle) | E14 | passou |
-| C02 Aviso de saúde | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E14 | passou |
+| C02 Aviso de saúde | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C02 Aviso de saúde | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E15 | passou |
 | C03 Dependente com conta vinculada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007Test.kt` | Local (JVM, Gradle) | E14 | passou |
-| C01 Responsável cria o objetivo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C02 Aviso de saúde | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C03 Dependente com conta vinculada | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C03 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E14 | passou |
+| C03 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C01 Responsável cria o objetivo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C02 Aviso de saúde | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C03 Dependente com conta vinculada | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo007ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C03 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-007.test.tsx` | Local (Vitest) | E15 | passou |
 | C01 Responsável cria o objetivo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo007Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Aviso de saúde | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo007Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C03 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo007Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C03 Dependente com conta vinculada | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E14 | passou |
+| C03 Dependente com conta vinculada | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E15 | passou |
 
 ## 2. Execuções
 
@@ -93,6 +93,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-17 | `ee0a1db28` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#317 (testes de tela de Objetivos e Medidas) |
 | E13 | 2026-12-18 | `d47c12ac3` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#317 (captura web do estado novo da DEC-643, 99%) |
 | E14 | 2026-12-18 | `d47c12ac3` | Local macOS: JVM (Gradle) e Vitest/Chromium | passou | PR titsch-guilherme/my-family-pal#317: app-android unit-jvm 743, web-app goals 104, workouts 248, ui-web 88 |
+| E15 | 2026-12-18 | `7f6c61bf0` | Local macOS: JVM (Gradle) e Vitest | passou | PR titsch-guilherme/my-family-pal#317: depois da main com o Card novo; app-android unit-jvm 743, web-app goals 104, ui-web 88 |
 
 ## 3. RNF verificados junto
 
@@ -110,6 +111,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-17 | só web: Componente `NavigationRail` 4feab192→6018bfc4 | C01, C02, C03 | — | E4 |
 | V4 | 2026-12-17 | só and: Componente `NavigationRail` falta em and, ios | C01, C02, C03 | — | E5 |
 | V5 | 2026-12-18 | só and, web: Tela `saude-e-exercicios/Objetivos` 2e5e69d4→3f3266cf; Componente `NavigationRail` falta em ios | C01, C02, C03 | — | E14 |
+| V6 | 2026-12-18 | só and, web: Tela `saude-e-exercicios/Objetivos` falta em ios; Componente `Card` b0220584→45548f54; Componente `NavigationRail` falta em ios | C01, C02, C03 | — | E15 |
 
 ## 5. Critérios retirados
 

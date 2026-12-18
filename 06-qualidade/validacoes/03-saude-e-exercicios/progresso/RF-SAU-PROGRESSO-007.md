@@ -54,29 +54,29 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Avaliação de 3 dobras | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
-| C01 Avaliação de 3 dobras | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007Test.kt` | Local (JVM, Gradle) | E14 | passou |
-| C01 Avaliação de 3 dobras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-007.test.tsx` | Local (Vitest) | E14 | passou |
+| C01 Avaliação de 3 dobras | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C01 Avaliação de 3 dobras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-007.test.tsx` | Local (Vitest) | E15 | passou |
 | C02 Avaliação de 7 dobras | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
-| C02 Avaliação de 7 dobras | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007Test.kt` | Local (JVM, Gradle) | E14 | passou |
-| C02 Avaliação de 7 dobras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-007.test.tsx` | Local (Vitest) | E14 | passou |
+| C02 Avaliação de 7 dobras | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C02 Avaliação de 7 dobras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-007.test.tsx` | Local (Vitest) | E15 | passou |
 | C03 Circunferências | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
-| C03 Circunferências | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007Test.kt` | Local (JVM, Gradle) | E14 | passou |
-| C03 Circunferências | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-007.test.tsx` | Local (Vitest) | E14 | passou |
+| C03 Circunferências | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C03 Circunferências | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-007.test.tsx` | Local (Vitest) | E15 | passou |
 | C04 Protocolo incompleto | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
-| C04 Protocolo incompleto | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007Test.kt` | Local (JVM, Gradle) | E14 | passou |
-| C04 Protocolo incompleto | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-007.test.tsx` | Local (Vitest) | E14 | passou |
+| C04 Protocolo incompleto | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C04 Protocolo incompleto | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-007.test.tsx` | Local (Vitest) | E15 | passou |
 | C05 Medida fora do limite | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
-| C05 Medida fora do limite | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007Test.kt` | Local (JVM, Gradle) | E14 | passou |
-| C05 Medida fora do limite | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-007.test.tsx` | Local (Vitest) | E14 | passou |
+| C05 Medida fora do limite | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C05 Medida fora do limite | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-007.test.tsx` | Local (Vitest) | E15 | passou |
 | C06 Conta para os objetivos | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
-| C06 Conta para os objetivos | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007Test.kt` | Local (JVM, Gradle) | E14 | passou |
-| C01 Avaliação de 3 dobras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C02 Avaliação de 7 dobras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C03 Circunferências | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C04 Protocolo incompleto | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C05 Medida fora do limite | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C06 Conta para os objetivos | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C06 Conta para os objetivos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-007.test.tsx` | Local (Vitest) | E14 | passou |
+| C06 Conta para os objetivos | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C01 Avaliação de 3 dobras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C02 Avaliação de 7 dobras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C03 Circunferências | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C04 Protocolo incompleto | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C05 Medida fora do limite | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C06 Conta para os objetivos | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso007ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C06 Conta para os objetivos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-007.test.tsx` | Local (Vitest) | E15 | passou |
 | C01 Avaliação de 3 dobras | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso007Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C02 Avaliação de 7 dobras | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso007Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C03 Circunferências | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso007Tests.swift` | Local (swift test, macOS) | E4 | passou |
@@ -104,6 +104,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E13 | 2026-12-17 | `ee0a1db28` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#317 (testes de tela de Objetivos e Medidas) |
 | E14 | 2026-12-18 | `d47c12ac3` | Local macOS: JVM (Gradle) e Vitest/Chromium | passou | PR titsch-guilherme/my-family-pal#317: app-android unit-jvm 743, web-app goals 104, workouts 248, ui-web 88 |
+| E15 | 2026-12-18 | `7f6c61bf0` | Local macOS: JVM (Gradle) e Vitest | passou | PR titsch-guilherme/my-family-pal#317: depois da main com o Card novo; app-android unit-jvm 743, web-app goals 104, ui-web 88 |
 
 ## 3. RNF verificados junto
 
