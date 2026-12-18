@@ -1,0 +1,130 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXERCICIO-001] 04 adicionar exercícios ao treino"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 04 — Adicionar exercícios a um treino (módulo 03). Caixa preta contra dev (ADR-0066): uma conta de teste
+# vazia cria a família, salva um treino com um exercício e depois, pela ação "Adicionar exercício" dele, escolhe três
+# na biblioteca de uma vez. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-EXERCICIO-001 · C05 Escolher vários para o treino
+#
+# Só Android por enquanto: o iPhone roda depois da correção da DIV-211, com um build de dev da main.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Ana Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+
+# Um treino salvo com o supino reto.
+- tapOn: "Novo treino"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 20000
+- tapOn: "Buscar por nome"
+- inputText: "supino reto"
+- extendedWaitUntil:
+    visible: "Escolher Supino reto com barra"
+    timeout: 20000
+- tapOn: "Escolher Supino reto com barra"
+- tapOn: "Adicionar 1.*"
+- extendedWaitUntil:
+    visible: "Peito · cerca de .* · 1 exercício"
+    timeout: 30000
+- tapOn: "Peito · cerca de .* · 1 exercício"
+- extendedWaitUntil:
+    visible: "Adicionar exercício"
+    timeout: 20000
+
+# Pela ação "Adicionar exercício" do treino: prancha, remada curvada e agachamento livre, e "Adicionar 3". Os três
+# entram no fim, depois do supino, com 3 séries cada e o descanso padrão do treino, 1:30 (EXERCICIO-001 C05).
+- tapOn: "Adicionar exercício"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 20000
+- tapOn: "Buscar por nome"
+- inputText: "prancha"
+- extendedWaitUntil:
+    visible: "Escolher Prancha"
+    timeout: 20000
+- tapOn: "Escolher Prancha"
+- tapOn: "prancha"
+- eraseText: 20
+- inputText: "remada curvada"
+- extendedWaitUntil:
+    visible: "Escolher Remada curvada com barra"
+    timeout: 20000
+- tapOn: "Escolher Remada curvada com barra"
+- tapOn: "remada curvada"
+- eraseText: 20
+- inputText: "agachamento livre"
+- extendedWaitUntil:
+    visible: "Escolher Agachamento livre"
+    timeout: 20000
+- tapOn: "Escolher Agachamento livre"
+- hideKeyboard
+- tapOn: "Adicionar 3"
+- extendedWaitUntil:
+    visible: ".* · cerca de .* · 4 exercícios"
+    timeout: 30000
+- tapOn: ".* · cerca de .* · 4 exercícios"
+- extendedWaitUntil:
+    visible: "Cerca de .* · 4 exercícios · descanso padrão 1:30"
+    timeout: 20000
+- assertVisible:
+    text: "Prancha"
+    below: "Supino reto com barra"
+- assertVisible:
+    text: "Remada curvada com barra"
+    below: "Prancha"
+- assertVisible:
+    text: "Agachamento livre"
+    below: "Remada curvada com barra"
+- assertVisible:
+    text: "3 × 60s"
+    below: "Prancha"
+    above: "Remada curvada com barra"
+- assertVisible:
+    text: "3 × 12"
+    below: "Remada curvada com barra"
+    above: "Agachamento livre"
+- assertVisible:
+    text: "3 × 12"
+    below: "Agachamento livre"
+- takeScreenshot: ${PLAT}-e2e-03-04-exercicios-adicionados
+- tapOn: "Ações de Agachamento livre"
+- tapOn: "Editar séries e descanso.*"
+- extendedWaitUntil:
+    visible: "Agachamento livre · séries"
+    timeout: 10000
+- assertVisible: "Repetições da série 3"
+- assertNotVisible: "Repetições da série 4"
+- assertVisible:
+    text: "1:30"
+    below: "Descanso entre séries"
