@@ -3,7 +3,7 @@ id: REV-ALI
 status: ativo
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/02-alimentacao, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-14
+atualizado: 2026-12-17
 ---
 
 # Revisões — 02-alimentacao (`02-alimentacao`)
@@ -16,23 +16,26 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-14T17:02:32. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-17T21:41:58. Não edite à mão._
 
-## Prontidão atual (2026-12-14)
+## Prontidão atual (2026-12-17)
 
-**71 de 71 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**37 de 71 RFs prontos para desenvolvimento (52.1%)**; 3 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 71 | 71 | 0 |
 | Pergunta em aberto | 36 | 36 | 0 |
-| ADR | 14 | 13 | 0 |
+| ADR | 15 | 13 | 0 |
 | Componente | 28 | 28 | 0 |
-| Tela | 7 | 7 | 0 |
+| Tela | 7 | 4 | 0 |
 | Fluxo | 3 | 3 | 0 |
 
 Principais bloqueios:
 
+- Tela AdicionarAlimento — alterada depois da aprovação (16 RF)
+- Tela Alimentos — alterada depois da aprovação (14 RF)
+- Tela Diario — alterada depois da aprovação (12 RF)
 
 ## Auditorias
 
@@ -45,6 +48,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-17-r16](revisoes/2026-12-17-r16/) | 2026-12-17 | — | — | — | — | — |
 | [2026-12-14-r15](revisoes/2026-12-14-r15/) | 2026-12-14 | 2026-12-14 | Guilherme | 4 | 0 | 0 |
 | [2026-12-14-r14](revisoes/2026-12-14-r14/) | 2026-12-14 | 2026-12-14 | Guilherme | 3 | 0 | 0 |
 | [2026-12-14-r13](revisoes/2026-12-14-r13/) | 2026-12-14 | — | — | — | — | — |
