@@ -334,20 +334,41 @@ onFlowComplete:
     visible: "Mais ações"
     timeout: 20000
 - tapOn: "Mais ações"
-# "Excluir" is only in the sheet. On the iPhone the reader of the screen sometimes sees only the last row of the
-# sheet for a while (2026-12-18, two runs in a row without "Fechar" nor "Editar"), so the sheet is told by it.
-- extendedWaitUntil:
-    visible: "Excluir"
-    timeout: 15000
-- takeScreenshot: ${PLAT}-e2e-00-folha-aberta
-- swipe:
-    from:
-      text: "Excluir"
-    direction: DOWN
-    duration: 400
-- extendedWaitUntil:
-    notVisible: "Excluir"
-    timeout: 10000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Fechar"
+          timeout: 15000
+      - takeScreenshot: ${PLAT}-e2e-00-folha-aberta
+      - swipe:
+          from:
+            text: "Editar.*"
+          direction: DOWN
+          duration: 400
+      - extendedWaitUntil:
+          notVisible: "Fechar"
+          timeout: 10000
+# On the iPhone the reader of the screen sometimes sees only the last row of this sheet (2026-12-18, three runs:
+# no "Fechar" nor "Editar"), and a swipe that starts on a row is a touch. The sheet is told by "Excluir", which is only
+# in it, and dragged down from its title, above the rows.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Excluir"
+          timeout: 15000
+      - waitForAnimationToEnd
+      - takeScreenshot: ${PLAT}-e2e-00-folha-aberta
+      - swipe:
+          start: "40%, 60%"
+          end: "40%, 97%"
+          duration: 400
+      - extendedWaitUntil:
+          notVisible: "Excluir"
+          timeout: 10000
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
     visible: "Novo objetivo.*"
