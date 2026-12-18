@@ -321,9 +321,7 @@ onFlowComplete:
           file: ../../subflows/nome-do-objetivo.yaml
       - eraseText: 80
       - inputText: "Nadar 400 m"
-      # The software keyboard can go away after typing (README): bring it back on the name the same way.
-      - runFlow:
-          file: ../../subflows/nome-do-objetivo.yaml
+# "Criar objetivo" is touched where it is now, above the keyboard or at the bottom if the keyboard went away.
 - tapOn: "Criar objetivo"
 - extendedWaitUntil:
     visible: "Nadar 400 m.*"
