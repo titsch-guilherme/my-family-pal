@@ -1274,6 +1274,7 @@
       "como_chegar": "Seu perfil → Preferências",
       "criterios": [
         "RF-IDF-MEMBRO-011:C02",
+        "RF-IDF-MEMBRO-011:C03",
         "RF-IDF-MEMBRO-012:C02"
       ],
       "estado_movel": "iphone"
@@ -1418,7 +1419,8 @@
       ],
       "descricao": "Quem não é administrador abre o perfil de outro adulto: sem ações e sem zona de perigo (no web, a Marina abre o perfil do Guilherme)",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "family/members/m-guilherme?persona=membro",

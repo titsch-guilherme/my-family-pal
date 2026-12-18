@@ -1122,8 +1122,8 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:28:47",
+      "sha": "d7a5edd51",
+      "capturado_em": "2026-12-18T17:32:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1144,8 +1144,8 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:28:47",
+      "sha": "d7a5edd51",
+      "capturado_em": "2026-12-18T17:32:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1371,8 +1371,8 @@
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "roteiro": "nav-mais-atual",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:28:48",
+      "sha": "d7a5edd51",
+      "capturado_em": "2026-12-18T17:32:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1392,8 +1392,8 @@
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "roteiro": "nav-mais-atual",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:28:48",
+      "sha": "d7a5edd51",
+      "capturado_em": "2026-12-18T17:32:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1413,8 +1413,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:28:48",
+      "sha": "d7a5edd51",
+      "capturado_em": "2026-12-18T17:32:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1434,8 +1434,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:28:48",
+      "sha": "d7a5edd51",
+      "capturado_em": "2026-12-18T17:32:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1476,8 +1476,8 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:28:48",
+      "sha": "d7a5edd51",
+      "capturado_em": "2026-12-18T17:32:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1499,8 +1499,8 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:28:48",
+      "sha": "d7a5edd51",
+      "capturado_em": "2026-12-18T17:32:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1521,8 +1521,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:28:48",
+      "sha": "d7a5edd51",
+      "capturado_em": "2026-12-18T17:32:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1543,8 +1543,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:28:49",
+      "sha": "d7a5edd51",
+      "capturado_em": "2026-12-18T17:32:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1864,8 +1864,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:28:49",
+      "sha": "d7a5edd51",
+      "capturado_em": "2026-12-18T17:32:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1885,8 +1885,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:28:49",
+      "sha": "d7a5edd51",
+      "capturado_em": "2026-12-18T17:32:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1925,8 +1925,8 @@
       "descricao": "Tela interna em janela larga: o rail ou a gaveta continuam",
       "roteiro": "nav-tela-interna-larga",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:28:49",
+      "sha": "d7a5edd51",
+      "capturado_em": "2026-12-18T17:32:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -1946,8 +1946,8 @@
       "descricao": "Tela interna em janela larga: o rail ou a gaveta continuam",
       "roteiro": "nav-tela-interna-larga",
       "dados": "app com adaptadores simulados",
-      "sha": "a7ed08d42",
-      "capturado_em": "2026-12-18T17:28:49",
+      "sha": "d7a5edd51",
+      "capturado_em": "2026-12-18T17:32:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -3507,5 +3507,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T17:28:49"
+  "atualizado": "2026-12-18T17:32:10"
 }

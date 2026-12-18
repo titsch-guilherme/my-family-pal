@@ -99,6 +99,14 @@ import MFPFeatureFamilyFakes
     @Test("[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio")
     func perfilProprio() async throws { try await membro("m-guilherme", "perfil-proprio", largo: false) }
 
+    /// Marina (member) sees Guilherme's profile: no action that deletes or takes access, so no danger zone.
+    @Test("[RF-IDF-MEMBRO-008] C04 Perfil sem ação destrutiva não mostra a zona: membro-ve-outro")
+    func membroVeOutro() async throws {
+        let w = World("u-marina")
+        let model = await w.loaded("m-guilherme")
+        try await Captura.gravar("membro-ve-outro", tamanhos: [.compact]) { MemberView(model: model, navigator: navigator()) }
+    }
+
     // Preferências (r27 and r28 of 01): the iPhone row of Idioma opens the system Settings, so the language sheet has no
     // iOS capture; the units sheet is the app's own, drawn over the screen.
 
