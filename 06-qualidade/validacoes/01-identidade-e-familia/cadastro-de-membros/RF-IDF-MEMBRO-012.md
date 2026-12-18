@@ -1,0 +1,105 @@
+---
+id: VAL-RF-IDF-MEMBRO-012
+status: rascunho
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario]
+afeta: [servico-identidade-familia, web-app]
+rf: RF-IDF-MEMBRO-012
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-18
+---
+
+# Validação — RF-IDF-MEMBRO-012 Unidades de medida do usuário (modos simples e granular)
+
+Requisito: [RF-IDF-MEMBRO-012](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario/README.md#rf-idf-membro-012--unidades-de-medida-do-usuário) · capacidade `cadastro-de-membros` · matriz: [RF-IDF-MEMBRO-012](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IDF-MEMBRO-012` | `8ff5e715b5d9d536` | — |
+| Cenário | `Padrão segue o idioma` | `c1d5d41e6e7ffbbb` | — |
+| Cenário | `Modo simples` | `ce3fc2faf959c60e` | — |
+| Cenário | `Modo granular` | `3a16bdaa22fac574` | — |
+| Cenário | `Mudar a unidade não muda o valor guardado` | `950cab370e853361` | — |
+| Cenário | `Ida e volta sem perda` | `94d5ca9b3fcea32e` | — |
+| Cenário | `Unidade vale para os dados de outros membros` | `4059886f80214748` | — |
+| Cenário | `Assistente muda as unidades a pedido` | `e15dd82e1820efbb` | — |
+| RN | `RN-IDF-MEMBRO-017` | `dfe5db9bc64db617` | — |
+| RN | `RN-IDF-MEMBRO-018` | `73b1eb3e62d71374` | — |
+| RN | `RN-IDF-MEMBRO-019` | `4acaa53a93073653` | — |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `9ec3e07a675f8509` | — |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `0064ea24c3086f5b` | — |
+| Tela | `identidade-e-familia/PerfilAdulto` | `b56b3a4305d54ac9` | — |
+| Tela | `identidade-e-familia/Preferencias` | `13acab7c0159a51c` | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `Card` | `45548f5420e11dbb` | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-IDF-MEMBRO-012` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Padrão segue o idioma | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Padrão segue o idioma | web | unitário (lógica, Vitest) | `codigo/pacotes/web-navigation/tests/units.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Padrão segue o idioma | web | mockado (tela com gateway em memória, jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Modo simples | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/adr-0070-preferencias.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Modo simples | web | unitário (lógica, Vitest) | `codigo/pacotes/web-navigation/tests/units.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Modo simples | web | mockado (tela com gateway em memória, jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Modo granular | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Modo granular | web | unitário (lógica, Vitest) | `codigo/pacotes/web-navigation/tests/units.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Modo granular | web | mockado (tela com gateway em memória, jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Mudar a unidade não muda o valor guardado | id-fam | — | N/A — a conversão é só na apresentação, nos apps (RN-IDF-MEMBRO-019); o serviço guarda só a escolha | — | — | — |
+| C04 Mudar a unidade não muda o valor guardado | web | unitário (lógica, Vitest) | `codigo/pacotes/web-navigation/tests/units.test.ts` | Local (Vitest) | E2 | passou |
+| C05 Ida e volta sem perda | id-fam | — | N/A — a ida e volta é dos pacotes de unidades dos apps (ADR-0082 §3) | — | — | — |
+| C05 Ida e volta sem perda | web | unitário (lógica, Vitest) | `codigo/pacotes/web-navigation/tests/units.test.ts` | Local (Vitest) | E2 | passou |
+| C06 Unidade vale para os dados de outros membros | id-fam | — | N/A — a unidade vale na apresentação de cada app; o serviço não converte valores | — | — | — |
+| C06 Unidade vale para os dados de outros membros | web | unitário (lógica, Vitest) | `codigo/pacotes/web-navigation/tests/units.test.ts` | Local (Vitest) | E2 | passou |
+| C07 Assistente muda as unidades a pedido | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Assistente muda as unidades a pedido | web | — | N/A — o pedido ao assistente passa pelo api-agente e pelo serviço; no web a tela só lê o resultado (C02) | — | — | — |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-18 | 35aaf1313 | Local (Vitest, command-side 178 e query-side 97 testes) | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334) |
+| E2 | 2026-12-18 | `26da0dd4a` | Local (Vitest: web-app família, conta e shell; web-navigation) e capturas no Playwright (web) | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334) |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.

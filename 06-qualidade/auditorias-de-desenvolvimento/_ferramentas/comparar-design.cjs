@@ -75,6 +75,10 @@ function resolverModulo(m) {
 }
 
 function prototipo(moduloDesign, tela) {
+  // `tela` com módulo ("compartilhado/NavegacaoPrincipal"): a tela é de outro módulo de design, como a navegação do 00
+  // que o Início (07) reusa para os atalhos.
+  const i = tela.indexOf('/');
+  if (i > 0) { moduloDesign = tela.slice(0, i); tela = tela.slice(i + 1); }
   for (const etapa of ETAPAS) {
     const p = path.join(raiz, '05-design/telas', etapa, moduloDesign, tela, `${tela}.dc.html`);
     if (fs.existsSync(p)) return p;

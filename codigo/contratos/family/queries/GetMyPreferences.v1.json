@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/family/queries/GetMyPreferences.v1.json",
   "title": "GetMyPreferences",
-  "description": "Preferências do próprio usuário (ADR-0070), com o momento de cada uma, para o aparelho aplicar a mais recente.",
+  "description": "Preferências do próprio usuário (ADR-0070, ADR-0082), com o momento de cada uma, para o aparelho aplicar a mais recente.",
   "x-contract": {
     "id": "QRY-GetMyPreferences",
     "service": "family",
@@ -13,12 +13,16 @@
       "RF-INI-RESUMO-002",
       "RF-INI-ATALHO-002",
       "RF-INI-ATALHO-003",
-      "RF-APP-NAV-010"
+      "RF-APP-NAV-010",
+      "RF-IDF-MEMBRO-011",
+      "RF-IDF-MEMBRO-012"
     ]
   },
   "x-assistant": {
-    "exposed": false,
-    "description": "Preferência de tela; não é ferramenta do assistente (UA-INI-ATALHO)."
+    "exposed": true,
+    "tool": "get_my_preferences",
+    "confirmation": "none",
+    "description": "Idioma, unidades e navegação de quem conversa, para responder no idioma e nas unidades dele (ADR-0082 §4)."
   },
   "type": "object",
   "properties": {
@@ -32,7 +36,7 @@
     "result": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Preferências do próprio usuário (ADR-0070). Campo ausente: nunca escolhido.",
+      "description": "Preferências do próprio usuário (ADR-0070, ADR-0082). Campo ausente: nunca escolhido.",
       "properties": {
         "navigationOrder": {
           "type": "object",
@@ -110,6 +114,105 @@
             "value": {
               "type": "boolean",
               "description": "Primeiros passos dispensados para sempre (RN-INI-PASSOS-003)."
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Momento da mudança no aparelho (ISO 8601 UTC). Vale a mais recente, por campo (ADR-0042, ADR-0070)."
+            }
+          },
+          "required": [
+            "value",
+            "updatedAt"
+          ]
+        },
+        "language": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Idioma do app (RF-IDF-MEMBRO-011, RN-IDF-MEMBRO-015; ADR-0082).",
+          "properties": {
+            "value": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "en-US",
+                    "pt-BR"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "`null`: idioma do sistema (do aparelho ou do navegador)."
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Momento da mudança no aparelho (ISO 8601 UTC). Vale a mais recente, por campo (ADR-0042, ADR-0070)."
+            }
+          },
+          "required": [
+            "value",
+            "updatedAt"
+          ]
+        },
+        "units": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Unidades de medida (RF-IDF-MEMBRO-012, RN-IDF-MEMBRO-017 e -018; ADR-0082). Um campo só: o modo simples muda os quatro grupos juntos.",
+          "properties": {
+            "value": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "bodyWeight": {
+                      "type": "string",
+                      "enum": [
+                        "kg",
+                        "lb"
+                      ],
+                      "description": "Peso corporal."
+                    },
+                    "bodyMeasures": {
+                      "type": "string",
+                      "enum": [
+                        "cm",
+                        "in"
+                      ],
+                      "description": "Medidas do corpo; a altura em ft e in quando `in`."
+                    },
+                    "trainingLoad": {
+                      "type": "string",
+                      "enum": [
+                        "kg",
+                        "lb"
+                      ],
+                      "description": "Carga dos treinos."
+                    },
+                    "food": {
+                      "type": "string",
+                      "enum": [
+                        "metric",
+                        "us"
+                      ],
+                      "description": "Alimentos: `metric` = g e ml; `us` = oz e fl oz."
+                    }
+                  },
+                  "required": [
+                    "bodyWeight",
+                    "bodyMeasures",
+                    "trainingLoad",
+                    "food"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "`null`: padrão do idioma do app (Imperial em en-US, Internacional em pt-BR). Os valores continuam em SI nos contratos (RNF-I18N-008)."
             },
             "updatedAt": {
               "type": "string",

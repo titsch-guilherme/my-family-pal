@@ -23,6 +23,13 @@ const invalid = (code: string, message: string, pointer?: string): DomainError =
 export const measureKey = (x: { readonly measureId: string | null; readonly performanceName: string | null; readonly unit: string }): string =>
   x.measureId ?? `performance:${(x.performanceName ?? '').trim().toLowerCase()}|${x.unit.trim().toLowerCase()}`;
 
+/**
+ * A body weight value (kg, the catalog unit) of an adult, for the events the nutrition service's suggested target reads
+ * (DEC-744, RN-ALI-MACRO-014); null for any other measure and for dependents, who never get a suggestion (RN-ALI-MACRO-004).
+ */
+const bodyWeightKg = (directory: FamilyDirectory, memberId: string, measureId: string | null, value: number): number | null =>
+  measureId === BODY_WEIGHT && directory.members.find((m) => m.memberId === memberId)?.kind === 'adult' ? value : null;
+
 /** Accepts the catalog unit id or its symbol (`%`). */
 const sameUnit = (catalog: Measure, unit: string): boolean =>
   unit === catalog.unit || (catalog.unit === 'percent' && unit === '%');
@@ -91,7 +98,7 @@ interface NewEntry {
   readonly goalIds: ReadonlyArray<string>;
 }
 
-const addEntry = (work: Work, actor: DirectoryMember, input: NewEntry): ProgressEntry => {
+const addEntry = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, input: NewEntry): ProgressEntry => {
   const { note, ...rest } = input;
   const entry: ProgressEntry = {
     kind: 'ENTRY',
@@ -118,6 +125,7 @@ const addEntry = (work: Work, actor: DirectoryMember, input: NewEntry): Progress
       goalIds: entry.goalIds,
       recordedBy: actor.memberId,
       createdAt: entry.createdAt,
+      bodyWeightKg: bodyWeightKg(directory, entry.memberId, entry.measureId, entry.value),
     },
     entry.memberId,
     entry.id,
@@ -172,7 +180,7 @@ export const createGoal = (work: Work, directory: FamilyDirectory, actor: Direct
   }
   const goalId = work.ctx.newId();
   const title = input.title?.trim() || null;
-  const entry = addEntry(work, actor, {
+  const entry = addEntry(work, directory, actor, {
     memberId: input.memberId,
     ...target,
     value: input.initialValue,
@@ -201,7 +209,12 @@ export const createGoal = (work: Work, directory: FamilyDirectory, actor: Direct
     statusChangedAt: work.now,
   };
   work.put(goal);
-  work.emit('GoalCreated', { goalId, memberId: input.memberId, type: input.type, measureId: target.measureId, createdAt: goal.createdAt }, input.memberId, goalId);
+  work.emit(
+    'GoalCreated',
+    { goalId, memberId: input.memberId, type: input.type, measureId: target.measureId, createdAt: goal.createdAt, targetBodyWeightKg: bodyWeightKg(directory, input.memberId, target.measureId, goal.targetValue) },
+    input.memberId,
+    goalId,
+  );
   return { goalId, initialEntryId: entry.id, status: goal.status };
 };
 
@@ -243,7 +256,7 @@ export const updateGoal = (work: Work, directory: FamilyDirectory, actor: Direct
     statusChangedAt: status !== goal.status ? work.now : statusChangedAtOf(goal),
   };
   work.put(next);
-  work.emit('GoalUpdated', { goalId, memberId: goal.memberId, status: next.status, statusChangedAt: statusChangedAtOf(next) }, goal.memberId, goalId);
+  work.emit('GoalUpdated', { goalId, memberId: goal.memberId, status: next.status, statusChangedAt: statusChangedAtOf(next), targetBodyWeightKg: bodyWeightKg(directory, goal.memberId, next.measureId, next.targetValue) }, goal.memberId, goalId);
   const current = currentEntry(next, work.all('ENTRY', goal.memberId));
   return { goalId, status: next.status, targetReached: current ? targetReached(next, current.value) : false };
 };
@@ -304,7 +317,7 @@ export const recordProgress = (work: Work, directory: FamilyDirectory, actor: Di
   const date = input.date ?? work.today;
   notFutureDate(work, date, '/date');
   const goalIds = activeGoalsOf(work, input.memberId, measureKey(ref)).map((g) => g.id);
-  const entry = addEntry(work, actor, {
+  const entry = addEntry(work, directory, actor, {
     memberId: input.memberId,
     ...ref,
     value: input.value,
@@ -350,7 +363,7 @@ export const updateEntry = (work: Work, directory: FamilyDirectory, actor: Direc
       if (goal.targetValue === value) throw invalid('target-equals-initial', 'O alvo precisa ser diferente do valor inicial.', '/value');
       const next: Goal = { ...goal, initialValue: value, updatedAt: work.now };
       work.put(next);
-      work.emit('GoalUpdated', { goalId: goal.id, memberId: goal.memberId, status: next.status, statusChangedAt: statusChangedAtOf(next) }, goal.memberId, goal.id);
+      work.emit('GoalUpdated', { goalId: goal.id, memberId: goal.memberId, status: next.status, statusChangedAt: statusChangedAtOf(next), targetBodyWeightKg: bodyWeightKg(directory, goal.memberId, next.measureId, next.targetValue) }, goal.memberId, goal.id);
     }
   }
   // Author and creation instant stay (RN-SAU-PROGRESSO-006); only the editor and the edit instant change.
@@ -364,7 +377,7 @@ export const updateEntry = (work: Work, directory: FamilyDirectory, actor: Direc
   });
   work.emit(
     'ProgressEntryUpdated',
-    { entryId, memberId: entry.memberId, editedBy: actor.memberId, createdAt: entry.createdAt, editedAt: work.now },
+    { entryId, memberId: entry.memberId, editedBy: actor.memberId, createdAt: entry.createdAt, editedAt: work.now, date: patch.date ?? entry.date, bodyWeightKg: bodyWeightKg(directory, entry.memberId, entry.measureId, value) },
     entry.memberId,
     entryId,
   );
@@ -470,7 +483,7 @@ export const recordAssessment = (work: Work, directory: FamilyDirectory, actor: 
   const note = noteOf(input.note, '/note');
   const entries = input.measures.map((m) => {
     const catalog = requireMeasure(m.measureId, '/measures');
-    return addEntry(work, actor, {
+    return addEntry(work, directory, actor, {
       memberId: input.memberId,
       measureId: catalog.id,
       performanceName: null,
@@ -504,7 +517,7 @@ export const recordAssessment = (work: Work, directory: FamilyDirectory, actor: 
     const sum = input.measures.reduce((s, m) => s + m.value, 0);
     const value = estimateBodyFat(skinfolds.id, sex, ageOn(basis.birthDate, input.date), sum);
     if (value > 0 && value < 100) {
-      estimate = addEntry(work, actor, {
+      estimate = addEntry(work, directory, actor, {
         memberId: input.memberId,
         measureId: BODY_FAT,
         performanceName: null,

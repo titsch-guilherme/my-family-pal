@@ -43,7 +43,8 @@
             "lose",
             "maintain",
             "gain"
-          ]
+          ],
+          "description": "Objetivo de peso. Sem ele (e sem o nível de atividade), a consulta só devolve o que já se sabe (`prefill`) para a tela abrir preenchida (RF-ALI-MACRO-010 C03)."
         },
         "pacePercentPerWeek": {
           "type": "number",
@@ -69,13 +70,42 @@
             "active",
             "very_active"
           ]
+        },
+        "weightKg": {
+          "type": "number",
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Peso atual informado no cálculo, quando a Saúde ainda não tem registro de peso (RN-ALI-MACRO-014); o cliente grava o registro de progresso ao usar a meta."
+        },
+        "targetWeightKg": {
+          "type": "number",
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Alvo informado, quando não há objetivo de peso ativo (RN-ALI-MACRO-014): \"Perder\" exige alvo menor que o peso atual; \"Ganhar\", maior."
+        },
+        "heightCm": {
+          "type": "number",
+          "minimum": 50,
+          "maximum": 272,
+          "description": "Altura informada só para a conta (RN-ALI-MACRO-015), quando o perfil não tem."
+        },
+        "sex": {
+          "type": "string",
+          "enum": [
+            "male",
+            "female"
+          ],
+          "description": "Sexo informado só para a conta (RN-ALI-MACRO-015), quando o perfil não tem."
+        },
+        "birthDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Data de nascimento informada só para a conta (RN-ALI-MACRO-015), quando o perfil não tem."
         }
       },
       "required": [
         "familyId",
-        "memberId",
-        "goal",
-        "activityLevel"
+        "memberId"
       ],
       "description": "Parâmetros da query string."
     },
@@ -215,6 +245,12 @@
             },
             "floorApplied": {
               "type": "boolean"
+            },
+            "maintenanceKcal": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12000,
+              "description": "Gasto estimado por dia: gasto em repouso × fator, arredondado a 10 kcal (o que a tela mostra antes do ajuste)."
             }
           },
           "required": [
@@ -237,10 +273,114 @@
           },
           "minItems": 0,
           "maxItems": 4
+        },
+        "prefill": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "O que a Saúde já sabe do membro (DEC-744), para a tela abrir preenchida e perguntar só o resto (C03).",
+          "properties": {
+            "goal": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "lose",
+                    "maintain",
+                    "gain"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Do objetivo de peso ativo, comparado ao peso atual."
+            },
+            "currentWeightKg": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "targetWeightKg": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 500
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Alvo do objetivo de peso ativo."
+            },
+            "hasWeightGoal": {
+              "type": "boolean"
+            },
+            "activityLevel": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "sedentary",
+                    "light",
+                    "moderate",
+                    "active",
+                    "very_active"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "restingKcal": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "goal",
+            "currentWeightKg",
+            "targetWeightKg",
+            "hasWeightGoal",
+            "activityLevel",
+            "restingKcal"
+          ]
+        },
+        "problem": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "target-not-below-current",
+                "target-not-above-current"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Alvo incompatível com o objetivo (RN-ALI-MACRO-014): perder exige alvo menor que o peso atual; ganhar, maior."
         }
       },
       "required": [
-        "missingProfile"
+        "missingProfile",
+        "prefill"
       ]
     }
   },

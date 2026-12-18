@@ -24,6 +24,8 @@ export const routes = {
     member: (memberId: string) => `/family/members/${seg(memberId)}`,
     create: () => '/family/create',
     add: () => '/family/add',
+    /** Preferências of the own account (TELA-IDF-PREFERENCIAS): language, units and navigation. */
+    preferences: () => '/family/preferences',
     /** About the app (RF-IDF-SOBRE-002): FAQ, terms, licenses; opens in the detail pane from `expanded`. */
     about: () => '/family/about',
     aboutFaq: () => '/family/about/faq',

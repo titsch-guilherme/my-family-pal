@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-17T17:03:29",
+  "atualizado": "2026-12-18T14:46:42",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -1136,6 +1136,34 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "43a5408964662dd9"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-761: Personalizar navegação fica dentro de Preferências (IDF-P-25 da r27, Preferencias aprovado na r28)",
+          "divergencias": [
+            "DIV-331"
+          ],
+          "hash": "2660f4a6f80643cc",
+          "hash_anterior": "43a5408964662dd9",
+          "feedback": "correção mecânica (DEC-761: Personalizar navegação fica dentro de Preferências (IDF-P-25 da r27, Preferencias aprovado na r28)); DIV-331"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-761: as telas do 01 aprovadas na r27/r28 valem nos protótipos que as repetem",
+          "divergencias": [
+            "DIV-331"
+          ],
+          "hash": "716e1995c2e382ca",
+          "hash_anterior": "2660f4a6f80643cc",
+          "feedback": "correção mecânica (DEC-761: as telas do 01 aprovadas na r27/r28 valem nos protótipos que as repetem); DIV-331"
         }
       ],
       "decisao": "aprovado",
@@ -1143,7 +1171,7 @@
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "43a5408964662dd9",
+      "hash": "716e1995c2e382ca",
       "rfs_hash": {
         "RF-APP-DADOS-005": "99b73486fa33a773",
         "RF-APP-NAV-001": "2f46711022f9d392",
@@ -1155,7 +1183,9 @@
         "RF-APP-NAV-007": "68bdbff102741dd3",
         "RF-APP-NAV-008": "cbcaa365c3320001",
         "RF-APP-NAV-009": "e61562408dae4ddb",
-        "RF-APP-NAV-010": "bf5a26f9b0383cf8"
+        "RF-APP-NAV-010": "bf5a26f9b0383cf8",
+        "RF-INI-ATALHO-002": null,
+        "RF-INI-ATALHO-003": null
       }
     },
     "CT:RF-APP-DADOS-001": {

@@ -41,7 +41,7 @@ import { BoltIcon, PlusIcon as ChipPlusIcon, SearchIcon, WARNING_PATH } from '..
 import { t } from '../texts.ts';
 import { searchText, useFood, useFoodAction, useFoodSearch, useRecipeHit, useRecipeSearch } from '../use-foods.ts';
 import { kcal, macroLines, macroPercent, mealName, measureLabel, summaryNumbers } from './diary-format.ts';
-import { measureOption, parseQuantity, recordableMeasures } from './EditEntrySheet.tsx';
+import { measureOption, parseQuantity, recordableMeasures } from './EditEntryPage.tsx';
 import { useDiaryParams, useFoodDiary, useQuickItems, useRestrictions } from './use-diary.ts';
 
 type Tab = 'recent' | 'favorites' | 'chosen';
