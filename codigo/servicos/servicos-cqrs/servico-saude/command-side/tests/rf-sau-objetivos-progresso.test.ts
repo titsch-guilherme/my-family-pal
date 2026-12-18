@@ -277,7 +277,7 @@ describe('RF-SAU-PROGRESSO-003 Corrigir registro', () => {
       editedBy: 'marina',
       editedAt: '2026-12-09T07:42:00.000Z',
     });
-    expect(eventData(h, 'ProgressEntryUpdated')).toEqual({ entryId, memberId: 'guilherme', editedBy: 'marina', createdAt, editedAt: '2026-12-09T07:42:00.000Z' });
+    expect(eventData(h, 'ProgressEntryUpdated')).toMatchObject({ entryId, memberId: 'guilherme', editedBy: 'marina', createdAt, editedAt: '2026-12-09T07:42:00.000Z' });
   });
 
   it('[RF-SAU-PROGRESSO-003] C02 Dependente com conta vinculada', async () => {
@@ -555,7 +555,8 @@ describe('RF-SAU-PROGRESSO-008 Gordura corporal estimada', () => {
     const estimate = entries(h, 'guilherme').find((e) => e.measureId === 'body-fat-percentage') as ProgressEntry;
     expect(estimate.source).toBe('estimated_from_skinfolds');
     expect(Object.keys(estimate)).not.toContain('classification');
-    // Events carry references only: never the sex, the birth date nor a measure.
-    expect(JSON.stringify(h.repo.outbox.map((e) => e.data))).not.toMatch(/1996|"sex"|birthDate|14\.9/);
+    // The measures stay out of the events; only the profile goes, for the suggested target (DEC-744).
+    const events = h.repo.outbox;
+    expect(JSON.stringify(events.filter((e) => !e.type.includes('HealthProfileUpdated')).map((e) => e.data))).not.toMatch(/1996|"sex"|birthDate|14\.9/);
   });
 });

@@ -22,7 +22,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 - **Catálogo base (ADR-0046):** somente leitura para a família (`RF-ALI-ALIMENTO-009`): os commands de alimento só aceitam `foodId` da família; o base é atualizado pelo backoffice.
 - **Dia do diário:** data local do membro; `CMD-LogFood` e afins recusam data futura (`RN-ALI-DIARIO-005`); para um dia futuro, `QRY-GetFoodDiary` devolve as refeições planejadas do cardápio com a porção do membro e o consumo estimado, sem gravar nada (ALI-P-31). O registro é online first, sem fila offline (ADR-0042; ADR-0049 rejeitado, ALI-P-36).
 - **Privacidade:** eventos não levam valores nutricionais, nomes de alimentos, metas, dietas nem alergias, só referências (`RNF-PRIV-004`, `RNF-PRIV-008`). Dados do serviço são excluídos ao consumir `EVT-MemberRemoved`, `EVT-MemberLeft`, `EVT-FamilyDeleted` e `EVT-UserAccountDeleted`; `EVT-MemberJoined` alimenta a projeção de membros usada nas porções.
-- **Peso, altura, sexo e nascimento:** `QRY-CalculateSuggestedMacroTargets` lê a projeção do perfil de saúde do `servico-saude` (ALI-P-25 / DIV-012); sem esses dados, devolve `missingProfile` e não calcula.
+- **Peso, altura, sexo e nascimento:** `QRY-CalculateSuggestedMacroTargets` lê a cópia mínima que o projetor guarda dos eventos do `servico-saude` (DEC-744); sem esses dados, devolve `missingProfile` e não calcula.
 - **Confirmação condicional:** `CMD-GenerateWeeklyMenu` e `CMD-DuplicateWeeklyMenu` (simples só quando substituem um cardápio), `CMD-UpdateMenuMeal` e `CMD-DuplicateMeal` (simples só em cardápio aprovado).
 
 ## Commands
@@ -97,7 +97,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `EVT-MemberJoined`, `EVT-MemberRemoved`, `EVT-MemberLeft` | `servico-identidade-familia` | Projeção de membros (porções do cardápio, seletor do diário); saída apaga diário, metas, favoritos e restrições do membro |
 | `EVT-FamilyDeleted`, `EVT-UserAccountDeleted` | `servico-identidade-familia` | Exclusão dos dados da família ou do membro |
 | `EVT-DependentConvertedToAdult` | `servico-identidade-familia` | O responsável perde o acesso ao diário, metas e restrições do membro |
-| `EVT-HealthProfileUpdated` (a definir no `servico-saude`) | `servico-saude` | Projeção mínima de peso, altura, sexo e nascimento para a meta sugerida e o aviso de meta antiga (`RN-ALI-MACRO-016`); depende de ALI-P-25 |
+| `EVT-HealthProfileUpdated`, `EVT-ProgressRecorded`, `EVT-ProgressEntryUpdated`, `EVT-ProgressEntryDeleted`, `EVT-GoalCreated`, `EVT-GoalUpdated`, `EVT-GoalDeleted` | `servico-saude` | Cópia mínima por membro adulto (perfil, últimos pesos e objetivo de peso ativo) para a meta sugerida e o aviso de meta antiga (`RN-ALI-MACRO-014` a `-016`, DEC-744); apagada quando o membro sai ou a família é excluída |
 
 ## Requisitos sem contrato próprio
 
@@ -108,5 +108,5 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 
 ## Perguntas em aberto
 
-1. `EVT-HealthProfileUpdated` ainda não existe no catálogo do `servico-saude`: depende de onde ficam altura, sexo e nascimento (ALI-P-25, DIV-012).
+1. ~~`EVT-HealthProfileUpdated` ainda não existe no catálogo do `servico-saude`~~: resolvido pela DEC-744 (os eventos da Saúde levam os valores; a alimentação guarda uma cópia mínima).
 2. Upload da foto da receita: saiu da primeira implementação (`BL-ALI-RECEITA-01`, revisão r02 do módulo 02).

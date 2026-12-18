@@ -2,11 +2,13 @@ import type { CloudEvent } from '@mfp/contracts';
 import { DirectoryConflictError, type MirroredKind, type ReadModel, type WriteModelSource } from '../ports/read-model.ts';
 import { SERVICE_SLUG } from '../service-info.ts';
 import { applyFamilyEvent } from './directory-projection.ts';
+import { applyHealthEvent, emptyHealth } from '../domain/member-health.ts';
 
 export type ProjectionOutcome = 'applied' | 'skipped' | 'ignored';
 
 const NUTRITION = `mfp.${SERVICE_SLUG}.`;
 const FAMILY = 'mfp.family.';
+const HEALTH = 'mfp.health.';
 const FOOD_EVENTS = new Set(['FoodCreated', 'FoodUpdated', 'FoodDeleted']);
 const MAX_ATTEMPTS = 3;
 
@@ -56,7 +58,9 @@ const touched = (name: string, data: Data): Array<readonly [MirroredKind, string
  * - foods: present in the write table -> upsert if newer; absent -> delete;
  * - a member's data (diary day, targets, restrictions, favorites), the recipes and the weekly menus: the whole group is re-read; each record is copied
  *   if newer and a record gone from the write table leaves a tombstone with its last version;
- * - identity events (`mfp.family.*`): the family directory used to authorize (DEC-070 item 5).
+ * - identity events (`mfp.family.*`): the family directory used to authorize (DEC-070 item 5);
+ * - health events (`mfp.health.*`): the minimal copy of a member's profile, body weights and weight goals that the
+ *   suggested target reads (DEC-744). A member who leaves takes their copy along.
  * Unknown types are acknowledged without error (no DLQ for irrelevant events).
  */
 export const createProjector = (source: WriteModelSource, views: ReadModel) => {
@@ -83,12 +87,36 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
     return changed;
   };
 
+  const projectHealth = async (event: CloudEvent): Promise<ProjectionOutcome> => {
+    const data = (event.data ?? {}) as Data;
+    const memberId = str(data, 'memberId');
+    if (!memberId) return 'ignored';
+    // A member who left takes their copy along: a late health event does not bring it back.
+    const directory = await views.getDirectory(event.familyid);
+    if (directory?.directory.members.some((m) => m.memberId === memberId && m.status === 'removed')) return 'ignored';
+    for (let attempt = 1; ; attempt += 1) {
+      const stored = await views.getHealth(event.familyid, memberId);
+      const next = applyHealthEvent(stored?.health ?? emptyHealth(event.familyid, memberId), nameOf(event.type), data, event.time ?? new Date(0).toISOString());
+      if (next === 'unchanged') return 'ignored';
+      try {
+        await views.putHealth(next, stored?.version);
+        return 'applied';
+      } catch (error) {
+        if (!(error instanceof DirectoryConflictError) || attempt >= MAX_ATTEMPTS) throw error;
+      }
+    }
+  };
+
   const projectFamily = async (event: CloudEvent): Promise<ProjectionOutcome> => {
     const name = nameOf(event.type);
     if (name === 'FamilyDeleted') {
+      const stored = await views.getDirectory(event.familyid);
+      for (const m of stored?.directory.members ?? []) await views.deleteHealth(event.familyid, m.memberId);
       await views.deleteDirectory(event.familyid);
       return 'applied';
     }
+    const leaving = str((event.data ?? {}) as Data, 'memberId');
+    if ((name === 'MemberRemoved' || name === 'MemberLeft') && leaving) await views.deleteHealth(event.familyid, leaving);
     for (let attempt = 1; ; attempt += 1) {
       const stored = await views.getDirectory(event.familyid);
       const next = applyFamilyEvent(stored?.directory ?? { familyId: event.familyid, members: [] }, name, (event.data ?? {}) as Data, event.time ?? new Date(0).toISOString());
@@ -104,6 +132,7 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
 
   return async (event: CloudEvent): Promise<ProjectionOutcome> => {
     if (event.type.startsWith(FAMILY)) return projectFamily(event);
+    if (event.type.startsWith(HEALTH)) return projectHealth(event);
     if (!event.type.startsWith(NUTRITION)) return 'ignored';
     const name = nameOf(event.type);
     if (FOOD_EVENTS.has(name)) return projectFood(event);

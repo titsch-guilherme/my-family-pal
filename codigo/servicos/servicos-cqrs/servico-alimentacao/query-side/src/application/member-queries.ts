@@ -24,6 +24,7 @@ import {
 import { defaultMeasureOf, type FamilyFoodView, type FoodValues } from '../domain/food-view.ts';
 import type { BaseCatalogSource, ReadModel } from '../ports/read-model.ts';
 import { mondayOf, type MenuRecord } from './menu-queries.ts';
+import { staleness } from './suggested-queries.ts';
 
 export interface MemberQuery {
   readonly actor: Actor;
@@ -171,8 +172,10 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
     getMemberMacroTargets: async (q: TargetsQuery) => {
       const target = await access(q);
       const current = await views.getRecord<MemberTargetsRecord>(q.familyId, 'targets', target.memberId);
-      // The suggestion goes stale when the weight changes (RF-ALI-MACRO-012); the weight arrives with the health events.
-      const result = { targets: current?.targets ?? null, staleSuggestion: false };
+      // The suggestion goes stale when the weight moves (RF-ALI-MACRO-012, RN-ALI-MACRO-016): the weights arrive with
+      // the health events (DEC-744).
+      const health = current?.targets?.origin === 'suggested' ? (await views.getHealth(q.familyId, target.memberId))?.health : undefined;
+      const result = { targets: current?.targets ?? null, ...staleness(current?.targets ?? null, current?.changedAt, health) };
       if (!q.includeHistory) return result;
       const versions = await views.listRecords<TargetsVersionRecord>(q.familyId, 'targetsversion', `${target.memberId}#`);
       // Removals stay in the write model; the contract's history lists the targets that were in force.
