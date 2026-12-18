@@ -266,7 +266,16 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Novo objetivo"
     timeout: 15000
+# The explanation can still be coming up when "Passo 1" shows: wait for the screen to settle and close it if it came.
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Entendi"
+    commands:
+      - tapOn: "Entendi"
+      - waitForAnimationToEnd
 - tapOn: "Desempenho.*"
+- waitForAnimationToEnd
 - tapOn: "Continuar"
 - runFlow:
     file: ../../subflows/preencher.yaml
