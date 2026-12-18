@@ -189,7 +189,7 @@ struct HealthPage<Content: View, Dock: View>: View {
                 .padding(.bottom, MfpSpace.s6)
                 .frame(maxWidth: .infinity)
             }
-            .scrollDismissesKeyboard(.immediately)
+            .mfpScrollsWithKeyboard()
             .mfpScrollsToTopOnReselect()
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 dock()

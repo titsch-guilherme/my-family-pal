@@ -217,6 +217,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-635 | Rodada r15 do módulo 00 aprovada, com a pergunta de descarte "Descartar o que você mudou?" | APP-P-17; RF-APP-TELA-002, RN-APP-TELA-006; `sheet.discardTitle`; telas DadosEConexao, NavegacaoPrincipal e… |
 | DEC-636 | As capturas com o teclado aberto, no Android e no iPhone, valem só como evidência, sem nota de aderência. | PQ-374; RF-APP-TELA-001 e 002; `so_evidencia` no roteiro de captura do 00; DEC-006 e DEC-039 |
 | DEC-637 | O ícone do app Android também muda com o tema, | Android; ADR-0080; PR 259 |
+| DEC-639 | No iPhone, a foto da folha sendo arrastada vale só como evidência, sem nota de aderência. | PQ-376; RF-APP-TELA-002 C01; `so_evidencia` de `tela-folha-arrastando` no roteiro de captura do 00; DEC-636 |
 | DEC-600 | Revisão de PR com skill, log no próprio PR e thread nova. | `AGENTS.md`, seção 7, regra 25; `.claude/skills/revisar-pr`; `08-governanca/atas-e-decisoes/revisoes-de-pr` |
 | DEC-601 | A thread de revisão pode mergear sozinha o PR que ela aprovou. | `AGENTS.md`, seção 7, regras 15 e 25; `.claude/skills/revisar-pr`, seção 7 |
 | DEC-602 | As imagens das auditorias de desenvolvimento ficam em `~/projects/my-family-pal-screenshots/`, no Mac do responsável, fora do repositório. | `06-qualidade/auditorias-de-desenvolvimento` (`auditoria_dev.py pasta-imagens`) |
@@ -252,7 +253,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-744 | Meta sugerida: os eventos da Saúde levam os valores que a conta usa. | `RN-ALI-MACRO-014`, `RN-ALI-MACRO-015`, `RF-ALI-MACRO-010`, `-012`; servico-saude (eventos), servico-alimentacao… |
 | DEC-761 | As telas do 01 aprovadas na r27 e na r28 valem nos protótipos de outros módulos que as repetem. | protótipos do 00 e do 01; RF-APP-NAV-010 C04 |
 
-## Decisões de implementação temporárias abertas (58)
+## Decisões de implementação temporárias abertas (60)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -308,6 +309,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-577 | PR 256 mergeado | PR 256: as 23 diferenças visuais do web não são aceitas. |
 | DEC-578 | conversa do Assistente e sexto destino no web | Dois casos do web ficam adiados até a tela existir: |
 | DEC-579 | PR 256 mergeado | Exceção ao portão dos módulos 01, 02, 03, 04, 06 e 07, só para o PR 256, |
+| DEC-638 | o PR do iPhone da etapa B do 03 | Os casos C03 e C06 do RF-APP-TELA-001 ficam adiados, só no iPhone, |
 | DEC-610 | o Assistente ser lançado em dev | "Pergunte ao assistente" no web sai do E2E até o Assistente existir em dev. O caso C05 do RF-IDF-SOBRE-006 passa a ser provado no web pelo… |
 | DEC-613 | a jornada passar três rodadas seguidas | A jornada `03-convites-com-aceite-pelo-web` do iOS fica desativada e vira item pendente do backlog. |
 | DEC-615 | a jornada 03 do iOS religar | No iPhone, 23 casos da jornada 03 desativada ficam provados pelos testes do próprio app enquanto ela não volta. |
@@ -316,6 +318,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-743 | meta sugerida no web, Android e iPhone | Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido). |
 | DEC-745 | o PR do web da meta sugerida entrar na main | Meta sugerida: o caso "Meta manual" do web fica para o PR do web. |
 | DEC-760 | PR 334 mergeado | PR 334 com o serviço e o web do idioma e das unidades juntos, e exceção à DEC-481 só para o Início. |
+| DEC-800 | o PR do iPhone com a tela Preferências | Exceção ao portão só para o PR 266, nas capturas e revalidações da navegação no iPhone. O PR 334 levou "Personalizar navegação" para… |
 
 ## ADRs aprovados e propostos (78)
 

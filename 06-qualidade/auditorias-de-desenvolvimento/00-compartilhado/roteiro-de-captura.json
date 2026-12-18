@@ -787,12 +787,10 @@
       ],
       "descricao": "Série em edição durante o descanso, com o teclado numérico",
       "plataformas": [
-        "and",
-        "ios"
+        "and"
       ],
       "so_evidencia": [
-        "and",
-        "ios"
+        "and"
       ],
       "como_chegar": "Saúde → iniciar treino → registrar a série 1 → tocar na carga da série seguinte"
     },
@@ -857,7 +855,10 @@
         "and",
         "ios"
       ],
-      "como_chegar": "Receitas → Frango ao curry → Mais ações → arrastar sem soltar (teste de interface)"
+      "como_chegar": "Receitas → Frango ao curry → Mais ações → arrastar sem soltar (teste de interface)",
+      "so_evidencia": [
+        "ios"
+      ]
     },
     {
       "id": "tela-folha-teclado",
@@ -933,10 +934,12 @@
       ],
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "plataformas": [
-        "and"
+        "and",
+        "ios"
       ],
       "so_evidencia": [
-        "and"
+        "and",
+        "ios"
       ],
       "como_chegar": "Teste com sete destinos: Mais → Saúde"
     },
@@ -952,10 +955,12 @@
       ],
       "descricao": "Tela de entrada (convite recebido) sem barra, rail nem gaveta",
       "plataformas": [
-        "web"
+        "web",
+        "ios"
       ],
       "so_evidencia": [
-        "web"
+        "web",
+        "ios"
       ],
       "web": {
         "rota": "invite/token-pedro-0000000000000",

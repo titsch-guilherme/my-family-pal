@@ -149,6 +149,8 @@ struct ToastOverlay: ViewModifier {
     /// Internal screens without the TabBar (About): the `.mfp-snackbar` box, 16 pt from the sides and 24 pt from the
     /// bottom, filling the width once the text wraps (SobreApp `semConexao`, RF-APP-DADOS-004).
     var internalScreen = false
+    /// The action dock of the screen ("Adicionar membro"): the notice sits above the main button, never over it (DEC-630).
+    @Environment(\.mfpDocks) private var docks
 
     func body(content: Content) -> some View {
         content.overlay(alignment: .bottom) {
@@ -165,9 +167,12 @@ struct ToastOverlay: ViewModifier {
                         Text(toast)
                             .font(MfpFont.bodySm)
                             .foregroundStyle(MfpColor.bgApp)
-                            .padding(MfpSpace.s3)
+                            .padding(.horizontal, MfpSpace.s3)
+                            .padding(.vertical, 14)
                             .background(MfpColor.textPrimary, in: .rect(cornerRadius: MfpRadius.md))
+                            .shadow(color: .black.opacity(0.12), radius: 6, y: 4)
                             .padding(MfpSpace.s4)
+                            .padding(.bottom, max((docks?.height ?? 0) - 6, 0))
                     }
                 }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -257,8 +262,8 @@ struct DataStatus: ViewModifier {
             .safeAreaInset(edge: .top, spacing: 0) {
                 VStack(spacing: 0) {
                     if let text = model.offlineText(hasData: hasData) {
-                        MfpBanner(text, tone: .warning, glyph: MfpGlyph.warning)
-                            .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s2)
+                        MfpBanner(text, tone: .warning, glyph: model.isOnline ? MfpGlyph.warning : MfpGlyph.wifiOff)
+                            .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2).padding(.bottom, MfpSpace.s1)
                             .accessibilityIdentifier("mfp-offline-banner")
                     }
                 }

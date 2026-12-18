@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: o teclado continua aberto no campo
+---
+# CAMPO: o campo em que se digitou. No simulador do iOS o teclado de software pode sumir depois de o Maestro digitar e
+# voltar no toque seguinte (README, "Teclado do simulador iOS"); o toque numa ação do rodapé miraria a posição sem ele.
+# Aqui o teclado volta antes, tocando no mesmo campo, e a ação é procurada já no lugar acima dele, como num iPhone.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: ${CAMPO}
+      - extendedWaitUntil:
+          visible: "space|espaço|Espaço"
+          timeout: 5000
