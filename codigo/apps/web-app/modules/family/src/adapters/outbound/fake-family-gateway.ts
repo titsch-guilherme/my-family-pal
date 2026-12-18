@@ -113,9 +113,10 @@ export function createFakeState(now: () => Date = () => new Date()): FakeState {
 /**
  * Persona of the dev fake: `admin` (the seed above), `nova` (Guilherme signed in, no family yet: CriarFamilia),
  * `dependente` (Lia signed in with her linked dependent account, RF-APP-NAV-008) or `semfalha` (the seed with Ana's
- * invite still valid, so nothing needs attention and no destination carries the badge, DEC-573).
+ * invite still valid, so nothing needs attention and no destination carries the badge, DEC-573) or `membro` (Marina, an
+ * adult member who is not an admin).
  */
-export const FAKE_PERSONAS = ['admin', 'nova', 'dependente', 'semfalha'] as const;
+export const FAKE_PERSONAS = ['admin', 'nova', 'dependente', 'semfalha', 'membro'] as const;
 export type FakePersona = (typeof FAKE_PERSONAS)[number];
 
 export function createFakeStateFor(persona: FakePersona, now: () => Date = () => new Date()): FakeState {
@@ -129,6 +130,7 @@ export function createFakeStateFor(persona: FakePersona, now: () => Date = () =>
       for (const invite of family.invites) invite.expiresAt = new Date(now().getTime() + 5 * DAY).toISOString();
     }
   }
+  if (persona === 'membro') state.currentUserId = 'u-marina'; // Marina, adult member who is not an admin (PerfilAdulto `membroVeOutro`)
   if (persona === 'dependente') {
     state.users.set('u-lia', { userId: 'u-lia', name: 'Lia Silva', email: 'lia@example.test', familyId: 'f-1' });
     const lia = state.families.get('f-1')?.members.find((m) => m.memberId === 'm-lia1');

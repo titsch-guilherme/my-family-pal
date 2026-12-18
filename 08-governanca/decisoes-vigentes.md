@@ -12,7 +12,7 @@ atualizado: 2026-12-18
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (232)
+## Decisões de implementação perenes (233)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -249,8 +249,9 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-741 | Leitor de código de barras no web: digitar o código. | Tabelas de casos dos três RFs; specs web-app; roteiro de captura do 02; web-app (foods) |
 | DEC-742 | Busca do Adicionar alimento: favoritos do membro primeiro. | `RF-ALI-ALIMENTO-001` (texto do cenário na rodada do 02, DIV-321); web-app (foods); Android e iPhone quando a tela for… |
 | DEC-744 | Meta sugerida: os eventos da Saúde levam os valores que a conta usa. | `RN-ALI-MACRO-014`, `RN-ALI-MACRO-015`, `RF-ALI-MACRO-010`, `-012`; servico-saude (eventos), servico-alimentacao… |
+| DEC-761 | As telas do 01 aprovadas na r27 e na r28 valem nos protótipos de outros módulos que as repetem. | protótipos do 00 e do 01; RF-APP-NAV-010 C04 |
 
-## Decisões de implementação temporárias abertas (57)
+## Decisões de implementação temporárias abertas (58)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -313,6 +314,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-640 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 262 (documentos das rodadas r22 a r25 do módulo 03). O PR entra na `main` com o portão bloqueado nos módulos… |
 | DEC-743 | meta sugerida no web, Android e iPhone | Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido). |
 | DEC-745 | o PR do web da meta sugerida entrar na main | Meta sugerida: o caso "Meta manual" do web fica para o PR do web. |
+| DEC-760 | PR 334 mergeado | PR 334 com o serviço e o web do idioma e das unidades juntos, e exceção à DEC-481 só para o Início. |
 
 ## ADRs aprovados e propostos (78)
 

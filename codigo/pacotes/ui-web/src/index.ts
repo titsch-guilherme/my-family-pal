@@ -4,12 +4,14 @@ export { getWindowSizeClass, useWindowSizeClass, WINDOW_SIZE_BREAKPOINTS, type W
 export {
   Button,
   Card,
+  DangerZone,
   EmptyState,
   type ButtonProps,
   type ButtonSize,
   type ButtonVariant,
   type CardProps,
   type CardVariant,
+  type DangerZoneAction,
   type EmptyStateProps,
   type EmptyStateTone,
 } from './components.tsx';

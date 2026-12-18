@@ -1,7 +1,7 @@
 // Thin React components over the `mfp-*` classes of 05-design/design-system/componentes/mfp-components.css.
 // Visual and accessibility contract: README of each component in 05-design/design-system/componentes/<etapa>/<Nome>/ (only implement the ones in 3-aprovado).
 
-import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
+import { useId, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
@@ -51,7 +51,7 @@ function GoogleLogo() {
   );
 }
 
-export type CardVariant = 'outlined' | 'filled' | 'elevated' | 'brand';
+export type CardVariant = 'outlined' | 'filled' | 'elevated' | 'brand' | 'danger';
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   readonly variant?: CardVariant;
@@ -92,6 +92,38 @@ export function Card({ variant = 'outlined', overline, title, actions, as: Tag =
       {children}
       {actions ? <div className="mfp-card__actions">{actions}</div> : null}
     </Tag>
+  );
+}
+
+export interface DangerZoneAction {
+  readonly key: string;
+  readonly label: ReactNode;
+  /** What the action deletes or takes away (`mfp-card__danger-note`). */
+  readonly note: ReactNode;
+  readonly onClick: () => void;
+}
+
+/**
+ * Danger zone (Card `mfp-card--danger`, RN-IDF-MEMBRO-014): the last section of a screen, only with the actions that
+ * delete data or take access away, each with a line saying what it deletes. Nothing is rendered without actions.
+ */
+export function DangerZone({ title, actions }: { readonly title: ReactNode; readonly actions: ReadonlyArray<DangerZoneAction> }) {
+  const id = useId();
+  if (actions.length === 0) return null;
+  return (
+    <section className="mfp-card mfp-card--danger" aria-labelledby={id}>
+      <p className="mfp-card__overline" id={id}>
+        {title}
+      </p>
+      {actions.map((action) => (
+        <div key={action.key} className="mfp-card__danger-item">
+          <Button variant="danger" block onClick={action.onClick}>
+            {action.label}
+          </Button>
+          <p className="mfp-card__danger-note">{action.note}</p>
+        </div>
+      ))}
+    </section>
   );
 }
 

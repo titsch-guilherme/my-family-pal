@@ -10,6 +10,7 @@ import {
   BannerIcon,
   Button,
   Card,
+  DangerZone,
   EmptyState,
   ListItem,
   ListItemContent,
@@ -18,6 +19,7 @@ import {
   ProgressBar,
   Screen,
   avatarToneFor,
+  type DangerZoneAction,
   useSnackbar,
   useWindowSizeClass,
 } from '@mfp/ui';
@@ -236,6 +238,9 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
   };
 
   const actions: ReactNode[] = [];
+  // Zona de perigo (RN-IDF-MEMBRO-014, RF-IDF-MEMBRO-008 C03): the actions that delete data or take access away
+  // leave the list and go to the last section of the profile, each with what it deletes.
+  const danger: DangerZoneAction[] = [];
   if (own) {
     actions.push(
       <Button key="name" variant="outline" block={!wide} onClick={rename.open}>
@@ -262,9 +267,6 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
       );
     }
     actions.push(
-      <Button key="leave" variant="danger" block={!wide} onClick={leaveFamily}>
-        {t.adult.leave}
-      </Button>,
       <Button
         key="signout"
         variant="text"
@@ -273,9 +275,15 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
       >
         {t.common.signOut}
       </Button>,
-      <Button key="delete" variant="danger" block={!wide} onClick={removeAccount}>
-        {t.adult.deleteAccount}
-      </Button>,
+    );
+    danger.push(
+      {
+        key: 'leave',
+        label: t.adult.leave,
+        note: onlyAdult ? t.adult.leaveNoteOnlyAdult : onlyAdmin ? t.adult.leaveNoteLastAdmin : t.adult.leaveNote,
+        onClick: leaveFamily,
+      },
+      { key: 'delete', label: t.adult.deleteAccount, note: onlyAdmin || onlyAdult ? t.adult.deleteNoteFamily : t.adult.deleteNote, onClick: removeAccount },
     );
   } else if (viewer.isAdmin && profile.status === 'active') {
     actions.push(
@@ -312,22 +320,19 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
           {t.adult.promote}
         </Button>
       ),
-      <Button
-        key="remove"
-        variant="danger"
-        block={!wide}
-        onClick={() =>
-          ask({
-            title: t.adult.removeTitle(profile.displayName),
-            items: t.adult.removeItems(profile.displayName),
-            confirm: t.adult.remove,
-            onConfirm: () => guard(remove.run(family.familyId, profile.memberId), () => navigate(routes.family.root(), { replace: true })),
-          })
-        }
-      >
-        {t.adult.remove}
-      </Button>,
     );
+    danger.push({
+      key: 'remove',
+      label: t.adult.remove,
+      note: t.adult.removeNote(profile.displayName),
+      onClick: () =>
+        ask({
+          title: t.adult.removeTitle(profile.displayName),
+          items: t.adult.removeItems(profile.displayName),
+          confirm: t.adult.remove,
+          onConfirm: () => guard(remove.run(family.familyId, profile.memberId), () => navigate(routes.family.root(), { replace: true })),
+        }),
+    });
   }
 
   const facts: Array<readonly [string, ReactNode]> = own
@@ -370,13 +375,14 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
       ) : null}
     </>
   );
-  // Preferências do próprio perfil: Personalizar navegação (RF-APP-NAV-010, APP-P-07), depois das ações da conta
-  // (o protótipo PerfilAdulto, anterior à navegação configurável, termina em "Excluir conta").
+  // Preferências (r27, IDF-P-25): one entry to the Preferências screen (language, units and navigation), after the
+  // account actions and before the danger zone (PerfilAdulto and FamiliaAdaptativa).
   const preferences = own ? (
-    <Link to={routes.navigation.customize()} className={listItemClass()}>
-      <ListItemContent title={t.navigation.customize} chevron />
+    <Link to={routes.family.preferences()} className={listItemClass()}>
+      <ListItemContent title={t.preferences.title} meta={t.preferences.entryMeta} chevron />
     </Link>
   ) : null;
+  const dangerZone = <DangerZone title={t.adult.dangerZone} actions={danger} />;
   const privacy = own ? null : (
     <p className="mfp-text-caption mfp-text-secondary" style={{ lineHeight: 1.5 }}>
       {t.adult.privacy}
@@ -385,7 +391,14 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
 
   if (wide) {
     return (
-      <WideDetail title={own ? t.adult.ownTitle : profile.displayName} actions={actions} note={privacy ?? preferences} overlays={rename.dialog}>
+      <WideDetail title={own ? t.adult.ownTitle : profile.displayName} actions={actions} note={
+          <>
+            {privacy ?? preferences}
+            {dangerZone}
+          </>
+        }
+        overlays={rename.dialog}
+      >
         {card}
         {notes}
       </WideDetail>
@@ -400,6 +413,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
       {actions.length > 0 ? <div className="mfp-stack">{actions}</div> : null}
       {privacy}
       {preferences}
+      {dangerZone}
     </Screen>
   );
 }

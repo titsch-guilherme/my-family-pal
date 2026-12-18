@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-TESTE-001
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste]
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # RF-IDF-TESTE-001 — Criar conta de teste por API
