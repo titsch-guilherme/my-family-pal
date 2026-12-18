@@ -220,7 +220,10 @@
       ],
       "decisao": "DEC-800",
       "gatilho": "PR do iPhone com a tela Preferências (configuração do 01, DEC-761), na thread aberta em 2026-12-18 no segundo Mac",
-      "motivo": "O PR 334 levou \"Personalizar navegação\" para Preferências no protótipo aprovado da navegação (DIV-328, DEC-761); o iPhone ainda não tem a tela Preferências. Só no iPhone e só para o PR 266; o web foi revalidado neste PR. Confirmado pelo Guilherme em 2026-12-18."
+      "motivo": "O PR 334 levou \"Personalizar navegação\" para Preferências no protótipo aprovado da navegação (DIV-328, DEC-761); o iPhone ainda não tem a tela Preferências. Só no iPhone e só para o PR 266; o web foi revalidado neste PR. Confirmado pelo Guilherme em 2026-12-18.",
+      "componentes": [
+        "app-ios"
+      ]
     },
     {
       "rf": "RF-APP-NAV-002",
@@ -232,7 +235,10 @@
       ],
       "decisao": "DEC-800",
       "gatilho": "PR do iPhone com a tela Preferências (configuração do 01, DEC-761), na thread aberta em 2026-12-18 no segundo Mac",
-      "motivo": "O PR 334 levou \"Personalizar navegação\" para Preferências no protótipo aprovado da navegação (DIV-328, DEC-761); o iPhone ainda não tem a tela Preferências. Só no iPhone e só para o PR 266; o web foi revalidado neste PR. Confirmado pelo Guilherme em 2026-12-18."
+      "motivo": "O PR 334 levou \"Personalizar navegação\" para Preferências no protótipo aprovado da navegação (DIV-328, DEC-761); o iPhone ainda não tem a tela Preferências. Só no iPhone e só para o PR 266; o web foi revalidado neste PR. Confirmado pelo Guilherme em 2026-12-18.",
+      "componentes": [
+        "app-ios"
+      ]
     },
     {
       "rf": "RF-APP-NAV-005",
@@ -245,7 +251,10 @@
       ],
       "decisao": "DEC-800",
       "gatilho": "PR do iPhone com a tela Preferências (configuração do 01, DEC-761), na thread aberta em 2026-12-18 no segundo Mac",
-      "motivo": "O PR 334 levou \"Personalizar navegação\" para Preferências no protótipo aprovado da navegação (DIV-328, DEC-761); o iPhone ainda não tem a tela Preferências. Só no iPhone e só para o PR 266; o web foi revalidado neste PR. Confirmado pelo Guilherme em 2026-12-18."
+      "motivo": "O PR 334 levou \"Personalizar navegação\" para Preferências no protótipo aprovado da navegação (DIV-328, DEC-761); o iPhone ainda não tem a tela Preferências. Só no iPhone e só para o PR 266; o web foi revalidado neste PR. Confirmado pelo Guilherme em 2026-12-18.",
+      "componentes": [
+        "app-ios"
+      ]
     },
     {
       "rf": "RF-APP-NAV-007",
@@ -257,7 +266,10 @@
       ],
       "decisao": "DEC-800",
       "gatilho": "PR do iPhone com a tela Preferências (configuração do 01, DEC-761), na thread aberta em 2026-12-18 no segundo Mac",
-      "motivo": "O PR 334 levou \"Personalizar navegação\" para Preferências no protótipo aprovado da navegação (DIV-328, DEC-761); o iPhone ainda não tem a tela Preferências. Só no iPhone e só para o PR 266; o web foi revalidado neste PR. Confirmado pelo Guilherme em 2026-12-18."
+      "motivo": "O PR 334 levou \"Personalizar navegação\" para Preferências no protótipo aprovado da navegação (DIV-328, DEC-761); o iPhone ainda não tem a tela Preferências. Só no iPhone e só para o PR 266; o web foi revalidado neste PR. Confirmado pelo Guilherme em 2026-12-18.",
+      "componentes": [
+        "app-ios"
+      ]
     },
     {
       "rf": "RF-APP-NAV-010",
@@ -269,7 +281,10 @@
       ],
       "decisao": "DEC-800",
       "gatilho": "PR do iPhone com a tela Preferências (configuração do 01, DEC-761), na thread aberta em 2026-12-18 no segundo Mac",
-      "motivo": "O PR 334 levou \"Personalizar navegação\" para Preferências no protótipo aprovado da navegação (DIV-328, DEC-761); o iPhone ainda não tem a tela Preferências. Só no iPhone e só para o PR 266; o web foi revalidado neste PR. Confirmado pelo Guilherme em 2026-12-18."
+      "motivo": "O PR 334 levou \"Personalizar navegação\" para Preferências no protótipo aprovado da navegação (DIV-328, DEC-761); o iPhone ainda não tem a tela Preferências. Só no iPhone e só para o PR 266; o web foi revalidado neste PR. Confirmado pelo Guilherme em 2026-12-18.",
+      "componentes": [
+        "app-ios"
+      ]
     }
   ],
   "excecoes_aderencia": [
