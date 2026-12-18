@@ -94,7 +94,7 @@ test('[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-
     await main(page).getByRole('link', { name: /^Yogurt, plain, nonfat / }).first().click();
     await expect(main(page)).toContainText(`cadastrado por ${NAME}`);
     await expect(main(page)).toContainText('Contém leite');
-    await expect(main(page)).toContainText(/\b50\s*kcal/);
+    await expect(main(page)).toContainText(/Calorias\s*50 kcal/);
     await expect(main(page)).toContainText(MILK_WARNING);
   });
 
