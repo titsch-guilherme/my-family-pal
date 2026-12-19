@@ -35,6 +35,7 @@ enum HealthGlyph {
     static let pulse = "M3 12h4l2-6 4 12 2-6h6"
     static let copy = "M8 8h11v11H8zM5 16V5h11"
     static let skip = "M6 6l8 6-8 6zM18 6v12"
+    static let skipChip = "M5 5l9 7-9 7zM19 5v14"
     static let bell = "M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"
     static let wifiOff = "M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18"
     static let cable = "M6 3v18M6 5h10M16 5v6M14 11h4v3h-4z"

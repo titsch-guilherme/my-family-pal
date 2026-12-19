@@ -246,6 +246,8 @@ public struct SessionView: View {
             MfpChip(T.sessionRestChip(Fmt.clock(e.restSeconds)), action: {}) { MfpStrokeIcon(HealthGlyph.clock, size: 18) }
             MfpChip(T.sessionHistory, action: { model.sheet = .history }) { MfpStrokeIcon(HealthGlyph.chart, size: 18) }
             MfpChip(T.healthNote, action: {}) { MfpStrokeIcon(HealthGlyph.note, size: 18) }
+            // "Pular exercício" também nos chips, como o protótipo (RF-SAU-EXECUCAO-005 C04).
+            MfpChip(T.sessionSkipExercise, action: { model.skipExercise() }) { MfpStrokeIcon(HealthGlyph.skipChip, size: 18) }
         }
         .padding(.horizontal, MfpSpace.s4).padding(.top, 12).padding(.bottom, 4)
     }
