@@ -11,10 +11,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
-import android.media.AudioFocusRequest
 import android.media.AudioManager
-import android.media.MediaPlayer
-import android.net.Uri
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -29,6 +26,9 @@ import androidx.work.ForegroundInfo
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import com.myfamilypal.core.designsystem.sound.MfpRestSound
+import com.myfamilypal.core.navigation.RestSound
+import com.myfamilypal.core.navigation.RestSoundInUse
 import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.application.session.SessionUseCases
 import com.myfamilypal.feature.workouts.domain.session.RestAlerts
@@ -63,7 +63,8 @@ data class OngoingSession(
  * The session outside the screen on Android (RN-SAU-EXECUCAO-004/-005/-013, ADR-0039): a WorkManager worker promoted to
  * a `health` foreground service shows the persistent notification ("Treino em andamento" channel, silent) with the
  * system countdown and "Pular descanso" / "+15 s"; 3 s before the end it posts the "Descanso do treino" notification
- * and plays `rest-countdown.wav`. With the app in front the sound plays in the app. Always at the media volume, over the
+ * and plays the rest end sound of the account (`rest-countdown.wav`, Classic, or `rest-countdown-grave.wav`, Low:
+ * three pulses and the long final tone, 4 s, RF-SAU-EXECUCAO-014). With the app in front the sound plays in the app. Always at the media volume, over the
  * music (ducked, not stopped), unless the person turned it off. Without ACTIVITY_RECOGNITION there is no foreground service: the worker only posts the notifications.
  */
 class AndroidRestAlerts(private val context: Context) : RestAlerts {
@@ -157,27 +158,11 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
             )
         }
 
-        private fun sound(context: Context): Uri = Uri.parse("android.resource://${context.packageName}/${R.raw.rest_countdown}")
-
         /**
-         * rest-countdown.wav at the media volume, so it plays with the device in silent mode too (RN-SAU-EXECUCAO-013),
-         * with transient ducking focus: the music keeps playing.
+         * The rest end sound (design system, `MfpRestSound`) at the media volume, over the music. Without `which`, the
+         * sound of the account (RF-SAU-EXECUCAO-014).
          */
-        fun play(context: Context) {
-            val am = context.getSystemService(AudioManager::class.java) ?: return
-            val attrs = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
-            val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attrs).build()
-            am.requestAudioFocus(focus)
-            runCatching {
-                MediaPlayer().apply {
-                    setAudioAttributes(attrs)
-                    setDataSource(context, sound(context))
-                    setOnCompletionListener { it.release(); am.abandonAudioFocusRequest(focus) }
-                    prepare()
-                    start()
-                }
-            }.onFailure { am.abandonAudioFocusRequest(focus) }
-        }
+        fun play(context: Context, which: RestSound = RestSoundInUse.current) = MfpRestSound.play(context, low = which == RestSound.Low)
 
         /**
          * The end of the rest out of the app: the notification, which vibrates by its channel, and the sound. In silent

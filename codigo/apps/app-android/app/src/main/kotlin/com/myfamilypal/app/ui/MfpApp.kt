@@ -124,6 +124,9 @@ fun MfpApp(
     val unitsLanguage = com.myfamilypal.core.navigation.AppLanguage.ofSystem(androidx.compose.ui.platform.LocalConfiguration.current.locales[0].toLanguageTag())
     val unitsInUse = com.myfamilypal.core.navigation.UnitChoice.effective(preferences.preferences.units?.value, unitsLanguage)
     androidx.compose.runtime.SideEffect { com.myfamilypal.core.navigation.UnitsInUse.set(unitsInUse) }
+    // Rest end sound of the account, Classic when never chosen (RF-SAU-EXECUCAO-014).
+    val restSoundInUse = preferences.preferences.restSound?.value ?: com.myfamilypal.core.navigation.RestSound.Classic
+    androidx.compose.runtime.SideEffect { com.myfamilypal.core.navigation.RestSoundInUse.set(restSoundInUse) }
     val homeShortcuts = com.myfamilypal.core.navigation.HomeShortcuts.resolve(preferences.preferences.homeShortcuts?.value, order)
     val badges by MfpDestinationBadges.badges.collectAsStateWithLifecycle()
     var moreOpen by remember { mutableStateOf(false) }
