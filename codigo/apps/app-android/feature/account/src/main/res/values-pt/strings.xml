@@ -60,6 +60,12 @@
     <string name="profile_reauth_confirm">Entrar de novo</string>
     <string name="profile_error">Não foi possível concluir. Verifique a conexão e tente de novo.</string>
 
+    <string name="adult_danger_zone">Zona de perigo</string>
+    <string name="adult_delete_note">Apaga a sua conta e os seus dados. Não dá para desfazer.</string>
+
+    <string name="preferences_title">Preferências</string>
+    <string name="preferences_entry_meta_no_family">Idioma e unidades</string>
+
     <string name="password_or">ou</string>
     <string name="password_sign_in_with_email">Entrar com e-mail</string>
     <string name="password_no_account">Ainda não tem conta?</string>

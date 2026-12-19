@@ -1817,7 +1817,8 @@
       "cenario": "C01",
       "titulo": "Alterar alvo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-004",
@@ -1908,7 +1909,8 @@
       "cenario": "C03",
       "titulo": "Reativar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-005",
@@ -2224,7 +2226,8 @@
       "cenario": "C01",
       "titulo": "Correção",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-003",
@@ -2267,7 +2270,8 @@
       "cenario": "C01",
       "titulo": "Exclusão confirmada",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-004",

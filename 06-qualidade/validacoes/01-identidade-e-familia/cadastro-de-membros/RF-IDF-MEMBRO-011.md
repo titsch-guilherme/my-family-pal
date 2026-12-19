@@ -61,36 +61,47 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Padrão é o idioma do sistema | id-fam | — | N/A — o padrão é aplicado no cliente (idioma do aparelho ou do navegador); o serviço só guarda `null` | — | — | — |
 | C01 Padrão é o idioma do sistema | web | unitário (lógica, Vitest) | `codigo/apps/web-app/shell/tests/rf-idf-membro-011.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Padrão é o idioma do sistema | and | unidade (store de preferências e conversão) | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/LanguageAndUnitsTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Padrão é o idioma do sistema | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/LanguageAndUnitsTests.swift` | Local (swift test, macOS) | E4 | passou |
 | C02 Escolher o idioma no Android e no web | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Escolher o idioma no Android e no web | web | unitário (lógica, Vitest) | `codigo/pacotes/web-navigation/tests/units.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Escolher o idioma no Android e no web | web | mockado (tela com gateway em memória, jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Escolher o idioma no Android e no web | and | unidade (store de preferências e conversão) | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/LanguageAndUnitsTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Escolher o idioma no Android e no web | and | mockado (tela Compose com Robolectric, família em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Escolher o idioma no Android e no web | ios | — | N/A — no iPhone o idioma é escolhido nos Ajustes do sistema (C03, RN-IDF-MEMBRO-016) | — | E4 | — |
 | C03 Escolher o idioma no iPhone | id-fam | — | N/A — no iPhone a troca é nos Ajustes do sistema, sem o serviço (RN-IDF-MEMBRO-016) | — | — | — |
 | C03 Escolher o idioma no iPhone | web | — | N/A — no iPhone a troca é nos Ajustes do sistema; o web não tem esse caminho (RN-IDF-MEMBRO-016) | — | — | — |
+| C03 Escolher o idioma no iPhone | and | — | N/A — no iPhone a troca é nos Ajustes do sistema; o Android escolhe na tela Preferências (RN-IDF-MEMBRO-016) | — | — | — |
+| C03 Escolher o idioma no iPhone | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/LanguageAndUnitsTests.swift` | Local (swift test, macOS) | E4 | passou |
+| C03 Escolher o idioma no iPhone | ios | mockado (tela com gateway em memória, ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro011Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C03 Escolher o idioma no iPhone | ios | screenshot (swift-snapshot-testing no simulador, captura `preferencias` do roteiro) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilySnapshotTests.swift` | Local (xcodebuild, simulador iOS) | E4 | passou |
 | C04 Escolha vale nos outros aparelhos que não têm escolha própria | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/adr-0070-preferencias.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Escolha vale nos outros aparelhos que não têm escolha própria | web | unitário (lógica, Vitest) | `codigo/apps/web-app/shell/tests/rf-idf-membro-011.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Escolha vale nos outros aparelhos que não têm escolha própria | web | unitário (lógica, Vitest) | `codigo/pacotes/web-navigation/tests/units.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Escolha vale nos outros aparelhos que não têm escolha própria | and | unidade (store de preferências e conversão) | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/LanguageAndUnitsTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 Escolha vale nos outros aparelhos que não têm escolha própria | ios | — | N/A — no iPhone vale sempre o idioma do sistema (RN-IDF-MEMBRO-016); o app só envia à conta o idioma em uso (C03) | — | E4 | — |
 | C05 Voltar ao idioma do sistema | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Voltar ao idioma do sistema | web | unitário (lógica, Vitest) | `codigo/pacotes/web-navigation/tests/units.test.ts` | Local (Vitest) | E2 | passou |
 | C05 Voltar ao idioma do sistema | web | mockado (tela com gateway em memória, jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Voltar ao idioma do sistema | and | unidade (store de preferências e conversão) | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/LanguageAndUnitsTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 Voltar ao idioma do sistema | and | mockado (tela Compose com Robolectric, família em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 Voltar ao idioma do sistema | ios | — | N/A — no iPhone o app já segue o idioma do sistema; não há escolha própria para desfazer (RN-IDF-MEMBRO-016) | — | E4 | — |
 | C06 Assistente responde no idioma escolhido | id-fam | — | N/A — responder no idioma é do api-agente (camada `agente`) | — | — | — |
 | C06 Assistente responde no idioma escolhido | web | — | N/A — responder no idioma é do api-agente (camada `agente`) | — | — | — |
+| C06 Assistente responde no idioma escolhido | and | — | N/A — responder no idioma é do api-agente (camada `agente`) | — | — | — |
+| C06 Assistente responde no idioma escolhido | ios | — | N/A — responder no idioma é do api-agente (camada `agente`) | — | E4 | — |
 | C07 Dependente com conta vinculada escolhe o próprio idioma | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
 | C07 Dependente com conta vinculada escolhe o próprio idioma | web | unitário (lógica, Vitest) | `codigo/pacotes/web-navigation/tests/units.test.ts` | Local (Vitest) | E2 | passou |
 | C07 Dependente com conta vinculada escolhe o próprio idioma | web | mockado (tela com gateway em memória, jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) | E2 | passou |
+| C07 Dependente com conta vinculada escolhe o próprio idioma | and | mockado (tela Compose com Robolectric, família em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C07 Dependente com conta vinculada escolhe o próprio idioma | and | unidade (store de preferências e conversão) | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/LanguageAndUnitsTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C07 Dependente com conta vinculada escolhe o próprio idioma | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro011Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C07 Dependente com conta vinculada escolhe o próprio idioma | ios | mockado (tela com gateway em memória, ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro011Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C07 Dependente com conta vinculada escolhe o próprio idioma | ios | screenshot (swift-snapshot-testing no simulador, captura `preferencias-dependente` do roteiro) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilySnapshotTests.swift` | Local (xcodebuild, simulador iOS) | E4 | passou |
 | C08 Assistente muda o idioma a pedido | id-fam | unitário (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/adr-0082-idioma-e-unidades.test.ts` | Local (Vitest) | E1 | passou |
 | C08 Assistente muda o idioma a pedido | web | — | N/A — o pedido ao assistente passa pelo api-agente e pelo serviço; no web a tela só lê o resultado (C04) | — | — | — |
-| C01 Padrão é o idioma do sistema | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/LanguageAndUnitsTests.swift` | Local (swift test, macOS) | E3 | passou |
-| C03 Escolher o idioma no iPhone | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/LanguageAndUnitsTests.swift` | Local (swift test, macOS) | E3 | passou |
-| C07 Dependente com conta vinculada escolhe o próprio idioma | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro011Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Escolher o idioma no Android e no web | ios | — | N/A — no iPhone o idioma é escolhido nos Ajustes do sistema (C03, RN-IDF-MEMBRO-016) | — | — | — |
-| C03 Escolher o idioma no iPhone | ios | mockado (tela com gateway em memória, ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro011Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C03 Escolher o idioma no iPhone | ios | screenshot (swift-snapshot-testing no simulador, captura `preferencias` do roteiro) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilySnapshotTests.swift` | Local (xcodebuild, simulador iOS) | E3 | passou |
-| C04 Escolha vale nos outros aparelhos que não têm escolha própria | ios | — | N/A — no iPhone vale sempre o idioma do sistema (RN-IDF-MEMBRO-016); o app só envia à conta o idioma em uso (C03) | — | — | — |
-| C05 Voltar ao idioma do sistema | ios | — | N/A — no iPhone o app já segue o idioma do sistema; não há escolha própria para desfazer (RN-IDF-MEMBRO-016) | — | — | — |
-| C06 Assistente responde no idioma escolhido | ios | — | N/A — responder no idioma é do api-agente (camada `agente`) | — | — | — |
-| C07 Dependente com conta vinculada escolhe o próprio idioma | ios | mockado (tela com gateway em memória, ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfMembro011Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C07 Dependente com conta vinculada escolhe o próprio idioma | ios | screenshot (swift-snapshot-testing no simulador, captura `preferencias-dependente` do roteiro) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilySnapshotTests.swift` | Local (xcodebuild, simulador iOS) | E3 | passou |
-| C08 Assistente muda o idioma a pedido | ios | — | N/A — o pedido ao assistente passa pelo api-agente e pelo serviço; no iPhone o idioma é o do sistema | — | — | — |
+| C08 Assistente muda o idioma a pedido | and | — | N/A — o pedido ao assistente passa pelo api-agente e pelo serviço; no Android a tela só lê o resultado (C04) | — | — | — |
+| C08 Assistente muda o idioma a pedido | ios | — | N/A — o pedido ao assistente passa pelo api-agente e pelo serviço; no iPhone o idioma é o do sistema | — | E4 | — |
 
 ## 2. Execuções
 
@@ -100,7 +111,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-18 | 35aaf1313 | Local (Vitest, command-side 178 e query-side 97 testes) | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334) |
 | E2 | 2026-12-18 | `26da0dd4a` | Local (Vitest: web-app família, conta e shell; web-navigation) e capturas no Playwright (web) | passou | [PR 334](https://github.com/titsch-guilherme/my-family-pal/pull/334) |
-| E3 | 2026-12-18 | `d7a5edd51` | Local macOS: swift test e xcodebuild no simulador iPhone 18 Pro Max | passou | PR titsch-guilherme/my-family-pal#355; iPhone: swift test Core 112, Família 228 e Conta 30; capturas preferencias, preferencias-unidades, preferencias-unidades-granular, preferencias-dependente, membro-adulto e perfil-proprio, de 95,3% a 98,5%; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
+| E3 | 2026-12-18 | `f166f3090` | Local (JVM, Gradle) no Mac: testDebugUnitTest e testMockDebugUnitTest de todos os módulos, com as capturas do Roborazzi | passou | [PR 354](https://github.com/titsch-guilherme/my-family-pal/pull/354); Android de Preferências e da zona de perigo; JVM do Android: 2148 testes passando |
+| E4 | 2026-12-18 | `d7a5edd51` | Local macOS: swift test e xcodebuild no simulador iPhone 18 Pro Max | passou | PR titsch-guilherme/my-family-pal#355; iPhone: swift test Core 112, Família 228 e Conta 30; capturas preferencias, preferencias-unidades, preferencias-unidades-granular, preferencias-dependente, membro-adulto e perfil-proprio, de 95,3% a 98,5%; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 
 ## 3. RNF verificados junto
 

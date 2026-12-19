@@ -53,11 +53,11 @@ Registros: 56 de 65 RFs; a revalidar: 44.
 | RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | automatizado ⚠ revalidar (3 artefato(s)) | 13/13 | E7 2026-12-17 `2d8cd11` Local macOS: swift test e capturas no simulador (iOS): passou | [RF-IDF-MEMBRO-005.md](cadastro-de-membros/RF-IDF-MEMBRO-005.md) |
 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | automatizado ⚠ revalidar (2 artefato(s)) | 5/5 | E9 2026-12-17 `1b6c0ce` Local macOS: swift test (iOS): passou | [RF-IDF-MEMBRO-006.md](cadastro-de-membros/RF-IDF-MEMBRO-006.md) |
 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | automatizado ⚠ revalidar (2 artefato(s)) | 13/13 | E7 2026-12-17 `1b6c0ce` Local macOS: swift test (iOS): passou | [RF-IDF-MEMBRO-007.md](cadastro-de-membros/RF-IDF-MEMBRO-007.md) |
-| RF-IDF-MEMBRO-008 | Perfil de membro adulto | em andamento ⚠ revalidar (11 artefato(s)) | 17/19 | E9 2026-12-18 `20d2f11` Local macOS: swift test e xcodebuild no simulador iPhone 18 Pro Max: passou | [RF-IDF-MEMBRO-008.md](cadastro-de-membros/RF-IDF-MEMBRO-008.md) |
+| RF-IDF-MEMBRO-008 | Perfil de membro adulto | em andamento ⚠ revalidar (9 artefato(s)) | 16/18 | E9 2026-12-18 `f166f30` Local (JVM, Gradle) no Mac: testDebugUnitTest e testMockDebugUnitTest de todos os módulos, com as capturas do Roborazzi: passou | [RF-IDF-MEMBRO-008.md](cadastro-de-membros/RF-IDF-MEMBRO-008.md) |
 | RF-IDF-MEMBRO-009 | Editar nome de exibição | automatizado ⚠ revalidar (5 artefato(s)) | 13/13 | E5 2026-12-17 `2d8cd11` Local macOS: Vitest, swift test e capturas no simulador (iOS) e no Playwright (web): passou | [RF-IDF-MEMBRO-009.md](cadastro-de-membros/RF-IDF-MEMBRO-009.md) |
 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | automatizado ⚠ revalidar (4 artefato(s)) | 14/14 | E7 2026-12-17 `879c7c6` Local macOS: Vitest, swift test e capturas no simulador (iOS): passou | [RF-IDF-MEMBRO-010.md](cadastro-de-membros/RF-IDF-MEMBRO-010.md) |
-| RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | em andamento | 32/32 | E3 2026-12-18 `d7a5edd` Local macOS: swift test e xcodebuild no simulador iPhone 18 Pro Max: passou | [RF-IDF-MEMBRO-011.md](cadastro-de-membros/RF-IDF-MEMBRO-011.md) |
-| RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | em andamento | 29/29 | E3 2026-12-18 `d7a5edd` Local macOS: swift test e xcodebuild no simulador iPhone 18 Pro Max: passou | [RF-IDF-MEMBRO-012.md](cadastro-de-membros/RF-IDF-MEMBRO-012.md) |
+| RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | em andamento | 31/31 | E3 2026-12-18 `f166f30` Local (JVM, Gradle) no Mac: testDebugUnitTest e testMockDebugUnitTest de todos os módulos, com as capturas do Roborazzi: passou | [RF-IDF-MEMBRO-011.md](cadastro-de-membros/RF-IDF-MEMBRO-011.md) |
+| RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | em andamento | 27/27 | E3 2026-12-18 `f166f30` Local (JVM, Gradle) no Mac: testDebugUnitTest e testMockDebugUnitTest de todos os módulos, com as capturas do Roborazzi: passou | [RF-IDF-MEMBRO-012.md](cadastro-de-membros/RF-IDF-MEMBRO-012.md) |
 
 ### `convites`
 
@@ -105,7 +105,7 @@ Registros: 56 de 65 RFs; a revalidar: 44.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | automatizado ⚠ revalidar (4 artefato(s)) | 16/16 | E7 2026-12-17 `6d8a8cc` Local macOS: Vitest: passou | [RF-IDF-SOBRE-001.md](sobre-o-app/RF-IDF-SOBRE-001.md) |
+| RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | automatizado ⚠ revalidar (4 artefato(s)) | 17/17 | E9 2026-12-18 `0e533c2` Local macOS: Vitest e Chromium (capturar-web.cjs): passou | [RF-IDF-SOBRE-001.md](sobre-o-app/RF-IDF-SOBRE-001.md) |
 | RF-IDF-SOBRE-002 | Tela Sobre o app | automatizado ⚠ revalidar (2 artefato(s)) | 17/17 | E5 2026-12-17 `6d8a8cc` Local macOS: Vitest: passou | [RF-IDF-SOBRE-002.md](sobre-o-app/RF-IDF-SOBRE-002.md) |
 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | automatizado ⚠ revalidar (2 artefato(s)) | 31/31 | E5 2026-12-17 `6d8a8cc` Local macOS: Vitest: passou | [RF-IDF-SOBRE-003.md](sobre-o-app/RF-IDF-SOBRE-003.md) |
 | RF-IDF-SOBRE-004 | Licenças de código aberto | automatizado ⚠ revalidar (2 artefato(s)) | 19/19 | E5 2026-12-17 `6d8a8cc` Local macOS: Vitest: passou | [RF-IDF-SOBRE-004.md](sobre-o-app/RF-IDF-SOBRE-004.md) |
