@@ -512,7 +512,7 @@ Os quatro itens já cadastrados acima entram no round sem mudar de texto: `BL-AP
 | BL-SAU-PLANO-07 | **Arquivar e excluir plano** na tela de visão geral | `03-saude-e-exercicios` (`treinos`) | 6 |
 | BL-ALI-NAV-01 | **Diário como primeira aba** de Alimentação | `02-alimentacao` (navegação do módulo; `RF-APP-NAV-*`) | 7 |
 | BL-ALI-NAV-02 | **Deslizar para o lado** no Cardápio e no Diário (dia anterior e seguinte) | `02-alimentacao` (`cardapio-semanal`, `diario-alimentar`) | 7 |
-| BL-ALI-CARDAPIO-01 | **Avisos do Cardápio dispensáveis e empilhados:** cada aviso pode ser dispensado; vários avisos se empilham num só, que se expande ao tocar (como as notificações do Android); os avisos que o guia assistido substitui deixam de aparecer | `02-alimentacao` (`cardapio-semanal`) | 7 e 8 |
+| BL-ALI-CARDAPIO-02 | **Avisos do Cardápio dispensáveis e empilhados:** cada aviso pode ser dispensado; vários avisos se empilham num só, que se expande ao tocar (como as notificações do Android); os avisos que o guia assistido substitui deixam de aparecer | `02-alimentacao` (`cardapio-semanal`) | 7 e 8 |
 | BL-ALI-GUIA-01 | **Guia assistido de primeiro uso do cardápio:** passos para o cardápio sair consistente (meta calculada para cada adulto; pelo menos 2 ou 3 receitas por refeição: café da manhã, almoço e lanche), com o progresso de cada passo. Componente reutilizável pelo `BL-INI-GUIA-01` | `02-alimentacao` (`cardapio-semanal`), componente no design system | 8 |
 | BL-INI-GUIA-01 | **Guia introdutório no Início**, por módulo: Alimentação (cardápio, receita, alimento, primeira refeição no diário) e Saúde (criar plano, criar treino, criar objetivo, registrar progresso), reutilizando o guia do `BL-ALI-GUIA-01`. Relaciona-se com os primeiros passos de `RF-INI-*` | `07-inicio` | 8 |
 | BL-APP-MARCA-01 | **Novo logo do app** sem o "F", só com a `mfp-brand-art` (ícone dos apps, favicon, landing) | `05-design` (marca), ADR de marca se mudar o ícone das lojas | 9 |
@@ -534,8 +534,8 @@ Ordem pensada para cada lote sair num release próprio e para não disputar o Ma
 | 4 | `BL-IDF-PERFIL-01`, `BL-IDF-UNIDADES-01`, `BL-IDF-IDIOMA-01` | uma rodada do módulo 01 (tela do membro) → web → Android → iOS | — (unidades toca 02 e 03 na apresentação) |
 | 5 | `BL-SAU-EXERCICIO-01`, `-02`, `BL-SAU-PLANO-04`, `-05`, `-06`, `-08`, `BL-SAU-EXECUCAO-01` | rodada do módulo 03 (ajustes de tela) → web → Android → iOS | — |
 | 6 | `BL-SAU-PLANO-01`, `-02`, `-03`, `-07` | rodada do módulo 03 (planos e catálogo, contratos) → serviço → web → Android → iOS | lote 5 |
-| 7 | `BL-ALI-NAV-01`, `BL-ALI-NAV-02`, parte de empilhar e dispensar do `BL-ALI-CARDAPIO-01` | rodada do módulo 02 → plataformas | Cardápio na `main` (PR 135) |
-| 8 | `BL-ALI-GUIA-01`, `BL-INI-GUIA-01`, resto do `BL-ALI-CARDAPIO-01` | design do guia → rodadas 02 e 07 → plataformas | lotes 3 e 7 |
+| 7 | `BL-ALI-NAV-01`, `BL-ALI-NAV-02`, parte de empilhar e dispensar do `BL-ALI-CARDAPIO-02` | rodada do módulo 02 → plataformas | Cardápio na `main` (PR 135) |
+| 8 | `BL-ALI-GUIA-01`, `BL-INI-GUIA-01`, resto do `BL-ALI-CARDAPIO-02` | design do guia → rodadas 02 e 07 → plataformas | lotes 3 e 7 |
 | 9 | `BL-APP-MARCA-01`, `BL-APP-MARCA-02`, `BL-INI-LAYOUT-01` | design da marca (aprovação) → ícones nas lojas e apps → layout do Início | — (pode adiantar o design) |
 
 ## Módulos aprovados depois da Fase 0 (revisão geral, 2026-12-13)
