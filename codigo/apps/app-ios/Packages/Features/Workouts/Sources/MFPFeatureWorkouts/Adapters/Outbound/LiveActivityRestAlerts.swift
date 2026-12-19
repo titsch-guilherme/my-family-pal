@@ -1,4 +1,5 @@
 import Foundation
+import MFPNavigation
 import MFPNotifications
 
 // Avisos fora do app durante a sessão (ADR-0039, DEC-024/026): Live Activity com o exercício, a série e a contagem do
@@ -15,8 +16,8 @@ public protocol SessionActivityPresenting: Sendable {
 public actor LiveActivityRestAlerts: RestAlerts {
     /// Id do aviso do fim do descanso (um por vez).
     public static let restAlertId = "workouts.rest-end"
-    /// Som de contagem (05-design/design-system/sons/rest-countdown.wav, copiado para o app).
-    public static let sound = "rest-countdown.wav"
+    /// Som do fim do descanso da conta (05-design/design-system/sons, copiados para o app; RF-SAU-EXECUCAO-014).
+    public static var sound: String { RestSoundInUse.shared.sound.fileName }
     /// Antecedência do aviso: os três pulsos dos últimos 3 s (RN-SAU-EXECUCAO-005).
     public static let lead: TimeInterval = 3
 

@@ -116,6 +116,29 @@ public final class UnitsInUse: @unchecked Sendable {
     }
 }
 
+/// Rest end sound of the account (RF-SAU-EXECUCAO-014, RN-SAU-EXECUCAO-013); `nil` is the default, Classic. An unknown
+/// value (a newer app wrote it) reads as Classic, never as a failed read.
+public enum RestSound: String, Codable, CaseIterable, Sendable {
+    case classic, low
+
+    public init(from decoder: Decoder) throws {
+        self = RestSound(rawValue: try decoder.singleValueContainer().decode(String.self)) ?? .classic
+    }
+
+    /// The file of each sound in the app bundle (05-design/design-system/sons).
+    public var fileName: String { self == .low ? "rest-countdown-grave.wav" : "rest-countdown.wav" }
+}
+
+/// The rest end sound in use now (the account's choice, else Classic). The app keeps it current; tests set it.
+public final class RestSoundInUse: @unchecked Sendable {
+    public nonisolated(unsafe) static let shared = RestSoundInUse()
+    private let lock = NSLock()
+    private var stored: RestSound = .classic
+
+    public var sound: RestSound { lock.withLock { stored } }
+    public func set(_ sound: RestSound) { lock.withLock { stored = sound } }
+}
+
 public struct MemberPreferences: Codable, Equatable, Sendable {
     /// Destination ids (`nutrition`), Home left out; `nil` value = default order.
     public var navigationOrder: Timed<[String]?>?
@@ -126,15 +149,17 @@ public struct MemberPreferences: Codable, Equatable, Sendable {
     public var language: Timed<AppLanguage?>?
     /// Units of the account (RF-IDF-MEMBRO-012); `nil` value = the default of the language.
     public var units: Timed<UnitChoice?>?
+    /// Rest end sound of the account (RF-SAU-EXECUCAO-014); `nil` value = Classic.
+    public var restSound: Timed<RestSound?>?
     /// Dismissed notice keys (`failed-invite:<id>`, `draft-menu:<menuId>`, `no-menu:<weekStart>`).
     public var dismissedNotices: [DismissedNotice]
 
     public init(navigationOrder: Timed<[String]?>? = nil, homeShortcuts: Timed<[String]?>? = nil,
                 firstStepsDismissed: Timed<Bool>? = nil, language: Timed<AppLanguage?>? = nil, units: Timed<UnitChoice?>? = nil,
-                dismissedNotices: [DismissedNotice] = []) {
+                restSound: Timed<RestSound?>? = nil, dismissedNotices: [DismissedNotice] = []) {
         self.navigationOrder = navigationOrder; self.homeShortcuts = homeShortcuts
         self.firstStepsDismissed = firstStepsDismissed; self.language = language; self.units = units
-        self.dismissedNotices = dismissedNotices
+        self.restSound = restSound; self.dismissedNotices = dismissedNotices
     }
 
     public func isDismissed(_ key: String) -> Bool { dismissedNotices.contains { $0.key == key } }
@@ -151,13 +176,13 @@ public struct MemberPreferences: Codable, Equatable, Sendable {
                                  homeShortcuts: newer(homeShortcuts, update.homeShortcuts),
                                  firstStepsDismissed: newer(firstStepsDismissed, update.firstStepsDismissed),
                                  language: newer(language, update.language), units: newer(units, update.units),
-                                 dismissedNotices: dismissed)
+                                 restSound: newer(restSound, update.restSound), dismissedNotices: dismissed)
     }
 
     /// These preferences as an update (each field with its own time).
     var asUpdate: PreferencesUpdate {
         PreferencesUpdate(navigationOrder: navigationOrder, homeShortcuts: homeShortcuts, firstStepsDismissed: firstStepsDismissed,
-                          language: language, units: units, notices: dismissedNotices.map { NoticeChange(key: $0.key, dismissed: true, updatedAt: $0.dismissedAt) })
+                          language: language, units: units, restSound: restSound, notices: dismissedNotices.map { NoticeChange(key: $0.key, dismissed: true, updatedAt: $0.dismissedAt) })
     }
 }
 
@@ -174,13 +199,15 @@ public struct PreferencesUpdate: Codable, Equatable, Sendable {
     public var firstStepsDismissed: Timed<Bool>?
     public var language: Timed<AppLanguage?>?
     public var units: Timed<UnitChoice?>?
+    public var restSound: Timed<RestSound?>?
     public var notices: [NoticeChange]
 
     public init(navigationOrder: Timed<[String]?>? = nil, homeShortcuts: Timed<[String]?>? = nil,
                 firstStepsDismissed: Timed<Bool>? = nil, language: Timed<AppLanguage?>? = nil, units: Timed<UnitChoice?>? = nil,
-                notices: [NoticeChange] = []) {
+                restSound: Timed<RestSound?>? = nil, notices: [NoticeChange] = []) {
         self.navigationOrder = navigationOrder; self.homeShortcuts = homeShortcuts
-        self.firstStepsDismissed = firstStepsDismissed; self.language = language; self.units = units; self.notices = notices
+        self.firstStepsDismissed = firstStepsDismissed; self.language = language; self.units = units
+        self.restSound = restSound; self.notices = notices
     }
 
     /// The later update wins per field and per notice key.
@@ -191,7 +218,7 @@ public struct PreferencesUpdate: Codable, Equatable, Sendable {
                                  homeShortcuts: later.homeShortcuts ?? homeShortcuts,
                                  firstStepsDismissed: later.firstStepsDismissed ?? firstStepsDismissed,
                                  language: later.language ?? language, units: later.units ?? units,
-                                 notices: notices)
+                                 restSound: later.restSound ?? restSound, notices: notices)
     }
 }
 
@@ -288,7 +315,7 @@ public final class MemberPreferencesStore {
     @discardableResult
     public func update(navigationOrder: Change<[String]?> = .keep, homeShortcuts: Change<[String]?> = .keep,
                        firstStepsDismissed: Bool? = nil, language: Change<AppLanguage?> = .keep, units: Change<UnitChoice?> = .keep,
-                       dismissNotice: String? = nil, restoreNotice: String? = nil) -> Task<Void, Never> {
+                       restSound: Change<RestSound?> = .keep, dismissNotice: String? = nil, restoreNotice: String? = nil) -> Task<Void, Never> {
         let at = isoFractional.format(now())
         var update = PreferencesUpdate()
         if case .set(let value) = navigationOrder { update.navigationOrder = Timed(value, at: at) }
@@ -296,6 +323,7 @@ public final class MemberPreferencesStore {
         if let firstStepsDismissed { update.firstStepsDismissed = Timed(firstStepsDismissed, at: at) }
         if case .set(let value) = language { update.language = Timed(value, at: at) }
         if case .set(let value) = units { update.units = Timed(value, at: at) }
+        if case .set(let value) = restSound { update.restSound = Timed(value, at: at) }
         if let dismissNotice { update.notices.append(NoticeChange(key: dismissNotice, dismissed: true, updatedAt: at)) }
         if let restoreNotice { update.notices.append(NoticeChange(key: restoreNotice, dismissed: false, updatedAt: at)) }
         queued = queued.map { $0.plus(update) } ?? update

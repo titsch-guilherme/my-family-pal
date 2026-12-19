@@ -188,8 +188,10 @@ targets:
       - MyFamilyPal
       # App icon: light, dark and tinted, exported from 05-design/marca/logotipo (ADR-0080).
       - Resources/Assets.xcassets
-      # Rest countdown sound at the end of the rest (ADR-0039), from the design system's single source.
+      # The two rest end sounds (ADR-0039, RF-SAU-EXECUCAO-014), from the design system's single source.
       - path: ../../../05-design/design-system/sons/rest-countdown.wav
+        buildPhase: resources
+      - path: ../../../05-design/design-system/sons/rest-countdown-grave.wav
         buildPhase: resources
     dependencies:
       - { package: Firebase, product: FirebaseCrashlytics }
@@ -262,8 +264,10 @@ targets:
       - MyFamilyPalMock
       # App icon: light, dark and tinted, exported from 05-design/marca/logotipo (ADR-0080).
       - Resources/Assets.xcassets
-      # Rest countdown sound at the end of the rest (ADR-0039), from the design system's single source.
+      # The two rest end sounds (ADR-0039, RF-SAU-EXECUCAO-014), from the design system's single source.
       - path: ../../../05-design/design-system/sons/rest-countdown.wav
+        buildPhase: resources
+      - path: ../../../05-design/design-system/sons/rest-countdown-grave.wav
         buildPhase: resources
     preBuildScripts:
       # Bundle id and environment come from the configuration, not the target: `-scheme MyFamilyPal-Mock -configuration Prod`

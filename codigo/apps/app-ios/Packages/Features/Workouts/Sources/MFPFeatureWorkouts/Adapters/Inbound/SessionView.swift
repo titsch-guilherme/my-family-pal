@@ -295,8 +295,8 @@ public struct SessionView: View {
                              accessibilityText: remaining == 0 ? T.sessionRestDone : T.sessionRestTimer(remaining))
                     // Contagem sonora dos últimos 3 s com o app aberto (ADR-0039; fora do app, o aviso local toca o som).
                     .onChange(of: remaining) { old, v in
-                        if v == 3 { RestSound.play() }
-                        if RestCues.finished(from: old, to: v) { RestSound.vibrate() }
+                        if v == 3 { RestSoundPlayer.play() }
+                        if RestCues.finished(from: old, to: v) { RestSoundPlayer.vibrate() }
                     }
             }
             HStack(spacing: 10) {
