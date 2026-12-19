@@ -5,7 +5,7 @@
   "gerado_em": "2026-12-18T19:23:05",
   "exportado_em": "2026-12-19T00:21:16Z",
   "revisor": "Guilherme",
-  "comentario_geral": "Aprovado por mensagem na thread do projeto em 2026-12-19 00:21 UTC (\"Aprivado\"), em resposta ao pedido de aprovação com três recomendações, aplicadas antes desta rodada: inativar as cópias novas de 8 nomes repetidos, \"por lado\" só na biblioteca, reativar side-bridge e side-jackknife (DEC-646).",
+  "comentario_geral": "Aprovado por mensagem na thread do projeto em 2026-12-19 00:21 UTC (\"Aprivado\"), em resposta ao pedido de aprovação com três recomendações, aplicadas antes desta rodada: inativar as cópias novas de 8 nomes repetidos, \"por lado\" só na biblioteca, reativar side-bridge e side-jackknife (DEC-646). O README do catálogo de exercícios ganhou depois a linha que registra essas três decisões; o hash do artefato é o do README com ela.",
   "itens": {
     "CAP:exercicios": {
       "decisao": "aprovado",
@@ -18,7 +18,7 @@
     "ART:catalogo-de-exercicios": {
       "decisao": "aprovado",
       "feedback": "",
-      "hash": "6d15551e8a44f33c",
+      "hash": "45494cdfa66a3686",
       "tipo": "ART",
       "id": "ART-EXERCICIOS",
       "titulo": "Catálogo base de exercícios"

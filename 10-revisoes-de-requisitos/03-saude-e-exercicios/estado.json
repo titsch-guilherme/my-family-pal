@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-18T19:23:23",
+  "atualizado": "2026-12-18T19:24:47",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -2669,7 +2669,7 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
-          "hash": "6d15551e8a44f33c"
+          "hash": "45494cdfa66a3686"
         }
       ],
       "decisao": "aprovado",
@@ -2677,7 +2677,7 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6d15551e8a44f33c"
+      "hash": "45494cdfa66a3686"
     },
     "FLUXO:saude-e-exercicios/01-montar-plano": {
       "tipo": "FLUXO",
@@ -5051,13 +5051,13 @@
       "rodada": "2026-12-18-r27",
       "gerada_em": "2026-12-18T19:23:05",
       "itens": 181,
-      "registrada_em": "2026-12-18T19:23:23",
+      "registrada_em": "2026-12-18T19:24:47",
       "revisor": "Guilherme",
       "aprovados": 4,
       "rejeitados": 0,
       "pendentes": 0,
       "propagado": {
-        "em": "2026-12-18T19:23:23",
+        "em": "2026-12-18T19:24:47",
         "confirmado_por": "Guilherme, thread do módulo 03 no projeto, 2026-12-19 00:21 UTC: \"Aprivado\""
       }
     }
