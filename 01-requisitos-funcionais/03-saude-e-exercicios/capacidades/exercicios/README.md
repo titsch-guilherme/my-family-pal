@@ -29,6 +29,7 @@ Membro adulto e administrador (buscam, criam personalizados, veem o próprio his
 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | derivado | aprovado |
 | RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | pedido (2026-12-09; referência: botão de gráfico na execução); (decidido em 2026-12-09, SAU-P-18) | aprovado |
 | RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | pedido (2026-12-09; referência: "Records" no resumo); (decidido em 2026-12-09, SAU-P-21) | aprovado |
+| RF-SAU-EXERCICIO-007 | Vídeo de execução do exercício (link do YouTube da família) | pedido de 2026-12-15 (TRE-14) | proposto |
 
 ## Documentos
 

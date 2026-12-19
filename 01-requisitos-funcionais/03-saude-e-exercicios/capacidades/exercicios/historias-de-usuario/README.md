@@ -14,7 +14,7 @@ Histórico e recordes são dado de saúde: `02-requisitos-nao-funcionais/01-sist
 
 **Como** membro adulto, **quero** buscar exercícios por nome e filtrar por grupo muscular e equipamento, **para** montar e ajustar meus treinos rápido.
 
-- Origem: pedido (2026-12-09). Regras: `RN-SAU-EXERCICIO-001`, `-002`, `-004`. Fluxo: `FL-SAU-EXERCICIO-01`.
+- Origem: pedido (2026-12-09); pedido de 2026-12-15 (primeira rodada de feedbacks, EXR-01: filtros recolhidos). Regras: `RN-SAU-EXERCICIO-001`, `-002`, `-004`. Fluxo: `FL-SAU-EXERCICIO-01`.
 
 ```gherkin
 Cenário: Buscar por nome
@@ -44,6 +44,13 @@ Cenário: Escolher vários para o treino
 Cenário: Buscar com erro de digitação
   Quando o usuário digita "agachameto", com uma letra a menos
   Então vê os exercícios de agachamento, com "Agachamento livre" entre os três primeiros
+
+Cenário: Filtros recolhidos (pedido de 2026-12-15, EXR-01)
+  Quando o usuário abre "Adicionar exercício"
+  Então os filtros ficam recolhidos atrás do botão "Filtros", ao lado da busca
+  E tocar nele abre os grupos musculares e os equipamentos
+  E, fechados, só os filtros escolhidos aparecem abaixo da busca, cada um como um Chip com "×" para tirá-lo
+  E o botão mostra quantos filtros estão ativos, como em "Filtros, 2 ativos"
 ```
 
 **Casos de teste**
@@ -56,6 +63,7 @@ Cenário: Buscar com erro de digitação
 | C04 Nada encontrado | — | and, ios, web | and, ios, web | and, ios, web |
 | C05 Escolher vários para o treino | — | and, ios, web | — | and, ios, web |
 | C06 Buscar com erro de digitação | sau | and, ios, web | — | — |
+| C07 Filtros recolhidos | — | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-SAU-EXERCICIO-002 — Ver exercício
 
@@ -85,7 +93,7 @@ Cenário: Atalho para o histórico
 
 **Como** membro adulto, **quero** criar um exercício que não está na biblioteca, **para** registrar o que faço de verdade.
 
-- Origem: pedido (2026-12-09). Regras: `RN-SAU-EXERCICIO-002`, `-003`.
+- Origem: pedido (2026-12-09); pedido de 2026-12-15 (primeira rodada de feedbacks, EXR-02: atalho na busca). Regras: `RN-SAU-EXERCICIO-002`, `-003`.
 
 ```gherkin
 Cenário: Criar
@@ -99,6 +107,11 @@ Cenário: Campos mínimos
 Cenário: Sem grupo muscular
   Quando o usuário não informa grupo muscular
   Então o exercício é salvo e não aparece no mapa muscular do resumo
+
+Cenário: Atalho na busca (pedido de 2026-12-15, EXR-02)
+  Dado que o usuário está em "Adicionar exercício"
+  Então ao lado do botão "Filtros" há o botão "Criar exercício da família", com a dica "Não achou? Crie um exercício da família."
+  E tocar nele abre a criação com o texto da busca já como nome
 ```
 
 **Casos de teste**
@@ -108,6 +121,7 @@ Cenário: Sem grupo muscular
 | C01 Criar | agente, sau | and, ios, web | — | and, ios, web |
 | C02 Campos mínimos | sau | and, ios, web | — | and, ios, web |
 | C03 Sem grupo muscular | — | and, ios, web | and, ios, web | and, ios, web |
+| C04 Atalho na busca | — | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-SAU-EXERCICIO-004 — Editar e excluir exercício personalizado
 
@@ -199,3 +213,49 @@ Cenário: Primeira vez não é recorde
 | C02 Lista de recordes | sau | and, ios, web | and, ios, web | and, ios, web |
 | C03 Primeira vez não é recorde | sau | and, ios, web | and, ios, web | and, ios, web |
 
+
+### RF-SAU-EXERCICIO-007 — Vídeo de execução do exercício
+
+**Como** membro adulto, **quero** guardar no exercício o link de um vídeo do YouTube que mostra a execução, **para** a família revê-lo na hora de treinar.
+
+- Origem: pedido de 2026-12-15 (primeira rodada de feedbacks, TRE-14; decidido: vale para os exercícios da base e os da família, e o link só é visto e editado pela família). Regras: `RN-SAU-EXERCICIO-003`, `-009`.
+
+```gherkin
+Cenário: Adicionar o vídeo
+  Quando "Guilherme" abre "Pullover com halter" e escolhe "Adicionar vídeo"
+  E cola "https://youtu.be/abc123XYZ_0"
+  Então o detalhe mostra "Vídeo da família" com o link e quem o adicionou
+
+Cenário: Só a família vê
+  Dado que a família do Guilherme guardou um vídeo no "Pullover com halter", que é um exercício da base
+  Então outra família que abre o mesmo exercício não vê o vídeo
+
+Cenário: Link que não é do YouTube
+  Quando o usuário cola "https://example.com/video"
+  Então o app diz "Use um link do YouTube." e nada é salvo
+
+Cenário: Abrir o vídeo
+  Quando o usuário toca em "Ver vídeo"
+  Então o vídeo abre no app do YouTube ou no navegador, fora do app
+  E o app não carrega nada do YouTube antes do toque (RNF-PRIV-004)
+
+Cenário: Trocar ou tirar o vídeo
+  Quando um adulto da família escolhe "Trocar vídeo" ou "Tirar vídeo"
+  Então o link muda ou some para toda a família
+
+Cenário: Na execução
+  Dado que o exercício tem vídeo da família
+  Quando o usuário toca no nome do exercício durante o treino
+  Então o detalhe do exercício abre com "Ver vídeo", e os relógios continuam (RF-SAU-EXERCICIO-002)
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Adicionar o vídeo | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Só a família vê | sau | — | — | — |
+| C03 Link que não é do YouTube | sau | and, ios, web | — | — |
+| C04 Abrir o vídeo | — | and, ios, web | — | — |
+| C05 Trocar ou tirar o vídeo | sau | and, ios, web | — | and, ios, web |
+| C06 Na execução | — | and, ios, web | — | — |

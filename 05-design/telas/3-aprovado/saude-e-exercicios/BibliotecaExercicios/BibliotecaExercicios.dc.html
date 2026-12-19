@@ -42,6 +42,14 @@
 .bl-rec { padding: 10px 12px; border-radius: var(--mfp-radius-md); background: var(--mfp-accent-bg); color: var(--mfp-accent-fg); }
 .bl-rec dt { font: 500 12px/1.3 var(--mfp-font-sans); }
 .bl-rec dd { margin: 2px 0 0; font: 600 18px/1.2 var(--mfp-font-display); }
+.bl-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bl-tools__hint { flex-basis: 100%; margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.bl-count { min-width: 22px; justify-content: center; }
+.bl-panel { display: flex; flex-direction: column; gap: var(--mfp-space-4); padding-bottom: var(--mfp-space-2); }
+.bl-panel .bl-chips { flex-wrap: wrap; overflow-x: visible; }
+.bl-video { display: flex; flex-direction: column; gap: 8px; }
+.bl-video__link { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); overflow-wrap: anywhere; }
+.bl-video__row { display: flex; flex-wrap: wrap; gap: 8px; }
 .bl-rec small { display: block; font: 400 12px/1.3 var(--mfp-font-sans); }
 
 </style>
@@ -75,12 +83,16 @@
       <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
         <sc-if value="{{isList}}">
           <div class="mfp-field mfp-field--leading"><label class="mfp-visually-hidden" for="q">{{tx.search}}</label><div class="mfp-field__control"><span class="mfp-field__leading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3"></path></svg></span><input class="mfp-field__input" id="q" type="search" value="{{query}}" placeholder="{{tx.placeholder}}"></div></div>
-          <div class="bl-chips" role="group" aria-label="{{tx.byMuscle}}">
-            <sc-for list="{{groups}}" as="g"><a class="mfp-chip" href="{{g.href}}" aria-pressed="{{g.pressed}}"><svg class="mfp-chip__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>{{g.label}}</a></sc-for>
+          <div class="bl-tools">
+            <a class="mfp-button mfp-button--outline mfp-button--sm" href="{{filtersHref}}" aria-label="{{filtersAria}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>{{tx.filters}}<sc-if value="{{activeCount}}"><span class="mfp-badge mfp-badge--module-saude bl-count" aria-hidden="true">{{activeCount}}</span></sc-if></a>
+            <sc-if value="{{showCreate}}"><a class="mfp-button mfp-button--text mfp-button--sm" href="{{createHref}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{tx.create}}</a></sc-if>
           </div>
-          <div class="bl-chips" role="group" aria-label="{{tx.byEquipment}}">
-            <sc-for list="{{equip}}" as="g"><a class="mfp-chip" href="{{g.href}}" aria-pressed="{{g.pressed}}"><svg class="mfp-chip__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>{{g.label}}</a></sc-for>
+          <sc-if value="{{showCreate}}"><p class="bl-tools__hint" style="margin-top:calc(-1 * var(--mfp-space-3))">{{tx.createHint}}</p></sc-if>
+          <sc-if value="{{activeCount}}">
+          <div class="bl-chips" role="group" aria-label="{{tx.active}}">
+            <sc-for list="{{active}}" as="a"><a class="mfp-chip mfp-chip--removable" href="{{a.href}}" aria-label="{{a.aria}}">{{a.label}}<span class="mfp-chip__remove" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7 7 17"></path></svg></span></a></sc-for>
           </div>
+          </sc-if>
           <sc-if value="{{isSwap}}"><p class="mfp-text-overline mfp-text-secondary" style="margin:0">Mesmos músculos · costas</p></sc-if>
           <sc-if value="{{isRecent}}"><p class="mfp-text-overline mfp-text-secondary" style="margin:0">{{tx.recent}}</p></sc-if>
           <sc-if value="{{hasResults}}">
@@ -105,6 +117,18 @@
           <div class="bl-split">
             <div style="display:flex;flex-direction:column;gap:var(--mfp-space-4)">
               <div class="bl-hero" role="img" aria-label="Ilustração do exercício (a definir pela curadoria, ilustração própria)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"></path></svg></div>
+              <section class="mfp-card bl-video" aria-labelledby="vd-t">
+                <h2 class="mfp-card__title" id="vd-t">Vídeo da família</h2>
+                <sc-if value="{{hasVideo}}">
+                  <p class="bl-video__link">youtu.be/abc123XYZ_0 · adicionado por Guilherme em 15 de dez.</p>
+                  <div class="bl-video__row"><a class="mfp-button mfp-button--primary mfp-button--sm" href="{{detailHref}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>Ver vídeo</a><a class="mfp-button mfp-button--outline mfp-button--sm" href="{{addVideoHref}}">Trocar vídeo</a><a class="mfp-button mfp-button--text mfp-button--sm" href="{{detailHref}}">Tirar vídeo</a></div>
+                  <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Abre no YouTube, fora do app. Só a sua família vê este link.</p>
+                </sc-if>
+                <sc-if value="{{noVideo}}">
+                  <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Guarde o link de um vídeo do YouTube que mostra a execução. Só a sua família vê.</p>
+                  <div class="bl-video__row"><a class="mfp-button mfp-button--outline mfp-button--sm" href="{{addVideoHref}}">Adicionar vídeo</a></div>
+                </sc-if>
+              </section>
               <dl class="bl-facts"><dt>Equipamento</dt><dd>Halteres em par (carga por halter)</dd><dt>Registro</dt><dd>Carga e repetições</dd><dt>Origem</dt><dd>Biblioteca do My Family Pal</dd></dl>
               <div style="display:flex;flex-direction:column;gap:6px"><a class="mfp-button mfp-button--outline" href="{{createHref}}">Duplicar como exercício da família</a><p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Exercícios da biblioteca não podem ser editados nem excluídos. A cópia fica com o selo “Da família” e pode ser ajustada.</p></div>
               <section class="mfp-card" aria-labelledby="ls-t"><h2 class="mfp-card__title" id="ls-t">Sua última vez</h2><p class="mfp-text-body-sm" style="margin:6px 0 0">2 de dezembro · 14 kg × 12, 12, 12 e 10 por halter</p><p class="mfp-text-body-sm mfp-text-secondary" style="margin:2px 0 0">1RM estimado: 19,5 kg</p><a class="mfp-button mfp-button--outline mfp-button--sm" style="margin-top:10px" href="{{historyHref}}">Ver histórico</a></section>
@@ -190,6 +214,31 @@
       </sc-if>
     </div>
    </div>
+    <sc-if value="{{isFilters}}">
+      <div class="mfp-scrim mfp-scrim--contained"></div>
+      <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="fp-t">
+        <span class="mfp-sheet__handle" aria-hidden="true"></span>
+        <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="fp-t">Filtros</h2><a class="mfp-icon-button" href="{{closeFiltersHref}}" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
+        <div class="bl-panel">
+          <div><p class="mfp-field__label" style="margin:0 0 8px">Grupo muscular</p>
+          <div class="bl-chips" role="group" aria-label="{{tx.byMuscle}}"><sc-for list="{{groups}}" as="g"><a class="mfp-chip" href="{{g.href}}" aria-pressed="{{g.pressed}}"><svg class="mfp-chip__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>{{g.label}}</a></sc-for></div></div>
+          <div><p class="mfp-field__label" style="margin:0 0 8px">Equipamento</p>
+          <div class="bl-chips" role="group" aria-label="{{tx.byEquipment}}"><sc-for list="{{equip}}" as="g"><a class="mfp-chip" href="{{g.href}}" aria-pressed="{{g.pressed}}"><svg class="mfp-chip__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>{{g.label}}</a></sc-for></div></div>
+          <div class="bl-video__row"><a class="mfp-button mfp-button--primary mfp-button--lg" style="flex:1" href="{{closeFiltersHref}}">Ver 12 exercícios</a><a class="mfp-button mfp-button--text" href="{{clearFiltersHref}}">Limpar</a></div>
+        </div>
+      </section>
+    </sc-if>
+    <sc-if value="{{isAddVideo}}">
+      <div class="mfp-scrim mfp-scrim--contained"></div>
+      <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="av-t">
+        <span class="mfp-sheet__handle" aria-hidden="true"></span>
+        <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="av-t">Vídeo de execução</h2><a class="mfp-icon-button" href="{{detailHref}}" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
+        <div class="bl-panel">
+          <div class="{{videoFieldClass}}"><label class="mfp-field__label" for="vurl">Link do YouTube</label><input class="mfp-field__input" id="vurl" type="url" inputmode="url" value="{{videoValue}}" placeholder="https://youtu.be/…" aria-describedby="vurl-h vurl-e"><p class="mfp-field__help" id="vurl-h">Só a sua família vê. O vídeo abre no YouTube, fora do app.</p><p class="mfp-field__error" id="vurl-e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg>Use um link do YouTube.</p></div>
+          <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{saveVideoHref}}">Salvar</a>
+        </div>
+      </section>
+    </sc-if>
   </div>
   <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
     <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo · rascunho</p><sc-if value="{{tbc}}"><span class="proto-tbc">Decidido: {{tbc}}</span></sc-if></div>
@@ -238,7 +287,11 @@ class Component extends DCLogic {
       ['criar', 'Criar exercício da família (RF-SAU-EXERCICIO-003)'],
       ['detalhe', 'Detalhe do exercício; base pode ser duplicado como exercício da família (RF-SAU-EXERCICIO-002, -004)'],
       ['historico', 'Histórico, 1RM estimado e recordes (RF-SAU-EXERCICIO-005, -006)'],
-      ['historicoMembro', 'Histórico de outro membro: Marina (RF-SAU-EXERCICIO-005 C03)']
+      ['historicoMembro', 'Histórico de outro membro: Marina (RF-SAU-EXERCICIO-005 C03)'],
+      ['filtros', 'Filtros abertos: grupos musculares e equipamentos (RF-SAU-EXERCICIO-001 C07)'],
+      ['detalheVideo', 'Detalhe com o vídeo da família (RF-SAU-EXERCICIO-007 C01, C04, C05)'],
+      ['adicionarVideo', 'Adicionar o vídeo de execução (RF-SAU-EXERCICIO-007 C01)'],
+      ['videoInvalido', 'Link que não é do YouTube (RF-SAU-EXERCICIO-007 C03)']
     ];
     const self = (s) => keep('BibliotecaExercicios.dc.html?state=' + s);
     const go = (path, s) => keep(path + '?state=' + s);
@@ -256,25 +309,30 @@ class Component extends DCLogic {
       onState: (e) => this.setState({ state: e.target.value })
     };
     const plan = '../TreinosPlano/TreinosPlano.dc.html';
-    const list = ['lista', 'ingles', 'filtro', 'trocar', 'vazio'].indexOf(state) >= 0;
+    const list = ['lista', 'ingles', 'filtro', 'trocar', 'vazio', 'filtros'].indexOf(state) >= 0;
+    const video = ['adicionarVideo', 'videoInvalido'].indexOf(state) >= 0;
     const en = state === 'ingles';
     const picking = state === 'lista' || en;
     // Textos do catálogo (exercises.*), em pt-BR e, no estado `ingles`, em en-US.
     const tx = en
-      ? { search: 'Search exercises', placeholder: 'Search by name', byMuscle: 'Filter by muscle group', byEquipment: 'Filter by equipment', recent: 'Recently used', list: 'Exercises', back: 'Back', mainAction: 'Main action' }
-      : { search: 'Buscar exercício', placeholder: 'Buscar por nome', byMuscle: 'Filtrar por grupo muscular', byEquipment: 'Filtrar por equipamento', recent: 'Usados recentemente', list: 'Exercícios', back: 'Voltar', mainAction: 'Ação principal' };
+      ? { search: 'Search exercises', placeholder: 'Search by name', byMuscle: 'Filter by muscle group', byEquipment: 'Filter by equipment', recent: 'Recently used', list: 'Exercises', back: 'Back', mainAction: 'Main action', filters: 'Filters', active: 'Active filters', create: 'Create family exercise', createHint: "Can't find it? Create a family exercise." }
+      : { search: 'Buscar exercício', placeholder: 'Buscar por nome', byMuscle: 'Filtrar por grupo muscular', byEquipment: 'Filtrar por equipamento', recent: 'Usados recentemente', list: 'Exercícios', back: 'Voltar', mainAction: 'Ação principal', filters: 'Filtros', active: 'Filtros ativos', create: 'Criar exercício da família', createHint: 'Não achou? Crie um exercício da família.' };
     const enChip = { Todos: 'All', Costas: 'Back', Peito: 'Chest', Pernas: 'Legs', Ombros: 'Shoulders', 'Braços': 'Arms', 'Abdômen': 'Abs', Halteres: 'Dumbbells', Barra: 'Barbell', 'Máquina': 'Machine', Cabo: 'Cable', 'Peso corporal': 'Bodyweight' };
     const chip = (label) => (en && enChip[label]) || label;
-    const filt = state === 'filtro' || state === 'trocar';
+    const filt = state === 'filtro' || state === 'trocar' || state === 'filtros';
     const groups = [['Todos', !filt], ['Costas', filt], ['Peito', false], ['Pernas', false], ['Ombros', false], ['Braços', false], ['Abdômen', false], ['Cardio', false]]
       .map(([label, p]) => ({ label: chip(label), pressed: String(p), href: self(p ? 'lista' : 'filtro') }));
-    const equip = [['Halteres', state === 'filtro'], ['Barra', false], ['Máquina', false], ['Cabo', false], ['Peso corporal', false]]
+    const equip = [['Halteres', state === 'filtro' || state === 'filtros'], ['Barra', false], ['Máquina', false], ['Cabo', false], ['Peso corporal', false]]
       .map(([label, p]) => ({ label: chip(label), pressed: String(p), href: self(p ? 'lista' : 'filtro') }));
+    const activeList = (state === 'filtro' || state === 'filtros') ? ['Costas', 'Halteres'] : (state === 'trocar' ? ['Costas'] : []);
+    const active = activeList.map((label) => ({ label: chip(label), aria: (en ? 'Remove the filter ' : 'Tirar o filtro ') + chip(label), href: self('lista') }));
+    const activeCount = active.length ? String(active.length) : '';
+    const filtersAria = active.length ? (en ? 'Filters, ' + active.length + ' active' : 'Filtros, ' + active.length + (active.length > 1 ? ' ativos' : ' ativo')) : (en ? 'Filters' : 'Filtros');
     const P = 'mm-part mm-part--primary', S = 'mm-part mm-part--secondary', N = 'mm-part';
     const mm = { shoulders: N, chest: P, biceps: N, forearms: N, abs: N, quads: N, calves: N };
     const mb = { shoulders: N, back: P, triceps: S, forearms: N, lowerBack: N, glutes: N, hamstrings: N, calves: N };
-    const titles = { lista: 'Exercícios', ingles: 'Exercises', filtro: 'Exercícios', trocar: 'Trocar exercício', vazio: 'Exercícios', criar: 'Novo exercício da família', detalhe: 'Pullover com halter', historico: 'Pullover com halter', historicoMembro: 'Agachamento livre' };
-    const docks = { lista: ['Adicionar 2 ao Dia 3', go(plan, 'dia')], ingles: ['Add 2 to Day 3', go(plan, 'dia')], filtro: ['Adicionar 2 ao Dia 3', go(plan, 'dia')], trocar: ['Trocar', go(plan, 'dia')], criar: ['Salvar e adicionar', self('lista')], detalhe: ['Adicionar ao treino', go(plan, 'dia')] };
+    const titles = { lista: 'Exercícios', ingles: 'Exercises', filtro: 'Exercícios', trocar: 'Trocar exercício', vazio: 'Exercícios', criar: 'Novo exercício da família', detalhe: 'Pullover com halter', historico: 'Pullover com halter', historicoMembro: 'Agachamento livre', filtros: 'Exercícios', detalheVideo: 'Pullover com halter', adicionarVideo: 'Pullover com halter', videoInvalido: 'Pullover com halter' };
+    const docks = { lista: ['Adicionar 2 ao Dia 3', go(plan, 'dia')], ingles: ['Add 2 to Day 3', go(plan, 'dia')], filtro: ['Adicionar 2 ao Dia 3', go(plan, 'dia')], trocar: ['Trocar', go(plan, 'dia')], criar: ['Salvar e adicionar', self('lista')], detalhe: ['Adicionar ao treino', go(plan, 'dia')], detalheVideo: ['Adicionar ao treino', go(plan, 'dia')] };
     const d = docks[state] || ['', ''];
     // Gaveta (large): seções de Saúde abaixo do destino atual (RF-APP-NAV-007, RN-APP-NAV-008).
     const railSecs = [['Treinos', '../TreinosPlano/TreinosPlano.dc.html', 'visaoGeral'], ['Objetivos', '../Objetivos/Objetivos.dc.html', 'lista'], ['Medidas', '../Progresso/Progresso.dc.html', 'medidas']]
@@ -282,16 +340,21 @@ class Component extends DCLogic {
     const railTabs = tabs.map((t) => ({ ...t, hasSections: t.id === 'health', sections: t.id === 'health' ? railSecs : [] }));
     return {
       ...common, tx, railTabs, groups, equip, mm, mb,
-      tbc: 'SAU-P-17 (biblioteca), SAU-P-18 (1RM), PQ-242 (curadoria), DEC-025 (r07), r09',
+      tbc: 'SAU-P-17 (biblioteca), SAU-P-18 (1RM), PQ-242 (curadoria), DEC-025 (r07), r09; EXR-01, EXR-02 e TRE-14 (decisões de 2026-12-15)',
+      active, activeCount, filtersAria, showCreate: list && state !== 'trocar' && state !== 'vazio',
+      filtersHref: self('filtros'), closeFiltersHref: self('filtro'), clearFiltersHref: self('lista'), isFilters: state === 'filtros',
+      hasVideo: state === 'detalheVideo', noVideo: state === 'detalhe' || video, addVideoHref: self('adicionarVideo'), saveVideoHref: self('detalheVideo'),
+      isAddVideo: video, videoValue: state === 'videoInvalido' ? 'https://example.com/video' : 'https://youtu.be/abc123XYZ_0',
+      videoFieldClass: state === 'videoInvalido' ? 'mfp-field mfp-field--error' : 'mfp-field',
       overline: state === 'historico' ? 'Histórico · você' : state === 'historicoMembro' ? 'Histórico · Marina' : (state === 'trocar' ? 'Remada curvada com barra · Puxar 1' : (en ? 'Health · Workouts' : 'Saúde · Treinos')),
       title: titles[state],
       query: state === 'vazio' ? 'subida no caixote com mochila' : (state === 'lista' ? 'remada' : (en ? 'row' : '')),
       rowsSearch: state === 'lista', rowsEnglish: en, rowsFilter: state === 'filtro', rowsSwap: state === 'trocar',
       isList: list, isSwap: state === 'trocar', isRecent: picking, hasResults: list && state !== 'vazio', isEmpty: state === 'vazio',
-      isDetail: state === 'detalhe', isHistory: state === 'historico', isMemberHistory: state === 'historicoMembro', isCreate: state === 'criar',
+      isDetail: state === 'detalhe' || state === 'detalheVideo' || video, isHistory: state === 'historico', isMemberHistory: state === 'historicoMembro', isCreate: state === 'criar',
       dockLabel: d[0], dockHref: d[1],
       showTabs: false,
-      backHref: state === 'historico' || state === 'historicoMembro' ? self('detalhe') : (state === 'detalhe' || state === 'criar' ? self('lista') : go(plan, 'dia')),
+      backHref: state === 'historico' || state === 'historicoMembro' ? self('detalhe') : (state === 'detalhe' || state === 'detalheVideo' || video || state === 'criar' ? self('lista') : go(plan, 'dia')),
       detailHref: self('detalhe'), historyHref: self('historico'), createHref: self('criar')
     };
 
