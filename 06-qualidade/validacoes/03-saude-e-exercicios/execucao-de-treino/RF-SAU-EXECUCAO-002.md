@@ -76,28 +76,35 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Corrigir série já registrada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
 | C07 Corrigir série já registrada | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao002Test.kt` | Local (JVM, Gradle) | E15 | passou |
 | C07 Corrigir série já registrada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
-| C01 Valores sugeridos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E6 | passou |
-| C02 Registrar com um toque | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E6 | passou |
-| C03 Ajustar antes de registrar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E6 | passou |
-| C04 Registrar pela tecla de envio do teclado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E6 | passou |
-| C05 Registrar pelo check da linha | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E6 | passou |
-| C06 Peso corporal | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E6 | passou |
-| C07 Corrigir série já registrada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C01 Valores sugeridos | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C01 Valores sugeridos | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C02 Registrar com um toque | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C02 Registrar com um toque | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C03 Ajustar antes de registrar | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C03 Ajustar antes de registrar | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C04 Registrar pela tecla de envio do teclado | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C04 Registrar pela tecla de envio do teclado | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C05 Registrar pelo check da linha | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C05 Registrar pelo check da linha | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C06 Peso corporal | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C06 Peso corporal | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C07 Corrigir série já registrada | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C07 Corrigir série já registrada | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C02 Registrar com um toque | and | unitário (view model + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E15 | passou |
 | C07 Corrigir série já registrada | and | unitário (view model + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E15 | passou |
-| C01 Valores sugeridos | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C11 Carga com duas casas decimais | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E7 | passou |
 | C11 Carga com duas casas decimais | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
-| C11 Carga com duas casas decimais | ios |  |  |  |  |  |
+| C11 Carga com duas casas decimais | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C08 Registrar ao fechar o teclado | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C08 Registrar ao fechar o teclado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
-| C08 Registrar ao fechar o teclado | ios |  |  |  |  |  |
+| C08 Registrar ao fechar o teclado | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C09 Fechar o teclado com campo vazio | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C09 Fechar o teclado com campo vazio | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
-| C09 Fechar o teclado com campo vazio | ios |  |  |  |  |  |
+| C09 Fechar o teclado com campo vazio | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C10 Carga da série anterior | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C10 Carga da série anterior | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-002.test.tsx` | Local (Vitest) | E13 | passou |
-| C10 Carga da série anterior | ios |  |  |  |  |  |
+| C10 Carga da série anterior | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C10 Carga da série anterior | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao002Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C10 Carga da série anterior | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E13 | passou |
 | C01 Valores sugeridos | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
 | C02 Registrar com um toque | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
@@ -134,6 +141,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-17 | `e92ea47c4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#287 |
 | E14 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E15 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
+| E16 | 2026-12-19 | `35f09d567` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
 
 ## 3. RNF verificados junto
 
