@@ -1892,7 +1892,8 @@
       "cenario": "C01",
       "titulo": "Alvo atingido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-005",
@@ -1938,7 +1939,8 @@
       "cenario": "C03",
       "titulo": "Reativar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-005",
