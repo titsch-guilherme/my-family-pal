@@ -129,6 +129,9 @@ export function useMemberTargets(familyId: string | undefined, memberId: string,
     queryKey: diaryKeys.targets(familyId ?? '', memberId, history),
     queryFn: ({ signal }) => gateway.getMemberMacroTargets(familyId!, memberId, history, { signal }),
     enabled: !!familyId && !!memberId,
+    // A weight recorded in the health area makes a suggested target stale (RF-ALI-MACRO-012, DIV-233): the target screen
+    // asks again each time it opens, instead of showing the read of a few seconds ago.
+    refetchOnMount: 'always',
   });
   const pending = usePendingTargets(familyId ?? '', memberId, query.data?.targets);
   const data = useMemo(() => (query.data && pending ? { ...query.data, targets: pending.targets } : query.data), [query.data, pending]);

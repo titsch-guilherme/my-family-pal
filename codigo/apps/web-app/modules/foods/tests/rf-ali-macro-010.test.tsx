@@ -44,8 +44,8 @@ describe('RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de pe
     await waitFor(async () => expect(within(await panel()).getByText('1.800')).toBeTruthy());
     await click('Usar esta meta');
     await waitFor(() => expect(h.calls.setMemberMacroTargets).toHaveBeenCalled());
-    // The weight goal goes to the health area first, then the target as a new version with origin "suggested".
-    expect(h.calls.writeSuggestionHealth.mock.calls[0]![2]).toEqual({ weightGoal: { initialKg: 72, targetKg: 68 } });
+    // The weight goal goes to the health area first, named as the health area names it (DIV-231), then the target as a new version with origin "suggested".
+    expect(h.calls.writeSuggestionHealth.mock.calls[0]![2]).toEqual({ weightGoal: { initialKg: 72, targetKg: 68, title: 'Chegar a 68 kg' } });
     expect(h.calls.setMemberMacroTargets.mock.calls[0]![2]).toMatchObject({ kcal: 1800, mode: 'percent', origin: 'suggested' });
     expect(h.state.diary.health['marina']!.goalTargetKg).toBe(68);
   });
@@ -56,6 +56,8 @@ describe('RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de pe
     expect(((await screen.findByRole('radio', { name: /^Perder peso/ })) as HTMLInputElement).checked).toBe(true);
     expect(screen.queryByLabelText(/^Peso alvo/)).toBeNull();
     expect(screen.queryByLabelText(/^Peso atual/)).toBeNull();
+    // The target of the goal is on the screen (DIV-232).
+    expect(screen.getByText('Seu objetivo de peso: “Chegar a 78 kg”.')).toBeTruthy();
     await waitFor(async () => expect(within(await panel()).getByText('2.200')).toBeTruthy());
   });
 
@@ -134,6 +136,21 @@ describe('RF-ALI-MACRO-012 Avisar quando a meta sugerida ficou antiga', () => {
     await click('Manter');
     expect(screen.queryByText(/Quer recalcular\?/)).toBeNull();
     expect(h.calls.setMemberMacroTargets).not.toHaveBeenCalled();
+  });
+
+  it('[RF-ALI-MACRO-012] C01 Peso registrado depois que a tela já leu a meta', async () => {
+    // The target screen read the target, then a new weight arrives from the health area (DIV-233): opening the screen
+    // again shows the notice at once, even while the read of a few seconds ago is still fresh (30 s, as in the app).
+    const state = createFakeFoodsState('staleTarget');
+    const health = state.diary.health['guilherme']!;
+    health.weights = health.weights.filter((w) => w.kg === 84);
+    await renderFoods('/diary/targets', { state, staleTime: 30_000 });
+    await screen.findByText('2.200');
+    expect(screen.queryByText(/Quer recalcular\?/)).toBeNull();
+    health.weights = [...health.weights, { date: '2026-12-12', createdAt: '2026-12-12T09:00:00-03:00', kg: 82 }];
+    fireEvent.click(screen.getByRole('link', { name: 'Voltar' }));
+    fireEvent.click(await screen.findByRole('link', { name: /^(Definir|Ajustar) meta$/ }));
+    expect(await screen.findByText('Sua meta sugerida usou o peso de 20 nov (84 kg). Hoje o registro é 82 kg. Quer recalcular?', {}, { timeout: 3000 })).toBeTruthy();
   });
 
   it('[RF-ALI-MACRO-012] C02 Meta manual', async () => {

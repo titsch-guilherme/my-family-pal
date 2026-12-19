@@ -7,7 +7,7 @@
     "TELA:Alimentos": "a2a2a6dc61c98ba4",
     "TELA:Cardapio": "c78ff9f353593f29",
     "TELA:Diario": "3f8b5c66e169616b",
-    "TELA:MetaNutricional": "da90120bae3ebd22",
+    "TELA:MetaNutricional": "2b2841affc7021c5",
     "TELA:Receitas": "5d05522a030964a2",
     "TELA:Restricoes": "625f0f885fedd256",
     "TEXTO:addFood.barcode": "68e56d91bd871124",
@@ -540,7 +540,8 @@
     "TEXTO:targets.targetNotAbove": "81225bf68749eab8",
     "TEXTO:targets.targetNotBelow": "5c8d8ebe673281da",
     "TEXTO:targets.targetWeightField": "70725fe3607c2036",
-    "TEXTO:targets.targetWeightHint": "efa9dfa2780c0a29"
+    "TEXTO:targets.targetWeightHint": "efa9dfa2780c0a29",
+    "TEXTO:targets.fromWeightGoal": "e5b0e5cdadac524b"
   },
   "mudancas": [
     {
@@ -3089,6 +3090,33 @@
       "sha": "727d5d25a",
       "de": "917e063a9ef1b4d1",
       "para": "b569a2b512e72551"
+    },
+    {
+      "item": "TELA:MetaNutricional",
+      "classe": "mecanica",
+      "ref": "DIV-232",
+      "em": "2026-12-18T17:27:27",
+      "sha": "5b44ab5f7",
+      "de": "da90120bae3ebd22",
+      "para": "2b2841affc7021c5"
+    },
+    {
+      "item": "TEXTO:targets.fromWeightGoal",
+      "classe": "mecanica",
+      "ref": "DIV-232",
+      "em": "2026-12-18T17:27:27",
+      "sha": "5b44ab5f7",
+      "de": "",
+      "para": "3861e3f31a83a31a"
+    },
+    {
+      "item": "TEXTO:targets.fromWeightGoal",
+      "classe": "mecanica",
+      "ref": "DIV-232",
+      "em": "2026-12-18T17:28:11",
+      "sha": "130fd9bf7",
+      "de": "3861e3f31a83a31a",
+      "para": "e5b0e5cdadac524b"
     }
   ]
 }
