@@ -5,6 +5,7 @@ import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
+import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.family.adapters.outbound.HttpFamilyGateway
 import com.myfamilypal.feature.family.domain.InvitePreview
@@ -14,6 +15,8 @@ import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
+import kotlinx.coroutines.async
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -51,6 +54,7 @@ class HttpFamilyGatewayTest {
                 },
             ),
         ),
+        ReadYourWrites(),
     ) }
 
     private fun <T> MfpResult<T>.ok(): T = assertIs<MfpResult.Success<T>>(this).value
@@ -91,5 +95,70 @@ class HttpFamilyGatewayTest {
         assertEquals(InvitePreview.Unavailable, gateway(listOf(unavailable, unavailable, unavailable)).getInvitePreview("t").ok())
         assertEquals(3, previewReads)
         assertEquals(2_000, testScheduler.currentTime)
+    }
+
+    // ADR-0078 (DEC-801): the reads after a command wait for the version it wrote.
+    private val minVersions = mutableListOf<String?>()
+    private val behind = """{"type":"https://my-family-pal.com/errors/projection-behind","title":"Conflict","status":409,"code":"projection-behind"}"""
+
+    /** A family service that has projected [projected] of the family F1: older reads with `minVersion` get 409. */
+    private fun versioned(projected: () -> Int) = HttpFamilyGateway(
+        ApiClient(
+            MfpHttpClient.create(
+                AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true),
+                FakeSessionProvider(),
+                MockEngine { request ->
+                    val minVersion = request.url.parameters["minVersion"]
+                    when (request.url.encodedPath.substringAfterLast('/')) {
+                        "RenameFamily" -> respond("""{"commandId":"c-1","status":"completed","aggregateId":"f-1","versions":[{"aggregateId":"f-1","version":7}]}""", HttpStatusCode.OK, json)
+                        "RemoveMember" -> respond("""{"commandId":"c-2","status":"completed","aggregateId":"f-1"}""", HttpStatusCode.OK, json)
+                        "GetFamily" -> {
+                            minVersions += minVersion
+                            if (minVersion != null && minVersion.toInt() > projected()) {
+                                respond(behind, HttpStatusCode.Conflict, headersOf(HttpHeaders.ContentType, "application/problem+json"))
+                            } else {
+                                respond("""{"familyId":"f-1","name":"Casa Silva","adminMemberIds":[],"activeMemberCount":1}""", HttpStatusCode.OK, json)
+                            }
+                        }
+                        else -> respond("""{"title":"Not found","status":404}""", HttpStatusCode.NotFound, headersOf(HttpHeaders.ContentType, "application/problem+json"))
+                    }
+                },
+            ),
+        ),
+        ReadYourWrites(),
+    )
+
+    @Test
+    fun `(RF-APP-DADOS-006) the family is read with the version the rename wrote, again after 1 s while behind, then as before`() = runTest {
+        var projected = 6
+        val gateway = versioned { projected }
+        gateway.renameFamily("f-1", "Casa Silva").ok()
+        assertEquals(1, gateway.versionedCommands())
+        val read = async { gateway.getFamily("f-1") }
+        advanceTimeBy(500)
+        projected = 7
+        advanceTimeBy(600)
+        assertEquals("Casa Silva", read.await().ok().name)
+        assertEquals(listOf<String?>("7", "7"), minVersions)
+        gateway.getFamily("f-1").ok()
+        assertEquals(null, minVersions.last())
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-006) never holds the screen - after 1, 2, 4 and 8 s it reads without minVersion`() = runTest {
+        val gateway = versioned { 0 }
+        gateway.renameFamily("f-1", "Casa Silva").ok()
+        assertEquals("Casa Silva", gateway.getFamily("f-1").ok().name)
+        assertEquals(listOf<String?>("7", "7", "7", "7", "7", null), minVersions)
+        assertEquals(15_000, testScheduler.currentTime)
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-006) a service without versions is read as before`() = runTest {
+        val gateway = versioned { 0 }
+        gateway.removeMember("f-1", "m-2").ok()
+        assertEquals(0, gateway.versionedCommands())
+        gateway.getFamily("f-1").ok()
+        assertEquals(listOf<String?>(null), minVersions)
     }
 }
