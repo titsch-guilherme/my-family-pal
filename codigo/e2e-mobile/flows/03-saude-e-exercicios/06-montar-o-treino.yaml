@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-SAU-TREINO-002][RF-SAU-TREINO-011][RF-SAU-TREINO-013] 06 montar o treino"
+name: "[RF-SAU-TREINO-002][RF-SAU-TREINO-011][RF-SAU-TREINO-013][RF-SAU-TREINO-014] 06 montar o treino"
 tags:
   - 03-saude-e-exercicios
   - and
@@ -8,16 +8,16 @@ onFlowComplete:
 ---
 # Jornada 06 — Montar o treino (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria
 # um exercício da família pela busca sem resultado, monta um treino com ele e três exercícios base, define séries
-# diferentes e iguais, aplica a carga às séries seguintes (marcando a caixa depois da carga, DIV-229), faz e desfaz um superset. Nada é
-# simulado.
+# diferentes e iguais, aplica a carga às séries seguintes (marcando a caixa depois da carga, DIV-229), faz e desfaz um superset e
+# troca um exercício pela busca. Nada é simulado.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-SAU-TREINO-002 · C01 Detalhe
 #   RF-SAU-TREINO-011 · C01 Séries diferentes; C02 Séries iguais; C03 Ajuste em lote
 #   RF-SAU-TREINO-013 · C01 Criar superset; C02 Desfazer superset
-# Roda depois da correção da DIV-228: antes dela, o detalhe do treino não mostrava o último comando. Fora desta lista: a
-# troca de exercício (TREINO-014 C02), porque depois de "Trocar" o treino aberto de novo às vezes ainda mostra o
-# exercício de antes (DIV-236).
+#   RF-SAU-TREINO-014 · C02 Troca mantém as séries
+# Roda depois das correções da DIV-228 e da DIV-236: antes delas, o detalhe do treino não mostrava o último comando, e o
+# treino aberto de novo depois de "Trocar" às vezes ainda mostrava o exercício de antes.
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
@@ -187,3 +187,32 @@ onFlowComplete:
 - assertVisible:
     text: "Tríceps corda"
     below: "Rosca direta"
+
+# Troca pela busca: o exercício novo fica no lugar, com as repetições, e a carga em branco porque o equipamento muda; o
+# treino aberto de novo mostra a troca (TREINO-014 C02, DIV-236).
+- tapOn: "Ações de Remada curvada com barra"
+- waitForAnimationToEnd
+- tapOn: "Trocar por outro"
+- extendedWaitUntil:
+    visible: "Buscar outro exercício"
+    timeout: 20000
+- tapOn: "Buscar outro exercício"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 20000
+- tapOn: "Buscar por nome"
+- inputText: "remada unilateral"
+- hideKeyboard
+- tapOn: "Remada unilateral com halter"
+- tapOn: "Trocar"
+- extendedWaitUntil:
+    visible: ".*4 exercícios.*"
+    timeout: 30000
+- tapOn: ".*4 exercícios.*"
+- extendedWaitUntil:
+    visible: "Remada unilateral com halter"
+    timeout: 20000
+- assertNotVisible: "Remada curvada com barra"
+- assertVisible:
+    text: "4 × 13, 9, 11, 11"
+    below: "Remada unilateral com halter"
