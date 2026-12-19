@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "ab2dc07c0",
-  "gerado_em": "2026-12-19T17:20:40",
+  "sha": "95be456dc",
+  "gerado_em": "2026-12-19T18:59:46",
   "tamanhos": [
     "compact",
     "medium",
@@ -46,7 +46,7 @@
     "Alimentos": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html",
       "etapa": "3-aprovado",
-      "hash": "8abdfc00f0a6055d",
+      "hash": "e036798145932847",
       "estados": [
         "lista",
         "vazioFamilia",
@@ -61,9 +61,10 @@
         "criarComposto",
         "medidas",
         "alergenos",
+        "refeicoes",
         "excluir"
       ],
-      "renderizacoes": 56,
+      "renderizacoes": 60,
       "achados": [],
       "aceitos": [],
       "textos_fora": [
@@ -73,7 +74,7 @@
         }
       ],
       "textos": {
-        "catalogo": 125,
+        "catalogo": 134,
         "dado": 20,
         "fora": 1
       },
@@ -101,19 +102,7 @@
         "hoje"
       ],
       "renderizacoes": 60,
-      "achados": [
-        {
-          "checagem": "classe",
-          "detalhe": "`mfp-banner-stack--expanded` não existe em mfp-components.css",
-          "ocorrencias": 4,
-          "onde": [
-            "avisos@compact",
-            "avisos@medium",
-            "avisos@expanded",
-            "avisos@large"
-          ]
-        }
-      ],
+      "achados": [],
       "aceitos": [],
       "textos_fora": [
         {
@@ -130,7 +119,7 @@
         "dado": 2,
         "fora": 2
       },
-      "bloqueios": 1
+      "bloqueios": 0
     },
     "Diario": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
@@ -251,19 +240,19 @@
   },
   "resumo": {
     "telas": 7,
-    "estados": 94,
-    "renderizacoes": 376,
-    "bloqueios": 1,
+    "estados": 95,
+    "renderizacoes": 380,
+    "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
       "nativo": 0,
       "tamanho": 0,
       "vazamento": 0,
-      "classe": 1,
+      "classe": 0,
       "estado": 0
     },
     "textos": {
-      "catalogo": 936,
+      "catalogo": 945,
       "dado": 71,
       "fora": 3
     }

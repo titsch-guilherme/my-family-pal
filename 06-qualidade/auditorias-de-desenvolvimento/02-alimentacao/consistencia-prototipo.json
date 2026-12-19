@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "ab2dc07c0",
+  "sha": "95be456dc",
   "base": "f691de85e4112a8cb1f63b8d543303ddd9391ebe",
-  "gerado_em": "2026-12-19T12:23:29",
+  "gerado_em": "2026-12-19T14:02:30",
   "telas": {
     "AdicionarAlimento": {
       "hash": "4ce5f7249a118321",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Alimentos": {
-      "hash": "8abdfc00f0a6055d",
+      "hash": "e036798145932847",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -71,23 +71,47 @@
         }
       },
       "mudou": {
-        "criar": [
+        "detalheBase": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "detalheFamilia": [
+          "medium",
+          "compact",
+          "large",
+          "expanded"
+        ],
+        "acoes": [
           "compact",
           "expanded",
           "medium",
+          "large"
+        ],
+        "criar": [
+          "compact",
+          "medium",
+          "expanded",
           "large"
         ],
         "criarErro": [
-          "medium",
           "compact",
-          "expanded",
-          "large"
+          "medium",
+          "large",
+          "expanded"
         ],
         "criarPorcao": [
           "compact",
-          "large",
           "medium",
+          "large",
           "expanded"
+        ],
+        "excluir": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
         ]
       }
     },
@@ -125,28 +149,28 @@
       },
       "mudou": {
         "gerar": [
-          "expanded",
           "medium",
           "compact",
-          "large"
+          "large",
+          "expanded"
         ],
         "rascunho": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ],
         "avisos": [
-          "medium",
           "compact",
           "expanded",
-          "large"
+          "large",
+          "medium"
         ],
         "aprovar": [
-          "medium",
           "compact",
-          "expanded",
-          "large"
+          "medium",
+          "large",
+          "expanded"
         ],
         "aprovado": [
           "compact",
@@ -231,8 +255,8 @@
         ],
         "remover": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ]
       }
@@ -331,6 +355,7 @@
         "RF-ALI-ALIMENTO-015",
         "RF-ALI-ALIMENTO-016",
         "RF-ALI-ALIMENTO-018",
+        "RF-ALI-ALIMENTO-019",
         "RF-ALI-RESTRICAO-006"
       ],
       "capacidades": [
@@ -419,7 +444,7 @@
   "aceitos": [],
   "resumo": {
     "telas": 7,
-    "celulas": 376,
+    "celulas": 380,
     "telas_mudadas": 4,
     "bloqueios": 0,
     "conferir": 0,
