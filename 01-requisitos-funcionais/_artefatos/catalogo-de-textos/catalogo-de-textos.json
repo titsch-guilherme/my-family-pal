@@ -12933,6 +12933,45 @@
       ],
       "nota": "Unidade de massa no sistema métrico (ART-MEDIDAS)."
     },
+    "health.unitLb": {
+      "en-US": "lb",
+      "pt-BR": "lb",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Libras: carga e peso corporal em lb (RN-SAU-EXECUCAO-016, RN-SAU-PROGRESSO-012)."
+    },
+    "health.unitCm": {
+      "en-US": "cm",
+      "pt-BR": "cm",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Centímetros: medidas do corpo em cm (RN-SAU-PROGRESSO-012)."
+    },
+    "health.unitIn": {
+      "en-US": "in",
+      "pt-BR": "in",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Polegadas: medidas do corpo em in (RN-SAU-PROGRESSO-012)."
+    },
     "health.durationHoursMinutes": {
       "en-US": "{hours} h {minutes}",
       "pt-BR": "{hours} h {minutes}",

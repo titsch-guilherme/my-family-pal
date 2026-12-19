@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-18T06:37:52",
+  "atualizado": "2026-12-19T00:39:33",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -5116,6 +5116,27 @@
         "FLUXO": 2,
         "COMP": 25,
         "ADR": 8
+      }
+    },
+    {
+      "data": "2026-12-19",
+      "gerado_em": "2026-12-19T00:39:33",
+      "total_rf": 51,
+      "prontos": 49,
+      "percentual": 96.1,
+      "bloqueios": 6,
+      "arquivo": "2026-12-19-auditoria.html",
+      "aprovados": {
+        "MOD": 0,
+        "PQ": 6,
+        "RF": 49,
+        "CAP": 3,
+        "ART": 3,
+        "CT": 49,
+        "TELA": 7,
+        "FLUXO": 2,
+        "COMP": 25,
+        "ADR": 11
       }
     }
   ]

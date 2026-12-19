@@ -29,6 +29,7 @@ Membro adulto e administrador (o próprio progresso), responsável (progresso do
 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | pedido (iteração 3); (decidido em 2026-12-07, PQ-026) | aprovado |
 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | pedido (2026-12-10, revisão r02 do módulo) | aprovado |
 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | pedido (2026-12-10, revisão r02 do módulo) | aprovado |
+| RF-SAU-PROGRESSO-009 | Peso e medidas na unidade do usuário | 1ª rodada de feedbacks (CFG-02, unidades no treino); ADR-0082 | proposto |
 
 ## Documentos
 

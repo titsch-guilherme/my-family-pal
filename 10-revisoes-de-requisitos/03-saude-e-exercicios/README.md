@@ -3,7 +3,7 @@ id: REV-SAU
 status: ativo
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # Revisões — 03-saude-e-exercicios (`03-saude-e-exercicios`)
@@ -16,28 +16,35 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-18T06:37:52. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-19T00:39:33. Não edite à mão._
 
-## Prontidão atual (2026-12-18)
+## Prontidão atual (2026-12-19)
 
-**49 de 49 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**49 de 51 RFs prontos para desenvolvimento (96.1%)**; 6 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 49 | 49 | 0 |
+| Requisito | 51 | 49 | 0 |
 | Pergunta em aberto | 29 | 6 | 0 |
-| ADR | 10 | 10 | 0 |
+| ADR | 11 | 11 | 0 |
 | Componente | 25 | 25 | 0 |
 | Tela | 7 | 7 | 0 |
 | Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
+- Aprovação dos RFs da capacidade execucao-de-treino — não aprovados (1 RF)
+- Aprovação dos RFs da capacidade progresso — não aprovados (1 RF)
+- Aprovação dos casos de teste da capacidade execucao-de-treino — não aprovados (1 RF)
+- Aprovação dos casos de teste da capacidade progresso — não aprovados (1 RF)
+- Telas da capacidade execucao-de-treino (não desenhadas) — ausentes (1 RF)
+- Telas da capacidade progresso (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-19 | 49 / 51 | 96.1% | 6 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
 | 2026-12-13 | 47 / 47 | 100.0% | 0 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-12 | 47 / 47 | 100.0% | 0 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
 | 2026-12-11 | 47 / 47 | 100.0% | 0 | [2026-12-11-auditoria.html](auditorias/2026-12-11-auditoria.html) |

@@ -56,7 +56,7 @@ Complemento à matriz `RN-IDF-MEMBRO-012`:
 
 ## Idioma e unidades
 
-Decidido em 2026-12-07 (PQ-147): o app é multi-idioma desde o início (en-US e pt-BR) e a unidade de medida é configuração do app (ex.: kg/cm ou lb/in); internamente peso, medidas e cargas são armazenados em unidades internacionais (SI) e convertidos só na apresentação. Ver `RN-SAU-OBJETIVO-002`, `RN-SAU-TREINO-003`. Internacionalização: `02-requisitos-nao-funcionais/01-sistema/internacionalizacao`.
+Decidido em 2026-12-07 (PQ-147): o app é multi-idioma desde o início (en-US e pt-BR) e a unidade de medida é configuração do app (ex.: kg/cm ou lb/in); internamente peso, medidas e cargas são armazenados em unidades internacionais (SI) e convertidos só na apresentação. Ver `RN-SAU-OBJETIVO-002`, `RN-SAU-TREINO-003`. Desde a primeira rodada de feedbacks (CFG-02, ADR-0082), a unidade é a da preferência de quem usa o app: carga em `RF-SAU-EXECUCAO-013` e `RN-SAU-EXECUCAO-016`; peso e medidas em `RF-SAU-PROGRESSO-009` e `RN-SAU-PROGRESSO-012`. Internacionalização: `02-requisitos-nao-funcionais/01-sistema/internacionalizacao`.
 
 ## Capacidades
 
