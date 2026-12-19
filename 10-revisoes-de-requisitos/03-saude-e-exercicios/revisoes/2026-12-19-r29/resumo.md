@@ -1,16 +1,26 @@
-# Rodada r29 do módulo 03: som do fim do descanso
+---
+id: REV-SAU-2026-12-19-r29
+status: registrado
+deriva_de: [10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-19-r29/decisoes.json]
+afeta: [01-requisitos-funcionais/03-saude-e-exercicios]
+atualizado: 2026-12-19
+---
 
-Pedidos do Guilherme em 2026-12-19: às 15:00 UTC, "O pitch de som do treino está muito agudo, e falta um sinal no fim. Vamos aumentar o som para 4 segundos, com 3 pitchs de aviso e um sinal mais longo de descanso completo"; às 15:59 UTC, "Vamos manter os 2 sons no app e deixar configuravel no settings? Adicione o pitch final no audio atual para o dois terem 4 segs, deixar o atual como padrao".
+# Rodada 2026-12-19-r29 — 03-saude-e-exercicios
 
-## O que muda
+Revisor: **Guilherme** · exportado em 2026-12-19T16:18:10Z · registrado em 2026-12-19T11:18:34
 
-- **RN-SAU-EXECUCAO-013:** o som dura 4 s: três pulsos de aviso quando faltam 3, 2 e 1 s e um sinal longo quando o descanso termina. Há dois sons com essa forma: **Clássico** (o padrão, no tom de hoje, 880 Hz) e **Grave** (523 Hz e 659 Hz). A escolha fica em Preferências e vai para a conta.
-- **RF-SAU-EXECUCAO-004, C07:** ganha a linha do sinal longo de descanso completo. O título fica igual.
-- **RF-SAU-EXECUCAO-014 (novo):** escolher o som em Preferências, com quatro cenários e a tabela de casos de teste.
-- **Sons do design system:** `rest-countdown.wav` (Clássico, agora com o sinal final) e `rest-countdown-grave.wav` (Grave), gerados por `gerar_rest_countdown.py`.
+Resultado: **5 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 5 itens.
 
-A tela Preferências é do módulo 01 e está na rodada r31 do 01.
+> Aprovado por mensagem na thread do projeto em 2026-12-19 16:18 UTC ("Ambos aprovados"), depois das versões standalone das rodadas r29 do 03 e r31 do 01 enviadas às 16:03 UTC.
 
-## O que não muda
+## Aprovados
 
-O som continua começando quando faltam 3 s, no canal separado da música, no volume de mídia. O liga e desliga continua no menu da execução, guardado no aparelho, e a vibração continua.
+| Tipo | Item | Título | Feedback |
+|---|---|---|---|
+| Requisito | RF-SAU-EXECUCAO-004 | Timer de descanso | — |
+| Requisito | RF-SAU-EXECUCAO-014 | Escolher o som do fim do descanso | — |
+| Capacidade | CAP-SAU-EXECUCAO | execucao-de-treino | — |
+| Casos de teste | RF-SAU-EXECUCAO-014 · casos de teste | Escolher o som do fim do descanso | — |
+| Artefato | ART-TEXTOS | Catálogo de textos dos apps | — |
+

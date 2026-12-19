@@ -23,7 +23,7 @@ Requisito: [RF-SAU-EXECUCAO-013](../../../../01-requisitos-funcionais/03-saude-e
 
 ## Contratos (costura entre componentes)
 
-`QRY-GetMyPreferences` ([GetMyPreferences.v1.json](../../../../codigo/contratos/family/queries/GetMyPreferences.v1.json)), `CMD-UpdateWorkoutSessionDraft` ([UpdateWorkoutSessionDraft.v1.json](../../../../codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json)), `CMD-UpdateWorkout` ([UpdateWorkout.v1.json](../../../../codigo/contratos/health/commands/UpdateWorkout.v1.json)), `QRY-GetWorkoutSessionSummary` ([GetWorkoutSessionSummary.v1.json](../../../../codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json)), `QRY-GetExerciseHistory` ([GetExerciseHistory.v1.json](../../../../codigo/contratos/health/queries/GetExerciseHistory.v1.json))
+`CMD-UpdateWorkoutSessionDraft` ([UpdateWorkoutSessionDraft.v1.json](../../../../codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json)), `CMD-UpdateWorkout` ([UpdateWorkout.v1.json](../../../../codigo/contratos/health/commands/UpdateWorkout.v1.json)), `QRY-GetWorkoutSessionSummary` ([GetWorkoutSessionSummary.v1.json](../../../../codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json)), `QRY-GetExerciseHistory` ([GetExerciseHistory.v1.json](../../../../codigo/contratos/health/queries/GetExerciseHistory.v1.json))
 
 ## Ordem e paralelismo
 

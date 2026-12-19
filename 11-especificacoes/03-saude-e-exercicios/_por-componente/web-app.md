@@ -81,19 +81,20 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 32 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-011/web-app.md) | a fazer | pronta |  |
 | 33 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-012/web-app.md) | a fazer | pronta |  |
 | 34 | RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-013/web-app.md) | a fazer | pronta |  |
-| 35 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | [spec](../objetivos/RF-SAU-OBJETIVO-001/web-app.md) | a atualizar | pronta |  |
-| 36 | RF-SAU-OBJETIVO-002 | Criar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-002/web-app.md) | a atualizar | pronta |  |
-| 37 | RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-003/web-app.md) | a atualizar | pronta |  |
-| 38 | RF-SAU-OBJETIVO-004 | Editar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-004/web-app.md) | a atualizar | pronta |  |
-| 39 | RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-005/web-app.md) | a atualizar | pronta |  |
-| 40 | RF-SAU-OBJETIVO-006 | Excluir objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-006/web-app.md) | a atualizar | pronta |  |
-| 41 | RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | [spec](../objetivos/RF-SAU-OBJETIVO-007/web-app.md) | a atualizar | pronta |  |
-| 42 | RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | [spec](../progresso/RF-SAU-PROGRESSO-001/web-app.md) | a atualizar | pronta |  |
-| 43 | RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | [spec](../progresso/RF-SAU-PROGRESSO-002/web-app.md) | a atualizar | pronta |  |
-| 44 | RF-SAU-PROGRESSO-003 | Editar registro | [spec](../progresso/RF-SAU-PROGRESSO-003/web-app.md) | a atualizar | pronta |  |
-| 45 | RF-SAU-PROGRESSO-004 | Excluir registro | [spec](../progresso/RF-SAU-PROGRESSO-004/web-app.md) | a atualizar | pronta |  |
-| 46 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | [spec](../progresso/RF-SAU-PROGRESSO-005/web-app.md) | a atualizar | pronta |  |
-| 47 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | [spec](../progresso/RF-SAU-PROGRESSO-006/web-app.md) | a atualizar | pronta |  |
-| 48 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [spec](../progresso/RF-SAU-PROGRESSO-007/web-app.md) | a atualizar | pronta |  |
-| 49 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | [spec](../progresso/RF-SAU-PROGRESSO-008/web-app.md) | a atualizar | pronta |  |
-| 50 | RF-SAU-PROGRESSO-009 | Peso e medidas na unidade do usuário | [spec](../progresso/RF-SAU-PROGRESSO-009/web-app.md) | a fazer | pronta |  |
+| 35 | RF-SAU-EXECUCAO-014 | Escolher o som do fim do descanso | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-014/web-app.md) | a fazer | bloqueada |  |
+| 36 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | [spec](../objetivos/RF-SAU-OBJETIVO-001/web-app.md) | a atualizar | pronta |  |
+| 37 | RF-SAU-OBJETIVO-002 | Criar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-002/web-app.md) | a atualizar | pronta |  |
+| 38 | RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-003/web-app.md) | a atualizar | pronta |  |
+| 39 | RF-SAU-OBJETIVO-004 | Editar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-004/web-app.md) | a atualizar | pronta |  |
+| 40 | RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-005/web-app.md) | a atualizar | pronta |  |
+| 41 | RF-SAU-OBJETIVO-006 | Excluir objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-006/web-app.md) | a atualizar | pronta |  |
+| 42 | RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | [spec](../objetivos/RF-SAU-OBJETIVO-007/web-app.md) | a atualizar | pronta |  |
+| 43 | RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | [spec](../progresso/RF-SAU-PROGRESSO-001/web-app.md) | a atualizar | pronta |  |
+| 44 | RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | [spec](../progresso/RF-SAU-PROGRESSO-002/web-app.md) | a atualizar | pronta |  |
+| 45 | RF-SAU-PROGRESSO-003 | Editar registro | [spec](../progresso/RF-SAU-PROGRESSO-003/web-app.md) | a atualizar | pronta |  |
+| 46 | RF-SAU-PROGRESSO-004 | Excluir registro | [spec](../progresso/RF-SAU-PROGRESSO-004/web-app.md) | a atualizar | pronta |  |
+| 47 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | [spec](../progresso/RF-SAU-PROGRESSO-005/web-app.md) | a atualizar | pronta |  |
+| 48 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | [spec](../progresso/RF-SAU-PROGRESSO-006/web-app.md) | a atualizar | pronta |  |
+| 49 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [spec](../progresso/RF-SAU-PROGRESSO-007/web-app.md) | a atualizar | pronta |  |
+| 50 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | [spec](../progresso/RF-SAU-PROGRESSO-008/web-app.md) | a atualizar | pronta |  |
+| 51 | RF-SAU-PROGRESSO-009 | Peso e medidas na unidade do usuário | [spec](../progresso/RF-SAU-PROGRESSO-009/web-app.md) | a fazer | pronta |  |

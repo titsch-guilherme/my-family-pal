@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-MEMBRO-011-app-android
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-011
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: bd630c352c85bda1
-atualizado: 2026-12-18
+base: 5e811f19321931fd
+atualizado: 2026-12-19
 ---
 
 # RF-IDF-MEMBRO-011 · app-android — Idioma do app escolhido pelo usuário
@@ -25,13 +25,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-17-r28 (2026-12-18) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Auditoria de prontidão do RF | ⛔ | ADRs aprovados: ADR-0070 (alterado depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | InicioDependente, PerfilAdulto, Preferencias |
 | Componentes do design system em `3-aprovado` | ✅ | 17 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-26, IDF-P-28, IDF-P-29 |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -55,7 +55,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|
 | [InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md) | `inicio`, `salvo`, `familia`, `editarMeta`, `semPermissao` | compact, medium, expanded, large | [InicioDependente.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html) | 3-aprovado |
 | [PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `proprioComSenha`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `confirmarSairContaUltimoAdmin`, `confirmarExcluirConta`, `confirmarExcluirContaUnico`, `confirmarExcluirContaUltimoAdmin`, `proprioUltimoAdmin`, `editarNome` | compact, medium, expanded, large | [PerfilAdulto.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html) | 3-aprovado |
-| [Preferencias](../../../../05-design/telas/3-aprovado/identidade-e-familia/Preferencias/README.md) | `adulto`, `iphone`, `dependente`, `idioma`, `unidades`, `unidadesGranular` | compact, medium, expanded, large | [Preferencias.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Preferencias/Preferencias.dc.html) | 3-aprovado |
+| [Preferencias](../../../../05-design/telas/3-aprovado/identidade-e-familia/Preferencias/README.md) | `adulto`, `iphone`, `dependente`, `idioma`, `unidades`, `unidadesGranular`, `somDescanso` | compact, medium, expanded, large | [Preferencias.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Preferencias/Preferencias.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -69,10 +69,10 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | PerfilAdulto | medium | NavigationRail | 1 | — | — | o próprio |
 | PerfilAdulto | expanded | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | FamiliaAdaptativa |
 | PerfilAdulto | large | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | FamiliaAdaptativa |
-
-- InicioDependente: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
-- PerfilAdulto: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
-- Preferencias: sem medição por tamanho (rode `auditoria_dev.py consistencia <modulo>`).
+| Preferencias | compact | sem navegação | 1 | — | — | o próprio |
+| Preferencias | medium | NavigationRail | 1 | — | — | o próprio |
+| Preferencias | expanded | NavigationRail | 1 | — | — | o próprio |
+| Preferencias | large | rail expandido (gaveta) | 1 | — | — | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -143,6 +143,14 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - InicioDependente: `.ini-macro`: border 1px solid var(--mfp-border-default) · border-radius 12px · padding 10px
 - InicioDependente: `.ini-macro strong`: font 600 18px/1.2 "DM Sans"
 - InicioDependente: `.ini-macro span`: font 400 12px/1.3 "DM Sans"
+
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `preferencias` | Preferencias `adulto` | compact | — |
+| `preferencias-idioma` | Preferencias `idioma` | compact | — |
+| `preferencias-dependente` | Preferencias `dependente` | compact | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
@@ -228,11 +236,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Voltar ao idioma do sistema` | `e437db25d22eaf34` |
 | RN | `RN-IDF-MEMBRO-015` | `2db7758faccaba07` |
 | RN | `RN-IDF-MEMBRO-016` | `497c86e35228a8f0` |
-| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `0064ea24c3086f5b` |
-| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `9ec3e07a675f8509` |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `8430c1743ae99ba8` |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `e95ad027e6a20174` |
 | Tela | `identidade-e-familia/InicioDependente` | `6a35252022f46420` |
 | Tela | `identidade-e-familia/PerfilAdulto` | `b56b3a4305d54ac9` |
-| Tela | `identidade-e-familia/Preferencias` | `13acab7c0159a51c` |
+| Tela | `identidade-e-familia/Preferencias` | `f2c2e9c74bdcf09c` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -264,3 +272,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-17 | criada | gerada a partir do RF aprovado |
 | 2026-12-18 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (90f17324→0064ea24); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (8326bd9e→9ec3e07a) |
+| 2026-12-19 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (0064ea24→8430c174); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (9ec3e07a→e95ad027); Tela `identidade-e-familia/Preferencias` (13acab7c→f2c2e9c7) |

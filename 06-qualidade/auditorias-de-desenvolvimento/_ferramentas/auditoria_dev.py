@@ -2450,9 +2450,10 @@ def pre_voo(mod: str, ctx: dict) -> tuple[dict, dict]:
                     grupos["roteiro"].append(f"{rid}: sem item no roteiro para a tela {t} em {ROTULO_PLAT[p]} "
                                              f"(acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)")
 
-        # 2. O RF cita uma tela que não cita o RF de volta?
+        # 2. O RF cita uma tela que não cita o RF de volta? (Tela de outro módulo que lista o RF conta: `telas_externas`.)
+        externas = {x["nome"] for x in ctx["inv"].get("telas_externas", {}).get(rid, [])}
         for t in sorted(todas_telas):
-            if t not in telas and re.search(r"`" + re.escape(t) + r"`", hist):
+            if t not in telas and t not in externas and re.search(r"`" + re.escape(t) + r"`", hist):
                 grupos["tela_nao_cita"].append(f"{rid}: a história cita a tela `{t}`, mas o README da tela não lista o RF em \"Requisitos\"")
 
         # 3. Textos citados nos cenários: estão no catálogo? aparecem no protótipo das telas do RF?

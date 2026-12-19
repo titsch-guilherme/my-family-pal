@@ -15,7 +15,8 @@
       "RF-INI-ATALHO-003",
       "RF-APP-NAV-010",
       "RF-IDF-MEMBRO-011",
-      "RF-IDF-MEMBRO-012"
+      "RF-IDF-MEMBRO-012",
+      "RF-SAU-EXECUCAO-014"
     ]
   },
   "x-assistant": {
@@ -213,6 +214,37 @@
                 }
               ],
               "description": "`null`: padrão do idioma do app (Imperial em en-US, Internacional em pt-BR). Os valores continuam em SI nos contratos (RNF-I18N-008)."
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Momento da mudança no aparelho (ISO 8601 UTC). Vale a mais recente, por campo (ADR-0042, ADR-0070)."
+            }
+          },
+          "required": [
+            "value",
+            "updatedAt"
+          ]
+        },
+        "restSound": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Som do fim do descanso (RF-SAU-EXECUCAO-014, RN-SAU-EXECUCAO-013).",
+          "properties": {
+            "value": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "classic",
+                    "low"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "`classic` (Clássico) ou `low` (Grave). `null`: o padrão, Clássico."
             },
             "updatedAt": {
               "type": "string",

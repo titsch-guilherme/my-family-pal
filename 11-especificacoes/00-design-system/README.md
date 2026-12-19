@@ -50,6 +50,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | ScannerFrame | [EI](ScannerFrame/app-android.md) | [EI](ScannerFrame/app-ios.md) | [AF](ScannerFrame/web-app.md) |
 | SegmentedControl | [AF](SegmentedControl/app-android.md) | [AF](SegmentedControl/app-ios.md) | [AF](SegmentedControl/web-app.md) |
 | SetRow | [AF](SetRow/app-android.md) | [AF](SetRow/app-ios.md) | [AF](SetRow/web-app.md) |
+| SetupGuide | [AF](SetupGuide/app-android.md) | [AF](SetupGuide/app-ios.md) | [AF](SetupGuide/web-app.md) |
 | Sheet | [AT](Sheet/app-android.md) | [AT](Sheet/app-ios.md) | [AT](Sheet/web-app.md) |
 | SiteFooter | [OB](SiteFooter/app-android.md) | [OB](SiteFooter/app-ios.md) | [EI](SiteFooter/web-app.md) |
 | SiteHeader | [OB](SiteHeader/app-android.md) | [OB](SiteHeader/app-ios.md) | [EI](SiteHeader/web-app.md) |

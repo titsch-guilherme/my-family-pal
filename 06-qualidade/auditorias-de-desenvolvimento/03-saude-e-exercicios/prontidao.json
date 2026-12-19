@@ -1,16 +1,19 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "1c32d6972",
-  "data": "2026-12-19T07:24:48",
+  "sha": "0d5b6de2f",
+  "data": "2026-12-19T11:22:10",
   "pronto": false,
-  "bloqueios": 3,
+  "bloqueios": 5,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [],
+      "bloqueios": [
+        "1 RF(s) não prontos: RF-SAU-EXECUCAO-014",
+        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ADR-0070"
+      ],
       "avisos": [],
-      "resumo": "51 de 51 RFs prontos"
+      "resumo": "51 de 52 RFs prontos"
     },
     {
       "chave": "prototipo",

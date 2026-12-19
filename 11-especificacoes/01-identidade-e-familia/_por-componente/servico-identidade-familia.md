@@ -2,7 +2,7 @@
 id: ESP-FILA-ID-FAM-IDF
 status: gerado
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # Fila de `servico-identidade-familia` — 01-identidade-e-familia
@@ -43,8 +43,8 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 | 22 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-008/servico-identidade-familia.md) | a atualizar | pronta |  |
 | 23 | RF-IDF-MEMBRO-009 | Editar nome de exibição | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-009/servico-identidade-familia.md) | implementada | pronta |  |
 | 24 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/servico-identidade-familia.md) | implementada | pronta |  |
-| 25 | RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-011/servico-identidade-familia.md) | a atualizar | pronta | thread de configuração do 01 |
-| 26 | RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-012/servico-identidade-familia.md) | a atualizar | pronta | thread de configuração do 01 |
+| 25 | RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-011/servico-identidade-familia.md) | a atualizar | bloqueada | thread de configuração do 01 |
+| 26 | RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-012/servico-identidade-familia.md) | a atualizar | bloqueada | thread de configuração do 01 |
 | 27 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/servico-identidade-familia.md) | implementada | pronta |  |
 | 28 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/servico-identidade-familia.md) | a atualizar | pronta |  |
 | 29 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/servico-identidade-familia.md) | implementada | pronta |  |

@@ -49,6 +49,7 @@ Campos:
 | `homeShortcuts` | até 4 ids de destino ou de seção, na ordem | `null` = atalhos padrão (`RN-INI-ATALHO-003`); lista vazia = nenhum atalho |
 | `firstStepsDismissed` | booleano | Permanente (`RN-INI-PASSOS-003`) |
 | `dismissedNotices` | lista de chaves `<tipo>:<item>` | Acrescentar e retirar; o servidor guarda as 50 mais recentes |
+| `restSound` | `classic` ou `low` | Som do fim do descanso (`RF-SAU-EXECUCAO-014`, `RN-SAU-EXECUCAO-013`); `null` = Clássico. Acrescentado em 2026-12-19, revisão r29 do módulo 03 |
 
 A chave de um aviso dispensado identifica o **item**, não o tipo, para que um item novo volte a aparecer (`RN-INI-RESUMO-010`):
 

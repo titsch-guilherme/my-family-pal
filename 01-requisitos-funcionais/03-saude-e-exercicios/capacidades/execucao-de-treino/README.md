@@ -36,7 +36,7 @@ Membro adulto e administrador (as próprias sessões e, sem delegação, as de o
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | 1ª rodada de feedbacks (FB-EXE-02); DEC-528 | aprovado |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | 1ª rodada de feedbacks (FB-EXE-11); DEC-528 | aprovado |
 | RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | 1ª rodada de feedbacks (CFG-02, unidades no treino); ADR-0082 | aprovado |
-| RF-SAU-EXECUCAO-014 | Escolher o som do fim do descanso | Pedido do Guilherme em 2026-12-19 (revisão r29) | proposto |
+| RF-SAU-EXECUCAO-014 | Escolher o som do fim do descanso | Pedido do Guilherme em 2026-12-19 (revisão r29) | aprovado |
 
 ## Documentos
 

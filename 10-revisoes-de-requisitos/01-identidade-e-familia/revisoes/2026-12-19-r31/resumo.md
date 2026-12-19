@@ -1,7 +1,23 @@
-# Rodada r31 do módulo 01: Som do fim do descanso em Preferências
+---
+id: REV-IDF-2026-12-19-r31
+status: registrado
+deriva_de: [10-revisoes-de-requisitos/01-identidade-e-familia/revisoes/2026-12-19-r31/decisoes.json]
+afeta: [01-requisitos-funcionais/01-identidade-e-familia]
+atualizado: 2026-12-19
+---
 
-Par da rodada r29 do módulo 03 (RF-SAU-EXECUCAO-014). A tela **Preferências** ganha o item "Som do fim do descanso", entre Unidades e Personalizar navegação, mostrando o som escolhido ("Clássico" por padrão). O item abre uma folha com **Clássico** e **Grave**. Escolher toca o som uma vez e vale na hora, sem botão de salvar, como as outras preferências. Estado novo do protótipo: `somDescanso`.
+# Rodada 2026-12-19-r31 — 01-identidade-e-familia
 
-Textos novos no catálogo: `preferences.restSound*` (pt-BR e en-US).
+Revisor: **Guilherme** · exportado em 2026-12-19T16:18:10Z · registrado em 2026-12-19T11:18:35
 
-A consistência do protótipo não achou bloqueio. Os 3 itens "para conferir" são de outras telas e já existiam antes desta rodada.
+Resultado: **2 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 2 itens.
+
+> Aprovado por mensagem na thread do projeto em 2026-12-19 16:18 UTC ("Ambos aprovados"), depois das versões standalone das rodadas r29 do 03 e r31 do 01 enviadas às 16:03 UTC.
+
+## Aprovados
+
+| Tipo | Item | Título | Feedback |
+|---|---|---|---|
+| Tela | identidade-e-familia/Preferencias | 20. Preferências | — |
+| Artefato | ART-TEXTOS | Catálogo de textos dos apps | — |
+

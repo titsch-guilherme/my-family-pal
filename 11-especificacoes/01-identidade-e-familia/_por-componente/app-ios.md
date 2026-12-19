@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-IDF
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # Fila de `app-ios` — 01-identidade-e-familia
@@ -67,8 +67,8 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 24 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-008/app-ios.md) | a atualizar | pronta |  |
 | 25 | RF-IDF-MEMBRO-009 | Editar nome de exibição | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-009/app-ios.md) | a atualizar | pronta |  |
 | 26 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/app-ios.md) | a atualizar | pronta |  |
-| 27 | RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-011/app-ios.md) | a fazer | pronta |  |
-| 28 | RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-012/app-ios.md) | a fazer | pronta |  |
+| 27 | RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-011/app-ios.md) | a fazer | bloqueada |  |
+| 28 | RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-012/app-ios.md) | a fazer | bloqueada |  |
 | 29 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | [spec](../convites/RF-IDF-CONVITE-001/app-ios.md) | a atualizar | pronta |  |
 | 30 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/app-ios.md) | a atualizar | pronta |  |
 | 31 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/app-ios.md) | a atualizar | pronta |  |

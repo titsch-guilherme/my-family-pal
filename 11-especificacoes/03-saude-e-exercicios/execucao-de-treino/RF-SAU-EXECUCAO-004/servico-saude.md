@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-004
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 90574f6471d81467
-atualizado: 2026-12-17
+base: 755cd5fad22891ab
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-EXECUCAO-004 · servico-saude — Timer de descanso
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r23 (2026-12-16) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r29 (2026-12-19) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-20, SAU-P-29 |
@@ -47,7 +47,7 @@ Sem contrato próprio. Matriz: sem contrato (timer no aparelho, ADR-0039).
 | Regra | Texto |
 |---|---|
 | `RN-SAU-EXECUCAO-005` | **Descanso:** começa sozinho ao registrar uma série, com o descanso do exercício (`RN-SAU-TREINO-015`); num superset, só depois do último exercício do grupo, com a **soma** dos descansos dos exercícios do grupo (`RN-SAU-TREINO-013`; decidido em 2026-12-09, revisão r01 do módulo). Ajuste de ±15 s (entre 0 e 10 min), "Pular descanso" encerra, "Pausar" para a contagem (`RN-SAU-EXECUCAO-014`). Depois de um ajuste, o próprio contador oferece "Usar {tempo} sempre": ao aceitar, as próximas séries da sessão usam o novo descanso e ele conta como mudança para atualizar o treino (`RN-SAU-EXECUCAO-006`; DEC-528, FB-EXE-15); em superset a oferta não aparece, porque o tempo é a soma do grupo. O descanso não bloqueia: o usuário pode registrar a próxima série antes do fim. Nos últimos 3 s, o som de contagem (`RN-SAU-EXECUCAO-013`); ao terminar, **sempre vibra** nos apps mobile, com o app aberto ou fechado; com o app em segundo plano, aviso local, se houver permissão de notificação (pedida na primeira sessão guiada, nunca antes); sem permissão, só o aviso dentro do app. **Fora do app** (só nos apps mobile), a sessão e a contagem do descanso aparecem na Live Activity (iOS) e na notificação fixa (Android), com "Pular descanso" e "+15 s" (ADR-0039; decidido em 2026-12-10, revisão r02). No web-app, o aviso é só dentro do app, com a aba aberta. Respeita movimento reduzido e anuncia o fim ao leitor de tela. |
-| `RN-SAU-EXECUCAO-013` | **Som do fim do descanso:** três pulsos com 1 s de intervalo nos últimos 3 s do descanso (som próprio [`rest-countdown.wav`](../../../../../05-design/design-system/sons/README.md)), tocado num canal de áudio de aviso, **separado do canal de música**: a música da pessoa não para, no máximo abaixa durante o som. Com o app em segundo plano, o mesmo som vem na notificação local (se houver permissão). Usa o **volume de mídia** e toca também com o aparelho no modo silencioso, junto com a música (no iOS, com o app fechado ou em segundo plano, o som é o da notificação e o sistema o cala no modo silencioso: fica a vibração, `SAU-P-29`); a opção "Som do fim do descanso", no menu da execução, desliga o som e fica guardada no aparelho; a vibração continua (DEC-525, FB-PLT-03); "Pular descanso" e o ajuste do tempo reagendam ou cancelam o som. |
+| `RN-SAU-EXECUCAO-013` | **Som do fim do descanso:** dura 4 s: três pulsos curtos de aviso, quando faltam 3, 2 e 1 s, e um sinal mais longo quando o descanso termina (descanso completo). Há dois sons próprios, com a mesma forma: **Clássico**, o padrão, com o tom do som da r01 ([`rest-countdown.wav`](../../../../../05-design/design-system/sons/README.md)), e **Grave**, em tons mais baixos ([`rest-countdown-grave.wav`](../../../../../05-design/design-system/sons/README.md)). A pessoa escolhe em Preferências (`RF-SAU-EXECUCAO-014`); a escolha vai para a conta e vale em todos os aparelhos, tocado num canal de áudio de aviso, **separado do canal de música**: a música da pessoa não para, no máximo abaixa durante o som. Com o app em segundo plano, o mesmo som vem na notificação local (se houver permissão). Usa o **volume de mídia** e toca também com o aparelho no modo silencioso, junto com a música (no iOS, com o app fechado ou em segundo plano, o som é o da notificação e o sistema o cala no modo silencioso: fica a vibração, `SAU-P-29`); a opção "Som do fim do descanso", no menu da execução, desliga o som e fica guardada no aparelho; a vibração continua (DEC-525, FB-PLT-03); "Pular descanso" e o ajuste do tempo reagendam ou cancelam o som. |
 | `RN-SAU-EXECUCAO-014` | **Pausa:** a pessoa pausa e retoma o treino a qualquer momento, pelo relógio no topo. Pausar o treino para os dois relógios (treino e descanso); pausar só o descanso, no contador, não para o do treino. Em pausa não há som, vibração nem aviso de fim; a Live Activity e a notificação fixa mostram "Em pausa". Registrar uma série retoma o treino. O tempo em pausa não entra na duração. Uma pausa de 6 horas segue a regra da sessão esquecida (`RN-SAU-EXECUCAO-010`). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
@@ -97,12 +97,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Pausar o descanso` | `d9f3193d15e4c36c` |
 | Cenário | `Som com o aparelho no silencioso` | `24fcd4ebe5cf52f1` |
 | Cenário | `Som desligado` | `1c21b6e60f452903` |
-| Cenário | `Som nos últimos 3 segundos` | `0f32fd5d48eaeccd` |
+| Cenário | `Som nos últimos 3 segundos` | `37b608fc1ca09a5e` |
 | Cenário | `Superset` | `4281e618b46e6849` |
 | Cenário | `Treino visível fora do app (apps mobile)` | `c8d7e05ea2b6f749` |
 | Cenário | `Web sem segundo plano` | `b95d2a432de9d8ad` |
 | RN | `RN-SAU-EXECUCAO-005` | `c201ba7b9285ec37` |
-| RN | `RN-SAU-EXECUCAO-013` | `0ed508fbdbf2593e` |
+| RN | `RN-SAU-EXECUCAO-013` | `19e87315a39b2e01` |
 | RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` |
 <!-- gerado:fim -->
 
@@ -119,3 +119,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Guardar o novo descanso` (novo); Cenário `Pausar o descanso` (novo); Cenário `Som com o aparelho no silencioso` (novo); Cenário `Som desligado` (novo); RN `RN-SAU-EXECUCAO-005` (21943306→c201ba7b); RN `RN-SAU-EXECUCAO-013` (aa6ac98b→0ed508fb); RN `RN-SAU-EXECUCAO-014` (novo) |
+| 2026-12-19 | base alterada | Cenário `Som nos últimos 3 segundos` (0f32fd5d→37b608fc); RN `RN-SAU-EXECUCAO-013` (0ed508fb→19e87315) |

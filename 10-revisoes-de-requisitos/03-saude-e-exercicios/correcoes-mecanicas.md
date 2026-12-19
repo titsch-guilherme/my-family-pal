@@ -3,7 +3,7 @@ id: REV-SAU-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/03-saude-e-exercicios/estado.json]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # Correções mecânicas — 03-saude-e-exercicios
@@ -20,3 +20,5 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-17 | Tela saude-e-exercicios/BibliotecaExercicios | DIV-171 | DEC-642: três desenhos de treino aprovados pelo responsável | Estados arrastar, historicoMembro e primeiraVez, aprovados por Guilherme em 2026-12-17 21:02 UTC; os outros estados não mudam | `17035746` → `6186bb39` |
 | 2026-12-17 | Tela saude-e-exercicios/ExecucaoTreino | DIV-171 | DEC-642: três desenhos de treino aprovados pelo responsável | Estados arrastar, historicoMembro e primeiraVez, aprovados por Guilherme em 2026-12-17 21:02 UTC; os outros estados não mudam | `a8eae146` → `312d0c84` |
 | 2026-12-18 | Tela saude-e-exercicios/Objetivos | DIV-170 | DEC-643: estados outroAdulto e dependenteProprio desenhados e aprovados pelo Guilherme em 2026-12-17; o aviso de saúde é do responsável | — | `2e5e69d4` → `3f3266cf` |
+| 2026-12-19 | Tela saude-e-exercicios/ExecucaoTreino | DIV-255 | DEC-003: vale o RF aprovado; a tela e o fluxo não mostram a forma do som | r29 mudou a forma do som do fim do descanso; tela e fluxo sem mudança | `a5a528c3` → `a5a528c3` |
+| 2026-12-19 | Fluxo saude-e-exercicios/02-fazer-treino-guiado | DIV-255 | DEC-003: vale o RF aprovado; a tela e o fluxo não mostram a forma do som | r29 mudou a forma do som do fim do descanso; tela e fluxo sem mudança | `7c5fc2e9` → `7c5fc2e9` |

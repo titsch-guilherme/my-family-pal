@@ -419,6 +419,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | and, ios, web, sau | CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft, QRY-GetActiveWorkoutSession | RNF-DISP-007 | ADR-0018, ADR-0038 | R1 ExecucaoTreino | EA 13/16 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-011.md)) |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | and, ios, web | QRY-GetExerciseHistory | RNF-CQRS-DESEMP-001 | ADR-0018 | R1 ExecucaoTreino | EA 19/24 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-012.md)) |
 | RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | and, ios, web | CMD-UpdateWorkoutSessionDraft, CMD-UpdateWorkout, QRY-GetWorkoutSessionSummary, QRY-GetExerciseHistory | RNF-I18N-008 | ADR-0082 | R1 ExecucaoTreino, TreinosPlano, ResumoTreino, BibliotecaExercicios | EA 29/29 ([registro](../validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-013.md)) |
+| RF-SAU-EXECUCAO-014 | Escolher o som do fim do descanso | and, ios, web, id-fam | CMD-UpdateMyPreferences, QRY-GetMyPreferences | — | ADR-0070 | Preferências (`somDescanso`) | — |
 
 #### Progresso (`progresso`)
 

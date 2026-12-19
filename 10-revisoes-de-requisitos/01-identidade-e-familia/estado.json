@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-19T11:01:45",
+  "atualizado": "2026-12-19T11:18:35",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4414,14 +4414,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "df91c34250636c3a"
+        },
+        {
+          "rodada": "2026-12-19-r31",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "32cf1337bd497186"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r28",
-      "data": "2026-12-18",
+      "rodada": "2026-12-19-r31",
+      "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "df91c34250636c3a"
+      "hash": "32cf1337bd497186"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -7774,17 +7782,25 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "13acab7c0159a51c"
+        },
+        {
+          "rodada": "2026-12-19-r31",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f2c2e9c74bdcf09c"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r28",
-      "data": "2026-12-18",
+      "rodada": "2026-12-19-r31",
+      "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "13acab7c0159a51c",
+      "hash": "f2c2e9c74bdcf09c",
       "rfs_hash": {
         "RF-IDF-MEMBRO-011": "ae7d8fdff7de9219",
-        "RF-IDF-MEMBRO-012": "bf122086d3acd992"
+        "RF-IDF-MEMBRO-012": "c01cb4a24f9ea60d"
       }
     }
   },
@@ -8099,7 +8115,15 @@
       "rodada": "2026-12-19-r31",
       "gerada_em": "2026-12-19T11:01:42",
       "itens": 237,
-      "registrada_em": null
+      "registrada_em": "2026-12-19T11:18:35",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-19T11:18:35",
+        "confirmado_por": "Guilherme, thread do módulo 03 (cmsg_01BhvHafZXCXoX3zaoHyXggy8GbHgfuMhXd4rXyv2igiyX), 2026-12-19 16:18 UTC: \"Ambos aprovados\""
+      }
     }
   ],
   "auditorias": [

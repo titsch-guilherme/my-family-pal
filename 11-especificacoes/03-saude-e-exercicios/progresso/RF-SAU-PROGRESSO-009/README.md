@@ -23,7 +23,7 @@ Requisito: [RF-SAU-PROGRESSO-009](../../../../01-requisitos-funcionais/03-saude-
 
 ## Contratos (costura entre componentes)
 
-`QRY-GetMyPreferences` ([GetMyPreferences.v1.json](../../../../codigo/contratos/family/queries/GetMyPreferences.v1.json)), `CMD-RecordProgress` ([RecordProgress.v1.json](../../../../codigo/contratos/health/commands/RecordProgress.v1.json)), `CMD-CreateGoal` ([CreateGoal.v1.json](../../../../codigo/contratos/health/commands/CreateGoal.v1.json)), `QRY-GetProgressHistory` ([GetProgressHistory.v1.json](../../../../codigo/contratos/health/queries/GetProgressHistory.v1.json))
+`CMD-RecordProgress` ([RecordProgress.v1.json](../../../../codigo/contratos/health/commands/RecordProgress.v1.json)), `CMD-CreateGoal` ([CreateGoal.v1.json](../../../../codigo/contratos/health/commands/CreateGoal.v1.json)), `QRY-GetProgressHistory` ([GetProgressHistory.v1.json](../../../../codigo/contratos/health/queries/GetProgressHistory.v1.json))
 
 ## Ordem e paralelismo
 
