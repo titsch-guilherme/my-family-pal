@@ -90,7 +90,7 @@
     <string name="add_privacy_policy">Política de privacidade</string>
 
     <string name="share_chooser">Compartilhar convite</string>
-    <string name="share_message">%1$s convidou você para a família no My Family Pal. Toque para entrar: %2$s</string>
+    <string name="share_message">%1$s convidou você para a família %2$s no My Family Pal. Toque para entrar: %3$s</string>
     <string name="share_unknown_link">Não foi possível recuperar o link deste convite. Tente de novo ou cancele o convite e crie outro.</string>
 
     <string name="pending_expired_title">Convite expirado</string>

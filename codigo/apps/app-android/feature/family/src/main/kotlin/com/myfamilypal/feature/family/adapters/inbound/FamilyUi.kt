@@ -99,7 +99,7 @@ internal fun CollectEffects(effects: Flow<FamilyEffect>, snackbar: SnackbarHostS
                 is FamilyEffect.Share -> if (effect.url == null) {
                     onShareUnknown()
                 } else {
-                    val message = context.getString(R.string.share_message, effect.inviter, effect.url)
+                    val message = context.getString(R.string.share_message, effect.inviter, effect.family, effect.url)
                     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, message)
                     context.startActivity(Intent.createChooser(send, chooser))
                 }

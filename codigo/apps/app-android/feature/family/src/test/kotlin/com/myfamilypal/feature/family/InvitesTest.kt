@@ -68,6 +68,7 @@ class InvitesTest {
         val share = assertIs<FamilyEffect.Share>(effects[0])
         assertEquals("Rafa", share.name)
         assertEquals("Guilherme", share.inviter)
+        assertEquals("Família de Guilherme", share.family)
         assertTrue(share.url!!.contains("/invite/"))
         assertEquals(FamilyEffect.Snackbar(Message.AfterShare), effects[1])
         assertEquals(FamilyEffect.Back, effects[2])
