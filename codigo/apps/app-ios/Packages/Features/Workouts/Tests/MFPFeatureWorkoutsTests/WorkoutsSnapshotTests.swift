@@ -99,6 +99,16 @@ import UIKit
         try await gravarPlano("treinos-plano-acoes", m)
     }
 
+    @Test("[RF-SAU-TREINO-012] treinos-plano-arrastar")
+    func planoArrastar() async throws {
+        let w = await World()
+        let m = await plano(w, tab: .day(2))
+        // Como no protótipo: a Mesa flexora (4º bloco do Pernas 1) solta da lista sobre o lugar do Leg press 45° (2º).
+        let order = DragOrder()
+        order.pose(3, over: 1)
+        try await Captura.gravar("treinos-plano-arrastar", moldura: .destino) { TrainingView(model: m, sectionNav: secoes(), dragOrder: order) }
+    }
+
     @Test("[RF-SAU-TREINO-011][RF-SAU-TREINO-015] treinos-plano-series")
     func planoSeries() async throws {
         let w = await World()

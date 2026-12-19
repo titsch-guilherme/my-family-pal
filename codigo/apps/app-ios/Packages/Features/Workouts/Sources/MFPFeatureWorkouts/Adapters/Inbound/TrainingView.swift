@@ -32,6 +32,12 @@ public struct TrainingView: View {
         if let flash = model.flow.flash { Self.present(flash, on: center, model: model) }
     }
 
+    /// Com um arrasto já em andamento (capturas do estado `arrastar`).
+    init(model: TrainingModel, sectionNav: AnyView, dragOrder: DragOrder) {
+        self.init(model: model, sectionNav: sectionNav)
+        _order = State(initialValue: dragOrder)
+    }
+
     private var data: TrainingOverview? { model.data }
     private var own: Bool { data.map { $0.member.id == $0.viewer.memberId } ?? true }
     private var weekly: Bool { if case .weekly? = data?.plan?.model { true } else { false } }

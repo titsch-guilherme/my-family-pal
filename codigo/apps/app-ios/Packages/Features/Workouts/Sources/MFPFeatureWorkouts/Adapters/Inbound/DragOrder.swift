@@ -13,15 +13,21 @@ final class DragOrder {
     private var frozen: [Int: (top: CGFloat, height: CGFloat)] = [:]
     private(set) var dragging: Int?
     private(set) var offset: CGFloat = 0
+    /// Alvo fixo de uma pose (capturas): o arrasto parado sobre um lugar, sem dedo.
+    private var posed: Int?
 
     func place(_ index: Int, top: CGFloat, height: CGFloat) { if dragging == nil { places[index] = (top, height) } }
 
     func start(_ index: Int) { frozen = places; dragging = index; offset = 0 }
     func by(_ translation: CGFloat) { offset = translation }
-    func cancel() { dragging = nil; offset = 0 }
+    func cancel() { dragging = nil; offset = 0; posed = nil }
+
+    /// Mostra o arrasto parado: o item `from` solto da lista sobre o lugar `to` (estado `arrastar` do protótipo).
+    func pose(_ from: Int, over to: Int) { dragging = from; posed = to; offset = 0 }
 
     /// Onde o item arrastado iria se fosse solto agora (o item sob o centro dele).
     func target(_ count: Int) -> Int? {
+        if dragging != nil, let posed { return posed }
         guard let from = dragging, let f = frozen[from] else { return nil }
         let centre = f.top + offset + f.height / 2
         return (0..<count).filter { frozen[$0] != nil }.last { frozen[$0]!.top <= centre } ?? 0
