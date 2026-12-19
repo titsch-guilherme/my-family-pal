@@ -249,7 +249,9 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
 
   await test.step('personalizar a navegação: Saúde em segundo, salvar; a ordem fica ao recarregar e vale no outro aparelho da pessoa', async () => {
     await members(page).filter({ hasText: `${ADMIN} (você)` }).click();
-    await page.getByRole('link', { name: 'Personalizar navegação' }).click();
+    // The order of the navigation is one of the Preferences of the profile (RF-IDF-MEMBRO-011).
+    await page.getByRole('link', { name: /^Preferências/ }).click();
+    await page.getByRole('link', { name: /^Personalizar navegação/ }).click();
     await expect(page).toHaveURL(`${env.appUrl}settings/navigation`);
     await expect(page.getByText('Arraste para mudar a ordem. O Início fica sempre em primeiro.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Restaurar padrão' })).toBeDisabled();
