@@ -95,8 +95,7 @@ public struct SessionView: View {
             VStack(spacing: 0) {
                 Text(guardian(s) ? T.healthJoinDot(s.workoutName, memberName(s) ?? "") : s.workoutName)
                     .font(MfpFont.sans(15, .subheadline, .semibold)).foregroundStyle(MfpColor.textPrimary)
-                Text(T.sessionElapsed(Fmt.clock(Int((model.isForgotten ? s.lastActivityAt : model.now).timeIntervalSince(s.startedAt)), pad: false)))
-                    .font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
+                clock(s)
             }
             .lineLimit(1)
             .frame(maxWidth: .infinity)
@@ -105,6 +104,27 @@ public struct SessionView: View {
                 .accessibilityLabel(T.sessionExerciseActions)
         }
         .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2)
+    }
+
+    /// `.ex-clock`: o relógio do treino pausa e retoma o treino (RF-SAU-EXECUCAO-011); em pausa, fundo de atenção.
+    private func clock(_ s: WorkoutSession) -> some View {
+        let paused = s.pausedAt != nil
+        let time = Fmt.clock(model.elapsedSeconds, pad: false)
+        let text = paused ? T.sessionPausedAt(time) : T.sessionElapsed(time)
+        return Button { model.togglePause() } label: {
+            HStack(spacing: 6) {
+                MfpStrokeIcon(paused ? HealthGlyph.play : HealthGlyph.pause, size: 16)
+                Text(text).monospacedDigit()
+            }
+            .font(MfpFont.sans(14, .subheadline, .semibold))
+            .foregroundStyle(paused ? MfpColor.warningFg : MfpColor.textSecondary)
+            .padding(.horizontal, 12).frame(minHeight: 44)
+            .background(paused ? MfpColor.warningBg : .clear, in: .capsule)
+            .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(paused ? T.sessionResumeWorkout : T.sessionPauseWorkout)
+        .accessibilityValue(text)
     }
 
     private func progress(_ s: WorkoutSession) -> some View {
@@ -302,18 +322,33 @@ public struct SessionView: View {
 
     // MARK: Descanso e dock
 
+    /// "Pausar" ou "Retomar" o descanso e, depois de ajustar, "Usar {tempo} sempre" (RF-SAU-EXECUCAO-004 e -011).
+    private func restActions(_ held: Bool) -> [MfpRestTimer.Adjust] {
+        var out: [MfpRestTimer.Adjust] = [
+            held ? .init(text: T.sessionResume, label: T.sessionResume, icon: HealthGlyph.play) { model.toggleRest() }
+                 : .init(text: T.sessionPause, label: T.sessionPause, icon: HealthGlyph.pause) { model.toggleRest() },
+        ]
+        if let keep = model.restToKeep {
+            let t = Fmt.clock(keep, pad: false)
+            out.append(.init(text: T.sessionKeepRest(t), label: T.sessionKeepRest(t)) { model.keepRest() })
+        }
+        return out
+    }
+
     @ViewBuilder private func bottom(_ s: WorkoutSession, regular: Bool) -> some View {
         let resting = s.rest.map { $0.remaining(at: model.now) > 0 } ?? false
         VStack(spacing: 0) {
             if let r = s.rest, let e = s.current, let i = e.currentSetIndex {
                 let target = setTarget(e.sets[i].value, e)
                 let remaining = r.remaining(at: model.now)
-                MfpRestTimer(title: remaining > 0 ? T.sessionRest : T.sessionRestDone, time: Fmt.clock(remaining, pad: true),
+                let held = r.isPaused && remaining > 0
+                MfpRestTimer(title: remaining == 0 ? T.sessionRestDone : held ? T.sessionRestPaused : T.sessionRest, time: Fmt.clock(remaining, pad: true),
                              next: remaining > 0 ? T.sessionRestNext(i + 1, target) : T.healthJoinDot(T.healthSetN(i + 1), target),
                              progress: Double(remaining) / Double(max(r.totalSeconds, 1)), done: remaining == 0,
                              minus: .init(text: T.sessionMinusSeconds(15), label: T.sessionMinusSecondsLabel(15)) { model.adjustRest(by: -15) },
                              plus: .init(text: T.sessionPlusSeconds(15), label: T.sessionPlusSecondsLabel(15)) { model.adjustRest(by: 15) },
-                             accessibilityText: remaining == 0 ? T.sessionRestDone : T.sessionRestTimer(remaining))
+                             accessibilityText: remaining == 0 ? T.sessionRestDone : held ? T.sessionRestPausedAt(remaining) : T.sessionRestTimer(remaining),
+                             paused: held, actions: restActions(held))
                     // Contagem sonora dos últimos 3 s com o app aberto (ADR-0039; fora do app, o aviso local toca o som).
                     .onChange(of: remaining) { old, v in
                         if v == 3 { RestSound.play() }

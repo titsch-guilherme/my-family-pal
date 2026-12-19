@@ -303,7 +303,11 @@ public struct MfpRestTimer: View {
         public let text: String
         public let label: String
         public let action: () -> Void
-        public init(text: String, label: String, action: @escaping () -> Void) { self.text = text; self.label = label; self.action = action }
+        /// Ícone de traço 24 × 24 das ações de baixo (`__action`).
+        public let icon: String?
+        public init(text: String, label: String, icon: String? = nil, action: @escaping () -> Void) {
+            self.text = text; self.label = label; self.icon = icon; self.action = action
+        }
     }
     let title: String
     let time: String
@@ -316,9 +320,13 @@ public struct MfpRestTimer: View {
     /// One line with the time and this button, while the keyboard is open (RN-APP-TELA-003). The count goes on.
     let oneLine: Bool
     let skip: Adjust?
+    /// `--paused`: o tempo parado e mais claro.
+    let paused: Bool
+    /// `__actions`: "Pausar" ou "Retomar" e "Usar {tempo} sempre", embaixo da barra.
+    let actions: [Adjust]
     public init(title: String, time: String, next: String, progress: Double, done: Bool, minus: Adjust?, plus: Adjust?, accessibilityText: String,
-                oneLine: Bool = false, skip: Adjust? = nil) {
-        self.oneLine = oneLine; self.skip = skip
+                oneLine: Bool = false, skip: Adjust? = nil, paused: Bool = false, actions: [Adjust] = []) {
+        self.oneLine = oneLine; self.skip = skip; self.paused = paused; self.actions = actions
         self.title = title; self.time = time; self.next = next; self.progress = progress; self.done = done
         self.minus = minus; self.plus = plus; self.accessibilityText = accessibilityText
     }
@@ -352,6 +360,7 @@ public struct MfpRestTimer: View {
                     Text(title.uppercased()).font(MfpFont.sans(12, .caption, .semibold)).tracking(0.96).opacity(0.85)
                         .mfpLineHeight(1.3, size: 12)
                     Text(time).font(MfpFont.serif(48, .largeTitle)).monospacedDigit().mfpLineHeight(1.05, size: 48, serif: true)
+                        .opacity(paused ? 0.7 : 1)
                     Text(next).font(MfpFont.sans(13, .footnote)).opacity(0.9).mfpLineHeight(1.3, size: 13).padding(.top, 2)
                 }
                 .frame(maxWidth: .infinity)
@@ -364,6 +373,10 @@ public struct MfpRestTimer: View {
                         .clipShape(.capsule)
                 }
                 .frame(height: 4)
+                if !actions.isEmpty {
+                    HStack(spacing: MfpSpace.s2) { ForEach(actions.indices, id: \.self) { action(actions[$0]) } }
+                        .frame(maxWidth: .infinity)
+                }
             }
         }
         .foregroundStyle(done ? MfpColor.successFg : MfpColor.textOnBrand)
@@ -373,6 +386,21 @@ public struct MfpRestTimer: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel(accessibilityText)
     }
+    /// `__action`: pílula de 48 com fundo branco a 16 %, 700 14 e ícone de 18.
+    private func action(_ a: Adjust) -> some View {
+        Button(action: a.action) {
+            HStack(spacing: 6) {
+                if let icon = a.icon { MfpStrokeIcon(icon, size: 18) }
+                Text(a.text).font(MfpFont.sans(14, .subheadline, .bold))
+            }
+            .padding(.horizontal, 16).frame(minHeight: 48)
+            .background(Color.white.opacity(0.16), in: .capsule)
+            .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(a.label)
+    }
+
     private func adjust(_ a: Adjust, height: CGFloat = 48) -> some View {
         Button(action: a.action) {
             Text(a.text).font(MfpFont.sans(15, .subheadline, .bold))

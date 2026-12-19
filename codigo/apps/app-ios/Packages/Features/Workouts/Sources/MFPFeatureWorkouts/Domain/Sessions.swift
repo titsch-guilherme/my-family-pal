@@ -503,8 +503,12 @@ public struct SessionGlance: Sendable, Equatable, Codable {
     public let setCount: Int
     public let loadKg: Double?
     public let reps: Int?
+    /// Fim do descanso que está correndo; nil com o descanso parado, para não avisar o fim (RF-SAU-EXECUCAO-011 C03).
     public let restEndsAt: Date?
     public let restTotalSeconds: Int?
+    /// O treino em pausa, e o que faltava do descanso quando ele parou.
+    public let paused: Bool
+    public let restPausedLeft: Int?
 
     public init?(_ s: WorkoutSession, language: AppLanguage) {
         guard s.state == .inProgress, let ex = s.current else { return nil }
@@ -517,8 +521,11 @@ public struct SessionGlance: Sendable, Equatable, Codable {
         let set = ex.sets.indices.contains(index) ? ex.sets[index].value : LoggedSet()
         loadKg = set.loadKg
         reps = set.reps
-        restEndsAt = s.rest?.endsAt
+        let held = s.rest?.isPaused == true
+        restEndsAt = held ? nil : s.rest?.endsAt
         restTotalSeconds = s.rest?.totalSeconds
+        paused = s.pausedAt != nil
+        restPausedLeft = held ? s.rest?.pausedLeft.map { Int($0.rounded(.up)) } : nil
     }
 }
 

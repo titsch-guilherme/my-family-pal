@@ -762,6 +762,29 @@ public final class SessionModel {
 
     public func adjustRest(by seconds: Int) { let t = now; mutate { SessionRules.adjustRest(&$0, by: seconds, at: t) } }
     public func skipRest() { mutate { SessionRules.skipRest(&$0) } }
+
+    // MARK: Pausa (RF-SAU-EXECUCAO-011, RN-SAU-EXECUCAO-014)
+
+    public var isPaused: Bool { session?.pausedAt != nil }
+
+    /// O relógio do treino: pausa o treino e o descanso, ou retoma os dois.
+    public func togglePause() {
+        let t = now
+        mutate { s in if s.pausedAt == nil { SessionPause.pause(&s, at: t) } else { SessionPause.resume(&s, at: t) } }
+    }
+
+    /// "Pausar" e "Retomar" do contador de descanso.
+    public func toggleRest() { let t = now; mutate { SessionPause.toggleRest(&$0, at: t) } }
+
+    /// "Usar {tempo} sempre" depois de ajustar o descanso (RF-SAU-EXECUCAO-004 C10).
+    public var restToKeep: Int? { session.flatMap(SessionRules.restToKeep) }
+    public func keepRest() { let t = now; mutate { SessionRules.keepRest(&$0, at: t) } }
+
+    /// Tempo de treino sem as pausas; a sessão esquecida para na última atividade.
+    public var elapsedSeconds: Int {
+        guard let s = session else { return 0 }
+        return Int(SessionPause.elapsed(s, at: isForgotten ? s.lastActivityAt : now))
+    }
     public func go(to index: Int) { mutate { SessionRules.go(&$0, to: index) } }
     public func addSet() { mutate { SessionRules.addSet(&$0, exercise: $0.currentIndex) } }
 
