@@ -46,6 +46,8 @@ export interface FoodsGateway {
   deleteMemberMacroTargets(familyId: string, memberId: string): Promise<void>;
   /** QRY-CalculateSuggestedMacroTargets (RF-ALI-MACRO-010): an adult's suggestion; never a dependent's. */
   calculateSuggestedMacroTargets(familyId: string, memberId: string, params: SuggestionParams, call?: Call): Promise<Suggestion>;
+  /** Saved name of the member's active weight goal, from the health area's goal query (QRY-ListGoals); null without one. */
+  getActiveWeightGoalTitle(familyId: string, memberId: string, call?: Call): Promise<string | null>;
   /** Health area commands behind "Usar esta meta" (RN-ALI-MACRO-014, -015): weight record, weight goal and profile. */
   writeSuggestionHealth(familyId: string, memberId: string, writes: SuggestionHealthWrites, today: string): Promise<void>;
   getDietaryRestrictions(familyId: string, memberId: string, call?: Call): Promise<DietaryRestrictions>;

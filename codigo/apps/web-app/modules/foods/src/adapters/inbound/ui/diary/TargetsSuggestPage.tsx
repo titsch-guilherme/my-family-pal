@@ -75,6 +75,13 @@ export function TargetsSuggestPage() {
     enabled: !!context && !!memberId && !dependent,
   });
   const prefill = prefillQuery.data?.prefill;
+  // The saved name of the weight goal comes from the health area's goal query; without it, the default name (option B).
+  const goalTitleQuery = useQuery({
+    queryKey: ['foods', context?.familyId ?? '', 'suggestion', memberId, 'weight-goal-title'],
+    queryFn: ({ signal }) => gateway.getActiveWeightGoalTitle(context!.familyId, memberId, { signal }),
+    enabled: !!context && !!memberId && !!prefill?.hasWeightGoal,
+    retry: false,
+  });
   const g = goal ?? prefill?.goal ?? 'lose';
   const lv = level ?? prefill?.activityLevel ?? 'moderate';
   const rest = resting ?? (prefill?.restingKcal ? 'informed' : 'profile');
@@ -195,7 +202,7 @@ export function TargetsSuggestPage() {
         </fieldset>
         {/* RF-ALI-MACRO-010 C03 (DIV-232): with the weight goal of the health area, its target is on the screen. */}
         {g !== 'maintain' && prefill.hasWeightGoal && prefill.targetWeightKg != null ? (
-          <p className="mfp-nutri-note">{t.targets.fromWeightGoal(t.goals.defaultNameReach(`${num(prefill.targetWeightKg, 1)} kg`))}</p>
+          <p className="mfp-nutri-note">{t.targets.fromWeightGoal(goalTitleQuery.data ?? t.goals.defaultNameReach(`${num(prefill.targetWeightKg, 1)} kg`))}</p>
         ) : null}
         {/* RN-ALI-MACRO-014: the weight and the target come from the health area; asked only when it has none. */}
         {prefill.currentWeightKg === null ? (

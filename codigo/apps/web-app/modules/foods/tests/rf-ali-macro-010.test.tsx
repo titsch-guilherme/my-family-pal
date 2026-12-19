@@ -61,6 +61,15 @@ describe('RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de pe
     await waitFor(async () => expect(within(await panel()).getByText('2.200')).toBeTruthy());
   });
 
+  it('[RF-ALI-MACRO-010] C03 Objetivo de peso já existe, com o nome que o membro deu', async () => {
+    const state = createFakeFoodsState();
+    state.diary.health['guilherme']!.goalTitle = 'Voltar aos 78 kg';
+    await renderFoods('/diary/targets/suggest', { state });
+    await screen.findByRole('radio', { name: /^Perder peso/ });
+    // The saved name, not the default one built from the target (review of PR 352, option B: read from the health goal query).
+    expect(await screen.findByText('Seu objetivo de peso: “Voltar aos 78 kg”.')).toBeTruthy();
+  });
+
   it('[RF-ALI-MACRO-010] C04 Gasto em repouso informado', async () => {
     const state = createFakeFoodsState();
     state.diary.health['guilherme']!.profile = { sex: null, birthDate: null, heightCm: null, activityLevel: 'moderate', restingKcal: null };
