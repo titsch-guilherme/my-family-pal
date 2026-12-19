@@ -2282,10 +2282,11 @@
       }
     },
     "share.message": {
-      "en-US": "{inviter} invited you to their family on My Family Pal. Tap to join: {link}",
-      "pt-BR": "{inviter} convidou você para a família no My Family Pal. Toque para entrar: {link}",
+      "en-US": "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}",
+      "pt-BR": "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}",
       "parametros": [
         "inviter",
+        "family",
         "link"
       ],
       "destinos": [

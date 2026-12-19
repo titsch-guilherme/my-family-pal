@@ -1,0 +1,132 @@
+// Journey 11 of module 03 — Cycles of other sizes and a session out of order. Black box against the real dev environment
+// (ADR-0066): one empty test account builds five workouts and a plan by structure, makes the cycle "A B C D E", then
+// "A B C D folga A B C D folga", starts the Treino C while the Treino A is the next one, lifts more than its target in
+// the session, and finds the workout as it was and the session with the load it did. Nothing is mocked or intercepted.
+//
+// Covers (requirement · case), as the coverage matrix of the module records:
+//   RF-SAU-TREINO-010   · C02 Exemplos de estrutura; C03 ciclo de <tamanho> dias (the outline, with 5 and 10 days; the
+//                         8 days of "A B C folga A B C folga" are in journey 10)
+//   RF-SAU-EXECUCAO-001 · C02 Iniciar outro treino
+//   RF-SAU-TREINO-007   · C02 Sessão com ajustes
+// The workouts that "Adicionar treino" creates only enter the cycle when chosen again (DIV-223); each is chosen here.
+import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
+
+const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
+const main = (page) => page.getByRole('main');
+const dialog = (page) => page.locator('[role="dialog"], [role="alertdialog"]');
+const search = (page) => page.getByRole('searchbox', { name: 'Buscar exercício' });
+const workouts = (page) => page.getByRole('list', { name: 'Treinos' }).getByRole('link');
+const others = (page) => page.getByRole('list', { name: 'Outros treinos' }).getByRole('link');
+const days = (page) => page.getByRole('list', { name: 'Dias do plano' }).getByRole('listitem');
+const dayExercises = (page) => page.getByRole('list', { name: 'Exercícios do dia' }).getByRole('listitem');
+const plan = (page) => page.getByRole('region', { name: 'Plano ativo' });
+const title = (page, name) => page.getByRole('heading', { name, level: 1 });
+const SETTLED = { timeout: 20_000 };
+const WORKOUTS = [['Treino A', 'Agachamento livre'], ['Treino B', 'Supino reto com barra'], ['Treino C', 'Remada curvada com barra'], ['Treino D', 'Pullover com halter'], ['Treino E', 'Levantamento terra']];
+
+/** The name of each position of the cycle, in order: the workout, or "Folga". */
+const cycle = async (page) => (await days(page).locator('p').filter({ hasText: /^(Treino [A-E]|Folga)$/ }).allInnerTexts());
+
+/** Picks one exercise of the library into the workout being built and saves it with the name. */
+const buildWorkout = async (page, name, exercise) => {
+  await search(page).fill(exercise);
+  await tick(page.getByRole('checkbox', { name: `Escolher ${exercise}`, exact: true }));
+  await page.getByRole('button', { name: /^Adicionar 1/ }).click();
+  await page.getByRole('textbox', { name: 'Nome do treino' }).fill(name);
+  await page.getByRole('button', { name: 'Salvar' }).click();
+};
+
+/** Appends positions to the cycle, one by one, waiting for each to show up. */
+const append = async (page, positions) => {
+  for (const position of positions) {
+    const count = await days(page).count();
+    if (position === 'Folga') await page.getByRole('button', { name: 'Adicionar folga' }).click();
+    else {
+      await page.getByRole('button', { name: 'Adicionar treino' }).click();
+      await dialog(page).getByRole('button', { name: new RegExp(`^${position} `) }).click();
+    }
+    await expect(days(page)).toHaveCount(count + 1, SETTLED);
+  }
+};
+
+test('[RF-SAU-TREINO-010][RF-SAU-EXECUCAO-001][RF-SAU-TREINO-007] 11 ciclos e sessão fora de ordem', async ({ page, env, accounts }) => {
+  test.setTimeout(480_000);
+  page.setDefaultTimeout(30_000);
+  const account = await accounts.create('Duda Teste');
+
+  await test.step('pré-voo: conta vazia com a família, o Treino A, um plano por estrutura e os Treinos B a E', async () => {
+    await openSignIn(page, env);
+    await signInWithPassword(page, account);
+    await page.getByRole('button', { name: 'Aceitar e criar conta' }).click();
+    await page.getByRole('button', { name: 'Criar família' }).click();
+    await expect(page).toHaveURL(/\/home$/);
+    await page.getByRole('region', { name: 'Consentimento de cookies' }).getByRole('button', { name: 'Recusar' }).click();
+    await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
+    await page.getByRole('link', { name: 'Novo treino' }).click();
+    await buildWorkout(page, ...WORKOUTS[0]);
+    await expect(workouts(page).filter({ hasText: 'Treino A' })).toBeVisible(SETTLED);
+    await page.getByRole('button', { name: 'Criar plano' }).click();
+    await expect(dialog(page).getByRole('radio', { name: 'Por estrutura' })).toBeChecked();
+    await dialog(page).getByRole('textbox', { name: 'Nome' }).fill('Cinco treinos');
+    await dialog(page).getByRole('button', { name: 'Salvar' }).click();
+    await expect(plan(page)).toContainText('próximo: Dia 1, Treino A', SETTLED);
+    for (const [name, exercise] of WORKOUTS.slice(1)) {
+      await page.getByRole('button', { name: 'Adicionar treino' }).click();
+      await dialog(page).getByRole('link', { name: 'Novo treino' }).click();
+      await buildWorkout(page, name, exercise);
+      await expect(others(page).filter({ hasText: name })).toBeVisible(SETTLED);
+    }
+  });
+
+  await test.step('o ciclo "A B C D E": cinco posições, cinco treinos e nenhuma folga (TREINO-010 C02 e C03)', async () => {
+    await append(page, ['Treino B', 'Treino C', 'Treino D', 'Treino E']);
+    await expect(plan(page)).toContainText('Por estrutura · Ciclo de 5 dias · 5 treinos, 0 folgas · próximo: Dia 1, Treino A');
+    expect(await cycle(page)).toEqual(['Treino A', 'Treino B', 'Treino C', 'Treino D', 'Treino E']);
+  });
+
+  await test.step('o ciclo "A B C D folga A B C D folga": sem o Treino E, dez posições, oito treinos e duas folgas (TREINO-010 C02 e C03)', async () => {
+    await days(page).nth(4).getByRole('link').click();
+    await expect(page.getByRole('region', { name: 'Detalhe do dia' }).getByRole('heading', { name: 'Treino E' })).toBeVisible();
+    await page.getByRole('button', { name: 'Ações do treino' }).click();
+    await dialog(page).getByRole('button', { name: 'Excluir treino' }).click();
+    await dialog(page).getByRole('button', { name: /^Excluir/ }).last().click();
+    // The position of the deleted workout stays in the cycle as a rest day: "A B C D folga".
+    await expect(plan(page)).toContainText('Ciclo de 5 dias · 4 treinos, 1 folga', SETTLED);
+    expect(await cycle(page)).toEqual(['Treino A', 'Treino B', 'Treino C', 'Treino D', 'Folga']);
+    await append(page, ['Treino A', 'Treino B', 'Treino C', 'Treino D', 'Folga']);
+    await expect(plan(page)).toContainText('Por estrutura · Ciclo de 10 dias · 8 treinos, 2 folgas · próximo: Dia 1, Treino A');
+    expect(await cycle(page)).toEqual(['Treino A', 'Treino B', 'Treino C', 'Treino D', 'Folga', 'Treino A', 'Treino B', 'Treino C', 'Treino D', 'Folga']);
+  });
+
+  await test.step('com o Treino A como próximo, abrir o Treino C e iniciar começa a sessão no Treino C (EXECUCAO-001 C02)', async () => {
+    await days(page).nth(2).getByRole('link').click();
+    await expect(page.getByRole('region', { name: 'Detalhe do dia' }).getByRole('heading', { name: 'Treino C' })).toBeVisible();
+    await expect(dayExercises(page).first()).toHaveText(/^Remada curvada com barra\s*3 × 12/);
+    await page.getByRole('button', { name: 'Iniciar este treino' }).click();
+    await expect(title(page, 'Remada curvada com barra')).toBeVisible();
+    await expect(main(page).locator('strong').filter({ hasText: 'Treino C' })).toBeVisible();
+  });
+
+  await test.step('65 kg na sessão: a sessão guarda a carga feita e o treino continua 3 × 12 (TREINO-007 C02)', async () => {
+    await page.getByRole('textbox', { name: 'Carga da série 1' }).fill('65');
+    await page.getByRole('button', { name: 'Registrar série 1' }).click();
+    await expect(page.getByRole('button', { name: 'Corrigir série 1' })).toBeVisible();
+    await page.getByRole('button', { name: 'Última página: resumo do treino' }).first().click();
+    await page.getByRole('region', { name: 'Resumo do treino' }).getByRole('button', { name: 'Salvar treino' }).click();
+    await page.getByRole('button', { name: 'Salvar assim' }).click();
+    await expect(page.getByText(/^Treino salvo\. Próximo: /)).toBeVisible();
+    await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
+    await days(page).nth(2).getByRole('link').click();
+    await expect(page.getByRole('region', { name: 'Detalhe do dia' }).getByRole('heading', { name: 'Treino C' })).toBeVisible();
+    await expect(dayExercises(page).first()).toHaveText(/^Remada curvada com barra\s*3 × 12/);
+    await page.getByRole('link', { name: 'Biblioteca de exercícios' }).click();
+    await search(page).fill('Remada curvada com barra');
+    await main(page).getByRole('link', { name: /^Remada curvada com barra/ }).first().click();
+    await expect(title(page, 'Remada curvada com barra')).toBeVisible();
+    const last = page.getByRole('region', { name: 'Sua última vez' });
+    await expect(last).toContainText(/\d+ de \S+ · 65 kg × 12/, SETTLED);
+    await last.getByRole('link', { name: 'Ver histórico' }).click();
+    await expect(page.getByRole('list', { name: 'Sessões' }).getByRole('listitem')).toHaveCount(1);
+    await expect(page.getByRole('list', { name: 'Sessões' }).getByRole('listitem').first()).toContainText('65 × 12');
+  });
+});

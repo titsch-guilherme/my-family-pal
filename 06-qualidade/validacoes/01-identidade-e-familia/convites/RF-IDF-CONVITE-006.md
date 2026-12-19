@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convite
 afeta: [web-app, app-android, app-ios]
 rf: RF-IDF-CONVITE-006
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # Validação — RF-IDF-CONVITE-006 Compartilhar de novo um convite pendente
@@ -17,26 +17,26 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-IDF-CONVITE-006` | `acfb83277fa4d330` | E1 | — |
-| Cenário | `Reenviar convite válido` | `7ef79e6ad488181f` | E1 | — |
-| RN | `RN-IDF-CONVITE-009` | `cc3fe8a0a3f44935` | E1 | — |
-| RN | `RN-IDF-CONVITE-010` | `76dd43ee80787420` | E1 | — |
-| Contrato | `codigo/contratos/family/queries/GetInviteShareLink.v1.json` | `99c598ec92ccbf07` | E1 | — |
-| Tela | `identidade-e-familia/MembroPendente` | `21453ae31220c328` | E4 | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E7 | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E1 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
-| Componente | `Button` | `14619664fcc3d575` | E1 | — |
-| Componente | `Card` | `b02205848c0fef54` | E1 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E4 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E10 | and |
-| Componente | `Sheet` | `3bc0c698c67722db` | E7 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
-| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `4c52b2b7b395e6e6` | E6 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IDF-CONVITE-006` | `acfb83277fa4d330` | E1 |
+| Cenário | `Reenviar convite válido` | `7ef79e6ad488181f` | E1 |
+| RN | `RN-IDF-CONVITE-009` | `cc3fe8a0a3f44935` | E1 |
+| RN | `RN-IDF-CONVITE-010` | `76dd43ee80787420` | E1 |
+| Contrato | `codigo/contratos/family/queries/GetInviteShareLink.v1.json` | `99c598ec92ccbf07` | E1 |
+| Tela | `identidade-e-familia/MembroPendente` | `21453ae31220c328` | E4 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E7 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Card` | `45548f5420e11dbb` | E11 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E4 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E11 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E7 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `4c52b2b7b395e6e6` | E6 |
 
 ## 1. Critérios de aceite → testes
 
@@ -46,10 +46,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Reenviar convite válido | id-fam | integração (command + projetor + query, memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-006.test.ts` | Local (Vitest) | E7 | passou |
 | C01 Reenviar convite válido | id-fam | unidade (handlers + cifra local) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-convite-006.test.ts` | Local (Vitest) | E7 | passou |
-| C01 Reenviar convite válido | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E8 | passou |
-| C01 Reenviar convite válido | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (Gradle JVM) | E7 | passou |
-| C01 Reenviar convite válido | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E10 | passou |
-| C01 Reenviar convite válido | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E10 | passou |
+| C01 Reenviar convite válido | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E11 | passou |
+| C01 Reenviar convite válido | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (Gradle JVM) | E11 | passou |
+| C01 Reenviar convite válido | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E11 | passou |
+| C01 Reenviar convite válido | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E11 | passou |
 
 ## 2. Execuções
 
@@ -67,6 +67,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-17 | `6d8a8ccd9` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#256; web: família 158, conta 19 e shell 80 testes; NavigationRail da r15 |
 | E9 | 2026-12-17 | `1b6c0ce78` | Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS família 213. Cada caso somado aqui foi visto falhar com a regra quebrada no app |
 | E10 | 2026-12-17 | `2d8cd1182` | Local macOS: swift test e capturas no simulador (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS: família 213, conta 30 e 115 capturas (código de `edd68f184`, igual) |
+| E11 | 2026-12-18 | `89718c03c` | Local macOS: Gradle JVM e Roborazzi (Android), swift test e capturas no simulador (iOS), Vitest (web), Maestro no emulador Android e no simulador iOS contra dev | passou | PR da DEC-721 (branch `claude/convite-nome-familia`): a mensagem da folha traz o nome da família; Android 2.052 JVM e 148 capturas, iOS família 216 e 115 capturas, web família 168, shell 131 e ui-web 88, teclado 16; Maestro do 01 com 4 jornadas no Android e 4 no iPhone, nenhuma falhou |
 
 ## 3. RNF verificados junto
 
@@ -85,6 +86,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-16 | Componente `ActionDock` 8b6041c4→d67f7589; Componente `Sheet` d93df143→3bc0c698 | C01 | — | E7 |
 | V5 | 2026-12-17 | só web: Componente `NavigationRail` 4feab192→6018bfc4 | C01 | — | E8 |
 | V6 | 2026-12-17 | só ios: Componente `NavigationRail` falta em and, ios | C01 | — | E10 |
+| V7 | 2026-12-18 | só and, ios, web: Componente `Card` b0220584→45548f54; Componente `NavigationRail` falta em and | C01 | — | E11 |
 
 ## 5. Critérios retirados
 
