@@ -17,7 +17,7 @@ onFlowComplete:
 #   RF-SAU-TREINO-013 · C01 Criar superset; C02 Desfazer superset
 # Roda depois da correção da DIV-228: antes dela, o detalhe do treino não mostrava o último comando. Fora desta lista: a
 # troca de exercício (TREINO-014 C02), porque depois de "Trocar" o treino aberto de novo às vezes ainda mostra o
-# exercício de antes (DIV-234).
+# exercício de antes (DIV-236).
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
