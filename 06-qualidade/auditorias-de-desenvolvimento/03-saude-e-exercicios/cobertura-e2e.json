@@ -1684,7 +1684,8 @@
       "cenario": "C02",
       "titulo": "Medida corporal",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -1821,7 +1822,8 @@
       "cenario": "C03",
       "titulo": "Prazo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-003",
@@ -2098,7 +2100,8 @@
       "cenario": "C02",
       "titulo": "Data futura",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2233,7 +2236,8 @@
       "cenario": "C03",
       "titulo": "Poucos dados",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-002",

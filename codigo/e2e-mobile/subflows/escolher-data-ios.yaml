@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: escolher uma data no calendário do iPhone
+---
+# O seletor de data do iPhone é o calendário do sistema, aberto no mês corrente. DIAS é a distância a partir de hoje
+# (negativa no passado): o subflow avança ou volta os meses e toca no dia, pelo rótulo que o sistema dá a ele
+# ("Wednesday, 18 March", em inglês, a língua do simulador). Um dia que o app não aceita fica desabilitado e o toque
+# não muda a data.
+- evalScript: ${var n = new Date(); var d = new Date(); d.setDate(d.getDate() + Number(DIAS)); var m = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']; output.calendarioPassos = (d.getFullYear() - n.getFullYear()) * 12 + (d.getMonth() - n.getMonth()); output.calendarioDia = d.getDate() + ' ' + m[d.getMonth()]}
+- repeat:
+    while:
+      true: ${output.calendarioPassos > 0}
+    commands:
+      - tapOn:
+          id: "DatePicker.NextMonth"
+      - waitForAnimationToEnd
+      - evalScript: ${output.calendarioPassos = output.calendarioPassos - 1}
+- repeat:
+    while:
+      true: ${output.calendarioPassos < 0}
+    commands:
+      - tapOn:
+          id: "DatePicker.PreviousMonth"
+      - waitForAnimationToEnd
+      - evalScript: ${output.calendarioPassos = output.calendarioPassos + 1}
+- tapOn: "(Today, )?[A-Za-z]+, ${output.calendarioDia}"
+- waitForAnimationToEnd
