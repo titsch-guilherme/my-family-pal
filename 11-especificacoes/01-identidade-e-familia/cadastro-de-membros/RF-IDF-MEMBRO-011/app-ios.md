@@ -144,6 +144,13 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - InicioDependente: `.ini-macro strong`: font 600 18px/1.2 "DM Sans"
 - InicioDependente: `.ini-macro span`: font 400 12px/1.3 "DM Sans"
 
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `preferencias` | Preferencias `adulto` | compact | — |
+| `preferencias-dependente` | Preferencias `dependente` | compact | — |
+
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)

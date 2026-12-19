@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-TESTE-002
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # RF-IDF-TESTE-002 — Conta de teste entra pelo login de e-mail e senha do produto

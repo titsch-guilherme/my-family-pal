@@ -28,7 +28,7 @@ Registros: 51 de 51 RFs; a revalidar: 46.
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | automatizado ⚠ revalidar (9 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-010.md](execucao-de-treino/RF-SAU-EXECUCAO-010.md) |
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | em andamento | 13/16 | E8 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-011.md](execucao-de-treino/RF-SAU-EXECUCAO-011.md) |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | em andamento | 19/24 | E6 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-012.md](execucao-de-treino/RF-SAU-EXECUCAO-012.md) |
-| RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | em andamento | 29/29 | E2 2026-12-19 `39aa33f` Local (Vitest): passou | [RF-SAU-EXECUCAO-013.md](execucao-de-treino/RF-SAU-EXECUCAO-013.md) |
+| RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | em andamento | 22/22 | E2 2026-12-19 `39aa33f` Local (Vitest): passou | [RF-SAU-EXECUCAO-013.md](execucao-de-treino/RF-SAU-EXECUCAO-013.md) |
 
 ### `exercicios`
 
@@ -47,9 +47,9 @@ Registros: 51 de 51 RFs; a revalidar: 46.
 |---|---|---|---|---|---|
 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | automatizado ⚠ revalidar (2 artefato(s)) | 16/16 | E15 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-001.md](objetivos/RF-SAU-OBJETIVO-001.md) |
 | RF-SAU-OBJETIVO-002 | Criar objetivo | automatizado ⚠ revalidar (4 artefato(s)) | 25/25 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-002.md](objetivos/RF-SAU-OBJETIVO-002.md) |
-| RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | automatizado ⚠ revalidar (3 artefato(s)) | 15/15 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-003.md](objetivos/RF-SAU-OBJETIVO-003.md) |
+| RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | automatizado ⚠ revalidar (1 artefato(s)) | 18/18 | E15 2026-12-18 `c4272c1` Local macOS: swift test e xcodebuild (simulador), Maestro contra dev: passou | [RF-SAU-OBJETIVO-003.md](objetivos/RF-SAU-OBJETIVO-003.md) |
 | RF-SAU-OBJETIVO-004 | Editar objetivo | automatizado ⚠ revalidar (3 artefato(s)) | 10/10 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-004.md](objetivos/RF-SAU-OBJETIVO-004.md) |
-| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | automatizado ⚠ revalidar (3 artefato(s)) | 15/15 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-005.md](objetivos/RF-SAU-OBJETIVO-005.md) |
+| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | automatizado ⚠ revalidar (2 artefato(s)) | 18/18 | E16 2026-12-18 `da9ac7a` Local macOS: xcodebuild e swift test (simulador), Maestro contra dev, Vitest: passou | [RF-SAU-OBJETIVO-005.md](objetivos/RF-SAU-OBJETIVO-005.md) |
 | RF-SAU-OBJETIVO-006 | Excluir objetivo | automatizado ⚠ revalidar (2 artefato(s)) | 10/10 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-006.md](objetivos/RF-SAU-OBJETIVO-006.md) |
 | RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | automatizado ⚠ revalidar (4 artefato(s)) | 16/16 | E15 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-007.md](objetivos/RF-SAU-OBJETIVO-007.md) |
 

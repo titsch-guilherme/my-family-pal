@@ -2,7 +2,7 @@
 id: ESP-FILA-ID-FAM-IDF
 status: gerado
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # Fila de `servico-identidade-familia` — 01-identidade-e-familia

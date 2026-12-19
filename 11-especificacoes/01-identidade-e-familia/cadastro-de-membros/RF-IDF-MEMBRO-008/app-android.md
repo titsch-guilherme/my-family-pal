@@ -106,6 +106,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 |---|---|---|---|
 | `membro-adulto` | PerfilAdulto `adminVeMembro` | compact | em expanded segue FamiliaAdaptativa, large segue FamiliaAdaptativa |
 | `perfil-proprio` | PerfilAdulto `proprioUltimoAdmin` | compact | — |
+| `membro-ve-outro` | PerfilAdulto `membroVeOutro` | compact | — |
 
 **Fluxos:** [04-perfil-sair-e-excluir-conta](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md).
 

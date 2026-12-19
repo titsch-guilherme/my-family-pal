@@ -144,6 +144,14 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - InicioDependente: `.ini-macro strong`: font 600 18px/1.2 "DM Sans"
 - InicioDependente: `.ini-macro span`: font 400 12px/1.3 "DM Sans"
 
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `preferencias` | Preferencias `adulto` | compact | — |
+| `preferencias-idioma` | Preferencias `idioma` | compact | — |
+| `preferencias-dependente` | Preferencias `dependente` | compact | — |
+
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-002** (2026-12-11): Família e perfis de membro em `expanded` e `large` (tablet e web) seguem o **FamiliaAdaptativa** (lista à esquerda, perfil à direita, gaveta da navegação no `large`), e a auditoria compara esses tamanhos com ele. As telas avulsas (PerfilAdulto, MembroPendente, Dependente) valem para `compact` e `medium`

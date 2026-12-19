@@ -3,7 +3,7 @@ id: ESP-RF-SAU-EXECUCAO-013
 status: gerado
 rf: RF-SAU-EXECUCAO-013
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
-afeta: [app-android, app-ios, web-app]
+afeta: []
 atualizado: 2026-12-19
 ---
 
@@ -17,18 +17,14 @@ Requisito: [RF-SAU-EXECUCAO-013](../../../../01-requisitos-funcionais/03-saude-e
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
-`QRY-GetMyPreferences` ([GetMyPreferences.v1.json](../../../../codigo/contratos/family/queries/GetMyPreferences.v1.json)), `CMD-UpdateWorkoutSessionDraft` ([UpdateWorkoutSessionDraft.v1.json](../../../../codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json)), `CMD-UpdateWorkout` ([UpdateWorkout.v1.json](../../../../codigo/contratos/health/commands/UpdateWorkout.v1.json)), `QRY-GetWorkoutSessionSummary` ([GetWorkoutSessionSummary.v1.json](../../../../codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json)), `QRY-GetExerciseHistory` ([GetExerciseHistory.v1.json](../../../../codigo/contratos/health/queries/GetExerciseHistory.v1.json))
+—
 
 ## Ordem e paralelismo
 
-1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
-2. **Em paralelo:** `app-android`, `app-ios`, `web-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
+Sem contrato: os componentes () são independentes entre si.
 
 ## Design
 

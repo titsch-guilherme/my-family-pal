@@ -3,7 +3,7 @@ id: ESP-RF-SAU-PROGRESSO-009
 status: gerado
 rf: RF-SAU-PROGRESSO-009
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso]
-afeta: [app-android, app-ios, web-app]
+afeta: []
 atualizado: 2026-12-19
 ---
 
@@ -17,18 +17,14 @@ Requisito: [RF-SAU-PROGRESSO-009](../../../../01-requisitos-funcionais/03-saude-
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
-`QRY-GetMyPreferences` ([GetMyPreferences.v1.json](../../../../codigo/contratos/family/queries/GetMyPreferences.v1.json)), `CMD-RecordProgress` ([RecordProgress.v1.json](../../../../codigo/contratos/health/commands/RecordProgress.v1.json)), `CMD-CreateGoal` ([CreateGoal.v1.json](../../../../codigo/contratos/health/commands/CreateGoal.v1.json)), `QRY-GetProgressHistory` ([GetProgressHistory.v1.json](../../../../codigo/contratos/health/queries/GetProgressHistory.v1.json))
+—
 
 ## Ordem e paralelismo
 
-1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
-2. **Em paralelo:** `app-android`, `app-ios`, `web-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
+Sem contrato: os componentes () são independentes entre si.
 
 ## Design
 

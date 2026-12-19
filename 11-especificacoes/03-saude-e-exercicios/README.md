@@ -10,7 +10,7 @@ atualizado: 2026-12-19
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 03-saude-e-exercicios`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**198 specs** em 51 RFs, **198 prontas** para implementar (161 a atualizar, 13 a fazer, 24 implementada).
+**192 specs** em 51 RFs, **192 prontas** para implementar (161 a atualizar, 7 a fazer, 24 implementada).
 
 **Filas por componente:** [`servico-saude`](_por-componente/servico-saude.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -52,7 +52,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-SAU-EXECUCAO-010](execucao-de-treino/RF-SAU-EXECUCAO-010/README.md) | Sessão guiada de um dependente | [AT](execucao-de-treino/RF-SAU-EXECUCAO-010/servico-saude.md) | [AT](execucao-de-treino/RF-SAU-EXECUCAO-010/app-android.md) | [AT](execucao-de-treino/RF-SAU-EXECUCAO-010/app-ios.md) | [AT](execucao-de-treino/RF-SAU-EXECUCAO-010/web-app.md) |
 | [RF-SAU-EXECUCAO-011](execucao-de-treino/RF-SAU-EXECUCAO-011/README.md) | Pausar e retomar o treino | [AF](execucao-de-treino/RF-SAU-EXECUCAO-011/servico-saude.md) | [AF](execucao-de-treino/RF-SAU-EXECUCAO-011/app-android.md) | [AF](execucao-de-treino/RF-SAU-EXECUCAO-011/app-ios.md) | [AF](execucao-de-treino/RF-SAU-EXECUCAO-011/web-app.md) |
 | [RF-SAU-EXECUCAO-012](execucao-de-treino/RF-SAU-EXECUCAO-012/README.md) | Indicação de aumentar, manter ou diminuir a carga |  | [AF](execucao-de-treino/RF-SAU-EXECUCAO-012/app-android.md) | [AF](execucao-de-treino/RF-SAU-EXECUCAO-012/app-ios.md) | [AF](execucao-de-treino/RF-SAU-EXECUCAO-012/web-app.md) |
-| [RF-SAU-EXECUCAO-013](execucao-de-treino/RF-SAU-EXECUCAO-013/README.md) | Carga na unidade do usuário |  | [AF](execucao-de-treino/RF-SAU-EXECUCAO-013/app-android.md) | [AF](execucao-de-treino/RF-SAU-EXECUCAO-013/app-ios.md) | [AF](execucao-de-treino/RF-SAU-EXECUCAO-013/web-app.md) |
+| [RF-SAU-EXECUCAO-013](execucao-de-treino/RF-SAU-EXECUCAO-013/README.md) | Carga na unidade do usuário |  |  |  |  |
 | [RF-SAU-OBJETIVO-001](objetivos/RF-SAU-OBJETIVO-001/README.md) | Listar e ver os objetivos do membro | [OK](objetivos/RF-SAU-OBJETIVO-001/servico-saude.md) | [AT](objetivos/RF-SAU-OBJETIVO-001/app-android.md) | [AT](objetivos/RF-SAU-OBJETIVO-001/app-ios.md) | [AT](objetivos/RF-SAU-OBJETIVO-001/web-app.md) |
 | [RF-SAU-OBJETIVO-002](objetivos/RF-SAU-OBJETIVO-002/README.md) | Criar objetivo | [OK](objetivos/RF-SAU-OBJETIVO-002/servico-saude.md) | [AT](objetivos/RF-SAU-OBJETIVO-002/app-android.md) | [AT](objetivos/RF-SAU-OBJETIVO-002/app-ios.md) | [AT](objetivos/RF-SAU-OBJETIVO-002/web-app.md) |
 | [RF-SAU-OBJETIVO-003](objetivos/RF-SAU-OBJETIVO-003/README.md) | Ver andamento do objetivo | [OK](objetivos/RF-SAU-OBJETIVO-003/servico-saude.md) | [AT](objetivos/RF-SAU-OBJETIVO-003/app-android.md) | [AT](objetivos/RF-SAU-OBJETIVO-003/app-ios.md) | [AT](objetivos/RF-SAU-OBJETIVO-003/web-app.md) |
@@ -68,4 +68,4 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-SAU-PROGRESSO-006](progresso/RF-SAU-PROGRESSO-006/README.md) | Registrar progresso de um dependente e do próprio dependente com conta | [OK](progresso/RF-SAU-PROGRESSO-006/servico-saude.md) | [AT](progresso/RF-SAU-PROGRESSO-006/app-android.md) | [AT](progresso/RF-SAU-PROGRESSO-006/app-ios.md) | [AT](progresso/RF-SAU-PROGRESSO-006/web-app.md) |
 | [RF-SAU-PROGRESSO-007](progresso/RF-SAU-PROGRESSO-007/README.md) | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [OK](progresso/RF-SAU-PROGRESSO-007/servico-saude.md) | [AT](progresso/RF-SAU-PROGRESSO-007/app-android.md) | [AT](progresso/RF-SAU-PROGRESSO-007/app-ios.md) | [AT](progresso/RF-SAU-PROGRESSO-007/web-app.md) |
 | [RF-SAU-PROGRESSO-008](progresso/RF-SAU-PROGRESSO-008/README.md) | Gordura corporal estimada pelas dobras | [OK](progresso/RF-SAU-PROGRESSO-008/servico-saude.md) | [AT](progresso/RF-SAU-PROGRESSO-008/app-android.md) | [AT](progresso/RF-SAU-PROGRESSO-008/app-ios.md) | [AT](progresso/RF-SAU-PROGRESSO-008/web-app.md) |
-| [RF-SAU-PROGRESSO-009](progresso/RF-SAU-PROGRESSO-009/README.md) | Peso e medidas na unidade do usuário |  | [AF](progresso/RF-SAU-PROGRESSO-009/app-android.md) | [AF](progresso/RF-SAU-PROGRESSO-009/app-ios.md) | [AF](progresso/RF-SAU-PROGRESSO-009/web-app.md) |
+| [RF-SAU-PROGRESSO-009](progresso/RF-SAU-PROGRESSO-009/README.md) | Peso e medidas na unidade do usuário |  |  |  |  |

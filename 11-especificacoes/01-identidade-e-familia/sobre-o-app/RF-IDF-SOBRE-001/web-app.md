@@ -181,6 +181,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `familia-admin` | Familia `admin` | compact, medium, expanded, large | em expanded segue FamiliaAdaptativa, large segue FamiliaAdaptativa |
+| `familia-carregando` | Familia `carregando` | compact, medium | — |
 | `sobre-inicio` | SobreApp `inicio` | compact, medium | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
