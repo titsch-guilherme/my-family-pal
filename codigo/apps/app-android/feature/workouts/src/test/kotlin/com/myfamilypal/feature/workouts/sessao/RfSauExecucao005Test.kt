@@ -5,9 +5,12 @@ import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import org.junit.Rule
+import com.myfamilypal.feature.workouts.PortugueseRule
 
 /** RF-SAU-EXECUCAO-005: move around and change exercises on the spot (ExecucaoTreino · menu). */
 class RfSauExecucao005Test {
+    @get:Rule val portuguese = PortugueseRule()
     @Test
     fun `(RF-SAU-EXECUCAO-005) C01 Ir para outro exercício`() = runTest {
         val w = SessionWorld()

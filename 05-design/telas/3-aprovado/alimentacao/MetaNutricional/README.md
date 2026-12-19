@@ -22,7 +22,7 @@ Protótipo: [`MetaNutricional.dc.html`](MetaNutricional.dc.html) (abrir por um s
 
 Aberta pelo "Ajustar meta" do diário ou pelo menu do diário. A meta é por gramas ou por calorias e %, com o [MacroSplit](../../../../design-system/componentes/3-aprovado/MacroSplit/README.md) e os gramas resultantes. A meta sugerida usa o objetivo de peso do módulo de saúde e o catálogo de objetivos nutricionais (ritmo e distribuição); não usa dados copiados de outro app, e o lugar de altura, sexo e nascimento ainda está em aberto (`ALI-P-25`). Para dependentes não há sugestão automática.
 
-Estados e o que cada um mostra: `ver`, `sem` e `antiga` mostram a meta; `gramas` e `percentual` a definem ou alteram; `sugerida` calcula pela meta de peso; `dependente` e `outroAdulto` mostram metas de outros membros; `historico` e `remover` completam.
+Estados e o que cada um mostra: `ver`, `sem` e `antiga` mostram a meta; `gramas` e `percentual` a definem ou alteram; `sugerida` calcula pela meta de peso e, com o objetivo de peso ativo, mostra o alvo dele (DIV-232); `dependente` e `outroAdulto` mostram metas de outros membros; `historico` e `remover` completam.
 
 Navegação (RN-APP-NAV-006): os estados `ver`, `sem`, `antiga`, `dependente` e `outroAdulto` são telas internas, abertas com "Voltar"; no `compact` não mostram a barra de abas, e de `medium` em diante o rail continua. Sincronizado com o requisito em 2026-12-14.
 

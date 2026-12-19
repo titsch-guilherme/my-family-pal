@@ -3,7 +3,7 @@ id: REV-APP
 status: ativo
 deriva_de: [01-requisitos-funcionais/00-compartilhado, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/00-compartilhado, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # Revisões — 00-compartilhado (`00-compartilhado`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-18T14:46:42. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-19T07:52:08. Não edite à mão._
 
-## Prontidão atual (2026-12-18)
+## Prontidão atual (2026-12-19)
 
 **18 de 18 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
@@ -37,6 +37,7 @@ Principais bloqueios:
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-19 | 18 / 18 | 100.0% | 0 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
 | 2026-12-17 | 18 / 18 | 100.0% | 0 | [2026-12-17-auditoria.html](auditorias/2026-12-17-auditoria.html) |
 | 2026-12-16 | 18 / 18 | 100.0% | 0 | [2026-12-16-auditoria.html](auditorias/2026-12-16-auditoria.html) |
 | 2026-12-14 | 14 / 15 | 93.3% | 1 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
@@ -46,6 +47,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-19-r16](revisoes/2026-12-19-r16/) | 2026-12-19 | 2026-12-19 | Guilherme | 3 | 0 | 0 |
 | [2026-12-17-r15](revisoes/2026-12-17-r15/) | 2026-12-17 | 2026-12-17 | Guilherme | 11 | 0 | 0 |
 | [2026-12-17-r15](revisoes/2026-12-17-r15/) | 2026-12-17 | 2026-12-17 | Guilherme | 11 | 0 | 0 |
 | [2026-12-17-portoes-e-casos-sem-e2e](revisoes/2026-12-17-portoes-e-casos-sem-e2e/) | 2026-12-17 | 2026-12-16 | Guilherme | 4 | 0 | 0 |

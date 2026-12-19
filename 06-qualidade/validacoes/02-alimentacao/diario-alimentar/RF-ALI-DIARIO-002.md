@@ -77,6 +77,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Dia futuro sem cardápio | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario002Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C05 Dia futuro sem cardápio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario002Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C05 Dia futuro sem cardápio | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-002.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526) | and, ios |  |  |  |  |  |
 
 ## 2. Execuções
 

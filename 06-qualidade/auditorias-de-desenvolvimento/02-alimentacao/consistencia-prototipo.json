@@ -1,11 +1,11 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "fd9715169",
-  "base": "7ceb0a75b6de8ca8f3b5c43eda4d626df6e76dc6",
-  "gerado_em": "2026-12-18T12:36:26",
+  "sha": "8f3678425",
+  "base": "e1c0be0390e701327315de843cc0e3fad1081d7f",
+  "gerado_em": "2026-12-19T07:51:58",
   "telas": {
     "AdicionarAlimento": {
-      "hash": "aaba54c156d7bf5a",
+      "hash": "4ce5f7249a118321",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -36,10 +36,62 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "busca": [
+          "large"
+        ],
+        "resultados": [
+          "large"
+        ],
+        "favoritos": [
+          "large"
+        ],
+        "escolhidos": [
+          "large"
+        ],
+        "descartar": [
+          "large"
+        ],
+        "registrado": [
+          "large"
+        ],
+        "cadastrar": [
+          "large"
+        ],
+        "semResultado": [
+          "large"
+        ],
+        "detalhe": [
+          "large"
+        ],
+        "liquido": [
+          "large"
+        ],
+        "receita": [
+          "large"
+        ],
+        "aviso": [
+          "large"
+        ],
+        "leitor": [
+          "large"
+        ],
+        "digitarCodigo": [
+          "large"
+        ],
+        "codigoInvalido": [
+          "large"
+        ],
+        "naoEncontrado": [
+          "large"
+        ],
+        "caloriasRapidas": [
+          "large"
+        ]
+      }
     },
     "Alimentos": {
-      "hash": "a2a2a6dc61c98ba4",
+      "hash": "932a2e4c12cf9756",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -71,23 +123,65 @@
         }
       },
       "mudou": {
-        "detalheBase": [
+        "lista": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
+        ],
+        "vazioFamilia": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "detalheBase": [
+          "large"
+        ],
+        "adicionado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "detalheFamilia": [
+          "large"
+        ],
+        "detalheSemAlergenos": [
+          "large"
+        ],
+        "acoes": [
+          "large"
+        ],
+        "criar": [
+          "large"
+        ],
+        "criarErro": [
+          "large"
+        ],
+        "criarPorcao": [
+          "large"
+        ],
+        "medidas": [
+          "large"
+        ],
+        "alergenos": [
+          "large"
+        ],
+        "excluir": [
+          "large"
         ]
       }
     },
     "Cardapio": {
-      "hash": "c78ff9f353593f29",
+      "hash": "7a9782b068ba200a",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
           "paineis": 1,
           "grade": 1,
           "dock": "total",
-          "estados_diferentes": 3
+          "estados_diferentes": 4
         },
         "medium": {
           "nav": "rail",
@@ -111,10 +205,83 @@
           "estados_diferentes": 6
         }
       },
-      "mudou": {}
+      "mudou": {
+        "semana": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "vazio": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "gerar": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "gerando": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "rascunho": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "avisos": [
+          "compact",
+          "large",
+          "expanded",
+          "medium"
+        ],
+        "aprovar": [
+          "expanded",
+          "medium",
+          "compact",
+          "large"
+        ],
+        "aprovado": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "refeicao": [
+          "large"
+        ],
+        "duplicarRefeicao": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "duplicarSemana": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "semanaPassada": [
+          "compact",
+          "large",
+          "expanded",
+          "medium"
+        ],
+        "hoje": [
+          "large"
+        ]
+      }
     },
     "Diario": {
-      "hash": "3f8b5c66e169616b",
+      "hash": "04b9e991ec94c159",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -147,87 +314,114 @@
       },
       "mudou": {
         "hoje": [
-          "compact",
           "medium",
+          "compact",
           "large",
           "expanded"
         ],
         "menuAdd": [
           "compact",
           "medium",
+          "expanded",
+          "large"
+        ],
+        "itemAcoes": [
+          "medium",
+          "compact",
           "large",
           "expanded"
         ],
         "refeicao": [
-          "compact",
+          "large"
+        ],
+        "editar": [
+          "large"
+        ],
+        "removido": [
           "expanded",
+          "compact",
           "medium",
           "large"
         ],
-        "itemAcoes": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "removido": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
         "comiPlanejado": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
         "copiarRefeicao": [
-          "expanded",
-          "large",
-          "medium",
-          "compact"
-        ],
-        "copiado": [
           "compact",
           "medium",
           "expanded",
           "large"
         ],
-        "ontem": [
-          "medium",
+        "copiado": [
+          "expanded",
           "compact",
+          "medium",
+          "large"
+        ],
+        "ontem": [
+          "compact",
+          "medium",
           "expanded",
           "large"
         ],
         "futuro": [
+          "compact",
+          "expanded",
+          "large",
+          "medium"
+        ],
+        "acima": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "marina": [
+          "compact",
+          "expanded",
+          "large",
+          "medium"
+        ],
+        "nutrientes": [
+          "large"
+        ],
+        "lia": [
+          "compact",
           "medium",
           "expanded",
+          "large"
+        ],
+        "liaPropria": [
+          "medium",
           "compact",
+          "expanded",
           "large"
         ],
         "semConexao": [
-          "large",
-          "expanded",
-          "medium",
-          "compact"
-        ],
-        "maisAcoes": [
           "compact",
           "medium",
+          "large",
+          "expanded"
+        ],
+        "maisAcoes": [
+          "medium",
           "expanded",
+          "compact",
           "large"
         ],
         "vazio": [
-          "large",
           "compact",
           "medium",
+          "large",
           "expanded"
         ]
       }
     },
     "MetaNutricional": {
-      "hash": "da90120bae3ebd22",
+      "hash": "7f8fe58c4aa8a8b1",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -259,28 +453,43 @@
         }
       },
       "mudou": {
+        "ver": [
+          "large"
+        ],
+        "sem": [
+          "large"
+        ],
         "gramas": [
-          "large",
-          "medium",
-          "compact",
-          "expanded"
+          "large"
         ],
         "percentual": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
+          "large"
         ],
-        "dependente": [
+        "sugerida": [
           "medium",
           "compact",
           "expanded",
+          "large"
+        ],
+        "antiga": [
+          "large"
+        ],
+        "dependente": [
+          "large"
+        ],
+        "outroAdulto": [
+          "large"
+        ],
+        "historico": [
+          "large"
+        ],
+        "remover": [
           "large"
         ]
       }
     },
     "Receitas": {
-      "hash": "5d05522a030964a2",
+      "hash": "ceaed7999003a3f6",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -311,10 +520,47 @@
           "estados_diferentes": 3
         }
       },
-      "mudou": {}
+      "mudou": {
+        "lista": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "vazio": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "detalhe": [
+          "large"
+        ],
+        "acoes": [
+          "large"
+        ],
+        "criar": [
+          "large"
+        ],
+        "ingrediente": [
+          "large"
+        ],
+        "editar": [
+          "large"
+        ],
+        "excluida": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "excluir": [
+          "large"
+        ]
+      }
     },
     "Restricoes": {
-      "hash": "625f0f885fedd256",
+      "hash": "291913cf9d8d80a7",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -345,10 +591,52 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "ver": [
+          "large"
+        ],
+        "dieta": [
+          "large"
+        ],
+        "alergias": [
+          "large"
+        ],
+        "salvo": [
+          "large"
+        ],
+        "dependente": [
+          "large"
+        ]
+      }
     }
   },
   "escopo": {
+    "AdicionarAlimento": {
+      "rfs": [
+        "RF-ALI-ALIMENTO-001",
+        "RF-ALI-ALIMENTO-002",
+        "RF-ALI-ALIMENTO-003",
+        "RF-ALI-ALIMENTO-008",
+        "RF-ALI-ALIMENTO-010",
+        "RF-ALI-ALIMENTO-011",
+        "RF-ALI-ALIMENTO-013",
+        "RF-ALI-ALIMENTO-014",
+        "RF-ALI-ALIMENTO-015",
+        "RF-ALI-RESTRICAO-005",
+        "RF-ALI-DIARIO-003",
+        "RF-ALI-DIARIO-004",
+        "RF-ALI-DIARIO-005",
+        "RF-ALI-DIARIO-007",
+        "RF-ALI-DIARIO-009",
+        "RF-ALI-DIARIO-017"
+      ],
+      "capacidades": [
+        "catalogo-de-alimentos",
+        "preferencias-e-restricoes",
+        "diario-alimentar"
+      ],
+      "telas_sem_mudanca": []
+    },
     "Alimentos": {
       "rfs": [
         "RF-ALI-ALIMENTO-001",
@@ -371,12 +659,31 @@
         "catalogo-de-alimentos",
         "preferencias-e-restricoes"
       ],
-      "telas_sem_mudanca": [
-        "AdicionarAlimento",
-        "Cardapio",
-        "Receitas",
-        "Restricoes"
-      ]
+      "telas_sem_mudanca": []
+    },
+    "Cardapio": {
+      "rfs": [
+        "RF-ALI-MACRO-007",
+        "RF-ALI-RESTRICAO-004",
+        "RF-ALI-CARDAPIO-001",
+        "RF-ALI-CARDAPIO-002",
+        "RF-ALI-CARDAPIO-003",
+        "RF-ALI-CARDAPIO-004",
+        "RF-ALI-CARDAPIO-005",
+        "RF-ALI-CARDAPIO-006",
+        "RF-ALI-CARDAPIO-008",
+        "RF-ALI-CARDAPIO-009",
+        "RF-ALI-CARDAPIO-010",
+        "RF-ALI-CARDAPIO-012",
+        "RF-ALI-CARDAPIO-011",
+        "RF-ALI-CARDAPIO-013"
+      ],
+      "capacidades": [
+        "macros-por-membro",
+        "preferencias-e-restricoes",
+        "cardapio-semanal"
+      ],
+      "telas_sem_mudanca": []
     },
     "Diario": {
       "rfs": [
@@ -397,12 +704,7 @@
         "preferencias-e-restricoes",
         "diario-alimentar"
       ],
-      "telas_sem_mudanca": [
-        "AdicionarAlimento",
-        "Cardapio",
-        "Receitas",
-        "Restricoes"
-      ]
+      "telas_sem_mudanca": []
     },
     "MetaNutricional": {
       "rfs": [
@@ -422,83 +724,184 @@
       "capacidades": [
         "macros-por-membro"
       ],
-      "telas_sem_mudanca": [
-        "Cardapio"
-      ]
+      "telas_sem_mudanca": []
+    },
+    "Receitas": {
+      "rfs": [
+        "RF-ALI-RECEITA-001",
+        "RF-ALI-RECEITA-002",
+        "RF-ALI-RECEITA-003",
+        "RF-ALI-RECEITA-004",
+        "RF-ALI-RECEITA-005",
+        "RF-ALI-RECEITA-008",
+        "RF-ALI-RECEITA-009",
+        "RF-ALI-RESTRICAO-005"
+      ],
+      "capacidades": [
+        "catalogo-de-receitas",
+        "preferencias-e-restricoes"
+      ],
+      "telas_sem_mudanca": []
+    },
+    "Restricoes": {
+      "rfs": [
+        "RF-ALI-RESTRICAO-001",
+        "RF-ALI-RESTRICAO-002",
+        "RF-ALI-RESTRICAO-003"
+      ],
+      "capacidades": [
+        "preferencias-e-restricoes"
+      ],
+      "telas_sem_mudanca": []
     }
   },
   "achados": [
     {
-      "checagem": "parcial",
-      "tela": "Diario",
-      "detalhe": "`mfp-button` \"Comi o planejado\": saiu em Diario: comiPlanejado@compact, comiPlanejado@expanded, comiPlanejado@large, comiPlanejado@medium; continua como era em Diario: copiado@compact, copiado@expanded, copiado@large, copiado@medium, copiarRefeicao@compact, copiarRefeicao@expanded (+34)",
+      "checagem": "tamanho",
+      "tela": "AdicionarAlimento",
+      "detalhe": "mudou só em large (17 estado(s): busca, resultados, favoritos, escolhidos, descartar, registrado…); compact, medium, expanded iguais à base",
       "onde": [
-        "Diario:copiado@compact",
-        "Diario:copiado@expanded",
-        "Diario:copiado@large",
-        "Diario:copiado@medium",
-        "Diario:copiarRefeicao@compact",
-        "Diario:copiarRefeicao@expanded",
-        "Diario:copiarRefeicao@large",
-        "Diario:copiarRefeicao@medium",
-        "Diario:hoje@compact",
-        "Diario:hoje@expanded",
-        "Diario:hoje@large",
-        "Diario:hoje@medium"
+        "AdicionarAlimento:aviso@compact",
+        "AdicionarAlimento:aviso@expanded",
+        "AdicionarAlimento:aviso@medium",
+        "AdicionarAlimento:busca@compact",
+        "AdicionarAlimento:busca@expanded",
+        "AdicionarAlimento:busca@medium",
+        "AdicionarAlimento:cadastrar@compact",
+        "AdicionarAlimento:cadastrar@expanded",
+        "AdicionarAlimento:cadastrar@medium",
+        "AdicionarAlimento:caloriasRapidas@compact",
+        "AdicionarAlimento:caloriasRapidas@expanded",
+        "AdicionarAlimento:caloriasRapidas@medium"
       ],
-      "ocorrencias": 40,
+      "ocorrencias": 51,
       "bloqueia": false
     },
     {
-      "checagem": "parcial",
-      "tela": "Diario",
-      "detalhe": "`mfp-meal-log` \"Café da manhã Recomendado 440 a 660 kcal 462 kcal Dentro da faixa Pão …\": saiu em Diario: removido@compact, removido@expanded, removido@large, removido@medium; continua como era em Diario: comiPlanejado@compact, comiPlanejado@expanded, comiPlanejado@large, comiPlanejado@medium, copiado@compact, copiado@expanded (+26)",
+      "checagem": "tamanho",
+      "tela": "Alimentos",
+      "detalhe": "mudou só em large (10 estado(s): detalheBase, detalheFamilia, detalheSemAlergenos, acoes, criar, criarErro…); compact, medium, expanded iguais à base",
       "onde": [
-        "Diario:comiPlanejado@compact",
-        "Diario:comiPlanejado@expanded",
-        "Diario:comiPlanejado@large",
-        "Diario:comiPlanejado@medium",
-        "Diario:copiado@compact",
-        "Diario:copiado@expanded",
-        "Diario:copiado@large",
-        "Diario:copiado@medium",
-        "Diario:copiarRefeicao@compact",
-        "Diario:copiarRefeicao@expanded",
-        "Diario:copiarRefeicao@large",
-        "Diario:copiarRefeicao@medium"
+        "Alimentos:acoes@compact",
+        "Alimentos:acoes@expanded",
+        "Alimentos:acoes@medium",
+        "Alimentos:alergenos@compact",
+        "Alimentos:alergenos@expanded",
+        "Alimentos:alergenos@medium",
+        "Alimentos:criar@compact",
+        "Alimentos:criar@expanded",
+        "Alimentos:criar@medium",
+        "Alimentos:criarErro@compact",
+        "Alimentos:criarErro@expanded",
+        "Alimentos:criarErro@medium"
       ],
-      "ocorrencias": 32,
+      "ocorrencias": 30,
       "bloqueia": false
     },
     {
-      "checagem": "parcial",
-      "tela": "Diario",
-      "detalhe": "`mfp-meal-log` \"Lanche da tarde Recomendado 110 a 330 kcal 95 kcal Abaixo da faixa Maç…\": saiu em Diario: copiado@compact, copiado@expanded, copiado@large, copiado@medium; continua como era em Diario: comiPlanejado@compact, comiPlanejado@expanded, comiPlanejado@large, comiPlanejado@medium, copiarRefeicao@compact, copiarRefeicao@expanded (+26)",
+      "checagem": "tamanho",
+      "tela": "Cardapio",
+      "detalhe": "mudou só em large (2 estado(s): refeicao, hoje); compact, medium, expanded iguais à base",
       "onde": [
-        "Diario:comiPlanejado@compact",
-        "Diario:comiPlanejado@expanded",
-        "Diario:comiPlanejado@large",
-        "Diario:comiPlanejado@medium",
-        "Diario:copiarRefeicao@compact",
-        "Diario:copiarRefeicao@expanded",
-        "Diario:copiarRefeicao@large",
-        "Diario:copiarRefeicao@medium",
-        "Diario:hoje@compact",
-        "Diario:hoje@expanded",
-        "Diario:hoje@large",
-        "Diario:hoje@medium"
+        "Cardapio:hoje@compact",
+        "Cardapio:hoje@expanded",
+        "Cardapio:hoje@medium",
+        "Cardapio:refeicao@compact",
+        "Cardapio:refeicao@expanded",
+        "Cardapio:refeicao@medium"
       ],
-      "ocorrencias": 32,
+      "ocorrencias": 6,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "Diario",
+      "detalhe": "mudou só em large (3 estado(s): refeicao, editar, nutrientes); compact, medium, expanded iguais à base",
+      "onde": [
+        "Diario:editar@compact",
+        "Diario:editar@expanded",
+        "Diario:editar@medium",
+        "Diario:nutrientes@compact",
+        "Diario:nutrientes@expanded",
+        "Diario:nutrientes@medium",
+        "Diario:refeicao@compact",
+        "Diario:refeicao@expanded",
+        "Diario:refeicao@medium"
+      ],
+      "ocorrencias": 9,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "MetaNutricional",
+      "detalhe": "mudou só em large (9 estado(s): ver, sem, gramas, percentual, antiga, dependente…); compact, medium, expanded iguais à base",
+      "onde": [
+        "MetaNutricional:antiga@compact",
+        "MetaNutricional:antiga@expanded",
+        "MetaNutricional:antiga@medium",
+        "MetaNutricional:dependente@compact",
+        "MetaNutricional:dependente@expanded",
+        "MetaNutricional:dependente@medium",
+        "MetaNutricional:gramas@compact",
+        "MetaNutricional:gramas@expanded",
+        "MetaNutricional:gramas@medium",
+        "MetaNutricional:historico@compact",
+        "MetaNutricional:historico@expanded",
+        "MetaNutricional:historico@medium"
+      ],
+      "ocorrencias": 27,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "Receitas",
+      "detalhe": "mudou só em large (6 estado(s): detalhe, acoes, criar, ingrediente, editar, excluir); compact, medium, expanded iguais à base",
+      "onde": [
+        "Receitas:acoes@compact",
+        "Receitas:acoes@expanded",
+        "Receitas:acoes@medium",
+        "Receitas:criar@compact",
+        "Receitas:criar@expanded",
+        "Receitas:criar@medium",
+        "Receitas:detalhe@compact",
+        "Receitas:detalhe@expanded",
+        "Receitas:detalhe@medium",
+        "Receitas:editar@compact",
+        "Receitas:editar@expanded",
+        "Receitas:editar@medium"
+      ],
+      "ocorrencias": 18,
+      "bloqueia": false
+    },
+    {
+      "checagem": "tamanho",
+      "tela": "Restricoes",
+      "detalhe": "mudou só em large (5 estado(s): ver, dieta, alergias, salvo, dependente); compact, medium, expanded iguais à base",
+      "onde": [
+        "Restricoes:alergias@compact",
+        "Restricoes:alergias@expanded",
+        "Restricoes:alergias@medium",
+        "Restricoes:dependente@compact",
+        "Restricoes:dependente@expanded",
+        "Restricoes:dependente@medium",
+        "Restricoes:dieta@compact",
+        "Restricoes:dieta@expanded",
+        "Restricoes:dieta@medium",
+        "Restricoes:salvo@compact",
+        "Restricoes:salvo@expanded",
+        "Restricoes:salvo@medium"
+      ],
+      "ocorrencias": 15,
       "bloqueia": false
     }
   ],
   "aceitos": [],
   "resumo": {
     "telas": 7,
-    "celulas": 344,
-    "telas_mudadas": 3,
+    "celulas": 360,
+    "telas_mudadas": 7,
     "bloqueios": 0,
-    "conferir": 3,
+    "conferir": 7,
     "aceitos": 0
   }
 }

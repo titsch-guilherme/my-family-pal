@@ -61,6 +61,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Semana passada | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio008Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Semana passada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio008Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Semana passada | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-008.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Deslizar para mudar a semana (decidido em 2026-12-16, DEC-526) | and, ios |  |  |  |  |  |
 
 ## 2. Execuções
 
