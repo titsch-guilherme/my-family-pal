@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpDestinationMember
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.workouts.application.ChangedFromLibrary
 import com.myfamilypal.feature.workouts.application.CopySource
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
 import com.myfamilypal.feature.workouts.application.WorkoutUseCases
@@ -101,7 +102,11 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     /** Without a member, the one chosen in another section of Saúde (RN-APP-NAV-008), then the last one shown here. */
     fun load(memberId: String? = MfpDestinationMember.selected.value ?: this.memberId) {
         this.memberId = memberId
-        viewModelScope.launch { refresh(keepView = false) }
+        viewModelScope.launch {
+            refresh(keepView = false)
+            val member = ui?.overview?.member?.id ?: return@launch
+            ChangedFromLibrary.take(member)?.let { showUpdated(it) }
+        }
     }
 
     private suspend fun refresh(keepView: Boolean = true) {
