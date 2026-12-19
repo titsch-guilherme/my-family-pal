@@ -12,6 +12,7 @@ import { DEFAULT_REST_SECONDS, applyLoadToNext, editedMinutes, withLoad } from '
 import type { ExerciseSummary, Household, Member, Muscle, SetTarget, Workout, WorkoutExercise } from '../../../domain/workouts.ts';
 import { CloseIcon, DownIcon, EditIcon, ExerciseArt, LinkIcon, SearchIcon, SwapIcon, TrashIcon, UpIcon, keys } from './library-common.tsx';
 import { clock, dot, duration, equipment, exerciseMeta, list, lowerFirst, muscle, num, parseClock, parseNumber, setValue, target } from './library-format.ts';
+import { loadUnitLabel, shownLoad, storedLoad } from './load-unit.ts';
 import { t } from './texts.ts';
 
 const item = (extra = '') => listItemClass(false, `mfp-list-item--interactive ${extra}`.trim());
@@ -122,7 +123,7 @@ export function SetsSheet(props: { readonly workout: Workout | null; readonly in
       <div className="tp-sets-sheet">
         <SetTable
           label={t.workouts.setsTable}
-          headers={{ index: t.health.colSet, values: [...(weighted ? [t.health.colWeightUnit(t.health.unitKg)] : []), byDuration ? t.health.colSeconds : t.health.colReps], done: t.workouts.colRemove }}
+          headers={{ index: t.health.colSet, values: [...(weighted ? [t.health.colWeightUnit(loadUnitLabel())] : []), byDuration ? t.health.colSeconds : t.health.colReps], done: t.workouts.colRemove }}
           {...(sets.length < 20 ? { addLabel: t.health.addSet } : {})}
           onAdd={() => setSets((s) => [...s, { ...(s[s.length - 1] ?? {}) }])}
         >
@@ -133,7 +134,7 @@ export function SetsSheet(props: { readonly workout: Workout | null; readonly in
               </span>
               {weighted ? (
                 <span className="mfp-set-row__value" role="cell">
-                  <input className="mfp-set-row__input" aria-label={t.health.weightOfSet(i + 1)} inputMode="decimal" {...typed(`${i}:load`, s.loadKg, (v) => setSets((all) => all.map((x, j) => (j === i ? withLoad(x, v === undefined ? v : Math.round(v * 100) / 100) : x))))} />
+                  <input className="mfp-set-row__input" aria-label={t.health.weightOfSet(i + 1)} inputMode="decimal" {...typed(`${i}:load`, s.loadKg === undefined ? undefined : shownLoad(s.loadKg), (v) => setSets((all) => all.map((x, j) => (j === i ? withLoad(x, v === undefined ? v : storedLoad(v)) : x))))} />
                 </span>
               ) : null}
               <span className="mfp-set-row__value" role="cell">

@@ -16,7 +16,8 @@ import { muscleName } from '../../../domain/exercises.ts';
 import { doneSets, hasChanges, isDone, missingExercises, perDumbbell, recordSets, roundHalf, sessionChanges, setOneRm, setValues, summarize, totalSetCount, weighted, type ActiveSession, type SessionExercise, type SessionSet } from '../../../domain/session.ts';
 import type { Household, Member, Muscle } from '../../../domain/workouts.ts';
 import { ICON, Icon } from './session-icons.tsx';
-import { formatKg, formatNumber, formatRest, formatWeekdayDate, listAnd, parseNumber } from './session-format.ts';
+import { storedLoad, useLoadUnit } from './load-unit.ts';
+import { formatKg, formatLoad, formatNumber, formatRest, formatWeekdayDate, listAnd, parseNumber } from './session-format.ts';
 import { LoadError, Loading, withMember } from './SessionPages.tsx';
 import { keys, settle, shownBy } from './library-common.tsx';
 import { useSessionChanges, useSessionData } from './session-state.ts';
@@ -26,6 +27,8 @@ import { t } from './texts.ts';
 const EXERCISES_SHOWN = 4;
 
 export function SummaryPage() {
+  // Loads in the unit of whoever uses the app; re-renders when it changes (RN-SAU-EXECUCAO-016).
+  useLoadUnit();
   const { state, setSession, retry } = useSessionData();
   if (state.status === 'loading') return <Loading />;
   if (state.status === 'error') return <LoadError onRetry={retry} />;
@@ -392,7 +395,7 @@ function EditSet({ exercise, index, load: typedLoad, onDone }: { readonly exerci
   const set = exercise.sets[index]!;
   const timed = set.reps === undefined && set.durationSeconds !== undefined;
   const count = timed ? set.durationSeconds : set.reps;
-  const [load, setLoad] = useState(typedLoad ?? (set.loadKg === undefined ? '' : formatNumber(set.loadKg)));
+  const [load, setLoad] = useState(typedLoad ?? (set.loadKg === undefined ? '' : formatLoad(set.loadKg)));
   const [reps, setReps] = useState(count === undefined ? '' : formatNumber(count));
   const kg = weighted(exercise) ? parseNumber(load) : null;
   const n = parseNumber(reps);
@@ -401,7 +404,7 @@ function EditSet({ exercise, index, load: typedLoad, onDone }: { readonly exerci
     e.preventDefault();
     if (!filled) return;
     const total = Math.round(n);
-    onDone(setValues({ ...(timed ? { durationSeconds: total } : { reps: total }), ...(kg !== null ? { loadKg: Math.round(kg * 100) / 100 } : {}) }));
+    onDone(setValues({ ...(timed ? { durationSeconds: total } : { reps: total }), ...(kg !== null ? { loadKg: storedLoad(kg) } : {}) }));
   };
   return (
     <form className="mfp-rs-edit" aria-label={t.summary.editSet(index + 1)} onSubmit={submit}>
