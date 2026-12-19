@@ -48,8 +48,11 @@ import javax.inject.Inject
 sealed interface FamilyEffect {
     data class Navigate(val route: MfpRoute, val replace: Boolean = false) : FamilyEffect
     data object Back : FamilyEffect
-    /** RF-IDF-CONVITE-002: folha nativa. `url` nulo = link criado em outro aparelho (RF-IDF-CONVITE-006). */
-    data class Share(val name: String, val url: String?, val inviter: String = "") : FamilyEffect
+    /**
+     * RF-IDF-CONVITE-002: folha nativa. `url` nulo = link criado em outro aparelho (RF-IDF-CONVITE-006).
+     * A mensagem traz quem convida e o nome da família (C01, DEC-721).
+     */
+    data class Share(val name: String, val url: String?, val inviter: String = "", val family: String = "") : FamilyEffect
     data class Snackbar(val message: Message) : FamilyEffect
     /** RF-APP-DADOS-002 C05: puxou sem conexão; a mensagem traz a hora dos dados guardados. */
     data class OfflinePull(val savedAt: Long?) : FamilyEffect
@@ -582,7 +585,9 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     private val inviter get() = FamilyRules.firstName(content?.data?.context?.displayName.orEmpty())
 
-    private fun share(link: InviteLink) = emit(FamilyEffect.Share(content?.member?.displayName.orEmpty(), link.url, inviter))
+    private val familyName get() = content?.data?.family?.name.orEmpty()
+
+    private fun share(link: InviteLink) = emit(FamilyEffect.Share(content?.member?.displayName.orEmpty(), link.url, inviter, familyName))
 
     /** Pede ao serviço o mesmo link (RF-IDF-CONVITE-006); se não vier, a folha mostra "link indisponível". */
     fun shareAgain(invite: PendingInvite) {
@@ -590,7 +595,7 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
         if (!requireOnline()) return
         viewModelScope.launch {
             val url = (useCases.gateway.getInviteShareLink(id, invite.inviteId) as? MfpResult.Success)?.value
-            emit(FamilyEffect.Share(content?.member?.displayName.orEmpty(), url, inviter))
+            emit(FamilyEffect.Share(content?.member?.displayName.orEmpty(), url, inviter, familyName))
         }
     }
 
@@ -714,7 +719,7 @@ class AddMemberViewModel @Inject constructor(useCases: FamilyUseCases, config: A
                         MemberItem(link.memberId, name, MemberKind.Adult, MemberRole.Member, MemberStatus.Pending),
                         PendingInvite(link.inviteId, link.type, link.memberId, name, InviteState.Open, link.expiresAt),
                     )
-                    emit(FamilyEffect.Share(name, link.url, FamilyRules.firstName(context.displayName)))
+                    emit(FamilyEffect.Share(name, link.url, FamilyRules.firstName(context.displayName), context.family?.name.orEmpty()))
                     emit(FamilyEffect.Snackbar(Message.AfterShare))
                     emit(FamilyEffect.Back)
                 }

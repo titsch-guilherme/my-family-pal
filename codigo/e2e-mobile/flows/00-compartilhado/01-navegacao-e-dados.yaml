@@ -302,8 +302,8 @@ onFlowComplete:
     env:
       CAMPO: "Alvo.*"
       TEXTO: "400"
-# On the iPhone the name field is centered before the touch: a touch on it, low on the screen
-# while the keyboard comes up, can land on "Criar objetivo" (2026-12-18: the goal was created with the suggested name).
+# On the iPhone the focus goes to the name by the "Próximo" of the number pad: a touch on the field, under the floating
+# "Criar objetivo", can land on the action (2026-12-18: the goal was created with the suggested name).
 - runFlow:
     when:
       platform: Android
