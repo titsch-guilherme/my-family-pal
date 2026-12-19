@@ -443,6 +443,10 @@ onFlowComplete:
     element: "Mais 4 medidas.*"
     direction: DOWN
 - tapOn: "Mais 4 medidas.*"
+# Abrir as 4 medidas pode deixar a primeira acima da tela: volta até o Quadril e desce uma por vez.
+- scrollUntilVisible:
+    element: "Quadril, cm"
+    direction: UP
 # Uma por vez, na ordem da tela: a rolagem até a de baixo pode passar da de cima (falhava 1 em 3 no emulador).
 - scrollUntilVisible:
     element: "Braço relaxado direito, cm"
