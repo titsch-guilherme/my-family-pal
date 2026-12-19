@@ -211,7 +211,23 @@
     }
   ],
   "telas_por_plataforma": [],
-  "adiamentos": [],
+  "adiamentos": [
+    {
+      "rf": "RF-SAU-EXECUCAO-013",
+      "componentes": [
+        "app-ios"
+      ],
+      "verificacoes": [
+        "casos",
+        "criterios",
+        "design",
+        "visual"
+      ],
+      "decisao": "DEC-652",
+      "gatilho": "etapa B da execução no iPhone",
+      "motivo": "A sessão do iPhone ainda não tem a carga digitada nem a sugerida; a conversão para lb entra com a etapa B (branch claude/modulo-03-unidades-ios-treino). Escolha do Guilherme em 2026-12-19."
+    }
+  ],
   "contrato": "health",
   "catalogo_destinos": [
     "workouts",

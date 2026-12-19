@@ -186,7 +186,7 @@ public struct ExerciseView: View {
     private func sessionMeta(_ h: ExerciseHistoryEntry, _ e: Exercise) -> String {
         // A unidade por halter vai na sessão mais recente, antes da nota (r09).
         var text = Fmt.setsInline(h.sets)
-        if i(h) == 0, e.equipment == .dumbbellPair { text += " " + T.exercisesUnitPerDumbbell(Fmt.loadUnit) }
+        if i(h) == 0, e.equipment == .dumbbellPair { text += " " + T.exercisesUnitPerDumbbell(T.healthUnitKg) }
         // Na linha separada por pontos, a nota entra sem o ponto final (protótipo r11).
         if let note = h.note?.trimmingCharacters(in: CharacterSet(charactersIn: ". ")), !note.isEmpty {
             text = T.healthJoinDot(text, T.healthNoteRef(note))
@@ -202,7 +202,7 @@ public struct ExerciseView: View {
         case .oneRepMax: (T.exercisesMetric1rm, Fmt.kg(r.value),
                           r.set.map { T.healthSetWeightReps(Fmt.kg($0.loadKg ?? 0), "\($0.reps ?? 0)") } ?? "")
         case .mostReps: (T.exercisesRecordMostReps, Fmt.number(r.value), r.set?.loadKg.map { T.exercisesRecordWithWeight(Fmt.kg($0)) } ?? "")
-        case .bestVolume: (T.exercisesRecordVolume, "\(Fmt.integer(Fmt.shownLoad(r.value))) \(Fmt.loadUnit)", T.exercisesRecordInSession)
+        case .bestVolume: (T.exercisesRecordVolume, "\(Fmt.integer(r.value)) \(T.healthUnitKg)", T.exercisesRecordInSession)
         }
         // .bl-rec: dt 500 12/1.3; dd 600 18/1.2 com 2 em cima; small 12/1.3 logo abaixo.
         return VStack(alignment: .leading, spacing: 0) {
