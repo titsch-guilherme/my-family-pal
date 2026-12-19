@@ -259,7 +259,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val byDuration = e.sets.any { it.durationSeconds != null } && e.sets.none { it.reps != null }
         val sets = o.reps.indices.map { i ->
             val value = o.reps[i].trim().toIntOrNull()
-            SetTarget(reps = if (byDuration) null else value, durationSeconds = if (byDuration) value else null, loadKg = o.loads[i].replace(',', '.').trim().toDoubleOrNull())
+            SetTarget(reps = if (byDuration) null else value, durationSeconds = if (byDuration) value else null, loadKg = o.loads[i].replace(',', '.').trim().toDoubleOrNull()?.let { storedLoad(it) })
         }
         val rest = parseRest(o.rest) ?: e.restSeconds
         editSetsOverlay { it.copy(saving = true) }
@@ -468,7 +468,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val SETTLE_WAITS = listOf(300L, 700L, 1000L, 2000L, 3000L, 3000L)
 
         /** "150" or "22,5" while editing (the field shows what the member types). */
-        fun plain(kg: Double): String = if (kg % 1.0 == 0.0) kg.toInt().toString() else kg.toString().replace('.', ',')
+        fun plain(kg: Double): String = shownLoad(kg).let { v -> if (v % 1.0 == 0.0) v.toInt().toString() else v.toString().replace('.', ',') }
 
         /** "18:00" or "7:30"; null when it is not a time of the day. */
         fun parseTime(text: String): LocalTime? {

@@ -6,6 +6,7 @@ import com.myfamilypal.core.navigation.MfpDestinationMember
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.goals.application.HealthUseCases
 import com.myfamilypal.feature.goals.domain.BodyAssessmentRules
+import com.myfamilypal.feature.goals.domain.CatalogMetric
 import com.myfamilypal.feature.goals.domain.HealthErrors
 import com.myfamilypal.feature.goals.domain.HealthMember
 import com.myfamilypal.feature.goals.domain.HealthProfile
@@ -115,7 +116,8 @@ class AssessmentViewModel @Inject constructor(useCases: HealthUseCases) : Health
         protocolId(f)?.let { MeasureCatalog.protocol(it)?.measureIds } ?: f.customIds
 
     fun parsed(f: AssessmentForm = _form.value): Map<String, Double?> =
-        fieldIds(f).associateWith { id -> f.values[id]?.let { parseDecimal(it, locale) } }
+        // Typed in the unit of whoever uses the app, kept in cm (RN-SAU-PROGRESSO-012); skinfolds stay in mm.
+        fieldIds(f).associateWith { id -> f.values[id]?.let { parseDecimal(it, locale) }?.let { CatalogMetric(id).toStored(it) } }
 
     /** Live errors: out of range as typed; missing ones after a save attempt. */
     fun errors(f: AssessmentForm = _form.value): Map<String, String> {

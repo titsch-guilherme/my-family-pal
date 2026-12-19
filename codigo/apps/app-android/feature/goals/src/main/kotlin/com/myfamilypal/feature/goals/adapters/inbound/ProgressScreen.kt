@@ -203,7 +203,7 @@ private fun GoalBody(vm: ProgressViewModel, s: HealthSnapshot, goal: Goal) {
             listOf(
                 MfpStat(stringResource(R.string.progress_current), formatValue(goal.metric, p.current, loc)),
                 MfpStat(stringResource(R.string.goals_target), formatValue(goal.metric, goal.target, loc, measured = false)),
-                MfpStat(stringResource(R.string.progress_remaining), withUnit(formatNumber(p.remaining, loc), goal.metric.unitSymbol)),
+                MfpStat(stringResource(R.string.progress_remaining), formatValue(goal.metric, p.remaining, loc, measured = false)),
                 MfpStat(stringResource(R.string.goals_deadline), goal.deadline?.let { shortDate(it, loc) } ?: stringResource(R.string.goals_no_deadline), note = goal.deadline?.let { daysLeftText(GoalRules.daysLeft(it, s.today)) }),
             ),
         )
@@ -279,7 +279,7 @@ private fun MeasureBody(vm: ProgressViewModel, s: HealthSnapshot, metric: Metric
     MfpStatGroup(
         listOf(
             MfpStat(stringResource(R.string.progress_current), formatValue(metric, last.value, loc)),
-            MfpStat(stringResource(R.string.progress_since, shortDate(first.date, loc)), sign + withUnit(formatMeasured(metric, kotlin.math.abs(delta), loc), metric.unitSymbol)),
+            MfpStat(stringResource(R.string.progress_since, shortDate(first.date, loc)), sign + withUnit(formatMeasured(metric, kotlin.math.abs(delta), loc), metric.shownSymbol)),
         ),
     )
     if (metric is CatalogMetric) {
@@ -309,7 +309,8 @@ private fun ChartOrTable(vm: ProgressViewModel, metric: Metric, entries: List<Pr
         )
         return
     }
-    val scale = ChartScale.scale(entries.map { it.value }, target)
+    // The chart draws the values in the unit of whoever uses the app (RN-SAU-PROGRESSO-012), so the ticks are round in it.
+    val scale = ChartScale.scale(entries.map { metric.toShown(it.value) }, target?.let { metric.toShown(it) })
     val xs = ChartScale.xs(entries.size)
     val labelFixed = if (metric is CatalogMetric) 1 else null
     val name = metricLabel(metric)
@@ -333,10 +334,10 @@ private fun ChartOrTable(vm: ProgressViewModel, metric: Metric, entries: List<Pr
         yLabels = scale.labels.map { formatNumber(it, loc, labelFixed) },
         yMin = scale.min,
         yMax = scale.max,
-        points = entries.mapIndexed { i, e -> MfpChartPoint(xs[i], e.value, stringResource(R.string.progress_point, shortDate(e.date, loc), formatValue(metric, e.value, loc))) },
+        points = entries.mapIndexed { i, e -> MfpChartPoint(xs[i], metric.toShown(e.value), stringResource(R.string.progress_point, shortDate(e.date, loc), formatValue(metric, e.value, loc))) },
         xLabels = ChartScale.xLabelIndexes(entries.size).map { shortDate(entries[it].date, loc) },
         summary = summary,
-        target = target,
+        target = target?.let { metric.toShown(it) },
         targetLabel = target?.let { stringResource(R.string.progress_target_line, formatValue(metric, it, loc)) },
         focused = f,
         tooltipValue = f?.let { formatValue(metric, entries[it].value, loc) },
@@ -412,7 +413,7 @@ private fun RecordSheet(vm: ProgressViewModel, sheet: ProgressSheet.Record, metr
             value = sheet.form.value,
             onValueChange = { v -> vm.updateForm { it.copy(value = v) } },
             kind = MfpFieldKind.Decimal,
-            unit = metric.unitSymbol,
+            unit = metric.shownSymbol,
             help = goal?.let { stringResource(R.string.progress_counts_for, it.title) },
             error = valueError,
         )
@@ -474,7 +475,7 @@ private fun EntrySheet(vm: ProgressViewModel, s: HealthSnapshot, sheet: Progress
             value = sheet.form.value,
             onValueChange = { v -> vm.updateForm { it.copy(value = v) } },
             kind = MfpFieldKind.Decimal,
-            unit = metric.unitSymbol,
+            unit = metric.shownSymbol,
             error = valueError,
         )
         MfpDateField(
