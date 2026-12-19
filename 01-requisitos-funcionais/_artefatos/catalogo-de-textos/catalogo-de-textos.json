@@ -12907,6 +12907,16 @@
       ],
       "nota": "Carga de exercício com halteres em par: o valor é de cada halter (RN-SAU-EXERCICIO-002)."
     },
+    "health.perSide": {
+      "en-US": "per side",
+      "pt-BR": "por lado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Rótulo do exercício unilateral (perSide no catálogo de exercícios), no fim da linha da biblioteca: \"Costas · bíceps · halter único · por lado\" (RN-SAU-EXERCICIO-002, FB-EXR-03)."
+    },
     "health.perDumbbellValue": {
       "en-US": "{value} per dumbbell",
       "pt-BR": "{value} por halter",

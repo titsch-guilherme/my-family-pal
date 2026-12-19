@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-18T06:37:52",
+  "atualizado": "2026-12-18T23:08:23",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -763,11 +763,11 @@
       "id": "saude-e-exercicios/BibliotecaExercicios",
       "titulo": "Biblioteca de exercícios",
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r23",
-      "data": "2026-12-16",
+      "rodada": "2026-12-18-r27",
+      "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6186bb39b2420217",
+      "hash": "e447aa18697e50c1",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXERCICIO-001": "1284a58f8788b13a",
@@ -863,6 +863,28 @@
           "hash": "6186bb39b2420217",
           "hash_anterior": "17035746a3cd4186",
           "feedback": "correção mecânica (DEC-642: três desenhos de treino aprovados pelo responsável); DIV-171"
+        },
+        {
+          "rodada": "2026-12-18-r27",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1a1d8ab3403942e1"
+        },
+        {
+          "rodada": "2026-12-18-r27",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27",
+          "divergencias": [
+            "DIV-234"
+          ],
+          "hash": "e447aa18697e50c1",
+          "hash_anterior": "1a1d8ab3403942e1",
+          "feedback": "correção mecânica (DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27); DIV-234"
         }
       ]
     },
@@ -875,7 +897,7 @@
       "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "312d0c849d02b71e",
+      "hash": "29f12d11cdd6976e",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
@@ -969,6 +991,20 @@
           "hash": "312d0c849d02b71e",
           "hash_anterior": "a8eae146f18e86ca",
           "feedback": "correção mecânica (DEC-642: três desenhos de treino aprovados pelo responsável); DIV-171"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27",
+          "divergencias": [
+            "DIV-235"
+          ],
+          "hash": "29f12d11cdd6976e",
+          "hash_anterior": "312d0c849d02b71e",
+          "feedback": "correção mecânica (DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27); DIV-235"
         }
       ]
     },
@@ -1057,7 +1093,7 @@
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b6970de6cdf3a62f",
+      "hash": "19936987caac6858",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
@@ -1178,6 +1214,20 @@
           "hash": "b6970de6cdf3a62f",
           "hash_anterior": "08eaf45a28dba42d",
           "feedback": "correção mecânica (DEC-642: três desenhos de treino aprovados pelo responsável); DIV-171"
+        },
+        {
+          "rodada": "2026-12-16-r25",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27",
+          "divergencias": [
+            "DIV-235"
+          ],
+          "hash": "19936987caac6858",
+          "hash_anterior": "b6970de6cdf3a62f",
+          "feedback": "correção mecânica (DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27); DIV-235"
         }
       ]
     },
@@ -1729,11 +1779,11 @@
       "id": "CAP-SAU-EXERCICIO",
       "titulo": "exercicios",
       "decisao": "aprovado",
-      "rodada": "2026-12-15-r22",
-      "data": "2026-12-17",
+      "rodada": "2026-12-18-r27",
+      "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f7b58b39d83160d7",
+      "hash": "a865ef9b8d9fa6a2",
       "historico": [
         {
           "rodada": "2026-12-09-r02",
@@ -1766,6 +1816,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f7b58b39d83160d7"
+        },
+        {
+          "rodada": "2026-12-18-r27",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a865ef9b8d9fa6a2"
         }
       ]
     },
@@ -2647,14 +2705,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "15ddee1c84bca266"
+        },
+        {
+          "rodada": "2026-12-18-r27",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "45494cdfa66a3686"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-15-r20",
-      "data": "2026-12-15",
+      "rodada": "2026-12-18-r27",
+      "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "15ddee1c84bca266"
+      "hash": "45494cdfa66a3686"
     },
     "FLUXO:saude-e-exercicios/01-montar-plano": {
       "tipo": "FLUXO",
@@ -3297,11 +3363,11 @@
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r23",
-      "data": "2026-12-16",
+      "rodada": "2026-12-18-r27",
+      "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d8e0558f7514ad09",
+      "hash": "f793a69850d86457",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -3380,6 +3446,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "89436302932d65ac"
+        },
+        {
+          "rodada": "2026-12-18-r27",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f793a69850d86457"
         }
       ]
     },
@@ -5014,6 +5088,20 @@
       "propagado": {
         "em": "2026-12-17T08:00:54",
         "confirmado_por": "Guilherme, thread \"Melhorar a execução de treino\", 2026-12-17 12:58 UTC (7. A)"
+      }
+    },
+    {
+      "rodada": "2026-12-18-r27",
+      "gerada_em": "2026-12-18T19:23:05",
+      "itens": 181,
+      "registrada_em": "2026-12-18T19:24:47",
+      "revisor": "Guilherme",
+      "aprovados": 4,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-18T19:24:47",
+        "confirmado_por": "Guilherme, thread do módulo 03 no projeto, 2026-12-19 00:21 UTC: \"Aprivado\""
       }
     }
   ],

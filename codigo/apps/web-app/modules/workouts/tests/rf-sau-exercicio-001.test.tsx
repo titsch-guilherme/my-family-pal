@@ -26,6 +26,14 @@ describe('RF-SAU-EXERCICIO-001', () => {
     expect(names[0]).toMatch(/^Remada/);
   });
 
+  it('[RF-SAU-EXERCICIO-001] C01 o exercício unilateral termina a linha com "por lado" (RN-SAU-EXERCICIO-002)', async () => {
+    await renderWorkouts('/workouts/exercises');
+    await search('remada');
+    const list = await results();
+    await waitFor(() => expect(list.getByText('Costas · bíceps · halter único · por lado')).toBeTruthy());
+    expect(list.getByText('Costas · bíceps, lombar · barra')).toBeTruthy();
+  });
+
   it('[RF-SAU-EXERCICIO-001] C06 Buscar com erro de digitação', async () => {
     await renderWorkouts('/workouts/exercises');
     await search('agachameto');
@@ -71,6 +79,7 @@ describe('RF-SAU-EXERCICIO-001', () => {
     const english = catalogExercises('en-US').find((e) => e.exerciseId === 'barbell-bent-over-row')!.name;
     expect(await screen.findByText(english)).toBeTruthy();
     expect(screen.queryByText('Remada curvada com barra')).toBeNull();
+    expect(await screen.findByText('Back · biceps · single dumbbell · per side')).toBeTruthy();
   });
 
   it('[RF-SAU-EXERCICIO-001] C04 Nada encontrado', async () => {
