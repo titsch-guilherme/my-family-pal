@@ -443,20 +443,37 @@ onFlowComplete:
     element: "Mais 4 medidas.*"
     direction: DOWN
 - tapOn: "Mais 4 medidas.*"
+# Uma por vez, na ordem da tela: a rolagem até a de baixo pode passar da de cima (falhava 1 em 3 no emulador).
+- scrollUntilVisible:
+    element: "Braço relaxado direito, cm"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Braço relaxado esquerdo, cm"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Braço contraído direito, cm"
+    direction: DOWN
 - scrollUntilVisible:
     element: "Braço contraído esquerdo, cm"
     direction: DOWN
-- assertVisible: "Braço relaxado direito, cm"
-- assertVisible: "Braço relaxado esquerdo, cm"
-- assertVisible: "Braço contraído direito, cm"
+- scrollUntilVisible:
+    element: "Antebraço direito, cm"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Antebraço esquerdo, cm"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Coxa direita, cm"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Coxa esquerda, cm"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Panturrilha direita, cm"
+    direction: DOWN
 - scrollUntilVisible:
     element: "Panturrilha esquerda, cm"
     direction: DOWN
-- assertVisible: "Antebraço direito, cm"
-- assertVisible: "Antebraço esquerdo, cm"
-- assertVisible: "Coxa direita, cm"
-- assertVisible: "Coxa esquerda, cm"
-- assertVisible: "Panturrilha direita, cm"
 - scrollUntilVisible:
     element: "Cintura, cm"
     direction: UP
