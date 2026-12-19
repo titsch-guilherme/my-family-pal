@@ -348,9 +348,13 @@ onFlowComplete:
 - inputText: "80"
 - hideKeyboard
 - tapOn: "Salvar( registro)?"
+# Ao salvar, o detalhe volta rolado até os registros: a barra do andamento pode ficar fora da tela.
 - extendedWaitUntil:
-    visible: "Chegar a 78 kg: 75% concluído"
+    visible: "80,0 kg"
     timeout: 20000
+- scrollUntilVisible:
+    element: "Chegar a 78 kg: 75% concluído"
+    direction: UP
 - scrollUntilVisible:
     element: "Atual"
     direction: UP
