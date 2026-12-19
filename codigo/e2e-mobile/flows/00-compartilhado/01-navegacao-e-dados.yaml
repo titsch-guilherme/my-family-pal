@@ -402,7 +402,7 @@ onFlowComplete:
 - assertVisible: "Leo"
 - assertVisible: "Ana Teste \\(você\\)"
 
-# Personalizar a navegação (no próprio perfil): Família em segundo, salvar; depois restaurar o padrão.
+# Personalizar a navegação (em Preferências, no próprio perfil): Família em segundo, salvar; depois restaurar o padrão.
 - tapOn: "Ana Teste \\(você\\)"
 - runFlow: ../../subflows/abrir-personalizar-navegacao.yaml
 - extendedWaitUntil:

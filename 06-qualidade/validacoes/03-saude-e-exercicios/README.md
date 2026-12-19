@@ -3,7 +3,7 @@ id: VAL-MOD-SAU
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # Validações — 03-saude-e-exercicios
@@ -71,7 +71,7 @@ Registros: 49 de 49 RFs; a revalidar: 44.
 |---|---|---|---|---|---|
 | RF-SAU-TREINO-001 | Listar os treinos do membro | automatizado ⚠ revalidar (5 artefato(s)) | 15/15 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-001.md](treinos/RF-SAU-TREINO-001.md) |
 | RF-SAU-TREINO-002 | Ver treino | automatizado ⚠ revalidar (6 artefato(s)) | 5/5 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-002.md](treinos/RF-SAU-TREINO-002.md) |
-| RF-SAU-TREINO-003 | Criar treino | automatizado ⚠ revalidar (1 artefato(s)) | 24/24 | E12 2026-12-18 `0f3a8b3` Local macOS: Vitest (serviço, web-app), JVM (Gradle) e xcodebuild (simulador): passou | [RF-SAU-TREINO-003.md](treinos/RF-SAU-TREINO-003.md) |
+| RF-SAU-TREINO-003 | Criar treino | automatizado ⚠ revalidar (2 artefato(s)) | 24/24 | E12 2026-12-18 `0f3a8b3` Local macOS: Vitest (serviço, web-app), JVM (Gradle) e xcodebuild (simulador): passou | [RF-SAU-TREINO-003.md](treinos/RF-SAU-TREINO-003.md) |
 | RF-SAU-TREINO-004 | Editar treino | automatizado ⚠ revalidar (6 artefato(s)) | 6/6 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-004.md](treinos/RF-SAU-TREINO-004.md) |
 | RF-SAU-TREINO-005 | Excluir treino | automatizado ⚠ revalidar (5 artefato(s)) | 6/6 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-005.md](treinos/RF-SAU-TREINO-005.md) |
 | RF-SAU-TREINO-006 | Plano semanal de treinos | automatizado ⚠ revalidar (5 artefato(s)) | 23/23 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-006.md](treinos/RF-SAU-TREINO-006.md) |

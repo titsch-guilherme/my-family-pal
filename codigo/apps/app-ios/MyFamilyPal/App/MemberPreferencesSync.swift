@@ -22,10 +22,13 @@ struct HTTPPreferencesBackend: PreferencesBackend {
         let navigationOrder: Timed<[String]?>?
         let homeShortcuts: Timed<[String]?>?
         let firstStepsDismissed: Timed<Bool>?
+        let language: Timed<AppLanguage?>?
+        let units: Timed<UnitChoice?>?
         let notices: [NoticeChange]?
         init(_ u: PreferencesUpdate) {
             navigationOrder = u.navigationOrder; homeShortcuts = u.homeShortcuts
-            firstStepsDismissed = u.firstStepsDismissed; notices = u.notices.isEmpty ? nil : u.notices
+            firstStepsDismissed = u.firstStepsDismissed; language = u.language; units = u.units
+            notices = u.notices.isEmpty ? nil : u.notices
         }
     }
 }

@@ -23,6 +23,9 @@ public enum Route: Hashable, Sendable {
     case familyAboutFaq
     case familyAboutLicenses
     case familyAboutLicense(id: String)
+    /// Preferências of the account that uses the app (TELA-IDF-PREFERENCIAS, RF-IDF-MEMBRO-011 and -012, r27): opened from
+    /// the own profile (on top of it) or, for the dependent with a linked account, from the Family tab.
+    case familyPreferences
     /// Food diary of a member (RF-ALI-DIARIO-*), a Food section (Menu · Diary · Recipes · Foods).
     case diary
     case foods

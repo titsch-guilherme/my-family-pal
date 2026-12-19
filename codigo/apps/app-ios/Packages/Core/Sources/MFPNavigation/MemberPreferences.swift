@@ -22,19 +22,90 @@ public struct DismissedNotice: Codable, Equatable, Sendable {
     public init(key: String, dismissedAt: String) { self.key = key; self.dismissedAt = dismissedAt }
 }
 
+/// App language of the account (RF-IDF-MEMBRO-011, ADR-0082): `en-US` or `pt-BR`; `nil` follows the system.
+public enum AppLanguage: String, Codable, CaseIterable, Sendable {
+    case english = "en-US"
+    case portuguese = "pt-BR"
+
+    /// The language the system gives the app: pt* is pt-BR, anything else en-US (RN-IDF-MEMBRO-015, RNF-I18N-001).
+    public static func of(preferredLanguages: [String] = Locale.preferredLanguages) -> AppLanguage {
+        preferredLanguages.first?.hasPrefix("pt") == true ? .portuguese : .english
+    }
+}
+
+/// Units of the account (RF-IDF-MEMBRO-012, RN-IDF-MEMBRO-017 and -018, ADR-0082): one unit per group; `nil` follows
+/// the language. Values stay in SI everywhere; the choice only changes how they are shown and typed (RN-IDF-MEMBRO-019).
+public struct UnitChoice: Codable, Equatable, Hashable, Sendable {
+    public enum Mass: String, Codable, CaseIterable, Sendable { case kg, lb }
+    public enum Length: String, Codable, CaseIterable, Sendable { case cm, `in` }
+    public enum Food: String, Codable, CaseIterable, Sendable { case metric, us }
+
+    public var bodyWeight: Mass
+    public var bodyMeasures: Length
+    public var trainingLoad: Mass
+    public var food: Food
+
+    public init(bodyWeight: Mass, bodyMeasures: Length, trainingLoad: Mass, food: Food) {
+        self.bodyWeight = bodyWeight; self.bodyMeasures = bodyMeasures; self.trainingLoad = trainingLoad; self.food = food
+    }
+
+    public static let international = UnitChoice(bodyWeight: .kg, bodyMeasures: .cm, trainingLoad: .kg, food: .metric)
+    public static let imperial = UnitChoice(bodyWeight: .lb, bodyMeasures: .in, trainingLoad: .lb, food: .us)
+
+    /// The units in use: the account's choice, else the default of the language (RF-IDF-MEMBRO-012 C01).
+    public static func effective(_ choice: UnitChoice?, language: AppLanguage) -> UnitChoice {
+        choice ?? (language == .english ? .imperial : .international)
+    }
+
+    public enum System: Sendable { case international, imperial }
+
+    /// The simple mode these units match, or `nil` when the groups mix systems (granular mode, C03).
+    public var system: System? { self == .international ? .international : self == .imperial ? .imperial : nil }
+}
+
+/// Conversion of RN-IDF-MEMBRO-019: values are stored in SI with two decimals and shown with up to two.
+public enum UnitConversion {
+    public enum Shown: String, Sendable { case kg, lb, cm, `in`, g, oz, ml, floz = "fl oz" }
+
+    /// How many SI units one shown unit is.
+    static func factor(_ unit: Shown) -> Double {
+        switch unit {
+        case .kg, .cm, .g, .ml: 1
+        case .lb: 0.45359237
+        case .in: 2.54
+        case .oz: 28.349523125
+        case .floz: 29.5735295625
+        }
+    }
+
+    private static func round2(_ value: Double) -> Double { (value * 100).rounded() / 100 }
+
+    /// A value stored in SI, as shown in `unit`. The stored value never changes (C04).
+    public static func fromSi(_ value: Double, _ unit: Shown) -> Double { round2(value / factor(unit)) }
+
+    /// A value typed in `unit`, as stored in SI (C05: it shows again as typed).
+    public static func toSi(_ value: Double, _ unit: Shown) -> Double { round2(value * factor(unit)) }
+}
+
 public struct MemberPreferences: Codable, Equatable, Sendable {
     /// Destination ids (`nutrition`), Home left out; `nil` value = default order.
     public var navigationOrder: Timed<[String]?>?
     /// Shortcut ids (`assistant`, `health/measurements`); `nil` value = never chosen.
     public var homeShortcuts: Timed<[String]?>?
     public var firstStepsDismissed: Timed<Bool>?
+    /// App language of the account (RF-IDF-MEMBRO-011); `nil` value = the system's.
+    public var language: Timed<AppLanguage?>?
+    /// Units of the account (RF-IDF-MEMBRO-012); `nil` value = the default of the language.
+    public var units: Timed<UnitChoice?>?
     /// Dismissed notice keys (`failed-invite:<id>`, `draft-menu:<menuId>`, `no-menu:<weekStart>`).
     public var dismissedNotices: [DismissedNotice]
 
     public init(navigationOrder: Timed<[String]?>? = nil, homeShortcuts: Timed<[String]?>? = nil,
-                firstStepsDismissed: Timed<Bool>? = nil, dismissedNotices: [DismissedNotice] = []) {
+                firstStepsDismissed: Timed<Bool>? = nil, language: Timed<AppLanguage?>? = nil, units: Timed<UnitChoice?>? = nil,
+                dismissedNotices: [DismissedNotice] = []) {
         self.navigationOrder = navigationOrder; self.homeShortcuts = homeShortcuts
-        self.firstStepsDismissed = firstStepsDismissed; self.dismissedNotices = dismissedNotices
+        self.firstStepsDismissed = firstStepsDismissed; self.language = language; self.units = units
+        self.dismissedNotices = dismissedNotices
     }
 
     public func isDismissed(_ key: String) -> Bool { dismissedNotices.contains { $0.key == key } }
@@ -50,13 +121,14 @@ public struct MemberPreferences: Codable, Equatable, Sendable {
         return MemberPreferences(navigationOrder: newer(navigationOrder, update.navigationOrder),
                                  homeShortcuts: newer(homeShortcuts, update.homeShortcuts),
                                  firstStepsDismissed: newer(firstStepsDismissed, update.firstStepsDismissed),
+                                 language: newer(language, update.language), units: newer(units, update.units),
                                  dismissedNotices: dismissed)
     }
 
     /// These preferences as an update (each field with its own time).
     var asUpdate: PreferencesUpdate {
         PreferencesUpdate(navigationOrder: navigationOrder, homeShortcuts: homeShortcuts, firstStepsDismissed: firstStepsDismissed,
-                          notices: dismissedNotices.map { NoticeChange(key: $0.key, dismissed: true, updatedAt: $0.dismissedAt) })
+                          language: language, units: units, notices: dismissedNotices.map { NoticeChange(key: $0.key, dismissed: true, updatedAt: $0.dismissedAt) })
     }
 }
 
@@ -71,12 +143,15 @@ public struct PreferencesUpdate: Codable, Equatable, Sendable {
     public var navigationOrder: Timed<[String]?>?
     public var homeShortcuts: Timed<[String]?>?
     public var firstStepsDismissed: Timed<Bool>?
+    public var language: Timed<AppLanguage?>?
+    public var units: Timed<UnitChoice?>?
     public var notices: [NoticeChange]
 
     public init(navigationOrder: Timed<[String]?>? = nil, homeShortcuts: Timed<[String]?>? = nil,
-                firstStepsDismissed: Timed<Bool>? = nil, notices: [NoticeChange] = []) {
+                firstStepsDismissed: Timed<Bool>? = nil, language: Timed<AppLanguage?>? = nil, units: Timed<UnitChoice?>? = nil,
+                notices: [NoticeChange] = []) {
         self.navigationOrder = navigationOrder; self.homeShortcuts = homeShortcuts
-        self.firstStepsDismissed = firstStepsDismissed; self.notices = notices
+        self.firstStepsDismissed = firstStepsDismissed; self.language = language; self.units = units; self.notices = notices
     }
 
     /// The later update wins per field and per notice key.
@@ -86,6 +161,7 @@ public struct PreferencesUpdate: Codable, Equatable, Sendable {
         return PreferencesUpdate(navigationOrder: later.navigationOrder ?? navigationOrder,
                                  homeShortcuts: later.homeShortcuts ?? homeShortcuts,
                                  firstStepsDismissed: later.firstStepsDismissed ?? firstStepsDismissed,
+                                 language: later.language ?? language, units: later.units ?? units,
                                  notices: notices)
     }
 }
@@ -182,12 +258,15 @@ public final class MemberPreferencesStore {
     /// Changes preferences now and sends them; each field gets the current time.
     @discardableResult
     public func update(navigationOrder: Change<[String]?> = .keep, homeShortcuts: Change<[String]?> = .keep,
-                       firstStepsDismissed: Bool? = nil, dismissNotice: String? = nil, restoreNotice: String? = nil) -> Task<Void, Never> {
+                       firstStepsDismissed: Bool? = nil, language: Change<AppLanguage?> = .keep, units: Change<UnitChoice?> = .keep,
+                       dismissNotice: String? = nil, restoreNotice: String? = nil) -> Task<Void, Never> {
         let at = isoFractional.format(now())
         var update = PreferencesUpdate()
         if case .set(let value) = navigationOrder { update.navigationOrder = Timed(value, at: at) }
         if case .set(let value) = homeShortcuts { update.homeShortcuts = Timed(value, at: at) }
         if let firstStepsDismissed { update.firstStepsDismissed = Timed(firstStepsDismissed, at: at) }
+        if case .set(let value) = language { update.language = Timed(value, at: at) }
+        if case .set(let value) = units { update.units = Timed(value, at: at) }
         if let dismissNotice { update.notices.append(NoticeChange(key: dismissNotice, dismissed: true, updatedAt: at)) }
         if let restoreNotice { update.notices.append(NoticeChange(key: restoreNotice, dismissed: false, updatedAt: at)) }
         queued = queued.map { $0.plus(update) } ?? update
@@ -196,6 +275,15 @@ public final class MemberPreferencesStore {
         preferences = preferences.applying(update)
         pending = true
         return Task { await flush() }
+    }
+
+    /// On the iPhone the app's language is chosen in the system Settings (RN-IDF-MEMBRO-016): the language in use goes to
+    /// the account, so the devices without a choice of their own follow it. Sent only when the account says otherwise,
+    /// after the service answered (an unknown account value would otherwise be overwritten blindly).
+    @discardableResult
+    public func reportSystemLanguage(_ system: AppLanguage = .of()) -> Task<Void, Never>? {
+        guard loaded, (preferences.language?.value ?? nil) != system else { return nil }
+        return update(language: .set(system))
     }
 
     /// Reads the service and keeps, per field, what is newer than this device's (unsent changes stay on top).

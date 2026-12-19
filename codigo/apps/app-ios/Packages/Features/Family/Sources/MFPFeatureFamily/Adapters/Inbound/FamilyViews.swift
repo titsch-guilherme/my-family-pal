@@ -61,6 +61,10 @@ struct FamilyListView: View {
                             }
                         }
                     }
+                    // Preferências of the dependent with a linked account (r27, IDF-P-28), before "Sobre o app".
+                    if data.viewer.isDependent {
+                        NavigationLink(value: Route.familyPreferences) { PreferencesEntry() }.buttonStyle(.plain)
+                    }
                     aboutLink.padding(.top, MfpSpace.s3)
                 } dock: {
                     if data.viewer.isGuardian {

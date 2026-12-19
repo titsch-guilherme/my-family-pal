@@ -7,6 +7,10 @@
 // Changes not yet accepted by the service are also kept on the device, per member, until the service accepts them: a
 // reload (or closing the tab) right after "Salvar" neither loses the change nor shows the old order (RF-APP-NAV-010 C01).
 // A failure that is not the lack of a connection is retried with a growing wait.
+//
+// A change the service accepted also stays on the device until the service's own read shows it: the read model is
+// updated a moment after the command (CQRS), so a reload right after the change is accepted would otherwise show the old
+// order (RF-APP-NAV-010 C01, 1 in 10 runs of web journey 00 against dev).
 
 export interface Timed<T> {
   readonly value: T;
@@ -75,6 +79,9 @@ let flushing: Promise<void> | null = null;
 let clock: () => Date = () => new Date();
 /** Key of this member's unsent changes on the device (`null` without a session). */
 let pendingKey: string | null = null;
+/** Changes the service accepted and its read has not shown yet (kept on the device under `sentKey`). */
+let sent: PreferencesUpdate | null = null;
+let sentKey: string | null = null;
 let storage: PendingStorage | null = null;
 let retryTimer: ReturnType<typeof setTimeout> | null = null;
 let retryDelay = 0;
@@ -83,6 +90,7 @@ const RETRY_FIRST_MS = 2_000;
 const RETRY_MAX_MS = 60_000;
 
 const PENDING_PREFIX = 'mfp.preferences.pending.';
+const SENT_PREFIX = 'mfp.preferences.sent.';
 
 const browserStorage = (): PendingStorage | null => {
   try {
@@ -104,14 +112,49 @@ function persistPending(): void {
   }
 }
 
-function readPending(): PreferencesUpdate | null {
-  if (!storage || !pendingKey) return null;
+function readStored(key: string | null): PreferencesUpdate | null {
+  if (!storage || !key) return null;
   try {
-    const raw = storage.getItem(pendingKey);
+    const raw = storage.getItem(key);
     return raw ? (JSON.parse(raw) as PreferencesUpdate) : null;
   } catch {
     return null;
   }
+}
+
+/** Writes the accepted changes the service's read has not shown yet, or clears them. */
+function persistSent(): void {
+  if (!storage || !sentKey) return;
+  try {
+    if (sent) storage.setItem(sentKey, JSON.stringify(sent));
+    else storage.removeItem(sentKey);
+  } catch {
+    // Storage full or blocked: only a reload in the next moment could show the old value.
+  }
+}
+
+/** What of `update` the service's read does not show yet: each field (and notice) newer than what `remote` has. */
+function notYetRead(update: PreferencesUpdate, remote: MemberPreferences): PreferencesUpdate | null {
+  const ahead = <T>(mine: Timed<T> | undefined, theirs: Timed<T> | undefined) =>
+    mine && (!theirs || time(theirs.updatedAt) < time(mine.updatedAt)) ? mine : undefined;
+  const navigationOrder = ahead(update.navigationOrder, remote.navigationOrder);
+  const homeShortcuts = ahead(update.homeShortcuts, remote.homeShortcuts);
+  const firstStepsDismissed = ahead(update.firstStepsDismissed, remote.firstStepsDismissed);
+  const language = ahead(update.language, remote.language);
+  const units = ahead(update.units, remote.units);
+  const notices = (update.notices ?? []).filter((n) => {
+    const there = remote.dismissedNotices.find((d) => d.key === n.key);
+    return n.dismissed ? !there || time(there.dismissedAt) < time(n.updatedAt) : !!there && time(there.dismissedAt) < time(n.updatedAt);
+  });
+  const rest: PreferencesUpdate = {
+    ...(navigationOrder ? { navigationOrder } : {}),
+    ...(homeShortcuts ? { homeShortcuts } : {}),
+    ...(firstStepsDismissed ? { firstStepsDismissed } : {}),
+    ...(language ? { language } : {}),
+    ...(units ? { units } : {}),
+    ...(notices.length ? { notices } : {}),
+  };
+  return Object.keys(rest).length ? rest : null;
 }
 
 const offline = () => typeof navigator !== 'undefined' && navigator.onLine === false;
@@ -205,6 +248,8 @@ async function flush(): Promise<void> {
       }
       if (backend !== source) return;
       retryDelay = 0;
+      sent = joinUpdates(sent, update);
+      persistSent();
       persistPending();
     }
     emit({ ...state, pending: false });
@@ -261,8 +306,13 @@ export async function refreshMemberPreferences(): Promise<void> {
   const remote = await source.load();
   if (backend !== source) return; // the session changed while reading
   // This device's changes stay on top: the unsent ones, the one on its way and what is already applied here.
+  // What the service accepted stays until its read shows it (the read model follows the command a moment later).
+  if (sent) {
+    sent = notYetRead(sent, remote);
+    persistSent();
+  }
   let merged = remote;
-  for (const local of [sending, queued, toUpdate(state.preferences)]) if (local) merged = applyUpdate(merged, local);
+  for (const local of [sent, sending, queued, toUpdate(state.preferences)]) if (local) merged = applyUpdate(merged, local);
   emit({ ...state, preferences: merged, loaded: true });
   if (queued) void flush();
 }
@@ -295,6 +345,7 @@ export function configureMemberPreferences(
     // Sign-out: what this member had not sent stays with the account, not with the device.
     try {
       storage.removeItem(pendingKey);
+      if (sentKey) storage.removeItem(sentKey);
     } catch {
       // ignore
     }
@@ -312,9 +363,13 @@ export function configureMemberPreferences(
     queued = null;
     storage = next ? (options.storage === undefined ? browserStorage() : options.storage) : null;
     pendingKey = next && options.member ? `${PENDING_PREFIX}${options.member}` : null;
-    // This member's changes that a reload interrupted: they show at once and are sent again.
-    queued = readPending();
-    emit({ preferences: queued ? applyUpdate(EMPTY, queued) : EMPTY, pending: !!queued, loaded: false });
+    sentKey = next && options.member ? `${SENT_PREFIX}${options.member}` : null;
+    // This member's changes that a reload interrupted: they show at once and are sent again. The accepted ones the
+    // service's read did not show yet also show at once, and stay until it does.
+    queued = readStored(pendingKey);
+    sent = readStored(sentKey);
+    const local = sent ? applyUpdate(EMPTY, sent) : EMPTY;
+    emit({ preferences: queued ? applyUpdate(local, queued) : local, pending: !!queued, loaded: false });
   }
   if (!next) return;
   void refreshMemberPreferences().catch(() => undefined);

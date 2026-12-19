@@ -37,8 +37,9 @@ public final class FamilyModule {
 
     /// Aba Família: lista e, na pilha, perfis de membro e "Adicionar membro" (`path` vem do app); a partir de 840 pt de
     /// janela, lista-detalhe (FamiliaAdaptativa) com a mesma `path`.
-    public func makeStack(path: Binding<[Route]>, navigator: any Navigator) -> some View {
-        FamilyRootView(module: self, path: path, navigator: navigator)
+    /// `preferences`: the member's own (language, units, navigation), shown and changed in Preferências.
+    public func makeStack(path: Binding<[Route]>, navigator: any Navigator, preferences: MemberPreferencesStore) -> some View {
+        FamilyRootView(module: self, path: path, navigator: navigator, preferences: preferences)
     }
 
     /// Onde o selo de Família é publicado (a navegação lê `DestinationBadges.shared`; os testes trocam).
@@ -58,6 +59,7 @@ public final class FamilyModule {
     }
     func memberModel(_ id: String) -> MemberModel { MemberModel(memberId: id, useCases: useCases, flash: flash, session: session, env: data) }
     func addModel() -> AddMemberModel { AddMemberModel(useCases: useCases, flash: flash) }
+    func preferencesModel() -> PreferencesModel { PreferencesModel(useCases: useCases, env: data) }
     func aboutModel() -> AboutModel {
         AboutModel(useCases: useCases, flash: flash, env: data, licenses: licenses, appVersion: appVersion, environment: environment)
     }

@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-18T12:36:36",
+  "atualizado": "2026-12-18T17:27:40",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -3963,6 +3963,20 @@
           "hash": "38dbbf3ab930ca75",
           "hash_anterior": "1011dd1d3a6848d2",
           "feedback": "correção mecânica (DEC-003: vale o requisito aprovado); DIV-327, DIV-328"
+        },
+        {
+          "rodada": "2026-12-13-r10",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o requisito aprovado",
+          "divergencias": [
+            "DIV-232"
+          ],
+          "hash": "f3dfdd7e23398d7c",
+          "hash_anterior": "38dbbf3ab930ca75",
+          "feedback": "correção mecânica (DEC-003: vale o requisito aprovado); DIV-232"
         }
       ],
       "decisao": "aprovado",
@@ -3970,7 +3984,7 @@
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "38dbbf3ab930ca75",
+      "hash": "f3dfdd7e23398d7c",
       "rfs_hash": {
         "RF-ALI-MACRO-001": "2f2537589afbeda6",
         "RF-ALI-MACRO-002": "7c7637a3e2d37e8d",
