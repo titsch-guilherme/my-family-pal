@@ -111,8 +111,10 @@ describe('RF-SAU-EXECUCAO-004 Timer de descanso', () => {
     }
     fake.state.household.now = endsAt;
     await screen.findByText('Descanso acabou');
-    // Three pulses, one per second, on the notice channel (the Web Audio pulse mixes with the person's music).
+    // Three pulses, one per second, on the notice channel (the Web Audio pulse mixes with the person's music), and the
+    // long "rest complete" tone when the rest ends (r29): Classic, the default.
     expect(fake.device.pulses).toBe(3);
+    await waitFor(() => expect(fake.device.sounds).toEqual(['classic:pulse', 'classic:pulse', 'classic:pulse', 'classic:final']));
   });
 
   it('[RF-SAU-EXECUCAO-004] C08 Movimento reduzido', async () => {

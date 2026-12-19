@@ -2,6 +2,9 @@
 // ends with the tab open in the background (web: no background execution, ADR-0039), the countdown sound in the last
 // 3 seconds (RN-SAU-EXECUCAO-013) and the reduced-motion preference. Pure (R2).
 
+/** The account's rest end sound (RF-SAU-EXECUCAO-014): Classic by default, or Low. */
+export type RestSoundKind = 'classic' | 'low';
+
 export type NoticePermission = 'default' | 'granted' | 'denied' | 'unsupported';
 
 export interface SessionDevice {
@@ -12,8 +15,10 @@ export interface SessionDevice {
   answerNotice(allow: boolean): Promise<NoticePermission>;
   /** Shows the end-of-rest notice when the tab is not visible ("Descanso acabou: série 3 de Pullover com halter"). */
   notify(text: string): void;
-  /** One pulse of the countdown sound, on a notice channel that does not stop the person's music. */
-  pulse(): void;
+  /** One warning pulse of the rest end sound (3, 2 and 1 s left), on a channel that does not stop the person's music. */
+  pulse(sound: RestSoundKind): void;
+  /** The long "rest complete" tone when the rest ends (RN-SAU-EXECUCAO-013, 4 s in all with the pulses). */
+  restComplete(sound: RestSoundKind): void;
   /** "Som do fim do descanso", kept on this device; on until the person turns it off (RN-SAU-EXECUCAO-013). */
   soundOn(): boolean;
   setSound(on: boolean): void;

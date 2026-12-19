@@ -28,12 +28,16 @@ export interface UnitChoice {
   readonly food: 'metric' | 'us';
 }
 
+/** Sound at the end of a rest (RF-SAU-EXECUCAO-014, RN-SAU-EXECUCAO-013); `null` is the default, `classic`. */
+export type RestSound = 'classic' | 'low';
+
 export interface MemberPreferences {
   readonly navigationOrder?: Timed<readonly string[] | null>;
   readonly homeShortcuts?: Timed<readonly string[] | null>;
   readonly firstStepsDismissed?: Timed<boolean>;
   readonly language?: Timed<AppLanguage | null>;
   readonly units?: Timed<UnitChoice | null>;
+  readonly restSound?: Timed<RestSound | null>;
   /** Dismissed notice keys (`failed-invite:<id>`, `draft-menu:<menuId>`, `no-menu:<weekStart>`). */
   readonly dismissedNotices: readonly { readonly key: string; readonly dismissedAt: string }[];
 }
@@ -44,6 +48,7 @@ export interface PreferencesUpdate {
   readonly firstStepsDismissed?: Timed<boolean>;
   readonly language?: Timed<AppLanguage | null>;
   readonly units?: Timed<UnitChoice | null>;
+  readonly restSound?: Timed<RestSound | null>;
   readonly notices?: readonly { readonly key: string; readonly dismissed: boolean; readonly updatedAt: string }[];
 }
 
@@ -142,6 +147,7 @@ function notYetRead(update: PreferencesUpdate, remote: MemberPreferences): Prefe
   const firstStepsDismissed = ahead(update.firstStepsDismissed, remote.firstStepsDismissed);
   const language = ahead(update.language, remote.language);
   const units = ahead(update.units, remote.units);
+  const restSound = ahead(update.restSound, remote.restSound);
   const notices = (update.notices ?? []).filter((n) => {
     const there = remote.dismissedNotices.find((d) => d.key === n.key);
     return n.dismissed ? !there || time(there.dismissedAt) < time(n.updatedAt) : !!there && time(there.dismissedAt) < time(n.updatedAt);
@@ -152,6 +158,7 @@ function notYetRead(update: PreferencesUpdate, remote: MemberPreferences): Prefe
     ...(firstStepsDismissed ? { firstStepsDismissed } : {}),
     ...(language ? { language } : {}),
     ...(units ? { units } : {}),
+    ...(restSound ? { restSound } : {}),
     ...(notices.length ? { notices } : {}),
   };
   return Object.keys(rest).length ? rest : null;
@@ -197,12 +204,14 @@ export function applyUpdate(base: MemberPreferences, update: PreferencesUpdate):
   const firstStepsDismissed = newer(base.firstStepsDismissed, update.firstStepsDismissed);
   const language = newer(base.language, update.language);
   const units = newer(base.units, update.units);
+  const restSound = newer(base.restSound, update.restSound);
   return {
     ...(navigationOrder ? { navigationOrder } : {}),
     ...(homeShortcuts ? { homeShortcuts } : {}),
     ...(firstStepsDismissed ? { firstStepsDismissed } : {}),
     ...(language ? { language } : {}),
     ...(units ? { units } : {}),
+    ...(restSound ? { restSound } : {}),
     dismissedNotices: dismissed,
   };
 }
@@ -219,6 +228,7 @@ function joinUpdates(a: PreferencesUpdate | null, b: PreferencesUpdate): Prefere
     ...(b.firstStepsDismissed ? { firstStepsDismissed: b.firstStepsDismissed } : {}),
     ...(b.language ? { language: b.language } : {}),
     ...(b.units ? { units: b.units } : {}),
+    ...(b.restSound ? { restSound: b.restSound } : {}),
     ...(notices.size ? { notices: [...notices.values()] } : {}),
   };
 }
@@ -273,6 +283,7 @@ export function updateMemberPreferences(change: {
   readonly firstStepsDismissed?: boolean;
   readonly language?: AppLanguage | null;
   readonly units?: UnitChoice | null;
+  readonly restSound?: RestSound | null;
   readonly dismissNotice?: string;
   readonly restoreNotice?: string;
 }): void {
@@ -283,6 +294,7 @@ export function updateMemberPreferences(change: {
     ...(change.firstStepsDismissed !== undefined ? { firstStepsDismissed: { value: change.firstStepsDismissed, updatedAt } } : {}),
     ...('language' in change ? { language: { value: change.language ?? null, updatedAt } } : {}),
     ...('units' in change ? { units: { value: change.units ?? null, updatedAt } } : {}),
+    ...('restSound' in change ? { restSound: { value: change.restSound ?? null, updatedAt } } : {}),
     ...(change.dismissNotice || change.restoreNotice
       ? {
           notices: [
@@ -323,6 +335,7 @@ const toUpdate = (p: MemberPreferences): PreferencesUpdate => ({
   ...(p.firstStepsDismissed ? { firstStepsDismissed: p.firstStepsDismissed } : {}),
   ...(p.language ? { language: p.language } : {}),
   ...(p.units ? { units: p.units } : {}),
+  ...(p.restSound ? { restSound: p.restSound } : {}),
   ...(p.dismissedNotices.length ? { notices: p.dismissedNotices.map((n) => ({ key: n.key, dismissed: true, updatedAt: n.dismissedAt })) } : {}),
 });
 
