@@ -74,6 +74,15 @@ import Testing
         #expect(SessionSummary(s, endedAt: w.clock.now).volumeKg == before + 2 * 12 * 2)
         #expect(s.exercises[i].sets[0].record == true)
     }
+
+    @Test("[RF-SAU-EXECUCAO-002] C10 Carga da série anterior")
+    func previousLoadRule() async throws {
+        var (w, s, i) = try await pullover()
+        // Sem carga sugerida nas séries (exercício novo, sem sessão anterior).
+        for k in s.exercises[i].sets.indices { s.exercises[i].sets[k].value.loadKg = nil }
+        SessionRules.logCurrentSet(&s, value: LoggedSet(loadKg: 20, reps: 12), at: w.clock.now)
+        #expect(s.exercises[i].sets.dropFirst().map(\.value.loadKg) == [20, 20])
+    }
 }
 
 /// Os campos da série atual na tela (mockado: o modelo da ExecucaoTreino com o gateway em memória).
@@ -168,5 +177,41 @@ import Testing
         #expect(Fmt.kg(23.75) == "23,75 kg")
         let row = try #require(SessionSummary(s, endedAt: w.clock.now).exercises.first { $0.exercise.exercise.id == "dumbbell-pullover" })
         #expect(row.exercise.sets[0].value.loadKg == 23.75)
+    }
+    @Test("[RF-SAU-EXECUCAO-002] C02 Registrar com um toque na tela")
+    @MainActor func oneTapScreen() async throws {
+        let (_, m, i) = try await screen()
+        m.logCurrentSet()
+        let s = try #require(m.session)
+        #expect(s.exercises[i].sets[0].done && s.exercises[i].sets[0].value == LoggedSet(loadKg: 14, reps: 12))
+        #expect(s.rest?.totalSeconds == 60)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-002] C05 Registrar pelo check da linha na tela")
+    @MainActor func rowCheckScreen() async throws {
+        let (_, m, i) = try await screen()
+        m.logSet(exercise: i, set: 0)
+        let s = try #require(m.session)
+        #expect(s.exercises[i].sets[0].done && s.rest != nil)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-002] C06 Peso corporal na tela")
+    @MainActor func bodyweightScreen() async throws {
+        let (_, m, _) = try await screen()
+        m.go(to: 0)
+        m.syncFields()
+        #expect(m.loadText == "" && m.repsText == "6")
+        #expect(m.logTyped())
+        let set = try #require(m.session?.exercises[0].sets[0])
+        #expect(set.done && set.value.loadKg == nil && set.value.reps == 6)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-002] C07 Corrigir série já registrada na tela")
+    @MainActor func correctScreen() async throws {
+        let (_, m, i) = try await screen()
+        m.logCurrentSet()
+        m.edit(exercise: i, set: 0, value: LoggedSet(loadKg: 16, reps: 12))
+        let set = try #require(m.session?.exercises[i].sets[0])
+        #expect(set.done && set.value == LoggedSet(loadKg: 16, reps: 12) && set.record)
     }
 }

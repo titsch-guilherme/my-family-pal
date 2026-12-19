@@ -106,4 +106,131 @@ import Testing
         #expect(values.first == 60 && values.last == 0)
         #expect(zip(values, values.dropFirst()).allSatisfy { $0 - $1 <= 1 })
     }
+
+    @Test("[RF-SAU-EXECUCAO-004] C09 Pausar o descanso")
+    func pauseRest() async throws {
+        var (w, s) = try await pullover()
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        w.clock.advance(20)
+        SessionPause.toggleRest(&s, at: w.clock.now)
+        w.clock.advance(300)
+        // Parado, o descanso guarda o que faltava; o treino continua contando.
+        #expect(s.rest?.isPaused == true && s.rest?.remaining(at: w.clock.now) == 40 && s.pausedAt == nil)
+        SessionPause.toggleRest(&s, at: w.clock.now)
+        w.clock.advance(10)
+        #expect(s.rest?.isPaused == false && s.rest?.remaining(at: w.clock.now) == 30)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C10 Guardar o novo descanso")
+    func keepRest() async throws {
+        var (w, s) = try await pullover()
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        SessionRules.adjustRest(&s, by: 15, at: w.clock.now)
+        let e = s.currentIndex
+        #expect(SessionRules.restToKeep(s) == 75)
+        SessionRules.keepRest(&s, at: w.clock.now)
+        #expect(s.exercises[e].restSeconds == 75 && s.exercises[e].restChanged == true)
+        #expect(SessionRules.restToKeep(s) == nil)
+        SessionRules.skipRest(&s)
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        #expect(s.rest?.totalSeconds == 75)
+    }
+}
+
+/// O descanso na tela da execução (mockado: SessionModel sobre os repositórios em memória).
+@Suite struct RfSauExecucao004ScreenTests {
+    @MainActor func screen() async throws -> (World, SessionModel) {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.g)
+        var s = try await w.start("w-pull1")
+        SessionRules.go(&s, to: s.index(of: "dumbbell-pullover"))
+        f.session = s
+        let m = SessionModel(useCases: w.uc, flow: f)
+        m.syncFields()
+        return (w, m)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C01 Descanso automático na tela")
+    @MainActor func automaticScreen() async throws {
+        let (w, m) = try await screen()
+        #expect(m.logTyped())
+        let rest = try #require(m.session?.rest)
+        #expect(rest.totalSeconds == 60 && rest.remaining(at: w.clock.now) == 60)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C02 Ajustar e pular na tela")
+    @MainActor func adjustAndSkipScreen() async throws {
+        let (w, m) = try await screen()
+        m.logTyped()
+        m.adjustRest(by: 15)
+        #expect(m.session?.rest?.remaining(at: w.clock.now) == 75)
+        m.adjustRest(by: -15)
+        #expect(m.session?.rest?.remaining(at: w.clock.now) == 60)
+        m.skipRest()
+        #expect(m.session?.rest == nil && m.session?.current?.currentSetIndex == 1)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C03 Fim do descanso com o app em segundo plano na tela")
+    @MainActor func backgroundScreen() async throws {
+        let (w, m) = try await screen()
+        m.logTyped()
+        try await Task.sleep(for: .milliseconds(50))
+        let s = try #require(await w.alerts.updates.last)
+        #expect(SessionGlance(s, language: .ptBR)?.restEndsAt == w.clock.now.addingTimeInterval(60))
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C04 Treino visível fora do app na tela")
+    @MainActor func liveActivityScreen() async throws {
+        let (w, m) = try await screen()
+        m.logTyped()
+        m.adjustRest(by: 15)
+        try await Task.sleep(for: .milliseconds(50))
+        let g = try #require(await w.alerts.updates.last.flatMap { SessionGlance($0, language: .ptBR) })
+        #expect(g.exerciseName == "Pullover com halter" && g.restEndsAt == w.clock.now.addingTimeInterval(75))
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C06 Superset na tela")
+    @MainActor func supersetScreen() async throws {
+        let (_, m) = try await screen()
+        let curl = try #require(m.session?.index(of: "barbell-curl"))
+        m.go(to: curl)
+        m.syncFields()
+        m.logTyped()
+        #expect(m.session?.rest == nil && m.session?.current?.exercise.id == "triceps-rope-pushdown")
+        m.logTyped()
+        #expect(m.session?.rest?.totalSeconds == 150)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C08 Movimento reduzido na tela")
+    @MainActor func reducedMotionScreen() async throws {
+        // O tempo mostrado vem do instante final: a cada segundo, um valor novo, sem animação no modelo.
+        let (w, m) = try await screen()
+        m.logTyped()
+        let rest = try #require(m.session?.rest)
+        w.clock.advance(1)
+        #expect(rest.remaining(at: w.clock.now) == 59)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C09 Pausar o descanso na tela")
+    @MainActor func pauseRestScreen() async throws {
+        let (w, m) = try await screen()
+        m.logTyped()
+        w.clock.advance(20)
+        m.toggleRest()
+        w.clock.advance(60)
+        #expect(m.session?.rest?.isPaused == true && m.session?.rest?.remaining(at: w.clock.now) == 40 && !m.isPaused)
+        m.toggleRest()
+        #expect(m.session?.rest?.isPaused == false)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C10 Guardar o novo descanso na tela")
+    @MainActor func keepRestScreen() async throws {
+        let (_, m) = try await screen()
+        m.logTyped()
+        #expect(m.restToKeep == nil)
+        m.adjustRest(by: 30)
+        #expect(m.restToKeep == 90)
+        m.keepRest()
+        #expect(m.restToKeep == nil && m.session?.current?.restSeconds == 90)
+    }
 }
