@@ -409,7 +409,7 @@ a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { backg
 }
 @keyframes mfp-spin { to { transform: rotate(360deg); } }
 
-/* ---------------------------------------------------------------- SetupGuide (proposto, ALI-01) */
+/* ---------------------------------------------------------------- SetupGuide (ALI-01, aprovado na r18 do 02) */
 /* Guia de primeiro uso: passos com o progresso de cada um. Reaproveitado pelo Início (BL-INI-GUIA-01). */
 
 .mfp-setup-guide { display: flex; flex-direction: column; gap: var(--mfp-space-3); }

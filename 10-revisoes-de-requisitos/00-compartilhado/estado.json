@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-19T07:30:17",
+  "atualizado": "2026-12-19T07:48:45",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -83,14 +83,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1ad442aa3ac8a70a"
+        },
+        {
+          "rodada": "2026-12-19-r16",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d5b6973ec92d3f6a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r08",
-      "data": "2026-12-13",
+      "rodada": "2026-12-19-r16",
+      "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1ad442aa3ac8a70a"
+      "hash": "d5b6973ec92d3f6a"
     },
     "RF:RF-APP-NAV-001": {
       "tipo": "RF",
@@ -973,14 +981,22 @@
           "hash": "72cce8f6b08a053f",
           "hash_anterior": "abeb51a9f9cfcad3",
           "feedback": "correção mecânica (DEC-003, DEC-565, DEC-575 e DEC-635: junção dos textos já aprovados dos PRs 264, 265 e 282); DIV-157, DIV-167, DIV-168"
+        },
+        {
+          "rodada": "2026-12-19-r16",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7c97848b50e92549"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
-      "data": "2026-12-17",
+      "rodada": "2026-12-19-r16",
+      "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "72cce8f6b08a053f"
+      "hash": "7c97848b50e92549"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",
@@ -1878,14 +1894,22 @@
           "hash": "c52561f604cd6733",
           "hash_anterior": "c47e745930515eb1",
           "feedback": "correção mecânica (DEC-635: pergunta de descarte aprovada na r15; textos e dados do módulo 03 aprovados nas r22 a r25); DIV-159"
+        },
+        {
+          "rodada": "2026-12-19-r16",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2f16531a54c452be"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r15",
-      "data": "2026-12-17",
+      "rodada": "2026-12-19-r16",
+      "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c52561f604cd6733"
+      "hash": "2f16531a54c452be"
     },
     "CT:RF-APP-TELA-001": {
       "tipo": "CT",
@@ -2371,7 +2395,15 @@
       "rodada": "2026-12-19-r16",
       "gerada_em": "2026-12-19T07:30:14",
       "itens": 91,
-      "registrada_em": null
+      "registrada_em": "2026-12-19T07:48:45",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-19T07:48:45",
+        "confirmado_por": "Guilherme, thread da alimentação, 2026-12-19 12:48 UTC: \"R18 e r16 aprovados\""
+      }
     }
   ],
   "auditorias": [

@@ -1,14 +1,15 @@
 ---
 id: DS-COMP-SETUPGUIDE
-status: proposto
+status: aprovado
 deriva_de: [05-design/design-system/README, 01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-19
+aprovado_em: 2026-12-19
 ---
 
 # SetupGuide
 
-Guia de primeiro uso: um [Card](../../3-aprovado/Card/README.md) com os **passos** que deixam uma área pronta para uso e o **progresso de cada passo** ("1 de 2 adultos"). Nasceu no cardápio (`RF-ALI-CARDAPIO-013`, feedback ALI-01) e é o mesmo componente do guia por módulo no Início (`BL-INI-GUIA-01`). Diferente do [StepProgress](../../3-aprovado/StepProgress/README.md), que mostra a posição numa sequência que se percorre em ordem: aqui os passos podem ser feitos em qualquer ordem e cada um tem a sua contagem.
+Guia de primeiro uso: um [Card](../Card/README.md) com os **passos** que deixam uma área pronta para uso e o **progresso de cada passo** ("1 de 2 adultos"). Nasceu no cardápio (`RF-ALI-CARDAPIO-013`, feedback ALI-01) e é o mesmo componente do guia por módulo no Início (`BL-INI-GUIA-01`). Diferente do [StepProgress](../StepProgress/README.md), que mostra a posição numa sequência que se percorre em ordem: aqui os passos podem ser feitos em qualquer ordem e cada um tem a sua contagem.
 
 Prévia: [`preview.html`](preview.html). Classes `mfp-setup-guide`, `__head`, `__steps`, `__step` (`--done`, `--current`), `__marker`, `__content`, `__title`, `__meta`, `__action` em [`../../mfp-components.css`](../../mfp-components.css) (seção "SetupGuide"), dentro de um `mfp-card`.
 
@@ -25,8 +26,8 @@ Prepare o primeiro cardápio
 ```
 
 - Cabeçalho: sobretítulo (`mfp-card__overline`), título (`mfp-card__title`) e o botão de texto "Dispensar" à direita.
-- [ProgressBar](../../3-aprovado/ProgressBar/README.md) com o rótulo "N de M passos feitos".
-- Lista ordenada de passos: marcador (círculo; feito = preenchido com o visto), título, contagem do passo e uma ação ([Button](../../3-aprovado/Button/README.md) `secondary sm`) que leva à tela que resolve o passo. O passo feito não tem ação.
+- [ProgressBar](../ProgressBar/README.md) com o rótulo "N de M passos feitos".
+- Lista ordenada de passos: marcador (círculo; feito = preenchido com o visto), título, contagem do passo e uma ação ([Button](../Button/README.md) `secondary sm`) que leva à tela que resolve o passo. O passo feito não tem ação.
 - Rodapé opcional com a ação principal da área (no cardápio, "Gerar cardápio"), que continua disponível com passos por fazer.
 
 ## Variantes e estados

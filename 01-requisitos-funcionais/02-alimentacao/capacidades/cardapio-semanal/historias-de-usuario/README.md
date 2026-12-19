@@ -315,7 +315,7 @@ Cenário: Cardápio em rascunho
 
 **Como** membro adulto de uma família que ainda não tem cardápio, **quero** ver os passos que deixam o cardápio consistente e quanto falta em cada um, **para** gerar o primeiro cardápio sem refeições vazias nem metas não atendidas.
 
-- Origem: feedback ALI-01 da primeira rodada de feedbacks (`BL-ALI-GUIA-01`); substitui só a parte de alimentação dos primeiros passos do Início (decidido em 2026-12-16, relatório da rodada); quantidades de receitas por refeição [sugestão ALI-P-37]. Regras: `RN-ALI-CARDAPIO-014`; `RN-ALI-MACRO-004`; `RN-ALI-RECEITA-002`. Componente: `SetupGuide`, que o Início reaproveita (`BL-INI-GUIA-01`). Tela: `Cardapio` (estado `guia`).
+- Origem: feedback ALI-01 da primeira rodada de feedbacks (`BL-ALI-GUIA-01`); substitui só a parte de alimentação dos primeiros passos do Início (decidido em 2026-12-16, relatório da rodada); quantidades de receitas por refeição (decidido em 2026-12-19, ALI-P-37). Regras: `RN-ALI-CARDAPIO-014`; `RN-ALI-MACRO-004`; `RN-ALI-RECEITA-002`. Componente: `SetupGuide`, que o Início reaproveita (`BL-INI-GUIA-01`). Tela: `Cardapio` (estado `guia`).
 
 ```gherkin
 Cenário: Família sem cardápio vê o guia
