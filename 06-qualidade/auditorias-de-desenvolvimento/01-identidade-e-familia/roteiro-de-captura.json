@@ -1431,6 +1431,39 @@
       ]
     },
     {
+      "id": "preferencias-som-descanso",
+      "tela": "Preferencias",
+      "estado": "somDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-014"
+      ],
+      "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/preferences",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "clicar": "Som do fim do descanso"
+          },
+          {
+            "pausa": 400
+          }
+        ]
+      },
+      "como_chegar": "Seu perfil → Preferências",
+      "criterios": [
+        "RF-SAU-EXECUCAO-014:C01",
+        "RF-SAU-EXECUCAO-014:C02"
+      ]
+    },
+    {
       "id": "preferencias-dependente",
       "tela": "Preferencias",
       "estado": "dependente",
