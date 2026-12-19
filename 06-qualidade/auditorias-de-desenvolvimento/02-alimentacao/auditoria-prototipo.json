@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "13a4a9940",
-  "gerado_em": "2026-12-19T12:34:29",
+  "sha": "ab2dc07c0",
+  "gerado_em": "2026-12-19T17:20:40",
   "tamanhos": [
     "compact",
     "medium",
@@ -46,7 +46,7 @@
     "Alimentos": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html",
       "etapa": "3-aprovado",
-      "hash": "932a2e4c12cf9756",
+      "hash": "8abdfc00f0a6055d",
       "estados": [
         "lista",
         "vazioFamilia",
@@ -58,25 +58,31 @@
         "criar",
         "criarErro",
         "criarPorcao",
+        "criarComposto",
         "medidas",
         "alergenos",
         "excluir"
       ],
-      "renderizacoes": 52,
+      "renderizacoes": 56,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [],
+      "textos_fora": [
+        {
+          "texto": "Açúcar",
+          "estado": "criarComposto"
+        }
+      ],
       "textos": {
-        "catalogo": 111,
+        "catalogo": 125,
         "dado": 20,
-        "fora": 0
+        "fora": 1
       },
       "bloqueios": 0
     },
     "Cardapio": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "etapa": "3-aprovado",
-      "hash": "7a9782b068ba200a",
+      "hash": "06842cddaf072527",
       "estados": [
         "semana",
         "guia",
@@ -95,7 +101,19 @@
         "hoje"
       ],
       "renderizacoes": 60,
-      "achados": [],
+      "achados": [
+        {
+          "checagem": "classe",
+          "detalhe": "`mfp-banner-stack--expanded` não existe em mfp-components.css",
+          "ocorrencias": 4,
+          "onde": [
+            "avisos@compact",
+            "avisos@medium",
+            "avisos@expanded",
+            "avisos@large"
+          ]
+        }
+      ],
       "aceitos": [],
       "textos_fora": [
         {
@@ -108,11 +126,11 @@
         }
       ],
       "textos": {
-        "catalogo": 168,
+        "catalogo": 171,
         "dado": 2,
         "fora": 2
       },
-      "bloqueios": 0
+      "bloqueios": 1
     },
     "Diario": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
@@ -155,7 +173,7 @@
     "MetaNutricional": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "etapa": "3-aprovado",
-      "hash": "652ce22ef1ad3cd1",
+      "hash": "439d4fec58239aa7",
       "estados": [
         "ver",
         "sem",
@@ -166,14 +184,15 @@
         "dependente",
         "outroAdulto",
         "historico",
+        "diaADia",
         "remover"
       ],
-      "renderizacoes": 40,
+      "renderizacoes": 44,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 85,
+        "catalogo": 96,
         "dado": 3,
         "fora": 0
       },
@@ -182,10 +201,12 @@
     "Receitas": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "etapa": "3-aprovado",
-      "hash": "ceaed7999003a3f6",
+      "hash": "195d524c36f3a2f6",
       "estados": [
         "lista",
         "vazio",
+        "catalogoBase",
+        "detalheBase",
         "detalhe",
         "acoes",
         "criar",
@@ -194,13 +215,13 @@
         "excluir",
         "excluida"
       ],
-      "renderizacoes": 36,
+      "renderizacoes": 44,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 104,
-        "dado": 5,
+        "catalogo": 136,
+        "dado": 7,
         "fora": 0
       },
       "bloqueios": 0
@@ -230,21 +251,21 @@
   },
   "resumo": {
     "telas": 7,
-    "estados": 90,
-    "renderizacoes": 360,
-    "bloqueios": 0,
+    "estados": 94,
+    "renderizacoes": 376,
+    "bloqueios": 1,
     "aceitos": 0,
     "por_checagem": {
       "nativo": 0,
       "tamanho": 0,
       "vazamento": 0,
-      "classe": 0,
+      "classe": 1,
       "estado": 0
     },
     "textos": {
-      "catalogo": 876,
-      "dado": 69,
-      "fora": 2
+      "catalogo": 936,
+      "dado": 71,
+      "fora": 3
     }
   }
 }

@@ -577,6 +577,7 @@ a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { backg
 /* ---------------------------------------------------------------- BannerStack (vários avisos viram um) */
 
 .mfp-banner-stack { display: flex; flex-direction: column; gap: var(--mfp-space-2); }
+.mfp-banner-stack--expanded { gap: var(--mfp-space-2); }
 .mfp-banner-stack--collapsed { gap: 0; }
 .mfp-banner-stack--collapsed > .mfp-banner { position: relative; z-index: 1; }
 .mfp-banner-stack--collapsed > .mfp-banner ~ .mfp-banner { display: none; }
