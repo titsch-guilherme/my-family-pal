@@ -84,8 +84,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-19 | `9ca7b94f` | Local (Vitest) | passou | PR do guia do cardápio (feedback ALI-01); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E2 | 2026-12-19 | `9ca7b94f` | Local (Chromium) | passou | captura `cardapio-guia` do roteiro do 02 |
+| E1 | 2026-12-19 | `9ca7b94f` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#372; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-19 | `9ca7b94f` | Local (Chromium) | passou | PR titsch-guilherme/my-family-pal#372; captura `cardapio-guia` do roteiro do 02, anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
