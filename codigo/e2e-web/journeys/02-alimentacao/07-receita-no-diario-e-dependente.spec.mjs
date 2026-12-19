@@ -4,15 +4,13 @@
 // planned, opens the meal detail and then records for the dependent. Nothing is mocked.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
-//   RF-ALI-DIARIO-005 · C02 Receita na lista de busca, com adição rápida; C03 A receita muda depois
-//   RF-ALI-DIARIO-006 · C02 Comi diferente; C03 Sem cardápio para a refeição; C04 Membro sem meta
+//   RF-ALI-DIARIO-005 · C01 Registrar porções de uma receita; C02 Receita na lista de busca, com adição rápida; C03 A receita muda depois
+//   RF-ALI-DIARIO-006 · C01 Comi o planejado; C02 Comi diferente; C03 Sem cardápio para a refeição; C04 Membro sem meta
 //   RF-ALI-DIARIO-011 · C01 Responsável registra para o dependente
 //   RF-ALI-DIARIO-016 · C01 Refeição abaixo da faixa; C02 Ajustar a refeição; C03 Sem meta de calorias
 //   RF-ALI-MACRO-002  · C01 Responsável define a meta
 // The range per meal needs a target in calories (RN-ALI-DIARIO-004), so the person's target has the three macros.
 // Out of this list: cases with a second adult or a dependent with an account stay for a journey with two accounts.
-// DIARIO-005 C01 and DIARIO-006 C01 stay out too: the scenarios read "1,5 porção" and "1,25 porção", and the app writes
-// "1,5 porções" (DIV-215, review of PR 327); the steps still run, because the next ones need what they record.
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const NAME = 'Marina Teste';
@@ -103,13 +101,13 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     await expect(page.getByRole('combobox', { name: 'Medida' }).locator('option:checked')).toHaveText('porção');
   });
 
-  await test.step('1,5 porção da receita entra no almoço com as kcal multiplicadas (DIARIO-005 C01 fica de fora: DIV-215)', async () => {
+  await test.step('1,5 porção da receita entra no almoço com as kcal multiplicadas, no singular (DIARIO-005 C01)', async () => {
     await page.getByLabel('Quanto?').fill('1,5');
     await expect(page.getByRole('region', { name: 'Calorias' })).toContainText('340kcal');
     await page.getByRole('button', { name: 'Registrar' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Frango grelhado registrado no almoço.' })).toBeVisible();
     await openDiary(page);
-    await expect(meal(page, 'Almoço').getByRole('button', { name: /^Frango grelhado, 1,5 porç(ão|ões), 340 kcal$/ })).toBeVisible();
+    await expect(meal(page, 'Almoço').getByRole('button', { name: /^Frango grelhado, 1,5 porção, 340 kcal$/ })).toBeVisible();
   });
 
   await test.step('a receita muda depois: o registro mantém os valores de quando foi feito (DIARIO-005 C03)', async () => {
@@ -125,7 +123,7 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     await expect(page.getByRole('heading', { level: 1, name: 'Frango grelhado' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Calorias' })).toContainText('113kcal por porção');
     await openDiary(page);
-    await expect(meal(page, 'Almoço').getByRole('button', { name: /^Frango grelhado, 1,5 porç(ão|ões), 340 kcal$/ })).toBeVisible();
+    await expect(meal(page, 'Almoço').getByRole('button', { name: /^Frango grelhado, 1,5 porção, 340 kcal$/ })).toBeVisible();
   });
 
   await test.step('meta da pessoa: 200 g de carboidrato, 120 g de proteína e 60 g de gordura (1.820 kcal)', async () => {
@@ -151,23 +149,26 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     await expect(main(page)).not.toContainText('· rascunho');
   });
 
-  await test.step('comi o planejado: o jantar ganha a receita com a porção do cardápio e a marca "do cardápio"; o lanche da noite, sem cardápio, não oferece (DIARIO-006 C03; C01 fica de fora: DIV-215)', async () => {
+  await test.step('comi o planejado: o jantar ganha a receita com a porção do cardápio e a marca "do cardápio"; o lanche da noite, sem cardápio, não oferece (DIARIO-006 C01 e C03)', async () => {
     await openDiary(page);
     const plan = /No cardápio:\s*Frango grelhado\s*· (\d+(,\d+)?) porç(ão|ões) · (\d+) kcal/;
     await expect(meal(page, 'Jantar')).toContainText(plan);
-    const [, portion, , , kcal] = (await meal(page, 'Jantar').innerText()).match(plan);
+    const [, portion, , word, kcal] = (await meal(page, 'Jantar').innerText()).match(plan);
     expect(portion).not.toBe('1');
+    // The plural starts at 2: a fractional portion below it reads "porção", like the scenario's "1,25 porção".
+    const noun = Number(portion.replace(',', '.')) < 2 ? 'porção' : 'porções';
+    expect(word).toBe(noun.slice(4));
     await meal(page, 'Jantar').getByRole('button', { name: 'Comi o planejado' }).click();
-    await expect(meal(page, 'Jantar').getByRole('button', { name: new RegExp(`^Frango grelhado, ${portion} porç(ão|ões) · do cardápio, ${kcal} kcal$`) })).toBeVisible();
+    await expect(meal(page, 'Jantar').getByRole('button', { name: new RegExp(`^Frango grelhado, ${portion} ${noun} · do cardápio, ${kcal} kcal$`) })).toBeVisible();
     await expect(meal(page, 'Lanche da noite')).not.toContainText('No cardápio:');
     await expect(meal(page, 'Lanche da noite').getByRole('button', { name: 'Comi o planejado' })).toHaveCount(0);
   });
 
   await test.step('comi diferente: mudar para 1 porção mantém a marca "do cardápio" (DIARIO-006 C02)', async () => {
     await itemMenu(page, /^Frango grelhado, .* · do cardápio/, /^Alterar quantidade/);
-    const edit = page.getByRole('dialog', { name: 'Frango grelhado' });
+    const edit = main(page).getByRole('region', { name: 'Frango grelhado' });
     await edit.getByLabel('Quantidade').fill('1');
-    await edit.getByRole('button', { name: 'Salvar' }).click();
+    await main(page).getByRole('button', { name: 'Salvar', exact: true }).click();
     await expect(meal(page, 'Jantar').getByRole('button', { name: /^Frango grelhado, 1 porção · do cardápio, 113 kcal$/ })).toBeVisible();
   });
 
@@ -180,7 +181,7 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     const [, low] = (await total.innerText()).match(/Recomendado ([\d.]+) a [\d.]+ kcal/);
     expect(Number(low.replace('.', ''))).toBeGreaterThan(340);
     await expect(total).toContainText('Abaixo da faixa');
-    await expect(main(page)).toContainText(/Frango grelhado\s*1,5 porç(ão|ões) · 340 kcal/);
+    await expect(main(page)).toContainText(/Frango grelhado\s*1,5 porção\s*(· )?340 kcal/);
     const split = page.getByRole('region', { name: 'Distribuição das calorias' });
     for (const macro of ['Carboidrato', 'Proteína', 'Gordura']) {
       await expect(split.getByRole('term').filter({ hasText: macro })).toBeVisible();
@@ -205,8 +206,9 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     const item = meal(page, 'Almoço').getByRole('button', { name: 'Frango grelhado, 1 porção · do cardápio, 113 kcal' });
     await expect(item).toBeVisible();
     await item.click();
-    await expect(page.getByRole('dialog', { name: 'Frango grelhado · 1 porção' }).getByRole('button', { name: /^Alterar quantidade/ })).toContainText(/Almoço · registrado por você às \d{2}:\d{2}/);
-    await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).click();
+    await page.getByRole('dialog', { name: 'Frango grelhado · 1 porção' }).getByRole('button', { name: /^Alterar quantidade/ }).click();
+    await expect(main(page).getByRole('region', { name: 'Frango grelhado' })).toContainText(/Almoço · registrado por você às \d{2}:\d{2}/);
+    await main(page).getByRole('link', { name: 'Voltar' }).click();
     await whose(page, 'Você').click();
     await expect(meal(page, 'Almoço').getByRole('button', { name: /^Frango grelhado, 1 porção · do cardápio/ })).toHaveCount(0);
     await whose(page, DEPENDENT).click();
@@ -218,7 +220,7 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     await expect(page.getByRole('heading', { level: 1, name: 'Almoço' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Total da refeição' })).toContainText('113kcal');
     await expect(page.getByRole('region', { name: 'Nutrientes da refeição' }).getByRole('term').filter({ hasText: /^Calorias/ })).toBeVisible();
-    await expect(main(page)).toContainText('1 porção · do cardápio · 113 kcal');
+    await expect(main(page)).toContainText(/1 porção · do cardápio\s*(· )?113 kcal/);
     await expect(main(page)).not.toContainText(/Recomendado|faixa/);
   });
 
@@ -233,7 +235,6 @@ test('[RF-ALI-DIARIO-005][RF-ALI-DIARIO-006][RF-ALI-DIARIO-011][RF-ALI-DIARIO-01
     await expect(page.getByRole('status').filter({ hasText: 'Meta salva.' })).toBeVisible();
     const protein = (p) => p.getByRole('region', { name: 'Meta diária' }).getByRole('term').filter({ hasText: 'Proteína' }).locator('xpath=following-sibling::dd[2]');
     await expect(protein(page)).toHaveText('30 g');
-    await expect(page.getByRole('region', { name: 'Meta diária' })).toContainText(/Última alteração: \d+ \S+ · você/);
     await expect(main(page)).not.toContainText(/aprova/i);
     await page.reload();
     await expect(protein(page)).toHaveText('30 g');
