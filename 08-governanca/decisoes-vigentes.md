@@ -3,7 +3,7 @@ id: GOV-DECISOES-VIGENTES
 status: ativo
 deriva_de: [08-governanca/atas-e-decisoes/decisoes-de-implementacao.md, 03-arquitetura/01-sistema/02-decisoes-adr]
 afeta: [AGENTS.md, .claude/skills]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # Decisões vigentes
@@ -24,7 +24,6 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-006 | (a) A captura da folha nativa de compartilhar é só evidência (`so_evidencia`), sem nota; (b) na lista-detalhe, o app segue o FamiliaAdaptativa e usa "Sem conta", que é o texto do… | Roteiro de captura do módulo 01; PerfilAdulto (reaprovação pendente) |
 | DEC-007 | Renomear a família também no tablet: um lápis na TopBar do FamiliaAdaptativa abre o diálogo "Nome da família" (reaprovação pendente). iOS e Android seguem corrigindo até 95% | FamiliaAdaptativa; iOS e Android |
 | DEC-008 | Aderência mínima ao protótipo de 95% no módulo 01, sem divergência localizada. O limiar só baixa com decisão do responsável | `06-qualidade/auditorias-de-desenvolvimento/<modulo>/config.json` |
-| DEC-009 | Trabalhar sempre no Mac do responsável e usar a nuvem o mínimo possível. O clone principal é `/Users/jessicatitschkoski/projects/my-family-pal`, com uma worktree por thread em… | `AGENTS.md`, seção 7, regra 14 |
 | DEC-011 | Autorização permanente para o que é reversível (push em `claude/*` e na branch do PR da própria thread, PR sem merge, worktree, servidor local, gerar rodadas e relatórios). Merge,… | `AGENTS.md`, seção 7, regra 15 |
 | DEC-012 | Entre adultos da família, as informações (inclusive medidas) são sempre visíveis e editáveis: o texto de privacidade do FamiliaAdaptativa segue o PerfilAdulto e o catálogo | FamiliaAdaptativa (reaprovado na r06 do módulo 01) |
 | DEC-013 | O avatar de um membro tem a mesma cor em todas as telas, derivada do id (regra da web); a Ana do MembroPendente fica no tom 2, como na lista da Família | MembroPendente (reaprovado na r06); iOS, Android e web |
@@ -253,7 +252,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-744 | Meta sugerida: os eventos da Saúde levam os valores que a conta usa. | `RN-ALI-MACRO-014`, `RN-ALI-MACRO-015`, `RF-ALI-MACRO-010`, `-012`; servico-saude (eventos), servico-alimentacao… |
 | DEC-761 | As telas do 01 aprovadas na r27 e na r28 valem nos protótipos de outros módulos que as repetem. | protótipos do 00 e do 01; RF-APP-NAV-010 C04 |
 
-## Decisões de implementação temporárias abertas (60)
+## Decisões de implementação temporárias abertas (50)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -289,13 +288,10 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-338 | code review cr01 encerrado | Correções do code review cr01 no servico-alimentacao (ALI-001, -003, -004, -006, -007, -011). |
 | DEC-370 | conta paga da Apple | Jornada 03 do iOS com o aceite pelo web. O app do iOS de dev não recebe o link do convite: ele só chega ao app como link universal, que… |
 | DEC-474 | link universal no iOS de dev | Exceção do portão de desenvolvimento, só para o PR da correção do convite. |
-| DEC-477 | PR 249 mergeado | Exceção do portão de desenvolvimento, só para o PR 249. |
 | DEC-479 | o merge do PR do convite | Exceção do portão de desenvolvimento, só para o PR da correção do convite: a dívida dos módulos que ele não toca. |
-| DEC-484 | PR 244 mergeado | Exceção do portão de desenvolvimento, só para o PR 244 (busca de exercícios por relevância). |
 | DEC-520 | primeiro round de melhorias concluído | Primeiro round de melhorias em lotes pequenos, com os releases seguindo. Pedido do responsável no project chat: os itens `BL-APP-DADOS-01`,… |
 | DEC-522 | primeira rodada de feedbacks fechada | Primeira rodada de feedbacks: 69 itens em cinco threads, uma por módulo. |
 | DEC-524 | etapa A do módulo 03 fechada | Exceção à DEC-523 para a etapa A do módulo 03. |
-| DEC-527 | ADR-0078 aprovado | O ADR-0042 continua |
 | DEC-528 | primeira rodada de feedbacks fechada | Decisões do documento consolidado de feedbacks valem como entrada das rodadas |
 | DEC-561 | etapa A do módulo 03 fechada | Exceção à DEC-523 para o PR da etapa A do módulo 03. |
 | DEC-562 | etapa A do módulo 03 fechada | Exceção à DEC-523 para seis defeitos do treino achados na revisão do PR 251. |
@@ -303,22 +299,15 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-564 | etapa B do módulo 03 fechada | Como a etapa B do módulo 03 entra enquanto o responsável está fora (itens 13 a 18 da lista). |
 | DEC-567 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 263 (serviço da pausa e da carga com duas casas). |
 | DEC-568 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 264 (execução de treino no web). |
-| DEC-571 | ADR-0079 aprovado | Tema escuro mais claro: vale a opção B |
-| DEC-574 | ADR-0080 aprovado | Logo sem o F: opção A |
-| DEC-576 | PR 256 mergeado | Exceção à DEC-523 para o PR 256, teclado e folhas no web. |
 | DEC-577 | PR 256 mergeado | PR 256: as 23 diferenças visuais do web não são aceitas. |
 | DEC-578 | conversa do Assistente e sexto destino no web | Dois casos do web ficam adiados até a tela existir: |
-| DEC-579 | PR 256 mergeado | Exceção ao portão dos módulos 01, 02, 03, 04, 06 e 07, só para o PR 256, |
 | DEC-638 | o PR do iPhone da etapa B do 03 | Os casos C03 e C06 do RF-APP-TELA-001 ficam adiados, só no iPhone, |
 | DEC-610 | o Assistente ser lançado em dev | "Pergunte ao assistente" no web sai do E2E até o Assistente existir em dev. O caso C05 do RF-IDF-SOBRE-006 passa a ser provado no web pelo… |
-| DEC-613 | a jornada passar três rodadas seguidas | A jornada `03-convites-com-aceite-pelo-web` do iOS fica desativada e vira item pendente do backlog. |
 | DEC-615 | a jornada 03 do iOS religar | No iPhone, 23 casos da jornada 03 desativada ficam provados pelos testes do próprio app enquanto ela não volta. |
 | DEC-617 | `PR 281 mergeado` | O PR 281 entra com o caso RF-IDF-FAMILIA-006 C01 marcado como falho. |
 | DEC-640 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 262 (documentos das rodadas r22 a r25 do módulo 03). O PR entra na `main` com o portão bloqueado nos módulos… |
 | DEC-743 | meta sugerida no web, Android e iPhone | Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido). |
 | DEC-745 | o PR do web da meta sugerida entrar na main | Meta sugerida: o caso "Meta manual" do web fica para o PR do web. |
-| DEC-760 | PR 334 mergeado | PR 334 com o serviço e o web do idioma e das unidades juntos, e exceção à DEC-481 só para o Início. |
-| DEC-800 | o PR do iPhone com a tela Preferências | Exceção ao portão só para o PR 266, nas capturas e revalidações da navegação no iPhone. O PR 334 levou "Personalizar navegação" para… |
 
 ## ADRs aprovados e propostos (78)
 

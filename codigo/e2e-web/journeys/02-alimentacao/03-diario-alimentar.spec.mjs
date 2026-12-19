@@ -15,8 +15,9 @@
 //   RF-ALI-DIARIO-013 · C03 Sem meta de calorias
 //   RF-ALI-DIARIO-014 · C04 Sem meta
 //   RF-ALI-DIARIO-015 · C01 Escolher a refeição
-// The account has no target, so the cases with a target wait for the journey of the targets. The partial note of the
-// nutrients does not read as the scenario says (DIV-199).
+// The account has no target, so the cases with a target wait for the journey of the targets. DIARIO-012 C02 stays out:
+// here the nutrients lack data in different numbers of items, and the note names them ("1 item sem colesterol, sódio e
+// potássio") instead of the scenario's "1 item sem este dado", a case the prototype does not draw (DIV-199, round of 02).
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const MEALS = ['Café da manhã', 'Almoço', 'Lanche da tarde', 'Jantar', 'Lanche da noite'];
@@ -171,19 +172,18 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
     const value = (term) => nutrients.getByRole('term').filter({ hasText: new RegExp(`^${term}`) }).locator('xpath=following-sibling::*[1]');
     await expect(value('Calorias')).toHaveText('371 kcal');
     await expect(value('Proteína')).toHaveText('13 g');
-    await expect(nutrients.getByRole('term').filter({ hasText: /^Sódio/ })).toContainText('*');
-    // The partial note counts items without some data and says "2 item" with one item lacking sodium (DIV-199).
-    await expect(nutrients).toContainText('* Parcial:');
+    await expect(nutrients.getByRole('term').filter({ hasText: /^Sódio/ })).toMatchAriaSnapshot('- term: Sódio *');
+    await expect(nutrients).toContainText('* Parcial: 1 item sem colesterol, sódio e potássio');
   });
 
   await test.step('editar a quantidade e mover para outra refeição (DIARIO-008 C01 e C02)', async () => {
     await nav(page).getByRole('link', { name: 'Diário' }).click();
     await itemMenu(page, 'Bananas, raw, 80 g, 71 kcal', /^Alterar quantidade/);
-    const edit = page.getByRole('dialog', { name: 'Bananas, raw' });
+    const edit = main(page).getByRole('region', { name: 'Bananas, raw' });
     await edit.getByLabel('Quantidade').fill('100');
     await expect(edit).toContainText('89kcal');
     await edit.getByRole('combobox', { name: 'Refeição' }).selectOption({ label: 'Jantar' });
-    await edit.getByRole('button', { name: 'Salvar' }).click();
+    await main(page).getByRole('button', { name: 'Salvar', exact: true }).click();
     await expect(meal(page, 'Jantar').getByRole('button', { name: 'Bananas, raw, 100 g, 89 kcal' })).toBeVisible();
     await expect(meal(page, 'Café da manhã').getByRole('button', { name: /^Bananas, raw/ })).toHaveCount(0);
     await expect(summary(page)).toContainText('389');

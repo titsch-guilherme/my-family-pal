@@ -302,8 +302,8 @@ onFlowComplete:
     env:
       CAMPO: "Alvo.*"
       TEXTO: "400"
-# On the iPhone the name field is centered before the touch: a touch on it, low on the screen
-# while the keyboard comes up, can land on "Criar objetivo" (2026-12-18: the goal was created with the suggested name).
+# On the iPhone the focus goes to the name by the "Próximo" of the number pad: a touch on the field, under the floating
+# "Criar objetivo", can land on the action (2026-12-18: the goal was created with the suggested name).
 - runFlow:
     when:
       platform: Android
@@ -402,12 +402,9 @@ onFlowComplete:
 - assertVisible: "Leo"
 - assertVisible: "Ana Teste \\(você\\)"
 
-# Personalizar a navegação (no próprio perfil): Família em segundo, salvar; depois restaurar o padrão.
+# Personalizar a navegação (em Preferências, no próprio perfil): Família em segundo, salvar; depois restaurar o padrão.
 - tapOn: "Ana Teste \\(você\\)"
-- scrollUntilVisible:
-    element: "Personalizar navegação"
-    direction: DOWN
-- tapOn: "Personalizar navegação"
+- runFlow: ../../subflows/abrir-personalizar-navegacao.yaml
 - extendedWaitUntil:
     visible: "Arraste para mudar a ordem. O Início fica sempre em primeiro."
     timeout: 15000
@@ -415,9 +412,7 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-00-personalizar
 - tapOn: "Mover Família para cima"
 - tapOn: "Salvar"
-- extendedWaitUntil:
-    visible: "Adicionar membro|Sair da conta"
-    timeout: 15000
+- runFlow: ../../subflows/voltar-de-preferencias.yaml
 - runFlow: ../../subflows/voltar-para-familia.yaml
 - assertVisible:
     text: "Família"
@@ -426,10 +421,7 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-00-ordem-personalizada
 # Restaurar a ordem padrão, com confirmação.
 - tapOn: "Ana Teste \\(você\\)"
-- scrollUntilVisible:
-    element: "Personalizar navegação"
-    direction: DOWN
-- tapOn: "Personalizar navegação"
+- runFlow: ../../subflows/abrir-personalizar-navegacao.yaml
 # O botão fica no fim da tela, depois dos atalhos do Início (protótipo NavegacaoPrincipal, estado personalizar).
 - scrollUntilVisible:
     element: "Restaurar padrão"
@@ -454,9 +446,7 @@ onFlowComplete:
     above: "Família"
     below: "Sempre em primeiro"
 - runFlow: ../../subflows/voltar.yaml
-- extendedWaitUntil:
-    visible: "Adicionar membro|Sair da conta"
-    timeout: 15000
+- runFlow: ../../subflows/voltar-de-preferencias.yaml
 - runFlow: ../../subflows/voltar-para-familia.yaml
 - assertVisible:
     text: "Saúde"
@@ -466,18 +456,13 @@ onFlowComplete:
 
 # A ordem é de cada membro: Ana deixa Família em segundo; a conta do dependente, no mesmo aparelho, vê a ordem padrão.
 - tapOn: "Ana Teste \\(você\\)"
-- scrollUntilVisible:
-    element: "Personalizar navegação"
-    direction: DOWN
-- tapOn: "Personalizar navegação"
+- runFlow: ../../subflows/abrir-personalizar-navegacao.yaml
 - extendedWaitUntil:
     visible: "Mover Família para cima"
     timeout: 15000
 - tapOn: "Mover Família para cima"
 - tapOn: "Salvar"
-- extendedWaitUntil:
-    visible: "Adicionar membro|Sair da conta"
-    timeout: 15000
+- runFlow: ../../subflows/voltar-de-preferencias.yaml
 - runFlow: ../../subflows/voltar-para-familia.yaml
 - assertVisible:
     text: "Família"

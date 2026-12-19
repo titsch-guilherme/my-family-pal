@@ -440,6 +440,7 @@ class FamilyAndMembersTest {
         val share = assertIs<FamilyEffect.Share>(effects.single())
         assertEquals("Lia", share.name)
         assertEquals("Guilherme", share.inviter)
+        assertEquals("Família de Guilherme", share.family)
         assertTrue(share.url!!.contains("/invite/"))
         assertEquals(InviteType.Link, FamilyRules.inviteOf(content(vm).data.invites, "m-lia1", InviteType.Link)?.type)
     }

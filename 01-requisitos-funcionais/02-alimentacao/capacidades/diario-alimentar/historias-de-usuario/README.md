@@ -55,7 +55,7 @@ Cenário: Dia vazio
 
 **Como** membro, **quero** voltar a dias anteriores e ver os próximos, **para** registrar o que esqueci, conferir o que comi e saber quanto vou comer se seguir o cardápio.
 
-- Origem: referência Lifesum (setas e calendário no topo do diário); (decidido em 2026-12-12, revisão r01 do 02), ALI-P-31. Regras: `RN-ALI-DIARIO-005`.
+- Origem: referência Lifesum (setas e calendário no topo do diário); (decidido em 2026-12-12, revisão r01 do 02), ALI-P-31; deslizar (decidido em 2026-12-16, DEC-526, feedback ALI-02). Regras: `RN-ALI-DIARIO-005`.
 
 ```gherkin
 Cenário: Dia anterior pelas setas
@@ -83,6 +83,12 @@ Cenário: Dia futuro sem cardápio
   Dado que não há cardápio para a semana que vem
   Quando "Marina" abre um dia da semana que vem
   Então vê "Ainda não há cardápio para este dia." com o atalho para o cardápio
+
+Cenário: Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526)
+  Dado que "Marina" está no diário de hoje, numa tela de toque
+  Quando desliza o diário da direita para a esquerda
+  Então vê o diário de amanhã, como pela seta para frente
+  E, deslizando da esquerda para a direita, volta para hoje
 ```
 
 **Casos de teste**
@@ -94,6 +100,7 @@ Cenário: Dia futuro sem cardápio
 | C03 Dia futuro mostra o planejado | ali | — | and, ios, web | and, ios, web |
 | C04 Planejado não conta como consumido | ali | — | — | and, ios, web |
 | C05 Dia futuro sem cardápio | — | — | and, ios, web | and, ios, web |
+| C06 Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526) | — | — | — | and, ios |
 
 ### RF-ALI-DIARIO-003 — Registrar um alimento numa refeição
 
@@ -224,29 +231,39 @@ Cenário: A receita muda depois
 
 ### RF-ALI-DIARIO-006 — Registrar a refeição planejada no cardápio ("Comi o planejado")
 
-**Como** membro, **quero** confirmar com um toque que comi o que estava no cardápio, **para** registrar a refeição da família sem procurar cada receita.
+**Como** membro, **quero** registrar o que estava no cardápio conferindo item por item, **para** registrar a refeição da família sem procurar cada receita e sem levar o que não comi.
 
-- Origem: derivado do cardápio único da família (`RF-ALI-CARDAPIO-011`); não existe no Lifesum, que não planeja para a família. Regras: `RN-ALI-DIARIO-007`; `RN-ALI-CARDAPIO-004`.
+- Origem: derivado do cardápio único da família (`RF-ALI-CARDAPIO-011`); não existe no Lifesum, que não planeja para a família. Folha com os itens e "Registrar tudo", troca de um item (decidido em 2026-12-16, DEC-526, feedbacks ALI-07 e ALI-08). Regras: `RN-ALI-DIARIO-007`, `RN-ALI-DIARIO-020`; `RN-ALI-CARDAPIO-004`.
 
 ```gherkin
 Cenário: Comi o planejado
-  Dado que o cardápio de hoje tem no jantar "Frango ao curry com arroz integral"
+  Dado que o cardápio de hoje tem no jantar "Omelete de legumes" e "Salada de grão-de-bico"
   E a porção de "Guilherme" nessa refeição é 1,25
   Quando "Guilherme" toca em "Comi o planejado" no jantar do diário
-  Então o jantar ganha a receita com 1,25 porção e a marca "do cardápio"
+  Então abre a folha "Registrar jantar" com os dois itens marcados, cada um com 1,25 porção
+  E, ao tocar em "Registrar tudo", o jantar ganha um registro por item, cada um com a marca "do cardápio"
 
 Cenário: Comi diferente
-  Quando "Guilherme" toca em "Comi o planejado" e depois muda a porção para 1
-  Então o registro fica com 1 porção e continua com a marca "do cardápio"
+  Dado a folha "Registrar jantar" aberta
+  Quando "Guilherme" desmarca "Salada de grão-de-bico" e muda a porção da omelete para 1
+  E toca em "Registrar tudo"
+  Então o jantar ganha só a omelete, com 1 porção e a marca "do cardápio"
 
 Cenário: Sem cardápio para a refeição
   Dado que o cardápio de hoje não tem almoço
   Então o almoço do diário não mostra "Comi o planejado"
 
 Cenário: Membro sem meta
-  Dado que "Lia" não tem meta e o jantar planejado é "Frango ao curry com arroz integral"
+  Dado que "Lia" não tem meta e o jantar planejado é "Omelete de legumes"
   Quando toca em "Comi o planejado"
-  Então o registro usa 1 porção (RN-ALI-MACRO-005)
+  Então a folha traz o item com 1 porção (RN-ALI-MACRO-005)
+
+Cenário: Trocar um item (decidido em 2026-12-16, DEC-526)
+  Dado a folha "Registrar jantar" aberta
+  E a "Salada de grão-de-bico" está com 1 porção (350 kcal)
+  Quando "Guilherme" toca em "Trocar" na salada e escolhe "Arroz branco cozido" (115 kcal por escumadeira)
+  Então o item passa a ser o arroz, com 3 escumadeiras (345 kcal), a quantidade que mais se aproxima das calorias da salada (RN-ALI-DIARIO-020)
+  E ele pode mudar a quantidade antes de registrar
 ```
 
 **Casos de teste**
@@ -257,6 +274,7 @@ Cenário: Membro sem meta
 | C02 Comi diferente | ali | — | — | and, ios, web |
 | C03 Sem cardápio para a refeição | — | — | and, ios, web | and, ios, web |
 | C04 Membro sem meta | ali | — | — | and, ios, web |
+| C05 Trocar um item (decidido em 2026-12-16, DEC-526) | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-007 — Registrar calorias rápidas
 

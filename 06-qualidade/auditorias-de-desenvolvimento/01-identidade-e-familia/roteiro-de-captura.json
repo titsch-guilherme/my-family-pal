@@ -60,10 +60,46 @@
       ],
       "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
       "plataformas": [
+        "web",
         "and",
         "ios"
       ],
-      "como_chegar": "Aba Família, logado como administrador, durante a atualização da lista (puxar para atualizar); no web fica pendente (DEC-294)"
+      "como_chegar": "Aba Família, logado como administrador, durante a atualização da lista (puxar para atualizar); no web, voltar à aba Família com a lista atrasada (passo `sessao`, como o dados-atualizando do 00; DEC-294)",
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact",
+          "medium"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "clicar": "Saúde"
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.members-delay": 20000
+            }
+          },
+          {
+            "pausa": 800
+          },
+          {
+            "clicar": {
+              "texto": "Família",
+              "exato": false
+            }
+          },
+          {
+            "esperar": "Sobre o app"
+          },
+          {
+            "pausa": 400
+          }
+        ]
+      }
     },
     {
       "id": "familia-renomear",
@@ -1261,7 +1297,9 @@
       ],
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "plataformas": [
-        "web"
+        "web",
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "family/preferences",
@@ -1273,8 +1311,14 @@
       "como_chegar": "Seu perfil → Preferências",
       "criterios": [
         "RF-IDF-MEMBRO-011:C02",
-        "RF-IDF-MEMBRO-012:C02"
-      ]
+        "RF-IDF-MEMBRO-012:C02",
+        "RF-IDF-MEMBRO-011:C03"
+      ],
+      "design_por_plataforma": {
+        "ios": {
+          "estado": "iphone"
+        }
+      }
     },
     {
       "id": "preferencias-idioma",
@@ -1285,7 +1329,8 @@
       ],
       "descricao": "Folha de idioma: do sistema, English (US) ou Português (Brasil)",
       "plataformas": [
-        "web"
+        "web",
+        "and"
       ],
       "web": {
         "rota": "family/preferences",
@@ -1315,7 +1360,9 @@
       ],
       "descricao": "Folha de unidades no modo simples",
       "plataformas": [
-        "web"
+        "web",
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "family/preferences",
@@ -1345,7 +1392,9 @@
       ],
       "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
       "plataformas": [
-        "web"
+        "web",
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "family/preferences",
@@ -1391,7 +1440,9 @@
       ],
       "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
       "plataformas": [
-        "web"
+        "web",
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "family/preferences?persona=dependente",
@@ -1413,7 +1464,9 @@
       ],
       "descricao": "Quem não é administrador abre o perfil de outro adulto: sem ações e sem zona de perigo (no web, a Marina abre o perfil do Guilherme)",
       "plataformas": [
-        "web"
+        "web",
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "family/members/m-guilherme?persona=membro",

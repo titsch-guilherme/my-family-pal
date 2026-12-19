@@ -273,7 +273,8 @@
       "cenario": "C01",
       "titulo": "Aprovação",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-aprovar-o-cardapio-e-remover-a-meta"
     },
     {
       "rf": "RF-ALI-CARDAPIO-005",
@@ -1450,7 +1451,8 @@
       "cenario": "C01",
       "titulo": "Receita válida",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-003",
@@ -1534,7 +1536,8 @@
       "cenario": "C05",
       "titulo": "Ingrediente inexistente",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-003",
@@ -1555,7 +1558,8 @@
       "cenario": "C06",
       "titulo": "Sem permissão",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-RECEITA-004",
@@ -2129,7 +2133,8 @@
       "cenario": "C01",
       "titulo": "Registrar porções de uma receita",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-005",
@@ -2194,7 +2199,8 @@
       "cenario": "C01",
       "titulo": "Comi o planejado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
@@ -2544,7 +2550,8 @@
       "cenario": "C02",
       "titulo": "Adulto vê o diário de outro adulto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-011",
@@ -2565,7 +2572,8 @@
       "cenario": "C03",
       "titulo": "Dependente com conta vê só o próprio",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-011",
@@ -2586,7 +2594,8 @@
       "cenario": "C04",
       "titulo": "Outro adulto da família",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-012",
@@ -3083,7 +3092,8 @@
       "cenario": "C02",
       "titulo": "Outro adulto da família",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-MACRO-002",
@@ -3189,7 +3199,8 @@
       "cenario": "C01",
       "titulo": "Remoção",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-aprovar-o-cardapio-e-remover-a-meta"
     },
     {
       "rf": "RF-ALI-MACRO-008",
@@ -3340,7 +3351,8 @@
       "cenario": "C02",
       "titulo": "Usar a sugestão",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -3361,7 +3373,8 @@
       "cenario": "C03",
       "titulo": "Objetivo de peso já existe",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -3557,7 +3570,8 @@
       "cenario": "C01",
       "titulo": "Peso mudou",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-012",
@@ -3953,5 +3967,5 @@
       "jornada": "05-dieta-e-alergias"
     }
   ],
-  "atualizado": "2026-12-18"
+  "atualizado": "2026-12-19"
 }

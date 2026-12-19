@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: do próprio perfil para Personalizar navegação (dentro de Preferências desde a r27, IDF-P-25)
+---
+# Onde Preferências ainda não chegou, o item fica no próprio perfil: o fluxo serve aos dois.
+- scrollUntilVisible:
+    element: "Preferências|Personalizar navegação"
+    direction: DOWN
+- runFlow:
+    when:
+      visible: "Preferências"
+    commands:
+      - tapOn: "Preferências"
+      - extendedWaitUntil:
+          visible: "Personalizar navegação"
+          timeout: 15000
+- tapOn: "Personalizar navegação"
