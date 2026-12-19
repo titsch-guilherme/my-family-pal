@@ -10,7 +10,7 @@ atualizado: 2026-12-19
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 49 de 51 RFs; a revalidar: 46.
+Registros: 51 de 51 RFs; a revalidar: 46.
 
 ### `execucao-de-treino`
 
@@ -28,7 +28,7 @@ Registros: 49 de 51 RFs; a revalidar: 46.
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | automatizado ⚠ revalidar (9 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-010.md](execucao-de-treino/RF-SAU-EXECUCAO-010.md) |
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | em andamento | 13/16 | E8 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-011.md](execucao-de-treino/RF-SAU-EXECUCAO-011.md) |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | em andamento | 19/24 | E6 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-012.md](execucao-de-treino/RF-SAU-EXECUCAO-012.md) |
-| RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | não iniciado | — | — | — |
+| RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | em andamento | 29/29 | E2 2026-12-19 `39aa33f` Local (Vitest): passou | [RF-SAU-EXECUCAO-013.md](execucao-de-treino/RF-SAU-EXECUCAO-013.md) |
 
 ### `exercicios`
 
@@ -65,7 +65,7 @@ Registros: 49 de 51 RFs; a revalidar: 46.
 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | automatizado ⚠ revalidar (3 artefato(s)) | 20/20 | E15 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-PROGRESSO-006.md](progresso/RF-SAU-PROGRESSO-006.md) |
 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | automatizado ⚠ revalidar (3 artefato(s)) | 30/30 | E15 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-PROGRESSO-007.md](progresso/RF-SAU-PROGRESSO-007.md) |
 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | automatizado ⚠ revalidar (2 artefato(s)) | 25/25 | E15 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-PROGRESSO-008.md](progresso/RF-SAU-PROGRESSO-008.md) |
-| RF-SAU-PROGRESSO-009 | Peso e medidas na unidade do usuário | não iniciado | — | — | — |
+| RF-SAU-PROGRESSO-009 | Peso e medidas na unidade do usuário | em andamento | 28/28 | E2 2026-12-19 `39aa33f` Local (Vitest): passou | [RF-SAU-PROGRESSO-009.md](progresso/RF-SAU-PROGRESSO-009.md) |
 
 ### `treinos`
 
