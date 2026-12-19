@@ -3,10 +3,10 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-19",
-  "gerado_em": "2026-12-19T07:49:29",
+  "gerado_em": "2026-12-19T07:52:08",
   "total_rf": 72,
-  "prontos": 71,
-  "percentual": 98.6,
+  "prontos": 61,
+  "percentual": 84.7,
   "rfs": [
     {
       "id": "RF-ALI-CARDAPIO-001",
@@ -7074,8 +7074,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "ok",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -7099,9 +7099,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 0,
+      "falhas": 1,
       "avisos": 0,
-      "pronto": true
+      "pronto": false
     },
     {
       "id": "RF-ALI-MACRO-002",
@@ -7203,8 +7203,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "ok",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -7228,9 +7228,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 0,
+      "falhas": 1,
       "avisos": 0,
-      "pronto": true
+      "pronto": false
     },
     {
       "id": "RF-ALI-MACRO-003",
@@ -7332,8 +7332,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "ok",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -7357,9 +7357,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 0,
+      "falhas": 1,
       "avisos": 0,
-      "pronto": true
+      "pronto": false
     },
     {
       "id": "RF-ALI-MACRO-004",
@@ -7461,8 +7461,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "ok",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -7486,9 +7486,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 0,
+      "falhas": 1,
       "avisos": 0,
-      "pronto": true
+      "pronto": false
     },
     {
       "id": "RF-ALI-MACRO-005",
@@ -7590,8 +7590,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "ok",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -7615,9 +7615,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 0,
+      "falhas": 1,
       "avisos": 0,
-      "pronto": true
+      "pronto": false
     },
     {
       "id": "RF-ALI-MACRO-006",
@@ -7977,8 +7977,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "ok",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8002,9 +8002,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 0,
+      "falhas": 1,
       "avisos": 0,
-      "pronto": true
+      "pronto": false
     },
     {
       "id": "RF-ALI-MACRO-009",
@@ -8106,8 +8106,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "ok",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8131,9 +8131,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 0,
+      "falhas": 1,
       "avisos": 0,
-      "pronto": true
+      "pronto": false
     },
     {
       "id": "RF-ALI-MACRO-010",
@@ -8235,8 +8235,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "ok",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8260,9 +8260,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 0,
+      "falhas": 1,
       "avisos": 0,
-      "pronto": true
+      "pronto": false
     },
     {
       "id": "RF-ALI-MACRO-011",
@@ -8364,8 +8364,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "ok",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8389,9 +8389,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 0,
+      "falhas": 1,
       "avisos": 0,
-      "pronto": true
+      "pronto": false
     },
     {
       "id": "RF-ALI-MACRO-012",
@@ -8493,8 +8493,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "ok",
-          "detalhe": ""
+          "status": "falha",
+          "detalhe": "MetaNutricional (alterada depois da aprovação)"
         },
         {
           "grupo": "Design",
@@ -8518,9 +8518,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 0,
+      "falhas": 1,
       "avisos": 0,
-      "pronto": true
+      "pronto": false
     },
     {
       "id": "RF-ALI-RESTRICAO-001",
@@ -9299,6 +9299,26 @@
   ],
   "bloqueios": [
     {
+      "chave": "TELA:alimentacao/MetaNutricional",
+      "tipo": "TELA",
+      "rotulo": "Tela MetaNutricional",
+      "situacao": "alterada depois da aprovação",
+      "rfs": [
+        "RF-ALI-MACRO-001",
+        "RF-ALI-MACRO-002",
+        "RF-ALI-MACRO-003",
+        "RF-ALI-MACRO-004",
+        "RF-ALI-MACRO-005",
+        "RF-ALI-MACRO-008",
+        "RF-ALI-MACRO-009",
+        "RF-ALI-MACRO-010",
+        "RF-ALI-MACRO-011",
+        "RF-ALI-MACRO-012"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
       "chave": "MATRIZ:RF-ALI-CARDAPIO-013",
       "tipo": "MATRIZ",
       "rotulo": "RF-ALI-CARDAPIO-013: linha na matriz de rastreabilidade",
@@ -9346,11 +9366,12 @@
     },
     "ART": {
       "total": 7,
-      "aprovado": 7,
-      "em_revisao": 0,
+      "aprovado": 6,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 7
+      "rev_aprovado": 6,
+      "invalidado": 1
     },
     "CT": {
       "total": 72,
@@ -9362,11 +9383,12 @@
     },
     "TELA": {
       "total": 7,
-      "aprovado": 7,
-      "em_revisao": 0,
+      "aprovado": 6,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 7
+      "rev_aprovado": 6,
+      "invalidado": 1
     },
     "FLUXO": {
       "total": 3,
@@ -9394,7 +9416,8 @@
     }
   },
   "falhas_por_check": {
-    "Linha na matriz de rastreabilidade": 1
+    "Linha na matriz de rastreabilidade": 1,
+    "Telas aprovadas": 10
   },
   "pqs_abertas": [],
   "adiadas": [
@@ -9473,6 +9496,24 @@
       "tipo": "PQ",
       "id": "ALI-P-37",
       "titulo": "Quantas **receitas por refeição** o guia de primeiro uso pede antes de gerar o primeiro cardápio (`BL-ALI-GUIA-01`, \"pelo menos 2 ou 3\")?",
+      "decisao": "aprovado",
+      "rodada": "2026-12-19-r18",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "ART:catalogo-de-textos",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "decisao": "aprovado",
+      "rodada": "2026-12-19-r18",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "TELA:alimentacao/MetaNutricional",
+      "tipo": "TELA",
+      "id": "alimentacao/MetaNutricional",
+      "titulo": "Meta nutricional",
       "decisao": "aprovado",
       "rodada": "2026-12-19-r18",
       "invalida_aprovacao": true
@@ -9645,7 +9686,6 @@
     "ART:catalogo-de-nutrientes": "aprovado na rodada 2026-12-12-r02",
     "ART:catalogo-de-objetivos-nutricionais": "aprovado na rodada 2026-12-12-r02",
     "ART:catalogo-de-restricoes-alimentares": "aprovado na rodada 2026-12-12-r02",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-19-r18",
     "CT:RF-ALI-CARDAPIO-001": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-002": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-003": "aprovado na rodada 2026-12-14-r12",
@@ -9722,7 +9762,6 @@
     "TELA:alimentacao/Alimentos": "aprovado na rodada 2026-12-19-r18",
     "TELA:alimentacao/Cardapio": "aprovado na rodada 2026-12-19-r18",
     "TELA:alimentacao/Diario": "aprovado na rodada 2026-12-19-r18",
-    "TELA:alimentacao/MetaNutricional": "aprovado na rodada 2026-12-19-r18",
     "TELA:alimentacao/Receitas": "aprovado na rodada 2026-12-19-r18",
     "TELA:alimentacao/Restricoes": "aprovado na rodada 2026-12-19-r18",
     "FLUXO:alimentacao/01-registrar-no-diario": "aprovado na rodada 2026-12-12-r02",
