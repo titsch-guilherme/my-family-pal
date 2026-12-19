@@ -1590,7 +1590,8 @@
       "cenario": "C01",
       "titulo": "Lista",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",
@@ -2004,7 +2005,8 @@
       "cenario": "C01",
       "titulo": "Responsável cria o objetivo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-007",
@@ -2027,7 +2029,8 @@
       "cenario": "C02",
       "titulo": "Aviso de saúde",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-007",
@@ -2071,7 +2074,8 @@
       "cenario": "C01",
       "titulo": "Registro válido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -3666,5 +3670,5 @@
       "situacao": "a-cobrir"
     }
   ],
-  "atualizado": "2026-12-18"
+  "atualizado": "2026-12-19"
 }
