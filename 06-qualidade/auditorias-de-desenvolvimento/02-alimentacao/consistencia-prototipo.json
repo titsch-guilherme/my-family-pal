@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "13a4a9940",
+  "sha": "8f3678425",
   "base": "e1c0be0390e701327315de843cc0e3fad1081d7f",
-  "gerado_em": "2026-12-19T07:37:22",
+  "gerado_em": "2026-12-19T07:51:58",
   "telas": {
     "AdicionarAlimento": {
       "hash": "4ce5f7249a118321",
@@ -49,10 +49,10 @@
         "escolhidos": [
           "large"
         ],
-        "registrado": [
+        "descartar": [
           "large"
         ],
-        "descartar": [
+        "registrado": [
           "large"
         ],
         "cadastrar": [
@@ -126,8 +126,8 @@
         "lista": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "vazioFamilia": [
           "compact",
@@ -135,13 +135,13 @@
           "expanded",
           "large"
         ],
-        "adicionado": [
-          "compact",
-          "expanded",
-          "medium",
+        "detalheBase": [
           "large"
         ],
-        "detalheBase": [
+        "adicionado": [
+          "compact",
+          "medium",
+          "expanded",
           "large"
         ],
         "detalheFamilia": [
@@ -207,26 +207,26 @@
       },
       "mudou": {
         "semana": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ],
         "vazio": [
+          "compact",
           "medium",
           "expanded",
-          "compact",
           "large"
         ],
         "gerar": [
           "compact",
-          "expanded",
           "medium",
-          "large"
+          "large",
+          "expanded"
         ],
         "gerando": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ],
@@ -238,42 +238,42 @@
         ],
         "avisos": [
           "compact",
-          "medium",
+          "large",
           "expanded",
-          "large"
+          "medium"
         ],
         "aprovar": [
           "expanded",
-          "compact",
           "medium",
+          "compact",
           "large"
         ],
         "aprovado": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "refeicao": [
           "large"
         ],
         "duplicarRefeicao": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
         "duplicarSemana": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ],
         "semanaPassada": [
           "compact",
+          "large",
           "expanded",
-          "medium",
-          "large"
+          "medium"
         ],
         "hoje": [
           "large"
@@ -314,78 +314,78 @@
       },
       "mudou": {
         "hoje": [
-          "compact",
           "medium",
-          "expanded",
-          "large"
+          "compact",
+          "large",
+          "expanded"
         ],
         "menuAdd": [
           "compact",
-          "expanded",
           "medium",
-          "large"
-        ],
-        "refeicao": [
+          "expanded",
           "large"
         ],
         "itemAcoes": [
-          "compact",
-          "expanded",
           "medium",
+          "compact",
+          "large",
+          "expanded"
+        ],
+        "refeicao": [
           "large"
         ],
         "editar": [
           "large"
         ],
         "removido": [
+          "expanded",
           "compact",
           "medium",
-          "expanded",
           "large"
         ],
         "comiPlanejado": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "copiarRefeicao": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "copiado": [
+          "expanded",
           "compact",
           "medium",
-          "expanded",
           "large"
         ],
         "ontem": [
           "compact",
-          "large",
           "medium",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "futuro": [
           "compact",
-          "medium",
           "expanded",
-          "large"
+          "large",
+          "medium"
         ],
         "acima": [
           "compact",
-          "medium",
           "expanded",
-          "large"
-        ],
-        "nutrientes": [
+          "medium",
           "large"
         ],
         "marina": [
           "compact",
-          "medium",
           "expanded",
+          "large",
+          "medium"
+        ],
+        "nutrientes": [
           "large"
         ],
         "lia": [
@@ -395,33 +395,33 @@
           "large"
         ],
         "liaPropria": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ],
         "semConexao": [
           "compact",
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "maisAcoes": [
           "medium",
-          "compact",
           "expanded",
+          "compact",
           "large"
         ],
         "vazio": [
           "compact",
-          "expanded",
           "medium",
-          "large"
+          "large",
+          "expanded"
         ]
       }
     },
     "MetaNutricional": {
-      "hash": "652ce22ef1ad3cd1",
+      "hash": "7f8fe58c4aa8a8b1",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -466,6 +466,9 @@
           "large"
         ],
         "sugerida": [
+          "medium",
+          "compact",
+          "expanded",
           "large"
         ],
         "antiga": [
@@ -519,16 +522,16 @@
       },
       "mudou": {
         "lista": [
-          "compact",
           "medium",
-          "large",
-          "expanded"
+          "compact",
+          "expanded",
+          "large"
         ],
         "vazio": [
           "compact",
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "detalhe": [
           "large"
@@ -547,9 +550,9 @@
         ],
         "excluida": [
           "compact",
-          "large",
+          "medium",
           "expanded",
-          "medium"
+          "large"
         ],
         "excluir": [
           "large"
@@ -756,7 +759,7 @@
     {
       "checagem": "tamanho",
       "tela": "AdicionarAlimento",
-      "detalhe": "mudou só em large (17 estado(s): busca, resultados, favoritos, escolhidos, registrado, descartar…); compact, medium, expanded iguais à base",
+      "detalhe": "mudou só em large (17 estado(s): busca, resultados, favoritos, escolhidos, descartar, registrado…); compact, medium, expanded iguais à base",
       "onde": [
         "AdicionarAlimento:aviso@compact",
         "AdicionarAlimento:aviso@expanded",
@@ -831,7 +834,7 @@
     {
       "checagem": "tamanho",
       "tela": "MetaNutricional",
-      "detalhe": "mudou só em large (10 estado(s): ver, sem, gramas, percentual, sugerida, antiga…); compact, medium, expanded iguais à base",
+      "detalhe": "mudou só em large (9 estado(s): ver, sem, gramas, percentual, antiga, dependente…); compact, medium, expanded iguais à base",
       "onde": [
         "MetaNutricional:antiga@compact",
         "MetaNutricional:antiga@expanded",
@@ -846,7 +849,7 @@
         "MetaNutricional:historico@expanded",
         "MetaNutricional:historico@medium"
       ],
-      "ocorrencias": 30,
+      "ocorrencias": 27,
       "bloqueia": false
     },
     {

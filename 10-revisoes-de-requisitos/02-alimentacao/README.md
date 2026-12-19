@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-19T07:49:29. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-19T07:50:02. Não edite à mão._
 
 ## Prontidão atual (2026-12-19)
 
-**71 de 72 RFs prontos para desenvolvimento (98.6%)**; 1 artefatos bloqueando.
+**61 de 72 RFs prontos para desenvolvimento (84.7%)**; 2 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -28,18 +28,18 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-19T07:49:29. Não edite �
 | Pergunta em aberto | 37 | 36 | 0 |
 | ADR | 15 | 14 | 0 |
 | Componente | 29 | 29 | 0 |
-| Tela | 7 | 7 | 0 |
+| Tela | 7 | 6 | 0 |
 | Fluxo | 3 | 3 | 0 |
 
 Principais bloqueios:
 
+- Tela MetaNutricional — alterada depois da aprovação (10 RF)
 - RF-ALI-CARDAPIO-013: linha na matriz de rastreabilidade — ausente (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-19 | 71 / 72 | 98.6% | 1 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
 | 2026-12-18 | 71 / 71 | 100.0% | 0 | [2026-12-18-auditoria.html](auditorias/2026-12-18-auditoria.html) |
 | 2026-12-14 | 71 / 71 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-12 | 71 / 71 | 100.0% | 0 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
@@ -48,7 +48,6 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-19-r18](revisoes/2026-12-19-r18/) | 2026-12-19 | 2026-12-19 | Guilherme | 24 | 0 | 0 |
 | [2026-12-17-r16](revisoes/2026-12-17-r16/) | 2026-12-17 | 2026-12-17 | Guilherme | 5 | 0 | 0 |
 | [2026-12-14-r15](revisoes/2026-12-14-r15/) | 2026-12-14 | 2026-12-14 | Guilherme | 4 | 0 | 0 |
 | [2026-12-14-r14](revisoes/2026-12-14-r14/) | 2026-12-14 | 2026-12-14 | Guilherme | 3 | 0 | 0 |

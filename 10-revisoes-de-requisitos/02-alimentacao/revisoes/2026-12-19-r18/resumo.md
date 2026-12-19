@@ -8,7 +8,7 @@ atualizado: 2026-12-19
 
 # Rodada 2026-12-19-r18 — 02-alimentacao
 
-Revisor: **Guilherme** · exportado em 2026-12-19T12:48:09Z · registrado em 2026-12-19T07:48:29
+Revisor: **Guilherme** · exportado em 2026-12-19T12:48:09Z · registrado em 2026-12-19T07:50:01
 
 Resultado: **24 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 24 itens.
 
@@ -42,4 +42,13 @@ Resultado: **24 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 2
 | Tela | alimentacao/Receitas | Receitas | — |
 | Tela | alimentacao/Restricoes | Dieta e alergias | — |
 | Componente | SetupGuide | SetupGuide | — |
+
+## Atenção
+
+Estes itens mudaram entre a geração da página e o registro; a decisão vale para a versão revisada e a próxima auditoria os marca como alterados:
+
+- PQ:ALI-P-37
+- ART:catalogo-de-textos
+- TELA:alimentacao/Cardapio
+- TELA:alimentacao/MetaNutricional
 

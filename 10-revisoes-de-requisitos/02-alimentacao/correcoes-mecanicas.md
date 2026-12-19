@@ -64,4 +64,5 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-18 | Tela alimentacao/MetaNutricional | DIV-327, DIV-328 | DEC-003: vale o requisito aprovado | Alinhamento ao RF, aos dados de exemplo e aos componentes aprovados (DIV-327,DIV-328) | `709ba323` → `1011dd1d` |
 | 2026-12-18 | Tela alimentacao/Alimentos | DIV-313, DIV-328 | DEC-003: vale o requisito aprovado | Alinhamento ao RF, aos dados de exemplo e aos componentes aprovados (DIV-313,DIV-328) | `3b040308` → `63c41b70` |
 | 2026-12-18 | Tela alimentacao/MetaNutricional | DIV-327, DIV-328 | DEC-003: vale o requisito aprovado | Volta o estado remover como era; a navegação dele fica com a meta sugerida | `1011dd1d` → `38dbbf3a` |
+| 2026-12-18 | Tela alimentacao/MetaNutricional | DIV-232 | DEC-003: vale o requisito aprovado | Calcular meta com o objetivo de peso ativo mostra o alvo dele, como pede o RF-ALI-MACRO-010 C03 (DIV-232) | `38dbbf3a` → `f3dfdd7e` |
 | 2026-12-19 | Tela alimentacao/Cardapio | DIV-330 | DEC-003: o componente SetupGuide foi aprovado na r18 | README do Cardapio sem o '(em revisão)' do SetupGuide | `f3920b39` → `e6a7eb4c` |

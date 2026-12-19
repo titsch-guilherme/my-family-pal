@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-19T07:49:29",
+  "atualizado": "2026-12-19T07:50:01",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -4076,6 +4076,20 @@
           "feedback": "correção mecânica (DEC-003: vale o requisito aprovado); DIV-327, DIV-328"
         },
         {
+          "rodada": "2026-12-13-r10",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o requisito aprovado",
+          "divergencias": [
+            "DIV-232"
+          ],
+          "hash": "f3dfdd7e23398d7c",
+          "hash_anterior": "38dbbf3ab930ca75",
+          "feedback": "correção mecânica (DEC-003: vale o requisito aprovado); DIV-232"
+        },
+        {
           "rodada": "2026-12-19-r18",
           "data": "2026-12-19",
           "revisor": "Guilherme",
@@ -7134,20 +7148,6 @@
         "em": "2026-12-17T22:03:36",
         "confirmado_por": "Guilherme, thread Atender os feedbacks do 02, 2026-12-18 03:03 UTC"
       }
-    },
-    {
-      "rodada": "2026-12-19-r18",
-      "gerada_em": "2026-12-19T07:38:42",
-      "itens": 249,
-      "registrada_em": "2026-12-19T07:48:29",
-      "revisor": "Guilherme",
-      "aprovados": 24,
-      "rejeitados": 0,
-      "pendentes": 0,
-      "propagado": {
-        "em": "2026-12-19T07:48:29",
-        "confirmado_por": "Guilherme, thread da alimentação, 2026-12-19 12:48 UTC: \"R18 e r16 aprovados\""
-      }
     }
   ],
   "auditorias": [
@@ -7210,27 +7210,6 @@
         "TELA": 7,
         "FLUXO": 3,
         "COMP": 28,
-        "ADR": 14
-      }
-    },
-    {
-      "data": "2026-12-19",
-      "gerado_em": "2026-12-19T07:49:29",
-      "total_rf": 72,
-      "prontos": 71,
-      "percentual": 98.6,
-      "bloqueios": 1,
-      "arquivo": "2026-12-19-auditoria.html",
-      "aprovados": {
-        "MOD": 1,
-        "PQ": 36,
-        "RF": 72,
-        "CAP": 6,
-        "ART": 7,
-        "CT": 72,
-        "TELA": 7,
-        "FLUXO": 3,
-        "COMP": 29,
         "ADR": 14
       }
     }

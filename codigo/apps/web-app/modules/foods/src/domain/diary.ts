@@ -152,7 +152,7 @@ export interface Suggestion {
 /** What "Usar esta meta" writes in the health area first (RN-ALI-MACRO-014, -015): only what was missing there. */
 export interface SuggestionHealthWrites {
   readonly weightKg?: number;
-  readonly weightGoal?: { readonly initialKg: number; readonly targetKg: number };
+  readonly weightGoal?: { readonly initialKg: number; readonly targetKg: number; readonly title: string };
   readonly profile?: { readonly heightCm?: number; readonly sex?: 'male' | 'female'; readonly birthDate?: string; readonly activityLevel?: ActivityLevel; readonly restingEnergyKcal?: number };
 }
 
