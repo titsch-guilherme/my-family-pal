@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos"
+name: "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos"
 tags:
   - 03-saude-e-exercicios
   - and
@@ -8,21 +8,20 @@ onFlowComplete:
 ---
 # Jornada 05 — Ciclo de vida dos objetivos (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de teste
 # vazia cria e exclui um objetivo de cintura; depois cria um objetivo de peso com prazo, registra com data futura e com
-# data antiga, passa do alvo e arquiva o objetivo a partir do aviso de excluir com histórico. Nada é
+# data antiga, passa do alvo, muda o alvo, corrige e exclui um registro, arquiva o objetivo a partir do aviso de excluir
+# com histórico e o reativa. Nada é
 # simulado.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-SAU-OBJETIVO-002  · C02 Medida corporal
 #   RF-SAU-OBJETIVO-003  · C02 Alvo ultrapassado; C03 Prazo
-#   RF-SAU-OBJETIVO-004  · C02 Tipo e unidade
-#   RF-SAU-OBJETIVO-005  · C01 Alvo atingido; C02 Arquivar
+#   RF-SAU-OBJETIVO-004  · C01 Alterar alvo; C02 Tipo e unidade
+#   RF-SAU-OBJETIVO-005  · C01 Alvo atingido; C02 Arquivar; C03 Reativar
 #   RF-SAU-OBJETIVO-006  · C01 Objetivo sem registros além do inicial; C02 Objetivo com histórico
 #   RF-SAU-PROGRESSO-001 · C02 Data futura; C04 Registro em data anterior; C05 Alvo atingido
 #   RF-SAU-PROGRESSO-002 · C03 Poucos dados
-#   RF-SAU-PROGRESSO-004 · C02 Registro inicial
-# Fora desta lista: mudar o alvo, corrigir e excluir um registro, porque o detalhe continua com o valor de antes depois de salvar
-# (DIV-225), e reativar, porque depois de reativar o único arquivado Objetivos fica na vista de Arquivados, vazia e sem
-# as abas (DIV-226).
+#   RF-SAU-PROGRESSO-003 · C01 Correção
+#   RF-SAU-PROGRESSO-004 · C01 Exclusão confirmada; C02 Registro inicial
 #
 # Datas: o seletor abre no modo de calendário; "Usar o modo de entrada de texto" aceita DDMMAAAA, e as datas são
 # calculadas a partir de hoje.
@@ -276,7 +275,137 @@ onFlowComplete:
 - assertNotVisible: "Peso corporal"
 - assertNotVisible: "Medida corporal"
 - assertNotVisible: "Unidade"
-- tapOn: "Voltar"
+
+# Alterar o alvo para 69 kg recalcula o % concluído (86 → 77,5 de 86 → 69 é 50%) e não muda os registros; volta a 78 kg
+# para o resto da jornada (OBJETIVO-004 C01).
+# O valor vem alinhado à direita, e o toque no meio do campo põe o cursor antes do número: as setas o levam ao fim.
+- tapOn:
+    text: "Alvo.*"
+    index: 1
+- repeat:
+    times: 8
+    commands:
+      - pressKey: Remote Dpad Right
+- eraseText: 10
+- inputText: "69"
+- hideKeyboard
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Chegar a .* kg: 50% concluído"
+    timeout: 20000
+- scrollUntilVisible:
+    element: ".* · partida do objetivo"
+    direction: DOWN
+- assertVisible:
+    text: "85,0 kg"
+    below: "Registros"
+- assertVisible:
+    text: "84,0 kg"
+    below: "Registros"
+- scrollUntilVisible:
+    element: "Mais ações"
+    direction: UP
+- tapOn: "Mais ações"
+- tapOn: "Editar nome, alvo ou prazo"
+- extendedWaitUntil:
+    visible: "Editar objetivo"
+    timeout: 10000
+# O valor vem alinhado à direita, e o toque no meio do campo põe o cursor antes do número: as setas o levam ao fim.
+- tapOn:
+    text: "Alvo.*"
+    index: 1
+- repeat:
+    times: 8
+    commands:
+      - pressKey: Remote Dpad Right
+- eraseText: 10
+- inputText: "78"
+- hideKeyboard
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Chegar a 78 kg: 100% concluído"
+    timeout: 20000
+
+# Corrigir o último registro de 77,5 para 80 kg recalcula o atual e o andamento (PROGRESSO-003 C01); excluir esse
+# registro, confirmado, tira-o do histórico e o atual volta a 84 kg (PROGRESSO-004 C01). Depois 77,5 kg é registrado de
+# novo, para o resto da jornada.
+- scrollUntilVisible:
+    element: ".* · partida do objetivo"
+    direction: DOWN
+- tapOn:
+    text: "77,5 kg"
+    below: "Registros"
+- extendedWaitUntil:
+    visible: "Registro de .*"
+    timeout: 10000
+- tapOn:
+    text: "Peso, kg"
+- repeat:
+    times: 8
+    commands:
+      - pressKey: Remote Dpad Right
+- eraseText: 10
+- inputText: "80"
+- hideKeyboard
+- tapOn: "Salvar( registro)?"
+- extendedWaitUntil:
+    visible: "Chegar a 78 kg: 75% concluído"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Atual"
+    direction: UP
+- assertVisible:
+    text: "80,0 kg"
+    childOf:
+      containsChild: "Atual"
+- scrollUntilVisible:
+    element: ".* · partida do objetivo"
+    direction: DOWN
+- assertNotVisible:
+    text: "77,5 kg"
+    below: "Registros"
+- tapOn:
+    text: "80,0 kg"
+    below: "Registros"
+- extendedWaitUntil:
+    visible: "Excluir registro"
+    timeout: 10000
+- tapOn: "Excluir registro"
+- extendedWaitUntil:
+    visible: "Excluir o registro de .*"
+    timeout: 10000
+- assertVisible: "80,0 kg sai do histórico, e o andamento do objetivo é recalculado."
+- tapOn: "Excluir"
+- extendedWaitUntil:
+    visible: "Chegar a 78 kg: 25% concluído"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Atual"
+    direction: UP
+- assertVisible:
+    text: "84,0 kg"
+    childOf:
+      containsChild: "Atual"
+- scrollUntilVisible:
+    element: ".* · partida do objetivo"
+    direction: DOWN
+- assertNotVisible:
+    text: "80,0 kg"
+    below: "Registros"
+- scrollUntilVisible:
+    element: "Registrar peso"
+    direction: UP
+- tapOn: "Registrar peso"
+- tapOn: "Peso, kg"
+- inputText: "77,5"
+- hideKeyboard
+- waitForAnimationToEnd
+- tapOn: "Salvar registro"
+- extendedWaitUntil:
+    visible: "Você chegou a 78 kg!"
+    timeout: 20000
+- tapOn: "Agora não"
+- assertVisible: "Chegar a 78 kg: 100% concluído"
 
 # A partida não se exclui: a folha explica e não tem "Excluir registro" (PROGRESSO-004 C02).
 - scrollUntilVisible:
@@ -325,3 +454,18 @@ onFlowComplete:
 - assertVisible:
     text: "77,5 kg"
     below: "Registros"
+
+# Reativar o arquivado, pelas ações do objetivo, o devolve aos ativos (OBJETIVO-005 C03).
+- scrollUntilVisible:
+    element: "Mais ações"
+    direction: UP
+- tapOn: "Mais ações"
+- tapOn: "Reativar"
+- waitForAnimationToEnd
+- tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: "Peso · prazo .*"
+    timeout: 20000
+- assertVisible: "Chegar a 78 kg: 100% concluído"
+# Sem outro arquivado, Objetivos volta à lista dos ativos, sem a vista de Arquivados vazia.
+- assertNotVisible: "Objetivos arquivados guardam o histórico. Abra um para reativar."
