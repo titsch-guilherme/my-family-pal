@@ -21,6 +21,7 @@ import kotlin.test.assertTrue
 
 /** RF-SAU-EXERCICIO-002: exercise detail (BibliotecaExercicios · detalhe). */
 class RfSauExercicio002Test {
+    @get:Rule val portuguese = PortugueseRule()
     @get:Rule val main = MainDispatcherRule()
 
     @Test
