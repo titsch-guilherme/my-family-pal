@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "c33cbe47f1fcfb11",
-    "ROTEIRO": "b569a2b512e72551",
+    "ROTEIRO": "4b91844d42825794",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
@@ -541,7 +541,26 @@
     "TEXTO:targets.targetNotBelow": "5c8d8ebe673281da",
     "TEXTO:targets.targetWeightField": "70725fe3607c2036",
     "TEXTO:targets.targetWeightHint": "efa9dfa2780c0a29",
-    "TEXTO:targets.fromWeightGoal": "e5b0e5cdadac524b"
+    "TEXTO:targets.fromWeightGoal": "e5b0e5cdadac524b",
+    "TEXTO:menu.guide.add": "cbefa2fb7b8e7b57",
+    "TEXTO:menu.guide.addBreakfast": "9698ad127c01cf2d",
+    "TEXTO:menu.guide.addLunchDinner": "3a212e95de552f83",
+    "TEXTO:menu.guide.addSnack": "46b6f3365e61697a",
+    "TEXTO:menu.guide.adults": "e41dcc06c020f3dc",
+    "TEXTO:menu.guide.body": "19acad3d6c85314c",
+    "TEXTO:menu.guide.calculate": "281d206d670b181e",
+    "TEXTO:menu.guide.calculateFor": "4a6e48ba1f9a904b",
+    "TEXTO:menu.guide.dismiss": "38a7d9f228fd2ab9",
+    "TEXTO:menu.guide.doneStep": "b5c1249340af44b1",
+    "TEXTO:menu.guide.overline": "07a83734176d5ac3",
+    "TEXTO:menu.guide.progress": "d880999192c3b8b6",
+    "TEXTO:menu.guide.progressLabel": "fd6f31a202ffd3ab",
+    "TEXTO:menu.guide.recipes": "ca5e5b2520740266",
+    "TEXTO:menu.guide.stepBreakfast": "5555e5413845c3fe",
+    "TEXTO:menu.guide.stepLunchDinner": "87f383107500aa85",
+    "TEXTO:menu.guide.stepSnack": "71aeee01eea54420",
+    "TEXTO:menu.guide.stepTargets": "950d60a5e7affa01",
+    "TEXTO:menu.guide.title": "8df83a249a9d02c9"
   },
   "mudancas": [
     {
@@ -3180,6 +3199,186 @@
       "sha": "23a8456e5",
       "de": "625f0f885fedd256",
       "para": "291913cf9d8d80a7"
+    },
+    {
+      "item": "TEXTO:menu.guide.add",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "cbefa2fb7b8e7b57"
+    },
+    {
+      "item": "TEXTO:menu.guide.addBreakfast",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "9698ad127c01cf2d"
+    },
+    {
+      "item": "TEXTO:menu.guide.addLunchDinner",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "3a212e95de552f83"
+    },
+    {
+      "item": "TEXTO:menu.guide.addSnack",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "46b6f3365e61697a"
+    },
+    {
+      "item": "TEXTO:menu.guide.adults",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "e41dcc06c020f3dc"
+    },
+    {
+      "item": "TEXTO:menu.guide.body",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "19acad3d6c85314c"
+    },
+    {
+      "item": "TEXTO:menu.guide.calculate",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "281d206d670b181e"
+    },
+    {
+      "item": "TEXTO:menu.guide.calculateFor",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "4a6e48ba1f9a904b"
+    },
+    {
+      "item": "TEXTO:menu.guide.dismiss",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "38a7d9f228fd2ab9"
+    },
+    {
+      "item": "TEXTO:menu.guide.doneStep",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "b5c1249340af44b1"
+    },
+    {
+      "item": "TEXTO:menu.guide.overline",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "07a83734176d5ac3"
+    },
+    {
+      "item": "TEXTO:menu.guide.progress",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "d880999192c3b8b6"
+    },
+    {
+      "item": "TEXTO:menu.guide.progressLabel",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "fd6f31a202ffd3ab"
+    },
+    {
+      "item": "TEXTO:menu.guide.recipes",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "ca5e5b2520740266"
+    },
+    {
+      "item": "TEXTO:menu.guide.stepBreakfast",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "5555e5413845c3fe"
+    },
+    {
+      "item": "TEXTO:menu.guide.stepLunchDinner",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "87f383107500aa85"
+    },
+    {
+      "item": "TEXTO:menu.guide.stepSnack",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "71aeee01eea54420"
+    },
+    {
+      "item": "TEXTO:menu.guide.stepTargets",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "950d60a5e7affa01"
+    },
+    {
+      "item": "TEXTO:menu.guide.title",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:28",
+      "sha": "9ca7b94f1",
+      "de": "",
+      "para": "8df83a249a9d02c9"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-334",
+      "em": "2026-12-19T12:03:29",
+      "sha": "9ca7b94f1",
+      "de": "b569a2b512e72551",
+      "para": "4b91844d42825794"
     }
   ]
 }
