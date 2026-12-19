@@ -3,7 +3,7 @@ id: DESIGN-MARCA
 status: proposto
 deriva_de: [00-visao/proposta-de-valor, 05-design/_arquivo/backup-claude-artifacts/design-system/README, 99-temp/brief-iteracao-4 (decisão 1: domínio)]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, 05-design/design-system]
-atualizado: 2026-12-17
+atualizado: 2026-12-19
 ---
 
 # marca
@@ -107,6 +107,7 @@ Decidido pelo responsável em 2026-12-17 (`DEC-574`, [ADR-0080](../../03-arquite
 | [`simbolo.svg`](logotipo/simbolo.svg) | Símbolo sozinho, sem fundo. Troca de cores com o tema (`prefers-color-scheme`) |
 | [`simbolo-uma-cor.svg`](logotipo/simbolo-uma-cor.svg), [`simbolo-uma-cor-branco.svg`](logotipo/simbolo-uma-cor-branco.svg) | Uma cor: impressão e camada `monochrome` do Android |
 | [`icone-app.svg`](logotipo/icone-app.svg), [`icone-app-escuro.svg`](logotipo/icone-app-escuro.svg), [`icone-app-tingido.svg`](logotipo/icone-app-tingido.svg) | Ícone do app em 1024 px, sem cantos (cada loja aplica a máscara). O tingido é só do iOS |
+| [`web/`](logotipo/web/) | `apple-touch-icon.png` (180 px) e `icon-192.png`/`icon-512.png` (*maskable*, no manifest do web-app), exportados do `icone-app.svg` com `node codigo/apps/web-app/tooling/export-icons.mjs` |
 | [`favicon.svg`](logotipo/favicon.svg) | Favicon, claro e escuro no mesmo arquivo |
 | [`logotipo-horizontal.svg`](logotipo/logotipo-horizontal.svg), [`logotipo-horizontal-escuro.svg`](logotipo/logotipo-horizontal-escuro.svg) | Símbolo + nome, sobre fundo claro e sobre fundo escuro ou a faixa da marca |
 

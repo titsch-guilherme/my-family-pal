@@ -4,6 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <% if (htmlWebpackPlugin.options.webIcons) { %>
+    <link rel="apple-touch-icon" href="<%= htmlWebpackPlugin.options.webIcons.appleTouchIcon %>" />
+    <link rel="manifest" href="<%= htmlWebpackPlugin.options.webIcons.manifest %>" />
+    <% } %>
     <title><%= htmlWebpackPlugin.options.title %></title>
   </head>
   <body class="mfp-app">

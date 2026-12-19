@@ -3,7 +3,7 @@ id: DS-PLATAFORMAS
 status: proposto
 deriva_de: [98-prompt/2026-12-07-initial-review (itens 6 e 7), 99-temp/brief-iteracao-4 (decisão 7), 05-design/design-system/README, 05-design/design-system/adaptatividade, 03-arquitetura/01-sistema/09-modulos-e-camadas]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page]
-atualizado: 2026-12-13
+atualizado: 2026-12-19
 ---
 
 # Recomendações de design por plataforma
@@ -193,7 +193,7 @@ Desenho: símbolo "quatro blocos" (ADR-0080; ver [`../marca/README.md`](../marca
 |---|---|
 | Android | *Background*: cor `neutro-50` (`#F8F5EE`, em `ic_launcher_background`). *Foreground*: os quatro blocos nas cores claras, centrados e dentro da área segura de 66 dp. *Monochrome*: o símbolo em uma cor ([`simbolo-uma-cor.svg`](../marca/logotipo/simbolo-uma-cor.svg)). Escuro (`DEC-637`): fundo `#1F241A` e os blocos nas cores de [`icone-app-escuro.svg`](../marca/logotipo/icone-app-escuro.svg), nos recursos `-night`. Splash: os blocos nas cores claras (`ic_splash`), no escuro sobre um disco creme (`DEC-633`). |
 | iOS 26 | Aparências padrão ([`icone-app.svg`](../marca/logotipo/icone-app.svg)), escura ([`icone-app-escuro.svg`](../marca/logotipo/icone-app-escuro.svg)) e tingida ([`icone-app-tingido.svg`](../marca/logotipo/icone-app-tingido.svg)), com os blocos em camadas sobre o fundo. |
-| Web | [`favicon.svg`](../marca/logotipo/favicon.svg) pronto; `apple-touch-icon` e ícones do manifest exportados de [`icone-app.svg`](../marca/logotipo/icone-app.svg) (os blocos ficam dentro da zona segura de 80% do *maskable*). |
+| Web | [`favicon.svg`](../marca/logotipo/favicon.svg) pronto; `apple-touch-icon` e ícones do manifest prontos em [`logotipo/web/`](../marca/logotipo/web/), exportados de [`icone-app.svg`](../marca/logotipo/icone-app.svg) por `codigo/apps/web-app/tooling/export-icons.mjs` (os blocos ficam dentro da zona segura de 80% do *maskable*). |
 
 No código: Android em `ic_launcher_foreground.xml` e `ic_launcher_monochrome.xml`; iOS em `Resources/Assets.xcassets/AppIcon.appiconset`, com os três PNGs exportados dos SVGs acima.
 
