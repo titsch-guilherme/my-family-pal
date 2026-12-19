@@ -2,17 +2,26 @@ import Foundation
 import MFPContracts
 import MFPNetworking
 
-/// HTTP adapter of [FamilyGateway] over `MFPNetworking`. Invite links of this run stay in memory only.
+/// HTTP adapter of [FamilyGateway] over `MFPNetworking`. Invite links of this run stay in memory only. Reads after a
+/// command wait for the version it wrote (ADR-0078): the family's in the family queries, the account's in GetMyContext.
 public actor HTTPFamilyGateway: FamilyGateway {
     private let client: APIClient
     private let encoder = JSONEncoder()
 
     private let wait: @Sendable (Duration) async throws -> Void
+    private let versions: ReadYourWrites
+    /// The signed-in account (its aggregate id): from the context and from the registration.
+    private var me: String?
+    private var versioned = 0
 
-    public init(client: APIClient, wait: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
+    public init(client: APIClient, wait: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
+                versions: ReadYourWrites? = nil) {
         self.client = client
         self.wait = wait
+        self.versions = versions ?? ReadYourWrites(wait: wait)
     }
+
+    public func versionedCommands() async -> Int { versioned }
 
     // MARK: Transporte
 
@@ -39,16 +48,37 @@ public actor HTTPFamilyGateway: FamilyGateway {
         }
     }
 
-    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String] = [:]) async throws -> T {
-        try await mapped {
-            try await client.send(.query(path, queryItems: params.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+    /// A query of `aggregateId`, with the version a command of this run wrote, until the projection has it.
+    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String] = [:], of aggregateId: String? = nil) async throws -> T {
+        let client = client
+        return try await mapped {
+            try await versions.read(aggregateId) { minVersion in
+                var all = params
+                if let minVersion { all["minVersion"] = String(minVersion) }
+                return try await client.send(.query(path, queryItems: all.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+            }
         }
     }
 
     @discardableResult
     private func command(_ path: String, _ body: [String: String]) async throws -> Data {
-        let data = try encoder.encode(body)
-        return try await mapped { try await client.sendRaw(.command(path, body: data)) }
+        try await recorded(try encoder.encode(body), path)
+    }
+
+    /// Sends the command and keeps the versions it wrote (ADR-0078).
+    private func recorded(_ body: Data, _ path: String) async throws -> Data {
+        let data = try await mapped { try await client.sendRaw(.command(path, body: body)) }
+        if let reply = try? JSONDecoder().decode(VersionsReply.self, from: data) {
+            if await versions.record(reply.versions) { versioned += 1 }
+            if path == FamilyContracts.registerUserAccount, let account = reply.aggregateId { me = account }
+        }
+        return data
+    }
+
+    /// What every command reply says about the aggregates it wrote.
+    private struct VersionsReply: Decodable {
+        let aggregateId: String?
+        let versions: [AggregateVersion]?
     }
 
     private func command<T: Decodable>(_ path: String, _ body: [String: String], as: T.Type) async throws -> T {
@@ -86,7 +116,8 @@ public actor HTTPFamilyGateway: FamilyGateway {
 
     public func getMyContext() async throws -> MyContext? {
         do {
-            let d: MyContextDTO = try await query(FamilyContracts.getMyContextPath)
+            let d: MyContextDTO = try await query(FamilyContracts.getMyContextPath, of: me)
+            me = d.userId
             let family = d.family.map { ContextFamily(familyId: $0.familyId, name: $0.name, memberId: $0.memberId, kind: Self.kind($0.kind), role: Self.role($0.role)) }
             return MyContext(userId: d.userId, displayName: d.displayName, family: family,
                              termsAcceptedVersion: d.termsAcceptedVersion, termsAcceptedAt: d.termsAcceptedAt,
@@ -97,7 +128,7 @@ public actor HTTPFamilyGateway: FamilyGateway {
     }
 
     public func getFamily(_ familyId: String) async throws -> FamilySummary {
-        let d: FamilyDTO = try await query(FamilyContracts.getFamilyPath, ["familyId": familyId])
+        let d: FamilyDTO = try await query(FamilyContracts.getFamilyPath, ["familyId": familyId], of: familyId)
         return FamilySummary(familyId: d.familyId, name: d.name, adminMemberIds: d.adminMemberIds ?? [], activeMemberCount: d.activeMemberCount ?? 0)
     }
 
@@ -107,7 +138,7 @@ public actor HTTPFamilyGateway: FamilyGateway {
         repeat {
             var params = ["familyId": familyId, "limit": "100"]
             if let next { params["nextToken"] = next }
-            let page: ListFamilyMembersResponse = try await query(FamilyContracts.listFamilyMembersPath, params)
+            let page: ListFamilyMembersResponse = try await query(FamilyContracts.listFamilyMembersPath, params, of: familyId)
             items += page.items.filter { $0.status != "removed" }.map(Self.member)
             next = page.nextToken
         } while next != nil
@@ -115,12 +146,12 @@ public actor HTTPFamilyGateway: FamilyGateway {
     }
 
     public func getMemberProfile(_ familyId: String, memberId: String) async throws -> MemberProfile {
-        let d: FamilyMemberDTO = try await query(FamilyContracts.getMemberProfilePath, ["familyId": familyId, "memberId": memberId])
+        let d: FamilyMemberDTO = try await query(FamilyContracts.getMemberProfilePath, ["familyId": familyId, "memberId": memberId], of: familyId)
         return MemberProfile(member: Self.member(d), email: d.email)
     }
 
     public func listPendingInvites(_ familyId: String) async throws -> [PendingInvite] {
-        let d: ListPendingInvitesResponse = try await query(FamilyContracts.listPendingInvitesPath, ["familyId": familyId])
+        let d: ListPendingInvitesResponse = try await query(FamilyContracts.listPendingInvitesPath, ["familyId": familyId], of: familyId)
         return d.items.map {
             PendingInvite(inviteId: $0.inviteId, type: Self.type($0.type), targetMemberId: $0.targetMemberId, invitedName: $0.invitedName,
                           state: $0.state == "open" ? .open : .expired, expiresAt: Self.date($0.expiresAt))
@@ -145,7 +176,7 @@ public actor HTTPFamilyGateway: FamilyGateway {
     }
 
     public func getInviteShareLink(_ familyId: String, inviteId: String) async throws -> URL {
-        let d: InviteShareLinkDTO = try await query(FamilyContracts.getInviteShareLinkPath, ["familyId": familyId, "inviteId": inviteId])
+        let d: InviteShareLinkDTO = try await query(FamilyContracts.getInviteShareLinkPath, ["familyId": familyId, "inviteId": inviteId], of: familyId)
         guard let url = URL(string: d.url) else { throw FamilyError(.network, "invalid-link") }
         return url
     }
@@ -191,7 +222,7 @@ public actor HTTPFamilyGateway: FamilyGateway {
     }
     public func acceptInvite(token: String, leaveCurrentFamily: Bool) async throws {
         let body = AcceptInviteBody(inviteToken: token, leaveCurrentFamily: leaveCurrentFamily ? true : nil)
-        _ = try await mapped { try await client.sendRaw(.command(FamilyContracts.acceptInvite, body: try encoder.encode(body))) }
+        _ = try await recorded(try encoder.encode(body), FamilyContracts.acceptInvite)
     }
     public func registerUserAccount(termsVersion: String) async throws {
         try await command(FamilyContracts.registerUserAccount, ["termsVersion": termsVersion])

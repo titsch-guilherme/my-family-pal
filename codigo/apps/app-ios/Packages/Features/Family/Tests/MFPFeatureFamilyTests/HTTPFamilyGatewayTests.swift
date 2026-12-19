@@ -92,3 +92,78 @@ import Testing
         #expect(await previews.waits.reduce(.zero, +) == .seconds(2))
     }
 }
+
+/// ADR-0078 (DEC-801): the reads after a command wait for the version it wrote.
+@Suite struct HTTPFamilyGatewayVersionTests {
+    /// A family service that has projected `projected` of the family f-1: older reads with `minVersion` get 409.
+    private actor Service: HTTPTransport {
+        var projected: Int
+        let versioned: Bool
+        private(set) var minVersions: [String?] = []
+        private(set) var waits: [Duration] = []
+        init(projected: Int, versioned: Bool = true) { self.projected = projected; self.versioned = versioned }
+        func wait(_ duration: Duration) { waits.append(duration) }
+        func project(_ version: Int) { projected = version }
+        func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+            let url = request.url!
+            let minVersion = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "minVersion" }?.value
+            let ok = { (body: String) in (Data(body.utf8), HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: ["Content-Type": "application/json"])!) }
+            switch url.lastPathComponent {
+            case "RenameFamily":
+                return ok(versioned ? #"{"commandId":"c-1","status":"completed","aggregateId":"f-1","versions":[{"aggregateId":"f-1","version":7}]}"# : #"{"commandId":"c-1","status":"completed"}"#)
+            case "GetFamily":
+                minVersions.append(minVersion)
+                if let minVersion, Int(minVersion)! > projected {
+                    return (Data(#"{"type":"https://my-family-pal.com/errors/projection-behind","title":"Conflict","status":409,"code":"projection-behind"}"#.utf8),
+                            HTTPURLResponse(url: url, statusCode: 409, httpVersion: nil, headerFields: ["Content-Type": "application/problem+json"])!)
+                }
+                return ok(#"{"familyId":"f-1","name":"Casa Silva","adminMemberIds":[],"activeMemberCount":1}"#)
+            default:
+                return (Data("{}".utf8), HTTPURLResponse(url: url, statusCode: 404, httpVersion: nil, headerFields: nil)!)
+            }
+        }
+    }
+
+    private func gateway(_ service: Service) -> HTTPFamilyGateway {
+        HTTPFamilyGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: service),
+                          wait: { duration in
+                              await service.wait(duration)
+                              // The projection reaches the version after the first wait.
+                              await service.project(7)
+                          })
+    }
+
+    @Test("[RF-APP-DADOS-006] a família é lida com a versão que o renomear gravou, de novo depois de 1 s, e depois como antes")
+    func waitsForTheVersion() async throws {
+        let service = Service(projected: 6)
+        let gateway = gateway(service)
+        try await gateway.renameFamily("f-1", name: "Casa Silva")
+        #expect(await gateway.versionedCommands() == 1)
+        #expect(try await gateway.getFamily("f-1").name == "Casa Silva")
+        #expect(await service.minVersions == ["7", "7"])
+        #expect(await service.waits == [.seconds(1)])
+        _ = try await gateway.getFamily("f-1")
+        #expect(await service.minVersions.last == .some(nil))
+    }
+
+    @Test("[RF-APP-DADOS-006] nunca prende a tela: depois de 1, 2, 4 e 8 s lê sem minVersion")
+    func neverHoldsTheScreen() async throws {
+        let service = Service(projected: 0)
+        let gateway = HTTPFamilyGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: service),
+                                        wait: { await service.wait($0) })
+        try await gateway.renameFamily("f-1", name: "Casa Silva")
+        #expect(try await gateway.getFamily("f-1").name == "Casa Silva")
+        #expect(await service.minVersions == ["7", "7", "7", "7", "7", nil])
+        #expect(await service.waits == [.seconds(1), .seconds(2), .seconds(4), .seconds(8)])
+    }
+
+    @Test("[RF-APP-DADOS-006] serviço sem versões é lido como antes")
+    func withoutVersions() async throws {
+        let service = Service(projected: 0, versioned: false)
+        let gateway = gateway(service)
+        try await gateway.renameFamily("f-1", name: "Casa Silva")
+        #expect(await gateway.versionedCommands() == 0)
+        _ = try await gateway.getFamily("f-1")
+        #expect(await service.minVersions == [nil])
+    }
+}
