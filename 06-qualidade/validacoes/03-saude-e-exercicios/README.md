@@ -10,17 +10,17 @@ atualizado: 2026-12-19
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 49 de 49 RFs; a revalidar: 44.
+Registros: 49 de 49 RFs; a revalidar: 42.
 
 ### `execucao-de-treino`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | em andamento ⚠ revalidar (15 artefato(s)) | 29/31 | E16 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-001.md](execucao-de-treino/RF-SAU-EXECUCAO-001.md) |
-| RF-SAU-EXECUCAO-002 | Registrar série | em andamento ⚠ revalidar (14 artefato(s)) | 64/64 | E16 2026-12-19 `35f09d5` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-002.md](execucao-de-treino/RF-SAU-EXECUCAO-002.md) |
+| RF-SAU-EXECUCAO-002 | Registrar série | em andamento | 64/64 | E17 2026-12-19 `9835f2d` Local (Vitest): passou | [RF-SAU-EXECUCAO-002.md](execucao-de-treino/RF-SAU-EXECUCAO-002.md) |
 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | automatizado ⚠ revalidar (13 artefato(s)) | 15/15 | E13 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-003.md](execucao-de-treino/RF-SAU-EXECUCAO-003.md) |
-| RF-SAU-EXECUCAO-004 | Timer de descanso | em andamento ⚠ revalidar (14 artefato(s)) | 74/76 | E16 2026-12-19 `35f09d5` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-004.md](execucao-de-treino/RF-SAU-EXECUCAO-004.md) |
-| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | em andamento ⚠ revalidar (15 artefato(s)) | 41/45 | E16 2026-12-19 `fcfa679` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-005.md](execucao-de-treino/RF-SAU-EXECUCAO-005.md) |
+| RF-SAU-EXECUCAO-004 | Timer de descanso | em andamento ⚠ revalidar (14 artefato(s)) | 74/76 | E17 2026-12-19 `9835f2d` Local (Vitest): passou | [RF-SAU-EXECUCAO-004.md](execucao-de-treino/RF-SAU-EXECUCAO-004.md) |
+| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | em andamento | 47/47 | E18 2026-12-19 `9835f2d` Local (Vitest): passou | [RF-SAU-EXECUCAO-005.md](execucao-de-treino/RF-SAU-EXECUCAO-005.md) |
 | RF-SAU-EXECUCAO-006 | Anotações da sessão | automatizado ⚠ revalidar (9 artefato(s)) | 10/10 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-006.md](execucao-de-treino/RF-SAU-EXECUCAO-006.md) |
 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | em andamento ⚠ revalidar (20 artefato(s)) | 30/32 | E12 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-007.md](execucao-de-treino/RF-SAU-EXECUCAO-007.md) |
 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | em andamento ⚠ revalidar (13 artefato(s)) | 32/33 | E15 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-008.md](execucao-de-treino/RF-SAU-EXECUCAO-008.md) |

@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-004
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-17
+atualizado: 2026-12-19
 ---
 
 # Validação — RF-SAU-EXECUCAO-004 Timer de descanso
@@ -28,13 +28,13 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Superset` | `4281e618b46e6849` | E2 | — |
 | Cenário | `Som nos últimos 3 segundos` | `0f32fd5d48eaeccd` | E2 | — |
 | Cenário | `Movimento reduzido` | `e46f7749ccfcb04d` | E2 | — |
-| Cenário | `Pausar o descanso` | `d9f3193d15e4c36c` | E13 | ios, sau |
-| Cenário | `Guardar o novo descanso` | `5a9173c7aaaf7388` | E13 | ios, sau |
-| Cenário | `Som com o aparelho no silencioso` | `24fcd4ebe5cf52f1` | E13 | ios, sau |
-| Cenário | `Som desligado` | `1c21b6e60f452903` | E13 | ios, sau |
-| RN | `RN-SAU-EXECUCAO-005` | `c201ba7b9285ec37` | E13 | ios, sau |
-| RN | `RN-SAU-EXECUCAO-013` | `0ed508fbdbf2593e` | E13 | ios, sau |
-| RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` | E13 | ios, sau |
+| Cenário | `Pausar o descanso` | `d9f3193d15e4c36c` | E17 | ios |
+| Cenário | `Guardar o novo descanso` | `5a9173c7aaaf7388` | E17 | ios |
+| Cenário | `Som com o aparelho no silencioso` | `24fcd4ebe5cf52f1` | E17 | ios |
+| Cenário | `Som desligado` | `1c21b6e60f452903` | E17 | ios |
+| RN | `RN-SAU-EXECUCAO-005` | `c201ba7b9285ec37` | E17 | ios |
+| RN | `RN-SAU-EXECUCAO-013` | `0ed508fbdbf2593e` | E17 | ios |
+| RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` | E17 | ios |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `312d0c849d02b71e` | E13 | ios |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
@@ -56,20 +56,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Descanso automático | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
+| C01 Descanso automático | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E17 | passou |
 | C01 Descanso automático | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E15 | passou |
 | C01 Descanso automático | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
 | C02 Ajustar e pular | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E15 | passou |
 | C02 Ajustar e pular | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
 | C03 Fim do descanso com o app em segundo plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E15 | passou |
 | C03 Fim do descanso com o app em segundo plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
-| C04 Treino visível fora do app (apps mobile) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
+| C04 Treino visível fora do app (apps mobile) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E17 | passou |
 | C04 Treino visível fora do app (apps mobile) | and | mockado (Robolectric: a notificação do Android) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E15 | passou |
 | C04 Treino visível fora do app (apps mobile) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
-| C05 Web sem segundo plano | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
+| C05 Web sem segundo plano | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E17 | passou |
 | C05 Web sem segundo plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E15 | passou |
 | C05 Web sem segundo plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
-| C06 Superset | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E6 | passou |
+| C06 Superset | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E17 | passou |
 | C06 Superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C06 Superset | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E11 | passou |
 | C07 Som nos últimos 3 segundos | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E15 | passou |
@@ -155,6 +155,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2026-12-17 | `5124bd9be` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E15 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E16 | 2026-12-19 | `35f09d567` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
+| E17 | 2026-12-19 | `9835f2dcc` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#384 |
 
 ## 3. RNF verificados junto
 
@@ -173,6 +174,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-17 | só web: Cenário `Pausar o descanso` falta em and, ios, sau; Cenário `Guardar o novo descanso` falta em and, ios, sau; Cenário `Som com o aparelho no silencioso` falta em and, ios, sau; Cenário `Som desligado` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-005` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-013` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-014` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Componente `NavigationRail` 4feab192→6018bfc4; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` d93df143→3bc0c698; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12 | — | E9 |
 | V5 | 2026-12-17 | só web: Cenário `Pausar o descanso` falta em and, ios, sau; Cenário `Guardar o novo descanso` falta em and, ios, sau; Cenário `Som com o aparelho no silencioso` falta em and, ios, sau; Cenário `Som desligado` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-005` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-013` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-014` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` a8eae146→312d0c84; Componente `NavigationRail` falta em and, ios; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` falta em and, ios; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12 | — | E10 |
 | V6 | 2026-12-17 | só and: Cenário `Pausar o descanso` falta em and, ios, sau; Cenário `Guardar o novo descanso` falta em and, ios, sau; Cenário `Som com o aparelho no silencioso` falta em and, ios, sau; Cenário `Som desligado` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-005` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-013` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-014` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` falta em and, ios; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12 | — | E13 |
+| V7 | 2026-12-19 | só sau: Cenário `Pausar o descanso` falta em ios, sau; Cenário `Guardar o novo descanso` falta em ios, sau; Cenário `Som com o aparelho no silencioso` falta em ios, sau; Cenário `Som desligado` falta em ios, sau; RN `RN-SAU-EXECUCAO-005` falta em ios, sau; RN `RN-SAU-EXECUCAO-013` falta em ios, sau; RN `RN-SAU-EXECUCAO-014` falta em ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Componente `NavigationRail` falta em ios; Componente `RestTimer` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `StepProgress` falta em ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em ios | C01, C04, C05, C06 | C02: acontece no aparelho, o serviço não tem caso; C03: acontece no aparelho, o serviço não tem caso; C07: acontece no aparelho, o serviço não tem caso; C08: acontece no aparelho, o serviço não tem caso; C09: acontece no aparelho, o serviço não tem caso; C10: acontece no aparelho, o serviço não tem caso; C11: acontece no aparelho, o serviço não tem caso; C12: acontece no aparelho, o serviço não tem caso | E17 |
 
 ## 5. Critérios retirados
 
