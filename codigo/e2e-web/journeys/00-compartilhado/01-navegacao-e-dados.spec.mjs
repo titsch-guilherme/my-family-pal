@@ -67,7 +67,7 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     // sections: the person answers it first.
     await page.getByRole('region', { name: 'Consentimento de cookies' }).getByRole('button', { name: 'Recusar' }).click();
     await expect(page.getByRole('region', { name: 'Consentimento de cookies' })).toHaveCount(0);
-    for (const [name, url] of [['Alimentação', 'menu'], ['Saúde', 'workouts'], ['Família', 'family'], ['Início', 'home']]) {
+    for (const [name, url] of [['Alimentação', 'diary'], ['Saúde', 'workouts'], ['Família', 'family'], ['Início', 'home']]) {
       await dest(page, name).click();
       await expect(page).toHaveURL(new RegExp(`${app}${url}$`));
       await expect(nav(page)).toBeVisible();

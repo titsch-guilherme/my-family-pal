@@ -18,7 +18,7 @@ aprovado_em: 2026-12-12
 | Requisitos | FL-ALI-DIARIO-01, FL-ALI-DIARIO-02, FL-ALI-ALIMENTO-01, FL-ALI-ALIMENTO-02; RF-ALI-DIARIO-001 a -017; RF-ALI-ALIMENTO-001, -002, -003, -008, -010, -011, -013, -014, -015; RF-ALI-RESTRICAO-005 |
 
 ```
-Alimentação (seletor de seção: Cardápio | Diário | Receitas | Alimentos; abre em Cardápio, ALI-P-35)
+Alimentação (seletor de seção: Diário | Cardápio | Receitas | Alimentos; abre em Diário, ALI-P-35 e DEC-526)
  > Diário  (Chips: Você | Marina | Lia)   ‹ dia ›  (próximo dia ──▶ `futuro`: o planejado e o consumo estimado)
    [Diario `hoje`] resumo do dia (consumido, restante, meta, macros) + 5 refeições com faixa e situação
      ├─ refeição vazia com cardápio ──▶ "Comi o planejado" ──▶ [`comiPlanejado`] Snackbar com Desfazer
