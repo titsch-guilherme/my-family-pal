@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-18T06:37:52. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-18T19:15:44. Não edite à mão._
 
 ## Prontidão atual (2026-12-18)
 
-**49 de 49 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**41 de 49 RFs prontos para desenvolvimento (83.7%)**; 2 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -28,11 +28,13 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-18T06:37:52. Não edite �
 | Pergunta em aberto | 29 | 6 | 0 |
 | ADR | 10 | 10 | 0 |
 | Componente | 25 | 25 | 0 |
-| Tela | 7 | 7 | 0 |
+| Tela | 7 | 6 | 0 |
 | Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
+- Tela BibliotecaExercicios — alterada depois da aprovação (8 RF)
+- Artefato ART-EXERCICIOS — Catálogo base de exercícios — alterado depois da aprovação (5 RF)
 
 ## Auditorias
 
@@ -48,6 +50,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-18-r27](revisoes/2026-12-18-r27/) | 2026-12-18 | — | — | — | — | — |
 | [2026-12-17-r26](revisoes/2026-12-17-r26/) | 2026-12-17 | 2026-12-17 | Guilherme | 2 | 0 | 1 |
 | [2026-12-16-r25](revisoes/2026-12-16-r25/) | 2026-12-16 | 2026-12-16 | Guilherme | 1 | 0 | -1 |
 | [2026-12-16-r24](revisoes/2026-12-16-r24/) | 2026-12-16 | 2026-12-16 | Guilherme | 2 | 0 | -2 |
