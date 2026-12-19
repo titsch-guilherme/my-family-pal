@@ -9,7 +9,10 @@
 //     traducoes.pt-BR.json so the output is deterministic, and marked `translation: machine` (PQ-355);
 //   - the review (revisao.ts and the revisao-*.json files) goes on top: pt-BR names, synonyms and steps, marked
 //     `translation: reviewed`, and corrections of muscles, equipment and log type;
-//   - no images (SAU-P-17): `illustration` stays null.
+//   - no images (SAU-P-17): `illustration` stays null;
+//   - the exercises of per-side-catalogo.csv marked "novo do CSV" (FB-EXR-04) come from novos-do-csv.json, after the
+//     generated ones, with `source: per-side-catalogo.csv`;
+//   - `perSide` (FB-EXR-03) comes from the per_side column of per-side-catalogo.csv, which must list every exercise.
 // It also writes manifesto.json and relatorio.md next to it. Run on the Mac of whoever prepares the load:
 //
 //   node codigo/ferramentas-de-carga/exercicios/gerar.ts --fonte <exercises.json of the pinned commit> --versao 2026-12-14
@@ -168,6 +171,37 @@ export function mapExercise(e: FreeExercise): Mapped {
   };
 }
 
+const CSV_SOURCE = 'per-side-catalogo.csv';
+
+/** per-side-catalogo.csv: id -> { per side, new } (the CSV has no quoted commas in the columns read here). */
+function readPerSide(here: string): Map<string, { perSide: boolean; added: boolean }> {
+  const [header, ...lines] = readFileSync(join(here, CSV_SOURCE), 'utf8').trim().split(/\r?\n/);
+  const cols = header!.replace(/^\uFEFF/, '').split(',').map((c) => c.trim());
+  const at = (name: string) => {
+    const i = cols.indexOf(name);
+    if (i < 0) throw new Error(`${CSV_SOURCE}: no column ${name}`);
+    return i;
+  };
+  const [id, origin, perSide] = [at('id'), at('origem'), at('per_side')];
+  const out = new Map<string, { perSide: boolean; added: boolean }>();
+  for (const line of lines) {
+    const c = line.split(',');
+    // Names may hold commas: the id is first and the last two columns are unilateral and per_side.
+    const flag = c[c.length - (cols.length - perSide)]!.trim();
+    const from = c[c.length - (cols.length - origin)]!.trim();
+    if (flag !== 'sim' && flag !== 'não') throw new Error(`${CSV_SOURCE}: per_side of ${c[id]} is ${flag}`);
+    if (out.has(c[id]!)) throw new Error(`${CSV_SOURCE}: ${c[id]} twice`);
+    out.set(c[id]!, { perSide: flag === 'sim', added: from !== 'catálogo' });
+  }
+  return out;
+}
+
+/** The new exercises of the CSV (novos-do-csv.json), in the catalog format. */
+function readAdded(here: string): Record<string, unknown>[] {
+  const file = JSON.parse(readFileSync(join(here, 'novos-do-csv.json'), 'utf8')) as { exercicios: Record<string, unknown>[] };
+  return file.exercicios.map((e) => ({ ...e, source: CSV_SOURCE }));
+}
+
 interface Catalog {
   readonly version: string;
   readonly exercises: ReadonlyArray<Record<string, unknown> & { readonly id: string }>;
@@ -275,22 +309,40 @@ if (import.meta.main) {
   const here = import.meta.dirname;
   const artifactPath = join(here, '../../../01-requisitos-funcionais/_artefatos/catalogo-de-exercicios/catalogo-de-exercicios.json');
   const artifact = JSON.parse(readFileSync(artifactPath, 'utf8')) as Catalog;
-  const curated = artifact.exercises.filter((x) => x['translation'] === undefined && x['source'] === undefined);
+  const strip = <T extends Record<string, unknown>>(x: T): T => {
+    const { perSide: _, ...rest } = x;
+    return rest as T;
+  };
+  const curated = artifact.exercises.filter((x) => x['translation'] === undefined && x['source'] === undefined).map(strip);
   const review = readReview(here);
   const base = values.fonte
     ? fromSource(values.fonte, here, curated)
-    : (artifact.exercises.filter((x) => !curated.includes(x)) as unknown as GeneratedExercise[]);
+    : (artifact.exercises
+        .filter((x) => x['source'] !== CSV_SOURCE && !(x['translation'] === undefined && x['source'] === undefined))
+        .map(strip) as unknown as GeneratedExercise[]);
   checkReview(base, review);
   const generated = base.map((e) => applyReview(e, review));
-  const next = { ...artifact, version: values.versao, exercises: [...curated, ...generated] };
+  const added = readAdded(here);
+  const perSide = readPerSide(here);
+  const all = [...curated, ...(generated as unknown as Record<string, unknown>[]), ...added];
+  const ids = new Set(all.map((x) => x['id'] as string));
+  if (ids.size !== all.length) throw new Error('an id of novos-do-csv.json is already in the catalog');
+  for (const x of all) {
+    const row = perSide.get(x['id'] as string);
+    if (!row) throw new Error(`${CSV_SOURCE} has no row for ${String(x['id'])}`);
+    if (row.added !== (x['source'] === CSV_SOURCE)) throw new Error(`${CSV_SOURCE}: origem of ${String(x['id'])} does not match novos-do-csv.json`);
+  }
+  for (const id of perSide.keys()) if (!ids.has(id)) throw new Error(`${CSV_SOURCE} lists ${id}, which is not in the catalog`);
+  const exercises = all.map((x) => ({ ...x, perSide: perSide.get(x['id'] as string)!.perSide }));
+  const next = { ...artifact, version: values.versao, exercises };
   writeFileSync(artifactPath, `${JSON.stringify(next, null, 2)}\n`);
   const linked = Object.values(LINKS).filter((x) => !!x).length;
   const inactive = generated.filter((e) => e.status === 'inactive').length;
   const reviewed = generated.filter((e) => e.translation === 'reviewed').length;
   writeFileSync(
     join(here, 'manifesto.json'),
-    `${JSON.stringify({ catalogo: 'ART-EXERCICIOS', versao: values.versao, fonte: SOURCE, curados: curated.length, ligados: linked, gerados: generated.length, revisados: reviewed, inativos: inactive, sha256: createHash('sha256').update(readFileSync(artifactPath)).digest('hex') }, null, 2)}\n`,
+    `${JSON.stringify({ catalogo: 'ART-EXERCICIOS', versao: values.versao, fonte: SOURCE, curados: curated.length, ligados: linked, gerados: generated.length, revisados: reviewed, inativos: inactive, novosDoCsv: added.length, porLado: exercises.filter((x) => x.perSide).length, sha256: createHash('sha256').update(readFileSync(artifactPath)).digest('hex') }, null, 2)}\n`,
   );
   writeFileSync(join(here, 'relatorio.md'), report(values.versao, curated.length, generated, review));
-  console.log(`ART-EXERCICIOS ${values.versao}: ${curated.length} curated, ${generated.length} generated (${reviewed} reviewed, ${inactive} inactive)`);
+  console.log(`ART-EXERCICIOS ${values.versao}: ${curated.length} curated, ${generated.length} generated (${reviewed} reviewed, ${inactive} inactive), ${added.length} from the CSV, ${exercises.filter((x) => x.perSide).length} per side`);
 }

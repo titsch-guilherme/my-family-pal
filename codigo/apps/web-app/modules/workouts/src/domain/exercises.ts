@@ -24,6 +24,8 @@ export interface CatalogExercise {
   readonly translation?: string;
   /** Where the item came from (`free-exercise-db:<id>`); absent in the hand-written items. */
   readonly source?: string;
+  /** Works one side at a time: shows the per side label (RN-SAU-EXERCICIO-002, FB-EXR-03). Absent means false. */
+  readonly perSide?: boolean;
 }
 
 export interface ExerciseCatalog {

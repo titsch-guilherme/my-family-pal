@@ -1,4 +1,4 @@
-# Relatório do catálogo de exercícios 2026-12-15
+# Relatório do catálogo de exercícios 2026-12-19
 
 Gerado por `codigo/ferramentas-de-carga/exercicios/gerar.ts` do free-exercise-db no commit `1970b4a8326c2e2f65d289aca7f9b7420fddf48e` (ADR-0074 item 7). 45 curados (45 ligados a um item da fonte), 842 gerados, 12 inativos.
 
