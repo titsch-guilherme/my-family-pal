@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-19T12:12:28",
+  "atualizado": "2026-12-19T13:58:16",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -91,14 +91,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d5b6973ec92d3f6a"
+        },
+        {
+          "rodada": "2026-12-19-r17",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "383f9d2759b0c2c5"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r16",
+      "rodada": "2026-12-19-r17",
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d5b6973ec92d3f6a"
+      "hash": "383f9d2759b0c2c5"
     },
     "RF:RF-APP-NAV-001": {
       "tipo": "RF",
@@ -270,14 +278,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "68bdbff102741dd3"
+        },
+        {
+          "rodada": "2026-12-19-r17",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4cae2b6a8d293005"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r08",
-      "data": "2026-12-13",
+      "rodada": "2026-12-19-r17",
+      "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "68bdbff102741dd3"
+      "hash": "4cae2b6a8d293005"
     },
     "RF:RF-APP-NAV-008": {
       "tipo": "RF",
@@ -320,14 +336,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e61562408dae4ddb"
+        },
+        {
+          "rodada": "2026-12-19-r17",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bee3688d7887a070"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-19-r17",
+      "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e61562408dae4ddb"
+      "hash": "bee3688d7887a070"
     },
     "PQ:APP-P-01": {
       "tipo": "PQ",
@@ -989,14 +1013,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7c97848b50e92549"
+        },
+        {
+          "rodada": "2026-12-19-r17",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cc70c6d9153ec7c1"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r16",
+      "rodada": "2026-12-19-r17",
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7c97848b50e92549"
+      "hash": "cc70c6d9153ec7c1"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",
@@ -2423,7 +2455,15 @@
       "rodada": "2026-12-19-r17",
       "gerada_em": "2026-12-19T12:12:28",
       "itens": 91,
-      "registrada_em": null
+      "registrada_em": "2026-12-19T13:58:16",
+      "revisor": "Guilherme",
+      "aprovados": 4,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-19T13:58:16",
+        "confirmado_por": "Guilherme, chat do projeto, 2026-12-19 18:57 UTC: \"R17 do 00 aprovado\""
+      }
     }
   ],
   "auditorias": [
