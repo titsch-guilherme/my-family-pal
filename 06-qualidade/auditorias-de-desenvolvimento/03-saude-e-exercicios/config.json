@@ -226,6 +226,21 @@
       "decisao": "DEC-652",
       "gatilho": "etapa B da execução no iPhone",
       "motivo": "A sessão do iPhone ainda não tem a carga digitada nem a sugerida; a conversão para lb entra com a etapa B (branch claude/modulo-03-unidades-ios-treino). Escolha do Guilherme em 2026-12-19."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-002",
+      "componentes": [
+        "app-ios"
+      ],
+      "verificacoes": [
+        "casos",
+        "criterios",
+        "design",
+        "visual"
+      ],
+      "decisao": "DEC-651",
+      "gatilho": "etapa B da execução no iPhone",
+      "motivo": "A série atual do iPhone ainda não tem os campos digitados (carga e repetições), o envio pela barra do teclado nem o registro ao fechar o teclado; entram com a etapa B da execução no iPhone (aprovado pelo Guilherme em 2026-12-19 21:36 UTC, \"Pode seguir com A\")."
     }
   ],
   "contrato": "health",
