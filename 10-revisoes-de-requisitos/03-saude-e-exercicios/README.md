@@ -16,33 +16,33 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-19T16:31:46. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-19T16:38:53. Não edite à mão._
 
 ## Prontidão atual (2026-12-19)
 
-**4 de 54 RFs prontos para desenvolvimento (7.4%)**; 28 artefatos bloqueando.
+**44 de 54 RFs prontos para desenvolvimento (81.5%)**; 12 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 54 | 44 | 0 |
+| Requisito | 54 | 54 | 0 |
 | Pergunta em aberto | 29 | 6 | 0 |
 | ADR | 11 | 11 | 0 |
-| Componente | 26 | 24 | 0 |
-| Tela | 7 | 4 | 0 |
+| Componente | 26 | 26 | 0 |
+| Tela | 7 | 7 | 0 |
 | Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
-- Componente Chip — alterado depois da aprovação (49 RF)
-- Tela TreinosPlano — alterada depois da aprovação (18 RF)
-- Tela BibliotecaExercicios — alterada depois da aprovação (9 RF)
-- Componente SessionBar — em revisão (7 RF)
-- Tela Objetivos — alterada depois da aprovação (7 RF)
-- Aprovação dos RFs da capacidade treinos — não aprovados (3 RF)
-- Aprovação dos casos de teste da capacidade treinos — não aprovados (2 RF)
-- Aprovação dos RFs da capacidade execucao-de-treino — não aprovados (1 RF)
-- Aprovação dos RFs da capacidade exercicios — não aprovados (1 RF)
-- RF-SAU-EXERCICIO-001 — Buscar e filtrar exercícios da biblioteca — alterado depois da aprovação (1 RF)
+- Casos de teste de RF-SAU-EXERCICIO-001 — incoerentes com os cenários (1 RF)
+- Casos de teste de RF-SAU-EXERCICIO-003 — incoerentes com os cenários (1 RF)
+- Casos de teste de RF-SAU-TREINO-003 — incoerentes com os cenários (1 RF)
+- Casos de teste de RF-SAU-TREINO-007 — incoerentes com os cenários (1 RF)
+- Casos de teste de RF-SAU-TREINO-010 — incoerentes com os cenários (1 RF)
+- Casos de teste de RF-SAU-TREINO-019 — incoerentes com os cenários (1 RF)
+- RF-SAU-EXECUCAO-015: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-SAU-EXERCICIO-007: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-SAU-TREINO-017: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-SAU-TREINO-018: linha na matriz de rastreabilidade — ausente (1 RF)
 
 ## Auditorias
 
@@ -58,7 +58,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-19-r31](revisoes/2026-12-19-r31/) | 2026-12-19 | — | — | — | — | — |
+| [2026-12-19-r31](revisoes/2026-12-19-r31/) | 2026-12-19 | 2026-12-19 | Guilherme | 28 | 0 | 0 |
 | [2026-12-17-r26](revisoes/2026-12-17-r26/) | 2026-12-17 | 2026-12-17 | Guilherme | 2 | 0 | 1 |
 | [2026-12-16-r25](revisoes/2026-12-16-r25/) | 2026-12-16 | 2026-12-16 | Guilherme | 1 | 0 | -1 |
 | [2026-12-16-r24](revisoes/2026-12-16-r24/) | 2026-12-16 | 2026-12-16 | Guilherme | 2 | 0 | -2 |

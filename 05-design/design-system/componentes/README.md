@@ -78,7 +78,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | [RestTimer](3-aprovado/RestTimer/README.md) | `mfp-rest-timer` | descanso entre séries | — |
 | [MuscleMap](3-aprovado/MuscleMap/README.md) | `mfp-muscle-map`, `mfp-muscle-legend` | resumo do treino | — |
 | [StatGroup](3-aprovado/StatGroup/README.md) | `mfp-stat-group`, `mfp-stat` | resumo do treino | — |
-| [SessionBar](2-em-revisao/SessionBar/README.md) | `mfp-session-bar` + `--rest`, `--paused`; `__icon`, `__text`, `__title`, `__meta`, `__time`, `__action` | `RF-SAU-EXECUCAO-015` (TRE-04) | em revisão (r31 do 03) |
+| [SessionBar](3-aprovado/SessionBar/README.md) | `mfp-session-bar` + `--rest`, `--paused`; `__icon`, `__text`, `__title`, `__meta`, `__time`, `__action` | `RF-SAU-EXECUCAO-015` (TRE-04) | — |
 
 ### Alimentação
 
