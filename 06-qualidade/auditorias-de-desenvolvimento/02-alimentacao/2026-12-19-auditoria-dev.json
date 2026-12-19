@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
   "titulo": "02-alimentacao",
-  "gerado_em": "2026-12-19T07:44:42",
-  "sha": "4cda653d2",
+  "gerado_em": "2026-12-19T08:02:34",
+  "sha": "ac516b3d0",
   "rfs": [
     {
       "id": "RF-ALI-ALIMENTO-001",
@@ -81,112 +81,112 @@
             "nome": "RF-ALI-ALIMENTO-001 Buscar alimento por nome: texto com vírgula pela entrada Lambda > [RF-ALI-ALIMENTO-001] C01 \"arroz,\" e \"ovo ,\" buscam como \"arroz\" e \"ovo\"",
             "classe": "tests/rf-ali-alimento-001-virgula.test.ts",
             "status": "passou",
-            "tempo": "0.156023",
+            "tempo": "0.481317834",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-001 Buscar alimento por nome: texto com vírgula pela entrada Lambda > [RF-ALI-ALIMENTO-001] C01 \"arroz, branco\" busca como \"arroz branco\"",
             "classe": "tests/rf-ali-alimento-001-virgula.test.ts",
             "status": "passou",
-            "tempo": "0.051988042",
+            "tempo": "0.162265625",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-001 Buscar alimento por nome: texto com vírgula pela entrada Lambda > [RF-ALI-ALIMENTO-001] a página seguinte de uma busca com vírgula também responde",
             "classe": "tests/rf-ali-alimento-001-virgula.test.ts",
             "status": "passou",
-            "tempo": "0.042940167",
+            "tempo": "0.049551",
             "criterios": [],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-001 Buscar alimento por nome: texto com vírgula pela entrada Lambda > [RF-ALI-RECEITA-001] C02 a busca de receitas também aceita vírgula (\"frango, curry\")",
             "classe": "tests/rf-ali-alimento-001-virgula.test.ts",
             "status": "passou",
-            "tempo": "0.023174375",
+            "tempo": "0.113203667",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-001 Buscar alimento por nome: texto com vírgula pela entrada Lambda > a entrada Lambda do serviço usa as opções do kit (sem dividir a query string por vírgula)",
             "classe": "tests/rf-ali-alimento-001-virgula.test.ts",
             "status": "passou",
-            "tempo": "0.000702459",
+            "tempo": "0.000651625",
             "criterios": [],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-001 Buscar alimento por nome > [RF-ALI-ALIMENTO-001] C01 Busca encontra itens do catálogo base e da família",
             "classe": "tests/rf-ali-alimento-001.test.ts",
             "status": "passou",
-            "tempo": "0.225254708",
+            "tempo": "0.275855583",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-001 Buscar alimento por nome > [RF-ALI-ALIMENTO-001] C02 Busca sem resultado",
             "classe": "tests/rf-ali-alimento-001.test.ts",
             "status": "passou",
-            "tempo": "0.035557792",
+            "tempo": "0.034431209",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-001 Buscar alimento por nome > [RF-ALI-ALIMENTO-001] C03 Busca curta demais",
             "classe": "tests/rf-ali-alimento-001.test.ts",
             "status": "passou",
-            "tempo": "0.017105291",
+            "tempo": "0.012728917",
             "criterios": [
               "C03"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-001 Buscar alimento por nome > without text the catalog is listed, family first (DEC-071)",
             "classe": "tests/rf-ali-alimento-001.test.ts",
             "status": "passou",
-            "tempo": "0.014608583",
+            "tempo": "0.117788417",
             "criterios": [],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-001 Buscar alimento por nome > a base item copied by the family shows once, as the family copy",
             "classe": "tests/rf-ali-alimento-001.test.ts",
             "status": "passou",
-            "tempo": "0.038334167",
+            "tempo": "0.058601667",
             "criterios": [],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -195,78 +195,78 @@
             "nome": "RF-ALI-ALIMENTO-001 Buscar alimento por nome > [RF-ALI-ALIMENTO-001] C01 Busca encontra itens do catálogo base e da família",
             "classe": "tests/rf-ali-alimento-001.test.tsx",
             "status": "passou",
-            "tempo": "0.160033833",
+            "tempo": "0.655322584",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-001 Buscar alimento por nome > [RF-ALI-ALIMENTO-001] C01 No Adicionar alimento, os favoritos do membro vêm primeiro em cada grupo (DEC-742)",
             "classe": "tests/rf-ali-alimento-001.test.tsx",
             "status": "passou",
-            "tempo": "0.212864833",
+            "tempo": "0.533121708",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-001 Buscar alimento por nome > [RF-ALI-ALIMENTO-001] C02 Busca sem resultado",
             "classe": "tests/rf-ali-alimento-001.test.tsx",
             "status": "passou",
-            "tempo": "0.089180333",
+            "tempo": "0.357093959",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-001 Buscar alimento por nome > [RF-ALI-ALIMENTO-001] C03 Busca curta demais",
             "classe": "tests/rf-ali-alimento-001.test.tsx",
             "status": "passou",
-            "tempo": "0.034197791",
+            "tempo": "0.027761667",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-001 paginação da lista (QRY-SearchFoods, 25 por página) > [RF-ALI-ALIMENTO-001] lista: alimentos da família em ordem de nome, com o selo Favorito do membro (DEC-740)",
             "classe": "tests/rf-ali-alimento-001.test.tsx",
             "status": "passou",
-            "tempo": "0.062240375",
+            "tempo": "0.02623375",
             "criterios": [],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-001 paginação da lista (QRY-SearchFoods, 25 por página) > família com 30 alimentos: \"Carregar mais\" traz o 26º em diante",
             "classe": "tests/rf-ali-alimento-001.test.tsx",
             "status": "passou",
-            "tempo": "0.102646084",
+            "tempo": "0.208103542",
             "criterios": [],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-001 erro da busca (DIV-326) > [RF-ALI-ALIMENTO-001] um erro da busca aparece no lugar da lista e a busca fica à mão",
             "classe": "tests/rf-ali-alimento-001.test.tsx",
             "status": "passou",
-            "tempo": "0.080235084",
+            "tempo": "0.024183167",
             "criterios": [],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -1000,48 +1000,48 @@
             "nome": "RF-ALI-ALIMENTO-002 Buscar alimento por código de barras > [RF-ALI-ALIMENTO-002] C01 Produto encontrado pela câmera",
             "classe": "tests/rf-ali-alimento-002.test.ts",
             "status": "passou",
-            "tempo": "0.139858125",
+            "tempo": "0.267865916",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-002 Buscar alimento por código de barras > [RF-ALI-ALIMENTO-002] C02 Código digitado",
             "classe": "tests/rf-ali-alimento-002.test.ts",
             "status": "passou",
-            "tempo": "0.022667166",
+            "tempo": "0.169611542",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-002 Buscar alimento por código de barras > [RF-ALI-ALIMENTO-002] C03 Acesso à câmera negado",
             "classe": "tests/rf-ali-alimento-002.test.ts",
             "status": "passou",
-            "tempo": "0.015646",
+            "tempo": "0.29087625",
             "criterios": [
               "C03"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-002 Buscar alimento por código de barras > [RF-ALI-ALIMENTO-002] C04 Código inválido",
             "classe": "tests/rf-ali-alimento-002.test.ts",
             "status": "passou",
-            "tempo": "0.021287875",
+            "tempo": "0.055795333",
             "criterios": [
               "C04"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -1050,24 +1050,24 @@
             "nome": "RF-ALI-ALIMENTO-002 Buscar alimento por código de barras > [RF-ALI-ALIMENTO-002] C02 Código digitado: \"Ler código de barras\" de Alimentos acha o produto e abre o detalhe",
             "classe": "tests/rf-ali-codigo-de-barras.test.tsx",
             "status": "passou",
-            "tempo": "0.206821625",
+            "tempo": "0.974026292",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-002 Buscar alimento por código de barras > [RF-ALI-ALIMENTO-002] C04 Código inválido: mostra a mensagem e nada é buscado",
             "classe": "tests/rf-ali-codigo-de-barras.test.tsx",
             "status": "passou",
-            "tempo": "0.04429675",
+            "tempo": "0.030073875",
             "criterios": [
               "C04"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -1739,24 +1739,24 @@
             "nome": "RF-ALI-ALIMENTO-003 Ver detalhes do alimento > [RF-ALI-ALIMENTO-003] C01 Detalhes",
             "classe": "tests/rf-ali-alimento-003.test.ts",
             "status": "passou",
-            "tempo": "0.13410825",
+            "tempo": "0.798710833",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-003 Ver detalhes do alimento > [RF-ALI-ALIMENTO-003] C02 Dependente com conta vinculada",
             "classe": "tests/rf-ali-alimento-003.test.ts",
             "status": "passou",
-            "tempo": "0.023561458",
+            "tempo": "0.062806708",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -1765,24 +1765,24 @@
             "nome": "RF-ALI-ALIMENTO-003 Ver detalhes do alimento > [RF-ALI-ALIMENTO-003] C01 Detalhes",
             "classe": "tests/rf-ali-alimento-003.test.tsx",
             "status": "passou",
-            "tempo": "0.172632375",
+            "tempo": "0.638520542",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-003 Ver detalhes do alimento > [RF-ALI-ALIMENTO-003] C02 Dependente com conta vinculada",
             "classe": "tests/rf-ali-alimento-003.test.tsx",
             "status": "passou",
-            "tempo": "0.1499445",
+            "tempo": "0.212221875",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -2432,24 +2432,24 @@
             "nome": "RF-ALI-ALIMENTO-004 Adicionar alimento do catálogo base ao catálogo da família > [RF-ALI-ALIMENTO-004] C01 Adicionar",
             "classe": "tests/rf-ali-alimento-004.test.tsx",
             "status": "passou",
-            "tempo": "0.213881042",
+            "tempo": "0.76427275",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-004 Adicionar alimento do catálogo base ao catálogo da família > [RF-ALI-ALIMENTO-004] C02 Já adicionado",
             "classe": "tests/rf-ali-alimento-004.test.tsx",
             "status": "passou",
-            "tempo": "0.03005475",
+            "tempo": "0.094185542",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -3060,79 +3060,79 @@
             "nome": "[RF-ALI-ALIMENTO-005] form body follows CMD-CreateFood > rounds typed calories to the contract step",
             "classe": "tests/food-form-contract.test.ts",
             "status": "passou",
-            "tempo": "0.001568167",
+            "tempo": "0.004391625",
             "criterios": [],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-ALI-ALIMENTO-005] soma dos macros igual à do serviço (RN-ALI-ALIMENTO-005) > porção de 7 g com 2,4/2,3/2,3 g passa de 100 por 100 g: o formulário recusa, como o serviço",
             "classe": "tests/food-form-contract.test.ts",
             "status": "passou",
-            "tempo": "0.000932333",
+            "tempo": "0.000970959",
             "criterios": [],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-ALI-ALIMENTO-005] soma dos macros igual à do serviço (RN-ALI-ALIMENTO-005) > exatamente 100 por 100 g passa",
             "classe": "tests/food-form-contract.test.ts",
             "status": "passou",
-            "tempo": "0.000106125",
+            "tempo": "0.000308541",
             "criterios": [],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-005 Cadastrar alimento próprio > [RF-ALI-ALIMENTO-005] C01 Cadastro válido",
             "classe": "tests/rf-ali-alimento-005.test.tsx",
             "status": "passou",
-            "tempo": "0.278983042",
+            "tempo": "0.616384667",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-005 Cadastrar alimento próprio > [RF-ALI-ALIMENTO-005] C02 Dados obrigatórios ausentes",
             "classe": "tests/rf-ali-alimento-005.test.tsx",
             "status": "passou",
-            "tempo": "0.041000667",
+            "tempo": "0.027648834",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-005 Cadastrar alimento próprio > [RF-ALI-ALIMENTO-005] C03 Valores impossíveis",
             "classe": "tests/rf-ali-alimento-005.test.tsx",
             "status": "passou",
-            "tempo": "0.047313334",
+            "tempo": "0.229144209",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-005 Cadastrar alimento próprio > [RF-ALI-ALIMENTO-005] C01 Cadastro válido, vindo de uma receita em edição: volta para ela com o alimento (RF-ALI-RECEITA-003 C05, DIV-197)",
             "classe": "tests/rf-ali-alimento-005.test.tsx",
             "status": "passou",
-            "tempo": "0.000385625",
+            "tempo": "0.000381625",
             "criterios": [
               "C01",
               "C05"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -3784,24 +3784,24 @@
             "nome": "RF-ALI-ALIMENTO-006 Editar alimento próprio > [RF-ALI-ALIMENTO-006] C01 Edição propaga para receitas",
             "classe": "tests/rf-ali-alimento-006.test.tsx",
             "status": "passou",
-            "tempo": "0.270441167",
+            "tempo": "0.89547525",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-006 Editar alimento próprio > [RF-ALI-ALIMENTO-006] C02 Item do catálogo base",
             "classe": "tests/rf-ali-alimento-006.test.tsx",
             "status": "passou",
-            "tempo": "0.052676958",
+            "tempo": "0.043359",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -4290,24 +4290,24 @@
             "nome": "RF-ALI-ALIMENTO-007 Excluir alimento próprio > [RF-ALI-ALIMENTO-007] C01 Exclusão de alimento sem uso",
             "classe": "tests/rf-ali-alimento-007.test.tsx",
             "status": "passou",
-            "tempo": "0.345212708",
+            "tempo": "0.831707542",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-007 Excluir alimento próprio > [RF-ALI-ALIMENTO-007] C02 Alimento em uso: o app recusa e lista as receitas que o usam",
             "classe": "tests/rf-ali-alimento-007.test.tsx",
             "status": "passou",
-            "tempo": "0.084282875",
+            "tempo": "0.221601834",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -4801,12 +4801,12 @@
             "nome": "RF-ALI-ALIMENTO-008 Código de barras não encontrado > [RF-ALI-ALIMENTO-008] C01 Código desconhecido",
             "classe": "tests/rf-ali-alimento-008.test.ts",
             "status": "passou",
-            "tempo": "0.152341042",
+            "tempo": "0.779614208",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -4815,12 +4815,12 @@
             "nome": "RF-ALI-ALIMENTO-008 Código de barras não encontrado > [RF-ALI-ALIMENTO-008] C01 Código desconhecido: oferece cadastrar e o formulário abre com o código",
             "classe": "tests/rf-ali-codigo-de-barras.test.tsx",
             "status": "passou",
-            "tempo": "0.03449075",
+            "tempo": "0.173022209",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -5384,36 +5384,36 @@
             "nome": "RF-ALI-ALIMENTO-010 Medidas do alimento > [RF-ALI-ALIMENTO-010] C01 Escolher a medida",
             "classe": "tests/rf-ali-alimento-010.test.tsx",
             "status": "passou",
-            "tempo": "0.198470959",
+            "tempo": "0.344834833",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-010 Medidas do alimento > [RF-ALI-ALIMENTO-010] C02 Medida de volume do catálogo",
             "classe": "tests/rf-ali-alimento-010.test.tsx",
             "status": "passou",
-            "tempo": "0.29067425",
+            "tempo": "0.613994166",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-010 Medidas do alimento > [RF-ALI-ALIMENTO-010] C03 Adicionar uma medida a um alimento da família",
             "classe": "tests/rf-ali-alimento-010.test.tsx",
             "status": "passou",
-            "tempo": "0.05676775",
+            "tempo": "0.257349459",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -6113,12 +6113,12 @@
             "nome": "RF-ALI-ALIMENTO-011 Alimento líquido em mililitros > [RF-ALI-ALIMENTO-011] C01 Cadastrar em mL",
             "classe": "tests/rf-ali-alimento-011.test.tsx",
             "status": "passou",
-            "tempo": "0.439885625",
+            "tempo": "0.879488666",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -6662,12 +6662,12 @@
             "nome": "RF-ALI-ALIMENTO-012 Categoria do alimento > [RF-ALI-ALIMENTO-012] C02 Filtrar a busca",
             "classe": "tests/rf-ali-alimento-012.test.ts",
             "status": "passou",
-            "tempo": "0.248909125",
+            "tempo": "0.658331458",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -6676,24 +6676,24 @@
             "nome": "RF-ALI-ALIMENTO-012 Categoria do alimento > [RF-ALI-ALIMENTO-012] C01 Escolher a categoria",
             "classe": "tests/rf-ali-alimento-012.test.tsx",
             "status": "passou",
-            "tempo": "0.166392583",
+            "tempo": "0.51754525",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-012 Categoria do alimento > [RF-ALI-ALIMENTO-012] C02 Filtrar a busca",
             "classe": "tests/rf-ali-alimento-012.test.tsx",
             "status": "passou",
-            "tempo": "0.05282325",
+            "tempo": "0.193115084",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -7209,36 +7209,36 @@
             "nome": "RF-ALI-ALIMENTO-013 Nutrientes do alimento > [RF-ALI-ALIMENTO-013] C01 Detalhe com nutrientes",
             "classe": "tests/rf-ali-alimento-013.test.tsx",
             "status": "passou",
-            "tempo": "0.248598916",
+            "tempo": "0.557632042",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-013 Nutrientes do alimento > [RF-ALI-ALIMENTO-013] C02 Nutriente não informado",
             "classe": "tests/rf-ali-alimento-013.test.tsx",
             "status": "passou",
-            "tempo": "0.043438292",
+            "tempo": "0.09895075",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-013 Nutrientes do alimento > [RF-ALI-ALIMENTO-013] C03 Cadastrar nutrientes opcionais",
             "classe": "tests/rf-ali-alimento-013.test.tsx",
             "status": "passou",
-            "tempo": "0.103174667",
+            "tempo": "0.279108875",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -7946,24 +7946,24 @@
             "nome": "RF-ALI-ALIMENTO-014 Distribuição das calorias por macro > [RF-ALI-ALIMENTO-014] C01 Distribuição no detalhe",
             "classe": "tests/rf-ali-alimento-014.test.ts",
             "status": "passou",
-            "tempo": "0.197614791",
+            "tempo": "0.318032875",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-014 Distribuição das calorias por macro > [RF-ALI-ALIMENTO-014] C02 Alimento sem calorias de macros",
             "classe": "tests/rf-ali-alimento-014.test.ts",
             "status": "passou",
-            "tempo": "0.069964167",
+            "tempo": "0.019438375",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -7972,24 +7972,24 @@
             "nome": "RF-ALI-ALIMENTO-014 Distribuição de macros > [RF-ALI-ALIMENTO-014] C01 Distribuição no detalhe",
             "classe": "tests/rf-ali-alimento-014.test.tsx",
             "status": "passou",
-            "tempo": "0.093353333",
+            "tempo": "0.258240542",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-014 Distribuição de macros > [RF-ALI-ALIMENTO-014] C02 Alimento sem calorias de macros",
             "classe": "tests/rf-ali-alimento-014.test.tsx",
             "status": "passou",
-            "tempo": "0.020208375",
+            "tempo": "0.03251125",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -8510,24 +8510,24 @@
             "nome": "RF-ALI-ALIMENTO-015 Selo de alimento verificado > [RF-ALI-ALIMENTO-015] C01 Item curado do catálogo base",
             "classe": "tests/rf-ali-alimento-015.test.ts",
             "status": "passou",
-            "tempo": "0.217427875",
+            "tempo": "0.297811167",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-015 Selo de alimento verificado > [RF-ALI-ALIMENTO-015] C02 Alimento da família",
             "classe": "tests/rf-ali-alimento-015.test.ts",
             "status": "passou",
-            "tempo": "0.11896175",
+            "tempo": "0.072385667",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -8536,24 +8536,24 @@
             "nome": "RF-ALI-ALIMENTO-015 Selo de verificado > [RF-ALI-ALIMENTO-015] C01 Item curado do catálogo base",
             "classe": "tests/rf-ali-alimento-015.test.tsx",
             "status": "passou",
-            "tempo": "0.252719125",
+            "tempo": "0.709504166",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-015 Selo de verificado > [RF-ALI-ALIMENTO-015] C02 Alimento da família",
             "classe": "tests/rf-ali-alimento-015.test.tsx",
             "status": "passou",
-            "tempo": "0.180641708",
+            "tempo": "0.217743458",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -9202,36 +9202,36 @@
             "nome": "RF-ALI-ALIMENTO-016 Cadastrar pela porção do rótulo > [RF-ALI-ALIMENTO-016] C01 Valores por porção",
             "classe": "tests/rf-ali-alimento-016.test.tsx",
             "status": "passou",
-            "tempo": "0.341321542",
+            "tempo": "0.813176709",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-016 Cadastrar pela porção do rótulo > [RF-ALI-ALIMENTO-016] C02 Etapas",
             "classe": "tests/rf-ali-alimento-016.test.tsx",
             "status": "passou",
-            "tempo": "0.113411042",
+            "tempo": "0.129160667",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-016 Cadastrar pela porção do rótulo > [RF-ALI-ALIMENTO-016] C03 Porção sem quantidade",
             "classe": "tests/rf-ali-alimento-016.test.tsx",
             "status": "passou",
-            "tempo": "0.089046041",
+            "tempo": "0.266622625",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -9830,50 +9830,50 @@
             "nome": "RF-ALI-ALIMENTO-017 Catálogo inicial: busca pelo índice da carga (ADR-0074 item 5) > [RF-ALI-ALIMENTO-017] o índice acha por começo de palavra e sem acento (ordem por relevância: ADR-0075)",
             "classe": "tests/rf-ali-alimento-017.test.ts",
             "status": "passou",
-            "tempo": "0.008268375",
+            "tempo": "0.005163166",
             "criterios": [],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-017 Catálogo inicial: busca pelo índice da carga (ADR-0074 item 5) > [RF-ALI-ALIMENTO-017] sem texto navega por categoria, pagina com total e deixa de fora as cópias e os inativos",
             "classe": "tests/rf-ali-alimento-017.test.ts",
             "status": "passou",
-            "tempo": "0.000777292",
+            "tempo": "0.000378583",
             "criterios": [],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-017 Catálogo inicial: busca pelo índice da carga (ADR-0074 item 5) > [RF-ALI-ALIMENTO-017] aspas e símbolos do texto não quebram a consulta",
             "classe": "tests/rf-ali-alimento-017.test.ts",
             "status": "passou",
-            "tempo": "0.00099625",
+            "tempo": "0.000260125",
             "criterios": [],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-017 Catálogo inicial: busca pelo índice da carga (ADR-0074 item 5) > [RF-ALI-ALIMENTO-017] o artefato versionado gera o índice com todos os itens ativos",
             "classe": "tests/rf-ali-alimento-017.test.ts",
             "status": "passou",
-            "tempo": "0.536785458",
+            "tempo": "0.655458666",
             "criterios": [],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-ALIMENTO-017 Catálogo inicial: busca pelo índice da carga (ADR-0074 item 5) > [RF-ALI-ALIMENTO-017] o catálogo no DynamoDB lê só a página e acha o código de barras pelo ponteiro GTIN",
             "classe": "tests/rf-ali-alimento-017.test.ts",
             "status": "passou",
-            "tempo": "0.006638041",
+            "tempo": "0.001396542",
             "criterios": [],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -10308,48 +10308,48 @@
             "nome": "RF-ALI-ALIMENTO-001 Buscar alimento por nome: texto com vírgula pela entrada Lambda > [RF-ALI-RECEITA-001] C02 a busca de receitas também aceita vírgula (\"frango, curry\")",
             "classe": "tests/rf-ali-alimento-001-virgula.test.ts",
             "status": "passou",
-            "tempo": "0.023174375",
+            "tempo": "0.113203667",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-RECEITA-001 Listar e buscar receitas da família > [RF-ALI-RECEITA-001] C01 Lista com filtro",
             "classe": "tests/rf-ali-receita-001.test.ts",
             "status": "passou",
-            "tempo": "0.229263167",
+            "tempo": "0.406830625",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-RECEITA-001 Listar e buscar receitas da família > [RF-ALI-RECEITA-001] C02 Busca por nome",
             "classe": "tests/rf-ali-receita-001.test.ts",
             "status": "passou",
-            "tempo": "0.038549625",
+            "tempo": "0.122600625",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-RECEITA-001 Listar e buscar receitas da família > [RF-ALI-RECEITA-001] C03 Catálogo vazio",
             "classe": "tests/rf-ali-receita-001.test.ts",
             "status": "passou",
-            "tempo": "0.0378465",
+            "tempo": "0.053275167",
             "criterios": [
               "C03"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -10998,24 +10998,24 @@
             "nome": "RF-ALI-RECEITA-002 Ver receita > [RF-ALI-RECEITA-002] C01 Detalhe",
             "classe": "tests/rf-ali-receita-002.test.ts",
             "status": "passou",
-            "tempo": "0.171045792",
+            "tempo": "0.28715575",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-RECEITA-002 Ver receita > [RF-ALI-RECEITA-002] C02 Dependente com conta vinculada",
             "classe": "tests/rf-ali-receita-002.test.ts",
             "status": "passou",
-            "tempo": "0.131741542",
+            "tempo": "0.108542958",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -11569,13 +11569,13 @@
             "nome": "RF-ALI-ALIMENTO-005 Cadastrar alimento próprio > [RF-ALI-ALIMENTO-005] C01 Cadastro válido, vindo de uma receita em edição: volta para ela com o alimento (RF-ALI-RECEITA-003 C05, DIV-197)",
             "classe": "tests/rf-ali-alimento-005.test.tsx",
             "status": "passou",
-            "tempo": "0.000385625",
+            "tempo": "0.000381625",
             "criterios": [
               "C01",
               "C05"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
@@ -12524,13 +12524,13 @@
             "nome": "RF-ALI-RECEITA-005 Excluir receita (e RF-ALI-RECEITA-004 C02): semanas em que a receita aparece > [RF-ALI-RECEITA-005] C02 Receita em cardápio vigente: GetRecipe cita as semanas ainda não encerradas cujo cardápio a usa",
             "classe": "tests/rf-ali-receita-005.test.ts",
             "status": "passou",
-            "tempo": "0.15259525",
+            "tempo": "0.561573125",
             "criterios": [
               "C02",
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -13012,13 +13012,13 @@
             "nome": "RF-ALI-RECEITA-005 Excluir receita (e RF-ALI-RECEITA-004 C02): semanas em que a receita aparece > [RF-ALI-RECEITA-005] C02 Receita em cardápio vigente: GetRecipe cita as semanas ainda não encerradas cujo cardápio a usa",
             "classe": "tests/rf-ali-receita-005.test.ts",
             "status": "passou",
-            "tempo": "0.15259525",
+            "tempo": "0.561573125",
             "criterios": [
               "C02",
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -13516,24 +13516,24 @@
             "nome": "RF-ALI-RECEITA-006 Macros calculados da receita > [RF-ALI-RECEITA-006] C01 Cálculo",
             "classe": "tests/rf-ali-receita-006.test.ts",
             "status": "passou",
-            "tempo": "0.194897542",
+            "tempo": "0.461080458",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-RECEITA-006 Macros calculados da receita > [RF-ALI-RECEITA-006] C02 Sem digitação manual",
             "classe": "tests/rf-ali-receita-006.test.ts",
             "status": "passou",
-            "tempo": "0.018005459",
+            "tempo": "0.014933083",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -14264,24 +14264,24 @@
             "nome": "RF-ALI-RECEITA-009 Valores por ingrediente e nutrientes por porção > [RF-ALI-RECEITA-009] C01 Conteúdo por porção",
             "classe": "tests/rf-ali-receita-009.test.ts",
             "status": "passou",
-            "tempo": "0.160980625",
+            "tempo": "0.56264975",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-RECEITA-009 Valores por ingrediente e nutrientes por porção > [RF-ALI-RECEITA-009] C02 Nutrientes por porção",
             "classe": "tests/rf-ali-receita-009.test.ts",
             "status": "passou",
-            "tempo": "0.02701675",
+            "tempo": "0.302587791",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -14794,36 +14794,36 @@
             "nome": "RF-ALI-MACRO-001 Definir a própria meta de macros > [RF-ALI-MACRO-001] C01 Meta completa",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.237681166",
+            "tempo": "0.949694167",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-001 Definir a própria meta de macros > [RF-ALI-MACRO-001] C02 Meta parcial",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.068551791",
+            "tempo": "0.1143865",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-001 Definir a própria meta de macros > [RF-ALI-MACRO-001] C03 Valor inválido",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.022278791",
+            "tempo": "0.051692584",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -15418,60 +15418,60 @@
             "nome": "RF-ALI-MACRO-002 Definir a meta de macros de um dependente > [RF-ALI-MACRO-002] C01 Responsável define a meta",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.078125666",
+            "tempo": "0.030017625",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-002 Definir a meta de macros de um dependente > [RF-ALI-MACRO-002] C01 a meta salva aparece logo, antes da projeção (DIV-214)",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.039711209",
+            "tempo": "0.176840042",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-002 Definir a meta de macros de um dependente > [RF-ALI-MACRO-002] C01 só com proteína não mostra calorias derivadas e lembra que o app não sugere meta de dependente (RN-ALI-MACRO-002, -004, DIV-325)",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.085959084",
+            "tempo": "0.146069375",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-002 Definir a meta de macros de um dependente > [RF-ALI-MACRO-002] C02 Outro adulto da família",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.02451725",
+            "tempo": "0.031308167",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-002 Definir a meta de macros de um dependente > [RF-ALI-MACRO-002] C03 Dependente com conta vinculada",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.048495583",
+            "tempo": "0.050526417",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -16038,24 +16038,24 @@
             "nome": "RF-ALI-MACRO-003 Ver meta de macros > [RF-ALI-MACRO-003] C01 Ver a própria meta",
             "classe": "tests/rf-ali-macro-003.test.ts",
             "status": "passou",
-            "tempo": "0.173153417",
+            "tempo": "0.451369167",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-003 Ver meta de macros > [RF-ALI-MACRO-003] C02 Sem meta",
             "classe": "tests/rf-ali-macro-003.test.ts",
             "status": "passou",
-            "tempo": "0.027911708",
+            "tempo": "0.056070084",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -16064,24 +16064,24 @@
             "nome": "RF-ALI-MACRO-003 Ver meta de macros > [RF-ALI-MACRO-003] C01 Ver a própria meta",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.017399416",
+            "tempo": "0.019142166",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-003 Ver meta de macros > [RF-ALI-MACRO-003] C02 Sem meta",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.082413125",
+            "tempo": "0.014794333",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -16632,12 +16632,12 @@
             "nome": "RF-ALI-MACRO-004 Alterar meta de macros > [RF-ALI-MACRO-004] C01 Alteração",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.079202417",
+            "tempo": "0.137849417",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -16978,12 +16978,12 @@
             "nome": "RF-ALI-MACRO-005 Remover meta de macros > [RF-ALI-MACRO-005] C01 Remoção",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.038097958",
+            "tempo": "0.044508625",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -17420,24 +17420,24 @@
             "nome": "RF-ALI-MACRO-007 Visibilidade da meta entre membros > [RF-ALI-MACRO-007] C01 Adulto vê a meta de outro adulto",
             "classe": "tests/rf-ali-macro-007.test.ts",
             "status": "passou",
-            "tempo": "0.138661417",
+            "tempo": "0.568191916",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-007 Visibilidade da meta entre membros > [RF-ALI-MACRO-007] C02 Dependente",
             "classe": "tests/rf-ali-macro-007.test.ts",
             "status": "passou",
-            "tempo": "0.042009958",
+            "tempo": "0.235951125",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -17651,12 +17651,12 @@
             "nome": "RF-ALI-MACRO-008 Histórico de alterações da meta > [RF-ALI-MACRO-008] C01 Histórico",
             "classe": "tests/rf-ali-macro-008.test.ts",
             "status": "passou",
-            "tempo": "0.405549666",
+            "tempo": "0.296098666",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -17665,12 +17665,12 @@
             "nome": "RF-ALI-MACRO-008 Histórico de alterações da meta > [RF-ALI-MACRO-008] C01 Histórico",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.038255666",
+            "tempo": "0.020822208",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -18047,48 +18047,48 @@
             "nome": "RF-ALI-MACRO-009 Definir a meta por calorias e distribuição em % > [RF-ALI-MACRO-009] C01 Meta por calorias",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.151532459",
+            "tempo": "0.205774625",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-009 Definir a meta por calorias e distribuição em % > [RF-ALI-MACRO-009] C02 Soma diferente de 100%",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.096620542",
+            "tempo": "0.042467375",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-009 Definir a meta por calorias e distribuição em % > [RF-ALI-MACRO-009] C03 Mudar só as calorias",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.024810125",
+            "tempo": "0.018459167",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-009 Definir a meta por calorias e distribuição em % > [RF-ALI-MACRO-009] C04 Trocar de modo",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.019169208",
+            "tempo": "0.017642458",
             "criterios": [
               "C04"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -18813,322 +18813,322 @@
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida (conta) > [RF-ALI-MACRO-010] C01 Perder peso",
             "classe": "tests/rf-ali-macro-010-conta.test.ts",
             "status": "passou",
-            "tempo": "0.003280917",
+            "tempo": "0.001860042",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida (conta) > [RF-ALI-MACRO-010] C04 Gasto em repouso informado",
             "classe": "tests/rf-ali-macro-010-conta.test.ts",
             "status": "passou",
-            "tempo": "0.000182875",
+            "tempo": "0.000351958",
             "criterios": [
               "C04"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida (conta) > [RF-ALI-MACRO-010] C05 Ritmos aceitos",
             "classe": "tests/rf-ali-macro-010-conta.test.ts",
             "status": "passou",
-            "tempo": "0.000653583",
+            "tempo": "0.000866458",
             "criterios": [
               "C05"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida (conta) > [RF-ALI-MACRO-010] C06 Manter o peso",
             "classe": "tests/rf-ali-macro-010-conta.test.ts",
             "status": "passou",
-            "tempo": "0.00272725",
+            "tempo": "0.00028225",
             "criterios": [
               "C06"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida (conta) > [RF-ALI-MACRO-010] C07 Piso de segurança",
             "classe": "tests/rf-ali-macro-010-conta.test.ts",
             "status": "passou",
-            "tempo": "0.000326167",
+            "tempo": "0.000161209",
             "criterios": [
               "C07"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida (conta) > [RF-ALI-MACRO-010] C08 Falta altura, sexo ou idade",
             "classe": "tests/rf-ali-macro-010-conta.test.ts",
             "status": "passou",
-            "tempo": "0.000262625",
+            "tempo": "0.00017575",
             "criterios": [
               "C08"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C01 Perder peso",
             "classe": "tests/rf-ali-macro-010.test.ts",
             "status": "passou",
-            "tempo": "0.197459667",
+            "tempo": "0.228724417",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C02 Usar a sugestão: só calcula; a meta muda com SetMemberMacroTargets de origem \"suggested\"",
             "classe": "tests/rf-ali-macro-010.test.ts",
             "status": "passou",
-            "tempo": "0.050009959",
+            "tempo": "0.079897167",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C03 Objetivo de peso já existe",
             "classe": "tests/rf-ali-macro-010.test.ts",
             "status": "passou",
-            "tempo": "0.026592",
+            "tempo": "0.01594625",
             "criterios": [
               "C03"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C03 O nome que o membro deu ao objetivo vem junto, e uma atualização sem o campo o mantém (DEC-746)",
-            "classe": "tests/rf-ali-macro-010.test.ts",
-            "status": "passou",
-            "tempo": "0.036457709",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C04 Gasto em repouso informado",
             "classe": "tests/rf-ali-macro-010.test.ts",
             "status": "passou",
-            "tempo": "0.014554708",
+            "tempo": "0.104121125",
             "criterios": [
               "C04"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C06 Manter o peso",
             "classe": "tests/rf-ali-macro-010.test.ts",
             "status": "passou",
-            "tempo": "0.032191875",
+            "tempo": "0.086745708",
             "criterios": [
               "C06"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C07 Piso de segurança",
             "classe": "tests/rf-ali-macro-010.test.ts",
             "status": "passou",
-            "tempo": "0.076866875",
+            "tempo": "0.036010583",
             "criterios": [
               "C07"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C08 Falta altura, sexo ou idade",
             "classe": "tests/rf-ali-macro-010.test.ts",
             "status": "passou",
-            "tempo": "0.043950083",
+            "tempo": "0.065937208",
             "criterios": [
               "C08"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C09 Dependente",
             "classe": "tests/rf-ali-macro-010.test.ts",
             "status": "passou",
-            "tempo": "0.024143",
+            "tempo": "0.050003875",
             "criterios": [
               "C09"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > alvo incompatível com o objetivo (RN-ALI-MACRO-014)",
             "classe": "tests/rf-ali-macro-010.test.ts",
             "status": "passou",
-            "tempo": "0.007089042",
+            "tempo": "0.06379025",
             "criterios": [],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > a cópia da Saúde: o último peso vale, a exclusão volta ao anterior e quem sai leva a cópia (DEC-744)",
             "classe": "tests/rf-ali-macro-010.test.ts",
             "status": "passou",
-            "tempo": "0.019779375",
+            "tempo": "0.010706458",
             "criterios": [],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
         "web-app": [
           {
+            "nome": "[RF-ALI-MACRO-010] C03 nome do objetivo de peso pela consulta de objetivos da saúde > lê o título do objetivo de peso ativo em ListGoals",
+            "classe": "tests/nutrition-http-client.test.ts",
+            "status": "passou",
+            "tempo": "0.036512125",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "foods",
+            "sha": "ac516b3d0",
+            "sha_publicado": ""
+          },
+          {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C01 Perder peso",
             "classe": "tests/rf-ali-macro-010.test.tsx",
             "status": "passou",
-            "tempo": "0.0893985",
+            "tempo": "0.670628292",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C02 Usar a sugestão",
             "classe": "tests/rf-ali-macro-010.test.tsx",
             "status": "passou",
-            "tempo": "0.040994459",
+            "tempo": "0.122600459",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C03 Objetivo de peso já existe",
             "classe": "tests/rf-ali-macro-010.test.tsx",
             "status": "passou",
-            "tempo": "0.022155208",
+            "tempo": "0.167623334",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C03 Objetivo de peso já existe, com o nome que o membro deu",
             "classe": "tests/rf-ali-macro-010.test.tsx",
             "status": "passou",
-            "tempo": "0.0093035",
+            "tempo": "0.039452833",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C04 Gasto em repouso informado",
             "classe": "tests/rf-ali-macro-010.test.tsx",
             "status": "passou",
-            "tempo": "0.070216417",
+            "tempo": "0.314771958",
             "criterios": [
               "C04"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C05 Ritmos aceitos",
             "classe": "tests/rf-ali-macro-010.test.tsx",
             "status": "passou",
-            "tempo": "0.013886916",
+            "tempo": "0.0946325",
             "criterios": [
               "C05"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C06 Manter o peso",
             "classe": "tests/rf-ali-macro-010.test.tsx",
             "status": "passou",
-            "tempo": "0.019806916",
+            "tempo": "0.182878083",
             "criterios": [
               "C06"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C07 Piso de segurança",
             "classe": "tests/rf-ali-macro-010.test.tsx",
             "status": "passou",
-            "tempo": "0.019392041",
+            "tempo": "0.053848041",
             "criterios": [
               "C07"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C08 Falta altura, sexo ou idade",
             "classe": "tests/rf-ali-macro-010.test.tsx",
             "status": "passou",
-            "tempo": "0.031141083",
+            "tempo": "0.150791916",
             "criterios": [
               "C08"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de peso > [RF-ALI-MACRO-010] C09 Dependente",
             "classe": "tests/rf-ali-macro-010.test.tsx",
             "status": "passou",
-            "tempo": "0.009356208",
+            "tempo": "0.028585583",
             "criterios": [
               "C09"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -20458,24 +20458,24 @@
             "nome": "RF-ALI-MACRO-011 Restaurar a distribuição padrão > [RF-ALI-MACRO-011] C01 Restaurar",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.04970725",
+            "tempo": "0.0185445",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-011 Restaurar a distribuição padrão > [RF-ALI-MACRO-011] C02 Meta calculada",
             "classe": "tests/rf-ali-macro.test.tsx",
             "status": "passou",
-            "tempo": "0.0324395",
+            "tempo": "0.279712",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -20931,24 +20931,24 @@
             "nome": "RF-ALI-MACRO-012 Avisar quando a meta sugerida ficou antiga > [RF-ALI-MACRO-012] C01 Peso mudou",
             "classe": "tests/rf-ali-macro-010.test.ts",
             "status": "passou",
-            "tempo": "0.022305333",
+            "tempo": "0.079187583",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-012 Avisar quando a meta sugerida ficou antiga > [RF-ALI-MACRO-012] C02 Meta manual",
             "classe": "tests/rf-ali-macro-010.test.ts",
             "status": "passou",
-            "tempo": "0.02769075",
+            "tempo": "0.0058885",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -20957,36 +20957,36 @@
             "nome": "RF-ALI-MACRO-012 Avisar quando a meta sugerida ficou antiga > [RF-ALI-MACRO-012] C01 Peso mudou",
             "classe": "tests/rf-ali-macro-010.test.tsx",
             "status": "passou",
-            "tempo": "0.025230042",
+            "tempo": "0.088014625",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-012 Avisar quando a meta sugerida ficou antiga > [RF-ALI-MACRO-012] C01 Peso registrado depois que a tela já leu a meta",
             "classe": "tests/rf-ali-macro-010.test.tsx",
             "status": "passou",
-            "tempo": "0.081586666",
+            "tempo": "0.200334959",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-MACRO-012 Avisar quando a meta sugerida ficou antiga > [RF-ALI-MACRO-012] C02 Meta manual",
             "classe": "tests/rf-ali-macro-010.test.tsx",
             "status": "passou",
-            "tempo": "0.022327625",
+            "tempo": "0.022105167",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -21500,24 +21500,24 @@
             "nome": "RF-ALI-RESTRICAO-001 Definir a dieta do membro > [RF-ALI-RESTRICAO-001] C01 Escolher uma dieta",
             "classe": "tests/rf-ali-restricao-001.test.ts",
             "status": "passou",
-            "tempo": "0.1611325",
+            "tempo": "0.5294775",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-RESTRICAO-001 Definir a dieta do membro > [RF-ALI-RESTRICAO-001] C03 Sem dieta",
             "classe": "tests/rf-ali-restricao-001.test.ts",
             "status": "passou",
-            "tempo": "0.020007042",
+            "tempo": "0.163138333",
             "criterios": [
               "C03"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -21526,36 +21526,36 @@
             "nome": "RF-ALI-RESTRICAO-001 Definir a dieta do membro > [RF-ALI-RESTRICAO-001] C01 Escolher uma dieta",
             "classe": "tests/rf-ali-restricao.test.tsx",
             "status": "passou",
-            "tempo": "0.265911209",
+            "tempo": "0.616936167",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-RESTRICAO-001 Definir a dieta do membro > [RF-ALI-RESTRICAO-001] C02 Uma dieta por vez",
             "classe": "tests/rf-ali-restricao.test.tsx",
             "status": "passou",
-            "tempo": "0.020811042",
+            "tempo": "0.16434275",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-RESTRICAO-001 Definir a dieta do membro > [RF-ALI-RESTRICAO-001] C03 Sem dieta",
             "classe": "tests/rf-ali-restricao.test.tsx",
             "status": "passou",
-            "tempo": "0.03913825",
+            "tempo": "0.226049875",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -22220,36 +22220,36 @@
             "nome": "RF-ALI-RESTRICAO-002 Definir alergias e intolerâncias do membro > [RF-ALI-RESTRICAO-002] C01 Marcar alergias",
             "classe": "tests/rf-ali-restricao.test.tsx",
             "status": "passou",
-            "tempo": "0.058325625",
+            "tempo": "0.049026542",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-RESTRICAO-002 Definir alergias e intolerâncias do membro > [RF-ALI-RESTRICAO-002] C02 Salvar só quando muda",
             "classe": "tests/rf-ali-restricao.test.tsx",
             "status": "passou",
-            "tempo": "0.025859875",
+            "tempo": "0.182437666",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-RESTRICAO-002 Definir alergias e intolerâncias do membro > [RF-ALI-RESTRICAO-002] C03 Aviso de saúde: só na primeira abertura (RN-ALI-RESTRICAO-007)",
             "classe": "tests/rf-ali-restricao.test.tsx",
             "status": "passou",
-            "tempo": "0.037589416",
+            "tempo": "0.034743583",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -22940,24 +22940,24 @@
             "nome": "RF-ALI-RESTRICAO-003 Restrições de um dependente > [RF-ALI-RESTRICAO-003] C01 Responsável define",
             "classe": "tests/rf-ali-restricao-003.test.ts",
             "status": "passou",
-            "tempo": "0.157061375",
+            "tempo": "0.636256458",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-RESTRICAO-003 Restrições de um dependente > [RF-ALI-RESTRICAO-003] C02 Outro adulto da família",
             "classe": "tests/rf-ali-restricao-003.test.ts",
             "status": "passou",
-            "tempo": "0.0702005",
+            "tempo": "0.129807125",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -22966,24 +22966,24 @@
             "nome": "RF-ALI-RESTRICAO-003 Restrições de um dependente > [RF-ALI-RESTRICAO-003] C01 Responsável define",
             "classe": "tests/rf-ali-restricao.test.tsx",
             "status": "passou",
-            "tempo": "0.043126083",
+            "tempo": "0.090387542",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-RESTRICAO-003 Restrições de um dependente > [RF-ALI-RESTRICAO-003] C02 Outro adulto da família",
             "classe": "tests/rf-ali-restricao.test.tsx",
             "status": "passou",
-            "tempo": "0.012066958",
+            "tempo": "0.160879291",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -24258,24 +24258,24 @@
             "nome": "RF-ALI-RESTRICAO-005 Avisos de restrição no alimento > [RF-ALI-RESTRICAO-005] C01 Detalhe do alimento",
             "classe": "tests/rf-ali-restricao-005-alimento.test.tsx",
             "status": "passou",
-            "tempo": "0.056809667",
+            "tempo": "0.441550958",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-RESTRICAO-005 Avisos de restrição no alimento > [RF-ALI-RESTRICAO-005] C03 Alimento sem informação",
             "classe": "tests/rf-ali-restricao-005-alimento.test.tsx",
             "status": "passou",
-            "tempo": "0.052596667",
+            "tempo": "0.151377709",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
@@ -25064,24 +25064,24 @@
             "nome": "RF-ALI-RESTRICAO-006 Marcar alérgenos e dietas de um alimento da família > [RF-ALI-RESTRICAO-006] C01 Marcar ao cadastrar",
             "classe": "tests/rf-ali-restricao-006.test.tsx",
             "status": "passou",
-            "tempo": "0.345723916",
+            "tempo": "0.700565375",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-RESTRICAO-006 Marcar alérgenos e dietas de um alimento da família > [RF-ALI-RESTRICAO-006] C02 Alimento do catálogo base",
             "classe": "tests/rf-ali-restricao-006.test.tsx",
             "status": "passou",
-            "tempo": "0.037282291",
+            "tempo": "0.038109958",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -25584,48 +25584,48 @@
             "nome": "RF-ALI-DIARIO-001 Ver o diário do dia > [RF-ALI-DIARIO-001] C01 Dia com registros e meta completa",
             "classe": "tests/rf-ali-diario-001.test.ts",
             "status": "passou",
-            "tempo": "0.20998925",
+            "tempo": "0.439692042",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-001 Ver o diário do dia > [RF-ALI-DIARIO-001] C02 Acima da meta",
             "classe": "tests/rf-ali-diario-001.test.ts",
             "status": "passou",
-            "tempo": "0.0249055",
+            "tempo": "0.12630125",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-001 Ver o diário do dia > [RF-ALI-DIARIO-001] C03 Membro sem meta",
             "classe": "tests/rf-ali-diario-001.test.ts",
             "status": "passou",
-            "tempo": "0.031640917",
+            "tempo": "0.064967791",
             "criterios": [
               "C03"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-001 Ver o diário do dia > [RF-ALI-DIARIO-001] C04 Dia vazio",
             "classe": "tests/rf-ali-diario-001.test.ts",
             "status": "passou",
-            "tempo": "0.009332209",
+            "tempo": "0.032734792",
             "criterios": [
               "C04"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -25634,60 +25634,60 @@
             "nome": "RF-ALI-DIARIO-001 Ver o diário do dia > [RF-ALI-DIARIO-001] C01 Dia com registros e meta completa",
             "classe": "tests/rf-ali-diario-001.test.tsx",
             "status": "passou",
-            "tempo": "0.263277167",
+            "tempo": "1.009963208",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-001 Ver o diário do dia > [RF-ALI-DIARIO-001] C02 Acima da meta",
             "classe": "tests/rf-ali-diario-001.test.tsx",
             "status": "passou",
-            "tempo": "0.0406055",
+            "tempo": "0.089685208",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-001 Ver o diário do dia > [RF-ALI-DIARIO-001] C03 Membro sem meta",
             "classe": "tests/rf-ali-diario-001.test.tsx",
             "status": "passou",
-            "tempo": "0.046281292",
+            "tempo": "0.155068",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-001 Ver o diário do dia > [RF-ALI-DIARIO-001] C04 Dia vazio",
             "classe": "tests/rf-ali-diario-001.test.tsx",
             "status": "passou",
-            "tempo": "0.05907925",
+            "tempo": "0.02858875",
             "criterios": [
               "C04"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-001 Ver o diário do dia > [RF-ALI-DIARIO-001] C01 meta em gramas sem todos os macros: o resumo mostra o restante de cada macro, sem pedir meta (DIV-214, RN-ALI-DIARIO-003)",
             "classe": "tests/rf-ali-diario-001.test.tsx",
             "status": "passou",
-            "tempo": "0.030203709",
+            "tempo": "0.131000708",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -26532,60 +26532,60 @@
             "nome": "Data local do cliente (DEC-333) > [RF-ALI-DIARIO-002] C03 Dia futuro pelo dia do aparelho",
             "classe": "tests/local-date.test.ts",
             "status": "passou",
-            "tempo": "0.231211417",
+            "tempo": "0.50991975",
             "criterios": [
               "C03"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-002 Navegar entre os dias > [RF-ALI-DIARIO-002] C01 Dia anterior pelas setas",
             "classe": "tests/rf-ali-diario-002.test.ts",
             "status": "passou",
-            "tempo": "0.187894041",
+            "tempo": "0.265862708",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-002 Navegar entre os dias > [RF-ALI-DIARIO-002] C03 Dia futuro mostra o planejado",
             "classe": "tests/rf-ali-diario-002.test.ts",
             "status": "passou",
-            "tempo": "0.066426833",
+            "tempo": "0.079647417",
             "criterios": [
               "C03"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-002 Navegar entre os dias > [RF-ALI-DIARIO-002] C04 Planejado não conta como consumido",
             "classe": "tests/rf-ali-diario-002.test.ts",
             "status": "passou",
-            "tempo": "0.03735525",
+            "tempo": "0.092526166",
             "criterios": [
               "C04"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-002 Navegar entre os dias > [RF-ALI-DIARIO-002] C05 Dia futuro sem cardápio",
             "classe": "tests/rf-ali-diario-002.test.ts",
             "status": "passou",
-            "tempo": "0.045176709",
+            "tempo": "0.058269083",
             "criterios": [
               "C05"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -26594,60 +26594,60 @@
             "nome": "RF-ALI-DIARIO-002 Navegar entre dias (passado e planejado no futuro) > [RF-ALI-DIARIO-002] C01 Dia anterior pelas setas",
             "classe": "tests/rf-ali-diario-002.test.tsx",
             "status": "passou",
-            "tempo": "0.258825084",
+            "tempo": "0.730874167",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-002 Navegar entre dias (passado e planejado no futuro) > [RF-ALI-DIARIO-002] C02 Escolher a data no calendário",
             "classe": "tests/rf-ali-diario-002.test.tsx",
             "status": "passou",
-            "tempo": "0.051839583",
+            "tempo": "0.209248625",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-002 Navegar entre dias (passado e planejado no futuro) > [RF-ALI-DIARIO-002] C03 Dia futuro mostra o planejado",
             "classe": "tests/rf-ali-diario-002.test.tsx",
             "status": "passou",
-            "tempo": "0.033579",
+            "tempo": "0.200501625",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-002 Navegar entre dias (passado e planejado no futuro) > [RF-ALI-DIARIO-002] C04 Planejado não conta como consumido",
             "classe": "tests/rf-ali-diario-002.test.tsx",
             "status": "passou",
-            "tempo": "0.031193333",
+            "tempo": "0.024863458",
             "criterios": [
               "C04"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-002 Navegar entre dias (passado e planejado no futuro) > [RF-ALI-DIARIO-002] C05 Dia futuro sem cardápio",
             "classe": "tests/rf-ali-diario-002.test.tsx",
             "status": "passou",
-            "tempo": "0.015163083",
+            "tempo": "0.018960417",
             "criterios": [
               "C05"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -27582,72 +27582,72 @@
             "nome": "RF-ALI-DIARIO-003 Registrar um alimento numa refeição > [RF-ALI-DIARIO-003] C01 Registro com a medida do alimento",
             "classe": "tests/rf-ali-diario-003.test.tsx",
             "status": "passou",
-            "tempo": "0.253234875",
+            "tempo": "1.202734292",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-003 Registrar um alimento numa refeição > [RF-ALI-DIARIO-003] C02 Trocar a medida",
             "classe": "tests/rf-ali-diario-003.test.tsx",
             "status": "passou",
-            "tempo": "0.20565125",
+            "tempo": "0.107978417",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-003 Registrar um alimento numa refeição > [RF-ALI-DIARIO-003] C03 Escolher outra refeição",
             "classe": "tests/rf-ali-diario-003.test.tsx",
             "status": "passou",
-            "tempo": "0.176918792",
+            "tempo": "0.259519708",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-003 Registrar um alimento numa refeição > [RF-ALI-DIARIO-003] C04 Cadastrar a partir da busca",
             "classe": "tests/rf-ali-diario-003.test.tsx",
             "status": "passou",
-            "tempo": "0.14730925",
+            "tempo": "0.262782416",
             "criterios": [
               "C04"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-003 Registrar um alimento numa refeição > [RF-ALI-DIARIO-003] C05 Quantidade inválida",
             "classe": "tests/rf-ali-diario-003.test.tsx",
             "status": "passou",
-            "tempo": "0.064619875",
+            "tempo": "0.179691167",
             "criterios": [
               "C05"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-003 Registrar um alimento numa refeição > [RF-ALI-DIARIO-003] C06 Alimento com restrição do membro",
             "classe": "tests/rf-ali-diario-003.test.tsx",
             "status": "passou",
-            "tempo": "0.282652958",
+            "tempo": "0.159056709",
             "criterios": [
               "C06"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -28737,48 +28737,48 @@
             "nome": "RF-ALI-DIARIO-004 Registrar pelo código de barras > [RF-ALI-DIARIO-004] C01 Produto encontrado",
             "classe": "tests/rf-ali-diario-004.test.ts",
             "status": "passou",
-            "tempo": "0.169589916",
+            "tempo": "0.391022458",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-004 Registrar pelo código de barras > [RF-ALI-DIARIO-004] C03 Digitar o código",
             "classe": "tests/rf-ali-diario-004.test.ts",
             "status": "passou",
-            "tempo": "0.062645084",
+            "tempo": "0.020502",
             "criterios": [
               "C03"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-004 Registrar pelo código de barras > [RF-ALI-DIARIO-004] C04 Produto não encontrado",
             "classe": "tests/rf-ali-diario-004.test.ts",
             "status": "passou",
-            "tempo": "0.031829125",
+            "tempo": "0.071116208",
             "criterios": [
               "C04"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-004 Registrar pelo código de barras > [RF-ALI-DIARIO-004] C05 Dependente com conta",
             "classe": "tests/rf-ali-diario-004.test.ts",
             "status": "passou",
-            "tempo": "0.034875709",
+            "tempo": "0.137691292",
             "criterios": [
               "C05"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -28787,36 +28787,36 @@
             "nome": "RF-ALI-DIARIO-004 Registrar pelo leitor de código de barras > [RF-ALI-DIARIO-004] C03 Digitar o código: o produto abre em \"Quanto?\" na refeição e é registrado",
             "classe": "tests/rf-ali-codigo-de-barras.test.tsx",
             "status": "passou",
-            "tempo": "0.386767042",
+            "tempo": "0.617339708",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-004 Registrar pelo leitor de código de barras > [RF-ALI-DIARIO-004] C04 Produto não encontrado: cadastra com o código e volta para registrar na refeição",
             "classe": "tests/rf-ali-codigo-de-barras.test.tsx",
             "status": "passou",
-            "tempo": "0.165507458",
+            "tempo": "0.789597083",
             "criterios": [
               "C04"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-004 Registrar pelo leitor de código de barras > [RF-ALI-DIARIO-004] C05 Dependente com conta: código desconhecido explica que só um adulto cadastra",
             "classe": "tests/rf-ali-codigo-de-barras.test.tsx",
             "status": "passou",
-            "tempo": "0.039329041",
+            "tempo": "0.0879675",
             "criterios": [
               "C05"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -29597,24 +29597,24 @@
             "nome": "RF-ALI-DIARIO-005 Registrar uma receita da família > [RF-ALI-DIARIO-005] C01 Registrar porções de uma receita",
             "classe": "tests/rf-ali-diario-005.test.tsx",
             "status": "passou",
-            "tempo": "0.398217875",
+            "tempo": "1.10526",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-005 Registrar uma receita da família > [RF-ALI-DIARIO-005] C02 Receita na lista de busca, com adição rápida",
             "classe": "tests/rf-ali-diario-005.test.tsx",
             "status": "passou",
-            "tempo": "0.179234333",
+            "tempo": "0.409203875",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -30242,48 +30242,48 @@
             "nome": "RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio (\"Comi o planejado\") > [RF-ALI-DIARIO-006] C01 Comi o planejado: o jantar ganha a receita com a porção do cardápio e a marca \"do cardápio\"",
             "classe": "tests/rf-ali-diario-006.test.tsx",
             "status": "passou",
-            "tempo": "0.274782083",
+            "tempo": "0.938442625",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio (\"Comi o planejado\") > [RF-ALI-DIARIO-006] C02 Comi diferente: mudar a porção para 1 mantém a marca \"do cardápio\"",
             "classe": "tests/rf-ali-diario-006.test.tsx",
             "status": "passou",
-            "tempo": "0.08222275",
+            "tempo": "0.417919917",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio (\"Comi o planejado\") > [RF-ALI-DIARIO-006] C03 Sem cardápio para a refeição: o almoço não mostra \"Comi o planejado\"",
             "classe": "tests/rf-ali-diario-006.test.tsx",
             "status": "passou",
-            "tempo": "0.029560792",
+            "tempo": "0.055650375",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio (\"Comi o planejado\") > [RF-ALI-DIARIO-006] C04 Membro sem meta: o registro usa 1 porção",
             "classe": "tests/rf-ali-diario-006.test.tsx",
             "status": "passou",
-            "tempo": "0.056652416",
+            "tempo": "0.309352208",
             "criterios": [
               "C04"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -30988,36 +30988,36 @@
             "nome": "RF-ALI-DIARIO-007 Registrar calorias rápidas > [RF-ALI-DIARIO-007] C01 Calorias rápidas",
             "classe": "tests/rf-ali-diario-007.test.tsx",
             "status": "passou",
-            "tempo": "0.573829875",
+            "tempo": "1.09253325",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-007 Registrar calorias rápidas > [RF-ALI-DIARIO-007] C02 Com macros",
             "classe": "tests/rf-ali-diario-007.test.tsx",
             "status": "passou",
-            "tempo": "0.05936125",
+            "tempo": "0.322636542",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-007 Registrar calorias rápidas > [RF-ALI-DIARIO-007] C03 Valor fora do limite",
             "classe": "tests/rf-ali-diario-007.test.tsx",
             "status": "passou",
-            "tempo": "0.149676875",
+            "tempo": "0.14889625",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -31589,46 +31589,46 @@
             "nome": "RF-ALI-DIARIO-008 Editar e remover um registro > [RF-ALI-DIARIO-008] C01 Editar a quantidade",
             "classe": "tests/rf-ali-diario-008.test.tsx",
             "status": "passou",
-            "tempo": "0.314393458",
+            "tempo": "1.241064291",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-008 Editar e remover um registro > [RF-ALI-DIARIO-008] C02 Mover para outra refeição",
             "classe": "tests/rf-ali-diario-008.test.tsx",
             "status": "passou",
-            "tempo": "0.073186334",
+            "tempo": "0.327647541",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-008 Editar e remover um registro > [RF-ALI-DIARIO-008] C03 Remover",
             "classe": "tests/rf-ali-diario-008.test.tsx",
             "status": "passou",
-            "tempo": "0.205899958",
+            "tempo": "0.303235542",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-008 Editar e remover um registro > [RF-ALI-DIARIO-008] RN-ALI-DIARIO-019 sem conexão, o diário guardado fica à mostra com o aviso",
             "classe": "tests/rf-ali-diario-008.test.tsx",
             "status": "passou",
-            "tempo": "0.041040917",
+            "tempo": "0.124047834",
             "criterios": [],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -32299,36 +32299,36 @@
             "nome": "RF-ALI-DIARIO-009 Favoritos e recentes > [RF-ALI-DIARIO-009] C01 Marcar favorito",
             "classe": "tests/rf-ali-diario-009.test.ts",
             "status": "passou",
-            "tempo": "0.156007792",
+            "tempo": "0.904268833",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-009 Favoritos e recentes > [RF-ALI-DIARIO-009] C02 Recentes",
             "classe": "tests/rf-ali-diario-009.test.ts",
             "status": "passou",
-            "tempo": "0.013270875",
+            "tempo": "0.088605333",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-009 Favoritos e recentes > [RF-ALI-DIARIO-009] C03 Favoritos são de cada membro",
             "classe": "tests/rf-ali-diario-009.test.ts",
             "status": "passou",
-            "tempo": "0.013421542",
+            "tempo": "0.092169708",
             "criterios": [
               "C03"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -32337,36 +32337,36 @@
             "nome": "RF-ALI-DIARIO-009 Favoritos e recentes > [RF-ALI-DIARIO-009] C01 Marcar favorito",
             "classe": "tests/rf-ali-diario-009.test.tsx",
             "status": "passou",
-            "tempo": "0.353803333",
+            "tempo": "1.478199708",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-009 Favoritos e recentes > [RF-ALI-DIARIO-009] C02 Recentes",
             "classe": "tests/rf-ali-diario-009.test.tsx",
             "status": "passou",
-            "tempo": "0.029607584",
+            "tempo": "0.100553958",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-009 Favoritos e recentes > [RF-ALI-DIARIO-009] C03 Favoritos são de cada membro",
             "classe": "tests/rf-ali-diario-009.test.tsx",
             "status": "passou",
-            "tempo": "0.029003125",
+            "tempo": "0.126082125",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -33016,24 +33016,24 @@
             "nome": "RF-ALI-DIARIO-010 Copiar uma refeição de outro dia > [RF-ALI-DIARIO-010] C01 Copiar o café da manhã de ontem",
             "classe": "tests/rf-ali-diario-010.test.tsx",
             "status": "passou",
-            "tempo": "0.379213834",
+            "tempo": "1.087270541",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-010 Copiar uma refeição de outro dia > [RF-ALI-DIARIO-010] C02 Refeição de destino já tem itens",
             "classe": "tests/rf-ali-diario-010.test.tsx",
             "status": "passou",
-            "tempo": "0.155682917",
+            "tempo": "0.254411833",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -33600,48 +33600,48 @@
             "nome": "RF-ALI-DIARIO-011 Diário de outro membro (adulto e dependente) > [RF-ALI-DIARIO-011] C01 Responsável registra para o dependente",
             "classe": "tests/rf-ali-diario-011.test.ts",
             "status": "passou",
-            "tempo": "0.155538458",
+            "tempo": "0.506137083",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-011 Diário de outro membro (adulto e dependente) > [RF-ALI-DIARIO-011] C02 Adulto vê o diário de outro adulto",
             "classe": "tests/rf-ali-diario-011.test.ts",
             "status": "passou",
-            "tempo": "0.043224292",
+            "tempo": "0.0974565",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-011 Diário de outro membro (adulto e dependente) > [RF-ALI-DIARIO-011] C03 Dependente com conta vê só o próprio",
             "classe": "tests/rf-ali-diario-011.test.ts",
             "status": "passou",
-            "tempo": "0.047137333",
+            "tempo": "0.08613625",
             "criterios": [
               "C03"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-011 Diário de outro membro (adulto e dependente) > [RF-ALI-DIARIO-011] C04 Outro adulto da família",
             "classe": "tests/rf-ali-diario-011.test.ts",
             "status": "passou",
-            "tempo": "0.023245541",
+            "tempo": "0.106338625",
             "criterios": [
               "C04"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -33650,60 +33650,60 @@
             "nome": "RF-ALI-DIARIO-011 Diário de outro membro (adulto e dependente) > [RF-ALI-DIARIO-011] C01 Responsável registra para o dependente",
             "classe": "tests/rf-ali-diario-011.test.tsx",
             "status": "passou",
-            "tempo": "0.256608",
+            "tempo": "0.80106725",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-011 Diário de outro membro (adulto e dependente) > [RF-ALI-DIARIO-011] C01 O diário do dependente mostra quem registrou",
             "classe": "tests/rf-ali-diario-011.test.tsx",
             "status": "passou",
-            "tempo": "0.062654584",
+            "tempo": "0.155843417",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-011 Diário de outro membro (adulto e dependente) > [RF-ALI-DIARIO-011] C02 Adulto vê o diário de outro adulto",
             "classe": "tests/rf-ali-diario-011.test.tsx",
             "status": "passou",
-            "tempo": "0.060540875",
+            "tempo": "0.317885083",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-011 Diário de outro membro (adulto e dependente) > [RF-ALI-DIARIO-011] C03 Dependente com conta vê só o próprio",
             "classe": "tests/rf-ali-diario-011.test.tsx",
             "status": "passou",
-            "tempo": "0.025882875",
+            "tempo": "0.029560125",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-011 Diário de outro membro (adulto e dependente) > [RF-ALI-DIARIO-011] C04 Outro adulto da família",
             "classe": "tests/rf-ali-diario-011.test.tsx",
             "status": "passou",
-            "tempo": "0.085276542",
+            "tempo": "0.254107042",
             "criterios": [
               "C04"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -34448,24 +34448,24 @@
             "nome": "RF-ALI-DIARIO-012 Nutrientes do dia > [RF-ALI-DIARIO-012] C01 Nutrientes somados",
             "classe": "tests/rf-ali-diario-012.test.ts",
             "status": "passou",
-            "tempo": "0.282291292",
+            "tempo": "0.33118075",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-012 Nutrientes do dia > [RF-ALI-DIARIO-012] C02 Nutriente com dado parcial",
             "classe": "tests/rf-ali-diario-012.test.ts",
             "status": "passou",
-            "tempo": "0.0200215",
+            "tempo": "0.01146175",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -34474,36 +34474,36 @@
             "nome": "RF-ALI-DIARIO-012 Nutrientes do dia > [RF-ALI-DIARIO-012] C01 Nutrientes somados",
             "classe": "tests/rf-ali-diario-012.test.tsx",
             "status": "passou",
-            "tempo": "0.318235167",
+            "tempo": "0.185143417",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-012 Nutrientes do dia > [RF-ALI-DIARIO-012] C02 Nutriente com dado parcial",
             "classe": "tests/rf-ali-diario-012.test.tsx",
             "status": "passou",
-            "tempo": "0.021921708",
+            "tempo": "0.0241525",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-012 Nutrientes do dia > [RF-ALI-DIARIO-012] C02 Nutriente com dado parcial: a nota conta os itens de cada nutriente, no singular ou no plural (DIV-199)",
             "classe": "tests/rf-ali-diario-012.test.tsx",
             "status": "passou",
-            "tempo": "0.000588167",
+            "tempo": "0.000544916",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -34954,36 +34954,36 @@
             "nome": "RF-ALI-DIARIO-013 Faixa recomendada por refeição > [RF-ALI-DIARIO-013] C01 Faixa no jantar",
             "classe": "tests/rf-ali-diario-013.test.ts",
             "status": "passou",
-            "tempo": "0.263532292",
+            "tempo": "0.3062415",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-013 Faixa recomendada por refeição > [RF-ALI-DIARIO-013] C02 Lanche da noite desligado",
             "classe": "tests/rf-ali-diario-013.test.ts",
             "status": "passou",
-            "tempo": "0.047251458",
+            "tempo": "0.065560916",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-013 Faixa recomendada por refeição > [RF-ALI-DIARIO-013] C03 Sem meta de calorias",
             "classe": "tests/rf-ali-diario-013.test.ts",
             "status": "passou",
-            "tempo": "0.161821625",
+            "tempo": "0.021475375",
             "criterios": [
               "C03"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -34992,36 +34992,36 @@
             "nome": "RF-ALI-DIARIO-013 Faixa recomendada de calorias por refeição > [RF-ALI-DIARIO-013] C01 Faixa no jantar",
             "classe": "tests/rf-ali-diario-013.test.tsx",
             "status": "passou",
-            "tempo": "0.369735708",
+            "tempo": "0.416991792",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-013 Faixa recomendada de calorias por refeição > [RF-ALI-DIARIO-013] C02 Lanche da noite desligado",
             "classe": "tests/rf-ali-diario-013.test.tsx",
             "status": "passou",
-            "tempo": "0.052123167",
+            "tempo": "0.223080625",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-013 Faixa recomendada de calorias por refeição > [RF-ALI-DIARIO-013] C03 Sem meta de calorias",
             "classe": "tests/rf-ali-diario-013.test.tsx",
             "status": "passou",
-            "tempo": "0.088433292",
+            "tempo": "0.188370959",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -35645,48 +35645,48 @@
             "nome": "RF-ALI-DIARIO-014 Resumo do dia > [RF-ALI-DIARIO-014] C01 Resumo com meta",
             "classe": "tests/rf-ali-diario-014.test.ts",
             "status": "passou",
-            "tempo": "0.162544875",
+            "tempo": "0.51964225",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-014 Resumo do dia > [RF-ALI-DIARIO-014] C03 Acima da meta",
             "classe": "tests/rf-ali-diario-014.test.ts",
             "status": "passou",
-            "tempo": "0.016387834",
+            "tempo": "0.110829209",
             "criterios": [
               "C03"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-014 Resumo do dia > [RF-ALI-DIARIO-014] C04 Sem meta",
             "classe": "tests/rf-ali-diario-014.test.ts",
             "status": "passou",
-            "tempo": "0.023463916",
+            "tempo": "0.179892333",
             "criterios": [
               "C04"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-014 Resumo do dia > [RF-ALI-DIARIO-014] C05 Resumo compacto ao adicionar",
             "classe": "tests/rf-ali-diario-014.test.ts",
             "status": "passou",
-            "tempo": "0.029189208",
+            "tempo": "0.041310083",
             "criterios": [
               "C05"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -35695,60 +35695,60 @@
             "nome": "RF-ALI-DIARIO-014 Resumo do dia: consumido, restante e por macro > [RF-ALI-DIARIO-014] C01 Resumo com meta",
             "classe": "tests/rf-ali-diario-014.test.tsx",
             "status": "passou",
-            "tempo": "0.301472667",
+            "tempo": "0.622016083",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-014 Resumo do dia: consumido, restante e por macro > [RF-ALI-DIARIO-014] C02 Ajustar a meta pelo resumo",
             "classe": "tests/rf-ali-diario-014.test.tsx",
             "status": "passou",
-            "tempo": "0.055241458",
+            "tempo": "0.373183458",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-014 Resumo do dia: consumido, restante e por macro > [RF-ALI-DIARIO-014] C03 Acima da meta",
             "classe": "tests/rf-ali-diario-014.test.tsx",
             "status": "passou",
-            "tempo": "0.024020209",
+            "tempo": "0.183462708",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-014 Resumo do dia: consumido, restante e por macro > [RF-ALI-DIARIO-014] C04 Sem meta",
             "classe": "tests/rf-ali-diario-014.test.tsx",
             "status": "passou",
-            "tempo": "0.022333375",
+            "tempo": "0.042068917",
             "criterios": [
               "C04"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-014 Resumo do dia: consumido, restante e por macro > [RF-ALI-DIARIO-014] C05 Resumo compacto ao adicionar",
             "classe": "tests/rf-ali-diario-014.test.tsx",
             "status": "passou",
-            "tempo": "0.2063295",
+            "tempo": "0.181576833",
             "criterios": [
               "C05"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -36701,36 +36701,36 @@
             "nome": "RF-ALI-DIARIO-015 Adicionar pelo botão principal, escolhendo a refeição > [RF-ALI-DIARIO-015] C01 Escolher a refeição",
             "classe": "tests/rf-ali-diario-015.test.tsx",
             "status": "passou",
-            "tempo": "0.369129625",
+            "tempo": "1.041264166",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-015 Adicionar pelo botão principal, escolhendo a refeição > [RF-ALI-DIARIO-015] C02 Lanche da noite desligado",
             "classe": "tests/rf-ali-diario-015.test.tsx",
             "status": "passou",
-            "tempo": "0.075920958",
+            "tempo": "0.201342042",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-015 Adicionar pelo botão principal, escolhendo a refeição > [RF-ALI-DIARIO-015] C03 Exercício",
             "classe": "tests/rf-ali-diario-015.test.tsx",
             "status": "passou",
-            "tempo": "0.034808625",
+            "tempo": "0.184728292",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -37302,24 +37302,24 @@
             "nome": "RF-ALI-DIARIO-016 Detalhe da refeição > [RF-ALI-DIARIO-016] C01 Refeição abaixo da faixa",
             "classe": "tests/rf-ali-diario-016.test.ts",
             "status": "passou",
-            "tempo": "0.2006245",
+            "tempo": "0.433677958",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-016 Detalhe da refeição > [RF-ALI-DIARIO-016] C03 Sem meta de calorias",
             "classe": "tests/rf-ali-diario-016.test.ts",
             "status": "passou",
-            "tempo": "0.034141333",
+            "tempo": "0.173090125",
             "criterios": [
               "C03"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -37328,36 +37328,36 @@
             "nome": "RF-ALI-DIARIO-016 Detalhe da refeição registrada > [RF-ALI-DIARIO-016] C01 Refeição abaixo da faixa",
             "classe": "tests/rf-ali-diario-016.test.tsx",
             "status": "passou",
-            "tempo": "0.453628875",
+            "tempo": "0.336414042",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-016 Detalhe da refeição registrada > [RF-ALI-DIARIO-016] C02 Ajustar a refeição",
             "classe": "tests/rf-ali-diario-016.test.tsx",
             "status": "passou",
-            "tempo": "0.10650075",
+            "tempo": "0.062676042",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-016 Detalhe da refeição registrada > [RF-ALI-DIARIO-016] C03 Sem meta de calorias",
             "classe": "tests/rf-ali-diario-016.test.tsx",
             "status": "passou",
-            "tempo": "0.022740458",
+            "tempo": "0.023681833",
             "criterios": [
               "C03"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -38050,24 +38050,24 @@
             "nome": "RF-ALI-DIARIO-017 Adicionar vários alimentos de uma vez > [RF-ALI-DIARIO-017] C01 Juntar e registrar",
             "classe": "tests/rf-ali-diario-017.test.tsx",
             "status": "passou",
-            "tempo": "0.410479208",
+            "tempo": "0.966963084",
             "criterios": [
               "C01"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-DIARIO-017 Adicionar vários alimentos de uma vez > [RF-ALI-DIARIO-017] C02 Desistir",
             "classe": "tests/rf-ali-diario-017.test.tsx",
             "status": "passou",
-            "tempo": "0.21233075",
+            "tempo": "0.260562125",
             "criterios": [
               "C02"
             ],
             "suite": "foods",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ]
@@ -38610,24 +38610,24 @@
             "nome": "RF-ALI-CARDAPIO-001 Ver o cardápio da semana > [RF-ALI-CARDAPIO-001] C01 Ver um dia",
             "classe": "tests/rf-ali-cardapio-001.test.ts",
             "status": "passou",
-            "tempo": "0.135145625",
+            "tempo": "0.482483041",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-CARDAPIO-001 Ver o cardápio da semana > [RF-ALI-CARDAPIO-001] C02 Semana sem cardápio",
             "classe": "tests/rf-ali-cardapio-001.test.ts",
             "status": "passou",
-            "tempo": "0.085059334",
+            "tempo": "0.023209792",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -39836,36 +39836,36 @@
             "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C01 Cobertura do dia",
             "classe": "tests/rf-ali-cardapio-003.test.ts",
             "status": "passou",
-            "tempo": "0.109922417",
+            "tempo": "0.369333",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C02 Valores da meta não aparecem",
             "classe": "tests/rf-ali-cardapio-003.test.ts",
             "status": "passou",
-            "tempo": "0.104045375",
+            "tempo": "0.133121542",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C03 Membro sem meta",
             "classe": "tests/rf-ali-cardapio-003.test.ts",
             "status": "passou",
-            "tempo": "0.058989291",
+            "tempo": "0.063492666",
             "criterios": [
               "C03"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -42146,24 +42146,24 @@
             "nome": "RF-ALI-CARDAPIO-008 Navegar entre semanas e consultar semanas passadas > [RF-ALI-CARDAPIO-008] C01 Navegação",
             "classe": "tests/rf-ali-cardapio-008.test.ts",
             "status": "passou",
-            "tempo": "0.196612959",
+            "tempo": "0.403381167",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-CARDAPIO-008 Navegar entre semanas e consultar semanas passadas > [RF-ALI-CARDAPIO-008] C02 Semana passada",
             "classe": "tests/rf-ali-cardapio-008.test.ts",
             "status": "passou",
-            "tempo": "0.033209416",
+            "tempo": "0.126373417",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -44059,24 +44059,24 @@
             "nome": "RF-ALI-CARDAPIO-011 Consultar o cardápio de hoje > [RF-ALI-CARDAPIO-011] C01 Hoje",
             "classe": "tests/rf-ali-cardapio-011.test.ts",
             "status": "passou",
-            "tempo": "0.140267584",
+            "tempo": "0.351572791",
             "criterios": [
               "C01"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           },
           {
             "nome": "RF-ALI-CARDAPIO-011 Consultar o cardápio de hoje > [RF-ALI-CARDAPIO-011] C02 Cardápio em rascunho",
             "classe": "tests/rf-ali-cardapio-011.test.ts",
             "status": "passou",
-            "tempo": "0.087475458",
+            "tempo": "0.220786375",
             "criterios": [
               "C02"
             ],
             "suite": "query-side",
-            "sha": "4cda653d2",
+            "sha": "ac516b3d0",
             "sha_publicado": ""
           }
         ],
@@ -44593,12 +44593,12 @@
       "componente": "servico-alimentacao",
       "nome": "query-side",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/servico-alimentacao__query-side.xml",
-      "passou": 145,
+      "passou": 144,
       "falhou": 0,
       "pulou": 0,
-      "total": 145,
-      "sha": "4cda653d2",
-      "data": "2026-12-19T07:41:32",
+      "total": 144,
+      "sha": "ac516b3d0",
+      "data": "2026-12-19T08:00:47",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/feedbacks-02/06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/servico-alimentacao__query-side.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -44607,12 +44607,12 @@
       "componente": "web-app",
       "nome": "foods",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/web-app__foods.xml",
-      "passou": 157,
+      "passou": 158,
       "falhou": 0,
       "pulou": 0,
-      "total": 157,
-      "sha": "4cda653d2",
-      "data": "2026-12-19T07:41:39",
+      "total": 158,
+      "sha": "ac516b3d0",
+      "data": "2026-12-19T08:00:41",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/feedbacks-02/06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/web-app__foods.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -78349,8 +78349,8 @@
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 79133)",
-      "sha": "4cda653d2",
-      "capturado_em": "2026-12-19T07:42:29",
+      "sha": "ac516b3d0",
+      "capturado_em": "2026-12-19T08:02:09",
       "origem": "playwright"
     },
     {
@@ -78373,8 +78373,8 @@
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 79133)",
-      "sha": "4cda653d2",
-      "capturado_em": "2026-12-19T07:42:36",
+      "sha": "ac516b3d0",
+      "capturado_em": "2026-12-19T08:02:15",
       "origem": "playwright"
     },
     {
@@ -78397,8 +78397,8 @@
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 79133)",
-      "sha": "4cda653d2",
-      "capturado_em": "2026-12-19T07:42:40",
+      "sha": "ac516b3d0",
+      "capturado_em": "2026-12-19T08:02:18",
       "origem": "playwright"
     },
     {
@@ -78421,8 +78421,8 @@
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 79133)",
-      "sha": "4cda653d2",
-      "capturado_em": "2026-12-19T07:42:32",
+      "sha": "ac516b3d0",
+      "capturado_em": "2026-12-19T08:02:12",
       "origem": "playwright"
     },
     {
@@ -79071,8 +79071,8 @@
       "descricao": "Meta sugerida pelo objetivo de peso",
       "roteiro": "meta-nutricional-sugerida",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 79133)",
-      "sha": "4cda653d2",
-      "capturado_em": "2026-12-19T07:42:08",
+      "sha": "ac516b3d0",
+      "capturado_em": "2026-12-19T08:01:59",
       "origem": "playwright"
     },
     {
@@ -79097,8 +79097,8 @@
       "descricao": "Meta sugerida pelo objetivo de peso",
       "roteiro": "meta-nutricional-sugerida",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 79133)",
-      "sha": "4cda653d2",
-      "capturado_em": "2026-12-19T07:42:14",
+      "sha": "ac516b3d0",
+      "capturado_em": "2026-12-19T08:02:04",
       "origem": "playwright"
     },
     {
@@ -79123,8 +79123,8 @@
       "descricao": "Meta sugerida pelo objetivo de peso",
       "roteiro": "meta-nutricional-sugerida",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 79133)",
-      "sha": "4cda653d2",
-      "capturado_em": "2026-12-19T07:42:16",
+      "sha": "ac516b3d0",
+      "capturado_em": "2026-12-19T08:02:06",
       "origem": "playwright"
     },
     {
@@ -79149,8 +79149,8 @@
       "descricao": "Meta sugerida pelo objetivo de peso",
       "roteiro": "meta-nutricional-sugerida",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 79133)",
-      "sha": "4cda653d2",
-      "capturado_em": "2026-12-19T07:42:10",
+      "sha": "ac516b3d0",
+      "capturado_em": "2026-12-19T08:02:01",
       "origem": "playwright"
     },
     {
@@ -80471,7 +80471,7 @@
     "modulo": "02-alimentacao",
     "limiar": 0.95,
     "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-    "atualizado": "2026-12-19T12:44:25",
+    "atualizado": "2026-12-19T13:02:29",
     "comparacoes": [
       {
         "arquivo": "and-adicionar-alimento-aviso-compact-escuro-nativo.png",
@@ -126604,8 +126604,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4cda653d2",
-        "comparado_em": "2026-12-19T12:43:43"
+        "sha": "ac516b3d0",
+        "comparado_em": "2026-12-19T13:02:20"
       },
       {
         "arquivo": "web-meta-nutricional-dependente-expanded.png",
@@ -126627,8 +126627,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4cda653d2",
-        "comparado_em": "2026-12-19T12:43:44"
+        "sha": "ac516b3d0",
+        "comparado_em": "2026-12-19T13:02:21"
       },
       {
         "arquivo": "web-meta-nutricional-dependente-large.png",
@@ -126650,8 +126650,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4cda653d2",
-        "comparado_em": "2026-12-19T12:43:46"
+        "sha": "ac516b3d0",
+        "comparado_em": "2026-12-19T13:02:23"
       },
       {
         "arquivo": "web-meta-nutricional-dependente-medium.png",
@@ -126673,8 +126673,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4cda653d2",
-        "comparado_em": "2026-12-19T12:43:47"
+        "sha": "ac516b3d0",
+        "comparado_em": "2026-12-19T13:02:24"
       },
       {
         "arquivo": "web-meta-nutricional-dependente-propria-compact.png",
@@ -127340,8 +127340,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4cda653d2",
-        "comparado_em": "2026-12-19T12:44:17"
+        "sha": "ac516b3d0",
+        "comparado_em": "2026-12-19T13:02:25"
       },
       {
         "arquivo": "web-meta-nutricional-sugerida-expanded.png",
@@ -127363,8 +127363,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4cda653d2",
-        "comparado_em": "2026-12-19T12:44:18"
+        "sha": "ac516b3d0",
+        "comparado_em": "2026-12-19T13:02:26"
       },
       {
         "arquivo": "web-meta-nutricional-sugerida-large.png",
@@ -127386,8 +127386,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4cda653d2",
-        "comparado_em": "2026-12-19T12:44:19"
+        "sha": "ac516b3d0",
+        "comparado_em": "2026-12-19T13:02:27"
       },
       {
         "arquivo": "web-meta-nutricional-sugerida-medium.png",
@@ -127409,8 +127409,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4cda653d2",
-        "comparado_em": "2026-12-19T12:44:20"
+        "sha": "ac516b3d0",
+        "comparado_em": "2026-12-19T13:02:29"
       },
       {
         "arquivo": "web-meta-nutricional-ver-compact.png",
@@ -128812,7 +128812,7 @@
       "id": "02/macros-por-membro",
       "completos": 0,
       "total": 12,
-      "faltam": 624
+      "faltam": 637
     },
     {
       "id": "02/preferencias-e-restricoes",
