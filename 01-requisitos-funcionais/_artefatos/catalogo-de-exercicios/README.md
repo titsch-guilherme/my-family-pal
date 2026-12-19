@@ -54,6 +54,7 @@ Versão `2026-12-19`, feedbacks FB-EXR-03 e FB-EXR-04 da primeira rodada. A font
 
 - **1.414 exercícios:** os 887 de antes e **527 novos**, as linhas do CSV com origem "novo do CSV". Nome em pt-BR e en-US e equipamento vêm do CSV; músculos, tipo de registro, sinônimos e passos nos dois idiomas foram escritos pelo Claude e ficam em [`novos-do-csv.json`](../../../codigo/ferramentas-de-carga/exercicios/novos-do-csv.json). Eles têm `source: per-side-catalogo.csv` e não têm `translation`.
 - **`perSide`** em todos, da coluna `per_side` do CSV: **484** exercícios unilaterais (245 de antes e 239 novos) mostram o rótulo "por lado" (`RN-SAU-EXERCICIO-002`). O gerador recusa o catálogo se o CSV e o catálogo não tiverem os mesmos ids.
+- Decisões da r27 (DEC-646): das cópias com o mesmo nome, a nova fica `inactive` (9 ids, em `inativos_por_duplicata` de `novos-do-csv.json`); `side-bridge` e `side-jackknife` voltam a `active` com passos escritos em [`reativados.json`](../../../codigo/ferramentas-de-carga/exercicios/reativados.json). Ficam 1.395 ativos.
 - Mudança feita pelo gerador (`gerar.ts --so-revisao --versao 2026-12-19`); os apps levam a cópia nova.
 
 ## Regras do artefato

@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
   "rodada": "2026-12-18-r27",
-  "gerado_em": "2026-12-18T19:15:36",
+  "gerado_em": "2026-12-18T19:23:05",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -679,7 +679,7 @@
       "tipo": "ART",
       "id": "ART-EXERCICIOS",
       "titulo": "Catálogo base de exercícios",
-      "hash": "cfda401c2fdce7cd",
+      "hash": "6d15551e8a44f33c",
       "status_doc": "aprovado",
       "resolvido": ""
     },

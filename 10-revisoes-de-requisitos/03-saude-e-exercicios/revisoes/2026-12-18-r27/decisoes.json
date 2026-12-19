@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-18-r27",
+  "gerado_em": "2026-12-18T19:23:05",
+  "exportado_em": "2026-12-19T00:21:16Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado por mensagem na thread do projeto em 2026-12-19 00:21 UTC (\"Aprivado\"), em resposta ao pedido de aprovação com três recomendações, aplicadas antes desta rodada: inativar as cópias novas de 8 nomes repetidos, \"por lado\" só na biblioteca, reativar side-bridge e side-jackknife (DEC-646).",
+  "itens": {
+    "CAP:exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a865ef9b8d9fa6a2",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXERCICIO",
+      "titulo": "exercicios"
+    },
+    "ART:catalogo-de-exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6d15551e8a44f33c",
+      "tipo": "ART",
+      "id": "ART-EXERCICIOS",
+      "titulo": "Catálogo base de exercícios"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f793a69850d86457",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "TELA:saude-e-exercicios/BibliotecaExercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1a1d8ab3403942e1",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/BibliotecaExercicios",
+      "titulo": "Biblioteca de exercícios"
+    }
+  }
+}

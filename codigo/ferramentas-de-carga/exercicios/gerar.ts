@@ -12,6 +12,7 @@
 //   - no images (SAU-P-17): `illustration` stays null;
 //   - the exercises of per-side-catalogo.csv marked "novo do CSV" (FB-EXR-04) come from novos-do-csv.json, after the
 //     generated ones, with `source: per-side-catalogo.csv`;
+//   - reativados.json turns back on inactive exercises the review kept, with their steps;
 //   - `perSide` (FB-EXR-03) comes from the per_side column of per-side-catalogo.csv, which must list every exercise.
 // It also writes manifesto.json and relatorio.md next to it. Run on the Mac of whoever prepares the load:
 //
@@ -322,6 +323,13 @@ if (import.meta.main) {
         .map(strip) as unknown as GeneratedExercise[]);
   checkReview(base, review);
   const generated = base.map((e) => applyReview(e, review));
+  // Inactive exercises the module 03 review turned back on (r27), with the steps the source lacks.
+  const revived = (JSON.parse(readFileSync(join(here, 'reativados.json'), 'utf8')) as { exercicios: Record<string, { steps: GeneratedExercise['steps'] }> }).exercicios;
+  for (const [id, r] of Object.entries(revived)) {
+    const i = generated.findIndex((e) => e.id === id);
+    if (i < 0) throw new Error(`reativados.json: ${id} is not a generated exercise`);
+    generated[i] = { ...generated[i]!, status: 'active', steps: r.steps };
+  }
   const added = readAdded(here);
   const perSide = readPerSide(here);
   const all = [...curated, ...(generated as unknown as Record<string, unknown>[]), ...added];

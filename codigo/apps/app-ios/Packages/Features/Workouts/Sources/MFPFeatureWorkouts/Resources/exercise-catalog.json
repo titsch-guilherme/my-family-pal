@@ -28172,7 +28172,7 @@
     },
     {
       "id": "side-bridge",
-      "status": "inactive",
+      "status": "active",
       "name": {
         "pt-BR": "Prancha lateral",
         "en-US": "Side Bridge"
@@ -28193,8 +28193,16 @@
       "equipment": "bodyweight",
       "logType": "duration",
       "steps": {
-        "pt-BR": [],
-        "en-US": []
+        "pt-BR": [
+          "Deite de lado com as pernas estendidas e apoie o antebraço no chão, com o cotovelo embaixo do ombro.",
+          "Levante o quadril até o corpo formar uma linha reta da cabeça aos pés, com o abdômen contraído.",
+          "Segure a posição pelo tempo da série sem deixar o quadril cair e repita do outro lado."
+        ],
+        "en-US": [
+          "Lie on your side with your legs straight and rest your forearm on the floor, elbow under your shoulder.",
+          "Lift your hips until your body forms a straight line from head to feet, keeping your abs tight.",
+          "Hold the position for the set time without letting your hips drop, then repeat on the other side."
+        ]
       },
       "illustration": null,
       "translation": "reviewed",
@@ -28243,7 +28251,7 @@
     },
     {
       "id": "side-jackknife",
-      "status": "inactive",
+      "status": "active",
       "name": {
         "pt-BR": "Abdominal canivete lateral",
         "en-US": "Side Jackknife"
@@ -28262,8 +28270,16 @@
       "equipment": "bodyweight",
       "logType": "reps",
       "steps": {
-        "pt-BR": [],
-        "en-US": []
+        "pt-BR": [
+          "Deite de lado com as pernas estendidas e o braço de baixo apoiado à frente do corpo; ponha a outra mão atrás da cabeça.",
+          "Eleve as pernas e o tronco ao mesmo tempo, aproximando o cotovelo de cima do quadril.",
+          "Volte devagar à posição inicial, faça as repetições e troque de lado."
+        ],
+        "en-US": [
+          "Lie on your side with your legs straight and your lower arm on the floor in front of you; put your other hand behind your head.",
+          "Raise your legs and torso at the same time, bringing your top elbow toward your hip.",
+          "Lower slowly to the start, complete the reps and switch sides."
+        ]
       },
       "illustration": null,
       "translation": "reviewed",
@@ -39108,7 +39124,7 @@
     },
     {
       "id": "one-arm-dumbbell-lateral-raise",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Elevação lateral unilateral com halter",
         "en-US": "One-arm dumbbell lateral raise"
@@ -39722,7 +39738,7 @@
     },
     {
       "id": "ez-bar-french-press",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Tríceps francês com barra W",
         "en-US": "EZ-bar French press"
@@ -40216,7 +40232,7 @@
     },
     {
       "id": "alternating-dumbbell-tricep-kickback",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Coice de tríceps alternado com halteres",
         "en-US": "Alternating dumbbell triceps kickback"
@@ -45115,7 +45131,7 @@
     },
     {
       "id": "prone-back-extension",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Extensão lombar no chão",
         "en-US": "Prone back extension"
@@ -49076,7 +49092,7 @@
     },
     {
       "id": "smith-machine-wide-grip-decline-bench-press",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Supino declinado no Smith com pegada aberta",
         "en-US": "Smith machine wide-grip decline bench press"
@@ -51763,7 +51779,7 @@
     },
     {
       "id": "reverse-grip-barbell-triceps-extension",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Tríceps testa com barra e pegada supinada",
         "en-US": "Barbell reverse-grip triceps extension"
@@ -52131,7 +52147,7 @@
     },
     {
       "id": "supine-leg-slide",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Deslizamento de perna deitado",
         "en-US": "Supine leg slide"
@@ -52876,7 +52892,7 @@
     },
     {
       "id": "reverse-grip-barbell-lying-triceps-extension",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Tríceps testa com barra e pegada supinada",
         "en-US": "Reverse-grip barbell lying triceps extension"
@@ -54203,7 +54219,7 @@
     },
     {
       "id": "pilates-hundred",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Cem do pilates",
         "en-US": "Pilates hundred"

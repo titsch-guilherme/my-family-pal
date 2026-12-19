@@ -2233,7 +2233,7 @@
     },
     {
       "id": "one-arm-dumbbell-lateral-raise",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Elevação lateral unilateral com halter",
         "en-US": "One-arm dumbbell lateral raise"
@@ -2817,7 +2817,7 @@
     },
     {
       "id": "ez-bar-french-press",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Tríceps francês com barra W",
         "en-US": "EZ-bar French press"
@@ -3287,7 +3287,7 @@
     },
     {
       "id": "alternating-dumbbell-tricep-kickback",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Coice de tríceps alternado com halteres",
         "en-US": "Alternating dumbbell triceps kickback"
@@ -7950,7 +7950,7 @@
     },
     {
       "id": "prone-back-extension",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Extensão lombar no chão",
         "en-US": "Prone back extension"
@@ -11719,7 +11719,7 @@
     },
     {
       "id": "smith-machine-wide-grip-decline-bench-press",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Supino declinado no Smith com pegada aberta",
         "en-US": "Smith machine wide-grip decline bench press"
@@ -14276,7 +14276,7 @@
     },
     {
       "id": "reverse-grip-barbell-triceps-extension",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Tríceps testa com barra e pegada supinada",
         "en-US": "Barbell reverse-grip triceps extension"
@@ -14626,7 +14626,7 @@
     },
     {
       "id": "supine-leg-slide",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Deslizamento de perna deitado",
         "en-US": "Supine leg slide"
@@ -15335,7 +15335,7 @@
     },
     {
       "id": "reverse-grip-barbell-lying-triceps-extension",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Tríceps testa com barra e pegada supinada",
         "en-US": "Reverse-grip barbell lying triceps extension"
@@ -16598,7 +16598,7 @@
     },
     {
       "id": "pilates-hundred",
-      "status": "active",
+      "status": "inactive",
       "name": {
         "pt-BR": "Cem do pilates",
         "en-US": "Pilates hundred"
@@ -20853,5 +20853,16 @@
       },
       "illustration": null
     }
-  ]
+  ],
+  "inativos_por_duplicata": {
+    "smith-machine-wide-grip-decline-bench-press": "mesmo exercício que decline-smith-press (rodada r27)",
+    "prone-back-extension": "mesmo exercício que lower-back-curl (rodada r27)",
+    "one-arm-dumbbell-lateral-raise": "mesmo exercício que one-arm-side-laterals (rodada r27)",
+    "ez-bar-french-press": "mesmo exercício que ez-bar-overhead-triceps-extension (rodada r27)",
+    "reverse-grip-barbell-triceps-extension": "mesmo exercício que reverse-grip-barbell-skull-crusher (rodada r27)",
+    "reverse-grip-barbell-lying-triceps-extension": "mesmo exercício que reverse-grip-barbell-skull-crusher (rodada r27)",
+    "alternating-dumbbell-tricep-kickback": "mesmo exercício que alternating-dumbbell-triceps-kickback (rodada r27)",
+    "pilates-hundred": "mesmo exercício que hundreds (rodada r27)",
+    "supine-leg-slide": "mesmo exercício que leg-slide (rodada r27)"
+  }
 }

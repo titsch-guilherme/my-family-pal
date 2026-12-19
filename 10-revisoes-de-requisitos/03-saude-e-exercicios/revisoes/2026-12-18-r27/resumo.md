@@ -1,4 +1,30 @@
-# Rodada r27 do módulo 03: catálogo do CSV e "por lado" (FB-EXR-03 e FB-EXR-04)
+---
+id: REV-SAU-2026-12-18-r27
+status: registrado
+deriva_de: [10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-18-r27/decisoes.json]
+afeta: [01-requisitos-funcionais/03-saude-e-exercicios]
+atualizado: 2026-12-18
+---
+
+# Rodada 2026-12-18-r27 — 03-saude-e-exercicios
+
+Revisor: **Guilherme** · exportado em 2026-12-19T00:21:16Z · registrado em 2026-12-18T19:23:23
+
+Resultado: **4 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 4 itens.
+
+> Aprovado por mensagem na thread do projeto em 2026-12-19 00:21 UTC ("Aprivado"), em resposta ao pedido de aprovação com três recomendações, aplicadas antes desta rodada: inativar as cópias novas de 8 nomes repetidos, "por lado" só na biblioteca, reativar side-bridge e side-jackknife (DEC-646).
+
+## Aprovados
+
+| Tipo | Item | Título | Feedback |
+|---|---|---|---|
+| Capacidade | CAP-SAU-EXERCICIO | exercicios | — |
+| Artefato | ART-EXERCICIOS | Catálogo base de exercícios | — |
+| Artefato | ART-TEXTOS | Catálogo de textos dos apps | — |
+| Tela | saude-e-exercicios/BibliotecaExercicios | Biblioteca de exercícios | — |
+
+
+## O que a rodada trouxe
 
 Pedido do Guilherme em 2026-12-19: usar só o `per-side-catalogo.csv`, colocar os 527 novos e completar o que falta.
 
@@ -9,7 +35,7 @@ Pedido do Guilherme em 2026-12-19: usar só o `per-side-catalogo.csv`, colocar o
 3. **Capacidade exercícios:** a `RN-SAU-EXERCICIO-002` ganha o rótulo "por lado".
 4. **Tela BibliotecaExercicios:** as linhas de exercício unilateral terminam com "· por lado" (13 linhas nos estados lista, inglês, filtro e trocar). A consistência do protótipo não achou bloqueio.
 
-## Para você decidir junto (recomendação primeiro)
+## Decisões (aplicadas antes do registro, DEC-646)
 
 - **Oito nomes repetidos** entre exercícios ativos, quase todos linhas do CSV que são o mesmo exercício com outra grafia. **Recomendo inativar a cópia nova** (o id fica, some da busca):
   - Supino declinado no Smith com pegada aberta: `decline-smith-press` (antigo) e `smith-machine-wide-grip-decline-bench-press` (novo).
