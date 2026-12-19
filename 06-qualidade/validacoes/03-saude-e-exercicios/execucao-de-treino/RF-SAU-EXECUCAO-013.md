@@ -90,8 +90,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-19 | `5cd996321` | Local (JVM, Gradle) | passou | branch claude/modulo-03-unidades; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
-| E2 | 2026-12-19 | `39aa33f38` | Local (Vitest) | passou | branch claude/modulo-03-unidades: testes da camada unitária do web; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
+| E1 | 2026-12-19 | `5cd996321` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#375 |
+| E2 | 2026-12-19 | `39aa33f38` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#375 |
 
 ## 3. RNF verificados junto
 
