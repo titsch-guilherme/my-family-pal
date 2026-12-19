@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "fd9715169",
-  "base": "7ceb0a75b6de8ca8f3b5c43eda4d626df6e76dc6",
-  "gerado_em": "2026-12-18T12:36:26",
+  "sha": "5b44ab5f7",
+  "base": "5b44ab5f7acf02aff280e4e89f5a03d463b7b7bb",
+  "gerado_em": "2026-12-18T17:27:20",
   "telas": {
     "AdicionarAlimento": {
       "hash": "aaba54c156d7bf5a",
@@ -70,14 +70,7 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "detalheBase": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ]
-      }
+      "mudou": {}
     },
     "Cardapio": {
       "hash": "c78ff9f353593f29",
@@ -145,89 +138,10 @@
           "estados_diferentes": 2
         }
       },
-      "mudou": {
-        "hoje": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "menuAdd": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "refeicao": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ],
-        "itemAcoes": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "removido": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "comiPlanejado": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ],
-        "copiarRefeicao": [
-          "expanded",
-          "large",
-          "medium",
-          "compact"
-        ],
-        "copiado": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "ontem": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ],
-        "futuro": [
-          "medium",
-          "expanded",
-          "compact",
-          "large"
-        ],
-        "semConexao": [
-          "large",
-          "expanded",
-          "medium",
-          "compact"
-        ],
-        "maisAcoes": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "vazio": [
-          "large",
-          "compact",
-          "medium",
-          "expanded"
-        ]
-      }
+      "mudou": {}
     },
     "MetaNutricional": {
-      "hash": "da90120bae3ebd22",
+      "hash": "2b2841affc7021c5",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -259,19 +173,7 @@
         }
       },
       "mudou": {
-        "gramas": [
-          "large",
-          "medium",
-          "compact",
-          "expanded"
-        ],
-        "percentual": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "dependente": [
+        "sugerida": [
           "medium",
           "compact",
           "expanded",
@@ -349,61 +251,6 @@
     }
   },
   "escopo": {
-    "Alimentos": {
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-003",
-        "RF-ALI-ALIMENTO-004",
-        "RF-ALI-ALIMENTO-005",
-        "RF-ALI-ALIMENTO-006",
-        "RF-ALI-ALIMENTO-007",
-        "RF-ALI-ALIMENTO-009",
-        "RF-ALI-ALIMENTO-010",
-        "RF-ALI-ALIMENTO-011",
-        "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-013",
-        "RF-ALI-ALIMENTO-014",
-        "RF-ALI-ALIMENTO-015",
-        "RF-ALI-ALIMENTO-016",
-        "RF-ALI-RESTRICAO-006"
-      ],
-      "capacidades": [
-        "catalogo-de-alimentos",
-        "preferencias-e-restricoes"
-      ],
-      "telas_sem_mudanca": [
-        "AdicionarAlimento",
-        "Cardapio",
-        "Receitas",
-        "Restricoes"
-      ]
-    },
-    "Diario": {
-      "rfs": [
-        "RF-ALI-RESTRICAO-005",
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-002",
-        "RF-ALI-DIARIO-006",
-        "RF-ALI-DIARIO-008",
-        "RF-ALI-DIARIO-010",
-        "RF-ALI-DIARIO-011",
-        "RF-ALI-DIARIO-012",
-        "RF-ALI-DIARIO-013",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-DIARIO-015",
-        "RF-ALI-DIARIO-016"
-      ],
-      "capacidades": [
-        "preferencias-e-restricoes",
-        "diario-alimentar"
-      ],
-      "telas_sem_mudanca": [
-        "AdicionarAlimento",
-        "Cardapio",
-        "Receitas",
-        "Restricoes"
-      ]
-    },
     "MetaNutricional": {
       "rfs": [
         "RF-ALI-MACRO-001",
@@ -427,78 +274,14 @@
       ]
     }
   },
-  "achados": [
-    {
-      "checagem": "parcial",
-      "tela": "Diario",
-      "detalhe": "`mfp-button` \"Comi o planejado\": saiu em Diario: comiPlanejado@compact, comiPlanejado@expanded, comiPlanejado@large, comiPlanejado@medium; continua como era em Diario: copiado@compact, copiado@expanded, copiado@large, copiado@medium, copiarRefeicao@compact, copiarRefeicao@expanded (+34)",
-      "onde": [
-        "Diario:copiado@compact",
-        "Diario:copiado@expanded",
-        "Diario:copiado@large",
-        "Diario:copiado@medium",
-        "Diario:copiarRefeicao@compact",
-        "Diario:copiarRefeicao@expanded",
-        "Diario:copiarRefeicao@large",
-        "Diario:copiarRefeicao@medium",
-        "Diario:hoje@compact",
-        "Diario:hoje@expanded",
-        "Diario:hoje@large",
-        "Diario:hoje@medium"
-      ],
-      "ocorrencias": 40,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "Diario",
-      "detalhe": "`mfp-meal-log` \"Café da manhã Recomendado 440 a 660 kcal 462 kcal Dentro da faixa Pão …\": saiu em Diario: removido@compact, removido@expanded, removido@large, removido@medium; continua como era em Diario: comiPlanejado@compact, comiPlanejado@expanded, comiPlanejado@large, comiPlanejado@medium, copiado@compact, copiado@expanded (+26)",
-      "onde": [
-        "Diario:comiPlanejado@compact",
-        "Diario:comiPlanejado@expanded",
-        "Diario:comiPlanejado@large",
-        "Diario:comiPlanejado@medium",
-        "Diario:copiado@compact",
-        "Diario:copiado@expanded",
-        "Diario:copiado@large",
-        "Diario:copiado@medium",
-        "Diario:copiarRefeicao@compact",
-        "Diario:copiarRefeicao@expanded",
-        "Diario:copiarRefeicao@large",
-        "Diario:copiarRefeicao@medium"
-      ],
-      "ocorrencias": 32,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "Diario",
-      "detalhe": "`mfp-meal-log` \"Lanche da tarde Recomendado 110 a 330 kcal 95 kcal Abaixo da faixa Maç…\": saiu em Diario: copiado@compact, copiado@expanded, copiado@large, copiado@medium; continua como era em Diario: comiPlanejado@compact, comiPlanejado@expanded, comiPlanejado@large, comiPlanejado@medium, copiarRefeicao@compact, copiarRefeicao@expanded (+26)",
-      "onde": [
-        "Diario:comiPlanejado@compact",
-        "Diario:comiPlanejado@expanded",
-        "Diario:comiPlanejado@large",
-        "Diario:comiPlanejado@medium",
-        "Diario:copiarRefeicao@compact",
-        "Diario:copiarRefeicao@expanded",
-        "Diario:copiarRefeicao@large",
-        "Diario:copiarRefeicao@medium",
-        "Diario:hoje@compact",
-        "Diario:hoje@expanded",
-        "Diario:hoje@large",
-        "Diario:hoje@medium"
-      ],
-      "ocorrencias": 32,
-      "bloqueia": false
-    }
-  ],
+  "achados": [],
   "aceitos": [],
   "resumo": {
     "telas": 7,
     "celulas": 344,
-    "telas_mudadas": 3,
+    "telas_mudadas": 1,
     "bloqueios": 0,
-    "conferir": 3,
+    "conferir": 0,
     "aceitos": 0
   }
 }
