@@ -54,8 +54,37 @@ import Testing
     }
 }
 
+/// Ir, trocar, adicionar e pular na tela da execução (mockado: SessionModel sobre os repositórios em memória).
 @Suite struct RfSauExecucao005SheetTests {
-    @Test("[RF-SAU-EXECUCAO-005] C05 Adicionar depois deste pela busca na folha")
+    @MainActor func screen() async throws -> (World, SessionModel) {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.g)
+        f.session = try await w.start("w-pull1")
+        let m = SessionModel(useCases: w.uc, flow: f)
+        m.syncFields()
+        return (w, m)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] C01 Ir para outro exercício na tela")
+    @MainActor func goToScreen() async throws {
+        let (_, m) = try await screen()
+        #expect(m.logTyped())
+        m.go(to: 3)
+        m.syncFields()
+        #expect(m.session?.current?.exercise.id == "dumbbell-pullover" && m.loadText == "14")
+        m.go(to: 0)
+        #expect(m.session?.current?.currentSetIndex == 1 && m.session?.exercises[0].doneCount == 1)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] C04 Pular exercício na tela")
+    @MainActor func skipScreen() async throws {
+        let (_, m) = try await screen()
+        m.skipExercise()
+        let s = try #require(m.session)
+        #expect(s.exercises[0].skipped && s.currentIndex == 1 && s.totalSets == 21 - 3 && m.sheet == nil)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] C03 Adicionar depois deste pela busca na folha")
     @MainActor func addAfterBySearch() async throws {
         let w = await World()
         let f = WorkoutsFlow(memberId: World.g)
@@ -74,7 +103,7 @@ import Testing
         #expect(m.sheet == nil)
     }
 
-    @Test("[RF-SAU-EXECUCAO-005] C06 Trocar só hoje sem repetir o que já está no treino")
+    @Test("[RF-SAU-EXECUCAO-005] C02 Trocar só hoje sem repetir o que já está no treino")
     @MainActor func swapSkipsSessionExercises() async throws {
         let w = await World()
         let f = WorkoutsFlow(memberId: World.g)
