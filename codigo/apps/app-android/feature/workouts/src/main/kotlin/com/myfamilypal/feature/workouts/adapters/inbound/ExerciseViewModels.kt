@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
-import com.myfamilypal.feature.workouts.application.ChangedFromLibrary
 import com.myfamilypal.feature.workouts.application.ExerciseOverview
 import com.myfamilypal.feature.workouts.application.ExerciseProgress
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
@@ -180,7 +179,7 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
             val result = if (workout != null) workouts.addExercises(workout.id, s.selected) else workouts.create(s.data.memberId, newName, s.selected, asPlan = s.asPlan, planName = s.planName ?: newName, weekly = s.planWeekly)
             when (result) {
                 is MfpResult.Success -> {
-                    if (workout != null) (result.value as? Workout)?.let(ChangedFromLibrary::record)
+                    if (workout != null) (result.value as? Workout)?.let(workouts::changedFromLibrary)
                     effects.send(HealthEffect.Back)
                 }
                 is MfpResult.Failure -> edit { it.copy(busy = false) }
@@ -198,7 +197,7 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
         viewModelScope.launch {
             val result = workouts.swap(workout.id, old.id, exerciseId)
             if (result is MfpResult.Success) {
-                ChangedFromLibrary.record(result.value)
+                workouts.changedFromLibrary(result.value)
                 effects.send(HealthEffect.Back)
             }
         }

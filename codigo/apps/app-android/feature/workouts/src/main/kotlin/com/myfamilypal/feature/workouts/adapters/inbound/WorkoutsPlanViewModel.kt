@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpDestinationMember
 import com.myfamilypal.core.navigation.MfpRoute
-import com.myfamilypal.feature.workouts.application.ChangedFromLibrary
 import com.myfamilypal.feature.workouts.application.CopySource
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
 import com.myfamilypal.feature.workouts.application.WorkoutUseCases
@@ -105,7 +104,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         viewModelScope.launch {
             refresh(keepView = false)
             val member = ui?.overview?.member?.id ?: return@launch
-            ChangedFromLibrary.take(member)?.let { showUpdated(it) }
+            workouts.takeChangedFromLibrary(member)?.let { showUpdated(it) }
         }
     }
 
