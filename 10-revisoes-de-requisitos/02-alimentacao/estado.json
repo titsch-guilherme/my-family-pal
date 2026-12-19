@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-19T07:52:08",
+  "atualizado": "2026-12-19T07:52:42",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -4096,6 +4096,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "91d94e9f151590a1"
+        },
+        {
+          "rodada": "2026-12-19-r18",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o requisito aprovado (nota do objetivo de peso, PR 352)",
+          "divergencias": [
+            "DIV-232"
+          ],
+          "hash": "68648dd9980bfc34",
+          "hash_anterior": "91d94e9f151590a1",
+          "feedback": "correção mecânica (DEC-003: vale o requisito aprovado (nota do objetivo de peso, PR 352)); DIV-232"
         }
       ],
       "decisao": "aprovado",
@@ -4103,7 +4117,7 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "91d94e9f151590a1",
+      "hash": "68648dd9980bfc34",
       "rfs_hash": {
         "RF-ALI-MACRO-001": "2f2537589afbeda6",
         "RF-ALI-MACRO-002": "7c7637a3e2d37e8d",
@@ -7215,11 +7229,11 @@
     },
     {
       "data": "2026-12-19",
-      "gerado_em": "2026-12-19T07:52:08",
+      "gerado_em": "2026-12-19T07:52:42",
       "total_rf": 72,
-      "prontos": 61,
-      "percentual": 84.7,
-      "bloqueios": 2,
+      "prontos": 71,
+      "percentual": 98.6,
+      "bloqueios": 1,
       "arquivo": "2026-12-19-auditoria.html",
       "aprovados": {
         "MOD": 1,
@@ -7228,7 +7242,7 @@
         "CAP": 6,
         "ART": 6,
         "CT": 72,
-        "TELA": 6,
+        "TELA": 7,
         "FLUXO": 3,
         "COMP": 29,
         "ADR": 14
