@@ -4616,8 +4616,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "b0d0a908a",
-      "capturado_em": "2026-12-18T16:50:53",
+      "sha": "4b3eba019",
+      "capturado_em": "2026-12-18T19:41:50",
       "origem": "maestro"
     },
     {
@@ -4637,8 +4637,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "b0d0a908a",
-      "capturado_em": "2026-12-18T16:50:53",
+      "sha": "4b3eba019",
+      "capturado_em": "2026-12-18T19:41:50",
       "origem": "maestro"
     },
     {
@@ -6973,8 +6973,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "b0d0a908a",
-      "capturado_em": "2026-12-18T16:50:53",
+      "sha": "4b3eba019",
+      "capturado_em": "2026-12-18T19:41:50",
       "origem": "maestro"
     },
     {
@@ -11162,5 +11162,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T18:06:39"
+  "atualizado": "2026-12-18T19:41:50"
 }

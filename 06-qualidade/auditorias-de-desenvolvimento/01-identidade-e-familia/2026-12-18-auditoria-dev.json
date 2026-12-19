@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-18T18:20:33",
-  "sha": "81fb07422",
+  "gerado_em": "2026-12-18T19:47:15",
+  "sha": "4b3eba019",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -94,6 +94,16 @@
             ],
             "suite": "account",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "classe": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "status": "passou",
+            "tempo": "174.933",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           }
         ]
@@ -260,7 +270,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android"
+          "detalhe": "4 teste(s) passaram; sem resultado de: Android"
         },
         {
           "chave": "visual",
@@ -278,7 +288,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "3/8 caso × componente com teste na camada; faltam: C01 Unitário × and, C02 E2E × and, C02 E2E × ios, C03 E2E × and, C03 E2E × ios"
+          "detalhe": "5/8 caso × componente com teste na camada; faltam: C01 Unitário × and, C02 E2E × and, C03 E2E × and"
         }
       ],
       "sem_linha": [],
@@ -301,26 +311,10 @@
           "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
         },
         {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Fim da splash sem sessão",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
           "caso": "C03",
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Fim da splash com sessão",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Fim da splash com sessão",
           "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
         }
@@ -359,7 +353,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ]
             ]
           }
@@ -381,7 +375,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ]
             ]
           }
@@ -474,6 +468,16 @@
             ],
             "suite": "account",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "classe": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "status": "passou",
+            "tempo": "174.933",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -661,7 +665,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android"
+          "detalhe": "4 teste(s) passaram; sem resultado de: Android"
         },
         {
           "chave": "visual",
@@ -679,7 +683,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/8 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios"
+          "detalhe": "7/8 caso × componente com teste na camada; faltam: C01 E2E × and"
         }
       ],
       "sem_linha": [],
@@ -690,14 +694,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Conteúdo da introdução",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Conteúdo da introdução",
           "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
         }
@@ -730,7 +726,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ]
             ]
           }
@@ -1141,7 +1137,20 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "classe": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "status": "passou",
+            "tempo": "174.933",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
@@ -1204,8 +1213,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Serviço"
+          "status": "aviso",
+          "detalhe": "1 teste(s) passaram; sem resultado de: Serviço"
         },
         {
           "chave": "visual",
@@ -1403,6 +1412,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "classe": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "status": "passou",
+            "tempo": "174.933",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -1797,7 +1816,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "12 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "13 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -1815,7 +1834,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "13/20 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × web, C03 E2E × and, C03 E2E × ios, C03 E2E × web"
+          "detalhe": "15/20 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × web, C03 E2E × and, C03 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -1826,14 +1845,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Usuário que já participa de uma família",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Usuário que já participa de uma família",
           "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
         },
@@ -1858,14 +1869,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Usuário sem família e sem convite",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Usuário sem família e sem convite",
           "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
         },
@@ -1910,7 +1913,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -1986,7 +1989,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -2190,6 +2193,16 @@
             ],
             "suite": "core",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "classe": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "status": "passou",
+            "tempo": "174.933",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           }
         ],
@@ -2495,7 +2508,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "10 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "11 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -2513,7 +2526,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "10/12 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios"
+          "detalhe": "11/12 caso × componente com teste na camada; faltam: C01 E2E × and"
         }
       ],
       "sem_linha": [],
@@ -2524,14 +2537,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Reabrir o app com sessão válida",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Reabrir o app com sessão válida",
           "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
         }
@@ -2562,7 +2567,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -3012,6 +3017,16 @@
             "sha_publicado": ""
           },
           {
+            "nome": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "classe": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "status": "passou",
+            "tempo": "174.933",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
             "nome": "[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio",
             "classe": "FamilySnapshotTests",
             "status": "passou",
@@ -3323,7 +3338,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "11 teste(s) passaram; sem resultado de: Android"
+          "detalhe": "12 teste(s) passaram; sem resultado de: Android"
         },
         {
           "chave": "visual",
@@ -3341,7 +3356,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/12 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "8/12 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -3358,14 +3373,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Sair da conta",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Sair da conta",
@@ -3376,14 +3383,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Sair da conta não é sair da família",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Sair da conta não é sair da família",
           "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
         },
@@ -3428,7 +3427,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -3458,7 +3457,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -4065,6 +4064,26 @@
             "sha_publicado": ""
           },
           {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "classe": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "status": "passou",
+            "tempo": "174.933",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
             "nome": "[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio",
             "classe": "FamilySnapshotTests",
             "status": "passou",
@@ -4500,7 +4519,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "16 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "18 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -4518,7 +4537,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "16/25 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "19/25 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web, C03 E2E × and, C03 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -4535,14 +4554,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Itens no perfil",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Itens no perfil",
@@ -4559,14 +4570,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Excluir conta",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Excluir conta",
@@ -4577,14 +4580,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Único administrador ou único adulto ativo",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Único administrador ou único adulto ativo",
           "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
         },
@@ -4633,7 +4628,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -4679,7 +4674,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -4715,7 +4710,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -4962,6 +4957,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "classe": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "status": "passou",
+            "tempo": "174.933",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -5384,7 +5389,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "23 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "24 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -5402,7 +5407,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "9/15 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "11/15 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -5419,14 +5424,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Primeiro acesso",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Primeiro acesso",
@@ -5437,14 +5434,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Não aceita",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Não aceita",
           "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
         },
@@ -5495,7 +5484,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -5521,7 +5510,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -5768,6 +5757,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "classe": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "status": "passou",
+            "tempo": "174.933",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -6110,7 +6109,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "17 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "18 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -6128,7 +6127,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "7/13 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "9/13 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -6145,14 +6144,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Tela de primeira família",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Tela de primeira família",
@@ -6163,14 +6154,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Criar a família",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Criar a família",
           "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
         },
@@ -6209,7 +6192,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -6235,7 +6218,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -6459,6 +6442,26 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "classe": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "status": "passou",
+            "tempo": "135.093",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -6866,7 +6869,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "12 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "14 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -6884,7 +6887,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "9/18 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "12/18 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web, C03 E2E × and, C03 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -6901,14 +6904,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Lista vista por um administrador",
-          "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Lista vista por um administrador",
@@ -6925,14 +6920,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Lista vista por um membro sem papel de administrador",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Lista vista por um membro sem papel de administrador",
@@ -6943,14 +6930,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Abrir um membro",
-          "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Abrir um membro",
           "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
         },
@@ -6995,7 +6974,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -7027,7 +7006,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -7061,7 +7040,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -7260,6 +7239,26 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "classe": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "status": "passou",
+            "tempo": "135.093",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -7533,7 +7532,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "8 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "10 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -7551,7 +7550,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/12 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "8/12 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -7562,14 +7561,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Renomear",
-          "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Renomear",
           "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
         },
@@ -7588,14 +7579,6 @@
           "componente": "app-android",
           "titulo": "Sem permissão",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Sem permissão",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -7638,7 +7621,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -7668,7 +7651,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -7864,6 +7847,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -8224,7 +8217,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "18 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "19 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -8242,7 +8235,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "7/13 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "9/13 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -8259,14 +8252,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Promover adulto ativo",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Promover adulto ativo",
@@ -8279,14 +8264,6 @@
           "componente": "app-android",
           "titulo": "Alvo inválido",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Alvo inválido",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -8335,7 +8312,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -8365,7 +8342,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -8525,6 +8502,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           }
         ],
@@ -8804,7 +8791,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "11 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "12 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -8822,7 +8809,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "4/10 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "6/10 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -8839,14 +8826,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Rebaixar outro administrador",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Rebaixar outro administrador",
@@ -8859,14 +8838,6 @@
           "componente": "app-android",
           "titulo": "Último administrador",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Último administrador",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -8899,7 +8870,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -8929,7 +8900,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -9193,6 +9164,26 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "classe": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "status": "passou",
+            "tempo": "135.093",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -9677,7 +9668,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "20 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "22 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -9695,7 +9686,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "15/24 caso × componente com teste na camada; faltam: C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios, C03 E2E × web, C04 E2E × and, C04 E2E × ios…"
+          "detalhe": "18/24 caso × componente com teste na camada; faltam: C02 E2E × and, C02 E2E × web, C03 E2E × and, C03 E2E × web, C04 E2E × and, C04 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -9712,14 +9703,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Não remove a si mesmo",
-          "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Não remove a si mesmo",
@@ -9736,14 +9719,6 @@
         {
           "caso": "C03",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024)",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024)",
@@ -9756,14 +9731,6 @@
           "componente": "app-android",
           "titulo": "Membro pendente",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Membro pendente",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         },
         {
           "caso": "C04",
@@ -9842,7 +9809,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -9872,7 +9839,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -9908,7 +9875,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -10063,6 +10030,16 @@
             "sha_publicado": ""
           },
           {
+            "nome": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "classe": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "status": "passou",
+            "tempo": "135.093",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
             "nome": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "classe": "FamilySnapshotTests",
             "status": "passou",
@@ -10214,7 +10191,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "5 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -10232,7 +10209,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "1/4 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web"
+          "detalhe": "2/4 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -10243,14 +10220,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Remover dependente",
-          "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Remover dependente",
           "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
         },
@@ -10281,7 +10250,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -10503,6 +10472,26 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "classe": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "status": "passou",
+            "tempo": "174.933",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -10834,7 +10823,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "12 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "14 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -10852,7 +10841,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "9/18 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "12/18 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web, C03 E2E × and, C03 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -10869,14 +10858,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Membro sai",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Membro sai",
@@ -10893,14 +10874,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Último administrador com outros adultos (decidido em 2026-12-07, PQ-024)",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Último administrador com outros adultos (decidido em 2026-12-07, PQ-024)",
@@ -10911,14 +10884,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Único adulto ativo (decidido em 2026-12-08, PQ-029)",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Único adulto ativo (decidido em 2026-12-08, PQ-029)",
           "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
         },
@@ -10959,7 +10924,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -10989,7 +10954,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -11015,7 +10980,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -11238,6 +11203,26 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "classe": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "status": "passou",
+            "tempo": "135.093",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -11632,7 +11617,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "10 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "12 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -11650,7 +11635,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "17/26 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "20/26 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web, C03 E2E × and, C03 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -11667,14 +11652,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Adicionar dependente",
-          "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Adicionar dependente",
@@ -11685,14 +11662,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Aviso ao marcar \"É dependente\" (proposto, decidido em 2026-12-07, PQ-051)",
-          "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Aviso ao marcar \"É dependente\" (proposto, decidido em 2026-12-07, PQ-051)",
           "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
         },
@@ -11711,14 +11680,6 @@
           "componente": "app-android",
           "titulo": "Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015)",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015)",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -11767,7 +11728,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -11811,7 +11772,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -11851,7 +11812,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -12009,6 +11970,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "classe": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "status": "passou",
+            "tempo": "135.093",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -12206,7 +12177,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "7 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -12224,7 +12195,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/9 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web"
+          "detalhe": "7/9 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -12235,14 +12206,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Conteúdo do perfil",
-          "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Conteúdo do perfil",
           "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
         },
@@ -12297,7 +12260,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -12837,6 +12800,26 @@
             "sha_publicado": ""
           },
           {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "classe": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "status": "passou",
+            "tempo": "135.093",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
             "nome": "[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente",
             "classe": "FamilySnapshotTests",
             "status": "passou",
@@ -13074,7 +13057,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "8 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -13092,7 +13075,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "8/14 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C03 E2E × and, C03 E2E × ios"
+          "detalhe": "11/14 caso × componente com teste na camada; faltam: C01 E2E × and, C02 E2E × and, C03 E2E × and"
         }
       ],
       "sem_linha": [],
@@ -13107,14 +13090,6 @@
           "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
         },
         {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Perfil sem conta",
-          "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
-        },
-        {
           "caso": "C02",
           "camada": "e2e",
           "abrev": "and",
@@ -13123,28 +13098,12 @@
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
         },
         {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Vínculo pendente",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
           "caso": "C03",
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Conta vinculada",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Conta vinculada",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -13175,7 +13134,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ]
             ]
           }
@@ -13203,7 +13162,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ]
             ]
           }
@@ -13235,7 +13194,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ]
             ]
           }
@@ -13434,6 +13393,16 @@
             "criterios": [],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           }
         ]
@@ -13636,7 +13605,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "7 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -13654,7 +13623,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/18 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 E2E × and, C01 E2E × ios, C02 Unitário × agente, C02 E2E × and, C02 E2E × ios, C03 Unitário × agente, C03 E2E × and…"
+          "detalhe": "7/18 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 E2E × and, C02 Unitário × agente, C02 E2E × and, C02 E2E × ios, C03 Unitário × agente, C03 E2E × and, C03 E2E × ios…"
         }
       ],
       "sem_linha": [],
@@ -13679,14 +13648,6 @@
           "componente": "app-android",
           "titulo": "O que o dependente vê",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "O que o dependente vê",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -13787,7 +13748,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ]
             ]
           }
@@ -14036,6 +13997,16 @@
             "suite": "family",
             "sha": "1b7b56244",
             "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
           }
         ],
         "web-app": [
@@ -14212,7 +14183,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "6 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -14230,7 +14201,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "3/6 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web"
+          "detalhe": "4/6 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -14243,14 +14214,6 @@
           "componente": "app-android",
           "titulo": "Desvincular",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Desvincular",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -14289,7 +14252,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -14465,6 +14428,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -14761,7 +14734,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "8 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "9 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -14779,7 +14752,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "9/12 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web"
+          "detalhe": "10/12 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -14792,14 +14765,6 @@
           "componente": "app-android",
           "titulo": "Converter com conta vinculada",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Converter com conta vinculada",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -14838,7 +14803,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -15085,6 +15050,26 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "classe": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "status": "passou",
+            "tempo": "135.093",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -15608,7 +15593,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "16 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "18 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -15626,7 +15611,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "18/31 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 Mockado × and, C03 Screenshot × and…"
+          "detalhe": "20/31 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web, C03 Mockado × and, C03 Screenshot × and, C03 E2E × and, C03 E2E × ios…"
         }
       ],
       "sem_linha": [],
@@ -15643,14 +15628,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Administrador abre perfil de adulto",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Administrador abre perfil de adulto",
@@ -15661,14 +15638,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Usuário abre o próprio perfil",
-          "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Usuário abre o próprio perfil",
           "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
         },
@@ -15775,7 +15744,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -15821,7 +15790,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -16077,6 +16046,26 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "classe": "[RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-007][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009] 02 administrar a família",
+            "status": "passou",
+            "tempo": "135.093",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -16453,7 +16442,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "12 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "14 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -16471,7 +16460,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "10/16 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C03 E2E × and, C03 E2E × ios, C03 E2E × web"
+          "detalhe": "12/16 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C03 E2E × and, C03 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -16482,14 +16471,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Adulto edita o próprio nome",
-          "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Adulto edita o próprio nome",
           "motivo": "jornada `02-administrar-a-familia` sem resultado contra dev"
         },
@@ -16508,14 +16489,6 @@
           "componente": "app-android",
           "titulo": "Administrador corrige nome de pendente",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Administrador corrige nome de pendente",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -16550,7 +16523,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -16616,7 +16589,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -16804,6 +16777,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -17090,7 +17073,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "10 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -17108,7 +17091,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/16 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Unitário × agente, C02 E2E × web, C03 Unitário × agente, C03 E2E × and…"
+          "detalhe": "7/16 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 E2E × and, C01 E2E × web, C02 Unitário × agente, C02 E2E × web, C03 Unitário × agente, C03 E2E × and, C03 E2E × ios…"
         }
       ],
       "sem_linha": [],
@@ -17129,14 +17112,6 @@
           "componente": "app-android",
           "titulo": "Interface esconde ações não permitidas",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Interface esconde ações não permitidas",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -17223,7 +17198,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -19848,6 +19823,16 @@
             "sha_publicado": ""
           },
           {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
             "nome": "[RF-IDF-CONVITE-001] adicionar-membro",
             "classe": "FamilySnapshotTests",
             "status": "passou",
@@ -20415,7 +20400,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "18 teste(s) passaram; sem resultado de: Android"
+          "detalhe": "19 teste(s) passaram; sem resultado de: Android"
         },
         {
           "chave": "visual",
@@ -20433,7 +20418,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "15/33 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "21/33 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web, C03 E2E × and, C03 E2E × web, C04 E2E × and, C04 E2E × web…"
         }
       ],
       "sem_linha": [],
@@ -20450,14 +20435,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Formulário de adicionar membro",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Formulário de adicionar membro",
@@ -20474,14 +20451,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Botão principal para adulto",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Botão principal para adulto",
@@ -20498,14 +20467,6 @@
         {
           "caso": "C03",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Botão principal para dependente",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Botão principal para dependente",
@@ -20522,14 +20483,6 @@
         {
           "caso": "C04",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Aviso ao marcar \"É dependente\" (proposto, decidido em 2026-12-07, PQ-051)",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Aviso ao marcar \"É dependente\" (proposto, decidido em 2026-12-07, PQ-051)",
@@ -20546,14 +20499,6 @@
         {
           "caso": "C05",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Nome obrigatório",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
-          "caso": "C05",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Nome obrigatório",
@@ -20566,14 +20511,6 @@
           "componente": "app-android",
           "titulo": "Membro adiciona só dependente (revisto em 2026-12-13, DIV-015)",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C06",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Membro adiciona só dependente (revisto em 2026-12-13, DIV-015)",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         },
         {
           "caso": "C06",
@@ -20610,7 +20547,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -20644,7 +20581,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -20678,7 +20615,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -20712,7 +20649,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -20742,7 +20679,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -20768,7 +20705,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -20927,6 +20864,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           }
         ]
@@ -21139,7 +21086,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "5 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -21157,7 +21104,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "4/8 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios"
+          "detalhe": "6/8 caso × componente com teste na camada; faltam: C01 E2E × and, C02 E2E × and"
         }
       ],
       "sem_linha": [],
@@ -21172,28 +21119,12 @@
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
         },
         {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Abrir a folha de compartilhamento",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
           "caso": "C02",
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
           "titulo": "O app não escolhe canal",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "O app não escolhe canal",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -21218,7 +21149,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ]
             ]
           }
@@ -21240,7 +21171,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ]
             ]
           }
@@ -21447,6 +21378,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -21751,7 +21692,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "8 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "9 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -21769,7 +21710,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/12 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "8/12 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -21786,14 +21727,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Membro pendente aparece na lista",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Membro pendente aparece na lista",
@@ -21806,14 +21739,6 @@
           "componente": "app-android",
           "titulo": "Folha de compartilhamento fechada sem enviar",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Folha de compartilhamento fechada sem enviar",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -21862,7 +21787,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -21888,7 +21813,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -23203,6 +23128,16 @@
             "sha_publicado": ""
           },
           {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
             "nome": "[RF-IDF-CONVITE-003][RF-IDF-CONVITE-005][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007] pendente-valido",
             "classe": "FamilySnapshotTests",
             "status": "passou",
@@ -23372,7 +23307,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android"
+          "detalhe": "5 teste(s) passaram; sem resultado de: Android"
         },
         {
           "chave": "visual",
@@ -23390,7 +23325,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "2/5 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web"
+          "detalhe": "3/5 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -23403,14 +23338,6 @@
           "componente": "app-android",
           "titulo": "Reenviar convite válido",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Reenviar convite válido",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -23445,7 +23372,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -23610,6 +23537,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -23922,7 +23859,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "7 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "8 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -23940,7 +23877,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "10/15 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × web"
+          "detalhe": "11/15 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -23953,14 +23890,6 @@
           "componente": "app-android",
           "titulo": "Cancelar convite",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Cancelar convite",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -24025,7 +23954,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -27527,6 +27456,16 @@
             "suite": "family",
             "sha": "1b7b56244",
             "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "classe": "[RF-IDF-AUTH-010][RF-IDF-MEMBRO-001][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-006][RF-IDF-MEMBRO-007][RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-009][RF-IDF-MEMBRO-010][RF-IDF-CONVITE-001][RF-IDF-CONVITE-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007][RF-IDF-CONVITE-014][RF-IDF-FAMILIA-002][RF-IDF-FAMILIA-003][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-005][RF-IDF-FAMILIA-006][RF-IDF-FAMILIA-008] 03 convites e papéis entre contas, com o aceite pelo web",
+            "status": "passou",
+            "tempo": "784.907",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
           }
         ],
         "web-app": [
@@ -27824,7 +27763,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "10 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "11 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -27842,7 +27781,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/10 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C03 E2E × and"
+          "detalhe": "7/10 caso × componente com teste na camada; faltam: C01 E2E × and, C02 E2E × and, C03 E2E × and"
         }
       ],
       "sem_linha": [],
@@ -27855,14 +27794,6 @@
           "componente": "app-android",
           "titulo": "Criar convite de vínculo",
           "motivo": "jornada `03-convites-entre-duas-contas` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Criar convite de vínculo",
-          "motivo": "jornada `03-convites-com-aceite-pelo-web` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -27909,7 +27840,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ]
             ]
           }
@@ -28502,6 +28433,16 @@
             "sha_publicado": ""
           },
           {
+            "nome": "[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][RF-IDF-SOBRE-005][RF-IDF-SOBRE-006] 04 sobre o app",
+            "classe": "[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][RF-IDF-SOBRE-005][RF-IDF-SOBRE-006] 04 sobre o app",
+            "status": "passou",
+            "tempo": "98.689",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          },
+          {
             "nome": "[RF-IDF-SOBRE-001] C04 Carregando ou sem conexão: familia-carregando",
             "classe": "FamilySnapshotTests",
             "status": "passou",
@@ -28952,7 +28893,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "12 teste(s) passaram; sem resultado de: Android"
+          "detalhe": "13 teste(s) passaram; sem resultado de: Android"
         },
         {
           "chave": "visual",
@@ -28970,7 +28911,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "17/24 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C04 Screenshot × web"
+          "detalhe": "19/24 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web, C04 Screenshot × web"
         }
       ],
       "sem_linha": [],
@@ -28991,14 +28932,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Link visto por qualquer membro",
-          "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Link visto por qualquer membro",
@@ -29009,14 +28942,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Abrir a tela Sobre o app",
-          "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Abrir a tela Sobre o app",
           "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
         },
@@ -29077,7 +29002,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -29111,7 +29036,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -29342,6 +29267,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][RF-IDF-SOBRE-005][RF-IDF-SOBRE-006] 04 sobre o app",
+            "classe": "[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][RF-IDF-SOBRE-005][RF-IDF-SOBRE-006] 04 sobre o app",
+            "status": "passou",
+            "tempo": "98.689",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -29753,7 +29688,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "13 teste(s) passaram; sem resultado de: Android"
+          "detalhe": "14 teste(s) passaram; sem resultado de: Android"
         },
         {
           "chave": "visual",
@@ -29771,7 +29706,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "19/23 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × web"
+          "detalhe": "20/23 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -29782,14 +29717,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Conteúdo da tela",
-          "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Conteúdo da tela",
           "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
         },
@@ -29850,7 +29777,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -30156,6 +30083,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][RF-IDF-SOBRE-005][RF-IDF-SOBRE-006] 04 sobre o app",
+            "classe": "[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][RF-IDF-SOBRE-005][RF-IDF-SOBRE-006] 04 sobre o app",
+            "status": "passou",
+            "tempo": "98.689",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -30732,7 +30669,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "19 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "20 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -30750,7 +30687,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "22/38 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios…"
+          "detalhe": "25/38 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × web, C03 E2E × web…"
         }
       ],
       "sem_linha": [],
@@ -30767,14 +30704,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Versão aceita visível",
-          "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Versão aceita visível",
@@ -30809,14 +30738,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Abrir os Termos de Uso",
-          "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Abrir os Termos de Uso",
           "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
         },
@@ -30841,14 +30762,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Mesmo ambiente",
-          "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Mesmo ambiente",
           "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
         },
@@ -30929,7 +30842,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -30963,7 +30876,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -31023,7 +30936,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -31290,6 +31203,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][RF-IDF-SOBRE-005][RF-IDF-SOBRE-006] 04 sobre o app",
+            "classe": "[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][RF-IDF-SOBRE-005][RF-IDF-SOBRE-006] 04 sobre o app",
+            "status": "passou",
+            "tempo": "98.689",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -31823,7 +31746,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "20 teste(s) passaram; sem resultado de: Android"
+          "detalhe": "21 teste(s) passaram; sem resultado de: Android"
         },
         {
           "chave": "visual",
@@ -31841,7 +31764,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "21/30 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "24/30 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web, C03 E2E × and, C03 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -31858,14 +31781,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Lista de bibliotecas",
-          "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Lista de bibliotecas",
@@ -31882,14 +31797,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Fontes e ícones empacotados",
-          "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Fontes e ícones empacotados",
@@ -31900,14 +31807,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Texto completo da licença",
-          "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Texto completo da licença",
           "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
         },
@@ -31960,7 +31859,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -31994,7 +31893,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -32028,7 +31927,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -32259,6 +32158,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][RF-IDF-SOBRE-005][RF-IDF-SOBRE-006] 04 sobre o app",
+            "classe": "[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][RF-IDF-SOBRE-005][RF-IDF-SOBRE-006] 04 sobre o app",
+            "status": "passou",
+            "tempo": "98.689",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -32681,7 +32590,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "13 teste(s) passaram; sem resultado de: Android"
+          "detalhe": "14 teste(s) passaram; sem resultado de: Android"
         },
         {
           "chave": "visual",
@@ -32699,7 +32608,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "18/27 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "21/27 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web, C03 E2E × and, C03 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -32716,14 +32625,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Seção de dados acima das bibliotecas",
-          "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Seção de dados acima das bibliotecas",
@@ -32740,14 +32641,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Open Food Facts",
-          "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Open Food Facts",
@@ -32758,14 +32651,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "USDA FoodData Central",
-          "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "USDA FoodData Central",
           "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
         },
@@ -32804,7 +32689,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -32838,7 +32723,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -32872,7 +32757,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -33103,6 +32988,16 @@
             ],
             "suite": "family",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][RF-IDF-SOBRE-005][RF-IDF-SOBRE-006] 04 sobre o app",
+            "classe": "[RF-IDF-SOBRE-001][RF-IDF-SOBRE-002][RF-IDF-SOBRE-003][RF-IDF-SOBRE-004][RF-IDF-SOBRE-005][RF-IDF-SOBRE-006] 04 sobre o app",
+            "status": "passou",
+            "tempo": "98.689",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           },
           {
@@ -33553,7 +33448,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "14 teste(s) passaram; sem resultado de: Android"
+          "detalhe": "15 teste(s) passaram; sem resultado de: Android"
         },
         {
           "chave": "visual",
@@ -33571,7 +33466,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "19/25 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "21/25 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -33588,14 +33483,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Perguntas agrupadas por assunto",
-          "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Perguntas agrupadas por assunto",
@@ -33606,14 +33493,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Abrir uma resposta",
-          "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Abrir uma resposta",
           "motivo": "jornada `04-sobre-o-app` sem resultado contra dev"
         },
@@ -33652,7 +33531,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -33700,7 +33579,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -35283,7 +35162,20 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "classe": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "status": "passou",
+            "tempo": "174.933",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
@@ -35392,8 +35284,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Serviço, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "1 teste(s) passaram; sem resultado de: Serviço, Android, Web"
         },
         {
           "chave": "visual",
@@ -35410,8 +35302,8 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "falha",
-          "detalhe": "0/47 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Unitário × id-fam, C02 Mockado × id-fam…"
+          "status": "aviso",
+          "detalhe": "4/47 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 Mockado × web, C01 E2E × and, C01 E2E × web, C02 Unitário × id-fam, C02 Mockado × id-fam, C02 E2E × and…"
         }
       ],
       "sem_linha": [],
@@ -35452,14 +35344,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Entrar",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Entrar",
@@ -35492,14 +35376,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Sessão igual à do login com Google",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Sessão igual à do login com Google",
@@ -35564,14 +35440,6 @@
         {
           "caso": "C03",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "E-mail ou senha incorretos",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "E-mail ou senha incorretos",
@@ -35630,14 +35498,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Campos vazios",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Campos vazios",
           "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
         },
@@ -35820,7 +35680,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -35852,7 +35712,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -35900,7 +35760,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -35948,7 +35808,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -36066,7 +35926,7 @@
           }
         }
       ],
-      "veredito": "não iniciado"
+      "veredito": "parcial"
     },
     {
       "id": "RF-IDF-SENHA-004",
@@ -38905,7 +38765,20 @@
       "avisos_registro": [
         "a revalidar: RN `RN-IDF-TESTE-001` a50aa9f5→62f4a196 → critérios C01, C02, C03, C04, C05, C06"
       ],
-      "testes": {},
+      "testes": {
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "classe": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "status": "passou",
+            "tempo": "174.933",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
@@ -39112,8 +38985,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Serviço"
+          "status": "aviso",
+          "detalhe": "1 teste(s) passaram; sem resultado de: Serviço"
         },
         {
           "chave": "visual",
@@ -39394,6 +39267,16 @@
             "criterios": [],
             "suite": "core",
             "sha": "1b7b56244",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "classe": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "status": "passou",
+            "tempo": "174.933",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
             "sha_publicado": ""
           }
         ],
@@ -39704,7 +39587,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "18 teste(s) passaram; sem resultado de: Serviço, Android"
+          "detalhe": "19 teste(s) passaram; sem resultado de: Serviço, Android"
         },
         {
           "chave": "visual",
@@ -39722,7 +39605,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "2/8 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "4/8 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web"
         }
       ],
       "sem_linha": [
@@ -39765,14 +39648,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Mesmo formulário do produto",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Mesmo formulário do produto",
@@ -39783,14 +39658,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Entrar com a conta de teste",
-          "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Entrar com a conta de teste",
           "motivo": "jornada `01-primeiro-acesso` sem resultado contra dev"
         },
@@ -39815,7 +39682,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -39835,7 +39702,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -40408,7 +40275,20 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "app-ios": [
+          {
+            "nome": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "classe": "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso",
+            "status": "passou",
+            "tempo": "174.933",
+            "criterios": [],
+            "suite": "maestro",
+            "sha": "4b3eba019",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [],
       "design": [],
       "cenarios": [
@@ -40561,8 +40441,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Serviço"
+          "status": "aviso",
+          "detalhe": "1 teste(s) passaram; sem resultado de: Serviço"
         },
         {
           "chave": "visual",
@@ -40662,8 +40542,8 @@
     "total": 65,
     "completos": 0,
     "adiados": 0,
-    "parciais": 56,
-    "nao_iniciados": 9,
+    "parciais": 57,
+    "nao_iniciados": 8,
     "cenarios": 237,
     "cenarios_ok": 159,
     "por_check": {
@@ -40718,8 +40598,8 @@
       "execucao": {
         "rotulo": "Testes que citam o RF executados e passando, em cada componente",
         "ok": 2,
-        "aviso": 51,
-        "falha": 12,
+        "aviso": 55,
+        "falha": 8,
         "na": 0,
         "adiado": 0
       },
@@ -40742,8 +40622,8 @@
       "casos": {
         "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
         "ok": 7,
-        "aviso": 49,
-        "falha": 9,
+        "aviso": 50,
+        "falha": 8,
         "na": 0,
         "adiado": 0
       }
@@ -40789,6 +40669,20 @@
       "sha": "1b7b56244",
       "data": "2026-12-18T18:00:41",
       "comando": "swift test --xunit-output .build/xunit.xml",
+      "codigo_saida": 0,
+      "maquina": "Darwin"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "maestro",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/app-ios__maestro.xml",
+      "passou": 4,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 4,
+      "sha": "4b3eba019",
+      "data": "2026-12-18T19:41:50",
+      "comando": "sh scripts/rodar.sh ios 01-identidade-e-familia \"/Users/gcastro/projects/my-family-pal/.claude/worktrees/zen-benz-451555/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/app-ios__maestro/maestro\"; r=$?; [ -f \"/Users/gcastro/projects/my-family-pal/.claude/worktrees/zen-benz-451555/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/app-ios__maestro/maestro/junit.xml\" ] && cp -f \"/Users/gcastro/projects/my-family-pal/.claude/worktrees/zen-benz-451555/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/app-ios__maestro/maestro/junit.xml\" \"/Users/gcastro/projects/my-family-pal/.claude/worktrees/zen-benz-451555/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/app-ios__maestro.xml\"; exit $r",
       "codigo_saida": 0,
       "maquina": "Darwin"
     },
@@ -45493,8 +45387,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "b0d0a908a",
-      "capturado_em": "2026-12-18T16:50:53",
+      "sha": "4b3eba019",
+      "capturado_em": "2026-12-18T19:41:50",
       "origem": "maestro"
     },
     {
@@ -45514,8 +45408,8 @@
       "descricao": "Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)",
       "roteiro": "compartilhar-convite",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "b0d0a908a",
-      "capturado_em": "2026-12-18T16:50:53",
+      "sha": "4b3eba019",
+      "capturado_em": "2026-12-18T19:41:50",
       "origem": "maestro"
     },
     {
@@ -47850,8 +47744,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "app dev contra o ambiente de dev, com conta de teste",
-      "sha": "b0d0a908a",
-      "capturado_em": "2026-12-18T16:50:53",
+      "sha": "4b3eba019",
+      "capturado_em": "2026-12-18T19:41:50",
       "origem": "maestro"
     },
     {
@@ -61624,43 +61518,43 @@
       "id": "01/autenticacao-google",
       "completos": 0,
       "total": 11,
-      "faltam": 113
+      "faltam": 99
     },
     {
       "id": "01/gestao-de-familia",
       "completos": 0,
       "total": 8,
-      "faltam": 124
+      "faltam": 105
     },
     {
       "id": "01/cadastro-de-membros",
       "completos": 0,
       "total": 12,
-      "faltam": 216
+      "faltam": 200
     },
     {
       "id": "01/convites",
       "completos": 0,
       "total": 15,
-      "faltam": 180
+      "faltam": 164
     },
     {
       "id": "01/sobre-o-app",
       "completos": 0,
       "total": 6,
-      "faltam": 102
+      "faltam": 87
     },
     {
       "id": "01/autenticacao-email-senha",
       "completos": 0,
       "total": 9,
-      "faltam": 337
+      "faltam": 331
     },
     {
       "id": "01/login-de-teste",
       "completos": 0,
       "total": 4,
-      "faltam": 70
+      "faltam": 67
     }
   ]
 }
