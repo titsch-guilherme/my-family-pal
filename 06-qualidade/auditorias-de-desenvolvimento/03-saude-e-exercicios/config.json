@@ -236,7 +236,8 @@
         "casos",
         "criterios",
         "design",
-        "visual"
+        "visual",
+        "base"
       ],
       "decisao": "DEC-651",
       "gatilho": "etapa B da execução no iPhone",
