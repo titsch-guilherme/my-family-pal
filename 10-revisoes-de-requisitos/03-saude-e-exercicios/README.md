@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-19T00:39:33. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-19T00:51:22. Não edite à mão._
 
 ## Prontidão atual (2026-12-19)
 
-**49 de 51 RFs prontos para desenvolvimento (96.1%)**; 6 artefatos bloqueando.
+**1 de 51 RFs prontos para desenvolvimento (2.0%)**; 11 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -28,17 +28,21 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-19T00:39:33. Não edite �
 | Pergunta em aberto | 29 | 6 | 0 |
 | ADR | 11 | 11 | 0 |
 | Componente | 25 | 25 | 0 |
-| Tela | 7 | 7 | 0 |
+| Tela | 7 | 0 | 0 |
 | Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
+- Tela TreinosPlano — alterada depois da aprovação (16 RF)
+- Tela ExecucaoTreino — alterada depois da aprovação (13 RF)
+- Tela BibliotecaExercicios — alterada depois da aprovação (9 RF)
+- Tela Progresso — alterada depois da aprovação (9 RF)
+- Tela Objetivos — alterada depois da aprovação (7 RF)
+- Tela ResumoTreino — alterada depois da aprovação (6 RF)
+- Tela AvaliacaoCorporal — alterada depois da aprovação (3 RF)
 - Aprovação dos RFs da capacidade execucao-de-treino — não aprovados (1 RF)
 - Aprovação dos RFs da capacidade progresso — não aprovados (1 RF)
 - Aprovação dos casos de teste da capacidade execucao-de-treino — não aprovados (1 RF)
-- Aprovação dos casos de teste da capacidade progresso — não aprovados (1 RF)
-- Telas da capacidade execucao-de-treino (não desenhadas) — ausentes (1 RF)
-- Telas da capacidade progresso (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
@@ -55,6 +59,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-19-r28](revisoes/2026-12-19-r28/) | 2026-12-19 | — | — | — | — | — |
 | [2026-12-17-r26](revisoes/2026-12-17-r26/) | 2026-12-17 | 2026-12-17 | Guilherme | 2 | 0 | 1 |
 | [2026-12-16-r25](revisoes/2026-12-16-r25/) | 2026-12-16 | 2026-12-16 | Guilherme | 1 | 0 | -1 |
 | [2026-12-16-r24](revisoes/2026-12-16-r24/) | 2026-12-16 | 2026-12-16 | Guilherme | 2 | 0 | -2 |
