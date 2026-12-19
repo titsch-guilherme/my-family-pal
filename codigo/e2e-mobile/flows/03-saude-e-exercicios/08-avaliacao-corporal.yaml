@@ -129,15 +129,13 @@ onFlowComplete:
 - assertVisible:
     text: "Abdominal, mm"
     below: "Subescapular, mm"
+# Uma por vez, na ordem da tela: a rolagem até a última pode tirar as de cima da tela.
+- scrollUntilVisible:
+    element: "Supra-ilíaca, mm"
+    direction: DOWN
 - scrollUntilVisible:
     element: "Coxa, mm"
     direction: DOWN
-- assertVisible:
-    text: "Supra-ilíaca, mm"
-    below: "Abdominal, mm"
-- assertVisible:
-    text: "Coxa, mm"
-    below: "Supra-ilíaca, mm"
 - takeScreenshot: and-e2e-03-08-sete-dobras
 - tapOn: "Voltar"
 - waitForAnimationToEnd
@@ -157,8 +155,15 @@ onFlowComplete:
 - assertVisible: ".*Dobra diagonal entre a axila e o mamilo.*"
 - assertVisible: "Abdominal, mm"
 - assertVisible: ".*Dobra vertical a 2 cm do lado do umbigo.*"
-- assertVisible: "Coxa, mm"
-- assertVisible: ".*Dobra vertical na frente da coxa.*"
+- scrollUntilVisible:
+    element: "Coxa, mm"
+    direction: DOWN
+- scrollUntilVisible:
+    element: ".*Dobra vertical na frente da coxa.*"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Peitoral, mm"
+    direction: UP
 - tapOn: "Peitoral, mm"
 - inputText: "120"
 - runFlow: ../../subflows/fechar-teclado.yaml
