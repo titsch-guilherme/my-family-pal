@@ -3,7 +3,7 @@ id: VAL-MOD-SAU
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # Validações — 03-saude-e-exercicios
@@ -45,10 +45,10 @@ Registros: 49 de 49 RFs; a revalidar: 45.
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | automatizado ⚠ revalidar (2 artefato(s)) | 16/16 | E15 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-001.md](objetivos/RF-SAU-OBJETIVO-001.md) |
-| RF-SAU-OBJETIVO-002 | Criar objetivo | automatizado ⚠ revalidar (2 artefato(s)) | 25/25 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-002.md](objetivos/RF-SAU-OBJETIVO-002.md) |
+| RF-SAU-OBJETIVO-002 | Criar objetivo | automatizado ⚠ revalidar (4 artefato(s)) | 25/25 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-002.md](objetivos/RF-SAU-OBJETIVO-002.md) |
 | RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | automatizado ⚠ revalidar (2 artefato(s)) | 15/15 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-003.md](objetivos/RF-SAU-OBJETIVO-003.md) |
-| RF-SAU-OBJETIVO-004 | Editar objetivo | automatizado ⚠ revalidar (2 artefato(s)) | 10/10 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-004.md](objetivos/RF-SAU-OBJETIVO-004.md) |
-| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | automatizado ⚠ revalidar (2 artefato(s)) | 15/15 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-005.md](objetivos/RF-SAU-OBJETIVO-005.md) |
+| RF-SAU-OBJETIVO-004 | Editar objetivo | automatizado ⚠ revalidar (3 artefato(s)) | 10/10 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-004.md](objetivos/RF-SAU-OBJETIVO-004.md) |
+| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | automatizado ⚠ revalidar (3 artefato(s)) | 15/15 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-005.md](objetivos/RF-SAU-OBJETIVO-005.md) |
 | RF-SAU-OBJETIVO-006 | Excluir objetivo | automatizado ⚠ revalidar (2 artefato(s)) | 10/10 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-006.md](objetivos/RF-SAU-OBJETIVO-006.md) |
 | RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | automatizado ⚠ revalidar (3 artefato(s)) | 16/16 | E15 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-OBJETIVO-007.md](objetivos/RF-SAU-OBJETIVO-007.md) |
 
@@ -56,13 +56,13 @@ Registros: 49 de 49 RFs; a revalidar: 45.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | automatizado ⚠ revalidar (2 artefato(s)) | 25/25 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-PROGRESSO-001.md](progresso/RF-SAU-PROGRESSO-001.md) |
+| RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | automatizado ⚠ revalidar (3 artefato(s)) | 25/25 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-PROGRESSO-001.md](progresso/RF-SAU-PROGRESSO-001.md) |
 | RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | automatizado ⚠ revalidar (2 artefato(s)) | 15/15 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-PROGRESSO-002.md](progresso/RF-SAU-PROGRESSO-002.md) |
-| RF-SAU-PROGRESSO-003 | Editar registro | automatizado ⚠ revalidar (2 artefato(s)) | 10/10 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-PROGRESSO-003.md](progresso/RF-SAU-PROGRESSO-003.md) |
+| RF-SAU-PROGRESSO-003 | Editar registro | automatizado ⚠ revalidar (3 artefato(s)) | 10/10 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-PROGRESSO-003.md](progresso/RF-SAU-PROGRESSO-003.md) |
 | RF-SAU-PROGRESSO-004 | Excluir registro | automatizado ⚠ revalidar (2 artefato(s)) | 10/10 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-PROGRESSO-004.md](progresso/RF-SAU-PROGRESSO-004.md) |
-| RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | automatizado ⚠ revalidar (2 artefato(s)) | 15/15 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-PROGRESSO-005.md](progresso/RF-SAU-PROGRESSO-005.md) |
+| RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | automatizado ⚠ revalidar (3 artefato(s)) | 15/15 | E14 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-PROGRESSO-005.md](progresso/RF-SAU-PROGRESSO-005.md) |
 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | automatizado ⚠ revalidar (2 artefato(s)) | 20/20 | E15 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-PROGRESSO-006.md](progresso/RF-SAU-PROGRESSO-006.md) |
-| RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | automatizado ⚠ revalidar (1 artefato(s)) | 30/30 | E15 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-PROGRESSO-007.md](progresso/RF-SAU-PROGRESSO-007.md) |
+| RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | automatizado ⚠ revalidar (2 artefato(s)) | 30/30 | E15 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-PROGRESSO-007.md](progresso/RF-SAU-PROGRESSO-007.md) |
 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | automatizado ⚠ revalidar (1 artefato(s)) | 25/25 | E15 2026-12-18 `7f6c61b` Local macOS: JVM (Gradle) e Vitest: passou | [RF-SAU-PROGRESSO-008.md](progresso/RF-SAU-PROGRESSO-008.md) |
 
 ### `treinos`
@@ -82,6 +82,6 @@ Registros: 49 de 49 RFs; a revalidar: 45.
 | RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | automatizado ⚠ revalidar (8 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-011.md](treinos/RF-SAU-TREINO-011.md) |
 | RF-SAU-TREINO-012 | Reordenar exercícios do treino | automatizado ⚠ revalidar (6 artefato(s)) | 16/16 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-012.md](treinos/RF-SAU-TREINO-012.md) |
 | RF-SAU-TREINO-013 | Agrupar exercícios em superset | automatizado ⚠ revalidar (7 artefato(s)) | 15/15 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-013.md](treinos/RF-SAU-TREINO-013.md) |
-| RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | automatizado ⚠ revalidar (8 artefato(s)) | 12/12 | E12 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-014.md](treinos/RF-SAU-TREINO-014.md) |
+| RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | automatizado ⚠ revalidar (8 artefato(s)) | 13/13 | E13 2026-12-19 `9af3705` Local macOS: Gradle JVM (Android, 753 testes) e Vitest (web-app: treinos 248, objetivos 105, ui-web 90): passou | [RF-SAU-TREINO-014.md](treinos/RF-SAU-TREINO-014.md) |
 | RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | automatizado ⚠ revalidar (8 artefato(s)) | 10/10 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-015.md](treinos/RF-SAU-TREINO-015.md) |
 | RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | automatizado ⚠ revalidar (5 artefato(s)) | 21/21 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-016.md](treinos/RF-SAU-TREINO-016.md) |

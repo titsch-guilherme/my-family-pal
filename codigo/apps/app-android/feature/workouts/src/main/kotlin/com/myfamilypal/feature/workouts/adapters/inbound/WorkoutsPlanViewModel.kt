@@ -101,7 +101,11 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     /** Without a member, the one chosen in another section of Saúde (RN-APP-NAV-008), then the last one shown here. */
     fun load(memberId: String? = MfpDestinationMember.selected.value ?: this.memberId) {
         this.memberId = memberId
-        viewModelScope.launch { refresh(keepView = false) }
+        viewModelScope.launch {
+            refresh(keepView = false)
+            val member = ui?.overview?.member?.id ?: return@launch
+            workouts.takeChangedFromLibrary(member)?.let { showUpdated(it) }
+        }
     }
 
     private suspend fun refresh(keepView: Boolean = true) {
