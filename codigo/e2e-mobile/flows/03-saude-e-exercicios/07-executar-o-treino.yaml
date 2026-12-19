@@ -102,7 +102,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "DESCANSO"
     timeout: 10000
-- assertVisible: "01:[0-3][0-9]"
+- assertVisible:
+    text: "01:[0-3][0-9]"
+    below: "DESCANSO.*"
 - assertVisible: "Depois: série 2 · 20 kg × 12"
 - assertVisible: "Registrar série 2"
 - assertVisible:
@@ -113,13 +115,15 @@ onFlowComplete:
     text: "Feita"
     above: "Registrar série 2"
 
-# Pausado, o descanso para e o relógio do treino segue (EXECUCAO-004 C09); "+15 s" soma 15 segundos (C02).
+# Pausado, o descanso para e o relógio do treino segue (EXECUCAO-004 C09); "+15 s" soma 15 segundos (C02). O relógio do
+# descanso é lido abaixo do título do painel: entre meia-noite e 10 h, o relógio da barra de status também tem o formato 0h:mm.
 - tapOn: "Pausar"
 - extendedWaitUntil:
     visible: "DESCANSO EM PAUSA"
     timeout: 5000
 - copyTextFrom:
     text: "0[0-9]:[0-5][0-9]"
+    below: "DESCANSO.*"
 - evalScript: ${output.pausado = maestro.copiedText}
 - copyTextFrom:
     text: "[0-9]+:[0-9]{2} de treino"
@@ -131,6 +135,7 @@ onFlowComplete:
     optional: true
 - copyTextFrom:
     text: "0[0-9]:[0-5][0-9]"
+    below: "DESCANSO.*"
 - assertTrue: ${maestro.copiedText == output.pausado}
 - copyTextFrom:
     text: "[0-9]+:[0-9]{2} de treino"
@@ -138,6 +143,7 @@ onFlowComplete:
 - tapOn: "Mais 15 segundos"
 - copyTextFrom:
     text: "0[0-9]:[0-5][0-9]"
+    below: "DESCANSO.*"
 - assertTrue: ${(Number(maestro.copiedText.split(':')[0]) * 60 + Number(maestro.copiedText.split(':')[1])) - (Number(output.pausado.split(':')[0]) * 60 + Number(output.pausado.split(':')[1])) == 15}
 - assertVisible: "Retomar"
 - tapOn: "Usar 1:45 sempre"
