@@ -1558,7 +1558,8 @@
       "cenario": "C06",
       "titulo": "Sem permissão",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-RECEITA-004",
@@ -2549,7 +2550,8 @@
       "cenario": "C02",
       "titulo": "Adulto vê o diário de outro adulto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-011",
@@ -2570,7 +2572,8 @@
       "cenario": "C03",
       "titulo": "Dependente com conta vê só o próprio",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-011",
@@ -2591,7 +2594,8 @@
       "cenario": "C04",
       "titulo": "Outro adulto da família",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-DIARIO-012",
@@ -3088,7 +3092,8 @@
       "cenario": "C02",
       "titulo": "Outro adulto da família",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "10-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-ALI-MACRO-002",
