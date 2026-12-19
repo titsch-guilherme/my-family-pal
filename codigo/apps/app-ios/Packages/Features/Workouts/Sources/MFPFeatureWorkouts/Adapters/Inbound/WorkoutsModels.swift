@@ -701,6 +701,33 @@ public final class SessionModel {
         return v
     }
 
+    // MARK: Sugestão de carga (RF-SAU-EXECUCAO-012, RN-SAU-EXECUCAO-015)
+
+    /// A sugestão do exercício atual, antes da primeira série dele. Aparece quando "Usar" muda alguma carga, ou para
+    /// manter; nunca muda a carga sozinha (C05).
+    public var loadSuggestion: LoadSuggestion? {
+        guard let e = session?.current, !e.skipped, e.doneCount == 0, let g = LoadSuggestion.of(e) else { return nil }
+        return Self.usable(g, e) || g.change == .keep ? g : nil
+    }
+
+    /// "Usar" só aparece quando alguma série que falta tem outra carga.
+    public var suggestionUsable: Bool {
+        guard let e = session?.current, let g = loadSuggestion else { return false }
+        return Self.usable(g, e)
+    }
+
+    private static func usable(_ g: LoadSuggestion, _ e: SessionExercise) -> Bool {
+        e.sets.contains { !$0.done && $0.value.loadKg != g.loadKg }
+    }
+
+    /// "Usar": a carga sugerida vai para as séries do exercício e para o campo de carga.
+    public func useSuggestion() {
+        guard suggestionUsable, let g = loadSuggestion, let i = session?.currentIndex else { return }
+        mutate { SessionRules.applyLoad(&$0, exercise: i, kg: g.loadKg) }
+        fieldsOf = nil
+        syncFields()
+    }
+
     /// "Registrar série", o check da série atual e a tecla da barra do teclado gravam os valores mostrados nos campos.
     @discardableResult
     public func logTyped() -> Bool {

@@ -355,6 +355,14 @@ public enum SessionRules {
         s.lastActivityAt = now
     }
 
+    /// "Usar" da sugestão de carga (RF-SAU-EXECUCAO-012 C05): a carga sugerida vai para as séries que faltam do exercício.
+    public static func applyLoad(_ s: inout WorkoutSession, exercise: Int, kg: Double) {
+        guard s.exercises.indices.contains(exercise) else { return }
+        for i in s.exercises[exercise].sets.indices where !s.exercises[exercise].sets[i].done {
+            s.exercises[exercise].sets[i].value.loadKg = kg
+        }
+    }
+
     /// Pular exercício: segmento marcado como pulado e vai para o próximo (RF-SAU-EXECUCAO-005 C04).
     public static func skip(_ s: inout WorkoutSession) {
         guard s.exercises.indices.contains(s.currentIndex) else { return }
@@ -583,6 +591,8 @@ public struct LoadSuggestion: Sendable, Equatable {
     public let loadKg: Double
     /// Carga das últimas sessões, a base da sugestão.
     public let currentKg: Double
+    /// Manter só porque as últimas sessões não foram todas nesta carga: todas as séries chegaram ao alvo (DEC-565 k).
+    public var newLoad = false
 
     static let sessionsToRaise = 3
     static let sessionsToLower = 2
@@ -619,7 +629,7 @@ public struct LoadSuggestion: Sendable, Equatable {
         if load > step, sessions.prefix(sessionsToLower).allSatisfy(missed) {
             return LoadSuggestion(change: .lower, loadKg: hundredths(load - step), currentKg: load)
         }
-        return LoadSuggestion(change: .keep, loadKg: load, currentKg: load)
+        return LoadSuggestion(change: .keep, loadKg: load, currentKg: load, newLoad: allReached)
     }
 
     /// A sugestão do exercício da sessão: só com carga e repetições alvo.

@@ -22,6 +22,7 @@ enum HealthGlyph {
     static let swap = "M4 8h13l-3-3M20 16H7l3 3"
     static let up = "M12 19V5M6 11l6-6 6 6"
     static let down = "M12 5v14M6 13l6 6 6-6"
+    static let keep = "M5 12h14"
     static let trash = "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"
     static let close = "M6 6l12 12M18 6L6 18"
     static let chart = "M4 20V10M10 20V4M16 20v-7M22 20H2"

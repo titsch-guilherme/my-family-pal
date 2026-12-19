@@ -348,6 +348,7 @@ enum T {
     static func sessionSuggestKeep(_ weight: String) -> String { pick("Sugestão: manter \(weight)", "Suggestion: stay at \(weight)") }
     static func sessionSuggestLower(_ weight: String) -> String { pick("Sugestão: diminuir para \(weight)", "Suggestion: go down to \(weight)") }
     static func sessionSuggestRaiseWhy(_ weight: String) -> String { pick("Você fez todas as séries com \(weight) nos 3 últimos treinos. Não substitui um profissional de educação física.", "You completed every set at \(weight) in your last 3 workouts. This doesn’t replace a fitness professional.") }
+    static var sessionSuggestKeepNewLoadWhy: String { pick("Suba depois de 3 treinos com todas as séries nesta carga. Não substitui um profissional de educação física.", "Go up after 3 workouts with every set at this weight. This doesn’t replace a fitness professional.") }
     static var sessionSuggestKeepWhy: String { pick("Nem todas as séries chegaram às repetições alvo. Não substitui um profissional de educação física.", "Not every set reached the target reps yet. This doesn’t replace a fitness professional.") }
     static var sessionSuggestLowerWhy: String { pick("Metade ou mais das séries ficou abaixo do alvo nos 2 últimos treinos. Não substitui um profissional de educação física.", "Half or more of your sets fell short in your last 2 workouts. This doesn’t replace a fitness professional.") }
     static var sessionUseSuggestion: String { pick("Usar", "Use") }

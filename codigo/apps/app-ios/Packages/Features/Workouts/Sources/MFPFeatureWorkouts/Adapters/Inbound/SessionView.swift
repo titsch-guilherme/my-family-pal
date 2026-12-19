@@ -143,6 +143,7 @@ public struct SessionView: View {
                 }
                 head(e)
                 chips(e)
+                if let g = model.loadSuggestion { LoadTip(suggestion: g, onUse: model.suggestionUsable ? { model.useSuggestion() } : nil) }
                 if let note = e.lastNote, !guardian(s) {
                     Text(Self.boldPrefix(T.sessionLastNote(note), T.sessionLastNoteLabel)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -545,4 +546,58 @@ public struct SessionView: View {
 
 private enum MfpSetFieldText {
     static func empty(_ text: String) -> Bool { text.trimmingCharacters(in: .whitespaces).isEmpty }
+}
+
+/// Aumentar, manter ou diminuir a carga (RF-SAU-EXECUCAO-012): o que dizem as últimas sessões, e "Usar" para levar a
+/// carga sugerida aos campos (`.ex-tip` do protótipo).
+struct LoadTip: View {
+    let suggestion: LoadSuggestion
+    var onUse: (() -> Void)?
+
+    private var title: String {
+        let kg = Fmt.kg(suggestion.loadKg)
+        return switch suggestion.change {
+        case .raise: T.sessionSuggestRaise(kg)
+        case .lower: T.sessionSuggestLower(kg)
+        case .keep: T.sessionSuggestKeep(kg)
+        }
+    }
+
+    private var why: String {
+        switch suggestion.change {
+        case .raise: T.sessionSuggestRaiseWhy(Fmt.kg(suggestion.currentKg))
+        case .lower: T.sessionSuggestLowerWhy
+        case .keep: suggestion.newLoad ? T.sessionSuggestKeepNewLoadWhy : T.sessionSuggestKeepWhy
+        }
+    }
+
+    private var glyph: String {
+        switch suggestion.change {
+        case .raise: HealthGlyph.up
+        case .lower: HealthGlyph.down
+        case .keep: HealthGlyph.keep
+        }
+    }
+
+    var body: some View {
+        HStack(spacing: 10) {
+            MfpStrokeIcon(glyph, size: 20)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(title).font(MfpFont.sans(14, .subheadline, .bold))
+                Text(why).font(MfpFont.sans(13, .footnote))
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            if let onUse {
+                Button(T.sessionUseSuggestion, action: onUse)
+                    .font(MfpFont.sans(13, .footnote, .bold))
+                    .padding(.horizontal, 8).frame(minHeight: 44)
+                    .accessibilityHint(title)
+            }
+        }
+        .foregroundStyle(MfpColor.infoFg)
+        .padding(.vertical, 10).padding(.horizontal, 12)
+        .background(MfpColor.infoBg, in: .rect(cornerRadius: MfpRadius.md))
+        .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s2)
+    }
 }
