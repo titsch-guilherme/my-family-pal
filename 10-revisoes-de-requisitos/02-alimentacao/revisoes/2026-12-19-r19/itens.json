@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
   "rodada": "2026-12-19-r19",
-  "gerado_em": "2026-12-19T12:23:42",
+  "gerado_em": "2026-12-19T14:03:05",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -407,7 +407,7 @@
       "tipo": "CAP",
       "id": "CAP-ALI-CARDAPIO",
       "titulo": "cardapio-semanal",
-      "hash": "468097c0b9c95f65",
+      "hash": "d3277a225447b416",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -551,7 +551,15 @@
       "tipo": "RF",
       "id": "RF-ALI-ALIMENTO-018",
       "titulo": "Cadastrar alimento composto",
-      "hash": "329e87ab7ba8dce4",
+      "hash": "fdf7a0f4d32b60b2",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-ALI-ALIMENTO-019": {
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-019",
+      "titulo": "Refeições em que o alimento entra no cardápio",
+      "hash": "0ffab381efd643de",
       "status_doc": "proposto",
       "resolvido": ""
     },
@@ -559,7 +567,7 @@
       "tipo": "CAP",
       "id": "CAP-ALI-ALIMENTO",
       "titulo": "catalogo-de-alimentos",
-      "hash": "3813ab84116a7768",
+      "hash": "8520beb8cd021e88",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -1255,7 +1263,15 @@
       "tipo": "CT",
       "id": "RF-ALI-ALIMENTO-018 · casos de teste",
       "titulo": "Cadastrar alimento composto",
-      "hash": "682f3e3bccc38f51",
+      "hash": "da68b4d5b396861f",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CT:RF-ALI-ALIMENTO-019": {
+      "tipo": "CT",
+      "id": "RF-ALI-ALIMENTO-019 · casos de teste",
+      "titulo": "Refeições em que o alimento entra no cardápio",
+      "hash": "d4ef6ccc9c13bb82",
       "status_doc": "proposto",
       "resolvido": ""
     },
@@ -1639,7 +1655,7 @@
       "tipo": "TELA",
       "id": "alimentacao/Alimentos",
       "titulo": "Alimentos",
-      "hash": "7dd636d6ab2a4529",
+      "hash": "10d638328d76f057",
       "status_doc": "aprovado",
       "resolvido": ""
     },
