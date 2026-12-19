@@ -873,7 +873,7 @@ export interface FakeHealth {
   profile: { sex: 'male' | 'female' | null; birthDate: string | null; heightCm: number | null; activityLevel: ActivityLevel | null; restingKcal: number | null };
   weights: Array<{ date: string; createdAt: string; kg: number }>;
   goalTargetKg: number | null;
-  /** The name the member gave the active weight goal; absent or null for the default name (DEC-746). */
+  /** The name the member gave the active weight goal; absent or null for the default name (the goal query returns it). */
   goalTitle?: string | null;
 }
 

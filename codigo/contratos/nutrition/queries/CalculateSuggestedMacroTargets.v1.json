@@ -323,19 +323,6 @@
             "hasWeightGoal": {
               "type": "boolean"
             },
-            "weightGoalTitle": {
-              "oneOf": [
-                {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 80
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Nome que o membro deu ao objetivo de peso ativo; null sem objetivo ou com o nome padrão, que o app monta a partir do alvo. Opcional: respostas anteriores não trazem o campo (DEC-746)."
-            },
             "activityLevel": {
               "oneOf": [
                 {

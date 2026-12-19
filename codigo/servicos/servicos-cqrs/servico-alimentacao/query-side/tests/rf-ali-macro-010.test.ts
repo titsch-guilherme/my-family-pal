@@ -52,16 +52,7 @@ describe('RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de pe
     const h = await makeHarness();
     for (const e of [marinaProfile(), weight('E1', 72, '2026-12-05'), weightGoal('G1', 68)]) await h.container.project(e);
     const r = await h.get(PEOPLE.marina, 'CalculateSuggestedMacroTargets', { memberId: MEMBERS.marina });
-    expect(r.body).toEqual({ missingProfile: [], prefill: { goal: 'lose', currentWeightKg: 72, targetWeightKg: 68, hasWeightGoal: true, weightGoalTitle: null, activityLevel: 'moderate', restingKcal: null }, problem: null });
-  });
-
-  it('[RF-ALI-MACRO-010] C03 O nome que o membro deu ao objetivo vem junto, e uma atualização sem o campo o mantém (DEC-746)', async () => {
-    const h = await makeHarness();
-    const renamed = health('GoalCreated', { goalId: 'G1', memberId: MEMBERS.marina, type: 'body_weight', measureId: 'body-weight', createdAt: '2026-12-02T10:00:00.000Z', targetBodyWeightKg: 68, title: 'Voltar aos 68 kg' }, '2026-12-02T10:00:00.000Z');
-    const older = health('GoalUpdated', { goalId: 'G1', memberId: MEMBERS.marina, status: 'active', statusChangedAt: '2026-12-02T10:00:00.000Z', targetBodyWeightKg: 68 }, '2026-12-03T10:00:00.000Z');
-    for (const e of [marinaProfile(), weight('E1', 72, '2026-12-05'), renamed, older]) await h.container.project(e);
-    const r = await h.get(PEOPLE.marina, 'CalculateSuggestedMacroTargets', { memberId: MEMBERS.marina });
-    expect(r.body).toMatchObject({ prefill: { hasWeightGoal: true, targetWeightKg: 68, weightGoalTitle: 'Voltar aos 68 kg' } });
+    expect(r.body).toEqual({ missingProfile: [], prefill: { goal: 'lose', currentWeightKg: 72, targetWeightKg: 68, hasWeightGoal: true, activityLevel: 'moderate', restingKcal: null }, problem: null });
   });
 
   it('[RF-ALI-MACRO-010] C04 Gasto em repouso informado', async () => {

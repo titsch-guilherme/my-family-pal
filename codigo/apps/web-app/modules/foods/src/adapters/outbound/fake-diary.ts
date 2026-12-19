@@ -165,6 +165,7 @@ export function fakeDiaryMethods(
   | 'deleteMemberMacroTargets'
   | 'calculateSuggestedMacroTargets'
   | 'writeSuggestionHealth'
+  | 'getActiveWeightGoalTitle'
   | 'getDietaryRestrictions'
   | 'setDietaryRestrictions'
 > {
@@ -453,7 +454,6 @@ export function fakeDiaryMethods(
         currentWeightKg: current,
         targetWeightKg: h?.goalTargetKg ?? null,
         hasWeightGoal: h?.goalTargetKg != null,
-        weightGoalTitle: h?.goalTargetKg != null ? (h.goalTitle ?? null) : null,
         activityLevel: h?.profile.activityLevel ?? null,
         restingKcal: h?.profile.restingKcal ?? null,
       } as const;
@@ -461,6 +461,12 @@ export function fakeDiaryMethods(
       if (weight !== null && target !== null && params.goal === 'lose' && !(target < weight)) return { missingProfile: [], prefill, problem: 'target-not-below-current' };
       if (weight !== null && target !== null && params.goal === 'gain' && !(target > weight)) return { missingProfile: [], prefill, problem: 'target-not-above-current' };
       return { ...fakeSuggestion(params, h, state.today), prefill, problem: null };
+    },
+    async getActiveWeightGoalTitle(_familyId, memberId) {
+      await wait();
+      access(memberId, true);
+      const h = state.health[memberId];
+      return h?.goalTargetKg != null ? (h.goalTitle ?? null) : null;
     },
     async writeSuggestionHealth(_familyId, memberId, writes, today) {
       await wait();

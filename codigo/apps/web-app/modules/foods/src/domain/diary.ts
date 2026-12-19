@@ -137,8 +137,6 @@ export interface SuggestionPrefill {
   readonly currentWeightKg: number | null;
   readonly targetWeightKg: number | null;
   readonly hasWeightGoal: boolean;
-  /** The saved name of the active weight goal; null (or absent, before DEC-746) for the default name. */
-  readonly weightGoalTitle?: string | null;
   readonly activityLevel: ActivityLevel | null;
   readonly restingKcal: number | null;
 }

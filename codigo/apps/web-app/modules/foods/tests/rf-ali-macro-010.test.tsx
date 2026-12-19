@@ -66,8 +66,8 @@ describe('RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de pe
     state.diary.health['guilherme']!.goalTitle = 'Voltar aos 78 kg';
     await renderFoods('/diary/targets/suggest', { state });
     await screen.findByRole('radio', { name: /^Perder peso/ });
-    // The saved name, not the default one built from the target (review of PR 352, DEC-746).
-    expect(screen.getByText('Seu objetivo de peso: “Voltar aos 78 kg”.')).toBeTruthy();
+    // The saved name, not the default one built from the target (review of PR 352, option B: read from the health goal query).
+    expect(await screen.findByText('Seu objetivo de peso: “Voltar aos 78 kg”.')).toBeTruthy();
   });
 
   it('[RF-ALI-MACRO-010] C04 Gasto em repouso informado', async () => {

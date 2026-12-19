@@ -55,8 +55,6 @@ export interface EventDataMap {
     readonly createdAt: string;
     /** Target of a body weight goal in kg, for the nutrition service's suggested target (DEC-744); null otherwise. */
     readonly targetBodyWeightKg: number | null;
-    /** The name the member gave the goal, null for the default name the apps build (DEC-746). */
-    readonly title: string | null;
   };
   readonly GoalUpdated: {
     readonly goalId: string;
@@ -64,7 +62,6 @@ export interface EventDataMap {
     readonly status: GoalStatus;
     readonly statusChangedAt: string;
     readonly targetBodyWeightKg: number | null;
-    readonly title: string | null;
   };
   readonly GoalDeleted: { readonly goalId: string; readonly memberId: string; readonly deletedEntryCount: number };
   readonly ProgressRecorded: {
