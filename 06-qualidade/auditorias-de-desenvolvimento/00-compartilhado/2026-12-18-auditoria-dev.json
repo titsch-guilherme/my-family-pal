@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-18T22:51:55",
-  "sha": "635b5dd5b",
+  "gerado_em": "2026-12-18T23:03:55",
+  "sha": "4025327fe",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -129,6 +129,18 @@
         "a revalidar: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios → critérios C01, C02, C03, C04, C05"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "classe": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "status": "passou",
+            "tempo": "370.358",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "4025327fe",
+            "sha_publicado": ""
+          }
+        ],
         "app-ios": [
           {
             "nome": "[RF-APP-DADOS-001] C03 Primeira vez com movimento reduzido: the shapes stand still, without the shine (reducedMotionIsStill)",
@@ -819,8 +831,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "27 teste(s) passaram; sem resultado de: Android"
+          "status": "ok",
+          "detalhe": "28 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -838,20 +850,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "20/26 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C03 Screenshot × and, C03 Screenshot × ios"
+          "detalhe": "21/26 caso × componente com teste na camada; faltam: C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C03 Screenshot × and, C03 Screenshot × ios"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Abrir com o que está guardado",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -929,7 +933,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -1144,6 +1148,18 @@
         "a revalidar: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios → critérios C01, C02, C03, C04, C05, C06"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "classe": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "status": "passou",
+            "tempo": "370.358",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "4025327fe",
+            "sha_publicado": ""
+          }
+        ],
         "app-ios": [
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
@@ -1598,8 +1614,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "13 teste(s) passaram; sem resultado de: Android"
+          "status": "ok",
+          "detalhe": "14 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -1617,7 +1633,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "8/22 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C01 E2E × and, C02 Mockado × and, C02 Mockado × ios, C03 Mockado × and, C03 Mockado × ios, C04 E2E × web…"
+          "detalhe": "9/22 caso × componente com teste na camada; faltam: C01 Mockado × and, C01 Mockado × ios, C02 Mockado × and, C02 Mockado × ios, C03 Mockado × and, C03 Mockado × ios, C04 E2E × web, C05 Mockado × and…"
         }
       ],
       "sem_linha": [],
@@ -1638,14 +1654,6 @@
           "componente": "app-ios",
           "titulo": "Puxar para atualizar no celular",
           "motivo": ""
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Puxar para atualizar no celular",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -1764,7 +1772,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -1979,6 +1987,18 @@
         "a revalidar: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios → critérios C01, C02, C03"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "classe": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "status": "passou",
+            "tempo": "370.358",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "4025327fe",
+            "sha_publicado": ""
+          }
+        ],
         "app-ios": [
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
@@ -2306,8 +2326,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "11 teste(s) passaram; sem resultado de: Android"
+          "status": "ok",
+          "detalhe": "12 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -2325,7 +2345,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "11/15 caso × componente com teste na camada; faltam: C03 Screenshot × and, C03 Screenshot × ios, C03 E2E × and, C03 E2E × web"
+          "detalhe": "12/15 caso × componente com teste na camada; faltam: C03 Screenshot × and, C03 Screenshot × ios, C03 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -2346,14 +2366,6 @@
           "componente": "app-ios",
           "titulo": "Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10)",
           "motivo": ""
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10)",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -2440,7 +2452,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -3636,6 +3648,18 @@
         "a revalidar: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios → critérios C01, C02, C03, C04, C05"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "classe": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "status": "passou",
+            "tempo": "370.358",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "4025327fe",
+            "sha_publicado": ""
+          }
+        ],
         "app-ios": [
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
@@ -4318,8 +4342,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "27 teste(s) passaram; sem resultado de: Android"
+          "status": "ok",
+          "detalhe": "28 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -4337,20 +4361,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "24/30 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C05 Mockado × and, C05 Mockado × ios"
+          "detalhe": "25/30 caso × componente com teste na camada; faltam: C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C05 Mockado × and, C05 Mockado × ios"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Criar e voltar",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -4428,7 +4444,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -4668,6 +4684,18 @@
         "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→716e1995; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02, C03, C04"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "classe": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "status": "passou",
+            "tempo": "370.358",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "4025327fe",
+            "sha_publicado": ""
+          }
+        ],
         "app-ios": [
           {
             "nome": "[RF-APP-NAV-001] C01 the five destinations in the default order (defaultOrder)",
@@ -5100,8 +5128,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "14 teste(s) passaram; sem resultado de: Android"
+          "status": "ok",
+          "detalhe": "15 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -5118,22 +5146,13 @@
         {
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-          "status": "aviso",
-          "detalhe": "22/23 caso × componente com teste na camada; faltam: C03 E2E × and"
+          "status": "ok",
+          "detalhe": "23/23 caso × componente com teste na camada"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
-      "casos_faltas": [
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Módulo que ainda não existe não aparece",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        }
-      ],
+      "casos_faltas": [],
       "casos_tabela": [
         {
           "caso": "C01",
@@ -5238,7 +5257,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -7535,6 +7554,18 @@
         "C05 Teclado aberto: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-005"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "classe": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "status": "passou",
+            "tempo": "370.358",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "4025327fe",
+            "sha_publicado": ""
+          }
+        ],
         "app-ios": [
           {
             "nome": "[RF-APP-NAV-005] C02 root screens with navigation; C03 inner screen on the phone without the bar (rootShowsBarInnerHides)",
@@ -8005,8 +8036,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "13 teste(s) passaram; sem resultado de: Android"
+          "status": "ok",
+          "detalhe": "14 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -8024,7 +8055,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "14/23 caso × componente com teste na camada; faltam: C01 Screenshot × and, C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web, C03 E2E × and, C03 E2E × web, C04 Screenshot × and…"
+          "detalhe": "17/23 caso × componente com teste na camada; faltam: C01 Screenshot × and, C01 E2E × web, C02 E2E × web, C03 E2E × web, C04 Screenshot × and, C05 Mockado × and"
         }
       ],
       "sem_linha": [],
@@ -8041,14 +8072,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Telas de entrada sem navegação",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Telas de entrada sem navegação",
@@ -8057,25 +8080,9 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Telas raiz com navegação",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Telas raiz com navegação",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Tela interna no celular",
           "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
         },
         {
@@ -8125,7 +8132,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -8159,7 +8166,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -8193,7 +8200,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -9052,6 +9059,18 @@
         "C02 O membro escolhido acompanha a troca de seção: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-007"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "classe": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "status": "passou",
+            "tempo": "370.358",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "4025327fe",
+            "sha_publicado": ""
+          }
+        ],
         "app-ios": [
           {
             "nome": "[RF-APP-NAV-007] C01 Health sections; C05 Food sections (sectionsAndOwners)",
@@ -9704,8 +9723,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "19 teste(s) passaram; sem resultado de: Android"
+          "status": "ok",
+          "detalhe": "20 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -9723,7 +9742,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "21/42 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 Mockado × and, C02 E2E × and, C02 E2E × web, C03 Mockado × and, C03 E2E × and, C03 E2E × web…"
+          "detalhe": "27/42 caso × componente com teste na camada; faltam: C01 E2E × web, C02 Mockado × and, C02 E2E × web, C03 Mockado × and, C03 E2E × web, C04 Mockado × and, C04 Screenshot × and, C05 Screenshot × and…"
         }
       ],
       "sem_linha": [],
@@ -9732,14 +9751,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Seções de Saúde",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Seções de Saúde",
@@ -9756,14 +9767,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "O membro escolhido acompanha a troca de seção",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "O membro escolhido acompanha a troca de seção",
@@ -9776,14 +9779,6 @@
           "componente": "app-android",
           "titulo": "Seção lembrada ao voltar ao destino",
           "motivo": ""
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Seção lembrada ao voltar ao destino",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -9850,14 +9845,6 @@
           "motivo": ""
         },
         {
-          "caso": "C06",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Voltar do Android leva à seção anterior",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
-        {
           "caso": "C07",
           "camada": "e2e",
           "abrev": "web",
@@ -9874,28 +9861,12 @@
           "motivo": ""
         },
         {
-          "caso": "C08",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Na primeira seção aberta, vale o voltar da navegação principal",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
-        {
           "caso": "C09",
           "camada": "mockado",
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Trocar de seção pelo seletor também empilha",
           "motivo": ""
-        },
-        {
-          "caso": "C09",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Trocar de seção pelo seletor também empilha",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -9920,7 +9891,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -9954,7 +9925,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -9988,7 +9959,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -10096,7 +10067,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ]
             ]
           }
@@ -10138,7 +10109,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ]
             ]
           }
@@ -10156,7 +10127,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ]
             ]
           }
@@ -10250,6 +10221,18 @@
         "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→716e1995; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "classe": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "status": "passou",
+            "tempo": "370.358",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "4025327fe",
+            "sha_publicado": ""
+          }
+        ],
         "app-ios": [
           {
             "nome": "[RF-APP-NAV-008] C01 dependente vê os mesmos destinos, na mesma ordem (dependentSameDestinations)",
@@ -10469,8 +10452,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android"
+          "status": "ok",
+          "detalhe": "7 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -10488,7 +10471,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "14/18 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × web"
+          "detalhe": "16/18 caso × componente com teste na camada; faltam: C01 E2E × web, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -10497,25 +10480,9 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Mesmos destinos",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Mesmos destinos",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "O conteúdo segue as permissões do módulo",
           "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
         },
         {
@@ -10563,7 +10530,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -10611,7 +10578,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -10712,6 +10679,18 @@
         "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→716e1995; Componente `Chip` falta em and; Componente `NavigationRail` falta em and; Componente `ProgressBar` falta em and → critérios C01, C02, C03, C04, C05"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "classe": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "status": "passou",
+            "tempo": "370.358",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "4025327fe",
+            "sha_publicado": ""
+          }
+        ],
         "app-ios": [
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
@@ -10942,8 +10921,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android"
+          "status": "ok",
+          "detalhe": "5 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -10961,7 +10940,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "2/9 caso × componente com teste na camada; faltam: C01 E2E × web, C02 E2E × web, C03 E2E × web, C04 Mockado × and, C04 E2E × and, C05 Mockado × and, C05 E2E × and"
+          "detalhe": "4/9 caso × componente com teste na camada; faltam: C01 E2E × web, C02 E2E × web, C03 E2E × web, C04 Mockado × and, C05 Mockado × and"
         }
       ],
       "sem_linha": [],
@@ -11000,28 +10979,12 @@
           "motivo": ""
         },
         {
-          "caso": "C04",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Voltar do Android numa tela interna",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
-        {
           "caso": "C05",
           "camada": "mockado",
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02)",
           "motivo": ""
-        },
-        {
-          "caso": "C05",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02)",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -11086,7 +11049,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ]
             ]
           }
@@ -11104,7 +11067,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ]
             ]
           }
@@ -11284,6 +11247,18 @@
         "C01 Reordenar os destinos (decidido em 2026-12-10,: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-010"
       ],
       "testes": {
+        "app-android": [
+          {
+            "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "classe": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "status": "passou",
+            "tempo": "370.358",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "4025327fe",
+            "sha_publicado": ""
+          }
+        ],
         "app-ios": [
           {
             "nome": "[RF-APP-NAV-010] C01 a ordem de outro aparelho vem do serviço (readsTheService)",
@@ -12270,8 +12245,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "38 teste(s) passaram; sem resultado de: Android"
+          "status": "ok",
+          "detalhe": "39 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -12289,7 +12264,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "39/48 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C04 E2E × and, C04 E2E × web, C05 Screenshot × web, C07 E2E × and, C07 E2E × web, C08 E2E × and…; adiado (DEC-578, retoma em: sexto destino da navegação no web): C05 × web"
+          "detalhe": "43/48 caso × componente com teste na camada; faltam: C01 E2E × web, C04 E2E × web, C05 Screenshot × web, C07 E2E × web, C08 E2E × web; adiado (DEC-578, retoma em: sexto destino da navegação no web): C05 × web"
         }
       ],
       "sem_linha": [],
@@ -12298,25 +12273,9 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Cinco destinos ou menos",
           "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
         },
         {
@@ -12330,25 +12289,9 @@
         {
           "caso": "C07",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Restaurar a ordem padrão",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
-        {
-          "caso": "C07",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Restaurar a ordem padrão",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
-        {
-          "caso": "C08",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "A ordem é de cada membro",
           "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
         },
         {
@@ -12396,7 +12339,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -12484,7 +12427,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -12586,7 +12529,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -12620,7 +12563,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -12749,6 +12692,18 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "classe": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "status": "passou",
+            "tempo": "370.358",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "4025327fe",
+            "sha_publicado": ""
+          }
+        ],
         "app-ios": [
           {
             "nome": "[RF-APP-TELA-001] Fonte grande e tela baixa (restPanelLeavesBeforeTheFieldAndTheAction)",
@@ -13373,8 +13328,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "27 teste(s) passaram; sem resultado de: Android"
+          "status": "ok",
+          "detalhe": "28 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -13392,7 +13347,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "19/24 caso × componente com teste na camada; faltam: C02 E2E × and, C02 E2E × web, C03 Mockado × ios, C03 Screenshot × ios, C06 Mockado × ios; adiado (DEC-638, retoma em: PR do iPhone da etapa B do módulo 03 (RF-SAU-EXECUCAO-002)): C03 × ios, C03 × ios, C06 × ios"
+          "detalhe": "20/24 caso × componente com teste na camada; faltam: C02 E2E × web, C03 Mockado × ios, C03 Screenshot × ios, C06 Mockado × ios; adiado (DEC-638, retoma em: PR do iPhone da etapa B do módulo 03 (RF-SAU-EXECUCAO-002)): C03 × ios, C03 × ios, C06 × ios"
         }
       ],
       "sem_linha": [],
@@ -13402,14 +13357,6 @@
         "motivo": "Na sessão de treino do iPhone a carga e as repetições da série ainda são texto, sem campo para digitar. A barra \"Próximo\" está provada na folha \"Editar séries e descanso\". Confirmado pelo Guilherme em 2026-12-17."
       },
       "casos_faltas": [
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Ação principal com o teclado aberto",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
         {
           "caso": "C02",
           "camada": "e2e",
@@ -13471,7 +13418,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -13671,6 +13618,18 @@
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
+        "app-android": [
+          {
+            "nome": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "classe": "[RF-APP-NAV-001][RF-APP-NAV-005][RF-APP-NAV-007][RF-APP-NAV-008][RF-APP-NAV-009][RF-APP-NAV-010][RF-APP-DADOS-001][RF-APP-DADOS-002][RF-APP-DADOS-003][RF-APP-DADOS-006][RF-APP-TELA-001][RF-APP-TELA-002] 01 navegação e dados",
+            "status": "passou",
+            "tempo": "370.358",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "4025327fe",
+            "sha_publicado": ""
+          }
+        ],
         "app-ios": [
           {
             "nome": "[RF-APP-TELA-002] C08 Só uma escolha mudou (asksAboutAChoice)",
@@ -14644,8 +14603,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "42 teste(s) passaram; sem resultado de: Android"
+          "status": "ok",
+          "detalhe": "43 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -14663,20 +14622,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "29/31 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web"
+          "detalhe": "30/31 caso × componente com teste na camada; faltam: C01 E2E × web"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Arrastar para fechar",
-          "motivo": "jornada `01-navegacao-e-dados` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -14718,7 +14669,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -14949,8 +14900,8 @@
       },
       "execucao": {
         "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-        "ok": 0,
-        "aviso": 18,
+        "ok": 12,
+        "aviso": 6,
         "falha": 0,
         "na": 0,
         "adiado": 0
@@ -14973,8 +14924,8 @@
       },
       "casos": {
         "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
-        "ok": 4,
-        "aviso": 14,
+        "ok": 5,
+        "aviso": 13,
         "falha": 0,
         "na": 0,
         "adiado": 0
@@ -14982,6 +14933,20 @@
     }
   },
   "suites": [
+    {
+      "componente": "app-android",
+      "nome": "e2e",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-android__e2e.xml",
+      "passou": 1,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 1,
+      "sha": "4025327fe",
+      "data": "2026-12-18T23:03:29",
+      "comando": "sh scripts/rodar.sh and 00-compartilhado /Users/gcastro/projects/my-family-pal/.claude/worktrees/zen-benz-451555/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-android__e2e; s=$?; cp /Users/gcastro/projects/my-family-pal/.claude/worktrees/zen-benz-451555/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-android__e2e/junit.xml /Users/gcastro/projects/my-family-pal/.claude/worktrees/zen-benz-451555/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-android__e2e.xml 2>/dev/null; exit $s",
+      "codigo_saida": 0,
+      "maquina": "Darwin"
+    },
     {
       "componente": "app-ios",
       "nome": "core",
@@ -21382,19 +21347,19 @@
       "id": "00/dados-e-conexao",
       "completos": 0,
       "total": 6,
-      "faltam": 85
+      "faltam": 72
     },
     {
       "id": "00/navegacao-principal",
       "completos": 0,
       "total": 10,
-      "faltam": 135
+      "faltam": 103
     },
     {
       "id": "00/teclado-e-folhas",
       "completos": 0,
       "total": 2,
-      "faltam": 18
+      "faltam": 11
     }
   ]
 }
