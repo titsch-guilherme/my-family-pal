@@ -246,6 +246,22 @@ import UIKit
         try await gravarBiblioteca("biblioteca-exercicios-lista", m, t)
     }
 
+    @Test("[RF-SAU-EXERCICIO-001] biblioteca-exercicios-ingles")
+    func bibliotecaIngles() async throws {
+        // O aparelho em inglês (C03): a mesma busca, "row", com os nomes e os textos em en-US.
+        T.portuguese = false
+        defer { T.portuguese = true }
+        let w = await World()
+        let training = await plano(w, tab: .day(2))
+        training.flow.language = .enUS
+        let m = LibraryModel(purpose: .addToDay(position: 2), useCases: w.uc, flow: training.flow)
+        m.query = "row"
+        await m.refresh()
+        m.toggle("one-arm-dumbbell-row"); m.toggle("barbell-bent-over-row")
+        await m.refresh()
+        try await gravarBiblioteca("biblioteca-exercicios-ingles", m, training)
+    }
+
     @Test("[RF-SAU-EXERCICIO-001] biblioteca-exercicios-filtro")
     func bibliotecaFiltro() async throws {
         let w = await World()

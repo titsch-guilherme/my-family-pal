@@ -38,6 +38,28 @@ import ViewInspector
         #expect(!shown.contains("Agachamento livre"))
     }
 
+    @Test("[RF-SAU-EXERCICIO-001] C03 Busca no idioma do app na tela")
+    func searchInEnglish() async throws {
+        T.portuguese = false
+        defer { T.portuguese = true }
+        let w = await World()
+        let flow = WorkoutsFlow(memberId: World.g)
+        flow.language = .enUS
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: flow)
+        await model.refresh()
+        let before = model.results.map(\.id)
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        let field = try view.inspect().find(MfpSearchField.self)
+        try field.find(ViewType.TextField.self).setInput("row")
+        try field.callOnChange(oldValue: "", newValue: "row")
+        for _ in 0..<400 where model.results.map(\.id) == before { try? await Task.sleep(for: .milliseconds(5)) }
+        let english = Set(model.results.map { $0.name(.enUS) })
+        let shown = try view.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() }.filter(english.contains)
+        // The same base exercises as "remada", with the names in English.
+        #expect(shown.count >= 3 && shown.prefix(3).allSatisfy { $0.lowercased().contains("row") }, "\(shown.prefix(5))")
+        #expect(!shown.contains("Remada curvada com barra"))
+    }
+
     @Test("[RF-SAU-EXERCICIO-001] C06 Buscar com erro de digitação na tela")
     func searchWithTypo() async throws {
         let shown = try await search("agachameto")
