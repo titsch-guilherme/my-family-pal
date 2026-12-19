@@ -254,11 +254,14 @@ import UIKit
         let w = await World()
         let training = await plano(w, tab: .day(2))
         training.flow.language = .enUS
-        let m = LibraryModel(purpose: .browse, useCases: w.uc, flow: training.flow)
+        // Como o estado "ingles" do protótipo: a lista do Dia 3 com a busca "row" e as duas remadas escolhidas.
+        let m = LibraryModel(purpose: .addToDay(position: 2), useCases: w.uc, flow: training.flow)
         m.query = "row"
         await m.refresh()
+        m.toggle("one-arm-dumbbell-row"); m.toggle("barbell-bent-over-row")
+        await m.refresh()
         try await Captura.gravar("biblioteca-exercicios-ingles", tamanhos: [.compact]) {
-            LibraryView(model: m, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+            LibraryView(model: m, training: training, onBack: {}, onOpen: { _ in }, onDone: {})
         }
     }
 
