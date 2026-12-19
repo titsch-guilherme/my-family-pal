@@ -11008,6 +11008,50 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-preferencias-som-descanso-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Preferencias",
+      "estado": "somDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-014"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-014:C01",
+        "RF-SAU-EXECUCAO-014:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
+      "roteiro": "preferencias-som-descanso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 39244)",
+      "sha": "65799970a",
+      "capturado_em": "2026-12-19T12:08:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-preferencias-som-descanso-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Preferencias",
+      "estado": "somDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-014"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-014:C01",
+        "RF-SAU-EXECUCAO-014:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
+      "roteiro": "preferencias-som-descanso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 39244)",
+      "sha": "65799970a",
+      "capturado_em": "2026-12-19T12:08:24",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-preferencias-unidades-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -11782,5 +11826,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-19T09:21:30"
+  "atualizado": "2026-12-19T12:08:28"
 }
