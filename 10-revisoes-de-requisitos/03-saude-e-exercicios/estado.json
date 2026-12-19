@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-19T11:22:16",
+  "atualizado": "2026-12-19T12:06:35",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -4965,6 +4965,27 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "8c72aafd8d4e7a2b"
+    },
+    "ADR:ADR-0070": {
+      "tipo": "ADR",
+      "id": "ADR-0070",
+      "titulo": "Preferências do membro no servidor",
+      "historico": [
+        {
+          "rodada": "2026-12-19-r30",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6c5c56bbad8dba48"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-19-r30",
+      "data": "2026-12-19",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6c5c56bbad8dba48"
     }
   },
   "rodadas": [
@@ -5318,7 +5339,15 @@
       "rodada": "2026-12-19-r30",
       "gerada_em": "2026-12-19T11:22:16",
       "itens": 189,
-      "registrada_em": null
+      "registrada_em": "2026-12-19T12:06:35",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-19T12:06:35",
+        "confirmado_por": "Guilherme, thread do módulo 03 (cmsg_01BhvHafZXCXoX3zaoHyXggyMpWmoXhfRwcgBF37Xoz97i), 2026-12-19 16:52 UTC: \"Aprovado\""
+      }
     }
   ],
   "auditorias": [

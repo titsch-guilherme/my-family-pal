@@ -1,11 +1,22 @@
-# Rodada r30 do módulo 03: o som escolhido na conta (ADR-0070)
+---
+id: REV-SAU-2026-12-19-r30
+status: registrado
+deriva_de: [10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-19-r30/decisoes.json]
+afeta: [01-requisitos-funcionais/03-saude-e-exercicios]
+atualizado: 2026-12-19
+---
 
-Consequência da r29 aprovada ("A escolha vai para a conta e vale em todos os aparelhos"). O ADR-0070 lista os campos que as preferências guardam na conta. Esta rodada acrescenta um campo:
+# Rodada 2026-12-19-r30 — 03-saude-e-exercicios
 
-| Campo | Valor | Observação |
-|---|---|---|
-| `restSound` | `classic` ou `low` | `null` = Clássico, o padrão |
+Revisor: **Guilherme** · exportado em 2026-12-19T16:52:17Z · registrado em 2026-12-19T12:06:35
 
-Ele segue as mesmas regras dos outros campos: vale o mais recente e cada um tem o próprio `updatedAt`. Os contratos `CMD-UpdateMyPreferences`, `QRY-GetMyPreferences` e `EVT-UserPreferencesUpdated` e o catálogo CQRS ganham o mesmo campo.
+Resultado: **1 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 1 itens.
 
-A ferramenta não deixa recarimbar um ADR, porque mudar um ADR é decisão do responsável. Por isso vem esta rodada curta.
+> Aprovado por mensagem na thread do módulo 03 em 2026-12-19 16:52 UTC ("Aprovado"), depois da versão standalone da r30 (ADR-0070 com o campo restSound) enviada na thread.
+
+## Aprovados
+
+| Tipo | Item | Título | Feedback |
+|---|---|---|---|
+| ADR | ADR-0070 | Preferências do membro no servidor | — |
+

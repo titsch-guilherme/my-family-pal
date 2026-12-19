@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-19-r30",
+  "gerado_em": "2026-12-19T11:22:16",
+  "exportado_em": "2026-12-19T16:52:17Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado por mensagem na thread do módulo 03 em 2026-12-19 16:52 UTC (\"Aprovado\"), depois da versão standalone da r30 (ADR-0070 com o campo restSound) enviada na thread.",
+  "itens": {
+    "ADR:ADR-0070": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6c5c56bbad8dba48",
+      "tipo": "ADR",
+      "id": "ADR-0070",
+      "titulo": "Preferências do membro no servidor"
+    }
+  }
+}
