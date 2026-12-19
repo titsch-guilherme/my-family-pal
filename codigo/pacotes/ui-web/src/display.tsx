@@ -327,3 +327,98 @@ export function Spinner({ label, className, ...rest }: SpinnerProps) {
     <span className={cx('mfp-spinner', className)} aria-hidden="true" {...rest} />
   );
 }
+
+export interface SetupGuideStep {
+  readonly key: string;
+  readonly title: ReactNode;
+  /** The step's own count ("1 de 2 adultos"). */
+  readonly meta: ReactNode;
+  readonly done: boolean;
+  /** Action that leads to the screen that solves the step (Button `secondary sm`); a done step has none. */
+  readonly action?: ReactNode;
+}
+
+export interface SetupGuideProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+  readonly overline: ReactNode;
+  readonly title: ReactNode;
+  readonly body?: ReactNode;
+  /** "Dispensar" (Button `text sm`), at the right of the header. */
+  readonly dismiss?: ReactNode;
+  readonly steps: ReadonlyArray<SetupGuideStep>;
+  /** ProgressBar label and its "N de M passos feitos" text. */
+  readonly progressLabel: string;
+  readonly progressText: (done: number, total: number) => string;
+  /** Hidden text before the count of a done step ("Feito. "), for screen readers. */
+  readonly doneText: string;
+  /** The area's main action ("Gerar cardápio"), still available with steps to do. */
+  readonly footer?: ReactNode;
+}
+
+const CHECK = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 12l5 5 9-10" />
+  </svg>
+);
+
+/**
+ * SetupGuide (design system, `3-aprovado/SetupGuide`): the steps that make an area ready for use, each with its own
+ * count. Steps to do keep their order and the done ones go to the end, so the next action stays on top; the first
+ * step to do is the current one.
+ */
+export function SetupGuide({ overline, title, body, dismiss, steps, progressLabel, progressText, doneText, footer, className, id, ...rest }: SetupGuideProps) {
+  const titleId = `${id ?? 'mfp-setup-guide'}-title`;
+  const done = steps.filter((s) => s.done).length;
+  const ordered = [...steps.filter((s) => !s.done), ...steps.filter((s) => s.done)];
+  const text = progressText(done, steps.length);
+  return (
+    <section className={cx('mfp-card', 'mfp-setup-guide', className)} aria-labelledby={titleId} id={id} {...rest}>
+      <div className="mfp-setup-guide__head">
+        <div>
+          <p className="mfp-card__overline">{overline}</p>
+          <h2 className="mfp-card__title" id={titleId}>
+            {title}
+          </h2>
+        </div>
+        {dismiss}
+      </div>
+      {body ? (
+        <p className="mfp-card__body" style={{ margin: 0 }}>
+          {body}
+        </p>
+      ) : null}
+      <div>
+        <div
+          className="mfp-progress"
+          role="progressbar"
+          aria-label={progressLabel}
+          aria-valuemin={0}
+          aria-valuemax={steps.length}
+          aria-valuenow={done}
+          aria-valuetext={text}
+          style={{ ['--mfp-progress-value' as string]: `${steps.length ? (done / steps.length) * 100 : 0}%` }}
+        >
+          <div className="mfp-progress__fill" />
+        </div>
+        <p className="mfp-progress-label">
+          <span>{text}</span>
+        </p>
+      </div>
+      <ol className="mfp-setup-guide__steps">
+        {ordered.map((s, i) => (
+          <li key={s.key} className={cx('mfp-setup-guide__step', s.done && 'mfp-setup-guide__step--done', !s.done && i === 0 && 'mfp-setup-guide__step--current')}>
+            <span className="mfp-setup-guide__marker">{s.done ? CHECK : null}</span>
+            <div className="mfp-setup-guide__content">
+              <p className="mfp-setup-guide__title">{s.title}</p>
+              <p className="mfp-setup-guide__meta">
+                {s.done ? <span className="mfp-visually-hidden">{doneText}</span> : null}
+                {s.meta}
+              </p>
+            </div>
+            {s.done ? null : s.action}
+          </li>
+        ))}
+      </ol>
+      {footer}
+    </section>
+  );
+}
