@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
   "titulo": "03-saude-e-exercicios",
-  "gerado_em": "2026-12-19T17:38:13",
-  "sha": "d51f4ed47",
+  "gerado_em": "2026-12-19T18:14:37",
+  "sha": "99f3735fe",
   "rfs": [
     {
       "id": "RF-SAU-EXERCICIO-001",
@@ -164,6 +164,16 @@
       "avisos_registro": [],
       "testes": {
         "app-ios": [
+          {
+            "nome": "[RF-SAU-TREINO-001][RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-004] 02 biblioteca de exercícios",
+            "classe": "[RF-SAU-TREINO-001][RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-004] 02 biblioteca de exercícios",
+            "status": "passou",
+            "tempo": "75.562",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
           {
             "nome": "[RF-SAU-TREINO-001][RF-SAU-TREINO-003][RF-SAU-EXERCICIO-001] 01-montar-plano",
             "classe": "[RF-SAU-TREINO-001][RF-SAU-TREINO-003][RF-SAU-EXERCICIO-001] 01-montar-plano",
@@ -1218,7 +1228,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "34 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "35 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -1236,7 +1246,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "32/48 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and…"
+          "detalhe": "34/48 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
         }
       ],
       "sem_linha": [],
@@ -1285,14 +1295,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Filtrar por grupo muscular e equipamento",
-          "motivo": "jornada `02-biblioteca-de-exercicios` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Filtrar por grupo muscular e equipamento",
@@ -1327,14 +1329,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Nada encontrado",
-          "motivo": "jornada `02-biblioteca-de-exercicios` sem resultado contra dev"
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Nada encontrado",
           "motivo": "jornada `02-biblioteca-de-exercicios` sem resultado contra dev"
         },
@@ -1469,7 +1463,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -1565,7 +1559,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -1787,6 +1781,16 @@
       ],
       "testes": {
         "app-ios": [
+          {
+            "nome": "[RF-SAU-TREINO-001][RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-004] 02 biblioteca de exercícios",
+            "classe": "[RF-SAU-TREINO-001][RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-004] 02 biblioteca de exercícios",
+            "status": "passou",
+            "tempo": "75.562",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
           {
             "nome": "[RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-004] biblioteca-exercicios-detalhe",
             "classe": "WorkoutsSnapshotTests",
@@ -2054,7 +2058,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "6 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -2072,7 +2076,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "11/20 caso × componente com teste na camada; faltam: C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Unitário × agente, C02 Mockado × ios, C02 E2E × and, C02 E2E × ios…"
+          "detalhe": "12/20 caso × componente com teste na camada; faltam: C01 Mockado × ios, C01 E2E × and, C01 E2E × web, C02 Unitário × agente, C02 Mockado × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -2091,14 +2095,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Detalhe de um exercício base",
-          "motivo": "jornada `02-biblioteca-de-exercicios` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Detalhe de um exercício base",
           "motivo": "jornada `02-biblioteca-de-exercicios` sem resultado contra dev"
         },
@@ -2191,7 +2187,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -3202,6 +3198,16 @@
       "testes": {
         "app-ios": [
           {
+            "nome": "[RF-SAU-TREINO-001][RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-004] 02 biblioteca de exercícios",
+            "classe": "[RF-SAU-TREINO-001][RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-004] 02 biblioteca de exercícios",
+            "status": "passou",
+            "tempo": "75.562",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
+          {
             "nome": "[RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-004] biblioteca-exercicios-detalhe",
             "classe": "WorkoutsSnapshotTests",
             "status": "passou",
@@ -3533,7 +3539,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "7 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "8 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -3551,7 +3557,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "9/22 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × ios…"
+          "detalhe": "10/22 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × ios…"
         }
       ],
       "sem_linha": [],
@@ -3642,14 +3648,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Exercício base não é editável",
-          "motivo": "jornada `02-biblioteca-de-exercicios` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Exercício base não é editável",
           "motivo": "jornada `02-biblioteca-de-exercicios` sem resultado contra dev"
         },
@@ -3778,7 +3776,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -5764,6 +5762,26 @@
       "testes": {
         "app-ios": [
           {
+            "nome": "[RF-SAU-TREINO-001][RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-004] 02 biblioteca de exercícios",
+            "classe": "[RF-SAU-TREINO-001][RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-004] 02 biblioteca de exercícios",
+            "status": "passou",
+            "tempo": "75.562",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-SAU-TREINO-001] 01 seletor de membros",
+            "classe": "[RF-SAU-TREINO-001] 01 seletor de membros",
+            "status": "passou",
+            "tempo": "66.828",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
+          {
             "nome": "[RF-SAU-TREINO-001][RF-SAU-TREINO-003][RF-SAU-EXERCICIO-001] 01-montar-plano",
             "classe": "[RF-SAU-TREINO-001][RF-SAU-TREINO-003][RF-SAU-EXERCICIO-001] 01-montar-plano",
             "status": "passou",
@@ -6219,7 +6237,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "11 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -6237,7 +6255,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "16/29 caso × componente com teste na camada; faltam: C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web…"
+          "detalhe": "18/29 caso × componente com teste na camada; faltam: C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × web, C03 Unitário × agente…"
         }
       ],
       "sem_linha": [],
@@ -6294,14 +6312,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Sem treinos",
-          "motivo": "jornada `02-biblioteca-de-exercicios` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Sem treinos",
@@ -6330,14 +6340,6 @@
           "componente": "app-android",
           "titulo": "Outro adulto",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Outro adulto",
-          "motivo": "jornada `01-seletor-de-membros` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -6436,7 +6438,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -6494,7 +6496,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -7186,6 +7188,16 @@
       "testes": {
         "app-ios": [
           {
+            "nome": "[RF-SAU-TREINO-003] 03 novo treino",
+            "classe": "[RF-SAU-TREINO-003] 03 novo treino",
+            "status": "passou",
+            "tempo": "52.004",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
+          {
             "nome": "[RF-SAU-TREINO-001][RF-SAU-TREINO-003][RF-SAU-EXERCICIO-001] 01-montar-plano",
             "classe": "[RF-SAU-TREINO-001][RF-SAU-TREINO-003][RF-SAU-EXERCICIO-001] 01-montar-plano",
             "status": "passou",
@@ -7855,7 +7867,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "22 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "23 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -7873,7 +7885,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "14/27 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 Unitário × agente, C03 E2E × and…"
+          "detalhe": "15/27 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 Unitário × agente, C03 E2E × and, C03 E2E × ios…"
         }
       ],
       "sem_linha": [],
@@ -7884,14 +7896,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Treino válido",
-          "motivo": "jornada `03-novo-treino` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Treino válido",
           "motivo": "jornada `03-novo-treino` sem resultado contra dev"
         },
@@ -8010,7 +8014,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -34354,6 +34358,26 @@
       "testes": {
         "app-ios": [
           {
+            "nome": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-005] 03 objetivos",
+            "classe": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-005] 03 objetivos",
+            "status": "passou",
+            "tempo": "118.772",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-005] 02 objetivos e medidas",
+            "classe": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-005] 02 objetivos e medidas",
+            "status": "passou",
+            "tempo": "98.03",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
+          {
             "nome": "[RF-SAU-OBJETIVO-001] C03 Outro adulto (objetivo001OtherAdult)",
             "classe": "MFPFeatureGoalsTests.RfSauObjetivo001Tests",
             "status": "passou",
@@ -34849,7 +34873,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "10 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "12 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -34867,7 +34891,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "15/29 caso × componente com teste na camada; faltam: C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web…"
+          "detalhe": "17/29 caso × componente com teste na camada; faltam: C01 Mockado × ios, C01 E2E × and, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × web, C03 Unitário × agente, C03 Mockado × ios…"
         }
       ],
       "sem_linha": [],
@@ -34886,14 +34910,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Lista",
-          "motivo": "jornada `02-objetivos-e-medidas` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Lista",
           "motivo": "jornada `02-objetivos-e-medidas` sem resultado contra dev"
         },
@@ -34920,14 +34936,6 @@
           "componente": "app-android",
           "titulo": "Sem objetivos",
           "motivo": "jornada `02-objetivos-e-medidas` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Sem objetivos",
-          "motivo": "jornada `03-objetivos` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -35026,7 +35034,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -35074,7 +35082,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -35319,6 +35327,36 @@
       ],
       "testes": {
         "app-ios": [
+          {
+            "nome": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-005] 03 objetivos",
+            "classe": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-005] 03 objetivos",
+            "status": "passou",
+            "tempo": "118.772",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-005] 02 objetivos e medidas",
+            "classe": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-005] 02 objetivos e medidas",
+            "status": "passou",
+            "tempo": "98.03",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "classe": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "status": "passou",
+            "tempo": "103.733",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
           {
             "nome": "[RF-SAU-OBJETIVO-002] CreateGoal devolve o goalId no aggregateId de CommandAccepted (createGoalAggregateId)",
             "classe": "MFPFeatureGoalsTests.HTTPGoalsGatewayTests",
@@ -35980,7 +36018,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "17 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "20 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -35998,7 +36036,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "16/37 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × ios…"
+          "detalhe": "18/37 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × ios, C01 E2E × and, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × web, C03 Mockado × ios…"
         }
       ],
       "sem_linha": [],
@@ -36031,14 +36069,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Objetivo de peso",
-          "motivo": "jornada `03-objetivos` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Objetivo de peso",
@@ -36057,14 +36087,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Medida corporal",
-          "motivo": "jornada `05-ciclo-de-vida-dos-objetivos` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Medida corporal",
           "motivo": "jornada `05-ciclo-de-vida-dos-objetivos` sem resultado contra dev"
         },
@@ -36209,7 +36231,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -36257,7 +36279,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -36559,6 +36581,36 @@
       "avisos_registro": [],
       "testes": {
         "app-ios": [
+          {
+            "nome": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-005] 03 objetivos",
+            "classe": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-005] 03 objetivos",
+            "status": "passou",
+            "tempo": "118.772",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-005] 02 objetivos e medidas",
+            "classe": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-005] 02 objetivos e medidas",
+            "status": "passou",
+            "tempo": "98.03",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "classe": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "status": "passou",
+            "tempo": "103.733",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
           {
             "nome": "[RF-SAU-OBJETIVO-003] C01 Andamento: o detalhe mostra atual, alvo, quanto falta e o histórico (goalDetailProgress)",
             "classe": "MFPFeatureGoalsTests.GoalsModelsTests",
@@ -37096,7 +37148,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "14 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "17 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -37114,7 +37166,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "21/31 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and…"
+          "detalhe": "23/31 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -37135,14 +37187,6 @@
           "componente": "app-android",
           "titulo": "Andamento",
           "motivo": "jornada `02-objetivos-e-medidas` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Andamento",
-          "motivo": "jornada `03-objetivos` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -37181,14 +37225,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Prazo",
-          "motivo": "jornada `05-ciclo-de-vida-dos-objetivos` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Prazo",
           "motivo": "jornada `05-ciclo-de-vida-dos-objetivos` sem resultado contra dev"
         },
@@ -37251,7 +37287,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -37359,7 +37395,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -37546,6 +37582,16 @@
       ],
       "testes": {
         "app-ios": [
+          {
+            "nome": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "classe": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "status": "passou",
+            "tempo": "103.733",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
           {
             "nome": "[RF-SAU-OBJETIVO-004] UpdateGoal sem o result do contrato é erro de rede, não um estado inventado (updateGoalWithoutResult)",
             "classe": "MFPFeatureGoalsTests.HTTPGoalsGatewayTests",
@@ -37877,7 +37923,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "10 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -38251,6 +38297,26 @@
       ],
       "testes": {
         "app-ios": [
+          {
+            "nome": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-005] 03 objetivos",
+            "classe": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-005] 03 objetivos",
+            "status": "passou",
+            "tempo": "118.772",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "classe": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "status": "passou",
+            "tempo": "103.733",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
           {
             "nome": "[RF-SAU-OBJETIVO-005] ListGoals traz createdAt e statusChangedAt: \\\"arquivado em 2 out\\\" sai do statusChangedAt (goalInstants)",
             "classe": "MFPFeatureGoalsTests.HTTPGoalsGatewayTests",
@@ -38739,7 +38805,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "13 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "15 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -38757,7 +38823,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "13/23 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and…"
+          "detalhe": "15/23 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 E2E × and, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -38778,14 +38844,6 @@
           "componente": "app-android",
           "titulo": "Alvo atingido",
           "motivo": "jornada `05-ciclo-de-vida-dos-objetivos` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Alvo atingido",
-          "motivo": "jornada `03-objetivos` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -38826,14 +38884,6 @@
           "componente": "app-android",
           "titulo": "Reativar",
           "motivo": "jornada `05-ciclo-de-vida-dos-objetivos` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Reativar",
-          "motivo": "jornada `03-objetivos` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -38880,7 +38930,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -38962,7 +39012,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -39146,6 +39196,16 @@
       ],
       "testes": {
         "app-ios": [
+          {
+            "nome": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "classe": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "status": "passou",
+            "tempo": "103.733",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
           {
             "nome": "[RF-SAU-OBJETIVO-006] C02 Objetivo com histórico (reinforced)",
             "classe": "MFPFeatureGoalsTests.RfSauObjetivo006Tests",
@@ -39447,7 +39507,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "7 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -39813,6 +39873,16 @@
       ],
       "testes": {
         "app-ios": [
+          {
+            "nome": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-005] 02 objetivos e medidas",
+            "classe": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-005] 02 objetivos e medidas",
+            "status": "passou",
+            "tempo": "98.03",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
           {
             "nome": "[RF-SAU-OBJETIVO-007] C02 Aviso de saúde (healthNotice)",
             "classe": "MFPFeatureGoalsTests.RfSauObjetivo007Tests",
@@ -40257,7 +40327,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "10 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "11 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -40275,7 +40345,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "12/26 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × ios…"
+          "detalhe": "14/26 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × ios, C01 E2E × and, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × web, C03 Mockado × ios…"
         }
       ],
       "sem_linha": [],
@@ -40308,14 +40378,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Responsável cria o objetivo",
-          "motivo": "jornada `02-objetivos-e-medidas` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Responsável cria o objetivo",
@@ -40334,14 +40396,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Aviso de saúde",
-          "motivo": "jornada `02-objetivos-e-medidas` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Aviso de saúde",
           "motivo": "jornada `02-objetivos-e-medidas` sem resultado contra dev"
         },
@@ -40430,7 +40484,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -40478,7 +40532,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -40713,6 +40767,26 @@
       ],
       "testes": {
         "app-ios": [
+          {
+            "nome": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-005] 02 objetivos e medidas",
+            "classe": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-005] 02 objetivos e medidas",
+            "status": "passou",
+            "tempo": "98.03",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "classe": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "status": "passou",
+            "tempo": "103.733",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
           {
             "nome": "[RF-SAU-PROGRESSO-001] RecordProgress devolve o entryId no aggregateId e o result com os objetivos (recordProgressAggregateId)",
             "classe": "MFPFeatureGoalsTests.HTTPGoalsGatewayTests",
@@ -41317,7 +41391,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "15 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "17 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -41335,7 +41409,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "18/39 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × ios…"
+          "detalhe": "20/39 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × ios, C01 E2E × and, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × web, C03 Mockado × ios…"
         }
       ],
       "sem_linha": [],
@@ -41368,14 +41442,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Registro válido",
-          "motivo": "jornada `02-objetivos-e-medidas` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Registro válido",
@@ -41394,14 +41460,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Data futura",
-          "motivo": "jornada `05-ciclo-de-vida-dos-objetivos` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Data futura",
           "motivo": "jornada `05-ciclo-de-vida-dos-objetivos` sem resultado contra dev"
         },
@@ -41546,7 +41604,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -41586,7 +41644,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -41904,6 +41962,16 @@
       ],
       "testes": {
         "app-ios": [
+          {
+            "nome": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "classe": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "status": "passou",
+            "tempo": "103.733",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
           {
             "nome": "[RF-SAU-PROGRESSO-002] C02 Lista (progresso002List)",
             "classe": "MFPFeatureGoalsTests.RfSauProgresso002Tests",
@@ -42418,7 +42486,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "11 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "12 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -42436,7 +42504,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "18/31 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × ios…"
+          "detalhe": "19/31 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × ios…"
         }
       ],
       "sem_linha": [],
@@ -42527,14 +42595,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Poucos dados",
-          "motivo": "jornada `05-ciclo-de-vida-dos-objetivos` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Poucos dados",
           "motivo": "jornada `05-ciclo-de-vida-dos-objetivos` sem resultado contra dev"
         },
@@ -42705,7 +42765,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -42892,6 +42952,16 @@
       ],
       "testes": {
         "app-ios": [
+          {
+            "nome": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "classe": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "status": "passou",
+            "tempo": "103.733",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
           {
             "nome": "[RF-SAU-PROGRESSO-003] C02 Dependente com conta vinculada (dependentCannotEdit)",
             "classe": "MFPFeatureGoalsTests.RfSauProgresso003Tests",
@@ -43212,7 +43282,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "10 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -43570,6 +43640,16 @@
       "testes": {
         "app-ios": [
           {
+            "nome": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "classe": "[RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004] 05 ciclo de vida dos objetivos",
+            "status": "passou",
+            "tempo": "103.733",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
+          {
             "nome": "[RF-SAU-PROGRESSO-004] C02 Registro inicial (initial)",
             "classe": "MFPFeatureGoalsTests.RfSauProgresso004Tests",
             "status": "passou",
@@ -43860,7 +43940,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "6 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -44234,6 +44314,16 @@
       ],
       "testes": {
         "app-ios": [
+          {
+            "nome": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-005] 02 objetivos e medidas",
+            "classe": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-005] 02 objetivos e medidas",
+            "status": "passou",
+            "tempo": "98.03",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
           {
             "nome": "[RF-SAU-PROGRESSO-005] C01 Registro só no histórico: a medida sem objetivo sugere criar (measureSuggestsGoal)",
             "classe": "MFPFeatureGoalsTests.GoalsModelsTests",
@@ -44669,7 +44759,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "10 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -46100,6 +46190,16 @@
       "testes": {
         "app-ios": [
           {
+            "nome": "[RF-SAU-PROGRESSO-007][RF-SAU-PROGRESSO-008] 08 avaliação corporal",
+            "classe": "[RF-SAU-PROGRESSO-007][RF-SAU-PROGRESSO-008] 08 avaliação corporal",
+            "status": "passou",
+            "tempo": "249.001",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
+          {
             "nome": "[RF-SAU-PROGRESSO-007] RecordBodyAssessment devolve o assessmentId no aggregateId (recordAssessmentAggregateId)",
             "classe": "MFPFeatureGoalsTests.HTTPGoalsGatewayTests",
             "status": "passou",
@@ -46923,7 +47023,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "22 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "23 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -46941,7 +47041,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "16/41 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × ios…"
+          "detalhe": "21/41 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × ios, C01 E2E × and, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × web, C03 Mockado × ios…"
         }
       ],
       "sem_linha": [],
@@ -46974,14 +47074,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Avaliação de 3 dobras",
-          "motivo": "jornada `08-avaliacao-corporal` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Avaliação de 3 dobras",
@@ -47006,14 +47098,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Avaliação de 7 dobras",
-          "motivo": "jornada `08-avaliacao-corporal` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Avaliação de 7 dobras",
@@ -47032,14 +47116,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Circunferências",
-          "motivo": "jornada `08-avaliacao-corporal` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Circunferências",
           "motivo": "jornada `08-avaliacao-corporal` sem resultado contra dev"
         },
@@ -47102,14 +47178,6 @@
         {
           "caso": "C05",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Medida fora do limite",
-          "motivo": "jornada `08-avaliacao-corporal` sem resultado contra dev"
-        },
-        {
-          "caso": "C05",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Medida fora do limite",
@@ -47128,14 +47196,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Conta para os objetivos",
-          "motivo": "jornada `08-avaliacao-corporal` sem resultado contra dev"
-        },
-        {
-          "caso": "C06",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Conta para os objetivos",
           "motivo": "jornada `08-avaliacao-corporal` sem resultado contra dev"
         },
@@ -47184,7 +47244,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -47218,7 +47278,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -47252,7 +47312,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -47332,7 +47392,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -47372,7 +47432,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -47564,6 +47624,16 @@
       ],
       "testes": {
         "app-ios": [
+          {
+            "nome": "[RF-SAU-PROGRESSO-007][RF-SAU-PROGRESSO-008] 08 avaliação corporal",
+            "classe": "[RF-SAU-PROGRESSO-007][RF-SAU-PROGRESSO-008] 08 avaliação corporal",
+            "status": "passou",
+            "tempo": "249.001",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "99f3735fe",
+            "sha_publicado": ""
+          },
           {
             "nome": "[RF-SAU-PROGRESSO-008] C02 Only the sex entered: it is saved in the profile, the estimate waits for the date (missingInputsOnlySex)",
             "classe": "MFPFeatureGoalsTests.RfSauProgresso008Tests",
@@ -48345,7 +48415,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "27 teste(s) passaram; sem resultado de: servico-saude, Android"
+          "detalhe": "28 teste(s) passaram; sem resultado de: servico-saude, Android"
         },
         {
           "chave": "visual",
@@ -48363,7 +48433,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "21/42 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × ios, C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × ios…"
+          "detalhe": "25/42 caso × componente com teste na camada; faltam: C01 Unitário × agente, C01 Mockado × ios, C01 E2E × and, C01 E2E × web, C02 Mockado × ios, C02 E2E × and, C02 E2E × web, C03 Mockado × ios…"
         }
       ],
       "sem_linha": [],
@@ -48396,14 +48466,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Estimativa a partir de 3 dobras",
-          "motivo": "jornada `08-avaliacao-corporal` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Estimativa a partir de 3 dobras",
@@ -48428,14 +48490,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Falta sexo ou data de nascimento",
-          "motivo": "jornada `08-avaliacao-corporal` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Falta sexo ou data de nascimento",
@@ -48454,14 +48508,6 @@
           "camada": "e2e",
           "abrev": "and",
           "componente": "app-android",
-          "titulo": "Perfil de saúde já preenchido",
-          "motivo": "jornada `08-avaliacao-corporal` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
           "titulo": "Perfil de saúde já preenchido",
           "motivo": "jornada `08-avaliacao-corporal` sem resultado contra dev"
         },
@@ -48524,14 +48570,6 @@
         {
           "caso": "C05",
           "camada": "e2e",
-          "abrev": "ios",
-          "componente": "app-ios",
-          "titulo": "Sempre estimado",
-          "motivo": "jornada `08-avaliacao-corporal` sem resultado contra dev"
-        },
-        {
-          "caso": "C05",
-          "camada": "e2e",
           "abrev": "web",
           "componente": "web-app",
           "titulo": "Sempre estimado",
@@ -48574,7 +48612,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -48614,7 +48652,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -48668,7 +48706,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -48762,7 +48800,7 @@
               ],
               [
                 "ios",
-                false
+                true
               ],
               [
                 "web",
@@ -48885,6 +48923,20 @@
       "sha": "d51f4ed47",
       "data": "2026-12-19T17:21:53",
       "comando": "swift test --xunit-output .build/xunit.xml",
+      "codigo_saida": 0,
+      "maquina": "Darwin"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "e2e",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/testes/app-ios__e2e.xml",
+      "passou": 7,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 7,
+      "sha": "99f3735fe",
+      "data": "2026-12-19T18:14:22",
+      "comando": "sh scripts/rodar.sh ios 03-saude-e-exercicios \"/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/vigorous-ramanujan-daa554/06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/testes/app-ios__e2e\"; s=$?; cp -f \"/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/vigorous-ramanujan-daa554/06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/testes/app-ios__e2e/junit.xml\" \"/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/vigorous-ramanujan-daa554/06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/testes/app-ios__e2e.xml\" 2>/dev/null; exit $s",
       "codigo_saida": 0,
       "maquina": "Darwin"
     },
@@ -101718,31 +101770,31 @@
       "id": "03/exercicios",
       "completos": 0,
       "total": 6,
-      "faltam": 164
+      "faltam": 159
     },
     {
       "id": "03/treinos",
       "completos": 0,
       "total": 16,
-      "faltam": 321
+      "faltam": 317
     },
     {
       "id": "03/execucao-de-treino",
       "completos": 0,
       "total": 12,
-      "faltam": 681
+      "faltam": 680
     },
     {
       "id": "03/objetivos",
       "completos": 0,
       "total": 7,
-      "faltam": 144
+      "faltam": 133
     },
     {
       "id": "03/progresso",
       "completos": 0,
       "total": 8,
-      "faltam": 206
+      "faltam": 193
     }
   ]
 }
