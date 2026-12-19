@@ -312,8 +312,9 @@ onFlowComplete:
     timeout: 20000
 - assertVisible: "hoje"
 - back
+# A saudação do Início muda com a hora: "Bom dia", "Boa tarde", "Boa noite".
 - extendedWaitUntil:
-    visible: "Boa .*"
+    visible: "(Bom|Boa) .*"
     timeout: 10000
 - assertNotVisible: "Resumo do treino"
 - assertNotVisible: "Treino concluído"
