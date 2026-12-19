@@ -6,7 +6,7 @@ modulos: [03-saude-e-exercicios, 04-assistente-ia]
 requisitos: [RF-SAU-EXERCICIO-001, RF-SAU-EXERCICIO-002, RF-SAU-EXERCICIO-005, RF-SAU-TREINO-003, RF-SAU-TREINO-014, RF-IA-PLANOS-001]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios, 01-requisitos-funcionais/03-saude-e-exercicios/README.md]
 afeta: [servico-saude, app-android, app-ios, web-app, web-admin-app, api-agente]
-atualizado: 2026-12-15
+atualizado: 2026-12-19
 aprovado_em: 2026-12-14   # revisão holística (03-saude-e-exercicios)
 ---
 
@@ -47,6 +47,14 @@ Versão `2026-12-15`, a pedido do responsável ("pente fino nas traduções"). A
 - As correções ficam em arquivos ao lado do gerador (`revisao-nomes.pt-BR.json`, `revisao-passos.pt-BR.json`, `revisao-classificacao.json`) e entram em toda geração. **Não corrija este `.json` à mão:** mude a revisão e rode o gerador ([como fazer](../../../codigo/ferramentas-de-carga/README.md#exercícios)).
 - **Limite conhecido:** a lista fechada não tem adutores, trapézio nem pescoço. Adutores seguem em quadríceps, trapézio em ombros ou costas, e os de pescoço continuam `inactive`.
 - **Schema:** `translation` aceita `reviewed` e cada passo pode ter até 1.500 caracteres. O limite anterior, 200, já era menor que os passos em inglês da fonte.
+
+## Conciliação com o CSV e "por lado" (2026-12-19)
+
+Versão `2026-12-19`, feedbacks FB-EXR-03 e FB-EXR-04 da primeira rodada. A fonte é só o [`per-side-catalogo.csv`](../../../codigo/ferramentas-de-carga/exercicios/per-side-catalogo.csv) do responsável (decisão de 2026-12-19), guardado ao lado do gerador.
+
+- **1.414 exercícios:** os 887 de antes e **527 novos**, as linhas do CSV com origem "novo do CSV". Nome em pt-BR e en-US e equipamento vêm do CSV; músculos, tipo de registro, sinônimos e passos nos dois idiomas foram escritos pelo Claude e ficam em [`novos-do-csv.json`](../../../codigo/ferramentas-de-carga/exercicios/novos-do-csv.json). Eles têm `source: per-side-catalogo.csv` e não têm `translation`.
+- **`perSide`** em todos, da coluna `per_side` do CSV: **484** exercícios unilaterais (245 de antes e 239 novos) mostram o rótulo "por lado" (`RN-SAU-EXERCICIO-002`). O gerador recusa o catálogo se o CSV e o catálogo não tiverem os mesmos ids.
+- Mudança feita pelo gerador (`gerar.ts --so-revisao --versao 2026-12-19`); os apps levam a cópia nova.
 
 ## Regras do artefato
 
