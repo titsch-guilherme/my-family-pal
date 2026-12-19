@@ -6,6 +6,8 @@ import { DomainError, ForbiddenError } from '@mfp/service-kit/errors';
 import { actingMember } from '../domain/access.ts';
 import { addDays, isDate } from '../domain/dates.ts';
 import type { Meal } from '../domain/diary-view.ts';
+import type { MemberTargetsRecord } from '../domain/diary-view.ts';
+import type { RecipeRecord } from '../domain/recipe-view.ts';
 import type { ReadModel } from '../ports/read-model.ts';
 
 export interface WeeklyMenuQuery {
@@ -35,6 +37,19 @@ export interface MenuRecord {
 }
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
+
+/**
+ * RN-ALI-CARDAPIO-014: the guide's steps, in order, with the minimum of eligible recipes of each meal step (product
+ * parameters, decided in 2026-12-19, ALI-P-37). A recipe counts in each meal it applies to.
+ */
+export const GUIDE_RECIPE_STEPS = [
+  { step: 'breakfast', meals: ['breakfast'], required: 2 },
+  { step: 'lunch_dinner', meals: ['lunch', 'dinner'], required: 3 },
+  { step: 'snack', meals: ['afternoon_snack'], required: 2 },
+] as const;
+
+/** RN-ALI-RECEITA-007: at least one ingredient and one serving. */
+const eligible = (r: RecipeRecord) => r.ingredients.length > 0 && r.servings >= 1;
 
 /** Monday of the week of a date (AAAA-MM-DD). */
 export const mondayOf = (date: string): string => addDays(date, -((new Date(`${date}T00:00:00.000Z`).getUTCDay() + 6) % 7));
@@ -72,6 +87,39 @@ export function createMenuQueries(views: ReadModel) {
           coverage: menu.coverage.filter((c) => seesAll || c.memberId === me.memberId),
           warnings: menu.warnings.filter((w) => seesAll || !w.startsWith('coverage:') || w.startsWith(`coverage:${me.memberId}:`)),
         },
+      };
+    },
+
+    /**
+     * QRY-GetMenuSetupGuide (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014): read from the family's data on every call,
+     * nothing kept twice. Visible for an adult while the family never generated nor duplicated a menu (any menu record,
+     * live or removed) and the member did not dismiss it.
+     */
+    getMenuSetupGuide: async (q: { readonly actor: Actor; readonly familyId: string }) => {
+      if (q.actor.type !== 'user' && q.actor.type !== 'assistant') throw new ForbiddenError('Only a family member can do this.', 'user-required');
+      const stored = await views.getDirectory(q.familyId);
+      const me = actingMember(stored?.directory, q.actor.userId);
+      const adults = (stored?.directory.members ?? []).filter((m) => m.kind === 'adult' && m.status === 'active');
+      const [menus, dismissed, recipes, targets] = await Promise.all([
+        views.listStored(q.familyId, 'menu', ''),
+        views.getRecord(q.familyId, 'guide', `${me.memberId}#menu`),
+        views.listRecords<RecipeRecord>(q.familyId, 'recipe', ''),
+        Promise.all(adults.map((a) => views.getRecord<MemberTargetsRecord>(q.familyId, 'targets', a.memberId))),
+      ]);
+      const withTargets = targets.filter((t) => t?.targets).length;
+      const firstWithout = adults.find((_, i) => !targets[i]?.targets)?.memberId ?? null;
+      const ready = recipes.filter(eligible);
+      const steps = [
+        { step: 'targets', done: withTargets === adults.length, count: withTargets, required: Math.max(adults.length, 1), memberId: firstWithout },
+        ...GUIDE_RECIPE_STEPS.map((s) => {
+          const count = ready.filter((r) => r.meals.some((m) => (s.meals as readonly string[]).includes(m))).length;
+          return { step: s.step, done: count >= s.required, count, required: s.required, memberId: null };
+        }),
+      ];
+      return {
+        visible: me.kind === 'adult' && menus.length === 0 && !dismissed,
+        completedSteps: steps.filter((s) => s.done).length,
+        steps,
       };
     },
   };
