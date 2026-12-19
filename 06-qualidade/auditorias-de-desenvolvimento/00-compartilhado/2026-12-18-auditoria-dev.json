@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-18T22:24:42",
-  "sha": "405ab8ecd",
+  "gerado_em": "2026-12-18T22:51:55",
+  "sha": "635b5dd5b",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -3094,7 +3094,7 @@
           "sha": "b0ec0bdd7",
           "onde": "Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro",
           "resultado": "passou",
-          "evidencia": "PR titsch-guilherme/my-family-pal#355 depois de trazer a main com o PR 357; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` 21 de 21; interface `NavigationUITests` 7 de 8 (abrindo Personalizar navegação por Preferências); `test_RF_APP_NAV_005_C05_keyboardHidesTheBar` falha igual na main neste Mac depois do reinício e fica na execução anterior; jornadas do Maestro no iPhone contra dev: 00 (1 de 1) e 01 (4 de 4); capturas do 00 no iPhone refeitas e comparadas, 112 de 115 aprovadas, todas as deste PR acima de 95%"
+          "evidencia": "PR titsch-guilherme/my-family-pal#355 depois de trazer a main com o PR 357; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` 21 de 21; interface `NavigationUITests` 8 de 8 (abrindo Personalizar navegação por Preferências; o simulador foi apagado e reconfigurado porque, depois do reinício do Mac, não apresentava o teclado de software); jornadas do Maestro no iPhone contra dev: 00 (1 de 1) e 01 (4 de 4); capturas do 00 no iPhone refeitas e comparadas, 112 de 115 aprovadas, todas as deste PR acima de 95%"
         }
       ],
       "a_revalidar": null,
@@ -5396,7 +5396,7 @@
           "sha": "b0ec0bdd7",
           "onde": "Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro",
           "resultado": "passou",
-          "evidencia": "PR titsch-guilherme/my-family-pal#355 depois de trazer a main com o PR 357; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` 21 de 21; interface `NavigationUITests` 7 de 8 (abrindo Personalizar navegação por Preferências); `test_RF_APP_NAV_005_C05_keyboardHidesTheBar` falha igual na main neste Mac depois do reinício e fica na execução anterior; jornadas do Maestro no iPhone contra dev: 00 (1 de 1) e 01 (4 de 4); capturas do 00 no iPhone refeitas e comparadas, 112 de 115 aprovadas, todas as deste PR acima de 95%"
+          "evidencia": "PR titsch-guilherme/my-family-pal#355 depois de trazer a main com o PR 357; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` 21 de 21; interface `NavigationUITests` 8 de 8 (abrindo Personalizar navegação por Preferências; o simulador foi apagado e reconfigurado porque, depois do reinício do Mac, não apresentava o teclado de software); jornadas do Maestro no iPhone contra dev: 00 (1 de 1) e 01 (4 de 4); capturas do 00 no iPhone refeitas e comparadas, 112 de 115 aprovadas, todas as deste PR acima de 95%"
         }
       ],
       "a_revalidar": null,
@@ -6943,7 +6943,7 @@
               "C04"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -7523,7 +7523,7 @@
           "sha": "b0ec0bdd7",
           "onde": "Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro",
           "resultado": "passou",
-          "evidencia": "PR titsch-guilherme/my-family-pal#355 depois de trazer a main com o PR 357; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` 21 de 21; interface `NavigationUITests` 7 de 8 (abrindo Personalizar navegação por Preferências); `test_RF_APP_NAV_005_C05_keyboardHidesTheBar` falha igual na main neste Mac depois do reinício e fica na execução anterior; jornadas do Maestro no iPhone contra dev: 00 (1 de 1) e 01 (4 de 4); capturas do 00 no iPhone refeitas e comparadas, 112 de 115 aprovadas, todas as deste PR acima de 95%"
+          "evidencia": "PR titsch-guilherme/my-family-pal#355 depois de trazer a main com o PR 357; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` 21 de 21; interface `NavigationUITests` 8 de 8 (abrindo Personalizar navegação por Preferências; o simulador foi apagado e reconfigurado porque, depois do reinício do Mac, não apresentava o teclado de software); jornadas do Maestro no iPhone contra dev: 00 (1 de 1) e 01 (4 de 4); capturas do 00 no iPhone refeitas e comparadas, 112 de 115 aprovadas, todas as deste PR acima de 95%"
         }
       ],
       "a_revalidar": null,
@@ -7947,7 +7947,7 @@
               "nivel": "mockado (teste de interface, app Mock no simulador)",
               "teste": "`codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift`",
               "onde": "Local (Xcode, simulador de iPhone)",
-              "execucao": "E7",
+              "execucao": "E10",
               "resultado": "passou"
             },
             {
@@ -9039,7 +9039,7 @@
           "sha": "b0ec0bdd7",
           "onde": "Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro",
           "resultado": "passou",
-          "evidencia": "PR titsch-guilherme/my-family-pal#355 depois de trazer a main com o PR 357; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` 21 de 21; interface `NavigationUITests` 7 de 8 (abrindo Personalizar navegação por Preferências); `test_RF_APP_NAV_005_C05_keyboardHidesTheBar` falha igual na main neste Mac depois do reinício e fica na execução anterior; jornadas do Maestro no iPhone contra dev: 00 (1 de 1) e 01 (4 de 4); capturas do 00 no iPhone refeitas e comparadas, 112 de 115 aprovadas, todas as deste PR acima de 95%"
+          "evidencia": "PR titsch-guilherme/my-family-pal#355 depois de trazer a main com o PR 357; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` 21 de 21; interface `NavigationUITests` 8 de 8 (abrindo Personalizar navegação por Preferências; o simulador foi apagado e reconfigurado porque, depois do reinício do Mac, não apresentava o teclado de software); jornadas do Maestro no iPhone contra dev: 00 (1 de 1) e 01 (4 de 4); capturas do 00 no iPhone refeitas e comparadas, 112 de 115 aprovadas, todas as deste PR acima de 95%"
         }
       ],
       "a_revalidar": null,
@@ -12885,7 +12885,7 @@
               "C01"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -12897,7 +12897,7 @@
               "C02"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -12909,7 +12909,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -12921,7 +12921,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -12933,7 +12933,7 @@
               "C03"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -12945,7 +12945,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -12957,7 +12957,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -12969,7 +12969,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -12981,7 +12981,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -12993,7 +12993,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -13005,7 +13005,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -13921,7 +13921,7 @@
               "C04"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -13933,7 +13933,7 @@
               "C02"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -13945,7 +13945,7 @@
               "C01"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -13957,7 +13957,7 @@
               "C03"
             ],
             "suite": "teclado",
-            "sha": "81fb07422",
+            "sha": "405ab8ecd",
             "sha_publicado": ""
           },
           {
@@ -15130,8 +15130,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 16,
-      "sha": "81fb07422",
-      "data": "2026-12-18T18:19:37",
+      "sha": "405ab8ecd",
+      "data": "2026-12-18T22:40:08",
       "comando": "node apps/web-app/tooling/check-keyboard.mjs --junit /Users/gcastro/projects/my-family-pal/.claude/worktrees/zen-benz-451555/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__teclado.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -21382,19 +21382,19 @@
       "id": "00/dados-e-conexao",
       "completos": 0,
       "total": 6,
-      "faltam": 86
+      "faltam": 85
     },
     {
       "id": "00/navegacao-principal",
       "completos": 0,
       "total": 10,
-      "faltam": 136
+      "faltam": 135
     },
     {
       "id": "00/teclado-e-folhas",
       "completos": 0,
       "total": 2,
-      "faltam": 19
+      "faltam": 18
     }
   ]
 }
