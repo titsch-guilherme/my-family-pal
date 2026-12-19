@@ -143,6 +143,7 @@ final class AppDependencies {
         let store = router.preferences
         guard store.member != member else { return }
         await store.configure(preferencesBackend, member: member).value
+        store.reportSystemLanguage()
     }
 
     func handle(url: URL) {

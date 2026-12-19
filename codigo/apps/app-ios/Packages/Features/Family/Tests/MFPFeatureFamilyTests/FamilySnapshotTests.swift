@@ -99,6 +99,42 @@ import MFPFeatureFamilyFakes
     @Test("[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio")
     func perfilProprio() async throws { try await membro("m-guilherme", "perfil-proprio", largo: false) }
 
+    /// Marina (member) sees Guilherme's profile: no action that deletes or takes access, so no danger zone.
+    @Test("[RF-IDF-MEMBRO-008] C04 Perfil sem ação destrutiva não mostra a zona: membro-ve-outro")
+    func membroVeOutro() async throws {
+        let w = World("u-marina")
+        let model = await w.loaded("m-guilherme")
+        try await Captura.gravar("membro-ve-outro", tamanhos: [.compact]) { MemberView(model: model, navigator: navigator()) }
+    }
+
+    // Preferências (r27 and r28 of 01): the iPhone row of Idioma opens the system Settings, so the language sheet has no
+    // iOS capture; the units sheet is the app's own, drawn over the screen.
+
+    @Test("[RF-IDF-MEMBRO-011][RF-IDF-MEMBRO-012][RF-APP-NAV-010] preferencias")
+    func preferencias() async throws { try await preferencias("preferencias", tamanhos: [.compact, .medium]) }
+
+    @Test("[RF-IDF-MEMBRO-012] C02 Modo simples: preferencias-unidades")
+    func preferenciasUnidades() async throws { try await preferencias("preferencias-unidades", unidades: true) }
+
+    @Test("[RF-IDF-MEMBRO-012] C03 Modo granular: preferencias-unidades-granular")
+    func preferenciasUnidadesGranular() async throws {
+        try await preferencias("preferencias-unidades-granular", unidades: true,
+                               escolha: UnitChoice(bodyWeight: .kg, bodyMeasures: .cm, trainingLoad: .lb, food: .metric))
+    }
+
+    @Test("[RF-IDF-MEMBRO-011] C07 Dependente com conta vinculada escolhe o próprio idioma: preferencias-dependente")
+    func preferenciasDependente() async throws { try await preferencias("preferencias-dependente", dependente: true) }
+
+    private func preferencias(_ caso: String, tamanhos: [Captura.Tamanho] = [.compact], dependente: Bool = false,
+                              unidades: Bool = false, escolha: UnitChoice? = nil) async throws {
+        let store = MemberPreferencesStore()
+        if let escolha { store.update(units: .set(escolha)) }
+        try await Captura.gravar(caso, tamanhos: tamanhos) {
+            PreferencesView(model: .fixed(dependent: dependente), preferences: store, navigator: navigator(),
+                            systemLanguage: .portuguese, unitsOpen: unidades)
+        }
+    }
+
     // The confirmations of the member screen, in compact as in the capture script: the screen starts with the dialog the
     // button opens (`MemberView.opening`), drawn by the app's own Dialog over it.
 
