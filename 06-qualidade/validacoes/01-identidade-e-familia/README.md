@@ -3,14 +3,14 @@ id: VAL-MOD-IDF
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # Validações — 01-identidade-e-familia
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 56 de 65 RFs; a revalidar: 44.
+Registros: 56 de 65 RFs; a revalidar: 43.
 
 ### `autenticacao-email-senha`
 
@@ -53,11 +53,11 @@ Registros: 56 de 65 RFs; a revalidar: 44.
 | RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | automatizado ⚠ revalidar (3 artefato(s)) | 13/13 | E7 2026-12-17 `2d8cd11` Local macOS: swift test e capturas no simulador (iOS): passou | [RF-IDF-MEMBRO-005.md](cadastro-de-membros/RF-IDF-MEMBRO-005.md) |
 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | automatizado ⚠ revalidar (2 artefato(s)) | 5/5 | E9 2026-12-17 `1b6c0ce` Local macOS: swift test (iOS): passou | [RF-IDF-MEMBRO-006.md](cadastro-de-membros/RF-IDF-MEMBRO-006.md) |
 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | automatizado ⚠ revalidar (2 artefato(s)) | 13/13 | E7 2026-12-17 `1b6c0ce` Local macOS: swift test (iOS): passou | [RF-IDF-MEMBRO-007.md](cadastro-de-membros/RF-IDF-MEMBRO-007.md) |
-| RF-IDF-MEMBRO-008 | Perfil de membro adulto | em andamento ⚠ revalidar (9 artefato(s)) | 16/18 | E9 2026-12-18 `f166f30` Local (JVM, Gradle) no Mac: testDebugUnitTest e testMockDebugUnitTest de todos os módulos, com as capturas do Roborazzi: passou | [RF-IDF-MEMBRO-008.md](cadastro-de-membros/RF-IDF-MEMBRO-008.md) |
+| RF-IDF-MEMBRO-008 | Perfil de membro adulto | em andamento | 20/20 | E10 2026-12-19 `f7bfd8f` Local macOS: swift test, xcodebuild no simulador iPhone 18 Pro Max e Maestro: passou | [RF-IDF-MEMBRO-008.md](cadastro-de-membros/RF-IDF-MEMBRO-008.md) |
 | RF-IDF-MEMBRO-009 | Editar nome de exibição | automatizado ⚠ revalidar (5 artefato(s)) | 13/13 | E5 2026-12-17 `2d8cd11` Local macOS: Vitest, swift test e capturas no simulador (iOS) e no Playwright (web): passou | [RF-IDF-MEMBRO-009.md](cadastro-de-membros/RF-IDF-MEMBRO-009.md) |
 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | automatizado ⚠ revalidar (4 artefato(s)) | 14/14 | E7 2026-12-17 `879c7c6` Local macOS: Vitest, swift test e capturas no simulador (iOS): passou | [RF-IDF-MEMBRO-010.md](cadastro-de-membros/RF-IDF-MEMBRO-010.md) |
-| RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | em andamento | 31/31 | E3 2026-12-18 `f166f30` Local (JVM, Gradle) no Mac: testDebugUnitTest e testMockDebugUnitTest de todos os módulos, com as capturas do Roborazzi: passou | [RF-IDF-MEMBRO-011.md](cadastro-de-membros/RF-IDF-MEMBRO-011.md) |
-| RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | em andamento | 27/27 | E3 2026-12-18 `f166f30` Local (JVM, Gradle) no Mac: testDebugUnitTest e testMockDebugUnitTest de todos os módulos, com as capturas do Roborazzi: passou | [RF-IDF-MEMBRO-012.md](cadastro-de-membros/RF-IDF-MEMBRO-012.md) |
+| RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | em andamento | 43/43 | E4 2026-12-19 `f7bfd8f` Local macOS: swift test, xcodebuild no simulador iPhone 18 Pro Max e Maestro: passou | [RF-IDF-MEMBRO-011.md](cadastro-de-membros/RF-IDF-MEMBRO-011.md) |
+| RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | em andamento | 39/39 | E4 2026-12-19 `f7bfd8f` Local macOS: swift test, xcodebuild no simulador iPhone 18 Pro Max e Maestro: passou | [RF-IDF-MEMBRO-012.md](cadastro-de-membros/RF-IDF-MEMBRO-012.md) |
 
 ### `convites`
 
