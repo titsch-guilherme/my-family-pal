@@ -127,7 +127,7 @@ class HttpFamilyGatewayTest {
     )
 
     @Test
-    fun `(RF-APP-DADOS-006) the family is read with the version the rename wrote, again after 1 s while behind, then as before`() = runTest {
+    fun `(RNF-CQRS-CONS-001) ADR-0078 the family is read with the version the rename wrote, again after 1 s while behind, then as before`() = runTest {
         // The projection reaches version 7 once the first read has found it behind.
         val gateway = versioned { if (minVersions.size > 1) 7 else 6 }
         gateway.renameFamily("f-1", "Casa Silva").ok()
@@ -140,7 +140,7 @@ class HttpFamilyGatewayTest {
     }
 
     @Test
-    fun `(RF-APP-DADOS-006) never holds the screen - after 1, 2, 4 and 8 s it reads without minVersion`() = runTest {
+    fun `(RNF-CQRS-CONS-001) ADR-0078 never holds the screen - after 1, 2, 4 and 8 s it reads without minVersion`() = runTest {
         val gateway = versioned { 0 }
         gateway.renameFamily("f-1", "Casa Silva").ok()
         assertEquals("Casa Silva", gateway.getFamily("f-1").ok().name)
@@ -149,7 +149,7 @@ class HttpFamilyGatewayTest {
     }
 
     @Test
-    fun `(RF-APP-DADOS-006) a service without versions is read as before`() = runTest {
+    fun `(RNF-CQRS-CONS-001) ADR-0078 a service without versions is read as before`() = runTest {
         val gateway = versioned { 0 }
         gateway.removeMember("f-1", "m-2").ok()
         assertEquals(0, gateway.versionedCommands())
