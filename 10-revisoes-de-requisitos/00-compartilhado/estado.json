@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-18T14:46:42",
+  "atualizado": "2026-12-19T07:30:17",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -2366,6 +2366,12 @@
         "em": "2026-12-17T10:10:12",
         "confirmado_por": "Guilherme, chat do projeto, 2026-12-17 15:09 UTC (\"aprovar Rodada r15 do módulo 00\"), em resposta ao pedido da thread do módulo 00 que incluía a propagação"
       }
+    },
+    {
+      "rodada": "2026-12-19-r16",
+      "gerada_em": "2026-12-19T07:30:14",
+      "itens": 91,
+      "registrada_em": null
     }
   ],
   "auditorias": [

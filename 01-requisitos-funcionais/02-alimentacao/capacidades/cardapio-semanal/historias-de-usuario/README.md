@@ -12,13 +12,13 @@ atualizado: 2026-12-12
 
 **Como** membro da família, **quero** ver o cardápio da semana por dia, **para** saber o que será servido em cada refeição.
 
-- Origem: protótipo `Cardapio.dc.html`. Regras: `RN-ALI-CARDAPIO-001`, `-003`, `-004`. Fluxo: `FL-ALI-CARDAPIO-02`.
+- Origem: protótipo `Cardapio.dc.html`; refeição pelo nome, sem horário, como no protótipo aprovado (`DIV-204`, a decidir na rodada de 2026-12-19). Regras: `RN-ALI-CARDAPIO-001`, `-003`, `-004`. Fluxo: `FL-ALI-CARDAPIO-02`.
 
 ```gherkin
 Cenário: Ver um dia
   Dado que existe o cardápio da semana de 7 a 13 de dezembro
   Quando o usuário seleciona "Qua" (9)
-  Então vê as refeições do dia (café da manhã, almoço, lanche da tarde, jantar) com horário
+  Então vê as refeições do dia, cada uma pelo nome (café da manhã, almoço, lanche da tarde, jantar)
   E cada refeição mostra a receita, as kcal por porção e as porções de cada membro com meta
   E vê o selo "Rascunho" ou "Aprovado"
 
@@ -101,14 +101,16 @@ Cenário: Membro sem meta
 
 **Como** membro adulto, **quero** trocar a receita de uma refeição, remover ou ajustar porções, **para** adaptar o plano à semana.
 
-- Origem: protótipo `Cardapio.dc.html` (rascunho, depois aprovação); (decidido em 2026-12-12, ALI-P-05). Regras: `RN-ALI-CARDAPIO-003`, `-004`, `-009`. Fluxo: `FL-ALI-CARDAPIO-02`.
+- Origem: protótipo `Cardapio.dc.html` (rascunho, depois aprovação); (decidido em 2026-12-12, ALI-P-05); troca que mantém as calorias (decidido em 2026-12-16, DEC-526, feedback ALI-07). Regras: `RN-ALI-CARDAPIO-003`, `-004`, `-009`. Fluxo: `FL-ALI-CARDAPIO-02`.
 
 ```gherkin
 Cenário: Trocar a receita
   Dado o cardápio em rascunho
+  E a porção de "Guilherme" no jantar de quarta tem 620 kcal
   Quando o usuário troca o jantar de quarta por "Sopa de legumes com frango"
   Então a refeição passa a usar a receita escolhida
-  E as porções são recalculadas e a cobertura do dia é atualizada
+  E a porção sugerida para "Guilherme" é a que mais se aproxima de 620 kcal da nova receita (RN-ALI-CARDAPIO-009)
+  E ele pode mudar essa porção, e a cobertura do dia é atualizada
 
 Cenário: Ajustar porção manualmente
   Quando o usuário altera a porção de um membro para 1,5
@@ -183,7 +185,7 @@ Cenário: Cancelar
 
 **Como** membro, **quero** ver outras semanas, **para** planejar adiante e consultar o que foi servido.
 
-- Origem: derivado; (decidido em 2026-12-12, ALI-P-20). Regras: `RN-ALI-CARDAPIO-011`.
+- Origem: derivado; (decidido em 2026-12-12, ALI-P-20); deslizar (decidido em 2026-12-16, DEC-526, feedback ALI-02). Regras: `RN-ALI-CARDAPIO-011`.
 
 ```gherkin
 Cenário: Navegação
@@ -193,6 +195,12 @@ Cenário: Navegação
 Cenário: Semana passada
   Quando o usuário abre uma semana que já terminou
   Então vê o cardápio em modo somente leitura
+
+Cenário: Deslizar para mudar a semana (decidido em 2026-12-16, DEC-526)
+  Dado o cardápio de uma semana, numa tela de toque
+  Quando o usuário desliza o cardápio da direita para a esquerda
+  Então vê a semana seguinte, como pela seta para frente
+  E, deslizando da esquerda para a direita, volta para a semana anterior
 ```
 
 **Casos de teste**
@@ -201,6 +209,7 @@ Cenário: Semana passada
 |---|---|---|---|---|
 | C01 Navegação | — | — | and, ios, web | and, ios, web |
 | C02 Semana passada | ali | — | and, ios, web | and, ios, web |
+| C03 Deslizar para mudar a semana (decidido em 2026-12-16, DEC-526) | — | — | — | and, ios |
 
 ### RF-ALI-CARDAPIO-009 — Avisos quando não é possível atender as metas
 
