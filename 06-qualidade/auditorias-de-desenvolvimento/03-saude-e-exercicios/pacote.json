@@ -615,7 +615,7 @@
     "DADOS": "21671eafd0ce329e",
     "ROTEIRO": "eb80be1ac0ca4a6a",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
-    "TEXTO:session.suggestKeepNewLoadWhy": "022e3cd40c86d443",
+    "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
     "TEXTO:common.network": "9e078fad64284c9e"
   },
   "mudancas": [
@@ -897,6 +897,15 @@
       "sha": "513fa949c",
       "de": "329b9f8470dea66e",
       "para": "dd4527b2e9d67962"
+    },
+    {
+      "item": "TEXTO:session.suggestKeepNewLoadWhy",
+      "classe": "mecanica",
+      "ref": "DIV-340",
+      "em": "2026-12-19T18:41:45",
+      "sha": "f1997beb8",
+      "de": "022e3cd40c86d443",
+      "para": "0e46e9a0ad3c11ec"
     }
   ]
 }

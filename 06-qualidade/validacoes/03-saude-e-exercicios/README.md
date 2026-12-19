@@ -26,8 +26,8 @@ Registros: 49 de 49 RFs; a revalidar: 44.
 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | em andamento ⚠ revalidar (13 artefato(s)) | 32/33 | E15 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-008.md](execucao-de-treino/RF-SAU-EXECUCAO-008.md) |
 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | automatizado ⚠ revalidar (15 artefato(s)) | 24/24 | E17 2026-12-18 `cab09b0` Local (Vitest): passou | [RF-SAU-EXECUCAO-009.md](execucao-de-treino/RF-SAU-EXECUCAO-009.md) |
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | automatizado ⚠ revalidar (9 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-010.md](execucao-de-treino/RF-SAU-EXECUCAO-010.md) |
-| RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | em andamento | 13/16 | E8 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-011.md](execucao-de-treino/RF-SAU-EXECUCAO-011.md) |
-| RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | em andamento | 19/24 | E6 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-012.md](execucao-de-treino/RF-SAU-EXECUCAO-012.md) |
+| RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | em andamento | 18/18 | E9 2026-12-19 `f1997be` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-011.md](execucao-de-treino/RF-SAU-EXECUCAO-011.md) |
+| RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | em andamento | 26/26 | E7 2026-12-19 `f1997be` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-012.md](execucao-de-treino/RF-SAU-EXECUCAO-012.md) |
 
 ### `exercicios`
 
