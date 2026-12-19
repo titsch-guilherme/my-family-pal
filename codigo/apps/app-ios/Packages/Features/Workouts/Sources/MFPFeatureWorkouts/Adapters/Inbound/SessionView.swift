@@ -10,13 +10,16 @@ public struct SessionView: View {
     let onLibrary: (LibraryPurpose) -> Void
     let onHistory: (String) -> Void
     let onDiscarded: () -> Void
+    /// Toque no nome do exercício: o detalhe, com os relógios correndo (RF-SAU-EXECUCAO-005 C08).
+    let onDetail: (String) -> Void
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.scenePhase) private var scenePhase
     @FocusState private var field: MfpSetField?
 
     public init(model: SessionModel, onExit: @escaping () -> Void, onLibrary: @escaping (LibraryPurpose) -> Void,
-                onHistory: @escaping (String) -> Void, onDiscarded: @escaping () -> Void) {
+                onHistory: @escaping (String) -> Void, onDiscarded: @escaping () -> Void, onDetail: @escaping (String) -> Void = { _ in }) {
         self.model = model; self.onExit = onExit; self.onLibrary = onLibrary; self.onHistory = onHistory; self.onDiscarded = onDiscarded
+        self.onDetail = onDetail
     }
 
     public var body: some View {
@@ -83,6 +86,12 @@ public struct SessionView: View {
             }
             .frame(maxWidth: wide ? .infinity : 720)
             .frame(maxWidth: .infinity)
+            // Deslizar para a esquerda vai ao próximo exercício; para a direita, ao anterior (RF-SAU-EXECUCAO-005 C05).
+            .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { v in
+                let dx = v.translation.width, dy = v.translation.height
+                guard abs(dx) > 80, abs(dx) > 2 * abs(dy), !s.exercises.isEmpty else { return }
+                if dx < 0 { if !model.isLastExercise { model.goNext() } } else { model.goPrevious() }
+            })
             bottom(s, regular: regular)
         }
     }
@@ -134,6 +143,7 @@ public struct SessionView: View {
             if i == s.currentIndex { return (.current, T.sessionStepItemCurrent(i + 1, total, name)) }
             if e.skipped { return (.skipped, T.sessionStepItem(i + 1, total, name)) }
             if e.isComplete { return (.done, T.sessionStepItemDone(i + 1, total, name)) }
+            if e.isPartial { return (.partial, "\(T.sessionStepItem(i + 1, total, name)) (\(T.sessionStepPartial(e.doneCount, e.sets.count)))") }
             return (.pending, T.sessionStepItem(i + 1, total, name))
         }
         var label = T.sessionStep(s.currentIndex + 1, total)
@@ -141,7 +151,10 @@ public struct SessionView: View {
         if let skipped = s.exercises.prefix(s.currentIndex).last(where: \.skipped) {
             label = T.healthJoinDot(label, T.sessionSkipped(skipped.exercise.name(Fmt.language)))
         }
-        return MfpStepProgress(steps: steps, label: label) { model.go(to: $0) }
+        let nav = MfpStepProgress.Nav(previous: T.sessionPreviousExercise,
+                                      next: model.isLastExercise ? T.summaryTitlePending : T.sessionNextExercise,
+                                      onPrevious: model.canGoPrevious ? { model.goPrevious() } : nil, onNext: { model.goNext() })
+        return MfpStepProgress(steps: steps, label: label, nav: nav) { model.go(to: $0) }
             .accessibilityLabel(T.sessionExercises)
     }
 
@@ -199,8 +212,12 @@ public struct SessionView: View {
                             lineWidth: 40 / 12)
             VStack(alignment: .leading, spacing: 4) {
                 // Quebra como o navegador ("Remada unilateral com / halter"); o Text evitaria a palavra sozinha.
-                MfpParagraph(e.exercise.name(Fmt.language), .serif, size: 24, style: .title, lineHeight: 1.15)
-                    .accessibilityAddTraits(.isHeader)
+                // `.ex-name a`: o nome sublinhado abre o detalhe (RF-SAU-EXECUCAO-005 C08).
+                Button { onDetail(e.exercise.id) } label: {
+                    MfpParagraph(e.exercise.name(Fmt.language), .serif, size: 24, style: .title, lineHeight: 1.15, underline: true)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(.isHeader)
                 Text(meta(e)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.35, size: 13)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -414,6 +431,11 @@ public struct SessionView: View {
             VStack(spacing: MfpSpace.s2) {
                 HealthActionRow(glyph: HealthGlyph.swap, title: T.sessionSwapToday, meta: T.sessionSwapTodayHelp) { Task { await model.openSwap() } }
                 HealthActionRow(glyph: HealthGlyph.plus, title: T.sessionAddAfter) { model.openAdd() }
+                if model.inSuperset {
+                    HealthActionRow(glyph: HealthGlyph.superset, title: T.workoutsUndoSuperset) { model.toggleSuperset() }
+                } else if model.canSupersetNext {
+                    HealthActionRow(glyph: HealthGlyph.superset, title: T.sessionSupersetWithNext, meta: T.sessionSupersetHint) { model.toggleSuperset() }
+                }
                 HealthActionRow(glyph: HealthGlyph.skip, title: T.sessionSkipExercise) { model.skipExercise() }
                 HealthActionRow(glyph: HealthGlyph.chart, title: T.sessionViewHistory) { model.sheet = .history }
                 HealthActionRow(glyph: HealthGlyph.check, title: T.sessionFinishNow, meta: T.sessionFinishNowHelp) { model.finish() }

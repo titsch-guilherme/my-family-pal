@@ -140,12 +140,22 @@ public struct MfpSearchField: View {
 /// `mfp-step-progress`: um traço por etapa (feita em `success-fg`, atual de 6 pt em `action-primary`, pulada tracejada),
 /// alvo de toque de 24 pt de altura, legenda 12/500 embaixo.
 public struct MfpStepProgress: View {
-    public enum Step: Sendable { case done, current, pending, skipped }
+    /// `--partial`: com registro e não concluído (metade `success-fg`, metade trilho).
+    public enum Step: Sendable { case done, current, pending, skipped, partial }
+    /// `.ex-nav`: "Exercício anterior" e "Próximo exercício" dos dois lados do rótulo, sem gesto (RF-SAU-EXECUCAO-005 C05).
+    public struct Nav {
+        let previous: String, next: String
+        let onPrevious: (() -> Void)?, onNext: (() -> Void)?
+        public init(previous: String, next: String, onPrevious: (() -> Void)?, onNext: (() -> Void)?) {
+            self.previous = previous; self.next = next; self.onPrevious = onPrevious; self.onNext = onNext
+        }
+    }
     let steps: [(Step, String)]
     let label: String
+    let nav: Nav?
     let onSelect: (Int) -> Void
-    public init(steps: [(Step, String)], label: String, onSelect: @escaping (Int) -> Void = { _ in }) {
-        self.steps = steps; self.label = label; self.onSelect = onSelect
+    public init(steps: [(Step, String)], label: String, nav: Nav? = nil, onSelect: @escaping (Int) -> Void = { _ in }) {
+        self.steps = steps; self.label = label; self.nav = nav; self.onSelect = onSelect
     }
     public var body: some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -156,14 +166,34 @@ public struct MfpStepProgress: View {
                         .accessibilityLabel(s.1)
                 }
             }
-            Text(label).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
+            if let nav {
+                HStack(spacing: 4) {
+                    arrow("M15 6l-6 6 6 6", nav.previous, nav.onPrevious)
+                    Text(label).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
+                        .frame(maxWidth: .infinity)
+                    arrow("M9 6l6 6-6 6", nav.next, nav.onNext)
+                }
+            } else {
+                Text(label).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
+            }
         }
+    }
+    private func arrow(_ glyph: String, _ label: String, _ action: (() -> Void)?) -> some View {
+        Button { action?() } label: { MfpStrokeIcon(glyph) }
+            .buttonStyle(.mfpIcon())
+            .disabled(action == nil)
+            .opacity(action == nil ? 0.4 : 1)
+            .accessibilityLabel(label)
     }
     @ViewBuilder private func bar(_ s: Step) -> some View {
         switch s {
         case .done: Capsule().fill(MfpColor.successFg).frame(height: 4)
         case .current: Capsule().fill(MfpColor.actionPrimaryBg).frame(height: 6)
         case .pending: Capsule().fill(MfpColor.progressTrack).frame(height: 4)
+        case .partial:
+            Capsule().fill(MfpColor.progressTrack).frame(height: 4).overlay(alignment: .leading) {
+                GeometryReader { g in Rectangle().fill(MfpColor.successFg).frame(width: g.size.width / 2) }
+            }.clipShape(.capsule)
         case .skipped:
             Capsule().fill(.clear).frame(height: 4).overlay {
                 GeometryReader { g in

@@ -786,6 +786,24 @@ public final class SessionModel {
         return Int(SessionPause.elapsed(s, at: isForgotten ? s.lastActivityAt : now))
     }
     public func go(to index: Int) { mutate { SessionRules.go(&$0, to: index) } }
+    /// "Exercício anterior", "Próximo exercício" e o deslizar (RF-SAU-EXECUCAO-005 C05); depois do último, o resumo.
+    public var canGoPrevious: Bool { (session?.currentIndex ?? 0) > 0 }
+    public func goPrevious() { guard let i = session?.currentIndex, i > 0 else { return }; go(to: i - 1); fieldsOf = nil; syncFields() }
+    public var isLastExercise: Bool { session.map { $0.currentIndex >= $0.exercises.count - 1 } ?? true }
+    public func goNext() {
+        guard let s = session, !s.exercises.isEmpty else { return }
+        if isLastExercise { finish(); return }
+        go(to: s.currentIndex + 1); fieldsOf = nil; syncFields()
+    }
+    /// "Fazer em superset com o próximo" ou "Desfazer superset", só nesta sessão (RF-SAU-EXECUCAO-005 C07).
+    public var inSuperset: Bool { session.map { SessionRules.group(of: $0.currentIndex, in: $0).count > 1 } ?? false }
+    public var canSupersetNext: Bool { session.map { SessionRules.canLinkSuperset($0, exercise: $0.currentIndex) } ?? false }
+    public func toggleSuperset() {
+        sheet = nil
+        let t = now
+        if inSuperset { mutate { SessionRules.unlinkSuperset(&$0, exercise: $0.currentIndex, at: t) } }
+        else { mutate { SessionRules.linkSuperset(&$0, exercise: $0.currentIndex, at: t) } }
+    }
     public func addSet() { mutate { SessionRules.addSet(&$0, exercise: $0.currentIndex) } }
 
     public func removeSet(_ set: Int) {

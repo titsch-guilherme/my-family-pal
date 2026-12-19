@@ -23,6 +23,7 @@ enum HealthGlyph {
     static let up = "M12 19V5M6 11l6-6 6 6"
     static let down = "M12 5v14M6 13l6 6 6-6"
     static let keep = "M5 12h14"
+    static let superset = "M8 7h8a4 4 0 0 1 0 8M16 17H8a4 4 0 0 1 0-8"
     static let play = "M8 5l11 7-11 7z"
     static let pause = "M9 5v14M15 5v14"
     static let trash = "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"
