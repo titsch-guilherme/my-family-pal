@@ -4,7 +4,7 @@
   "sha": "6eb8e8ead",
   "itens": {
     "TELA:AvaliacaoCorporal": "4d0d00242650475b",
-    "TELA:BibliotecaExercicios": "414378ebd820d591",
+    "TELA:BibliotecaExercicios": "b02017b8486b702b",
     "TELA:ExecucaoTreino": "da6f8faae4d3bf53",
     "TELA:Objetivos": "27e019b31fa3f7db",
     "TELA:Progresso": "35fa431d143251b0",
@@ -616,7 +616,8 @@
     "ROTEIRO": "eb80be1ac0ca4a6a",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "022e3cd40c86d443",
-    "TEXTO:common.network": "9e078fad64284c9e"
+    "TEXTO:common.network": "9e078fad64284c9e",
+    "TEXTO:health.perSide": "d87c6b2f399f1aa5"
   },
   "mudancas": [
     {
@@ -897,6 +898,24 @@
       "sha": "513fa949c",
       "de": "329b9f8470dea66e",
       "para": "dd4527b2e9d67962"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "decisao",
+      "ref": "DEC-646",
+      "em": "2026-12-18T19:25:07",
+      "sha": "b5f6520e6",
+      "de": "414378ebd820d591",
+      "para": "b02017b8486b702b"
+    },
+    {
+      "item": "TEXTO:health.perSide",
+      "classe": "decisao",
+      "ref": "DEC-646",
+      "em": "2026-12-18T19:25:08",
+      "sha": "b5f6520e6",
+      "de": "",
+      "para": "d87c6b2f399f1aa5"
     }
   ]
 }
