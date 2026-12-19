@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-IDF
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # Fila de `web-app` — 01-identidade-e-familia
@@ -63,7 +63,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 20 | RF-IDF-MEMBRO-009 | Editar nome de exibição | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-009/web-app.md) | a atualizar | pronta |  |
 | 21 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/web-app.md) | a atualizar | pronta |  |
 | 22 | RF-IDF-MEMBRO-011 | Idioma do app escolhido pelo usuário | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-011/web-app.md) | implementada | pronta | thread de configuração do 01 |
-| 23 | RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-012/web-app.md) | implementada | pronta | thread de configuração do 01 |
+| 23 | RF-IDF-MEMBRO-012 | Unidades de medida do usuário (modos simples e granular) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-012/web-app.md) | a atualizar | pronta | thread de configuração do 01 |
 | 24 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | [spec](../convites/RF-IDF-CONVITE-001/web-app.md) | a atualizar | pronta |  |
 | 25 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/web-app.md) | a atualizar | pronta |  |
 | 26 | RF-IDF-CONVITE-006 | Compartilhar de novo um convite pendente | [spec](../convites/RF-IDF-CONVITE-006/web-app.md) | a atualizar | pronta |  |

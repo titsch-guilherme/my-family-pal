@@ -7,8 +7,8 @@ rf: RF-IDF-MEMBRO-012
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 77c62cf79f76596d
-atualizado: 2026-12-18
+base: 72fb14ae6ebf9e07
+atualizado: 2026-12-19
 ---
 
 # RF-IDF-MEMBRO-012 · app-ios — Unidades de medida do usuário (modos simples e granular)
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-17-r28 (2026-12-18) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r30 (2026-12-19) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | PerfilAdulto, Preferencias |
 | Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
@@ -112,6 +112,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
 
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `preferencias` | Preferencias `adulto` | compact | — |
+| `preferencias-unidades` | Preferencias `unidades` | compact | — |
+| `preferencias-unidades-granular` | Preferencias `unidadesGranular` | compact | — |
+| `preferencias-dependente` | Preferencias `dependente` | compact | — |
+
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
@@ -139,7 +148,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 |---|---|
 | `RN-IDF-MEMBRO-017` | **Grupos de unidades** (o que a preferência controla): **Peso corporal** (kg ou lb), **Medidas do corpo** (cm ou in; inclui altura, em ft e in no imperial), **Carga dos treinos** (kg ou lb) e **Alimentos** (g e ml, ou oz e fl oz). Energia fica sempre em kcal; dobras cutâneas ficam sempre em mm. |
 | `RN-IDF-MEMBRO-018` | **Modos**: **simples**, com dois sistemas, "Imperial (EUA)" (lb, in, lb, oz) e "Internacional" (kg, cm, kg, g); e **granular**, com uma unidade por grupo. O padrão de quem nunca escolheu segue o idioma do app: Imperial em en-US e Internacional em pt-BR (PQ-206). Escolher um sistema simples sobrescreve os quatro grupos. A preferência é da conta (ADR-0082, campo `units`, `null` = padrão do idioma) e vale em todos os aparelhos; vale para tudo o que a pessoa vê e registra, inclusive os dados de outros membros. |
-| `RN-IDF-MEMBRO-019` | **Conversão só na apresentação** (`RNF-I18N-008`): os serviços guardam e trafegam só em SI (kg, cm, g, ml, kcal); os apps convertem ao mostrar e ao receber. Valores convertidos para SI guardam duas casas decimais (carga: `EXE-10`, `DEC-525`), e a tela mostra até duas casas, sem zeros à direita. Fatores: 1 lb = 0,45359237 kg; 1 in = 2,54 cm; 1 oz = 28,349523125 g; 1 fl oz = 29,5735295625 ml. |
+| `RN-IDF-MEMBRO-019` | **Conversão só na apresentação** (`RNF-I18N-008`): os serviços guardam e trafegam só em SI (kg, cm, g, ml, kcal); os apps convertem ao mostrar e ao receber. Valores convertidos para SI guardam duas casas decimais (carga: `EXE-10`, `DEC-525`). A tela mostra até duas casas em kg, cm, g e ml, e até **uma** em lb, in, oz e fl oz, sem zeros à direita: assim o valor digitado volta igual (DEC-647). Fatores: 1 lb = 0,45359237 kg; 1 in = 2,54 cm; 1 oz = 28,349523125 g; 1 fl oz = 29,5735295625 ml. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio/README.md).
 
@@ -179,12 +188,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Ida e volta sem perda` | `94d5ca9b3fcea32e` |
 | Cenário | `Modo granular` | `3a16bdaa22fac574` |
 | Cenário | `Modo simples` | `ce3fc2faf959c60e` |
-| Cenário | `Mudar a unidade não muda o valor guardado` | `950cab370e853361` |
+| Cenário | `Mudar a unidade não muda o valor guardado` | `160798b7f24a3211` |
 | Cenário | `Padrão segue o idioma` | `c1d5d41e6e7ffbbb` |
 | Cenário | `Unidade vale para os dados de outros membros` | `4059886f80214748` |
 | RN | `RN-IDF-MEMBRO-017` | `dfe5db9bc64db617` |
 | RN | `RN-IDF-MEMBRO-018` | `73b1eb3e62d71374` |
-| RN | `RN-IDF-MEMBRO-019` | `4acaa53a93073653` |
+| RN | `RN-IDF-MEMBRO-019` | `6c0915f9aadde042` |
 | Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `0064ea24c3086f5b` |
 | Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `9ec3e07a675f8509` |
 | Tela | `identidade-e-familia/PerfilAdulto` | `b56b3a4305d54ac9` |
@@ -216,3 +225,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-17 | criada | gerada a partir do RF aprovado |
 | 2026-12-18 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (90f17324→0064ea24); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (8326bd9e→9ec3e07a) |
+| 2026-12-19 | base alterada | Cenário `Mudar a unidade não muda o valor guardado` (950cab37→160798b7); RN `RN-IDF-MEMBRO-019` (4acaa53a→6c0915f9) |

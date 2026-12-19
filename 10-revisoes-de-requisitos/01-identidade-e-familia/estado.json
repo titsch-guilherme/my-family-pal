@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-19T07:21:18",
+  "atualizado": "2026-12-19T08:04:19",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -7703,14 +7703,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bf122086d3acd992"
+        },
+        {
+          "rodada": "2026-12-19-r30",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c01cb4a24f9ea60d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-17-r28",
-      "data": "2026-12-18",
+      "rodada": "2026-12-19-r30",
+      "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "bf122086d3acd992"
+      "hash": "c01cb4a24f9ea60d"
     },
     "CT:RF-IDF-MEMBRO-011": {
       "tipo": "CT",
@@ -8071,6 +8079,20 @@
       "propagado": {
         "em": "2026-12-19T07:21:17",
         "confirmado_por": "Guilherme, thread do módulo 03, 2026-12-19 12:20 UTC (\"r28 aprovada\", RN-IDF-MEMBRO-019 citada no resumo das 12:19)"
+      }
+    },
+    {
+      "rodada": "2026-12-19-r30",
+      "gerada_em": "2026-12-19T08:04:01",
+      "itens": 237,
+      "registrada_em": "2026-12-19T08:04:19",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 1,
+      "propagado": {
+        "em": "2026-12-19T08:04:19",
+        "confirmado_por": "Guilherme, thread do módulo 03 (cmsg_01BhvHafZXCXoX3zaoHyXggyTCqTUxiLovH7z5zy1xSSN1), 2026-12-19 12:25 UTC: Sim, aprovado, pode alterar"
       }
     }
   ],
