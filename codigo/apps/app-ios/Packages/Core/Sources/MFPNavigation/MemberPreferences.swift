@@ -85,6 +85,35 @@ public enum UnitConversion {
 
     /// A value typed in `unit`, as stored in SI (C05: it shows again as typed).
     public static func toSi(_ value: Double, _ unit: Shown) -> Double { round2(value * factor(unit)) }
+
+    /// A value stored in SI, as a screen of the app shows it (DEC-647): up to two decimals in kg, cm, g and ml, up to one
+    /// in lb, in, oz and fl oz, so a value typed in them comes back the same (135 lb is stored as 61,23 kg).
+    public static func shown(_ value: Double, _ unit: Shown) -> Double {
+        switch unit {
+        case .lb, .in, .oz, .floz: (value / factor(unit) * 10).rounded() / 10
+        default: round2(value / factor(unit))
+        }
+    }
+}
+
+/// The units in use now (the account's choice, else the default of the app language), for the screens of every feature
+/// (RN-SAU-EXECUCAO-016, RN-SAU-PROGRESSO-012). The app keeps it current; tests set it. International until then. A view
+/// that reads `units` redraws when it changes.
+@Observable
+public final class UnitsInUse: @unchecked Sendable {
+    public nonisolated(unsafe) static let shared = UnitsInUse()
+
+    private var stored: UnitChoice = .international
+
+    /// Units for the code running in this task only (tests run in parallel and each sets its own); nil = the app's.
+    @TaskLocal public static var override: UnitChoice?
+
+    /// The units in use; a view that reads it redraws when the app's change.
+    public var units: UnitChoice { Self.override ?? stored }
+
+    public func set(_ units: UnitChoice) {
+        if stored != units { stored = units }
+    }
 }
 
 public struct MemberPreferences: Codable, Equatable, Sendable {

@@ -46,7 +46,7 @@ public struct GoalFormView: View {
 
     private var suggestedTitle: String {
         guard let target = model.targetValue else { return model.title }
-        let value = GFmt.plain(target, model.unit)
+        let value = GFmt.plain(target, model.unit, model.measure)
         switch model.type {
         case .bodyWeight: return T.goalsDefaultNameReach(value)
         case .bodyMeasure:
@@ -76,7 +76,7 @@ public struct GoalFormView: View {
 
     @ViewBuilder private var typeStep: some View {
         VStack(spacing: 10) {
-            option(T.goalsTypeBodyWeight, T.goalsTypeBodyWeightHelp(GFmt.plain(78, "kg")), selected: model.type == .bodyWeight) { model.type = .bodyWeight }
+            option(T.goalsTypeBodyWeight, T.goalsTypeBodyWeightHelp(GFmt.plain(78, "kg", .catalog(MeasureCatalog.bodyWeight))), selected: model.type == .bodyWeight) { model.type = .bodyWeight }
             option(T.goalsTypeMeasurement, T.goalsTypeMeasurementHelp, selected: model.type == .bodyMeasure) { model.type = .bodyMeasure }
             option(T.goalsTypePerformance, T.goalsTypePerformanceHelp, selected: model.type == .performance) { model.type = .performance }
         }
@@ -121,7 +121,7 @@ public struct GoalFormView: View {
     @ViewBuilder private var valuesStep: some View {
         let latest = model.measure.flatMap { model.latest($0) }
         MfpField(T.goalsStartValue, text: $model.initialText, help: latest.map { T.goalsStartValueHelp(GFmt.day($0.date)) },
-                 kind: .decimal, unit: model.unit)
+                 kind: .decimal, unit: GFmt.unit(model.unit, model.measure))
         targetField
         deadlineField
         nameField
@@ -134,12 +134,12 @@ public struct GoalFormView: View {
 
     private var targetHelp: String? {
         guard let i = model.initialValue, let t = model.targetValue, i != t else { return nil }
-        let diff = GFmt.plain(abs(i - t), model.unit)
+        let diff = GFmt.plain(abs(i - t), model.unit, model.measure)
         return t < i ? T.goalsReduceBy(diff) : T.goalsIncreaseBy(diff)
     }
 
     private var targetField: some View {
-        MfpField(T.goalsTarget, text: $model.targetText, help: editing ? nil : targetHelp, kind: .decimal, unit: model.unit)
+        MfpField(T.goalsTarget, text: $model.targetText, help: editing ? nil : targetHelp, kind: .decimal, unit: GFmt.unit(model.unit, model.measure))
             .onChange(of: model.targetText) { _, _ in if !model.titleEdited { model.title = suggestedTitle } }
     }
 

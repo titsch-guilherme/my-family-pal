@@ -123,7 +123,7 @@ public struct AssessmentView: View {
             }
         }()
         return MfpField(m?.name(portuguese: T.portuguese) ?? id, text: Binding(get: { model.texts[id] ?? "" }, set: { model.texts[id] = $0 }),
-                        help: error == nil ? m?.howTo(portuguese: T.portuguese) : nil, error: error, kind: .decimal, unit: m?.unit ?? "")
+                        help: error == nil ? m?.howTo(portuguese: T.portuguese) : nil, error: error, kind: .decimal, unit: GFmt.unit(m?.unit ?? "", m.map { .catalog($0.id) }))
     }
 
     @ViewBuilder private var valuesStep: some View {

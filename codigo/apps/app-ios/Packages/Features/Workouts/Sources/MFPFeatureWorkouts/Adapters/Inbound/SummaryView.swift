@@ -71,7 +71,7 @@ public struct SummaryView: View {
         }
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3), count: regular ? 4 : 2), spacing: MfpSpace.s3) {
             stat(T.summaryDuration, Fmt.duration(minutes: sum.durationMinutes))
-            stat(T.summaryVolume, "\(Fmt.integer(sum.volumeKg)) \(T.healthUnitKg)")
+            stat(T.summaryVolume, "\(Fmt.integer(Fmt.shownLoad(sum.volumeKg))) \(Fmt.loadUnit)")
             stat(T.summarySets, "\(sum.sets)")
             stat(T.summaryRecords, "\(sum.records)", accent: sum.records > 0)
         }
