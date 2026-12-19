@@ -141,12 +141,55 @@ public final class TrainingModel {
 
     public var data: TrainingOverview? { state.value }
 
-    public func refresh() async {
+    /// Treinos que este aparelho acabou de salvar. O lado de leitura do serviço atrasa o comando: por alguns segundos, a
+    /// leitura pode devolver a versão anterior, e a tela voltaria sem os exercícios recém-adicionados (DIV-219). Enquanto a
+    /// leitura não alcança, a tela mostra o que foi salvo e relê em 1, 2 e 4 s (o recuo por tempo do ADR-0078, item 5).
+    private var written: [String: (workout: Workout, at: Date)] = [:]
+    private static let writtenWindow: TimeInterval = 15
+    private var catchingUp = false
+
+    /// Guarda o treino salvo para ele valer sobre uma leitura atrasada.
+    public func remember(_ w: Workout) { written[w.id] = (w, useCases.now) }
+
+    private static func same(_ a: Workout, _ b: Workout) -> Bool {
+        a.name == b.name && a.items == b.items && a.manualMinutes == b.manualMinutes
+    }
+
+    /// Aplica os treinos salvos que a leitura ainda não mostra; devolve se algum ainda estava atrás.
+    private func applyWritten(_ fetched: TrainingOverview) -> (TrainingOverview, behind: Bool) {
+        var d = fetched
+        var behind = false
+        for (id, entry) in written {
+            if useCases.now.timeIntervalSince(entry.at) > Self.writtenWindow { written[id] = nil; continue }
+            guard let read = fetched.workouts.first(where: { $0.id == id }) else { written[id] = nil; continue }
+            if Self.same(read, entry.workout) { written[id] = nil } else { d = d.replacing(entry.workout); behind = true }
+        }
+        return (d, behind)
+    }
+
+    private func catchUp() {
+        guard !catchingUp else { return }
+        catchingUp = true
+        Task { [weak self] in
+            for wait in [1_000, 2_000, 4_000] {
+                try? await Task.sleep(for: .milliseconds(wait))
+                guard let self, !self.written.isEmpty else { break }
+                await self.refresh(catchingUp: true)
+            }
+            self?.catchingUp = false
+        }
+    }
+
+    public func refresh() async { await refresh(catchingUp: false) }
+
+    private func refresh(catchingUp: Bool) async {
         do {
             // O membro escolhido em outra seção de Saúde vale aqui também (RN-APP-NAV-008).
-            let d = try await useCases.overview(memberId: flow.destination?.memberId ?? flow.memberId, calendar: Fmt.calendar)
+            let fetched = try await useCases.overview(memberId: flow.destination?.memberId ?? flow.memberId, calendar: Fmt.calendar)
+            let (d, behind) = applyWritten(fetched)
             flow.memberId = d.member.id
             state = .ready(d)
+            if behind && !catchingUp { catchUp() }
         } catch {
             if state.value == nil {
                 offlineSession = await useCases.ongoingOnDevice()
@@ -190,7 +233,11 @@ public final class TrainingModel {
     private func update(_ change: (inout Workout) -> Void) async -> Bool {
         guard let d = data, var w = selectedDay?.workout else { return false }
         change(&w)
-        return await act { try await useCases.updateWorkout(w, member: d.member, viewer: d.viewer) }
+        let saved = w
+        return await act {
+            try await useCases.updateWorkout(saved, member: d.member, viewer: d.viewer)
+            remember(saved)
+        }
     }
 
     public func remove(itemId: String) async {
@@ -206,7 +253,10 @@ public final class TrainingModel {
         guard let u = undo, let d = data else { return }
         undo = nil
         flow.flash = nil
-        _ = await act { try await useCases.updateWorkout(u.workout, member: u.member, viewer: d.viewer) }
+        _ = await act {
+            try await useCases.updateWorkout(u.workout, member: u.member, viewer: d.viewer)
+            remember(u.workout)
+        }
     }
 
     public func move(itemId: String, by delta: Int) async {
@@ -285,7 +335,11 @@ public final class TrainingModel {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return false }
         w.name = trimmed
-        return await act { try await useCases.updateWorkout(w, member: d.member, viewer: d.viewer) }
+        let saved = w
+        return await act {
+            try await useCases.updateWorkout(saved, member: d.member, viewer: d.viewer)
+            remember(saved)
+        }
     }
 
     /// "Excluir treino" confirmado: sai do plano; as sessões registradas ficam (RF-SAU-TREINO-005).
@@ -478,6 +532,8 @@ public final class LibraryModel {
         do {
             try await useCases.updateWorkout(updated, member: d.member, viewer: d.viewer)
             selected = []
+            // Sem isto, a leitura atrasada voltava ao treino só com o supino (DIV-219).
+            training.remember(updated)
             await training.refresh()
             return true
         } catch { actionError = asWorkoutsError(error); return false }

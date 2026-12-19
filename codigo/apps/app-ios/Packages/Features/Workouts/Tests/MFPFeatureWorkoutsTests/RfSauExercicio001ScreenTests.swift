@@ -139,3 +139,33 @@ import ViewInspector
         #expect(after.suffix(3).allSatisfy { $0.sets.count == 3 && $0.restSeconds == 90 })
     }
 }
+
+@MainActor
+@Suite("RF-SAU-EXERCICIO-001 — leitura atrasada depois de adicionar (DIV-219)")
+struct RfSauExercicio001LaggingReadTests {
+    @Test("[RF-SAU-EXERCICIO-001] C05 Os três continuam no treino quando a leitura do serviço atrasa")
+    func addedStayWhileReadLags() async throws {
+        let w = await World()
+        let flow = WorkoutsFlow(memberId: World.g)
+        let training = TrainingModel(useCases: w.uc, flow: flow)
+        await training.refresh()
+        training.tab = .day(2)
+        let before = await w.workout("w-legs1").items.map(\.exercise.id)
+        let model = LibraryModel(purpose: .addToDay(position: 2), useCases: w.uc, flow: flow)
+        await model.refresh()
+        let chosen = Array(model.results.filter { !before.contains($0.id) }.prefix(3))
+        for e in chosen { model.toggle(e.id) }
+        // As duas próximas leituras devolvem o treino antigo, como o lado de leitura em dev logo depois do comando.
+        await w.gateway.lagReads(2)
+        #expect(await model.addSelected(to: training))
+        #expect(training.selectedDay?.workout?.items.map(\.exercise.id) == before + chosen.map(\.id))
+        // Mudar uma série logo em seguida parte do treino salvo, não do antigo: os três não somem.
+        let first = try #require(training.selectedDay?.workout?.items.first)
+        await training.saveSets(itemId: first.id, sets: first.sets, rest: 60)
+        let saved = await w.workout("w-legs1").items.map(\.exercise.id)
+        #expect(saved == before + chosen.map(\.id))
+        // Quando a leitura alcança, a tela segue com o que o serviço tem.
+        await training.refresh()
+        #expect(training.selectedDay?.workout?.items.map(\.exercise.id) == before + chosen.map(\.id))
+    }
+}
