@@ -3,13 +3,13 @@
   "carimbado_em": "2026-12-12T23:26:38",
   "sha": "2cf150e1",
   "itens": {
-    "TELA:AdicionarAlimento": "aaba54c156d7bf5a",
-    "TELA:Alimentos": "a2a2a6dc61c98ba4",
-    "TELA:Cardapio": "c78ff9f353593f29",
-    "TELA:Diario": "3f8b5c66e169616b",
-    "TELA:MetaNutricional": "2b2841affc7021c5",
-    "TELA:Receitas": "5d05522a030964a2",
-    "TELA:Restricoes": "625f0f885fedd256",
+    "TELA:AdicionarAlimento": "4ce5f7249a118321",
+    "TELA:Alimentos": "932a2e4c12cf9756",
+    "TELA:Cardapio": "7a9782b068ba200a",
+    "TELA:Diario": "04b9e991ec94c159",
+    "TELA:MetaNutricional": "7f8fe58c4aa8a8b1",
+    "TELA:Receitas": "ceaed7999003a3f6",
+    "TELA:Restricoes": "291913cf9d8d80a7",
     "TEXTO:addFood.barcode": "68e56d91bd871124",
     "TEXTO:addFood.choose": "6613f5fd7ba709d4",
     "TEXTO:addFood.chooseOne": "8b210e59bd5af087",
@@ -3117,6 +3117,69 @@
       "sha": "130fd9bf7",
       "de": "3861e3f31a83a31a",
       "para": "e5b0e5cdadac524b"
+    },
+    {
+      "item": "TELA:AdicionarAlimento",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-19T07:52:19",
+      "sha": "23a8456e5",
+      "de": "aaba54c156d7bf5a",
+      "para": "4ce5f7249a118321"
+    },
+    {
+      "item": "TELA:Alimentos",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-19T07:52:20",
+      "sha": "23a8456e5",
+      "de": "a2a2a6dc61c98ba4",
+      "para": "932a2e4c12cf9756"
+    },
+    {
+      "item": "TELA:Cardapio",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-19T07:52:20",
+      "sha": "23a8456e5",
+      "de": "c78ff9f353593f29",
+      "para": "7a9782b068ba200a"
+    },
+    {
+      "item": "TELA:Diario",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-19T07:52:21",
+      "sha": "23a8456e5",
+      "de": "3f8b5c66e169616b",
+      "para": "04b9e991ec94c159"
+    },
+    {
+      "item": "TELA:MetaNutricional",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-19T07:52:21",
+      "sha": "23a8456e5",
+      "de": "2b2841affc7021c5",
+      "para": "7f8fe58c4aa8a8b1"
+    },
+    {
+      "item": "TELA:Receitas",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-19T07:52:22",
+      "sha": "23a8456e5",
+      "de": "5d05522a030964a2",
+      "para": "ceaed7999003a3f6"
+    },
+    {
+      "item": "TELA:Restricoes",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-19T07:52:23",
+      "sha": "23a8456e5",
+      "de": "625f0f885fedd256",
+      "para": "291913cf9d8d80a7"
     }
   ]
 }

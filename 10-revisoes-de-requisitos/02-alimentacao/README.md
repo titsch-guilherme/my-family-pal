@@ -3,7 +3,7 @@ id: REV-ALI
 status: ativo
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/02-alimentacao, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # Revisões — 02-alimentacao (`02-alimentacao`)
@@ -16,28 +16,30 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-18T17:27:41. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-19T07:52:42. Não edite à mão._
 
-## Prontidão atual (2026-12-18)
+## Prontidão atual (2026-12-19)
 
-**71 de 71 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**71 de 72 RFs prontos para desenvolvimento (98.6%)**; 1 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 71 | 71 | 0 |
-| Pergunta em aberto | 36 | 36 | 0 |
+| Requisito | 72 | 72 | 0 |
+| Pergunta em aberto | 37 | 36 | 0 |
 | ADR | 15 | 14 | 0 |
-| Componente | 28 | 28 | 0 |
+| Componente | 29 | 29 | 0 |
 | Tela | 7 | 7 | 0 |
 | Fluxo | 3 | 3 | 0 |
 
 Principais bloqueios:
 
+- RF-ALI-CARDAPIO-013: linha na matriz de rastreabilidade — ausente (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-19 | 71 / 72 | 98.6% | 1 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
 | 2026-12-18 | 71 / 71 | 100.0% | 0 | [2026-12-18-auditoria.html](auditorias/2026-12-18-auditoria.html) |
 | 2026-12-14 | 71 / 71 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-12 | 71 / 71 | 100.0% | 0 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
