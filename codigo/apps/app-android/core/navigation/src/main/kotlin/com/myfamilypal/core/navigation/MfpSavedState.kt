@@ -22,6 +22,7 @@ val mfpNavKeys = SerializersModule {
         subclass(MfpRoute.FamilyAdd::class)
         subclass(MfpRoute.FamilyMember::class)
         subclass(MfpRoute.FamilyAbout::class)
+        subclass(MfpRoute.FamilyPreferences::class)
         subclass(MfpRoute.FamilyAboutFaq::class)
         subclass(MfpRoute.FamilyAboutLicenses::class)
         subclass(MfpRoute.FamilyAboutLicense::class)

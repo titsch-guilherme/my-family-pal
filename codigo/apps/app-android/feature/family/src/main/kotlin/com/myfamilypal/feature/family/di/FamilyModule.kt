@@ -13,6 +13,7 @@ import com.myfamilypal.feature.family.adapters.inbound.FamilyBadgePublisher
 import com.myfamilypal.feature.family.adapters.inbound.FamilyRoute
 import com.myfamilypal.feature.family.adapters.inbound.InviteRoute
 import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
+import com.myfamilypal.feature.family.adapters.inbound.PreferencesRoute
 import com.myfamilypal.feature.family.adapters.outbound.AboutLibrariesLicenseSource
 import com.myfamilypal.feature.family.adapters.outbound.FamilySnapshotStore
 import com.myfamilypal.feature.family.application.FamilyUseCases
@@ -66,6 +67,7 @@ object FamilyModule {
         scope.entry<MfpRoute.FamilyMember> { MemberRoute(it.memberId) }
         scope.entry<MfpRoute.Invite> { InviteRoute(it.token) }
         scope.entry<MfpRoute.FamilyAbout> { AboutRoute() }
+        scope.entry<MfpRoute.FamilyPreferences> { PreferencesRoute() }
         scope.entry<MfpRoute.FamilyAboutFaq> { AboutFaqRoute() }
         scope.entry<MfpRoute.FamilyAboutLicenses> { AboutLicensesRoute() }
         scope.entry<MfpRoute.FamilyAboutLicense> { AboutLicenseRoute(it.licenseId) }

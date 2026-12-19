@@ -164,8 +164,15 @@ class NavigationScreenshotTest(private val case: Case) {
         private fun App.ownProfile() {
             family()
             tap("Guilherme (você)")
-            see("Personalizar navegação")
-            onAllNodesWithText("Personalizar navegação").onLast().performScrollTo()
+            see("Preferências")
+            onAllNodesWithText("Preferências").onLast().performScrollTo()
+        }
+
+        /** Seu perfil → Preferências: language, units and "Personalizar navegação" (r27, IDF-P-25). */
+        private fun App.preferences() {
+            ownProfile()
+            onAllNodesWithText("Preferências").onLast().performClick()
+            see("Idioma")
         }
 
         private fun wide(id: String, size: Size) = Case(listOf("RF-APP-NAV-001", "RF-APP-NAV-002", "RF-APP-NAV-004"), id, size) { family() }
@@ -183,19 +190,22 @@ class NavigationScreenshotTest(private val case: Case) {
                 tap("Marina")
             },
             Case(listOf("RF-APP-NAV-010"), "nav-personalizar") {
-                ownProfile()
-                onAllNodesWithText("Personalizar navegação").onLast().performClick()
+                preferences()
+                tap("Personalizar navegação")
             },
-            Case(listOf("RF-APP-NAV-010"), "nav-mais-personalizar") { ownProfile() },
+            Case(listOf("RF-APP-NAV-010"), "nav-mais-personalizar") { preferences() },
             Case(listOf("RF-APP-NAV-010", "RF-APP-DADOS-005"), "nav-ordem-salva") {
-                ownProfile()
-                onAllNodesWithText("Personalizar navegação").onLast().performClick()
+                preferences()
+                tap("Personalizar navegação")
                 onNodeWithContentDescription("Mover Assistente para cima").performClick()
                 tap("Salvar")
-                see("Ordem da navegação salva")
-                // The prototype shows the notice over Família, above its button.
+                // The prototype shows the notice over Família, above its button. Saving goes back to Preferências; two
+                // backs reach Família (Preferências → Seu perfil → Família) while the notice still shows.
+                runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
+                waitForIdle()
                 runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
                 see("Adicionar membro")
+                see("Ordem da navegação salva")
             },
             Case(listOf("RF-APP-DADOS-001"), "dados-guardado") {
                 family()
