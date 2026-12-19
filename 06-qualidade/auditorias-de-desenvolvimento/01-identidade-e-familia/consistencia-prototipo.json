@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "35a67d03",
-  "base": "35a67d0397e34aa0b6bd7cee0f89444414ca9f42",
-  "gerado_em": "2026-12-14T07:24:43",
+  "sha": "c46cb7c56",
+  "base": "dc734148768a24baf57b78617e7ecadea7023cdc",
+  "gerado_em": "2026-12-19T11:03:13",
   "telas": {
     "AceitarConvite": {
       "hash": "2afdb0cd774a4d9c",
@@ -349,7 +349,7 @@
       "mudou": {}
     },
     "FamiliaAdaptativa": {
-      "hash": "e534cb1f71418dc1",
+      "hash": "45123e298fbe04ce",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -383,7 +383,7 @@
       "mudou": {}
     },
     "InicioDependente": {
-      "hash": "ff26a0437dc53e43",
+      "hash": "97c1671d94862cb7",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -521,7 +521,7 @@
       "mudou": {}
     },
     "PerfilAdulto": {
-      "hash": "229b991fe99d31c4",
+      "hash": "5f1c77950dd9f3fb",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -555,6 +555,77 @@
         }
       },
       "mudou": {}
+    },
+    "Preferencias": {
+      "hash": "76014561401008d1",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {
+        "adulto": [
+          "large",
+          "compact",
+          "expanded",
+          "medium"
+        ],
+        "iphone": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "dependente": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "idioma": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "unidades": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "unidadesGranular": [
+          "medium",
+          "compact",
+          "large",
+          "expanded"
+        ]
+      }
     },
     "SobreApp": {
       "hash": "191845bd061605be",
@@ -659,7 +730,24 @@
       "mudou": {}
     }
   },
-  "escopo": {},
+  "escopo": {
+    "Preferencias": {
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012"
+      ],
+      "capacidades": [
+        "cadastro-de-membros"
+      ],
+      "telas_sem_mudanca": [
+        "Convite",
+        "Dependente",
+        "InicioDependente",
+        "MembroPendente",
+        "PerfilAdulto"
+      ]
+    }
+  },
   "achados": [
     {
       "checagem": "irmao",
@@ -697,9 +785,9 @@
   ],
   "aceitos": [],
   "resumo": {
-    "telas": 19,
-    "celulas": 600,
-    "telas_mudadas": 0,
+    "telas": 20,
+    "celulas": 628,
+    "telas_mudadas": 1,
     "bloqueios": 0,
     "conferir": 3,
     "aceitos": 0

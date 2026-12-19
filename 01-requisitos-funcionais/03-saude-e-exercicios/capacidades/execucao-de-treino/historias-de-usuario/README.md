@@ -605,3 +605,42 @@ Cenário: Treino de outro membro na unidade de quem vê
 | C04 Alvo do treino em libras | and, ios, web | and, ios, web | — | — | — |
 | C05 Volume e recordes em libras | and, ios, web | and, ios, web | — | — | — |
 | C06 Treino de outro membro na unidade de quem vê | — | and, ios, web | — | — | — |
+
+### RF-SAU-EXECUCAO-014 — Escolher o som do fim do descanso
+
+**Como** membro que treina, **quero** escolher entre dois sons para o fim do descanso, **para** usar o que ouço melhor e acho mais agradável.
+
+- Origem: pedido do Guilherme em 2026-12-19 (revisão r29): manter o som atual como padrão e oferecer um mais grave, os dois com 4 s e um sinal final. Telas: protótipo `Preferencias` (módulo 01), estado `somDescanso`. Regras: `RN-SAU-EXECUCAO-013`; `RN-IDF-MEMBRO-015` (preferências na conta).
+
+```gherkin
+Cenário: Som padrão
+  Dado que o usuário nunca escolheu o som do fim do descanso
+  Então Preferências mostra "Som do fim do descanso" com "Clássico"
+  E o descanso termina com o som Clássico
+
+Cenário: Escolher o som grave
+  Quando o usuário toca em "Som do fim do descanso" e escolhe "Grave"
+  Então o app toca o som Grave uma vez, para ele ouvir
+  E Preferências mostra "Grave"
+  E os próximos descansos terminam com o som Grave
+
+Cenário: A escolha vale em todos os aparelhos
+  Dado que o usuário escolheu "Grave" no celular
+  Quando ele treina pelo web
+  Então o descanso termina com o som Grave
+
+Cenário: Som desligado na execução
+  Dado que o usuário escolheu "Grave"
+  E que desligou "Som do fim do descanso" no menu da execução
+  Quando o descanso termina
+  Então o aparelho só vibra
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Som padrão | and, ios, web | and, ios, web | — | — | — |
+| C02 Escolher o som grave | — | and, ios, web | and, ios, web | — | som fora do E2E; a captura é a folha aberta |
+| C03 A escolha vale em todos os aparelhos | — | — | — | and, ios, web | a jornada escolhe no app e confere em Preferências no outro |
+| C04 Som desligado na execução | and, ios, web | — | — | — | — |

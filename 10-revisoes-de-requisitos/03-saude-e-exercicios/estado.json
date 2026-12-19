@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-19T07:24:48",
+  "atualizado": "2026-12-19T11:01:42",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -5204,6 +5204,12 @@
         "em": "2026-12-19T07:20:36",
         "confirmado_por": "Guilherme, thread do módulo 03, 2026-12-19 12:20 UTC (\"r28 aprovada\")"
       }
+    },
+    {
+      "rodada": "2026-12-19-r29",
+      "gerada_em": "2026-12-19T11:01:41",
+      "itens": 188,
+      "registrada_em": null
     }
   ],
   "auditorias": [

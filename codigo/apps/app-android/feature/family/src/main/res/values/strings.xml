@@ -211,6 +211,12 @@
     <string name="preferences_units_training_load">Training load</string>
     <string name="preferences_units_food">Food</string>
     <string name="preferences_units_fixed_note">Energy is always in kcal, and skinfolds in mm.</string>
+    <string name="preferences_rest_sound">Rest end sound</string>
+    <string name="preferences_rest_sound_body">Plays in the last 3 seconds of a rest. To turn it off, use the workout session menu.</string>
+    <string name="preferences_rest_sound_classic">Classic</string>
+    <string name="preferences_rest_sound_classic_detail">Three beeps and a long tone at the end. This is the default.</string>
+    <string name="preferences_rest_sound_low">Low</string>
+    <string name="preferences_rest_sound_low_detail">The same beeps, in lower tones.</string>
 
     <string name="dependent_meta">Minor · managed by you</string>
     <string name="dependent_meta_other">Minor</string>

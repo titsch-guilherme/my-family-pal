@@ -14,18 +14,21 @@ Sons próprios do My Family Pal. **Rascunho.** O app só toca som quando um requ
 
 | Arquivo | Uso | Requisito |
 |---|---|---|
-| [`rest-countdown.wav`](rest-countdown.wav) | Fim do descanso na execução guiada do treino | `RN-SAU-EXECUCAO-013` (decidido em 2026-12-09, SAU-P-20) |
+| [`rest-countdown.wav`](rest-countdown.wav) | Fim do descanso na execução guiada do treino, som **Clássico** (o padrão) | `RN-SAU-EXECUCAO-013` (decidido em 2026-12-09, SAU-P-20; sinal final na r29) |
+| [`rest-countdown-grave.wav`](rest-countdown-grave.wav) | O mesmo, som **Grave**, escolhido em Preferências | `RN-SAU-EXECUCAO-013`, `RF-SAU-EXECUCAO-014` (r29) |
 
 ## `rest-countdown.wav`
 
-- **Forma:** **4,0 s**, em duas partes (pedido do Guilherme em 2026-12-19: o som anterior era agudo demais e não marcava o fim). **Aviso:** três pulsos curtos com **1 s de intervalo**, em 0,0 s, 1,0 s e 2,0 s, cada um com 150 ms, em **523 Hz** (dó 5) com um harmônico leve, ataque de 8 ms e queda de 60 ms. **Descanso completo:** um sinal mais longo em 3,0 s, com 900 ms, em **659 Hz** (mi 5), ataque de 10 ms e queda suave até o fim. O app começa a tocar quando faltam 3 s, então o sinal longo cai no fim do descanso e passa dele em menos de 1 s.
+- **Forma:** os dois sons têm **4,0 s** e a mesma forma (pedido do Guilherme em 2026-12-19, revisão r29): três pulsos curtos de aviso com **1 s de intervalo**, em 0,0 s, 1,0 s e 2,0 s, com ataque de 8 ms e queda de 60 ms, e um **sinal de descanso completo** de 900 ms em 3,0 s, com queda suave. O app começa a tocar quando faltam 3 s, então o sinal longo cai no fim do descanso.
+  - **Clássico** (`rest-countdown.wav`, padrão): pulsos de 160 ms em **880 Hz** com um harmônico leve, o som da r01, e o sinal final também em 880 Hz.
+  - **Grave** (`rest-countdown-grave.wav`): pulsos de 150 ms em **523 Hz** (dó 5) e o sinal final em **659 Hz** (mi 5).
 - **Formato:** WAV PCM linear, 16 bits, mono, 44,1 kHz. Serve direto como som de notificação local no iOS (que aceita até 30 s em WAV, AIFF ou CAF) e no Android (canal de notificação com som próprio). Para o web, a mesma fonte pode ser convertida em build.
 - **Canal de áudio:** **separado do canal de música** (pedido do responsável). A música ou o podcast da pessoa **não para**: no máximo abaixa durante o som.
 
 | Plataforma | Como tocar |
 |---|---|
 | Android | App aberto: `AudioAttributes` com `USAGE_ASSISTANCE_SONIFICATION` e foco transitório com abaixamento (`AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK`). App em segundo plano: o worker em primeiro plano da sessão (ADR-0039) dispara, a 3 s do fim, a notificação do **canal próprio** "Descanso do treino", com este som e vibração, separado dos canais de lembretes |
-| iOS | App aberto: `AVAudioSession` com a categoria `.playback` e as opções `.mixWithOthers` e `.duckOthers`, ativada só durante o som. App em segundo plano: notificação local agendada para o fim do descanso menos 3 s, com `UNNotificationSound(named: "rest-countdown.wav")` |
+| iOS | App aberto: `AVAudioSession` com a categoria `.playback` e as opções `.mixWithOthers` e `.duckOthers`, ativada só durante o som. App em segundo plano: notificação local agendada para o fim do descanso menos 3 s, com `UNNotificationSound(named:)` com o arquivo do som escolhido (`rest-countdown.wav` ou `rest-countdown-grave.wav`) |
 | Web | `AudioContext` tocando o arquivo, só com a aba aberta: o web-app não executa em segundo plano (ADR-0039) |
 
 A execução em segundo plano de cada app está no [ADR-0039](../../../03-arquitetura/01-sistema/02-decisoes-adr/0039-execucao-em-segundo-plano-nos-apps.md).
@@ -33,7 +36,7 @@ A execução em segundo plano de cada app está no [ADR-0039](../../../03-arquit
 ## Acessibilidade
 
 - O som nunca é o único aviso: há também vibração (conforme o aparelho), a mudança na tela e o anúncio ao leitor de tela (`RN-SAU-EXECUCAO-005`).
-- Os pulsos e o sinal ficam na faixa média e grave (523 Hz e 659 Hz), audível para a maioria das pessoas e sem agudos estridentes. O primeiro som (880 Hz) foi achado agudo demais.
+- O Clássico fica na faixa média (880 Hz). Quem o acha agudo escolhe o Grave (523 Hz e 659 Hz) em Preferências.
 
 ## Como o arquivo foi gerado
 

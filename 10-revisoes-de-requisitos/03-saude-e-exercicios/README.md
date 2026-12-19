@@ -16,15 +16,15 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-19T07:24:48. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-19T11:01:42. Não edite à mão._
 
 ## Prontidão atual (2026-12-19)
 
-**51 de 51 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**50 de 52 RFs prontos para desenvolvimento (96.2%)**; 4 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 51 | 51 | 0 |
+| Requisito | 52 | 50 | 0 |
 | Pergunta em aberto | 29 | 6 | 0 |
 | ADR | 11 | 11 | 0 |
 | Componente | 25 | 25 | 0 |
@@ -33,6 +33,10 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-19T07:24:48. Não edite �
 
 Principais bloqueios:
 
+- Aprovação dos RFs da capacidade execucao-de-treino — não aprovados (1 RF)
+- RF-SAU-EXECUCAO-004 — Timer de descanso — alterado depois da aprovação (1 RF)
+- Aprovação dos casos de teste da capacidade execucao-de-treino — não aprovados (1 RF)
+- RF-SAU-EXECUCAO-014: linha na matriz de rastreabilidade — ausente (1 RF)
 
 ## Auditorias
 
@@ -49,6 +53,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-19-r29](revisoes/2026-12-19-r29/) | 2026-12-19 | — | — | — | — | — |
 | [2026-12-19-r28](revisoes/2026-12-19-r28/) | 2026-12-19 | 2026-12-19 | Guilherme | 15 | 0 | 0 |
 | [2026-12-17-r26](revisoes/2026-12-17-r26/) | 2026-12-17 | 2026-12-17 | Guilherme | 2 | 0 | 1 |
 | [2026-12-16-r25](revisoes/2026-12-16-r25/) | 2026-12-16 | 2026-12-16 | Guilherme | 1 | 0 | -1 |

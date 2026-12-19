@@ -49,6 +49,8 @@
       <ul class="mfp-list mfp-list--divided" aria-label="Preferências">
         <li><button type="button" class="mfp-list-item" onClick="{{openLanguage}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Idioma</span><span class="mfp-list-item__meta">{{languageMeta}}</span></span><span class="mfp-list-item__trailing"><sc-if value="{{languageExternal}}"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></sc-if><sc-if value="{{languageInApp}}"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></sc-if></span></button></li>
         <li><button type="button" class="mfp-list-item" onClick="{{openUnits}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Unidades</span><span class="mfp-list-item__meta">{{unitsMeta}}</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button></li>
+        <!-- Som do fim do descanso (RF-SAU-EXECUCAO-014, RN-SAU-EXECUCAO-013): Clássico (padrão) ou Grave, na conta -->
+        <li><button type="button" class="mfp-list-item" onClick="{{openSound}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Som do fim do descanso</span><span class="mfp-list-item__meta">{{soundMeta}}</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></button></li>
         <li><a class="mfp-list-item" href="#personalizar-navegacao"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span><span class="mfp-list-item__meta">Ordem das abas e atalhos do Início</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li>
       </ul>
       <sc-if value="{{isDependent}}">
@@ -58,7 +60,7 @@
     </main>
 
     <sc-if value="{{hasSheet}}">
-      <!-- Folhas de Idioma e Unidades (RF-IDF-MEMBRO-011 C02/C05, RF-IDF-MEMBRO-012 C02/C03). A escolha vale na hora, sem botão de salvar -->
+      <!-- Folhas de Idioma, Unidades e Som do fim do descanso (RF-IDF-MEMBRO-011 C02/C05, RF-IDF-MEMBRO-012 C02/C03, RF-SAU-EXECUCAO-014 C02). A escolha vale na hora, sem botão de salvar -->
       <div class="proto-overlay">
         <div class="mfp-scrim mfp-scrim--contained" onClick="{{closeSheet}}"></div>
         <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="sh-t">
@@ -129,9 +131,10 @@ class Component extends DCLogic {
       ['dependente', 'Dependente com conta vinculada (IDF-P-28)'],
       ['idioma', 'Folha: idioma do app (Android e web)'],
       ['unidades', 'Folha: unidades, modo simples'],
-      ['unidadesGranular', 'Folha: unidades, personalizar por tipo de medida']
+      ['unidadesGranular', 'Folha: unidades, personalizar por tipo de medida'],
+      ['somDescanso', 'Folha: som do fim do descanso (RF-SAU-EXECUCAO-014)']
     ];
-    const baseFor = { idioma: 'adulto', unidades: 'adulto', unidadesGranular: 'adulto' };
+    const baseFor = { idioma: 'adulto', unidades: 'adulto', unidadesGranular: 'adulto', somDescanso: 'adulto' };
     const baseState = baseFor[state] ? (st.base || baseFor[state]) : state;
     const isDependent = baseState === 'dependente';
     const iphone = baseState === 'iphone';
@@ -162,13 +165,19 @@ class Component extends DCLogic {
           { label: 'Personalizar por tipo de medida', description: 'Escolha uma unidade para cada tipo', checked: granular, pick: () => this.setState({ granular: true, state: 'unidadesGranular', units }) }
         ] }
     };
+    // Som do fim do descanso: escolher toca o som uma vez (RF-SAU-EXECUCAO-014 C02)
+    const sound = st.sound || 'classic';
+    const SOUNDS = [['classic', 'Clássico', 'Três toques e um sinal longo no fim. É o padrão.', 'rest-countdown.wav'], ['low', 'Grave', 'Os mesmos toques, em tons mais baixos.', 'rest-countdown-grave.wav']];
+    const play = (file) => { try { new Audio('../../../../design-system/sons/' + file).play(); } catch (e) { /* sem áudio no protótipo */ } };
+    SH.somDescanso = { title: 'Som do fim do descanso', body: 'Toca nos últimos 3 segundos do descanso. Para desligar, use o menu da execução do treino.',
+      options: SOUNDS.map(([id, label, description, file]) => ({ label, description, checked: sound === id, pick: () => { play(file); this.setState({ sound: id }); } })) };
     SH.unidadesGranular = SH.unidades;
     const sh = SH[state] || null;
     const groups = GROUPS.map(([id, label, opts], i) => ({ id: 'g-' + id, label, options: opts.map((u) => ({ label: u, checked: String(units[i] === u), pick: () => { const n = units.slice(); n[i] = u; this.setState({ units: n, granular: true }); } })) }));
     return {
       theme, themes, size, sizes, tabs, state, tbc: '',
       states: defs.map(([id, label]) => ({ id, label })),
-      onState: (e) => this.setState({ state: e.target.value, base: undefined, units: undefined, granular: undefined }),
+      onState: (e) => this.setState({ state: e.target.value, base: undefined, units: undefined, granular: undefined, sound: undefined }),
       backHref: isDependent ? keep('../InicioDependente/InicioDependente.dc.html?state=familia') : keep('../PerfilAdulto/PerfilAdulto.dc.html?state=proprioAdmin'),
       isDependent,
       languageMeta: iphone ? 'Português (Brasil) · abre os Ajustes do iPhone' : langLabel,
@@ -176,6 +185,7 @@ class Component extends DCLogic {
       openLanguage: iphone ? () => {} : go('idioma'),
       unitsMeta: unitsLabel,
       openUnits: go(unitSys ? 'unidades' : 'unidadesGranular'),
+      soundMeta: SOUNDS.find((x) => x[0] === sound)[1], openSound: go('somDescanso'),
       hasSheet: !!sh, sheetTitle: sh ? sh.title : '', sheetBody: sh ? sh.body : '', sheetOptions: sh ? sh.options : [],
       sheetGranular: !!(sh && granular), groups,
       closeSheet: () => this.setState({ state: baseState, base: undefined, granular: undefined })

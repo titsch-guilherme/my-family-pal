@@ -211,6 +211,12 @@
     <string name="preferences_units_training_load">Carga dos treinos</string>
     <string name="preferences_units_food">Alimentos</string>
     <string name="preferences_units_fixed_note">Energia fica sempre em kcal, e dobras cutâneas, em mm.</string>
+    <string name="preferences_rest_sound">Som do fim do descanso</string>
+    <string name="preferences_rest_sound_body">Toca nos últimos 3 segundos do descanso. Para desligar, use o menu da execução do treino.</string>
+    <string name="preferences_rest_sound_classic">Clássico</string>
+    <string name="preferences_rest_sound_classic_detail">Três toques e um sinal longo no fim. É o padrão.</string>
+    <string name="preferences_rest_sound_low">Grave</string>
+    <string name="preferences_rest_sound_low_detail">Os mesmos toques, em tons mais baixos.</string>
 
     <string name="dependent_meta">Menor de idade · gerenciado por você</string>
     <string name="dependent_meta_other">Menor de idade</string>

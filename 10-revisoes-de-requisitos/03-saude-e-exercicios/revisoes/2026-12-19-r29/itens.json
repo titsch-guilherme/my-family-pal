@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
   "rodada": "2026-12-19-r29",
-  "gerado_em": "2026-12-19T10:02:32",
+  "gerado_em": "2026-12-19T11:01:41",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -347,11 +347,19 @@
       "status_doc": "aprovado",
       "resolvido": "aprovado na rodada 2026-12-19-r28"
     },
+    "RF:RF-SAU-EXECUCAO-014": {
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-014",
+      "titulo": "Escolher o som do fim do descanso",
+      "hash": "9a8ccf4232492c09",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
     "CAP:execucao-de-treino": {
       "tipo": "CAP",
       "id": "CAP-SAU-EXECUCAO",
       "titulo": "execucao-de-treino",
-      "hash": "f26a9c7e27971516",
+      "hash": "708d1a3b4840198d",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -719,7 +727,7 @@
       "tipo": "ART",
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
-      "hash": "a0d9558bd678ff23",
+      "hash": "32cf1337bd497186",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -826,6 +834,14 @@
       "hash": "b60680e84483bfaa",
       "status_doc": "proposto",
       "resolvido": "aprovado na rodada 2026-12-19-r28"
+    },
+    "CT:RF-SAU-EXECUCAO-014": {
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-014 · casos de teste",
+      "titulo": "Escolher o som do fim do descanso",
+      "hash": "8c72aafd8d4e7a2b",
+      "status_doc": "proposto",
+      "resolvido": ""
     },
     "CT:RF-SAU-EXERCICIO-001": {
       "tipo": "CT",

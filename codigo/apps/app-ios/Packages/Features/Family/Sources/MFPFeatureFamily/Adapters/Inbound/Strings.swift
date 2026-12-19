@@ -208,6 +208,12 @@ enum T {
     static var preferencesUnitsTrainingLoad: String { pick("Carga dos treinos", "Training load") }
     static var preferencesUnitsFood: String { pick("Alimentos", "Food") }
     static var preferencesUnitsFixedNote: String { pick("Energia fica sempre em kcal, e dobras cutâneas, em mm.", "Energy is always in kcal, and skinfolds in mm.") }
+    static var preferencesRestSound: String { pick("Som do fim do descanso", "Rest end sound") }
+    static var preferencesRestSoundBody: String { pick("Toca nos últimos 3 segundos do descanso. Para desligar, use o menu da execução do treino.", "Plays in the last 3 seconds of a rest. To turn it off, use the workout session menu.") }
+    static var preferencesRestSoundClassic: String { pick("Clássico", "Classic") }
+    static var preferencesRestSoundClassicDetail: String { pick("Três toques e um sinal longo no fim. É o padrão.", "Three beeps and a long tone at the end. This is the default.") }
+    static var preferencesRestSoundLow: String { pick("Grave", "Low") }
+    static var preferencesRestSoundLowDetail: String { pick("Os mesmos toques, em tons mais baixos.", "The same beeps, in lower tones.") }
     static var dependentMeta: String { pick("Menor de idade · gerenciado por você", "Minor · managed by you") }
     static var dependentMetaOther: String { pick("Menor de idade", "Minor") }
     static var dependentControlTitle: String { pick("Você controla tudo", "You're in control") }
