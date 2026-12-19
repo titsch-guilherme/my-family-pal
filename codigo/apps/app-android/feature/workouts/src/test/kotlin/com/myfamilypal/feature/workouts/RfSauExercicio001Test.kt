@@ -29,6 +29,7 @@ import kotlin.test.assertTrue
 
 /** RF-SAU-EXERCICIO-001: search and filter the library (BibliotecaExercicios · lista, filtro, vazio). */
 class RfSauExercicio001Test {
+    @get:Rule val portuguese = PortugueseRule()
     @get:Rule val main = MainDispatcherRule()
 
     private fun library(world: HealthWorld, route: MfpRoute.ExerciseLibrary = MfpRoute.ExerciseLibrary()) =

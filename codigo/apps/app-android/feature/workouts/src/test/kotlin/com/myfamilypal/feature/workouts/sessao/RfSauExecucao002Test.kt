@@ -10,9 +10,12 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
+import org.junit.Rule
+import com.myfamilypal.feature.workouts.PortugueseRule
 
 /** RF-SAU-EXECUCAO-002: log a set (ExecucaoTreino · serie, pesoCorporal). */
 class RfSauExecucao002Test {
+    @get:Rule val portuguese = PortugueseRule()
     private val pullover = 3
 
     @Test
