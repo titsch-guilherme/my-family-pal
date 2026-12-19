@@ -3,7 +3,7 @@ id: REV-SAU
 status: ativo
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # Revisões — 03-saude-e-exercicios (`03-saude-e-exercicios`)
@@ -16,23 +16,33 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-18T06:37:52. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-19T16:31:46. Não edite à mão._
 
-## Prontidão atual (2026-12-18)
+## Prontidão atual (2026-12-19)
 
-**49 de 49 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**4 de 54 RFs prontos para desenvolvimento (7.4%)**; 28 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 49 | 49 | 0 |
+| Requisito | 54 | 44 | 0 |
 | Pergunta em aberto | 29 | 6 | 0 |
-| ADR | 10 | 10 | 0 |
-| Componente | 25 | 25 | 0 |
-| Tela | 7 | 7 | 0 |
+| ADR | 11 | 11 | 0 |
+| Componente | 26 | 24 | 0 |
+| Tela | 7 | 4 | 0 |
 | Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
+- Componente Chip — alterado depois da aprovação (49 RF)
+- Tela TreinosPlano — alterada depois da aprovação (18 RF)
+- Tela BibliotecaExercicios — alterada depois da aprovação (9 RF)
+- Componente SessionBar — em revisão (7 RF)
+- Tela Objetivos — alterada depois da aprovação (7 RF)
+- Aprovação dos RFs da capacidade treinos — não aprovados (3 RF)
+- Aprovação dos casos de teste da capacidade treinos — não aprovados (2 RF)
+- Aprovação dos RFs da capacidade execucao-de-treino — não aprovados (1 RF)
+- Aprovação dos RFs da capacidade exercicios — não aprovados (1 RF)
+- RF-SAU-EXERCICIO-001 — Buscar e filtrar exercícios da biblioteca — alterado depois da aprovação (1 RF)
 
 ## Auditorias
 
@@ -48,6 +58,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-19-r31](revisoes/2026-12-19-r31/) | 2026-12-19 | — | — | — | — | — |
 | [2026-12-17-r26](revisoes/2026-12-17-r26/) | 2026-12-17 | 2026-12-17 | Guilherme | 2 | 0 | 1 |
 | [2026-12-16-r25](revisoes/2026-12-16-r25/) | 2026-12-16 | 2026-12-16 | Guilherme | 1 | 0 | -1 |
 | [2026-12-16-r24](revisoes/2026-12-16-r24/) | 2026-12-16 | 2026-12-16 | Guilherme | 2 | 0 | -2 |
