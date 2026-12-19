@@ -60,10 +60,46 @@
       ],
       "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
       "plataformas": [
+        "web",
         "and",
         "ios"
       ],
-      "como_chegar": "Aba Família, logado como administrador, durante a atualização da lista (puxar para atualizar); no web fica pendente (DEC-294)"
+      "como_chegar": "Aba Família, logado como administrador, durante a atualização da lista (puxar para atualizar); no web, voltar à aba Família com a lista atrasada (passo `sessao`, como o dados-atualizando do 00; DEC-294)",
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact",
+          "medium"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "clicar": "Saúde"
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.members-delay": 20000
+            }
+          },
+          {
+            "pausa": 800
+          },
+          {
+            "clicar": {
+              "texto": "Família",
+              "exato": false
+            }
+          },
+          {
+            "esperar": "Sobre o app"
+          },
+          {
+            "pausa": 400
+          }
+        ]
+      }
     },
     {
       "id": "familia-renomear",

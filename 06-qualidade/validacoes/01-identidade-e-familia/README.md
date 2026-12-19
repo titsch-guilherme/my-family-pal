@@ -105,7 +105,7 @@ Registros: 56 de 65 RFs; a revalidar: 44.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | automatizado ⚠ revalidar (4 artefato(s)) | 16/16 | E8 2026-12-18 `89ae828` Local macOS: JVM (Gradle, Robolectric e Roborazzi): passou | [RF-IDF-SOBRE-001.md](sobre-o-app/RF-IDF-SOBRE-001.md) |
+| RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | automatizado ⚠ revalidar (4 artefato(s)) | 17/17 | E9 2026-12-18 `0e533c2` Local macOS: Vitest e Chromium (capturar-web.cjs): passou | [RF-IDF-SOBRE-001.md](sobre-o-app/RF-IDF-SOBRE-001.md) |
 | RF-IDF-SOBRE-002 | Tela Sobre o app | automatizado ⚠ revalidar (2 artefato(s)) | 17/17 | E5 2026-12-17 `6d8a8cc` Local macOS: Vitest: passou | [RF-IDF-SOBRE-002.md](sobre-o-app/RF-IDF-SOBRE-002.md) |
 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | automatizado ⚠ revalidar (2 artefato(s)) | 31/31 | E5 2026-12-17 `6d8a8cc` Local macOS: Vitest: passou | [RF-IDF-SOBRE-003.md](sobre-o-app/RF-IDF-SOBRE-003.md) |
 | RF-IDF-SOBRE-004 | Licenças de código aberto | automatizado ⚠ revalidar (2 artefato(s)) | 19/19 | E5 2026-12-17 `6d8a8cc` Local macOS: Vitest: passou | [RF-IDF-SOBRE-004.md](sobre-o-app/RF-IDF-SOBRE-004.md) |

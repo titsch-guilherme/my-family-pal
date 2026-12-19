@@ -97,7 +97,7 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | and, ios, web | — | RNF-I18N-001 | — | 3, 9, 13 `familia` | AUT 16/16 ⚠ revalidar (4) ([registro](../validacoes/01-identidade-e-familia/sobre-o-app/RF-IDF-SOBRE-001.md)) |
+| RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | and, ios, web | — | RNF-I18N-001 | — | 3, 9, 13 `familia` | AUT 17/17 ⚠ revalidar (4) ([registro](../validacoes/01-identidade-e-familia/sobre-o-app/RF-IDF-SOBRE-001.md)) |
 | RF-IDF-SOBRE-002 | Tela Sobre o app | and, ios, web | — | RNF-I18N-001, RNF-I18N-002 | — | 14 `inicio` | AUT 17/17 ⚠ revalidar (2) ([registro](../validacoes/01-identidade-e-familia/sobre-o-app/RF-IDF-SOBRE-002.md)) |
 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | and, ios, web, id-fam | — (versão aceita de RN-IDF-AUTH-011) | RNF-PRIV-011, RNF-I18N-010 | — | 14 `inicio`, `semConexao` | AUT 31/31 ⚠ revalidar (2) ([registro](../validacoes/01-identidade-e-familia/sobre-o-app/RF-IDF-SOBRE-003.md)) |
 | RF-IDF-SOBRE-004 | Licenças de código aberto | and, ios, web | — | — | ADR-0029; ADR a criar (IDF-P-21) | 14 `licencas`, `licencaDetalhe` | AUT 19/19 ⚠ revalidar (2) ([registro](../validacoes/01-identidade-e-familia/sobre-o-app/RF-IDF-SOBRE-004.md)) |
