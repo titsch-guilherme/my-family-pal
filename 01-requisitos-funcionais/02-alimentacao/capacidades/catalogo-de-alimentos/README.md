@@ -37,6 +37,7 @@ Administrador, membro adulto (cadastram e editam), dependente com conta vinculad
 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | referência Lifesum ("Verified by …"); (decidido em 2026-12-12, ALI-P-32) | aprovado |
 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | referência Lifesum ("Create food" em etapas: informações básicas, porção, valores); (decidido em 2026-12-12, ALI-P-28) | aprovado |
 | RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos e aplicá-lo no deploy | (decidido em 2026-12-12, revisão r02 do módulo 02, ADR-0046; revisto em 2026-12-14, ADR-0074) | aprovado |
+| RF-ALI-ALIMENTO-018 | Cadastrar alimento composto | feedback ALI-06; (decidido em 2026-12-19, resposta 3A da rodada r18) | proposto |
 
 ## Documentos
 

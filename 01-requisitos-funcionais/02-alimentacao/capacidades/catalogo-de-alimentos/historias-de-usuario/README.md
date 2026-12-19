@@ -506,3 +506,48 @@ Cenário: Item corrigido no backoffice
 | C05 Versão nova do artefato | ali | — | — | — |
 | C06 Item corrigido no backoffice | ali | — | — | — |
 
+### RF-ALI-ALIMENTO-018 — Cadastrar alimento composto
+
+**Como** membro adulto, **quero** montar um alimento a partir de outros alimentos, **para** registrar de uma vez o que preparo sempre igual (o café com leite, a vitamina) sem fazer a conta dos valores.
+
+- Origem: feedback ALI-06 (alimentos fora das refeições); macros pelos ingredientes, na busca do diário e no cardápio pela mesma regra do alimento avulso do dia a dia (decidido em 2026-12-19, resposta 3A da rodada r18). Regras: `RN-ALI-ALIMENTO-020`, `RN-ALI-ALIMENTO-018`, `RN-ALI-MACRO-017`. Tela: `Alimentos` (estado `criarComposto`).
+
+```gherkin
+Cenário: Valores pelos ingredientes
+  Quando "Marina" cadastra o alimento composto "Café com leite" com 150 mL de "Café coado", 50 mL de "Leite integral" e 10 g de "Açúcar"
+  E dá à porção o nome "1 xícara"
+  Então a porção "1 xícara (210 g)" tem 73 kcal, a soma dos ingredientes
+  E "1 xícara" vira a medida padrão do alimento
+
+Cenário: Aparece na busca do diário
+  Dado o alimento composto "Café com leite" da família
+  Quando "Guilherme" busca "café" para registrar no diário
+  Então "Café com leite" aparece entre os alimentos da família, com a medida "1 xícara"
+
+Cenário: Entra no cardápio como alimento do dia a dia
+  Dado o alimento composto "Café com leite"
+  Quando "Guilherme" o marca nos alimentos do dia a dia
+  Então o cardápio desconta as calorias dele da meta de "Guilherme" (RN-ALI-CARDAPIO-016)
+
+Cenário: Ingrediente editado
+  Dado "Café com leite" com "Leite integral"
+  Quando "Marina" corrige os valores de "Leite integral"
+  Então os valores de "Café com leite" são recalculados
+  E os registros do diário já feitos ficam como estavam
+
+Cenário: Sem ingredientes
+  Dado que "Marina" está cadastrando um alimento composto
+  Quando ela ainda não adicionou ingredientes
+  Então "Salvar" fica desativado
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Valores pelos ingredientes | ali | — | and, ios, web | and, ios, web |
+| C02 Aparece na busca do diário | ali | — | — | and, ios, web |
+| C03 Entra no cardápio como alimento do dia a dia | ali | — | — | and, ios, web |
+| C04 Ingrediente editado | ali | — | — | and, ios, web |
+| C05 Sem ingredientes | — | — | — | and, ios, web |
+

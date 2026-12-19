@@ -32,6 +32,7 @@ Membro adulto (própria meta e meta de outros adultos, PQ-028), responsável, qu
 | RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | referência Lifesum ("My goal", ritmo por semana); (decidido em 2026-12-12, ALI-P-24), (decidido em 2026-12-12, ALI-P-25) | aprovado |
 | RF-ALI-MACRO-011 | Restaurar a distribuição padrão | referência Lifesum ("Set to original", "Reset to default"); (decidido em 2026-12-12, ALI-P-23) | aprovado |
 | RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | derivado; (decidido em 2026-12-12, ALI-P-24) | aprovado |
+| RF-ALI-MACRO-013 | Alimentos do dia a dia, descontados da meta no cardápio | feedback ALI-06; (decidido em 2026-12-19, resposta 1A da rodada r18) | proposto |
 
 
 ## Backlog
