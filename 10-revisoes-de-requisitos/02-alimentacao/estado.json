@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-19T07:52:42",
+  "atualizado": "2026-12-19T12:12:18",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -4343,6 +4343,20 @@
           "hash": "13ded2057ccde397",
           "hash_anterior": "13ded2057ccde397",
           "feedback": "correção mecânica (DEC-060: o cenário passou a usar a redação da tela; a tela não muda); DIV-081"
+        },
+        {
+          "rodada": "2026-12-12-r02",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-526 (2): o Diário é a primeira aba da Alimentação",
+          "divergencias": [
+            "DIV-335"
+          ],
+          "hash": "c4a3e8c30653c7fc",
+          "hash_anterior": "13ded2057ccde397",
+          "feedback": "correção mecânica (DEC-526 (2): o Diário é a primeira aba da Alimentação); DIV-335"
         }
       ],
       "decisao": "aprovado",
@@ -4350,9 +4364,9 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "13ded2057ccde397",
+      "hash": "c4a3e8c30653c7fc",
       "rfs_hash": {
-        "RF-ALI-ALIMENTO-001": "9d704fed67dc54b3",
+        "RF-ALI-ALIMENTO-001": "be8fcdba8fcaab2c",
         "RF-ALI-ALIMENTO-002": "4b61272f9dc3a054",
         "RF-ALI-ALIMENTO-003": "aa2bf3132d41fe94",
         "RF-ALI-ALIMENTO-008": "f6bd9c7ec2571ccc",
@@ -4362,11 +4376,11 @@
         "RF-ALI-ALIMENTO-014": "bd82afea6f7c9c45",
         "RF-ALI-ALIMENTO-015": "124017682113bbdd",
         "RF-ALI-DIARIO-001": "f7efca01c7cbd3d4",
-        "RF-ALI-DIARIO-002": "8682bf87445394d3",
+        "RF-ALI-DIARIO-002": "7a9c0055559205b7",
         "RF-ALI-DIARIO-003": "81ebf5e07a2b9aa5",
         "RF-ALI-DIARIO-004": "7ec4a07e7e0f0b57",
         "RF-ALI-DIARIO-005": "ad1cad88f64f322c",
-        "RF-ALI-DIARIO-006": "b922998ad28bbe66",
+        "RF-ALI-DIARIO-006": "e3ae7ec3bd569234",
         "RF-ALI-DIARIO-007": "a2c5308881fb0baf",
         "RF-ALI-DIARIO-008": "5c5468f036fbae6a",
         "RF-ALI-DIARIO-009": "53b848f2bb560a2a",

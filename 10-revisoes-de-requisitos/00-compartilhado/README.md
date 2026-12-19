@@ -16,15 +16,15 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-19T07:52:08. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-19T12:12:28. Não edite à mão._
 
 ## Prontidão atual (2026-12-19)
 
-**18 de 18 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**16 de 18 RFs prontos para desenvolvimento (88.9%)**; 2 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 18 | 18 | 0 |
+| Requisito | 18 | 16 | 0 |
 | Pergunta em aberto | 17 | 10 | 0 |
 | ADR | 9 | 9 | 0 |
 | Componente | 20 | 20 | 0 |
@@ -32,6 +32,8 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-19T07:52:08. Não edite �
 
 Principais bloqueios:
 
+- RF-APP-NAV-007 — Seções dentro de um destino, com voltar entre seções — alterado depois da aprovação (1 RF)
+- RF-APP-NAV-009 — Endereços no navegador e "voltar" — alterado depois da aprovação (1 RF)
 
 ## Auditorias
 
@@ -47,6 +49,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-19-r17](revisoes/2026-12-19-r17/) | 2026-12-19 | — | — | — | — | — |
 | [2026-12-19-r16](revisoes/2026-12-19-r16/) | 2026-12-19 | 2026-12-19 | Guilherme | 3 | 0 | 0 |
 | [2026-12-17-r15](revisoes/2026-12-17-r15/) | 2026-12-17 | 2026-12-17 | Guilherme | 11 | 0 | 0 |
 | [2026-12-17-r15](revisoes/2026-12-17-r15/) | 2026-12-17 | 2026-12-17 | Guilherme | 11 | 0 | 0 |

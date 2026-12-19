@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-19T07:52:08",
+  "atualizado": "2026-12-19T12:12:28",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -1180,6 +1180,20 @@
           "hash": "716e1995c2e382ca",
           "hash_anterior": "2660f4a6f80643cc",
           "feedback": "correção mecânica (DEC-761: as telas do 01 aprovadas na r27/r28 valem nos protótipos que as repetem); DIV-331"
+        },
+        {
+          "rodada": "2026-12-17-r15",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-526 (2): o Diário é a primeira aba da Alimentação",
+          "divergencias": [
+            "DIV-335"
+          ],
+          "hash": "80f0209a67f93ed1",
+          "hash_anterior": "716e1995c2e382ca",
+          "feedback": "correção mecânica (DEC-526 (2): o Diário é a primeira aba da Alimentação); DIV-335"
         }
       ],
       "decisao": "aprovado",
@@ -1187,7 +1201,7 @@
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "716e1995c2e382ca",
+      "hash": "80f0209a67f93ed1",
       "rfs_hash": {
         "RF-APP-DADOS-005": "99b73486fa33a773",
         "RF-APP-NAV-001": "2f46711022f9d392",
@@ -1196,9 +1210,9 @@
         "RF-APP-NAV-004": "9d2aa95759c838d7",
         "RF-APP-NAV-005": "9ef07a6a02b73625",
         "RF-APP-NAV-006": "0869c5cefb772064",
-        "RF-APP-NAV-007": "68bdbff102741dd3",
+        "RF-APP-NAV-007": "4cae2b6a8d293005",
         "RF-APP-NAV-008": "cbcaa365c3320001",
-        "RF-APP-NAV-009": "e61562408dae4ddb",
+        "RF-APP-NAV-009": "bee3688d7887a070",
         "RF-APP-NAV-010": "bf5a26f9b0383cf8",
         "RF-INI-ATALHO-002": null,
         "RF-INI-ATALHO-003": null
@@ -2404,6 +2418,12 @@
         "em": "2026-12-19T07:48:45",
         "confirmado_por": "Guilherme, thread da alimentação, 2026-12-19 12:48 UTC: \"R18 e r16 aprovados\""
       }
+    },
+    {
+      "rodada": "2026-12-19-r17",
+      "gerada_em": "2026-12-19T12:12:28",
+      "itens": 91,
+      "registrada_em": null
     }
   ],
   "auditorias": [
