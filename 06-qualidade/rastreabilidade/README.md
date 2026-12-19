@@ -395,7 +395,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | and, ios, web, sau, agente | QRY-SearchExercises | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020 | R1 BibliotecaExercicios | AUT 40/40 ⚠ revalidar (1) ([registro](../validacoes/03-saude-e-exercicios/exercicios/RF-SAU-EXERCICIO-001.md)) |
+| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | and, ios, web, sau, agente | QRY-SearchExercises | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020 | R1 BibliotecaExercicios | AUT 40/40 ([registro](../validacoes/03-saude-e-exercicios/exercicios/RF-SAU-EXERCICIO-001.md)) |
 | RF-SAU-EXERCICIO-002 | Ver exercício | and, ios, web, sau, agente | QRY-GetExercise | RNF-CQRS-DESEMP-001 | ADR-0020 | R1 BibliotecaExercicios | AUT 10/10 ⚠ revalidar (5) ([registro](../validacoes/03-saude-e-exercicios/exercicios/RF-SAU-EXERCICIO-002.md)) |
 | RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | and, ios, web, sau, agente | CMD-CreateCustomExercise, EVT-CustomExerciseCreated | RNF-CQRS-SEG-001 | ADR-0018 | R1 BibliotecaExercicios | AUT 15/15 ⚠ revalidar (5) ([registro](../validacoes/03-saude-e-exercicios/exercicios/RF-SAU-EXERCICIO-003.md)) |
 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | and, ios, web, sau, agente | CMD-DeleteCustomExercise, CMD-UpdateCustomExercise, EVT-CustomExerciseDeleted, EVT-CustomExerciseUpdated | RNF-AGENTE-SEG-007 | ADR-0017 | R1 BibliotecaExercicios | AUT 15/15 ⚠ revalidar (5) ([registro](../validacoes/03-saude-e-exercicios/exercicios/RF-SAU-EXERCICIO-004.md)) |

@@ -10,7 +10,7 @@ atualizado: 2026-12-19
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 49 de 49 RFs; a revalidar: 43.
+Registros: 49 de 49 RFs; a revalidar: 42.
 
 ### `execucao-de-treino`
 
@@ -33,7 +33,7 @@ Registros: 49 de 49 RFs; a revalidar: 43.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | automatizado ⚠ revalidar (1 artefato(s)) | 40/40 | E13 2026-12-19 `8b0263e` Local macOS: swift test (iOS: core 112, workouts 180, goals 99) e snapshots no simulador (87); Vitest (web-app: workouts 248, goals 105, ui-web 90): passou | [RF-SAU-EXERCICIO-001.md](exercicios/RF-SAU-EXERCICIO-001.md) |
+| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | automatizado | 40/40 | E13 2026-12-19 `8b0263e` Local macOS: swift test (iOS: core 112, workouts 180, goals 99) e snapshots no simulador (87); Vitest (web-app: workouts 248, goals 105, ui-web 90): passou | [RF-SAU-EXERCICIO-001.md](exercicios/RF-SAU-EXERCICIO-001.md) |
 | RF-SAU-EXERCICIO-002 | Ver exercício | automatizado ⚠ revalidar (5 artefato(s)) | 10/10 | E11 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-002.md](exercicios/RF-SAU-EXERCICIO-002.md) |
 | RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | automatizado ⚠ revalidar (5 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-003.md](exercicios/RF-SAU-EXERCICIO-003.md) |
 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | automatizado ⚠ revalidar (5 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-004.md](exercicios/RF-SAU-EXERCICIO-004.md) |

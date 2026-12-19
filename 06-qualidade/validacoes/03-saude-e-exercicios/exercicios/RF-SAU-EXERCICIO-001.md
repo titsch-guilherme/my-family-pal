@@ -17,35 +17,35 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-EXERCICIO-001` | `e64e4755ee6ed462` | E2 | — |
-| Cenário | `Buscar por nome` | `b2a612276a94b2aa` | E3 | — |
-| Cenário | `Filtrar por grupo muscular e equipamento` | `8856be35c026cf9d` | E2 | — |
-| Cenário | `Busca no idioma do app` | `9fda2640ce032131` | E2 | — |
-| Cenário | `Nada encontrado` | `c8f4a44f6e26b55f` | E2 | — |
-| Cenário | `Escolher vários para o treino` | `a904beca20e3c2ee` | E2 | — |
-| Cenário | `Buscar com erro de digitação` | `44146b2e90e19f12` | E3 | — |
-| RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` | E2 | — |
-| RN | `RN-SAU-EXERCICIO-004` | `02ea0427918bded1` | E3 | — |
-| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `cc753e7e70ca4dad` | E3 | — |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `6186bb39b2420217` | E13 | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E13 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Card` | `45548f5420e11dbb` | E13 | and, web |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E13 | — |
-| Componente | `Chip` | `e8dd6477845bc4e8` | E2 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `MuscleMap` | `e811b723aa42df93` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E13 | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXERCICIO-001` | `e64e4755ee6ed462` | E2 |
+| Cenário | `Buscar por nome` | `b2a612276a94b2aa` | E3 |
+| Cenário | `Filtrar por grupo muscular e equipamento` | `8856be35c026cf9d` | E2 |
+| Cenário | `Busca no idioma do app` | `9fda2640ce032131` | E2 |
+| Cenário | `Nada encontrado` | `c8f4a44f6e26b55f` | E2 |
+| Cenário | `Escolher vários para o treino` | `a904beca20e3c2ee` | E2 |
+| Cenário | `Buscar com erro de digitação` | `44146b2e90e19f12` | E3 |
+| RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` | E2 |
+| RN | `RN-SAU-EXERCICIO-004` | `02ea0427918bded1` | E3 |
+| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `cc753e7e70ca4dad` | E3 |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `6186bb39b2420217` | E13 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E13 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Card` | `45548f5420e11dbb` | E13 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E13 |
+| Componente | `Chip` | `e8dd6477845bc4e8` | E2 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `MuscleMap` | `e811b723aa42df93` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E13 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -133,6 +133,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V6 | 2026-12-17 | só web: Tela `saude-e-exercicios/BibliotecaExercicios` 17035746→6186bb39; Componente `ActionDock` falta em and, ios; Componente `Checkbox` falta em and, ios; Componente `NavigationRail` falta em and, ios | C01, C02, C03, C04, C05, C06 | — | E9 |
 | V7 | 2026-12-17 | só and: Tela `saude-e-exercicios/BibliotecaExercicios` falta em and, ios; Componente `ActionDock` falta em and, ios; Componente `Checkbox` falta em and, ios; Componente `NavigationRail` falta em and, ios | C01, C02, C03, C04, C05, C06 | — | E11 |
 | V8 | 2026-12-19 | só ios: Tela `saude-e-exercicios/BibliotecaExercicios` falta em ios; Componente `ActionDock` falta em ios; Componente `Card` b0220584→45548f54; Componente `Checkbox` falta em ios; Componente `NavigationRail` falta em ios | C01, C02, C03, C04, C05, C06 | — | E13 |
+| V9 | 2026-12-19 | só and: Componente `Card` falta em and, web | — | C01: só a variante Perigo (mfp-card--danger, r27 do 01) entrou no Card, e a biblioteca de exercícios não a usa; C02: só a variante Perigo (mfp-card--danger, r27 do 01) entrou no Card, e a biblioteca de exercícios não a usa; C03: só a variante Perigo (mfp-card--danger, r27 do 01) entrou no Card, e a biblioteca de exercícios não a usa; C04: só a variante Perigo (mfp-card--danger, r27 do 01) entrou no Card, e a biblioteca de exercícios não a usa; C05: só a variante Perigo (mfp-card--danger, r27 do 01) entrou no Card, e a biblioteca de exercícios não a usa; C06: só a variante Perigo (mfp-card--danger, r27 do 01) entrou no Card, e a biblioteca de exercícios não a usa | E13 |
+| V10 | 2026-12-19 | só web: Componente `Card` falta em web | — | C01: só a variante Perigo (mfp-card--danger, r27 do 01) entrou no Card, e a biblioteca de exercícios não a usa; C02: só a variante Perigo (mfp-card--danger, r27 do 01) entrou no Card, e a biblioteca de exercícios não a usa; C03: só a variante Perigo (mfp-card--danger, r27 do 01) entrou no Card, e a biblioteca de exercícios não a usa; C04: só a variante Perigo (mfp-card--danger, r27 do 01) entrou no Card, e a biblioteca de exercícios não a usa; C05: só a variante Perigo (mfp-card--danger, r27 do 01) entrou no Card, e a biblioteca de exercícios não a usa; C06: só a variante Perigo (mfp-card--danger, r27 do 01) entrou no Card, e a biblioteca de exercícios não a usa | E13 |
 
 ## 5. Critérios retirados
 
