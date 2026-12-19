@@ -3,7 +3,7 @@ id: REV-README
 status: proposto
 deriva_de: [AGENTS.md, 01-requisitos-funcionais, 05-design/README.md, 06-qualidade/rastreabilidade, 98-prompt/2026-12-08-005-revisao-estruturada-requisitos.md]
 afeta: [01-requisitos-funcionais, 03-arquitetura/01-sistema/02-decisoes-adr, 05-design, .claude/skills]
-atualizado: 2026-12-09
+atualizado: 2026-12-19
 ---
 
 # 10-revisoes-de-requisitos
@@ -84,7 +84,7 @@ A tabela **Casos de teste** de cada RF é um item de revisão à parte (`CT:<RF>
 
 1. `revisar` cria `revisoes/AAAA-MM-DD-rNN/revisao.html` e `itens.json` (o hash do conteúdo de cada item no momento da revisão, e `resolvido` quando o item não pede decisão). Itens já aprovados ou decididos não voltam como pendentes (ver abaixo).
 2. Sirva a raiz do repositório (`python3 -I -m http.server 8000`) e abra `http://localhost:8000/10-revisoes-de-requisitos/<modulo>/revisoes/<rodada>/revisao.html`. Pelo servidor, os protótipos das telas e as prévias dos componentes aparecem dentro da página. Cada protótipo de tela tem um seletor de **tamanho de tela** (Celular 390, Foldable 673, Tablet 1024, Web 1440): o quadro ganha a largura de referência, é reduzido para caber na página e o protótipo recebe `?size=`; tamanho marcado com ⚠ não está declarado no README da tela.
-3. O responsável marca cada item como **Aprovar**, **Rejeitar (retrabalho)** ou **Pendente**, com feedback. As decisões ficam no navegador até clicar em **Exportar decisões** (`decisoes.json`).
+3. O responsável marca cada item como **Aprovar**, **Rejeitar (retrabalho)** ou **Pendente**, com feedback; **Aprovar pendentes** aprova de uma vez todo item ainda sem decisão, sem mexer nos já aprovados ou rejeitados. As decisões ficam no navegador até clicar em **Exportar decisões** (`decisoes.json`).
 4. `registrar` grava o `decisoes.json` na pasta da rodada, atualiza `estado.json` (decisão atual + histórico de cada item) e escreve `resumo.md` (retrabalho, aprovados, comentários).
 5. Com a confirmação do responsável, `registrar --propagar --confirmado-por "<quem, onde, quando>"` leva as aprovações às casas de cada artefato:
    - RF aprovado → coluna Status da tabela da capacidade vira `aprovado` (rejeitado depois de aprovado volta a `proposto`);
