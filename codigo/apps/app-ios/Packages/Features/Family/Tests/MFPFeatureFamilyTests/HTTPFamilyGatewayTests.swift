@@ -133,7 +133,7 @@ import Testing
                           })
     }
 
-    @Test("[RF-APP-DADOS-006] a família é lida com a versão que o renomear gravou, de novo depois de 1 s, e depois como antes")
+    @Test("[RNF-CQRS-CONS-001] ADR-0078: a família é lida com a versão que o renomear gravou, de novo depois de 1 s, e depois como antes")
     func waitsForTheVersion() async throws {
         let service = Service(projected: 6)
         let gateway = gateway(service)
@@ -146,7 +146,7 @@ import Testing
         #expect(await service.minVersions.last == .some(nil))
     }
 
-    @Test("[RF-APP-DADOS-006] nunca prende a tela: depois de 1, 2, 4 e 8 s lê sem minVersion")
+    @Test("[RNF-CQRS-CONS-001] ADR-0078: nunca prende a tela: depois de 1, 2, 4 e 8 s lê sem minVersion")
     func neverHoldsTheScreen() async throws {
         let service = Service(projected: 0)
         let gateway = HTTPFamilyGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: service),
@@ -157,7 +157,7 @@ import Testing
         #expect(await service.waits == [.seconds(1), .seconds(2), .seconds(4), .seconds(8)])
     }
 
-    @Test("[RF-APP-DADOS-006] serviço sem versões é lido como antes")
+    @Test("[RNF-CQRS-CONS-001] ADR-0078: serviço sem versões é lido como antes")
     func withoutVersions() async throws {
         let service = Service(projected: 0, versioned: false)
         let gateway = gateway(service)
