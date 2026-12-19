@@ -273,7 +273,8 @@
       "cenario": "C01",
       "titulo": "Aprovação",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-aprovar-o-cardapio-e-remover-a-meta"
     },
     {
       "rf": "RF-ALI-CARDAPIO-005",
@@ -3189,7 +3190,8 @@
       "cenario": "C01",
       "titulo": "Remoção",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "09-aprovar-o-cardapio-e-remover-a-meta"
     },
     {
       "rf": "RF-ALI-MACRO-008",
