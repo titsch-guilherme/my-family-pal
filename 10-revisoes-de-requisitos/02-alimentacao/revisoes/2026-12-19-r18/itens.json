@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
   "rodada": "2026-12-19-r18",
-  "gerado_em": "2026-12-19T07:30:31",
+  "gerado_em": "2026-12-19T07:38:42",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -299,6 +299,14 @@
       "status_doc": "decidido",
       "resolvido": "decidida (registrada no módulo)"
     },
+    "PQ:ALI-P-37": {
+      "tipo": "PQ",
+      "id": "ALI-P-37",
+      "titulo": "Quantas **receitas por refeição** o guia de primeiro uso pede antes de gerar o primeiro cardápio (`BL-ALI-GUIA-01`, \"pelo menos 2 ou 3\")?",
+      "hash": "c860f92c186525c4",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
     "RF:RF-ALI-CARDAPIO-001": {
       "tipo": "RF",
       "id": "RF-ALI-CARDAPIO-001",
@@ -387,11 +395,19 @@
       "status_doc": "aprovado",
       "resolvido": "aprovado na rodada 2026-12-12-r03"
     },
+    "RF:RF-ALI-CARDAPIO-013": {
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-013",
+      "titulo": "Guia de primeiro uso do cardápio",
+      "hash": "d1aa42202b19f782",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
     "CAP:cardapio-semanal": {
       "tipo": "CAP",
       "id": "CAP-ALI-CARDAPIO",
       "titulo": "cardapio-semanal",
-      "hash": "3649ee883a14bdcb",
+      "hash": "744e02d18d0b7fde",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -1059,6 +1075,14 @@
       "status_doc": "proposto",
       "resolvido": "aprovado na rodada 2026-12-14-r12"
     },
+    "CT:RF-ALI-CARDAPIO-013": {
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-013 · casos de teste",
+      "titulo": "Guia de primeiro uso do cardápio",
+      "hash": "f60d52c5fd1a5baa",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
     "CT:RF-ALI-ALIMENTO-001": {
       "tipo": "CT",
       "id": "RF-ALI-ALIMENTO-001 · casos de teste",
@@ -1559,7 +1583,7 @@
       "tipo": "TELA",
       "id": "alimentacao/Cardapio",
       "titulo": "Cardápio",
-      "hash": "a874963c58ce9cd2",
+      "hash": "f3920b3980f2a1ac",
       "status_doc": "aprovado",
       "resolvido": ""
     },
@@ -1810,6 +1834,14 @@
       "hash": "7abe6fd2d73d2460",
       "status_doc": "aprovado",
       "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "COMP:SetupGuide": {
+      "tipo": "COMP",
+      "id": "SetupGuide",
+      "titulo": "SetupGuide",
+      "hash": "90d8ae17502a4a3c",
+      "status_doc": "em revisão",
+      "resolvido": ""
     },
     "COMP:Sheet": {
       "tipo": "COMP",

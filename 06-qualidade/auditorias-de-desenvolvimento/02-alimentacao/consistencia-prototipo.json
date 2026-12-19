@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "e1c0be039",
+  "sha": "13a4a9940",
   "base": "e1c0be0390e701327315de843cc0e3fad1081d7f",
-  "gerado_em": "2026-12-19T07:29:13",
+  "gerado_em": "2026-12-19T07:37:22",
   "telas": {
     "AdicionarAlimento": {
       "hash": "4ce5f7249a118321",
@@ -49,10 +49,10 @@
         "escolhidos": [
           "large"
         ],
-        "descartar": [
+        "registrado": [
           "large"
         ],
-        "registrado": [
+        "descartar": [
           "large"
         ],
         "cadastrar": [
@@ -124,25 +124,25 @@
       },
       "mudou": {
         "lista": [
-          "medium",
           "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "vazioFamilia": [
+          "compact",
+          "medium",
           "expanded",
           "large"
         ],
-        "vazioFamilia": [
-          "medium",
+        "adicionado": [
           "compact",
           "expanded",
+          "medium",
           "large"
         ],
         "detalheBase": [
           "large"
-        ],
-        "adicionado": [
-          "medium",
-          "compact",
-          "large",
-          "expanded"
         ],
         "detalheFamilia": [
           "large"
@@ -174,7 +174,7 @@
       }
     },
     "Cardapio": {
-      "hash": "ec20bf54622d1da7",
+      "hash": "7a9782b068ba200a",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -207,22 +207,22 @@
       },
       "mudou": {
         "semana": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
         "vazio": [
-          "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "compact",
+          "large"
         ],
         "gerar": [
           "compact",
+          "expanded",
           "medium",
-          "large",
-          "expanded"
+          "large"
         ],
         "gerando": [
           "compact",
@@ -232,26 +232,26 @@
         ],
         "rascunho": [
           "compact",
+          "medium",
           "large",
-          "expanded",
-          "medium"
+          "expanded"
         ],
         "avisos": [
-          "medium",
           "compact",
-          "large",
-          "expanded"
+          "medium",
+          "expanded",
+          "large"
         ],
         "aprovar": [
+          "expanded",
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "large"
         ],
         "aprovado": [
+          "compact",
           "expanded",
           "medium",
-          "compact",
           "large"
         ],
         "refeicao": [
@@ -270,10 +270,10 @@
           "large"
         ],
         "semanaPassada": [
-          "medium",
           "compact",
-          "large",
-          "expanded"
+          "expanded",
+          "medium",
+          "large"
         ],
         "hoje": [
           "large"
@@ -281,7 +281,7 @@
       }
     },
     "Diario": {
-      "hash": "0e17c80434de6c60",
+      "hash": "04b9e991ec94c159",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -314,45 +314,45 @@
       },
       "mudou": {
         "hoje": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
         "menuAdd": [
-          "medium",
           "compact",
           "expanded",
+          "medium",
           "large"
         ],
         "refeicao": [
           "large"
         ],
         "itemAcoes": [
-          "large",
+          "compact",
           "expanded",
-          "compact",
-          "medium"
-        ],
-        "removido": [
-          "compact",
           "medium",
-          "large",
-          "expanded"
+          "large"
         ],
         "editar": [
           "large"
         ],
-        "comiPlanejado": [
+        "removido": [
+          "compact",
           "medium",
+          "expanded",
+          "large"
+        ],
+        "comiPlanejado": [
           "compact",
           "expanded",
+          "medium",
           "large"
         ],
         "copiarRefeicao": [
           "compact",
-          "medium",
           "expanded",
+          "medium",
           "large"
         ],
         "copiado": [
@@ -362,30 +362,30 @@
           "large"
         ],
         "ontem": [
-          "medium",
           "compact",
-          "expanded",
-          "large"
+          "large",
+          "medium",
+          "expanded"
         ],
         "futuro": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "acima": [
           "compact",
           "medium",
-          "large",
-          "expanded"
-        ],
-        "marina": [
-          "compact",
           "expanded",
-          "medium",
           "large"
         ],
         "nutrientes": [
+          "large"
+        ],
+        "marina": [
+          "compact",
+          "medium",
+          "expanded",
           "large"
         ],
         "lia": [
@@ -401,22 +401,22 @@
           "large"
         ],
         "semConexao": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
         "maisAcoes": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ],
         "vazio": [
           "compact",
+          "expanded",
           "medium",
-          "large",
-          "expanded"
+          "large"
         ]
       }
     },
@@ -521,8 +521,8 @@
         "lista": [
           "compact",
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "vazio": [
           "compact",
@@ -545,13 +545,13 @@
         "editar": [
           "large"
         ],
-        "excluir": [
-          "large"
-        ],
         "excluida": [
-          "medium",
           "compact",
+          "large",
           "expanded",
+          "medium"
+        ],
+        "excluir": [
           "large"
         ]
       }
@@ -672,7 +672,8 @@
         "RF-ALI-CARDAPIO-009",
         "RF-ALI-CARDAPIO-010",
         "RF-ALI-CARDAPIO-012",
-        "RF-ALI-CARDAPIO-011"
+        "RF-ALI-CARDAPIO-011",
+        "RF-ALI-CARDAPIO-013"
       ],
       "capacidades": [
         "macros-por-membro",
@@ -755,7 +756,7 @@
     {
       "checagem": "tamanho",
       "tela": "AdicionarAlimento",
-      "detalhe": "mudou só em large (17 estado(s): busca, resultados, favoritos, escolhidos, descartar, registrado…); compact, medium, expanded iguais à base",
+      "detalhe": "mudou só em large (17 estado(s): busca, resultados, favoritos, escolhidos, registrado, descartar…); compact, medium, expanded iguais à base",
       "onde": [
         "AdicionarAlimento:aviso@compact",
         "AdicionarAlimento:aviso@expanded",
@@ -894,7 +895,7 @@
   "aceitos": [],
   "resumo": {
     "telas": 7,
-    "celulas": 356,
+    "celulas": 360,
     "telas_mudadas": 7,
     "bloqueios": 0,
     "conferir": 7,

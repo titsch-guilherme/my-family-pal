@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "e1c0be039",
-  "gerado_em": "2026-12-19T12:29:20",
+  "sha": "13a4a9940",
+  "gerado_em": "2026-12-19T12:34:29",
   "tamanhos": [
     "compact",
     "medium",
@@ -76,9 +76,10 @@
     "Cardapio": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "etapa": "3-aprovado",
-      "hash": "ec20bf54622d1da7",
+      "hash": "7a9782b068ba200a",
       "estados": [
         "semana",
+        "guia",
         "vazio",
         "gerar",
         "gerando",
@@ -93,21 +94,30 @@
         "semanaPassada",
         "hoje"
       ],
-      "renderizacoes": 56,
+      "renderizacoes": 60,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [],
+      "textos_fora": [
+        {
+          "texto": "Calcular",
+          "estado": "guia"
+        },
+        {
+          "texto": "Feito.",
+          "estado": "guia"
+        }
+      ],
       "textos": {
-        "catalogo": 149,
+        "catalogo": 168,
         "dado": 2,
-        "fora": 0
+        "fora": 2
       },
       "bloqueios": 0
     },
     "Diario": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
       "etapa": "3-aprovado",
-      "hash": "0e17c80434de6c60",
+      "hash": "04b9e991ec94c159",
       "estados": [
         "hoje",
         "menuAdd",
@@ -220,8 +230,8 @@
   },
   "resumo": {
     "telas": 7,
-    "estados": 89,
-    "renderizacoes": 356,
+    "estados": 90,
+    "renderizacoes": 360,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -232,9 +242,9 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 857,
+      "catalogo": 876,
       "dado": 69,
-      "fora": 0
+      "fora": 2
     }
   }
 }

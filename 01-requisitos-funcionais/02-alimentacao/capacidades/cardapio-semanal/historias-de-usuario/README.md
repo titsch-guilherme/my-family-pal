@@ -311,3 +311,55 @@ Cenário: Cardápio em rascunho
 | C01 Hoje | ali | — | and, ios, web | and, ios, web |
 | C02 Cardápio em rascunho | — | — | and, ios, web | and, ios, web |
 
+### RF-ALI-CARDAPIO-013 — Guia de primeiro uso do cardápio
+
+**Como** membro adulto de uma família que ainda não tem cardápio, **quero** ver os passos que deixam o cardápio consistente e quanto falta em cada um, **para** gerar o primeiro cardápio sem refeições vazias nem metas não atendidas.
+
+- Origem: feedback ALI-01 da primeira rodada de feedbacks (`BL-ALI-GUIA-01`); substitui só a parte de alimentação dos primeiros passos do Início (decidido em 2026-12-16, relatório da rodada); quantidades de receitas por refeição [sugestão ALI-P-37]. Regras: `RN-ALI-CARDAPIO-014`; `RN-ALI-MACRO-004`; `RN-ALI-RECEITA-002`. Componente: `SetupGuide`, que o Início reaproveita (`BL-INI-GUIA-01`). Tela: `Cardapio` (estado `guia`).
+
+```gherkin
+Cenário: Família sem cardápio vê o guia
+  Dado que a família de "Guilherme" nunca teve cardápio
+  E "Guilherme" tem meta e "Marina" não tem
+  E a família tem 1 receita de café da manhã, 3 de almoço e jantar e nenhuma de lanche
+  Quando "Guilherme" abre o Cardápio
+  Então vê o guia "Prepare o primeiro cardápio" com 1 de 4 passos feitos
+  E os passos "Meta de cada adulto" (1 de 2 adultos), "Receitas de café da manhã" (1 de 2), "Receitas de almoço e jantar" (feito) e "Receitas de lanche" (0 de 2)
+
+Cenário: Cada passo leva à tela certa
+  Dado o guia do cardápio aberto
+  Quando "Guilherme" toca em "Calcular" no passo "Meta de cada adulto"
+  Então abre a meta nutricional de "Marina", o primeiro adulto sem meta
+  E, ao tocar em "Adicionar" num passo de receitas, abre Receitas com o filtro daquela refeição
+
+Cenário: Passo feito fica marcado
+  Dado o guia com "Receitas de lanche" em 0 de 2
+  Quando a família passa a ter 2 receitas de lanche
+  E "Guilherme" volta ao Cardápio
+  Então o passo aparece como feito e o guia conta 2 de 4 passos
+
+Cenário: Gerar sem terminar o guia
+  Dado o guia com passos por fazer
+  Quando "Guilherme" toca em "Gerar cardápio"
+  Então o cardápio é gerado mesmo assim, com os avisos do melhor esforço (RN-ALI-CARDAPIO-007)
+
+Cenário: O guia some com o primeiro cardápio
+  Dado que a família gerou o primeiro cardápio
+  Quando qualquer membro abre o Cardápio de uma semana sem cardápio
+  Então vê "Ainda não há cardápio para esta semana" sem o guia (RF-ALI-CARDAPIO-001 C02)
+
+Cenário: Dispensar o guia
+  Quando "Guilherme" toca em "Dispensar" no guia
+  Então o guia some para ele, em todos os aparelhos, e "Marina" continua vendo o guia
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Família sem cardápio vê o guia | ali | — | and, ios, web | and, ios, web |
+| C02 Cada passo leva à tela certa | — | — | — | and, ios, web |
+| C03 Passo feito fica marcado | ali | — | — | and, ios, web |
+| C04 Gerar sem terminar o guia | — | — | — | and, ios, web |
+| C05 O guia some com o primeiro cardápio | ali | — | — | and, ios, web |
+| C06 Dispensar o guia | ali | — | — | and, ios, web |

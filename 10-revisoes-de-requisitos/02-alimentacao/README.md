@@ -16,18 +16,18 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-19T07:30:33. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-19T07:38:44. Não edite à mão._
 
 ## Prontidão atual (2026-12-19)
 
-**5 de 71 RFs prontos para desenvolvimento (7.0%)**; 17 artefatos bloqueando.
+**5 de 72 RFs prontos para desenvolvimento (6.9%)**; 22 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 71 | 65 | 0 |
-| Pergunta em aberto | 36 | 36 | 0 |
+| Requisito | 72 | 65 | 0 |
+| Pergunta em aberto | 37 | 36 | 0 |
 | ADR | 15 | 14 | 0 |
-| Componente | 28 | 28 | 0 |
+| Componente | 29 | 28 | 0 |
 | Tela | 7 | 0 | 0 |
 | Fluxo | 3 | 3 | 0 |
 
@@ -35,14 +35,14 @@ Principais bloqueios:
 
 - Tela AdicionarAlimento — alterada depois da aprovação (16 RF)
 - Tela Alimentos — alterada depois da aprovação (14 RF)
-- Tela Cardapio — alterada depois da aprovação (12 RF)
+- Componente SetupGuide — em revisão (13 RF)
+- Tela Cardapio — alterada depois da aprovação (13 RF)
 - Tela Diario — alterada depois da aprovação (12 RF)
 - Tela MetaNutricional — alterada depois da aprovação (10 RF)
 - Tela Receitas — alterada depois da aprovação (8 RF)
 - Tela Restricoes — alterada depois da aprovação (3 RF)
-- RF-ALI-ALIMENTO-001 — Buscar alimento por nome — alterado depois da aprovação (1 RF)
-- RF-ALI-CARDAPIO-001 — Ver o cardápio da semana — alterado depois da aprovação (1 RF)
-- RF-ALI-CARDAPIO-004 — Ajustar uma refeição — alterado depois da aprovação (1 RF)
+- ALI-P-37 — Quantas **receitas por refeição** o guia de primeiro uso pede antes de gerar o primeiro ca — a confirmar (1 RF)
+- Aprovação dos RFs da capacidade cardapio-semanal — não aprovados (1 RF)
 
 ## Auditorias
 
@@ -56,7 +56,6 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-19-r18](revisoes/2026-12-19-r18/) | 2026-12-19 | — | — | — | — | — |
 | [2026-12-19-r18](revisoes/2026-12-19-r18/) | 2026-12-19 | — | — | — | — | — |
 | [2026-12-17-r16](revisoes/2026-12-17-r16/) | 2026-12-17 | 2026-12-17 | Guilherme | 5 | 0 | 0 |
 | [2026-12-14-r15](revisoes/2026-12-14-r15/) | 2026-12-14 | 2026-12-14 | Guilherme | 4 | 0 | 0 |

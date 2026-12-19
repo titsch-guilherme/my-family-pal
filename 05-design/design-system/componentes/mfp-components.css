@@ -409,6 +409,27 @@ a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { backg
 }
 @keyframes mfp-spin { to { transform: rotate(360deg); } }
 
+/* ---------------------------------------------------------------- SetupGuide (proposto, ALI-01) */
+/* Guia de primeiro uso: passos com o progresso de cada um. Reaproveitado pelo Início (BL-INI-GUIA-01). */
+
+.mfp-setup-guide { display: flex; flex-direction: column; gap: var(--mfp-space-3); }
+.mfp-setup-guide__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--mfp-space-3); }
+.mfp-setup-guide__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.mfp-setup-guide__step { display: flex; align-items: center; gap: var(--mfp-space-3); padding: var(--mfp-space-3) 0; min-height: 48px; }
+.mfp-setup-guide__step + .mfp-setup-guide__step { border-top: 1px solid var(--mfp-border-default); }
+.mfp-setup-guide__marker {
+  flex: none; display: grid; place-items: center; width: 24px; height: 24px; box-sizing: border-box;
+  border-radius: var(--mfp-radius-full); border: 2px solid var(--mfp-border-strong); color: transparent;
+}
+.mfp-setup-guide__marker svg { width: 16px; height: 16px; }
+.mfp-setup-guide__step--done .mfp-setup-guide__marker { background: var(--mfp-success-fg); border-color: var(--mfp-success-fg); color: var(--mfp-bg-surface); }
+.mfp-setup-guide__step--current .mfp-setup-guide__marker { border-color: var(--mfp-action-primary-bg); }
+.mfp-setup-guide__content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mfp-setup-guide__title { margin: 0; font: 500 15px/1.35 var(--mfp-font-sans); color: var(--mfp-text-primary); }
+.mfp-setup-guide__step--done .mfp-setup-guide__title { color: var(--mfp-text-secondary); }
+.mfp-setup-guide__meta { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-setup-guide__action { flex: none; }
+
 /* ---------------------------------------------------------------- MealCard */
 
 .mfp-meal-card { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--mfp-space-2); }
