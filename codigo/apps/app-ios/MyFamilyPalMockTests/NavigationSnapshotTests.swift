@@ -157,7 +157,7 @@ import UIKit
     func navTelaInterna() async throws { try await family("nav-tela-interna", path: [.familyMember(id: "m-marina1")]) }
 
     @Test("[RF-APP-NAV-010] nav-mais-personalizar")
-    func navMaisPersonalizar() async throws { try await family("nav-mais-personalizar", path: [.familyMember(id: "m-guilherme")]) }
+    func navMaisPersonalizar() async throws { try await family("nav-mais-personalizar", path: [.familyMember(id: "m-guilherme"), .familyPreferences]) }
 
     /// What `router.showingNavigationSettings` presents over the app (a full-screen cover).
     @Test("[RF-APP-NAV-010] nav-personalizar")

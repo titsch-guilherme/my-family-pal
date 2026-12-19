@@ -3,6 +3,7 @@ name: "[RF-SAU-TREINO-001] 01 seletor de membros"
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---

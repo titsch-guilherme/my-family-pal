@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Idiomas do app no idioma por app do sistema (RN-IDF-MEMBRO-016, ADR-0082): en-US e pt-BR. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en-US" />
+    <locale android:name="pt-BR" />
+</locale-config>

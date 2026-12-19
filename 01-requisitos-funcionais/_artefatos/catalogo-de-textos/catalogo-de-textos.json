@@ -2282,10 +2282,11 @@
       }
     },
     "share.message": {
-      "en-US": "{inviter} invited you to their family on My Family Pal. Tap to join: {link}",
-      "pt-BR": "{inviter} convidou você para a família no My Family Pal. Toque para entrar: {link}",
+      "en-US": "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}",
+      "pt-BR": "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}",
       "parametros": [
         "inviter",
+        "family",
         "link"
       ],
       "destinos": [
@@ -3135,8 +3136,7 @@
         "android:family",
         "ios:family",
         "web:family",
-        "web:account"
-      ],
+        "web:account", "android:account"],
       "nota": "Título da última seção do perfil, com as ações que apagam ou tiram o acesso (RN-IDF-MEMBRO-014, r27)."
     },
     "adult.leaveNote": {
@@ -3173,8 +3173,7 @@
         "android:family",
         "ios:family",
         "web:family",
-        "web:account"
-      ]
+        "web:account", "android:account"]
     },
     "adult.deleteNoteFamily": {
       "en-US": "Deletes your account, your data and the family. This can't be undone.",
@@ -3205,8 +3204,7 @@
         "android:family",
         "ios:family",
         "web:family",
-        "web:account"
-      ]
+        "web:account", "android:account"]
     },
     "preferences.entryMeta": {
       "en-US": "Language, units, and navigation",
@@ -3224,8 +3222,7 @@
         "android:family",
         "ios:family",
         "web:family",
-        "web:account"
-      ]
+        "web:account", "android:account"]
     },
     "preferences.subtitle": {
       "en-US": "These apply to you, on all your devices.",

@@ -202,7 +202,12 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
         }
         // Sobre o app after the list for everyone who sees the screen, also while loading or offline (RF-IDF-SOBRE-001).
         // margin-top 12 on top of the 12 of the stack: 24 below the last member (Familia).
-        if (!wide) Column(Modifier.padding(top = 12.dp)) { AboutEntry() }
+        // The dependent with a linked account opens Preferências here, right after the list (the 12 of the stack) and
+        // before "Sobre o app", which keeps its 24 (IDF-P-28, NavegacaoPrincipal · dependente).
+        if (!wide) {
+            if (ready?.viewer?.isDependent == true) PreferencesEntry()
+            Box(Modifier.padding(top = 12.dp)) { AboutEntry() }
+        }
     }
     if (renaming && ready != null) {
         val renameHelp = stringResource(R.string.family_rename_help)
@@ -490,8 +495,10 @@ internal fun FamilyListPane(data: FamilyData, selected: String?, aboutSelected: 
             )
         }
     }
-    // Sobre o app after the list, 12 dp below it (FamiliaAdaptativa, RF-IDF-SOBRE-001 C03).
-    Column(Modifier.padding(top = 12.dp)) { AboutEntry(selected = aboutSelected) }
+    // The dependent's Preferências follows the members like one more row (IDF-P-28); Sobre o app comes 12 dp below
+    // (FamiliaAdaptativa, RF-IDF-SOBRE-001 C03).
+    if (data.viewer.isDependent) Box(Modifier.padding(top = 8.dp)) { PreferencesEntry() }
+    Box(Modifier.padding(top = 12.dp)) { AboutEntry(selected = aboutSelected) }
 }
 
 /** Expanded window (≥ 840 dp): Família and the profiles are a list-detail (FamiliaAdaptativa). */

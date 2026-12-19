@@ -24,12 +24,67 @@ data class Timed<T>(val value: T, val updatedAt: String)
 
 data class DismissedNotice(val key: String, val dismissedAt: String)
 
+/** App language of the account (RF-IDF-MEMBRO-011, ADR-0082): `en-US` or `pt-BR`; `null` follows the system. */
+@Serializable
+enum class AppLanguage(val tag: String) {
+    @kotlinx.serialization.SerialName("en-US") English("en-US"),
+    @kotlinx.serialization.SerialName("pt-BR") Portuguese("pt-BR");
+
+    companion object {
+        fun of(tag: String?): AppLanguage? = entries.firstOrNull { it.tag == tag }
+
+        /** The language the system gives the app: pt* is pt-BR, anything else en-US (RN-IDF-MEMBRO-015, RNF-I18N-001). */
+        fun ofSystem(languageTag: String): AppLanguage = if (languageTag.startsWith("pt")) Portuguese else English
+    }
+}
+
+/**
+ * Units of the account (RF-IDF-MEMBRO-012, RN-IDF-MEMBRO-017 and -018, ADR-0082): one unit per group; `null` follows the
+ * language. Values stay in SI everywhere; the choice only changes how they are shown and typed (RN-IDF-MEMBRO-019).
+ */
+@Serializable
+data class UnitChoice(val bodyWeight: Mass, val bodyMeasures: Length, val trainingLoad: Mass, val food: Food) {
+    @Serializable enum class Mass { @kotlinx.serialization.SerialName("kg") Kg, @kotlinx.serialization.SerialName("lb") Lb }
+    @Serializable enum class Length { @kotlinx.serialization.SerialName("cm") Cm, @kotlinx.serialization.SerialName("in") In }
+    @Serializable enum class Food { @kotlinx.serialization.SerialName("metric") Metric, @kotlinx.serialization.SerialName("us") Us }
+    enum class System { International, Imperial }
+
+    /** The simple mode these units match, or `null` when the groups mix systems (granular mode, C03). */
+    val system: System? get() = when (this) { International -> System.International; Imperial -> System.Imperial; else -> null }
+
+    companion object {
+        val International = UnitChoice(Mass.Kg, Length.Cm, Mass.Kg, Food.Metric)
+        val Imperial = UnitChoice(Mass.Lb, Length.In, Mass.Lb, Food.Us)
+
+        /** The units in use: the account's choice, else the default of the language (RF-IDF-MEMBRO-012 C01). */
+        fun effective(choice: UnitChoice?, language: AppLanguage): UnitChoice =
+            choice ?: if (language == AppLanguage.English) Imperial else International
+    }
+}
+
+/** Conversion of RN-IDF-MEMBRO-019: values are stored in SI with two decimals and shown with up to two. */
+object UnitConversion {
+    enum class Shown(val factor: Double) { Kg(1.0), Lb(0.45359237), Cm(1.0), In(2.54), G(1.0), Oz(28.349523125), Ml(1.0), FlOz(29.5735295625) }
+
+    private fun round2(v: Double) = Math.round(v * 100) / 100.0
+
+    /** A value stored in SI, as shown in `unit`. The stored value never changes (C04). */
+    fun fromSi(value: Double, unit: Shown): Double = round2(value / unit.factor)
+
+    /** A value typed in `unit`, as stored in SI (C05: it shows again as typed). */
+    fun toSi(value: Double, unit: Shown): Double = round2(value * unit.factor)
+}
+
 data class MemberPreferences(
     /** Destination ids (`nutrition`), Home left out; `null` value = default order. */
     val navigationOrder: Timed<List<String>?>? = null,
     /** Shortcut ids (`assistant`, `health/measurements`); `null` value = never chosen. */
     val homeShortcuts: Timed<List<String>?>? = null,
     val firstStepsDismissed: Timed<Boolean>? = null,
+    /** App language of the account (RF-IDF-MEMBRO-011); `null` value = the system's. */
+    val language: Timed<AppLanguage?>? = null,
+    /** Units of the account (RF-IDF-MEMBRO-012); `null` value = the default of the language. */
+    val units: Timed<UnitChoice?>? = null,
     /** Dismissed notice keys (`failed-invite:<id>`, `draft-menu:<menuId>`, `no-menu:<weekStart>`). */
     val dismissedNotices: List<DismissedNotice> = emptyList(),
 ) {
@@ -44,6 +99,8 @@ data class PreferencesUpdate(
     val navigationOrder: Timed<List<String>?>? = null,
     val homeShortcuts: Timed<List<String>?>? = null,
     val firstStepsDismissed: Timed<Boolean>? = null,
+    val language: Timed<AppLanguage?>? = null,
+    val units: Timed<UnitChoice?>? = null,
     val notices: List<NoticeChange> = emptyList(),
 ) {
     /** The later update wins per field and per notice key. */
@@ -51,6 +108,8 @@ data class PreferencesUpdate(
         navigationOrder = later.navigationOrder ?: navigationOrder,
         homeShortcuts = later.homeShortcuts ?: homeShortcuts,
         firstStepsDismissed = later.firstStepsDismissed ?: firstStepsDismissed,
+        language = later.language ?: language,
+        units = later.units ?: units,
         notices = (notices.associateBy { it.key } + later.notices.associateBy { it.key }).values.toList(),
     )
 }
@@ -97,6 +156,8 @@ fun MemberPreferences.apply(update: PreferencesUpdate): MemberPreferences {
         navigationOrder = newer(navigationOrder, update.navigationOrder),
         homeShortcuts = newer(homeShortcuts, update.homeShortcuts),
         firstStepsDismissed = newer(firstStepsDismissed, update.firstStepsDismissed),
+        language = newer(language, update.language),
+        units = newer(units, update.units),
         dismissedNotices = dismissed,
     )
 }
@@ -106,6 +167,8 @@ private fun MemberPreferences.asUpdate() = PreferencesUpdate(
     navigationOrder = navigationOrder,
     homeShortcuts = homeShortcuts,
     firstStepsDismissed = firstStepsDismissed,
+    language = language,
+    units = units,
     notices = dismissedNotices.map { NoticeChange(it.key, true, it.dismissedAt) },
 )
 
@@ -160,6 +223,8 @@ class MemberPreferencesStore(
         navigationOrder: Change<List<String>?> = Change.Keep,
         homeShortcuts: Change<List<String>?> = Change.Keep,
         firstStepsDismissed: Boolean? = null,
+        language: Change<AppLanguage?> = Change.Keep,
+        units: Change<UnitChoice?> = Change.Keep,
         dismissNotice: String? = null,
         restoreNotice: String? = null,
     ) {
@@ -168,6 +233,8 @@ class MemberPreferencesStore(
             navigationOrder = (navigationOrder as? Change.Set)?.let { Timed(it.value, at) },
             homeShortcuts = (homeShortcuts as? Change.Set)?.let { Timed(it.value, at) },
             firstStepsDismissed = firstStepsDismissed?.let { Timed(it, at) },
+            language = (language as? Change.Set)?.let { Timed(it.value, at) },
+            units = (units as? Change.Set)?.let { Timed(it.value, at) },
             notices = listOfNotNull(
                 dismissNotice?.let { NoticeChange(it, true, at) },
                 restoreNotice?.let { NoticeChange(it, false, at) },

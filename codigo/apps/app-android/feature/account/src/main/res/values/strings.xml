@@ -60,6 +60,12 @@
     <string name="profile_reauth_confirm">Sign in again</string>
     <string name="profile_error">Couldn\'t finish. Check your connection and try again.</string>
 
+    <string name="adult_danger_zone">Danger zone</string>
+    <string name="adult_delete_note">Deletes your account and your data. This can\'t be undone.</string>
+
+    <string name="preferences_title">Preferences</string>
+    <string name="preferences_entry_meta_no_family">Language and units</string>
+
     <string name="password_or">or</string>
     <string name="password_sign_in_with_email">Sign in with e-mail</string>
     <string name="password_no_account">No account yet?</string>

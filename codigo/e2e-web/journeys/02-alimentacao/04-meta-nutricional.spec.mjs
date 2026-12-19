@@ -75,6 +75,8 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][R
     await page.getByRole('textbox', { name: 'Proteína', exact: true }).fill('160');
     await page.getByRole('textbox', { name: 'Gordura', exact: true }).fill('70');
     await expect(page.getByText(/^Total: 2\.470 kcal/)).toBeVisible();
+    // The notice shows on the form, on the first definition and on every edit (RN-ALI-MACRO-004, DIV-327).
+    await expect(main(page)).toContainText('A meta é um ponto de partida e não substitui a orientação de um profissional de saúde.');
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Meta salva.' })).toBeVisible();
     await expect(target(page)).toContainText('2.470kcal');
@@ -82,7 +84,6 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][R
     await expect(macro(target(page), 'Proteína')).toHaveText('160 g');
     await expect(macro(target(page), 'Gordura')).toHaveText('70 g');
     await expect(target(page)).toContainText(/Última alteração: .+ · você/);
-    await expect(target(page)).toContainText('não substitui a orientação de um profissional de saúde');
   });
 
   await test.step('calorias e %: soma diferente de 100% trava o Salvar; 2.000 kcal em 50/20/30 vira 250/100/67 g', async () => {

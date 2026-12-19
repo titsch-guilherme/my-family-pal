@@ -336,7 +336,7 @@ struct World {
         let model = await w.loaded("m-lia1")
         await model.inviteAccountLink()
         let share = try #require(model.share)
-        #expect(share.name == "Lia" && share.inviter == "Guilherme")
+        #expect(share.name == "Lia" && share.inviter == "Guilherme" && share.family == "Família de Guilherme")
         #expect(share.url?.path().hasPrefix("/invite/") == true)
         #expect(share.message?.hasPrefix("Guilherme convidou você") == true)
     }

@@ -56,7 +56,8 @@ import XCTest
         openSettings()
         tap("Mover Família para cima")
         tap("Salvar")
-        tap("Voltar")  // the bar shows only at the main screens
+        tap("Voltar")  // the bar shows only at the main screens: Preferências, then the profile
+        tap("Voltar")
         let changed = ["Início", "Alimentação", "Saúde", "Família", "Assistente"]
         XCTAssertEqual(order, changed, "vale na hora")
         // The connection is back: the service gets it, and it is what the next launches read.
@@ -160,6 +161,7 @@ import XCTest
         app.alerts.buttons.element(boundBy: 1).tap()
         tap("Voltar")
         tap("Voltar")
+        tap("Voltar")
         XCTAssertTrue(navigation.waitForExistence(timeout: 5))
     }
 
@@ -168,6 +170,7 @@ import XCTest
         let me = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Guilherme'")).firstMatch
         XCTAssertTrue(me.waitForExistence(timeout: 6))
         me.tap()
+        tap("Preferências")  // Personalizar navegação lives in Preferências (DEC-761)
         tap("Personalizar navegação")
     }
 }
