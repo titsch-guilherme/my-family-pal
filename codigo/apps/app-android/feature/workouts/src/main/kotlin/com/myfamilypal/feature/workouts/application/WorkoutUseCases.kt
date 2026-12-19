@@ -22,6 +22,7 @@ import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
 import com.myfamilypal.feature.workouts.domain.WorkoutRepository
 import com.myfamilypal.feature.workouts.domain.Workouts
+import kotlinx.coroutines.delay
 import java.time.Clock
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -176,6 +177,12 @@ class WorkoutUseCases(
         return MfpResult.Success(ExerciseSearch.swapSuggestions(catalog.exercises, source, exclude).take(limit))
     }
 
+    /** A swap or an addition made from the library, for the plan that opens again right after (see [ChangedFromLibrary]). */
+    fun changedFromLibrary(workout: Workout) = ChangedFromLibrary.record(workouts, workout)
+
+    /** The workout last changed from the library for [memberId], once. */
+    fun takeChangedFromLibrary(memberId: String): Workout? = ChangedFromLibrary.take(workouts, memberId)
+
     suspend fun swap(workoutId: String, exerciseId: String, replacementId: String): MfpResult<Workout> {
         val replacement = exercises.get(replacementId).orFail { return it }
         return edit(workoutId) { list -> list.map { if (it.id == exerciseId) Workouts.swap(it, replacement) else it } }
@@ -240,10 +247,26 @@ class WorkoutUseCases(
             else WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Cycle, cycle = listOf(saved.id))
             workouts.savePlan(plan).orFail { return it }
         }
+        awaitListed(memberId, saved.id, plan = asPlan)
         return MfpResult.Success(saved)
+    }
+
+    /**
+     * The read side of the service lags the command (E2E backlog against dev, 2026-12-18: "Adicionar 2" in Novo treino
+     * went back to an empty Treinos). Reads again over a few seconds until the new workout (and the plan) is listed, so
+     * the screen the member goes back to shows it; gives up quietly, the next read shows it.
+     */
+    private suspend fun awaitListed(memberId: String, workoutId: String, plan: Boolean) {
+        for (wait in listOf(0L) + LISTED_WAITS) {
+            if (wait > 0) delay(wait)
+            val listed = (workouts.list(memberId) as? MfpResult.Success)?.value?.any { it.id == workoutId } == true
+            val planned = !plan || (workouts.activePlan(memberId) as? MfpResult.Success)?.value != null
+            if (listed && planned) return
+        }
     }
 
     companion object {
         const val INVALID = "WORKOUT_INVALID"
+        private val LISTED_WAITS = listOf(300L, 700L, 1_000L, 2_000L, 3_000L, 3_000L)
     }
 }

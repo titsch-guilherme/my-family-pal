@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-CONVITE-009
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites]
 afeta: [app-android, app-ios, web-app, landing-page]
-atualizado: 2026-12-17
+atualizado: 2026-12-18
 ---
 
 # RF-IDF-CONVITE-009 — Tela de aceite: convite válido

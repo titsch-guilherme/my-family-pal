@@ -212,10 +212,8 @@ private struct IngredientQuantityStep: View {
                     }
                 }
             }
-            .overlay {
-                if picking {
-                    PickerSheet(label: T.nutritionMeasure, value: q.measureId, options: options(q), pick: { model.quantity?.measureId = $0 }, close: { picking = false })
-                }
+            .mfpSheet(isPresented: picking) {
+                PickerSheet(label: T.nutritionMeasure, value: q.measureId, options: options(q), pick: { model.quantity?.measureId = $0 }, close: { picking = false })
             }
         } else {
             RecipesPage(title: title, onBack: { model.stepBack() }, snackbar: snackbar) {

@@ -7,8 +7,8 @@ rf: RF-ALI-MACRO-007
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: a0939d3a84cd664d
-atualizado: 2026-12-13
+base: 77aeb3fee429b37f
+atualizado: 2026-12-18
 ---
 
 # RF-ALI-MACRO-007 · servico-alimentacao — Visibilidade da meta entre membros
@@ -84,7 +84,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Adulto vê a meta de outro adulto` | `154a58fc42deca86` |
 | Cenário | `Dependente` | `f2c52bfe4b2617bd` |
 | RN | `RN-ALI-MACRO-006` | `5ad985fa1ad4e682` |
-| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `b3159f1a81386462` |
+| Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `784dd1e83e4caf81` |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `f039e7e49cbbd721` |
 <!-- gerado:fim -->
 
@@ -102,3 +102,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (a3d5e345→9668c9a1) |
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (9668c9a1→f039e7e4) |
+| 2026-12-18 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (b3159f1a→3b992fee) |
+| 2026-12-18 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` (3b992fee→784dd1e8) |
+| 2026-12-18 | status a atualizar → a atualizar |  |

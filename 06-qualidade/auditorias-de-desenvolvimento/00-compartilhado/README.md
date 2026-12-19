@@ -2,7 +2,7 @@
 id: AUD-DEV-00-compartilhado
 status: gerado
 deriva_de: [06-qualidade/auditorias-de-desenvolvimento/README.md, 06-qualidade/validacoes/00-compartilhado, 11-especificacoes/00-compartilhado]
-atualizado: 2026-12-14
+atualizado: 2026-12-19
 ---
 
 # Auditoria de desenvolvimento — 00-compartilhado
@@ -11,8 +11,10 @@ Gerado por `auditoria_dev.py auditar 00-compartilhado` (não edite à mão). Pro
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
+| 2026-12-19 | `3bd99b985` | 0/18 | 86/88 | 162 | [2026-12-19-auditoria-dev.html](2026-12-19-auditoria-dev.html) |
+| 2026-12-18 | `0e533c2b6` | 0/18 | 86/88 | 162 | [2026-12-18-auditoria-dev.html](2026-12-18-auditoria-dev.html) |
 | 2026-12-14 | `bdaa0541f` | 0/16 | 68/74 | 67 | [2026-12-14-auditoria-dev.html](2026-12-14-auditoria-dev.html) |
 | 2026-12-12 | `65259393` | 13/15 (+2 adiado) | 61/67 | 41 | [2026-12-12-auditoria-dev.html](2026-12-12-auditoria-dev.html) |
 | 2026-12-11 | `d22139a7` | 0/15 | 0/67 | 7 | [2026-12-11-auditoria-dev.html](2026-12-11-auditoria-dev.html) |
 
-Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), `historico.json`. Mídias e XML de testes ficam em `_local/` (fora do git; ADR-0043).
+Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), `historico.json`. As imagens ficam em `my-family-pal-screenshots/` (DEC-602) e o XML de testes em `_local/`, tudo fora do git (ADR-0043).

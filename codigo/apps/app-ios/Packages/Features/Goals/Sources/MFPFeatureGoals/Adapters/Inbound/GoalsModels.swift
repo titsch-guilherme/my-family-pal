@@ -48,6 +48,9 @@ public final class GoalsSession {
     /// `by` = the member signed in who created it: another account on the same device never sees it (review of PR 230).
     @ObservationIgnored private(set) var savedGoals: [String: (goal: Goal, by: String, at: Date)] = [:]
 
+    /// Objetivos cujo aviso de alvo atingido já foi oferecido (RN-SAU-OBJETIVO-005: uma vez), na lista ou no detalhe.
+    @ObservationIgnored var promptedGoals: Set<String> = []
+
     func rememberCreated(_ goal: Goal, by viewer: String) { savedGoals[goal.goalId] = (goal, viewer, now()) }
 
     func forget(goalId: String) { savedGoals[goalId] = nil }
@@ -109,7 +112,11 @@ public class GoalsActionModel {
     }
 
     /// Roda o command; sucesso → recarrega e devolve o valor; falha → `actionError`.
-    func act<V>(_ block: (MemberHealth) async throws -> V) async -> V? {
+    /// Esperas da releitura depois de um comando: o lado de leitura do serviço atrasa (DIV-213, E2E do iPhone contra dev).
+    static let settleWaits: [Int] = [300, 700, 1_000, 2_000, 3_000, 3_000]
+
+    /// Roda o comando e relê; com `settled`, relê de novo por alguns segundos até a leitura mostrar o efeito.
+    func act<V>(_ block: (MemberHealth) async throws -> V, settled: ((MemberHealth, V) -> Bool)? = nil) async -> V? {
         guard !busy, let d = data else { return nil }
         busy = true
         actionError = nil
@@ -117,6 +124,13 @@ public class GoalsActionModel {
         do {
             let value = try await block(d)
             await refresh()
+            if let settled {
+                for wait in Self.settleWaits {
+                    if let now = data, settled(now, value) { break }
+                    try? await Task.sleep(for: .milliseconds(wait))
+                    await refresh()
+                }
+            }
             return value
         } catch {
             actionError = asGoalsError(error)
@@ -133,7 +147,6 @@ public final class GoalsListModel: GoalsActionModel {
     public var status: GoalStatus = .active
     /// Objetivo que atingiu o alvo e ainda não foi concluído: o app oferece concluir uma vez (RN-SAU-OBJETIVO-005).
     public var reachedPrompt: Goal?
-    private var promptedGoals: Set<String> = []
     /// Folha de ações do objetivo, exclusão em confirmação (e a caixa "Entendo...") e o aviso de saúde do dependente.
     public var actionsFor: Goal?
     public var deleting: Goal?
@@ -145,33 +158,33 @@ public final class GoalsListModel: GoalsActionModel {
     public var goals: [Goal] { data?.goals(status) ?? [] }
 
     override func didLoad(_ data: MemberHealth) {
-        if reachedPrompt == nil, let g = data.goals(.active).first(where: { $0.targetReached && !promptedGoals.contains($0.goalId) }) {
-            promptedGoals.insert(g.goalId)
+        if reachedPrompt == nil, let g = data.goals(.active).first(where: { $0.targetReached && !session.promptedGoals.contains($0.goalId) }) {
+            session.promptedGoals.insert(g.goalId)
             reachedPrompt = g
         }
     }
 
     /// Marca como oferecido sem abrir (as capturas e a lista que já mostrou o aviso).
     public func skipReachedPrompt() {
-        if let g = reachedPrompt { promptedGoals.insert(g.goalId) }
+        if let g = reachedPrompt { session.promptedGoals.insert(g.goalId) }
         reachedPrompt = nil
     }
 
     public func complete(_ goal: Goal) async -> Bool {
         reachedPrompt = nil
-        let ok = await act { try await useCases.setStatus($0, goal, .completed) } != nil
+        let ok = await act({ try await useCases.setStatus($0, goal, .completed) }, settled: { d, _ in d.goal(goal.goalId)?.status == .completed }) != nil
         if ok { session.flash = .goalCompleted(goal.title) }
         return ok
     }
 
     public func archive(_ goal: Goal) async -> Bool {
-        let ok = await act { try await useCases.setStatus($0, goal, .archived) } != nil
+        let ok = await act({ try await useCases.setStatus($0, goal, .archived) }, settled: { d, _ in d.goal(goal.goalId)?.status == .archived }) != nil
         if ok { session.flash = .goalArchived(goal.title) }
         return ok
     }
 
     public func reactivate(_ goal: Goal) async -> Bool {
-        let ok = await act { try await useCases.setStatus($0, goal, .active) } != nil
+        let ok = await act({ try await useCases.setStatus($0, goal, .active) }, settled: { d, _ in d.goal(goal.goalId)?.status == .active }) != nil
         if ok { session.flash = .goalReactivated(goal.title); status = .active }
         return ok
     }
@@ -349,6 +362,8 @@ public final class ProgressModel: GoalsActionModel {
     public var focus: Int?
     /// Folha de ações do objetivo de um dependente, aberta sobre o progresso.
     public var actionsFor: Goal?
+    /// O valor registrado aqui atingiu o alvo do objetivo: o detalhe oferece concluir, uma vez (RF-SAU-OBJETIVO-005 C01, DIV-212).
+    public var reachedPrompt: Goal?
     public var deleting: ProgressEntry?
     public var showAllEntries = false
 
@@ -403,15 +418,22 @@ public final class ProgressModel: GoalsActionModel {
             return ok
         }
         let unit = self.unit
-        let result = await act { d in
+        let result = await act({ d in
             try await useCases.record(d, EntryDraft(memberId: d.member.memberId, measure: measure, unit: unit, value: formValue, date: f.date, note: f.note))
-        }
+        }, settled: { d, r in d.entries.contains { $0.entryId == r.entryId } })
         guard let result else { return false }
         form = nil
+        if let g = goal, g.status == .active, result.reachedGoalIds.contains(g.goalId) || g.targetReached,
+           !session.promptedGoals.contains(g.goalId) {
+            session.promptedGoals.insert(g.goalId)
+            reachedPrompt = g
+        }
         let remaining = result.goalIds.first.flatMap { id in data?.goal(id)?.remaining }
         session.flash = .entryRecorded(measure, unit: unit, remaining: remaining)
         return true
     }
+
+    public func skipReachedPrompt() { reachedPrompt = nil }
 
     public func delete(_ e: ProgressEntry) async -> Bool {
         let ok = await act { try await useCases.deleteEntry($0, e) } != nil

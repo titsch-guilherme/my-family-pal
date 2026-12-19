@@ -1,10 +1,11 @@
 // Screen state of the diary, targets and restrictions over TanStack Query, and the URL state of the diary
 // (`?member=`, `?date=`, `?meal=`), so a reload or a shared link opens the same day of the same member.
 
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 import { useFoodsGateway, useNow } from '../../../../di/foods-dependencies.tsx';
-import { isDate, isMeal, localDate, mealOfHour, type Meal } from '../../../../domain/diary.ts';
+import { isDate, isMeal, localDate, mealOfHour, type Meal, type Targets } from '../../../../domain/diary.ts';
 import type { FamilyMember, FoodsContext } from '../../../../domain/food.ts';
 import { useFoodsContext } from '../use-foods.ts';
 
@@ -65,13 +66,52 @@ export function useDiaryParams(): DiaryParams & { readonly contextQuery: ReturnT
   };
 }
 
+/**
+ * A target just saved or removed that the read side may not show yet (DIV-214): the projection takes seconds, so for
+ * 30 s each read of that member's target and diary shows what was saved, until a read has it.
+ */
+interface PendingTargets {
+  readonly familyId: string;
+  readonly memberId: string;
+  readonly targets: Targets | null;
+  readonly at: number;
+}
+
+const PENDING_TARGETS = ['foods-pending-targets'] as const;
+const PENDING_FOR_MS = 30_000;
+
+const sameTargets = (a: Targets | null, b: Targets | null) =>
+  a === b || (!!a && !!b && a.kcal === b.kcal && a.carbsG === b.carbsG && a.proteinG === b.proteinG && a.fatG === b.fatG);
+
+/** Keeps the target just saved (or `null`, removed), so the next screens show it before the projection does. */
+export function useRememberSavedTargets() {
+  const client = useQueryClient();
+  return useCallback(
+    (familyId: string, memberId: string, targets: Targets | null) =>
+      client.setQueryData<PendingTargets[]>(PENDING_TARGETS, (now = []) => [...now.filter((p) => !(p.familyId === familyId && p.memberId === memberId)), { familyId, memberId, targets, at: Date.now() }]),
+    [client],
+  );
+}
+
+/** The pending target of the member, while no read has it yet and for at most 30 s. */
+function usePendingTargets(familyId: string, memberId: string, read: Targets | null | undefined): PendingTargets | undefined {
+  const client = useQueryClient();
+  const all = useQuery<PendingTargets[]>({ queryKey: PENDING_TARGETS, queryFn: () => client.getQueryData<PendingTargets[]>(PENDING_TARGETS) ?? [], enabled: false, initialData: [] }).data;
+  const p = all.find((x) => x.familyId === familyId && x.memberId === memberId);
+  if (!p || Date.now() - p.at >= PENDING_FOR_MS || (read !== undefined && sameTargets(read, p.targets))) return undefined;
+  return p;
+}
+
 export function useFoodDiary(familyId: string | undefined, memberId: string, date: string) {
   const gateway = useFoodsGateway();
-  return useQuery({
+  const query = useQuery({
     queryKey: diaryKeys.day(familyId ?? '', memberId, date),
     queryFn: ({ signal }) => gateway.getFoodDiary(familyId!, memberId, date, { signal }),
     enabled: !!familyId && !!memberId,
   });
+  const pending = usePendingTargets(familyId ?? '', memberId, query.data?.targets);
+  const data = useMemo(() => (query.data && pending ? { ...query.data, targets: pending.targets } : query.data), [query.data, pending]);
+  return { ...query, data } as typeof query;
 }
 
 export function useQuickItems(familyId: string | undefined, memberId: string) {
@@ -85,11 +125,17 @@ export function useQuickItems(familyId: string | undefined, memberId: string) {
 
 export function useMemberTargets(familyId: string | undefined, memberId: string, history = false) {
   const gateway = useFoodsGateway();
-  return useQuery({
+  const query = useQuery({
     queryKey: diaryKeys.targets(familyId ?? '', memberId, history),
     queryFn: ({ signal }) => gateway.getMemberMacroTargets(familyId!, memberId, history, { signal }),
     enabled: !!familyId && !!memberId,
+    // A weight recorded in the health area makes a suggested target stale (RF-ALI-MACRO-012, DIV-233): the target screen
+    // asks again each time it opens, instead of showing the read of a few seconds ago.
+    refetchOnMount: 'always',
   });
+  const pending = usePendingTargets(familyId ?? '', memberId, query.data?.targets);
+  const data = useMemo(() => (query.data && pending ? { ...query.data, targets: pending.targets } : query.data), [query.data, pending]);
+  return { ...query, data } as typeof query;
 }
 
 export function useRestrictions(familyId: string | undefined, memberId: string) {

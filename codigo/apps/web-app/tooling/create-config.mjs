@@ -18,6 +18,7 @@ import {
   containerName,
   remoteBasePath,
 } from './web-app.mjs';
+import { WebIconsPlugin, WEB_MANIFEST } from './web-icons-plugin.mjs';
 import { LicensesPlugin } from './licenses-plugin.mjs';
 
 const TOOLING_DIR = import.meta.dirname;
@@ -156,7 +157,13 @@ export function createShellConfig({ dir, mode }) {
         // Disponibiliza o runtime do MF para os remotes (que não o embutem em produção).
         experiments: { provideExternalRuntime: true },
       }),
-      new tools.HtmlWebpackPlugin({ template: HTML_TEMPLATE, title: 'My Family Pal', favicon: FAVICON }),
+      new tools.HtmlWebpackPlugin({
+        template: HTML_TEMPLATE,
+        title: 'My Family Pal',
+        favicon: FAVICON,
+        webIcons: { appleTouchIcon: `${BASE_PATH}apple-touch-icon.png`, manifest: `${BASE_PATH}${WEB_MANIFEST}` },
+      }),
+      new WebIconsPlugin({ basePath: BASE_PATH }),
       new tools.DefinePlugin({ __MFP_WEB_APP_BUILD__: JSON.stringify(webAppBuild()) }),
       new LicensesPlugin({ bundledAssetsFile: BUNDLED_ASSETS }),
       ...releasePlugins(tools, mode !== 'production'),

@@ -88,7 +88,7 @@ enum T {
     static func addDependentCreated(_ name: String) -> String { pick("Perfil de \(name) criado.", "\(name)'s profile created.") }
     static var addPrivacyPolicy: String { pick("Política de privacidade", "Privacy Policy") }
     static var shareChooser: String { pick("Compartilhar convite", "Share invite") }
-    static func shareMessage(_ inviter: String, _ link: String) -> String { pick("\(inviter) convidou você para a família no My Family Pal. Toque para entrar: \(link)", "\(inviter) invited you to their family on My Family Pal. Tap to join: \(link)") }
+    static func shareMessage(_ inviter: String, _ family: String, _ link: String) -> String { pick("\(inviter) convidou você para a família \(family) no My Family Pal. Toque para entrar: \(link)", "\(inviter) invited you to join \(family) on My Family Pal. Tap to join: \(link)") }
     static var shareUnknownLink: String { pick("Não foi possível recuperar o link deste convite. Tente de novo ou cancele o convite e crie outro.", "Couldn't get this invite's link. Try again, or cancel the invite and create another.") }
     static func sharePreviewTitle(_ inviter: String) -> String { pick("Convite para a família de \(inviter) · vale por 7 dias", "Invite to \(inviter)'s family · valid for 7 days") }
     static var pendingExpiredTitle: String { pick("Convite expirado", "Invite expired") }

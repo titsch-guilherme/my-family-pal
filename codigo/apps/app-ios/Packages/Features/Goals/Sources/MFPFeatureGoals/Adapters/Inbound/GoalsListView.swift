@@ -58,7 +58,7 @@ public struct GoalsListView: View {
                 GoalsDock(dockTitle) { create() }
             }
         }
-        .mfpDialog(item: $model.actionsFor) { g in actionsSheet(g) }
+        .mfpSheet(item: model.actionsFor) { g in actionsSheet(g) }
         .overlay { if sizeClass != .regular { Color.clear.mfpSnackbar(snackbar) } }
         .task { if model.state == .loading || model.showsAnotherMember { await model.refresh() } }
         .onChange(of: model.session.flash) { _, f in show(f) }

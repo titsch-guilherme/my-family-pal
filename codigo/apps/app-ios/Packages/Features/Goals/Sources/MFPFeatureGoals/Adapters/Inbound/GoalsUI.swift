@@ -189,7 +189,7 @@ struct HealthPage<Content: View, Dock: View>: View {
                 .padding(.bottom, MfpSpace.s6)
                 .frame(maxWidth: .infinity)
             }
-            .scrollDismissesKeyboard(.immediately)
+            .mfpScrollsWithKeyboard()
             .mfpScrollsToTopOnReselect()
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 dock()
@@ -558,7 +558,7 @@ struct GoalActionsSheet: View {
                     item(T.goalsComplete, icon: Self.completeIcon) { onAction(.complete) }
                     item(T.goalsArchive, meta: T.goalsArchiveHelp, icon: Self.archiveIcon) { onAction(.archive) }
                 } else {
-                    item(T.goalsTabActive, icon: Self.reactivateIcon) { onAction(.reactivate) }
+                    item(T.goalsReactivate, icon: Self.reactivateIcon) { onAction(.reactivate) }
                 }
                 item(T.commonDelete, icon: Self.deleteIcon, danger: true) { onAction(.delete) }
             }

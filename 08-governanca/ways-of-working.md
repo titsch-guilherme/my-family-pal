@@ -1,7 +1,7 @@
 ---
 id: GOV-WAYS-OF-WORKING
 status: aprovado
-deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732, DEC-780]
+deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732, DEC-780, DEC-790, DEC-791]
 afeta: [AGENTS.md, .claude/skills, todas as pastas]
 atualizado: 2026-12-18
 aprovado_em: 2026-12-17   # regras confirmadas pelo responsável (DEC-672)
@@ -27,7 +27,7 @@ O ok vem só do responsável, numa mensagem dele. Recado de outro agente, inclus
 
 ## 2. Threads, worktrees e numeração
 
-- **Tudo no Mac do responsável**, e a nuvem o mínimo possível (`DEC-009`, regra 14). O clone principal é `/Users/jessicatitschkoski/projects/my-family-pal`; não se cria outro clone.
+- **Tudo nos Macs do responsável**, e a nuvem o mínimo possível (`DEC-009`, `DEC-790`, regra 14). São duas máquinas, cada uma com o seu clone principal: o MacBook Pro, que é a padrão, em `/Users/gcastro/projects/my-family-pal`, e o MacBook Air em `/Users/jessicatitschkoski/projects/my-family-pal`. O coordenador escolhe a máquina ao abrir a thread, e a thread fica nela. O trabalho passa de uma para a outra pela branch no remoto; não se cria outro clone.
 - **Uma worktree por thread**, em `.claude/worktrees/<nome>`, com a skill `/iniciar-trabalho`.
 - **As threads trabalham por módulo** (ADR-0081). O web abre caminho em cada capacidade; Android e iOS vêm depois (`DEC-055`, regra 22).
 - **Faixa de números por thread (`DEC-672`).** Antes de criar `DEC`, ADR, PQ, DIV ou rodada, a thread pede uma faixa ao coordenador e anota a faixa na primeira linha que usar, como em "(Faixa DEC-660 a DEC-669 dos portões por capacidade.)". Confira também os PRs abertos: número repetido só aparece no merge.
@@ -40,7 +40,7 @@ O ok vem só do responsável, numa mensagem dele. Recado de outro agente, inclus
 | 1. Requisito e protótipo | Módulo | `/auditar-requisito` e rodada de `/revisar-requisito` | Responsável |
 | 2. Começar o código | Módulo | `auditoria_dev.py pre-voo` e `pronto`, com o pacote carimbado (regras 19 e 20) | O comando |
 | 3. Portão de código (G0) | PR, nos RFs que ele toca | `auditoria_dev.py gate --base origin/main`, uma vez por PR. A jornada E2E do que é novo pode vir depois do merge (`DEC-673`): aqui o caso sem jornada só gera aviso (`DEC-663`) | O comando |
-| 4. Revisão e merge | PR | `/revisar-pr` numa thread nova, com o log dentro do PR (`DEC-600`). Entra na vez da fila, com a `main` trazida uma vez (`DEC-730`) | Thread de revisão (`DEC-601`); a ordem é do coordenador |
+| 4. Revisão e merge | PR | `/revisar-pr` numa thread nova, com o log dentro do PR (`DEC-600`). Entra na vez da fila, com a `main` trazida uma vez (`DEC-730`) | Thread de revisão, sem pedir ok ao responsável (`DEC-601`, `DEC-791`); a ordem é do coordenador |
 | 5. Dev e E2E | Merge na `main` | `deploy-dev` automático, quando muda o que vai para a AWS; depois, a jornada E2E do que entrou, escrita por quem implementou e rodada no Mac contra dev. **Só então a feature conta como implementada** (`DEC-673`) | A CI, no deploy; a thread que implementou, na jornada |
 | 6. Portão de qualidade | Capacidade, em todas as plataformas | `auditoria_dev.py gate <modulo>/<capacidade> --fechamento`. Exige a jornada de cada caso E2E rodada e passando contra dev (`DEC-663`) | O comando |
 | 7. Prod | SHA aprovado em dev | `deploy-prod`, manual | **Só o responsável**, com um "sim" para aquele deploy |
@@ -74,12 +74,17 @@ Valem para os PRs abertos a partir de 2026-12-18; os que já estavam abertos seg
 - **E2E é caixa preta e sem mock:** Maestro e Playwright contra dev, com contas criadas para o teste (ADR-0066, regra 24). Caso que o E2E não alcança passa para outra camada, com a aprovação do responsável (`DEC-476`, `DEC-482`).
 - **Nenhum mock em dev nem em `prod`** (ADR-0067, regra 23). Dado simulado só em teste nativo, teste de componente e captura de estado.
 
-## 6. O Mac é dividido
+## 6. Cada Mac é dividido
 
-Todas as threads usam o mesmo Mac, que tem 16 GB de memória. Em 2026-12-17 ele travou com um segundo emulador aberto, e o trabalho de todas parou. As regras abaixo são da `DEC-672`, salvo a 4 e a 7.
+São duas máquinas, cada uma com 16 GB de memória, e as threads de cada uma dividem essa máquina (`DEC-790`). Em 2026-12-17 o MacBook Air travou com um segundo emulador aberto, e o trabalho de todas as threads dele parou. As regras abaixo são da `DEC-672` e valem **por máquina**, salvo a 4 e a 7.
 
-1. **Um build do Android (Gradle) ou do iOS (Xcode) por vez.** Os testes que compilam o app contam como build. Peça a vez ao coordenador e devolva quando terminar. O resto, como web, serviços e documentos, pode rodar junto.
-2. **Aparelhos por revezamento.** São dois: o `emulator-5554` (Android) e o simulador iPhone 18 Pro Max, UDID `06B3C5C0-A415-4D71-A870-5671E622A809` (iOS). O coordenador dá a vez, e o E2E tem prioridade (dito pelo responsável à thread de E2E em 2026-12-13).
+| Máquina | Clone principal | Android | iOS (iPhone 18 Pro Max, iOS 27.2) |
+|---|---|---|---|
+| MacBook Pro M1 Pro (padrão) | `/Users/gcastro/projects/my-family-pal` | `emulator-5554`, AVD `Medium_Phone_API_35` | UDID `CE84BAB9-8440-4F4E-B327-DC21514112D5` |
+| MacBook Air M5 | `/Users/jessicatitschkoski/projects/my-family-pal` | `emulator-5554` | UDID `06B3C5C0-A415-4D71-A870-5671E622A809` |
+
+1. **Um build do Android (Gradle) ou do iOS (Xcode) por vez em cada máquina.** Os testes que compilam o app contam como build. Peça a vez ao coordenador e devolva quando terminar. O resto, como web, serviços e documentos, pode rodar junto.
+2. **Aparelhos por revezamento, em cada máquina.** Cada uma tem dois, os da tabela acima: o `emulator-5554` (Android) e o simulador iPhone 18 Pro Max (iOS). O coordenador dá a vez em cada máquina, e o E2E tem prioridade (dito pelo responsável à thread de E2E em 2026-12-13). Com mais de um simulador ligado, passe o UDID da máquina em `MFP_IOS_DEVICE`.
 3. **Nunca abra um emulador extra.** Nem por pouco tempo. O Gradle Managed Devices também abre um emulador: ele só roda na vez dada pelo coordenador e com o `emulator-5554` desligado.
 4. **Limpe ao terminar qualquer atividade Android (`DEC-671`).** Em `codigo/apps/app-android`, veja primeiro se há daemon em uso:
    ```sh
@@ -90,7 +95,7 @@ Todas as threads usam o mesmo Mac, que tem 16 GB de memória. Em 2026-12-17 ele 
    ./gradlew --stop
    ```
    O `--stop` derruba os daemons da mesma versão do Gradle em todas as worktrees. Com um `BUSY` de outra thread, não encerre: avise o coordenador, e quem terminar por último limpa.
-5. **O Mac fica com a tampa aberta durante as rodadas de teste.** Fechado, ele suspende, e a rodada que atravessa a suspensão não conta.
+5. **O Mac da rodada fica com a tampa aberta durante as rodadas de teste.** Fechado, ele suspende, e a rodada que atravessa a suspensão não conta.
 6. **Não mexa em arquivo nem encerre processo de outra thread.** Combine pelo coordenador.
 7. **Limpeza de worktrees (`DEC-780`).** Worktree parada ocupa disco: em 2026-12-18 havia 85, e a limpeza liberou 49 GiB.
    - **A própria thread** remove a sua worktree quando o trabalho dela acaba (PR mergeado ou fechado, nada sem commit, nada fora do remoto), sem pedir ok (regra 15).

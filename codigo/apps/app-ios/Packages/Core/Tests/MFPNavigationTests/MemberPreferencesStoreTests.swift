@@ -105,4 +105,66 @@ import Testing
         let json = try #require(String(data: try JSONEncoder().encode(body), encoding: .utf8))
         #expect(json.contains("\"value\":null"))
     }
+
+    @Test("[RF-APP-DADOS-005] C01 Preferência sem conexão: a ordem e o aviso dispensado valem na hora e vão ao serviço quando a conexão volta")
+    func offlineChangeAppliesAndGoesLater() async {
+        let backend = Backend(failures: 100)
+        let s = store()
+        await s.configure(backend, member: "u-1").value
+        await s.update(navigationOrder: .set(["assistant", "health"])).value
+        await s.update(dismissNotice: "first-steps").value
+        #expect(s.preferences.navigationOrder?.value == ["assistant", "health"])
+        #expect(s.preferences.isDismissed("first-steps"))
+        #expect(s.pending)
+        #expect(await backend.saved.isEmpty)
+        await backend.setFailures(0)
+        await s.retry()
+        let sent = await backend.saved
+        #expect(sent.count == 1)
+        #expect(sent.first?.navigationOrder?.value == ["assistant", "health"])
+        #expect(sent.first?.notices.map(\.key) == ["first-steps"])
+        #expect(!s.pending)
+    }
+
+    /// The service as two devices see it: it keeps the latest change of each field (ADR-0070).
+    private actor SharedService: PreferencesBackend {
+        var kept: MemberPreferences
+        var online: Bool
+        init(kept: MemberPreferences = MemberPreferences(), online: Bool = true) { self.kept = kept; self.online = online }
+        func set(online: Bool) { self.online = online }
+        func set(kept: MemberPreferences) { self.kept = kept }
+        func load() async throws -> MemberPreferences { try check(); return kept }
+        func save(_ update: PreferencesUpdate) async throws { try check(); kept = kept.applying(update) }
+        private func check() throws { if !online { throw URLError(.notConnectedToInternet) } }
+    }
+
+    @Test("[RF-APP-DADOS-005] C02 Conflito de preferência entre aparelhos: vale a mudança mais recente, não a que chegou por último")
+    func latestChangeWins() async {
+        let service = SharedService(online: false)
+        let phone = store()
+        await phone.configure(service, member: "u-1").value
+        await phone.update(navigationOrder: .set(["family"])).value
+        // Ten minutes later, on the computer, which has a connection.
+        await service.set(kept: MemberPreferences(navigationOrder: Timed(["health"], at: "2026-12-08T12:10:00Z")))
+        await service.set(online: true)
+        await phone.retry()
+        await phone.refresh()
+        #expect(await service.kept.navigationOrder?.value == ["health"])
+        #expect(phone.preferences.navigationOrder?.value == ["health"])
+        #expect(!phone.pending)
+    }
+
+    @Test("[RF-APP-DADOS-005] C02 Conflito de preferência entre aparelhos: a mudança feita sem conexão vale quando é a mais recente")
+    func offlineChangeWinsWhenLatest() async {
+        let service = SharedService(kept: MemberPreferences(navigationOrder: Timed(["health"], at: "2026-12-08T11:50:00Z")))
+        let phone = store()
+        await phone.configure(service, member: "u-1").value
+        await service.set(online: false)
+        await phone.update(navigationOrder: .set(["family"])).value
+        await service.set(online: true)
+        await phone.retry()
+        await phone.refresh()
+        #expect(await service.kept.navigationOrder?.value == ["family"])
+        #expect(phone.preferences.navigationOrder?.value == ["family"])
+    }
 }

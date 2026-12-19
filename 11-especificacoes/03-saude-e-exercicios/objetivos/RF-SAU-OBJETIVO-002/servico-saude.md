@@ -7,8 +7,8 @@ rf: RF-SAU-OBJETIVO-002
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 6f847df8cdf13044
-atualizado: 2026-12-12
+base: 5bbcb30de167c925
+atualizado: 2026-12-18
 ---
 
 # RF-SAU-OBJETIVO-002 · servico-saude — Criar objetivo
@@ -97,8 +97,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-OBJETIVO-002` | `aa107af6e4c94add` |
 | RN | `RN-SAU-OBJETIVO-003` | `554f7e1a8721ad61` |
 | Contrato | `codigo/contratos/health/commands/CreateGoal.v1.json` | `a226d4a321925ed8` |
-| Contrato | `codigo/contratos/health/events/GoalCreated.v1.json` | `e2a727f0f11d4c61` |
-| Contrato | `codigo/contratos/health/events/ProgressRecorded.v1.json` | `3d9d807a59a6b766` |
+| Contrato | `codigo/contratos/health/events/GoalCreated.v1.json` | `869ff5bc3aa39b6f` |
+| Contrato | `codigo/contratos/health/events/ProgressRecorded.v1.json` | `568a86a898c9f878` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -114,3 +114,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Desempenho` (42123303→7401d16b); Contrato `codigo/contratos/health/commands/CreateGoal.v1.json` (2baf8785→a226d4a3); Contrato `codigo/contratos/health/events/GoalCreated.v1.json` (a4fc46a8→e2a727f0); Contrato `codigo/contratos/health/events/ProgressRecorded.v1.json` (5c9f5321→3d9d807a) |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-18 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/events/GoalCreated.v1.json` (e2a727f0→869ff5bc); Contrato `codigo/contratos/health/events/ProgressRecorded.v1.json` (3d9d807a→568a86a8) |
+| 2026-12-18 | status a atualizar → implementada |  |

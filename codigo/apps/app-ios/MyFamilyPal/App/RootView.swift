@@ -17,6 +17,10 @@ struct RootView: View {
     @Bindable var router: AppRouter
     @State private var badges = DestinationBadges.shared
     @State private var keyboardOpen = false
+    /// What the app itself confirms ("Ordem da navegação salva").
+    @State var notices = MfpSnackbarCenter()
+    /// The action dock on screen: the app's messages sit above it.
+    @State private var docks = MfpDocks()
 
     var body: some View {
         Group {
@@ -45,13 +49,16 @@ struct RootView: View {
             NavigationStack { dependencies.account.makeProfileView(navigator: router) }
         }
         .fullScreenCover(isPresented: $router.showingNavigationSettings) {
-            CustomizeNavigationView(router: router)
+            CustomizeNavigationView(router: router, onSaved: { notices.show(MfpSnackbarMessage(AppText.navigationSaved)) })
         }
         .sheet(isPresented: $router.showingMore) { moreSheet }
         #if os(iOS)
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardOpen = true }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardOpen = false }
         #endif
+        .environment(\.mfpKeyboardNext, AppText.keyboardNext)
+        .environment(\.mfpSheetTexts, MfpSheetTexts(discardTitle: AppText.sheetDiscardTitle, keepEditing: AppText.sheetKeepEditing,
+                                                    discard: AppText.sheetDiscard))
     }
 
     @ViewBuilder private func entryView(_ route: MFPNavigation.Route) -> some View {
@@ -72,22 +79,14 @@ struct RootView: View {
         return MfpNavItem(id: d.rawValue, label: label(d), glyph: glyph(d), module: module(d), badge: badge?.count, badgeLabel: badge?.label)
     }
 
-    private var barItems: [MfpNavItem] {
-        let a = arranged
-        guard !a.more.isEmpty else { return a.bar.map(item) }
-        let count = a.more.compactMap { badges.badges[$0]?.count }.reduce(0, +)
-        let labels = a.more.compactMap { badges.badges[$0]?.label }
-        return a.bar.map(item) + [MfpNavItem(id: Self.moreId, label: AppText.navMore, glyph: MfpGlyph.more, badge: count > 0 ? count : nil, badgeLabel: labels.isEmpty ? nil : labels.joined(separator: ", "))]
-    }
-
-    private static let moreId = "more"
+    private var barItems: [MfpNavItem] { MoreDestinations.barItems(arranged.bar.map(item), more: arranged.more.map(item)) }
 
     private var barSelection: String {
-        Destination.barCurrent(router.selectedTab, in: arranged.drawer)?.rawValue ?? Self.moreId
+        Destination.barCurrent(router.selectedTab, in: arranged.drawer)?.rawValue ?? MoreDestinations.id
     }
 
     private func onSelect(_ item: MfpNavItem) {
-        if item.id == Self.moreId { router.showingMore = true; return }
+        if item.id == MoreDestinations.id { router.showingMore = true; return }
         if let d = Destination(rawValue: item.id) { router.select(d) }
     }
 
@@ -122,6 +121,8 @@ struct RootView: View {
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .environment(\.mfpDocks, docks)
+                    .mfpSnackbar(notices, above: docks)
                     .environment(\.mfpLeadingNavigationWidth, form != .bar ? MfpNavRail.width(expanded: form == .drawer) : 0)
                 }
                 // RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto. Fica abaixo do conteúdo (não
@@ -220,7 +221,7 @@ struct RootView: View {
             }
         case .family:
             // Telas do módulo 01: a TopBar própria em cada uma fica com a implementação do módulo no iOS.
-            dependencies.family.makeStack(path: $router.familyPath, navigator: router)
+            dependencies.family.makeStack(path: $router.familyPath, navigator: router, preferences: router.preferences)
         }
     }
 
@@ -276,29 +277,8 @@ struct RootView: View {
     // MARK: - "Mais"
 
     private var moreSheet: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: MfpSpace.s2) {
-                    ForEach(arranged.more, id: \.self) { d in
-                        Button { router.select(d) } label: {
-                            MfpListItem(label(d), meta: badges.badges[d]?.label, selected: d == router.selectedTab, chevron: true) {
-                                MfpListItemIcon(path: glyph(d), module: module(d))
-                            }
-                        }
-                        .buttonStyle(.plain)
-                    }
-                    Button { router.go(to: .navigationSettings) } label: {
-                        MfpListItem(AppText.navigationCustomize, chevron: true)
-                    }
-                    .buttonStyle(.plain)
-                }
-                .padding(MfpSpace.s4)
-            }
-            .background(MfpColor.bgApp)
-            .navigationTitle(AppText.navMore)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(AppText.commonClose) { router.showingMore = false } } }
-        }
-        .presentationDetents([.medium, .large])
+        MoreDestinationsView(items: arranged.more.map(item), selected: router.selectedTab.rawValue, onSelect: onSelect,
+                             onCustomize: { router.go(to: .navigationSettings) }, onClose: { router.showingMore = false })
     }
 
     private func label(_ d: Destination) -> String { d.label }

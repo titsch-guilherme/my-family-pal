@@ -23,14 +23,14 @@ export interface Harness {
   readonly calls: { [K in keyof FoodsGateway]: ReturnType<typeof vi.fn> };
 }
 
-export async function renderFoods(path: string, options: { readonly persona?: FakePersona; readonly state?: FakeFoodsState; readonly gateway?: Partial<FoodsGateway>; readonly now?: () => Date } = {}): Promise<Harness> {
+export async function renderFoods(path: string, options: { readonly persona?: FakePersona; readonly state?: FakeFoodsState; readonly gateway?: Partial<FoodsGateway>; readonly now?: () => Date; readonly staleTime?: number } = {}): Promise<Harness> {
   const state = options.state ?? createFakeFoodsState(options.persona);
   const fake = { ...createFakeFoodsGateway(state), ...options.gateway } as FoodsGateway;
   const calls = Object.fromEntries(Object.entries(fake).map(([k, fn]) => [k, vi.fn(fn as (...a: unknown[]) => unknown)])) as Harness['calls'];
   const gateway = calls as unknown as FoodsGateway;
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });
   const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async () => Response.json({}) });
-  runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
+  runtime.queryClient.setDefaultOptions({ queries: { retry: false, ...(options.staleTime !== undefined ? { staleTime: options.staleTime } : {}) } });
   await runtime.session.initialize();
   render(
     <WebRuntimeProvider runtime={runtime}>

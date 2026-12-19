@@ -22,8 +22,10 @@ public struct ShareRequest: Identifiable, Equatable, Sendable {
     public let name: String
     public let url: URL?
     public let inviter: String
+    /// Name of the family the invite is for: the message carries it (RF-IDF-CONVITE-002 C01, DEC-721).
+    public var family: String = ""
     public var id: String { "\(name)|\(url?.absoluteString ?? "-")" }
-    public var message: String? { url.map { T.shareMessage(inviter, $0.absoluteString) } }
+    public var message: String? { url.map { T.shareMessage(inviter, family, $0.absoluteString) } }
 }
 
 /// Estado compartilhado entre as telas do módulo: aviso rápido e a família que a pessoa acabou de deixar.
@@ -212,7 +214,11 @@ public final class FamilyDataEnvironment {
 }
 
 /// "14:32" no formato do aparelho.
-func dataTime(_ date: Date?) -> String { date.map { $0.formatted(date: .omitted, time: .shortened) } ?? "" }
+func dataTime(_ date: Date?) -> String {
+    // In the app language's format, as on the Home (18:42 in Portuguese, 6:42 PM in English).
+    let locale = Locale(identifier: T.portuguese ? "pt_BR" : "en_US")
+    return date.map { $0.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(locale)) } ?? ""
+}
 
 private func asFamilyError(_ error: Error) -> FamilyError { error as? FamilyError ?? FamilyError(.network) }
 
@@ -497,6 +503,7 @@ public final class MemberModel: FamilyActionModel {
 
     private var content: Content? { state.value }
     private var inviter: String { FamilyRules.firstName(content?.data.context.displayName ?? "") }
+    private var familyName: String { content?.data.family.name ?? "" }
 
     public func rename(_ name: String) async -> Bool {
         guard let c = content else { return false }
@@ -555,13 +562,13 @@ public final class MemberModel: FamilyActionModel {
         _ = await session.signIn()
     }
 
-    private func request(_ link: InviteLink) { share = ShareRequest(name: content?.member.displayName ?? "", url: link.url, inviter: inviter) }
+    private func request(_ link: InviteLink) { share = ShareRequest(name: content?.member.displayName ?? "", url: link.url, inviter: inviter, family: familyName) }
 
     /// Pede ao serviço o mesmo link (RF-IDF-CONVITE-006); se não vier, a folha mostra "link indisponível".
     public func shareAgain(_ invite: PendingInvite) async {
         guard let c = content else { return }
         let url = try? await useCases.gateway.getInviteShareLink(c.data.viewer.familyId, inviteId: invite.inviteId)
-        share = ShareRequest(name: c.member.displayName, url: url, inviter: inviter)
+        share = ShareRequest(name: c.member.displayName, url: url, inviter: inviter, family: familyName)
     }
 
     public func renewInvite() async {
@@ -712,7 +719,8 @@ public final class AddMemberModel: FamilyActionModel {
                                                          invitedName: clean, state: .open, expiresAt: link.expiresAt),
                                    by: viewer.memberId))
         flash.toast = T.familyAfterShare(clean)
-        return .shared(ShareRequest(name: clean, url: link.url, inviter: FamilyRules.firstName(context.displayName)))
+        return .shared(ShareRequest(name: clean, url: link.url, inviter: FamilyRules.firstName(context.displayName),
+                                    family: context.family?.name ?? ""))
     }
 }
 

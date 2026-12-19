@@ -11,7 +11,7 @@
     "TELA:ResumoTreino": "5777270d5e74a682",
     "TELA:TreinosPlano": "1d272b3235784947",
     "TEXTO:assessment.beforeCalc": "355ea6bb2368b418",
-    "TEXTO:assessment.birthDate": "c06f212a27680846",
+    "TEXTO:assessment.birthDate": "a7f195dd92244e1f",
     "TEXTO:assessment.calcAndSave": "8ccbeb1338ff28ea",
     "TEXTO:assessment.confirmBody": "84bd430abd0c676d",
     "TEXTO:assessment.confirmBodyNoEstimate": "6e11725ece947d79",
@@ -25,11 +25,11 @@
     "TEXTO:assessment.deleteTitle": "74b98413f36f943b",
     "TEXTO:assessment.dependentBanner": "68e97d31ab8d0679",
     "TEXTO:assessment.errorUnder18": "ea1ebaa71bf2f603",
-    "TEXTO:assessment.female": "9d79cf94b6b2cfe5",
+    "TEXTO:assessment.female": "564c091327ca2138",
     "TEXTO:assessment.groupLimbs": "046efda7bcbed14c",
     "TEXTO:assessment.groupTorso": "c8b745ae3e5589ff",
     "TEXTO:assessment.kindSkinfold": "25bd7b30deb60ff7",
-    "TEXTO:assessment.male": "10e032a04569b7c3",
+    "TEXTO:assessment.male": "179d7046f6c96c16",
     "TEXTO:assessment.measuresLabel": "d49f2683e4be283d",
     "TEXTO:assessment.moreMeasures": "ba173eccf19a2e95",
     "TEXTO:assessment.moreMeasuresForearmsCalves": "4f374281bc9d6112",
@@ -51,7 +51,7 @@
     "TEXTO:assessment.save": "a15426bb461fdf06",
     "TEXTO:assessment.saveAsCustom": "f724d165c702cffe",
     "TEXTO:assessment.saveAsFree": "72d1ee7a09b213ac",
-    "TEXTO:assessment.sex": "90b8a14bd8c9089c",
+    "TEXTO:assessment.sex": "708e3cac4b4dc934",
     "TEXTO:assessment.skinfold3Female": "99203bb5a95e7dff",
     "TEXTO:assessment.skinfold3Male": "cd9eb1655134fad6",
     "TEXTO:assessment.skinfoldHint": "5b2b6dcdb12f807e",
@@ -184,7 +184,7 @@
     "TEXTO:goals.deadline": "9bf8693684375fae",
     "TEXTO:goals.defaultNameMeasure": "7e4a7895bfd15734",
     "TEXTO:goals.defaultNameMeasureIncrease": "ca85dc6f9532ea88",
-    "TEXTO:goals.defaultNameReach": "329b9f8470dea66e",
+    "TEXTO:goals.defaultNameReach": "dd4527b2e9d67962",
     "TEXTO:goals.deleteBody": "24981a39a2e1a4ee",
     "TEXTO:goals.deleteConfirm": "006374c3e55d44d6",
     "TEXTO:goals.deleteSimpleBody": "85a7423f1b970679",
@@ -852,6 +852,51 @@
       "sha": "ee0a1db28",
       "de": "17882679becd5ecd",
       "para": "eb80be1ac0ca4a6a"
+    },
+    {
+      "item": "TEXTO:assessment.birthDate",
+      "classe": "mecanica",
+      "ref": "DIV-329",
+      "em": "2026-12-18T14:32:30",
+      "sha": "513fa949c",
+      "de": "c06f212a27680846",
+      "para": "a7f195dd92244e1f"
+    },
+    {
+      "item": "TEXTO:assessment.female",
+      "classe": "mecanica",
+      "ref": "DIV-329",
+      "em": "2026-12-18T14:32:30",
+      "sha": "513fa949c",
+      "de": "9d79cf94b6b2cfe5",
+      "para": "564c091327ca2138"
+    },
+    {
+      "item": "TEXTO:assessment.male",
+      "classe": "mecanica",
+      "ref": "DIV-329",
+      "em": "2026-12-18T14:32:31",
+      "sha": "513fa949c",
+      "de": "10e032a04569b7c3",
+      "para": "179d7046f6c96c16"
+    },
+    {
+      "item": "TEXTO:assessment.sex",
+      "classe": "mecanica",
+      "ref": "DIV-329",
+      "em": "2026-12-18T14:32:31",
+      "sha": "513fa949c",
+      "de": "90b8a14bd8c9089c",
+      "para": "708e3cac4b4dc934"
+    },
+    {
+      "item": "TEXTO:goals.defaultNameReach",
+      "classe": "mecanica",
+      "ref": "DIV-329",
+      "em": "2026-12-18T14:32:32",
+      "sha": "513fa949c",
+      "de": "329b9f8470dea66e",
+      "para": "dd4527b2e9d67962"
     }
   ]
 }

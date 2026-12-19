@@ -2282,10 +2282,11 @@
       }
     },
     "share.message": {
-      "en-US": "{inviter} invited you to their family on My Family Pal. Tap to join: {link}",
-      "pt-BR": "{inviter} convidou você para a família no My Family Pal. Toque para entrar: {link}",
+      "en-US": "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}",
+      "pt-BR": "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}",
       "parametros": [
         "inviter",
+        "family",
         "link"
       ],
       "destinos": [
@@ -3134,8 +3135,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
-      ],
+        "web:family",
+        "web:account", "android:account"],
       "nota": "Título da última seção do perfil, com as ações que apagam ou tiram o acesso (RN-IDF-MEMBRO-014, r27)."
     },
     "adult.leaveNote": {
@@ -3171,8 +3172,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
-      ]
+        "web:family",
+        "web:account", "android:account"]
     },
     "adult.deleteNoteFamily": {
       "en-US": "Deletes your account, your data and the family. This can't be undone.",
@@ -3202,8 +3203,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
-      ]
+        "web:family",
+        "web:account", "android:account"]
     },
     "preferences.entryMeta": {
       "en-US": "Language, units, and navigation",
@@ -3220,8 +3221,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
-      ]
+        "web:family",
+        "web:account", "android:account"]
     },
     "preferences.subtitle": {
       "en-US": "These apply to you, on all your devices.",
@@ -7156,6 +7157,17 @@
         "ios:foods",
         "web:foods"
       ]
+    },
+    "targets.fromWeightGoal": {
+      "en-US": "Your weight goal: “{goal}”.",
+      "pt-BR": "Seu objetivo de peso: “{goal}”.",
+      "parametros": [
+        "goal"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Calcular meta com o objetivo de peso ativo (RF-ALI-MACRO-010 C03, DIV-232): mostra o alvo que veio da saúde; goal como em goals.defaultNameReach."
     },
     "targets.definedByPercentSuggested": {
       "en-US": "Set by calories and %. Suggested on {date} from the goal “{goal}”.",
@@ -16692,6 +16704,7 @@
       "destinos": [
         "android:goals",
         "ios:goals",
+        "web:foods",
         "web:goals"
       ],
       "nota": "Nome sugerido para objetivo de peso. Valor já formatado com a unidade de exibição (kg ou lb; cm ou in), a partir do valor em SI (ART-MEDIDAS, PQ-147)."
@@ -17935,6 +17948,7 @@
       "destinos": [
         "android:goals",
         "ios:goals",
+        "web:foods",
         "web:goals"
       ]
     },
@@ -17944,6 +17958,7 @@
       "destinos": [
         "android:goals",
         "ios:goals",
+        "web:foods",
         "web:goals"
       ]
     },
@@ -17953,6 +17968,7 @@
       "destinos": [
         "android:goals",
         "ios:goals",
+        "web:foods",
         "web:goals"
       ]
     },
@@ -17962,6 +17978,7 @@
       "destinos": [
         "android:goals",
         "ios:goals",
+        "web:foods",
         "web:goals"
       ]
     },
@@ -19397,14 +19414,24 @@
       "pt-BR": "Descartar o que você mudou?",
       "destinos": [
         "android:app",
+        "ios:app",
         "web:shell"
       ]
+    },
+    "keyboard.next": {
+      "en-US": "Next",
+      "pt-BR": "Próximo",
+      "destinos": [
+        "ios:app"
+      ],
+      "nota": "Barra sobre o teclado numérico do iPhone (RN-APP-TELA-008, DEC-632)."
     },
     "sheet.keepEditing": {
       "en-US": "Keep editing",
       "pt-BR": "Continuar editando",
       "destinos": [
         "android:app",
+        "ios:app",
         "web:shell"
       ]
     },
@@ -19413,6 +19440,7 @@
       "pt-BR": "Descartar",
       "destinos": [
         "android:app",
+        "ios:app",
         "web:shell"
       ]
     },
@@ -19775,6 +19803,133 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts"
+      ]
+    },
+    "targets.currentWeightField": {
+      "en-US": "Current weight (kg)",
+      "pt-BR": "Peso atual (kg)",
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "targets.currentWeightHint": {
+      "en-US": "Becomes a weight record in the health area.",
+      "pt-BR": "Vira um registro de peso na área de saúde.",
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "targets.targetWeightField": {
+      "en-US": "Target weight (kg)",
+      "pt-BR": "Peso alvo (kg)",
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "targets.targetWeightHint": {
+      "en-US": "Creates the weight goal in the health area.",
+      "pt-BR": "Cria o objetivo de peso na área de saúde.",
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "targets.paceOption": {
+      "en-US": "{percent}% of body weight · {kg} kg",
+      "pt-BR": "{percent}% do peso · {kg} kg",
+      "parametros": [
+        "percent",
+        "kg"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "targets.restingKcalField": {
+      "en-US": "Resting energy (kcal a day)",
+      "pt-BR": "Gasto em repouso (kcal por dia)",
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "targets.profileForCalculation": {
+      "en-US": "To calculate from the profile, the app needs height, sex and date of birth. What you enter here is kept in your health profile.",
+      "pt-BR": "Para a conta pelo perfil, o app precisa de altura, sexo e data de nascimento. O que você informar aqui fica no seu perfil de saúde.",
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "targets.heightField": {
+      "en-US": "Height (cm)",
+      "pt-BR": "Altura (cm)",
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "targets.missingProfile": {
+      "en-US": "Without this information, the calculation isn't done. You can still set the target by hand.",
+      "pt-BR": "Sem esses dados, o cálculo não é feito. A meta manual continua disponível.",
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "targets.estimateMaintain": {
+      "en-US": "Estimated energy use {total} kcal a day ({resting} at rest × {factor}, {level})",
+      "pt-BR": "Gasto estimado {total} kcal por dia ({resting} em repouso × {factor}, {level})",
+      "parametros": [
+        "total",
+        "resting",
+        "factor",
+        "level"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "targets.estimateGain": {
+      "en-US": "Estimated energy use {total} kcal a day ({resting} at rest × {factor}, {level}), plus {surplus} kcal for the pace ({pace}% of {weight} kg = {kgPerWeek} kg a week)",
+      "pt-BR": "Gasto estimado {total} kcal por dia ({resting} em repouso × {factor}, {level}), mais {surplus} kcal pelo ritmo ({pace}% de {weight} kg = {kgPerWeek} kg por semana)",
+      "parametros": [
+        "total",
+        "resting",
+        "factor",
+        "level",
+        "surplus",
+        "pace",
+        "weight",
+        "kgPerWeek"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "targets.floorApplied": {
+      "en-US": "The app doesn't suggest less than {floor} kcal a day. A slower pace keeps the calculation above this floor.",
+      "pt-BR": "O app não sugere menos que {floor} kcal por dia. Com um ritmo menor, a conta fica acima desse piso.",
+      "parametros": [
+        "floor"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "targets.targetNotBelow": {
+      "en-US": "To lose weight, the target must be below your current weight ({weight} kg).",
+      "pt-BR": "Para perder peso, o alvo precisa ser menor que o peso atual ({weight} kg).",
+      "parametros": [
+        "weight"
+      ],
+      "destinos": [
+        "web:foods"
+      ]
+    },
+    "targets.targetNotAbove": {
+      "en-US": "To gain weight, the target must be above your current weight ({weight} kg).",
+      "pt-BR": "Para ganhar peso, o alvo precisa ser maior que o peso atual ({weight} kg).",
+      "parametros": [
+        "weight"
+      ],
+      "destinos": [
+        "web:foods"
       ]
     }
   }

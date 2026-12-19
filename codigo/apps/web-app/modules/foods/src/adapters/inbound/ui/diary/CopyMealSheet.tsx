@@ -37,7 +37,12 @@ export function CopyMealSheet(props: { readonly familyId: string; readonly membe
     const result = await action.run(() => gateway.copyDiaryMeal(familyId, { memberId, fromDate, fromMeal, toDate, toMeal }));
     if (!result) return;
     onClose();
-    snackbar({ text: t.diary.copiedCount(String(result.entryIds.length), lower(mealName(toMeal))) });
+    // "Desfazer" takes the copied items out again (prototype Diario `copiado`, like the undo of RF-ALI-DIARIO-008).
+    const ids = result.entryIds;
+    snackbar({
+      text: t.diary.copiedCount(String(ids.length), lower(mealName(toMeal))),
+      action: { label: t.nutrition.undo, onAction: () => void action.run(() => Promise.all(ids.map((id) => gateway.deleteDiaryEntry(familyId, id)))) },
+    });
   };
   const title = toDate === today ? t.diary.copyToTitle(lower(mealName(toMeal))) : `${t.diary.copyMealFromOtherDay} · ${mealName(toMeal)}`;
 

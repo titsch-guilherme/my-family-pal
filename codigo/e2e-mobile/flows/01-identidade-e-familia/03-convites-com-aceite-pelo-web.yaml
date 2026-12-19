@@ -344,6 +344,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Remover Rui da família\\?"
     timeout: 10000
+- assertVisible: "Os dados pessoais de Rui \\(metas, objetivos, progresso, treinos\\) deixam a família\\."
+- assertVisible: "As receitas que Rui criou continuam na família\\."
 - assertVisible: "Rui perde o acesso agora, em todos os dispositivos e no assistente."
 - takeScreenshot: ${PLAT}-e2e-03-remover-adulto
 - tapOn:
@@ -391,6 +393,8 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Remover Rui da família\\?"
     timeout: 10000
+- assertVisible: "Os dados pessoais de Rui \\(metas, objetivos, progresso, treinos\\) deixam a família\\."
+- assertVisible: "As receitas que Rui criou continuam na família\\."
 - tapOn:
     text: "Remover da família"
     below: "Rui perde o acesso agora, em todos os dispositivos e no assistente."
@@ -405,6 +409,18 @@ onFlowComplete:
     env:
       NOME: "Rui"
 - evalScript: ${output.linkRui3 = output.link}
+
+# Rui entra no app removido: volta a "Criar família" e vê de qual família saiu. Depois aceita o novo convite.
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Ana Teste"
+      EMAIL: ${output.rui.email}
+      SENHA: ${output.rui.senha}
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- assertVisible: "Você não faz mais parte da família Família de Ana."
 - runFlow:
     file: ../../subflows/aceitar-convite-no-safari.yaml
     env:
@@ -412,12 +428,8 @@ onFlowComplete:
       BOTAO: "Aceitar convite"
 
 # Rui, de novo na família, sai sozinho.
-- runFlow:
-    file: ../../subflows/trocar-de-conta.yaml
-    env:
-      DE: "Ana Teste"
-      EMAIL: ${output.rui.email}
-      SENHA: ${output.rui.senha}
+- launchApp:
+    appId: ${APP_ID}
 - runFlow:
     file: ../../subflows/abrir-proprio-perfil.yaml
     env:

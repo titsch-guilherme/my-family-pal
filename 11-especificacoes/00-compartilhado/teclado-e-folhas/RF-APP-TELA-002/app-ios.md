@@ -133,7 +133,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 |---|---|---|---|
 | `tela-folha` | TecladoEFolhas `folha` | compact | — |
 | `tela-folha-arrastando` | TecladoEFolhas `folhaArrastando` | compact | — |
-| `tela-folha-teclado` | TecladoEFolhas `folhaTeclado` | compact | — |
+| `tela-folha-teclado` | TecladoEFolhas `folhaTeclado` | compact | só evidência, sem nota |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 

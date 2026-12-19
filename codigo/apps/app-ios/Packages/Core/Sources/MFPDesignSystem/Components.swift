@@ -17,12 +17,24 @@ public enum MfpButtonSize: Sendable {
     var paddingX: CGFloat { switch self { case .small: 16; case .medium: 22; case .large: 26 } }
 }
 
+extension EnvironmentValues {
+    /// The button looks disabled and still answers the tap, to say why it is not available (RF-APP-DADOS-004 C01).
+    @Entry var mfpUnavailable = false
+}
+
+extension View {
+    /// Draws the buttons inside as disabled while keeping the tap, which explains why (RF-APP-DADOS-004 C01).
+    public func mfpUnavailable(_ unavailable: Bool) -> some View { environment(\.mfpUnavailable, unavailable) }
+}
+
 /// Estilo de botão em cápsula. Desativado: `bg-subtle`, `text-disabled` e borda tracejada (a cor nunca é o único sinal).
 public struct MfpButtonStyle: ButtonStyle {
     let variant: MfpButtonVariant
     let size: MfpButtonSize
     let fullWidth: Bool
-    @Environment(\.isEnabled) private var enabled
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.mfpUnavailable) private var unavailable
+    private var enabled: Bool { isEnabled && !unavailable }
 
     public init(_ variant: MfpButtonVariant = .primary, large: Bool = false, size: MfpButtonSize? = nil, fullWidth: Bool = true) {
         self.variant = variant; self.size = size ?? (large ? .large : .medium); self.fullWidth = fullWidth
@@ -144,8 +156,8 @@ public struct MfpButton: View {
 // MARK: - Card
 
 /// Variantes do cartão: contorno (padrão), preenchido, elevado (`bg-surface-raised`, sombra só no claro) e marca
-/// (cantos de 28 pt, 20 pt de respiro).
-public enum MfpCardVariant: Sendable { case outlined, filled, elevated, brand }
+/// (cantos de 28 pt, 20 pt de respiro) e perigo (`mfp-card--danger`, a zona de perigo: borda `danger-fg` a 45%).
+public enum MfpCardVariant: Sendable { case outlined, filled, elevated, brand, danger }
 
 struct MfpCardModifier: ViewModifier {
     let variant: MfpCardVariant
@@ -154,7 +166,7 @@ struct MfpCardModifier: ViewModifier {
     func body(content: Content) -> some View {
         let radius = variant == .brand ? MfpRadius.xl : MfpRadius.lg
         let bg: Color = switch variant {
-        case .outlined: MfpColor.bgSurface
+        case .outlined, .danger: MfpColor.bgSurface
         case .elevated: MfpColor.bgSurfaceRaised
         case .filled: MfpColor.bgSubtle
         case .brand: MfpColor.bgBrand
@@ -170,7 +182,10 @@ struct MfpCardModifier: ViewModifier {
                 RoundedRectangle(cornerRadius: radius).fill(bg)
                     .shadow(color: variant == .elevated && scheme == .light ? .black.opacity(0.08) : .clear, radius: 6, y: 2)
             }
-            .overlay { if variant == .outlined { RoundedRectangle(cornerRadius: radius).strokeBorder(MfpColor.borderDefault) } }
+            .overlay {
+                if variant == .outlined { RoundedRectangle(cornerRadius: radius).strokeBorder(MfpColor.borderDefault) }
+                if variant == .danger { RoundedRectangle(cornerRadius: radius).strokeBorder(MfpColor.dangerFg.opacity(0.45)) }
+            }
     }
 }
 
@@ -209,6 +224,50 @@ public struct MfpCardHeader: View {
     }
 }
 
+/// One action of the danger zone: the button and the line saying what it deletes or takes away.
+public struct MfpDangerAction: Identifiable {
+    public let id: String
+    let label: String
+    let note: String
+    let busy: Bool
+    let action: () -> Void
+    public init(_ id: String, label: String, note: String, busy: Bool = false, action: @escaping () -> Void) {
+        self.id = id; self.label = label; self.note = note; self.busy = busy; self.action = action
+    }
+}
+
+/// Danger zone (Card `mfp-card--danger`, RN-IDF-MEMBRO-014): the last section of a screen, only with the actions that
+/// delete data or take access away, each with a line saying what it deletes. Nothing is drawn without actions.
+public struct MfpDangerZone: View {
+    let title: String
+    let actions: [MfpDangerAction]
+    public init(_ title: String, actions: [MfpDangerAction]) { self.title = title; self.actions = actions }
+
+    public var body: some View {
+        if !actions.isEmpty {
+            // mfp-card__overline (700 12/1.3, 0.06 em, danger-fg); each item 16 below (8 between button and note), the next
+            // one after a 1 pt border-default line and 16 more.
+            VStack(alignment: .leading, spacing: 0) {
+                Text(title.uppercased()).font(MfpFont.badge).tracking(0.72).foregroundStyle(MfpColor.dangerFg)
+                    .mfpLineHeight(1.3, size: 12).accessibilityAddTraits(.isHeader)
+                ForEach(Array(actions.enumerated()), id: \.element.id) { index, item in
+                    VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                        MfpButton(item.label, variant: .danger, busy: item.busy, action: item.action)
+                        Text(item.note).font(MfpFont.sans(12, .caption, .regular)).foregroundStyle(MfpColor.textSecondary)
+                            .mfpLineHeight(1.45, size: 12).fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(.top, index > 0 ? MfpSpace.s4 : 0)
+                    .overlay(alignment: .top) { if index > 0 { MfpListDivider() } }
+                    .padding(.top, MfpSpace.s4)
+                }
+            }
+            .mfpCard(.danger)
+            .environment(\.mfpInlineButtons, false)
+            .accessibilityElement(children: .contain)
+        }
+    }
+}
+
 // MARK: - IconButton
 
 /// Variantes do botão só com ícone (44 pt; 48 pt no grande). O rótulo acessível é obrigatório.
@@ -217,7 +276,9 @@ public enum MfpIconButtonVariant: Sendable { case standard, outline, tonal, fill
 public struct MfpIconButtonStyle: ButtonStyle {
     let variant: MfpIconButtonVariant
     let large: Bool
-    @Environment(\.isEnabled) private var enabled
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.mfpUnavailable) private var unavailable
+    private var enabled: Bool { isEnabled && !unavailable }
 
     public init(_ variant: MfpIconButtonVariant = .standard, large: Bool = false) { self.variant = variant; self.large = large }
 

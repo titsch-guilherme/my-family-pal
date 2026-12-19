@@ -3,7 +3,7 @@ id: REV-ALI-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/02-alimentacao/estado.json]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # Correções mecânicas — 02-alimentacao
@@ -58,3 +58,12 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-18 | Tela alimentacao/Diario | DIV-320, DIV-323 | DEC-003: vale a regra RN-ALI-DIARIO-002 e os RFs RF-ALI-DIARIO-007 C01 e RF-ALI-DIARIO-011 C03 | Diario: lia com as cinco refeições e calorias rápidas pela descrição; estado liaPropria | `3be37d64` → `9ec41da8` |
 | 2026-12-18 | Tela alimentacao/Alimentos | DIV-323 | DEC-003: vale o RF aprovado (RF-ALI-RESTRICAO-005 C03) | Alimentos: estado detalheSemAlergenos | `4e620010` → `97108a75` |
 | 2026-12-18 | Tela alimentacao/Alimentos | DIV-324 | DEC-003: vale o requisito aprovado | Alimentos ganha o estado criarErro (proteína em branco com erro), do RF-ALI-ALIMENTO-005 C02 | `97108a75` → `3b040308` |
+| 2026-12-18 | Tela alimentacao/Diario | DIV-325 | DEC-003: vale o requisito aprovado | Diário: aviso e refeições no acima, fechar no mais ações, dia vazio; Meta nutricional: formulário em gramas da dependente | `9ec41da8` → `09765486` |
+| 2026-12-18 | Tela alimentacao/MetaNutricional | DIV-325 | DEC-003: vale o requisito aprovado | Diário: aviso e refeições no acima, fechar no mais ações, dia vazio; Meta nutricional: formulário em gramas da dependente | `1ff9a105` → `709ba323` |
+| 2026-12-18 | Tela alimentacao/Diario | DIV-328 | DEC-003: vale o requisito aprovado | Alinhamento ao RF, aos dados de exemplo e aos componentes aprovados (DIV-328) | `09765486` → `4f03bd4a` |
+| 2026-12-18 | Tela alimentacao/MetaNutricional | DIV-327, DIV-328 | DEC-003: vale o requisito aprovado | Alinhamento ao RF, aos dados de exemplo e aos componentes aprovados (DIV-327,DIV-328) | `709ba323` → `1011dd1d` |
+| 2026-12-18 | Tela alimentacao/Alimentos | DIV-313, DIV-328 | DEC-003: vale o requisito aprovado | Alinhamento ao RF, aos dados de exemplo e aos componentes aprovados (DIV-313,DIV-328) | `3b040308` → `63c41b70` |
+| 2026-12-18 | Tela alimentacao/MetaNutricional | DIV-327, DIV-328 | DEC-003: vale o requisito aprovado | Volta o estado remover como era; a navegação dele fica com a meta sugerida | `1011dd1d` → `38dbbf3a` |
+| 2026-12-18 | Tela alimentacao/MetaNutricional | DIV-232 | DEC-003: vale o requisito aprovado | Calcular meta com o objetivo de peso ativo mostra o alvo dele, como pede o RF-ALI-MACRO-010 C03 (DIV-232) | `38dbbf3a` → `f3dfdd7e` |
+| 2026-12-19 | Tela alimentacao/Cardapio | DIV-330 | DEC-003: o componente SetupGuide foi aprovado na r18 | README do Cardapio sem o '(em revisão)' do SetupGuide | `f3920b39` → `e6a7eb4c` |
+| 2026-12-19 | Tela alimentacao/MetaNutricional | DIV-232 | DEC-003: vale o requisito aprovado (nota do objetivo de peso, PR 352) | MetaNutricional com a nota do objetivo de peso do PR 352, trazida da main | `91d94e9f` → `68648dd9` |
