@@ -69,6 +69,7 @@ export function createSuggestionQueries(views: DirectoryStore & HealthStore, clo
         currentWeightKg: currentWeight(health)?.kg ?? null,
         targetWeightKg: goal?.targetKg ?? null,
         hasWeightGoal: goal !== undefined,
+        weightGoalTitle: goal?.title ?? null,
         activityLevel: activityOf(profile?.activityLevel),
         restingKcal: profile?.restingEnergyKcal ?? null,
       };

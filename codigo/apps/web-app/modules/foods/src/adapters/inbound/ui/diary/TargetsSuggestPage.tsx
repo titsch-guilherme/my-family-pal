@@ -195,7 +195,7 @@ export function TargetsSuggestPage() {
         </fieldset>
         {/* RF-ALI-MACRO-010 C03 (DIV-232): with the weight goal of the health area, its target is on the screen. */}
         {g !== 'maintain' && prefill.hasWeightGoal && prefill.targetWeightKg != null ? (
-          <p className="mfp-nutri-note">{t.targets.fromWeightGoal(t.goals.defaultNameReach(`${num(prefill.targetWeightKg, 1)} kg`))}</p>
+          <p className="mfp-nutri-note">{t.targets.fromWeightGoal(prefill.weightGoalTitle ?? t.goals.defaultNameReach(`${num(prefill.targetWeightKg, 1)} kg`))}</p>
         ) : null}
         {/* RN-ALI-MACRO-014: the weight and the target come from the health area; asked only when it has none. */}
         {prefill.currentWeightKg === null ? (

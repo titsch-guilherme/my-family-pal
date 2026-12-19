@@ -453,6 +453,7 @@ export function fakeDiaryMethods(
         currentWeightKg: current,
         targetWeightKg: h?.goalTargetKg ?? null,
         hasWeightGoal: h?.goalTargetKg != null,
+        weightGoalTitle: h?.goalTargetKg != null ? (h.goalTitle ?? null) : null,
         activityLevel: h?.profile.activityLevel ?? null,
         restingKcal: h?.profile.restingKcal ?? null,
       } as const;
@@ -469,7 +470,10 @@ export function fakeDiaryMethods(
       h.profile = { ...h.profile, ...(p.sex ? { sex: p.sex } : {}), ...(p.birthDate ? { birthDate: p.birthDate } : {}), ...(p.heightCm ? { heightCm: p.heightCm } : {}), ...(p.activityLevel ? { activityLevel: p.activityLevel } : {}), ...(p.restingEnergyKcal ? { restingKcal: p.restingEnergyKcal } : {}) };
       const weight = writes.weightGoal?.initialKg ?? writes.weightKg;
       if (weight !== undefined) h.weights.push({ date: today, createdAt: `${today}T16:09:00-03:00`, kg: weight });
-      if (writes.weightGoal) h.goalTargetKg = writes.weightGoal.targetKg;
+      if (writes.weightGoal) {
+        h.goalTargetKg = writes.weightGoal.targetKg;
+        h.goalTitle = writes.weightGoal.title;
+      }
     },
     async deleteMemberMacroTargets(_familyId, memberId) {
       await wait();

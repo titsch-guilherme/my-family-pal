@@ -26,6 +26,8 @@ export interface WeightGoalCopy {
   readonly goalId: string;
   readonly status: string;
   readonly targetKg: number;
+  /** The name the member gave the goal; null for the default name (DEC-746). Older events carry none. */
+  readonly title?: string | null;
   readonly at: string;
 }
 
@@ -106,7 +108,8 @@ export function applyHealthEvent(current: MemberHealth, name: string, data: Data
       const known = current.goals.find((g) => g.goalId === goalId);
       if (known && known.at > at) return 'unchanged';
       const status = str(data, 'status') ?? known?.status ?? 'active';
-      return { ...current, goals: [...current.goals.filter((g) => g.goalId !== goalId), { goalId, status, targetKg, at }] };
+      const title = 'title' in data ? strOrNull(data, 'title') : (known?.title ?? null);
+      return { ...current, goals: [...current.goals.filter((g) => g.goalId !== goalId), { goalId, status, targetKg, title, at }] };
     }
     case 'GoalDeleted': {
       const goalId = str(data, 'goalId');

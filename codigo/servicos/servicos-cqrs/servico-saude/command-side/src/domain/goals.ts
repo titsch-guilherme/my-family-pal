@@ -211,7 +211,7 @@ export const createGoal = (work: Work, directory: FamilyDirectory, actor: Direct
   work.put(goal);
   work.emit(
     'GoalCreated',
-    { goalId, memberId: input.memberId, type: input.type, measureId: target.measureId, createdAt: goal.createdAt, targetBodyWeightKg: bodyWeightKg(directory, input.memberId, target.measureId, goal.targetValue) },
+    { goalId, memberId: input.memberId, type: input.type, measureId: target.measureId, createdAt: goal.createdAt, targetBodyWeightKg: bodyWeightKg(directory, input.memberId, target.measureId, goal.targetValue), title: goal.title },
     input.memberId,
     goalId,
   );
@@ -256,7 +256,7 @@ export const updateGoal = (work: Work, directory: FamilyDirectory, actor: Direct
     statusChangedAt: status !== goal.status ? work.now : statusChangedAtOf(goal),
   };
   work.put(next);
-  work.emit('GoalUpdated', { goalId, memberId: goal.memberId, status: next.status, statusChangedAt: statusChangedAtOf(next), targetBodyWeightKg: bodyWeightKg(directory, goal.memberId, next.measureId, next.targetValue) }, goal.memberId, goalId);
+  work.emit('GoalUpdated', { goalId, memberId: goal.memberId, status: next.status, statusChangedAt: statusChangedAtOf(next), targetBodyWeightKg: bodyWeightKg(directory, goal.memberId, next.measureId, next.targetValue), title: next.title }, goal.memberId, goalId);
   const current = currentEntry(next, work.all('ENTRY', goal.memberId));
   return { goalId, status: next.status, targetReached: current ? targetReached(next, current.value) : false };
 };
@@ -363,7 +363,7 @@ export const updateEntry = (work: Work, directory: FamilyDirectory, actor: Direc
       if (goal.targetValue === value) throw invalid('target-equals-initial', 'O alvo precisa ser diferente do valor inicial.', '/value');
       const next: Goal = { ...goal, initialValue: value, updatedAt: work.now };
       work.put(next);
-      work.emit('GoalUpdated', { goalId: goal.id, memberId: goal.memberId, status: next.status, statusChangedAt: statusChangedAtOf(next), targetBodyWeightKg: bodyWeightKg(directory, goal.memberId, next.measureId, next.targetValue) }, goal.memberId, goal.id);
+      work.emit('GoalUpdated', { goalId: goal.id, memberId: goal.memberId, status: next.status, statusChangedAt: statusChangedAtOf(next), targetBodyWeightKg: bodyWeightKg(directory, goal.memberId, next.measureId, next.targetValue), title: next.title }, goal.memberId, goal.id);
     }
   }
   // Author and creation instant stay (RN-SAU-PROGRESSO-006); only the editor and the edit instant change.

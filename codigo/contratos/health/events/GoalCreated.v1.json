@@ -62,6 +62,19 @@
         }
       ],
       "description": "Alvo em kg de um objetivo de peso corporal de um adulto. DEC-744: só adultos; o serviço de alimentação usa na meta sugerida (RN-ALI-MACRO-014). Fora disso, null."
+    },
+    "title": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Nome que o membro deu ao objetivo; null quando ele usa o nome padrão, que os apps montam. Opcional: eventos anteriores não têm o campo (DEC-746)."
     }
   },
   "required": [
