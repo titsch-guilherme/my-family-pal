@@ -223,6 +223,9 @@ onFlowComplete:
 
 # Sem sexo e data de nascimento no perfil, o app pergunta os dois e explica; respondidos, a estimativa sai como
 # "estimado", com as três dobras registradas hoje (PROGRESSO-007 C01, PROGRESSO-008 C01, C02 e C05).
+- scrollUntilVisible:
+    element: "Coxa, mm"
+    direction: DOWN
 - tapOn: "Coxa, mm"
 - inputText: "15,0"
 - runFlow: ../../subflows/fechar-teclado.yaml
@@ -308,6 +311,9 @@ onFlowComplete:
 - inputText: "10"
 - tapOn: "Abdominal, mm"
 - inputText: "20"
+- scrollUntilVisible:
+    element: "Coxa, mm"
+    direction: DOWN
 - tapOn: "Coxa, mm"
 - inputText: "14"
 - runFlow: ../../subflows/fechar-teclado.yaml
@@ -367,6 +373,9 @@ onFlowComplete:
 - inputText: "10"
 - tapOn: "Abdominal, mm"
 - inputText: "20"
+- scrollUntilVisible:
+    element: "Coxa, mm"
+    direction: DOWN
 - tapOn: "Coxa, mm"
 - inputText: "14"
 - runFlow: ../../subflows/fechar-teclado.yaml
@@ -578,6 +587,9 @@ onFlowComplete:
       - inputText: "8"
       - tapOn: "Abdominal, mm"
       - inputText: "8"
+      - scrollUntilVisible:
+          element: "Coxa, mm"
+          direction: DOWN
       - tapOn: "Coxa, mm"
       - inputText: "8"
       - runFlow: ../../subflows/fechar-teclado.yaml
