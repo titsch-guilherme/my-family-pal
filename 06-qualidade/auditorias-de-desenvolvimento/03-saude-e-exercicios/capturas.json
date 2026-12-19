@@ -21080,9 +21080,9 @@
       "tema": "claro",
       "descricao": "Descanso automático com ±15 s e recorde",
       "roteiro": "execucao-treino-descanso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3710: servidor desta worktree (pid 44688)",
-      "sha": "a62ada3a4",
-      "capturado_em": "2026-12-18T19:50:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 36473)",
+      "sha": "077f52650",
+      "capturado_em": "2026-12-19T07:54:09",
       "origem": "playwright"
     },
     {
@@ -21206,9 +21206,9 @@
       "tema": "claro",
       "descricao": "Histórico do exercício sem sair",
       "roteiro": "execucao-treino-historico",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3710: servidor desta worktree (pid 44688)",
-      "sha": "a62ada3a4",
-      "capturado_em": "2026-12-18T19:51:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 36473)",
+      "sha": "077f52650",
+      "capturado_em": "2026-12-19T07:54:13",
       "origem": "playwright"
     },
     {
@@ -21496,9 +21496,9 @@
       "tema": "claro",
       "descricao": "Primeira vez do exercício: nenhuma série recebe \"Recorde\"",
       "roteiro": "execucao-treino-primeira-vez",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3710: servidor desta worktree (pid 44688)",
-      "sha": "a62ada3a4",
-      "capturado_em": "2026-12-18T19:50:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 36473)",
+      "sha": "077f52650",
+      "capturado_em": "2026-12-19T07:54:11",
       "origem": "playwright"
     },
     {
@@ -23806,9 +23806,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3710: servidor desta worktree (pid 44688)",
-      "sha": "a62ada3a4",
-      "capturado_em": "2026-12-18T19:51:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 36473)",
+      "sha": "077f52650",
+      "capturado_em": "2026-12-19T07:54:16",
       "origem": "playwright"
     },
     {
@@ -23864,9 +23864,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3710: servidor desta worktree (pid 44688)",
-      "sha": "a62ada3a4",
-      "capturado_em": "2026-12-18T19:51:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 36473)",
+      "sha": "077f52650",
+      "capturado_em": "2026-12-19T07:54:20",
       "origem": "playwright"
     },
     {
@@ -23922,9 +23922,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3710: servidor desta worktree (pid 44688)",
-      "sha": "a62ada3a4",
-      "capturado_em": "2026-12-18T19:51:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 36473)",
+      "sha": "077f52650",
+      "capturado_em": "2026-12-19T07:54:22",
       "origem": "playwright"
     },
     {
@@ -23980,9 +23980,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3710: servidor desta worktree (pid 44688)",
-      "sha": "a62ada3a4",
-      "capturado_em": "2026-12-18T19:51:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 36473)",
+      "sha": "077f52650",
+      "capturado_em": "2026-12-19T07:54:18",
       "origem": "playwright"
     },
     {
@@ -25186,5 +25186,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-18T22:50:00"
+  "atualizado": "2026-12-19T07:54:22"
 }
