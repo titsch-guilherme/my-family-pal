@@ -15,6 +15,8 @@ public struct TrainingView: View {
     @State private var editName: String
     @State private var planName: String
     @State private var planWeekly = false
+    /// Arrastar os exercícios do dia (RF-SAU-TREINO-012 C01).
+    @State private var order = DragOrder()
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     public init(model: TrainingModel, sectionNav: AnyView, editing: String? = nil, draftPlanName: String = "", onBack: @escaping () -> Void = {},
@@ -512,14 +514,7 @@ public struct TrainingView: View {
                         .buttonStyle(.mfpIcon(.outline))
                         .accessibilityLabel(T.workoutsWorkoutActions)
                 }
-                VStack(spacing: 0) {
-                    ForEach(Array(WorkoutRules.blocks(w.items).enumerated()), id: \.offset) { _, block in
-                        switch block {
-                        case .single(let item): exerciseRow(item, handle: true)
-                        case .superset(let id, let group): superset(id, group)
-                        }
-                    }
-                }
+                dayExercises(w)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(T.workoutsDayExercises)
                 Button { onOpenLibrary(.addToDay(position: day.position)) } label: {
@@ -530,11 +525,53 @@ public struct TrainingView: View {
         }
     }
 
+    /// Os exercícios do dia. Durante o arrasto, a lista já mostra a ordem nova (TreinosPlano · arrastar, DEC-642); o
+    /// superset inteiro se move por qualquer uma das alças (RF-SAU-TREINO-012 C01, C03).
+    private func dayExercises(_ w: Workout) -> some View {
+        let blocks = WorkoutRules.blocks(w.items)
+        let count = blocks.count
+        let move: (Int, Int) -> Void = { from, to in Task { await model.moveBlock(from: from, to: to) } }
+        return VStack(spacing: 0) {
+            ForEach(order.preview(count), id: \.self) { i in
+                let lifted = order.isDragging(i)
+                Group {
+                    switch blocks[i] {
+                    case .single(let item):
+                        if lifted {
+                            // tp-drop: o tracejado do lugar novo, com a linha solta por cima.
+                            Color.clear.frame(height: 73).dropSlot()
+                                .overlay(alignment: .topLeading) { exerciseRow(item, handle: true, lifted: true).liftedRow() }
+                                .zIndex(1)
+                        } else {
+                            exerciseRow(item, handle: true, drag: count > 1 ? (i, count, move) : nil)
+                        }
+                    case .superset(let id, let group):
+                        // O superset não tem alça no protótipo (`.tp-ss .tp-ex__item`): move-se depois de tocar e segurar.
+                        superset(id, group)
+                    }
+                }
+                .modifier(DragItemModifier(order: order, index: i, count: count, enabled: count > 1, onMove: move))
+            }
+        }
+        .coordinateSpace(.named(DragOrder.space))
+        .animation(.easeOut(duration: 0.15), value: order.preview(count))
+    }
+
     private func art(_ e: Exercise) -> some View { LibraryView.art(e, size: 52, icon: 28) }
 
-    private func exerciseRow(_ item: WorkoutItem, handle: Bool) -> some View {
+    private func exerciseRow(_ item: WorkoutItem, handle: Bool, lifted: Bool = false, drag: (Int, Int, (Int, Int) -> Void)? = nil) -> some View {
         HStack(spacing: 10) {
-            if handle { MfpStrokeIcon(HealthGlyph.handle, size: 20).foregroundStyle(MfpColor.textDisabled) }
+            if handle || drag != nil {
+                let icon = MfpStrokeIcon(HealthGlyph.handle, size: 20)
+                    .foregroundStyle(lifted ? MfpColor.actionPrimaryBg : MfpColor.textDisabled)
+                    .frame(width: 28, height: 44).contentShape(Rectangle())
+                if let drag {
+                    icon.dragHandle(order, index: drag.0, count: drag.1, onMove: drag.2)
+                        .accessibilityHidden(true)
+                } else {
+                    icon.accessibilityHidden(true)
+                }
+            }
             art(item.exercise)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.exercise.name(Fmt.language)).font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary)
@@ -910,5 +947,18 @@ private struct SetTargetField: View {
             .accessibilityLabel(label)
             .mfpKeptInView(focused)
             .mfpAdvances($focused, numeric: true)
+    }
+}
+
+/// A linha (ou o superset) que segue a posição e começa o arrasto depois de tocar e segurar; sem efeito com um bloco só.
+private struct DragItemModifier: ViewModifier {
+    let order: DragOrder
+    let index: Int
+    let count: Int
+    let enabled: Bool
+    let onMove: (Int, Int) -> Void
+
+    func body(content: Content) -> some View {
+        if enabled { content.dragItem(order, index: index, count: count, onMove: onMove) } else { content }
     }
 }

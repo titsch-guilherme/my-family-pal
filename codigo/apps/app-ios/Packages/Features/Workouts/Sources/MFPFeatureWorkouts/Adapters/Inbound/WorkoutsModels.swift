@@ -264,6 +264,16 @@ public final class TrainingModel {
         _ = await update { $0.items = WorkoutRules.move($0.items, itemId: itemId, by: delta) }
     }
 
+    /// Arrastado pela alça ou depois de tocar e segurar: a lista muda na hora e o serviço guarda (RF-SAU-TREINO-012 C01).
+    public func moveBlock(from: Int, to: Int) async {
+        guard let d = data, var w = selectedDay?.workout else { return }
+        let items = WorkoutRules.moveBlock(w.items, from: from, to: to)
+        guard items != w.items else { return }
+        w.items = items
+        state = .ready(d.replacing(w))
+        if !(await update { $0.items = items }) { await refresh() }
+    }
+
     public func move(itemId: String, before targetId: String) async {
         _ = await update { $0.items = WorkoutRules.move($0.items, itemId: itemId, before: targetId) }
     }

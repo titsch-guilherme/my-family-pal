@@ -147,6 +147,15 @@ public enum WorkoutRules {
         return flatten(blocks)
     }
 
+    /// Arrastar pela alça (RF-SAU-TREINO-012 C01, C03): o bloco da posição `from` (o exercício ou o superset inteiro) vai
+    /// para a posição `to` da lista de blocos, como no Android.
+    public static func moveBlock(_ items: [WorkoutItem], from: Int, to: Int) -> [WorkoutItem] {
+        var blocks = blocks(items)
+        guard blocks.indices.contains(from), blocks.indices.contains(to), from != to else { return items }
+        blocks.insert(blocks.remove(at: from), at: to)
+        return flatten(blocks)
+    }
+
     private static func flatten(_ blocks: [WorkoutBlock]) -> [WorkoutItem] {
         blocks.flatMap { block -> [WorkoutItem] in
             switch block { case .single(let i): [i]; case .superset(_, let g): g }
