@@ -2503,7 +2503,8 @@
       "cenario": "C01",
       "titulo": "Avaliação de 3 dobras",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2526,7 +2527,8 @@
       "cenario": "C02",
       "titulo": "Avaliação de 7 dobras",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2549,7 +2551,8 @@
       "cenario": "C03",
       "titulo": "Circunferências",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2595,7 +2598,8 @@
       "cenario": "C05",
       "titulo": "Medida fora do limite",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2618,7 +2622,8 @@
       "cenario": "C06",
       "titulo": "Conta para os objetivos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2641,7 +2646,8 @@
       "cenario": "C01",
       "titulo": "Estimativa a partir de 3 dobras",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
@@ -2664,7 +2670,8 @@
       "cenario": "C02",
       "titulo": "Falta sexo ou data de nascimento",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
@@ -2687,7 +2694,8 @@
       "cenario": "C03",
       "titulo": "Perfil de saúde já preenchido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
@@ -2733,7 +2741,8 @@
       "cenario": "C05",
       "titulo": "Sempre estimado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
