@@ -19,7 +19,9 @@ import com.myfamilypal.core.navigation.MfpDeepLinks
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.core.navigation.NavigationOrderStore
+import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -39,6 +41,9 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var preferencesSync: com.myfamilypal.app.preferences.MemberPreferencesSync
 
+    /** The account's language applied to the app (RN-IDF-MEMBRO-016). */
+    @Inject lateinit var languageSync: com.myfamilypal.app.preferences.AppLanguageSync
+
     @Inject lateinit var sessionDataCleanup: com.myfamilypal.app.session.SessionDataCleanup
 
     @Inject lateinit var pendingWork: com.myfamilypal.app.session.PendingWorkSync
@@ -50,6 +55,10 @@ class MainActivity : ComponentActivity() {
 
     private var pendingDeepLink by mutableStateOf<MfpRoute?>(null)
 
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(com.myfamilypal.app.preferences.AppLanguageSync.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         // Antes do super.onCreate (injeção do Hilt): na variante mock, a persona dos testes E2E escolhe a semente dos
@@ -58,6 +67,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         pendingDeepLink = parseDeepLink(intent)
+        // Below Android 13 the app applies its language itself, recreating the activity.
+        lifecycleScope.launch { languageSync.recreate.collect { recreate() } }
 
         setContent {
             val session by sessionProvider.session.collectAsStateWithLifecycle()

@@ -52,14 +52,24 @@ class MemberPreferencesSync(
         }
     }
 
-    /** `member`: the signed-in user's id (`null` = signed out). */
+    /** The session last given to the store; [UNSET] before the first. */
+    private var current: Any? = UNSET
+
+    /**
+     * `member`: the signed-in user's id (`null` = signed out). The activity calls this each time it is created; the same
+     * session again (the activity recreated by a language change, a rotation) keeps the store as it is: configuring it
+     * again would drop the change on its way and read the service before the change reaches it.
+     */
     fun onSession(member: String?) {
+        if (member == current) return
+        current = member
         scope.launch { store.configure(if (member != null) backend else null, member) }
     }
 
     private companion object {
         const val RETRY_FIRST_MS = 2_000L
         const val RETRY_MAX_MS = 60_000L
+        val UNSET = Any()
     }
 }
 

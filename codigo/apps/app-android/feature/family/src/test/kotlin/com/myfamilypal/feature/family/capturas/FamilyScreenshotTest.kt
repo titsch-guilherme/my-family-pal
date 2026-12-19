@@ -12,6 +12,7 @@ import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -43,6 +44,10 @@ import com.myfamilypal.feature.family.adapters.inbound.InviteRoute
 import com.myfamilypal.feature.family.adapters.inbound.InviteViewModel
 import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
+import com.myfamilypal.feature.family.adapters.inbound.PreferencesContent
+import com.myfamilypal.feature.family.adapters.inbound.PreferencesSheet
+import com.myfamilypal.core.navigation.AppLanguage
+import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState
 import com.myfamilypal.feature.family.testConfig
@@ -192,7 +197,28 @@ class FamilyScreenshotTest(private val v: Variante) {
             val composable: @Composable () -> Unit = { tela(vm) }
             composable
         }
-        private fun toque(texto: String): ComposeContentTestRule.() -> Unit = { onNodeWithText(texto).performScrollTo().performClick() }
+        /**
+         * Preferências (Preferencias): the screen with the account's choices fixed, the system in Português (Brasil). `dependente`:
+         * the linked dependent's family (Lia), with the note.
+         */
+        private fun preferencias(folha: PreferencesSheet? = null, granular: Boolean = false, unidades: UnitChoice? = null, dependente: Boolean = false): (World) -> @Composable () -> Unit = { w ->
+            if (dependente) w.state.signInAsLinkedDependent()
+            val familia = runBlocking { (w.useCases.loadFamily() as MfpResult.Success).value }
+            val tela: @Composable () -> Unit = {
+                PreferencesContent(null, unidades, familia, system = AppLanguage.Portuguese, initialSheet = folha, initialGranular = granular, onLanguage = {}, onUnits = {})
+            }
+            tela
+        }
+        /** Taps where the text already shows, as the prototype does; scrolls (with the clock running) only when it is off screen. */
+        private fun toque(texto: String): ComposeContentTestRule.() -> Unit = {
+            val node = onNodeWithText(texto)
+            if (!node.isDisplayed()) {
+                mainClock.autoAdvance = true
+                node.performScrollTo()
+                mainClock.autoAdvance = false
+            }
+            node.performClick()
+        }
 
         /** Network that never answers: the refresh stays in progress (Familia · carregando). */
         private class SemResposta(d: FamilyGateway) : FamilyGateway by d {
@@ -234,6 +260,8 @@ class FamilyScreenshotTest(private val v: Variante) {
                 onNodeWithText("É dependente").performClick()
             }, detalhe = true, soltarFoco = true),
             Caso(listOf("RF-IDF-MEMBRO-008", "RF-IDF-MEMBRO-010", "RF-IDF-FAMILIA-004", "RF-IDF-FAMILIA-006"), "membro-adulto", membro("m-marina1"), detalhe = true),
+            // A member (not admin) opens another adult: no destructive action, so no danger zone (RF-IDF-MEMBRO-008 C04).
+            Caso(listOf("RF-IDF-MEMBRO-008"), "membro-ve-outro", membro("m-guilherme"), usuario = "u-marina", detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-FAMILIA-004"), "promover-admin", membro("m-marina1"), toque("Tornar administrador"), detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-FAMILIA-006"), "remover-membro", membro("m-marina1"), toque("Remover da família"), detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005", "RF-IDF-CONVITE-006", "RF-IDF-CONVITE-007"), "pendente-valido", membro("m-pedro2"), detalhe = true),
@@ -261,6 +289,12 @@ class FamilyScreenshotTest(private val v: Variante) {
             // Licenses without connection (RF-IDF-SOBRE-004 C05): the list comes with the app.
             Caso(listOf("RF-IDF-SOBRE-004"), "sobre-licencas-sem-conexao", sobre { AboutLicensesRoute(it) }, detalhe = true,
                 preparar = { it.connectivity.set(false) }, tamanhos = semListaDetalhe),
+            // Preferências (r27/r28): the screen and its two sheets, without the list-detail (the prototype draws the full screen).
+            Caso(listOf("RF-IDF-MEMBRO-011", "RF-IDF-MEMBRO-012", "RF-APP-NAV-010"), "preferencias", preferencias(), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-MEMBRO-011"), "preferencias-idioma", preferencias(PreferencesSheet.Language), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-MEMBRO-012"), "preferencias-unidades", preferencias(PreferencesSheet.Units), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-MEMBRO-012"), "preferencias-unidades-granular", preferencias(PreferencesSheet.Units, granular = true, unidades = UnitChoice.International.copy(trainingLoad = UnitChoice.Mass.Lb)), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-MEMBRO-011", "RF-IDF-MEMBRO-012"), "preferencias-dependente", preferencias(dependente = true), detalhe = true, tamanhos = semListaDetalhe),
             // Persona "nova": Guilherme ainda sem família; o nome sugerido vem do primeiro nome.
             Caso(listOf("RF-IDF-FAMILIA-001", "RF-IDF-AUTH-005"), "criar-familia", { w -> { CreateFamilyRoute(CreateFamilyViewModel(w.useCases, w.session)) } }, usuario = "u-nova"),
         )

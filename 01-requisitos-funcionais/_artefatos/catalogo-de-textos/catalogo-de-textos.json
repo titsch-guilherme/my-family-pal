@@ -3136,8 +3136,7 @@
         "android:family",
         "ios:family",
         "web:family",
-        "web:account"
-      ],
+        "web:account", "android:account"],
       "nota": "Título da última seção do perfil, com as ações que apagam ou tiram o acesso (RN-IDF-MEMBRO-014, r27)."
     },
     "adult.leaveNote": {
@@ -3174,8 +3173,7 @@
         "android:family",
         "ios:family",
         "web:family",
-        "web:account"
-      ]
+        "web:account", "android:account"]
     },
     "adult.deleteNoteFamily": {
       "en-US": "Deletes your account, your data and the family. This can't be undone.",
@@ -3206,8 +3204,7 @@
         "android:family",
         "ios:family",
         "web:family",
-        "web:account"
-      ]
+        "web:account", "android:account"]
     },
     "preferences.entryMeta": {
       "en-US": "Language, units, and navigation",
@@ -3225,8 +3222,7 @@
         "android:family",
         "ios:family",
         "web:family",
-        "web:account"
-      ]
+        "web:account", "android:account"]
     },
     "preferences.subtitle": {
       "en-US": "These apply to you, on all your devices.",

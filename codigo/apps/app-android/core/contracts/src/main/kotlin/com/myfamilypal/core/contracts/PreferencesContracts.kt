@@ -16,6 +16,8 @@ data class MyPreferencesDto(
     val navigationOrder: TimedValueDto? = null,
     val homeShortcuts: TimedValueDto? = null,
     val firstStepsDismissed: TimedValueDto? = null,
+    val language: TimedValueDto? = null,
+    val units: TimedValueDto? = null,
     val dismissedNotices: List<DismissedNoticeDto> = emptyList(),
 )
 
@@ -26,6 +28,8 @@ data class UpdateMyPreferencesBody(
     val navigationOrder: TimedValueDto? = null,
     val homeShortcuts: TimedValueDto? = null,
     val firstStepsDismissed: TimedValueDto? = null,
+    val language: TimedValueDto? = null,
+    val units: TimedValueDto? = null,
     val notices: List<NoticeChangeDto>? = null,
 )
 
