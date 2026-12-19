@@ -180,6 +180,21 @@ public struct MfpStepProgress: View {
 /// com a barra de 4 pt à esquerda e os valores em campos; a feita com o check em `success`.
 public struct MfpSetRow: View {
     public enum State: Sendable { case done, current, pending }
+    /// The fields of the current row, typed by the person (RF-SAU-EXECUCAO-002). The number pads have no return key, so
+    /// `submitLabel` stands on the keyboard and runs `onSubmit`, the main action of the row (Field, "Envio pelo teclado").
+    public struct Editor {
+        let load: Binding<String>?
+        let reps: Binding<String>
+        let focus: FocusState<MfpSetField?>.Binding
+        let decimalReps: Bool
+        let submitLabel: String
+        let onSubmit: () -> Void
+        public init(load: Binding<String>?, reps: Binding<String>, focus: FocusState<MfpSetField?>.Binding, decimalReps: Bool = false,
+                    submitLabel: String, onSubmit: @escaping () -> Void) {
+            self.load = load; self.reps = reps; self.focus = focus; self.decimalReps = decimalReps
+            self.submitLabel = submitLabel; self.onSubmit = onSubmit
+        }
+    }
     let index: Int
     let state: State
     let load: String?
@@ -190,17 +205,18 @@ public struct MfpSetRow: View {
     let loadLabel: String
     let repsLabel: String
     let onCheck: () -> Void
+    let editor: Editor?
     public init(index: Int, state: State, load: String?, reps: String, hint: String? = nil, recordLabel: String? = nil,
-                checkLabel: String, loadLabel: String = "", repsLabel: String = "", onCheck: @escaping () -> Void) {
+                checkLabel: String, loadLabel: String = "", repsLabel: String = "", editor: Editor? = nil, onCheck: @escaping () -> Void) {
         self.index = index; self.state = state; self.load = load; self.reps = reps; self.hint = hint; self.recordLabel = recordLabel
-        self.checkLabel = checkLabel; self.loadLabel = loadLabel; self.repsLabel = repsLabel; self.onCheck = onCheck
+        self.checkLabel = checkLabel; self.loadLabel = loadLabel; self.repsLabel = repsLabel; self.onCheck = onCheck; self.editor = editor
     }
 
     public var body: some View {
         HStack(spacing: 8) {
             Text("\(index)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 44, alignment: .leading)
-            if let load { cell(load, hint: hint, label: loadLabel, record: nil) }
-            cell(reps, hint: nil, label: repsLabel, record: recordLabel)
+            if let load { cell(load, hint: hint, label: loadLabel, record: nil, field: .load) }
+            cell(reps, hint: nil, label: repsLabel, record: recordLabel, field: .reps)
             Button(action: onCheck) {
                 MfpStrokeIcon(MfpGlyph.check, size: 22)
                     .foregroundStyle(state == .done ? MfpColor.successFg : state == .current ? MfpColor.actionPrimaryBg : MfpColor.textDisabled)
@@ -221,9 +237,12 @@ public struct MfpSetRow: View {
         .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
     }
 
-    private func cell(_ value: String, hint: String?, label: String, record: String?) -> some View {
+    private func cell(_ value: String, hint: String?, label: String, record: String?, field: MfpSetField) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            if state == .current {
+            if state == .current, let editor, let text = field == .load ? editor.load : editor.reps {
+                SetInput(text: text, field: field, focus: editor.focus, decimal: field == .load || editor.decimalReps, label: label,
+                         submitLabel: editor.submitLabel, onSubmit: editor.onSubmit)
+            } else if state == .current {
                 Text(value).font(MfpFont.sans(20, .title3, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
                     .padding(.horizontal, 8).frame(maxWidth: 96, minHeight: 40, alignment: .leading)
                     .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.sm))
@@ -241,6 +260,38 @@ public struct MfpSetRow: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// The fields of the current set row.
+public enum MfpSetField: Hashable, Sendable { case load, reps }
+
+/// A value of the current set, typed with the number pad; the bar over it sends the set.
+private struct SetInput: View {
+    @Binding var text: String
+    let field: MfpSetField
+    let focus: FocusState<MfpSetField?>.Binding
+    let decimal: Bool
+    let label: String
+    let submitLabel: String
+    let onSubmit: () -> Void
+
+    var body: some View {
+        TextField("", text: $text)
+            .font(MfpFont.sans(20, .title3, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+            #if os(iOS)
+            .keyboardType(decimal ? .decimalPad : .numberPad)
+            #endif
+            .submitLabel(.done)
+            .onSubmit(onSubmit)
+            .focused(focus, equals: field)
+            .padding(.horizontal, 8).frame(maxWidth: 96, minHeight: 40, alignment: .leading)
+            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.sm))
+            .overlay(RoundedRectangle(cornerRadius: MfpRadius.sm)
+                .strokeBorder(focus.wrappedValue == field ? MfpColor.borderFocus : MfpColor.borderControl, lineWidth: focus.wrappedValue == field ? 2 : 1.5))
+            .accessibilityLabel(label)
+            .mfpKeptInView(focus.wrappedValue == field)
+            .mfpNumberPadAction(submitLabel, on: focus.wrappedValue == field, action: onSubmit)
     }
 }
 

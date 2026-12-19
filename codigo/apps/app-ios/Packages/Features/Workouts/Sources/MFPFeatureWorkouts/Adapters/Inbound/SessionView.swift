@@ -12,6 +12,7 @@ public struct SessionView: View {
     let onDiscarded: () -> Void
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.scenePhase) private var scenePhase
+    @FocusState private var field: MfpSetField?
 
     public init(model: SessionModel, onExit: @escaping () -> Void, onLibrary: @escaping (LibraryPurpose) -> Void,
                 onHistory: @escaping (String) -> Void, onDiscarded: @escaping () -> Void) {
@@ -34,6 +35,9 @@ public struct SessionView: View {
             await model.loadMembers()
         }
         .onChange(of: scenePhase) { _, phase in if phase == .active { Task { await model.becameActive() } } }
+        .onChange(of: model.session, initial: true) { _, _ in model.syncFields() }
+        // Fechar o teclado com a série atual preenchida registra a série (RN-SAU-EXECUCAO-004).
+        .onChange(of: field) { old, new in if old != nil, new == nil { model.keyboardClosed() } }
     }
 
     /// Sem rede depois de reabrir o app, o nome vem guardado com a sessão.
@@ -230,7 +234,11 @@ public struct SessionView: View {
                          recordLabel: set.record ? T.healthRecordBadge : nil,
                          checkLabel: state == .done ? T.sessionColDone : state == .current ? T.sessionLogSetN(i + 1) : T.healthSetN(i + 1),
                          loadLabel: T.healthWeightOfSet(i + 1), repsLabel: T.healthRepsOfSet(i + 1),
-                         onCheck: { logged(index, i) })
+                         editor: state == .current && !e.exercise.logType.hasDuration && index == model.session?.currentIndex
+                            ? .init(load: load ? $model.loadText : nil, reps: $model.repsText, focus: $field,
+                                    submitLabel: T.sessionLogSet, onSubmit: logTyped)
+                            : nil,
+                         onCheck: { if state == .current && index == model.session?.currentIndex { logTyped() } else { logged(index, i) } })
             }
             Button { model.addSet() } label: {
                 HStack(spacing: MfpSpace.s2) { MfpStrokeIcon(HealthGlyph.plus, size: 20); Text(T.healthAddSet) }
@@ -244,6 +252,18 @@ public struct SessionView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(T.sessionSetsOf(e.exercise.name(Fmt.language)))
+    }
+
+    /// Grava os valores dos campos; com um campo vazio, o foco vai para ele e nada é gravado (Field, "Envio pelo teclado").
+    private func logTyped() {
+        let wasFocused = field != nil
+        if model.logTyped() {
+            // Já registrada: fechar o teclado agora não registra de novo.
+            field = nil
+            Task { await model.askPermissionIfNeeded() }
+        } else if wasFocused || model.loadText.isEmpty || model.repsText.isEmpty {
+            field = model.session?.current?.exercise.logType.hasLoad == true && MfpSetFieldText.empty(model.loadText) ? .load : .reps
+        }
     }
 
     private func logged(_ exercise: Int, _ set: Int) {
@@ -312,8 +332,12 @@ public struct SessionView: View {
                         MfpButton(T.workoutsAddExercise, large: true) { onLibrary(.addToSession) }
                     } else {
                         MfpButton(T.sessionLogSet, large: true) {
-                            model.logCurrentSet()
-                            Task { await model.askPermissionIfNeeded() }
+                            if s.current?.exercise.logType.hasDuration == true {
+                                model.logCurrentSet()
+                                Task { await model.askPermissionIfNeeded() }
+                            } else {
+                                logTyped()
+                            }
                         }
                     }
                 }
@@ -517,4 +541,8 @@ public struct SessionView: View {
             }
         }
     }
+}
+
+private enum MfpSetFieldText {
+    static func empty(_ text: String) -> Bool { text.trimmingCharacters(in: .whitespaces).isEmpty }
 }

@@ -75,3 +75,98 @@ import Testing
         #expect(s.exercises[i].sets[0].record == true)
     }
 }
+
+/// Os campos da série atual na tela (mockado: o modelo da ExecucaoTreino com o gateway em memória).
+@Suite struct RfSauExecucao002FieldTests {
+    /// A tela da sessão no Pullover com halter (14 kg × 12 sugeridos).
+    @MainActor func screen() async throws -> (World, SessionModel, Int) {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.g)
+        var s = try await w.start("w-pull1")
+        let i = s.index(of: "dumbbell-pullover")
+        SessionRules.go(&s, to: i)
+        f.session = s
+        let m = SessionModel(useCases: w.uc, flow: f)
+        m.syncFields()
+        return (w, m, i)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-002] C01 Valores sugeridos nos campos")
+    @MainActor func suggestedFields() async throws {
+        let (_, m, _) = try await screen()
+        #expect(m.loadText == "14" && m.repsText == "12" && !m.typed)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-002] C03 Ajustar antes de registrar pelos campos")
+    @MainActor func adjustFields() async throws {
+        let (_, m, i) = try await screen()
+        m.repsText = "10"
+        #expect(m.logTyped())
+        #expect(m.session?.exercises[i].sets[0].value == LoggedSet(loadKg: 14, reps: 10))
+        // Os campos passam à série 2, com os valores dela.
+        #expect(m.loadText == "14" && m.repsText == "12")
+    }
+
+    @Test("[RF-SAU-EXECUCAO-002] C04 Registrar pela tecla de envio do teclado")
+    @MainActor func sendKey() async throws {
+        // A barra do teclado numérico chama o mesmo registro do botão "Registrar série".
+        let (_, m, i) = try await screen()
+        m.repsText = "11"
+        m.logTyped()
+        let s = try #require(m.session)
+        #expect(s.exercises[i].sets[0].done && s.exercises[i].sets[0].value.reps == 11 && s.rest != nil)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-002] C08 Registrar ao fechar o teclado")
+    @MainActor func closeKeyboard() async throws {
+        let (_, m, i) = try await screen()
+        m.repsText = "10"
+        m.keyboardClosed()
+        let s = try #require(m.session)
+        #expect(s.exercises[i].sets[0].done && s.exercises[i].sets[0].value == LoggedSet(loadKg: 14, reps: 10))
+        #expect(s.rest?.totalSeconds == 60)
+        // Fechar de novo, sem digitar, não registra a série 2.
+        m.keyboardClosed()
+        #expect(m.session?.exercises[i].sets[1].done == false)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-002] C09 Fechar o teclado com campo vazio")
+    @MainActor func closeKeyboardEmpty() async throws {
+        let (_, m, i) = try await screen()
+        m.loadText = ""
+        m.keyboardClosed()
+        let s = try #require(m.session)
+        #expect(!s.exercises[i].sets[0].done && s.rest == nil)
+        #expect(!m.logTyped())
+    }
+
+    @Test("[RF-SAU-EXECUCAO-002] C10 Carga da série anterior")
+    @MainActor func previousLoad() async throws {
+        let (w, m, _) = try await screen()
+        // Um exercício sem alvo de carga e sem sessão anterior, acrescentado hoje.
+        await m.add(ex("dumbbell-shrug"))
+        let i = try #require(m.session?.currentIndex)
+        var s = try #require(m.session)
+        SessionRules.withHistory(&s, exerciseId: s.exercises[i].exercise.id, [])
+        m.flow.session = s
+        m.syncFields()
+        #expect(m.loadText == "")
+        m.loadText = "20"; m.repsText = "12"
+        #expect(m.logTyped())
+        #expect(m.session?.exercises[i].sets[1].value.loadKg == 20)
+        #expect(m.loadText == "20")
+        _ = w
+    }
+
+    @Test("[RF-SAU-EXECUCAO-002] C11 Carga com duas casas decimais")
+    @MainActor func twoDecimals() async throws {
+        let (w, m, i) = try await screen()
+        m.loadText = "23,75"
+        #expect(m.logTyped())
+        let s = try #require(m.session)
+        #expect(s.exercises[i].sets[0].value.loadKg == 23.75)
+        #expect(Fmt.kg(23.75) == "23,75 kg")
+        let row = try #require(SessionSummary(s, endedAt: w.clock.now).exercises.first { $0.exercise.exercise.id == "dumbbell-pullover" })
+        #expect(row.exercise.sets[0].value.loadKg == 23.75)
+    }
+}

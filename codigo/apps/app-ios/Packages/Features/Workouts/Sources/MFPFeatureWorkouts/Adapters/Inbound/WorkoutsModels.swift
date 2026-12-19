@@ -655,6 +655,69 @@ public final class SessionModel {
         mutate { SessionRules.logCurrentSet(&$0, value: value, at: t) }
     }
 
+    // MARK: Campos da série atual (RF-SAU-EXECUCAO-002, RN-SAU-EXECUCAO-004)
+
+    /// O texto dos campos da série atual. Fica preso à série em que foi digitado: ao mudar a série atual, os campos
+    /// mostram os valores dela.
+    public var loadText = ""
+    public var repsText = ""
+    /// A série que os campos mostram (id do exercício na sessão e número da série) e o que mostravam ao chegar nela.
+    private var fieldsOf: String?
+    private var shown = ("", "")
+
+    /// A pessoa mudou algum campo desde que a série ficou atual.
+    public var typed: Bool { (loadText, repsText) != shown }
+
+    /// Os campos acompanham a série atual; chamado a cada mudança da sessão.
+    public func syncFields() {
+        guard let e = session?.current, let i = e.currentSetIndex else { fieldsOf = nil; return }
+        let key = "\(e.id)#\(i)"
+        guard key != fieldsOf else { return }
+        fieldsOf = key
+        let v = e.sets[i].value
+        loadText = v.loadKg.map(Fmt.number) ?? ""
+        repsText = v.reps.map(String.init) ?? ""
+        shown = (loadText, repsText)
+    }
+
+    /// A carga digitada, com vírgula ou ponto e até duas casas (o valor digitado é o guardado, RN-SAU-EXECUCAO-004).
+    static func load(_ text: String) -> Double? {
+        let t = text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
+        guard !t.isEmpty, let v = Double(t), v.isFinite, v >= 0 else { return nil }
+        return (v * 100).rounded() / 100
+    }
+
+    /// Os valores dos campos da série atual; nil com um campo vazio ou que não é número.
+    public var typedValue: LoggedSet? {
+        guard let e = session?.current, let i = e.currentSetIndex else { return nil }
+        var v = e.sets[i].value
+        if e.exercise.logType.hasDuration { return v }
+        if e.exercise.logType.hasLoad {
+            guard let kg = Self.load(loadText) else { return nil }
+            v.loadKg = kg
+        }
+        guard let reps = Int(repsText.trimmingCharacters(in: .whitespaces)), reps >= 0 else { return nil }
+        v.reps = reps
+        return v
+    }
+
+    /// "Registrar série", o check da série atual e a tecla da barra do teclado gravam os valores mostrados nos campos.
+    @discardableResult
+    public func logTyped() -> Bool {
+        guard let v = typedValue else { return false }
+        logCurrentSet(v)
+        fieldsOf = nil
+        syncFields()
+        return true
+    }
+
+    /// Teclado fechado com um campo da série atual em foco (RF-SAU-EXECUCAO-002 C08 e C09): com os campos preenchidos e
+    /// algo digitado, registra a série; com campo vazio, só fecha.
+    public func keyboardClosed() {
+        guard typed else { return }
+        logTyped()
+    }
+
     public func logSet(exercise: Int, set: Int, value: LoggedSet? = nil) {
         let t = now
         mutate { s in
