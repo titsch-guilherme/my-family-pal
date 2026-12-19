@@ -195,6 +195,48 @@ describe('ADR-0070 preferências do membro no web-app', () => {
       expect(getMemberPreferences().preferences.navigationOrder?.value).toEqual(['home', 'family', 'health']);
     });
 
+    it('[RF-APP-NAV-010] C01 recarregar logo depois de o serviço aceitar mantém a nova ordem até a leitura do serviço mostrá-la', async () => {
+      const storage = memoryStorage();
+      const order = ['home', 'assistant', 'nutrition', 'health', 'family'];
+      // The service accepted the change, but its read model has not caught up yet.
+      let remote: MemberPreferences = { dismissedNotices: [] };
+      const lagging: PreferencesBackend = { load: async () => remote, save: async () => undefined };
+      configureMemberPreferences(lagging, { now: () => at(5), member: 'u-1', storage });
+      await tick();
+      updateMemberPreferences({ navigationOrder: order });
+      await tick();
+      expect(getMemberPreferences().pending).toBe(false);
+      expect(storage.data.has('mfp.preferences.pending.u-1')).toBe(false);
+      // The reloaded page reads the service before its read model has the change.
+      configureMemberPreferences(null);
+      storage.setItem('mfp.preferences.sent.u-1', JSON.stringify({ navigationOrder: { value: order, updatedAt: at(5).toISOString() } }));
+      configureMemberPreferences({ ...lagging }, { member: 'u-1', storage });
+      expect(getMemberPreferences().preferences.navigationOrder?.value).toEqual(order);
+      await tick();
+      expect(getMemberPreferences().preferences.navigationOrder?.value).toEqual(order);
+      expect(storage.data.has('mfp.preferences.sent.u-1')).toBe(true);
+      // Once the read shows the change, the device forgets it.
+      remote = { navigationOrder: { value: order, updatedAt: at(5).toISOString() }, dismissedNotices: [] };
+      await refreshMemberPreferences();
+      expect(getMemberPreferences().preferences.navigationOrder?.value).toEqual(order);
+      expect(storage.data.has('mfp.preferences.sent.u-1')).toBe(false);
+    });
+
+    it('[RF-APP-NAV-010] C01 a ordem aceita fica no aparelho sem recarregar, e uma mudança mais nova de outro aparelho vence', async () => {
+      const storage = memoryStorage();
+      let remote: MemberPreferences = { dismissedNotices: [] };
+      const backend: PreferencesBackend = { load: async () => remote, save: async () => undefined };
+      configureMemberPreferences(backend, { now: () => at(5), member: 'u-1', storage });
+      await tick();
+      updateMemberPreferences({ navigationOrder: ['home', 'health'] });
+      await tick();
+      expect(JSON.parse(storage.data.get('mfp.preferences.sent.u-1') ?? '{}').navigationOrder.value).toEqual(['home', 'health']);
+      remote = { navigationOrder: { value: ['home', 'family'], updatedAt: at(9).toISOString() }, dismissedNotices: [] };
+      await refreshMemberPreferences();
+      expect(getMemberPreferences().preferences.navigationOrder?.value).toEqual(['home', 'family']);
+      expect(storage.data.has('mfp.preferences.sent.u-1')).toBe(false);
+    });
+
     it('[RF-APP-NAV-010] C01 sair da conta apaga do aparelho o que não foi enviado', async () => {
       const storage = memoryStorage();
       const f = fakeBackend();
