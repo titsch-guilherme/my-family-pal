@@ -1451,7 +1451,8 @@
       "cenario": "C01",
       "titulo": "Receita válida",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-003",
@@ -1535,7 +1536,8 @@
       "cenario": "C05",
       "titulo": "Ingrediente inexistente",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-003",
@@ -2130,7 +2132,8 @@
       "cenario": "C01",
       "titulo": "Registrar porções de uma receita",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-005",
@@ -2195,7 +2198,8 @@
       "cenario": "C01",
       "titulo": "Comi o planejado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-006",
