@@ -45,7 +45,7 @@ const round1 = (n: number) => Math.round(n * 10) / 10;
 export const GUIDE_RECIPE_STEPS = [
   { step: 'breakfast', meals: ['breakfast'], required: 2 },
   { step: 'lunch_dinner', meals: ['lunch', 'dinner'], required: 3 },
-  { step: 'snack', meals: ['afternoon_snack'], required: 2 },
+  { step: 'snack', meals: ['afternoon_snack', 'late_snack'], required: 2 },
 ] as const;
 
 /** RN-ALI-RECEITA-007: at least one ingredient and one serving. */
