@@ -87,7 +87,7 @@ Componentes de treinos (aprovados): [StepProgress](../design-system/componentes/
 | Dois modelos de plano: semanal ou por estrutura (ciclo com folgas) | TreinosPlano `visaoGeral`, `vazio` | `SAU-P-03`, `SAU-P-15` / PQ-124, PQ-240 |
 | Superset: descanso no fim, com a soma dos descansos do grupo | TreinosPlano `dia`, ExecucaoTreino `superset` | revisão r01 do módulo |
 | Registrar a série pelo check da linha e pela tecla de envio do teclado | ExecucaoTreino `serie` | revisão r01; regra no [Field](../design-system/componentes/3-aprovado/Field/README.md#envio-pelo-teclado) e no SetRow |
-| Som do fim do descanso: três pulsos nos últimos 3 s, canal separado da música | ExecucaoTreino `descanso`, `descansoFim` | `SAU-P-20` / PQ-245; [`sons`](../design-system/sons/README.md) |
+| Som do fim do descanso: três pulsos de aviso nos últimos 3 s e um sinal longo no fim (4 s), canal separado da música | ExecucaoTreino `descanso`, `descansoFim` | `SAU-P-20` / PQ-245; [`sons`](../design-system/sons/README.md) |
 | Execução guiada, biblioteca, 1RM, volume, recordes, cópia, retomada | todas | `SAU-P-16` a `SAU-P-24` |
 
 ## Ainda em aberto (design)

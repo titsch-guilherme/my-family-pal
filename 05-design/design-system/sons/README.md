@@ -3,7 +3,7 @@ id: DS-SONS
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/README.md, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-09
+atualizado: 2026-12-19
 ---
 
 # Sons
@@ -18,7 +18,7 @@ Sons próprios do My Family Pal. **Rascunho.** O app só toca som quando um requ
 
 ## `rest-countdown.wav`
 
-- **Forma:** três pulsos iguais, com **1 s de intervalo**, para os **últimos 3 s** do descanso. O arquivo tem 3,0 s: pulsos em 0,0 s, 1,0 s e 2,0 s, cada um com 160 ms (tom de 880 Hz com um harmônico leve, ataque de 8 ms e queda de 60 ms). O app começa a tocar quando faltam 3 s; o fim do arquivo coincide com o fim do descanso.
+- **Forma:** **4,0 s**, em duas partes (pedido do Guilherme em 2026-12-19: o som anterior era agudo demais e não marcava o fim). **Aviso:** três pulsos curtos com **1 s de intervalo**, em 0,0 s, 1,0 s e 2,0 s, cada um com 150 ms, em **523 Hz** (dó 5) com um harmônico leve, ataque de 8 ms e queda de 60 ms. **Descanso completo:** um sinal mais longo em 3,0 s, com 900 ms, em **659 Hz** (mi 5), ataque de 10 ms e queda suave até o fim. O app começa a tocar quando faltam 3 s, então o sinal longo cai no fim do descanso e passa dele em menos de 1 s.
 - **Formato:** WAV PCM linear, 16 bits, mono, 44,1 kHz. Serve direto como som de notificação local no iOS (que aceita até 30 s em WAV, AIFF ou CAF) e no Android (canal de notificação com som próprio). Para o web, a mesma fonte pode ser convertida em build.
 - **Canal de áudio:** **separado do canal de música** (pedido do responsável). A música ou o podcast da pessoa **não para**: no máximo abaixa durante o som.
 
@@ -33,8 +33,8 @@ A execução em segundo plano de cada app está no [ADR-0039](../../../03-arquit
 ## Acessibilidade
 
 - O som nunca é o único aviso: há também vibração (conforme o aparelho), a mudança na tela e o anúncio ao leitor de tela (`RN-SAU-EXECUCAO-005`).
-- Os pulsos ficam na faixa média (880 Hz), audível para a maioria das pessoas e sem agudos estridentes.
+- Os pulsos e o sinal ficam na faixa média e grave (523 Hz e 659 Hz), audível para a maioria das pessoas e sem agudos estridentes. O primeiro som (880 Hz) foi achado agudo demais.
 
 ## Como o arquivo foi gerado
 
-Síntese simples em Python, sem amostras externas (em 2026-12-09, na revisão r01 do módulo 03). Para mudar a forma do som, altere esta seção e gere o arquivo de novo; o requisito descreve o comportamento, não o arquivo.
+Síntese simples em Python, sem amostras externas (em 2026-12-09, na revisão r01 do módulo 03; refeito em 2026-12-19, revisão r29, com o script [`gerar_rest_countdown.py`](gerar_rest_countdown.py)). Para mudar a forma do som, altere esta seção e gere o arquivo de novo; o requisito descreve o comportamento, não o arquivo.

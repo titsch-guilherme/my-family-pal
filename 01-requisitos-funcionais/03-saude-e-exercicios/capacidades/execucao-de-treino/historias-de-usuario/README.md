@@ -203,7 +203,8 @@ Cenário: Superset
 Cenário: Som nos últimos 3 segundos
   Dado que a pessoa ouve música em outro app
   Quando faltam 3 segundos para o fim do descanso
-  Então o app toca três pulsos com 1 segundo de intervalo
+  Então o app toca três pulsos curtos de aviso com 1 segundo de intervalo
+  E, quando o descanso termina, toca um sinal mais longo de descanso completo
   E a música continua tocando
 
 Cenário: Movimento reduzido
