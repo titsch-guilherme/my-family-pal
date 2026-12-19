@@ -247,6 +247,21 @@ import UIKit
         try await gravarBiblioteca("biblioteca-exercicios-filtro", m, t)
     }
 
+    @Test("[RF-SAU-EXERCICIO-001] C03 biblioteca-exercicios-ingles")
+    func bibliotecaIngles() async throws {
+        T.portuguese = false
+        defer { T.portuguese = true }
+        let w = await World()
+        let training = await plano(w, tab: .day(2))
+        training.flow.language = .enUS
+        let m = LibraryModel(purpose: .browse, useCases: w.uc, flow: training.flow)
+        m.query = "row"
+        await m.refresh()
+        try await Captura.gravar("biblioteca-exercicios-ingles", tamanhos: [.compact]) {
+            LibraryView(model: m, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        }
+    }
+
     @Test("[RF-SAU-TREINO-014] biblioteca-exercicios-trocar")
     func bibliotecaTrocar() async throws {
         let w = await World()
