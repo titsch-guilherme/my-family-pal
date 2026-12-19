@@ -5,8 +5,8 @@ modulo: alimentacao
 componentes: [Button, IconButton, Banner, Avatar, Chip, Checkbox, Field, ListItem, EmptyState, SegmentedControl, TopBar, TabBar, NavigationRail, ActionDock, MacroSplit]
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/telas/alimentacao.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-14
-aprovado_em: 2026-12-12
+atualizado: 2026-12-19
+aprovado_em: 2026-12-19
 ---
 
 # Meta nutricional

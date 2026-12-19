@@ -3,7 +3,7 @@ id: CAP-ALI-MACRO
 status: aprovado   # aprovado na r03 (2026-12-13)
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
-atualizado: 2026-12-13
+atualizado: 2026-12-19
 ---
 
 # macros-por-membro
@@ -32,7 +32,7 @@ Membro adulto (própria meta e meta de outros adultos, PQ-028), responsável, qu
 | RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | referência Lifesum ("My goal", ritmo por semana); (decidido em 2026-12-12, ALI-P-24), (decidido em 2026-12-12, ALI-P-25) | aprovado |
 | RF-ALI-MACRO-011 | Restaurar a distribuição padrão | referência Lifesum ("Set to original", "Reset to default"); (decidido em 2026-12-12, ALI-P-23) | aprovado |
 | RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | derivado; (decidido em 2026-12-12, ALI-P-24) | aprovado |
-| RF-ALI-MACRO-013 | Alimentos do dia a dia, descontados da meta no cardápio | feedback ALI-06; (decidido em 2026-12-19, resposta 1A da rodada r18) | proposto |
+| RF-ALI-MACRO-013 | Alimentos do dia a dia, descontados da meta no cardápio | feedback ALI-06; (decidido em 2026-12-19, resposta 1A da rodada r18) | aprovado |
 
 
 ## Backlog

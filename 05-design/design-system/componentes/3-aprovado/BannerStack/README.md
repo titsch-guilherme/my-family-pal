@@ -1,14 +1,15 @@
 ---
 id: DS-COMP-BANNERSTACK
-status: em-revisao
+status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/design-system/componentes/3-aprovado/Banner/README, 01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-19
+aprovado_em: 2026-12-19
 ---
 
 # BannerStack
 
-Pilha de [Banners](../../3-aprovado/Banner/README.md) de atenção: quando uma tela tem **dois ou mais avisos**, eles viram um só, que mostra o primeiro aviso e "Mais N avisos"; tocar abre a lista, como as notificações do Android. Nasceu no cardápio (`RF-ALI-CARDAPIO-009`, `RN-ALI-CARDAPIO-015`, feedback ALI-04). Um aviso sozinho continua sendo um Banner comum.
+Pilha de [Banners](../Banner/README.md) de atenção: quando uma tela tem **dois ou mais avisos**, eles viram um só, que mostra o primeiro aviso e "Mais N avisos"; tocar abre a lista, como as notificações do Android. Nasceu no cardápio (`RF-ALI-CARDAPIO-009`, `RN-ALI-CARDAPIO-015`, feedback ALI-04). Um aviso sozinho continua sendo um Banner comum.
 
 Prévia: [`preview.html`](preview.html). Classes `mfp-banner-stack` (`--collapsed`, `--expanded`), `__peek` e `__toggle` em [`../../mfp-components.css`](../../mfp-components.css) (seção "BannerStack"), em volta de `mfp-banner`.
 

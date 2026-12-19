@@ -5,8 +5,8 @@ modulo: alimentacao
 componentes: [Button, IconButton, Banner, Badge, Card, Chip, Field, Checkbox, ListItem, EmptyState, TopBar, TabBar, NavigationRail, ActionDock, Fab, Sheet, Snackbar, FoodItem, NutritionFacts, MacroSplit]
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/telas/alimentacao.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-14
-aprovado_em: 2026-12-12
+atualizado: 2026-12-19
+aprovado_em: 2026-12-19
 ---
 
 # Receitas

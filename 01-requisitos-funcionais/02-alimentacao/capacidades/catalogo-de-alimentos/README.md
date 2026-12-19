@@ -3,7 +3,7 @@ id: CAP-ALI-ALIMENTO
 status: aprovado   # aprovado na r03 (2026-12-13)
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
-atualizado: 2026-12-14
+atualizado: 2026-12-19
 ---
 
 # catalogo-de-alimentos
@@ -37,8 +37,8 @@ Administrador, membro adulto (cadastram e editam), dependente com conta vinculad
 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | referência Lifesum ("Verified by …"); (decidido em 2026-12-12, ALI-P-32) | aprovado |
 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | referência Lifesum ("Create food" em etapas: informações básicas, porção, valores); (decidido em 2026-12-12, ALI-P-28) | aprovado |
 | RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos e aplicá-lo no deploy | (decidido em 2026-12-12, revisão r02 do módulo 02, ADR-0046; revisto em 2026-12-14, ADR-0074) | aprovado |
-| RF-ALI-ALIMENTO-018 | Cadastrar alimento composto | feedback ALI-06; (decidido em 2026-12-19, resposta 3A da rodada r18) | proposto |
-| RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | feedback ALI-06; (decidido em 2026-12-19, rodada r19 do 02: "falta adicionar em quais refeições um alimento pode ser adicionado no cardápio, tanto para alimentos pre cadastrados quanto alimentos da família, e alimentos compostos") | proposto |
+| RF-ALI-ALIMENTO-018 | Cadastrar alimento composto | feedback ALI-06; (decidido em 2026-12-19, resposta 3A da rodada r18) | aprovado |
+| RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | feedback ALI-06; (decidido em 2026-12-19, rodada r19 do 02: "falta adicionar em quais refeições um alimento pode ser adicionado no cardápio, tanto para alimentos pre cadastrados quanto alimentos da família, e alimentos compostos") | aprovado |
 
 ## Documentos
 
