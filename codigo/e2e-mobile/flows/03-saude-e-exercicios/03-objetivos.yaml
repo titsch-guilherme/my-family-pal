@@ -308,7 +308,10 @@ onFlowComplete:
     when:
       platform: iOS
     commands:
-      - tapOn: "Voltar"
+      # Concluído, o app volta sozinho à lista quando a leitura mostra o novo estado (o tempo varia com a releitura).
+      - extendedWaitUntil:
+          notVisible: "Mais ações"
+          timeout: 30000
       - extendedWaitUntil:
           visible: "Concluídos"
           timeout: 20000
