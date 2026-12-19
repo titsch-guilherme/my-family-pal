@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-004
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 9be32fc5dbcc2c53
-atualizado: 2026-12-17
+base: b1ff6a9e99632550
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-EXECUCAO-004 · app-ios — Timer de descanso
@@ -247,7 +247,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXECUCAO-005` | `c201ba7b9285ec37` |
 | RN | `RN-SAU-EXECUCAO-013` | `0ed508fbdbf2593e` |
 | RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `312d0c849d02b71e` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `a5a528c3380a48e6` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Chip` | `e8dd6477845bc4e8` |
@@ -282,3 +282,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Guardar o novo descanso` (novo); Cenário `Pausar o descanso` (novo); Cenário `Som com o aparelho no silencioso` (novo); Cenário `Som desligado` (novo); Componente `RestTimer` (14d6d037→863e1849); Componente `SetRow` (9b27b89f→7ca14cad); Componente `StepProgress` (84ba4408→31f51219); Fluxo `saude-e-exercicios/02-fazer-treino-guiado` (b75e6d90→7c5fc2e9); RN `RN-SAU-EXECUCAO-005` (21943306→c201ba7b); RN `RN-SAU-EXECUCAO-013` (aa6ac98b→0ed508fb); RN `RN-SAU-EXECUCAO-014` (novo); Tela `saude-e-exercicios/ExecucaoTreino` (c76bdd42→a8eae146) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (a8eae146→312d0c84) |
+| 2026-12-19 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (312d0c84→a5a528c3) |

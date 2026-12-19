@@ -3,10 +3,10 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-19",
-  "gerado_em": "2026-12-19T00:39:33",
+  "gerado_em": "2026-12-19T07:24:48",
   "total_rf": 51,
-  "prontos": 49,
-  "percentual": 96.1,
+  "prontos": 51,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-SAU-EXECUCAO-001",
@@ -1572,8 +1572,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1593,8 +1593,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 6, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-19-r28; cenários por camada: Unitário 5, Mockado 6, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1629,7 +1629,7 @@
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
           "status": "ok",
-          "detalhe": "CMD-UpdateWorkout, CMD-UpdateWorkoutSessionDraft, QRY-GetExerciseHistory, QRY-GetMyPreferences, QRY-GetWorkoutSessionSummary"
+          "detalhe": "CMD-UpdateWorkout, CMD-UpdateWorkoutSessionDraft, QRY-GetExerciseHistory, QRY-GetWorkoutSessionSummary"
         },
         {
           "grupo": "Arquitetura",
@@ -1649,28 +1649,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: R1 ExecucaoTreino, TreinosPlano, ResumoTreino, BibliotecaExercicios"
+          "status": "ok",
+          "detalhe": "BibliotecaExercicios, ExecucaoTreino, ResumoTreino, TreinosPlano"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1681,9 +1681,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXERCICIO-001",
@@ -4410,8 +4410,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4431,8 +4431,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 4, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-19-r28; cenários por camada: Unitário 5, Mockado 4, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -4467,7 +4467,7 @@
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
           "status": "ok",
-          "detalhe": "CMD-CreateGoal, CMD-RecordProgress, QRY-GetMyPreferences, QRY-GetProgressHistory"
+          "detalhe": "CMD-CreateGoal, CMD-RecordProgress, QRY-GetProgressHistory"
         },
         {
           "grupo": "Arquitetura",
@@ -4487,28 +4487,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/saude-e-exercicios/ cita o RF. Matriz: R1 Objetivos, Progresso, AvaliacaoCorporal"
+          "status": "ok",
+          "detalhe": "AvaliacaoCorporal, Objetivos, Progresso"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4519,9 +4519,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-001",
@@ -6588,91 +6588,15 @@
       "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "RFCAP:execucao-de-treino",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade execucao-de-treino",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-SAU-EXECUCAO-013"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "EXECUCAO-013 `proposto`"
-      ]
-    },
-    {
-      "chave": "RFCAP:progresso",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade progresso",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-SAU-PROGRESSO-009"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "PROGRESSO-009 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:execucao-de-treino",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade execucao-de-treino",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-SAU-EXECUCAO-013"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CTCAP:progresso",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade progresso",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-SAU-PROGRESSO-009"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA-AUSENTE:execucao-de-treino",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade execucao-de-treino (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-SAU-EXECUCAO-013"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "EXECUCAO-013 Carga na unidade do usuário"
-      ]
-    },
-    {
-      "chave": "TELA-AUSENTE:progresso",
-      "tipo": "TELA",
-      "rotulo": "Telas da capacidade progresso (não desenhadas)",
-      "situacao": "ausentes",
-      "rfs": [
-        "RF-SAU-PROGRESSO-009"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "PROGRESSO-009 Peso e medidas na unidade do usuário"
-      ]
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 1
+      "rev_aprovado": 1
     },
     "PQ": {
       "total": 29,
@@ -6685,37 +6609,35 @@
     },
     "RF": {
       "total": 51,
-      "aprovado": 49,
-      "em_revisao": 2,
+      "aprovado": 51,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 49
+      "rev_aprovado": 51
     },
     "CAP": {
       "total": 5,
-      "aprovado": 3,
-      "em_revisao": 2,
+      "aprovado": 5,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 3,
-      "invalidado": 2
+      "rev_aprovado": 5
     },
     "ART": {
       "total": 4,
-      "aprovado": 3,
-      "em_revisao": 1,
+      "aprovado": 4,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 3,
-      "invalidado": 1
+      "rev_aprovado": 4
     },
     "CT": {
       "total": 51,
-      "aprovado": 49,
-      "em_revisao": 2,
+      "aprovado": 51,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 49
+      "rev_aprovado": 51
     },
     "TELA": {
       "total": 7,
@@ -6750,11 +6672,7 @@
       "rev_aprovado": 10
     }
   },
-  "falhas_por_check": {
-    "Requisito aprovado": 2,
-    "Casos de teste com camada": 2,
-    "Tela desenhada": 2
-  },
+  "falhas_por_check": {},
   "pqs_abertas": [],
   "adiadas": [
     {
@@ -6775,15 +6693,6 @@
   "avisos": [],
   "revisao_adiada": false,
   "alterados_desde_decisao": [
-    {
-      "chave": "MOD:03-saude-e-exercicios",
-      "tipo": "MOD",
-      "id": "MOD-SAU",
-      "titulo": "03-saude-e-exercicios",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r13",
-      "invalida_aprovacao": true
-    },
     {
       "chave": "PQ:SAU-P-03",
       "tipo": "PQ",
@@ -6810,37 +6719,11 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-09-r01",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "CAP:execucao-de-treino",
-      "tipo": "CAP",
-      "id": "CAP-SAU-EXECUCAO",
-      "titulo": "execucao-de-treino",
-      "decisao": "aprovado",
-      "rodada": "2026-12-16-r23",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CAP:progresso",
-      "tipo": "CAP",
-      "id": "CAP-SAU-PROGRESSO",
-      "titulo": "progresso",
-      "decisao": "aprovado",
-      "rodada": "2026-12-13-r15",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ART:catalogo-de-textos",
-      "tipo": "ART",
-      "id": "ART-TEXTOS",
-      "titulo": "Catálogo de textos dos apps",
-      "decisao": "aprovado",
-      "rodada": "2026-12-17-r28",
-      "invalida_aprovacao": true
     }
   ],
   "telas_a_atualizar": [],
   "resolvidos": {
+    "MOD:03-saude-e-exercicios": "aprovado na rodada 2026-12-19-r28",
     "PQ:SAU-P-01": "decidida (registrada no módulo)",
     "PQ:SAU-P-02": "decidida (registrada no módulo)",
     "PQ:SAU-P-03": "decidida (registrada no módulo)",
@@ -6882,6 +6765,8 @@
     "RF:RF-SAU-EXECUCAO-010": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-EXECUCAO-011": "aprovado na rodada 2026-12-16-r23",
     "RF:RF-SAU-EXECUCAO-012": "aprovado na rodada 2026-12-16-r23",
+    "RF:RF-SAU-EXECUCAO-013": "aprovado na rodada 2026-12-19-r28",
+    "CAP:execucao-de-treino": "aprovado na rodada 2026-12-19-r28",
     "RF:RF-SAU-EXERCICIO-001": "aprovado na rodada 2026-12-15-r22",
     "RF:RF-SAU-EXERCICIO-002": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-EXERCICIO-003": "aprovado na rodada 2026-12-09-r02",
@@ -6905,6 +6790,8 @@
     "RF:RF-SAU-PROGRESSO-006": "aprovado na rodada 2026-12-13-r14",
     "RF:RF-SAU-PROGRESSO-007": "aprovado na rodada 2026-12-10-r03",
     "RF:RF-SAU-PROGRESSO-008": "aprovado na rodada 2026-12-12-r13",
+    "RF:RF-SAU-PROGRESSO-009": "aprovado na rodada 2026-12-19-r28",
+    "CAP:progresso": "aprovado na rodada 2026-12-19-r28",
     "RF:RF-SAU-TREINO-001": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-TREINO-002": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-TREINO-003": "aprovado na rodada 2026-12-09-r02",
@@ -6925,6 +6812,7 @@
     "ART:catalogo-de-exercicios": "aprovado na rodada 2026-12-15-r20",
     "ART:catalogo-de-medidas": "aprovado na rodada 2026-12-10-r03",
     "ART:catalogo-de-objetivos-nutricionais": "aprovado na rodada 2026-12-12-r02 de 02-alimentacao",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-19-r28",
     "CT:RF-SAU-EXECUCAO-001": "aprovado na rodada 2026-12-16-r23",
     "CT:RF-SAU-EXECUCAO-002": "aprovado na rodada 2026-12-17-r26",
     "CT:RF-SAU-EXECUCAO-003": "aprovado na rodada 2026-12-13-r16",
@@ -6937,6 +6825,7 @@
     "CT:RF-SAU-EXECUCAO-010": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-EXECUCAO-011": "aprovado na rodada 2026-12-16-r23",
     "CT:RF-SAU-EXECUCAO-012": "aprovado na rodada 2026-12-16-r23",
+    "CT:RF-SAU-EXECUCAO-013": "aprovado na rodada 2026-12-19-r28",
     "CT:RF-SAU-EXERCICIO-001": "aprovado na rodada 2026-12-15-r22",
     "CT:RF-SAU-EXERCICIO-002": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-EXERCICIO-003": "aprovado na rodada 2026-12-13-r16",
@@ -6958,6 +6847,7 @@
     "CT:RF-SAU-PROGRESSO-006": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-PROGRESSO-007": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-PROGRESSO-008": "aprovado na rodada 2026-12-13-r16",
+    "CT:RF-SAU-PROGRESSO-009": "aprovado na rodada 2026-12-19-r28",
     "CT:RF-SAU-TREINO-001": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-TREINO-002": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-TREINO-003": "aprovado na rodada 2026-12-13-r16",
@@ -6974,13 +6864,13 @@
     "CT:RF-SAU-TREINO-014": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-TREINO-015": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-TREINO-016": "aprovado na rodada 2026-12-13-r16",
-    "TELA:saude-e-exercicios/AvaliacaoCorporal": "aprovado na rodada 2026-12-12-r13",
-    "TELA:saude-e-exercicios/BibliotecaExercicios": "aprovado na rodada 2026-12-16-r23",
-    "TELA:saude-e-exercicios/ExecucaoTreino": "aprovado na rodada 2026-12-16-r23",
-    "TELA:saude-e-exercicios/Objetivos": "aprovado na rodada 2026-12-12-r12",
-    "TELA:saude-e-exercicios/Progresso": "aprovado na rodada 2026-12-16-r24",
-    "TELA:saude-e-exercicios/ResumoTreino": "aprovado na rodada 2026-12-16-r23",
-    "TELA:saude-e-exercicios/TreinosPlano": "aprovado na rodada 2026-12-16-r25",
+    "TELA:saude-e-exercicios/AvaliacaoCorporal": "aprovado na rodada 2026-12-19-r28",
+    "TELA:saude-e-exercicios/BibliotecaExercicios": "aprovado na rodada 2026-12-19-r28",
+    "TELA:saude-e-exercicios/ExecucaoTreino": "aprovado na rodada 2026-12-19-r28",
+    "TELA:saude-e-exercicios/Objetivos": "aprovado na rodada 2026-12-19-r28",
+    "TELA:saude-e-exercicios/Progresso": "aprovado na rodada 2026-12-19-r28",
+    "TELA:saude-e-exercicios/ResumoTreino": "aprovado na rodada 2026-12-19-r28",
+    "TELA:saude-e-exercicios/TreinosPlano": "aprovado na rodada 2026-12-19-r28",
     "FLUXO:saude-e-exercicios/01-montar-plano": "aprovado na rodada 2026-12-16-r24",
     "FLUXO:saude-e-exercicios/02-fazer-treino-guiado": "aprovado na rodada 2026-12-16-r23",
     "COMP:ActionDock": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado",

@@ -7,8 +7,8 @@ rf: RF-SAU-PROGRESSO-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: a2413a6e47e8fba6
-atualizado: 2026-12-17
+base: b0563575a9680f88
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-PROGRESSO-002 · app-ios — Ver histórico e gráfico de progresso
@@ -205,12 +205,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Poucos dados` | `6d144b6286f740be` |
 | RN | `RN-SAU-PROGRESSO-005` | `150ab7132407c802` |
 | Contrato | `codigo/contratos/health/queries/GetProgressHistory.v1.json` | `5b030b7413a53874` |
-| Tela | `saude-e-exercicios/Progresso` | `6f0f86d0aa9e5b2d` |
+| Tela | `saude-e-exercicios/Progresso` | `9f43ec4e93a66890` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `Chip` | `e8dd6477845bc4e8` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
@@ -242,3 +242,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a fazer → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-19 | base alterada | Componente `Card` (b0220584→45548f54); Tela `saude-e-exercicios/Progresso` (6f0f86d0→9f43ec4e) |

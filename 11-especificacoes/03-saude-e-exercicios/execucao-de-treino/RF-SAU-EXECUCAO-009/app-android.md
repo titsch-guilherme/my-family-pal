@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-009
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 6f51c1e941a115a4
-atualizado: 2026-12-18
+base: 2d6243456c457543
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-EXECUCAO-009 · app-android — Retomar sessão interrompida
@@ -293,8 +293,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` |
 | Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `e189f1fba6ce8b9b` |
 | Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `d3b3e9027f0160a7` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `312d0c849d02b71e` |
-| Tela | `saude-e-exercicios/ResumoTreino` | `2da0fd57333fdc76` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `a5a528c3380a48e6` |
+| Tela | `saude-e-exercicios/ResumoTreino` | `caf2074fbc05d718` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -341,3 +341,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (a8eae146→312d0c84) |
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54) |
+| 2026-12-19 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (312d0c84→a5a528c3); Tela `saude-e-exercicios/ResumoTreino` (2da0fd57→caf2074f) |

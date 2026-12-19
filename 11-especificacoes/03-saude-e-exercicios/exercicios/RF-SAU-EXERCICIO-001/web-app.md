@@ -7,8 +7,8 @@ rf: RF-SAU-EXERCICIO-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: f06a0ca61cf80b79
-atualizado: 2026-12-18
+base: d3117378f70eeeea
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-EXERCICIO-001 · web-app — Buscar e filtrar exercícios da biblioteca
@@ -183,6 +183,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
 - **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
 - **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
+- **DEC-745** (2026-12-18): **Meta sugerida: o caso "Meta manual" do web fica para o PR do web.** Estende a DEC-070 só ao caso `RF-ALI-MACRO-012` C02 no `web-app`: o PR do serviço muda os contratos da meta sugerida, o portão conta o web como afetado e cobraria a captura do caso, que chega no PR do web (branch `claude/meta-sugerida-web-u09xzi`,…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -236,7 +237,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` |
 | RN | `RN-SAU-EXERCICIO-004` | `02ea0427918bded1` |
 | Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `cc753e7e70ca4dad` |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `6186bb39b2420217` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `4c52150e45369014` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -275,3 +276,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (e66aab34→17035746) |
 | 2026-12-17 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (17035746→6186bb39) |
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54) |
+| 2026-12-19 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (6186bb39→4c52150e) |

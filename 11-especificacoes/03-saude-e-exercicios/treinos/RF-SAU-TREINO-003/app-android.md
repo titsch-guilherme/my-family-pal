@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-003
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: f0ab532a69c3022b
-atualizado: 2026-12-18
+base: 96b8f559ce2e8783
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-TREINO-003 · app-android — Criar treino
@@ -284,8 +284,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-TREINO-004` | `3ad99b820b294a25` |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `041a970cae0c4ee1` |
 | Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `6186bb39b2420217` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `b6970de6cdf3a62f` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `4c52150e45369014` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `02fe75250ee5bac1` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -332,3 +332,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (e66aab34→17035746) |
 | 2026-12-17 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (17035746→6186bb39); Tela `saude-e-exercicios/TreinosPlano` (08eaf45a→b6970de6) |
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54) |
+| 2026-12-19 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (6186bb39→4c52150e); Tela `saude-e-exercicios/TreinosPlano` (b6970de6→02fe7525) |

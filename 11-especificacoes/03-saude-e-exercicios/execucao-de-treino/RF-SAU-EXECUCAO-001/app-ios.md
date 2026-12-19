@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: e52adf08990e99f6
-atualizado: 2026-12-17
+base: 8423ed9f348c1538
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-EXECUCAO-001 · app-ios — Iniciar sessão guiada
@@ -314,8 +314,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `509a342bd7b8e190` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionStarted.v1.json` | `949aae72263508ea` |
 | Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `e189f1fba6ce8b9b` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `312d0c849d02b71e` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `b6970de6cdf3a62f` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `a5a528c3380a48e6` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `02fe75250ee5bac1` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -361,3 +361,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` (eaa0a11b→509a342b); Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (969fd7a4→e189f1fb) |
 | 2026-12-17 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (a8eae146→312d0c84); Tela `saude-e-exercicios/TreinosPlano` (08eaf45a→b6970de6) |
+| 2026-12-19 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (312d0c84→a5a528c3); Tela `saude-e-exercicios/TreinosPlano` (b6970de6→02fe7525) |

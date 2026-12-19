@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-012
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 72d1beaddc1efd39
-atualizado: 2026-12-17
+base: 25c39f69560cc052
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-EXECUCAO-012 · app-ios — Indicação de aumentar, manter ou diminuir a carga
@@ -229,7 +229,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Manter` | `13b1306fbbc67cbb` |
 | RN | `RN-SAU-EXECUCAO-015` | `6dadf5a7a15fcc60` |
 | Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `d3b3e9027f0160a7` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `312d0c849d02b71e` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `a5a528c3380a48e6` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Chip` | `e8dd6477845bc4e8` |
@@ -261,3 +261,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada | Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` (892e6632→d3b3e902) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (a8eae146→312d0c84) |
+| 2026-12-19 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (312d0c84→a5a528c3) |

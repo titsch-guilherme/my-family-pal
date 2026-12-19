@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-004
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 16d2cff75c7052e8
-atualizado: 2026-12-17
+base: 13eb27f143af1604
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-TREINO-004 · app-ios — Editar treino
@@ -221,7 +221,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-TREINO-004` | `3ad99b820b294a25` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `a7987878361d79fe` |
 | Contrato | `codigo/contratos/health/events/WorkoutUpdated.v1.json` | `9b541b3c6ea7d0a9` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `b6970de6cdf3a62f` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `02fe75250ee5bac1` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -262,3 +262,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` (c4869c53→a7987878) |
 | 2026-12-17 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (08eaf45a→b6970de6) |
+| 2026-12-19 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (b6970de6→02fe7525) |

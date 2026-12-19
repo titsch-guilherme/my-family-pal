@@ -677,6 +677,41 @@
         "C06"
       ],
       "motivo": "Regra de cálculo, de dados ou de ordenação sem desenho próprio: a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-013",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "motivo": "Só a unidade do texto muda (kg por lb, cm por in), sem estado próprio no protótipo (DEC-649). Provado em teste de unidade e mockado, e na jornada E2E que troca a unidade em Preferências."
+    },
+    {
+      "rf": "RF-SAU-PROGRESSO-009",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "motivo": "Só a unidade do texto muda (kg por lb, cm por in), sem estado próprio no protótipo (DEC-649). Provado em teste de unidade e mockado, e na jornada E2E que troca a unidade em Preferências."
+    }
+  ],
+  "sem_estado_visual": [
+    {
+      "rf": "RF-SAU-EXECUCAO-013",
+      "decisao": "DEC-649",
+      "motivo": "Só a unidade do texto muda (kg por lb, cm por in); o protótipo aprovado não tem estado próprio para isso (r28). Provado em testes de unidade e mockados nas 3 plataformas e na jornada E2E que troca a unidade em Preferências."
+    },
+    {
+      "rf": "RF-SAU-PROGRESSO-009",
+      "decisao": "DEC-649",
+      "motivo": "Só a unidade do texto muda (kg por lb, cm por in); o protótipo aprovado não tem estado próprio para isso (r28). Provado em testes de unidade e mockados nas 3 plataformas e na jornada E2E que troca a unidade em Preferências."
     }
   ]
 }

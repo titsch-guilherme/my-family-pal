@@ -1,30 +1,30 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "12a89522c",
-  "data": "2026-12-17T17:03:34",
-  "pronto": true,
-  "bloqueios": 0,
+  "sha": "1c32d6972",
+  "data": "2026-12-19T07:24:48",
+  "pronto": false,
+  "bloqueios": 3,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "49 de 49 RFs prontos"
+      "resumo": "51 de 51 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "392 renderizações em 7 telas"
+      "resumo": "400 renderizações em 7 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "392 células em 7 telas"
+      "resumo": "400 células em 7 telas"
     },
     {
       "chave": "textos",
@@ -36,7 +36,7 @@
         "RF-SAU-TREINO-012: \"Abdominal tesoura\" não aparece em nenhum protótipo do módulo (telas do RF: TreinosPlano)",
         "RF-SAU-EXECUCAO-012: \"Sugestão: diminuir para 13 kg\" não aparece em nenhum protótipo do módulo (telas do RF: ExecucaoTreino)",
         "RF-SAU-EXECUCAO-012: \"Sugestão: manter 14 kg\" não aparece em nenhum protótipo do módulo (telas do RF: ExecucaoTreino)",
-        "RF-SAU-OBJETIVO-003: \"45% concluído\" não aparece em nenhum protótipo do módulo (telas do RF: Progresso)"
+        "RF-SAU-EXECUCAO-013: \"3 × 12 · 220,5 lb\" não aparece em nenhum protótipo do módulo (telas do RF: BibliotecaExercicios, ExecucaoTreino, ResumoTreino, TreinosPlano)"
       ],
       "resumo": ""
     },
@@ -47,10 +47,12 @@
       "avisos": [
         "RF-SAU-TREINO-008: cita regras ou requisitos de IDF (telas: TreinosPlano); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-SAU-EXECUCAO-010: cita regras ou requisitos de IDF (telas: ExecucaoTreino); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-SAU-EXECUCAO-013: cita regras ou requisitos de IDF (telas: BibliotecaExercicios, ExecucaoTreino, ResumoTreino, TreinosPlano); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-SAU-OBJETIVO-007: cita regras ou requisitos de IDF (telas: Objetivos, Progresso); se a tela só fecha com esse módulo, registre um adiamento",
-        "RF-SAU-PROGRESSO-006: cita regras ou requisitos de IDF (telas: Progresso); se a tela só fecha com esse módulo, registre um adiamento"
+        "RF-SAU-PROGRESSO-006: cita regras ou requisitos de IDF (telas: Progresso); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-SAU-PROGRESSO-009: cita regras ou requisitos de IDF (telas: AvaliacaoCorporal, Objetivos, Progresso); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "184 de 184 cenários ligados a um estado"
+      "resumo": "195 de 195 cenários ligados a um estado"
     },
     {
       "chave": "dados",
@@ -76,7 +78,11 @@
     {
       "chave": "divergencias",
       "titulo": "Nenhuma divergência aberta",
-      "bloqueios": [],
+      "bloqueios": [
+        "divergência DIV-211 (aberta): `RF-SAU-TREINO-003` C01 e `RF-SAU-EXERCICIO-001` C05: em \"Novo treino\" a pessoa marca os e",
+        "divergência DIV-212 (aberta): `RF-SAU-OBJETIVO-005` C01 e `RF-SAU-OBJETIVO-003` C02: ao registrar um valor que atinge o ",
+        "divergência DIV-213 (aberta): `RF-SAU-OBJETIVO-005` C03: o dono reativa um objetivo Concluído ou Arquivado e ele volta a"
+      ],
       "avisos": [],
       "resumo": ""
     }

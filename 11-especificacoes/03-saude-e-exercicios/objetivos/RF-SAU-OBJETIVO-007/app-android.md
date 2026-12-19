@@ -7,8 +7,8 @@ rf: RF-SAU-OBJETIVO-007
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: f68ae9767297dbdb
-atualizado: 2026-12-18
+base: 7b2a0dbbd3ffd57f
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-OBJETIVO-007 · app-android — Gerenciar os objetivos de um dependente
@@ -272,8 +272,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-OBJETIVO-009` | `bd7656dcffddc37a` |
 | Contrato | `codigo/contratos/health/commands/CreateGoal.v1.json` | `a226d4a321925ed8` |
 | Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `b97dc54f31f3ebf6` |
-| Tela | `saude-e-exercicios/Objetivos` | `3f3266cf048c2cf1` |
-| Tela | `saude-e-exercicios/Progresso` | `6f0f86d0aa9e5b2d` |
+| Tela | `saude-e-exercicios/Objetivos` | `3e59e6f383644cc0` |
+| Tela | `saude-e-exercicios/Progresso` | `9f43ec4e93a66890` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -315,3 +315,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54); Tela `saude-e-exercicios/Objetivos` (2e5e69d4→3f3266cf) |
+| 2026-12-19 | base alterada | Tela `saude-e-exercicios/Objetivos` (3f3266cf→3e59e6f3); Tela `saude-e-exercicios/Progresso` (6f0f86d0→9f43ec4e) |

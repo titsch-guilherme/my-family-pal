@@ -7,8 +7,8 @@ rf: RF-SAU-EXERCICIO-004
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 397db81d792e30a1
-atualizado: 2026-12-18
+base: 12f1d06ebf2784e6
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-EXERCICIO-004 · app-android — Editar e excluir exercício personalizado
@@ -209,7 +209,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/commands/UpdateCustomExercise.v1.json` | `c40f681f232fb98f` |
 | Contrato | `codigo/contratos/health/events/CustomExerciseDeleted.v1.json` | `020f394088319d59` |
 | Contrato | `codigo/contratos/health/events/CustomExerciseUpdated.v1.json` | `44dba8968fe56eb5` |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `6186bb39b2420217` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `4c52150e45369014` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -248,3 +248,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (e66aab34→17035746) |
 | 2026-12-17 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (17035746→6186bb39) |
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54) |
+| 2026-12-19 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (6186bb39→4c52150e) |

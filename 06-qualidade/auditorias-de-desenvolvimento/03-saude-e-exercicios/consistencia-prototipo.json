@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "c18567bf4",
-  "base": "89a03cc506e3c63a2ad4562b502276a0954c0238",
-  "gerado_em": "2026-12-17T16:21:02",
+  "sha": "1c32d6972",
+  "base": "6e4f3ab10240413a1a113f1dca0ca003c555b683",
+  "gerado_em": "2026-12-19T07:24:32",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -107,7 +107,7 @@
       "mudou": {}
     },
     "Objetivos": {
-      "hash": "9cd97a54d2c48186",
+      "hash": "27e019b31fa3f7db",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -248,7 +248,7 @@
   "aceitos": [],
   "resumo": {
     "telas": 7,
-    "celulas": 392,
+    "celulas": 400,
     "telas_mudadas": 0,
     "bloqueios": 0,
     "conferir": 0,

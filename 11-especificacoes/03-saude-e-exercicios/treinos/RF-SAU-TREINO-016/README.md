@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-TREINO-016
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-TREINO-016 — Copiar treino ou plano para outro membro da família

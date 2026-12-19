@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "c18567bf4",
-  "gerado_em": "2026-12-17T21:18:48",
+  "sha": "1c32d6972",
+  "gerado_em": "2026-12-19T12:22:58",
   "tamanhos": [
     "compact",
     "medium",
@@ -29,8 +29,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 91,
-        "dado": 11,
+        "catalogo": 92,
+        "dado": 10,
         "fora": 0
       },
       "bloqueios": 0
@@ -103,7 +103,7 @@
     "Objetivos": {
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/Objetivos.dc.html",
       "etapa": "3-aprovado",
-      "hash": "9cd97a54d2c48186",
+      "hash": "27e019b31fa3f7db",
       "estados": [
         "lista",
         "vazio",
@@ -119,14 +119,16 @@
         "excluir",
         "excluirSimples",
         "dependente",
-        "avisoDependente"
+        "avisoDependente",
+        "outroAdulto",
+        "dependenteProprio"
       ],
-      "renderizacoes": 60,
+      "renderizacoes": 68,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 120,
+        "catalogo": 122,
         "dado": 6,
         "fora": 0
       },
@@ -229,8 +231,8 @@
   },
   "resumo": {
     "telas": 7,
-    "estados": 98,
-    "renderizacoes": 392,
+    "estados": 100,
+    "renderizacoes": 400,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -241,8 +243,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 1179,
-      "dado": 56,
+      "catalogo": 1182,
+      "dado": 55,
       "fora": 0
     }
   }

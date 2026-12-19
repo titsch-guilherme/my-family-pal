@@ -7,8 +7,8 @@ rf: RF-SAU-PROGRESSO-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 2408b43286f23b11
-atualizado: 2026-12-18
+base: a9aad85294ca60b8
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-PROGRESSO-001 · web-app — Registrar progresso em um objetivo
@@ -186,6 +186,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
 - **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
 - **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
+- **DEC-745** (2026-12-18): **Meta sugerida: o caso "Meta manual" do web fica para o PR do web.** Estende a DEC-070 só ao caso `RF-ALI-MACRO-012` C02 no `web-app`: o PR do serviço muda os contratos da meta sugerida, o portão conta o web como afetado e cobraria a captura do caso, que chega no PR do web (branch `claude/meta-sugerida-web-u09xzi`,…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -193,7 +194,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-PROGRESSO-001` | Um **registro de progresso** pertence a um **membro** e a uma **medida**: uma das medidas do catálogo [`ART-MEDIDAS`](../../../../_artefatos/catalogo-de-medidas/README.md) (peso; gordura corporal em %; circunferências em cm; dobras cutâneas em mm), ou uma medida de desempenho com nome e unidade (`RN-SAU-OBJETIVO-002`) e conta para os objetivos ativos dessa medida, se houver (decidido em 2026-12-09, SAU-P-07). Tem: valor (maior que 0, até duas casas decimais, na unidade da medida), data (padrão: hoje), nota opcional (até 200 caracteres) e autor. Unidades só métricas nesta fase. |
+| `RN-SAU-PROGRESSO-001` | Um **registro de progresso** pertence a um **membro** e a uma **medida**: uma das medidas do catálogo [`ART-MEDIDAS`](../../../../_artefatos/catalogo-de-medidas/README.md) (peso; gordura corporal em %; circunferências em cm; dobras cutâneas em mm), ou uma medida de desempenho com nome e unidade (`RN-SAU-OBJETIVO-002`) e conta para os objetivos ativos dessa medida, se houver (decidido em 2026-12-09, SAU-P-07). Tem: valor (maior que 0, até duas casas decimais, na unidade da medida), data (padrão: hoje), nota opcional (até 200 caracteres) e autor. Valores guardados em unidades internacionais; a tela segue a unidade do usuário (`RN-SAU-PROGRESSO-012`). |
 | `RN-SAU-PROGRESSO-002` | **Quem registra:** o próprio membro adulto; o responsável, no caso de dependente; dependente com conta vinculada registra apenas o **próprio** progresso. Dependente não registra para outros membros. Todo adulto registra e edita progresso e medidas de outro adulto, sem delegação (`RN-SAU-TREINO-008`). |
 | `RN-SAU-PROGRESSO-003` | A data não pode ser futura. Pode haver mais de um registro no mesmo dia; o **valor atual** do objetivo é o registro de data mais recente (em empate, o último criado). |
 | `RN-SAU-PROGRESSO-004` | Após cada registro, edição ou exclusão, o valor atual, o % concluído e o aviso de alvo atingido (`RN-SAU-OBJETIVO-005`) são recalculados. |
@@ -236,13 +237,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Registro em data anterior` | `5880a5aec15918d6` |
 | Cenário | `Registro válido` | `c750e377e02f9858` |
 | Cenário | `Valor inválido` | `e67f19b34b1d4592` |
-| RN | `RN-SAU-PROGRESSO-001` | `a81ff94665362205` |
+| RN | `RN-SAU-PROGRESSO-001` | `28581c8eb995b9ea` |
 | RN | `RN-SAU-PROGRESSO-002` | `4ffbdd612eff59aa` |
 | RN | `RN-SAU-PROGRESSO-003` | `4ff1ca72c1c2b56f` |
 | RN | `RN-SAU-PROGRESSO-004` | `108261bb3b5e35f0` |
 | Contrato | `codigo/contratos/health/commands/RecordProgress.v1.json` | `b950d6865f63c9cb` |
 | Contrato | `codigo/contratos/health/events/ProgressRecorded.v1.json` | `568a86a898c9f878` |
-| Tela | `saude-e-exercicios/Progresso` | `6f0f86d0aa9e5b2d` |
+| Tela | `saude-e-exercicios/Progresso` | `9f43ec4e93a66890` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -283,3 +284,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | status a atualizar → implementada |  |
 | 2026-12-17 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54); Contrato `codigo/contratos/health/events/ProgressRecorded.v1.json` (3d9d807a→568a86a8) |
+| 2026-12-19 | base alterada | RN `RN-SAU-PROGRESSO-001` (a81ff946→28581c8e); Tela `saude-e-exercicios/Progresso` (6f0f86d0→9f43ec4e) |

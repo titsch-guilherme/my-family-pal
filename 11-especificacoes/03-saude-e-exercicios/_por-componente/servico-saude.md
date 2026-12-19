@@ -2,7 +2,7 @@
 id: ESP-FILA-SAU-SAU
 status: gerado
 afeta: [servico-saude]
-atualizado: 2026-12-17
+atualizado: 2026-12-19
 ---
 
 # Fila de `servico-saude` — 03-saude-e-exercicios
@@ -59,7 +59,7 @@ Tudo o que `servico-saude` precisa implementar neste módulo, na ordem sugerida.
 | 38 | RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-005/servico-saude.md) | implementada | pronta |  |
 | 39 | RF-SAU-OBJETIVO-006 | Excluir objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-006/servico-saude.md) | implementada | pronta |  |
 | 40 | RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | [spec](../objetivos/RF-SAU-OBJETIVO-007/servico-saude.md) | implementada | pronta |  |
-| 41 | RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | [spec](../progresso/RF-SAU-PROGRESSO-001/servico-saude.md) | implementada | pronta |  |
+| 41 | RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | [spec](../progresso/RF-SAU-PROGRESSO-001/servico-saude.md) | a atualizar | pronta |  |
 | 42 | RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | [spec](../progresso/RF-SAU-PROGRESSO-002/servico-saude.md) | implementada | pronta |  |
 | 43 | RF-SAU-PROGRESSO-003 | Editar registro | [spec](../progresso/RF-SAU-PROGRESSO-003/servico-saude.md) | implementada | pronta |  |
 | 44 | RF-SAU-PROGRESSO-004 | Excluir registro | [spec](../progresso/RF-SAU-PROGRESSO-004/servico-saude.md) | implementada | pronta |  |
