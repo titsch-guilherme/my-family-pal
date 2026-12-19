@@ -153,6 +153,11 @@ public final class AppRouter: Navigator {
         case .familyMember, .familyAdd, .familyAbout, .familyAboutFaq, .familyAboutLicenses, .familyAboutLicense:
             selectedTab = .family
             familyPath = route.familyStack
+        case .familyPreferences:
+            // Over the own profile when it is open (back returns to it); else on its own, over the Family list.
+            let onTop = selectedTab == .family && familyPath.last.map { if case .familyMember = $0 { true } else { false } } == true
+            selectedTab = .family
+            familyPath = onTop ? familyPath + [route] : [route]
         default: break
         }
     }

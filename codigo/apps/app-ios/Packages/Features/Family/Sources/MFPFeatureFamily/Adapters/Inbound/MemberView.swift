@@ -142,7 +142,40 @@ struct MemberView: View {
                                           action: run({ await model.changeRole(.member) }, thenBack: true))
                     }
                 }
-                MfpButton(T.adultLeave, variant: .danger) {
+                MfpButton(T.commonSignOut, variant: .text) { confirm = dialog(.signOut, c) }
+            }
+            // Preferências (r27, IDF-P-25): language, units and "Personalizar navegação", after the account actions and
+            // before the danger zone (PerfilAdulto, FamiliaAdaptativa).
+            Button { navigator.go(to: .familyPreferences) } label: { PreferencesEntry() }.buttonStyle(.plain)
+        } else if !has.isEmpty {
+            actions {
+                if has.contains(.demote) {
+                    MfpButton(T.adultDemote, variant: .outline) {
+                        confirm = Confirm(title: T.adultDemoteTitle(name), confirm: T.adultDemoteConfirm, body: T.adultDemoteBody(name),
+                                          action: { _ = await model.changeRole(.member) })
+                    }
+                } else {
+                    MfpButton(T.adultPromote, variant: .secondary) { confirm = dialog(.promote, c) }
+                }
+            }
+        }
+        if !c.own {
+            // PerfilAdulto sets line-height 1.5; the FamiliaAdaptativa pane keeps the caption's own 1.3.
+            Text(T.adultPrivacy).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(pane ? 1.3 : 1.5, size: 12)
+        }
+        // Zona de perigo (RN-IDF-MEMBRO-014, RF-IDF-MEMBRO-008 C03 and C04): the actions that delete data or take access
+        // away leave the list and go to the last section of the profile, each with what it deletes.
+        MfpDangerZone(T.adultDangerZone, actions: dangerActions(c))
+    }
+
+    /// The danger zone of an adult profile: Sair da família and Excluir conta on the own one; Remover da família on another
+    /// adult's, for the admin. Nothing for whoever has no destructive action.
+    private func dangerActions(_ c: MemberModel.Content) -> [MfpDangerAction] {
+        let familyName = c.data.family.name, onlyAdmin = c.onlyAdmin, onlyAdult = c.onlyActiveAdult
+        if c.own {
+            return [
+                MfpDangerAction("leave", label: T.adultLeave,
+                                note: onlyAdult ? T.adultLeaveNoteOnlyAdult : onlyAdmin ? T.adultLeaveNoteLastAdmin : T.adultLeaveNote) {
                     if onlyAdmin && !onlyAdult {
                         confirm = Confirm(title: T.adultLeaveBlockedTitle, confirm: T.adultLeaveBlockedConfirm, body: T.adultLeaveBlockedBody,
                                           dismiss: T.adultLeaveBlockedCancel, action: { back() })
@@ -155,27 +188,13 @@ struct MemberView: View {
                                           items: [T.adultLeaveItem1, T.adultLeaveItem2, T.adultLeaveItem3], destructive: true,
                                           action: { _ = await model.leave() })
                     }
-                }
-                MfpButton(T.commonSignOut, variant: .text) { confirm = dialog(.signOut, c) }
-                MfpButton(T.adultDeleteAccount, variant: .danger, busy: model.busy) { confirm = dialog(.deleteAccount, c) }
-            }
-            // Personalizar navegação (RF-APP-NAV-010, APP-P-07): preferência do próprio perfil, depois das ações da conta.
-            Button { navigator.go(to: .navigationSettings) } label: { MfpListItem(T.navigationCustomize, chevron: true) }
-                .buttonStyle(.plain)
-        } else if !has.isEmpty {
-            actions {
-                if has.contains(.demote) {
-                    MfpButton(T.adultDemote, variant: .outline) {
-                        confirm = Confirm(title: T.adultDemoteTitle(name), confirm: T.adultDemoteConfirm, body: T.adultDemoteBody(name),
-                                          action: { _ = await model.changeRole(.member) })
-                    }
-                } else {
-                    MfpButton(T.adultPromote, variant: .secondary) { confirm = dialog(.promote, c) }
-                }
-                MfpButton(T.adultRemove, variant: .danger) { confirm = dialog(.remove, c) }
-            }
+                },
+                MfpDangerAction("delete", label: T.adultDeleteAccount, note: onlyAdmin || onlyAdult ? T.adultDeleteNoteFamily : T.adultDeleteNote,
+                                busy: model.busy) { confirm = dialog(.deleteAccount, c) },
+            ]
         }
-        if !c.own { Text(T.adultPrivacy).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 12) }
+        guard c.actions.contains(.remove) else { return [] }
+        return [MfpDangerAction("remove", label: T.adultRemove, note: T.adultRemoveNote(c.member.displayName)) { confirm = dialog(.remove, c) }]
     }
 
     // MARK: Dependente
