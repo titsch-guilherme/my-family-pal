@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-18T19:24:47",
+  "atualizado": "2026-12-18T20:02:54",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -767,8 +767,9 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1a1d8ab3403942e1",
+      "hash": "e447aa18697e50c1",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXERCICIO-001": "1284a58f8788b13a",
         "RF-SAU-EXERCICIO-002": "b75bb12a059324f6",
         "RF-SAU-EXERCICIO-003": "943a23ea1e705124",
@@ -870,6 +871,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1a1d8ab3403942e1"
+        },
+        {
+          "rodada": "2026-12-18-r27",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27",
+          "divergencias": [
+            "DIV-234"
+          ],
+          "hash": "e447aa18697e50c1",
+          "hash_anterior": "1a1d8ab3403942e1",
+          "feedback": "correção mecânica (DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27); DIV-234"
         }
       ]
     },

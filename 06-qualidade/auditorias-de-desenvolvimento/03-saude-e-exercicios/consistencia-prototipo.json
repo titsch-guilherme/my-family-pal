@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "effd30e2b",
+  "sha": "a62ada3a4",
   "base": "ea10d1b30ff97aeed982d8214d5f2ba838a201a7",
-  "gerado_em": "2026-12-18T19:15:23",
+  "gerado_em": "2026-12-18T20:02:34",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "BibliotecaExercicios": {
-      "hash": "b02017b8486b702b",
+      "hash": "bd251a61d4f45b1d",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -73,26 +73,26 @@
       "mudou": {
         "lista": [
           "medium",
-          "expanded",
           "large",
-          "compact"
+          "compact",
+          "expanded"
         ],
         "ingles": [
           "medium",
           "compact",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "filtro": [
           "large",
+          "expanded",
           "compact",
-          "medium",
-          "expanded"
+          "medium"
         ],
         "trocar": [
-          "expanded",
-          "medium",
           "compact",
+          "medium",
+          "expanded",
           "large"
         ]
       }
@@ -291,14 +291,41 @@
       ]
     }
   },
-  "achados": [],
+  "achados": [
+    {
+      "checagem": "parcial",
+      "tela": "BibliotecaExercicios",
+      "detalhe": "`mfp-list-item` \"Remada aberta com halteres no banco inclinado Costas · ombros · halter…\": saiu em BibliotecaExercicios: filtro@compact, filtro@expanded, filtro@large, filtro@medium; continua como era em BibliotecaExercicios: lista@compact, lista@expanded, lista@large, lista@medium",
+      "onde": [
+        "BibliotecaExercicios:lista@compact",
+        "BibliotecaExercicios:lista@expanded",
+        "BibliotecaExercicios:lista@large",
+        "BibliotecaExercicios:lista@medium"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "BibliotecaExercicios",
+      "detalhe": "`mfp-list-item` \"Remada alta com halteres Ombros · costas, bíceps · halteres em par\": saiu em BibliotecaExercicios: filtro@compact, filtro@expanded, filtro@large, filtro@medium; continua como era em BibliotecaExercicios: lista@compact, lista@expanded, lista@large, lista@medium",
+      "onde": [
+        "BibliotecaExercicios:lista@compact",
+        "BibliotecaExercicios:lista@expanded",
+        "BibliotecaExercicios:lista@large",
+        "BibliotecaExercicios:lista@medium"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": false
+    }
+  ],
   "aceitos": [],
   "resumo": {
     "telas": 7,
     "celulas": 400,
     "telas_mudadas": 1,
     "bloqueios": 0,
-    "conferir": 0,
+    "conferir": 2,
     "aceitos": 0
   }
 }
