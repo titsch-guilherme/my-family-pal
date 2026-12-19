@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-18T20:02:54",
+  "atualizado": "2026-12-18T23:08:23",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -897,7 +897,7 @@
       "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "312d0c849d02b71e",
+      "hash": "29f12d11cdd6976e",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
@@ -991,6 +991,20 @@
           "hash": "312d0c849d02b71e",
           "hash_anterior": "a8eae146f18e86ca",
           "feedback": "correção mecânica (DEC-642: três desenhos de treino aprovados pelo responsável); DIV-171"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27",
+          "divergencias": [
+            "DIV-235"
+          ],
+          "hash": "29f12d11cdd6976e",
+          "hash_anterior": "312d0c849d02b71e",
+          "feedback": "correção mecânica (DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27); DIV-235"
         }
       ]
     },
@@ -1079,7 +1093,7 @@
       "data": "2026-12-17",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b6970de6cdf3a62f",
+      "hash": "19936987caac6858",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
@@ -1200,6 +1214,20 @@
           "hash": "b6970de6cdf3a62f",
           "hash_anterior": "08eaf45a28dba42d",
           "feedback": "correção mecânica (DEC-642: três desenhos de treino aprovados pelo responsável); DIV-171"
+        },
+        {
+          "rodada": "2026-12-16-r25",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27",
+          "divergencias": [
+            "DIV-235"
+          ],
+          "hash": "19936987caac6858",
+          "hash_anterior": "b6970de6cdf3a62f",
+          "feedback": "correção mecânica (DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27); DIV-235"
         }
       ]
     },

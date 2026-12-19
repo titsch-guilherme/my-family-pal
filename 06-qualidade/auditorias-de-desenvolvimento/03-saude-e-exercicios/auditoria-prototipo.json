@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "a62ada3a4",
-  "gerado_em": "2026-12-19T00:57:29",
+  "sha": "955c7a665",
+  "gerado_em": "2026-12-19T04:08:28",
   "tamanhos": [
     "compact",
     "medium",
@@ -64,7 +64,7 @@
     "ExecucaoTreino": {
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
       "etapa": "3-aprovado",
-      "hash": "da6f8faae4d3bf53",
+      "hash": "1f3f9a955f99efe2",
       "estados": [
         "serie",
         "permissao",
@@ -94,7 +94,7 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 211,
+        "catalogo": 213,
         "dado": 1,
         "fora": 0
       },
@@ -195,7 +195,7 @@
     "TreinosPlano": {
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
       "etapa": "3-aprovado",
-      "hash": "1d272b3235784947",
+      "hash": "d5822cbaf787a2f7",
       "estados": [
         "visaoGeral",
         "dia",
@@ -222,7 +222,7 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 208,
+        "catalogo": 207,
         "dado": 14,
         "fora": 0
       },
@@ -243,7 +243,7 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 1183,
+      "catalogo": 1184,
       "dado": 57,
       "fora": 0
     }
