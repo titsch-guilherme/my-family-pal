@@ -15,8 +15,6 @@ import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
-import kotlinx.coroutines.async
-import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -130,16 +128,13 @@ class HttpFamilyGatewayTest {
 
     @Test
     fun `(RF-APP-DADOS-006) the family is read with the version the rename wrote, again after 1 s while behind, then as before`() = runTest {
-        var projected = 6
-        val gateway = versioned { projected }
+        // The projection reaches version 7 once the first read has found it behind.
+        val gateway = versioned { if (minVersions.size > 1) 7 else 6 }
         gateway.renameFamily("f-1", "Casa Silva").ok()
         assertEquals(1, gateway.versionedCommands())
-        val read = async { gateway.getFamily("f-1") }
-        advanceTimeBy(500)
-        projected = 7
-        advanceTimeBy(600)
-        assertEquals("Casa Silva", read.await().ok().name)
+        assertEquals("Casa Silva", gateway.getFamily("f-1").ok().name)
         assertEquals(listOf<String?>("7", "7"), minVersions)
+        assertEquals(1_000, testScheduler.currentTime)
         gateway.getFamily("f-1").ok()
         assertEquals(null, minVersions.last())
     }
