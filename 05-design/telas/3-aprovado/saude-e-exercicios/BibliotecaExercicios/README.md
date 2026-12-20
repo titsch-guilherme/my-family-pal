@@ -5,7 +5,7 @@ modulo: saude-e-exercicios
 componentes: [Button, IconButton, Field, Chip, Badge, Banner, Card, ListItem, EmptyState, TopBar, NavigationRail, ActionDock, SegmentedControl, MuscleMap, Checkbox]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-19
 aprovado_em: 2026-12-10
 ---
 
@@ -21,6 +21,8 @@ Protótipo: [`BibliotecaExercicios.dc.html`](BibliotecaExercicios.dc.html) (abri
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [MuscleMap](../../../../design-system/componentes/3-aprovado/MuscleMap/README.md) |
 
 Busca, Chips de grupo muscular e de equipamento (roláveis), e a lista com nome, grupo principal e equipamento. Exercícios da família têm o Badge "Da família". No modo "Adicionar ao treino", cada item tem um checkbox e a ActionDock diz "Adicionar 2 ao Dia 3"; no modo "Trocar", a lista começa por "Mesmos músculos". O detalhe usa uma ilustração própria (marcador até a curadoria definir as ilustrações, PQ-242), o MuscleMap, os passos e o aviso de que o app não substitui profissional. O histórico mostra o gráfico do 1RM estimado (Segmented Control para maior carga e volume), os **recordes** em cartões rosé e as sessões com as séries.
+
+Exercício unilateral (`perSide` no catálogo, `RN-SAU-EXERCICIO-002`) termina a linha com "por lado" (em inglês, "per side"), como "Costas · bíceps · halter único · por lado" (FB-EXR-03, 2026-12-19).
 
 Visão do módulo, rastreabilidade e decisões aplicadas: [`saude-e-exercicios.md`](../../../saude-e-exercicios.md).
 

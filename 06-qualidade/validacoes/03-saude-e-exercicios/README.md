@@ -33,9 +33,9 @@ Registros: 49 de 49 RFs; a revalidar: 44.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | automatizado ⚠ revalidar (5 artefato(s)) | 38/38 | E12 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-001.md](exercicios/RF-SAU-EXERCICIO-001.md) |
-| RF-SAU-EXERCICIO-002 | Ver exercício | automatizado ⚠ revalidar (5 artefato(s)) | 10/10 | E11 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-002.md](exercicios/RF-SAU-EXERCICIO-002.md) |
-| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | automatizado ⚠ revalidar (5 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-003.md](exercicios/RF-SAU-EXERCICIO-003.md) |
+| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | automatizado | 40/40 | E13 2026-12-19 `2ef6602` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots no simulador (iOS), Maestro e E2E contra dev (Android e iOS): passou | [RF-SAU-EXERCICIO-001.md](exercicios/RF-SAU-EXERCICIO-001.md) |
+| RF-SAU-EXERCICIO-002 | Ver exercício | automatizado | 12/12 | E12 2026-12-19 `2ef6602` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots no simulador (iOS), Maestro e E2E contra dev (Android e iOS): passou | [RF-SAU-EXERCICIO-002.md](exercicios/RF-SAU-EXERCICIO-002.md) |
+| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | automatizado ⚠ revalidar (6 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-003.md](exercicios/RF-SAU-EXERCICIO-003.md) |
 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | automatizado ⚠ revalidar (5 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-004.md](exercicios/RF-SAU-EXERCICIO-004.md) |
 | RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | automatizado ⚠ revalidar (11 artefato(s)) | 16/16 | E11 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-005.md](exercicios/RF-SAU-EXERCICIO-005.md) |
 | RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | automatizado ⚠ revalidar (8 artefato(s)) | 17/17 | E12 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-006.md](exercicios/RF-SAU-EXERCICIO-006.md) |
@@ -71,7 +71,7 @@ Registros: 49 de 49 RFs; a revalidar: 44.
 |---|---|---|---|---|---|
 | RF-SAU-TREINO-001 | Listar os treinos do membro | automatizado ⚠ revalidar (5 artefato(s)) | 15/15 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-001.md](treinos/RF-SAU-TREINO-001.md) |
 | RF-SAU-TREINO-002 | Ver treino | automatizado ⚠ revalidar (6 artefato(s)) | 5/5 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-002.md](treinos/RF-SAU-TREINO-002.md) |
-| RF-SAU-TREINO-003 | Criar treino | automatizado | 24/24 | E12 2026-12-18 `0f3a8b3` Local macOS: Vitest (serviço, web-app), JVM (Gradle) e xcodebuild (simulador): passou | [RF-SAU-TREINO-003.md](treinos/RF-SAU-TREINO-003.md) |
+| RF-SAU-TREINO-003 | Criar treino | automatizado ⚠ revalidar (2 artefato(s)) | 24/24 | E12 2026-12-18 `0f3a8b3` Local macOS: Vitest (serviço, web-app), JVM (Gradle) e xcodebuild (simulador): passou | [RF-SAU-TREINO-003.md](treinos/RF-SAU-TREINO-003.md) |
 | RF-SAU-TREINO-004 | Editar treino | automatizado ⚠ revalidar (6 artefato(s)) | 6/6 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-004.md](treinos/RF-SAU-TREINO-004.md) |
 | RF-SAU-TREINO-005 | Excluir treino | automatizado ⚠ revalidar (5 artefato(s)) | 6/6 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-005.md](treinos/RF-SAU-TREINO-005.md) |
 | RF-SAU-TREINO-006 | Plano semanal de treinos | automatizado ⚠ revalidar (5 artefato(s)) | 23/23 | E9 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-006.md](treinos/RF-SAU-TREINO-006.md) |
