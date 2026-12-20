@@ -57,6 +57,8 @@ Decisões:
 
 **Retomada em 2026-12-20 ~20:00 UTC (thread nova no Air, só Android e PR 315; o iPhone foi para outra thread).** Worktree `.claude/worktrees/visual-02-and`; main trazida (756876c2d), capturas regravadas e medidas (897b3548c). Aprovadas: Diário 10/128 (média 75,9%), Adicionar alimento 0/128 (78,3%), Alimentos 0/88 (78,1%). Os estados base estão perto (Diário hoje e lista de Alimentos a 94,6%); o que derruba são os estados com folha ou aviso em que o app faz diferente do protótipo, como "Alterar registro" (tela inteira no protótipo, folha no app) e o registro, que no protótipo fica em Adicionar alimento com "N itens registrados… Ver diário".
 
+**Pausa em 2026-12-20 ~21:00 UTC (uso semanal a 96%, volta depois de 23/12 17:00 UTC).** Branch `claude/visual-02-android-u09xzi` em 2f1d3ae46, testes RF verdes. Feito: "Alterar registro" virou tela (rota `DiaryEntryEdit`), calorias rápidas virou tela, o registro fica em Adicionar alimento com "Ver diário", avisos de restrição com o texto da DEC-740, plural pt-BR (DIV-215), listas com gap 8, número grande no estilo do protótipo, detalhe da refeição como o web. Compact claro: 4 estados aprovados (diario-acima, mais-acoes, marina, menu-add), vários entre 85 e 94%. Falta: os demais estados, medium/expanded/large e escuro; Alimentos detalhe-familia depende do painel "No cardápio" (RF-ALI-ALIMENTO-019, r19, sem código em plataforma nenhuma); botão "Copiar de outro dia" no detalhe da refeição; depois pendências do PR 395, PR do Android e PR 315.
+
 Branch `claude/visual-02-android-u09xzi`, head **1cb8ccec4**, sem PR.
 
 O que mudou:
