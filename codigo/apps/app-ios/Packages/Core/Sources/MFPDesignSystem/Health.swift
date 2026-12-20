@@ -197,11 +197,21 @@ public struct MfpStepProgress: View {
         }
     }
     private func arrow(_ glyph: String, _ label: String, _ action: (() -> Void)?) -> some View {
-        Button { action?() } label: { MfpStrokeIcon(glyph) }
-            .buttonStyle(.mfpIcon())
-            .disabled(action == nil)
-            .opacity(action == nil ? 0.4 : 1)
-            .accessibilityLabel(label)
+        // Sem destino (o primeiro exercício), a seta fica desabilitada mas sem o fundo do IconButton desabilitado,
+        // como no StepProgress do protótipo (ExecucaoTreino `pesoCorporal`).
+        Group {
+            if let action {
+                Button { action() } label: { MfpStrokeIcon(glyph) }.buttonStyle(.mfpIcon())
+            } else {
+                Button {} label: { MfpStrokeIcon(glyph) }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(MfpColor.textPrimary)
+                    .frame(width: 44, height: 44)
+                    .disabled(true)
+            }
+        }
+        .opacity(action == nil ? 0.4 : 1)
+        .accessibilityLabel(label)
     }
     @ViewBuilder private func bar(_ s: Step) -> some View {
         switch s {
