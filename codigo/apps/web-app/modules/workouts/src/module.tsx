@@ -1,5 +1,5 @@
 // Exposto como `./Module` (Module Federation). Contrato: FeatureModule de @mfp/web-navigation/react.
-// Saúde › Treinos (/workouts): telas TreinosPlano, BibliotecaExercicios, ExecucaoTreino e ResumoTreino do módulo 03
+// Saúde › Treinos (/workouts): telas TreinosPlano (com Planos de treino em /workouts/plans), BibliotecaExercicios, ExecucaoTreino e ResumoTreino do módulo 03
 // (capacidades exercicios, treinos e execucao-de-treino).
 
 import { SnackbarProvider } from '@mfp/ui';
@@ -8,6 +8,7 @@ import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
 import { ExerciseCreatePage, ExerciseDetailPage, ExerciseHistoryPage, LibraryPage } from './adapters/inbound/ui/LibraryPages.tsx';
 import { PlanPage, WorkoutEditPage } from './adapters/inbound/ui/PlanPages.tsx';
+import { PlansPage } from './adapters/inbound/ui/PlansPage.tsx';
 import { SessionPage, SummaryPage } from './adapters/inbound/ui/SessionPages.tsx';
 import { t } from './adapters/inbound/ui/texts.ts';
 import { WorkoutsDependenciesProvider } from './di/workouts-dependencies.tsx';
@@ -32,6 +33,7 @@ const workoutsModule: FeatureModule<'workouts'> = {
       children: [
         { index: true, element: <PlanPage /> },
         { path: 'new', element: <WorkoutEditPage /> },
+        { path: 'plans', element: <PlansPage /> },
         { path: ':workoutId/edit', element: <WorkoutEditPage /> },
         { path: 'exercises', element: <LibraryPage /> },
         { path: 'exercises/new', element: <ExerciseCreatePage /> },

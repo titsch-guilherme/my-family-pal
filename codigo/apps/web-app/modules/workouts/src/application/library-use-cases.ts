@@ -1,12 +1,13 @@
 // Use cases of the exercise library, workouts and plans (capacidades exercicios e treinos), one per intention: search,
 // see and manage exercises (RF-SAU-EXERCICIO-001..006), list, see, create, change and delete workouts
-// (RF-SAU-TREINO-001..005, -011..-015), the plan (RF-SAU-TREINO-006, -010) and copies (RF-SAU-TREINO-016).
+// (RF-SAU-TREINO-001..005, -011..-015), the plan (RF-SAU-TREINO-006, -010), copies (RF-SAU-TREINO-016) and the
+// family's plans: take out of the plan, archive, choose and delete (RF-SAU-TREINO-017, -018).
 
 import type { Call, HouseholdGateway } from '../domain/household-gateway.ts';
 import type { LibraryGateway, PlanInput, WorkoutInput } from '../domain/library-gateway.ts';
 import { lastSession, personalRecords } from '../domain/exercises.ts';
 import { newWorkoutExercise, workoutInput } from '../domain/plan.ts';
-import type { ExerciseSearch, ExerciseSummary, NewCustomExercise, PlanView, Workout, WorkoutExercise, WorkoutSummary } from '../domain/workouts.ts';
+import type { ExerciseSearch, ExerciseSummary, NewCustomExercise, PlanView, Weekday, Workout, WorkoutExercise, WorkoutSummary } from '../domain/workouts.ts';
 
 /** What the plan screen shows: the plan, every workout of the member (with its exercises) and the library to name muscles. */
 export interface PlanOverview {
@@ -63,6 +64,13 @@ export function createLibraryUseCases(library: LibraryGateway, household: Househ
       return { view, summaries, workouts, library: new Map(all.map((e) => [e.exerciseId, e])) };
     },
     setPlan: (memberId: string, plan: PlanInput, planId?: string) => library.setWorkoutPlan(memberId, plan, planId),
+
+    /* the family's plans (RF-SAU-TREINO-017, -018) */
+    plans: (memberId: string, call?: Call) => library.listWorkoutPlans(memberId, call),
+    removeFromPlan: (planId: string, at: { readonly position: number } | { readonly weekday: Weekday }) => library.removeWorkoutFromPlan(planId, at),
+    archivePlan: (planId: string) => library.archiveWorkoutPlan(planId),
+    choosePlan: (memberId: string, planId: string) => library.chooseWorkoutPlan(memberId, planId),
+    deletePlan: (planId: string) => library.deleteWorkoutPlan(planId),
   };
 }
 
