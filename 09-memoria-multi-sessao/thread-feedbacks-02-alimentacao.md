@@ -1,0 +1,182 @@
+# Thread "Feedbacks do 02 (alimentação)": estado em 2026-12-20 ~17:00 UTC
+
+Thread do projeto: `cmsg_01BhvHafZXCXoX3zaoHyXggyEJmLLQExCra2y25tb8xUDE`, aberta em 2026-12-18. Ela atende os itens do módulo 02 na primeira rodada de feedbacks. O plano está em `08-governanca/backlog/revisoes/2026-12-16-primeira-rodada-de-feedbacks/` (DEC-522 a 528).
+
+A thread foi congelada a pedido do Guilherme (cota semanal a 95%). Todas as branches desta thread estão no GitHub, sem nada pendente em nenhuma worktree local. Este arquivo é a passagem completa.
+
+Faixas desta thread:
+- DEC-740 a 759. Usadas: 740 a 745, 747 e 748. A 746 foi retirada e está livre de novo. A próxima é a **DEC-749**.
+- DIV: a próxima livre do 02 é a **DIV-337**. Antes de usar, confira em `08-governanca/backlog/divergencias.md` na main.
+- PQ-375 a 394. A PQ-377 foi usada; a 375 e a 376 foram usadas por outra thread.
+
+## 1. Itens reportados e situação de cada um
+
+| Item | O que é | Requisitos | Web | Android | iPhone | Falta para fechar |
+|---|---|---|---|---|---|---|
+| ALI-01 | Guia de primeiro uso do cardápio | r18 aprovada (PR 369): RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014, componente SetupGuide | PR 372 ✓ | PR 394 ✓ | PR 394 ✓ | E2E do RF-ALI-CARDAPIO-013 contra dev (DEC-673), nas 3 plataformas |
+| ALI-02 | Deslizar no Cardápio e no Diário | r18 aprovada (DEC-526: deslizar muda o dia no Diário e a semana no Cardápio) | não há código de deslizar no web (`modules/foods` e `modules/menu`); confirmar se o RF cobra deslizar no web (tela de toque) | **falta** | **falta** | Implementar o gesto no Diário (RF-ALI-DIARIO-002) e no Cardápio (RF-ALI-CARDAPIO-008) nos apps, com testes e E2E |
+| ALI-03 | Diário como primeira aba | r17 do 00 aprovada (RN-APP-NAV-008, DIV-335) | PR 373 ✓, jornada E2E PR 387 ✓ | PR 394 ✓ | PR 394 ✓ | Nada além do E2E dos apps |
+| ALI-04 | Avisos dispensáveis e empilhados | r19 aprovada (PR 374): RF-ALI-CARDAPIO-009 C04–C06, RN-ALI-CARDAPIO-015, componente BannerStack. Respostas 2A: o aviso some só para quem dispensou e volta ao gerar ou ajustar; vários avisos viram um que expande | **falta** | **falta** | **falta** | Código da r19 nas 3 plataformas (web primeiro) |
+| ALI-06 | Cardápio considera alimentos fora das refeições ("do dia a dia") | r19 aprovada: RF-ALI-MACRO-013, RN-ALI-MACRO-017, RN-ALI-CARDAPIO-016. Resposta 1A: alimentos do dia a dia por membro, descontados da meta no cardápio | **falta** | **falta** | **falta** | Serviço, web e apps (estado `diaADia`) |
+| ALI-07 | Substituições na refeição (Trocar) | r18 aprovada (RN-ALI-CARDAPIO-009 mudada, estados trocarItem/trocarReceita) | PR 388 ✓ (`LogPlannedMeal.replacement`) | **falta** | **falta** | Apps e E2E |
+| ALI-08 | Registrar a refeição alimento por alimento | r18 aprovada (RN-ALI-DIARIO-020 nova, RN-ALI-DIARIO-007 mudada, estado registrarPlanejado) | PR 388 ✓ (folha "Registrar <refeição>", `GetFoodDiary.fromMenu`) | **falta** | **falta** | Apps e E2E |
+| Composto (pedido de 18/12) | Alimento composto (ex.: carne de panela) com macros pelos ingredientes, na busca do diário e no cardápio pela regra do alimento avulso (resposta 3A) | r19 aprovada: RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020, e RF-ALI-ALIMENTO-019 / RN-ALI-ALIMENTO-021 (refeições do alimento no cardápio). Se precisar de ADR, o número é o ADR-0083 | **falta** | **falta** | **falta** | Serviço, web e apps (estado `criarComposto`) |
+| CAR-02 parte 2 | Produtos de marca com código de barras (Open Food Facts, GTIN) | ADR-0046 | — | — | — | Não começou. Carga do OFF, depois das capacidades |
+| CAR-04 | Catálogo base de receitas (DEC-521: só ingredientes e quantidades) | r19 aprovada: RF-ALI-RECEITA-010/011, RN-ALI-RECEITA-011..013, estados catalogoBase/detalheBase em Receitas | **falta** | **falta** | **falta** | Carga e telas. **A planilha não está no Mac Air** (veja a seção 4) |
+| PR 315 | Nomes pt-BR do catálogo base (ADR-0075 D, DEC-346/347), branch `claude/alimentos-pt-br-54486` | r17 do 02 | pronto | aderência abaixo de 95% | aderência abaixo de 95% | Levar Diário, Adicionar alimento e Alimentos a 95% no Android e no iPhone (seção 3). O Guilherme pediu "sem exceção" |
+| ALI-05, MEN-01 | Backlog | — | — | — | — | Fora da rodada (esperam o assistente / reabrir SAU-P-13) |
+
+Divergências do 02 abertas pela rodada e ainda com parte nos apps:
+- **DIV-206** ("Repetir uma semana" com as quatro semanas anteriores): web feito no PR 321; falta no Android e no iPhone.
+- **DIV-207** (porção do "Ajustar refeição" sobrescrita): web no PR 326; falta rodar o E2E do RF-ALI-CARDAPIO-004 C02 contra dev e fechar a DIV.
+- **DIV-215** (plural pt-BR a partir de 2, "1,5 porção"): web feito; falta no Android e no iPhone.
+- **DIV-321 / DEC-742** (favoritos primeiro na busca do Adicionar alimento): web feito; Android e iPhone seguem a DEC ao alinhar a tela.
+- **DIV-336** (oz e fl oz no sistema dos EUA): web nos PRs 395 e 398; falta no Android e no iPhone.
+- **DIV-204 e 205** (cartão do cardápio e duplicar refeição): levadas à r18; conferir na main se o código acompanha o protótipo aprovado.
+
+## 2. O que foi feito (PRs e decisões)
+
+PRs mergeados por esta thread, em ordem: 309 (protótipos r16), 316 (Restrições web), 320 (Alimentos e Adicionar alimento web), 321 (Cardápio web), 326 (DIV-207), 329, 331, 338 (capturas web do 02 a 95%), 339 (busca com erro), 343 (serviço da meta sugerida), 345 (web da meta sugerida), 352, 367 (nome do objetivo de peso), 369 (r18 do 02 e r16 do 00), 372 (guia do cardápio no web), 373 (Diário primeiro no web, r17 do 00), 374 (r19 do 02), 387 (jornada E2E em /app/diary), 388 (ALI-07/08 no web), 394 (Diário primeiro e guia nos apps), 395 (unidades oz/fl oz no web) e 398 (peso da meta em lb no web).
+
+Decisões:
+- DEC-740: r16 aprovada.
+- DEC-741: o web digita o código de barras.
+- DEC-742: favoritos primeiro na busca.
+- DEC-743: meta sugerida agora.
+- DEC-744: eventos da Saúde levam o peso, o alvo e o perfil.
+- DEC-745: adiamento temporário do C02. **Pode ser arquivada**: `decisoes.py arquivar --cumprido`.
+- DEC-746: retirada.
+- DEC-747: exceção de `web-alimentos-detalhe-base-large`, temporária até o código da r19 no web.
+- DEC-748: a meta sugerida fica adiada no Android e no iPhone, no visual, no design, nos critérios e na execução, até chegar aos apps.
+
+`decisoes.py indice` quebra por causa da DEC-651 e da DEC-652, que estão com o número errado de colunas. Isso não é desta thread; o coordenador foi avisado.
+
+## 3. Em andamento (branch e commit)
+
+### 3.1 Ajuste visual do Android para 95% (libera o PR 315)
+
+Branch `claude/visual-02-android-u09xzi`, head **1cb8ccec4**, sem PR.
+
+O que mudou:
+- **Moldura das capturas:** em `feature/{foods,menu,recipes}/src/test/.../capturas/Moldura.kt`, o Diário passou a vir primeiro.
+- **Textos acima do título:**
+  - "Alimentação" em Diário e Alimentos;
+  - "Diário · <refeição>" em Adicionar alimento: `addFood.overline` ganhou o destino `android:foods`.
+- **Componentes novos:**
+  - `MfpTabs`, as abas sublinhadas, em `core/designsystem/.../MfpNutrition.kt`;
+  - `NutriGroup`, os títulos de grupo em caixa alta. A semântica guarda o texto do catálogo.
+  - `Modifier.chipRows()`, que tira a folga de 48 dp do alvo de toque entre as linhas de chips e no botão "Ajustar meta".
+- **Visual de botões, chips e campos:**
+  - o + tonal nas linhas de alimento: o IconToggleButton passou a ter o fundo do estilo Tonal;
+  - ícones nos chips;
+  - o seletor de refeição como campo editável (`select = true`).
+- **Dados e cálculos:**
+  - fibras nas linhas;
+  - selo Favorito na lista de Alimentos (DEC-740);
+  - lápis em "Ajustar meta";
+  - arredondamento half-up em `FoodsFormat.num`, como o web;
+  - capturas de Adicionar alimento no Lanche da tarde;
+  - cabeçalho do dia com 16/20 sp e 13/17 sp.
+- **Função nova:** "Ler código de barras" a partir da lista de Alimentos (RF-ALI-ALIMENTO-002 e -008).
+  - Rota `MfpRoute.FoodBarcode`, `FoodBarcodeScreen.kt` e a interface `BarcodeScanner`, compartilhada com Adicionar alimento.
+  - Também é a segunda ação do estado vazio da família.
+  - Testes em `RfAliAlimento002ListaTest`, que passam.
+
+Medido em fdb5fefe3, antes do leitor:
+
+| Tela | Antes | Depois |
+|---|---|---|
+| Diário hoje (celular) | 77% | 94,8% |
+| Busca de Adicionar alimento (celular) | 74% | 89,9% |
+| Lista de Alimentos (celular) | 77% | 76% (faltava o leitor) |
+
+Médias com todos os estados: Diário 75%, Adicionar alimento 78%, Alimentos 77%. Nenhuma captura das três telas passa ainda.
+
+Próximos passos:
+1. Pedir a vez do build pesado ao coordenador.
+2. Rodar `./gradlew :feature:foods:testDebugUnitTest -Proborazzi.test.record=true`.
+3. Rodar `auditoria_dev.py importar-capturas 02-alimentacao --pasta codigo/apps/app-android/feature/foods/build/outputs/roborazzi --plataforma and --origem roborazzi`.
+4. Rodar `NODE_PATH=$HOME/projects/.mfp-tools/node_modules node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/comparar-design.cjs 02-alimentacao --plataforma and --so <ids>`.
+5. Iterar até 95% em todos os estados e tamanhos. As imagens do protótipo ficam em `~/projects/my-family-pal-screenshots/<worktree>/02-alimentacao/design/proto-*-and.png` e são regeradas pelo comparador.
+
+Diferenças que ainda vi:
+- Ícone e recuo do campo de busca, 5 px a mais.
+- Cartão do resumo do dia com 9 px a mais. As peças de macro têm 66 dp, e o protótipo tem 64.
+- O rótulo "Alimentação" da barra inferior fica cortado.
+- Os estados largos (medium, expanded e large) e o escuro ainda não foram olhados.
+
+Depois, abrir o PR com o template `app-android.md` e levar junto as pendências da revisão do PR 395:
+- recapturar `adicionar-alimento-codigo-invalido` e `alimentos-criar-erro`;
+- fazer o E2E dos casos novos do RF-ALI-ALIMENTO-011 (C02) e do RF-IDF-MEMBRO-012.
+
+### 3.2 Ajuste visual do iPhone para 95%
+
+Não começou. Medido em 20/12 (claro):
+
+| Tela | Aderência |
+|---|---|
+| Diário | 77% |
+| Adicionar alimento | 76% |
+| Alimentos | 75% |
+
+Repetir no SwiftUI as mesmas causas do Android:
+- ordem das seções;
+- textos acima do título;
+- abas sublinhadas;
+- grupos em caixa alta;
+- + tonal;
+- chip e rota do leitor na lista;
+- selo Favorito;
+- arredondamento;
+- refeição da captura;
+- folgas de toque.
+
+Os snapshots estão em `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/FoodsSnapshotTests.swift`. Rodar com `auditoria_dev.py testes 02-alimentacao --executar --componentes app-ios`.
+
+### 3.3 Depois dos dois PRs visuais
+
+1. Trazer a main para o PR 315 (branch `claude/alimentos-pt-br-54486`) com `/merge-seguro`.
+2. Rodar o portão e pedir o merge.
+3. Lembrar das pendências do PR 315:
+   - amostra das traduções (peixes e cortes errados);
+   - revisão da DEC-347.
+
+## 4. O que existia só no Mac e como fica
+
+- **Capturas e imagens da auditoria** em `~/projects/my-family-pal-screenshots/<worktree>/02-alimentacao/`, fora do git pela DEC-602. Não são insumo: saem de novo dos testes (Roborazzi, swift-snapshot e `capturar-web.cjs`). O que conta, `capturas.json` e `aderencia-design.json`, está commitado em cada branch.
+- **Resultados das suítes** em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/`, fora do git. Regenerar com `auditoria_dev.py testes 02-alimentacao --executar` antes do portão.
+- **Planilha da CAR-04** (`Catalogo-e-Planejamento-Mensal-PF-Panelinha.xlsx`, 10 abas). O Guilherme mandou em 2026-12-18, e ela **não está no Mac Air**: a pasta `~/projects/my-family-pal-arquivo/insumos-02` não existe aqui. Ela fica fora do git porque tem receitas de terceiros (Panelinha, Natasha's Kitchen). Ao retomar a CAR-04, pedir a planilha de novo ao Guilherme. Ela se lê com `zipfile`, sem openpyxl.
+- **Páginas standalone** das rodadas r18 e r19 do 02 e r17 do 00: as rodadas já foram aprovadas e registradas nos PRs 369, 373 e 374, então nada se perde.
+- **`local.properties`** do Android: é cópia de máquina, nunca vai para o git.
+
+Worktrees desta thread no Air, todas limpas e com o head no GitHub:
+- `feedbacks-02-rodada`: `claude/apps-02-u09xzi`, PR 394, mergeado;
+- `unidades-02`: `claude/unidades-02-web-u09xzi`, PR 395, mergeado;
+- `peso-lb-02`: `claude/peso-lb-02-u09xzi`, PR 398, mergeado;
+- `visual-02-and`: `claude/visual-02-android-u09xzi`, 1cb8ccec4, em andamento.
+
+Podem ser removidas, exceto a branch do visual, que fica no GitHub.
+
+## 5. E2E pendente (DEC-673: a feature só conta como implementada com a jornada)
+
+- Jornada web `08-meta-sugerida` contra dev, depois do deploy dos PRs 345, 367 e 398. Cobre RF-ALI-MACRO-010 C01 a C03 e RF-ALI-MACRO-012 C01.
+- RF-ALI-CARDAPIO-013 (guia), nas 3 plataformas.
+- RF-ALI-DIARIO-006.
+- RF-ALI-CARDAPIO-004 C02, que fecha a DIV-207.
+- RF-ALI-CARDAPIO-012 C01.
+- RF-ALI-ALIMENTO-001, RESTRICAO-005, DIARIO-007 e 011, e APP-TELA-002 C01 no web (pendências do PR 320).
+- RF-ALI-ALIMENTO-011 C02 e RF-IDF-MEMBRO-012 (revisão do PR 395).
+
+## 6. Ordem sugerida para fechar a rodada do 02
+
+1. Visual do Android a 95% (seção 3.1) e PR.
+2. Visual do iPhone a 95% (seção 3.2) e PR.
+3. Merge do PR 315.
+4. Código da r19 no web: ALI-04, ALI-06, composto e CAR-04. Ao final, a DEC-747 vence e pode ser arquivada.
+5. ALI-07 e ALI-08 nos apps, e o código da r19 nos apps.
+6. ALI-02 (deslizar) nos apps.
+7. DIV-206, 215, 321 e 336 nos apps.
+8. Meta sugerida nos apps. Ao final, a DEC-748 vence.
+9. E2E da seção 5.
+10. CAR-02 parte 2 (Open Food Facts).
+11. Arquivar a DEC-745.
