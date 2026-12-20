@@ -235,6 +235,15 @@ import UIKit
         try await adicionar("adicionar-alimento-digitar-codigo", m)
     }
 
+    @Test("[RF-ALI-ALIMENTO-002] adicionar-alimento-codigo-invalido")
+    func adicionarCodigoInvalido() async throws {
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
+        m.typeCode()
+        m.setCode("123")
+        await m.searchTyped()
+        try await adicionar("adicionar-alimento-codigo-invalido", m)
+    }
+
     @Test("[RF-ALI-ALIMENTO-008] adicionar-alimento-nao-encontrado")
     func adicionarNaoEncontrado() async throws {
         let m = await FoodsWorld().add(meal: .afternoonSnack)

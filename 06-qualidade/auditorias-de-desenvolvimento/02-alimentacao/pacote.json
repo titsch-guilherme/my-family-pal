@@ -521,7 +521,7 @@
     "TEXTO:diary.partialItemOf": "0bdd3a41a670a167",
     "TEXTO:diary.partialItemsMany": "e53a2551c2abee1a",
     "TEXTO:diary.partialItemsOf": "0b5467239b385832",
-    "TEXTO:addFood.overline": "513866cd1bda88ba",
+    "TEXTO:addFood.overline": "36be679bbd4d20bb",
     "TEXTO:assessment.birthDate": "a7f195dd92244e1f",
     "TEXTO:assessment.female": "564c091327ca2138",
     "TEXTO:assessment.male": "179d7046f6c96c16",
@@ -3825,6 +3825,15 @@
       "sha": "bfc82b419",
       "de": "70725fe3607c2036",
       "para": "d99411d451a2de5b"
+    },
+    {
+      "item": "TEXTO:addFood.overline",
+      "classe": "mecanica",
+      "ref": "DIV-347",
+      "em": "2026-12-20T15:39:58",
+      "sha": "1c22f83c8",
+      "de": "513866cd1bda88ba",
+      "para": "36be679bbd4d20bb"
     }
   ]
 }
