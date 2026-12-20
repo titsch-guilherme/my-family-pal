@@ -30,6 +30,7 @@ import {
 } from '../domain/views.ts';
 import type { Clock, ReadModelRepository, WriteModelSource } from '../ports/read-model.ts';
 import { decodePageToken, encodePageToken } from './page-token.ts';
+import { assertCaughtUp, type ReadScope } from './read-your-writes.ts';
 
 export interface QueryDeps {
   readonly read: ReadModelRepository;
@@ -102,7 +103,7 @@ const sortEntries = (entries: ReadonlyArray<ProgressEntry>) =>
   [...entries].sort((a, b) => a.date.localeCompare(b.date) || a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
 
 /** Use cases of the query side (one per contract in `codigo/contratos/health/queries`). */
-export const createQueryHandlers = (deps: QueryDeps) => {
+const handlersOf = (deps: QueryDeps) => {
   const { read } = deps;
   const completed = async (familyId: string, memberId: string) =>
     (await read.list(familyId, 'SESSION', memberId)).filter((s) => s.status === 'completed');
@@ -540,4 +541,42 @@ export const createQueryHandlers = (deps: QueryDeps) => {
   };
 };
 
-export type QueryHandlers = ReturnType<typeof createQueryHandlers>;
+type Handlers = ReturnType<typeof handlersOf>;
+
+/**
+ * What each query reads from the projection, for read-your-writes (ADR-0078, DEC-900). A pair of `versions` of another
+ * kind is not waited for. `GetActiveWorkoutSession` reads the write model, so it never waits. The test
+ * `adr-0078-versoes` reads every query through a recording read model and fails when a kind is missing here.
+ */
+export const READ_SCOPES: { readonly [K in keyof Handlers]: ReadScope } = {
+  searchExercises: { kinds: ['EXERCISE', 'SESSION'] },
+  getExercise: { kinds: ['EXERCISE'], item: { kind: 'EXERCISE', param: 'exerciseId' } },
+  getExerciseHistory: { kinds: ['SESSION'] },
+  listPersonalRecords: { kinds: ['SESSION', 'EXERCISE'] },
+  listWorkouts: { kinds: ['WORKOUT', 'SESSION', 'PLAN'] },
+  getWorkout: { kinds: ['WORKOUT', 'EXERCISE'], item: { kind: 'WORKOUT', param: 'workoutId' } },
+  getWorkoutPlan: { kinds: ['PLAN', 'WORKOUT', 'SESSION', 'EXERCISE'] },
+  listWorkoutPlans: { kinds: ['PLAN', 'WORKOUT', 'SESSION', 'EXERCISE'] },
+  getActiveWorkoutSession: { kinds: [] },
+  getWorkoutSessionSummary: { kinds: ['SESSION', 'EXERCISE'], item: { kind: 'SESSION', param: 'sessionId' } },
+  listGoals: { kinds: ['GOAL', 'ENTRY'] },
+  getGoal: { kinds: ['GOAL', 'ENTRY'], item: { kind: 'GOAL', param: 'goalId' } },
+  getProgressHistory: { kinds: ['GOAL', 'ENTRY', 'ASSESSMENT'] },
+  listBodyAssessments: { kinds: ['ASSESSMENT', 'ENTRY'] },
+  getHealthProfile: { kinds: ['PROFILE'], item: { kind: 'PROFILE', param: 'memberId' } },
+};
+
+/** The query handlers, each one waiting first for the versions the client sent (ADR-0078). */
+export const createQueryHandlers = (deps: QueryDeps): Handlers => {
+  const handlers = handlersOf(deps);
+  const wrapped = {} as Record<string, unknown>;
+  for (const [name, handle] of Object.entries(handlers) as Array<[keyof Handlers, (caller: Caller, params: Record<string, unknown>) => Promise<unknown>]>) {
+    wrapped[name] = async (caller: Caller, params: Record<string, unknown>) => {
+      await assertCaughtUp(deps.read, READ_SCOPES[name], params, (familyId) => membership(deps, caller.actor, familyId));
+      return handle(caller, params);
+    };
+  }
+  return wrapped as Handlers;
+};
+
+export type QueryHandlers = Handlers;

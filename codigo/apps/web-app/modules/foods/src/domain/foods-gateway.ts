@@ -1,4 +1,4 @@
-import type { DietaryRestrictions, FoodDiary, LogItem, Meal, MemberTargets, RecentAndFavorites, RecipeHit, Suggestion, SuggestionHealthWrites, SuggestionParams, TargetsInput } from './diary.ts';
+import type { DietaryRestrictions, FoodDiary, LogItem, Meal, MemberTargets, PlannedReplacement, RecentAndFavorites, RecipeHit, Suggestion, SuggestionHealthWrites, SuggestionParams, TargetsInput } from './diary.ts';
 import type { FoodDetail, FoodInput, FoodPage, FoodsContext, Macros, MeasureKind } from './food.ts';
 
 export interface NewMeasure {
@@ -35,7 +35,10 @@ export interface FoodsGateway {
   updateDiaryEntry(familyId: string, entryId: string, changes: { readonly meal?: Meal; readonly measureId?: string; readonly quantity?: number }): Promise<void>;
   deleteDiaryEntry(familyId: string, entryId: string): Promise<void>;
   /** "Comi o planejado": the meal of the approved menu with the member's serving (RF-ALI-DIARIO-006, DEC-104 item 11). */
-  logPlannedMeal(familyId: string, input: { readonly memberId: string; readonly date: string; readonly meal: Meal }): Promise<{ entryIds: string[] }>;
+  logPlannedMeal(
+    familyId: string,
+    input: { readonly memberId: string; readonly date: string; readonly meal: Meal; readonly servings?: number; readonly replacement?: PlannedReplacement },
+  ): Promise<{ entryIds: string[] }>;
   copyDiaryMeal(familyId: string, input: { readonly memberId: string; readonly fromDate: string; readonly fromMeal: Meal; readonly toDate: string; readonly toMeal: Meal }): Promise<{ entryIds: string[] }>;
   /** Family recipes in the search of "Adicionar alimento" (RF-ALI-DIARIO-005 C02). */
   searchRecipes(familyId: string, text: string, call?: Call): Promise<{ readonly items: readonly RecipeHit[] }>;

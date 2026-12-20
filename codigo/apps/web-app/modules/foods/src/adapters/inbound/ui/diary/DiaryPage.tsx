@@ -31,6 +31,7 @@ import { BackIcon, MoreIcon } from '../icons.tsx';
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
 import { CopyMealSheet } from './CopyMealSheet.tsx';
+import { PlannedMealSheet } from './PlannedMealSheet.tsx';
 import { dayTitle, entryMeta, kcal, macroLines, macroPercent, mealName, plannedPortion, summaryNumbers, timeOf, warningNote } from './diary-format.ts';
 import { MemberChips } from './MemberChips.tsx';
 
@@ -142,6 +143,7 @@ export function DiaryPage() {
   const [moreOpen, setMoreOpen] = useState(false);
   const [itemOpen, setItemOpen] = useState<DiaryEntry | null>(null);
   const [copyTo, setCopyTo] = useState<Meal | null>(null);
+  const [plannedOpen, setPlannedOpen] = useState<Meal | null>(null);
   const dateInput = useRef<HTMLInputElement>(null);
 
   const go = (next: { date?: string; member?: string }) => {
@@ -190,15 +192,6 @@ export function DiaryPage() {
   const favorites = new Set((quick.data?.favorites ?? []).map((f) => `${f.itemKind}#${f.itemId}`));
   const memberLabel = params.member?.displayName ?? context.memberNames[memberId] ?? '';
 
-  const atePlanned = async (plan: PlannedMeal) => {
-    const done = await action.run(() => gateway.logPlannedMeal(context.familyId, { memberId, date, meal: plan.meal }));
-    if (!done) return;
-    const entryId = done.entryIds[0];
-    snackbar({
-      text: t.diary.plannedLogged(mealName(plan.meal), plan.recipeName, plannedPortion(plan.portion)),
-      ...(entryId ? { action: { label: t.nutrition.undo, onAction: () => void action.run(() => gateway.deleteDiaryEntry(context.familyId, entryId).then(() => true)) } } : {}),
-    });
-  };
   const remove = async (entry: DiaryEntry) => {
     setItemOpen(null);
     const done = await action.run(async () => {
@@ -250,7 +243,7 @@ export function DiaryPage() {
         }))
       : entries.map((e) => ({ id: e.entryId, name: e.name, meta: [entryMeta(e), loggedBy(e)].filter(Boolean).join(' · ') || undefined, kcal: `${kcal(e.values.kcal)} kcal`, onOpen: () => setItemOpen(e), label: [e.name, entryMeta(e), `${kcal(e.values.kcal)} kcal`].filter(Boolean).join(', ') }));
     // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).
-    const plan = !future && canLog && !entries.some((e) => e.kind === 'planned') ? planned[0] : undefined;
+    const plan = !future && canLog && !entries.some((e) => e.kind === 'planned' || e.fromMenu) ? planned[0] : undefined;
     return (
       <MealLog
         key={meal}
@@ -266,7 +259,7 @@ export function DiaryPage() {
                   </>
                 ),
                 action: (
-                  <button type="button" className="mfp-button mfp-button--secondary mfp-button--sm" disabled={action.busy} onClick={() => void atePlanned(plan)}>
+                  <button type="button" className="mfp-button mfp-button--secondary mfp-button--sm" disabled={action.busy} onClick={() => setPlannedOpen(meal)}>
                     {t.diary.atePlanned}
                   </button>
                 ),
@@ -401,6 +394,7 @@ export function DiaryPage() {
           {moreSheet}
           {itemSheet}
           {copyTo ? <CopyMealSheet familyId={context.familyId} memberId={memberId} toDate={date} toMeal={copyTo} today={today} onClose={() => setCopyTo(null)} /> : null}
+          {plannedOpen ? <PlannedMealSheet context={context} memberId={memberId} date={date} meal={plannedOpen} planned={(d.plannedMeals ?? []).filter((p) => p.meal === plannedOpen)} onClose={() => setPlannedOpen(null)} /> : null}
         </>
       }
     >

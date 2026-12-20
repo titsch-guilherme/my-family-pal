@@ -347,7 +347,6 @@
     {
       "rf": "RF-ALI-DIARIO-006",
       "criterios": [
-        "C02",
         "C04"
       ],
       "motivo": "Regra de dados sem efeito visual próprio (cópia de valores, cálculo, propriedade por membro); provado por teste do serviço."

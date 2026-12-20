@@ -186,13 +186,13 @@ Schemas: [`codigo/contratos/health/admin/`](../../../codigo/contratos/health/adm
 | ID | Papéis | Parâmetros | Motivo | Sensível | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
 | `QRY-AdminGetMemberData` | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId` | sim | não | `get_member_data (module = health)` | RF-BKO-VISAO-004, RF-BKO-API-002 |
-| `QRY-AdminListWorkouts` (espelho de `QRY-ListWorkouts`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `limit`, `nextToken` | sim | sim | `admin_list_workouts` | RF-BKO-API-009 |
-| `QRY-AdminGetWorkout` (espelho de `QRY-GetWorkout`) | Admin da plataforma, Suporte, Leitura | `familyId`, `workoutId` | sim | sim | `admin_get_workout` | RF-BKO-API-009 |
-| `QRY-AdminGetWorkoutPlan` (espelho de `QRY-GetWorkoutPlan`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId` | sim | sim | `admin_get_workout_plan` | RF-BKO-API-009 |
-| `QRY-AdminListGoals` (espelho de `QRY-ListGoals`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `status` | sim | sim | `admin_list_goals` | RF-BKO-API-009 |
-| `QRY-AdminGetGoal` (espelho de `QRY-GetGoal`) | Admin da plataforma, Suporte, Leitura | `familyId`, `goalId` | sim | sim | `admin_get_goal` | RF-BKO-API-009 |
-| `QRY-AdminGetProgressHistory` (espelho de `QRY-GetProgressHistory`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `goalId`, `measureId`, `performanceName`, `from`, `to` | sim | sim | `admin_get_progress_history` | RF-BKO-API-009 |
-| `QRY-AdminListBodyAssessments` (espelho de `QRY-ListBodyAssessments`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId` | sim | sim | `admin_list_body_assessments` | RF-BKO-API-009 |
+| `QRY-AdminListWorkouts` (espelho de `QRY-ListWorkouts`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `limit`, `nextToken`, `versions` | sim | sim | `admin_list_workouts` | RF-BKO-API-009 |
+| `QRY-AdminGetWorkout` (espelho de `QRY-GetWorkout`) | Admin da plataforma, Suporte, Leitura | `familyId`, `workoutId`, `minVersion`, `versions` | sim | sim | `admin_get_workout` | RF-BKO-API-009 |
+| `QRY-AdminGetWorkoutPlan` (espelho de `QRY-GetWorkoutPlan`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `versions` | sim | sim | `admin_get_workout_plan` | RF-BKO-API-009 |
+| `QRY-AdminListGoals` (espelho de `QRY-ListGoals`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `status`, `versions` | sim | sim | `admin_list_goals` | RF-BKO-API-009 |
+| `QRY-AdminGetGoal` (espelho de `QRY-GetGoal`) | Admin da plataforma, Suporte, Leitura | `familyId`, `goalId`, `minVersion`, `versions` | sim | sim | `admin_get_goal` | RF-BKO-API-009 |
+| `QRY-AdminGetProgressHistory` (espelho de `QRY-GetProgressHistory`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `goalId`, `measureId`, `performanceName`, `from`, `to`, `versions` | sim | sim | `admin_get_progress_history` | RF-BKO-API-009 |
+| `QRY-AdminListBodyAssessments` (espelho de `QRY-ListBodyAssessments`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `versions` | sim | sim | `admin_list_body_assessments` | RF-BKO-API-009 |
 
 ### `api-agente` (slug `agent`)
 
