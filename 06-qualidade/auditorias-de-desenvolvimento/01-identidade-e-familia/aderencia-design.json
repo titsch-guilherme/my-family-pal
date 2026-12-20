@@ -2,7 +2,7 @@
   "modulo": "01-identidade-e-familia",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-20T02:18:53",
+  "atualizado": "2026-12-20T04:55:07",
   "comparacoes": [
     {
       "arquivo": "and-aceitar-convite-compact-escuro-nativo.png",
@@ -9182,29 +9182,6 @@
       "comparado_em": "2026-12-18T20:29:56"
     },
     {
-      "arquivo": "web-preferencias-compact-escuro.png",
-      "plataforma": "web",
-      "roteiro": "preferencias",
-      "tela": "Preferencias",
-      "estado": "adulto",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Preferencias/Preferencias.dc.html",
-      "prototipo_img": "proto-Preferencias-adulto-compact-dark-web.png",
-      "diff_img": "diff-web-preferencias-compact-escuro.png",
-      "ssim": 0.9998,
-      "layout": 1,
-      "cor": 0.9997,
-      "conteudo": 0.311,
-      "aderencia": 0.9999,
-      "deslocamento": 0,
-      "regioes": [],
-      "limiar": 0.95,
-      "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:20"
-    },
-    {
       "arquivo": "web-preferencias-compact.png",
       "plataforma": "web",
       "roteiro": "preferencias",
@@ -9224,8 +9201,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:21"
+      "sha": "855d21488",
+      "comparado_em": "2026-12-20T04:55:06"
     },
     {
       "arquivo": "web-preferencias-dependente-compact.png",
@@ -9274,29 +9251,6 @@
       "comparado_em": "2026-12-18T20:30:03"
     },
     {
-      "arquivo": "web-preferencias-large-escuro.png",
-      "plataforma": "web",
-      "roteiro": "preferencias",
-      "tela": "Preferencias",
-      "estado": "adulto",
-      "tamanho": "large",
-      "tema": "escuro",
-      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Preferencias/Preferencias.dc.html",
-      "prototipo_img": "proto-Preferencias-adulto-large-dark-web.png",
-      "diff_img": "diff-web-preferencias-large-escuro.png",
-      "ssim": 0.9956,
-      "layout": 1,
-      "cor": 0.9987,
-      "conteudo": 0.1663,
-      "aderencia": 0.9976,
-      "deslocamento": 0,
-      "regioes": [],
-      "limiar": 0.95,
-      "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:23"
-    },
-    {
       "arquivo": "web-preferencias-large.png",
       "plataforma": "web",
       "roteiro": "preferencias",
@@ -9316,8 +9270,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:24"
+      "sha": "855d21488",
+      "comparado_em": "2026-12-20T04:55:07"
     },
     {
       "arquivo": "web-preferencias-unidades-compact.png",

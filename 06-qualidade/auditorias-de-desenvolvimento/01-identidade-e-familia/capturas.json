@@ -10925,15 +10925,16 @@
       ],
       "criterios": [
         "RF-IDF-MEMBRO-011:C02",
-        "RF-IDF-MEMBRO-012:C02"
+        "RF-IDF-MEMBRO-012:C02",
+        "RF-IDF-MEMBRO-011:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941); localhost:3300: servidor desta worktree (pid 36492)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:28:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
+      "sha": "855d21488",
+      "capturado_em": "2026-12-19T23:53:26",
       "origem": "playwright"
     },
     {
@@ -10992,15 +10993,16 @@
       ],
       "criterios": [
         "RF-IDF-MEMBRO-011:C02",
-        "RF-IDF-MEMBRO-012:C02"
+        "RF-IDF-MEMBRO-012:C02",
+        "RF-IDF-MEMBRO-011:C03"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941); localhost:3300: servidor desta worktree (pid 36492)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:28:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
+      "sha": "855d21488",
+      "capturado_em": "2026-12-19T23:53:28",
       "origem": "playwright"
     },
     {
@@ -11778,5 +11780,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-19T16:42:32"
+  "atualizado": "2026-12-19T23:53:28"
 }
