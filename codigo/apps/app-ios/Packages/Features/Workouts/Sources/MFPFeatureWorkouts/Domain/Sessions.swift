@@ -313,7 +313,7 @@ public enum SessionRules {
     public static func addSet(_ s: inout WorkoutSession, exercise e: Int) {
         guard s.exercises.indices.contains(e) else { return }
         let last = s.exercises[e].sets.last
-        let target = last?.target ?? SetTarget(reps: 10)
+        let target = last?.target ?? SetTarget(reps: 12)
         s.exercises[e].sets.append(SessionSet(target: target, value: last?.value ?? LoggedSet(reps: target.reps)))
     }
 

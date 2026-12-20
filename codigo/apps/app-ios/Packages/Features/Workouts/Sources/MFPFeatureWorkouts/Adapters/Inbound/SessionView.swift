@@ -154,8 +154,9 @@ public struct SessionView: View {
         let nav = MfpStepProgress.Nav(previous: T.sessionPreviousExercise,
                                       next: model.isLastExercise ? T.summaryTitlePending : T.sessionNextExercise,
                                       onPrevious: model.canGoPrevious ? { model.goPrevious() } : nil, onNext: { model.goNext() })
+        // Um grupo com nome: os segmentos, as setas e o rótulo continuam lidos um a um (o rótulo sozinho os apagava).
         return MfpStepProgress(steps: steps, label: label, nav: nav) { model.go(to: $0) }
-            .accessibilityLabel(T.sessionExercises)
+            .accessibilityElement(children: .contain).accessibilityLabel(T.sessionExercises)
     }
 
     @ViewBuilder private func main(_ s: WorkoutSession) -> some View {

@@ -111,7 +111,7 @@ public enum WorkoutRules {
 
     /// Novo exercício no treino: 3 séries e descanso padrão (RF-SAU-EXERCICIO-001 C05, RF-SAU-TREINO-015 C01).
     public static func newItem(id: String, exercise: Exercise, sets: Int = defaultNewSets) -> WorkoutItem {
-        let target = exercise.logType.hasDuration ? SetTarget(durationSeconds: 45) : SetTarget(reps: 10)
+        let target = exercise.logType.hasDuration ? SetTarget(durationSeconds: 60) : SetTarget(reps: 12)
         return WorkoutItem(id: id, exercise: exercise, sets: Array(repeating: target, count: sets))
     }
 

@@ -647,7 +647,7 @@ public final class SessionModel {
 
     public func answerPermission(_ allow: Bool) async {
         sheet = nil
-        if allow { _ = await useCases.alerts.requestNotifications() }
+        if allow { _ = await useCases.alerts.requestNotifications() } else { await useCases.alerts.declineNotifications() }
     }
 
     public func logCurrentSet(_ value: LoggedSet? = nil) {

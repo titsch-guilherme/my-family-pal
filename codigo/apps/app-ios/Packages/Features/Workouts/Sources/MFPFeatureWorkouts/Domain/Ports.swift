@@ -100,6 +100,8 @@ public protocol RestAlerts: Sendable {
     /// Permissão de notificação (pedida na primeira sessão guiada, nunca antes).
     func notificationsDecided() async -> Bool
     func requestNotifications() async -> Bool
+    /// "Agora não": a pergunta não volta (só o ajuste muda isso depois).
+    func declineNotifications() async
     func sessionChanged(_ s: WorkoutSession, language: AppLanguage) async
     func sessionEnded() async
 }
