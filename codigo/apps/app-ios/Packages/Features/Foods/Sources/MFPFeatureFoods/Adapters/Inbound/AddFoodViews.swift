@@ -1,3 +1,4 @@
+import MFPCommon
 import MFPDesignSystem
 import MFPNavigation
 import SwiftUI
@@ -135,6 +136,11 @@ struct AddFoodView: View {
             }
         }
     }
+}
+
+/// The member's restriction that excludes the allergen ("intolerância à lactose" for milk).
+func restrictionOf(_ allergen: String, _ restrictions: [String]) -> String? {
+    restrictions.first { id in NutritionNames.restrictions.first { $0.id == id }?.allergens.contains(allergen) == true }
 }
 
 private func macrosOf(_ m: Macros, nutrients: [String: Double] = [:]) -> [MfpFoodMacro] {
@@ -309,9 +315,24 @@ private struct HowMuchPage: View {
         let foundCode = s.found.flatMap { $0.foodId == item.itemId && item.kind == .food ? $0.code : nil }
         let liquid = food?.liquid ?? false
         let options = measures.map { (id: $0.measureId, name: DiaryFmt.measureOption($0, liquid: liquid)) }
-        let note = food.map { f in [f.category.map { Fmt.categoryName($0) }, f.liquid ? T.foodsLiquidHint : nil].compactMap { $0 }.joined(separator: " · ") } ?? ""
+        // One warning per allergen with the member's restriction (DEC-740): the banner and the confirmation title.
+        let warnings = conflicts.map { a in
+            let name = Fmt.lower(Fmt.allergenName(a))
+            let r = restrictionOf(a, s.restrictions)
+            return T.nutritionRestrictionWarning(name, r.map { Fmt.lower(Fmt.restrictionName($0)) } ?? name, s.memberName)
+        }
+        // A family recipe says the restriction in its line, as the prototype (receita); a food warns in a banner.
+        let recipeConflict = item.kind == .recipe && item.servings != nil ? conflicts.first : nil
+        let note: String = {
+            if item.kind == .recipe {
+                guard let a = recipeConflict, let n = item.servings else { return "" }
+                let name = Fmt.lower(Fmt.allergenName(a))
+                return T.addFoodRecipeSubtitle(String(n), name, restrictionOf(a, s.restrictions).map { Fmt.lower(Fmt.restrictionName($0)) } ?? name, s.memberName)
+            }
+            return food.map { f in [f.category.map { Fmt.categoryName($0) }, f.liquid ? T.foodsLiquidHint : nil].compactMap { $0 }.joined(separator: " · ") } ?? ""
+        }()
         func next() -> Chosen { h.chosen }
-        return FoodsPage(title: item.name, overline: DiaryFmt.mealName(s.meal), onBack: close, snackbar: snackbar) {
+        return FoodsPage(title: item.name, overline: DiaryFmt.mealName(s.meal), large: true, onBack: close, maxWidth: 720, snackbar: snackbar) {
             HStack(spacing: 6) {
                 Text(note + (food?.verified == true && !note.isEmpty ? " ·" : "")).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                 if food?.verified == true { MfpFoodBadge(.verified, T.foodsVerified) }
@@ -333,14 +354,14 @@ private struct HowMuchPage: View {
                     .font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                     .onAppear { AccessibilityNotification.Announcement(T.addFoodProductFoundAt(item.name)).post() }
             }
-            if !conflicts.isEmpty { MfpBanner(T.diaryAllergyWarning(conflictNames, s.memberName), tone: .warning) }
+            if recipeConflict == nil { ForEach(warnings, id: \.self) { MfpBanner($0, tone: .warning) } }
             HStack(alignment: .top, spacing: MfpSpace.s3) {
                 MfpField(T.addFoodHowMuch, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal)
                     .frame(width: 120)
                 if !measures.isEmpty {
-                    PickerField(label: T.nutritionMeasure, value: chosenMeasureId, options: options) { picking = true }
+                    PickerField(label: T.nutritionMeasure, value: chosenMeasureId, options: options, chevron: false) { picking = true }
                 } else {
-                    PickerField(label: T.nutritionMeasure, value: "one", options: [(id: "one", name: DiaryFmt.measureLabel(item.measureName, 1))]) {}
+                    PickerField(label: T.nutritionMeasure, value: "one", options: [(id: "one", name: DiaryFmt.measureLabel(item.measureName, 1))], chevron: false) {}
                 }
             }
             HowMuchCalories(values: values, split: food.map(\.split).flatMap { $0.any ? $0 : nil } ?? FoodRules.calorieSplit(values),
@@ -370,10 +391,11 @@ private struct HowMuchPage: View {
             PickerSheet(label: T.nutritionMeasure, value: chosenMeasureId, options: options, pick: { measureId = $0 }, close: { picking = false })
         }
         .mfpDialog(isPresented: $confirm) {
-            MfpDialog(T.addFoodRestrictionConfirm(item.name, conflictNames), actions: [
+            // The warning as the title, the question below, "Registrar" filled (prototype AdicionarAlimento `aviso`).
+            MfpDialog(warnings.joined(separator: " "), actions: [
                 MfpDialogAction(T.commonCancel) { confirm = false },
-                MfpDialogAction(T.nutritionLog) { confirm = false; Task { await model.log([next()]) } },
-            ], onDismiss: { confirm = false }) { EmptyView() }
+                MfpDialogAction(T.nutritionLog, variant: .primary) { confirm = false; Task { await model.log([next()]) } },
+            ], onDismiss: { confirm = false }) { MfpDialogBody(T.addFoodRestrictionConfirm(item.name, conflictNames)) }
         }
     }
 }
@@ -387,7 +409,7 @@ private struct HowMuchCalories: View {
         Panel {
             HStack(alignment: .lastTextBaseline) {
                 HStack(alignment: .lastTextBaseline, spacing: 4) {
-                    Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.sans(34, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
                     Text("kcal").font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
                 }
                 Spacer(minLength: MfpSpace.s2)

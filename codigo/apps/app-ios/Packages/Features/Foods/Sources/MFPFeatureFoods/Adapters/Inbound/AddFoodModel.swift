@@ -17,6 +17,8 @@ public struct Chosen: Equatable, Sendable, Identifiable {
     public var measureName: String?
     /// Allergens of a recipe (a food's come from GetFood in "Quanto?").
     public var allergens: [String] = []
+    /// Servings a recipe makes ("rende 4 porções").
+    public var servings: Int?
 
     public var id: String { "\(kind.rawValue)#\(itemId)" }
     public var values: Macros { unitValues * quantity }
@@ -33,7 +35,7 @@ public struct Chosen: Equatable, Sendable, Identifiable {
 
     /// A recipe is chosen with 1 serving (RF-ALI-DIARIO-005 C02).
     public static func of(_ item: RecipeHit) -> Chosen {
-        Chosen(kind: .recipe, itemId: item.recipeId, name: item.name, unitValues: item.perServing, quantity: 1, measureName: "serving", allergens: item.allergens)
+        Chosen(kind: .recipe, itemId: item.recipeId, name: item.name, unitValues: item.perServing, quantity: 1, measureName: "serving", allergens: item.allergens, servings: item.servings)
     }
 
     /// A product found by its code: per 100 g (or mL), the values of the label (RF-ALI-ALIMENTO-002 C01).
@@ -139,6 +141,8 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         public var diary: FoodDiary
         public var quick = RecentAndFavorites(recent: [], favorites: [])
         public var excluded: [String] = []
+        /// The member's restrictions, for "atenção à intolerância à lactose" (DEC-740).
+        public var restrictions: [String] = []
         public var text = ""
         public var search: Load<Search>?
         public var tab: Tab = .recent
@@ -155,7 +159,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
 
         public static func == (a: State, b: State) -> Bool {
             a.context == b.context && a.memberId == b.memberId && a.date == b.date && a.meal == b.meal && a.diary == b.diary && a.quick == b.quick
-                && a.excluded == b.excluded && a.text == b.text && a.search == b.search && a.tab == b.tab && a.chosen == b.chosen && a.scan == b.scan
+                && a.excluded == b.excluded && a.restrictions == b.restrictions && a.text == b.text && a.search == b.search && a.tab == b.tab && a.chosen == b.chosen && a.scan == b.scan
                 && a.found?.foodId == b.found?.foodId && a.found?.code == b.found?.code
         }
     }
@@ -205,7 +209,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
             let diary = try await useCases.day(context, member: member, date: day)
             state = .ready(State(context: context, memberId: member, date: day, meal: meal ?? Meal.ofHour(useCases.now(), date: day), diary: diary))
             await refreshQuick()
-            if let r = try? await useCases.restrictions(context, member: member) { update { $0.excluded = r.excludedAllergens } }
+            if let r = try? await useCases.restrictions(context, member: member) { update { $0.excluded = r.excludedAllergens; $0.restrictions = r.restrictions } }
             if let recipeId, !recipeId.isEmpty, let recipe = try? await useCases.recipe(context, recipeId) { opening = .of(recipe) }
         } catch {
             state = .failed(asFoodsError(error))
