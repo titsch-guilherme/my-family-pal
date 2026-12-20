@@ -830,6 +830,94 @@
       "prototipo_hash": "e7588481b01d2184",
       "aderencia": 0.9101,
       "regioes": []
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-leitor-compact-escuro-nativo.png",
+      "decisao": "DEC-749",
+      "tela": "AdicionarAlimento",
+      "estado": "leitor",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "4ce5f7249a118321",
+      "aderencia": 0.9259,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-leitor-compact-nativo.png",
+      "decisao": "DEC-749",
+      "tela": "AdicionarAlimento",
+      "estado": "leitor",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "4ce5f7249a118321",
+      "aderencia": 0.9299,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-leitor-expanded-escuro-nativo.png",
+      "decisao": "DEC-749",
+      "tela": "AdicionarAlimento",
+      "estado": "leitor",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "prototipo_hash": "4ce5f7249a118321",
+      "aderencia": 0.9239,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-leitor-expanded-nativo.png",
+      "decisao": "DEC-749",
+      "tela": "AdicionarAlimento",
+      "estado": "leitor",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "prototipo_hash": "4ce5f7249a118321",
+      "aderencia": 0.9281,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-leitor-large-escuro-nativo.png",
+      "decisao": "DEC-749",
+      "tela": "AdicionarAlimento",
+      "estado": "leitor",
+      "tamanho": "large",
+      "tema": "escuro",
+      "prototipo_hash": "4ce5f7249a118321",
+      "aderencia": 0.9206,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-leitor-large-nativo.png",
+      "decisao": "DEC-749",
+      "tela": "AdicionarAlimento",
+      "estado": "leitor",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "4ce5f7249a118321",
+      "aderencia": 0.9233,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-leitor-medium-escuro-nativo.png",
+      "decisao": "DEC-749",
+      "tela": "AdicionarAlimento",
+      "estado": "leitor",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "4ce5f7249a118321",
+      "aderencia": 0.917,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-adicionar-alimento-leitor-medium-nativo.png",
+      "decisao": "DEC-749",
+      "tela": "AdicionarAlimento",
+      "estado": "leitor",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "4ce5f7249a118321",
+      "aderencia": 0.9247,
+      "regioes": []
     }
   ],
   "telas_por_plataforma": [],
