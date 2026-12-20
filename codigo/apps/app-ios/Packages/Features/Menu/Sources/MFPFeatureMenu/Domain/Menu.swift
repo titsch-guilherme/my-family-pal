@@ -227,3 +227,25 @@ public enum MenuRules {
         }
     }
 }
+
+/// A step of the menu's first-use guide (QRY-GetMenuSetupGuide, RN-ALI-CARDAPIO-014), in the guide's order.
+public struct MenuGuideStep: Equatable, Sendable {
+    public enum Kind: String, Sendable, CaseIterable { case targets, breakfast, lunchDinner = "lunch_dinner", snack }
+    public let step: Kind
+    public let done: Bool
+    /// Adults with a target (targets) or eligible recipes of the meal.
+    public let count: Int
+    public let required: Int
+    /// targets: the first adult without a target, which the action opens.
+    public let memberId: String?
+    public init(_ step: Kind, done: Bool, count: Int, required: Int, memberId: String? = nil) {
+        self.step = step; self.done = done; self.count = count; self.required = required; self.memberId = memberId
+    }
+}
+
+/// Shown to an adult while the family never generated nor duplicated a menu and the member did not dismiss it.
+public struct MenuGuide: Equatable, Sendable {
+    public let visible: Bool
+    public let steps: [MenuGuideStep]
+    public init(visible: Bool, steps: [MenuGuideStep]) { self.visible = visible; self.steps = steps }
+}

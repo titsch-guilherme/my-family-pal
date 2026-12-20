@@ -7,7 +7,12 @@ import MFPFeatureMenu
 // family's recipes, as a draft, with the coverage warnings of the prototype's `avisos` state; the commands follow the
 // service's rules (DEC-104).
 
-public enum FakeMenuPersona: Sendable { case adult, dependent, emptyFamily }
+/// `firstMenu`: the family that never planned a menu, with the guide's example (prototype Cardapio, `guia`).
+public enum FakeMenuPersona: Sendable { case adult, dependent, emptyFamily, firstMenu }
+
+// The guide's example (prototype Cardapio, `guia`): Guilherme has a target and Marina not; 1 breakfast recipe, 3 for
+// lunch and dinner and none for a snack.
+private let firstMenuRecipes: Set<String> = ["receita-pao-com-ovos-mexidos", "receita-frango-ao-curry-com-arroz", "receita-arroz-com-frango-grelhado", "receita-salada-de-grao-de-bico"]
 
 public let fakeMenuToday = MenuDay(2026, 12, 12)
 private let family = "familia-exemplo"
@@ -129,13 +134,23 @@ public struct FakeMenuState: Sendable {
     public var recipes: [FakeMenuRecipe]
     public var menus: [MenuDay: WeeklyMenu]
     public var seq = 0
+    /// Adults with a macro target (the guide's first step).
+    public var withTargets: Set<String>
+    /// Members who dismissed the guide; the empty family's screens are the week without a menu (`vazio`).
+    public var guideDismissed: Set<String>
     /// When set, every call fails with it (load error states).
     public var failWith: MenuError?
 
     public init(_ persona: FakeMenuPersona = .adult) {
         self.persona = persona
-        recipes = persona == .emptyFamily ? [] : fakeMenuRecipes
-        menus = persona == .emptyFamily ? [:] : Dictionary(uniqueKeysWithValues: [
+        recipes = switch persona {
+        case .emptyFamily: []
+        case .firstMenu: fakeMenuRecipes.filter { firstMenuRecipes.contains($0.recipeId) }
+        default: fakeMenuRecipes
+        }
+        withTargets = persona == .firstMenu ? ["guilherme"] : ["guilherme", "marina"]
+        guideDismissed = persona == .emptyFamily ? ["guilherme"] : []
+        menus = persona == .emptyFamily || persona == .firstMenu ? [:] : Dictionary(uniqueKeysWithValues: [
             week(MenuDay(2026, 11, 16), "cardapio-2026-11-16", mealCount: 26),
             week(MenuDay(2026, 11, 23), "cardapio-2026-11-23"),
             week(MenuDay(2026, 11, 30), "cardapio-2026-11-30"),
@@ -280,5 +295,31 @@ public actor FakeMenuGateway: MenuGateway {
     public func restrictions(familyId: String, memberId: String) async throws -> MemberRestrictions? {
         try check()
         return fakeMenuRestrictions[memberId]
+    }
+
+    /// RN-ALI-CARDAPIO-014, as the service reads it (servico-alimentacao, menu-queries.ts).
+    public func setupGuide(familyId: String) async throws -> MenuGuide {
+        try check()
+        let me = state.persona == .dependent ? "lia" : "guilherme"
+        let adults = fakeMenuMembers.filter { !$0.dependent }.map(\.memberId)
+        let withTargets = adults.filter { state.withTargets.contains($0) }.count
+        func recipeStep(_ kind: MenuGuideStep.Kind, _ meals: Set<Meal>, _ required: Int) -> MenuGuideStep {
+            let count = state.recipes.filter { r in r.meals.contains { meals.contains($0) } }.count
+            return MenuGuideStep(kind, done: count >= required, count: count, required: required)
+        }
+        let steps = [
+            MenuGuideStep(.targets, done: withTargets == adults.count, count: withTargets, required: adults.count,
+                          memberId: adults.first { !state.withTargets.contains($0) }),
+            recipeStep(.breakfast, [.breakfast], 2),
+            recipeStep(.lunchDinner, [.lunch, .dinner], 3),
+            recipeStep(.snack, [.afternoonSnack, .lateSnack], 2),
+        ]
+        return MenuGuide(visible: me != "lia" && state.menus.isEmpty && !state.guideDismissed.contains(me), steps: steps)
+    }
+
+    public func dismissSetupGuide(familyId: String) async throws {
+        try check()
+        try adult()
+        state.guideDismissed.insert("guilherme")
     }
 }

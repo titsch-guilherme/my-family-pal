@@ -151,6 +151,25 @@ enum T {
     static func menuMealRepeatedPlural(_ count: String) -> String { pick("Refeição repetida em \(count) dias.", "Meal repeated on \(count) days.") }
     static func menuRepeatInDaysPlural(_ count: String) -> String { pick("Repetir em \(count) dias", "Repeat on \(count) days") }
     static func menuGenerated(_ range: String) -> String { pick("Cardápio de \(range) gerado em rascunho.", "Menu of \(range) generated as a draft.") }
+    static var menuGuideOverline: String { pick("Primeiros passos", "First steps") }
+    static var menuGuideTitle: String { pick("Prepare o primeiro cardápio", "Set up your first menu") }
+    static var menuGuideBody: String { pick("Com a meta de cada adulto e algumas receitas por refeição, o cardápio sai sem refeições vazias.", "With each adult's target and a few recipes per meal, the menu comes out with no empty meals.") }
+    static var menuGuideDismiss: String { pick("Dispensar", "Dismiss") }
+    static var menuGuideProgressLabel: String { pick("Progresso do guia", "Guide progress") }
+    static func menuGuideProgress(_ done: String, _ total: String) -> String { pick("\(done) de \(total) passos feitos", "\(done) of \(total) steps done") }
+    static var menuGuideDoneStep: String { pick("Feito. ", "Done. ") }
+    static var menuGuideStepTargets: String { pick("Meta de cada adulto", "Each adult's target") }
+    static var menuGuideStepBreakfast: String { pick("Receitas de café da manhã", "Breakfast recipes") }
+    static var menuGuideStepLunchDinner: String { pick("Receitas de almoço e jantar", "Lunch and dinner recipes") }
+    static var menuGuideStepSnack: String { pick("Receitas de lanche", "Snack recipes") }
+    static func menuGuideAdults(_ count: String, _ total: String) -> String { pick("\(count) de \(total) adultos", "\(count) of \(total) adults") }
+    static func menuGuideRecipes(_ count: String, _ total: String) -> String { pick("\(count) de \(total) receitas", "\(count) of \(total) recipes") }
+    static var menuGuideCalculate: String { pick("Calcular", "Calculate") }
+    static func menuGuideCalculateFor(_ name: String) -> String { pick("Calcular a meta de \(name)", "Calculate \(name)'s target") }
+    static var menuGuideAdd: String { pick("Adicionar", "Add") }
+    static var menuGuideAddBreakfast: String { pick("Adicionar receitas de café da manhã", "Add breakfast recipes") }
+    static var menuGuideAddLunchDinner: String { pick("Adicionar receitas de almoço e jantar", "Add lunch and dinner recipes") }
+    static var menuGuideAddSnack: String { pick("Adicionar receitas de lanche", "Add snack recipes") }
     static var menuChooseRecipe: String { pick("Escolher a receita", "Choose the recipe") }
     static var menuSearchRecipes: String { pick("Buscar receita", "Search recipe") }
     static func menuIncompatibleTitle(_ recipe: String, _ meal: String) -> String { pick("Usar “\(recipe)” no \(meal)?", "Use “\(recipe)” for \(meal)?") }

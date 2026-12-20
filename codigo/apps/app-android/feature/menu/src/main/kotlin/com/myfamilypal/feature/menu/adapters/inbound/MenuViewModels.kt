@@ -10,6 +10,7 @@ import com.myfamilypal.feature.menu.application.MenuUseCases
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.MemberRestrictions
 import com.myfamilypal.feature.menu.domain.MenuContext
+import com.myfamilypal.feature.menu.domain.MenuGuide
 import com.myfamilypal.feature.menu.domain.MenuMeal
 import com.myfamilypal.feature.menu.domain.MenuRules
 import com.myfamilypal.feature.menu.domain.RecipeInfo
@@ -132,6 +133,8 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val day: LocalDate,
         val menu: Load<WeeklyMenu?>,
         val generating: Boolean = false,
+        /** The first-use guide, read when the week has no menu and the member can edit (RF-ALI-CARDAPIO-013). */
+        val guide: MenuGuide? = null,
     ) {
         val past get() = MenuRules.isPastWeek(weekStart, today)
         val canEdit get() = context.canEdit && !past
@@ -180,9 +183,11 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
     private suspend fun fetch(weekStart: LocalDate) {
         val s = current() ?: return
         val r = useCases.week(s.context, weekStart)
+        // The guide only shows in place of the empty week; a guide that fails to load leaves the empty state.
+        val guide = if (r is MfpResult.Success && r.value == null && s.context.canEdit) (useCases.guide(s.context) as? MfpResult.Success)?.value else null
         val now = current() ?: return
         if (now.weekStart != weekStart) return
-        _state.value = Load.Ready(now.copy(menu = when (r) { is MfpResult.Success -> Load.Ready(r.value); is MfpResult.Failure -> Load.Failed(r.error) }))
+        _state.value = Load.Ready(now.copy(menu = when (r) { is MfpResult.Success -> Load.Ready(r.value); is MfpResult.Failure -> Load.Failed(r.error) }, guide = guide))
     }
 
     private fun reloadWeek() {
@@ -242,6 +247,14 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
                 current()?.let { _state.value = Load.Ready(it.copy(generating = false)) }
                 emit(MenuEffect.Snackbar(MenuNotice.Generated(s.weekStart)))
             }
+        }
+    }
+
+    /** "Dispensar" (RF-ALI-CARDAPIO-013 C05): the guide leaves for this member; the empty week stays. */
+    fun dismissGuide() {
+        val s = current() ?: return
+        run({ useCases.dismissGuide(s.context) }) {
+            current()?.let { _state.value = Load.Ready(it.copy(guide = null)) }
         }
     }
 

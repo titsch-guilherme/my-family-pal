@@ -19,7 +19,7 @@ class HomeShortcutsTest {
         val ids = HomeShortcuts.options(ordered).map { it.id }
         assertEquals(listOf("nutrition/diary", "nutrition/menu", "nutrition/recipes", "nutrition/foods", "health/workouts", "health/goals", "health/measurements", "assistant", "family"), ids)
         val chosen = HomeShortcuts.resolve(listOf("nutrition/recipes", "health/measurements"), ordered)
-        assertEquals(listOf(MfpRoute.Recipes, MfpRoute.Measurements), chosen.map { it.route })
+        assertEquals(listOf(MfpRoute.Recipes(), MfpRoute.Measurements), chosen.map { it.route })
     }
 
     @Test

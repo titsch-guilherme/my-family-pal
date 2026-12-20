@@ -185,7 +185,7 @@ internal fun AddFoodScreen(
             })
             MfpListItem(title = stringResource(R.string.add_food_new_recipe), meta = stringResource(R.string.add_food_new_recipe_hint), onClick = {
                 createOpen = false
-                navigator.navigate(MfpRoute.Recipes)
+                navigator.navigate(MfpRoute.Recipes())
             })
         }
     }
