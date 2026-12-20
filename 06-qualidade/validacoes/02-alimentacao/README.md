@@ -10,7 +10,7 @@ atualizado: 2026-12-19
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 71 de 77 RFs; a revalidar: 0.
+Registros: 72 de 77 RFs; a revalidar: 0.
 
 ### `cardapio-semanal`
 
@@ -27,7 +27,7 @@ Registros: 71 de 77 RFs; a revalidar: 0.
 | RF-ALI-CARDAPIO-010 | Replicar (duplicar) uma refeição de outro dia ou refeição | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-CARDAPIO-010.md](cardapio-semanal/RF-ALI-CARDAPIO-010.md) |
 | RF-ALI-CARDAPIO-012 | Replicar (duplicar) um cardápio semanal anterior | em andamento | 4/4 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-CARDAPIO-012.md](cardapio-semanal/RF-ALI-CARDAPIO-012.md) |
 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-CARDAPIO-011.md](cardapio-semanal/RF-ALI-CARDAPIO-011.md) |
-| RF-ALI-CARDAPIO-013 | Guia de primeiro uso do cardápio | não iniciado | — | — | — |
+| RF-ALI-CARDAPIO-013 | Guia de primeiro uso do cardápio | em andamento | 21/21 | E2 2026-12-19 `9ca7b94` Local (Chromium): passou | [RF-ALI-CARDAPIO-013.md](cardapio-semanal/RF-ALI-CARDAPIO-013.md) |
 
 ### `catalogo-de-alimentos`
 

@@ -1385,6 +1385,33 @@
    "como_chegar": "Cardapio, estado `vazio` do protótipo: Semana sem cardápio"
   },
   {
+   "id": "cardapio-guia",
+   "tela": "Cardapio",
+   "estado": "guia",
+   "rfs": [
+    "RF-ALI-CARDAPIO-013"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-013:C01"
+   ],
+   "descricao": "Guia de primeiro uso do cardápio",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu?persona=guia",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `guia` do protótipo: família que nunca teve cardápio (`?persona=guia` no web)"
+  },
+  {
    "id": "cardapio-gerar",
    "tela": "Cardapio",
    "estado": "gerar",

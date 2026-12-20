@@ -441,6 +441,17 @@
   "estados_sem_captura": [],
   "excecoes_aderencia": [
     {
+      "arquivo": "web-cardapio-vazio-large.png",
+      "decisao": "DEC-746",
+      "tela": "Cardapio",
+      "estado": "vazio",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "06842cddaf072527",
+      "aderencia": 0.9386,
+      "regioes": []
+    },
+    {
       "arquivo": "web-alimentos-acoes-compact.png",
       "decisao": "DEC-071",
       "tela": "Alimentos",

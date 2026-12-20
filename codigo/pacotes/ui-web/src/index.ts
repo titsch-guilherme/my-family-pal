@@ -67,6 +67,7 @@ export {
   ListItemIcon,
   MacroBar,
   ProgressBar,
+  SetupGuide,
   Spinner,
   avatarInitial,
   avatarToneFor,
@@ -87,6 +88,8 @@ export {
   type IconButtonVariant,
   type ListItemProps,
   type ProgressBarProps,
+  type SetupGuideProps,
+  type SetupGuideStep,
 } from './display.tsx';
 export {
   ActionDock,
