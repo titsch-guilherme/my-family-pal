@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/DeleteWorkoutPlan.v1.json",
+  "title": "DeleteWorkoutPlan",
+  "description": "Exclui um plano guardado; os treinos dele continuam como treinos livres, com as sessões. O plano ativo não é excluído: antes, ele é guardado (RF-SAU-TREINO-018).",
+  "x-contract": {
+    "id": "CMD-DeleteWorkoutPlan",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/DeleteWorkoutPlan",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "events": [
+      "EVT-WorkoutPlanDeleted"
+    ],
+    "requirements": [
+      "RF-SAU-TREINO-018"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "delete_workout_plan",
+    "confirmation": "simple",
+    "description": "Exclui um plano guardado; os treinos dele continuam como treinos livres, com as sessões. O plano ativo não é excluído: antes, ele é guardado (RF-SAU-TREINO-018)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "planId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Plano guardado a excluir (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "planId"
+  ]
+}

@@ -8,7 +8,7 @@ import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
 import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
 import { catalogExercises, personalRecords, searchLibrary, sessionOneRepMax, sessionVolume, type Locale } from '../../domain/exercises.ts';
 import { blankLoads, estimateMinutes, nextInCycle, nextInWeek, weekdayOf } from '../../domain/plan.ts';
-import type { DoneSet, Exercise, ExerciseHistoryItem, ExerciseSummary, Plan, PlanView, Workout, WorkoutExercise, WorkoutSummary } from '../../domain/workouts.ts';
+import type { DoneSet, Exercise, ExerciseHistoryItem, ExerciseSummary, Plan, PlanSummary, PlansView, PlanView, Workout, WorkoutExercise, WorkoutSummary } from '../../domain/workouts.ts';
 import { GUILHERME, MARINA, NOW, THEO } from './fake-household.ts';
 
 /** A session done (what the session service keeps): the names of when it was done (RN-SAU-TREINO-006). */
@@ -26,7 +26,13 @@ export interface DoneSession {
 interface StoredPlan extends Plan {
   readonly memberId: string;
   readonly active: boolean;
+  /** When it last changed (the plans screen says "guardado em 2 de nov."). */
+  readonly updatedAt?: string;
 }
+
+/** Prototype states of the plans screen (RF-SAU-TREINO-018): they seed the family's saved plans and free workouts. */
+const PLANS_STATES = ['planos', 'arquivarPlano', 'escolherPlano', 'escolherPlanoOutro', 'excluirPlano', 'semPlano'];
+const SEED_EXERCISES = ['barbell-bench-press', 'seated-dumbbell-shoulder-press', 'lateral-raise', 'triceps-rope-pushdown', 'barbell-bent-over-row', 'pull-up', 'back-squat', 'walking-lunge', 'plank'];
 
 export interface FakeLibraryState {
   variant: string | null;
@@ -256,8 +262,44 @@ export function createFakeLibraryState(variant: string | null = null, locale: Lo
     active: true,
   });
   state.plans.push({ planId: 'p-theo', memberId: THEO, name: 'Corpo todo', model: 'cycle', cycle: [{ workoutId: 'w-theo-a' }, { workoutId: 'w-theo-b' }, { workoutId: null }], createdBy: GUILHERME, active: true });
+  if (PLANS_STATES.includes(variant ?? '')) seedSavedPlans(state);
   return state;
 }
+
+/** The plans screen of the prototype (TreinosPlano `planos`, r31): Guilherme's "Força em 5 dias" and Marina's "Corpo todo 3 vezes", saved, and two free workouts. */
+function seedSavedPlans(state: FakeLibraryState): void {
+  const add = (workoutId: string, memberId: string, name: string, minutes: number, count: number) => {
+    const exercises = Array.from({ length: count }, (_, i) => line(state, SEED_EXERCISES[i % SEED_EXERCISES.length]!, sets([10, 10, 10]), 90, null));
+    state.workouts.set(workoutId, { workoutId, memberId, name, estimatedMinutes: minutes, estimatedMinutesSource: 'calculated', exercises, copiedFrom: null, updatedAt: nov(2) });
+  };
+  const strength: Array<[string, string, number] | null> = [['w-f-1', 'Supino e ombros', 7], ['w-f-2', 'Terra e costas', 6], ['w-f-3', 'Agachamento', 6], null, ['w-f-4', 'Desenvolvimento', 7], ['w-f-5', 'Braços e core', 8]];
+  for (const w of strength) if (w) add(w[0], GUILHERME, w[1], 55, w[2]);
+  state.plans.push({ planId: 'p-forca', memberId: GUILHERME, name: 'Força em 5 dias', model: 'cycle', cycle: strength.map((w) => ({ workoutId: w ? w[0] : null })), createdBy: GUILHERME, active: false, updatedAt: nov(2) });
+  add('w-ct-a', MARINA, 'Corpo todo A', 50, 6);
+  add('w-ct-b', MARINA, 'Corpo todo B', 50, 6);
+  add('w-ct-c', MARINA, 'Corpo todo C', 55, 7);
+  state.plans.push({
+    planId: 'p-corpo-todo',
+    memberId: MARINA,
+    name: 'Corpo todo 3 vezes',
+    model: 'weekly',
+    days: [
+      { weekday: 'mon', workoutId: 'w-ct-a' },
+      { weekday: 'wed', workoutId: 'w-ct-b' },
+      { weekday: 'fri', workoutId: 'w-ct-c' },
+    ],
+    createdBy: MARINA,
+    active: false,
+    updatedAt: iso(2026, 9, 20),
+  });
+  add('w-mobilidade', GUILHERME, 'Mobilidade de quadril', 20, 5);
+  add('w-bracos', GUILHERME, 'Braços', 45, 6);
+  state.sessions.push({ sessionId: 's-mob', memberId: GUILHERME, workoutId: 'w-mobilidade', workoutName: 'Mobilidade de quadril', performedAt: nov(29), planPosition: null, exercises: [] });
+  // TreinosPlano `semPlano`: "Empurrar, puxar e pernas" was archived.
+  if (state.variant === 'semPlano') state.plans = state.plans.map((p) => (p.planId === 'p-ppl' ? { ...p, active: false, updatedAt: NOW_ISO() } : p));
+}
+
+const NOW_ISO = () => new Date(NOW).toISOString();
 
 /** Records a finished session (what the session flow sends): the plan advances and the list shows "hoje". */
 export function recordFakeSession(state: FakeLibraryState, session: Omit<DoneSession, 'planPosition'> & { readonly planPosition?: number | null }): void {
@@ -546,8 +588,95 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
         state.plans.push({ ...input, planId: id('p'), memberId, active: true, createdBy: GUILHERME });
       }
     },
+
+    // The family's plans (RF-SAU-TREINO-017, -018), with the rules of the service (RN-SAU-TREINO-018).
+    async listWorkoutPlans(memberId): Promise<PlansView> {
+      await wait();
+      // The viewer of the fake is an adult, who sees the plans of the whole family (RN-SAU-TREINO-002).
+      const visible = state.plans;
+      const summary = (p: StoredPlan): PlanSummary => {
+        const slots: ReadonlyArray<{ readonly weekday?: PlanSummary['positions'][number]['weekday']; readonly workoutId: string | null }> = p.model === 'cycle' ? (p.cycle ?? []) : weekOfDays(p.days ?? []);
+        const count = slots.filter((x) => x.workoutId).length;
+        return {
+          planId: p.planId,
+          memberId: p.memberId,
+          name: p.name,
+          model: p.model,
+          days: slots.length,
+          workouts: count,
+          rests: slots.length - count,
+          updatedAt: p.updatedAt ?? nov(20),
+          positions: slots.map((x) => {
+            const w = x.workoutId ? state.workouts.get(x.workoutId) : undefined;
+            return { ...(x.weekday ? { weekday: x.weekday } : {}), workoutId: x.workoutId, ...(w ? { workoutName: w.name, exerciseCount: w.exercises.length } : {}) };
+          }),
+        };
+      };
+      const active = activePlan(memberId);
+      const inPlan = new Set([...(active?.cycle ?? []), ...(active?.days ?? [])].flatMap((x) => (x.workoutId ? [x.workoutId] : [])));
+      return {
+        active: active ? summary(active) : null,
+        saved: visible.filter((p) => !p.active).sort((a, b) => (b.updatedAt ?? '').localeCompare(a.updatedAt ?? '')).map(summary),
+        freeWorkouts: [...state.workouts.values()]
+          .filter((w) => w.memberId === memberId && !inPlan.has(w.workoutId))
+          .map((w) => ({
+            workoutId: w.workoutId,
+            name: w.name,
+            exerciseCount: w.exercises.length,
+            estimatedMinutes: w.estimatedMinutes,
+            lastSessionAt: past(memberId).filter((x) => x.workoutId === w.workoutId).map((x) => x.performedAt).sort().at(-1) ?? null,
+          })),
+      };
+    },
+    async removeWorkoutFromPlan(planId, at) {
+      await wait();
+      fail();
+      const plan = state.plans.find((p) => p.planId === planId && p.active);
+      if (!plan) throw Object.assign(new Error('plan-not-active'), { status: 409, problem: { code: 'plan-not-active' } });
+      if (plan.cycle && 'position' in at) {
+        const rest = plan.cycle.filter((_, i) => i !== at.position);
+        if (!rest.some((x) => x.workoutId)) throw Object.assign(new Error('plan-needs-a-workout'), { status: 422, problem: { code: 'plan-needs-a-workout' } });
+        // The last position done follows the workout it pointed to (RN-SAU-TREINO-018).
+        state.sessions = state.sessions.map((x) =>
+          x.memberId === plan.memberId && x.planPosition != null && x.planPosition >= at.position ? { ...x, planPosition: x.planPosition === at.position ? (at.position === 0 ? rest.length - 1 : at.position - 1) : x.planPosition - 1 } : x,
+        );
+        state.plans = state.plans.map((p) => (p.planId === planId ? { ...p, cycle: rest } : p));
+      } else if (plan.days && 'weekday' in at) {
+        const rest = plan.days.map((d) => (d.weekday === at.weekday ? { ...d, workoutId: null, time: null } : d));
+        if (!rest.some((d) => d.workoutId)) throw Object.assign(new Error('plan-needs-a-workout'), { status: 422, problem: { code: 'plan-needs-a-workout' } });
+        state.plans = state.plans.map((p) => (p.planId === planId ? { ...p, days: rest } : p));
+      }
+    },
+    async archiveWorkoutPlan(planId) {
+      await wait();
+      fail();
+      state.plans = state.plans.map((p) => (p.planId === planId ? { ...p, active: false, updatedAt: NOW_ISO() } : p));
+    },
+    async chooseWorkoutPlan(memberId, planId) {
+      const plan = state.plans.find((p) => p.planId === planId);
+      if (!plan) throw Object.assign(new Error('plan-not-found'), { status: 404 });
+      if (plan.memberId !== memberId) {
+        const copy = await this.copyWorkout('plan', planId, memberId);
+        return { planId: copy.planId ?? planId, copied: true };
+      }
+      await wait();
+      fail();
+      state.plans = state.plans.map((p) => (p.planId === planId ? { ...p, active: true, updatedAt: NOW_ISO() } : p.memberId === memberId && p.active ? { ...p, active: false, updatedAt: NOW_ISO() } : p));
+      return { planId, copied: false };
+    },
+    async deleteWorkoutPlan(planId) {
+      await wait();
+      fail();
+      if (state.plans.find((p) => p.planId === planId)?.active) throw Object.assign(new Error('plan-active'), { status: 409, problem: { code: 'plan-active' } });
+      state.plans = state.plans.filter((p) => p.planId !== planId);
+    },
   };
 }
+
+const WEEK: ReadonlyArray<PlanSummary['positions'][number]['weekday'] & string> = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+/** The 7 days of a weekly plan, rest where it has no workout. */
+const weekOfDays = (days: ReadonlyArray<{ readonly weekday: string; readonly workoutId: string | null }>) =>
+  WEEK.map((weekday) => ({ weekday, workoutId: days.find((d) => d.weekday === weekday)?.workoutId ?? null }));
 
 /** What the prototype states show typed by the person (fake adapters only): the plan name and the library search. */
 export const PROTO_TYPED: Readonly<Record<string, string>> = {

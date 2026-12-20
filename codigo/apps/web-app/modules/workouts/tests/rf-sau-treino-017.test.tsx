@@ -1,0 +1,75 @@
+// @vitest-environment jsdom
+// RF-SAU-TREINO-017 — Tirar um treino do plano de treino.
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { GUILHERME, MARINA, NOW } from '../src/adapters/outbound/fake-household.ts';
+import { recordFakeSession } from '../src/adapters/outbound/fake-library-gateway.ts';
+import { button, renderWorkouts } from './harness.tsx';
+
+afterEach(cleanup);
+
+const takeOut = async (title: string) => {
+  fireEvent.click(await button('Ações do treino'));
+  fireEvent.click(await button(/^Tirar do plano/));
+  const d = within(await screen.findByRole('alertdialog', { name: title }));
+  return d;
+};
+
+describe('RF-SAU-TREINO-017', () => {
+  it('[RF-SAU-TREINO-017] C01 Tirar do plano por estrutura', async () => {
+    const fake = await renderWorkouts('/workouts?day=3', { protoStates: false });
+    const d = await takeOut('Tirar “Pernas 1” do plano?');
+    expect(d.getByText('O ciclo fica com 7 dias e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres.')).toBeTruthy();
+    fireEvent.click(d.getByRole('button', { name: 'Tirar do plano' }));
+    await waitFor(() => expect(fake.state.library.plans.find((p) => p.planId === 'p-ppl')!.cycle).toHaveLength(7));
+    const plan = fake.state.library.plans.find((p) => p.planId === 'p-ppl')!;
+    expect(plan.cycle!.map((c) => c.workoutId)).toEqual(['w-push-1', 'w-pull-1', null, 'w-push-2', 'w-pull-2', 'w-legs-2', null]);
+    expect(fake.state.library.workouts.has('w-legs-1')).toBe(true);
+    expect(await screen.findByText('Pernas 1 saiu do plano e está em Treinos livres.')).toBeTruthy();
+    const others = within(await screen.findByRole('list', { name: 'Outros treinos' }));
+    expect(others.getByText('Pernas 1')).toBeTruthy();
+    // The days after it are renumbered: Folga is now Dia 3.
+    const days = within(screen.getByRole('list', { name: 'Dias do plano' }));
+    expect(days.getAllByRole('listitem')).toHaveLength(7);
+  });
+
+  it('[RF-SAU-TREINO-017] C02 Tirar do plano semanal', async () => {
+    const fake = await renderWorkouts(`/workouts?member=${MARINA}&workout=w-marina-b`, { protoStates: false });
+    const d = await takeOut(/Tirar “B/ as unknown as string);
+    expect(d.getByText('Esse dia passa a ser folga. O treino e as sessões ficam, em Treinos livres.')).toBeTruthy();
+    fireEvent.click(d.getByRole('button', { name: 'Tirar do plano' }));
+    await waitFor(() => expect(fake.state.library.plans.find((p) => p.planId === 'p-marina')!.days!.find((x) => x.weekday === 'wed')!.workoutId).toBeNull());
+    expect(fake.state.library.workouts.has('w-marina-b')).toBe(true);
+  });
+
+  it('[RF-SAU-TREINO-017] C03 Último treino do ciclo', async () => {
+    const fake = await renderWorkouts('/workouts?day=1', {
+      protoStates: false,
+      edit: (f) => {
+        f.state.library.plans = f.state.library.plans.map((p) => (p.planId === 'p-ppl' ? { ...p, cycle: [{ workoutId: 'w-push-1' }, { workoutId: null }] } : p));
+      },
+    });
+    const d = await takeOut('Tirar “Empurrar 1” do plano?');
+    fireEvent.click(d.getByRole('button', { name: 'Tirar do plano' }));
+    const why = within(await screen.findByRole('alertdialog', { name: 'O plano precisa de ao menos um treino' }));
+    expect(why.getByText('Para deixar de seguir o plano de treino, arquive-o. Os treinos continuam em Treinos livres.')).toBeTruthy();
+    fireEvent.click(why.getByRole('button', { name: 'Arquivar plano de treino' }));
+    const archive = within(await screen.findByRole('dialog', { name: 'Arquivar “Empurrar, puxar e pernas”?' }));
+    fireEvent.click(archive.getByRole('button', { name: 'Arquivar' }));
+    await waitFor(() => expect(fake.state.library.plans.find((p) => p.planId === 'p-ppl')!.active).toBe(false));
+    expect(fake.state.library.plans.find((p) => p.planId === 'p-ppl')!.cycle).toHaveLength(2);
+  });
+
+  it('[RF-SAU-TREINO-017] C04 O próximo continua certo', async () => {
+    const fake = await renderWorkouts('/workouts?day=1', {
+      protoStates: false,
+      edit: (f) => recordFakeSession(f.state.library, { sessionId: 's-day2', memberId: GUILHERME, workoutId: 'w-pull-1', workoutName: 'Puxar 1', performedAt: new Date(NOW - 3_600_000).toISOString(), planPosition: 1, exercises: [] }),
+    });
+    const d = await takeOut('Tirar “Empurrar 1” do plano?');
+    fireEvent.click(d.getByRole('button', { name: 'Tirar do plano' }));
+    await waitFor(() => expect(fake.state.library.plans.find((p) => p.planId === 'p-ppl')!.cycle).toHaveLength(7));
+    // Puxar 1 is now Dia 1 and the last done; the next is still Pernas 1, the one after it.
+    const days = within(await screen.findByRole('list', { name: 'Dias do plano' }));
+    await waitFor(() => expect(within(days.getByRole('link', { name: /Pernas 1/ })).getByText('Próximo')).toBeTruthy());
+  });
+});

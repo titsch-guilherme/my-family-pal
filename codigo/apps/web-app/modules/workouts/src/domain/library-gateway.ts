@@ -1,7 +1,8 @@
 // Outbound port of the exercise library and of workouts and plans (health service: QRY-SearchExercises, QRY-GetExercise,
 // QRY-GetExerciseHistory, QRY-ListPersonalRecords, QRY-ListWorkouts, QRY-GetWorkout, QRY-GetWorkoutPlan,
 // CMD-CreateCustomExercise, CMD-UpdateCustomExercise, CMD-DeleteCustomExercise, CMD-CreateWorkout, CMD-UpdateWorkout,
-// CMD-DeleteWorkout, CMD-CopyWorkout, CMD-SetWorkoutPlan). Pure (R2).
+// CMD-DeleteWorkout, CMD-CopyWorkout, CMD-SetWorkoutPlan, QRY-ListWorkoutPlans, CMD-RemoveWorkoutFromPlan,
+// CMD-ArchiveWorkoutPlan, CMD-ChooseWorkoutPlan, CMD-DeleteWorkoutPlan). Pure (R2).
 
 import type { Call } from './household-gateway.ts';
 import type {
@@ -13,6 +14,8 @@ import type {
   PersonalRecord,
   Plan,
   PlanView,
+  PlansView,
+  Weekday,
   SetTarget,
   Workout,
   WorkoutSummary,
@@ -64,4 +67,12 @@ export interface LibraryGateway {
   /* plans */
   getWorkoutPlan(memberId: string, call?: Call): Promise<PlanView>;
   setWorkoutPlan(memberId: string, plan: PlanInput, planId?: string): Promise<void>;
+  /** RF-SAU-TREINO-018: active plan, the family's saved plans and the member's free workouts. */
+  listWorkoutPlans(memberId: string, call?: Call): Promise<PlansView>;
+  /** RF-SAU-TREINO-017: the cycle position (0-based) or the weekday leaves the active plan; the workout stays. */
+  removeWorkoutFromPlan(planId: string, at: { readonly position: number } | { readonly weekday: Weekday }): Promise<void>;
+  archiveWorkoutPlan(planId: string): Promise<void>;
+  /** The member's own saved plan comes back; someone else's becomes a copy (`copied`). */
+  chooseWorkoutPlan(memberId: string, planId: string): Promise<{ readonly planId: string; readonly copied: boolean }>;
+  deleteWorkoutPlan(planId: string): Promise<void>;
 }

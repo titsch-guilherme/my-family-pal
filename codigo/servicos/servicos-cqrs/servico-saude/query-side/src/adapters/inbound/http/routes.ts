@@ -11,6 +11,7 @@ import GetWorkoutSessionSummary from '@mfp/contracts/health/queries/GetWorkoutSe
 import ListBodyAssessments from '@mfp/contracts/health/queries/ListBodyAssessments.v1.json' with { type: 'json' };
 import ListGoals from '@mfp/contracts/health/queries/ListGoals.v1.json' with { type: 'json' };
 import ListPersonalRecords from '@mfp/contracts/health/queries/ListPersonalRecords.v1.json' with { type: 'json' };
+import ListWorkoutPlans from '@mfp/contracts/health/queries/ListWorkoutPlans.v1.json' with { type: 'json' };
 import ListWorkouts from '@mfp/contracts/health/queries/ListWorkouts.v1.json' with { type: 'json' };
 import SearchExercises from '@mfp/contracts/health/queries/SearchExercises.v1.json' with { type: 'json' };
 import { registerQuery, type JsonSchema, type ServiceApp } from '@mfp/service-kit';
@@ -39,6 +40,7 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     ['ListWorkouts', ListWorkouts, handlers.listWorkouts],
     ['GetWorkout', GetWorkout, handlers.getWorkout],
     ['GetWorkoutPlan', GetWorkoutPlan, handlers.getWorkoutPlan],
+    ['ListWorkoutPlans', ListWorkoutPlans, handlers.listWorkoutPlans],
     ['GetActiveWorkoutSession', GetActiveWorkoutSession, handlers.getActiveWorkoutSession],
     ['GetWorkoutSessionSummary', GetWorkoutSessionSummary, handlers.getWorkoutSessionSummary],
     ['ListGoals', ListGoals, handlers.listGoals],
