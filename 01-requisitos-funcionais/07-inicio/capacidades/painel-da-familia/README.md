@@ -1,6 +1,7 @@
 ---
 id: CAP-INI-PAINEL
-status: proposto
+status: aprovado
+aprovado_em: 2026-12-20   # revisão r10
 deriva_de: [01-requisitos-funcionais/07-inicio, 01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia, 08-governanca/backlog/README]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-20
@@ -20,18 +21,18 @@ Membro adulto. O dependente com conta vinculada continua com o Início do módul
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-INI-PAINEL-001 | Painel de widgets em três formatos | INI-02; pedido do responsável em 2026-12-20 | proposto |
-| RF-INI-PAINEL-002 | Widget Diário da família | pedido do responsável em 2026-12-20; `RF-ALI-DIARIO-011`, `RF-ALI-DIARIO-014` | proposto |
-| RF-INI-PAINEL-003 | Widget Cardápio de hoje | pedido do responsável em 2026-12-20; `RF-INI-RESUMO-003` | proposto |
-| RF-INI-PAINEL-004 | Widget Treino de hoje | pedido do responsável em 2026-12-20; `RF-SAU-TREINO-006`, `RF-SAU-TREINO-009` | proposto |
-| RF-INI-PAINEL-005 | Widget Semana de treinos | pedido do responsável em 2026-12-20 ("log de execuções de treino"); `RF-SAU-EXECUCAO-007` | proposto |
-| RF-INI-PAINEL-006 | Widget Objetivos | pedido do responsável em 2026-12-20; `RF-SAU-OBJETIVO-003` | proposto |
-| RF-INI-PAINEL-007 | Dia completo de cada membro | pedido do responsável em 2026-12-20 (gamificação); [sugestão INI-P-13] | proposto |
-| RF-INI-PAINEL-008 | Sequência de dias completos | pedido do responsável em 2026-12-20 (gamificação); [sugestão INI-P-14] | proposto |
-| RF-INI-PAINEL-009 | Estados vazio, em andamento e feito | pedido do responsável em 2026-12-20 | proposto |
-| RF-INI-PAINEL-010 | Dados de todos os membros que o usuário pode ver | pedido do responsável em 2026-12-20; [sugestão INI-P-12] | proposto |
-| RF-INI-PAINEL-011 | Resumo do dia de quem está usando | pedido do responsável na revisão r09; `RF-ALI-DIARIO-014` | proposto |
-| RF-INI-PAINEL-012 | Widget Cardápio da semana | pedido do responsável na revisão r09; `RF-ALI-CARDAPIO-011` | proposto |
+| RF-INI-PAINEL-001 | Painel de widgets em três formatos | INI-02; pedido do responsável em 2026-12-20 | aprovado |
+| RF-INI-PAINEL-002 | Widget Diário da família | pedido do responsável em 2026-12-20; `RF-ALI-DIARIO-011`, `RF-ALI-DIARIO-014` | aprovado |
+| RF-INI-PAINEL-003 | Widget Cardápio de hoje | pedido do responsável em 2026-12-20; `RF-INI-RESUMO-003` | aprovado |
+| RF-INI-PAINEL-004 | Widget Treino de hoje | pedido do responsável em 2026-12-20; `RF-SAU-TREINO-006`, `RF-SAU-TREINO-009` | aprovado |
+| RF-INI-PAINEL-005 | Widget Semana de treinos | pedido do responsável em 2026-12-20 ("log de execuções de treino"); `RF-SAU-EXECUCAO-007` | aprovado |
+| RF-INI-PAINEL-006 | Widget Objetivos | pedido do responsável em 2026-12-20; `RF-SAU-OBJETIVO-003` | aprovado |
+| RF-INI-PAINEL-007 | Dia completo de cada membro | pedido do responsável em 2026-12-20 (gamificação); (decidido em 2026-12-20, INI-P-13) | aprovado |
+| RF-INI-PAINEL-008 | Sequência de dias completos | pedido do responsável em 2026-12-20 (gamificação); (decidido em 2026-12-20, INI-P-14) | aprovado |
+| RF-INI-PAINEL-009 | Estados vazio, em andamento e feito | pedido do responsável em 2026-12-20 | aprovado |
+| RF-INI-PAINEL-010 | Dados de todos os membros que o usuário pode ver | pedido do responsável em 2026-12-20; (decidido em 2026-12-20, INI-P-12) | aprovado |
+| RF-INI-PAINEL-011 | Resumo do dia de quem está usando | pedido do responsável na revisão r09; `RF-ALI-DIARIO-014` | aprovado |
+| RF-INI-PAINEL-012 | Widget Cardápio da semana | pedido do responsável na revisão r09; `RF-ALI-CARDAPIO-011` | aprovado |
 
 ## Documentos
 
@@ -44,7 +45,7 @@ Membro adulto. O dependente com conta vinculada continua com o Início do módul
 
 - Substitui, no layout, os cartões de próxima refeição e próximo treino do [resumo-do-dia](../resumo-do-dia/README.md): as regras deles (`RN-INI-RESUMO-003`, `-004`) continuam e passam a valer dentro dos widgets `RF-INI-PAINEL-003` e `-004`. A saudação, a pilha de avisos, o atalho do assistente e os estados de carregamento, erro e sem conexão continuam no resumo do dia.
 - Primeiros passos: na família nova, os widgets vazios apontam para o guia por módulo (`RF-INI-PASSOS-004`).
-- Design: componente [Widget](../../../../05-design/design-system/componentes/2-em-revisao/Widget/README.md) (novo) e tela [InicioPainel](../../../../05-design/telas/2-em-revisao/inicio/InicioPainel/README.md), que substitui a tela `Inicio` depois de aprovada. Referência visual: `mfp-brand-art` da landing e do login, e o símbolo de quatro blocos (ADR-0080).
+- Design: componente [Widget](../../../../05-design/design-system/componentes/3-aprovado/Widget/README.md) (novo) e tela [InicioPainel](../../../../05-design/telas/3-aprovado/inicio/InicioPainel/README.md), que substitui a tela `Inicio` depois de aprovada. Referência visual: `mfp-brand-art` da landing e do login, e o símbolo de quatro blocos (ADR-0080).
 - Requisitos ligados: `RF-ALI-DIARIO-011` (diário de outro membro), `RF-ALI-DIARIO-014` (consumido e restante), `RF-ALI-MACRO-007` (visibilidade da meta), `RF-ALI-CARDAPIO-011` (cardápio de hoje), `RF-SAU-TREINO-006` e `-010` (plano), `RF-SAU-TREINO-009` (adulto vê os treinos de outro adulto), `RF-SAU-EXECUCAO-007` (treino concluído), `RF-SAU-EXECUCAO-015` (treino em andamento), `RF-SAU-OBJETIVO-003` (andamento do objetivo).
 - RNF: `RNF-DESEMP-001`, `RNF-USAB-007`, `RNF-USAB-010`, `RNF-USAB-011`; dados de saúde e de dependentes → `privacidade-e-conformidade`.
 - Validação: `06-qualidade/validacoes/07-inicio/painel-da-familia/`.

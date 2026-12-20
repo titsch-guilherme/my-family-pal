@@ -238,7 +238,7 @@ Cenário: Sem objetivo
 
 **Como** membro adulto, **quero** saber quando o meu dia e o de cada membro estão completos, **para** ter um objetivo diário simples e me sentir recompensado ao cumprir.
 
-- Origem: pedido do responsável em 2026-12-20 ("gameficar o app e dar incentivo ao uso consistente"); definição [sugestão INI-P-13].
+- Origem: pedido do responsável em 2026-12-20 ("gameficar o app e dar incentivo ao uso consistente"); definição (decidido em 2026-12-20, INI-P-13).
 - Regras: `RN-INI-PAINEL-008`.
 - Formato: circular (widget Dia completo, grupo de gamificação, pedido na revisão r09).
 - Componentes: app-android, app-ios, web-app.
@@ -283,7 +283,7 @@ Cenário: Comemoração uma vez por dia
 
 **Como** membro adulto, **quero** ver há quantos dias seguidos eu completo o dia e quantos dias a família completou na semana, **para** manter o hábito.
 
-- Origem: pedido do responsável em 2026-12-20 (gamificação); regras [sugestão INI-P-14].
+- Origem: pedido do responsável em 2026-12-20 (gamificação); regras (decidido em 2026-12-20, INI-P-14).
 - Regras: `RN-INI-PAINEL-009`.
 - Formato: circular.
 - Componentes: app-android, app-ios, web-app.
@@ -355,7 +355,7 @@ Cenário: Feito no dia
 
 **Como** membro adulto, **quero** que o painel mostre todos os membros cujos dados eu posso ver no app, **para** ter a visão da família inteira num lugar só.
 
-- Origem: pedido do responsável em 2026-12-20 ("visibilidade de todos os membros e da família como um todo"); [sugestão INI-P-12]. Base: adultos veem os dados uns dos outros (decidido em 2026-12-07, PQ-028 e PQ-144; `SAU-P-01`, `RF-ALI-MACRO-007`).
+- Origem: pedido do responsável em 2026-12-20 ("visibilidade de todos os membros e da família como um todo"); (decidido em 2026-12-20, INI-P-12). Base: adultos veem os dados uns dos outros (decidido em 2026-12-07, PQ-028 e PQ-144; `SAU-P-01`, `RF-ALI-MACRO-007`).
 - Regras: `RN-INI-PAINEL-010`.
 - Componentes: app-android, app-ios, web-app.
 

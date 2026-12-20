@@ -1,25 +1,26 @@
 ---
 id: TELA-INI-PAINEL
-status: proposto
+status: aprovado
 modulo: inicio
 componentes: [Widget, EnergySummaryCompact, SetupGuide, SegmentedControl, Button, Badge, Avatar, Card, Banner, Composer, TopBar, IconButton, TabBar, NavigationRail]
 deriva_de: [01-requisitos-funcionais/07-inicio, 05-design/telas/3-aprovado/inicio/Inicio, 04-identidade-visual]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-20
+aprovado_em: 2026-12-20
 ---
 
 # Início (painel da família)
 
 Protótipo: [`InicioPainel.dc.html`](InicioPainel.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)).
 
-Proposta de redesenho do Início (INI-01 e INI-02 da primeira rodada de feedbacks): no lugar dos cartões "Próxima refeição" e "Próximo treino", um painel de widgets em três formatos (retangular, quadrado e circular) que resume o dia de todos os membros e liga cada widget à tela de onde vêm os dados. Os formatos e a arte dos estados vazios vêm dos quatro blocos do símbolo da marca e da landing (ADR-0080): o bloco redondo vira o widget circular, os blocos retos viram o quadrado e o retangular. Substitui a tela [Início](../../../3-aprovado/inicio/Inicio/README.md) quando aprovada; a pilha de avisos, a saudação, o atalho do assistente e os estados de erro seguem os mesmos requisitos dela. **Revisão r09 (2026-12-20):** o responsável aprovou a direção e pediu três ajustes, aplicados aqui: o resumo do dia de quem está usando (EnergySummaryCompact) como primeiro item; os widgets em três grupos, nesta ordem: **hoje** (Diário da família, Cardápio de hoje e Treino de hoje, os três retangulares), **gamificação** (Dia completo e Sequência, circulares) e **semana** (Cardápio da semana, retangular, Semana de treinos, quadrado, e Objetivos, circular); e o widget novo Cardápio da semana. Dados de exemplo canônicos: terça-feira, 8 de dezembro; Guilherme (administrador), Marina (adulta) e Lia (dependente); o convite da Ana não foi entregue.
+Proposta de redesenho do Início (INI-01 e INI-02 da primeira rodada de feedbacks): no lugar dos cartões "Próxima refeição" e "Próximo treino", um painel de widgets em três formatos (retangular, quadrado e circular) que resume o dia de todos os membros e liga cada widget à tela de onde vêm os dados. Os formatos e a arte dos estados vazios vêm dos quatro blocos do símbolo da marca e da landing (ADR-0080): o bloco redondo vira o widget circular, os blocos retos viram o quadrado e o retangular. Substitui a tela [Início](../Inicio/README.md) quando aprovada; a pilha de avisos, a saudação, o atalho do assistente e os estados de erro seguem os mesmos requisitos dela. **Revisão r09 (2026-12-20):** o responsável aprovou a direção e pediu três ajustes, aplicados aqui: o resumo do dia de quem está usando (EnergySummaryCompact) como primeiro item; os widgets em três grupos, nesta ordem: **hoje** (Diário da família, Cardápio de hoje e Treino de hoje, os três retangulares), **gamificação** (Dia completo e Sequência, circulares) e **semana** (Cardápio da semana, retangular, Semana de treinos, quadrado, e Objetivos, circular); e o widget novo Cardápio da semana. Dados de exemplo canônicos: terça-feira, 8 de dezembro; Guilherme (administrador), Marina (adulta) e Lia (dependente); o convite da Ana não foi entregue.
 
 | | |
 |---|---|
 | Estados (`?state=`) | `vazio`, `guiaAlimentacao`, `guiaSaude`, `andamento`, `treinoEmAndamento`, `feito`, `sequenciaZerada`, `erroSaude`, `semConexao`, `carregando` |
 | Tamanhos de tela | `compact` (TabBar, grade de 2 colunas), `medium` (NavigationRail, grade de 2 colunas), `expanded` e `large` (grade de 4 colunas na largura da área; 6 colunas de 900 px em diante); a ordem de leitura não muda |
 | Requisitos | RF-INI-PAINEL-001 a RF-INI-PAINEL-012; RF-INI-PASSOS-004; RF-INI-RESUMO-001, -002, -005, -006, -007 |
-| Componentes do design system | [Widget](../../../../design-system/componentes/2-em-revisao/Widget/README.md) (novo, em revisão), [EnergySummaryCompact](../../../../design-system/componentes/3-aprovado/EnergySummaryCompact/README.md), [SetupGuide](../../../../design-system/componentes/3-aprovado/SetupGuide/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Composer](../../../../design-system/componentes/3-aprovado/Composer/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md) |
+| Componentes do design system | [Widget](../../../../design-system/componentes/3-aprovado/Widget/README.md) (novo, em revisão), [EnergySummaryCompact](../../../../design-system/componentes/3-aprovado/EnergySummaryCompact/README.md), [SetupGuide](../../../../design-system/componentes/3-aprovado/SetupGuide/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Composer](../../../../design-system/componentes/3-aprovado/Composer/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md) |
 | Classes usadas | `mfp-energy-summary-compact` (primeiro item, dentro de um link para o diário), `mfp-widget-plan` (Cardápio da semana), `mfp-widget-area`, `mfp-widget-grid`, `mfp-widget--rect`, `--square`, `--circle`, `--empty`, `--done`, `--streak`, `mfp-widget__ring` (anel por membro), `mfp-widget-week`, `mfp-widget-celebrate`, `mfp-setup-guide`, `mfp-segmented`, `mfp-card--brand` (pilha de avisos) |
 
 ## Estado por requisito
@@ -50,6 +51,6 @@ Proposta de redesenho do Início (INI-01 e INI-02 da primeira rodada de feedback
 
 ## Critério para aprovar
 
-- O componente [Widget](../../../../design-system/componentes/2-em-revisao/Widget/README.md) aprovado na mesma rodada.
+- O componente [Widget](../../../../design-system/componentes/3-aprovado/Widget/README.md) aprovado na mesma rodada.
 - Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos de tela.
 - As leituras acima foram aceitas ou corrigidas.

@@ -1,0 +1,315 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "07-inicio",
+  "rodada": "2026-12-20-r10",
+  "gerado_em": "2026-12-20T08:05:22",
+  "exportado_em": "2026-12-20T13:09:14Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-20 13:09 UTC (\"r10 aprovado\"), resposta à mensagem que pedia para registrar a r10 inteira como aprovada, inclusive as perguntas INI-P-12 a INI-P-17 com as sugestões.",
+  "itens": {
+    "MOD:07-inicio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "08202bc55315577a",
+      "tipo": "MOD",
+      "id": "MOD-INI",
+      "titulo": "07-inicio"
+    },
+    "PQ:INI-P-12": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c85127f42d616c08",
+      "tipo": "PQ",
+      "id": "INI-P-12",
+      "titulo": "O painel mostra diário, treino e objetivos de **todos os membros**? Hoje `RN-INI-RESUMO-004` diz que o Início nunca mostra treino, objetivo ou medida de outro membro (PQ-415)"
+    },
+    "PQ:INI-P-13": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a25a6fb7694d586e",
+      "tipo": "PQ",
+      "id": "INI-P-13",
+      "titulo": "O que conta como **dia completo** de um membro? (PQ-416)"
+    },
+    "PQ:INI-P-14": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a001df0bbe0d23d2",
+      "tipo": "PQ",
+      "id": "INI-P-14",
+      "titulo": "Como é a **gamificação**? (PQ-417)"
+    },
+    "PQ:INI-P-15": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f9e50418be1daaea",
+      "tipo": "PQ",
+      "id": "INI-P-15",
+      "titulo": "O membro escolhe, esconde ou reordena os widgets? (PQ-418)"
+    },
+    "PQ:INI-P-16": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "110cc23beeaf4bf6",
+      "tipo": "PQ",
+      "id": "INI-P-16",
+      "titulo": "O guia por módulo do Início **substitui** a lista de primeiros passos, e que outras telas ganham o próprio guia de primeiro uso, como o cardápio? (PQ-419)"
+    },
+    "PQ:INI-P-17": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "291f05927728c3a1",
+      "tipo": "PQ",
+      "id": "INI-P-17",
+      "titulo": "\"Widgets\" também na **tela inicial do sistema** (Android e iOS), fora do app? (PQ-420)"
+    },
+    "RF:RF-INI-PAINEL-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ce03594b196fe58e",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-001",
+      "titulo": "Painel de widgets em três formatos"
+    },
+    "RF:RF-INI-PAINEL-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8d1493da0b77ac60",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-002",
+      "titulo": "Widget Diário da família"
+    },
+    "RF:RF-INI-PAINEL-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8bb17050c4f00394",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-003",
+      "titulo": "Widget Cardápio de hoje"
+    },
+    "RF:RF-INI-PAINEL-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "72216fc900e5fff6",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-004",
+      "titulo": "Widget Treino de hoje"
+    },
+    "RF:RF-INI-PAINEL-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4c07e0a1fbe76150",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-005",
+      "titulo": "Widget Semana de treinos"
+    },
+    "RF:RF-INI-PAINEL-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "86c6f5ce2735cdbe",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-006",
+      "titulo": "Widget Objetivos"
+    },
+    "RF:RF-INI-PAINEL-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "67f62dedde47f272",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-007",
+      "titulo": "Dia completo de cada membro"
+    },
+    "RF:RF-INI-PAINEL-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7702f3e7884552a5",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-008",
+      "titulo": "Sequência de dias completos"
+    },
+    "RF:RF-INI-PAINEL-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c5fbedd14772c460",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-009",
+      "titulo": "Estados vazio, em andamento e feito"
+    },
+    "RF:RF-INI-PAINEL-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "100ee8fc7d29989a",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-010",
+      "titulo": "Dados de todos os membros que o usuário pode ver"
+    },
+    "RF:RF-INI-PAINEL-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cafe2b13ab430302",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-011",
+      "titulo": "Resumo do dia de quem está usando"
+    },
+    "RF:RF-INI-PAINEL-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ebd8ad563c6d715c",
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-012",
+      "titulo": "Widget Cardápio da semana"
+    },
+    "CAP:painel-da-familia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6cf94b2a9eac2c0e",
+      "tipo": "CAP",
+      "id": "CAP-INI-PAINEL",
+      "titulo": "painel-da-familia"
+    },
+    "RF:RF-INI-PASSOS-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "91025bcbf7dee936",
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-004",
+      "titulo": "Guia por módulo no Início"
+    },
+    "CAP:primeiros-passos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "075a5daaf0802f2f",
+      "tipo": "CAP",
+      "id": "CAP-INI-PASSOS",
+      "titulo": "primeiros-passos"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c8b83c107d0763de",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "CT:RF-INI-PAINEL-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "354b1afd80b24347",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-001 · casos de teste",
+      "titulo": "Painel de widgets em três formatos"
+    },
+    "CT:RF-INI-PAINEL-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "805bbbf170220ce5",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-002 · casos de teste",
+      "titulo": "Widget Diário da família"
+    },
+    "CT:RF-INI-PAINEL-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "adf70a384f2d7464",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-003 · casos de teste",
+      "titulo": "Widget Cardápio de hoje"
+    },
+    "CT:RF-INI-PAINEL-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bcc2caf44914f3fc",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-004 · casos de teste",
+      "titulo": "Widget Treino de hoje"
+    },
+    "CT:RF-INI-PAINEL-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3156095bfc142496",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-005 · casos de teste",
+      "titulo": "Widget Semana de treinos"
+    },
+    "CT:RF-INI-PAINEL-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "40f004540fe0909a",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-006 · casos de teste",
+      "titulo": "Widget Objetivos"
+    },
+    "CT:RF-INI-PAINEL-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f0ace7f9b7a72917",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-007 · casos de teste",
+      "titulo": "Dia completo de cada membro"
+    },
+    "CT:RF-INI-PAINEL-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "57363303831c8157",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-008 · casos de teste",
+      "titulo": "Sequência de dias completos"
+    },
+    "CT:RF-INI-PAINEL-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1bd79c1373e08725",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-009 · casos de teste",
+      "titulo": "Estados vazio, em andamento e feito"
+    },
+    "CT:RF-INI-PAINEL-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1813fdc522d636a1",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-010 · casos de teste",
+      "titulo": "Dados de todos os membros que o usuário pode ver"
+    },
+    "CT:RF-INI-PAINEL-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c86ff049f0b25f2d",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-011 · casos de teste",
+      "titulo": "Resumo do dia de quem está usando"
+    },
+    "CT:RF-INI-PAINEL-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "84ee4686c5154130",
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-012 · casos de teste",
+      "titulo": "Widget Cardápio da semana"
+    },
+    "CT:RF-INI-PASSOS-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "90810b0f234bcafa",
+      "tipo": "CT",
+      "id": "RF-INI-PASSOS-004 · casos de teste",
+      "titulo": "Guia por módulo no Início"
+    },
+    "TELA:inicio/InicioPainel": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ab15a7c367ddd2b5",
+      "tipo": "TELA",
+      "id": "inicio/InicioPainel",
+      "titulo": "Início (painel da família)"
+    },
+    "COMP:Widget": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "322dbe14ab5ce256",
+      "tipo": "COMP",
+      "id": "Widget",
+      "titulo": "Widget"
+    }
+  }
+}

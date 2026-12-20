@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-20T08:05:29",
+  "atualizado": "2026-12-20T08:11:35",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -22,14 +22,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "11a55f520ae47d73"
+        },
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "08202bc55315577a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "11a55f520ae47d73"
+      "hash": "08202bc55315577a"
     },
     "CAP:primeiros-passos": {
       "tipo": "CAP",
@@ -51,14 +59,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4bd19f1e41e5d56b"
+        },
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "075a5daaf0802f2f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4bd19f1e41e5d56b"
+      "hash": "075a5daaf0802f2f"
     },
     "RF:RF-INI-PASSOS-001": {
       "tipo": "RF",
@@ -826,14 +842,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2af5000feda40832"
+        },
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c8b83c107d0763de"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r07",
-      "data": "2026-12-14",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2af5000feda40832"
+      "hash": "c8b83c107d0763de"
     },
     "CT:RF-INI-ATALHO-001": {
       "tipo": "CT",
@@ -1244,6 +1268,761 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "a8c6bd9681fbd43e"
+    },
+    "PQ:INI-P-12": {
+      "tipo": "PQ",
+      "id": "INI-P-12",
+      "titulo": "O painel mostra diário, treino e objetivos de **todos os membros**? Hoje `RN-INI-RESUMO-004` diz que o Início nunca mostra treino, objetivo ou medida de outro membro (PQ-415)",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c85127f42d616c08"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "c85127f42d616c08"
+    },
+    "PQ:INI-P-13": {
+      "tipo": "PQ",
+      "id": "INI-P-13",
+      "titulo": "O que conta como **dia completo** de um membro? (PQ-416)",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a25a6fb7694d586e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a25a6fb7694d586e"
+    },
+    "PQ:INI-P-14": {
+      "tipo": "PQ",
+      "id": "INI-P-14",
+      "titulo": "Como é a **gamificação**? (PQ-417)",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a001df0bbe0d23d2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a001df0bbe0d23d2"
+    },
+    "PQ:INI-P-15": {
+      "tipo": "PQ",
+      "id": "INI-P-15",
+      "titulo": "O membro escolhe, esconde ou reordena os widgets? (PQ-418)",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f9e50418be1daaea"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f9e50418be1daaea"
+    },
+    "PQ:INI-P-16": {
+      "tipo": "PQ",
+      "id": "INI-P-16",
+      "titulo": "O guia por módulo do Início **substitui** a lista de primeiros passos, e que outras telas ganham o próprio guia de primeiro uso, como o cardápio? (PQ-419)",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "110cc23beeaf4bf6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "110cc23beeaf4bf6"
+    },
+    "PQ:INI-P-17": {
+      "tipo": "PQ",
+      "id": "INI-P-17",
+      "titulo": "\"Widgets\" também na **tela inicial do sistema** (Android e iOS), fora do app? (PQ-420)",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "291f05927728c3a1"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "291f05927728c3a1"
+    },
+    "RF:RF-INI-PAINEL-001": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-001",
+      "titulo": "Painel de widgets em três formatos",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ce03594b196fe58e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ce03594b196fe58e"
+    },
+    "RF:RF-INI-PAINEL-002": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-002",
+      "titulo": "Widget Diário da família",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8d1493da0b77ac60"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8d1493da0b77ac60"
+    },
+    "RF:RF-INI-PAINEL-003": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-003",
+      "titulo": "Widget Cardápio de hoje",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8bb17050c4f00394"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8bb17050c4f00394"
+    },
+    "RF:RF-INI-PAINEL-004": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-004",
+      "titulo": "Widget Treino de hoje",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "72216fc900e5fff6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "72216fc900e5fff6"
+    },
+    "RF:RF-INI-PAINEL-005": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-005",
+      "titulo": "Widget Semana de treinos",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4c07e0a1fbe76150"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4c07e0a1fbe76150"
+    },
+    "RF:RF-INI-PAINEL-006": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-006",
+      "titulo": "Widget Objetivos",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "86c6f5ce2735cdbe"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "86c6f5ce2735cdbe"
+    },
+    "RF:RF-INI-PAINEL-007": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-007",
+      "titulo": "Dia completo de cada membro",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "67f62dedde47f272"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "67f62dedde47f272"
+    },
+    "RF:RF-INI-PAINEL-008": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-008",
+      "titulo": "Sequência de dias completos",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7702f3e7884552a5"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7702f3e7884552a5"
+    },
+    "RF:RF-INI-PAINEL-009": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-009",
+      "titulo": "Estados vazio, em andamento e feito",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c5fbedd14772c460"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "c5fbedd14772c460"
+    },
+    "RF:RF-INI-PAINEL-010": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-010",
+      "titulo": "Dados de todos os membros que o usuário pode ver",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "100ee8fc7d29989a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "100ee8fc7d29989a"
+    },
+    "RF:RF-INI-PAINEL-011": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-011",
+      "titulo": "Resumo do dia de quem está usando",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cafe2b13ab430302"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "cafe2b13ab430302"
+    },
+    "RF:RF-INI-PAINEL-012": {
+      "tipo": "RF",
+      "id": "RF-INI-PAINEL-012",
+      "titulo": "Widget Cardápio da semana",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ebd8ad563c6d715c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ebd8ad563c6d715c"
+    },
+    "CAP:painel-da-familia": {
+      "tipo": "CAP",
+      "id": "CAP-INI-PAINEL",
+      "titulo": "painel-da-familia",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6cf94b2a9eac2c0e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6cf94b2a9eac2c0e"
+    },
+    "RF:RF-INI-PASSOS-004": {
+      "tipo": "RF",
+      "id": "RF-INI-PASSOS-004",
+      "titulo": "Guia por módulo no Início",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "91025bcbf7dee936"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "91025bcbf7dee936"
+    },
+    "CT:RF-INI-PAINEL-001": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-001 · casos de teste",
+      "titulo": "Painel de widgets em três formatos",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "354b1afd80b24347"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "354b1afd80b24347"
+    },
+    "CT:RF-INI-PAINEL-002": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-002 · casos de teste",
+      "titulo": "Widget Diário da família",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "805bbbf170220ce5"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "805bbbf170220ce5"
+    },
+    "CT:RF-INI-PAINEL-003": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-003 · casos de teste",
+      "titulo": "Widget Cardápio de hoje",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "adf70a384f2d7464"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "adf70a384f2d7464"
+    },
+    "CT:RF-INI-PAINEL-004": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-004 · casos de teste",
+      "titulo": "Widget Treino de hoje",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bcc2caf44914f3fc"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "bcc2caf44914f3fc"
+    },
+    "CT:RF-INI-PAINEL-005": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-005 · casos de teste",
+      "titulo": "Widget Semana de treinos",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3156095bfc142496"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "3156095bfc142496"
+    },
+    "CT:RF-INI-PAINEL-006": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-006 · casos de teste",
+      "titulo": "Widget Objetivos",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "40f004540fe0909a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "40f004540fe0909a"
+    },
+    "CT:RF-INI-PAINEL-007": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-007 · casos de teste",
+      "titulo": "Dia completo de cada membro",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f0ace7f9b7a72917"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f0ace7f9b7a72917"
+    },
+    "CT:RF-INI-PAINEL-008": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-008 · casos de teste",
+      "titulo": "Sequência de dias completos",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "57363303831c8157"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "57363303831c8157"
+    },
+    "CT:RF-INI-PAINEL-009": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-009 · casos de teste",
+      "titulo": "Estados vazio, em andamento e feito",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1bd79c1373e08725"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1bd79c1373e08725"
+    },
+    "CT:RF-INI-PAINEL-010": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-010 · casos de teste",
+      "titulo": "Dados de todos os membros que o usuário pode ver",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1813fdc522d636a1"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1813fdc522d636a1"
+    },
+    "CT:RF-INI-PAINEL-011": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-011 · casos de teste",
+      "titulo": "Resumo do dia de quem está usando",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c86ff049f0b25f2d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "c86ff049f0b25f2d"
+    },
+    "CT:RF-INI-PAINEL-012": {
+      "tipo": "CT",
+      "id": "RF-INI-PAINEL-012 · casos de teste",
+      "titulo": "Widget Cardápio da semana",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "84ee4686c5154130"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "84ee4686c5154130"
+    },
+    "CT:RF-INI-PASSOS-004": {
+      "tipo": "CT",
+      "id": "RF-INI-PASSOS-004 · casos de teste",
+      "titulo": "Guia por módulo no Início",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "90810b0f234bcafa"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "90810b0f234bcafa"
+    },
+    "TELA:inicio/InicioPainel": {
+      "tipo": "TELA",
+      "id": "inicio/InicioPainel",
+      "titulo": "Início (painel da família)",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ab15a7c367ddd2b5"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ab15a7c367ddd2b5",
+      "rfs_hash": {
+        "RF-INI-PAINEL-001": "ce03594b196fe58e",
+        "RF-INI-PAINEL-002": "8d1493da0b77ac60",
+        "RF-INI-PAINEL-003": "8bb17050c4f00394",
+        "RF-INI-PAINEL-004": "72216fc900e5fff6",
+        "RF-INI-PAINEL-005": "4c07e0a1fbe76150",
+        "RF-INI-PAINEL-006": "86c6f5ce2735cdbe",
+        "RF-INI-PAINEL-007": "67f62dedde47f272",
+        "RF-INI-PAINEL-008": "7702f3e7884552a5",
+        "RF-INI-PAINEL-009": "c5fbedd14772c460",
+        "RF-INI-PAINEL-010": "100ee8fc7d29989a",
+        "RF-INI-PAINEL-011": "cafe2b13ab430302",
+        "RF-INI-PAINEL-012": "ebd8ad563c6d715c",
+        "RF-INI-PASSOS-004": "91025bcbf7dee936",
+        "RF-INI-RESUMO-001": "8e07b5107af6658e",
+        "RF-INI-RESUMO-002": "c6d4549d7f163680",
+        "RF-INI-RESUMO-005": "8f37f3db671c321e",
+        "RF-INI-RESUMO-006": "c6b17790a523ebe3",
+        "RF-INI-RESUMO-007": "0151f776ff785a1a"
+      }
+    },
+    "COMP:Widget": {
+      "tipo": "COMP",
+      "id": "Widget",
+      "titulo": "Widget",
+      "historico": [
+        {
+          "rodada": "2026-12-20-r10",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "322dbe14ab5ce256"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-20-r10",
+      "data": "2026-12-20",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "322dbe14ab5ce256"
     }
   },
   "rodadas": [
@@ -1345,7 +2124,15 @@
       "rodada": "2026-12-20-r10",
       "gerada_em": "2026-12-20T08:05:22",
       "itens": 100,
-      "registrada_em": null
+      "registrada_em": "2026-12-20T08:09:33",
+      "revisor": "Guilherme",
+      "aprovados": 38,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-20T08:09:33",
+        "confirmado_por": "Guilherme, thread do Início no projeto em 2026-12-20 13:09 UTC (\"r10 aprovado\")"
+      }
     }
   ],
   "auditorias": [
@@ -1407,21 +2194,21 @@
     },
     {
       "data": "2026-12-20",
-      "gerado_em": "2026-12-20T08:05:29",
+      "gerado_em": "2026-12-20T08:11:35",
       "total_rf": 27,
-      "prontos": 9,
-      "percentual": 33.3,
-      "bloqueios": 12,
+      "prontos": 27,
+      "percentual": 100.0,
+      "bloqueios": 0,
       "arquivo": "2026-12-20-auditoria.html",
       "aprovados": {
-        "MOD": 0,
-        "PQ": 5,
-        "RF": 14,
-        "CAP": 2,
-        "ART": 0,
-        "CT": 14,
-        "TELA": 1,
-        "COMP": 15,
+        "MOD": 1,
+        "PQ": 11,
+        "RF": 27,
+        "CAP": 4,
+        "ART": 1,
+        "CT": 27,
+        "TELA": 2,
+        "COMP": 16,
         "ADR": 5
       }
     }

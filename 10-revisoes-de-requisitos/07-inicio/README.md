@@ -16,38 +16,28 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-20T08:05:29. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-20T08:11:35. Não edite à mão._
 
 ## Prontidão atual (2026-12-20)
 
-**9 de 27 RFs prontos para desenvolvimento (33.3%)**; 12 artefatos bloqueando.
+**27 de 27 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 27 | 14 | 0 |
-| Pergunta em aberto | 17 | 5 | 0 |
+| Requisito | 27 | 27 | 0 |
+| Pergunta em aberto | 17 | 11 | 0 |
 | ADR | 5 | 5 | 0 |
-| Componente | 16 | 15 | 0 |
-| Tela | 2 | 1 | 0 |
+| Componente | 16 | 16 | 0 |
+| Tela | 2 | 2 | 0 |
 
 Principais bloqueios:
 
-- Componente Widget — em revisão (18 RF)
-- Tela InicioPainel — em revisão (18 RF)
-- Aprovação dos RFs da capacidade painel-da-familia — não aprovados (12 RF)
-- Aprovação dos casos de teste da capacidade painel-da-familia — não aprovados (12 RF)
-- INI-P-14 — Como é a **gamificação**? (PQ-417) — a confirmar (2 RF)
-- INI-P-12 — O painel mostra diário, treino e objetivos de **todos os membros**? Hoje `RN-INI-RESUMO-00 — a confirmar (1 RF)
-- INI-P-13 — O que conta como **dia completo** de um membro? (PQ-416) — a confirmar (1 RF)
-- INI-P-16 — O guia por módulo do Início **substitui** a lista de primeiros passos, e que outras telas  — a confirmar (1 RF)
-- INI-P-17 — "Widgets" também na **tela inicial do sistema** (Android e iOS), fora do app? (PQ-420) — a confirmar (1 RF)
-- Aprovação dos RFs da capacidade primeiros-passos — não aprovados (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-20 | 9 / 27 | 33.3% | 12 | [2026-12-20-auditoria.html](auditorias/2026-12-20-auditoria.html) |
+| 2026-12-20 | 27 / 27 | 100.0% | 0 | [2026-12-20-auditoria.html](auditorias/2026-12-20-auditoria.html) |
 | 2026-12-14 | 14 / 14 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-13 | 9 / 14 | 64.3% | 2 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-10 | 0 / 14 | 0.0% | 7 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
@@ -56,7 +46,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-20-r10](revisoes/2026-12-20-r10/) | 2026-12-20 | — | — | — | — | — |
+| [2026-12-20-r10](revisoes/2026-12-20-r10/) | 2026-12-20 | 2026-12-20 | Guilherme | 38 | 0 | 0 |
 | [2026-12-20-r09](revisoes/2026-12-20-r09/) | 2026-12-20 | — | — | — | — | — |
 | [2026-12-14-r08](revisoes/2026-12-14-r08/) | 2026-12-14 | 2026-12-14 | Guilherme | 2 | 0 | 0 |
 | [2026-12-13-r07](revisoes/2026-12-13-r07/) | 2026-12-13 | 2026-12-14 | Guilherme | 4 | 0 | 0 |

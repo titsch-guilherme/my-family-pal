@@ -1,7 +1,7 @@
 ---
 id: MOD-INI
-status: proposto
-aprovado_em: 2026-12-10   # revisão r02; reaberto em 2026-12-20 (INI-01, INI-02)
+status: aprovado
+aprovado_em: 2026-12-20   # revisão r10 (INI-01, INI-02); antes aprovado em 2026-12-10, r02
 deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 00-visao/personas-e-jornadas, 01-requisitos-funcionais/00-compartilhado]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-20
@@ -20,9 +20,9 @@ A partir da primeira rodada de feedbacks (INI-01 e INI-02, pedido do responsáve
 | Entra | Não entra (nesta fase) |
 |---|---|
 | Início do adulto: resumo do dia de quem está usando, painel de widgets da família (diário, cardápio, treino do dia, dia completo, sequência, cardápio da semana, semana de treinos, objetivos), saudação, guia por módulo da família nova, pilha de avisos que pedem ação, próxima refeição, próximo treino, atalho do assistente, atalhos escolhidos pelo membro, estados de carregamento, erro e sem conexão, layout por tamanho de tela | Início do dependente com conta vinculada, que continua no módulo 01 (`RF-IDF-MEMBRO-005`, tela InicioDependente aprovada) |
-| | Escolher e ordenar os widgets (só os atalhos são personalizáveis) [sugestão INI-P-15] |
-| | Pontos, ranking ou comparação entre membros [sugestão INI-P-14] |
-| | Widgets na tela inicial do sistema (Android e iOS) [sugestão INI-P-17] |
+| | Escolher e ordenar os widgets (só os atalhos são personalizáveis) (decidido em 2026-12-20, INI-P-15) |
+| | Pontos, ranking ou comparação entre membros (decidido em 2026-12-20, INI-P-14) |
+| | Widgets na tela inicial do sistema (Android e iOS) (decidido em 2026-12-20, INI-P-17) |
 | | Notificações e lembretes fora do app (`VIS-PQ-16`) |
 | | Regras de cardápio, treino e convite (ficam nos módulos 01, 02 e 03; o Início só aponta) |
 
@@ -63,13 +63,13 @@ A partir da primeira rodada de feedbacks (INI-01 e INI-02, pedido do responsáve
 - `02-alimentacao`: cardápio de hoje (`RF-ALI-CARDAPIO-011`), estados Rascunho e Aprovado (`RN-ALI-CARDAPIO-002`), aprovar (`RF-ALI-CARDAPIO-005`).
 - `03-saude-e-exercicios`: plano semanal e próximo treino (`RF-SAU-TREINO-006`, `RN-SAU-TREINO-005`).
 - `04-assistente-ia`: atalho do Composer (`Composer --entry`, [`conversa-com-assistente`](../../05-design/conversa-com-assistente/README.md)).
-- Design do painel: componente [Widget](../../05-design/design-system/componentes/2-em-revisao/Widget/README.md) (novo) e tela [InicioPainel](../../05-design/telas/2-em-revisao/inicio/InicioPainel/README.md), que substitui a tela [Inicio](../../05-design/telas/3-aprovado/inicio/Inicio/README.md) depois de aprovada; referência visual `mfp-brand-art` (landing e login) e o símbolo do app (ADR-0080).
+- Design do painel: componente [Widget](../../05-design/design-system/componentes/3-aprovado/Widget/README.md) (novo) e tela [InicioPainel](../../05-design/telas/3-aprovado/inicio/InicioPainel/README.md), que substitui a tela [Inicio](../../05-design/telas/3-aprovado/inicio/Inicio/README.md) depois de aprovada; referência visual `mfp-brand-art` (landing e login) e o símbolo do app (ADR-0080).
 - Design anterior: protótipo inicial arquivado [`Main.dc.html`](../../05-design/_arquivo/0-prototipo-inicial/Main.dc.html); padrão de cartões da [InicioDependente](../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md). Não há tela aprovada do Início do adulto.
 - Jornada: `VIS-JOR-01`, etapa 5 ([personas e jornadas](../../00-visao/personas-e-jornadas/README.md)).
 
 ## Dados sensíveis
 
-O Início mostra dados de saúde (próximo treino) e de dependentes quando o membro tem acesso a eles. Ele não amplia nenhuma permissão: cada cartão segue a regra de visibilidade do módulo dono e [`privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md). Até 2026-12-20 o Início mostrava só os dados de **quem está usando o app** e da família como um todo (cardápio). O painel passa a mostrar os dados de todos os membros que o usuário já pode ver nos módulos donos: adultos veem os dados uns dos outros (PQ-028, PQ-144) e os dependentes aparecem para os adultos [sugestão INI-P-12]. O painel não amplia permissão nenhuma.
+O Início mostra dados de saúde (próximo treino) e de dependentes quando o membro tem acesso a eles. Ele não amplia nenhuma permissão: cada cartão segue a regra de visibilidade do módulo dono e [`privacidade-e-conformidade`](../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md). Até 2026-12-20 o Início mostrava só os dados de **quem está usando o app** e da família como um todo (cardápio). O painel passa a mostrar os dados de todos os membros que o usuário já pode ver nos módulos donos: adultos veem os dados uns dos outros (PQ-028, PQ-144) e os dependentes aparecem para os adultos (decidido em 2026-12-20, INI-P-12). O painel não amplia permissão nenhuma.
 
 ## Perguntas em aberto
 
@@ -86,9 +86,9 @@ O Início mostra dados de saúde (próximo treino) e de dependentes quando o mem
 | INI-P-09 | Quais são os atalhos padrão do Início e quantos cabem? | **Decidido em 2026-12-10 (r02): aceita a sugestão.** Até quatro atalhos; podem ser destinos ou seções (ex.: Receitas, Medidas); padrão: os destinos que estão em "Mais"; sem "Mais" (cinco destinos ou menos), a área de atalhos só aparece quando o membro escolhe algum | `RF-INI-ATALHO-001` a `-003`; PQ-267 |
 | INI-P-10 | O passo "Falar com o assistente" (`RN-INI-PASSOS-002`) é feito quando há uma conversa do membro (`QRY-ListConversations`), mas o `api-agente` ainda não serve essa consulta. O que fazer até ele existir? | O passo aparece e fica **não feito** até a consulta existir; o membro pode dispensar a área. Sem o destino Assistente no ambiente, o passo nem aparece (`RN-INI-RESUMO-006`). (decidido em 2026-12-14, INI-P-10) | `RF-INI-PASSOS-002`; PQ-347 |
 | INI-P-11 | De 0h até 4h a janela é a do lanche da noite (`RN-INI-RESUMO-003`). Vale o lanche da noite **de ontem** (a noite que começou às 22h01) ou o de hoje? | O de ontem: a noite continua até as 4h; se ele não estiver no cardápio, a próxima é o café da manhã de hoje. (decidido em 2026-12-14, INI-P-11) | `RF-INI-RESUMO-003`; PQ-348 |
-| INI-P-12 | O painel mostra diário, treino e objetivos de **todos os membros**? Hoje `RN-INI-RESUMO-004` diz que o Início nunca mostra treino, objetivo ou medida de outro membro (PQ-415) | Sim, os membros que o usuário já pode ver nos módulos donos: adultos veem os dados uns dos outros (PQ-028, PQ-144) e os dependentes aparecem para os adultos; convidados que não entraram ficam de fora. A última frase de `RN-INI-RESUMO-004` sai | `RF-INI-PAINEL-010`, `RN-INI-PAINEL-010`, `RN-INI-RESUMO-004`; PQ-415 |
-| INI-P-13 | O que conta como **dia completo** de um membro? (PQ-416) | Registrou no diário as refeições do cardápio do dia (sem cardápio, pelo menos 3) e fez o treino do plano de hoje; dia de folga e membro sem plano contam só o diário. Horário local de quem está usando | `RF-INI-PAINEL-007`, `RN-INI-PAINEL-008`; PQ-416 |
-| INI-P-14 | Como é a **gamificação**? (PQ-417) | Sequência de dias completos de quem está usando, com recorde, e "Família: N de 7 dias" em que todos os adultos completaram; comemoração "Dia completo!" uma vez por dia. Sem pontos, ranking nem comparação entre membros, para não criar competição com os dependentes. Conquistas e medalhas ficam para depois | `RF-INI-PAINEL-007`, `-008`, `RN-INI-PAINEL-009`; PQ-417 |
-| INI-P-15 | O membro escolhe, esconde ou reordena os widgets? (PQ-418) | Não nesta fase: ordem fixa (`RN-INI-PAINEL-002`); só os atalhos são personalizáveis. Reavaliar depois do uso | `RN-INI-PAINEL-002`; PQ-418 |
-| INI-P-16 | O guia por módulo do Início **substitui** a lista de primeiros passos, e que outras telas ganham o próprio guia de primeiro uso, como o cardápio? (PQ-419) | Substitui (`RN-INI-PASSOS-001` vira o guia por módulo). Ganham guia próprio, com o `SetupGuide`, nos módulos donos e em rodadas deles: Diário (02: primeira refeição, favoritos), Treinos (03: primeiro treino, plano), Objetivos (03: primeiro objetivo, primeiro progresso) e Família (01: adicionar membros, perfil de saúde dos dependentes) | `RF-INI-PASSOS-004`; módulos 01, 02, 03; PQ-419 |
-| INI-P-17 | "Widgets" também na **tela inicial do sistema** (Android e iOS), fora do app? (PQ-420) | Não nesta fase; os formatos do painel já servem de base. Entra no backlog como `BL-INI-WIDGET-SO-01` | `RF-INI-PAINEL-001`; PQ-420 |
+| INI-P-12 | O painel mostra diário, treino e objetivos de **todos os membros**? Hoje `RN-INI-RESUMO-004` diz que o Início nunca mostra treino, objetivo ou medida de outro membro (PQ-415) | Sim, os membros que o usuário já pode ver nos módulos donos: adultos veem os dados uns dos outros (PQ-028, PQ-144) e os dependentes aparecem para os adultos; convidados que não entraram ficam de fora. A última frase de `RN-INI-RESUMO-004` sai (decidido em 2026-12-20, INI-P-12) | `RF-INI-PAINEL-010`, `RN-INI-PAINEL-010`, `RN-INI-RESUMO-004`; PQ-415 |
+| INI-P-13 | O que conta como **dia completo** de um membro? (PQ-416) | Registrou no diário as refeições do cardápio do dia (sem cardápio, pelo menos 3) e fez o treino do plano de hoje; dia de folga e membro sem plano contam só o diário. Horário local de quem está usando (decidido em 2026-12-20, INI-P-13) | `RF-INI-PAINEL-007`, `RN-INI-PAINEL-008`; PQ-416 |
+| INI-P-14 | Como é a **gamificação**? (PQ-417) | Sequência de dias completos de quem está usando, com recorde, e "Família: N de 7 dias" em que todos os adultos completaram; comemoração "Dia completo!" uma vez por dia. Sem pontos, ranking nem comparação entre membros, para não criar competição com os dependentes. Conquistas e medalhas ficam para depois (decidido em 2026-12-20, INI-P-14) | `RF-INI-PAINEL-007`, `-008`, `RN-INI-PAINEL-009`; PQ-417 |
+| INI-P-15 | O membro escolhe, esconde ou reordena os widgets? (PQ-418) | Não nesta fase: ordem fixa (`RN-INI-PAINEL-002`); só os atalhos são personalizáveis. Reavaliar depois do uso (decidido em 2026-12-20, INI-P-15) | `RN-INI-PAINEL-002`; PQ-418 |
+| INI-P-16 | O guia por módulo do Início **substitui** a lista de primeiros passos, e que outras telas ganham o próprio guia de primeiro uso, como o cardápio? (PQ-419) | Substitui (`RN-INI-PASSOS-001` vira o guia por módulo). Ganham guia próprio, com o `SetupGuide`, nos módulos donos e em rodadas deles: Diário (02: primeira refeição, favoritos), Treinos (03: primeiro treino, plano), Objetivos (03: primeiro objetivo, primeiro progresso) e Família (01: adicionar membros, perfil de saúde dos dependentes) (decidido em 2026-12-20, INI-P-16) | `RF-INI-PASSOS-004`; módulos 01, 02, 03; PQ-419 |
+| INI-P-17 | "Widgets" também na **tela inicial do sistema** (Android e iOS), fora do app? (PQ-420) | Não nesta fase; os formatos do painel já servem de base. Entra no backlog como `BL-INI-WIDGET-SO-01` (decidido em 2026-12-20, INI-P-17) | `RF-INI-PAINEL-001`; PQ-420 |

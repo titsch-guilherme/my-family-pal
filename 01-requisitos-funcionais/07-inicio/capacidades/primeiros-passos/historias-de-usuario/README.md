@@ -116,7 +116,7 @@ Cenário: Dispensar vale só para quem dispensou
 
 **Como** administrador de uma família nova, **quero** ver, para cada módulo, os passos que deixam a área pronta e quanto falta em cada um, **para** sair do Início vazio e começar a usar a família inteira do app.
 
-- Origem: feedback INI-01 (`BL-INI-GUIA-01`) da primeira rodada de feedbacks; reaproveita o guia do cardápio (`RF-ALI-CARDAPIO-013`, componente `SetupGuide`, PR 394); pedido do responsável em 2026-12-20 ("guias igual o incorporado do PR 394"). Substitui a lista de `RF-INI-PASSOS-001` [sugestão INI-P-16].
+- Origem: feedback INI-01 (`BL-INI-GUIA-01`) da primeira rodada de feedbacks; reaproveita o guia do cardápio (`RF-ALI-CARDAPIO-013`, componente `SetupGuide`, PR 394); pedido do responsável em 2026-12-20 ("guias igual o incorporado do PR 394"). Substitui a lista de `RF-INI-PASSOS-001` (decidido em 2026-12-20, INI-P-16).
 - Regras: `RN-INI-PASSOS-004`, `RN-INI-PASSOS-005`; `RN-INI-PASSOS-003` (dispensar).
 - Componentes: app-android, app-ios, web-app.
 

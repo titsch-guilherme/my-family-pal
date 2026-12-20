@@ -1,14 +1,15 @@
 ---
 id: DS-COMP-WIDGET
-status: proposto
+status: aprovado
 deriva_de: [05-design/design-system/README, 01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia, 05-design/marca]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-20
+aprovado_em: 2026-12-20
 ---
 
 # Widget
 
-Bloco do painel do Início (`RF-INI-PAINEL-001`, feedback INI-02) que mostra o dado de um módulo dono e leva à tela dele. Tem **três formatos** fixos, com as formas dos blocos da marca (retângulo de cantos grandes e círculo, ADR-0080), e **três estados**: vazio, em andamento e feito. Diferente do [Card](../../3-aprovado/Card/README.md), que tem altura livre: o widget ocupa células de uma grade e nunca muda de formato com o conteúdo.
+Bloco do painel do Início (`RF-INI-PAINEL-001`, feedback INI-02) que mostra o dado de um módulo dono e leva à tela dele. Tem **três formatos** fixos, com as formas dos blocos da marca (retângulo de cantos grandes e círculo, ADR-0080), e **três estados**: vazio, em andamento e feito. Diferente do [Card](../Card/README.md), que tem altura livre: o widget ocupa células de uma grade e nunca muda de formato com o conteúdo.
 
 Prévia: [`preview.html`](preview.html). Classes na seção "Widget" de [`../../mfp-components.css`](../../mfp-components.css).
 

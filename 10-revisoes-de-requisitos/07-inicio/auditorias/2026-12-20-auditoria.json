@@ -3,10 +3,10 @@
   "titulo": "07-inicio",
   "sigla": "INI",
   "data": "2026-12-20",
-  "gerado_em": "2026-12-20T08:05:29",
+  "gerado_em": "2026-12-20T08:11:35",
   "total_rf": 27,
-  "prontos": 9,
-  "percentual": 33.3,
+  "prontos": 27,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-INI-ATALHO-001",
@@ -411,8 +411,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -432,8 +432,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 1, Mockado 3, Screenshot 3, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-20-r10; cenários por camada: Unitário 1, Mockado 3, Screenshot 3, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -495,8 +495,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -509,8 +509,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -520,9 +520,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-002",
@@ -540,8 +540,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -561,8 +561,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 2, Screenshot 2, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-20-r10; cenários por camada: Unitário 2, Mockado 2, Screenshot 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -624,8 +624,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -638,8 +638,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -649,9 +649,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-003",
@@ -669,8 +669,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -690,8 +690,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 1, Screenshot 3, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-20-r10; cenários por camada: Unitário 3, Mockado 1, Screenshot 3, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -753,8 +753,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -767,8 +767,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -778,9 +778,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-004",
@@ -798,8 +798,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -819,8 +819,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 1, Screenshot 3, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-20-r10; cenários por camada: Unitário 3, Mockado 1, Screenshot 3, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -882,8 +882,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -896,8 +896,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -907,9 +907,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-005",
@@ -927,8 +927,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -948,8 +948,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 1, Screenshot 2, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-20-r10; cenários por camada: Unitário 2, Mockado 1, Screenshot 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -1011,8 +1011,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1025,8 +1025,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1036,9 +1036,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-006",
@@ -1056,8 +1056,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1077,8 +1077,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 1, Screenshot 3, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-20-r10; cenários por camada: Unitário 3, Mockado 1, Screenshot 3, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1140,8 +1140,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1154,8 +1154,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1165,9 +1165,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-007",
@@ -1185,15 +1185,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "INI-P-13"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1206,8 +1206,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 2, Screenshot 3, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-20-r10; cenários por camada: Unitário 4, Mockado 2, Screenshot 3, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1269,8 +1269,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1283,8 +1283,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1294,9 +1294,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-008",
@@ -1314,15 +1314,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "INI-P-14"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1335,8 +1335,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Screenshot 4, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-20-r10; cenários por camada: Unitário 4, Screenshot 4, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1398,8 +1398,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1412,8 +1412,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1423,9 +1423,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-009",
@@ -1443,8 +1443,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1464,8 +1464,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 3, Screenshot 3, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-20-r10; cenários por camada: Unitário 3, Mockado 3, Screenshot 3, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1527,8 +1527,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1541,8 +1541,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1552,9 +1552,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-010",
@@ -1572,15 +1572,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "INI-P-12"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1593,8 +1593,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Screenshot 1, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-20-r10; cenários por camada: Unitário 3, Screenshot 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1656,8 +1656,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1670,8 +1670,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1681,9 +1681,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-011",
@@ -1701,8 +1701,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1722,8 +1722,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 3, Screenshot 3, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-20-r10; cenários por camada: Unitário 4, Mockado 3, Screenshot 3, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -1785,8 +1785,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1799,8 +1799,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1810,9 +1810,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-012",
@@ -1830,8 +1830,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1851,8 +1851,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 2, Screenshot 4, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-20-r10; cenários por camada: Unitário 3, Mockado 2, Screenshot 4, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -1914,8 +1914,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1928,8 +1928,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1939,9 +1939,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PASSOS-001",
@@ -2346,15 +2346,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "INI-P-16"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2367,8 +2367,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 1, Screenshot 4, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-20-r10; cenários por camada: Unitário 5, Mockado 1, Screenshot 4, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -2430,8 +2430,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2444,8 +2444,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2455,9 +2455,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-RESUMO-001",
@@ -2559,8 +2559,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2573,8 +2573,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2584,9 +2584,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-RESUMO-002",
@@ -2688,8 +2688,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2702,8 +2702,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2713,9 +2713,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-RESUMO-003",
@@ -3075,8 +3075,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3089,8 +3089,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3100,9 +3100,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-RESUMO-006",
@@ -3204,8 +3204,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3218,8 +3218,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3229,9 +3229,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-RESUMO-007",
@@ -3333,8 +3333,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3347,8 +3347,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "Widget (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3358,9 +3358,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-RESUMO-008",
@@ -3492,276 +3492,72 @@
       "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "COMP:Widget",
-      "tipo": "COMP",
-      "rotulo": "Componente Widget",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-INI-PAINEL-001",
-        "RF-INI-PAINEL-002",
-        "RF-INI-PAINEL-003",
-        "RF-INI-PAINEL-004",
-        "RF-INI-PAINEL-005",
-        "RF-INI-PAINEL-006",
-        "RF-INI-PAINEL-007",
-        "RF-INI-PAINEL-008",
-        "RF-INI-PAINEL-009",
-        "RF-INI-PAINEL-010",
-        "RF-INI-PAINEL-011",
-        "RF-INI-PAINEL-012",
-        "RF-INI-PASSOS-004",
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-005",
-        "RF-INI-RESUMO-006",
-        "RF-INI-RESUMO-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:inicio/InicioPainel",
-      "tipo": "TELA",
-      "rotulo": "Tela InicioPainel",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-INI-PAINEL-001",
-        "RF-INI-PAINEL-002",
-        "RF-INI-PAINEL-003",
-        "RF-INI-PAINEL-004",
-        "RF-INI-PAINEL-005",
-        "RF-INI-PAINEL-006",
-        "RF-INI-PAINEL-007",
-        "RF-INI-PAINEL-008",
-        "RF-INI-PAINEL-009",
-        "RF-INI-PAINEL-010",
-        "RF-INI-PAINEL-011",
-        "RF-INI-PAINEL-012",
-        "RF-INI-PASSOS-004",
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-005",
-        "RF-INI-RESUMO-006",
-        "RF-INI-RESUMO-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RFCAP:painel-da-familia",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade painel-da-familia",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-INI-PAINEL-001",
-        "RF-INI-PAINEL-002",
-        "RF-INI-PAINEL-003",
-        "RF-INI-PAINEL-004",
-        "RF-INI-PAINEL-005",
-        "RF-INI-PAINEL-006",
-        "RF-INI-PAINEL-007",
-        "RF-INI-PAINEL-008",
-        "RF-INI-PAINEL-009",
-        "RF-INI-PAINEL-010",
-        "RF-INI-PAINEL-011",
-        "RF-INI-PAINEL-012"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "PAINEL-001 `proposto`",
-        "PAINEL-002 `proposto`",
-        "PAINEL-003 `proposto`",
-        "PAINEL-004 `proposto`",
-        "PAINEL-005 `proposto`",
-        "PAINEL-006 `proposto`",
-        "PAINEL-007 `proposto`",
-        "PAINEL-008 `proposto`",
-        "PAINEL-009 `proposto`",
-        "PAINEL-010 `proposto`",
-        "PAINEL-011 `proposto`",
-        "PAINEL-012 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:painel-da-familia",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade painel-da-familia",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-INI-PAINEL-001",
-        "RF-INI-PAINEL-002",
-        "RF-INI-PAINEL-003",
-        "RF-INI-PAINEL-004",
-        "RF-INI-PAINEL-005",
-        "RF-INI-PAINEL-006",
-        "RF-INI-PAINEL-007",
-        "RF-INI-PAINEL-008",
-        "RF-INI-PAINEL-009",
-        "RF-INI-PAINEL-010",
-        "RF-INI-PAINEL-011",
-        "RF-INI-PAINEL-012"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:INI-P-14",
-      "tipo": "PQ",
-      "rotulo": "INI-P-14 — Como é a **gamificação**? (PQ-417)",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-PAINEL-008",
-        "RF-INI-PAINEL-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:INI-P-12",
-      "tipo": "PQ",
-      "rotulo": "INI-P-12 — O painel mostra diário, treino e objetivos de **todos os membros**? Hoje `RN-INI-RESUMO-00",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-PAINEL-010"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:INI-P-13",
-      "tipo": "PQ",
-      "rotulo": "INI-P-13 — O que conta como **dia completo** de um membro? (PQ-416)",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-PAINEL-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:INI-P-16",
-      "tipo": "PQ",
-      "rotulo": "INI-P-16 — O guia por módulo do Início **substitui** a lista de primeiros passos, e que outras telas ",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-PASSOS-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:INI-P-17",
-      "tipo": "PQ",
-      "rotulo": "INI-P-17 — \"Widgets\" também na **tela inicial do sistema** (Android e iOS), fora do app? (PQ-420)",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-PAINEL-001"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "RFCAP:primeiros-passos",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade primeiros-passos",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-INI-PASSOS-004"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "PASSOS-004 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:primeiros-passos",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade primeiros-passos",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-INI-PASSOS-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:INI-P-15",
-      "tipo": "PQ",
-      "rotulo": "INI-P-15 — O membro escolhe, esconde ou reordena os widgets? (PQ-418)",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 1
-    },
-    "PQ": {
-      "total": 17,
-      "aprovado": 5,
-      "em_revisao": 12,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 2,
-      "invalidado": 6
-    },
-    "RF": {
-      "total": 27,
-      "aprovado": 14,
-      "em_revisao": 13,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 14
-    },
-    "CAP": {
-      "total": 4,
-      "aprovado": 2,
-      "em_revisao": 2,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 2,
-      "invalidado": 1
-    },
-    "ART": {
-      "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 1
-    },
-    "CT": {
-      "total": 27,
-      "aprovado": 14,
-      "em_revisao": 13,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 14
-    },
-    "TELA": {
-      "total": 2,
       "aprovado": 1,
-      "em_revisao": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 1
     },
-    "COMP": {
-      "total": 16,
-      "aprovado": 15,
-      "em_revisao": 1,
+    "PQ": {
+      "total": 17,
+      "aprovado": 11,
+      "em_revisao": 6,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 15
+      "rev_aprovado": 8,
+      "invalidado": 6
+    },
+    "RF": {
+      "total": 27,
+      "aprovado": 27,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 27
+    },
+    "CAP": {
+      "total": 4,
+      "aprovado": 4,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 4
+    },
+    "ART": {
+      "total": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 1
+    },
+    "CT": {
+      "total": 27,
+      "aprovado": 27,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 27
+    },
+    "TELA": {
+      "total": 2,
+      "aprovado": 2,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 2
+    },
+    "COMP": {
+      "total": 16,
+      "aprovado": 16,
+      "em_revisao": 0,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 16
     },
     "ADR": {
       "total": 5,
@@ -3772,45 +3568,8 @@
       "rev_aprovado": 4
     }
   },
-  "falhas_por_check": {
-    "Requisito aprovado": 13,
-    "Casos de teste com camada": 13,
-    "Telas aprovadas": 18,
-    "Componentes aprovados": 18,
-    "Sem sugestão a confirmar": 4
-  },
-  "pqs_abertas": [
-    {
-      "id": "INI-P-12",
-      "titulo": "O painel mostra diário, treino e objetivos de **todos os membros**? Hoje `RN-INI-RESUMO-004` diz que o Início nunca mostra treino, objetivo ou medida de outro membro (PQ-415)",
-      "sugestao": "Sim, os membros que o usuário já pode ver nos módulos donos: adultos veem os dados uns dos outros (PQ-028, PQ-144) e os dependentes aparecem para os adultos; convidados que não entraram ficam de fora. A última frase de `RN-INI-RESUMO-004` sai"
-    },
-    {
-      "id": "INI-P-13",
-      "titulo": "O que conta como **dia completo** de um membro? (PQ-416)",
-      "sugestao": "Registrou no diário as refeições do cardápio do dia (sem cardápio, pelo menos 3) e fez o treino do plano de hoje; dia de folga e membro sem plano contam só o diário. Horário local de quem está usando"
-    },
-    {
-      "id": "INI-P-14",
-      "titulo": "Como é a **gamificação**? (PQ-417)",
-      "sugestao": "Sequência de dias completos de quem está usando, com recorde, e \"Família: N de 7 dias\" em que todos os adultos completaram; comemoração \"Dia completo!\" uma vez por dia. Sem pontos, ranking nem comparação entre membros, para não criar competição com os dependentes. Conquistas e medalhas ficam para depois"
-    },
-    {
-      "id": "INI-P-15",
-      "titulo": "O membro escolhe, esconde ou reordena os widgets? (PQ-418)",
-      "sugestao": "Não nesta fase: ordem fixa (`RN-INI-PAINEL-002`); só os atalhos são personalizáveis. Reavaliar depois do uso"
-    },
-    {
-      "id": "INI-P-16",
-      "titulo": "O guia por módulo do Início **substitui** a lista de primeiros passos, e que outras telas ganham o próprio guia de primeiro uso, como o cardápio? (PQ-419)",
-      "sugestao": "Substitui (`RN-INI-PASSOS-001` vira o guia por módulo). Ganham guia próprio, com o `SetupGuide`, nos módulos donos e em rodadas deles: Diário (02: primeira refeição, favoritos), Treinos (03: primeiro treino, plano), Objetivos (03: primeiro objetivo, primeiro progresso) e Família (01: adicionar membros, perfil de saúde dos dependentes)"
-    },
-    {
-      "id": "INI-P-17",
-      "titulo": "\"Widgets\" também na **tela inicial do sistema** (Android e iOS), fora do app? (PQ-420)",
-      "sugestao": "Não nesta fase; os formatos do painel já servem de base. Entra no backlog como `BL-INI-WIDGET-SO-01`"
-    }
-  ],
+  "falhas_por_check": {},
+  "pqs_abertas": [],
   "adiadas": [
     {
       "id": "ADI-008",
@@ -3830,15 +3589,6 @@
   "avisos": [],
   "revisao_adiada": false,
   "alterados_desde_decisao": [
-    {
-      "chave": "MOD:07-inicio",
-      "tipo": "MOD",
-      "id": "MOD-INI",
-      "titulo": "07-inicio",
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r02",
-      "invalida_aprovacao": true
-    },
     {
       "chave": "PQ:INI-P-01",
       "tipo": "PQ",
@@ -3874,24 +3624,6 @@
       "decisao": "invalidado",
       "rodada": "2026-12-10-r02",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "CAP:primeiros-passos",
-      "tipo": "CAP",
-      "id": "CAP-INI-PASSOS",
-      "titulo": "primeiros-passos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-10-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ART:catalogo-de-textos",
-      "tipo": "ART",
-      "id": "ART-TEXTOS",
-      "titulo": "Catálogo de textos dos apps",
-      "decisao": "aprovado",
-      "rodada": "2026-12-19-r28",
-      "invalida_aprovacao": true
     }
   ],
   "telas_a_atualizar": [
@@ -3904,6 +3636,7 @@
     }
   ],
   "resolvidos": {
+    "MOD:07-inicio": "aprovado na rodada 2026-12-20-r10",
     "PQ:INI-P-01": "decidida (registrada no módulo)",
     "PQ:INI-P-02": "decidida (registrada no módulo)",
     "PQ:INI-P-03": "decidida (registrada no módulo)",
@@ -3915,13 +3648,34 @@
     "PQ:INI-P-09": "decidida (registrada no módulo)",
     "PQ:INI-P-10": "decidida (registrada no módulo)",
     "PQ:INI-P-11": "decidida (registrada no módulo)",
+    "PQ:INI-P-12": "decidida (registrada no módulo)",
+    "PQ:INI-P-13": "decidida (registrada no módulo)",
+    "PQ:INI-P-14": "decidida (registrada no módulo)",
+    "PQ:INI-P-15": "decidida (registrada no módulo)",
+    "PQ:INI-P-16": "decidida (registrada no módulo)",
+    "PQ:INI-P-17": "decidida (registrada no módulo)",
     "RF:RF-INI-ATALHO-001": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-ATALHO-002": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-ATALHO-003": "aprovado na rodada 2026-12-10-r02",
     "CAP:atalhos": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-PAINEL-001": "aprovado na rodada 2026-12-20-r10",
+    "RF:RF-INI-PAINEL-002": "aprovado na rodada 2026-12-20-r10",
+    "RF:RF-INI-PAINEL-003": "aprovado na rodada 2026-12-20-r10",
+    "RF:RF-INI-PAINEL-004": "aprovado na rodada 2026-12-20-r10",
+    "RF:RF-INI-PAINEL-005": "aprovado na rodada 2026-12-20-r10",
+    "RF:RF-INI-PAINEL-006": "aprovado na rodada 2026-12-20-r10",
+    "RF:RF-INI-PAINEL-007": "aprovado na rodada 2026-12-20-r10",
+    "RF:RF-INI-PAINEL-008": "aprovado na rodada 2026-12-20-r10",
+    "RF:RF-INI-PAINEL-009": "aprovado na rodada 2026-12-20-r10",
+    "RF:RF-INI-PAINEL-010": "aprovado na rodada 2026-12-20-r10",
+    "RF:RF-INI-PAINEL-011": "aprovado na rodada 2026-12-20-r10",
+    "RF:RF-INI-PAINEL-012": "aprovado na rodada 2026-12-20-r10",
+    "CAP:painel-da-familia": "aprovado na rodada 2026-12-20-r10",
     "RF:RF-INI-PASSOS-001": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-PASSOS-002": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-PASSOS-003": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-PASSOS-004": "aprovado na rodada 2026-12-20-r10",
+    "CAP:primeiros-passos": "aprovado na rodada 2026-12-20-r10",
     "RF:RF-INI-RESUMO-001": "aprovado na rodada 2026-12-11-r04",
     "RF:RF-INI-RESUMO-002": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-RESUMO-003": "aprovado na rodada 2026-12-14-r08",
@@ -3931,12 +3685,26 @@
     "RF:RF-INI-RESUMO-007": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-RESUMO-008": "aprovado na rodada 2026-12-10-r02",
     "CAP:resumo-do-dia": "aprovado na rodada 2026-12-14-r08",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-20-r10",
     "CT:RF-INI-ATALHO-001": "aprovado na rodada 2026-12-13-r05",
     "CT:RF-INI-ATALHO-002": "aprovado na rodada 2026-12-13-r05",
     "CT:RF-INI-ATALHO-003": "aprovado na rodada 2026-12-13-r06",
+    "CT:RF-INI-PAINEL-001": "aprovado na rodada 2026-12-20-r10",
+    "CT:RF-INI-PAINEL-002": "aprovado na rodada 2026-12-20-r10",
+    "CT:RF-INI-PAINEL-003": "aprovado na rodada 2026-12-20-r10",
+    "CT:RF-INI-PAINEL-004": "aprovado na rodada 2026-12-20-r10",
+    "CT:RF-INI-PAINEL-005": "aprovado na rodada 2026-12-20-r10",
+    "CT:RF-INI-PAINEL-006": "aprovado na rodada 2026-12-20-r10",
+    "CT:RF-INI-PAINEL-007": "aprovado na rodada 2026-12-20-r10",
+    "CT:RF-INI-PAINEL-008": "aprovado na rodada 2026-12-20-r10",
+    "CT:RF-INI-PAINEL-009": "aprovado na rodada 2026-12-20-r10",
+    "CT:RF-INI-PAINEL-010": "aprovado na rodada 2026-12-20-r10",
+    "CT:RF-INI-PAINEL-011": "aprovado na rodada 2026-12-20-r10",
+    "CT:RF-INI-PAINEL-012": "aprovado na rodada 2026-12-20-r10",
     "CT:RF-INI-PASSOS-001": "aprovado na rodada 2026-12-13-r05",
     "CT:RF-INI-PASSOS-002": "aprovado na rodada 2026-12-13-r05",
     "CT:RF-INI-PASSOS-003": "aprovado na rodada 2026-12-13-r05",
+    "CT:RF-INI-PASSOS-004": "aprovado na rodada 2026-12-20-r10",
     "CT:RF-INI-RESUMO-001": "aprovado na rodada 2026-12-13-r05",
     "CT:RF-INI-RESUMO-002": "aprovado na rodada 2026-12-13-r05",
     "CT:RF-INI-RESUMO-003": "aprovado na rodada 2026-12-13-r05",
@@ -3946,6 +3714,7 @@
     "CT:RF-INI-RESUMO-007": "aprovado na rodada 2026-12-13-r05",
     "CT:RF-INI-RESUMO-008": "aprovado na rodada 2026-12-13-r05",
     "TELA:inicio/Inicio": "aprovado na rodada 2026-12-13-r06",
+    "TELA:inicio/InicioPainel": "aprovado na rodada 2026-12-20-r10",
     "COMP:Avatar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Banner": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
@@ -3961,6 +3730,7 @@
     "COMP:Snackbar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
     "COMP:TabBar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
     "COMP:TopBar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "COMP:Widget": "aprovado na rodada 2026-12-20-r10",
     "ADR:ADR-0015": "aprovado na rodada 2026-12-13-r24 de 01-identidade-e-familia",
     "ADR:ADR-0028": "aprovado (status `aprovado` no documento)",
     "ADR:ADR-0042": "aprovado na rodada 2026-12-11-r04",
