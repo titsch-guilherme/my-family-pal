@@ -5,8 +5,8 @@ modulo: alimentacao
 componentes: [Button, IconButton, Banner, Badge, Chip, Field, Checkbox, ListItem, EmptyState, SegmentedControl, TopBar, TabBar, NavigationRail, ActionDock, Fab, Sheet, Snackbar, FoodItem, NutritionFacts, MacroSplit]
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/telas/alimentacao.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-12
-aprovado_em: 2026-12-12
+atualizado: 2026-12-19
+aprovado_em: 2026-12-19
 ---
 
 # Alimentos
@@ -15,9 +15,9 @@ Protótipo: [`Alimentos.dc.html`](Alimentos.dc.html) (abrir por um servidor loca
 
 | | |
 |---|---|
-| Estados (`?state=`) | `lista`, `vazioFamilia`, `detalheBase`, `adicionado`, `detalheFamilia`, `detalheSemAlergenos`, `acoes`, `criar`, `criarErro`, `criarPorcao`, `medidas`, `alergenos`, `excluir` |
+| Estados (`?state=`) | `lista`, `vazioFamilia`, `detalheBase`, `adicionado`, `detalheFamilia`, `detalheSemAlergenos`, `acoes`, `criar`, `criarErro`, `criarPorcao`, `criarComposto`, `medidas`, `alergenos`, `refeicoes`, `excluir` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): lista de uma coluna no celular; a partir de `medium`, NavigationRail e coluna de leitura; os formulários mantêm a largura de leitura e os campos de valores vão para duas colunas |
-| Requisitos | RF-ALI-ALIMENTO-001, -003, -004, -005, -006, -007, -009, -010, -011, -012, -013, -014, -015, -016; RF-ALI-RESTRICAO-006; decisões ALI-P-12, ALI-P-26, ALI-P-27, ALI-P-28, ALI-P-32 |
+| Requisitos | RF-ALI-ALIMENTO-001, -003, -004, -005, -006, -007, -009, -010, -011, -012, -013, -014, -015, -016, -018, -019; RF-ALI-RESTRICAO-006; decisões ALI-P-12, ALI-P-26, ALI-P-27, ALI-P-28, ALI-P-32 |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Fab](../../../../design-system/componentes/3-aprovado/Fab/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [FoodItem](../../../../design-system/componentes/3-aprovado/FoodItem/README.md) (rascunho), [NutritionFacts](../../../../design-system/componentes/3-aprovado/NutritionFacts/README.md) (rascunho), [MacroSplit](../../../../design-system/componentes/3-aprovado/MacroSplit/README.md) (rascunho) |
 
 Seção "Alimentos" da alimentação: busca, filtro por categoria (`ART-CATEGORIAS-ALIMENTOS`), alimentos da família primeiro e o catálogo base depois. O alimento base é só leitura, com o selo "Verificado" e a fonte; "Adicionar ao catálogo da família" cria uma cópia editável. O cadastro aceita valores por 100 g (ou 100 mL para líquidos) ou pela porção do rótulo, que o app converte. Medidas caseiras vêm do catálogo de medidas; alérgenos e dietas vêm do catálogo de restrições e alimentam os avisos.
@@ -26,8 +26,13 @@ Estados e o que cada um mostra: `lista` e `vazioFamilia` mostram o catálogo; `d
 
 Visão do módulo, rastreabilidade e decisões aplicadas: [`alimentacao.md`](../../../alimentacao.md).
 
+
+Alimento composto (feedback ALI-06, rodada r19, `RF-ALI-ALIMENTO-018`): o cadastro ganha a terceira forma de informar os valores, "Pelos ingredientes". `criarComposto` mostra os ingredientes com a quantidade e as calorias de cada um, o nome da porção e o total da porção, que é a soma dos ingredientes (`RN-ALI-ALIMENTO-020`).
+
 ## Critério para aprovar
 
 - Todos os componentes acima estão em `design-system/componentes/3-aprovado/`.
 - Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos de tela.
 - As decisões que a tela desenha (`ALI-P-12`, `-26`, `-27`, `-28`, `-32`) foram tomadas na revisão r01 do módulo 02 (2026-12-12).
+
+Refeições no cardápio (rodada r19, `RF-ALI-ALIMENTO-019`): `detalheBase` e `detalheFamilia` ganham o painel "No cardápio", com as refeições marcadas pela família; `refeicoes` marca Café da manhã, Almoço e jantar e Lanches; `criarComposto` já pede as refeições no cadastro (o "Café com leite" vem com café da manhã e lanches).
