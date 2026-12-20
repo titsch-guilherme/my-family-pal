@@ -25,6 +25,10 @@
 .pnl-skel { border-radius: var(--mfp-radius-2xl); background: var(--mfp-bg-subtle); }
 .pnl-skel--sq { aspect-ratio: 1 / 1; }
 .pnl-skel--rect { grid-column: span 2; height: 168px; }
+.pnl-skel--energy { grid-column: 1 / -1; height: 72px; }
+/* RF-INI-PAINEL-011: o EnergySummaryCompact aprovado, sem mudança, dentro de um link para o diário */
+.pnl-energy { display: block; color: inherit; text-decoration: none; border-radius: var(--mfp-radius-2xl); }
+.pnl-energy:focus-visible { outline: 2px solid var(--mfp-focus-ring, var(--mfp-action-primary-bg)); outline-offset: 2px; }
 </style>
 </helmet>
 <div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
@@ -73,8 +77,8 @@
         <sc-if value="{{loading}}">
           <div class="mfp-widget-area" aria-busy="true" aria-label="Carregando o Início">
             <div class="mfp-widget-grid">
-              <div class="pnl-skel pnl-skel--sq" aria-hidden="true"></div><div class="pnl-skel pnl-skel--sq" aria-hidden="true"></div>
-              <div class="pnl-skel pnl-skel--rect" aria-hidden="true"></div><div class="pnl-skel pnl-skel--rect" aria-hidden="true"></div>
+              <div class="pnl-skel pnl-skel--energy" aria-hidden="true"></div>
+              <div class="pnl-skel pnl-skel--rect" aria-hidden="true"></div><div class="pnl-skel pnl-skel--rect" aria-hidden="true"></div><div class="pnl-skel pnl-skel--rect" aria-hidden="true"></div>
               <div class="pnl-skel pnl-skel--sq" aria-hidden="true"></div><div class="pnl-skel pnl-skel--sq" aria-hidden="true"></div>
             </div>
           </div>
@@ -84,12 +88,11 @@
           <div class="mfp-widget-area">
           <div class="mfp-widget-grid">
 
-            <!-- RF-INI-PAINEL-007: comemoração do dia completo, uma vez por dia -->
-            <sc-if value="{{celebrate}}">
-              <section class="mfp-widget-celebrate mfp-widget-grid__full" role="status">
-                <svg class="mfp-widget-celebrate__art" viewBox="0 0 48 48" aria-hidden="true"><rect fill="var(--mfp-color-salvia-400)" x="6" y="6" width="17" height="21" rx="4.5"></rect><circle fill="var(--mfp-color-rose-300)" cx="33.5" cy="14.5" r="8.5"></circle><rect fill="var(--mfp-color-abeto-300)" x="25" y="25" width="17" height="17" rx="4.5"></rect><rect fill="var(--mfp-color-nogueira-300)" x="6" y="29" width="17" height="13" rx="4.5"></rect></svg>
-                <div><p class="mfp-widget-celebrate__title">Dia completo!</p><p class="mfp-widget-celebrate__body">Refeições registradas e treino feito. Sua sequência chegou a 7 dias.</p></div>
-              </section>
+            <!-- RF-INI-PAINEL-011: resumo do dia de quem está usando, primeiro item (EnergySummaryCompact aprovado) -->
+            <sc-if value="{{energy.has}}">
+              <a class="pnl-energy mfp-widget-grid__full" href="{{myDiaryHref}}" aria-label="{{energy.aria}}">
+                <section class="{{energy.cls}}" aria-label="Resumo do dia"><div class="mfp-energy-summary-compact__ring" role="img" aria-label="{{energy.ringLabel}}" style="--mfp-energy-value:{{energy.value}}"></div><div class="mfp-energy-summary-compact__text"><p class="mfp-energy-summary-compact__main">{{energy.mainA}} <strong>{{energy.mainN}}</strong> kcal</p><p class="mfp-energy-summary-compact__sub">{{energy.sub}}</p></div><div class="mfp-energy-summary-compact__macros"><sc-for list="{{energy.macros}}" as="x"><div class="{{x.cls}}"><span aria-hidden="true">{{x.short}}</span><div class="mfp-energy-summary-compact__bar" role="progressbar" aria-valuenow="{{x.pct}}" aria-valuemin="0" aria-valuemax="100" aria-label="{{x.aria}}"><span style="--mfp-macro-value:{{x.pct}}%"></span></div></div></sc-for></div></section>
+              </a>
             </sc-if>
 
             <!-- RF-INI-PASSOS-004: guia por módulo, o mesmo SetupGuide do cardápio (PR 394) -->
@@ -118,32 +121,6 @@
                   <a class="mfp-button mfp-button--text pnl-on-brand" href="{{notice.dismissHref}}">Dispensar</a>
                 </div>
               </section>
-            </sc-if>
-
-            <!-- RF-INI-PAINEL-008: Sequência (circular): o widget é o anel, 7 dias completam a volta -->
-            <a class="{{streak.cls}}" href="{{diaryHref}}" aria-label="{{streak.aria}}" style="--mfp-widget-value: {{streak.pct}}">
-              <div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg class="mfp-widget__flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"></path></svg></span><p class="mfp-widget__title">Sequência</p></div>
-              <p class="mfp-widget__value">{{streak.value}}</p>
-              <p class="mfp-widget__meta">{{streak.meta}}</p>
-              <sc-if value="{{streak.foot}}"><p class="mfp-widget__meta"><b>{{streak.foot}}</b></p></sc-if>
-            </a>
-
-            <!-- RF-INI-PAINEL-006: Objetivos (circular) -->
-            <sc-if value="{{healthOk}}">
-              <a class="{{goal.cls}}" href="{{goalsHref}}" aria-label="{{goal.aria}}" style="--mfp-widget-value: {{goal.pct}}">
-                <sc-if value="{{goal.done}}"><span class="mfp-widget__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
-                <div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r=".5"></circle></svg></span><p class="mfp-widget__title">Objetivos</p></div>
-                <sc-if value="{{goal.empty}}">
-                  <svg class="mfp-widget__art" viewBox="0 0 48 48" aria-hidden="true"><rect class="a" x="6" y="6" width="17" height="21" rx="4.5"></rect><circle class="b" cx="33.5" cy="14.5" r="8.5"></circle><rect class="c" x="25" y="25" width="17" height="17" rx="4.5"></rect><rect class="n" x="6" y="29" width="17" height="13" rx="4.5"></rect></svg>
-                  <p class="mfp-widget__meta">Nenhum objetivo</p><span class="mfp-button mfp-button--secondary mfp-button--sm">Criar objetivo</span>
-                </sc-if>
-                <sc-if value="{{goal.has}}">
-                  <p class="mfp-widget__value">{{goal.value}}</p><p class="mfp-widget__meta">{{goal.name}}</p><p class="mfp-widget__meta"><b>{{goal.foot}}</b></p>
-                </sc-if>
-              </a>
-            </sc-if>
-            <sc-if value="{{healthError}}">
-              <section class="mfp-widget mfp-widget--circle" role="alert" style="--mfp-widget-value: 0%"><p class="mfp-widget__meta">Não foi possível carregar os objetivos</p><button type="button" class="mfp-button mfp-button--text mfp-button--sm">Tentar de novo</button></section>
             </sc-if>
 
             <!-- RF-INI-PAINEL-002: Diário da família (retangular), um anel por membro -->
@@ -183,7 +160,7 @@
               </sc-if>
             </a>
 
-            <!-- RF-INI-PAINEL-004: Treino de hoje (quadrado) -->
+            <!-- RF-INI-PAINEL-004: Treino de hoje (retangular desde a revisão r09) -->
             <sc-if value="{{healthOk}}">
               <a class="{{today.cls}}" href="{{workoutHref}}" aria-label="{{today.aria}}">
                 <sc-if value="{{today.done}}"><span class="mfp-widget__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
@@ -201,7 +178,54 @@
                   <sc-if value="{{today.resume}}"><div class="mfp-widget__foot"><span class="mfp-button mfp-button--primary mfp-button--sm">Voltar ao treino</span></div></sc-if>
                 </sc-if>
               </a>
+            </sc-if>
 
+            <sc-if value="{{healthError}}">
+              <section class="mfp-widget mfp-widget--rect" role="alert"><div class="mfp-widget__head"><p class="mfp-widget__title">Treinos</p></div><p class="mfp-widget__label">Não foi possível carregar os treinos</p><div class="mfp-widget__foot"><button type="button" class="mfp-button mfp-button--text mfp-button--sm">Tentar de novo</button></div></section>
+            </sc-if>
+
+            <!-- RF-INI-PAINEL-007: comemoração do dia completo, uma vez por dia -->
+            <sc-if value="{{celebrate}}">
+              <section class="mfp-widget-celebrate mfp-widget-grid__full" role="status">
+                <svg class="mfp-widget-celebrate__art" viewBox="0 0 48 48" aria-hidden="true"><rect fill="var(--mfp-color-salvia-400)" x="6" y="6" width="17" height="21" rx="4.5"></rect><circle fill="var(--mfp-color-rose-300)" cx="33.5" cy="14.5" r="8.5"></circle><rect fill="var(--mfp-color-abeto-300)" x="25" y="25" width="17" height="17" rx="4.5"></rect><rect fill="var(--mfp-color-nogueira-300)" x="6" y="29" width="17" height="13" rx="4.5"></rect></svg>
+                <div><p class="mfp-widget-celebrate__title">Dia completo!</p><p class="mfp-widget-celebrate__body">Refeições registradas e treino feito. Sua sequência chegou a 7 dias.</p></div>
+              </section>
+            </sc-if>
+
+            <!-- RF-INI-PAINEL-007: Dia completo (circular), o que falta para completar o dia de quem está usando -->
+            <a class="{{full.cls}}" href="{{myDiaryHref}}" aria-label="{{full.aria}}" style="--mfp-widget-value: {{full.pct}}">
+              <sc-if value="{{full.done}}"><span class="mfp-widget__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+              <div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg></span><p class="mfp-widget__title">Dia completo</p></div>
+              <p class="mfp-widget__value">{{full.value}}</p>
+              <p class="mfp-widget__meta">{{full.meta}}</p>
+            </a>
+
+            <!-- RF-INI-PAINEL-008: Sequência (circular): o widget é o anel, 7 dias completam a volta -->
+            <a class="{{streak.cls}}" href="{{diaryHref}}" aria-label="{{streak.aria}}" style="--mfp-widget-value: {{streak.pct}}">
+              <div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg class="mfp-widget__flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"></path></svg></span><p class="mfp-widget__title">Sequência</p></div>
+              <p class="mfp-widget__value">{{streak.value}}</p>
+              <p class="mfp-widget__meta">{{streak.meta}}</p>
+              <sc-if value="{{streak.foot}}"><p class="mfp-widget__meta"><b>{{streak.foot}}</b></p></sc-if>
+            </a>
+
+            <!-- RF-INI-PAINEL-012: Cardápio da semana (retangular), um ponto por refeição: cheio registrado, vazado planejado -->
+            <a class="{{plan.cls}}" href="{{menuHref}}" aria-label="{{plan.aria}}">
+              <div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M8 2v4M16 2v4M3 10h18M8 14h2M14 14h2M8 17h2"></path></svg></span><p class="mfp-widget__title">Cardápio da semana</p><sc-if value="{{plan.draft}}"><span class="mfp-badge mfp-badge--warning" style="margin-left:auto">Rascunho</span></sc-if></div>
+              <sc-if value="{{plan.empty}}">
+                <svg class="mfp-widget__art" viewBox="0 0 48 48" aria-hidden="true"><rect class="a" x="6" y="6" width="17" height="21" rx="4.5"></rect><circle class="b" cx="33.5" cy="14.5" r="8.5"></circle><rect class="c" x="25" y="25" width="17" height="17" rx="4.5"></rect><rect class="n" x="6" y="29" width="17" height="13" rx="4.5"></rect></svg>
+                <p class="mfp-widget__label">Sem cardápio esta semana</p>
+                <div class="mfp-widget__foot"><span class="mfp-button mfp-button--secondary mfp-button--sm">Gerar cardápio</span></div>
+              </sc-if>
+              <sc-if value="{{plan.has}}">
+                <p class="mfp-widget__label">{{plan.range}} · <b>{{plan.count}}</b></p>
+                <div class="mfp-widget-plan" aria-hidden="true">
+                  <sc-for list="{{plan.days}}" as="d"><span class="{{d.cls}}"><span class="mfp-widget-plan__label">{{d.label}}</span><span class="mfp-widget-plan__meals"><sc-for list="{{d.meals}}" as="c"><span class="{{c}}"></span></sc-for></span></span></sc-for>
+                </div>
+                <p class="mfp-widget__meta">{{plan.next}}</p>
+              </sc-if>
+            </a>
+
+            <sc-if value="{{healthOk}}">
               <!-- RF-INI-PAINEL-005: Semana de treinos (quadrado) -->
               <a class="{{week.cls}}" href="{{historyHref}}" aria-label="{{week.aria}}">
                 <div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span><p class="mfp-widget__title">Semana de treinos</p></div>
@@ -211,9 +235,24 @@
                 </div>
               </a>
             </sc-if>
-            <sc-if value="{{healthError}}">
-              <section class="mfp-widget mfp-widget--rect" role="alert"><div class="mfp-widget__head"><p class="mfp-widget__title">Treinos</p></div><p class="mfp-widget__label">Não foi possível carregar os treinos</p><div class="mfp-widget__foot"><button type="button" class="mfp-button mfp-button--text mfp-button--sm">Tentar de novo</button></div></section>
+            <!-- RF-INI-PAINEL-006: Objetivos (circular) -->
+            <sc-if value="{{healthOk}}">
+              <a class="{{goal.cls}}" href="{{goalsHref}}" aria-label="{{goal.aria}}" style="--mfp-widget-value: {{goal.pct}}">
+                <sc-if value="{{goal.done}}"><span class="mfp-widget__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+                <div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r=".5"></circle></svg></span><p class="mfp-widget__title">Objetivos</p></div>
+                <sc-if value="{{goal.empty}}">
+                  <svg class="mfp-widget__art" viewBox="0 0 48 48" aria-hidden="true"><rect class="a" x="6" y="6" width="17" height="21" rx="4.5"></rect><circle class="b" cx="33.5" cy="14.5" r="8.5"></circle><rect class="c" x="25" y="25" width="17" height="17" rx="4.5"></rect><rect class="n" x="6" y="29" width="17" height="13" rx="4.5"></rect></svg>
+                  <p class="mfp-widget__meta">Nenhum objetivo</p><span class="mfp-button mfp-button--secondary mfp-button--sm">Criar objetivo</span>
+                </sc-if>
+                <sc-if value="{{goal.has}}">
+                  <p class="mfp-widget__value">{{goal.value}}</p><p class="mfp-widget__meta">{{goal.name}}</p><p class="mfp-widget__meta"><b>{{goal.foot}}</b></p>
+                </sc-if>
+              </a>
             </sc-if>
+            <sc-if value="{{healthError}}">
+              <section class="mfp-widget mfp-widget--circle" role="alert" style="--mfp-widget-value: 0%"><p class="mfp-widget__meta">Não foi possível carregar os objetivos</p><button type="button" class="mfp-button mfp-button--text mfp-button--sm">Tentar de novo</button></section>
+            </sc-if>
+
 
             <!-- RF-INI-RESUMO-005: atalho do assistente, sempre o último -->
             <div class="mfp-composer mfp-composer--entry mfp-widget-grid__full pnl-composer">
@@ -410,7 +449,7 @@ class Component extends DCLogic {
     const todayTitle = state === 'treinoEmAndamento' ? 'Em andamento' : made + ' de ' + planned + (planned === 1 ? ' feito' : ' feitos');
     const today = { has: saudeNew ? '' : 'true', empty: saudeNew ? 'true' : '', rows, title: todayTitle, resume: state === 'treinoEmAndamento' ? 'true' : '',
       done: done ? 'true' : '', aria: saudeNew ? 'Treino de hoje, nenhum plano de treino' : 'Treino de hoje, ' + todayTitle,
-      cls: 'mfp-widget mfp-widget--square mfp-widget--saude' + (saudeNew ? ' mfp-widget--empty' : '') + (done ? ' mfp-widget--done' : '') };
+      cls: 'mfp-widget mfp-widget--rect mfp-widget--saude' + (saudeNew ? ' mfp-widget--empty' : '') + (done ? ' mfp-widget--done' : '') };
 
     // RN-INI-PAINEL-006: semana de segunda a domingo; um ponto por membro que treinou
     const g = people[0].color, m = people[1].color, l = people[2].color;
@@ -448,6 +487,52 @@ class Component extends DCLogic {
       cls: 'mfp-widget mfp-widget--circle mfp-widget--streak' + (son ? ' mfp-widget--done' : ' mfp-widget--off')
     };
 
+    // RN-INI-PAINEL-013: resumo do dia de quem está usando (EnergySummaryCompact), primeiro item
+    const kcalBy = { andamento: 1240, treinoEmAndamento: 1240, erroSaude: 1240, semConexao: 1240, feito: 2050, sequenciaZerada: 620 };
+    const meta = 2100, kcal = kcalBy[state] || 0;
+    const macroDefs = [['carboidrato', 'C', 'Carboidrato', 250], ['proteina', 'P', 'Proteína', 140], ['gordura', 'G', 'Gordura', 70]];
+    const macroUse = kcal / meta;
+    const energy = {
+      has: 'true', value: Math.min(1, kcal / meta).toFixed(2),
+      cls: 'mfp-energy-summary-compact',
+      mainA: kcal > meta ? 'Acima' : 'Restam', mainN: kcal > meta ? '+' + fmt(kcal - meta) : fmt(meta - kcal),
+      sub: fmt(kcal) + ' de ' + fmt(meta) + ' kcal',
+      ringLabel: 'Consumido ' + fmt(kcal) + ' de ' + fmt(meta) + ' kcal',
+      aria: 'Seu resumo do dia: restam ' + fmt(Math.max(0, meta - kcal)) + ' kcal. Abrir o diário',
+      macros: macroDefs.map(([k, short, name, g], i) => {
+        const f = [1.04, 0.92, 1.0][i];
+        const v = Math.round(g * macroUse * f);
+        return { cls: 'mfp-energy-summary-compact__macro mfp-energy-summary-compact__macro--' + k, short, pct: Math.min(100, Math.round(v * 100 / g)), aria: name + ': ' + v + ' de ' + g + ' g' };
+      })
+    };
+
+    // RN-INI-PAINEL-008: widget Dia completo de quem está usando (refeições do cardápio + treino)
+    const fullBy = {
+      vazio: [0, 3, 'Registre 3 refeições'], guiaAlimentacao: [1, 3, 'Faltam 2 refeições'], guiaSaude: [0, 4, 'Faltam 3 refeições e o treino'],
+      andamento: [3, 5, 'Falta o jantar e o treino'], treinoEmAndamento: [3, 5, 'Falta o jantar e terminar o treino'],
+      erroSaude: [3, 5, 'Falta o jantar e o treino'], semConexao: [3, 5, 'Falta o jantar e o treino'],
+      feito: [5, 5, 'Completo'], sequenciaZerada: [1, 5, 'Faltam 3 refeições e o treino']
+    };
+    const [fd, ft, fm] = fullBy[state] || [0, 5, ''];
+    const full = { value: fd + ' de ' + ft, meta: fm, pct: Math.round(fd * 100 / ft) + '%', done: fd === ft ? 'true' : '',
+      aria: 'Dia completo, ' + fd + ' de ' + ft + '. ' + fm,
+      cls: 'mfp-widget mfp-widget--circle' + (fd === ft ? ' mfp-widget--done' : '') };
+
+    // RN-INI-PAINEL-014: cardápio da semana; ponto cheio = registrado por quem está usando, vazado = planejado
+    const loggedBy = { andamento: [4, 3], treinoEmAndamento: [4, 3], erroSaude: [4, 3], semConexao: [4, 3], feito: [4, 4], sequenciaZerada: [2, 1] };
+    const lg = loggedBy[state];
+    const planDays = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].map((label, i) => {
+      const n = lg ? (lg[i] || 0) : 0;
+      const meals = [0, 1, 2, 3].map((k) => 'mfp-widget-plan__meal' + (k < n ? ' mfp-widget-plan__meal--logged' : ''));
+      return { label, meals, cls: 'mfp-widget-plan__day' + (i === 1 ? ' mfp-widget-plan__day--today' : '') };
+    });
+    const nLogged = lg ? lg[0] + lg[1] : 0;
+    const plan = { has: isNew ? '' : 'true', empty: isNew ? 'true' : '', draft: !isNew && menuDraft ? 'true' : '',
+      range: '7 a 13 de dezembro', count: nLogged + ' de 28 refeições registradas', days: planDays,
+      next: 'Amanhã · Almoço Escondidinho de abóbora · Jantar Sopa de lentilha',
+      aria: isNew ? 'Cardápio da semana, sem cardápio esta semana' : 'Cardápio da semana, 7 a 13 de dezembro, ' + nLogged + ' de 28 refeições registradas',
+      cls: 'mfp-widget mfp-widget--rect mfp-widget--alimentacao' + (isNew ? ' mfp-widget--empty' : '') };
+
     return {
       theme, themes, size, sizes, state, tabs,
       states: defs.map(([id, label]) => ({ id, label })),
@@ -462,7 +547,8 @@ class Component extends DCLogic {
       hasGuide: isNew, guide, guideTabs, dismissGuideHref: self('andamento'),
       hasNotice: !!notice, notice: notice || {},
       healthOk: !healthError, healthError,
-      streak, goal, diary, menu, today, week,
+      streak, goal, diary, menu, today, week, energy, full, plan,
+      myDiaryHref: food + 'Diario/Diario.dc.html',
       diaryHref: food + 'Diario/Diario.dc.html',
       menuHref: food + 'Cardapio/Cardapio.dc.html',
       workoutHref: health + 'TreinosPlano/TreinosPlano.dc.html',

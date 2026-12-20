@@ -12,7 +12,7 @@ atualizado: 2026-12-20
 
 **Como** membro adulto, **quero** ver o dia da família num painel de widgets, **para** saber num olhar o que já foi feito e o que falta, sem abrir cada módulo.
 
-- Origem: feedback INI-02 (`BL-INI-LAYOUT-01`); pedido do responsável em 2026-12-20 ("widgets funcionais que liguem com os dados das telas", "3 padrões retangular, quadrado e circular", "inspiração na arte da landing page e no ícone do app").
+- Origem: feedback INI-02 (`BL-INI-LAYOUT-01`); pedido do responsável em 2026-12-20 ("widgets funcionais que liguem com os dados das telas", "3 padrões retangular, quadrado e circular", "inspiração na arte da landing page e no ícone do app"); ordem pedida na revisão r09 ("widgets com a visão de hoje em primeiro, gamificação em segundo e resumos da semana em terceiro").
 - Regras: `RN-INI-PAINEL-001`, `RN-INI-PAINEL-002`, `RN-INI-PAINEL-011`; `RN-INI-RESUMO-009` (tocar abre o módulo dono).
 - Componentes: app-android, app-ios, web-app.
 
@@ -21,7 +21,12 @@ atualizado: 2026-12-20
 ```gherkin
 Cenário: Ordem do painel
   Dado que "Guilherme" abre o Início numa família com cardápio, plano de treino e objetivos
-  Então ele vê, nesta ordem: saudação, pilha de avisos, Sequência, Objetivos, Diário da família, Cardápio de hoje, Treino de hoje, Semana de treinos, atalhos e o atalho do assistente
+  Então ele vê primeiro o Resumo do dia dele ("Restam 860 kcal")
+  E depois a pilha de avisos
+  E depois os widgets de hoje: Diário da família, Cardápio de hoje e Treino de hoje
+  E depois os de gamificação: Dia completo e Sequência
+  E depois os resumos da semana: Cardápio da semana, Semana de treinos e Objetivos
+  E por fim os atalhos e o atalho do assistente
 
 Cenário: Três formatos no celular e no foldable
   Dado que a área do painel tem menos de 600 dp (celular e foldable)
@@ -129,7 +134,7 @@ Cenário: Semana sem cardápio
 
 - Origem: pedido do responsável em 2026-12-20 ("treino"). Requisitos do dono: `RF-SAU-TREINO-006`, `RF-SAU-TREINO-010`, `RF-SAU-TREINO-009`, `RF-SAU-EXECUCAO-015`.
 - Regras: `RN-INI-PAINEL-005`, `RN-INI-PAINEL-010`; `RN-INI-RESUMO-004` (cálculo do próximo treino).
-- Formato: quadrado.
+- Formato: retangular (revisão r09: o grupo de hoje fica com três retangulares; o membro vê o nome de cada um ao lado da situação).
 - Componentes: app-android, app-ios, web-app.
 
 **Critérios de aceite**
@@ -140,7 +145,7 @@ Cenário: Treino do dia por membro
   E "Marina" tem "Treino B — Costas" e já concluiu
   E "Lia" está em dia de folga
   Então o widget Treino de hoje mostra "1 de 2 feitos"
-  E a lista curta mostra "Guilherme · 18:00", "Marina · feito" e "Lia · folga"
+  E a lista mostra "Guilherme · 18:00", "Marina · feito" e "Lia · folga"
 
 Cenário: Treino em andamento
   Dado que "Guilherme" está com a sessão do "Treino A" em andamento
@@ -235,6 +240,7 @@ Cenário: Sem objetivo
 
 - Origem: pedido do responsável em 2026-12-20 ("gameficar o app e dar incentivo ao uso consistente"); definição [sugestão INI-P-13].
 - Regras: `RN-INI-PAINEL-008`.
+- Formato: circular (widget Dia completo, grupo de gamificação, pedido na revisão r09).
 - Componentes: app-android, app-ios, web-app.
 
 **Critérios de aceite**
@@ -251,6 +257,12 @@ Cenário: Dia de folga conta
   E "Lia" registrou as refeições do dia
   Então o dia de "Lia" fica completo
 
+Cenário: Widget Dia completo mostra o que falta
+  Dado que são 19:30 e "Guilherme" registrou café, almoço e lanche do cardápio de hoje
+  E ainda não fez o "Treino A" das 18h
+  Então o widget Dia completo mostra "3 de 5" no anel
+  E o texto "Falta o jantar e o treino"
+
 Cenário: Comemoração uma vez por dia
   Dado que o dia de "Guilherme" acabou de ficar completo
   Quando "Guilherme" volta ao Início
@@ -264,7 +276,8 @@ Cenário: Comemoração uma vez por dia
 |---|---|---|---|---|
 | C01 Dia completo | and, ios, web | — | and, ios, web | and, ios, web |
 | C02 Dia de folga conta | and, ios, web | — | — | — |
-| C03 Comemoração uma vez por dia | and, ios, web | and, ios, web | and, ios, web | — |
+| C03 Widget Dia completo mostra o que falta | and, ios, web | and, ios, web | and, ios, web | — |
+| C04 Comemoração uma vez por dia | and, ios, web | and, ios, web | and, ios, web | — |
 
 ### RF-INI-PAINEL-008 — Sequência de dias completos
 
@@ -369,3 +382,97 @@ Cenário: Quem está usando vem primeiro
 | C01 Adultos e dependentes | and, ios, web | — | and, ios, web | and, ios, web |
 | C02 Membro que ainda não entrou | and, ios, web | — | — | — |
 | C03 Quem está usando vem primeiro | and, ios, web | — | — | — |
+
+### RF-INI-PAINEL-011 — Resumo do dia de quem está usando
+
+**Como** membro adulto, **quero** ver logo no topo do Início quanto ainda posso comer hoje e como estão os meus macros, **para** decidir a próxima refeição sem abrir o diário.
+
+- Origem: pedido do responsável na revisão r09 em 2026-12-20 ("adicione também o EnergySummaryCompact na tela com a visão do membro autenticado e deixe ele como primeiro item da tela").
+- Regras: `RN-INI-PAINEL-013`; resumo compacto do diário (`RF-ALI-DIARIO-014`).
+- Componente do design system: [EnergySummaryCompact](../../../../../05-design/design-system/componentes/3-aprovado/EnergySummaryCompact/README.md) (aprovado).
+- Componentes: app-android, app-ios, web-app.
+
+**Critérios de aceite**
+
+```gherkin
+Cenário: Resumo do dia no topo
+  Dado que a meta de "Guilherme" é 2.100 kcal e ele já registrou 1.240 kcal hoje
+  Quando "Guilherme" abre o Início
+  Então o primeiro item abaixo da saudação é o resumo "Restam 860 kcal" e "1.240 de 2.100 kcal"
+  E as barras de carboidrato, proteína e gordura mostram o consumido contra a meta de cada macro
+
+Cenário: Acima da meta
+  Dado que "Guilherme" registrou 2.250 kcal hoje com meta de 2.100 kcal
+  Então o resumo mostra "Acima +150 kcal" com o anel completo, sem vermelho
+
+Cenário: Só os dados de quem está usando
+  Dado que "Marina" já atingiu a meta dela hoje
+  Quando "Guilherme" abre o Início
+  Então o resumo do topo mostra só os números de "Guilherme"
+
+Cenário: Sem meta
+  Dado que "Guilherme" ainda não tem meta de calorias
+  Então o resumo do dia não aparece
+  E o passo "Meta de cada adulto" do guia por módulo continua disponível
+
+Cenário: Tocar abre o diário
+  Quando "Guilherme" toca no resumo do dia
+  Então o app abre o diário dele no dia de hoje
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Resumo do dia no topo | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
+| C02 Acima da meta | and, ios, web | — | and, ios, web | — |
+| C03 Só os dados de quem está usando | and, ios, web | and, ios, web | — | — |
+| C04 Sem meta | and, ios, web | and, ios, web | and, ios, web | — |
+| C05 Tocar abre o diário | — | — | — | and, ios, web |
+
+### RF-INI-PAINEL-012 — Widget Cardápio da semana
+
+**Como** membro adulto, **quero** ver o cardápio da semana inteira num widget, com o que já foi registrado e o que vem pela frente, **para** acompanhar a alimentação da semana sem abrir o cardápio.
+
+- Origem: pedido do responsável na revisão r09 em 2026-12-20 ("adicione um widget de alimentação semanal com a visão do cardápio"). Requisitos do dono: `RF-ALI-CARDAPIO-011`, `RF-ALI-DIARIO-001`.
+- Regras: `RN-INI-PAINEL-014`.
+- Formato: retangular.
+- Componentes: app-android, app-ios, web-app.
+
+**Critérios de aceite**
+
+```gherkin
+Cenário: Semana do cardápio
+  Dado que a semana de 7 a 13 de dezembro tem cardápio com 4 refeições por dia
+  E hoje é terça-feira, 8 de dezembro, às 19:30
+  E "Guilherme" registrou as 4 refeições de segunda e café, almoço e lanche de terça
+  Então o widget Cardápio da semana mostra "7 a 13 de dezembro" e "7 de 28 refeições registradas"
+  E cada dia de segunda a domingo tem um ponto por refeição do cardápio, cheio quando registrada e vazado quando só planejada
+  E a terça aparece destacada como hoje
+
+Cenário: Próximo dia
+  Dado o cardápio da mesma semana
+  Então o widget mostra "Amanhã · Almoço Escondidinho de abóbora · Jantar Sopa de lentilha"
+
+Cenário: Cardápio em rascunho
+  Dado que o cardápio da semana ainda é um rascunho
+  Então o widget mostra o selo "Rascunho"
+
+Cenário: Semana sem cardápio
+  Dado que a semana atual não tem cardápio
+  Então o widget fica vazio com "Sem cardápio esta semana" e a ação "Gerar cardápio"
+
+Cenário: Tocar abre o cardápio da semana
+  Quando "Guilherme" toca no widget Cardápio da semana
+  Então o app abre o Cardápio na semana atual e a navegação marca Alimentação
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Semana do cardápio | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
+| C02 Próximo dia | and, ios, web | — | and, ios, web | — |
+| C03 Cardápio em rascunho | — | and, ios, web | and, ios, web | — |
+| C04 Semana sem cardápio | and, ios, web | — | and, ios, web | — |
+| C05 Tocar abre o cardápio da semana | — | — | — | and, ios, web |

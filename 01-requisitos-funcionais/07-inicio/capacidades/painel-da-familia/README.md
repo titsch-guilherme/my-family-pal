@@ -10,7 +10,7 @@ atualizado: 2026-12-20
 
 ## Resumo
 
-O Início vira um **painel de widgets** que mostra, num olhar, como está o dia de cada membro e da família: diário de alimentação, cardápio, treino do dia, treinos feitos na semana e objetivos. Cada widget é funcional: mostra o dado do módulo dono e leva à tela dele. Os widgets têm três formatos (**retangular**, **quadrado** e **circular**), com a arte da landing e o símbolo do app como referência visual. O painel cobre o dia vazio (família nova), o dia em andamento e o dia feito, e incentiva o uso constante com a **sequência de dias completos**. Origem: feedback INI-02 (`BL-INI-LAYOUT-01`) da primeira rodada de feedbacks, detalhado pelo responsável em 2026-12-20.
+O Início vira um **painel de widgets** que mostra, num olhar, como está o dia de cada membro e da família: no topo o resumo de calorias e macros de quem está usando; depois os widgets de hoje (diário, cardápio e treino), os de gamificação (dia completo e sequência) e os resumos da semana (cardápio da semana, treinos e objetivos). Abrange diário de alimentação, cardápio, treino do dia, treinos feitos na semana e objetivos. Cada widget é funcional: mostra o dado do módulo dono e leva à tela dele. Os widgets têm três formatos (**retangular**, **quadrado** e **circular**), com a arte da landing e o símbolo do app como referência visual. O painel cobre o dia vazio (família nova), o dia em andamento e o dia feito, e incentiva o uso constante com a **sequência de dias completos**. Origem: feedback INI-02 (`BL-INI-LAYOUT-01`) da primeira rodada de feedbacks, detalhado pelo responsável em 2026-12-20.
 
 ## Atores
 
@@ -30,6 +30,8 @@ Membro adulto. O dependente com conta vinculada continua com o Início do módul
 | RF-INI-PAINEL-008 | Sequência de dias completos | pedido do responsável em 2026-12-20 (gamificação); [sugestão INI-P-14] | proposto |
 | RF-INI-PAINEL-009 | Estados vazio, em andamento e feito | pedido do responsável em 2026-12-20 | proposto |
 | RF-INI-PAINEL-010 | Dados de todos os membros que o usuário pode ver | pedido do responsável em 2026-12-20; [sugestão INI-P-12] | proposto |
+| RF-INI-PAINEL-011 | Resumo do dia de quem está usando | pedido do responsável na revisão r09; `RF-ALI-DIARIO-014` | proposto |
+| RF-INI-PAINEL-012 | Widget Cardápio da semana | pedido do responsável na revisão r09; `RF-ALI-CARDAPIO-011` | proposto |
 
 ## Documentos
 

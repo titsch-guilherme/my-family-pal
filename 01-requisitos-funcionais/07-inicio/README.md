@@ -19,7 +19,7 @@ A partir da primeira rodada de feedbacks (INI-01 e INI-02, pedido do responsáve
 
 | Entra | Não entra (nesta fase) |
 |---|---|
-| Início do adulto: painel de widgets da família (diário, cardápio, treino do dia, semana de treinos, objetivos, sequência), saudação, guia por módulo da família nova, pilha de avisos que pedem ação, próxima refeição, próximo treino, atalho do assistente, atalhos escolhidos pelo membro, estados de carregamento, erro e sem conexão, layout por tamanho de tela | Início do dependente com conta vinculada, que continua no módulo 01 (`RF-IDF-MEMBRO-005`, tela InicioDependente aprovada) |
+| Início do adulto: resumo do dia de quem está usando, painel de widgets da família (diário, cardápio, treino do dia, dia completo, sequência, cardápio da semana, semana de treinos, objetivos), saudação, guia por módulo da família nova, pilha de avisos que pedem ação, próxima refeição, próximo treino, atalho do assistente, atalhos escolhidos pelo membro, estados de carregamento, erro e sem conexão, layout por tamanho de tela | Início do dependente com conta vinculada, que continua no módulo 01 (`RF-IDF-MEMBRO-005`, tela InicioDependente aprovada) |
 | | Escolher e ordenar os widgets (só os atalhos são personalizáveis) [sugestão INI-P-15] |
 | | Pontos, ranking ou comparação entre membros [sugestão INI-P-14] |
 | | Widgets na tela inicial do sistema (Android e iOS) [sugestão INI-P-17] |
@@ -39,7 +39,7 @@ A partir da primeira rodada de feedbacks (INI-01 e INI-02, pedido do responsáve
 |---|---|---|
 | [primeiros-passos](capacidades/primeiros-passos/README.md) | Próximos passos sugeridos para a família recém-criada; a partir de 2026-12-20, um guia por módulo (Família, Alimentação, Saúde) com o `SetupGuide` | `RF-INI-PASSOS-001` a `-004` |
 | [resumo-do-dia](capacidades/resumo-do-dia/README.md) | Saudação, pilha de avisos que pedem ação, próxima refeição, próximo treino, atalho do assistente, módulos em breve, estados e layout | `RF-INI-RESUMO-001` a `-008` |
-| [painel-da-familia](capacidades/painel-da-familia/README.md) | Widgets da família em três formatos (diário, cardápio, treino de hoje, semana de treinos, objetivos), dia completo, sequência e estados vazio, em andamento e feito | `RF-INI-PAINEL-001` a `-010` |
+| [painel-da-familia](capacidades/painel-da-familia/README.md) | Resumo do dia de quem está usando e widgets da família em três formatos (hoje: diário, cardápio e treino; gamificação: dia completo e sequência; semana: cardápio da semana, treinos e objetivos) e estados vazio, em andamento e feito | `RF-INI-PAINEL-001` a `-012` |
 | [atalhos](capacidades/atalhos/README.md) | Atalhos para destinos e seções escolhidos pelo membro, na mesma tela que ordena a navegação (APP-P-05) | `RF-INI-ATALHO-001` a `-003` |
 
 ## Estados e termos do módulo

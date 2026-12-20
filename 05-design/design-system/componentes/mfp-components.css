@@ -547,6 +547,7 @@ a.mfp-widget:hover, button.mfp-widget:hover { background-image: linear-gradient(
 .mfp-widget-list li { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 2px; border-radius: var(--mfp-radius-full); background: var(--mfp-bg-subtle); font: 400 12px/1.3 var(--mfp-font-sans); min-width: 0; }
 .mfp-widget-list__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .mfp-widget-list .mfp-avatar { --_size: 22px; font-size: 11px; }
+.mfp-widget--rect .mfp-widget-list__name { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
 .mfp-widget-list__state { color: var(--mfp-text-secondary); white-space: nowrap; }
 .mfp-widget-list__state--done { color: var(--mfp-success-fg); font-weight: 500; }
 
@@ -580,6 +581,14 @@ a.mfp-widget:hover, button.mfp-widget:hover { background-image: linear-gradient(
 .mfp-widget--streak.mfp-widget--off .mfp-widget__flame { color: var(--mfp-border-strong); }
 
 /* Comemoração do dia completo */
+/* Cardápio da semana (RF-INI-PAINEL-012): uma coluna por dia, um ponto por refeição do cardápio */
+.mfp-widget-plan { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.mfp-widget-plan__day { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; border-radius: var(--mfp-radius-md); font: 500 11px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-widget-plan__day--today { background: var(--mfp-bg-subtle); color: var(--mfp-text-primary); font-weight: 700; }
+.mfp-widget-plan__meals { display: grid; grid-template-columns: repeat(2, 8px); gap: 3px; }
+.mfp-widget-plan__meal { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--_ring, var(--mfp-color-salvia-500)); }
+.mfp-widget-plan__meal--logged { background: var(--_ring, var(--mfp-color-salvia-500)); }
+
 .mfp-widget-celebrate { display: flex; align-items: center; gap: var(--mfp-space-3); padding: var(--mfp-space-4); border-radius: var(--mfp-radius-2xl); background: var(--mfp-bg-brand); color: var(--mfp-text-on-brand); overflow: hidden; position: relative; }
 .mfp-widget-celebrate__title { margin: 0; font: 600 22px/1.15 var(--mfp-font-display); }
 .mfp-widget-celebrate__body { margin: 2px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); }

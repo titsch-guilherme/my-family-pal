@@ -3,10 +3,10 @@
   "titulo": "07-inicio",
   "sigla": "INI",
   "data": "2026-12-20",
-  "gerado_em": "2026-12-20T07:49:48",
-  "total_rf": 25,
+  "gerado_em": "2026-12-20T08:05:29",
+  "total_rf": 27,
   "prontos": 9,
-  "percentual": 36.0,
+  "percentual": 33.3,
   "rfs": [
     {
       "id": "RF-INI-ATALHO-001",
@@ -1207,7 +1207,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 1, Screenshot 2, E2E 1"
+          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 2, Screenshot 3, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1682,6 +1682,264 @@
         }
       ],
       "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-INI-PAINEL-011",
+      "titulo": "Resumo do dia de quem está usando",
+      "capacidade": "painel-da-familia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 3, Screenshot 3, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-PAINEL-013"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0042"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetFoodDiary, QRY-GetMemberMacroTargets"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-010"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "InicioPainel"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "InicioPainel (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "Widget (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 4,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-INI-PAINEL-012",
+      "titulo": "Widget Cardápio da semana",
+      "capacidade": "painel-da-familia",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `proposto`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "casos",
+          "rotulo": "Casos de teste com camada",
+          "status": "falha",
+          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 2, Screenshot 4, E2E 2"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-INI-PAINEL-014"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0042"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetFoodDiary, QRY-GetWeeklyMenu"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-USAB-010"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "InicioPainel"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "InicioPainel (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "Widget (em revisão)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 4,
       "avisos": 1,
       "pronto": false
     },
@@ -3251,6 +3509,8 @@
         "RF-INI-PAINEL-008",
         "RF-INI-PAINEL-009",
         "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
         "RF-INI-PASSOS-004",
         "RF-INI-RESUMO-001",
         "RF-INI-RESUMO-002",
@@ -3277,6 +3537,8 @@
         "RF-INI-PAINEL-008",
         "RF-INI-PAINEL-009",
         "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012",
         "RF-INI-PASSOS-004",
         "RF-INI-RESUMO-001",
         "RF-INI-RESUMO-002",
@@ -3302,7 +3564,9 @@
         "RF-INI-PAINEL-007",
         "RF-INI-PAINEL-008",
         "RF-INI-PAINEL-009",
-        "RF-INI-PAINEL-010"
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012"
       ],
       "ausente": false,
       "detalhes": [
@@ -3315,7 +3579,9 @@
         "PAINEL-007 `proposto`",
         "PAINEL-008 `proposto`",
         "PAINEL-009 `proposto`",
-        "PAINEL-010 `proposto`"
+        "PAINEL-010 `proposto`",
+        "PAINEL-011 `proposto`",
+        "PAINEL-012 `proposto`"
       ]
     },
     {
@@ -3333,7 +3599,9 @@
         "RF-INI-PAINEL-007",
         "RF-INI-PAINEL-008",
         "RF-INI-PAINEL-009",
-        "RF-INI-PAINEL-010"
+        "RF-INI-PAINEL-010",
+        "RF-INI-PAINEL-011",
+        "RF-INI-PAINEL-012"
       ],
       "ausente": false,
       "detalhes": []
@@ -3446,9 +3714,9 @@
       "invalidado": 6
     },
     "RF": {
-      "total": 25,
+      "total": 27,
       "aprovado": 14,
-      "em_revisao": 11,
+      "em_revisao": 13,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 14
@@ -3472,9 +3740,9 @@
       "invalidado": 1
     },
     "CT": {
-      "total": 25,
+      "total": 27,
       "aprovado": 14,
-      "em_revisao": 11,
+      "em_revisao": 13,
       "rascunho": 0,
       "rejeitado": 0,
       "rev_aprovado": 14
@@ -3488,12 +3756,12 @@
       "rev_aprovado": 1
     },
     "COMP": {
-      "total": 15,
-      "aprovado": 14,
+      "total": 16,
+      "aprovado": 15,
       "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 14
+      "rev_aprovado": 15
     },
     "ADR": {
       "total": 5,
@@ -3505,10 +3773,10 @@
     }
   },
   "falhas_por_check": {
-    "Requisito aprovado": 11,
-    "Casos de teste com camada": 11,
-    "Telas aprovadas": 16,
-    "Componentes aprovados": 16,
+    "Requisito aprovado": 13,
+    "Casos de teste com camada": 13,
+    "Telas aprovadas": 18,
+    "Componentes aprovados": 18,
     "Sem sugestão a confirmar": 4
   },
   "pqs_abertas": [
@@ -3684,6 +3952,7 @@
     "COMP:Button": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Card": "aprovado na rodada 2026-12-17-r27 de 01-identidade-e-familia",
     "COMP:Composer": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:EnergySummaryCompact": "aprovado na rodada 2026-12-12-r03 de 02-alimentacao",
     "COMP:IconButton": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:ListItem": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:NavigationRail": "aprovado na rodada 2026-12-17-r15 de 00-compartilhado",

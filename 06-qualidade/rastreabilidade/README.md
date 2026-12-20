@@ -642,6 +642,8 @@ Proposta da rodada r09 do 07 (INI-01 e INI-02). Se o painel precisa de uma consu
 | RF-INI-PAINEL-008 | Sequência | apps | QRY-GetFoodDiary, QRY-GetWorkoutPlan | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `feito`, `sequenciaZerada` | NI |
 | RF-INI-PAINEL-009 | Estados vazio, em andamento e feito | apps | — | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento`, `feito` | NI |
 | RF-INI-PAINEL-010 | Todos os membros visíveis | apps | QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento` | NI |
+| RF-INI-PAINEL-011 | Resumo do dia de quem está usando | apps | QRY-GetFoodDiary, QRY-GetMemberMacroTargets | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `feito` | NI |
+| RF-INI-PAINEL-012 | Widget Cardápio da semana | apps | QRY-GetWeeklyMenu, QRY-GetFoodDiary | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento` | NI |
 
 #### Resumo do dia (`resumo-do-dia`)
 

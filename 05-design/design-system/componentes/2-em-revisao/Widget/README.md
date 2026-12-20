@@ -27,15 +27,15 @@ retangular (2x1)                          quadrado (1x1)        circular (1x1)
 - Cabeçalho: ícone redondo na cor do módulo (`__icon`, `--alimentacao`, `--saude`, `--familia`) e título em sobretítulo (`__title`).
 - Corpo: valor em destaque (`__value`, fonte de exibição), rótulo (`__label`) e informação secundária (`__meta`); no circular, o corpo fica dentro do anel (`__ring`).
 - Anel (`__ring`): progresso em 0–100% por `--mfp-widget-value`, na cor do módulo ou do avatar (`--_ring-color`).
-- Peças do painel: membros com anel e avatar (`mfp-widget-members`), refeições do dia (`mfp-widget-meals`), lista curta por membro (`mfp-widget-list`), semana de 7 dias com um ponto por membro (`mfp-widget-week`), comemoração do dia completo (`mfp-widget-celebrate`).
+- Peças do painel: membros com anel e avatar (`mfp-widget-members`), refeições do dia (`mfp-widget-meals`), lista curta por membro (`mfp-widget-list`), semana de 7 dias com um ponto por membro (`mfp-widget-week`), cardápio da semana com um ponto por refeição, cheio quando registrada e vazado quando planejada (`mfp-widget-plan`), nomes na lista curta só no retangular, comemoração do dia completo (`mfp-widget-celebrate`).
 
 ## Formatos
 
 | Formato | Classe | Células | Usado em |
 |---|---|---|---|
-| Retangular | `mfp-widget--rect` | 2 colunas, 1 linha | Diário da família, Cardápio de hoje |
-| Quadrado | `mfp-widget--square` | 1 coluna, proporção 1:1 | Treino de hoje, Semana de treinos |
-| Circular | `mfp-widget--circle` | 1 coluna, proporção 1:1, conteúdo no anel | Sequência, Objetivos |
+| Retangular | `mfp-widget--rect` | 2 colunas, 1 linha | Diário da família, Cardápio de hoje, Treino de hoje, Cardápio da semana |
+| Quadrado | `mfp-widget--square` | 1 coluna, proporção 1:1 | Semana de treinos |
+| Circular | `mfp-widget--circle` | 1 coluna, proporção 1:1, conteúdo no anel | Dia completo, Sequência, Objetivos |
 
 Grade (`mfp-widget-area` > `mfp-widget-grid`, por container query na largura da área): 2 colunas abaixo de 600 px, 4 de 600 a 899 px e 6 de 900 px em diante; o circular tem no máximo 220 px (`RN-INI-PAINEL-001`). `grid-auto-flow: dense` deixa dois quadrados ou dois circulares lado a lado no celular.
 
