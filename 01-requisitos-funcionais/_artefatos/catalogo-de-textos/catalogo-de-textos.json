@@ -14961,6 +14961,33 @@
       ],
       "nota": "RN-SAU-TREINO-007: confirmação simples; as sessões ficam."
     },
+    "workouts.aboutDuration": {
+      "en-US": "about {duration}",
+      "pt-BR": "cerca de {duration}",
+      "parametros": [
+        "duration"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Duração estimada de um treino livre (\"cerca de 20 min\"); RF-SAU-TREINO-018."
+    },
+    "workouts.createWorkoutPlan": {
+      "en-US": "Create workout plan",
+      "pt-BR": "Criar plano de treino",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Ação do estado sem plano (RF-SAU-TREINO-018 C02)."
+    },
+    "workouts.notDoneYet": {
+      "en-US": "not done yet",
+      "pt-BR": "ainda não feito",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Treino livre que ainda não teve sessão (tela de planos, RF-SAU-TREINO-018)."
+    },
     "workouts.removeFromPlan": {
       "en-US": "Take out of the plan",
       "pt-BR": "Tirar do plano",

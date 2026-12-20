@@ -29,7 +29,7 @@ export function planSummaryText(p: PlanSummary): string {
 const savedDate = (iso: string): string => new Intl.DateTimeFormat(uiLocale(), { day: 'numeric', month: 'short' }).format(new Date(iso));
 
 /** "8 exercícios · cerca de 1 h 05 · ontem". */
-export const freeWorkoutMeta = (w: FreeWorkout, today: string): string => dot(exercisesText(w.exerciseCount), duration(w.estimatedMinutes), lastDone(w.lastSessionAt, today));
+export const freeWorkoutMeta = (w: FreeWorkout, today: string): string => dot(exercisesText(w.exerciseCount), t.workouts.aboutDuration(duration(w.estimatedMinutes)), lastDone(w.lastSessionAt, today) ?? t.workouts.notDoneYet);
 
 /** The prototype states of this page (fake adapters only): the sheet or dialog each one opens. */
 const PROTO_OPEN: Readonly<Record<string, { readonly overlay: NonNullable<Overlay>['kind']; readonly plan: string }>> = {
@@ -237,6 +237,9 @@ export function PlansPage() {
   );
 }
 
+/** The workouts done last come first; the ones never done after them, in their order. */
+const recentFirst = (a: FreeWorkout, b: FreeWorkout): number => (b.lastSessionAt ?? '').localeCompare(a.lastSessionAt ?? '');
+
 /** Treinos livres: the member's workouts outside the active plan (RF-SAU-TREINO-017, -018). */
 export function FreeWorkouts(props: { readonly household: Household; readonly member: Member; readonly workouts: ReadonlyArray<FreeWorkout>; readonly today: string; readonly hint?: boolean; readonly children?: ReactNode }) {
   const keep = memberParam(props.household, props.member);
@@ -249,7 +252,7 @@ export function FreeWorkouts(props: { readonly household: Household; readonly me
       {props.hint ? <p className="tp-block__hint">{t.workouts.freeWorkoutsHint}</p> : null}
       {props.workouts.length ? (
         <ul className="mfp-list" aria-labelledby="tp-free-title">
-          {props.workouts.map((w) => (
+          {[...props.workouts].sort(recentFirst).map((w) => (
             <li key={w.workoutId}>
               <Link to={withParams(ROOT, { ...keep, workout: w.workoutId })} className={listItemClass(false, 'mfp-list-item--interactive')}>
                 <ListItemContent leading={<ListItemIcon><DumbbellIcon /></ListItemIcon>} title={w.name} meta={freeWorkoutMeta(w, props.today)} />

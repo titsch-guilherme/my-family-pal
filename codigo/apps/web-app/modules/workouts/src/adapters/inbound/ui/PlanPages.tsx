@@ -432,7 +432,7 @@ export function PlanPage() {
                     actions={
                       <>
                         <button type="button" className="mfp-button mfp-button--primary" onClick={() => setOverlay({ kind: 'createPlan' })}>
-                          {t.workouts.createPlan}
+                          {t.workouts.createWorkoutPlan}
                         </button>
                         <Link to={plansHref} className="mfp-button mfp-button--outline">
                           {t.workouts.choosePlan}
