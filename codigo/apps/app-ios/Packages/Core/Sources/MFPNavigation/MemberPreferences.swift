@@ -164,6 +164,26 @@ public struct PreferencesUpdate: Codable, Equatable, Sendable {
                                  language: later.language ?? language, units: later.units ?? units,
                                  notices: notices)
     }
+
+    /// What of this update the service's read does not show yet: each field (and notice) newer than in `remote`;
+    /// `nil` when the read shows all of it.
+    func notYetRead(in remote: MemberPreferences) -> PreferencesUpdate? {
+        func ahead<T>(_ mine: Timed<T>?, _ theirs: Timed<T>?) -> Timed<T>? {
+            guard let mine else { return nil }
+            guard let theirs else { return mine }
+            return millis(theirs.updatedAt) < millis(mine.updatedAt) ? mine : nil
+        }
+        let left = notices.filter { n in
+            let there = remote.dismissedNotices.first { $0.key == n.key }
+            return n.dismissed ? there.map { millis($0.dismissedAt) < millis(n.updatedAt) } ?? true
+                               : there.map { millis($0.dismissedAt) < millis(n.updatedAt) } ?? false
+        }
+        let rest = PreferencesUpdate(navigationOrder: ahead(navigationOrder, remote.navigationOrder),
+                                     homeShortcuts: ahead(homeShortcuts, remote.homeShortcuts),
+                                     firstStepsDismissed: ahead(firstStepsDismissed, remote.firstStepsDismissed),
+                                     language: ahead(language, remote.language), units: ahead(units, remote.units), notices: left)
+        return rest == PreferencesUpdate() ? nil : rest
+    }
 }
 
 /// Where the preferences live (QRY-GetMyPreferences / CMD-UpdateMyPreferences).
@@ -172,7 +192,8 @@ public protocol PreferencesBackend: Sendable {
     func save(_ update: PreferencesUpdate) async throws
 }
 
-/// Where a member's unsent changes wait on the device (one entry per member; `nil` clears it).
+/// Where a member's unsent changes wait on the device (one entry per member; `nil` clears it). The changes the service
+/// accepted and its read does not show yet use the entry `MemberPreferencesStore.sentEntry(member)`.
 public protocol PendingPreferencesStorage: Sendable {
     func read(member: String) -> Data?
     func write(member: String, _ value: Data?)
@@ -219,6 +240,9 @@ public final class MemberPreferencesStore {
     @ObservationIgnored private var backend: (any PreferencesBackend)?
     @ObservationIgnored private var queued: PreferencesUpdate?
     @ObservationIgnored private var sending: PreferencesUpdate?
+    /// Changes the service accepted and its read has not shown yet: the read model follows the command a moment later
+    /// (CQRS), so opening the app right after would show the old order (RF-APP-NAV-010 C01). Kept on the device.
+    @ObservationIgnored private var sent: PreferencesUpdate?
     @ObservationIgnored private var flushing = false
     /// One per session: the backend can be the same instance for every account, so a reply compares this instead.
     @ObservationIgnored private var generation = 0
@@ -239,7 +263,10 @@ public final class MemberPreferencesStore {
     /// changes that closing the app interrupted show at once and are sent again; signing out clears them from the device.
     @discardableResult
     public func configure(_ backend: (any PreferencesBackend)?, member: String?) -> Task<Void, Never> {
-        if backend == nil, let previous = self.member { storage?.write(member: previous, nil) }
+        if backend == nil, let previous = self.member {
+            storage?.write(member: previous, nil)
+            storage?.write(member: Self.sentEntry(previous), nil)
+        }
         cancelRetry()
         retryDelay = .zero
         generation += 1
@@ -247,8 +274,10 @@ public final class MemberPreferencesStore {
         self.member = backend == nil ? nil : member
         sending = nil
         flushing = false
-        queued = readPending()
-        preferences = queued.map { MemberPreferences().applying($0) } ?? MemberPreferences()
+        queued = read(member)
+        sent = member.flatMap { read(Self.sentEntry($0)) }
+        let accepted = sent.map { MemberPreferences().applying($0) } ?? MemberPreferences()
+        preferences = queued.map { accepted.applying($0) } ?? accepted
         pending = queued != nil
         loaded = false
         guard backend != nil else { return Task {} }
@@ -291,6 +320,11 @@ public final class MemberPreferencesStore {
         guard let source = backend else { return }
         let session = generation
         guard let remote = try? await source.load(), session == generation else { return }
+        // What the service accepted stays until its read shows it.
+        if let accepted = sent {
+            sent = accepted.notYetRead(in: remote)
+            persistSent()
+        }
         var merged = remote.applying(preferences.asUpdate)
         for local in [sending, queued].compactMap({ $0 }) { merged = merged.applying(local) }
         preferences = merged
@@ -327,6 +361,8 @@ public final class MemberPreferencesStore {
             guard session == generation else { return }
             sending = nil
             retryDelay = .zero
+            sent = sent.map { $0.plus(update) } ?? update
+            persistSent()
             persist()
         }
         guard session == generation else { return }
@@ -352,9 +388,17 @@ public final class MemberPreferencesStore {
         retryTask = nil
     }
 
-    private func readPending() -> PreferencesUpdate? {
-        guard let member, let data = storage?.read(member: member) else { return nil }
+    /// The storage entry of the accepted changes the service's read has not shown yet.
+    public static func sentEntry(_ member: String) -> String { "sent.\(member)" }
+
+    private func read(_ entry: String?) -> PreferencesUpdate? {
+        guard let entry, let data = storage?.read(member: entry) else { return nil }
         return try? JSONDecoder().decode(PreferencesUpdate.self, from: data)
+    }
+
+    private func persistSent() {
+        guard let member, let storage else { return }
+        storage.write(member: Self.sentEntry(member), sent.flatMap { try? JSONEncoder().encode($0) })
     }
 
     /// Writes what this member still has to send (the update on its way and the queued one), or clears it.
