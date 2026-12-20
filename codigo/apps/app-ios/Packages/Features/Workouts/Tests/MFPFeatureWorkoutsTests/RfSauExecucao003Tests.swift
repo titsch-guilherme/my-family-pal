@@ -77,4 +77,28 @@ import Testing
         while let last = m.session?.current?.removableSet { m.removeSet(last) }
         #expect(m.session?.current?.sets.count == 1)
     }
+
+    @Test("[RF-SAU-EXECUCAO-003] C03 O treino não muda sozinho na tela")
+    @MainActor func workoutUnchangedScreen() async throws {
+        let w = await World()
+        let original = await w.workout("w-pull1")
+        let f = WorkoutsFlow(memberId: World.g)
+        f.stack = [.session]
+        f.session = try await w.start("w-pull1")
+        let m = SessionModel(useCases: w.uc, flow: f)
+        m.syncFields()
+        // Uma série a mais no primeiro exercício e uma a menos no segundo, só na sessão.
+        m.addSet()
+        m.go(to: 1)
+        let r = try #require(m.session?.current?.removableSet)
+        m.removeSet(r)
+        m.go(to: 0)
+        m.logCurrentSet()
+        m.finish()
+        // Salvar sem marcar "Atualizar o treino com essas mudanças" deixa o treino como era.
+        let summary = SummaryModel(useCases: w.uc, flow: f)
+        #expect(summary.updateWorkout == false)
+        #expect(await summary.save())
+        #expect(await w.workout("w-pull1").items == original.items)
+    }
 }

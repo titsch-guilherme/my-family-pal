@@ -111,3 +111,43 @@ extension RfSauExecucao007ScreenTests {
         #expect(s.exercises.allSatisfy(\.isComplete) && s.rest == nil && s.endedAt != nil)
     }
 }
+
+extension RfSauExecucao007ScreenTests {
+    @MainActor func summaryScreen(_ log: (SessionModel, WorkoutsFlow) -> Void) async throws -> (SummaryModel, SessionSummary) {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.g)
+        f.stack = [.session]
+        f.session = try await w.start("w-pull1")
+        let m = SessionModel(useCases: w.uc, flow: f)
+        log(m, f)
+        m.finish()
+        let summary = SummaryModel(useCases: w.uc, flow: f)
+        return (summary, try #require(summary.summary))
+    }
+
+    @Test("[RF-SAU-EXECUCAO-007] C02 Recordes em destaque na tela")
+    @MainActor func recordsScreen() async throws {
+        let (_, s) = try await summaryScreen { m, f in
+            m.go(to: f.session!.index(of: "dumbbell-pullover"))
+            m.logCurrentSet(LoggedSet(loadKg: 15, reps: 12))
+            m.skipRest()
+            m.go(to: f.session!.index(of: "barbell-curl"))
+            m.logCurrentSet(LoggedSet(loadKg: 27.5, reps: 10))
+        }
+        // O resumo conta os dois recordes e marca as duas séries.
+        #expect(s.records == 2)
+        #expect(s.exercises.flatMap(\.rows).filter(\.set.record).count == 2)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-007] C04 Volume com halteres na tela")
+    @MainActor func dumbbellVolumeScreen() async throws {
+        let (_, s) = try await summaryScreen { m, f in
+            m.go(to: f.session!.index(of: "dumbbell-pullover"))
+            for _ in 0..<3 { m.logCurrentSet(LoggedSet(loadKg: 14, reps: 12)); m.skipRest() }
+        }
+        // Só o pullover foi feito: halter em par conta as duas mãos, 3 × 12 × 14 × 2.
+        #expect(s.exercises.map(\.exercise.exercise.id) == ["dumbbell-pullover"])
+        #expect(s.volumeKg == 1_008)
+    }
+}
+
