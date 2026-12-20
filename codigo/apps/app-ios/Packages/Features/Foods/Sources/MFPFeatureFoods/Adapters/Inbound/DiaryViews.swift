@@ -581,12 +581,13 @@ private func partialNote(_ sums: [NutrientSum]) -> String? {
 /// A detail page over the day of the diary: shows `content` once the day is there.
 private struct DiaryDetailPage<Content: View>: View {
     let title: String
+    var large = false
     let model: DiaryModel
     let onBack: () -> Void
     @ViewBuilder let content: (DiaryModel.Day, FoodDiary) -> Content
 
     var body: some View {
-        FoodsPage(title: title, onBack: onBack) {
+        FoodsPage(title: title, large: large, onBack: onBack) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError { Task { await model.retry() } }
@@ -609,49 +610,75 @@ struct MealDetailView: View {
     let onNavigate: (FoodsScreen) -> Void
 
     var body: some View {
-        DiaryDetailPage(title: DiaryFmt.mealName(meal), model: model, onBack: onBack) { day, diary in
+        DiaryDetailPage(title: DiaryFmt.mealName(meal), large: true, model: model, onBack: onBack) { day, diary in
             let entries = diary.entries(of: meal)
             let summary = diary.meals.first { $0.meal == meal }
             let sum = totalOf(entries)
             let split = FoodRules.calorieSplit(sum)
             let sums = sumNutrients(entries)
-            Panel {
-                Note(T.diaryMealTotal)
-                HStack {
-                    HStack(alignment: .lastTextBaseline, spacing: 4) {
-                        Text(DiaryFmt.kcal(sum.kcal)).font(MfpFont.sans(34, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                        Text("kcal").font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
+            // Total and split on the left; from the expanded size the items, the nutrients and "Adicionar à refeição" on
+            // the right (prototype Diario `refeicao`, `sx-split`).
+            DiarySplit {
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    // "Café da manhã · hoje", the total, the range with the status and how much of it (prototype Diario `refeicao`).
+                    Panel {
+                        Note("\(DiaryFmt.mealName(meal)) · \(Fmt.lower(DiaryFmt.dayTitle(day.date, today: day.today).0))")
+                        HStack(alignment: .lastTextBaseline, spacing: 4) {
+                            Text(DiaryFmt.kcal(sum.kcal)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                            Text("kcal").font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
+                        }
+                        if summary?.range != nil || summary?.status != nil {
+                            HStack {
+                                if let r = summary?.range { Note(T.diaryRecommendedRange(DiaryFmt.kcal(r.minKcal), DiaryFmt.kcal(r.maxKcal))) }
+                                Spacer(minLength: MfpSpace.s2)
+                                if let s = summary?.status { MfpBadge(statusText(s), tone: s == .within ? .success : .neutral) }
+                            }
+                        }
+                        if let r = summary?.range, r.maxKcal > 0 {
+                            MfpProgressBar(T.diaryMealTotal, value: min(1, sum.kcal / r.maxKcal), showLabel: false)
+                        }
                     }
-                    Spacer(minLength: MfpSpace.s2)
-                    if let s = summary?.status { MfpBadge(statusText(s), tone: s == .within ? .success : .neutral) }
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel(T.diaryMealTotal)
+                    if split.any {
+                        Panel {
+                            PanelHeading(T.diaryCalorieSplit)
+                            MfpMacroSplit([
+                                MfpMacroSplitRow(.carbs, label: T.nutritionCarbs, percent: split.carbs, percentText: Fmt.percent(split.carbs), amount: "\(Fmt.grams(sum.carbsG)) g"),
+                                MfpMacroSplitRow(.protein, label: T.nutritionProtein, percent: split.protein, percentText: Fmt.percent(split.protein), amount: "\(Fmt.grams(sum.proteinG)) g"),
+                                MfpMacroSplitRow(.fat, label: T.nutritionFat, percent: split.fat, percentText: Fmt.percent(split.fat), amount: "\(Fmt.grams(sum.fatG)) g"),
+                            ], label: T.nutritionSplitLabel(String(split.carbs), String(split.protein), String(split.fat)))
+                        }
+                    }
                 }
-                if let r = summary?.range { Note(T.diaryRecommendedRange(DiaryFmt.kcal(r.minKcal), DiaryFmt.kcal(r.maxKcal))) }
-            }
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel(T.diaryMealTotal)
-            if split.any {
-                Panel {
-                    PanelHeading(T.diaryCalorieSplit)
-                    MfpMacroSplit([
-                        MfpMacroSplitRow(.carbs, label: T.nutritionCarbs, percent: split.carbs, percentText: Fmt.percent(split.carbs), amount: "\(Fmt.grams(sum.carbsG)) g"),
-                        MfpMacroSplitRow(.protein, label: T.nutritionProtein, percent: split.protein, percentText: Fmt.percent(split.protein), amount: "\(Fmt.grams(sum.proteinG)) g"),
-                        MfpMacroSplitRow(.fat, label: T.nutritionFat, percent: split.fat, percentText: Fmt.percent(split.fat), amount: "\(Fmt.grams(sum.fatG)) g"),
-                    ], label: T.nutritionSplitLabel(String(split.carbs), String(split.protein), String(split.fat)))
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    // The items as in the day's meal: name and measure, the calories on the right.
+                    Panel {
+                        PanelHeading(T.diaryItems)
+                        VStack(spacing: 0) {
+                            ForEach(entries) { e in
+                                HStack(spacing: MfpSpace.s3) {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(e.name).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textPrimary)
+                                        let meta = DiaryFmt.entryMeta(e)
+                                        if !meta.isEmpty { Text(meta).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary) }
+                                    }
+                                    Spacer(minLength: MfpSpace.s2)
+                                    Text("\(DiaryFmt.kcal(e.values.kcal)) kcal").font(MfpFont.sans(15, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                                }
+                                .padding(.horizontal, MfpSpace.s4).padding(.vertical, 6)
+                                .accessibilityElement(children: .combine)
+                            }
+                        }
+                    }
+                    Panel {
+                        PanelHeading(T.diaryMealNutrients)
+                        MfpNutritionFacts(nutrientRows(sums, sum), note: partialNote(sums))
+                    }
+                    if day.canLog {
+                        MfpButton(T.diaryAddToMeal, variant: .secondary) { onNavigate(.add(meal: meal)) }
+                    }
                 }
-            }
-            GroupHeading(T.diaryItems)
-            VStack(spacing: MfpSpace.s2) {
-                ForEach(entries) { e in
-                    MfpFoodItem(e.name, meta: [DiaryFmt.entryMeta(e), "\(DiaryFmt.kcal(e.values.kcal)) kcal"].filter { !$0.isEmpty }.joined(separator: " · "),
-                                macros: foodMacros(e.values))
-                }
-            }
-            if day.canLog {
-                MfpButton(T.diaryAddToMeal, variant: .outline) { onNavigate(.add(meal: meal)) }
-            }
-            Panel {
-                PanelHeading(T.diaryMealNutrients)
-                MfpNutritionFacts(nutrientRows(sums, sum), note: partialNote(sums))
             }
         }
     }
