@@ -14,7 +14,7 @@ atualizado: 2026-12-12
 
 **Como** membro adulto, **quero** buscar um alimento digitando o nome, **para** usá-lo em uma receita ou conferir seus valores.
 
-- Origem: pedido (iteração 1), protótipo `Alimento.dc.html` ("Buscar pelo nome"). Regras: `RN-ALI-ALIMENTO-007`. Fluxo: `FL-ALI-ALIMENTO-03`.
+- Origem: pedido (iteração 1), protótipo `Alimento.dc.html` ("Buscar pelo nome"); favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742, `DIV-321`). Regras: `RN-ALI-ALIMENTO-007`. Fluxo: `FL-ALI-ALIMENTO-03`.
 
 ```gherkin
 Cenário: Busca encontra itens do catálogo base e da família
@@ -31,6 +31,11 @@ Cenário: Busca sem resultado
 Cenário: Busca curta demais
   Quando o usuário digita só 1 caractere
   Então a busca não é executada
+
+Cenário: Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)
+  Dado que "Iogurte natural integral" é favorito de "Marina"
+  Quando ela busca por "iogurte" no Adicionar alimento do diário
+  Então, em cada grupo da lista, os favoritos dela aparecem antes dos outros itens
 ```
 
 **Casos de teste**
@@ -40,6 +45,7 @@ Cenário: Busca curta demais
 | C01 Busca encontra itens do catálogo base e da família | ali | — | and, ios, web | and, ios, web |
 | C02 Busca sem resultado | — | — | and, ios, web | and, ios, web |
 | C03 Busca curta demais | ali | — | — | and, ios, web |
+| C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-ALIMENTO-002 — Buscar alimento por código de barras
 

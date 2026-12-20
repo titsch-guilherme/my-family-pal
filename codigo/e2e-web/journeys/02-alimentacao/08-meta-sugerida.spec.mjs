@@ -6,12 +6,9 @@
 // recalculated, and opens the target of his dependent Lia. Nothing is mocked or intercepted.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
-//   RF-ALI-MACRO-010   · C01 Perder peso; C04 Gasto em repouso informado; C05 Ritmos aceitos; C06 Manter o peso;
+//   RF-ALI-MACRO-010   · C01 Perder peso; C02 Cria o objetivo; C03 Com objetivo de peso; C04 Gasto em repouso informado; C05 Ritmos aceitos; C06 Manter o peso;
 //                        C07 Piso de segurança; C08 Falta altura, sexo ou idade; C09 Dependente
-//   RF-ALI-MACRO-012   · C02 Meta manual
-// Out of this list: MACRO-010 C02, because the weight goal that "Usar esta meta" creates is named "68 kg" and not
-// "Chegar a 68 kg" (DIV-231); C03, because the calculation over an existing weight goal does not show its target
-// (DIV-232); and MACRO-012 C01, because the warning of a stale suggestion takes more than a minute to show up (DIV-233).
+//   RF-ALI-MACRO-012   · C01 Peso mudou; C02 Meta manual
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
@@ -116,8 +113,8 @@ test('[RF-ALI-MACRO-010][RF-ALI-MACRO-012] 08 meta sugerida', async ({ page, env
     await expect(target(page)).toContainText(/Sugerida em \d+ \S+ a partir do objetivo “Chegar a 68 kg”\./);
     await nav(page).getByRole('link', { name: 'Saúde' }).click();
     await sections(page).getByRole('link', { name: 'Objetivos' }).click();
-    // The goal is named "68 kg", not "Chegar a 68 kg" (DIV-231): MACRO-010 C02 stays out.
-    await expect(page.getByRole('progressbar', { name: /68 kg: 0% concluído$/ })).toBeVisible(SETTLED);
+    // "O objetivo de peso 'Chegar a 68 kg' é criado no módulo Saúde" (MACRO-010 C02).
+    await expect(page.getByRole('progressbar', { name: 'Chegar a 68 kg: 0% concluído' })).toBeVisible(SETTLED);
   });
 
   await test.step('com o objetivo de peso, a conta já traz Perder peso e pede só o ritmo e o nível de atividade', async () => {
@@ -129,7 +126,8 @@ test('[RF-ALI-MACRO-010][RF-ALI-MACRO-012] 08 meta sugerida', async ({ page, env
     await expect(field(page, 'Altura (cm)')).toHaveCount(0);
     await expect(page.getByRole('combobox', { name: 'Ritmo por semana' })).toBeVisible();
     await expect(page.getByRole('combobox', { name: 'Nível de atividade' })).toBeVisible();
-    // The 68 kg target of the goal is not on the screen (DIV-232): MACRO-010 C03 stays out.
+    // "O app já traz 'Perder peso' e o alvo de 68 kg" (MACRO-010 C03).
+    await expect(main(page)).toContainText('Seu objetivo de peso: “Chegar a 68 kg”.');
   });
 
   await test.step('piso de segurança: sedentária, a 1% por semana a conta fica abaixo do piso; o app sugere o piso, explica e indica um ritmo menor (MACRO-010 C07)', async () => {
@@ -146,8 +144,8 @@ test('[RF-ALI-MACRO-010][RF-ALI-MACRO-012] 08 meta sugerida', async ({ page, env
     await recordWeight(page, 70);
     await openTargets(page);
     await expect(target(page)).toContainText('1.800kcal');
-    // The warning that the suggestion used 72 kg only shows up more than a minute after the new record (DIV-233):
-    // MACRO-012 C01 stays out.
+    // "A tela de metas avisa que a meta sugerida usou o peso de 72 kg" (MACRO-012 C01).
+    await expect(main(page)).toContainText(/Sua meta sugerida usou o peso de .+ \(72 kg\)\. Hoje o registro é 70 kg\. Quer recalcular\?/);
   });
 });
 

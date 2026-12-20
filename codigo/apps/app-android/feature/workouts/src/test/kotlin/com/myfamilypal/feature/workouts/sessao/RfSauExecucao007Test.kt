@@ -11,9 +11,12 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.junit.Rule
+import com.myfamilypal.feature.workouts.PortugueseRule
 
 /** RF-SAU-EXECUCAO-007: the summary (ResumoTreino · resumo, incompleto). */
 class RfSauExecucao007Test {
+    @get:Rule val portuguese = PortugueseRule()
     @Test
     fun `(RF-SAU-EXECUCAO-007) C01 Resumo`() = runTest {
         val w = SessionWorld()

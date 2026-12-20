@@ -32,9 +32,9 @@
       "locale": "pt-BR",
       "source": "dumbbell-pullover",
       "expected": [
-        "bent-arm-barbell-pullover",
-        "straight-arm-dumbbell-pullover",
-        "wide-grip-decline-barbell-pullover"
+        "dumbbell-push-up-to-renegade-row",
+        "stability-ball-plate-pullover",
+        "bent-arm-barbell-pullover"
       ]
     },
     {

@@ -7158,6 +7158,17 @@
         "web:foods"
       ]
     },
+    "targets.fromWeightGoal": {
+      "en-US": "Your weight goal: “{goal}”.",
+      "pt-BR": "Seu objetivo de peso: “{goal}”.",
+      "parametros": [
+        "goal"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Calcular meta com o objetivo de peso ativo (RF-ALI-MACRO-010 C03, DIV-232): mostra o alvo que veio da saúde; goal como em goals.defaultNameReach."
+    },
     "targets.definedByPercentSuggested": {
       "en-US": "Set by calories and %. Suggested on {date} from the goal “{goal}”.",
       "pt-BR": "Definida por calorias e %. Sugerida em {date} a partir do objetivo “{goal}”.",
@@ -12906,6 +12917,16 @@
         "web:workouts"
       ],
       "nota": "Carga de exercício com halteres em par: o valor é de cada halter (RN-SAU-EXERCICIO-002)."
+    },
+    "health.perSide": {
+      "en-US": "per side",
+      "pt-BR": "por lado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Rótulo do exercício unilateral (perSide no catálogo de exercícios), no fim da linha da biblioteca: \"Costas · bíceps · halter único · por lado\" (RN-SAU-EXERCICIO-002, FB-EXR-03)."
     },
     "health.perDumbbellValue": {
       "en-US": "{value} per dumbbell",

@@ -1590,7 +1590,8 @@
       "cenario": "C01",
       "titulo": "Lista",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",
@@ -1683,7 +1684,8 @@
       "cenario": "C02",
       "titulo": "Medida corporal",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-002",
@@ -1820,7 +1822,8 @@
       "cenario": "C03",
       "titulo": "Prazo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-003",
@@ -1889,7 +1892,8 @@
       "cenario": "C01",
       "titulo": "Alvo atingido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-005",
@@ -1935,7 +1939,8 @@
       "cenario": "C03",
       "titulo": "Reativar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-objetivos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-005",
@@ -2004,7 +2009,8 @@
       "cenario": "C01",
       "titulo": "Responsável cria o objetivo",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-007",
@@ -2027,7 +2033,8 @@
       "cenario": "C02",
       "titulo": "Aviso de saúde",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-OBJETIVO-007",
@@ -2071,7 +2078,8 @@
       "cenario": "C01",
       "titulo": "Registro válido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2094,7 +2102,8 @@
       "cenario": "C02",
       "titulo": "Data futura",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2229,7 +2238,8 @@
       "cenario": "C03",
       "titulo": "Poucos dados",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-ciclo-de-vida-dos-objetivos"
     },
     {
       "rf": "RF-SAU-PROGRESSO-002",
@@ -2487,14 +2497,16 @@
       "cenario": "C01",
       "titulo": "Avaliação de 3 dobras",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
       "cenario": "C01",
       "titulo": "Avaliação de 3 dobras",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2509,14 +2521,16 @@
       "cenario": "C02",
       "titulo": "Avaliação de 7 dobras",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
       "cenario": "C02",
       "titulo": "Avaliação de 7 dobras",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2531,14 +2545,16 @@
       "cenario": "C03",
       "titulo": "Circunferências",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
       "cenario": "C03",
       "titulo": "Circunferências",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2553,7 +2569,8 @@
       "cenario": "C04",
       "titulo": "Protocolo incompleto",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2575,14 +2592,16 @@
       "cenario": "C05",
       "titulo": "Medida fora do limite",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
       "cenario": "C05",
       "titulo": "Medida fora do limite",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2597,14 +2616,16 @@
       "cenario": "C06",
       "titulo": "Conta para os objetivos",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
       "cenario": "C06",
       "titulo": "Conta para os objetivos",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -2619,14 +2640,16 @@
       "cenario": "C01",
       "titulo": "Estimativa a partir de 3 dobras",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
       "cenario": "C01",
       "titulo": "Estimativa a partir de 3 dobras",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
@@ -2641,14 +2664,16 @@
       "cenario": "C02",
       "titulo": "Falta sexo ou data de nascimento",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
       "cenario": "C02",
       "titulo": "Falta sexo ou data de nascimento",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
@@ -2663,14 +2688,16 @@
       "cenario": "C03",
       "titulo": "Perfil de saúde já preenchido",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
       "cenario": "C03",
       "titulo": "Perfil de saúde já preenchido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
@@ -2685,7 +2712,8 @@
       "cenario": "C04",
       "titulo": "Dependente",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
@@ -2707,14 +2735,16 @@
       "cenario": "C05",
       "titulo": "Sempre estimado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
       "cenario": "C05",
       "titulo": "Sempre estimado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-avaliacao-corporal"
     },
     {
       "rf": "RF-SAU-PROGRESSO-008",
@@ -3655,5 +3685,5 @@
       "situacao": "a-cobrir"
     }
   ],
-  "atualizado": "2026-12-18"
+  "atualizado": "2026-12-19"
 }

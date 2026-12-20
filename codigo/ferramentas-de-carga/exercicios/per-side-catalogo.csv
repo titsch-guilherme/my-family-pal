@@ -1,0 +1,1415 @@
+id,nome_pt_br,nome_en_us,equipamento,origem,unilateral,per_side
+barbell-bench-press,Supino reto com barra,Barbell bench press,barbell,catálogo,não,não
+incline-dumbbell-press,Supino inclinado com halteres,Incline dumbbell press,dumbbell_pair,catálogo,não,não
+push-up,Flexão de braços,Push-up,bodyweight,catálogo,não,não
+cable-crossover,Crucifixo no cabo,Cable crossover,cable,catálogo,não,não
+dumbbell-fly,Crucifixo com halteres,Dumbbell fly,dumbbell_pair,catálogo,não,não
+pull-up,Barra fixa,Pull-up,bodyweight,catálogo,não,não
+lat-pulldown,Puxada na polia,Lat pulldown,cable,catálogo,não,não
+barbell-bent-over-row,Remada curvada com barra,Barbell bent-over row,barbell,catálogo,não,não
+one-arm-dumbbell-row,Remada unilateral com halter,One-arm dumbbell row,dumbbell_single,catálogo,sim,sim
+dumbbell-pullover,Pullover com halter,Dumbbell pullover,dumbbell_pair,catálogo,não,não
+seated-cable-row,Remada baixa no cabo,Seated cable row,cable,catálogo,não,não
+deadlift,Levantamento terra,Deadlift,barbell,catálogo,não,não
+overhead-press,Desenvolvimento com barra,Overhead press,barbell,catálogo,não,não
+seated-dumbbell-shoulder-press,Desenvolvimento com halteres,Seated dumbbell shoulder press,dumbbell_pair,catálogo,não,não
+lateral-raise,Elevação lateral,Lateral raise,dumbbell_pair,catálogo,não,não
+face-pull,Face pull,Face pull,cable,catálogo,não,não
+dumbbell-shrug,Encolhimento com halteres,Dumbbell shrug,dumbbell_pair,catálogo,não,não
+barbell-curl,Rosca direta,Barbell curl,barbell,catálogo,não,não
+hammer-curl,Rosca martelo,Hammer curl,dumbbell_pair,catálogo,não,não
+dumbbell-curl,Rosca alternada com halteres,Alternating dumbbell curl,dumbbell_pair,catálogo,sim,sim
+triceps-rope-pushdown,Tríceps corda,Triceps rope pushdown,cable,catálogo,não,não
+overhead-dumbbell-triceps-extension,Tríceps francês com halter,Overhead dumbbell triceps extension,dumbbell_single,catálogo,não,não
+bench-dip,Mergulho no banco,Bench dip,bodyweight,catálogo,não,não
+back-squat,Agachamento livre,Barbell back squat,barbell,catálogo,não,não
+goblet-squat,Agachamento goblet,Goblet squat,dumbbell_single,catálogo,não,não
+leg-press-45,Leg press 45°,45° leg press,machine,catálogo,não,não
+leg-extension,Cadeira extensora,Leg extension,machine,catálogo,não,não
+lying-leg-curl,Mesa flexora,Lying leg curl,machine,catálogo,não,não
+barbell-hip-thrust,Elevação pélvica com barra,Barbell hip thrust,barbell,catálogo,não,não
+romanian-deadlift,Stiff com halteres,Dumbbell Romanian deadlift,dumbbell_pair,catálogo,não,não
+walking-lunge,Avanço com halteres,Dumbbell walking lunge,dumbbell_pair,catálogo,sim,sim
+standing-calf-raise,Panturrilha em pé,Standing calf raise,machine,catálogo,não,não
+plank,Prancha,Plank,bodyweight,catálogo,não,não
+crunch,Abdominal supra,Crunch,bodyweight,catálogo,não,não
+hanging-leg-raise,Elevação de pernas na barra,Hanging leg raise,bodyweight,catálogo,não,não
+back-extension,Extensão lombar,Back extension,machine,catálogo,não,não
+kettlebell-swing,Swing com kettlebell,Kettlebell swing,kettlebell,catálogo,não,não
+band-pull-apart,Abertura com elástico,Band pull-apart,band,catálogo,não,não
+burpee,Burpee,Burpee,bodyweight,catálogo,não,não
+running,Corrida,Running,other,catálogo,não,não
+treadmill-walk,Caminhada na esteira,Treadmill walk,machine,catálogo,não,não
+stationary-bike,Bicicleta ergométrica,Stationary bike,machine,catálogo,não,não
+rowing-machine,Remo ergômetro,Rowing machine,machine,catálogo,não,não
+freestyle-swim,Natação estilo livre,Freestyle swimming,other,catálogo,não,não
+jump-rope,Pular corda,Jump rope,other,catálogo,não,não
+3-4-sit-up,Abdominal 3/4,3/4 Sit-Up,bodyweight,catálogo,não,não
+90-90-hamstring,Alongamento 90/90 de posteriores da coxa,90/90 Hamstring,bodyweight,catálogo,sim,sim
+ab-crunch-machine,Abdominal na máquina,Ab Crunch Machine,machine,catálogo,não,não
+ab-roller,Abdominal com roda,Ab Roller,other,catálogo,não,não
+adductor,Liberação miofascial dos adutores,Adductor,other,catálogo,sim,sim
+adductor-groin,Alongamento de adutores com parceiro,Adductor/Groin,bodyweight,catálogo,não,não
+advanced-kettlebell-windmill,Moinho avançado com kettlebell,Advanced Kettlebell Windmill,kettlebell,catálogo,sim,sim
+air-bike,Abdominal bicicleta,Air Bike,bodyweight,catálogo,sim,sim
+all-fours-quad-stretch,Alongamento de quadríceps em quatro apoios,All Fours Quad Stretch,bodyweight,catálogo,sim,sim
+alternate-hammer-curl,Rosca martelo alternada,Alternate Hammer Curl,dumbbell_pair,catálogo,sim,sim
+alternate-heel-touchers,Abdominal tocando os calcanhares,Alternate Heel Touchers,bodyweight,catálogo,sim,sim
+alternate-incline-dumbbell-curl,Rosca alternada no banco inclinado,Alternate Incline Dumbbell Curl,dumbbell_pair,catálogo,sim,sim
+alternate-leg-diagonal-bound,Salto diagonal alternado,Alternate Leg Diagonal Bound,bodyweight,catálogo,sim,sim
+alternating-cable-shoulder-press,Desenvolvimento alternado no cabo,Alternating Cable Shoulder Press,cable,catálogo,sim,sim
+alternating-deltoid-raise,Elevação frontal e lateral alternada,Alternating Deltoid Raise,dumbbell_pair,catálogo,sim,sim
+alternating-floor-press,Supino no chão alternado com kettlebells,Alternating Floor Press,kettlebell,catálogo,sim,sim
+alternating-hang-clean,Clean suspenso alternado com kettlebells,Alternating Hang Clean,kettlebell,catálogo,sim,sim
+alternating-kettlebell-press,Desenvolvimento alternado com kettlebells,Alternating Kettlebell Press,kettlebell,catálogo,sim,sim
+alternating-kettlebell-row,Remada alternada com kettlebells,Alternating Kettlebell Row,kettlebell,catálogo,sim,sim
+alternating-renegade-row,Remada renegada,Alternating Renegade Row,kettlebell,catálogo,sim,sim
+ankle-circles,Círculos com os tornozelos,Ankle Circles,bodyweight,catálogo,sim,sim
+ankle-on-the-knee,Alongamento de glúteo com tornozelo no joelho,Ankle On The Knee,bodyweight,catálogo,sim,sim
+anterior-tibialis-smr,Liberação miofascial do tibial anterior,Anterior Tibialis-SMR,other,catálogo,sim,sim
+anti-gravity-press,Desenvolvimento deitado de bruços no banco inclinado,Anti-Gravity Press,barbell,catálogo,não,não
+aqua-jogging,Corrida na água,Aqua Jogging,other,catálogo,não,não
+arm-circles,Círculos com os braços,Arm Circles,bodyweight,catálogo,não,não
+arnold-dumbbell-press,Desenvolvimento Arnold,Arnold Dumbbell Press,dumbbell_pair,catálogo,não,não
+around-the-worlds,Volta ao mundo com halteres no banco,Around The Worlds,dumbbell_pair,catálogo,não,não
+atlas-stone-trainer,Levantamento no simulador de pedra de Atlas,Atlas Stone Trainer,other,catálogo,não,não
+atlas-stones,Pedras de Atlas,Atlas Stones,other,catálogo,não,não
+axle-deadlift,Levantamento terra com barra grossa,Axle Deadlift,barbell,catálogo,não,não
+back-flyes-with-bands,Crucifixo inverso com elástico no poste,Back Flyes - With Bands,band,catálogo,não,não
+backward-drag,Arrasto de trenó de costas,Backward Drag,other,catálogo,não,não
+backward-medicine-ball-throw,Arremesso de medicine ball para trás,Backward Medicine Ball Throw,other,catálogo,não,não
+balance-board,Prancha de equilíbrio,Balance Board,other,catálogo,não,não
+ball-leg-curl,Flexão de joelhos na bola de pilates,Ball Leg Curl,other,catálogo,não,não
+band-assisted-pull-up,Barra fixa com elástico,Band Assisted Pull-Up,band,catálogo,não,não
+band-good-morning,Bom dia com elástico,Band Good Morning,band,catálogo,não,não
+band-good-morning-pull-through,Bom dia com elástico preso no poste,Band Good Morning (Pull Through),band,catálogo,não,não
+band-hip-adductions,Abdução de quadril em pé com elástico,Band Hip Adductions,band,catálogo,sim,sim
+band-skull-crusher,Tríceps testa com elástico,Band Skull Crusher,band,catálogo,não,não
+barbell-ab-rollout,Abdominal com barra rolando em pé,Barbell Ab Rollout,barbell,catálogo,não,não
+barbell-ab-rollout-on-knees,Abdominal com barra rolando de joelhos,Barbell Ab Rollout - On Knees,barbell,catálogo,não,não
+barbell-curls-lying-against-an-incline,Rosca direta de bruços no banco inclinado,Barbell Curls Lying Against An Incline,barbell,catálogo,não,não
+barbell-full-squat,Agachamento profundo com barra,Barbell Full Squat,barbell,catálogo,não,não
+barbell-glute-bridge,Ponte de glúteos com barra,Barbell Glute Bridge,barbell,catálogo,não,não
+barbell-guillotine-bench-press,Supino guilhotina,Barbell Guillotine Bench Press,barbell,catálogo,não,não
+barbell-hack-squat,Agachamento hack com barra,Barbell Hack Squat,barbell,catálogo,não,não
+barbell-incline-bench-press-medium-grip,Supino inclinado com barra,Barbell Incline Bench Press - Medium Grip,barbell,catálogo,não,não
+barbell-incline-shoulder-raise,Protração de ombros no banco inclinado com barra,Barbell Incline Shoulder Raise,barbell,catálogo,não,não
+barbell-lunge,Afundo com barra,Barbell Lunge,barbell,catálogo,sim,sim
+barbell-rear-delt-row,Remada para deltoide posterior com barra,Barbell Rear Delt Row,barbell,catálogo,não,não
+barbell-rollout-from-bench,Abdominal com barra rolando apoiado no banco,Barbell Rollout from Bench,barbell,catálogo,não,não
+barbell-seated-calf-raise,Panturrilha sentado com barra,Barbell Seated Calf Raise,barbell,catálogo,não,não
+barbell-shoulder-press,Desenvolvimento sentado com barra apoiada no suporte,Barbell Shoulder Press,barbell,catálogo,não,não
+barbell-shrug,Encolhimento com barra,Barbell Shrug,barbell,catálogo,não,não
+barbell-shrug-behind-the-back,Encolhimento com barra atrás do corpo,Barbell Shrug Behind The Back,barbell,catálogo,não,não
+barbell-side-bend,Inclinação lateral com barra,Barbell Side Bend,barbell,catálogo,sim,sim
+barbell-side-split-squat,Agachamento lateral com barra,Barbell Side Split Squat,barbell,catálogo,sim,sim
+barbell-squat-to-a-bench,Agachamento com barra até o banco,Barbell Squat To A Bench,barbell,catálogo,não,não
+barbell-step-ups,Subida no banco com barra,Barbell Step Ups,barbell,catálogo,sim,sim
+barbell-walking-lunge,Passada com barra,Barbell Walking Lunge,barbell,catálogo,sim,sim
+battling-ropes,Corda naval,Battling Ropes,other,catálogo,não,não
+bear-crawl-sled-drags,Andar do urso puxando trenó,Bear Crawl Sled Drags,other,catálogo,não,não
+behind-head-chest-stretch,Alongamento de peito com as mãos atrás da cabeça,Behind Head Chest Stretch,bodyweight,catálogo,não,não
+bench-jump,Salto sobre o banco,Bench Jump,bodyweight,catálogo,não,não
+bench-press-powerlifting,Supino reto estilo powerlifting,Bench Press - Powerlifting,barbell,catálogo,não,não
+bench-press-with-bands,Supino com elástico,Bench Press - With Bands,band,catálogo,não,não
+bench-press-with-chains,Supino com correntes,Bench Press with Chains,barbell,catálogo,não,não
+bench-sprint,Subida alternada rápida no banco,Bench Sprint,other,catálogo,não,não
+bent-arm-barbell-pullover,Pullover com barra e braços flexionados,Bent-Arm Barbell Pullover,barbell,catálogo,não,não
+bent-knee-hip-raise,Elevação de quadril com joelhos flexionados,Bent-Knee Hip Raise,bodyweight,catálogo,não,não
+bent-over-dumbbell-rear-delt-raise-with-head-on-bench,Crucifixo inverso com a testa apoiada no banco,Bent Over Dumbbell Rear Delt Raise With Head On Bench,dumbbell_pair,catálogo,não,não
+bent-over-low-pulley-side-lateral,Crucifixo inverso curvado na polia baixa,Bent Over Low-Pulley Side Lateral,cable,catálogo,sim,sim
+bent-over-one-arm-long-bar-row,Remada cavalinho unilateral,Bent Over One-Arm Long Bar Row,barbell,catálogo,sim,sim
+bent-over-two-arm-long-bar-row,Remada cavalinho com barra presa no canto,Bent Over Two-Arm Long Bar Row,barbell,catálogo,não,não
+bent-over-two-dumbbell-row,Remada curvada com halteres,Bent Over Two-Dumbbell Row,dumbbell_pair,catálogo,não,não
+bent-over-two-dumbbell-row-with-palms-in,Remada curvada com halteres e pegada neutra,Bent Over Two-Dumbbell Row With Palms In,dumbbell_pair,catálogo,não,não
+bent-press,Bent press com kettlebell,Bent Press,kettlebell,catálogo,sim,sim
+bicycling,Ciclismo,Bicycling,other,catálogo,não,não
+board-press,Supino com tábua,Board Press,barbell,catálogo,não,não
+body-tricep-press,Tríceps na barra com peso do corpo,Body Tricep Press,bodyweight,catálogo,não,não
+body-up,Extensão de cotovelos na prancha,Body-Up,bodyweight,catálogo,não,não
+bodyweight-flyes,Crucifixo no chão com barras W,Bodyweight Flyes,barbell,catálogo,não,não
+bodyweight-mid-row,Remada com peso do corpo,Bodyweight Mid Row,bodyweight,catálogo,não,não
+bodyweight-squat,Agachamento sem peso,Bodyweight Squat,bodyweight,catálogo,não,não
+bodyweight-walking-lunge,Passada sem peso,Bodyweight Walking Lunge,bodyweight,catálogo,sim,sim
+bosu-ball-cable-crunch-with-side-bends,Abdominal no cabo sobre o bosu com flexão lateral,Bosu Ball Cable Crunch With Side Bends,cable,catálogo,não,não
+bottoms-up,Elevação de pernas e quadril deitado,Bottoms Up,bodyweight,catálogo,não,não
+bottoms-up-clean-from-the-hang-position,Clean suspenso com kettlebell invertido,Bottoms-Up Clean From The Hang Position,kettlebell,catálogo,sim,sim
+box-jump-multiple-response,Saltos repetidos na caixa,Box Jump (Multiple Response),other,catálogo,não,não
+box-skip,Salto alternado entre caixas,Box Skip,other,catálogo,não,não
+box-squat,Agachamento na caixa,Box Squat,barbell,catálogo,não,não
+box-squat-with-bands,Agachamento na caixa com elásticos,Box Squat with Bands,barbell,catálogo,não,não
+box-squat-with-chains,Agachamento na caixa com correntes,Box Squat with Chains,barbell,catálogo,não,não
+brachialis-smr,Liberação miofascial do braquial,Brachialis-SMR,other,catálogo,sim,sim
+bradford-rocky-presses,Desenvolvimento Bradford,Bradford/Rocky Presses,barbell,catálogo,não,não
+butt-lift-bridge,Ponte de glúteos,Butt Lift (Bridge),bodyweight,catálogo,não,não
+butt-ups,Elevação de quadril na prancha,Butt-Ups,bodyweight,catálogo,não,não
+butterfly,Voador,Butterfly,machine,catálogo,não,não
+cable-chest-press,Supino sentado no cabo,Cable Chest Press,cable,catálogo,não,não
+cable-crunch,Abdominal na polia,Cable Crunch,cable,catálogo,não,não
+cable-deadlifts,Levantamento terra no cabo,Cable Deadlifts,cable,catálogo,não,não
+cable-hammer-curls-rope-attachment,Rosca martelo na polia com corda,Cable Hammer Curls - Rope Attachment,cable,catálogo,não,não
+cable-hip-adduction,Adução de quadril no cabo,Cable Hip Adduction,cable,catálogo,sim,sim
+cable-incline-pushdown,Pulldown com braços estendidos no banco inclinado,Cable Incline Pushdown,cable,catálogo,não,não
+cable-incline-triceps-extension,Tríceps na polia no banco inclinado,Cable Incline Triceps Extension,cable,catálogo,não,não
+cable-internal-rotation,Rotação interna de ombro no cabo,Cable Internal Rotation,cable,catálogo,sim,sim
+cable-iron-cross,Crucifixo em cruz na polia alta,Cable Iron Cross,cable,catálogo,não,não
+cable-judo-flip,Rotação de tronco na polia baixa com corda,Cable Judo Flip,cable,catálogo,sim,sim
+cable-lying-triceps-extension,Tríceps testa no cabo,Cable Lying Triceps Extension,cable,catálogo,não,não
+cable-one-arm-tricep-extension,Tríceps unilateral na polia,Cable One Arm Tricep Extension,cable,catálogo,sim,sim
+cable-preacher-curl,Rosca Scott no cabo,Cable Preacher Curl,cable,catálogo,não,não
+cable-rear-delt-fly,Crucifixo inverso no cabo,Cable Rear Delt Fly,cable,catálogo,não,não
+cable-reverse-crunch,Abdominal infra no cabo,Cable Reverse Crunch,cable,catálogo,não,não
+cable-rope-overhead-triceps-extension,Tríceps francês na polia com corda,Cable Rope Overhead Triceps Extension,cable,catálogo,não,não
+cable-rope-rear-delt-rows,Remada para deltoide posterior com corda,Cable Rope Rear-Delt Rows,cable,catálogo,não,não
+cable-russian-twists,Giro russo no cabo,Cable Russian Twists,cable,catálogo,sim,sim
+cable-seated-crunch,Abdominal sentado na polia,Cable Seated Crunch,cable,catálogo,não,não
+cable-seated-lateral-raise,Elevação lateral sentado no cabo,Cable Seated Lateral Raise,cable,catálogo,não,não
+cable-shoulder-press,Desenvolvimento no cabo,Cable Shoulder Press,cable,catálogo,não,não
+cable-shrugs,Encolhimento no cabo,Cable Shrugs,cable,catálogo,não,não
+cable-wrist-curl,Rosca de punho no cabo,Cable Wrist Curl,cable,catálogo,não,não
+calf-machine-shoulder-shrug,Encolhimento na máquina de panturrilha,Calf-Machine Shoulder Shrug,machine,catálogo,não,não
+calf-press,Panturrilha na máquina sentado,Calf Press,machine,catálogo,não,não
+calf-press-on-the-leg-press-machine,Panturrilha no leg press,Calf Press On The Leg Press Machine,machine,catálogo,não,não
+calf-raise-on-a-dumbbell,Panturrilha em pé sobre o halter,Calf Raise On A Dumbbell,dumbbell_single,catálogo,sim,sim
+calf-raises-with-bands,Panturrilha com elástico,Calf Raises - With Bands,band,catálogo,não,não
+calf-stretch-elbows-against-wall,Alongamento de panturrilha com cotovelos na parede,Calf Stretch Elbows Against Wall,bodyweight,catálogo,não,não
+calf-stretch-hands-against-wall,Alongamento de panturrilha com mãos na parede,Calf Stretch Hands Against Wall,bodyweight,catálogo,sim,sim
+calves-smr,Liberação miofascial das panturrilhas,Calves-SMR,other,catálogo,sim,sim
+car-deadlift,Levantamento terra com carro,Car Deadlift,other,catálogo,não,não
+car-drivers,Volante com anilha,Car Drivers,other,catálogo,não,não
+carioca-quick-step,Corrida lateral carioca,Carioca Quick Step,bodyweight,catálogo,não,não
+cat-stretch,Alongamento do gato,Cat Stretch,bodyweight,catálogo,não,não
+catch-and-overhead-throw,Arremesso de medicine ball por cima da cabeça,Catch and Overhead Throw,other,catálogo,não,não
+chain-handle-extension,Extensão de tríceps com correntes,Chain Handle Extension,other,catálogo,não,não
+chain-press,Supino com correntes e alças,Chain Press,other,catálogo,não,não
+chair-leg-extended-stretch,Alongamento de posteriores com a perna na cadeira,Chair Leg Extended Stretch,other,catálogo,sim,sim
+chair-lower-back-stretch,Alongamento lateral sentado na cadeira,Chair Lower Back Stretch,other,catálogo,sim,sim
+chair-squat,Agachamento no Smith com pés à frente,Chair Squat,machine,catálogo,não,não
+chair-upper-body-stretch,Alongamento de ombros e peito na cadeira,Chair Upper Body Stretch,other,catálogo,não,não
+chest-and-front-of-shoulder-stretch,Alongamento de peito e ombros com bastão,Chest And Front Of Shoulder Stretch,other,catálogo,não,não
+chest-push-from-3-point-stance,Arremesso de medicine ball em três apoios,Chest Push from 3 point stance,other,catálogo,não,não
+chest-push-multiple-response,Arremesso de medicine ball do peito em sequência,Chest Push (multiple response),other,catálogo,não,não
+chest-push-single-response,Arremesso de medicine ball do peito,Chest Push (single response),other,catálogo,não,não
+chest-push-with-run-release,Arremesso de medicine ball do peito com corrida,Chest Push with Run Release,other,catálogo,não,não
+chest-stretch-on-stability-ball,Alongamento de peito na bola de pilates,Chest Stretch on Stability Ball,other,catálogo,sim,sim
+childs-pose,Postura da criança,Child's Pose,bodyweight,catálogo,não,não
+chin-to-chest-stretch,Alongamento do pescoço com queixo no peito,Chin To Chest Stretch,bodyweight,catálogo,não,não
+chin-up,Barra fixa com pegada supinada,Chin-Up,bodyweight,catálogo,não,não
+circus-bell,Halter de circo,Circus Bell,other,catálogo,não,não
+clean,Clean com barra,Clean,barbell,catálogo,não,não
+clean-and-jerk,Arremesso olímpico,Clean and Jerk,barbell,catálogo,não,não
+clean-and-press,Clean e desenvolvimento,Clean and Press,barbell,catálogo,não,não
+clean-deadlift,Levantamento terra com pegada de clean,Clean Deadlift,barbell,catálogo,não,não
+clean-from-blocks,Clean saindo dos blocos,Clean from Blocks,barbell,catálogo,não,não
+clean-pull,Puxada de clean,Clean Pull,barbell,catálogo,não,não
+clean-shrug,Encolhimento com pegada de clean,Clean Shrug,barbell,catálogo,não,não
+clock-push-up,Flexão de braços em relógio,Clock Push-Up,bodyweight,catálogo,não,não
+close-grip-barbell-bench-press,Supino fechado,Close-Grip Barbell Bench Press,barbell,catálogo,não,não
+close-grip-dumbbell-press,Supino fechado com halter,Close-Grip Dumbbell Press,dumbbell_single,catálogo,não,não
+close-grip-ez-bar-curl,Rosca com barra W e pegada fechada,Close-Grip EZ Bar Curl,barbell,catálogo,não,não
+close-grip-ez-bar-curl-with-band,"Rosca com barra W, pegada fechada e elástico",Close-Grip EZ-Bar Curl with Band,barbell,catálogo,não,não
+close-grip-ez-bar-press,Supino fechado com barra W,Close-Grip EZ-Bar Press,barbell,catálogo,não,não
+close-grip-front-lat-pulldown,Puxada frontal com pegada fechada,Close-Grip Front Lat Pulldown,cable,catálogo,não,não
+close-grip-push-up-off-of-a-dumbbell,Flexão de braços fechada sobre o halter,Close-Grip Push-Up off of a Dumbbell,bodyweight,catálogo,não,não
+close-grip-standing-barbell-curl,Rosca direta com pegada fechada,Close-Grip Standing Barbell Curl,barbell,catálogo,não,não
+cocoons,Abdominal casulo,Cocoons,bodyweight,catálogo,não,não
+conans-wheel,Roda de Conan,Conan's Wheel,other,catálogo,não,não
+concentration-curls,Rosca concentrada,Concentration Curls,dumbbell_single,catálogo,sim,sim
+cross-body-crunch,Abdominal cruzado,Cross-Body Crunch,bodyweight,catálogo,sim,sim
+cross-body-hammer-curl,Rosca martelo cruzada,Cross Body Hammer Curl,dumbbell_pair,catálogo,sim,sim
+cross-over-with-bands,Crossover com elástico,Cross Over - With Bands,band,catálogo,não,não
+crossover-reverse-lunge,Afundo reverso com rotação do tronco,Crossover Reverse Lunge,bodyweight,catálogo,sim,sim
+crucifix,Crucifixo isométrico de strongman,Crucifix,other,catálogo,não,não
+crunch-hands-overhead,Abdominal com braços estendidos atrás da cabeça,Crunch - Hands Overhead,bodyweight,catálogo,não,não
+crunch-legs-on-exercise-ball,Abdominal com as pernas na bola de pilates,Crunch - Legs On Exercise Ball,bodyweight,catálogo,não,não
+cuban-press,Desenvolvimento cubano,Cuban Press,dumbbell_pair,catálogo,não,não
+dancers-stretch,Alongamento com torção sentado,Dancer's Stretch,bodyweight,catálogo,sim,sim
+dead-bug,Dead bug,Dead Bug,bodyweight,catálogo,sim,sim
+deadlift-with-bands,Levantamento terra com elásticos,Deadlift with Bands,barbell,catálogo,não,não
+deadlift-with-chains,Levantamento terra com correntes,Deadlift with Chains,barbell,catálogo,não,não
+decline-barbell-bench-press,Supino declinado com barra,Decline Barbell Bench Press,barbell,catálogo,não,não
+decline-close-grip-bench-to-skull-crusher,Supino fechado com tríceps testa no banco declinado,Decline Close-Grip Bench To Skull Crusher,barbell,catálogo,não,não
+decline-crunch,Abdominal no banco declinado,Decline Crunch,bodyweight,catálogo,não,não
+decline-dumbbell-bench-press,Supino declinado com halteres,Decline Dumbbell Bench Press,dumbbell_pair,catálogo,não,não
+decline-dumbbell-flyes,Crucifixo declinado com halteres,Decline Dumbbell Flyes,dumbbell_pair,catálogo,não,não
+decline-dumbbell-triceps-extension,Tríceps testa declinado com halteres,Decline Dumbbell Triceps Extension,dumbbell_pair,catálogo,não,não
+decline-ez-bar-triceps-extension,Tríceps testa declinado com barra W,Decline EZ Bar Triceps Extension,barbell,catálogo,não,não
+decline-oblique-crunch,Abdominal oblíquo no banco declinado,Decline Oblique Crunch,bodyweight,catálogo,sim,sim
+decline-push-up,Flexão de braços declinada,Decline Push-Up,bodyweight,catálogo,não,não
+decline-reverse-crunch,Abdominal infra no banco declinado,Decline Reverse Crunch,bodyweight,catálogo,não,não
+decline-smith-press,Supino declinado no Smith com pegada aberta,Decline Smith Press,machine,catálogo,não,não
+deficit-deadlift,Levantamento terra com déficit,Deficit Deadlift,barbell,catálogo,não,não
+depth-jump-leap,Salto em profundidade com caixas,Depth Jump Leap,other,catálogo,não,não
+dip-machine,Mergulho na máquina,Dip Machine,machine,catálogo,não,não
+dips-chest-version,Paralelas com foco no peito,Dips - Chest Version,bodyweight,catálogo,não,não
+dips-triceps-version,Paralelas com foco no tríceps,Dips - Triceps Version,bodyweight,catálogo,não,não
+donkey-calf-raises,Panturrilha burrinho,Donkey Calf Raises,machine,catálogo,não,não
+double-kettlebell-alternating-hang-clean,Clean suspenso alternado com dois kettlebells,Double Kettlebell Alternating Hang Clean,kettlebell,catálogo,sim,sim
+double-kettlebell-jerk,Jerk com dois kettlebells,Double Kettlebell Jerk,kettlebell,catálogo,não,não
+double-kettlebell-push-press,Push press com dois kettlebells,Double Kettlebell Push Press,kettlebell,catálogo,não,não
+double-kettlebell-snatch,Snatch com dois kettlebells,Double Kettlebell Snatch,kettlebell,catálogo,não,não
+double-kettlebell-windmill,Moinho com dois kettlebells,Double Kettlebell Windmill,kettlebell,catálogo,sim,sim
+double-leg-butt-kick,Salto com calcanhares no glúteo,Double Leg Butt Kick,bodyweight,catálogo,não,não
+downward-facing-balance,Equilíbrio de bruços na bola de pilates,Downward Facing Balance,other,catálogo,não,não
+drag-curl,Rosca drag,Drag Curl,barbell,catálogo,não,não
+drop-push,Flexão de braços com queda entre caixas,Drop Push,other,catálogo,não,não
+dumbbell-bench-press,Supino reto com halteres,Dumbbell Bench Press,dumbbell_pair,catálogo,não,não
+dumbbell-bench-press-with-neutral-grip,Supino reto com halteres e pegada neutra,Dumbbell Bench Press with Neutral Grip,dumbbell_pair,catálogo,não,não
+dumbbell-bicep-curl,Rosca direta com halteres,Dumbbell Bicep Curl,dumbbell_pair,catálogo,não,não
+dumbbell-clean,Clean com halteres,Dumbbell Clean,dumbbell_pair,catálogo,não,não
+dumbbell-floor-press,Supino no chão com halteres,Dumbbell Floor Press,dumbbell_pair,catálogo,não,não
+dumbbell-incline-row,Remada com halteres no banco inclinado,Dumbbell Incline Row,dumbbell_pair,catálogo,não,não
+dumbbell-incline-shoulder-raise,Protração de ombros no banco inclinado com halteres,Dumbbell Incline Shoulder Raise,dumbbell_pair,catálogo,não,não
+dumbbell-lying-one-arm-rear-lateral-raise,Crucifixo inverso unilateral deitado de bruços,Dumbbell Lying One-Arm Rear Lateral Raise,dumbbell_single,catálogo,sim,sim
+dumbbell-lying-pronation,Pronação de antebraço deitado com halter,Dumbbell Lying Pronation,dumbbell_single,catálogo,sim,sim
+dumbbell-lying-rear-lateral-raise,Elevação posterior deitado de bruços com halteres,Dumbbell Lying Rear Lateral Raise,dumbbell_pair,catálogo,não,não
+dumbbell-lying-supination,Supinação de antebraço deitado com halter,Dumbbell Lying Supination,dumbbell_single,catálogo,sim,sim
+dumbbell-one-arm-shoulder-press,Desenvolvimento unilateral com halter,Dumbbell One-Arm Shoulder Press,dumbbell_single,catálogo,sim,sim
+dumbbell-one-arm-triceps-extension,Tríceps francês unilateral com halter,Dumbbell One-Arm Triceps Extension,dumbbell_single,catálogo,sim,sim
+dumbbell-one-arm-upright-row,Remada alta unilateral com halter,Dumbbell One-Arm Upright Row,dumbbell_single,catálogo,sim,sim
+dumbbell-prone-incline-curl,Rosca de bruços no banco inclinado com halteres,Dumbbell Prone Incline Curl,dumbbell_pair,catálogo,não,não
+dumbbell-raise,Elevação lateral com cotovelos flexionados,Dumbbell Raise,dumbbell_pair,catálogo,não,não
+dumbbell-rear-lunge,Afundo reverso com halteres,Dumbbell Rear Lunge,dumbbell_pair,catálogo,sim,sim
+dumbbell-scaption,Elevação no plano da escápula com halteres,Dumbbell Scaption,dumbbell_pair,catálogo,não,não
+dumbbell-seated-box-jump,Salto na caixa saindo sentado com halter,Dumbbell Seated Box Jump,dumbbell_single,catálogo,não,não
+dumbbell-seated-one-leg-calf-raise,Panturrilha sentado unilateral com halter,Dumbbell Seated One-Leg Calf Raise,dumbbell_single,catálogo,sim,sim
+dumbbell-shoulder-press,Desenvolvimento com halteres e palmas para a frente,Dumbbell Shoulder Press,dumbbell_pair,catálogo,não,não
+dumbbell-side-bend,Inclinação lateral com halter,Dumbbell Side Bend,dumbbell_single,catálogo,sim,sim
+dumbbell-squat,Agachamento com halteres,Dumbbell Squat,dumbbell_pair,catálogo,não,não
+dumbbell-squat-to-a-bench,Agachamento com halteres até o banco,Dumbbell Squat To A Bench,dumbbell_pair,catálogo,não,não
+dumbbell-step-ups,Subida no banco com halteres,Dumbbell Step Ups,dumbbell_pair,catálogo,sim,sim
+dumbbell-tricep-extension-pronated-grip,Tríceps testa com halteres e pegada pronada,Dumbbell Tricep Extension -Pronated Grip,dumbbell_pair,catálogo,não,não
+dynamic-back-stretch,Alongamento dinâmico das costas,Dynamic Back Stretch,bodyweight,catálogo,não,não
+dynamic-chest-stretch,Alongamento dinâmico do peito,Dynamic Chest Stretch,bodyweight,catálogo,não,não
+elbow-circles,Círculos com os cotovelos,Elbow Circles,bodyweight,catálogo,não,não
+elbow-to-knee,Abdominal cotovelo no joelho,Elbow to Knee,bodyweight,catálogo,sim,sim
+elbows-back,Alongamento de peito com cotovelos para trás,Elbows Back,bodyweight,catálogo,não,não
+elevated-back-lunge,Afundo reverso com barra na plataforma,Elevated Back Lunge,barbell,catálogo,sim,sim
+elevated-cable-rows,Remada baixa no cabo com banco elevado,Elevated Cable Rows,cable,catálogo,não,não
+elliptical-trainer,Elíptico,Elliptical Trainer,machine,catálogo,não,não
+exercise-ball-crunch,Abdominal na bola de pilates,Exercise Ball Crunch,other,catálogo,não,não
+exercise-ball-pull-in,Joelhos ao peito na bola de pilates,Exercise Ball Pull-In,other,catálogo,não,não
+extended-range-one-arm-kettlebell-floor-press,Supino no chão unilateral com kettlebell e amplitude maior,Extended Range One-Arm Kettlebell Floor Press,kettlebell,catálogo,sim,sim
+external-rotation,Rotação externa de ombro com halter,External Rotation,dumbbell_single,catálogo,sim,sim
+external-rotation-with-band,Rotação externa de ombro com elástico,External Rotation with Band,band,catálogo,sim,sim
+external-rotation-with-cable,Rotação externa de ombro no cabo,External Rotation with Cable,cable,catálogo,sim,sim
+ez-bar-curl,Rosca direta com barra W,EZ-Bar Curl,barbell,catálogo,não,não
+ez-bar-skullcrusher,Tríceps testa com barra W,EZ-Bar Skullcrusher,barbell,catálogo,não,não
+fan-bike,Bicicleta com ventilador,Fan Bike,machine,catálogo,não,não
+farmers-walk,Caminhada do fazendeiro,Farmer's Walk,other,catálogo,não,não
+fast-skipping,Skipping rápido,Fast Skipping,bodyweight,catálogo,não,não
+finger-curls,Rosca de dedos com barra,Finger Curls,barbell,catálogo,não,não
+flat-bench-cable-flyes,Crucifixo no cabo no banco reto,Flat Bench Cable Flyes,cable,catálogo,não,não
+flat-bench-leg-pull-in,Joelhos ao peito deitado no banco,Flat Bench Leg Pull-In,bodyweight,catálogo,não,não
+flat-bench-lying-leg-raise,Elevação de pernas deitado no banco,Flat Bench Lying Leg Raise,bodyweight,catálogo,não,não
+flexor-incline-dumbbell-curls,Rosca no banco inclinado com halteres e punhos para trás,Flexor Incline Dumbbell Curls,dumbbell_pair,catálogo,não,não
+floor-glute-ham-raise,Flexão nórdica no chão,Floor Glute-Ham Raise,bodyweight,catálogo,não,não
+floor-press,Supino no chão com barra,Floor Press,barbell,catálogo,não,não
+floor-press-with-chains,Supino no chão com correntes,Floor Press with Chains,barbell,catálogo,não,não
+flutter-kicks,Batida de pernas de bruços no banco,Flutter Kicks,bodyweight,catálogo,não,não
+foot-smr,Liberação miofascial da sola do pé,Foot-SMR,other,catálogo,sim,sim
+forward-drag-with-press,Arrasto de trenó para a frente com supino,Forward Drag with Press,other,catálogo,não,não
+frankenstein-squat,Agachamento Frankenstein,Frankenstein Squat,barbell,catálogo,não,não
+freehand-jump-squat,Agachamento com salto,Freehand Jump Squat,bodyweight,catálogo,não,não
+frog-hops,Salto do sapo,Frog Hops,bodyweight,catálogo,não,não
+frog-sit-ups,Abdominal sapo,Frog Sit-Ups,bodyweight,catálogo,não,não
+front-barbell-squat,Agachamento frontal com barra,Front Barbell Squat,barbell,catálogo,não,não
+front-barbell-squat-to-a-bench,Agachamento frontal com barra até o banco,Front Barbell Squat To A Bench,barbell,catálogo,não,não
+front-box-jump,Salto frontal na caixa,Front Box Jump,other,catálogo,não,não
+front-cable-raise,Elevação frontal no cabo,Front Cable Raise,cable,catálogo,sim,sim
+front-cone-hops-or-hurdle-hops,Saltos frontais sobre cones ou barreiras,Front Cone Hops (or hurdle hops),other,catálogo,não,não
+front-dumbbell-raise,Elevação frontal alternada com halteres,Front Dumbbell Raise,dumbbell_pair,catálogo,sim,sim
+front-incline-dumbbell-raise,Elevação frontal no banco inclinado,Front Incline Dumbbell Raise,dumbbell_pair,catálogo,não,não
+front-leg-raises,Balanço frontal da perna,Front Leg Raises,bodyweight,catálogo,sim,sim
+front-plate-raise,Elevação frontal com anilha,Front Plate Raise,other,catálogo,não,não
+front-raise-and-pullover,Elevação frontal com pullover deitado com barra,Front Raise And Pullover,barbell,catálogo,não,não
+front-squat-clean-grip,Agachamento frontal com pegada de clean,Front Squat (Clean Grip),barbell,catálogo,não,não
+front-squats-with-two-kettlebells,Agachamento frontal com dois kettlebells,Front Squats With Two Kettlebells,kettlebell,catálogo,não,não
+front-two-dumbbell-raise,Elevação frontal simultânea com halteres,Front Two-Dumbbell Raise,dumbbell_pair,catálogo,não,não
+full-range-of-motion-lat-pulldown,Puxada alta com amplitude completa,Full Range-Of-Motion Lat Pulldown,cable,catálogo,não,não
+gironda-sternum-chins,Barra fixa Gironda,Gironda Sternum Chins,bodyweight,catálogo,não,não
+glute-ham-raise,Glute ham raise no aparelho,Glute Ham Raise,machine,catálogo,não,não
+glute-kickback,Coice em quatro apoios,Glute Kickback,bodyweight,catálogo,sim,sim
+good-morning,Bom dia com barra,Good Morning,barbell,catálogo,não,não
+good-morning-off-pins,Bom dia saindo dos pinos,Good Morning off Pins,barbell,catálogo,não,não
+gorilla-chin-crunch,Barra fixa com abdominal,Gorilla Chin/Crunch,bodyweight,catálogo,não,não
+groin-and-back-stretch,Alongamento de virilha e costas sentado,Groin and Back Stretch,bodyweight,catálogo,não,não
+groiners,Salto da prancha com os pés ao lado das mãos,Groiners,bodyweight,catálogo,não,não
+hack-squat,Agachamento hack na máquina,Hack Squat,machine,catálogo,não,não
+hammer-grip-incline-db-bench-press,Supino inclinado com halteres e pegada martelo,Hammer Grip Incline DB Bench Press,dumbbell_pair,catálogo,não,não
+hamstring-smr,Liberação miofascial dos posteriores da coxa,Hamstring-SMR,other,catálogo,sim,sim
+hamstring-stretch,Alongamento de posteriores da coxa com faixa,Hamstring Stretch,other,catálogo,sim,sim
+handstand-push-ups,Flexão de braços em parada de mão,Handstand Push-Ups,bodyweight,catálogo,não,não
+hang-clean,Clean suspenso,Hang Clean,barbell,catálogo,não,não
+hang-clean-below-the-knees,Clean suspenso abaixo dos joelhos,Hang Clean - Below the Knees,barbell,catálogo,não,não
+hang-snatch,Arranco suspenso,Hang Snatch,barbell,catálogo,não,não
+hang-snatch-below-knees,Arranco suspenso abaixo dos joelhos,Hang Snatch - Below Knees,barbell,catálogo,não,não
+hanging-bar-good-morning,Bom dia com barra suspensa,Hanging Bar Good Morning,barbell,catálogo,não,não
+hanging-pike,Elevação de pernas estendidas até a barra,Hanging Pike,bodyweight,catálogo,não,não
+heaving-snatch-balance,Heaving snatch balance,Heaving Snatch Balance,barbell,catálogo,não,não
+heavy-bag-thrust,Empurrão no saco de pancada,Heavy Bag Thrust,other,catálogo,não,não
+high-cable-curls,Rosca na polia alta,High Cable Curls,cable,catálogo,não,não
+hip-circles-prone,Círculos com o quadril em quatro apoios,Hip Circles (prone),bodyweight,catálogo,sim,sim
+hip-extension-with-bands,Extensão de quadril com elástico,Hip Extension with Bands,band,catálogo,sim,sim
+hip-flexion-with-band,Flexão de quadril com elástico,Hip Flexion with Band,band,catálogo,sim,sim
+hip-lift-with-band,Elevação pélvica com elástico,Hip Lift with Band,band,catálogo,não,não
+hug-a-ball,Alongamento da lombar abraçando a bola,Hug A Ball,other,catálogo,não,não
+hug-knees-to-chest,Alongamento da lombar com joelhos no peito,Hug Knees To Chest,bodyweight,catálogo,não,não
+hurdle-hops,Saltos sobre barreiras,Hurdle Hops,other,catálogo,não,não
+hyperextensions-with-no-hyperextension-bench,Extensão lombar sem aparelho,Hyperextensions With No Hyperextension Bench,bodyweight,catálogo,não,não
+iliotibial-tract-smr,Liberação miofascial da banda iliotibial,Iliotibial Tract-SMR,other,catálogo,sim,sim
+inchworm,Caminhada da minhoca,Inchworm,bodyweight,catálogo,não,não
+incline-barbell-triceps-extension,Tríceps no banco inclinado com barra,Incline Barbell Triceps Extension,barbell,catálogo,não,não
+incline-bench-pull,Remada aberta com halteres no banco inclinado,Incline Bench Pull,dumbbell_pair,catálogo,não,não
+incline-cable-chest-press,Supino inclinado no cabo,Incline Cable Chest Press,cable,catálogo,não,não
+incline-cable-flye,Crucifixo inclinado no cabo,Incline Cable Flye,cable,catálogo,não,não
+incline-dumbbell-bench-with-palms-facing-in,Supino inclinado com halteres e palmas para dentro,Incline Dumbbell Bench With Palms Facing In,dumbbell_pair,catálogo,não,não
+incline-dumbbell-curl,Rosca no banco inclinado com halteres,Incline Dumbbell Curl,dumbbell_pair,catálogo,não,não
+incline-dumbbell-flyes,Crucifixo inclinado com halteres,Incline Dumbbell Flyes,dumbbell_pair,catálogo,não,não
+incline-dumbbell-flyes-with-a-twist,Crucifixo inclinado com giro dos punhos,Incline Dumbbell Flyes - With A Twist,dumbbell_pair,catálogo,não,não
+incline-hammer-curls,Rosca martelo no banco inclinado,Incline Hammer Curls,dumbbell_pair,catálogo,não,não
+incline-inner-biceps-curl,Rosca aberta no banco inclinado,Incline Inner Biceps Curl,dumbbell_pair,catálogo,não,não
+incline-push-up,Flexão de braços inclinada,Incline Push-Up,bodyweight,catálogo,não,não
+incline-push-up-close-grip,Flexão de braços inclinada com mãos próximas,Incline Push-Up Close-Grip,bodyweight,catálogo,não,não
+incline-push-up-depth-jump,Flexão de braços pliométrica com steps,Incline Push-Up Depth Jump,other,catálogo,não,não
+incline-push-up-medium,Flexão de braços inclinada com mãos na largura dos ombros,Incline Push-Up Medium,bodyweight,catálogo,não,não
+incline-push-up-reverse-grip,Flexão de braços inclinada com pegada supinada,Incline Push-Up Reverse Grip,bodyweight,catálogo,não,não
+incline-push-up-wide,Flexão de braços inclinada com mãos afastadas,Incline Push-Up Wide,bodyweight,catálogo,não,não
+intermediate-groin-stretch,Alongamento de virilha com faixa,Intermediate Groin Stretch,other,catálogo,sim,sim
+intermediate-hip-flexor-and-quad-stretch,Alongamento de quadríceps e flexores do quadril com faixa,Intermediate Hip Flexor and Quad Stretch,other,catálogo,sim,sim
+internal-rotation-with-band,Rotação interna de ombro com elástico,Internal Rotation with Band,band,catálogo,sim,sim
+inverted-row,Remada invertida,Inverted Row,bodyweight,catálogo,não,não
+inverted-row-with-straps,Remada invertida com fitas,Inverted Row with Straps,other,catálogo,não,não
+iron-cross,Cruz de ferro com halteres,Iron Cross,dumbbell_pair,catálogo,não,não
+iron-crosses-stretch,Alongamento em cruz de bruços,Iron Crosses (stretch),bodyweight,catálogo,sim,sim
+isometric-chest-squeezes,Contração isométrica do peito,Isometric Chest Squeezes,bodyweight,catálogo,não,não
+isometric-neck-exercise-front-and-back,Isometria de pescoço para a frente e para trás,Isometric Neck Exercise - Front And Back,bodyweight,catálogo,não,não
+isometric-neck-exercise-sides,Isometria lateral de pescoço,Isometric Neck Exercise - Sides,bodyweight,catálogo,sim,sim
+isometric-wipers,Flexão de braços de um lado para o outro,Isometric Wipers,bodyweight,catálogo,sim,sim
+it-band-and-glute-stretch,Alongamento da banda iliotibial e do glúteo,IT Band and Glute Stretch,other,catálogo,sim,sim
+jackknife-sit-up,Abdominal canivete,Jackknife Sit-Up,bodyweight,catálogo,não,não
+janda-sit-up,Abdominal Janda,Janda Sit-Up,bodyweight,catálogo,não,não
+jefferson-squats,Agachamento Jefferson,Jefferson Squats,barbell,catálogo,não,não
+jerk-balance,Jerk balance,Jerk Balance,barbell,catálogo,não,não
+jerk-dip-squat,Agachamento curto do jerk,Jerk Dip Squat,barbell,catálogo,não,não
+jm-press,JM press,JM Press,barbell,catálogo,não,não
+jogging-treadmill,Corrida leve na esteira,"Jogging, Treadmill",machine,catálogo,não,não
+jumping-jacks,Polichinelo,Jumping Jacks,bodyweight,catálogo,não,não
+keg-load,Carregamento de barris,Keg Load,other,catálogo,não,não
+kettlebell-arnold-press,Desenvolvimento Arnold com kettlebell,Kettlebell Arnold Press,kettlebell,catálogo,sim,sim
+kettlebell-dead-clean,Clean com kettlebell saindo do chão,Kettlebell Dead Clean,kettlebell,catálogo,sim,sim
+kettlebell-figure-8,Oito com kettlebell entre as pernas,Kettlebell Figure 8,kettlebell,catálogo,não,não
+kettlebell-halo,Halo com kettlebell,Kettlebell Halo,kettlebell,catálogo,não,não
+kettlebell-halo-with-overhead-extension,Halo com kettlebell e extensão de tríceps,Kettlebell Halo with Overhead Extension,kettlebell,catálogo,não,não
+kettlebell-hang-clean,Clean suspenso com kettlebell,Kettlebell Hang Clean,kettlebell,catálogo,sim,sim
+kettlebell-one-legged-deadlift,Stiff unilateral com kettlebell,Kettlebell One-Legged Deadlift,kettlebell,catálogo,sim,sim
+kettlebell-overhead-triceps-extension,Tríceps francês com kettlebell,Kettlebell Overhead Triceps Extension,kettlebell,catálogo,não,não
+kettlebell-pass-between-the-legs,Passagem de kettlebell entre as pernas,Kettlebell Pass Between The Legs,kettlebell,catálogo,não,não
+kettlebell-pirate-ships,Balanço lateral com kettlebell,Kettlebell Pirate Ships,kettlebell,catálogo,sim,sim
+kettlebell-pistol-squat,Agachamento pistol com kettlebell,Kettlebell Pistol Squat,kettlebell,catálogo,sim,sim
+kettlebell-seated-press,Desenvolvimento sentado com kettlebell,Kettlebell Seated Press,kettlebell,catálogo,sim,sim
+kettlebell-seesaw-press,Desenvolvimento gangorra com kettlebells,Kettlebell Seesaw Press,kettlebell,catálogo,sim,sim
+kettlebell-sumo-high-pull,Puxada alta sumô com kettlebell,Kettlebell Sumo High Pull,kettlebell,catálogo,não,não
+kettlebell-thruster,Thruster com kettlebells,Kettlebell Thruster,kettlebell,catálogo,não,não
+kettlebell-turkish-get-up-lunge-style,Levantamento turco com afundo,Kettlebell Turkish Get-Up (Lunge style),kettlebell,catálogo,sim,sim
+kettlebell-turkish-get-up-squat-style,Levantamento turco com agachamento,Kettlebell Turkish Get-Up (Squat style),kettlebell,catálogo,sim,sim
+kettlebell-windmill,Moinho com kettlebell,Kettlebell Windmill,kettlebell,catálogo,sim,sim
+kickboard-swimming,Natação com prancha,Kickboard Swimming,other,catálogo,não,não
+kipping-muscle-up,Muscle-up com kipping,Kipping Muscle Up,bodyweight,catálogo,não,não
+knee-across-the-body,Alongamento de glúteo com joelho cruzado,Knee Across The Body,bodyweight,catálogo,sim,sim
+knee-circles,Círculos com os joelhos,Knee Circles,bodyweight,catálogo,não,não
+knee-hip-raise-on-parallel-bars,Elevação de joelhos nas paralelas,Knee/Hip Raise On Parallel Bars,bodyweight,catálogo,não,não
+knee-tuck-jump,Salto grupado,Knee Tuck Jump,bodyweight,catálogo,não,não
+kneeling-arm-drill,Educativo de braços ajoelhado,Kneeling Arm Drill,bodyweight,catálogo,não,não
+kneeling-cable-crunch-with-alternating-oblique-twists,Abdominal na polia ajoelhado com rotação,Kneeling Cable Crunch With Alternating Oblique Twists,cable,catálogo,sim,sim
+kneeling-cable-triceps-extension,Tríceps ajoelhado no cabo com apoio no banco,Kneeling Cable Triceps Extension,cable,catálogo,não,não
+kneeling-forearm-stretch,Alongamento de antebraço ajoelhado,Kneeling Forearm Stretch,bodyweight,catálogo,não,não
+kneeling-high-pulley-row,Remada ajoelhado na polia alta,Kneeling High Pulley Row,cable,catálogo,não,não
+kneeling-hip-flexor,Alongamento de flexores do quadril ajoelhado,Kneeling Hip Flexor,bodyweight,catálogo,sim,sim
+kneeling-jump-squat,Salto ajoelhado com barra,Kneeling Jump Squat,barbell,catálogo,não,não
+kneeling-single-arm-high-pulley-row,Remada unilateral ajoelhado na polia alta,Kneeling Single-Arm High Pulley Row,cable,catálogo,sim,sim
+kneeling-squat,Agachamento ajoelhado com barra,Kneeling Squat,barbell,catálogo,não,não
+landmine-180s,Rotação com barra na landmine,Landmine 180's,barbell,catálogo,sim,sim
+landmine-linear-jammer,Agachamento com empurrada na landmine,Landmine Linear Jammer,barbell,catálogo,não,não
+lateral-bound,Salto lateral,Lateral Bound,bodyweight,catálogo,sim,sim
+lateral-box-jump,Salto lateral na caixa,Lateral Box Jump,other,catálogo,não,não
+lateral-cone-hops,Saltos laterais sobre cones,Lateral Cone Hops,other,catálogo,não,não
+lateral-raise-with-bands,Elevação lateral com elástico,Lateral Raise - With Bands,band,catálogo,não,não
+latissimus-dorsi-smr,Liberação miofascial do dorsal,Latissimus Dorsi-SMR,other,catálogo,sim,sim
+leg-lift,Elevação da perna para trás em pé,Leg Lift,bodyweight,catálogo,sim,sim
+leg-over-floor-press,Supino no chão com kettlebell e perna cruzada,Leg-Over Floor Press,kettlebell,catálogo,sim,sim
+leg-pull-in,Joelhos ao peito deitado no chão,Leg Pull-In,bodyweight,catálogo,não,não
+leg-up-hamstring-stretch,Alongamento de posteriores com a perna elevada,Leg-Up Hamstring Stretch,bodyweight,catálogo,sim,sim
+leverage-chest-press,Supino na máquina articulada,Leverage Chest Press,machine,catálogo,não,não
+leverage-deadlift,Levantamento terra na máquina articulada,Leverage Deadlift,machine,catálogo,não,não
+leverage-decline-chest-press,Supino declinado na máquina articulada,Leverage Decline Chest Press,machine,catálogo,não,não
+leverage-high-row,Remada alta na máquina articulada,Leverage High Row,machine,catálogo,não,não
+leverage-incline-chest-press,Supino inclinado na máquina articulada,Leverage Incline Chest Press,machine,catálogo,não,não
+leverage-iso-row,Remada na máquina articulada,Leverage Iso Row,machine,catálogo,não,não
+leverage-shoulder-press,Desenvolvimento na máquina articulada,Leverage Shoulder Press,machine,catálogo,não,não
+leverage-shrug,Encolhimento na máquina articulada,Leverage Shrug,machine,catálogo,não,não
+linear-3-part-start-technique,Técnica de largada em três partes,Linear 3-Part Start Technique,bodyweight,catálogo,não,não
+linear-acceleration-wall-drill,Aceleração apoiado na parede,Linear Acceleration Wall Drill,bodyweight,catálogo,não,não
+linear-depth-jump,Salto em profundidade de caixa a caixa,Linear Depth Jump,other,catálogo,não,não
+log-lift,Levantamento de tronco,Log Lift,other,catálogo,não,não
+london-bridges,Descida e subida na corda em pé na barra,London Bridges,other,catálogo,não,não
+looking-at-ceiling,Alongamento de quadríceps olhando para o teto,Looking At Ceiling,bodyweight,catálogo,não,não
+low-cable-crossover,Crossover na polia baixa,Low Cable Crossover,cable,catálogo,não,não
+low-cable-triceps-extension,Tríceps deitado na polia baixa com corda,Low Cable Triceps Extension,cable,catálogo,não,não
+low-pulley-row-to-neck,Remada baixa no cabo até o pescoço,Low Pulley Row To Neck,cable,catálogo,não,não
+lower-back-curl,Extensão lombar no chão,Lower Back Curl,bodyweight,catálogo,não,não
+lower-back-smr,Liberação miofascial da lombar,Lower Back-SMR,other,catálogo,sim,sim
+lunge-pass-through,Afundo passando o kettlebell por baixo da perna,Lunge Pass Through,kettlebell,catálogo,sim,sim
+lunge-sprint,Afundo com salto no Smith,Lunge Sprint,machine,catálogo,sim,sim
+lying-bent-leg-groin,Alongamento de virilha deitado com joelhos flexionados,Lying Bent Leg Groin,other,catálogo,não,não
+lying-cable-curl,Rosca deitado na polia baixa,Lying Cable Curl,cable,catálogo,não,não
+lying-cambered-barbell-row,Remada deitado no banco com barra curvada,Lying Cambered Barbell Row,barbell,catálogo,não,não
+lying-close-grip-bar-curl-on-high-pulley,Rosca deitado na polia alta,Lying Close-Grip Bar Curl On High Pulley,cable,catálogo,não,não
+lying-close-grip-barbell-triceps-extension-behind-the-head,Tríceps testa atrás da cabeça com barra,Lying Close-Grip Barbell Triceps Extension Behind The Head,barbell,catálogo,não,não
+lying-close-grip-barbell-triceps-press-to-chin,Tríceps testa até o queixo com barra,Lying Close-Grip Barbell Triceps Press To Chin,barbell,catálogo,não,não
+lying-crossover,Alongamento de glúteo deitado com perna cruzada e parceiro,Lying Crossover,bodyweight,catálogo,sim,sim
+lying-dumbbell-tricep-extension,Tríceps testa com halteres,Lying Dumbbell Tricep Extension,dumbbell_pair,catálogo,não,não
+lying-face-down-plate-neck-resistance,Extensão de pescoço com anilha,Lying Face Down Plate Neck Resistance,other,catálogo,não,não
+lying-face-up-plate-neck-resistance,Flexão de pescoço com anilha,Lying Face Up Plate Neck Resistance,other,catálogo,não,não
+lying-glute,Alongamento de glúteo deitado com parceiro,Lying Glute,bodyweight,catálogo,sim,sim
+lying-hamstring,Alongamento de posteriores deitado com parceiro,Lying Hamstring,bodyweight,catálogo,sim,sim
+lying-high-bench-barbell-curl,Rosca de bruços no banco alto com barra,Lying High Bench Barbell Curl,barbell,catálogo,não,não
+lying-machine-squat,Agachamento deitado na máquina,Lying Machine Squat,machine,catálogo,não,não
+lying-one-arm-lateral-raise,Elevação lateral unilateral deitado de bruços,Lying One-Arm Lateral Raise,dumbbell_single,catálogo,sim,sim
+lying-prone-quadriceps,Alongamento de quadríceps de bruços com parceiro,Lying Prone Quadriceps,bodyweight,catálogo,sim,sim
+lying-rear-delt-raise,Crucifixo inverso deitado no banco reto,Lying Rear Delt Raise,dumbbell_pair,catálogo,não,não
+lying-supine-dumbbell-curl,Rosca deitado de costas com halteres,Lying Supine Dumbbell Curl,dumbbell_pair,catálogo,não,não
+lying-t-bar-row,Remada cavalinho com apoio no peito,Lying T-Bar Row,machine,catálogo,não,não
+lying-triceps-press,Tríceps testa com barra,Lying Triceps Press,barbell,catálogo,não,não
+machine-bench-press,Supino na máquina,Machine Bench Press,machine,catálogo,não,não
+machine-bicep-curl,Rosca na máquina,Machine Bicep Curl,machine,catálogo,não,não
+machine-preacher-curls,Rosca Scott na máquina,Machine Preacher Curls,machine,catálogo,não,não
+machine-shoulder-military-press,Desenvolvimento na máquina,Machine Shoulder (Military) Press,machine,catálogo,não,não
+machine-triceps-extension,Tríceps na máquina,Machine Triceps Extension,machine,catálogo,não,não
+medicine-ball-chest-pass,Passe de peito com medicine ball,Medicine Ball Chest Pass,other,catálogo,não,não
+medicine-ball-full-twist,Passe com rotação completa com medicine ball,Medicine Ball Full Twist,other,catálogo,sim,sim
+medicine-ball-scoop-throw,Arremesso de medicine ball de baixo para cima,Medicine Ball Scoop Throw,other,catálogo,não,não
+middle-back-shrug,Retração de escápulas no banco inclinado,Middle Back Shrug,dumbbell_pair,catálogo,não,não
+middle-back-stretch,Alongamento do meio das costas,Middle Back Stretch,bodyweight,catálogo,sim,sim
+mixed-grip-chin,Barra fixa com pegada mista,Mixed Grip Chin,bodyweight,catálogo,não,não
+monster-walk,Caminhada do monstro com elástico,Monster Walk,band,catálogo,não,não
+mountain-climbers,Escalador,Mountain Climbers,bodyweight,catálogo,não,não
+moving-claw-series,Educativo de corrida com calcanhar no glúteo,Moving Claw Series,bodyweight,catálogo,não,não
+muscle-snatch,Muscle snatch,Muscle Snatch,barbell,catálogo,não,não
+muscle-up,Muscle-up,Muscle Up,bodyweight,catálogo,não,não
+narrow-stance-hack-squats,Agachamento hack com pés juntos,Narrow Stance Hack Squats,machine,catálogo,não,não
+narrow-stance-leg-press,Leg press com pés juntos,Narrow Stance Leg Press,machine,catálogo,não,não
+narrow-stance-squats,Agachamento com barra e pés juntos,Narrow Stance Squats,barbell,catálogo,não,não
+natural-glute-ham-raise,Flexão nórdica no aparelho de puxada,Natural Glute Ham Raise,bodyweight,catálogo,não,não
+neck-press,Supino para o pescoço,Neck Press,barbell,catálogo,não,não
+neck-smr,Liberação miofascial do pescoço,Neck-SMR,other,catálogo,não,não
+oblique-crunches,Abdominal oblíquo com pés elevados,Oblique Crunches,bodyweight,catálogo,sim,sim
+oblique-crunches-on-the-floor,Abdominal oblíquo deitado de lado,Oblique Crunches - On The Floor,bodyweight,catálogo,sim,sim
+olympic-squat,Agachamento olímpico,Olympic Squat,barbell,catálogo,não,não
+on-your-back-quad-stretch,Alongamento de quadríceps deitado no banco,On-Your-Back Quad Stretch,other,catálogo,sim,sim
+on-your-side-quad-stretch,Alongamento de quadríceps deitado de lado,On Your Side Quad Stretch,bodyweight,catálogo,sim,sim
+one-arm-against-wall,Alongamento do dorsal com braço na parede,One Arm Against Wall,bodyweight,catálogo,sim,sim
+one-arm-chin-up,Barra fixa com um braço,One Arm Chin-Up,bodyweight,catálogo,sim,sim
+one-arm-dumbbell-bench-press,Supino unilateral com halter,One Arm Dumbbell Bench Press,dumbbell_single,catálogo,sim,sim
+one-arm-dumbbell-preacher-curl,Rosca Scott unilateral com halter,One Arm Dumbbell Preacher Curl,dumbbell_single,catálogo,sim,sim
+one-arm-flat-bench-dumbbell-flye,Crucifixo unilateral com halter,One-Arm Flat Bench Dumbbell Flye,dumbbell_single,catálogo,sim,sim
+one-arm-floor-press,Supino no chão unilateral com barra,One Arm Floor Press,barbell,catálogo,sim,sim
+one-arm-high-pulley-cable-side-bends,Inclinação lateral na polia alta,One-Arm High-Pulley Cable Side Bends,cable,catálogo,sim,sim
+one-arm-incline-lateral-raise,Elevação lateral unilateral no banco inclinado,One-Arm Incline Lateral Raise,dumbbell_single,catálogo,sim,sim
+one-arm-kettlebell-clean,Clean unilateral com kettlebell,One-Arm Kettlebell Clean,kettlebell,catálogo,sim,sim
+one-arm-kettlebell-clean-and-jerk,Clean e jerk unilateral com kettlebell,One-Arm Kettlebell Clean and Jerk,kettlebell,catálogo,sim,sim
+one-arm-kettlebell-floor-press,Supino no chão unilateral com kettlebell,One-Arm Kettlebell Floor Press,kettlebell,catálogo,sim,sim
+one-arm-kettlebell-jerk,Jerk unilateral com kettlebell,One-Arm Kettlebell Jerk,kettlebell,catálogo,sim,sim
+one-arm-kettlebell-military-press-to-the-side,Desenvolvimento lateral unilateral com kettlebell,One-Arm Kettlebell Military Press To The Side,kettlebell,catálogo,sim,sim
+one-arm-kettlebell-para-press,Desenvolvimento unilateral com kettlebell e cotovelo aberto,One-Arm Kettlebell Para Press,kettlebell,catálogo,sim,sim
+one-arm-kettlebell-push-press,Push press unilateral com kettlebell,One-Arm Kettlebell Push Press,kettlebell,catálogo,sim,sim
+one-arm-kettlebell-row,Remada unilateral com kettlebell,One-Arm Kettlebell Row,kettlebell,catálogo,sim,sim
+one-arm-kettlebell-snatch,Snatch unilateral com kettlebell,One-Arm Kettlebell Snatch,kettlebell,catálogo,sim,sim
+one-arm-kettlebell-split-jerk,Split jerk unilateral com kettlebell,One-Arm Kettlebell Split Jerk,kettlebell,catálogo,sim,sim
+one-arm-kettlebell-split-snatch,Split snatch unilateral com kettlebell,One-Arm Kettlebell Split Snatch,kettlebell,catálogo,sim,sim
+one-arm-lat-pulldown,Puxada unilateral na polia,One Arm Lat Pulldown,cable,catálogo,sim,sim
+one-arm-long-bar-row,Remada unilateral com a ponta da barra,One-Arm Long Bar Row,barbell,catálogo,sim,sim
+one-arm-medicine-ball-slam,Arremesso de medicine ball no chão com um braço,One-Arm Medicine Ball Slam,other,catálogo,sim,sim
+one-arm-open-palm-kettlebell-clean,Clean unilateral com kettlebell na palma da mão,One-Arm Open Palm Kettlebell Clean,kettlebell,catálogo,sim,sim
+one-arm-overhead-kettlebell-squats,Agachamento com kettlebell acima da cabeça,One-Arm Overhead Kettlebell Squats,kettlebell,catálogo,sim,sim
+one-arm-pronated-dumbbell-triceps-extension,Tríceps deitado unilateral com pegada pronada,One Arm Pronated Dumbbell Triceps Extension,dumbbell_single,catálogo,sim,sim
+one-arm-side-deadlift,Levantamento terra lateral com um braço,One-Arm Side Deadlift,barbell,catálogo,sim,sim
+one-arm-side-laterals,Elevação lateral unilateral com halter,One-Arm Side Laterals,dumbbell_single,catálogo,sim,sim
+one-arm-supinated-dumbbell-triceps-extension,Tríceps deitado unilateral com pegada supinada,One Arm Supinated Dumbbell Triceps Extension,dumbbell_single,catálogo,sim,sim
+one-half-locust,Meio gafanhoto,One Half Locust,bodyweight,catálogo,sim,sim
+one-handed-hang,Suspensão na barra com um braço,One Handed Hang,other,catálogo,sim,sim
+one-knee-to-chest,Alongamento com um joelho no peito,One Knee To Chest,bodyweight,catálogo,sim,sim
+one-leg-barbell-squat,Agachamento búlgaro com barra,One Leg Barbell Squat,barbell,catálogo,sim,sim
+one-legged-cable-kickback,Coice no cabo,One-Legged Cable Kickback,cable,catálogo,sim,sim
+open-palm-kettlebell-clean,Clean com kettlebell nas palmas das mãos,Open Palm Kettlebell Clean,kettlebell,catálogo,não,não
+otis-up,Abdominal completo com peso acima da cabeça,Otis-Up,other,catálogo,não,não
+overhead-cable-curl,Rosca dupla na polia alta,Overhead Cable Curl,cable,catálogo,não,não
+overhead-lat,Alongamento do dorsal com braço elevado e parceiro,Overhead Lat,bodyweight,catálogo,sim,sim
+overhead-slam,Arremesso de medicine ball no chão,Overhead Slam,other,catálogo,não,não
+overhead-squat,Agachamento com barra acima da cabeça,Overhead Squat,barbell,catálogo,não,não
+overhead-stretch,Alongamento com braços acima da cabeça,Overhead Stretch,bodyweight,catálogo,não,não
+overhead-triceps,Alongamento de tríceps com parceiro,Overhead Triceps,bodyweight,catálogo,sim,sim
+pallof-press,Pallof press,Pallof Press,cable,catálogo,sim,sim
+pallof-press-with-rotation,Pallof press com rotação,Pallof Press With Rotation,cable,catálogo,sim,sim
+palms-down-dumbbell-wrist-curl-over-a-bench,Rosca de punho inversa com halteres no banco,Palms-Down Dumbbell Wrist Curl Over A Bench,dumbbell_pair,catálogo,não,não
+palms-down-wrist-curl-over-a-bench,Rosca de punho inversa com barra no banco,Palms-Down Wrist Curl Over A Bench,barbell,catálogo,não,não
+palms-up-barbell-wrist-curl-over-a-bench,Rosca de punho com barra no banco,Palms-Up Barbell Wrist Curl Over A Bench,barbell,catálogo,não,não
+palms-up-dumbbell-wrist-curl-over-a-bench,Rosca de punho com halteres no banco,Palms-Up Dumbbell Wrist Curl Over A Bench,dumbbell_pair,catálogo,não,não
+parallel-bar-dip,Mergulho nas paralelas,Parallel Bar Dip,bodyweight,catálogo,não,não
+pelvic-tilt-into-bridge,Retroversão pélvica com ponte,Pelvic Tilt Into Bridge,bodyweight,catálogo,não,não
+peroneals-smr,Liberação miofascial dos fibulares,Peroneals-SMR,other,catálogo,sim,sim
+peroneals-stretch,Alongamento dos fibulares,Peroneals Stretch,other,catálogo,sim,sim
+physioball-hip-bridge,Ponte de glúteos na bola de pilates,Physioball Hip Bridge,other,catálogo,não,não
+pin-presses,Supino saindo dos pinos,Pin Presses,barbell,catálogo,não,não
+piriformis-smr,Liberação miofascial do piriforme,Piriformis-SMR,other,catálogo,sim,sim
+plate-pinch,Pinça com anilhas,Plate Pinch,other,catálogo,sim,sim
+plate-twist,Giro russo com anilha,Plate Twist,other,catálogo,sim,sim
+platform-hamstring-slides,Flexão de joelhos deslizando no chão,Platform Hamstring Slides,other,catálogo,sim,sim
+plie-dumbbell-squat,Agachamento sumô com halter,Plie Dumbbell Squat,dumbbell_single,catálogo,não,não
+plyo-kettlebell-pushups,Flexão de braços pliométrica sobre kettlebell,Plyo Kettlebell Pushups,kettlebell,catálogo,não,não
+plyo-push-up,Flexão de braços pliométrica,Plyo Push-up,bodyweight,catálogo,não,não
+posterior-tibialis-stretch,Alongamento do tibial posterior,Posterior Tibialis Stretch,other,catálogo,sim,sim
+power-clean,Power clean,Power Clean,barbell,catálogo,não,não
+power-clean-from-blocks,Power clean saindo dos blocos,Power Clean from Blocks,barbell,catálogo,não,não
+power-jerk,Power jerk,Power Jerk,barbell,catálogo,não,não
+power-partials,Elevação lateral parcial com halteres,Power Partials,dumbbell_pair,catálogo,não,não
+power-snatch,Power snatch,Power Snatch,barbell,catálogo,não,não
+power-snatch-from-blocks,Power snatch saindo dos blocos,Power Snatch from Blocks,barbell,catálogo,não,não
+power-stairs,Subida de escada com carga,Power Stairs,other,catálogo,não,não
+preacher-curl,Rosca Scott com barra,Preacher Curl,barbell,catálogo,não,não
+preacher-hammer-dumbbell-curl,Rosca Scott martelo com halteres,Preacher Hammer Dumbbell Curl,dumbbell_pair,catálogo,não,não
+press-sit-up,Abdominal completo com desenvolvimento,Press Sit-Up,barbell,catálogo,não,não
+prone-manual-hamstring,Flexão de joelhos com resistência do parceiro,Prone Manual Hamstring,bodyweight,catálogo,sim,sim
+prowler-sprint,Tiro empurrando o trenó,Prowler Sprint,other,catálogo,não,não
+pull-through,Pull through no cabo,Pull Through,cable,catálogo,não,não
+push-press,Push press com barra,Push Press,barbell,catálogo,não,não
+push-press-behind-the-neck,Push press por trás da nuca,Push Press - Behind the Neck,barbell,catálogo,não,não
+push-up-to-side-plank,Flexão de braços com prancha lateral,Push Up to Side Plank,bodyweight,catálogo,sim,sim
+push-up-wide,Flexão de braços aberta,Push-Up Wide,bodyweight,catálogo,não,não
+push-ups-close-triceps-position,Flexão de braços fechada,Push-Ups - Close Triceps Position,bodyweight,catálogo,não,não
+push-ups-with-feet-elevated,Flexão de braços com pés elevados,Push-Ups With Feet Elevated,bodyweight,catálogo,não,não
+push-ups-with-feet-on-an-exercise-ball,Flexão de braços com pés na bola de pilates,Push-Ups With Feet On An Exercise Ball,other,catálogo,não,não
+pushups-close-and-wide-hand-positions,Flexão de braços com mãos próximas ou afastadas,Pushups (Close and Wide Hand Positions),bodyweight,catálogo,não,não
+pyramid,Pirâmide na bola de pilates,Pyramid,other,catálogo,não,não
+quad-stretch,Alongamento de quadríceps com faixa,Quad Stretch,other,catálogo,sim,sim
+quadriceps-smr,Liberação miofascial do quadríceps,Quadriceps-SMR,other,catálogo,sim,sim
+quick-leap,Salto rápido na caixa,Quick Leap,other,catálogo,não,não
+rack-delivery,Educativo de encaixe do clean,Rack Delivery,barbell,catálogo,não,não
+rack-pull-with-bands,Rack pull com elásticos,Rack Pull with Bands,barbell,catálogo,não,não
+rack-pulls,Rack pull,Rack Pulls,barbell,catálogo,não,não
+rear-leg-raises,Extensão da perna para trás em quatro apoios,Rear Leg Raises,bodyweight,catálogo,sim,sim
+recumbent-bike,Bicicleta horizontal,Recumbent Bike,machine,catálogo,não,não
+return-push-from-stance,Recepção e devolução de medicine ball,Return Push from Stance,other,catálogo,não,não
+reverse-band-bench-press,Supino com elásticos presos no alto,Reverse Band Bench Press,barbell,catálogo,não,não
+reverse-band-box-squat,Agachamento na caixa com elásticos presos no alto,Reverse Band Box Squat,barbell,catálogo,não,não
+reverse-band-deadlift,Levantamento terra com elásticos presos no alto,Reverse Band Deadlift,barbell,catálogo,não,não
+reverse-band-power-squat,Agachamento com elásticos presos no alto,Reverse Band Power Squat,barbell,catálogo,não,não
+reverse-band-sumo-deadlift,Terra sumô com elásticos presos no alto,Reverse Band Sumo Deadlift,barbell,catálogo,não,não
+reverse-barbell-curl,Rosca inversa com barra,Reverse Barbell Curl,barbell,catálogo,não,não
+reverse-barbell-preacher-curls,Rosca Scott inversa com barra W,Reverse Barbell Preacher Curls,barbell,catálogo,não,não
+reverse-cable-curl,Rosca inversa no cabo,Reverse Cable Curl,cable,catálogo,não,não
+reverse-crunch,Abdominal infra,Reverse Crunch,bodyweight,catálogo,não,não
+reverse-flyes,Crucifixo inverso com halteres,Reverse Flyes,dumbbell_pair,catálogo,não,não
+reverse-flyes-with-external-rotation,Crucifixo inverso com rotação externa,Reverse Flyes With External Rotation,dumbbell_pair,catálogo,não,não
+reverse-grip-bent-over-rows,Remada curvada com pegada supinada,Reverse Grip Bent-Over Rows,barbell,catálogo,não,não
+reverse-grip-triceps-pushdown,Tríceps na polia com pegada inversa,Reverse Grip Triceps Pushdown,cable,catálogo,não,não
+reverse-hyperextension,Hiperextensão reversa na máquina,Reverse Hyperextension,machine,catálogo,não,não
+reverse-machine-flyes,Voador inverso na máquina,Reverse Machine Flyes,machine,catálogo,não,não
+reverse-plate-curls,Rosca inversa com anilha,Reverse Plate Curls,other,catálogo,não,não
+reverse-triceps-bench-press,Supino com pegada inversa,Reverse Triceps Bench Press,barbell,catálogo,não,não
+rhomboids-smr,Liberação miofascial dos romboides,Rhomboids-SMR,other,catálogo,não,não
+rickshaw-carry,Caminhada com carga na rickshaw,Rickshaw Carry,other,catálogo,não,não
+rickshaw-deadlift,Levantamento terra na rickshaw,Rickshaw Deadlift,other,catálogo,não,não
+ring-dips,Mergulho nas argolas,Ring Dips,other,catálogo,não,não
+rocket-jump,Salto foguete,Rocket Jump,bodyweight,catálogo,não,não
+rocking-standing-calf-raise,Panturrilha em pé com barra e balanço dos pés,Rocking Standing Calf Raise,barbell,catálogo,não,não
+rocky-pull-ups-pulldowns,Barra fixa frente e nuca,Rocky Pull-Ups/Pulldowns,bodyweight,catálogo,não,não
+romanian-deadlift-barbell,Terra romeno com barra,Romanian Deadlift,barbell,catálogo,não,não
+romanian-deadlift-from-deficit,Terra romeno com déficit,Romanian Deadlift from Deficit,barbell,catálogo,não,não
+rope-climb,Subida na corda,Rope Climb,other,catálogo,não,não
+rope-crunch,Abdominal na polia com corda ajoelhado,Rope Crunch,cable,catálogo,não,não
+rope-straight-arm-pulldown,Pulldown com braços estendidos e corda,Rope Straight-Arm Pulldown,cable,catálogo,não,não
+round-the-world-shoulder-stretch,Alongamento de ombros com bastão por trás,Round The World Shoulder Stretch,other,catálogo,não,não
+rowing-on-water,Remo na água,"Rowing, On Water",other,catálogo,não,não
+runners-stretch,Alongamento do corredor,Runner's Stretch,bodyweight,catálogo,sim,sim
+russian-twist,Giro russo,Russian Twist,bodyweight,catálogo,sim,sim
+sandbag-load,Carregamento de sacos de areia,Sandbag Load,other,catálogo,não,não
+scapular-pull-up,Depressão de escápulas na barra fixa,Scapular Pull-Up,bodyweight,catálogo,não,não
+scissor-kick,Tesoura com as pernas,Scissor Kick,bodyweight,catálogo,não,não
+scissors-jump,Afundo com salto alternado,Scissors Jump,bodyweight,catálogo,sim,sim
+seated-band-hamstring-curl,Flexão de joelhos sentado com elástico,Seated Band Hamstring Curl,band,catálogo,não,não
+seated-barbell-military-press,Desenvolvimento militar sentado com barra,Seated Barbell Military Press,barbell,catálogo,não,não
+seated-barbell-twist,Rotação de tronco sentado com barra,Seated Barbell Twist,barbell,catálogo,sim,sim
+seated-bent-over-one-arm-dumbbell-triceps-extension,Coice de tríceps unilateral sentado,Seated Bent-Over One-Arm Dumbbell Triceps Extension,dumbbell_single,catálogo,sim,sim
+seated-bent-over-rear-delt-raise,Crucifixo inverso sentado com halteres,Seated Bent-Over Rear Delt Raise,dumbbell_pair,catálogo,não,não
+seated-bent-over-two-arm-dumbbell-triceps-extension,Coice de tríceps sentado com halteres,Seated Bent-Over Two-Arm Dumbbell Triceps Extension,dumbbell_pair,catálogo,não,não
+seated-biceps,Alongamento de bíceps sentado com parceiro,Seated Biceps,bodyweight,catálogo,não,não
+seated-cable-shoulder-press,Desenvolvimento sentado no cabo,Seated Cable Shoulder Press,cable,catálogo,não,não
+seated-calf-raise,Panturrilha sentado na máquina,Seated Calf Raise,machine,catálogo,não,não
+seated-calf-stretch,Alongamento de panturrilha sentado,Seated Calf Stretch,bodyweight,catálogo,sim,sim
+seated-close-grip-concentration-barbell-curl,Rosca concentrada com barra,Seated Close-Grip Concentration Barbell Curl,barbell,catálogo,não,não
+seated-dumbbell-curl,Rosca direta sentado com halteres,Seated Dumbbell Curl,dumbbell_pair,catálogo,não,não
+seated-dumbbell-inner-biceps-curl,Rosca aberta sentado com halteres,Seated Dumbbell Inner Biceps Curl,dumbbell_pair,catálogo,não,não
+seated-dumbbell-palms-down-wrist-curl,Rosca de punho inversa sentado com halteres,Seated Dumbbell Palms-Down Wrist Curl,dumbbell_pair,catálogo,não,não
+seated-dumbbell-palms-up-wrist-curl,Rosca de punho sentado com halteres,Seated Dumbbell Palms-Up Wrist Curl,dumbbell_pair,catálogo,não,não
+seated-flat-bench-leg-pull-in,Joelhos ao peito sentado no banco,Seated Flat Bench Leg Pull-In,bodyweight,catálogo,não,não
+seated-floor-hamstring-stretch,Alongamento de posteriores sentado no chão,Seated Floor Hamstring Stretch,bodyweight,catálogo,sim,sim
+seated-front-deltoid,Alongamento do deltoide anterior com parceiro,Seated Front Deltoid,bodyweight,catálogo,não,não
+seated-glute,Alongamento de glúteo sentado,Seated Glute,bodyweight,catálogo,sim,sim
+seated-good-mornings,Bom dia sentado com barra,Seated Good Mornings,barbell,catálogo,não,não
+seated-hamstring,Alongamento de posteriores sentado com parceiro,Seated Hamstring,bodyweight,catálogo,não,não
+seated-hamstring-and-calf-stretch,Alongamento de posteriores e panturrilha sentado com faixa,Seated Hamstring and Calf Stretch,other,catálogo,sim,sim
+seated-head-harness-neck-resistance,Extensão de pescoço sentado com suporte de cabeça,Seated Head Harness Neck Resistance,other,catálogo,não,não
+seated-leg-curl,Cadeira flexora,Seated Leg Curl,machine,catálogo,não,não
+seated-leg-tucks,Joelhos ao peito sentado no chão,Seated Leg Tucks,bodyweight,catálogo,não,não
+seated-one-arm-cable-pulley-rows,Remada baixa unilateral no cabo,Seated One-arm Cable Pulley Rows,cable,catálogo,sim,sim
+seated-one-arm-dumbbell-palms-down-wrist-curl,Rosca de punho inversa unilateral com halter,Seated One-Arm Dumbbell Palms-Down Wrist Curl,dumbbell_single,catálogo,sim,sim
+seated-one-arm-dumbbell-palms-up-wrist-curl,Rosca de punho unilateral com halter,Seated One-Arm Dumbbell Palms-Up Wrist Curl,dumbbell_single,catálogo,sim,sim
+seated-overhead-stretch,Alongamento sentado com braços acima da cabeça,Seated Overhead Stretch,bodyweight,catálogo,sim,sim
+seated-palm-up-barbell-wrist-curl,Rosca de punho sentado com barra,Seated Palm-Up Barbell Wrist Curl,barbell,catálogo,não,não
+seated-palms-down-barbell-wrist-curl,Rosca de punho inversa sentado com barra,Seated Palms-Down Barbell Wrist Curl,barbell,catálogo,não,não
+seated-side-lateral-raise,Elevação lateral sentado com halteres,Seated Side Lateral Raise,dumbbell_pair,catálogo,não,não
+seated-triceps-press,Tríceps francês sentado com halter,Seated Triceps Press,dumbbell_single,catálogo,não,não
+seated-two-arm-palms-up-low-pulley-wrist-curl,Rosca de punho sentado na polia baixa,Seated Two-Arm Palms-Up Low-Pulley Wrist Curl,cable,catálogo,não,não
+see-saw-press-alternating-side-press,Desenvolvimento gangorra com halteres,See-Saw Press (Alternating Side Press),dumbbell_pair,catálogo,sim,sim
+shadow-boxing,Boxe sombra,Shadow Boxing,bodyweight,catálogo,não,não
+shotgun-row,Remada unilateral em pé na polia baixa,Shotgun Row,cable,catálogo,sim,sim
+shoulder-circles,Círculos com os ombros,Shoulder Circles,bodyweight,catálogo,não,não
+shoulder-press-with-bands,Desenvolvimento com elástico,Shoulder Press - With Bands,band,catálogo,não,não
+shoulder-raise,Elevação de ombros sem peso,Shoulder Raise,bodyweight,catálogo,não,não
+shoulder-stretch,Alongamento de ombro cruzando o braço,Shoulder Stretch,bodyweight,catálogo,sim,sim
+side-bridge,Prancha lateral,Side Bridge,bodyweight,catálogo,sim,sim
+side-hop-sprint,Saltos laterais com tiro de corrida,Side Hop-Sprint,other,catálogo,não,não
+side-jackknife,Abdominal canivete lateral,Side Jackknife,bodyweight,catálogo,sim,sim
+side-laterals-to-front-raise,Elevação lateral com elevação frontal,Side Laterals to Front Raise,dumbbell_pair,catálogo,não,não
+side-leg-raises,Balanço lateral da perna,Side Leg Raises,bodyweight,catálogo,sim,sim
+side-lying-floor-stretch,Alongamento do dorsal deitado de lado,Side-Lying Floor Stretch,bodyweight,catálogo,sim,sim
+side-lying-groin-stretch,Alongamento de virilha deitado de lado,Side Lying Groin Stretch,bodyweight,catálogo,sim,sim
+side-neck-stretch,Alongamento lateral do pescoço,Side Neck Stretch,bodyweight,catálogo,sim,sim
+side-standing-long-jump,Salto lateral em distância,Side Standing Long Jump,bodyweight,catálogo,não,não
+side-to-side-box-shuffle,Troca lateral de pés na caixa,Side to Side Box Shuffle,other,catálogo,não,não
+side-to-side-chins,Barra fixa de um lado para o outro,Side To Side Chins,bodyweight,catálogo,sim,sim
+side-wrist-pull,Alongamento de ombro puxando o punho,Side Wrist Pull,bodyweight,catálogo,sim,sim
+single-arm-cable-crossover,Crossover unilateral no cabo,Single-Arm Cable Crossover,cable,catálogo,sim,sim
+single-arm-linear-jammer,Empurrada unilateral na landmine,Single-Arm Linear Jammer,barbell,catálogo,sim,sim
+single-arm-push-up,Flexão de braços com um braço,Single-Arm Push-Up,bodyweight,catálogo,sim,sim
+single-cone-sprint-drill,Corrida em volta do cone,Single-Cone Sprint Drill,other,catálogo,não,não
+single-dumbbell-raise,Elevação frontal com um halter e as duas mãos,Single Dumbbell Raise,dumbbell_single,catálogo,não,não
+single-leg-butt-kick,Salto unilateral com calcanhar no glúteo,Single Leg Butt Kick,bodyweight,catálogo,sim,sim
+single-leg-glute-bridge,Ponte de glúteos unilateral,Single Leg Glute Bridge,bodyweight,catálogo,sim,sim
+single-leg-high-box-squat,Agachamento unilateral na caixa alta,Single-Leg High Box Squat,other,catálogo,sim,sim
+single-leg-hop-progression,Saltos com uma perna sobre cones,Single-Leg Hop Progression,other,catálogo,sim,sim
+single-leg-lateral-hop,Salto lateral com uma perna,Single-Leg Lateral Hop,other,catálogo,sim,sim
+single-leg-leg-extension,Cadeira extensora unilateral,Single-Leg Leg Extension,machine,catálogo,sim,sim
+single-leg-push-off,Impulsão unilateral na caixa,Single Leg Push-off,other,catálogo,sim,sim
+single-leg-stride-jump,Salto com passada na caixa,Single-Leg Stride Jump,other,catálogo,sim,sim
+sit-squats,Agachamento parcial de aquecimento,Sit Squats,bodyweight,catálogo,não,não
+sit-up,Abdominal completo,Sit-Up,bodyweight,catálogo,não,não
+skating,Patinação,Skating,other,catálogo,não,não
+sled-drag-harness,Arrasto de trenó com cinto,Sled Drag - Harness,other,catálogo,não,não
+sled-overhead-backward-walk,Caminhada de costas com trenó e braços elevados,Sled Overhead Backward Walk,other,catálogo,não,não
+sled-overhead-triceps-extension,Tríceps francês com trenó,Sled Overhead Triceps Extension,other,catálogo,não,não
+sled-push,Empurrar trenó,Sled Push,other,catálogo,não,não
+sled-reverse-flye,Crucifixo inverso com trenó,Sled Reverse Flye,other,catálogo,não,não
+sled-row,Remada com trenó,Sled Row,other,catálogo,não,não
+sledgehammer-swings,Marretada no pneu,Sledgehammer Swings,other,catálogo,sim,sim
+smith-incline-shoulder-raise,Protração de ombros no banco inclinado no Smith,Smith Incline Shoulder Raise,machine,catálogo,não,não
+smith-machine-behind-the-back-shrug,Encolhimento por trás no Smith,Smith Machine Behind the Back Shrug,machine,catálogo,não,não
+smith-machine-bench-press,Supino reto no Smith,Smith Machine Bench Press,machine,catálogo,não,não
+smith-machine-bent-over-row,Remada curvada no Smith,Smith Machine Bent Over Row,machine,catálogo,não,não
+smith-machine-calf-raise,Panturrilha em pé no Smith,Smith Machine Calf Raise,machine,catálogo,não,não
+smith-machine-close-grip-bench-press,Supino fechado no Smith,Smith Machine Close-Grip Bench Press,machine,catálogo,não,não
+smith-machine-decline-press,Supino declinado no Smith,Smith Machine Decline Press,machine,catálogo,não,não
+smith-machine-hang-power-clean,Power clean suspenso no Smith,Smith Machine Hang Power Clean,machine,catálogo,não,não
+smith-machine-hip-raise,Elevação de quadril com os pés na barra do Smith,Smith Machine Hip Raise,machine,catálogo,não,não
+smith-machine-incline-bench-press,Supino inclinado no Smith,Smith Machine Incline Bench Press,machine,catálogo,não,não
+smith-machine-leg-press,Leg press no Smith,Smith Machine Leg Press,machine,catálogo,não,não
+smith-machine-one-arm-upright-row,Remada alta unilateral no Smith,Smith Machine One-Arm Upright Row,machine,catálogo,sim,sim
+smith-machine-overhead-shoulder-press,Desenvolvimento no Smith,Smith Machine Overhead Shoulder Press,machine,catálogo,não,não
+smith-machine-pistol-squat,Agachamento pistol no Smith,Smith Machine Pistol Squat,machine,catálogo,sim,sim
+smith-machine-reverse-calf-raises,Elevação da ponta dos pés no Smith,Smith Machine Reverse Calf Raises,machine,catálogo,não,não
+smith-machine-squat,Agachamento no Smith,Smith Machine Squat,machine,catálogo,não,não
+smith-machine-stiff-legged-deadlift,Stiff no Smith,Smith Machine Stiff-Legged Deadlift,machine,catálogo,não,não
+smith-machine-upright-row,Remada alta no Smith,Smith Machine Upright Row,machine,catálogo,não,não
+smith-single-leg-split-squat,Agachamento búlgaro no Smith,Smith Single-Leg Split Squat,machine,catálogo,sim,sim
+snatch,Arranco,Snatch,barbell,catálogo,não,não
+snatch-balance,Snatch balance,Snatch Balance,barbell,catálogo,não,não
+snatch-deadlift,Levantamento terra com pegada de arranco,Snatch Deadlift,barbell,catálogo,não,não
+snatch-from-blocks,Arranco saindo dos blocos,Snatch from Blocks,barbell,catálogo,não,não
+snatch-pull,Puxada de arranco,Snatch Pull,barbell,catálogo,não,não
+snatch-shrug,Encolhimento com pegada de arranco,Snatch Shrug,barbell,catálogo,não,não
+speed-band-overhead-triceps,Tríceps francês com elástico,Speed Band Overhead Triceps,band,catálogo,não,não
+speed-box-squat,Agachamento na caixa com velocidade,Speed Box Squat,barbell,catálogo,não,não
+speed-squats,Agachamento com barra em velocidade,Speed Squats,barbell,catálogo,não,não
+spell-caster,Rotação de tronco com halteres,Spell Caster,dumbbell_pair,catálogo,sim,sim
+spider-crawl,Prancha homem-aranha,Spider Crawl,bodyweight,catálogo,não,não
+spider-curl,Rosca spider,Spider Curl,barbell,catálogo,não,não
+spinal-stretch,Alongamento da coluna sentado na cadeira,Spinal Stretch,other,catálogo,sim,sim
+split-clean,Split clean,Split Clean,barbell,catálogo,não,não
+split-jerk,Split jerk,Split Jerk,barbell,catálogo,não,não
+split-jump,Salto em posição de afundo,Split Jump,bodyweight,catálogo,sim,sim
+split-snatch,Split snatch,Split Snatch,barbell,catálogo,não,não
+split-squat-with-dumbbells,Agachamento búlgaro com halteres,Split Squat with Dumbbells,dumbbell_pair,catálogo,sim,sim
+split-squats,Afundo alternado com salto de aquecimento,Split Squats,bodyweight,catálogo,sim,sim
+squat-jerk,Squat jerk,Squat Jerk,barbell,catálogo,não,não
+squat-with-bands,Agachamento com barra e elásticos,Squat with Bands,barbell,catálogo,não,não
+squat-with-chains,Agachamento com barra e correntes,Squat with Chains,barbell,catálogo,não,não
+squat-with-plate-movers,Agachamento com anilhas sob os pés,Squat with Plate Movers,barbell,catálogo,não,não
+squats-with-bands,Agachamento com elástico,Squats - With Bands,band,catálogo,não,não
+stairmaster,Simulador de escada,Stairmaster,machine,catálogo,não,não
+standing-alternating-dumbbell-press,Desenvolvimento alternado em pé com halteres,Standing Alternating Dumbbell Press,dumbbell_pair,catálogo,sim,sim
+standing-barbell-calf-raise,Panturrilha em pé com barra,Standing Barbell Calf Raise,barbell,catálogo,não,não
+standing-barbell-press-behind-neck,Desenvolvimento por trás da nuca em pé,Standing Barbell Press Behind Neck,barbell,catálogo,não,não
+standing-bent-over-one-arm-dumbbell-triceps-extension,Coice de tríceps unilateral em pé,Standing Bent-Over One-Arm Dumbbell Triceps Extension,dumbbell_single,catálogo,sim,sim
+standing-bent-over-two-arm-dumbbell-triceps-extension,Coice de tríceps em pé com os dois braços,Standing Bent-Over Two-Arm Dumbbell Triceps Extension,dumbbell_pair,catálogo,não,não
+standing-biceps-cable-curl,Rosca direta no cabo,Standing Biceps Cable Curl,cable,catálogo,não,não
+standing-biceps-stretch,Alongamento de bíceps em pé,Standing Biceps Stretch,bodyweight,catálogo,não,não
+standing-bradford-press,Desenvolvimento Bradford em pé,Standing Bradford Press,barbell,catálogo,não,não
+standing-cable-chest-press,Supino em pé no cabo,Standing Cable Chest Press,cable,catálogo,não,não
+standing-cable-lift,Rotação ascendente no cabo,Standing Cable Lift,cable,catálogo,sim,sim
+standing-cable-wood-chop,Lenhador no cabo,Standing Cable Wood Chop,cable,catálogo,sim,sim
+standing-concentration-curl,Rosca concentrada em pé,Standing Concentration Curl,dumbbell_single,catálogo,sim,sim
+standing-dumbbell-calf-raise,Panturrilha em pé com halteres,Standing Dumbbell Calf Raise,dumbbell_pair,catálogo,não,não
+standing-dumbbell-press,Desenvolvimento em pé com halteres,Standing Dumbbell Press,dumbbell_pair,catálogo,não,não
+standing-dumbbell-reverse-curl,Rosca inversa com halteres,Standing Dumbbell Reverse Curl,dumbbell_pair,catálogo,não,não
+standing-dumbbell-straight-arm-front-delt-raise-above-head,Elevação frontal com halteres até acima da cabeça,Standing Dumbbell Straight-Arm Front Delt Raise Above Head,dumbbell_pair,catálogo,não,não
+standing-dumbbell-upright-row,Remada alta com halteres,Standing Dumbbell Upright Row,dumbbell_pair,catálogo,não,não
+standing-elevated-quad-stretch,Alongamento de quadríceps com o pé elevado,Standing Elevated Quad Stretch,other,catálogo,sim,sim
+standing-front-barbell-raise-over-head,Elevação frontal com barra até acima da cabeça,Standing Front Barbell Raise Over Head,barbell,catálogo,não,não
+standing-gastrocnemius-calf-stretch,Alongamento do gastrocnêmio em pé,Standing Gastrocnemius Calf Stretch,other,catálogo,sim,sim
+standing-hamstring-and-calf-stretch,Alongamento de posteriores e panturrilha em pé,Standing Hamstring and Calf Stretch,other,catálogo,sim,sim
+standing-hip-circles,Círculos com o quadril em pé,Standing Hip Circles,bodyweight,catálogo,sim,sim
+standing-hip-flexors,Alongamento de flexores do quadril em pé,Standing Hip Flexors,bodyweight,catálogo,sim,sim
+standing-inner-biceps-curl,Rosca aberta em pé com halteres,Standing Inner-Biceps Curl,dumbbell_pair,catálogo,não,não
+standing-lateral-stretch,Alongamento lateral em pé,Standing Lateral Stretch,bodyweight,catálogo,sim,sim
+standing-leg-curl,Flexora em pé,Standing Leg Curl,machine,catálogo,sim,sim
+standing-long-jump,Salto em distância parado,Standing Long Jump,bodyweight,catálogo,não,não
+standing-low-pulley-deltoid-raise,Elevação lateral cruzada na polia baixa,Standing Low-Pulley Deltoid Raise,cable,catálogo,sim,sim
+standing-low-pulley-one-arm-triceps-extension,Tríceps francês unilateral na polia baixa,Standing Low-Pulley One-Arm Triceps Extension,cable,catálogo,sim,sim
+standing-olympic-plate-hand-squeeze,Pegada com anilhas abrindo e fechando os dedos,Standing Olympic Plate Hand Squeeze,other,catálogo,não,não
+standing-one-arm-cable-curl,Rosca unilateral no cabo,Standing One-Arm Cable Curl,cable,catálogo,sim,sim
+standing-one-arm-dumbbell-curl-over-incline-bench,Rosca unilateral apoiada no banco inclinado,Standing One-Arm Dumbbell Curl Over Incline Bench,dumbbell_single,catálogo,sim,sim
+standing-one-arm-dumbbell-triceps-extension,Tríceps francês unilateral em pé com halter,Standing One-Arm Dumbbell Triceps Extension,dumbbell_single,catálogo,sim,sim
+standing-overhead-barbell-triceps-extension,Tríceps francês em pé com barra,Standing Overhead Barbell Triceps Extension,barbell,catálogo,não,não
+standing-palm-in-one-arm-dumbbell-press,Desenvolvimento unilateral em pé com pegada neutra,Standing Palm-In One-Arm Dumbbell Press,dumbbell_single,catálogo,sim,sim
+standing-palms-in-dumbbell-press,Desenvolvimento em pé com halteres e pegada neutra,Standing Palms-In Dumbbell Press,dumbbell_pair,catálogo,não,não
+standing-palms-up-barbell-behind-the-back-wrist-curl,Rosca de punho com barra atrás do corpo,Standing Palms-Up Barbell Behind The Back Wrist Curl,barbell,catálogo,não,não
+standing-pelvic-tilt,Inclinação pélvica em pé,Standing Pelvic Tilt,bodyweight,catálogo,não,não
+standing-rope-crunch,Abdominal em pé na polia com corda,Standing Rope Crunch,cable,catálogo,não,não
+standing-soleus-and-achilles-stretch,Alongamento do sóleo e do tendão de Aquiles,Standing Soleus And Achilles Stretch,bodyweight,catálogo,sim,sim
+standing-toe-touches,Alongamento tocando os pés em pé,Standing Toe Touches,bodyweight,catálogo,não,não
+standing-towel-triceps-extension,Tríceps francês com toalha e parceiro,Standing Towel Triceps Extension,bodyweight,catálogo,não,não
+standing-two-arm-overhead-throw,Arremesso de medicine ball por cima da cabeça em pé,Standing Two-Arm Overhead Throw,other,catálogo,não,não
+star-jump,Salto estrela,Star Jump,bodyweight,catálogo,não,não
+step-mill,Escada rolante ergométrica,Step Mill,machine,catálogo,não,não
+step-up-with-knee-raise,Subida no banco com elevação do joelho,Step-up with Knee Raise,bodyweight,catálogo,sim,sim
+stiff-leg-barbell-good-morning,Bom dia com barra e pernas estendidas,Stiff Leg Barbell Good Morning,barbell,catálogo,não,não
+stiff-legged-barbell-deadlift,Stiff com barra,Stiff-Legged Barbell Deadlift,barbell,catálogo,não,não
+stomach-vacuum,Vácuo abdominal,Stomach Vacuum,bodyweight,catálogo,não,não
+straight-arm-dumbbell-pullover,Pullover com halter e braços estendidos,Straight-Arm Dumbbell Pullover,dumbbell_single,catálogo,não,não
+straight-arm-pulldown,Pulldown com braços estendidos,Straight-Arm Pulldown,cable,catálogo,não,não
+straight-bar-bench-mid-rows,Remada em pé no banco com barra,Straight Bar Bench Mid Rows,barbell,catálogo,não,não
+straight-raises-on-incline-bench,Elevação frontal de bruços no banco inclinado com barra,Straight Raises on Incline Bench,barbell,catálogo,não,não
+stride-jump-crossover,Salto cruzado sobre a caixa,Stride Jump Crossover,other,catálogo,sim,sim
+sumo-deadlift,Levantamento terra sumô,Sumo Deadlift,barbell,catálogo,não,não
+sumo-deadlift-with-bands,Levantamento terra sumô com elásticos,Sumo Deadlift with Bands,barbell,catálogo,não,não
+sumo-deadlift-with-chains,Levantamento terra sumô com correntes,Sumo Deadlift with Chains,barbell,catálogo,não,não
+superman,Super-homem,Superman,bodyweight,catálogo,não,não
+supine-chest-throw,Arremesso de medicine ball deitado,Supine Chest Throw,other,catálogo,não,não
+supine-one-arm-overhead-throw,Arremesso deitado com um braço por cima da cabeça,Supine One-Arm Overhead Throw,other,catálogo,sim,sim
+supine-two-arm-overhead-throw,Arremesso deitado com os dois braços por cima da cabeça,Supine Two-Arm Overhead Throw,other,catálogo,não,não
+suspended-fallout,Abdominal na fita de suspensão com braços à frente,Suspended Fallout,other,catálogo,não,não
+suspended-push-up,Flexão de braços na fita de suspensão,Suspended Push-Up,other,catálogo,não,não
+suspended-reverse-crunch,Joelhos ao peito na fita de suspensão,Suspended Reverse Crunch,other,catálogo,não,não
+suspended-row,Remada na fita de suspensão,Suspended Row,other,catálogo,não,não
+suspended-split-squat,Agachamento búlgaro na fita de suspensão,Suspended Split Squat,other,catálogo,sim,sim
+svend-press,Svend press,Svend Press,other,catálogo,não,não
+swimming-backstroke,Natação estilo costas,"Swimming, Backstroke",other,catálogo,não,não
+swimming-breaststroke,Natação estilo peito,"Swimming, Breaststroke",other,catálogo,não,não
+swimming-butterfly,Natação estilo borboleta,"Swimming, Butterfly",other,catálogo,não,não
+t-bar-row-with-handle,Remada cavalinho com triângulo,T-Bar Row with Handle,barbell,catálogo,não,não
+tate-press,Tate press,Tate Press,dumbbell_pair,catálogo,não,não
+the-straddle,Alongamento sentado com pernas afastadas,The Straddle,bodyweight,catálogo,não,não
+thigh-abductor,Cadeira abdutora,Thigh Abductor,machine,catálogo,não,não
+thigh-adductor,Cadeira adutora,Thigh Adductor,machine,catálogo,não,não
+tire-flip,Virada de pneu,Tire Flip,other,catálogo,não,não
+toe-touchers,Abdominal tocando a ponta dos pés,Toe Touchers,bodyweight,catálogo,não,não
+torso-rotation,Rotação de tronco em pé com bola,Torso Rotation,other,catálogo,sim,sim
+trail-running-walking,Corrida ou caminhada em trilha,Trail Running/Walking,bodyweight,catálogo,não,não
+trap-bar-deadlift,Levantamento terra com barra hexagonal,Trap Bar Deadlift,barbell,catálogo,não,não
+tricep-dumbbell-kickback,Coice de tríceps com halteres,Tricep Dumbbell Kickback,dumbbell_pair,catálogo,não,não
+tricep-side-stretch,Alongamento lateral de tríceps,Tricep Side Stretch,bodyweight,catálogo,sim,sim
+triceps-overhead-extension-with-rope,Tríceps francês com corda na polia baixa,Triceps Overhead Extension with Rope,cable,catálogo,não,não
+triceps-pushdown,Tríceps na polia com barra,Triceps Pushdown,cable,catálogo,não,não
+triceps-pushdown-v-bar-attachment,Tríceps na polia com barra V,Triceps Pushdown - V-Bar Attachment,cable,catálogo,não,não
+triceps-stretch,Alongamento de tríceps,Triceps Stretch,bodyweight,catálogo,sim,sim
+tuck-crunch,Abdominal com pernas elevadas e flexionadas,Tuck Crunch,bodyweight,catálogo,não,não
+two-arm-dumbbell-preacher-curl,Rosca Scott com halteres,Two-Arm Dumbbell Preacher Curl,dumbbell_pair,catálogo,não,não
+two-arm-kettlebell-clean,Clean com dois kettlebells,Two-Arm Kettlebell Clean,kettlebell,catálogo,não,não
+two-arm-kettlebell-jerk,Jerk com os dois braços e kettlebells,Two-Arm Kettlebell Jerk,kettlebell,catálogo,não,não
+two-arm-kettlebell-military-press,Desenvolvimento com dois kettlebells,Two-Arm Kettlebell Military Press,kettlebell,catálogo,não,não
+two-arm-kettlebell-row,Remada curvada com dois kettlebells,Two-Arm Kettlebell Row,kettlebell,catálogo,não,não
+underhand-cable-pulldowns,Puxada com pegada supinada,Underhand Cable Pulldowns,cable,catálogo,não,não
+upper-back-leg-grab,Alongamento das costas abraçando as pernas,Upper Back-Leg Grab,bodyweight,catálogo,não,não
+upper-back-stretch,Alongamento da parte de cima das costas,Upper Back Stretch,bodyweight,catálogo,não,não
+upright-barbell-row,Remada alta com barra,Upright Barbell Row,barbell,catálogo,não,não
+upright-cable-row,Remada alta no cabo,Upright Cable Row,cable,catálogo,não,não
+upright-row-with-bands,Remada alta com elástico,Upright Row - With Bands,band,catálogo,não,não
+upward-stretch,Alongamento para cima com as mãos entrelaçadas,Upward Stretch,bodyweight,catálogo,não,não
+v-bar-pulldown,Puxada com triângulo,V-Bar Pulldown,cable,catálogo,não,não
+v-bar-pullup,Barra fixa com triângulo,V-Bar Pullup,bodyweight,catálogo,não,não
+vertical-swing,Swing com halter e salto,Vertical Swing,dumbbell_single,catálogo,não,não
+weighted-ball-hyperextension,Extensão lombar na bola de pilates com peso,Weighted Ball Hyperextension,other,catálogo,não,não
+weighted-ball-side-bend,Flexão lateral na bola de pilates com peso,Weighted Ball Side Bend,other,catálogo,sim,sim
+weighted-bench-dip,Mergulho no banco com peso,Weighted Bench Dip,other,catálogo,não,não
+weighted-crunches,Abdominal supra com peso,Weighted Crunches,other,catálogo,não,não
+weighted-jump-squat,Agachamento com salto e barra,Weighted Jump Squat,barbell,catálogo,não,não
+weighted-pull-ups,Barra fixa com peso,Weighted Pull Ups,other,catálogo,não,não
+weighted-sissy-squat,Sissy squat com peso,Weighted Sissy Squat,other,catálogo,não,não
+weighted-sit-ups-with-bands,Abdominal completo declinado com elástico,Weighted Sit-Ups - With Bands,band,catálogo,não,não
+weighted-squat,Agachamento com cinto de carga,Weighted Squat,other,catálogo,não,não
+wide-grip-barbell-bench-press,Supino reto com pegada aberta,Wide-Grip Barbell Bench Press,barbell,catálogo,não,não
+wide-grip-decline-barbell-bench-press,Supino declinado com pegada aberta,Wide-Grip Decline Barbell Bench Press,barbell,catálogo,não,não
+wide-grip-decline-barbell-pullover,Pullover declinado com barra e pegada aberta,Wide-Grip Decline Barbell Pullover,barbell,catálogo,não,não
+wide-grip-pulldown-behind-the-neck,Puxada por trás da nuca,Wide-Grip Pulldown Behind The Neck,cable,catálogo,não,não
+wide-grip-rear-pull-up,Barra fixa por trás da nuca,Wide-Grip Rear Pull-Up,bodyweight,catálogo,não,não
+wide-grip-standing-barbell-curl,Rosca direta com pegada aberta,Wide-Grip Standing Barbell Curl,barbell,catálogo,não,não
+wide-stance-barbell-squat,Agachamento sumô com barra,Wide Stance Barbell Squat,barbell,catálogo,não,não
+wide-stance-stiff-legs,Stiff com barra e pés afastados,Wide Stance Stiff Legs,barbell,catálogo,não,não
+wind-sprints,Elevação alternada de joelhos na barra fixa,Wind Sprints,bodyweight,catálogo,não,não
+windmills,Moinho deitado,Windmills,bodyweight,catálogo,sim,sim
+worlds-greatest-stretch,Melhor alongamento do mundo,World's Greatest Stretch,bodyweight,catálogo,sim,sim
+wrist-circles,Círculos com os punhos,Wrist Circles,bodyweight,catálogo,não,não
+wrist-roller,Rolinho de punho,Wrist Roller,other,catálogo,não,não
+wrist-rotations-with-straight-bar,Rotação de punhos com barra,Wrist Rotations with Straight Bar,barbell,catálogo,não,não
+yoke-walk,Caminhada com yoke,Yoke Walk,other,catálogo,não,não
+zercher-squats,Agachamento Zercher,Zercher Squats,barbell,catálogo,não,não
+zottman-curl,Rosca Zottman,Zottman Curl,dumbbell_pair,catálogo,não,não
+zottman-preacher-curl,Rosca Zottman no banco Scott,Zottman Preacher Curl,dumbbell_pair,catálogo,não,não
+machine-seated-row,Remada sentada na máquina,Machine seated row,machine,novo do CSV,não,não
+machine-assisted-pull-up,Barra fixa assistida na máquina,Machine assisted pull-up,machine,novo do CSV,não,não
+kettlebell-goblet-squat,Agachamento goblet com kettlebell,Kettlebell goblet squat,kettlebell,novo do CSV,não,não
+dumbbell-lunge,Afundo com halteres,Dumbbell lunge,dumbbell_pair,novo do CSV,sim,sim
+machine-lateral-raise,Elevação lateral na máquina,Machine lateral raise,machine,novo do CSV,não,não
+machine-inner-chest-press,Supino convergente na máquina com pegada fechada,Machine inner chest press,machine,novo do CSV,não,não
+bent-over-dumbbell-reverse-fly,Crucifixo inverso curvado com halteres,Bent-over dumbbell reverse fly,dumbbell_pair,novo do CSV,não,não
+dumbbell-deadlift,Levantamento terra com halteres,Dumbbell deadlift,dumbbell_pair,novo do CSV,não,não
+wide-stance-leg-press,Leg press com pés afastados,Wide stance leg press,machine,novo do CSV,não,não
+parallel-bar-leg-raise,Elevação de pernas nas paralelas,Parallel bar leg raise,bodyweight,novo do CSV,não,não
+single-leg-leg-press,Leg press unilateral,Single-leg leg press,machine,novo do CSV,sim,sim
+machine-back-extension,Extensão lombar sentado na máquina,Machine back extension,machine,novo do CSV,não,não
+weighted-triceps-dip,Mergulho nas paralelas com peso,Weighted triceps dip,other,novo do CSV,não,não
+hanging-knee-raise,Elevação de joelhos na barra,Hanging knee raise,bodyweight,novo do CSV,não,não
+machine-assisted-dip,Mergulho assistido na máquina,Machine assisted dip,machine,novo do CSV,não,não
+ez-bar-overhead-triceps-extension,Tríceps francês com barra W,EZ bar overhead triceps extension,barbell,novo do CSV,não,não
+dumbbell-rear-delt-row,Remada para deltoide posterior com halteres,Dumbbell rear delt row,dumbbell_pair,novo do CSV,não,não
+high-pulley-overhead-rope-triceps-extension,Tríceps francês na polia alta com corda,High pulley overhead rope triceps extension,cable,novo do CSV,não,não
+weighted-decline-crunch,Abdominal declinado com peso,Weighted decline crunch,other,novo do CSV,não,não
+seated-dumbbell-hammer-curl,Rosca martelo sentado com halteres,Seated dumbbell hammer curl,dumbbell_pair,novo do CSV,não,não
+bodyweight-calf-raise,Panturrilha em pé sem peso,Bodyweight calf raise,bodyweight,novo do CSV,não,não
+cable-one-arm-triceps-kickback,Coice de tríceps unilateral na polia,Cable one-arm triceps kickback,cable,novo do CSV,sim,sim
+kneeling-leg-curl,Flexora ajoelhado na máquina,Kneeling leg curl,machine,novo do CSV,sim,sim
+dumbbell-floor-triceps-extension,Tríceps testa no chão com halteres,Dumbbell floor triceps extension,dumbbell_pair,novo do CSV,não,não
+reverse-ez-bar-curl,Rosca inversa com barra W,Reverse EZ bar curl,barbell,novo do CSV,não,não
+cable-hip-abduction,Abdução de quadril no cabo,Cable hip abduction,cable,novo do CSV,sim,sim
+smith-machine-shrug,Encolhimento no Smith,Smith machine shrug,machine,novo do CSV,não,não
+bird-dog,Perdigueiro,Bird dog,bodyweight,novo do CSV,sim,sim
+chin-up-with-knee-raise,Barra fixa supinada com elevação de joelhos,Chin-up with knee raise,bodyweight,novo do CSV,não,não
+reverse-grip-barbell-skull-crusher,Tríceps testa com barra e pegada supinada,Reverse-grip barbell skull crusher,barbell,novo do CSV,não,não
+cable-high-pulley-overhead-triceps-extension,Tríceps francês em pé na polia alta,Cable high-pulley overhead triceps extension,cable,novo do CSV,não,não
+dumbbell-deep-push-up,Flexão de braços profunda nos halteres,Dumbbell deep push-up,bodyweight,novo do CSV,não,não
+lying-cable-pullover,Pullover deitado na polia,Lying cable pullover,cable,novo do CSV,não,não
+yoga,Yoga,Yoga,bodyweight,novo do CSV,não,não
+close-grip-cable-curl,Rosca direta na polia com pegada fechada,Close-grip cable curl,cable,novo do CSV,não,não
+machine-reverse-curl,Rosca inversa na máquina,Machine reverse curl,machine,novo do CSV,não,não
+machine-squat,Agachamento na máquina,Machine squat,machine,novo do CSV,não,não
+single-leg-calf-raise,Panturrilha em pé unilateral,Single-leg calf raise,bodyweight,novo do CSV,sim,sim
+field-sports,Esportes de campo,Field sports,other,novo do CSV,não,não
+dumbbell-spider-curl,Rosca spider com halteres,Dumbbell spider curl,dumbbell_pair,novo do CSV,não,não
+single-leg-lying-leg-curl,Mesa flexora unilateral,Single-leg lying leg curl,machine,novo do CSV,sim,sim
+plate-side-bend,Inclinação lateral com anilha,Plate side bend,other,novo do CSV,sim,sim
+bodyweight-lunge,Afundo sem peso,Bodyweight lunge,bodyweight,novo do CSV,sim,sim
+close-grip-machine-row,Remada na máquina com pegada fechada,Close-grip machine row,machine,novo do CSV,não,não
+half-kneeling-landmine-press,Desenvolvimento unilateral ajoelhado na landmine,Half-kneeling landmine press,barbell,novo do CSV,sim,sim
+cable-upper-row,Remada sentada no cabo com cotovelos abertos,Cable upper row,cable,novo do CSV,não,não
+rope-lat-pulldown,Puxada na polia com corda,Rope lat pulldown,cable,novo do CSV,não,não
+hack-machine-calf-raise,Panturrilha no hack,Hack machine calf raise,machine,novo do CSV,não,não
+cat-cow-stretch,Alongamento gato-vaca,Cat-cow stretch,bodyweight,novo do CSV,não,não
+incline-dumbbell-triceps-extension,Tríceps testa no banco inclinado com halteres,Incline dumbbell triceps extension,dumbbell_pair,novo do CSV,não,não
+dumbbell-lying-leg-curl,Flexora deitada com halter,Dumbbell lying leg curl,dumbbell_single,novo do CSV,não,não
+reverse-hack-squat,Hack invertido,Reverse hack squat,machine,novo do CSV,não,não
+plate-trunk-rotation,Rotação de tronco com anilha,Plate trunk rotation,other,novo do CSV,sim,sim
+barbell-incline-bench-row,Remada com barra no banco inclinado,Barbell incline bench row,barbell,novo do CSV,não,não
+dumbbell-3-way-raise,Elevação de ombros em 3 direções com halteres,Dumbbell 3-way shoulder raise,dumbbell_pair,novo do CSV,não,não
+smith-machine-deadlift,Levantamento terra no Smith,Smith machine deadlift,machine,novo do CSV,não,não
+one-arm-dumbbell-lateral-raise,Elevação lateral unilateral com halter,One-arm dumbbell lateral raise,dumbbell_single,novo do CSV,sim,sim
+bodyweight-hip-thrust,Elevação pélvica no banco sem carga,Bodyweight hip thrust,bodyweight,novo do CSV,não,não
+dumbbell-wood-chop,Lenhador com halter,Dumbbell wood chop,dumbbell_single,novo do CSV,sim,sim
+barbell-front-raise,Elevação frontal com barra,Barbell front raise,barbell,novo do CSV,não,não
+cable-incline-biceps-curl,Rosca no banco inclinado na polia,Cable incline biceps curl,cable,novo do CSV,não,não
+prisoner-squat,Agachamento prisioneiro,Prisoner squat,bodyweight,novo do CSV,não,não
+dragon-flag,Dragon flag,Dragon flag,bodyweight,novo do CSV,não,não
+machine-single-leg-calf-press,Panturrilha unilateral na máquina,Machine single-leg calf press,machine,novo do CSV,sim,sim
+dual-cable-triceps-extension,Tríceps na polia dupla,Dual cable triceps extension,cable,novo do CSV,não,não
+dumbbell-hammer-shoulder-press,Desenvolvimento com halteres e pegada neutra,Dumbbell hammer-grip shoulder press,dumbbell_pair,novo do CSV,não,não
+cable-standing-leg-curl,Flexora em pé na polia,Cable standing leg curl,cable,novo do CSV,sim,sim
+bodyweight-side-lunge,Afundo lateral sem peso,Bodyweight side lunge,bodyweight,novo do CSV,sim,sim
+weighted-hanging-knee-raise,Elevação de joelhos na barra com peso,Weighted hanging knee raise,other,novo do CSV,não,não
+one-arm-high-cable-curl,Rosca unilateral na polia alta,One-arm high cable curl,cable,novo do CSV,sim,sim
+one-arm-kettlebell-swing,Swing unilateral com kettlebell,One-arm kettlebell swing,kettlebell,novo do CSV,sim,sim
+ez-bar-french-press,Tríceps francês com barra W,EZ-bar French press,barbell,novo do CSV,não,não
+standing-quad-stretch,Alongamento de quadríceps em pé,Standing quad stretch,bodyweight,novo do CSV,sim,sim
+cable-side-bend,Inclinação lateral na polia baixa,Cable side bend,cable,novo do CSV,sim,sim
+machine-assisted-chin-up,Barra fixa supinada assistida na máquina,Machine assisted chin-up,machine,novo do CSV,não,não
+machine-hammer-curl,Rosca martelo na máquina,Machine hammer curl,machine,novo do CSV,não,não
+standing-hip-extension,Extensão de quadril em pé,Standing hip extension,bodyweight,novo do CSV,sim,sim
+side-lying-hip-abduction,Abdução de quadril deitado de lado,Side-lying hip abduction,bodyweight,novo do CSV,sim,sim
+smith-machine-split-squat,Afundo no Smith,Smith machine split squat,machine,novo do CSV,sim,sim
+plank-shoulder-taps,Prancha com toque no ombro,Plank with shoulder taps,bodyweight,novo do CSV,sim,sim
+kettlebell-suitcase-carry,Caminhada com kettlebell em uma mão,Kettlebell suitcase carry,kettlebell,novo do CSV,sim,sim
+plate-shrug,Encolhimento com anilha,Plate shrug,other,novo do CSV,não,não
+dumbbell-hammer-curl-to-press,Rosca martelo com desenvolvimento,Dumbbell hammer curl to press,dumbbell_pair,novo do CSV,não,não
+alternating-dumbbell-tricep-kickback,Coice de tríceps alternado com halteres,Alternating dumbbell triceps kickback,dumbbell_pair,novo do CSV,sim,sim
+smith-machine-single-leg-calf-raise,Panturrilha unilateral no Smith,Smith machine single-leg calf raise,machine,novo do CSV,sim,sim
+one-arm-dumbbell-curl,Rosca unilateral com halter,One-arm dumbbell curl,dumbbell_single,novo do CSV,sim,sim
+wall-sit,Cadeirinha na parede,Wall sit,bodyweight,novo do CSV,não,não
+pendlay-row,Remada Pendlay,Pendlay row,barbell,novo do CSV,não,não
+machine-reverse-grip-row,Remada na máquina com pegada supinada,Machine reverse-grip row,machine,novo do CSV,não,não
+decline-plate-twist,Giro russo com anilha no banco declinado,Decline bench plate twist,other,novo do CSV,sim,sim
+aerobics,Aula de aeróbica,Aerobics,other,novo do CSV,não,não
+standing-cable-row,Remada em pé na polia,Standing cable row,cable,novo do CSV,não,não
+cobra-stretch,Alongamento cobra,Cobra stretch,bodyweight,novo do CSV,não,não
+mountain-biking,Mountain bike,Mountain biking,other,novo do CSV,não,não
+decline-bench-leg-raise,Elevação de pernas no banco declinado,Decline bench leg raise,bodyweight,novo do CSV,não,não
+bodyweight-step-up,Subida no banco sem peso,Bodyweight step-up,bodyweight,novo do CSV,sim,sim
+seated-overhead-barbell-triceps-extension,Tríceps francês sentado com barra,Seated overhead barbell triceps extension,barbell,novo do CSV,não,não
+weight-plate-wall-sit,Cadeirinha na parede com anilha,Weight plate wall sit,other,novo do CSV,não,não
+cable-decline-fly,Crucifixo declinado no cabo,Cable decline fly,cable,novo do CSV,não,não
+boxing,Boxe,Boxing,other,novo do CSV,não,não
+machine-assisted-neutral-grip-pull-up,Barra fixa assistida na máquina com pegada neutra,Machine assisted neutral-grip pull-up,machine,novo do CSV,não,não
+cable-reverse-wrist-curl,Rosca de punho inversa no cabo,Cable reverse wrist curl,cable,novo do CSV,não,não
+seated-alternating-dumbbell-shoulder-press,Desenvolvimento alternado sentado com halteres,Seated alternating dumbbell shoulder press,dumbbell_pair,novo do CSV,sim,sim
+bench-crunch,Abdominal com as pernas apoiadas no banco,Bench crunch,bodyweight,novo do CSV,não,não
+one-arm-dumbbell-preacher-hammer-curl,Rosca Scott martelo unilateral com halter,One-arm dumbbell preacher hammer curl,dumbbell_single,novo do CSV,sim,sim
+sissy-squat,Sissy squat,Sissy squat,bodyweight,novo do CSV,não,não
+cable-drag-curl,Rosca drag no cabo,Cable drag curl,cable,novo do CSV,não,não
+dumbbell-single-leg-cobra,Avião unilateral com halteres (cobra),Dumbbell single-leg cobra,dumbbell_pair,novo do CSV,sim,sim
+cable-behind-the-back-wrist-curl,Rosca de punho atrás do corpo no cabo,Cable behind-the-back wrist curl,cable,novo do CSV,não,não
+dumbbell-renegade-row,Remada renegada com halteres,Dumbbell renegade row,dumbbell_pair,novo do CSV,sim,sim
+band-reverse-fly,Crucifixo inverso com elástico,Band reverse fly,band,novo do CSV,não,não
+bench-reverse-hyperextension,Hiperextensão reversa no banco,Bench reverse hyperextension,bodyweight,novo do CSV,não,não
+bodyweight-reverse-lunge,Afundo reverso sem peso,Bodyweight reverse lunge,bodyweight,novo do CSV,sim,sim
+glute-bridge-march,Ponte de glúteos com marcha,Glute bridge march,bodyweight,novo do CSV,sim,sim
+abdominal-pendulum,Pêndulo abdominal,Abdominal pendulum,bodyweight,novo do CSV,sim,sim
+reverse-grip-dumbbell-bench-press,Supino reto com halteres e pegada supinada,Reverse-grip dumbbell bench press,dumbbell_pair,novo do CSV,não,não
+feet-elevated-inverted-row,Remada invertida com pés elevados,Feet-elevated inverted row,bodyweight,novo do CSV,não,não
+dumbbell-stiff-leg-deadlift-on-bench,Stiff com halteres em cima do banco,Dumbbell stiff-leg deadlift on bench,dumbbell_pair,novo do CSV,não,não
+cable-reverse-wood-chop,Lenhador reverso no cabo,Cable reverse wood chop,cable,novo do CSV,sim,sim
+landmine-squat,Agachamento na landmine,Landmine squat,barbell,novo do CSV,não,não
+standing-trunk-rotation,Rotação de tronco em pé,Standing trunk rotation,bodyweight,novo do CSV,sim,sim
+single-leg-seated-calf-raise,Panturrilha sentado unilateral na máquina,Single-leg seated calf raise,machine,novo do CSV,sim,sim
+pilates,Pilates,Pilates,bodyweight,novo do CSV,não,não
+seated-cable-curl,Rosca bíceps sentado na polia,Seated cable curl,cable,novo do CSV,não,não
+one-arm-dumbbell-hammer-curl,Rosca martelo unilateral com halter,One-arm dumbbell hammer curl,dumbbell_single,novo do CSV,sim,sim
+bird-dog-elbow-to-knee,Perdigueiro com cotovelo no joelho,Bird dog elbow to knee,bodyweight,novo do CSV,sim,sim
+smith-machine-behind-the-neck-press,Desenvolvimento por trás da nuca no Smith,Smith machine behind-the-neck press,machine,novo do CSV,não,não
+smith-machine-good-morning,Bom dia no Smith,Smith machine good morning,machine,novo do CSV,não,não
+barbell-lateral-lunge,Afundo lateral com barra,Barbell lateral lunge,barbell,novo do CSV,sim,sim
+seated-palms-in-dumbbell-press,Desenvolvimento sentado com halteres pegada neutra,Seated palms-in dumbbell press,dumbbell_pair,novo do CSV,não,não
+lying-cable-rope-pullover,Pullover deitado na polia com corda,Lying cable rope pullover,cable,novo do CSV,não,não
+side-plank-hip-abduction,Prancha lateral com abdução de quadril,Side plank hip abduction,bodyweight,novo do CSV,sim,sim
+foam-roller-thoracic-extension,Extensão torácica no rolo de espuma,Foam roller thoracic extension,other,novo do CSV,não,não
+forearm-plank-hip-abduction,Prancha com abdução de quadril,Forearm plank with hip abduction,bodyweight,novo do CSV,sim,sim
+dumbbell-push-press,Push press com halteres,Dumbbell push press,dumbbell_pair,novo do CSV,não,não
+walking-high-knees,Caminhada com elevação de joelhos,Walking high knees,bodyweight,novo do CSV,sim,sim
+kettlebell-push-up,Flexão de braço com kettlebells,Kettlebell push-up,kettlebell,novo do CSV,não,não
+stability-ball-dumbbell-pullover,Pullover com halter na bola suíça,Stability ball dumbbell pullover,dumbbell_single,novo do CSV,não,não
+band-alternating-biceps-curl,Rosca alternada com elástico,Band alternating biceps curl,band,novo do CSV,sim,sim
+downward-facing-dog,Cachorro olhando para baixo,Downward facing dog,bodyweight,novo do CSV,não,não
+hanging-oblique-knee-raise,Elevação de joelhos com rotação na barra,Hanging oblique knee raise,bodyweight,novo do CSV,sim,sim
+iso-lateral-wide-pulldown,Puxada aberta na máquina articulada,Iso-lateral wide pulldown,machine,novo do CSV,não,não
+seated-dumbbell-hammer-front-raise,Elevação frontal sentado com halteres pegada neutra,Seated dumbbell hammer front raise,dumbbell_pair,novo do CSV,não,não
+kneeling-thoracic-rotation,Rotação torácica em quatro apoios,Kneeling thoracic rotation,bodyweight,novo do CSV,sim,sim
+cable-one-arm-reverse-curl,Rosca inversa unilateral na polia,Cable one-arm reverse curl,cable,novo do CSV,sim,sim
+standing-shoulder-rotation,Rotação de ombros em pé,Standing shoulder rotation,bodyweight,novo do CSV,não,não
+standing-wide-leg-forward-bend,Alongamento em pé com pernas afastadas,Standing wide-leg forward bend,bodyweight,novo do CSV,não,não
+machine-one-arm-row,Remada unilateral na máquina,Machine one-arm row,machine,novo do CSV,sim,sim
+seated-dumbbell-dublin-press,Dublin press sentado com halteres,Seated dumbbell Dublin press,dumbbell_pair,novo do CSV,não,não
+single-leg-squat,Agachamento unilateral livre,Single-leg squat,bodyweight,novo do CSV,sim,sim
+bench-leg-raise-hip-thrust,Elevação de pernas com elevação de quadril no banco,Bench leg raise with hip thrust,bodyweight,novo do CSV,não,não
+alternating-lying-leg-raise,Elevação de pernas alternada no solo,Alternating lying leg raise,bodyweight,novo do CSV,sim,sim
+one-arm-neutral-grip-dumbbell-bench-press,Supino unilateral com halter pegada neutra,One-arm neutral-grip dumbbell bench press,dumbbell_single,novo do CSV,sim,sim
+diagonal-plate-raise,Elevação diagonal com anilha,Diagonal plate raise,other,novo do CSV,sim,sim
+cable-triceps-kickback,Tríceps coice na polia,Cable triceps kickback,cable,novo do CSV,não,não
+reverse-grip-dumbbell-incline-row,Remada no banco inclinado com halteres pegada supinada,Reverse-grip dumbbell incline row,dumbbell_pair,novo do CSV,não,não
+close-grip-incline-barbell-bench-press,Supino inclinado com barra pegada fechada,Close-grip incline barbell bench press,barbell,novo do CSV,não,não
+side-lying-hip-adduction,Adução de quadril deitado de lado,Side-lying hip adduction,bodyweight,novo do CSV,sim,sim
+side-lying-thoracic-rotation,Rotação torácica deitado de lado,Side-lying thoracic rotation,bodyweight,novo do CSV,sim,sim
+smith-machine-front-squat,Agachamento frontal no Smith,Smith machine front squat,machine,novo do CSV,não,não
+cable-pulldown-biceps-curl,Rosca bíceps na polia alta com barra,Cable pulldown biceps curl,cable,novo do CSV,não,não
+stability-ball-weighted-sit-up,Abdominal na bola suíça com peso,Stability ball weighted sit-up,other,novo do CSV,não,não
+cable-rope-seated-crossover-row,Remada sentada cruzada na polia com corda,Cable rope seated crossover row,cable,novo do CSV,não,não
+dumbbell-wall-sit,Isometria na parede com halteres,Dumbbell wall sit,dumbbell_pair,novo do CSV,não,não
+dumbbell-jump-squat,Agachamento com salto com halteres,Dumbbell jump squat,dumbbell_pair,novo do CSV,não,não
+weight-plate-standing-rotation,Rotação de tronco em pé com anilha,Weight plate standing rotation,other,novo do CSV,sim,sim
+cable-one-arm-preacher-curl,Rosca Scott unilateral na polia,Cable one-arm preacher curl,cable,novo do CSV,sim,sim
+cable-standing-calf-raise,Panturrilha em pé na polia,Cable standing calf raise,cable,novo do CSV,não,não
+decline-bench-ab-reach,Abdominal com alcance no banco declinado,Decline bench ab reach,bodyweight,novo do CSV,não,não
+one-arm-incline-dumbbell-press,Supino inclinado unilateral com halter,One-arm incline dumbbell press,dumbbell_single,novo do CSV,sim,sim
+weight-plate-high-front-raise,Elevação frontal alta com anilha,Weight plate high front raise,other,novo do CSV,não,não
+dumbbell-rotational-row,Remada unilateral com rotação com halter,Dumbbell rotational row,dumbbell_single,novo do CSV,sim,sim
+alternating-lying-dumbbell-triceps-extension,Tríceps testa alternado com halteres,Alternating lying dumbbell triceps extension,dumbbell_pair,novo do CSV,sim,sim
+lateral-step-up,Subida lateral no banco,Lateral step-up,bodyweight,novo do CSV,sim,sim
+alternating-dumbbell-lateral-raise,Elevação lateral alternada com halteres,Alternating dumbbell lateral raise,dumbbell_pair,novo do CSV,sim,sim
+cable-decline-chest-press,Supino declinado na polia,Cable decline chest press,cable,novo do CSV,não,não
+dumbbell-squat-to-shoulder-press,Agachamento com desenvolvimento com halteres,Dumbbell squat to shoulder press,dumbbell_pair,novo do CSV,não,não
+alternating-incline-hammer-curl,Rosca martelo alternada no banco inclinado,Alternating incline hammer curl,dumbbell_pair,novo do CSV,sim,sim
+lying-cross-body-dumbbell-triceps-extension,Tríceps cruzado deitado com halter,Lying cross-body dumbbell triceps extension,dumbbell_single,novo do CSV,sim,sim
+alternating-dumbbell-triceps-kickback,Coice de tríceps alternado com halteres,Alternating dumbbell triceps kickback,dumbbell_pair,novo do CSV,sim,sim
+cable-one-arm-concentration-curl,Rosca concentrada unilateral na polia,Cable one-arm concentration curl,cable,novo do CSV,sim,sim
+standing-alternating-arnold-press,Desenvolvimento Arnold alternado em pé,Standing alternating Arnold press,dumbbell_pair,novo do CSV,sim,sim
+cable-seated-rotation-on-stability-ball,Rotação de tronco no cabo sentado na bola,Cable seated rotation on stability ball,cable,novo do CSV,sim,sim
+cable-one-arm-rotational-row,Remada unilateral com rotação no cabo,Cable one-arm rotational row,cable,novo do CSV,sim,sim
+dumbbell-push-up-to-renegade-row,Flexão com remada renegada com halteres,Dumbbell push-up to renegade row,dumbbell_pair,novo do CSV,sim,sim
+smith-machine-wide-grip-bench-press,Supino reto no Smith com pegada aberta,Smith machine wide-grip bench press,machine,novo do CSV,não,não
+seated-alternating-arnold-press,Desenvolvimento Arnold alternado sentado,Seated alternating Arnold press,dumbbell_pair,novo do CSV,sim,sim
+cable-one-arm-reverse-grip-triceps-kickback,Coice de tríceps unilateral na polia com pegada supinada,Cable one-arm reverse-grip triceps kickback,cable,novo do CSV,sim,sim
+dumbbell-single-leg-squat,Agachamento unilateral com halteres,Dumbbell single-leg squat,dumbbell_pair,novo do CSV,sim,sim
+cable-rope-one-arm-hammer-preacher-curl,Rosca Scott martelo unilateral na polia com corda,Cable rope one-arm hammer preacher curl,cable,novo do CSV,sim,sim
+dumbbell-high-curl,Rosca alta com halteres,Dumbbell high curl,dumbbell_pair,novo do CSV,não,não
+weight-plate-squat,Agachamento com anilha,Weight plate squat,other,novo do CSV,não,não
+straight-arm-plank,Prancha com braços estendidos,Straight-arm plank,bodyweight,novo do CSV,não,não
+dumbbell-neutral-grip-wrist-curl,Rosca de punho com pegada neutra com halteres,Dumbbell neutral-grip wrist curl,dumbbell_pair,novo do CSV,não,não
+cable-one-arm-side-bend,Inclinação lateral unilateral na polia baixa,Cable one-arm side bend,cable,novo do CSV,sim,sim
+single-leg-bench-dip,Mergulho no banco com uma perna,Single-leg bench dip,bodyweight,novo do CSV,não,não
+alternating-bent-over-dumbbell-reverse-fly,Crucifixo inverso alternado curvado com halteres,Alternating bent-over dumbbell reverse fly,dumbbell_pair,novo do CSV,sim,sim
+lying-hip-roll,Rotação de quadril deitado,Lying hip roll,bodyweight,novo do CSV,sim,sim
+stability-ball-pike-push-up,Flexão pike com pés na bola,Stability ball pike push-up,other,novo do CSV,não,não
+weighted-drop-push-up,Flexão com queda e carga,Weighted drop push-up,other,novo do CSV,não,não
+smith-machine-rear-delt-row,Remada aberta para deltoide posterior no Smith,Smith machine rear delt row,machine,novo do CSV,não,não
+prone-back-extension,Extensão lombar no chão,Prone back extension,bodyweight,novo do CSV,não,não
+upward-facing-dog,Cachorro olhando para cima,Upward-facing dog,bodyweight,novo do CSV,não,não
+side-lying-dumbbell-lateral-raise,Elevação lateral deitado de lado com halter,Side-lying dumbbell lateral raise,dumbbell_single,novo do CSV,sim,sim
+smith-machine-reverse-grip-bent-over-row,Remada curvada supinada no Smith,Smith machine reverse-grip bent-over row,machine,novo do CSV,não,não
+bent-knee-hundred,Hundred com joelhos dobrados,Bent-knee hundred,bodyweight,novo do CSV,não,não
+barbell-incline-bench-pull,Remada com barra deitado no banco inclinado,Barbell incline bench pull,barbell,novo do CSV,não,não
+stability-ball-plank,Prancha na bola de pilates,Stability ball plank,other,novo do CSV,não,não
+alternating-leg-bridge,Ponte de glúteos com perna alternada,Alternating leg bridge,bodyweight,novo do CSV,sim,sim
+sphinx-pose,Postura da esfinge,Sphinx pose,bodyweight,novo do CSV,não,não
+boat-pose,Postura do barco,Boat pose,bodyweight,novo do CSV,não,não
+one-arm-bent-over-dumbbell-reverse-fly,Crucifixo inverso unilateral curvado com halter,One-arm bent-over dumbbell reverse fly,dumbbell_single,novo do CSV,sim,sim
+stability-ball-prone-dumbbell-shoulder-raise,Elevação de ombros de bruços na bola com halteres,Stability ball prone dumbbell shoulder raise,dumbbell_pair,novo do CSV,não,não
+dumbbell-lateral-lunge-with-biceps-curl,Afundo lateral com rosca bíceps com halteres,Dumbbell lateral lunge with biceps curl,dumbbell_pair,novo do CSV,sim,sim
+single-leg-hack-squat,Agachamento hack unilateral,Single-leg hack squat,machine,novo do CSV,sim,sim
+standing-back-bend,Extensão de tronco em pé,Standing back bend,bodyweight,novo do CSV,não,não
+wide-reverse-grip-barbell-bench-press,Supino reto com barra pegada supinada aberta,Wide reverse-grip barbell bench press,barbell,novo do CSV,não,não
+smith-machine-reverse-grip-incline-bench-press,Supino inclinado no Smith com pegada supinada,Smith machine reverse-grip incline bench press,machine,novo do CSV,não,não
+reverse-grip-machine-t-bar-row,Remada cavalinho na máquina com pegada supinada,Reverse-grip machine T-bar row,machine,novo do CSV,não,não
+one-arm-prone-incline-dumbbell-row,Remada unilateral com halter deitado no banco inclinado,One-arm prone incline dumbbell row,dumbbell_single,novo do CSV,sim,sim
+cable-single-leg-calf-raise,Panturrilha unilateral em pé no cabo,Cable single-leg calf raise,cable,novo do CSV,sim,sim
+one-arm-incline-dumbbell-curl,Rosca unilateral no banco inclinado com halter,One-arm incline dumbbell curl,dumbbell_single,novo do CSV,sim,sim
+dumbbell-rotational-bench-press,Supino com halteres com rotação das mãos,Dumbbell rotational bench press,dumbbell_pair,novo do CSV,não,não
+bodyweight-sumo-squat,Agachamento sumô sem peso,Bodyweight sumo squat,bodyweight,novo do CSV,não,não
+hanging-windshield-wipers,Limpador de para-brisa na barra,Hanging windshield wipers,bodyweight,novo do CSV,não,não
+stability-ball-dumbbell-fly,Crucifixo com halteres na bola de pilates,Stability ball dumbbell fly,dumbbell_pair,novo do CSV,não,não
+smith-machine-biceps-curl,Rosca direta no Smith,Smith machine biceps curl,machine,novo do CSV,não,não
+alternating-dumbbell-reverse-curl,Rosca inversa alternada com halteres,Alternating dumbbell reverse curl,dumbbell_pair,novo do CSV,sim,sim
+seated-alternating-front-dumbbell-raise,Elevação frontal alternada sentado com halteres,Seated alternating dumbbell front raise,dumbbell_pair,novo do CSV,sim,sim
+dumbbell-split-jump,Salto em afundo com halteres,Dumbbell split jump,dumbbell_pair,novo do CSV,sim,sim
+cable-incline-bench-row,Remada no cabo deitado no banco inclinado,Cable incline bench row,cable,novo do CSV,não,não
+seated-one-arm-dumbbell-lateral-raise,Elevação lateral unilateral sentado com halter,Seated one-arm dumbbell lateral raise,dumbbell_single,novo do CSV,sim,sim
+child-pose-side-stretch,Postura da criança com alongamento lateral,Child's pose side stretch,bodyweight,novo do CSV,sim,sim
+stability-ball-cable-chest-press,Supino no cabo deitado na bola de pilates,Stability ball cable chest press,cable,novo do CSV,não,não
+seated-cross-legged-back-stretch,Alongamento de lombar sentado de pernas cruzadas,Seated cross-legged back stretch,bodyweight,novo do CSV,não,não
+dumbbell-wall-squat,Agachamento na parede com halteres,Dumbbell wall squat,dumbbell_pair,novo do CSV,não,não
+stability-ball-leg-raise,Elevação de pernas com bola de pilates,Stability ball leg raise,other,novo do CSV,não,não
+kneeling-lat-stretch,Alongamento do dorsal ajoelhado,Kneeling lat stretch,bodyweight,novo do CSV,não,não
+single-leg-stance,Equilíbrio em uma perna,Single-leg stance,bodyweight,novo do CSV,sim,sim
+kneeling-one-arm-cable-triceps-extension,Tríceps unilateral ajoelhado na polia,Kneeling one-arm cable triceps extension,cable,novo do CSV,sim,sim
+smith-machine-squat-to-a-bench,Agachamento no Smith até o banco,Smith machine squat to a bench,machine,novo do CSV,não,não
+seated-cable-shrug,Encolhimento sentado no cabo,Seated cable shrug,cable,novo do CSV,não,não
+one-arm-dumbbell-reverse-curl,Rosca inversa unilateral com halter,One-arm dumbbell reverse curl,dumbbell_single,novo do CSV,sim,sim
+bear-crawl,Andar do urso,Bear crawl,bodyweight,novo do CSV,não,não
+barbell-pullover-and-press,Pullover com supino com barra,Barbell pullover and press,barbell,novo do CSV,não,não
+bench-plank,Prancha com apoio no banco,Bench plank,bodyweight,novo do CSV,não,não
+lying-cable-overhead-raise,Elevação acima da cabeça deitado no cabo,Lying cable overhead raise,cable,novo do CSV,não,não
+seated-one-arm-dumbbell-curl,Rosca unilateral sentado com halter,Seated one-arm dumbbell curl,dumbbell_single,novo do CSV,sim,sim
+reverse-grip-dumbbell-shoulder-press,Desenvolvimento com halteres e pegada supinada,Reverse-grip dumbbell shoulder press,dumbbell_pair,novo do CSV,não,não
+stability-ball-dumbbell-sit-up,Abdominal na bola de pilates com halter,Stability ball dumbbell sit-up,dumbbell_single,novo do CSV,não,não
+seated-dumbbell-neutral-grip-wrist-curl,Rosca de punho sentado com halteres e pegada neutra,Seated neutral-grip dumbbell wrist curl,dumbbell_pair,novo do CSV,não,não
+knee-to-chest-to-leg-raise,Joelhos ao peito com elevação de pernas,Knee to chest to leg raise,bodyweight,novo do CSV,não,não
+seated-overhead-cable-curl,Rosca na polia alta sentado,Seated overhead cable curl,cable,novo do CSV,não,não
+decline-one-arm-cable-fly,Crucifixo unilateral declinado no cabo,Decline one-arm cable fly,cable,novo do CSV,sim,sim
+decline-bench-leg-raise-with-hip-thrust,Elevação de pernas no banco declinado com elevação de quadril,Decline bench leg raise with hip thrust,bodyweight,novo do CSV,não,não
+smith-machine-incline-triceps-extension,Tríceps testa inclinado no Smith,Smith machine incline triceps extension,machine,novo do CSV,não,não
+alternating-reach-and-catch,Abdominal com alcance alternado,Alternating reach and catch,bodyweight,novo do CSV,sim,sim
+cable-rope-incline-bench-row,Remada com corda no cabo deitado no banco inclinado,Cable rope incline bench row,cable,novo do CSV,não,não
+hundreds,Cem do pilates,Hundreds,bodyweight,novo do CSV,não,não
+cable-upward-wood-chop,Lenhador de baixo para cima no cabo,Cable upward wood chop,cable,novo do CSV,sim,sim
+dumbbell-rotational-decline-sit-up,Abdominal declinado com rotação e halter,Dumbbell rotational decline sit-up,dumbbell_single,novo do CSV,sim,sim
+seated-spinal-rotation-stretch,Alongamento de rotação do tronco sentado,Seated spinal rotation stretch,bodyweight,novo do CSV,sim,sim
+cable-rope-hammer-preacher-curl,Rosca Scott martelo na polia com corda,Cable rope hammer preacher curl,cable,novo do CSV,não,não
+seated-one-arm-dumbbell-hammer-curl,Rosca martelo unilateral sentado com halter,Seated one-arm dumbbell hammer curl,dumbbell_single,novo do CSV,sim,sim
+hack-machine-single-leg-calf-raise,Panturrilha unilateral no hack,Hack machine single-leg calf raise,machine,novo do CSV,sim,sim
+barbell-half-squat,Meio agachamento com barra,Barbell half squat,barbell,novo do CSV,não,não
+cable-single-leg-knee-raise,Elevação de joelho unilateral na polia,Cable single-leg knee raise,cable,novo do CSV,sim,sim
+reverse-grip-incline-barbell-bench-press,Supino inclinado com barra e pegada supinada,Reverse-grip incline barbell bench press,barbell,novo do CSV,não,não
+stability-ball-back-extension,Extensão lombar na bola de pilates,Stability ball back extension,other,novo do CSV,não,não
+one-arm-incline-dumbbell-fly,Crucifixo inclinado unilateral com halter,One-arm incline dumbbell fly,dumbbell_single,novo do CSV,sim,sim
+stability-ball-dumbbell-press,Supino com halteres na bola de pilates,Stability ball dumbbell press,dumbbell_pair,novo do CSV,não,não
+one-arm-incline-cable-chest-press,Supino inclinado unilateral no cabo,One-arm incline cable chest press,cable,novo do CSV,sim,sim
+dumbbell-squat-to-curl,Agachamento com rosca bíceps com halteres,Dumbbell squat to curl,dumbbell_pair,novo do CSV,não,não
+side-plank-crunch,Prancha lateral com abdominal,Side plank crunch,bodyweight,novo do CSV,sim,sim
+prone-incline-dumbbell-hammer-curl,Rosca martelo de bruços no banco inclinado,Prone incline dumbbell hammer curl,dumbbell_pair,novo do CSV,não,não
+spiderman-lunge,Afundo Spiderman,Spiderman lunge,bodyweight,novo do CSV,sim,sim
+seated-reverse-grip-ez-bar-french-press,Tríceps francês sentado com barra W e pegada supinada,Seated reverse-grip EZ-bar French press,barbell,novo do CSV,não,não
+lying-alternating-knee-raise,Elevação alternada de joelhos deitado,Lying alternating knee raise,bodyweight,novo do CSV,sim,sim
+cable-squat-to-curl,Agachamento com rosca na polia baixa,Cable squat to curl,cable,novo do CSV,não,não
+cable-reverse-preacher-curl,Rosca Scott inversa no cabo,Cable reverse preacher curl,cable,novo do CSV,não,não
+smith-machine-close-grip-shoulder-press,Desenvolvimento no Smith com pegada fechada,Smith machine close-grip shoulder press,machine,novo do CSV,não,não
+reverse-grip-incline-barbell-row,Remada com barra no banco inclinado e pegada supinada,Reverse-grip incline barbell row,barbell,novo do CSV,não,não
+forward-lunge-with-rotation,Afundo à frente com rotação do tronco,Forward lunge with rotation,bodyweight,novo do CSV,sim,sim
+ab-draw-leg-slide,Deslizamento de perna com abdômen contraído,Ab draw-in leg slide,bodyweight,novo do CSV,sim,sim
+smith-machine-behind-the-back-wrist-curl,Rosca de punho atrás do corpo no Smith,Smith machine behind-the-back wrist curl,machine,novo do CSV,não,não
+seated-dumbbell-side-bend,Inclinação lateral sentado com halter,Seated dumbbell side bend,dumbbell_single,novo do CSV,sim,sim
+high-knee-skip,Skipping alto,High knee skip,bodyweight,novo do CSV,sim,sim
+step-up,Subida no banco,Step-up,bodyweight,novo do CSV,sim,sim
+stability-ball-dumbbell-french-press,Tríceps testa com halteres na bola de pilates,Stability ball dumbbell French press,dumbbell_pair,novo do CSV,não,não
+decline-bench-knee-raise,Elevação de joelhos no banco declinado,Decline bench knee raise,bodyweight,novo do CSV,não,não
+straight-leg-sit-up,Abdominal completo com pernas estendidas,Straight-leg sit-up,bodyweight,novo do CSV,não,não
+decline-cable-pullover,Pullover declinado no cabo,Decline cable pullover,cable,novo do CSV,não,não
+high-knee-walk-with-hip-external-rotation,Caminhada com elevação de joelho e rotação externa do quadril,High knee walk with hip external rotation,bodyweight,novo do CSV,sim,sim
+stability-ball-dumbbell-reverse-fly,Crucifixo inverso com halteres na bola de pilates,Stability ball dumbbell reverse fly,dumbbell_pair,novo do CSV,não,não
+dumbbell-step-up-to-curl,Subida no banco com rosca bíceps,Dumbbell step-up to curl,dumbbell_pair,novo do CSV,sim,sim
+dumbbell-squat-curl-and-press,Agachamento com rosca e desenvolvimento com halteres,"Dumbbell squat, curl and press",dumbbell_pair,novo do CSV,não,não
+leg-slide,Deslizamento de perna deitado,Lying leg slide,bodyweight,novo do CSV,sim,sim
+smith-machine-wide-grip-decline-bench-press,Supino declinado no Smith com pegada aberta,Smith machine wide-grip decline bench press,machine,novo do CSV,não,não
+decline-barbell-pullover,Pullover declinado com barra,Decline barbell pullover,barbell,novo do CSV,não,não
+single-leg-push-up,Flexão de braços com uma perna elevada,Single-leg push-up,bodyweight,novo do CSV,sim,sim
+stability-ball-one-arm-dumbbell-pullover,Pullover unilateral com halter na bola de pilates,Stability ball one-arm dumbbell pullover,dumbbell_single,novo do CSV,sim,sim
+alternating-preacher-hammer-curl,Rosca Scott martelo alternada com halteres,Alternating dumbbell preacher hammer curl,dumbbell_pair,novo do CSV,sim,sim
+modified-push-up-to-forearms,Flexão de joelhos com transição para os antebraços,Modified push-up to forearms,bodyweight,novo do CSV,não,não
+reverse-concentration-curl,Rosca concentrada inversa,Dumbbell reverse concentration curl,dumbbell_single,novo do CSV,sim,sim
+barbell-thruster,Thruster com barra,Barbell thruster,barbell,novo do CSV,não,não
+reverse-grip-ez-bar-skullcrusher,Tríceps testa com barra W e pegada supinada,Reverse-grip EZ-bar French press,barbell,novo do CSV,não,não
+smith-machine-reverse-grip-bench-press,Supino reto no Smith com pegada supinada,Smith machine reverse-grip bench press,machine,novo do CSV,não,não
+inchworm-push-up,Caminhada da minhoca com flexão,Inchworm push-up,bodyweight,novo do CSV,não,não
+lying-cable-crunch,Abdominal deitado na polia,Cable lying crunch,cable,novo do CSV,não,não
+single-leg-donkey-calf-raise,Panturrilha burrinho unilateral,Single-leg donkey calf raise,bodyweight,novo do CSV,sim,sim
+stability-ball-wall-squat,Agachamento na parede com bola de pilates,Stability ball wall squat,other,novo do CSV,não,não
+lying-cable-upright-row,Remada alta deitado na polia,Lying cable upright row,cable,novo do CSV,não,não
+one-arm-decline-dumbbell-press,Supino declinado unilateral com halter,One-arm decline dumbbell press,dumbbell_single,novo do CSV,sim,sim
+stability-ball-hand-to-foot-exchange,Passagem da bola de pilates entre mãos e pés,Stability ball hand-to-foot exchange,other,novo do CSV,não,não
+cross-legged-forward-fold,Flexão do tronco à frente de pernas cruzadas,Cross-legged forward fold,bodyweight,novo do CSV,não,não
+sun-salutation,Saudação ao sol,Sun salutation,bodyweight,novo do CSV,não,não
+smith-machine-zercher-squat,Agachamento Zercher no Smith,Smith machine Zercher squat,machine,novo do CSV,não,não
+seated-one-arm-dumbbell-front-raise,Elevação frontal unilateral sentado com halter,Seated one-arm dumbbell front raise,dumbbell_single,novo do CSV,sim,sim
+one-arm-incline-dumbbell-hammer-press,Supino inclinado unilateral com halter e pegada neutra,One-arm incline dumbbell hammer press,dumbbell_single,novo do CSV,sim,sim
+bench-jackknife,Abdominal canivete no banco,Bench jackknife sit-up,bodyweight,novo do CSV,não,não
+stability-ball-dumbbell-shoulder-press,Desenvolvimento com halteres sentado na bola de pilates,Stability ball dumbbell shoulder press,dumbbell_pair,novo do CSV,não,não
+dumbbell-curl-stork-stance,Rosca direta com halteres apoiado em uma perna,Dumbbell biceps curl with stork stance,dumbbell_pair,novo do CSV,sim,sim
+stability-ball-oblique-crunch,Abdominal oblíquo na bola de pilates,Stability ball oblique crunch,other,novo do CSV,sim,sim
+stability-ball-weighted-wall-squat,Agachamento na parede com bola de pilates e halteres,Stability ball weighted wall squat,other,novo do CSV,não,não
+stability-ball-one-arm-cable-fly,Crucifixo unilateral no cabo deitado na bola de pilates,Stability ball one-arm cable fly,cable,novo do CSV,sim,sim
+stability-ball-roman-twist,Rotação de tronco na bola de pilates,Stability ball Roman twist,other,novo do CSV,sim,sim
+barbell-front-and-back-press,Desenvolvimento com barra alternando frente e nuca,Barbell alternating front and back press,barbell,novo do CSV,não,não
+smith-machine-seated-single-leg-calf-raise,Panturrilha sentado unilateral no Smith,Smith machine seated single-leg calf raise,machine,novo do CSV,sim,sim
+decline-bench-cable-crunch,Abdominal no banco declinado com cabo,Decline bench cable crunch,cable,novo do CSV,não,não
+one-arm-dumbbell-arnold-press,Desenvolvimento Arnold unilateral com halter,One-arm dumbbell Arnold press,dumbbell_single,novo do CSV,sim,sim
+smith-machine-close-grip-decline-bench-press,Supino declinado fechado no Smith,Smith machine close-grip decline bench press,machine,novo do CSV,não,não
+one-arm-plate-shrug,Encolhimento unilateral com anilha,Weight plate one-arm shrug,other,novo do CSV,sim,sim
+cable-rope-pulldown,Puxada alta com corda,Cable rope pulldown,cable,novo do CSV,não,não
+one-arm-reverse-grip-dumbbell-row,Remada unilateral com halter e pegada supinada,One-arm reverse-grip dumbbell row,dumbbell_single,novo do CSV,sim,sim
+bench-rotational-crunch,Abdominal com rotação e pernas no banco,Bench rotational crunch,bodyweight,novo do CSV,sim,sim
+bench-leg-and-hip-stretch,Alongamento de perna e quadril no banco,Bench leg and hip stretch,bodyweight,novo do CSV,sim,sim
+rolling-stability-ball-back-stretch,Alongamento de costas rolando na bola de pilates,Rolling stability ball back stretch,other,novo do CSV,não,não
+lying-wide-grip-dumbbell-curl,Rosca deitado com halteres e braços abertos,Lying wide-grip dumbbell curl,dumbbell_pair,novo do CSV,não,não
+roll-down,Roll down (enrolamento da coluna),Roll down,bodyweight,novo do CSV,não,não
+heel-walk,Caminhada nos calcanhares,Heel walking,bodyweight,novo do CSV,não,não
+seated-alternating-dumbbell-reverse-fly,Crucifixo inverso alternado sentado com halteres,Seated alternating dumbbell reverse fly,dumbbell_pair,novo do CSV,sim,sim
+reverse-table-pose,Postura da mesa invertida,Reverse table pose,bodyweight,novo do CSV,não,não
+puppy-pose,Postura do filhote,Puppy pose,bodyweight,novo do CSV,não,não
+prone-barbell-shoulder-pull,Retração de escápulas de bruços com barra,Prone barbell shoulder pull,barbell,novo do CSV,não,não
+dumbbell-lunge-with-biceps-curl,Avanço com rosca direta com halteres,Dumbbell forward lunge with biceps curl,dumbbell_pair,novo do CSV,sim,sim
+smith-machine-one-arm-row,Remada unilateral no Smith,Smith machine one-arm row,machine,novo do CSV,sim,sim
+bench-calf-stretch,Alongamento de panturrilha apoiado no banco,Bench calf stretch,bodyweight,novo do CSV,sim,sim
+stability-ball-plate-pullover,Pullover com anilha na bola de pilates,Stability ball weight plate pullover,other,novo do CSV,não,não
+rolling-like-a-ball,Rolando como uma bola,Rolling like a ball,bodyweight,novo do CSV,não,não
+supine-cable-rotational-crunch,Abdominal com rotação deitado na polia,Supine cable rotational crunch,cable,novo do CSV,sim,sim
+seated-barbell-front-raise,Elevação frontal sentado com barra,Seated barbell front raise,barbell,novo do CSV,não,não
+seated-bent-over-one-arm-dumbbell-reverse-fly,Crucifixo inverso unilateral sentado com halter,Seated bent-over one-arm dumbbell reverse fly,dumbbell_single,novo do CSV,sim,sim
+single-leg-bench-reverse-hyperextension,Hiperextensão reversa unilateral no banco,Single-leg reverse hyper on flat bench,bodyweight,novo do CSV,sim,sim
+smith-machine-close-reverse-grip-bench-press,Supino fechado com pegada supinada no Smith,Smith machine close reverse-grip bench press,machine,novo do CSV,não,não
+stability-ball-lateral-raise,Elevação lateral sentado na bola de pilates,Stability ball dumbbell lateral raise,dumbbell_pair,novo do CSV,não,não
+locust-pose,Postura do gafanhoto,Locust pose,bodyweight,novo do CSV,não,não
+barbell-alternating-press,Desenvolvimento alternado com barra,Barbell alternating press,barbell,novo do CSV,não,não
+crow-pose,Postura do corvo,Crow pose,bodyweight,novo do CSV,não,não
+warrior-2-pose,Postura do guerreiro 2,Warrior 2 pose,bodyweight,novo do CSV,sim,sim
+stability-ball-lat-stretch,Alongamento do dorsal na bola de pilates,Stability ball lat stretch,other,novo do CSV,não,não
+barbell-quarter-squat,Agachamento 1/4 com barra,Barbell quarter squat,barbell,novo do CSV,não,não
+supine-cable-shrug,Encolhimento deitado na polia,Supine cable shrug,cable,novo do CSV,não,não
+reverse-grip-barbell-triceps-extension,Tríceps testa com barra e pegada supinada,Barbell reverse-grip triceps extension,barbell,novo do CSV,não,não
+reach-and-catch,Abdominal com alcance à frente,Reach and catch,bodyweight,novo do CSV,não,não
+barbell-decline-bench-lunge,Afundo com barra e pé de trás no banco,Barbell decline bench lunge,barbell,novo do CSV,sim,sim
+revolved-side-angle-pose,Postura do ângulo lateral com rotação,Side angle pose with rotation,bodyweight,novo do CSV,sim,sim
+stability-ball-cable-fly,Crucifixo no cabo deitado na bola de pilates,Stability ball cable fly,cable,novo do CSV,não,não
+assisted-chest-stretch,Alongamento de peito com parceiro,Assisted chest stretch,bodyweight,novo do CSV,não,não
+stability-ball-incline-dumbbell-press,Supino inclinado com halteres na bola de pilates,Dumbbell incline press on stability ball,dumbbell_pair,novo do CSV,não,não
+supine-cable-knee-raise,Elevação de joelhos deitado na polia,Supine cable knee raise,cable,novo do CSV,não,não
+reverse-grip-decline-barbell-bench-press,Supino declinado com barra e pegada supinada,Barbell reverse-grip decline bench press,barbell,novo do CSV,não,não
+supine-leg-slide,Deslizamento de perna deitado,Supine leg slide,bodyweight,novo do CSV,sim,sim
+stability-ball-alternating-dumbbell-curl,Rosca alternada com halteres sentado na bola de pilates,Stability ball seated alternating dumbbell curl,dumbbell_pair,novo do CSV,sim,sim
+bow-pose,Postura do arco,Bow pose,bodyweight,novo do CSV,não,não
+stability-ball-balance,Equilíbrio com mãos na bola de pilates,Stability ball balance,other,novo do CSV,não,não
+single-leg-wall-squat,Agachamento unilateral na parede,Single-leg wall squat,bodyweight,novo do CSV,sim,sim
+stability-ball-v-up,V-up passando a bola de pilates,Stability ball V-up,other,novo do CSV,não,não
+one-arm-neutral-grip-dumbbell-wrist-curl,Rosca de punho unilateral com pegada neutra no banco,One-arm neutral-grip dumbbell wrist curl over bench,dumbbell_single,novo do CSV,sim,sim
+dumbbell-reverse-spider-curl,Rosca spider inversa com halteres,Dumbbell reverse spider curl,dumbbell_pair,novo do CSV,não,não
+alternating-reverse-hyper-on-bench,Hiperextensão reversa alternada no banco,Alternating reverse hyper on bench,bodyweight,novo do CSV,sim,sim
+single-leg-slide,Deslizamento de uma perna deitado,Single-leg slide,bodyweight,novo do CSV,sim,sim
+stability-ball-hip-extension,Extensão de quadril na bola suíça,Stability ball hip extension,other,novo do CSV,não,não
+warrior-pose,Postura do guerreiro,Warrior pose,bodyweight,novo do CSV,sim,sim
+stability-ball-neck-extension,Extensão de pescoço na bola suíça,Stability ball neck extension,other,novo do CSV,não,não
+decline-bench-alternating-leg-raise,Elevação de pernas alternada no banco declinado,Decline bench alternating leg raise,bodyweight,novo do CSV,sim,sim
+lateral-high-knee-skip,Skipping lateral com joelhos altos,Lateral high knee skip,bodyweight,novo do CSV,não,não
+one-arm-dumbbell-prone-incline-curl,Rosca unilateral de bruços no banco inclinado,One-arm dumbbell prone incline curl,dumbbell_single,novo do CSV,sim,sim
+stability-ball-calf-raise,Panturrilha com bola suíça na parede,Stability ball calf raise,other,novo do CSV,não,não
+alternating-neutral-grip-dumbbell-press,Desenvolvimento alternado com halteres e pegada neutra,Alternating neutral-grip dumbbell press,dumbbell_pair,novo do CSV,sim,sim
+reverse-grip-barbell-lying-triceps-extension,Tríceps testa com barra e pegada supinada,Reverse-grip barbell lying triceps extension,barbell,novo do CSV,não,não
+alternating-dumbbell-reverse-fly,Crucifixo inverso alternado com halteres,Alternating dumbbell reverse fly,dumbbell_pair,novo do CSV,sim,sim
+crescent-moon-pose,Postura da lua crescente,Crescent moon pose,bodyweight,novo do CSV,sim,sim
+stability-ball-jackknife-push-up,Flexão de braços com canivete na bola suíça,Stability ball jackknife push-up,other,novo do CSV,não,não
+seated-one-arm-arnold-press,Desenvolvimento Arnold unilateral sentado,Seated one-arm Arnold press,dumbbell_single,novo do CSV,sim,sim
+one-arm-dumbbell-reverse-preacher-curl,Rosca Scott inversa unilateral com halter,One-arm dumbbell reverse preacher curl,dumbbell_single,novo do CSV,sim,sim
+hero-pose,Postura do herói,Hero pose,bodyweight,novo do CSV,não,não
+dumbbell-reverse-preacher-curl,Rosca Scott inversa com halteres,Dumbbell reverse preacher curl,dumbbell_pair,novo do CSV,não,não
+standing-opposition-reach,Alcance cruzado em pé,Standing opposition reach,bodyweight,novo do CSV,sim,sim
+camel-pose,Postura do camelo,Camel pose,bodyweight,novo do CSV,não,não
+stability-ball-hip-rotation,Rotação de quadril com pernas na bola suíça,Stability ball hip rotation,other,novo do CSV,sim,sim
+one-arm-reverse-grip-dumbbell-bench-press,Supino unilateral com halter e pegada supinada,One-arm reverse-grip dumbbell bench press,dumbbell_single,novo do CSV,sim,sim
+warrior-3-pose,Postura do guerreiro III,Warrior III pose,bodyweight,novo do CSV,sim,sim
+z-pose,Postura Z ajoelhado,Z pose,bodyweight,novo do CSV,não,não
+stability-ball-dip,Mergulho com pés na bola suíça,Stability ball dip,other,novo do CSV,não,não
+one-arm-decline-dumbbell-fly,Crucifixo declinado unilateral com halter,One-arm decline dumbbell fly,dumbbell_single,novo do CSV,sim,sim
+stork-stance-dumbbell-triceps-kickback,Coice de tríceps com halteres apoiado em uma perna,Stork stance dumbbell triceps kickback,dumbbell_pair,novo do CSV,não,não
+triangle-pose,Postura do triângulo,Triangle pose,bodyweight,novo do CSV,sim,sim
+kneeling-side-bend,Flexão lateral ajoelhado,Kneeling side bend,bodyweight,novo do CSV,sim,sim
+double-leg-stretch,Alongamento de duas pernas (pilates),Double leg stretch,bodyweight,novo do CSV,não,não
+decline-bench-cable-knee-raise,Elevação de joelhos no banco declinado com cabo,Decline bench cable knee raise,cable,novo do CSV,não,não
+stability-ball-neck-flexion,Flexão de pescoço na bola suíça,Stability ball neck flexion,other,novo do CSV,não,não
+barbell-squat-to-upright-row,Agachamento com remada alta com barra,Barbell squat to upright row,barbell,novo do CSV,não,não
+stability-ball-hamstring-contract-relax,Alongamento de posteriores contrai-relaxa na bola suíça,Stability ball hamstring contract-relax,other,novo do CSV,sim,sim
+stability-ball-side-crunch,Abdominal oblíquo na bola suíça,Stability ball side crunch,other,novo do CSV,sim,sim
+stability-ball-wall-circles,Círculos com bola suíça na parede,Stability ball wall circles,other,novo do CSV,não,não
+stability-ball-back-stretch,Alongamento de costas na bola suíça,Stability ball back stretch,other,novo do CSV,não,não
+smith-machine-wrist-curl,Rosca de punho no Smith,Smith machine wrist curl,machine,novo do CSV,não,não
+walking-quad-stretch,Alongamento de quadríceps caminhando,Walking quad stretch,bodyweight,novo do CSV,sim,sim
+one-arm-reverse-cable-preacher-curl,Rosca Scott inversa unilateral no cabo,One-arm reverse cable preacher curl,cable,novo do CSV,sim,sim
+stability-ball-head-tilt,Inclinação lateral da cabeça sentado na bola suíça,Stability ball head tilt,other,novo do CSV,sim,sim
+barbell-split-jump,Salto em afundo com barra,Barbell split jump,barbell,novo do CSV,sim,sim
+pilates-hundred,Cem do pilates,Pilates hundred,bodyweight,novo do CSV,não,não
+stability-ball-reverse-crunch,Abdominal infra com bola suíça,Stability ball reverse crunch,other,novo do CSV,não,não
+barbell-deadlift-to-curl,Levantamento terra com rosca direta,Barbell deadlift to curl,barbell,novo do CSV,não,não
+one-arm-decline-cable-press,Supino declinado unilateral no cabo,One-arm decline cable press,cable,novo do CSV,sim,sim
+kneeling-stability-ball-lateral-raise,Elevação lateral ajoelhado na bola suíça,Kneeling stability ball lateral raise,dumbbell_pair,novo do CSV,não,não
+staff-pose,Postura do bastão,Staff pose,bodyweight,novo do CSV,não,não
+stability-ball-plank-hip-abduction,Prancha na bola suíça com abdução de quadril,Stability ball plank with hip abduction,other,novo do CSV,sim,sim
+dumbbell-lunge-triceps-extension,Avanço com tríceps francês com halter,Dumbbell lunge triceps extension,dumbbell_single,novo do CSV,sim,sim
+chair-pose,Postura da cadeira,Chair pose,bodyweight,novo do CSV,não,não
+passive-opening-twist,Torção passiva deitado,Passive opening twist,bodyweight,novo do CSV,sim,sim
+smith-machine-front-squat-arms-extended,Agachamento frontal no Smith com braços estendidos,Smith machine front squat with arms extended,machine,novo do CSV,não,não
+smith-machine-reverse-grip-decline-bench-press,Supino declinado no Smith com pegada supinada,Smith machine reverse-grip decline bench press,machine,novo do CSV,não,não
+bent-knee-side-angle-pose,Postura do ângulo lateral com joelho flexionado,Bent knee side angle pose,bodyweight,novo do CSV,sim,sim
+decline-bench-alternating-knee-raise,Elevação de joelhos alternada no banco declinado,Decline bench alternating knee raise,bodyweight,novo do CSV,sim,sim
+prone-alternating-dumbbell-reverse-fly,Crucifixo inverso alternado de bruços com halteres,Prone alternating dumbbell reverse fly,dumbbell_pair,novo do CSV,sim,sim
+one-arm-barbell-curl,Rosca unilateral com barra,One-arm barbell curl,barbell,novo do CSV,sim,sim
+stability-ball-single-leg-crunch,Abdominal na bola suíça com uma perna elevada,Stability ball single-leg crunch,other,novo do CSV,sim,sim
+stability-ball-wood-chop,Lenhador com bola de pilates,Stability ball wood chop,other,novo do CSV,sim,sim
+dumbbell-bicep-curl-on-bosu,Rosca direta com halteres no bosu,Dumbbell bicep curl on BOSU,dumbbell_pair,novo do CSV,não,não
+single-leg-downward-dog,Cachorro olhando para baixo com uma perna,Single-leg downward-facing dog,bodyweight,novo do CSV,sim,sim
+one-arm-lateral-raise-on-stability-ball,Elevação lateral unilateral com halter na bola de pilates,One-arm dumbbell lateral raise on stability ball,dumbbell_single,novo do CSV,sim,sim
+cable-overhead-curl-on-stability-ball,Rosca bíceps na polia alta dupla sentado na bola de pilates,Cable dual overhead curl on stability ball,cable,novo do CSV,não,não
+seated-trunk-rotation-on-stability-ball,Rotação de tronco sentado na bola de pilates,Seated trunk rotation on stability ball,other,novo do CSV,sim,sim
+dumbbell-lunge-with-bowling-curl,Afundo com halter em movimento de boliche e rosca,Dumbbell lunge with bicep curl bowling motion,dumbbell_single,novo do CSV,sim,sim
+one-arm-dumbbell-fly-on-stability-ball,Crucifixo unilateral com halter na bola de pilates,One-arm dumbbell fly on stability ball,dumbbell_single,novo do CSV,sim,sim
+incline-dumbbell-fly-on-stability-ball,Crucifixo inclinado com halteres na bola de pilates,Incline dumbbell fly on stability ball,dumbbell_pair,novo do CSV,não,não
+eagle-pose,Postura da águia,Eagle pose,bodyweight,novo do CSV,sim,sim
+alternating-dumbbell-shoulder-press-on-stability-ball,Desenvolvimento alternado com halteres na bola de pilates,Alternating dumbbell shoulder press on stability ball,dumbbell_pair,novo do CSV,sim,sim
+alternating-arm-cobra,Cobra com braços alternados,Alternating arm cobra,bodyweight,novo do CSV,sim,sim
+side-lying-neck-stretch-on-stability-ball,Alongamento lateral do pescoço deitado de lado na bola de pilates,Stability ball side-lying neck stretch,other,novo do CSV,sim,sim
+warrior-high-lunge,Afundo alto do guerreiro,Warrior high lunge,bodyweight,novo do CSV,sim,sim
+standing-hamstring-stretch-on-stability-ball,Alongamento de posteriores em pé com a bola de pilates,Standing hamstring stretch on stability ball,other,novo do CSV,sim,sim
+roll-down-with-stability-ball,Roll down com bola de pilates,Stability ball roll down,other,novo do CSV,não,não
+single-leg-bridge-on-stability-ball,Ponte unilateral com pé na bola de pilates,Single-leg bridge on stability ball,other,novo do CSV,sim,sim
+fish-pose,Postura do peixe,Fish pose,bodyweight,novo do CSV,não,não
+one-arm-prone-incline-hammer-curl,Rosca martelo unilateral de bruços no banco inclinado,One-arm prone incline hammer curl,dumbbell_single,novo do CSV,sim,sim
+walking-lunge-with-stability-ball,Afundo caminhando com bola de pilates,Stability ball walking lunge,other,novo do CSV,sim,sim
+one-arm-dumbbell-shoulder-press-on-stability-ball,Desenvolvimento unilateral com halter na bola de pilates,One-arm dumbbell shoulder press on stability ball,dumbbell_single,novo do CSV,sim,sim
+childs-pose-on-stability-ball,Postura da criança com bola de pilates,Child's pose on stability ball,other,novo do CSV,não,não
+hip-roll-on-stability-ball,Rotação de quadril com pernas na bola de pilates,Stability ball hip roll,other,novo do CSV,sim,sim
+alternating-dumbbell-row-on-stability-ball,Remada alternada com halteres de bruços na bola de pilates,Alternating dumbbell row on stability ball,dumbbell_pair,novo do CSV,sim,sim
+alternating-dumbbell-rear-fly-on-stability-ball,Crucifixo inverso alternado com halteres na bola de pilates,Alternating dumbbell rear fly on stability ball,dumbbell_pair,novo do CSV,sim,sim
+one-arm-cable-chest-press-on-stability-ball,Supino unilateral no cabo na bola de pilates,One-arm cable chest press on stability ball,cable,novo do CSV,sim,sim
+hare-pose,Postura da lebre,Hare pose,bodyweight,novo do CSV,não,não
+arnold-press-on-stability-ball,Desenvolvimento Arnold na bola de pilates,Dumbbell Arnold press on stability ball,dumbbell_pair,novo do CSV,não,não
+low-back-stretch-on-stability-ball,Alongamento da lombar com pernas na bola de pilates,Stability ball low back stretch,other,novo do CSV,não,não
+extended-arm-crunch-on-stability-ball,Abdominal com braços estendidos na bola de pilates,Stability ball extended arm crunch,other,novo do CSV,não,não
+one-arm-incline-cable-fly-on-stability-ball,Crucifixo inclinado unilateral no cabo na bola de pilates,One-arm incline cable fly on stability ball,cable,novo do CSV,sim,sim
+dumbbell-kickback-on-stability-ball,Tríceps coice com halteres na bola de pilates,Dumbbell kickback on stability ball,dumbbell_pair,novo do CSV,não,não
+revolved-abdomen-pose,Postura da torção abdominal,Revolved abdomen pose,bodyweight,novo do CSV,sim,sim
+one-arm-incline-cable-press-on-stability-ball,Supino inclinado unilateral no cabo na bola de pilates,One-arm incline cable press on stability ball,cable,novo do CSV,sim,sim
+decline-one-arm-dumbbell-hammer-press,Supino declinado unilateral com halter pegada neutra,Decline one-arm dumbbell hammer press,dumbbell_single,novo do CSV,sim,sim
+plank-on-stability-ball,Prancha com antebraços na bola de pilates,Stability ball full body plank,other,novo do CSV,não,não
+rotational-step-up,Subida no banco com rotação,Rotational step-up,bodyweight,novo do CSV,sim,sim
+one-arm-reverse-spider-curl,Rosca inversa spider unilateral com halter,One-arm dumbbell reverse spider curl,dumbbell_single,novo do CSV,sim,sim
+one-arm-dumbbell-press-on-stability-ball,Supino unilateral com halter na bola de pilates,One-arm dumbbell press on stability ball,dumbbell_single,novo do CSV,sim,sim
+cross-leg-bridge-on-stability-ball,Ponte com pernas cruzadas na bola de pilates,Stability ball cross-leg bridge,other,novo do CSV,sim,sim
+hamstring-stretch-with-stability-ball,Alongamento de posteriores com bola de pilates,Stability ball hamstring stretch,other,novo do CSV,não,não
+back-extension-on-stability-ball,Extensão lombar na bola de pilates com joelhos fora do chão,Stability ball back extension with knees off ground,other,novo do CSV,não,não
+straight-leg-crunch-with-stability-ball,Abdominal com pernas estendidas segurando a bola de pilates,Stability ball straight-leg crunch,other,novo do CSV,não,não
+turtle-pose,Postura da tartaruga,Turtle pose,bodyweight,novo do CSV,não,não
+alternating-hammer-curl-on-stability-ball,Rosca martelo alternada na bola de pilates,Alternating dumbbell hammer curl on stability ball,dumbbell_pair,novo do CSV,sim,sim
+band-shoulder-press-on-stability-ball,Desenvolvimento com elástico na bola de pilates,Band shoulder press on stability ball,band,novo do CSV,não,não
+incline-cable-press-on-stability-ball,Supino inclinado no cabo na bola de pilates,Incline cable press on stability ball,cable,novo do CSV,não,não
+seated-barbell-high-front-raise,Elevação frontal alta com barra sentado,Seated barbell high front raise,barbell,novo do CSV,não,não
+prone-back-stretch-on-stability-ball,Alongamento das costas de bruços na bola de pilates,Stability ball prone back stretch,other,novo do CSV,não,não
+rollover-with-stability-ball,Rollover com bola de pilates,Stability ball rollover,other,novo do CSV,não,não
+alternating-dumbbell-cobra-on-stability-ball,Cobra alternada com halteres na bola de pilates,Alternating dumbbell cobra on stability ball,dumbbell_pair,novo do CSV,sim,sim
+one-arm-single-leg-curl-on-stability-ball,Rosca unilateral com uma perna elevada na bola de pilates,One-arm single-leg dumbbell curl on stability ball,dumbbell_single,novo do CSV,sim,sim
+alternating-dumbbell-curl-on-stability-ball,Rosca alternada com halteres na bola de pilates,Alternating dumbbell bicep curl on stability ball,dumbbell_pair,novo do CSV,sim,sim
+alternating-lateral-raise-on-stability-ball,Elevação lateral alternada na bola de pilates,Alternating dumbbell lateral raise on stability ball,dumbbell_pair,novo do CSV,sim,sim
+shoulder-flexion-on-stability-ball,Flexão de ombros de bruços na bola de pilates,Stability ball shoulder flexion,other,novo do CSV,não,não
+medicine-ball-curl-on-stability-ball,Rosca com medicine ball na bola de pilates,Medicine ball bicep curl on stability ball,other,novo do CSV,não,não
+one-arm-dumbbell-row-on-stability-ball,Remada unilateral com halter apoiado na bola de pilates,One-arm dumbbell row on stability ball,dumbbell_single,novo do CSV,sim,sim
+upward-facing-bow-pose,Postura da roda,Upward-facing bow pose,bodyweight,novo do CSV,não,não
+kneeling-dumbbell-curl-on-stability-ball,Rosca com halteres ajoelhado na bola de pilates,Kneeling dumbbell bicep curl on stability ball,dumbbell_pair,novo do CSV,não,não
+stork-stance-with-stability-ball,Postura da cegonha com bola de pilates,Stability ball stork stance,other,novo do CSV,sim,sim
+dumbbell-curl-on-stability-ball,Rosca direta com halteres na bola de pilates,Dumbbell bicep curl on stability ball,dumbbell_pair,novo do CSV,não,não
+snatch-high-pull,Puxada alta com pegada de arranco,Snatch high pull,barbell,novo do CSV,não,não
+sage-twist-1,Torção do sábio I,Sage twist I,bodyweight,novo do CSV,sim,sim
+barbell-shoulder-press-on-stability-ball,Desenvolvimento com barra na bola de pilates,Barbell shoulder press on stability ball,barbell,novo do CSV,não,não
+one-arm-dumbbell-hammer-press-on-stability-ball,Supino unilateral pegada neutra com halter na bola de pilates,One-arm dumbbell hammer press on stability ball,dumbbell_single,novo do CSV,sim,sim
+one-arm-dumbbell-curl-on-stability-ball,Rosca unilateral com halter na bola de pilates,One-arm dumbbell bicep curl on stability ball,dumbbell_single,novo do CSV,sim,sim
+one-arm-barbell-snatch,Arranco unilateral com barra,One-arm barbell snatch,barbell,novo do CSV,sim,sim
+narrow-push-up-on-stability-ball,Flexão de braços fechada com mãos na bola de pilates,Stability ball narrow push-up,other,novo do CSV,não,não
+single-leg-hamstring-stretch-on-stability-ball,Alongamento de posterior unilateral sentado na bola de pilates,Stability ball single-leg hamstring stretch,other,novo do CSV,sim,sim
+one-arm-bridge-on-stability-ball,Ponte com um braço na bola de pilates,Stability ball one-arm bridge,other,novo do CSV,sim,sim
+back-extension-with-rotation-on-stability-ball,Extensão lombar com rotação na bola de pilates,Stability ball back extension with rotation,other,novo do CSV,sim,sim
+triceps-stretch-on-stability-ball,Alongamento de tríceps com bola de pilates,Stability ball triceps stretch,other,novo do CSV,sim,sim
+hip-flexor-stretch-on-stability-ball,Alongamento de flexores do quadril com bola de pilates,Stability ball hip flexor stretch,other,novo do CSV,sim,sim
+cross-leg-crunch-on-stability-ball,Abdominal com pernas cruzadas na bola de pilates,Stability ball cross-leg crunch,other,novo do CSV,não,não
+half-moon-stretch-with-stability-ball,Alongamento meia-lua com bola de pilates,Stability ball half moon stretch,other,novo do CSV,sim,sim
+one-arm-dumbbell-rear-fly-on-stability-ball,Crucifixo inverso unilateral com halter na bola de pilates,One-arm dumbbell rear fly on stability ball,dumbbell_single,novo do CSV,sim,sim
+hundred-on-stability-ball,Hundred com bola de pilates,Stability ball hundred,other,novo do CSV,não,não
+dumbbell-cobra-on-stability-ball,Cobra com halteres na bola de pilates,Dumbbell cobra on stability ball,dumbbell_pair,novo do CSV,não,não
+side-stretch-on-stability-ball,Alongamento lateral deitado de lado na bola de pilates,Stability ball side stretch,other,novo do CSV,sim,sim
+stability-ball-incline-one-arm-dumbbell-fly,Crucifixo inclinado unilateral com halter na bola suíça,Stability ball incline one-arm dumbbell fly,dumbbell_single,novo do CSV,sim,sim
+stability-ball-single-leg-hip-rotation,Rotação de quadril unilateral na bola suíça,Stability ball single-leg hip rotation,other,novo do CSV,sim,sim
+stability-ball-incline-one-arm-hammer-press,Supino inclinado unilateral com pegada neutra na bola suíça,Stability ball incline one-arm hammer press,dumbbell_single,novo do CSV,sim,sim
+stability-ball-one-arm-arnold-press,Desenvolvimento Arnold unilateral na bola suíça,Stability ball one-arm Arnold press,dumbbell_single,novo do CSV,sim,sim
+straight-leg-walk,Caminhada com chute de perna estendida,Straight leg walk,bodyweight,novo do CSV,sim,sim
+stability-ball-side-lying-lat-stretch,Alongamento do dorsal deitado de lado na bola suíça,Stability ball side-lying lat stretch,other,novo do CSV,sim,sim
+stability-ball-alternating-arnold-press,Desenvolvimento Arnold alternado na bola suíça,Stability ball alternating Arnold press,dumbbell_pair,novo do CSV,sim,sim
+stability-ball-single-leg-dumbbell-fly,Crucifixo com halteres na bola suíça com uma perna elevada,Stability ball single-leg dumbbell fly,dumbbell_pair,novo do CSV,sim,sim
+stability-ball-quad-stretch,Alongamento de quadríceps com o pé na bola suíça,Stability ball quad stretch,other,novo do CSV,sim,sim
+stability-ball-incline-one-arm-dumbbell-press,Supino inclinado unilateral com halter na bola suíça,Stability ball incline one-arm dumbbell press,dumbbell_single,novo do CSV,sim,sim

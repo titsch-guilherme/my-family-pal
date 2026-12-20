@@ -165,6 +165,7 @@ export function fakeDiaryMethods(
   | 'deleteMemberMacroTargets'
   | 'calculateSuggestedMacroTargets'
   | 'writeSuggestionHealth'
+  | 'getActiveWeightGoalTitle'
   | 'getDietaryRestrictions'
   | 'setDietaryRestrictions'
 > {
@@ -461,6 +462,12 @@ export function fakeDiaryMethods(
       if (weight !== null && target !== null && params.goal === 'gain' && !(target > weight)) return { missingProfile: [], prefill, problem: 'target-not-above-current' };
       return { ...fakeSuggestion(params, h, state.today), prefill, problem: null };
     },
+    async getActiveWeightGoalTitle(_familyId, memberId) {
+      await wait();
+      access(memberId, true);
+      const h = state.health[memberId];
+      return h?.goalTargetKg != null ? (h.goalTitle ?? null) : null;
+    },
     async writeSuggestionHealth(_familyId, memberId, writes, today) {
       await wait();
       access(memberId, true);
@@ -469,7 +476,10 @@ export function fakeDiaryMethods(
       h.profile = { ...h.profile, ...(p.sex ? { sex: p.sex } : {}), ...(p.birthDate ? { birthDate: p.birthDate } : {}), ...(p.heightCm ? { heightCm: p.heightCm } : {}), ...(p.activityLevel ? { activityLevel: p.activityLevel } : {}), ...(p.restingEnergyKcal ? { restingKcal: p.restingEnergyKcal } : {}) };
       const weight = writes.weightGoal?.initialKg ?? writes.weightKg;
       if (weight !== undefined) h.weights.push({ date: today, createdAt: `${today}T16:09:00-03:00`, kg: weight });
-      if (writes.weightGoal) h.goalTargetKg = writes.weightGoal.targetKg;
+      if (writes.weightGoal) {
+        h.goalTargetKg = writes.weightGoal.targetKg;
+        h.goalTitle = writes.weightGoal.title;
+      }
     },
     async deleteMemberMacroTargets(_familyId, memberId) {
       await wait();
