@@ -7,8 +7,8 @@ const sixDestinations = [...DESTINATIONS, calendar];
 describe('RF-INI-ATALHO-002 escolher os atalhos', () => {
   it('[RF-INI-ATALHO-002] C01 Escolher atalhos: seções de cada destino e destinos sem seção, sem o Início', () => {
     expect(shortcutOptions(DESTINATIONS).map((o) => o.id)).toEqual([
-      'nutrition/menu',
       'nutrition/diary',
+      'nutrition/menu',
       'nutrition/recipes',
       'nutrition/foods',
       'health/workouts',

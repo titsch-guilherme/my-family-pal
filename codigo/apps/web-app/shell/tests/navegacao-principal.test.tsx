@@ -321,12 +321,12 @@ describe('RF-APP-NAV-007 Seções dentro de um destino', () => {
     expect(where()).toBe('/measurements');
   });
 
-  it('[RF-APP-NAV-007] C04 seções na gaveta; C05 Alimentação abre em Cardápio', async () => {
+  it('[RF-APP-NAV-007] C04 seções na gaveta; C05 Alimentação abre em Diário', async () => {
     await renderShell('/home', 1300);
     await screen.findByRole('heading', { name: 'Hoje' });
     fireEvent.click(within(mainNav()).getByRole('link', { name: 'Alimentação' }));
-    expect(where()).toBe('/menu');
-    expect([...mainNav().querySelectorAll('.mfp-nav-rail__section')].map((a) => a.textContent)).toEqual(['Cardápio', 'Diário', 'Receitas', 'Alimentos']);
+    expect(where()).toBe('/diary');
+    expect([...mainNav().querySelectorAll('.mfp-nav-rail__section')].map((a) => a.textContent)).toEqual(['Diário', 'Cardápio', 'Receitas', 'Alimentos']);
     fireEvent.click(within(mainNav()).getByRole('link', { name: 'Receitas' }));
     expect(where()).toBe('/recipes');
   });
@@ -340,7 +340,7 @@ describe('RF-APP-NAV-009 Endereços', () => {
       fireEvent.click(within(mainNav()).getByRole('link', { name }));
       return where();
     });
-    expect(paths).toEqual(['/home', '/menu', '/workouts', '/assistant', '/family']);
+    expect(paths).toEqual(['/home', '/diary', '/workouts', '/assistant', '/family']);
   });
 });
 

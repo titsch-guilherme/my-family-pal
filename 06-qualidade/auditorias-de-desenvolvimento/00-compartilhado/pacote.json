@@ -4,7 +4,7 @@
   "sha": "0d8c8a972",
   "itens": {
     "TELA:DadosEConexao": "025b2951c1eb445e",
-    "TELA:NavegacaoPrincipal": "bf43d4fabbc0bb42",
+    "TELA:NavegacaoPrincipal": "ac513d4c61af2479",
     "TELA:TecladoEFolhas": "5d77bc65d6cc0df2",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
@@ -275,6 +275,15 @@
       "sha": "1e1c2e78b",
       "de": "584c5e5377b284c8",
       "para": "309340dcb7c1174f"
+    },
+    {
+      "item": "TELA:NavegacaoPrincipal",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-19T14:03:47",
+      "sha": "930a67932",
+      "de": "bf43d4fabbc0bb42",
+      "para": "ac513d4c61af2479"
     }
   ]
 }

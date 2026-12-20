@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-19-r17",
+  "gerado_em": "2026-12-19T12:12:28",
+  "exportado_em": "2026-12-19T18:57:45Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-19 18:57 UTC (\"R17 do 00 aprovado\"), mensagem do Guilherme repassada pelo coordenador à thread da alimentação. Arquivo montado pela thread a partir dessa aprovação, com todos os itens para decidir da rodada.",
+  "itens": {
+    "RF:RF-APP-NAV-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4cae2b6a8d293005",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-007",
+      "titulo": "Seções dentro de um destino, com voltar entre seções"
+    },
+    "RF:RF-APP-NAV-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bee3688d7887a070",
+      "tipo": "RF",
+      "id": "RF-APP-NAV-009",
+      "titulo": "Endereços no navegador e \"voltar\""
+    },
+    "CAP:navegacao-principal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "383f9d2759b0c2c5",
+      "tipo": "CAP",
+      "id": "CAP-APP-NAV",
+      "titulo": "navegacao-principal"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cc70c6d9153ec7c1",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    }
+  }
+}
