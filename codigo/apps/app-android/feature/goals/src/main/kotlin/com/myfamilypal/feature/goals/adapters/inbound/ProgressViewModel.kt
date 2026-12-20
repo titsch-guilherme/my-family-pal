@@ -182,7 +182,7 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
     fun saveRecord() {
         val s = ready() ?: return
         val sheet = _sheet.value as? ProgressSheet.Record ?: return
-        val value = parseDecimal(sheet.form.value, locale)
+        val value = parseDecimal(sheet.form.value, locale)?.let { metric(s).toStored(it) }
         if (!canSave(sheet.form)) {
             _sheet.value = sheet.copy(form = sheet.form.copy(submitted = true))
             return
@@ -222,7 +222,7 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
             _sheet.value = sheet.copy(form = sheet.form.copy(submitted = true))
             return
         }
-        val value = parseDecimal(sheet.form.value, locale)
+        val value = parseDecimal(sheet.form.value, locale)?.let { v -> ready()?.entry(sheet.entryId)?.metric?.toStored(v) ?: v }
         act(
             block = { useCases.updateEntry(sheet.entryId, value, sheet.form.date, sheet.form.note) },
             // Read again until the entry shows the correction (DIV-225).

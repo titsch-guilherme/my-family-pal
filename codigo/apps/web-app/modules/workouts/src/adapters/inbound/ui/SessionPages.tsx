@@ -58,7 +58,8 @@ import { MAX_REST_SECONDS, adjustRest, keepRest, restToKeep, setExerciseRest } f
 import type { ExerciseChoice } from '../../../domain/session-gateway.ts';
 import type { ExerciseHistoryItem, Household, Member } from '../../../domain/workouts.ts';
 import { ICON, Icon, artOf, listArtOf } from './session-icons.tsx';
-import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLongDate, formatNumber, formatRest, formatShortTime, formatTime, listAnd, musclesText, parseNumber } from './session-format.ts';
+import { loadUnitLabel, storedLoad, useLoadUnit } from './load-unit.ts';
+import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLoad, formatLongDate, formatNumber, formatRest, formatShortTime, formatTime, listAnd, musclesText, parseNumber } from './session-format.ts';
 import { leadsDependent, useSessionChanges, useSessionData, useTick } from './session-state.ts';
 import { sessionSteps, useSwipe } from './session-steps.ts';
 import { setsLine } from './library-format.ts';
@@ -264,7 +265,7 @@ function valuesOf(ex: SessionExercise, load: string, reps: string): SessionSet {
     if (r !== null && r > 0) out.durationSeconds = Math.round(r);
   } else if (r !== null && r > 0) out.reps = Math.round(r);
   const l = parseNumber(load);
-  if (weighted(ex) && l !== null) out.loadKg = Math.round(l * 100) / 100;
+  if (weighted(ex) && l !== null) out.loadKg = storedLoad(l);
   return out;
 }
 
@@ -282,7 +283,7 @@ export function setTarget(ex: SessionExercise, set: SessionSet): string {
 
 const shownLoad = (ex: SessionExercise, set: number): string => {
   const load = suggestedLoad(ex, set);
-  return load === undefined ? '' : formatNumber(load);
+  return load === undefined ? '' : formatLoad(load);
 };
 
 /** The set as the screen shows it before it is logged: with the suggested load (RN-SAU-EXECUCAO-003). */
@@ -339,15 +340,18 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   /* the last sessions of the exercise: its note (RF-SAU-EXECUCAO-006 C01), the marks to beat (RF-SAU-EXERCICIO-006) and the suggestion of load (RF-SAU-EXECUCAO-012),
      shown before the first set and never changing the load by itself */
   const [lastTimes, setLastTimes] = useState<Readonly<Record<string, LastTime>>>({});
+  // The step of the suggestion follows the load unit of whoever uses the app (RN-SAU-EXECUCAO-016).
+  const unit = useLoadUnit();
   const exerciseId = shown?.exerciseId;
+  const lastKey = exerciseId ? `${exerciseId}:${unit}` : undefined;
   useEffect(() => {
-    if (!shown || !exerciseId || lastTimes[exerciseId]) return undefined;
+    if (!shown || !lastKey || lastTimes[lastKey]) return undefined;
     const controller = new AbortController();
-    void uc.lastTime(member, shown, { signal: controller.signal }).then((x) => !controller.signal.aborted && setLastTimes((all) => ({ ...all, [exerciseId]: x })));
+    void uc.lastTime(member, shown, { signal: controller.signal }, unit).then((x) => !controller.signal.aborted && setLastTimes((all) => ({ ...all, [lastKey]: x })));
     return () => controller.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [uc, member, exerciseId]);
-  const lastTime = exerciseId ? lastTimes[exerciseId] : undefined;
+  }, [uc, member, lastKey]);
+  const lastTime = lastKey ? lastTimes[lastKey] : undefined;
   const ex = shown && withPreviousBest(shown, lastTime?.best);
   const free = session.workoutId === null;
   const total = session.exercises.length;
@@ -616,7 +620,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
                 {ex.note ? <p className="mfp-sx-note">{t.health.noteRef(ex.note)}</p> : null}
                 <SetTable
                   label={t.session.setsOf(ex.exerciseName)}
-                  headers={{ index: t.health.colSet, values: weighted(ex) ? [t.health.unitKg, t.health.colReps] : [t.health.colReps], done: t.session.colDone }}
+                  headers={{ index: t.health.colSet, values: weighted(ex) ? [loadUnitLabel(), t.health.colReps] : [t.health.colReps], done: t.session.colDone }}
                   {...(started ? { addLabel: t.health.addSet, onAdd: add } : {})}
                   {...(started && ex.sets.length > 1 && lastPendingSet(ex) >= 0 ? { removeLabel: t.session.removeSet, onRemove: () => remove(lastPendingSet(ex)) } : {})}
                 >
@@ -908,7 +912,7 @@ function HistorySheet({ household, member, exercise, onClose }: { readonly house
       ) : null}
       {chart.length > 0 ? (
         <div>
-          <div className="mfp-sx-chart" role="img" aria-label={t.session.historyChart(chart.length, `${listAnd(values.map(formatNumber))} ${t.health.unitKg}`)}>
+          <div className="mfp-sx-chart" role="img" aria-label={t.session.historyChart(chart.length, `${listAnd(values.map(formatLoad))} ${loadUnitLabel()}`)}>
             {values.map((v, i) => (
               <span key={i} style={{ height: `${max === min ? 80 : 55 + ((v - min) / (max - min)) * 31}%` }} />
             ))}

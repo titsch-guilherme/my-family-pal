@@ -5,13 +5,17 @@ import { uiLocale } from '@mfp/web-navigation';
 import { equipmentName, isPerSide, logTypeName, muscleName } from '../../../domain/exercises.ts';
 import { daysBetween, setsSummary, workoutMuscleGroups } from '../../../domain/plan.ts';
 import type { DoneSet, Equipment, ExerciseSummary, LogType, Muscle, SetTarget, Weekday, WorkoutExercise } from '../../../domain/workouts.ts';
+import { loadUnitLabel, shownLoad } from './load-unit.ts';
 import { t } from './texts.ts';
 
 const locale = () => uiLocale();
 
 /** Up to two decimals, as the loads are typed and kept (DEC-525). */
 export const num = (value: number, max = 2): string => new Intl.NumberFormat(locale(), { maximumFractionDigits: max }).format(value);
-export const kg = (value: number): string => `${num(value)} ${t.health.unitKg}`;
+/** A load kept in kg, in the unit of whoever uses the app: "14 kg", "30,9 lb" (RN-SAU-EXECUCAO-016). */
+export const kg = (value: number): string => `${num(shownLoad(value))} ${loadUnitLabel()}`;
+/** The number of a load in the unit in use, without the unit ("14", "30,9"). */
+export const loadNum = (value: number): string => num(shownLoad(value));
 export const list = (items: ReadonlyArray<string>): string => new Intl.ListFormat(locale(), { type: 'conjunction' }).format(items);
 export const lowerFirst = (text: string): string => (text ? text.charAt(0).toLocaleLowerCase(locale()) + text.slice(1) : text);
 export const upperFirst = (text: string): string => (text ? text.charAt(0).toLocaleUpperCase(locale()) + text.slice(1) : text);
@@ -56,7 +60,7 @@ export function parseClock(text: string): number | null {
 const seconds = (value: number): string => new Intl.NumberFormat(locale(), { style: 'unit', unit: 'second', unitDisplay: 'narrow' }).format(value);
 
 /** "22,5 a 80 kg": the catalog takes numbers and writes them as they come, with a point in every language. */
-const weightRange = (min: number, max: number): string => t.workouts.weightRange(num(min) as unknown as number, num(max) as unknown as number, t.health.unitKg);
+const weightRange = (min: number, max: number): string => t.workouts.weightRange(loadNum(min) as unknown as number, loadNum(max) as unknown as number, loadUnitLabel());
 
 /**
  * Target of an exercise in a list (RF-SAU-TREINO-011): "4 × 13, 9, 11, 11", "3 × 12 · 14 kg", "4 × 10, 8, 8, 6 · 60 a
@@ -112,7 +116,7 @@ export const weekdayName = (d: Weekday, style: 'long' | 'plain' | 'short' = 'lon
 
 /** Sets of one exercise of a session: "14 × 12 · 14 × 12". */
 export const doneSets = (sets: ReadonlyArray<{ readonly loadKg?: number; readonly reps?: number; readonly durationSeconds?: number }>): string =>
-  dot(...sets.map((s) => (s.loadKg !== undefined && s.reps !== undefined ? t.health.setWeightReps(num(s.loadKg), num(s.reps)) : s.reps !== undefined ? num(s.reps) : s.durationSeconds !== undefined ? seconds(s.durationSeconds) : '')));
+  dot(...sets.map((s) => (s.loadKg !== undefined && s.reps !== undefined ? t.health.setWeightReps(loadNum(s.loadKg), num(s.reps)) : s.reps !== undefined ? num(s.reps) : s.durationSeconds !== undefined ? seconds(s.durationSeconds) : '')));
 
 /** "14 kg × 12, 12, 12 e 10 por halter" (same load) or "14 kg × 12 · 12 kg × 10". */
 export function setsLine(sets: ReadonlyArray<DoneSet>, eq: Equipment): string {
@@ -124,6 +128,8 @@ export function setsLine(sets: ReadonlyArray<DoneSet>, eq: Equipment): string {
   return eq === 'dumbbell_pair' ? t.health.perDumbbellValue(text) : text;
 }
 
+/** A load target as the sets sheet edits it, in the unit in use. */
+export const loadValue = (kgValue: number | undefined): string => setValue(kgValue === undefined ? undefined : shownLoad(kgValue));
 /** Targets as the sets sheet edits them. */
 export const setValue = (v: number | undefined): string => (v === undefined ? '' : new Intl.NumberFormat(locale(), { maximumFractionDigits: 2, useGrouping: false }).format(v));
 export const parseNumber = (text: string): number | undefined => {

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-MEMBRO-002
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-18
+atualizado: 2026-12-20
 ---
 
 # RF-IDF-MEMBRO-002 — Perfil do dependente
@@ -17,7 +17,7 @@ Requisito: [RF-IDF-MEMBRO-002](../../../../01-requisitos-funcionais/01-identidad
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | implementada | pronta |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a atualizar | pronta |
 | `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 | `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |

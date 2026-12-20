@@ -97,7 +97,7 @@ Registros: 56 de 65 RFs; a revalidar: 43.
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-IDF-TESTE-001 | Criar conta de teste por API | em andamento ⚠ revalidar (1 artefato(s)) | 12/12 | E2 2026-12-13 `e02ef58` Local macOS: Vitest (serviço de identidade e família, command-side: 115 testes): passou | [RF-IDF-TESTE-001.md](login-de-teste/RF-IDF-TESTE-001.md) |
-| RF-IDF-TESTE-002 | Conta de teste entra pelo login de e-mail e senha do produto | em andamento ⚠ revalidar (17 artefato(s)) | 13/13 | E2 2026-12-13 `e02ef58` Local macOS: Vitest (serviço de identidade e família, command-side: 115 testes): passou | [RF-IDF-TESTE-002.md](login-de-teste/RF-IDF-TESTE-002.md) |
+| RF-IDF-TESTE-002 | Conta de teste entra pelo login de e-mail e senha do produto | em andamento ⚠ revalidar (17 artefato(s)) | 14/14 | E3 2026-12-19 `5cd9963` Local (Vitest): passou | [RF-IDF-TESTE-002.md](login-de-teste/RF-IDF-TESTE-002.md) |
 | RF-IDF-TESTE-003 | Contas de teste só em dev e só com o toggle ligado | em andamento ⚠ revalidar (6 artefato(s)) | 8/8 | E1 2026-12-13 `f13a346` Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-TESTE-003.md](login-de-teste/RF-IDF-TESTE-003.md) |
 | RF-IDF-TESTE-004 | Apagar contas de teste | em andamento | 8/8 | E2 2026-12-13 `e02ef58` Local macOS: Vitest (serviço de identidade e família, command-side: 115 testes): passou | [RF-IDF-TESTE-004.md](login-de-teste/RF-IDF-TESTE-004.md) |
 

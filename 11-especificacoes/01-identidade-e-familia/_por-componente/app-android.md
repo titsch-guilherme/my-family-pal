@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-IDF
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-18
+atualizado: 2026-12-20
 ---
 
 # Fila de `app-android` — 01-identidade-e-familia

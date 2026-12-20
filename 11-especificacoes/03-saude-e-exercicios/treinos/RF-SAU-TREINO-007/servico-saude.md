@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-007
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 6d2a3030f45b60c2
-atualizado: 2026-12-16
+base: bcb182f93dce8cb3
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-TREINO-007 · servico-saude — Registrar sessão de treino realizada
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r31 (2026-12-19) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 6 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -54,7 +54,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-TREINO-006` | Uma **sessão** registra: treino, data e hora, duração em minutos (opcional) e, por exercício, as **séries realizadas** (carga e repetições ou duração; opcional no registro rápido, obrigatória por série na execução guiada, `RN-SAU-EXECUCAO-003`). A sessão guarda o nome do treino e dos exercícios de quando foi feita; editar ou excluir o treino depois não altera as sessões. "Feito há N dias" vem da sessão mais recente. |
+| `RN-SAU-TREINO-006` | Uma **sessão** registra: treino, data e hora, duração em minutos (opcional) e, por exercício, as **séries realizadas** (carga e repetições ou duração; opcional no registro rápido, obrigatória por série na execução guiada, `RN-SAU-EXECUCAO-003`). A sessão guarda o nome do treino e dos exercícios de quando foi feita; editar ou excluir o treino depois não altera as sessões. "Feito há N dias" vem da sessão mais recente. **Registro rápido** (pedido de 2026-12-15, TRE-02): no detalhe do treino, "Registrar como feito" grava uma sessão sem séries, com data e hora (padrão: agora; nem no futuro, nem mais de 30 dias atrás) e duração (padrão: a estimada, `RN-SAU-TREINO-015`); conta para "feito há" e avança o plano de treino como a sessão guiada (`RN-SAU-TREINO-010`). Com uma sessão guiada aberta do mesmo treino, o registro rápido não é oferecido. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/regras-de-negocio/README.md).
 
@@ -71,6 +71,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C01 Registrar sessão | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-007.test.ts` |
 | C02 Sessão com ajustes | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-007.test.ts` |
 | C03 Dependente com conta vinculada | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-007.test.ts` |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-007.test.ts` |
+| C05 Registro rápido de um dia anterior | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-007.test.ts` |
+| C06 Treino em andamento | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-007.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-TREINO-007] <título do cenário>`, para `grep -r RF-SAU-TREINO-007 codigo/` achar todos.
 
@@ -86,11 +89,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-TREINO-007` | `72bc46379e04772b` |
+| RF | `RF-SAU-TREINO-007` | `e07939191d83b36b` |
 | Cenário | `Dependente com conta vinculada` | `84641f626d453c8d` |
 | Cenário | `Registrar sessão` | `801775200c7e9e38` |
+| Cenário | `Registro rápido de um dia anterior` | `8cf67d1be75dc5ae` |
+| Cenário | `Registro rápido sem a execução (pedido de 2026-12-15, TRE-02)` | `e082f8218f2f2e1a` |
 | Cenário | `Sessão com ajustes` | `071259ad5b9ca3c4` |
-| RN | `RN-SAU-TREINO-006` | `057fb60592f31d1b` |
+| Cenário | `Treino em andamento` | `46962bf8e984f59d` |
+| RN | `RN-SAU-TREINO-006` | `5361cd5673bacc10` |
 | Contrato | `codigo/contratos/health/commands/DeleteWorkoutSession.v1.json` | `fb318efc16e94d88` |
 | Contrato | `codigo/contratos/health/commands/LogWorkoutSession.v1.json` | `bbbe8c0f90365315` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` | `c45b44340c17990e` |
@@ -113,3 +119,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` (2b51c181→b2ab416b) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` (b2ab416b→bbbe8c0f); Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` (5e8f9786→c45b4434) |
+| 2026-12-19 | base alterada | Cenário `Registro rápido de um dia anterior` (novo); Cenário `Registro rápido sem a execução (pedido de 2026-12-15, TRE-02)` (novo); Cenário `Treino em andamento` (novo); RF `RF-SAU-TREINO-007` (72bc4637→e0793919); RN `RN-SAU-TREINO-006` (057fb605→5361cd56) |

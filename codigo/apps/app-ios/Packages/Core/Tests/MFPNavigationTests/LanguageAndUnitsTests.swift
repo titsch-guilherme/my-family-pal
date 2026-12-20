@@ -83,6 +83,8 @@ import Testing
 
     @Test("[RF-IDF-MEMBRO-012] C04 Mudar a unidade não muda o valor guardado: only the shown value changes")
     func storedValueStays() {
+        // 20 kg kept show as 44,1 lb (one decimal in lb, RN-IDF-MEMBRO-019).
+        #expect(UnitConversion.shown(20, .lb) == 44.1)
         let stored = 80.0 // kg, as the services keep it
         #expect(UnitConversion.fromSi(stored, .kg) == 80)
         #expect(UnitConversion.fromSi(stored, .lb) == 176.37)

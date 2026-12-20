@@ -7,8 +7,8 @@ rf: RF-IDF-MEMBRO-008
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 96de70c568a0edac
-atualizado: 2026-12-17
+base: d4968d00d6c49b5a
+atualizado: 2026-12-19
 ---
 
 # RF-IDF-MEMBRO-008 · servico-identidade-familia — Perfil de membro adulto
@@ -89,7 +89,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Zona de perigo separa as ações que apagam ou tiram o acesso` | `df0be92e7edea8ed` |
 | RN | `RN-IDF-MEMBRO-011` | `6b3ed7c6c992ecee` |
 | RN | `RN-IDF-MEMBRO-014` | `66a84b6c262344b1` |
-| Contrato | `codigo/contratos/family/queries/GetMemberProfile.v1.json` | `4c12e8e393560f1b` |
+| Contrato | `codigo/contratos/family/queries/GetMemberProfile.v1.json` | `9803632076c0fa6e` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -106,3 +106,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
 | 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Administrador abre perfil de adulto` (fca70e89→d0baa304); Cenário `Perfil sem ação destrutiva não mostra a zona` (novo); Cenário `Usuário abre o próprio perfil` (9996e3e2→96549a36); Cenário `Zona de perigo separa as ações que apagam ou tiram o acesso` (novo); RF `RF-IDF-MEMBRO-008` (7aaba40c→dda1df55); RN `RN-IDF-MEMBRO-014` (novo) |
+| 2026-12-19 | base alterada | Contrato `codigo/contratos/family/queries/GetMemberProfile.v1.json` (4c12e8e3→98036320) |

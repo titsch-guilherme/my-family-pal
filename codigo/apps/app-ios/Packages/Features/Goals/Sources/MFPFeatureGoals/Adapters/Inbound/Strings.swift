@@ -41,6 +41,9 @@ enum T {
     static func healthStep(_ n: Int, _ total: Int, _ name: String) -> String { pick("Passo \(n) de \(total) · \(name)", "Step \(n) of \(total) · \(name)") }
     static var healthRecordBadge: String { pick("Recorde", "PR") }
     static var healthUnitKg: String { pick("kg", "kg") }
+    static var healthUnitLb: String { pick("lb", "lb") }
+    static var healthUnitCm: String { pick("cm", "cm") }
+    static var healthUnitIn: String { pick("in", "in") }
     static var healthNote: String { pick("Nota", "Note") }
     static func healthNoteRef(_ note: String) -> String { pick("nota: \(note)", "note: \(note)") }
     static func goalsGuardianBanner(_ name: String) -> String { pick("Objetivos do \(name). Você é responsável por ele e pode criar, alterar e registrar o progresso.", "\(name)'s goals. You're their guardian, so you can create and change goals and log progress.") }

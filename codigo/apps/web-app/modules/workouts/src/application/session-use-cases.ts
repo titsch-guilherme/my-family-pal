@@ -196,13 +196,13 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
      *   or without load.
      * - `best`: the marks a set has to beat to be a record (RF-SAU-EXERCICIO-006).
      */
-    async lastTime(member: Member, ex: SessionExercise, call?: Call): Promise<LastTime> {
+    async lastTime(member: Member, ex: SessionExercise, call?: Call, unit: 'kg' | 'lb' = 'kg'): Promise<LastTime> {
       try {
         const history = await session.exerciseHistory(member.memberId, ex.exerciseId, call);
         return {
           note: lastNoteOf(history),
           best: previousBest(history),
-          suggestion: member.kind === 'dependent' || !weighted(ex) ? null : suggestLoad(history, ex.sets.map((x) => x.reps), ex.equipment),
+          suggestion: member.kind === 'dependent' || !weighted(ex) ? null : suggestLoad(history, ex.sets.map((x) => x.reps), ex.equipment, unit),
         };
       } catch {
         return { note: null, best: null, suggestion: null };

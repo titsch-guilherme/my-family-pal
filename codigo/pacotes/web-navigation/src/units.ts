@@ -36,3 +36,15 @@ export const fromSi = (value: number, unit: ShownUnit): number => round2(value /
 
 /** A value typed in `unit`, as stored in SI with two decimals (C05: it shows again as typed). */
 export const toSi = (value: number, unit: ShownUnit): number => round2(value * TO_SI[unit]);
+
+/** Units shown with at most one decimal (DEC-647): with SI kept in two decimals, a value typed in them comes back the same. */
+const ONE_DECIMAL: ReadonlySet<ShownUnit> = new Set(['lb', 'in', 'oz', 'fl oz']);
+
+/**
+ * A value stored in SI as the screen shows it in `unit` (RN-IDF-MEMBRO-019, DEC-647): up to two decimals in kg, cm, g
+ * and ml, up to one in lb, in, oz and fl oz. 135 lb typed are stored as 61,23 kg and shown again as 135 lb.
+ */
+export const shownFromSi = (value: number, unit: ShownUnit): number => {
+  const factor = ONE_DECIMAL.has(unit) ? 10 : 100;
+  return Math.round((value / TO_SI[unit]) * factor) / factor;
+};

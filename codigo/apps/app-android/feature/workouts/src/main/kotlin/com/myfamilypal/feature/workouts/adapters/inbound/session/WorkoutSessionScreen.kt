@@ -104,7 +104,9 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.adapters.inbound.DOT
 import com.myfamilypal.feature.workouts.adapters.inbound.appLocale
-import com.myfamilypal.feature.workouts.adapters.inbound.KG
+import com.myfamilypal.feature.workouts.adapters.inbound.loadLabel
+import com.myfamilypal.feature.workouts.adapters.inbound.loadUnit
+import com.myfamilypal.feature.workouts.adapters.inbound.shownLoad
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutGlyphs
 import com.myfamilypal.feature.workouts.adapters.inbound.clock
 import com.myfamilypal.feature.workouts.adapters.inbound.exerciseGlyph
@@ -430,7 +432,7 @@ private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSession
     val started = !ui.preview
     val single = !e.weighted
     val cols = if (single) listOf(stringResource(R.string.health_col_set), stringResource(R.string.health_col_reps), stringResource(R.string.session_col_done))
-    else listOf(stringResource(R.string.health_col_set), KG, stringResource(R.string.health_col_reps), stringResource(R.string.session_col_done))
+    else listOf(stringResource(R.string.health_col_set), loadLabel(), stringResource(R.string.health_col_reps), stringResource(R.string.session_col_done))
     Column(Modifier.fillMaxWidth().padding(top = top).semantics { }) {
         MfpSetTableHead(cols.mapIndexed { i, t -> if (i == cols.lastIndex) "" else t }, repsOnly = single)
         val pending = if (started) e.pendingSet else null
@@ -443,7 +445,7 @@ private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSession
                 else -> MfpSetState.Planned
             }
             val n = i + 1
-            val loadText = if (current) ui.load else e.shownLoad(i)?.let { number(it) } ?: "–"
+            val loadText = if (current) ui.load else e.shownLoad(i)?.let { number(shownLoad(it, loadUnit())) } ?: "–"
             val repsText = if (current) ui.reps else (set.reps ?: set.durationSeconds)?.toString() ?: "–"
             val hint = if (perDumbbell && current) stringResource(R.string.health_per_dumbbell) else null
             val loadCell = MfpSetCell(loadText, hint = hint, input = current, onValueChange = if (current) vm::setLoad else null, decimal = true, label = stringResource(R.string.health_weight_of_set, n), onSubmit = vm::logCurrent, onDismiss = vm::keyboardClosed, autoFocus = current && ui.focusFields)
@@ -626,7 +628,7 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
                 if (points.isNotEmpty()) {
                     val max = points.maxOf { it.second }
                     val locale = com.myfamilypal.feature.workouts.adapters.inbound.appLocale()
-                    val desc = stringResource(R.string.session_history_chart, points.size, points.joinToString(", ") { number(it.second, locale) })
+                    val desc = stringResource(R.string.session_history_chart, points.size, points.joinToString(", ") { number(shownLoad(it.second), locale) })
                     Column(Modifier.semantics(mergeDescendants = true) { contentDescription = desc }) {
                         Row(
                             Modifier.fillMaxWidth().height(120.dp).drawBehind { drawLine(c.borderDefault, Offset(0f, size.height), Offset(size.width, size.height), 1.dp.toPx()) }.padding(vertical = 8.dp),
@@ -741,7 +743,7 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             }) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     if (x.weighted) {
-                        MfpField(stringResource(R.string.health_weight_of_set, o.set + 1), o.load, { vm.editSetFields(it, o.reps) }, Modifier.weight(1f), kind = MfpFieldKind.Decimal, unit = KG)
+                        MfpField(stringResource(R.string.health_weight_of_set, o.set + 1), o.load, { vm.editSetFields(it, o.reps) }, Modifier.weight(1f), kind = MfpFieldKind.Decimal, unit = loadLabel())
                     }
                     MfpField(stringResource(R.string.health_reps_of_set, o.set + 1), o.reps, { vm.editSetFields(o.load, it) }, Modifier.weight(1f), kind = MfpFieldKind.Integer, onSubmit = vm::saveSet)
                 }
