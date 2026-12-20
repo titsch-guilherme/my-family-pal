@@ -6,6 +6,7 @@ import android.icu.text.NumberFormat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -294,7 +295,8 @@ internal fun MemberChip(name: String, initial: String, tone: Int, selected: Bool
             .heightIn(min = 40.dp)
             .background(if (selected) c.actionSecondaryBg else c.bgSurface, shape)
             .border(1.5.dp, if (selected) c.actionPrimaryBg else c.borderStrong, shape)
-            .clickable(role = Role.Tab, onClick = onClick)
+            // Selected for a screen reader too: whose data the screen shows (RN-APP-NAV-008).
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,

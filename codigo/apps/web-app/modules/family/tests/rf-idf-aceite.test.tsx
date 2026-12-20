@@ -48,6 +48,7 @@ describe('RF-IDF-CONVITE-010 the context after accepting (ADR-0078)', () => {
     state.currentUserId = 'u-new';
     const real = createFakeFamilyGateway(state);
     let accepted = false;
+    const waiting: Array<() => void> = [];
     const contexts: Array<string | null> = [];
     await renderFamily(`/invite/${TOKEN}`, {
       state,
@@ -57,14 +58,11 @@ describe('RF-IDF-CONVITE-010 the context after accepting (ADR-0078)', () => {
           accepted = true;
           return result;
         },
-        // After the acceptance the read takes a moment (it waits for the version) and is dropped if its screen goes.
+        // As the HTTP gateway: the acceptance answered the versions it wrote, so the read below is exact (ADR-0078).
+        versionedCommands: () => (accepted ? 1 : 0),
+        // After the acceptance the read waits for the version the acceptance wrote (ADR-0078) until the test answers.
         getMyContext: async (call) => {
-          if (accepted) {
-            await new Promise<void>((resolve, reject) => {
-              const timer = setTimeout(resolve, 50);
-              call?.signal?.addEventListener('abort', () => (clearTimeout(timer), reject(new DOMException('aborted', 'AbortError'))));
-            });
-          }
+          if (accepted) await new Promise<void>((resolve) => waiting.push(resolve));
           const context = await real.getMyContext(call);
           if (accepted) contexts.push(context.family?.familyId ?? null);
           return context;
@@ -72,8 +70,12 @@ describe('RF-IDF-CONVITE-010 the context after accepting (ADR-0078)', () => {
       },
     });
     fireEvent.click(await button('Aceitar convite'));
+    // While the context is on its way the screen stays where it is: Início, before it, had no family to read.
+    await waitFor(() => expect(waiting.length).toBeGreaterThan(0));
+    expect(screen.queryByText('Início')).toBeNull();
+    waiting.forEach((answer) => answer());
     expect(await screen.findByText('Início')).toBeTruthy();
-    expect(contexts).toContain('f-1');
+    expect(contexts[0]).toBe('f-1');
   });
 });
 
