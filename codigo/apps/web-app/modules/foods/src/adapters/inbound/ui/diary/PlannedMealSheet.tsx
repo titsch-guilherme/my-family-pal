@@ -1,0 +1,232 @@
+// "Comi o planejado" (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007, DEC-526): the sheet "Registrar <refeição>" lists each item of
+// the planned meal, checked, with the member's portion. The member unchecks what they did not eat, changes the
+// quantity or swaps an item for another food or recipe, with the quantity that keeps the calories (RN-ALI-DIARIO-020),
+// and "Registrar tudo" logs one entry per checked item, each marked "do cardápio" (prototype Diario, `registrarPlanejado`
+// and `trocarItem`).
+
+import { Banner, Checkbox, Field, ListItem, SelectField, Sheet, useSnackbar } from '@mfp/ui';
+import { useState } from 'react';
+import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
+import { quantityStep, swapQuantity, type Meal, type PlannedMeal, type PlannedReplacement } from '../../../../domain/diary.ts';
+import { defaultMeasureOf, type FoodsContext, type FoodSummary, type Measure } from '../../../../domain/food.ts';
+import { commandErrorText } from '../error-text.ts';
+import { foodMeta } from '../FoodsListPage.tsx';
+import { SearchIcon } from '../icons.tsx';
+import { lower, num } from '../format.ts';
+import { t } from '../texts.ts';
+import { useFoodAction, useFoodSearch, useRecipeSearch } from '../use-foods.ts';
+import { kcal, mealName, measureLabel, plannedPortion } from './diary-format.ts';
+import { measureOption, parseQuantity, recordableMeasures } from './EditEntryPage.tsx';
+
+const SERVING = 'serving';
+
+/** The measure as the prototype's select shows it ("escumadeira", "gramas"), without the amount of the edit screen. */
+const measureChoice = (m: Measure, unit: 'g' | 'mL') => (m.measureId === 'gram' || m.measureId === 'milliliter' ? measureOption(m, unit) : measureLabel(m.name ?? m.kind, 1));
+
+/** What the member ate in place of the planned item: the measures it is logged in and the kcal of one of each. */
+interface Swap {
+  readonly kind: 'food' | 'recipe';
+  readonly id: string;
+  readonly name: string;
+  readonly unit: 'g' | 'mL';
+  readonly measures: readonly Measure[];
+  readonly kcalPer: Readonly<Record<string, number>>;
+}
+
+interface Line {
+  readonly plan: PlannedMeal;
+  readonly checked: boolean;
+  readonly quantity: string;
+  readonly measureId: string;
+  readonly swap: Swap | null;
+}
+
+const kcalPerUnit = (line: Line) => (line.swap ? (line.swap.kcalPer[line.measureId] ?? 0) : line.plan.portion > 0 ? line.plan.kcal / line.plan.portion : 0);
+const lineKcal = (line: Line) => kcalPerUnit(line) * (parseQuantity(line.quantity) ?? 0);
+const fromInput = (n: number) => num(n, 2);
+
+/** RN-ALI-DIARIO-020: a quantity of the planned recipe is 0.25 to 3 servings, in steps of 0.25 (CMD-LogPlannedMeal). */
+const validServings = (q: number | null) => q !== null && q >= 0.25 && q <= 3 && Number.isInteger(q * 4);
+
+export function PlannedMealSheet(props: {
+  readonly context: FoodsContext;
+  readonly memberId: string;
+  readonly date: string;
+  readonly meal: Meal;
+  readonly planned: readonly PlannedMeal[];
+  readonly onClose: () => void;
+}) {
+  const { context, memberId, date, meal, onClose } = props;
+  const gateway = useFoodsGateway();
+  const snackbar = useSnackbar();
+  const action = useFoodAction();
+  const [lines, setLines] = useState<readonly Line[]>(() =>
+    props.planned.map((plan) => ({ plan, checked: true, quantity: fromInput(plan.portion), measureId: SERVING, swap: null })),
+  );
+  const [swapping, setSwapping] = useState<number | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const change = (i: number, next: Partial<Line>) => setLines((all) => all.map((l, k) => (k === i ? { ...l, ...next } : l)));
+
+  const invalid = (line: Line) => {
+    const q = parseQuantity(line.quantity);
+    return line.swap ? q === null : !validServings(q);
+  };
+  const chosen = lines.filter((l) => l.checked);
+
+  /** RN-ALI-DIARIO-020: the new item comes with the quantity that keeps the calories of the one it replaces. */
+  const pick = (i: number, swap: Swap, measureId: string) => {
+    const previous = lineKcal(lines[i]!);
+    const fallback = measureId === 'gram' || measureId === 'milliliter' ? 100 : 1;
+    const quantity = swapQuantity(previous, swap.kcalPer[measureId] ?? 0, quantityStep(measureId), fallback);
+    change(i, { swap, measureId, quantity: fromInput(quantity), checked: true });
+    setSwapping(null);
+  };
+  const pickFood = async (i: number, hit: FoodSummary) => {
+    const food = await action.run(() => gateway.getFood(context.familyId, hit.foodId));
+    if (!food) return;
+    const measures = recordableMeasures(food);
+    const kcalPer = Object.fromEntries(measures.map((m) => [m.measureId, (food.per100.kcal * m.baseAmount) / 100]));
+    const unit = food.state === 'liquid' ? 'mL' : 'g';
+    const measureId = defaultMeasureOf(food)?.measureId ?? measures[0]?.measureId ?? (unit === 'mL' ? 'milliliter' : 'gram');
+    pick(i, { kind: 'food', id: food.foodId, name: food.name, unit, measures, kcalPer }, measureId);
+  };
+
+  const logAll = async () => {
+    setSubmitted(true);
+    if (chosen.length === 0 || chosen.some(invalid)) return;
+    const ids = await action.run(async () => {
+      const out: string[] = [];
+      for (const line of chosen) {
+        const q = parseQuantity(line.quantity)!;
+        const replacement: PlannedReplacement | undefined = line.swap
+          ? line.swap.kind === 'food'
+            ? { kind: 'food', foodId: line.swap.id, measureId: line.measureId, quantity: q }
+            : { kind: 'recipe', recipeId: line.swap.id, quantity: q }
+          : undefined;
+        const result = await gateway.logPlannedMeal(context.familyId, {
+          memberId,
+          date,
+          meal,
+          ...(replacement ? { replacement } : q !== line.plan.portion ? { servings: q } : {}),
+        });
+        out.push(...result.entryIds);
+      }
+      return out;
+    });
+    if (!ids) return;
+    onClose();
+    const only = chosen.length === 1 ? chosen[0]! : null;
+    snackbar({
+      text: only
+        ? t.diary.plannedLogged(mealName(meal), only.swap?.name ?? only.plan.recipeName, amountOf(only))
+        : t.addFood.loggedCount(String(chosen.length), lower(mealName(meal))),
+      action: { label: t.nutrition.undo, onAction: () => void action.run(() => Promise.all(ids.map((id) => gateway.deleteDiaryEntry(context.familyId, id)))) },
+    });
+  };
+
+  const title = t.diary.plannedSheetTitle(lower(mealName(meal)));
+  if (swapping !== null) {
+    const line = lines[swapping]!;
+    return (
+      <Sheet open title={t.diary.swapFor(line.swap?.name ?? line.plan.recipeName)} onClose={() => setSwapping(null)} closeLabel={t.common.back} dismissible={!action.busy}>
+        <SwapSearch context={context} onFood={(hit) => void pickFood(swapping, hit)} onRecipe={(swap) => pick(swapping, swap, SERVING)} />
+      </Sheet>
+    );
+  }
+  return (
+    <Sheet
+      open
+      title={title}
+      onClose={onClose}
+      closeLabel={t.common.close}
+      dismissible={!action.busy}
+      actions={
+        <button type="button" className="mfp-button mfp-button--primary mfp-button--block" disabled={chosen.length === 0} aria-busy={action.busy || undefined} onClick={() => void logAll()}>
+          {t.diary.logAll}
+        </button>
+      }
+    >
+      <div className="mfp-nutri-stack" style={{ padding: '0 16px 8px' }}>
+        {action.error ? (
+          <Banner tone="danger" role="alert">
+            {commandErrorText(action.error)}
+          </Banner>
+        ) : null}
+        {lines.map((line, i) => {
+          const name = line.swap?.name ?? line.plan.recipeName;
+          const total = kcal(lineKcal(line));
+          const options = line.swap?.kind === 'food' ? line.swap.measures.map((m) => ({ value: m.measureId, label: measureChoice(m, line.swap!.unit) })) : [{ value: SERVING, label: t.nutrition.serving }];
+          const error = submitted && line.checked && invalid(line) ? (line.swap ? t.addFood.quantityInvalid : t.diary.servingsInvalid) : undefined;
+          return (
+            <div key={`${line.plan.recipeId}-${i}`} className="mfp-nutri-stack">
+              <Checkbox
+                label={name}
+                description={line.swap ? t.diary.insteadOf(line.plan.recipeName, total) : t.diary.fromMenuItem(total)}
+                checked={line.checked}
+                onChange={(e) => change(i, { checked: e.target.checked })}
+              />
+              {line.checked ? (
+                <>
+                  <div className="mfp-nutri-qty">
+                    <Field label={t.diary.quantity} inputMode="decimal" value={line.quantity} error={error} onChange={(e) => change(i, { quantity: e.target.value })} />
+                    <SelectField
+                      label={t.nutrition.measure}
+                      value={line.measureId}
+                      options={options}
+                      onChange={(e) => (line.swap ? pick(i, line.swap, e.target.value) : undefined)}
+                    />
+                  </div>
+                  {line.swap ? <p className="mfp-nutri-note">{t.diary.swapSuggested}</p> : null}
+                  <button type="button" className="mfp-button mfp-button--text mfp-button--sm" aria-label={t.diary.swapFor(name)} onClick={() => setSwapping(i)}>
+                    <svg className="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M4 7h13l-3-3M20 17H7l3 3" />
+                    </svg>
+                    {t.diary.swap}
+                  </button>
+                </>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+    </Sheet>
+  );
+}
+
+function amountOf(line: Line): string {
+  const q = parseQuantity(line.quantity) ?? 0;
+  if (!line.swap || line.swap.kind === 'recipe') return plannedPortion(q);
+  const measure = line.swap.measures.find((m) => m.measureId === line.measureId);
+  return t.foods.measureLine(num(q, 2), measure ? measureLabel(measure.name ?? measure.kind, q) : '').trim();
+}
+
+/** The search of "Trocar": family recipes first, then foods of the catalog, as "Adicionar alimento" (RF-ALI-DIARIO-005). */
+function SwapSearch(props: { readonly context: FoodsContext; readonly onFood: (hit: FoodSummary) => void; readonly onRecipe: (swap: Swap) => void }) {
+  const [text, setText] = useState('');
+  const foods = useFoodSearch(props.context, text, '');
+  const recipes = useRecipeSearch(props.context, text);
+  return (
+    <>
+      <div style={{ padding: '0 16px 8px' }}>
+        <Field label={t.addFood.searchPlaceholder} hideLabel type="search" placeholder={t.addFood.searchPlaceholder} leading={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} autoFocus />
+      </div>
+      <ul className="mfp-list">
+        {(recipes.data?.items ?? []).map((r) => (
+          <li key={`r-${r.recipeId}`}>
+            <ListItem
+              as="button"
+              title={r.name}
+              meta={`${plannedPortion(1)} · ${kcal(r.perServing.kcal)} kcal`}
+              onClick={() => props.onRecipe({ kind: 'recipe', id: r.recipeId, name: r.name, unit: 'g', measures: [], kcalPer: { [SERVING]: r.perServing.kcal } })}
+            />
+          </li>
+        ))}
+        {(foods.data?.items ?? []).map((f) => (
+          <li key={`f-${f.foodId}`}>
+            <ListItem as="button" title={f.name} meta={foodMeta(f)} onClick={() => props.onFood(f)} />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
