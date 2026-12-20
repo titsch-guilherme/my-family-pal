@@ -45,6 +45,11 @@ data class Chosen(
     val allergens: List<String> = emptyList(),
     /** Servings a recipe yields, for its line in "Quanto?" ("rende 4 porções"). */
     val servings: Int? = null,
+    /** For the line of the "Escolhidos" tab, as the web: seal, base amount of one unit of the measure, fiber of one unit. */
+    val verified: Boolean = false,
+    val unitBase: Double? = null,
+    val liquid: Boolean = false,
+    val unitFiber: Double? = null,
 ) {
     val key get() = "${kind.wire}#$id"
     val values get() = scale(unitValues, quantity)
@@ -57,7 +62,10 @@ data class Chosen(
 
         fun of(item: QuickItem): Chosen {
             val q = item.lastQuantity ?: 1.0
-            return Chosen(item.itemKind, item.itemId, item.name, per(item.values, q), q, item.lastMeasureId, item.measureName)
+            return Chosen(
+                item.itemKind, item.itemId, item.name, per(item.values, q), q, item.lastMeasureId, item.measureName,
+                verified = item.verified, unitBase = item.baseAmount?.div(q), liquid = item.liquid, unitFiber = item.nutrients["fiber"]?.div(q),
+            )
         }
 
         /** A recipe is chosen with 1 serving (RF-ALI-DIARIO-005 C02). */
@@ -72,11 +80,17 @@ data class Chosen(
         fun of(item: FoodSummary): Chosen {
             if (item.defaultMeasure != null) {
                 val q = item.defaultQuantity ?: 1.0
-                return Chosen(ItemKind.Food, item.foodId, item.name, per(item.perDefault, q), q, measureName = item.defaultMeasure)
+                return Chosen(
+                    ItemKind.Food, item.foodId, item.name, per(item.perDefault, q), q, measureName = item.defaultMeasure,
+                    verified = item.verified, unitBase = item.baseAmount / q, liquid = item.liquid, unitFiber = item.nutrients["fiber"]?.div(q),
+                )
             }
             // No measure: grams (or milliliters) of the base amount.
             val universal = if (item.liquid) "milliliter" else "gram"
-            return Chosen(ItemKind.Food, item.foodId, item.name, per(item.perDefault, item.baseAmount), item.baseAmount, universal, universal)
+            return Chosen(
+                ItemKind.Food, item.foodId, item.name, per(item.perDefault, item.baseAmount), item.baseAmount, universal, universal,
+                verified = item.verified, liquid = item.liquid, unitFiber = item.nutrients["fiber"]?.div(item.baseAmount),
+            )
         }
     }
 }

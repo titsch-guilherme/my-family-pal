@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -263,7 +264,7 @@ private fun AddFoodContent(
         stringResource(R.string.add_food_tab_favorites),
         if (s.chosen.isEmpty()) stringResource(R.string.add_food_tab_chosen) else stringResource(R.string.add_food_tab_chosen_count, s.chosen.size.toString()),
     )
-    MfpTabs(stringResource(R.string.add_food_title), tabs, if (s.searching) -1 else s.tab.ordinal, { vm.setTab(AddFoodViewModel.Tab.entries[it]) })
+    MfpTabs(stringResource(R.string.add_food_title), tabs, s.tab.ordinal, { vm.setTab(AddFoodViewModel.Tab.entries[it]) })
 
     val chooseButton: @Composable (Chosen) -> Unit = { c ->
         val on = s.isChosen(c.key)
@@ -286,39 +287,72 @@ private fun AddFoodContent(
                     actions = { MfpButton(stringResource(R.string.add_food_create), onCreate) },
                 )
             } else {
-                r.value.recipes.forEach { RecipeRow(it, s, onDetail, chooseButton) }
-                r.value.foods.forEach { f ->
+                // As the web (DEC-742): the family group (recipes and family foods) then the base catalog, each with the
+                // member's favorites first and then the order of the search.
+                val recipes = r.value.recipes.sortedBy { if (s.isFavorite(Chosen.of(it).key)) 0 else 1 }
+                val foods = r.value.foods.sortedBy { if (s.isFavorite(Chosen.of(it).key)) 0 else 1 }
+                val family = foods.filter { it.source == FoodSource.Family }
+                val base = foods.filter { it.source == FoodSource.Base }
+                val foodRow: @Composable (com.myfamilypal.feature.foods.domain.FoodSummary) -> Unit = { f ->
                     val c = s.current(Chosen.of(f))
                     MfpFoodItem(
                         name = f.name,
                         meta = foodMeta(f),
                         macros = foodMacros(f),
-                        badges = if (f.verified) listOf(MfpFoodBadgeKind.Verified to stringResource(R.string.foods_verified)) else emptyList(),
+                        badges = listOfNotNull(
+                            if (f.verified) MfpFoodBadgeKind.Verified to stringResource(R.string.foods_verified) else null,
+                            if (s.isFavorite(c.key)) MfpFoodBadgeKind.Favorite to stringResource(R.string.nutrition_favorite) else null,
+                        ),
                         selected = s.isChosen(c.key),
                         onClick = { onDetail(c) },
                         action = { chooseButton(c) },
                     )
                 }
+                if (recipes.isNotEmpty() || family.isNotEmpty()) {
+                    NutriGroup(stringResource(R.string.foods_from_family))
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        recipes.forEach { RecipeRow(it, s, onDetail, chooseButton) }
+                        family.forEach { foodRow(it) }
+                    }
+                }
+                if (base.isNotEmpty()) {
+                    NutriGroup(stringResource(R.string.foods_base_catalog))
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { base.forEach { foodRow(it) } }
+                }
             }
         }
         s.tab == AddFoodViewModel.Tab.Chosen -> {
-            Note(stringResource(R.string.add_food_chosen_summary, s.chosen.size.toString(), DiaryFormat.kcal(s.chosen.sumOf { it.values.kcal })))
-            s.chosen.forEach { c ->
-                MfpFoodItem(
-                    name = c.name,
-                    meta = "${FoodsFormat.num(c.quantity, 2)} ${DiaryFormat.measureLabel(res, c.measureName, c.quantity)} · ${DiaryFormat.kcal(c.values.kcal)} kcal",
-                    macros = macrosOf(c.values),
-                    selected = true,
-                    onClick = { onDetail(c) },
-                    action = { chooseButton(c) },
-                )
+            // Prototype `escolhidos` (as the web): the lines as in the other tabs, the summary under them.
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                s.chosen.forEach { c ->
+                    val unit = DiaryFormat.measureLabel(res, c.measureName, c.quantity)
+                    val plain = c.measureName == "gram" || c.measureName == "milliliter"
+                    MfpFoodItem(
+                        name = c.name,
+                        meta = listOfNotNull(
+                            "${FoodsFormat.num(c.quantity, 2)} $unit".trim(),
+                            c.unitBase?.takeIf { !plain }?.let { "${FoodsFormat.num(it * c.quantity, 0)} ${FoodsFormat.unit(c.liquid)}" },
+                            "${DiaryFormat.kcal(c.values.kcal)} kcal",
+                        ).joinToString(" · "),
+                        macros = macrosOf(c.values, c.unitFiber?.times(c.quantity)),
+                        badges = listOfNotNull(
+                            if (c.verified) MfpFoodBadgeKind.Verified to stringResource(R.string.foods_verified) else null,
+                            if (c.kind == ItemKind.Recipe) MfpFoodBadgeKind.Recipe to stringResource(R.string.nutrition_recipe) else null,
+                            if (s.isFavorite(c.key)) MfpFoodBadgeKind.Favorite to stringResource(R.string.nutrition_favorite) else null,
+                        ),
+                        selected = true,
+                        onClick = { onDetail(c) },
+                        action = { chooseButton(c) },
+                    )
+                }
             }
+            Note(stringResource(R.string.add_food_chosen_summary, s.chosen.size.toString(), DiaryFormat.kcal(s.chosen.sumOf { it.values.kcal })))
         }
         else -> {
             val recent = s.tab == AddFoodViewModel.Tab.Recent
             // Prototype: the group title only on Recentes; Favoritos goes straight to the list.
             if (recent) NutriGroup(stringResource(R.string.add_food_tab_recent))
-            (if (recent) s.quick.recent else s.quick.favorites).forEach { QuickRow(it, s, onDetail, chooseButton) }
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { (if (recent) s.quick.recent else s.quick.favorites).forEach { QuickRow(it, s, onDetail, chooseButton) } }
         }
     }
 }
@@ -477,6 +511,7 @@ private fun HowMuchScreen(
         title = item.name,
         overline = mealName,
         snackbar = snackbar,
+        gap = 12.dp,
         onBack = onClose,
         dock = {
             MfpActionDock {

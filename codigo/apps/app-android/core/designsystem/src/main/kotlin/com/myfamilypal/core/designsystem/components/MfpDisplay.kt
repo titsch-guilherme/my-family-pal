@@ -248,8 +248,9 @@ fun MfpIconButton(
             colors = IconButtonDefaults.iconToggleButtonColors(
                 containerColor = if (style == MfpIconButtonStyle.Tonal) c.actionSecondaryBg else androidx.compose.ui.graphics.Color.Transparent,
                 contentColor = if (style == MfpIconButtonStyle.Tonal) c.actionSecondaryFg else c.textPrimary,
-                checkedContainerColor = c.actionSecondaryBg,
-                checkedContentColor = c.actionSecondaryFg,
+                // Filled when on: the primary pair (the "chosen" check of a food row in the prototype).
+                checkedContainerColor = if (style == MfpIconButtonStyle.Filled) c.actionPrimaryBg else c.actionSecondaryBg,
+                checkedContentColor = if (style == MfpIconButtonStyle.Filled) c.actionPrimaryFg else c.actionSecondaryFg,
                 disabledContainerColor = c.bgSubtle,
                 disabledContentColor = c.textDisabled,
             ),

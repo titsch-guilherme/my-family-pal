@@ -445,29 +445,30 @@ fun MfpMealLog(
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
     Column(modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).clip(shape)) {
-        Row(
+        Column(
             Modifier
                 .fillMaxWidth()
                 .then(if (onHeadClick != null) Modifier.clickable(role = Role.Button, onClick = onHeadClick) else Modifier)
                 .padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(name, style = sans(17f, 1.3f, FontWeight.Bold), color = c.textPrimary, modifier = Modifier.semantics { heading() })
-                if (range != null) Text(range, style = sans(13f, 1.35f), color = c.textSecondary)
-                if (status != null) {
-                    Text(
-                        status.text,
-                        style = sans(12f, 1.3f, FontWeight.SemiBold),
-                        color = if (status.within) c.successFg else c.textSecondary,
-                        modifier = Modifier.padding(top = 4.dp).background(if (status.within) c.successBg else c.bgSubtle, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp),
-                    )
+            // Grid of the web (.mfp-meal-log__head): the total spans the name and the range only; the status comes below.
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(name, style = sans(17f, 1.3f, FontWeight.Bold), color = c.textPrimary, modifier = Modifier.semantics { heading() })
+                    if (range != null) Text(range, style = sans(13f, 1.35f), color = c.textSecondary)
+                }
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(total, style = sans(17f, 1.2f, FontWeight.SemiBold, tabular = true), color = c.textPrimary)
+                    Text(unit, style = sans(12f, 1.3f), color = c.textSecondary)
                 }
             }
-            Column(horizontalAlignment = Alignment.End) {
-                Text(total, style = sans(17f, 1.2f, FontWeight.SemiBold, tabular = true), color = c.textPrimary)
-                Text(unit, style = sans(12f, 1.3f), color = c.textSecondary)
+            if (status != null) {
+                Text(
+                    status.text,
+                    style = sans(12f, 1.3f, FontWeight.SemiBold),
+                    color = if (status.within) c.successFg else c.textSecondary,
+                    modifier = Modifier.padding(top = 6.dp).background(if (status.within) c.successBg else c.bgSubtle, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp),
+                )
             }
         }
         if (items.isNotEmpty()) {
