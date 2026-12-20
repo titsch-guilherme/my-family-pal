@@ -1,11 +1,12 @@
 import type { Actor } from '@mfp/service-kit';
 import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
 import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
+import { HEALTH_READ_SCOPES, type HealthDocKind, type HealthQueryName, type HealthReadScope } from '@mfp/contracts/health/read-scopes.ts';
 import { DomainError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { actingMember, assertAccess } from '../domain/access.ts';
 import type { Equipment, Locale, MuscleGroup } from '../domain/catalogs.ts';
 import { localNow } from '../domain/local-date.ts';
-import { statusChangedAtOf, type CustomExercise, type DirectoryMember, type FamilyDirectory, type ProgressEntry, type Session, type SessionExercise, type Workout } from '../domain/model.ts';
+import { statusChangedAtOf, type CustomExercise, type DocKind, type DirectoryMember, type FamilyDirectory, type ProgressEntry, type Session, type SessionExercise, type Workout } from '../domain/model.ts';
 import {
   assessmentSummary,
   byAssessmentRecency,
@@ -30,6 +31,7 @@ import {
 } from '../domain/views.ts';
 import type { Clock, ReadModelRepository, WriteModelSource } from '../ports/read-model.ts';
 import { decodePageToken, encodePageToken } from './page-token.ts';
+import { assertCaughtUp, type ReadScope } from './read-your-writes.ts';
 
 export interface QueryDeps {
   readonly read: ReadModelRepository;
@@ -102,7 +104,7 @@ const sortEntries = (entries: ReadonlyArray<ProgressEntry>) =>
   [...entries].sort((a, b) => a.date.localeCompare(b.date) || a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
 
 /** Use cases of the query side (one per contract in `codigo/contratos/health/queries`). */
-export const createQueryHandlers = (deps: QueryDeps) => {
+const handlersOf = (deps: QueryDeps) => {
   const { read } = deps;
   const completed = async (familyId: string, memberId: string) =>
     (await read.list(familyId, 'SESSION', memberId)).filter((s) => s.status === 'completed');
@@ -540,4 +542,35 @@ export const createQueryHandlers = (deps: QueryDeps) => {
   };
 };
 
-export type QueryHandlers = ReturnType<typeof createQueryHandlers>;
+type Handlers = ReturnType<typeof handlersOf>;
+
+/**
+ * What each query reads from the projection, for read-your-writes (ADR-0078, DEC-900): `HEALTH_READ_SCOPES` of the
+ * contracts, the same table the web app sends by, with the kinds as this service names them. A pair of `versions` of
+ * another kind is not waited for. `GetActiveWorkoutSession` reads the write model, so it never waits. The test
+ * `adr-0078-versoes` reads every query through a recording read model and fails when a kind is missing in the table.
+ */
+const scopesByHandler: Record<Uncapitalize<HealthQueryName>, ReadScope> = Object.fromEntries(
+  Object.entries(HEALTH_READ_SCOPES).map(([query, scope]: [string, HealthReadScope]) => {
+    const kind = (k: HealthDocKind) => k.toUpperCase() as DocKind;
+    const { kinds, item } = scope;
+    return [query.charAt(0).toLowerCase() + query.slice(1), { kinds: kinds.map(kind), ...(item ? { item: { kind: kind(item.kind), param: item.param } } : {}) }];
+  }),
+) as Record<string, ReadScope> as Record<Uncapitalize<HealthQueryName>, ReadScope>;
+/** Typed by the handlers: a handler with no contract entry does not compile. */
+export const READ_SCOPES: { readonly [K in keyof Handlers]: ReadScope } = scopesByHandler;
+
+/** The query handlers, each one waiting first for the versions the client sent (ADR-0078). */
+export const createQueryHandlers = (deps: QueryDeps): Handlers => {
+  const handlers = handlersOf(deps);
+  const wrapped = {} as Record<string, unknown>;
+  for (const [name, handle] of Object.entries(handlers) as Array<[keyof Handlers, (caller: Caller, params: Record<string, unknown>) => Promise<unknown>]>) {
+    wrapped[name] = async (caller: Caller, params: Record<string, unknown>) => {
+      await assertCaughtUp(deps.read, READ_SCOPES[name], params, (familyId) => membership(deps, caller.actor, familyId));
+      return handle(caller, params);
+    };
+  }
+  return wrapped as Handlers;
+};
+
+export type QueryHandlers = Handlers;

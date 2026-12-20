@@ -1,7 +1,7 @@
 // Unidades da conta (RF-IDF-MEMBRO-012, ADR-0082) e o idioma no merge das preferências (RF-IDF-MEMBRO-011).
 import { describe, expect, it } from 'vitest';
 import { applyUpdate, configureMemberPreferences, getMemberPreferences, updateMemberPreferences } from '../src/member-preferences.ts';
-import { IMPERIAL_UNITS, INTERNATIONAL_UNITS, effectiveUnits, fromSi, toSi, unitSystem } from '../src/units.ts';
+import { IMPERIAL_UNITS, INTERNATIONAL_UNITS, effectiveUnits, fromSi, shownFromSi, toSi, unitSystem } from '../src/units.ts';
 
 describe('RF-IDF-MEMBRO-012 Unidades de medida', () => {
   it('[RF-IDF-MEMBRO-012] C01 sem escolha, Imperial (EUA) em en-US e Internacional em pt-BR', () => {
@@ -16,9 +16,9 @@ describe('RF-IDF-MEMBRO-012 Unidades de medida', () => {
     expect(unitSystem({ ...INTERNATIONAL_UNITS, trainingLoad: 'lb' })).toBeNull();
   });
 
-  it('[RF-IDF-MEMBRO-012] C04 20 kg guardados aparecem como 44,09 lb, e o valor guardado não muda', () => {
+  it('[RF-IDF-MEMBRO-012] C04 20 kg guardados aparecem como 44,1 lb, e o valor guardado não muda', () => {
     const stored = 20;
-    expect(fromSi(stored, 'lb')).toBe(44.09);
+    expect(shownFromSi(stored, 'lb')).toBe(44.1);
     expect(fromSi(stored, 'kg')).toBe(20);
     expect(stored).toBe(20);
   });

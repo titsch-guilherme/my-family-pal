@@ -6665,6 +6665,83 @@
         "web:foods"
       ]
     },
+    "diary.plannedSheetTitle": {
+      "en-US": "Log {meal}",
+      "pt-BR": "Registrar {meal}",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.logAll": {
+      "en-US": "Log all",
+      "pt-BR": "Registrar tudo",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.fromMenuItem": {
+      "en-US": "From the menu · {kcal} kcal",
+      "pt-BR": "Do cardápio · {kcal} kcal",
+      "parametros": [
+        "kcal"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.insteadOf": {
+      "en-US": "Instead of {name} · {kcal} kcal",
+      "pt-BR": "No lugar de {name} · {kcal} kcal",
+      "parametros": [
+        "name",
+        "kcal"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.servingsInvalid": {
+      "en-US": "Enter 0.25 to 3 servings, in steps of 0.25.",
+      "pt-BR": "Informe de 0,25 a 3 porções, de 0,25 em 0,25.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.swap": {
+      "en-US": "Swap",
+      "pt-BR": "Trocar",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.swapFor": {
+      "en-US": "Swap {name}",
+      "pt-BR": "Trocar {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+    },
+    "diary.swapSuggested": {
+      "en-US": "Suggested quantity to keep the calories. You can change it.",
+      "pt-BR": "Quantidade sugerida para manter as calorias. Você pode mudar.",
+      "destinos": [
+        "web:foods"
+      ],
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+    },
     "diary.atePlanned": {
       "en-US": "I ate what was planned",
       "pt-BR": "Comi o planejado",
@@ -13120,6 +13197,45 @@
         "web:goals"
       ],
       "nota": "Unidade de massa no sistema métrico (ART-MEDIDAS)."
+    },
+    "health.unitLb": {
+      "en-US": "lb",
+      "pt-BR": "lb",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Libras: carga e peso corporal em lb (RN-SAU-EXECUCAO-016, RN-SAU-PROGRESSO-012)."
+    },
+    "health.unitCm": {
+      "en-US": "cm",
+      "pt-BR": "cm",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Centímetros: medidas do corpo em cm (RN-SAU-PROGRESSO-012)."
+    },
+    "health.unitIn": {
+      "en-US": "in",
+      "pt-BR": "in",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Polegadas: medidas do corpo em in (RN-SAU-PROGRESSO-012)."
     },
     "health.durationHoursMinutes": {
       "en-US": "{hours} h {minutes}",

@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-19-r29",
+  "gerado_em": "2026-12-19T07:20:59",
+  "exportado_em": "2026-12-19T12:20:18Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Só a RN-IDF-MEMBRO-019 (até uma casa decimal em lb, in, oz e fl oz, DEC-647). A mudança fez parte da rodada r28 do módulo 03, aprovada pelo Guilherme na thread do módulo 03 em 2026-12-19 12:20 UTC (\"r28 aprovada\"), depois do resumo das 12:19 UTC que a citava. O artefato de dados de exemplo fica fora: a mudança dele não é desta branch.",
+  "itens": {
+    "CAP:cadastro-de-membros": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8b7ab621b48dca95",
+      "tipo": "CAP",
+      "id": "CAP-IDF-MEMBRO",
+      "titulo": "cadastro-de-membros"
+    }
+  }
+}

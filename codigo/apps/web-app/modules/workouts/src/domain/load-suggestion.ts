@@ -15,13 +15,29 @@ export interface LoadSuggestion {
 
 const DUMBBELLS: ReadonlyArray<Equipment> = ['dumbbell_pair', 'dumbbell_single', 'kettlebell'];
 
+const hundredths = (kg: number): number => Math.round(kg * 100) / 100;
+
 /** One step of load: 1 kg for dumbbells, 2.5 kg for barbells and machines (RN-SAU-EXECUCAO-004). */
 export const loadStepKg = (equipment: Equipment): number => (DUMBBELLS.includes(equipment) ? 1 : 2.5);
+
+/** One step in lb: 2 lb for dumbbells, 5 lb for barbells and machines (RN-SAU-EXECUCAO-004, RN-SAU-EXECUCAO-016). */
+export const loadStepLb = (equipment: Equipment): number => (DUMBBELLS.includes(equipment) ? 2 : 5);
+
+const KG_PER_LB = 0.45359237;
+
+/**
+ * The load one step up or down, in kg with two decimals. In lb the step is taken on the load as the screen shows it (one
+ * decimal, DEC-647), so 135 lb + 5 lb shows as 140 lb.
+ */
+export function stepLoad(kg: number, equipment: Equipment, direction: 1 | -1, unit: 'kg' | 'lb' = 'kg'): number {
+  if (unit === 'kg') return hundredths(kg + direction * loadStepKg(equipment));
+  const shown = Math.round((kg / KG_PER_LB) * 10) / 10;
+  return hundredths((shown + direction * loadStepLb(equipment)) * KG_PER_LB);
+}
 
 const SESSIONS_TO_RAISE = 3;
 const SESSIONS_TO_LOWER = 2;
 
-const hundredths = (kg: number): number => Math.round(kg * 100) / 100;
 
 /** The load used in most sets of the session (the heavier one in a tie). */
 function mainLoad(item: ExerciseHistoryItem): number | null {
@@ -38,9 +54,9 @@ export function lastNoteOf(history: ReadonlyArray<ExerciseHistoryItem>): string 
 
 /**
  * `targets`: target reps of each set of the exercise. Null with fewer than 3 sessions, without target reps or without
- * load in the last session.
+ * load in the last session. `unit`: the load unit of whoever uses the app, which sets the step (RN-SAU-EXECUCAO-016).
  */
-export function suggestLoad(history: ReadonlyArray<ExerciseHistoryItem>, targets: ReadonlyArray<number | undefined>, equipment: Equipment): LoadSuggestion | null {
+export function suggestLoad(history: ReadonlyArray<ExerciseHistoryItem>, targets: ReadonlyArray<number | undefined>, equipment: Equipment, unit: 'kg' | 'lb' = 'kg'): LoadSuggestion | null {
   const sessions = [...history].filter((x) => x.sets.length > 0).sort((a, b) => b.performedAt.localeCompare(a.performedAt));
   const fallback = [...targets].reverse().find((r) => r !== undefined);
   if (sessions.length < SESSIONS_TO_RAISE || fallback === undefined) return null;
@@ -50,9 +66,10 @@ export function suggestLoad(history: ReadonlyArray<ExerciseHistoryItem>, targets
   const reached = (x: ExerciseHistoryItem['sets'][number], i: number) => (x.reps ?? 0) >= (targets[x.setIndex ?? i] ?? fallback);
   const step = loadStepKg(equipment);
   if (sessions.slice(0, SESSIONS_TO_RAISE).every((s) => s.sets.every((x, i) => x.loadKg === load && reached(x, i))))
-    return { kind: 'raise', loadKg: hundredths(load + step), currentKg: load };
+    return { kind: 'raise', loadKg: stepLoad(load, equipment, 1, unit), currentKg: load };
   const missed = (s: ExerciseHistoryItem) => mainLoad(s) === load && s.sets.filter((x, i) => !reached(x, i)).length * 2 >= s.sets.length;
-  if (load > step && sessions.slice(0, SESSIONS_TO_LOWER).every(missed)) return { kind: 'lower', loadKg: hundredths(load - step), currentKg: load };
+  const lower = stepLoad(load, equipment, -1, unit);
+  if (load > step && lower > 0 && sessions.slice(0, SESSIONS_TO_LOWER).every(missed)) return { kind: 'lower', loadKg: lower, currentKg: load };
   const allReached = sessions.slice(0, SESSIONS_TO_RAISE).every((s) => s.sets.every(reached));
   return { kind: 'keep', loadKg: load, currentKg: load, ...(allReached ? { newLoad: true as const } : {}) };
 }

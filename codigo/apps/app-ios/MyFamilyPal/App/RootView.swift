@@ -33,6 +33,10 @@ struct RootView: View {
             }
         }
         .task { await dependencies.launch() }
+        // Units of the account, else of the app language, for the screens of every feature (RN-IDF-MEMBRO-018).
+        .onChange(of: router.preferences.preferences.units?.value ?? nil, initial: true) { _, units in
+            UnitsInUse.shared.set(UnitChoice.effective(units, language: .of()))
+        }
         // Signed in (or a family created): the member's preferences come from the service (ADR-0070).
         .onChange(of: router.entry == nil) { _, inMainArea in
             if inMainArea { Task { await dependencies.connectPreferences() } }

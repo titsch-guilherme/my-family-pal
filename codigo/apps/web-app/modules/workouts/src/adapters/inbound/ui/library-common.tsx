@@ -57,6 +57,8 @@ export function ExerciseArt(props: { readonly equipment: string; readonly classN
 const ROOT = 'health-workouts';
 
 export const keys = {
+  /** Every query of Treinos. */
+  all: [ROOT] as const,
   household: [ROOT, 'household'] as const,
   plan: (memberId: string) => [ROOT, 'plan', memberId] as const,
   /** The plans screen: active, the family's saved plans and the free workouts (RF-SAU-TREINO-018). */

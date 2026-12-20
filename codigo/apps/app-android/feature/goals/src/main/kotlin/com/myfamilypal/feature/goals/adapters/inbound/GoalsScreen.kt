@@ -92,7 +92,7 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: Snackba
                 is HealthEffect.Snackbar -> snackbar.showSnackbar(
                     when (val m = effect.message) {
                         is HealthMessage.GoalCreated -> created.replace("%s", m.title)
-                        is HealthMessage.Recorded -> if (m.remaining != null && m.remaining > 0) recorded.replace("%s", withUnit(formatNumber(m.remaining, loc), m.metric.unitSymbol)) else recordedNoGoal
+                        is HealthMessage.Recorded -> if (m.remaining != null && m.remaining > 0) recorded.replace("%s", formatValue(m.metric, m.remaining, loc, measured = false)) else recordedNoGoal
                         HealthMessage.Saved -> recordedNoGoal
                     },
                 )
@@ -285,7 +285,7 @@ private fun GoalCard(p: GoalProgress, onClick: () -> Unit, onActions: (() -> Uni
         goal.status == GoalStatus.Completed -> stringResource(R.string.goals_completed_lower)
         goal.status == GoalStatus.Archived -> stringResource(R.string.goals_archived_lower)
         p.reached -> stringResource(R.string.goals_target_reached_lower)
-        else -> stringResource(R.string.goals_remaining, withUnit(formatNumber(p.remaining, loc), goal.metric.unitSymbol))
+        else -> stringResource(R.string.goals_remaining, formatValue(goal.metric, p.remaining, loc, measured = false))
     }
     val percent = "${p.percent}%"
     MfpCard(
@@ -308,7 +308,7 @@ private fun GoalCard(p: GoalProgress, onClick: () -> Unit, onActions: (() -> Uni
                 }
                 if (badge != null) MfpBadge(badge, tone = if (goal.status == GoalStatus.Archived) MfpTone.Neutral else MfpTone.Success)
             }
-            NowValue(formatMeasured(goal.metric, p.current, loc), goal.metric.unitSymbol)
+            NowValue(formatMeasured(goal.metric, p.current, loc), goal.metric.shownSymbol)
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 MfpProgressBar(stringResource(R.string.goals_progress_label, goal.title, percent), value = p.percent / 100f, module = MfpModule.Saude, showLabel = false)
                 Row {
@@ -417,7 +417,7 @@ private fun lastEntryText(s: HealthSnapshot, member: HealthMember, measureId: St
 @Composable
 private fun defaultTitle(type: GoalType, metric: Metric?, initial: String, target: String, loc: Locale): String {
     val value = parseDecimal(target, loc) ?: return ""
-    val unit = metric?.unitSymbol ?: return ""
+    val unit = metric?.shownSymbol ?: return ""
     val formatted = withUnit(formatNumber(value, loc), unit)
     if (type != GoalType.BodyMeasure || metric !is CatalogMetric) return stringResource(R.string.goals_default_name_reach, formatted)
     val subject = measureSubject(metricName(metric).withoutUnitSuffix(), loc)
@@ -438,7 +438,7 @@ private fun fieldError(code: String?): String? = when (code) {
 @Composable
 private fun ValuesStep(form: GoalForm, metric: Metric?, title: String, s: HealthSnapshot, member: HealthMember, update: ((GoalForm) -> GoalForm) -> Unit) {
     val loc = locale()
-    val unit = metric?.unitSymbol
+    val unit = metric?.shownSymbol
     val history = metric?.let { s.history(member.id, it) }.orEmpty()
     val latest = history.firstOrNull()
     val initial = parseDecimal(form.initial, loc)
@@ -497,7 +497,7 @@ internal fun EditFields(form: GoalForm, goal: Goal, update: ((GoalForm) -> GoalF
     val loc = locale()
     MfpField(
         label = stringResource(R.string.goals_start_value),
-        value = withUnit(formatMeasured(goal.metric, goal.initialValue, loc), goal.metric.unitSymbol),
+        value = withUnit(formatMeasured(goal.metric, goal.initialValue, loc), goal.metric.shownSymbol),
         onValueChange = {},
         enabled = false,
         help = stringResource(R.string.goals_start_value_locked_help),
@@ -507,7 +507,7 @@ internal fun EditFields(form: GoalForm, goal: Goal, update: ((GoalForm) -> GoalF
         value = form.target,
         onValueChange = { v -> update { it.copy(target = v) } },
         kind = MfpFieldKind.Decimal,
-        unit = goal.metric.unitSymbol,
+        unit = goal.metric.shownSymbol,
         error = fieldError(form.errors["target"]),
     )
     MfpDateField(
@@ -575,7 +575,7 @@ internal fun GoalDialogs(dialog: GoalDialog?, s: HealthSnapshot, vm: HealthViewM
         null -> Unit
         is GoalDialog.Reached -> s.goal(dialog.goalId)?.let { goal ->
             MfpDialog(
-                title = stringResource(R.string.goals_reached_title, withUnit(formatNumber(goal.target, loc), goal.metric.unitSymbol)),
+                title = stringResource(R.string.goals_reached_title, formatValue(goal.metric, goal.target, loc, measured = false)),
                 body = stringResource(R.string.goals_reached_body, goal.title),
                 confirm = stringResource(R.string.goals_complete_goal),
                 dismiss = stringResource(R.string.common_not_now),

@@ -4,6 +4,7 @@
 import { uiLocale } from '@mfp/web-navigation';
 import { equipmentName, muscleName } from '../../../domain/exercises.ts';
 import type { Equipment, Muscle } from '../../../domain/workouts.ts';
+import { loadUnitLabel, shownLoad } from './load-unit.ts';
 import { t } from './texts.ts';
 
 const formats = new Map<string, Intl.NumberFormat>();
@@ -16,8 +17,10 @@ const numberFormat = (max: number, grouping = true) => {
 
 /** "14", "17,5", "23,75" (the value of an input or a cell): what was typed, up to two decimals (DEC-525). */
 export const formatNumber = (n: number): string => numberFormat(2, false).format(n);
-/** "14 kg", "23,75 kg", "6.418 kg". */
-export const formatKg = (kg: number): string => `${numberFormat(2).format(kg)} ${t.health.unitKg}`;
+/** "14 kg", "23,75 kg", "6.418 kg", or in lb for whoever uses lb ("30,9 lb", RN-SAU-EXECUCAO-016). */
+export const formatKg = (kg: number): string => `${numberFormat(2).format(shownLoad(kg))} ${loadUnitLabel()}`;
+/** The number of a load in the unit in use, as an input shows it ("14", "30,9"). */
+export const formatLoad = (kg: number): string => formatNumber(shownLoad(kg));
 
 /** Parses what the person typed ("17,5", "17.5"); null when it is not a number. */
 export function parseNumber(text: string): number | null {

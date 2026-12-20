@@ -15,6 +15,8 @@ export { readUntilProjected } from './read-until-projected.ts';
 export {
   PROJECTION_BEHIND_DELAYS_MS,
   createReadYourWrites,
+  MAX_VERSIONS_PER_READ,
+  versionsParam,
   isProjectionBehind,
   readYourWritesOf,
   type AggregateVersion,
