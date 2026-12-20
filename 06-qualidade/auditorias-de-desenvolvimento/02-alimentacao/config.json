@@ -842,15 +842,15 @@
       "verificacoes": [
         "visual",
         "design",
-        "criterios",
-        "registro",
-        "execucao",
-        "status_teste",
-        "specs"
+        "criterios"
       ],
-      "decisao": "DEC-070",
-      "gatilho": "servico-saude publica peso e objetivo de peso na main",
-      "motivo": "A meta sugerida lê o último peso e o objetivo do módulo Saúde (RN-ALI-MACRO-014), que ainda não tem serviço."
+      "decisao": "DEC-748",
+      "gatilho": "meta sugerida no Android e no iPhone",
+      "motivo": "O web já tem a meta sugerida (DEC-743); no Android e no iPhone ela vem num PR próprio.",
+      "componentes": [
+        "app-android",
+        "app-ios"
+      ]
     },
     {
       "rf": "RF-ALI-MACRO-012",
@@ -860,15 +860,15 @@
       "verificacoes": [
         "visual",
         "design",
-        "criterios",
-        "registro",
-        "execucao",
-        "status_teste",
-        "specs"
+        "criterios"
       ],
-      "decisao": "DEC-070",
-      "gatilho": "servico-saude publica peso e objetivo de peso na main",
-      "motivo": "O aviso de meta sugerida antiga só existe com a meta sugerida (RF-ALI-MACRO-010)."
+      "decisao": "DEC-748",
+      "gatilho": "meta sugerida no Android e no iPhone",
+      "motivo": "O aviso de meta sugerida antiga só existe com a meta sugerida, que no Android e no iPhone vem num PR próprio (DEC-743).",
+      "componentes": [
+        "app-android",
+        "app-ios"
+      ]
     }
   ]
 }
