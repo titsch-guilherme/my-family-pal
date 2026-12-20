@@ -421,6 +421,8 @@ private fun DrawerSection(section: MfpNavSection, onSelect: (MfpNavSection) -> U
             .fillMaxWidth()
             .heightIn(min = 48.dp)
             .clip(CircleShape)
+            // The current section on bg-subtle, as `.mfp-nav-rail__section[aria-current="page"]` of the approved drawer.
+            .then(if (section.current) Modifier.background(c.bgSubtle) else Modifier)
             .selectable(selected = section.current, onClick = { onSelect(section) }, role = Role.Tab)
             .padding(start = 52.dp, end = 16.dp),
         contentAlignment = Alignment.CenterStart,
