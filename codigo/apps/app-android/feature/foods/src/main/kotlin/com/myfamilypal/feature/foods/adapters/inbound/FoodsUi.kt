@@ -137,7 +137,9 @@ internal fun FoodsFrame(
         },
         bottomBar = { dock?.invoke() },
         floatingActionButton = { fab?.invoke() },
-        snackbarHost = { MfpSnackbarHost(snackbar) },
+        // As the Alimentação prototypes (proto-snackbar, `bottom: 84px`): with nothing at the bottom of the screen, the
+        // snackbar floats 84 dp up, where the FAB or the TabBar would be, instead of on the edge.
+        snackbarHost = { MfpSnackbarHost(snackbar, Modifier.padding(bottom = if (dock == null && fab == null) 84.dp else 0.dp)) },
     ) { padding ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
             val margin = if (mfpCompactWindow()) 16.dp else 24.dp

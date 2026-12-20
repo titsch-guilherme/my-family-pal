@@ -29,6 +29,8 @@ import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpMealLogItem
 import com.myfamilypal.core.designsystem.components.MfpMealLogItems
+import com.myfamilypal.core.designsystem.components.MfpMealStatus
+import com.myfamilypal.core.designsystem.components.MfpMealStatusPill
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpMacroSplit
@@ -71,9 +73,17 @@ private fun total(entries: List<DiaryEntry>) =
 
 @Composable
 private fun nutrientRows(sums: List<NutrientSum>, totals: Macros): List<MfpNutritionRow> {
-    fun row(s: NutrientSum, level: MfpNutritionLevel) =
-        MfpNutritionRow(s.id, FoodsFormat.nutrientName(s.id), "${FoodsFormat.num(s.value)} ${FoodsFormat.nutrientUnit(s.id)}", level, partial = s.missing > 0)
-    fun children(parent: String) = sums.filter { FoodsFormat.nutrientParent(it.id) == parent }.map { row(it, MfpNutritionLevel.Child) }
+    val saturated = stringResource(R.string.nutrition_saturated)
+    val unsaturated = stringResource(R.string.nutrition_unsaturated)
+    fun row(s: NutrientSum, level: MfpNutritionLevel, name: String = FoodsFormat.nutrientName(s.id)) =
+        MfpNutritionRow(s.id, name, "${FoodsFormat.num(s.value)} ${FoodsFormat.nutrientUnit(s.id)}", level, partial = s.missing > 0)
+    // A child row under its parent goes by its short name, as the web ("Saturada" under Gordura).
+    fun childName(id: String) = when (id) {
+        "saturated-fat" -> saturated
+        "unsaturated-fat" -> unsaturated
+        else -> FoodsFormat.nutrientName(id)
+    }
+    fun children(parent: String) = sums.filter { FoodsFormat.nutrientParent(it.id) == parent }.map { row(it, MfpNutritionLevel.Child, childName(it.id)) }
     val rows = mutableListOf(
         MfpNutritionRow("energy", stringResource(R.string.nutrition_calories), "${DiaryFormat.kcal(totals.kcal)} kcal", MfpNutritionLevel.Core),
         MfpNutritionRow("carbohydrate", stringResource(R.string.nutrition_carbs), "${FoodsFormat.grams(totals.carbsG)} g", MfpNutritionLevel.Core),
@@ -88,9 +98,26 @@ private fun nutrientRows(sums: List<NutrientSum>, totals: Macros): List<MfpNutri
 }
 
 @Composable
-private fun partialNote(sums: List<NutrientSum>): String? {
-    val missing = sums.maxOfOrNull { it.missing } ?: 0
-    return if (missing > 0) stringResource(R.string.diary_partial_items, missing.toString()) else null
+private fun partialNotes(sums: List<NutrientSum>): List<String> {
+    // As the web (RN-ALI-DIARIO-013, DIV-199): one note when every starred nutrient lacks the data in the same number of
+    // items; otherwise one line per count, naming its nutrients ("1 item sem sódio", "2 itens sem fibras e açúcares").
+    val res = LocalContext.current.resources
+    val counts = sums.filter { it.missing > 0 }.map { it.missing }.distinct().sorted()
+    if (counts.isEmpty()) return emptyList()
+    if (counts.size == 1) {
+        val n = counts[0]
+        return listOf(if (n == 1) res.getString(R.string.diary_partial_items, "1") else res.getString(R.string.diary_partial_items_many, n.toString()))
+    }
+    return counts.map { n ->
+        val names = FoodsFormat.joinNames(sums.filter { it.missing == n }.map { FoodsFormat.lower(FoodsFormat.nutrientName(it.id)) })
+        if (n == 1) res.getString(R.string.diary_partial_item_of, names) else res.getString(R.string.diary_partial_items_of, n.toString(), names)
+    }
+}
+
+/** The partial notes under the table, each its own paragraph in the panel (mfp-nutrition-facts__note: 12 sp, 8 dp above). */
+@Composable
+private fun PartialNotes(sums: List<NutrientSum>) {
+    partialNotes(sums).forEach { Text(it, Modifier.padding(top = 8.dp), color = MfpTheme.colors.textSecondary, fontSize = 12.sp, lineHeight = 16.8.sp) }
 }
 
 /** Loads the day of the diary for a detail page and shows [content] once it is there. */
@@ -99,7 +126,7 @@ private fun DiaryDetail(title: String, memberId: String, date: String, viewModel
     LaunchedEffect(memberId, date) { viewModel.load(memberId, date) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
-    FoodsFrame(title = title, snackbar = snackbar) {
+    FoodsFrame(title = title, snackbar = snackbar, gap = 12.dp) {
         when (val s = state) {
             Load.Loading -> FoodsLoading()
             is Load.Failed -> FoodsLoadError(viewModel::retry)
@@ -155,7 +182,7 @@ private fun MealDetail(day: DiaryViewModel.Day, diary: FoodDiary, meal: Meal) {
                             MealStatus.Above -> R.string.diary_above_range
                         },
                     )
-                    MfpBadge(text, tone = if (it == MealStatus.Within) MfpTone.Success else MfpTone.Neutral)
+                    MfpMealStatusPill(MfpMealStatus(text, it == MealStatus.Within))
                 }
             }
         }
@@ -178,11 +205,12 @@ private fun MealDetail(day: DiaryViewModel.Day, diary: FoodDiary, meal: Meal) {
     }
     Panel {
         PanelHeading(stringResource(R.string.diary_items))
-        MfpMealLogItems(entries.map { e -> MfpMealLogItem(e.entryId, e.name, "${DiaryFormat.kcal(e.values.kcal)} kcal", DiaryFormat.entryMeta(res, e).ifEmpty { null }) })
+        MfpMealLogItems(entries.map { e -> MfpMealLogItem(e.entryId, e.name, "${DiaryFormat.kcal(e.values.kcal)} kcal", DiaryFormat.entryMeta(res, e).ifEmpty { null }) }, divided = false)
     }
     Panel {
         PanelHeading(stringResource(R.string.diary_meal_nutrients))
-        MfpNutritionFacts(nutrientRows(sums, sum), note = partialNote(sums))
+        MfpNutritionFacts(nutrientRows(sums, sum))
+        PartialNotes(sums)
     }
     if (day.canLog) {
         MfpButton(
@@ -202,8 +230,10 @@ fun NutrientsRoute(memberId: String, date: String, viewModel: DiaryViewModel = h
         val sums = sumNutrients(diary.entries)
         Panel {
             PanelHeading(title)
-            MfpNutritionFacts(nutrientRows(sums, diary.totals), note = partialNote(sums))
-            Note(stringResource(R.string.diary_values_frozen))
+            MfpNutritionFacts(nutrientRows(sums, diary.totals))
+            PartialNotes(sums)
         }
+        // Under the panel, as the prototype `nutrientes`.
+        Note(stringResource(R.string.diary_values_frozen))
     }
 }

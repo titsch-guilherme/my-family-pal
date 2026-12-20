@@ -183,6 +183,9 @@
     <string name="diary_items">Itens</string>
     <string name="diary_meal_nutrients">Nutrientes da refeição</string>
     <string name="diary_partial_items">* Parcial: %1$s item sem este dado</string>
+    <string name="diary_partial_items_many">* Parcial: %1$s itens sem este dado</string>
+    <string name="diary_partial_item_of">* Parcial: 1 item sem %1$s</string>
+    <string name="diary_partial_items_of">* Parcial: %1$s itens sem %2$s</string>
     <string name="diary_partial_items_family_food">* Parcial: %1$s item sem este dado (%2$s, cadastrada pela família só com calorias e macros).</string>
     <string name="diary_add_to_meal">Adicionar à refeição</string>
     <string name="diary_copy_to_other_day">Copiar para outro dia</string>

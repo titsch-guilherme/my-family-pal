@@ -261,6 +261,10 @@ private fun NavItem(d: MfpNavDestination, active: Boolean, labelSize: TextUnit, 
             lineHeight = labelSize * 1.2f,
             fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1,
+            // As the web (white-space: nowrap, overflow visible): a bold label a hair wider than the item, as
+            // "Alimentação" on a 390 dp phone, spills into the side padding instead of losing its last letter.
+            softWrap = false,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Visible,
         )
     }
 }

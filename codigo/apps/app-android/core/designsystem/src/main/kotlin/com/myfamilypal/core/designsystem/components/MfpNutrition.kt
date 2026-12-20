@@ -462,14 +462,7 @@ fun MfpMealLog(
                     Text(unit, style = sans(12f, 1.3f), color = c.textSecondary)
                 }
             }
-            if (status != null) {
-                Text(
-                    status.text,
-                    style = sans(12f, 1.3f, FontWeight.SemiBold),
-                    color = if (status.within) c.successFg else c.textSecondary,
-                    modifier = Modifier.padding(top = 6.dp).background(if (status.within) c.successBg else c.bgSubtle, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp),
-                )
-            }
+            if (status != null) MfpMealStatusPill(status, Modifier.padding(top = 6.dp))
         }
         if (items.isNotEmpty()) {
             Rule(c.borderDefault)
@@ -498,13 +491,28 @@ fun MfpMealLog(
 @Composable
 private fun Rule(color: Color) = Box(Modifier.fillMaxWidth().height(1.dp).background(color))
 
-/** Item list of a MealLog (also used alone on the meal detail): 52 dp rows divided by a 1 dp rule. */
+/** Situation pill of a meal (.mfp-meal-log__status): 12 sp 600, success pair when within the range, else neutral. */
 @Composable
-fun MfpMealLogItems(items: List<MfpMealLogItem>, modifier: Modifier = Modifier) {
+fun MfpMealStatusPill(status: MfpMealStatus, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    Text(
+        status.text,
+        style = sans(12f, 1.3f, FontWeight.SemiBold),
+        color = if (status.within) c.successFg else c.textSecondary,
+        modifier = modifier.background(if (status.within) c.successBg else c.bgSubtle, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp),
+    )
+}
+
+/**
+ * Item list of a MealLog (also used alone on the meal detail): 52 dp rows divided by a 1 dp rule; without [divided],
+ * as the meal detail's panel (.mfp-nutri-items), no rules.
+ */
+@Composable
+fun MfpMealLogItems(items: List<MfpMealLogItem>, modifier: Modifier = Modifier, divided: Boolean = true) {
     val c = MfpTheme.colors
     Column(modifier.fillMaxWidth()) {
         items.forEachIndexed { index, item ->
-            if (index > 0) Rule(c.borderDefault)
+            if (index > 0 && divided) Rule(c.borderDefault)
             Row(
                 Modifier
                     .fillMaxWidth()
