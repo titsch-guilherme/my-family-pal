@@ -211,7 +211,27 @@
     }
   ],
   "telas_por_plataforma": [],
-  "adiamentos": [],
+  "adiamentos": [
+    {
+      "rf": "RF-SAU-EXECUCAO-004",
+      "componentes": [
+        "app-ios"
+      ],
+      "casos": [
+        "C07",
+        "C11",
+        "C12"
+      ],
+      "verificacoes": [
+        "casos",
+        "criterios",
+        "base"
+      ],
+      "decisao": "DEC-653",
+      "gatilho": "PR do som do fim do descanso (RF-SAU-EXECUCAO-014)",
+      "motivo": "O som dos últimos segundos do descanso no iPhone (C07), com o aparelho no silencioso (C11) e desligado (C12) entra com o PR do som do fim do descanso, que muda esse som nas três plataformas (aprovado pelo Guilherme em 2026-12-20 00:31 UTC, \"Pode seguir com A\")."
+    }
+  ],
   "contrato": "health",
   "catalogo_destinos": [
     "workouts",
