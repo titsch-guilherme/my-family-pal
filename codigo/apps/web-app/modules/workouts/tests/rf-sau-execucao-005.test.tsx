@@ -57,7 +57,9 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
       expect(titles.indexOf('Supino inclinado com halteres')).toBeGreaterThanOrEqual(0);
       expect(titles.indexOf('Supino inclinado com halteres')).toBeLessThan(titles.indexOf('Supino reto com barra'));
     });
-    expect(within(sheet).getByText('Peito · tríceps, ombros · barra')).toBeTruthy();
+    // Other bench presses of the catalog share this line (FB-EXR-04), so it is checked on the Supino reto row.
+    const reto = within(sheet).getAllByRole('button', { name: /·/ }).find((b) => b.querySelector('.mfp-list-item__title')?.textContent === 'Supino reto com barra');
+    expect(reto?.textContent).toContain('Peito · tríceps, ombros · barra');
   });
 
   it('[RF-SAU-EXECUCAO-005] C03 Adicionar exercício na hora', async () => {

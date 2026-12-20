@@ -4,10 +4,10 @@ name: escolher uma data no calendário do iPhone
 # O seletor de data do iPhone é o calendário do sistema, já aberto. A data é DATA (AAAA-MM-DD) ou, sem ela, DIAS a
 # partir de hoje (negativo no passado). O subflow lê o mês que o calendário mostra ("December 1996", em inglês, a
 # língua do simulador), avança ou volta os meses e toca no dia pelo rótulo que o sistema dá a ele
-# ("Thursday, 14 March").
+# ("Thursday, 14 March", ou "Thursday, March 14" com a região dos EUA: o rótulo aceita as duas ordens).
 - copyTextFrom:
     id: "DatePicker.Show"
-- evalScript: ${var m = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']; var shown = maestro.copiedText.trim().split(' '); var d; if (typeof DATA !== 'undefined' && DATA) { var p = DATA.split('-'); d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); } else { d = new Date(); d.setDate(d.getDate() + Number(DIAS)); } output.calendarioPassos = (d.getFullYear() - Number(shown[1])) * 12 + (d.getMonth() - m.indexOf(shown[0])); output.calendarioDia = d.getDate() + ' ' + m[d.getMonth()]}
+- evalScript: ${var m = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']; var shown = maestro.copiedText.trim().split(' '); var d; if (typeof DATA !== 'undefined' && DATA) { var p = DATA.split('-'); d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); } else { d = new Date(); d.setDate(d.getDate() + Number(DIAS)); } output.calendarioPassos = (d.getFullYear() - Number(shown[1])) * 12 + (d.getMonth() - m.indexOf(shown[0])); output.calendarioDia = '(' + d.getDate() + ' ' + m[d.getMonth()] + '|' + m[d.getMonth()] + ' ' + d.getDate() + ')'}
 - repeat:
     while:
       true: ${output.calendarioPassos > 0}

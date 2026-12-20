@@ -24,6 +24,8 @@ export interface CatalogExercise {
   readonly translation?: string;
   /** Where the item came from (`free-exercise-db:<id>`); absent in the hand-written items. */
   readonly source?: string;
+  /** Works one side at a time: shows the per side label (RN-SAU-EXERCICIO-002, FB-EXR-03). Absent means false. */
+  readonly perSide?: boolean;
 }
 
 export interface ExerciseCatalog {
@@ -64,6 +66,11 @@ export function catalogExercises(locale: Locale): Array<Exercise & { readonly sy
     curated: e.source === undefined,
   }));
 }
+
+const PER_SIDE = new Set(EXERCISE_CATALOG.exercises.filter((e) => e.perSide).map((e) => e.id));
+
+/** The base exercise works one side at a time: the library row ends with "por lado" (RN-SAU-EXERCICIO-002). */
+export const isPerSide = (exerciseId: string): boolean => PER_SIDE.has(exerciseId);
 
 /** Text compared without accents and case (RN-SAU-EXERCICIO-004). */
 export const normalizeText = (text: string): string =>

@@ -65,10 +65,19 @@ onFlowComplete:
     file: ../../subflows/conferir-filtro.yaml
     env: { FILTRO: "Halteres", MARCADO: "true" }
 - extendedWaitUntil:
-    visible: "Pullover com halter"
+    visible: ".*halteres em par.*"
     timeout: 20000
+# Com os 1.414 exercícios do catálogo (DEC-646), o Pullover pode estar abaixo da dobra: rola até ele e volta aos filtros.
+- scrollUntilVisible:
+    element: "Pullover com halter"
+    direction: DOWN
+    timeout: 30000
 - assertNotVisible: "Remada curvada com barra"
 - assertNotVisible: "Supino reto com barra"
+- scrollUntilVisible:
+    element: "Halteres"
+    direction: UP
+    timeout: 30000
 - tapOn: "Halteres"
 - runFlow:
     file: ../../subflows/conferir-filtro.yaml
