@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXERCICIO-006-app-android
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXERCICIO-006
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: c131e9216704d978
-atualizado: 2026-12-19
+base: cd213db8b7e32ac2
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-EXERCICIO-006 · app-android — Recordes pessoais por exercício
@@ -25,13 +25,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: BibliotecaExercicios (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | BibliotecaExercicios, ResumoTreino |
 | Componentes do design system em `3-aprovado` | ✅ | 19 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-21 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -270,7 +270,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXERCICIO-007` | `c3b7a9aa285e8103` |
 | Contrato | `codigo/contratos/health/commands/DeleteWorkoutSession.v1.json` | `fb318efc16e94d88` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` | `c45b44340c17990e` |
-| Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `8e39c5b81c4f221a` |
+| Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `d93e8e249e338abd` |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `ce079c512e58db4d` |
 | Tela | `saude-e-exercicios/ResumoTreino` | `caf2074fbc05d718` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -320,3 +320,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (6186bb39→4c52150e); Tela `saude-e-exercicios/ResumoTreino` (2da0fd57→caf2074f) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (4c52150e→c618764c) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `saude-e-exercicios/BibliotecaExercicios` (c618764c→ce079c51) |
+| 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/ListPersonalRecords.v1.json` (8e39c5b8→d93e8e24) |

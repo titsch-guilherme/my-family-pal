@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-008-web-app
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-008
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 3b74ce9b46efed64
-atualizado: 2026-12-19
+base: 1d9b5806f79b388c
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-TREINO-008 · web-app — Gerenciar os treinos de um dependente
@@ -25,12 +25,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r15 (2026-12-13) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: TreinosPlano (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | TreinosPlano |
 | Componentes do design system em `3-aprovado` | ✅ | 18 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -264,7 +264,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-TREINO-002` | `410fd4833ab72c1b` |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `041a970cae0c4ee1` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `a7987878361d79fe` |
-| Contrato | `codigo/contratos/health/queries/ListWorkouts.v1.json` | `e97b21aa77eaa0f8` |
+| Contrato | `codigo/contratos/health/queries/ListWorkouts.v1.json` | `7eb3bb681f21bbe8` |
 | Tela | `saude-e-exercicios/TreinosPlano` | `6f5c63e830a0f215` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -312,3 +312,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (b6970de6→02fe7525) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (02fe7525→f06d7c64) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `saude-e-exercicios/TreinosPlano` (f06d7c64→6f5c63e8) |
+| 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/ListWorkouts.v1.json` (e97b21aa→7eb3bb68) |

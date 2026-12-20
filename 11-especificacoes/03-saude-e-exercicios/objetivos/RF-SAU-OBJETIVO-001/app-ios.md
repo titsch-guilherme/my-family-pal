@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-OBJETIVO-001-app-ios
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-OBJETIVO-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 71cb9ef426507243
-atualizado: 2026-12-19
+base: a9c1d6f8d16b89a4
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-OBJETIVO-001 · app-ios — Listar e ver os objetivos do membro
@@ -25,12 +25,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: Objetivos (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Objetivos |
 | Componentes do design system em `3-aprovado` | ✅ | 19 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -213,7 +213,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Outro adulto` | `cb16727002778403` |
 | Cenário | `Sem objetivos` | `e772d052ccbc38b9` |
 | RN | `RN-SAU-OBJETIVO-001` | `12fc1cb159bee827` |
-| Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `b97dc54f31f3ebf6` |
+| Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `7c6b4a384870e2a9` |
 | Tela | `saude-e-exercicios/Objetivos` | `ef6feba960dd9924` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -254,3 +254,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/Objetivos` (2e5e69d4→3e59e6f3) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Componente `SessionBar` (novo); Tela `saude-e-exercicios/Objetivos` (3e59e6f3→ef6feba9) |
+| 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/ListGoals.v1.json` (b97dc54f→7c6b4a38) |

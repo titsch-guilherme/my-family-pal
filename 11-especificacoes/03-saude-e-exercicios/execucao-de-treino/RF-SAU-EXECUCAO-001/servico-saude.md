@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-001-servico-saude
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-001
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: a4437c2ff46ab3a0
-atualizado: 2026-12-17
+base: 75b243dd4dcd20ae
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-EXECUCAO-001 · servico-saude — Iniciar sessão guiada
@@ -25,11 +25,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r23 (2026-12-16) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: ExecucaoTreino (alterada depois da aprovação), TreinosPlano (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta**, depois de tratar os avisos ⚠️ acima.
 
 ## 2. Onde implementar
 
@@ -96,7 +96,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXECUCAO-002` | `39d44eee8738dfa9` |
 | Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `509a342bd7b8e190` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionStarted.v1.json` | `949aae72263508ea` |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `e189f1fba6ce8b9b` |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6f96ab9e4556e274` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -117,3 +117,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | status a atualizar → implementada |  |
 | 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Abrir o treino sem iniciar` (novo); Cenário `Tocar num exercício com o treino em andamento` (novo); RN `RN-SAU-EXECUCAO-001` (91910af9→b0684282); RN `RN-SAU-EXECUCAO-002` (722e5adc→39d44eee) |
 | 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` (eaa0a11b→509a342b); Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (969fd7a4→e189f1fb) |
+| 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (e189f1fb→6f96ab9e) |

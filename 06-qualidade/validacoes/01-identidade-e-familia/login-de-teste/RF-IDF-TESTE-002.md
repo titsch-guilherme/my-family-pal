@@ -61,7 +61,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `f13a3464` | Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-n2oaao`; PR do login de teste. Sem execução em dev: o caminho só existe lá depois do merge e da publicação pela esteira |
 | E2 | 2026-12-13 | `e02ef589` | Local macOS: Vitest (serviço de identidade e família, command-side: 115 testes) | passou | branch `claude/project-thread-n2oaao`; PR dos casos de teste do login de teste, só serviço |
-| E3 | 2026-12-19 | `5cd996321` | Local (Vitest) | passou | branch claude/modulo-03-unidades; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
+| E3 | 2026-12-19 | `5cd996321` | Local (Vitest) | passou | branch `claude/modulo-03-unidades`, PR 375 (https://github.com/titsch-guilherme/my-family-pal/pull/375); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 
 ## 3. RNF verificados junto
 

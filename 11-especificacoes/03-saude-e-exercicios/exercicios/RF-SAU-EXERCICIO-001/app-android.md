@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXERCICIO-001-app-android
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXERCICIO-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 2060ad78d3cf7b1d
-atualizado: 2026-12-19
+base: e7049cca9f6ce544
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-EXERCICIO-001 · app-android — Buscar e filtrar exercícios da biblioteca
@@ -25,13 +25,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r31 (2026-12-19) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: BibliotecaExercicios (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | BibliotecaExercicios |
 | Componentes do design system em `3-aprovado` | ✅ | 16 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-montar-plano |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -227,7 +227,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Nada encontrado` | `c8f4a44f6e26b55f` |
 | RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` |
 | RN | `RN-SAU-EXERCICIO-004` | `02ea0427918bded1` |
-| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `cc753e7e70ca4dad` |
+| Contrato | `codigo/contratos/health/queries/SearchExercises.v1.json` | `4edc440fe44ab45f` |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `ce079c512e58db4d` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -271,3 +271,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (6186bb39→4c52150e) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (4c52150e→c618764c) |
 | 2026-12-19 | base alterada | Cenário `Filtros recolhidos (pedido de 2026-12-15, EXR-01)` (novo); Componente `Chip` (e8dd6477→7b4bc821); Componente `Sheet` (novo); RF `RF-SAU-EXERCICIO-001` (e64e4755→390dccf0); Tela `saude-e-exercicios/BibliotecaExercicios` (c618764c→ce079c51) |
+| 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (cc753e7e→4edc440f) |

@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-SAU-TREINO-018-app-ios
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-018
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 1902f5efd3120bc0
+base: 2c13b914776378cc
 atualizado: 2026-12-20
 ---
 
@@ -25,12 +25,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r31 (2026-12-19) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: TreinosPlano (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | TreinosPlano |
 | Componentes do design system em `3-aprovado` | ✅ | 18 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -239,7 +239,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/events/WorkoutCopied.v1.json` | `1ff08d31e3a23e48` |
 | Contrato | `codigo/contratos/health/events/WorkoutPlanArchived.v1.json` | `c27eca5592d65440` |
 | Contrato | `codigo/contratos/health/events/WorkoutPlanDeleted.v1.json` | `6f30c6e755e49657` |
-| Contrato | `codigo/contratos/health/queries/ListWorkoutPlans.v1.json` | `0aea6c6518a9b802` |
+| Contrato | `codigo/contratos/health/queries/ListWorkoutPlans.v1.json` | `58d43fd5c1c0c76d` |
 | Tela | `saude-e-exercicios/TreinosPlano` | `6f5c63e830a0f215` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -273,3 +273,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-19 | criada | gerada a partir do RF aprovado |
 | 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/ListWorkoutPlans.v1.json` (4e6fcb3e→0aea6c65); Tela `saude-e-exercicios/TreinosPlano` (b08667f0→6f5c63e8) |
+| 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/ListWorkoutPlans.v1.json` (0aea6c65→58d43fd5) |

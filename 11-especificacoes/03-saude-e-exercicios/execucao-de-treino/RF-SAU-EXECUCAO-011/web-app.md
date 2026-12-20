@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-011-web-app
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-011
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: f65f15ef2fe0d9af
-atualizado: 2026-12-19
+base: 63e7e4acd2582825
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-EXECUCAO-011 · web-app — Pausar e retomar o treino
@@ -25,14 +25,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r23 (2026-12-16) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: ExecucaoTreino (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ExecucaoTreino |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
 | Fluxos em `3-aprovado` | ✅ | 02-fazer-treino-guiado |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-27 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -259,7 +259,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` |
 | Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `66b64dc0544dc057` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `e189f1fba6ce8b9b` |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6f96ab9e4556e274` |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `287139c174acd9d6` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -296,3 +296,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (312d0c84→a5a528c3) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (a5a528c3→287139c1) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821) |
+| 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (e189f1fb→6f96ab9e) |

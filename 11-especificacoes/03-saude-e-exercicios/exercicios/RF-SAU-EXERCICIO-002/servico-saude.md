@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXERCICIO-002-servico-saude
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXERCICIO-002
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 1f82e21161b8c9d0
-atualizado: 2026-12-19
+base: 725051cea08c03a9
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-EXERCICIO-002 · servico-saude — Ver exercício
@@ -25,11 +25,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: BibliotecaExercicios (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta**, depois de tratar os avisos ⚠️ acima.
 
 ## 2. Onde implementar
 
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Detalhe de um exercício base` | `0530697ad14ed288` |
 | RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` |
 | RN | `RN-SAU-EXERCICIO-002` | `c626d49ca06cf8b7` |
-| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `62013224dc6c8cbb` |
+| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `ce8dce4affde9854` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -103,3 +103,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-15 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetExercise.v1.json` (d48bb75a→62013224) |
 | 2026-12-16 | status a atualizar → implementada |  |
 | 2026-12-19 | base alterada; status implementada → a atualizar | RN `RN-SAU-EXERCICIO-002` (a800938f→c626d49c) |
+| 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetExercise.v1.json` (62013224→ce8dce4a) |

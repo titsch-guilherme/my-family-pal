@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-006-servico-saude
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-006
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 6446aa9964f05f04
-atualizado: 2026-12-19
+base: 79039c818ec2c867
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-TREINO-006 · servico-saude — Plano semanal de treinos
@@ -25,12 +25,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: TreinosPlano (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-03 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta**, depois de tratar os avisos ⚠️ acima.
 
 ## 2. Onde implementar
 
@@ -94,7 +94,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-TREINO-010` | `1642deefcbd2beff` |
 | Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `0c20c35c5508d8c7` |
 | Contrato | `codigo/contratos/health/events/WorkoutPlanSet.v1.json` | `6a494985392176fd` |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `605ca1d84624fc02` |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `47967893383123f2` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -113,3 +113,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` (ea72f65b→0c20c35c); Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` (10db1056→605ca1d8) |
 | 2026-12-16 | status a atualizar → implementada |  |
 | 2026-12-19 | base alterada; status implementada → a atualizar | RN `RN-SAU-TREINO-010` (063a3319→1642deef) |
+| 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` (605ca1d8→47967893) |

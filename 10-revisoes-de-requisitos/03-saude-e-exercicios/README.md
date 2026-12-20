@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-20T01:40:35. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-20T02:37:52. Não edite à mão._
 
 ## Prontidão atual (2026-12-20)
 
-**11 de 56 RFs prontos para desenvolvimento (19.6%)**; 11 artefatos bloqueando.
+**51 de 56 RFs prontos para desenvolvimento (91.1%)**; 7 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -28,27 +28,24 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-20T01:40:35. Não edite �
 | Pergunta em aberto | 29 | 6 | 0 |
 | ADR | 12 | 12 | 0 |
 | Componente | 26 | 26 | 0 |
-| Tela | 7 | 3 | 0 |
+| Tela | 7 | 7 | 0 |
 | Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
-- Tela TreinosPlano — alterada depois da aprovação (19 RF)
-- Tela ExecucaoTreino — alterada depois da aprovação (13 RF)
-- Tela BibliotecaExercicios — alterada depois da aprovação (10 RF)
-- Tela Objetivos — alterada depois da aprovação (8 RF)
 - Casos de teste de RF-SAU-TREINO-019 — incoerentes com os cenários (1 RF)
 - RF-SAU-EXECUCAO-013: linha na matriz de rastreabilidade — ausente (1 RF)
 - RF-SAU-EXECUCAO-015: linha na matriz de rastreabilidade — ausente (1 RF)
 - RF-SAU-EXERCICIO-007: linha na matriz de rastreabilidade — ausente (1 RF)
 - RF-SAU-PROGRESSO-009: linha na matriz de rastreabilidade — ausente (1 RF)
 - RF-SAU-TREINO-019: linha na matriz de rastreabilidade — ausente (1 RF)
+- Telas da capacidade treinos (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-20 | 11 / 56 | 19.6% | 11 | [2026-12-20-auditoria.html](auditorias/2026-12-20-auditoria.html) |
+| 2026-12-20 | 51 / 56 | 91.1% | 7 | [2026-12-20-auditoria.html](auditorias/2026-12-20-auditoria.html) |
 | 2026-12-19 | 11 / 56 | 19.6% | 13 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
 | 2026-12-13 | 47 / 47 | 100.0% | 0 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-12 | 47 / 47 | 100.0% | 0 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |

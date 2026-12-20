@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-OBJETIVO-001-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-OBJETIVO-001
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: e9c7c02201dc7eb8
-atualizado: 2026-12-12
+base: af2aa35fc826143d
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-OBJETIVO-001 · servico-saude — Listar e ver os objetivos do membro
@@ -25,11 +25,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: Objetivos (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta**, depois de tratar os avisos ⚠️ acima.
 
 ## 2. Onde implementar
 
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Outro adulto` | `cb16727002778403` |
 | Cenário | `Sem objetivos` | `e772d052ccbc38b9` |
 | RN | `RN-SAU-OBJETIVO-001` | `12fc1cb159bee827` |
-| Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `b97dc54f31f3ebf6` |
+| Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `7c6b4a384870e2a9` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -101,3 +101,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/queries/ListGoals.v1.json` (1074371f→b97dc54f) |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-20 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/ListGoals.v1.json` (b97dc54f→7c6b4a38) |

@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-20T01:40:35",
+  "atualizado": "2026-12-20T02:37:52",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -775,17 +775,18 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4c52150e45369014",
+      "hash": "ce079c512e58db4d",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-013": "923683aba82a0e10",
-        "RF-SAU-EXERCICIO-001": "1284a58f8788b13a",
+        "RF-SAU-EXERCICIO-001": "5d32be0ec39cfe88",
         "RF-SAU-EXERCICIO-002": "b75bb12a059324f6",
-        "RF-SAU-EXERCICIO-003": "943a23ea1e705124",
+        "RF-SAU-EXERCICIO-003": "b071299c4f137dfc",
         "RF-SAU-EXERCICIO-004": "4676a530b5f4d9a4",
         "RF-SAU-EXERCICIO-005": "caac341e93b06e53",
         "RF-SAU-EXERCICIO-006": "c636d0ac6a4bbaa6",
         "RF-SAU-EXERCICIO-007": "240e757c9fe73de2",
-        "RF-SAU-TREINO-003": "1564e25d5d68c1e2",
+        "RF-SAU-TREINO-003": "a34df83501200b70",
         "RF-SAU-TREINO-014": "bac82d687e83d69d"
       },
       "historico": [
@@ -925,6 +926,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4c52150e45369014"
+        },
+        {
+          "rodada": "2026-12-19-r28",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na r31 (Treinos); o merge só as junta",
+          "divergencias": [
+            "DIV-345"
+          ],
+          "hash": "ce079c512e58db4d",
+          "hash_anterior": "4c52150e45369014",
+          "feedback": "correção mecânica (DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na r31 (Treinos); o merge só as junta); DIV-345"
         }
       ]
     },
@@ -937,8 +952,9 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a5a528c3380a48e6",
+      "hash": "287139c174acd9d6",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-EXECUCAO-002": "27675ab7703a461b",
         "RF-SAU-EXECUCAO-003": "04d30dc024efdd90",
@@ -1053,6 +1069,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a5a528c3380a48e6"
+        },
+        {
+          "rodada": "2026-12-19-r28",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na correção DIV-235 (DEC-646); o merge só as junta",
+          "divergencias": [
+            "DIV-345"
+          ],
+          "hash": "287139c174acd9d6",
+          "hash_anterior": "a5a528c3380a48e6",
+          "feedback": "correção mecânica (DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na correção DIV-235 (DEC-646); o merge só as junta); DIV-345"
         }
       ]
     },
@@ -1150,19 +1180,20 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "02fe75250ee5bac1",
+      "hash": "6f5c63e830a0f215",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-EXECUCAO-013": "923683aba82a0e10",
         "RF-SAU-TREINO-001": "c33ca4a39aa7db51",
         "RF-SAU-TREINO-002": "961253c8c4b81275",
-        "RF-SAU-TREINO-003": "1564e25d5d68c1e2",
+        "RF-SAU-TREINO-003": "a34df83501200b70",
         "RF-SAU-TREINO-004": "777cf66042b3b770",
         "RF-SAU-TREINO-005": "9a398df35c99c560",
         "RF-SAU-TREINO-006": "0869b88625af2724",
-        "RF-SAU-TREINO-007": "bb837bd550ee574a",
+        "RF-SAU-TREINO-007": "a79e504a042f9212",
         "RF-SAU-TREINO-008": "7a458b4069f0bb12",
-        "RF-SAU-TREINO-010": "da1174dba38a2ed4",
+        "RF-SAU-TREINO-010": "c2d0d0ec8659410f",
         "RF-SAU-TREINO-011": "522823cb86ba29c3",
         "RF-SAU-TREINO-012": "3d64acbbfd71047c",
         "RF-SAU-TREINO-013": "ff3403283be5554f",
@@ -1319,6 +1350,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "02fe75250ee5bac1"
+        },
+        {
+          "rodada": "2026-12-19-r28",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na r31 (Treinos); o merge só as junta",
+          "divergencias": [
+            "DIV-345"
+          ],
+          "hash": "6f5c63e830a0f215",
+          "hash_anterior": "02fe75250ee5bac1",
+          "feedback": "correção mecânica (DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na r31 (Treinos); o merge só as junta); DIV-345"
         }
       ]
     },
@@ -3444,6 +3489,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3e59e6f383644cc0"
+        },
+        {
+          "rodada": "2026-12-19-r28",
+          "data": "2026-12-20",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na r31 (Treinos); o merge só as junta",
+          "divergencias": [
+            "DIV-345"
+          ],
+          "hash": "ef6feba960dd9924",
+          "hash_anterior": "3e59e6f383644cc0",
+          "feedback": "correção mecânica (DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na r31 (Treinos); o merge só as junta); DIV-345"
         }
       ],
       "decisao": "aprovado",
@@ -3451,8 +3510,9 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3e59e6f383644cc0",
+      "hash": "ef6feba960dd9924",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-015": "aaf8f35bc5159e07",
         "RF-SAU-OBJETIVO-001": "060df55050e770a8",
         "RF-SAU-OBJETIVO-002": "0113a7f7dfb832d0",
@@ -5889,11 +5949,11 @@
     },
     {
       "data": "2026-12-20",
-      "gerado_em": "2026-12-20T01:40:35",
+      "gerado_em": "2026-12-20T02:37:52",
       "total_rf": 56,
-      "prontos": 11,
-      "percentual": 19.6,
-      "bloqueios": 11,
+      "prontos": 51,
+      "percentual": 91.1,
+      "bloqueios": 7,
       "arquivo": "2026-12-20-auditoria.html",
       "aprovados": {
         "MOD": 1,
@@ -5902,7 +5962,7 @@
         "CAP": 5,
         "ART": 3,
         "CT": 56,
-        "TELA": 3,
+        "TELA": 7,
         "FLUXO": 2,
         "COMP": 26,
         "ADR": 12

@@ -7,8 +7,8 @@ rf: RF-SAU-PROGRESSO-008
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: bcea836bf0f0654d
-atualizado: 2026-12-19
+base: 95abb97c73c05321
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-PROGRESSO-008 · app-android — Gordura corporal estimada pelas dobras
@@ -203,7 +203,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-PROGRESSO-011` | `8c0ea96abfe8a4c8` |
 | Contrato | `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` | `5cb28cdfcd3a8242` |
 | Contrato | `codigo/contratos/health/events/BodyAssessmentRecorded.v1.json` | `39a1a95a1525c1fc` |
-| Contrato | `codigo/contratos/health/queries/ListBodyAssessments.v1.json` | `2f1e69fa93017c72` |
+| Contrato | `codigo/contratos/health/queries/ListBodyAssessments.v1.json` | `cdef55538c246456` |
 | Tela | `saude-e-exercicios/AvaliacaoCorporal` | `4de3104e8222ea8f` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -239,3 +239,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/AvaliacaoCorporal` (87f0e6b7→4de3104e) |
+| 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/ListBodyAssessments.v1.json` (2f1e69fa→cdef5553) |

@@ -3,10 +3,10 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-20",
-  "gerado_em": "2026-12-20T01:40:35",
+  "gerado_em": "2026-12-20T02:37:52",
   "total_rf": 56,
-  "prontos": 11,
-  "percentual": 19.6,
+  "prontos": 51,
+  "percentual": 91.1,
   "rfs": [
     {
       "id": "RF-SAU-EXECUCAO-001",
@@ -108,8 +108,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ExecucaoTreino (alterada depois da aprovação), TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -133,9 +133,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-002",
@@ -237,8 +237,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -262,9 +262,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-003",
@@ -366,8 +366,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -391,9 +391,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-004",
@@ -495,8 +495,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -520,9 +520,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-005",
@@ -624,8 +624,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -649,9 +649,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-006",
@@ -753,8 +753,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -778,9 +778,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-007",
@@ -882,8 +882,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -907,9 +907,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-008",
@@ -1140,8 +1140,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1165,9 +1165,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-010",
@@ -1269,8 +1269,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1294,9 +1294,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-011",
@@ -1398,8 +1398,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1423,9 +1423,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-012",
@@ -1527,8 +1527,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "ExecucaoTreino (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1552,9 +1552,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXECUCAO-013",
@@ -1656,8 +1656,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "BibliotecaExercicios (alterada depois da aprovação), ExecucaoTreino (alterada depois da aprovação), TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1681,7 +1681,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -1785,8 +1785,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Objetivos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1810,7 +1810,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 3,
       "pronto": false
     },
@@ -1914,8 +1914,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "BibliotecaExercicios (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1939,9 +1939,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXERCICIO-002",
@@ -2043,8 +2043,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "BibliotecaExercicios (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2068,9 +2068,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXERCICIO-003",
@@ -2172,8 +2172,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "BibliotecaExercicios (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2197,9 +2197,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXERCICIO-004",
@@ -2301,8 +2301,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "BibliotecaExercicios (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2326,9 +2326,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXERCICIO-005",
@@ -2430,8 +2430,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "BibliotecaExercicios (alterada depois da aprovação), ExecucaoTreino (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2455,9 +2455,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXERCICIO-006",
@@ -2559,8 +2559,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "BibliotecaExercicios (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2584,9 +2584,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXERCICIO-007",
@@ -2688,8 +2688,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "BibliotecaExercicios (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2713,7 +2713,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -2817,8 +2817,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Objetivos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2842,9 +2842,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-OBJETIVO-002",
@@ -2946,8 +2946,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Objetivos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2971,9 +2971,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-OBJETIVO-003",
@@ -3204,8 +3204,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Objetivos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3229,9 +3229,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-OBJETIVO-005",
@@ -3333,8 +3333,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Objetivos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3358,9 +3358,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-OBJETIVO-006",
@@ -3462,8 +3462,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Objetivos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3487,9 +3487,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-OBJETIVO-007",
@@ -3591,8 +3591,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Objetivos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3616,9 +3616,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-PROGRESSO-001",
@@ -4752,8 +4752,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Objetivos (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4777,7 +4777,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -4881,8 +4881,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4906,9 +4906,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-002",
@@ -5010,8 +5010,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5035,9 +5035,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-003",
@@ -5139,8 +5139,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "BibliotecaExercicios (alterada depois da aprovação), TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5164,9 +5164,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-004",
@@ -5268,8 +5268,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5293,9 +5293,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-005",
@@ -5397,8 +5397,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5422,9 +5422,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-006",
@@ -5526,8 +5526,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5551,9 +5551,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-007",
@@ -5655,8 +5655,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5680,9 +5680,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-008",
@@ -5784,8 +5784,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5809,9 +5809,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-009",
@@ -6042,8 +6042,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6067,9 +6067,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-011",
@@ -6171,8 +6171,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6196,9 +6196,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-012",
@@ -6300,8 +6300,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6325,9 +6325,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-013",
@@ -6429,8 +6429,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6454,9 +6454,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-014",
@@ -6558,8 +6558,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "BibliotecaExercicios (alterada depois da aprovação), TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6583,9 +6583,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-015",
@@ -6687,8 +6687,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6712,9 +6712,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-016",
@@ -6816,8 +6816,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6841,9 +6841,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-017",
@@ -6945,8 +6945,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6970,9 +6970,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-018",
@@ -7074,8 +7074,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "TreinosPlano (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -7099,9 +7099,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-019",
@@ -7235,96 +7235,6 @@
   ],
   "bloqueios": [
     {
-      "chave": "TELA:saude-e-exercicios/TreinosPlano",
-      "tipo": "TELA",
-      "rotulo": "Tela TreinosPlano",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-SAU-EXECUCAO-001",
-        "RF-SAU-EXECUCAO-013",
-        "RF-SAU-TREINO-001",
-        "RF-SAU-TREINO-002",
-        "RF-SAU-TREINO-003",
-        "RF-SAU-TREINO-004",
-        "RF-SAU-TREINO-005",
-        "RF-SAU-TREINO-006",
-        "RF-SAU-TREINO-007",
-        "RF-SAU-TREINO-008",
-        "RF-SAU-TREINO-010",
-        "RF-SAU-TREINO-011",
-        "RF-SAU-TREINO-012",
-        "RF-SAU-TREINO-013",
-        "RF-SAU-TREINO-014",
-        "RF-SAU-TREINO-015",
-        "RF-SAU-TREINO-016",
-        "RF-SAU-TREINO-017",
-        "RF-SAU-TREINO-018"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:saude-e-exercicios/ExecucaoTreino",
-      "tipo": "TELA",
-      "rotulo": "Tela ExecucaoTreino",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-SAU-EXECUCAO-001",
-        "RF-SAU-EXECUCAO-002",
-        "RF-SAU-EXECUCAO-003",
-        "RF-SAU-EXECUCAO-004",
-        "RF-SAU-EXECUCAO-005",
-        "RF-SAU-EXECUCAO-006",
-        "RF-SAU-EXECUCAO-007",
-        "RF-SAU-EXECUCAO-009",
-        "RF-SAU-EXECUCAO-010",
-        "RF-SAU-EXECUCAO-011",
-        "RF-SAU-EXECUCAO-012",
-        "RF-SAU-EXECUCAO-013",
-        "RF-SAU-EXERCICIO-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:saude-e-exercicios/BibliotecaExercicios",
-      "tipo": "TELA",
-      "rotulo": "Tela BibliotecaExercicios",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-SAU-EXECUCAO-013",
-        "RF-SAU-EXERCICIO-001",
-        "RF-SAU-EXERCICIO-002",
-        "RF-SAU-EXERCICIO-003",
-        "RF-SAU-EXERCICIO-004",
-        "RF-SAU-EXERCICIO-005",
-        "RF-SAU-EXERCICIO-006",
-        "RF-SAU-EXERCICIO-007",
-        "RF-SAU-TREINO-003",
-        "RF-SAU-TREINO-014"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:saude-e-exercicios/Objetivos",
-      "tipo": "TELA",
-      "rotulo": "Tela Objetivos",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-SAU-EXECUCAO-015",
-        "RF-SAU-OBJETIVO-001",
-        "RF-SAU-OBJETIVO-002",
-        "RF-SAU-OBJETIVO-004",
-        "RF-SAU-OBJETIVO-005",
-        "RF-SAU-OBJETIVO-006",
-        "RF-SAU-OBJETIVO-007",
-        "RF-SAU-PROGRESSO-009"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "CT:RF-SAU-TREINO-019",
       "tipo": "CT",
       "rotulo": "Casos de teste de RF-SAU-TREINO-019",
@@ -7457,12 +7367,11 @@
     },
     "TELA": {
       "total": 7,
-      "aprovado": 3,
-      "em_revisao": 4,
+      "aprovado": 7,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 3,
-      "invalidado": 4
+      "rev_aprovado": 7
     },
     "FLUXO": {
       "total": 2,
@@ -7490,7 +7399,6 @@
     }
   },
   "falhas_por_check": {
-    "Telas aprovadas": 44,
     "Linha na matriz de rastreabilidade": 5,
     "Casos de teste com camada": 1,
     "Tela desenhada": 1
@@ -7554,42 +7462,6 @@
       "tipo": "ART",
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
-      "decisao": "aprovado",
-      "rodada": "2026-12-19-r28",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:saude-e-exercicios/BibliotecaExercicios",
-      "tipo": "TELA",
-      "id": "saude-e-exercicios/BibliotecaExercicios",
-      "titulo": "Biblioteca de exercícios",
-      "decisao": "aprovado",
-      "rodada": "2026-12-19-r28",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:saude-e-exercicios/ExecucaoTreino",
-      "tipo": "TELA",
-      "id": "saude-e-exercicios/ExecucaoTreino",
-      "titulo": "Execução guiada do treino",
-      "decisao": "aprovado",
-      "rodada": "2026-12-19-r28",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:saude-e-exercicios/Objetivos",
-      "tipo": "TELA",
-      "id": "saude-e-exercicios/Objetivos",
-      "titulo": "Objetivos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-19-r28",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:saude-e-exercicios/TreinosPlano",
-      "tipo": "TELA",
-      "id": "saude-e-exercicios/TreinosPlano",
-      "titulo": "Treinos: plano e dias",
       "decisao": "aprovado",
       "rodada": "2026-12-19-r28",
       "invalida_aprovacao": true
@@ -7784,8 +7656,12 @@
     "CT:RF-SAU-TREINO-018": "aprovado na rodada 2026-12-19-r31",
     "CT:RF-SAU-TREINO-019": "aprovado na rodada 2026-12-19-r31",
     "TELA:saude-e-exercicios/AvaliacaoCorporal": "aprovado na rodada 2026-12-19-r28",
+    "TELA:saude-e-exercicios/BibliotecaExercicios": "aprovado na rodada 2026-12-19-r28",
+    "TELA:saude-e-exercicios/ExecucaoTreino": "aprovado na rodada 2026-12-19-r28",
+    "TELA:saude-e-exercicios/Objetivos": "aprovado na rodada 2026-12-19-r28",
     "TELA:saude-e-exercicios/Progresso": "aprovado na rodada 2026-12-19-r28",
     "TELA:saude-e-exercicios/ResumoTreino": "aprovado na rodada 2026-12-19-r28",
+    "TELA:saude-e-exercicios/TreinosPlano": "aprovado na rodada 2026-12-19-r28",
     "FLUXO:saude-e-exercicios/01-montar-plano": "aprovado na rodada 2026-12-16-r24",
     "FLUXO:saude-e-exercicios/02-fazer-treino-guiado": "aprovado na rodada 2026-12-16-r23",
     "COMP:ActionDock": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado",

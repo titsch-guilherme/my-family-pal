@@ -7,8 +7,8 @@ rf: RF-SAU-OBJETIVO-003
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 27bcde4d08a977c8
-atualizado: 2026-12-19
+base: 8703ea7d2b200db3
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-OBJETIVO-003 · app-android — Ver andamento do objetivo
@@ -212,8 +212,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Prazo` | `873627fa728f4b2b` |
 | RN | `RN-SAU-OBJETIVO-003` | `554f7e1a8721ad61` |
 | RN | `RN-SAU-OBJETIVO-004` | `ad619b8a4951cfff` |
-| Contrato | `codigo/contratos/health/queries/GetGoal.v1.json` | `1e0768c38eb09c6e` |
-| Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `b97dc54f31f3ebf6` |
+| Contrato | `codigo/contratos/health/queries/GetGoal.v1.json` | `e1bc598566c60c7a` |
+| Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `7c6b4a384870e2a9` |
 | Tela | `saude-e-exercicios/Progresso` | `9f43ec4e93a66890` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -255,3 +255,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/Progresso` (6f0f86d0→9f43ec4e) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821) |
+| 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetGoal.v1.json` (1e0768c3→e1bc5985); Contrato `codigo/contratos/health/queries/ListGoals.v1.json` (b97dc54f→7c6b4a38) |
