@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
   "titulo": "03-saude-e-exercicios",
-  "gerado_em": "2026-12-20T01:24:05",
-  "sha": "927126fc2",
+  "gerado_em": "2026-12-20T01:39:18",
+  "sha": "464e1036b",
   "rfs": [
     {
       "id": "RF-SAU-EXERCICIO-001",
@@ -38949,40 +38949,40 @@
             "nome": "[RF-SAU-OBJETIVO-001] objetivos-lista",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "1.427",
+            "tempo": "0.723",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-OBJETIVO-001] objetivos-vazio",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.456",
+            "tempo": "0.407",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-005] objetivos-concluidos",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.504",
+            "tempo": "0.439",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-OBJETIVO-001] objetivos-arquivados",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.531",
+            "tempo": "0.446",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           }
         ],
@@ -39975,40 +39975,40 @@
             "nome": "[RF-SAU-OBJETIVO-002] objetivos-criar-tipo",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.494",
+            "tempo": "0.474",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-OBJETIVO-002] objetivos-criar-medida",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.713",
+            "tempo": "0.608",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-OBJETIVO-002] objetivos-criar-valores",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.704",
+            "tempo": "0.570",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-OBJETIVO-002] objetivos-criado",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "1.075",
+            "tempo": "1.048",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           }
         ],
@@ -41237,20 +41237,20 @@
             "nome": "[RF-SAU-OBJETIVO-003][RF-SAU-PROGRESSO-002] progresso-objetivo",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.718",
+            "tempo": "0.693",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-OBJETIVO-003][RF-SAU-PROGRESSO-002] progresso-foco",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "1.346",
+            "tempo": "1.319",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
@@ -41260,7 +41260,7 @@
             "tempo": "0.575",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           }
         ],
@@ -42178,30 +42178,30 @@
             "nome": "[RF-SAU-OBJETIVO-004] objetivos-acoes",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.693",
+            "tempo": "0.668",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-OBJETIVO-004] objetivos-editar",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.593",
+            "tempo": "0.559",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-007] progresso-acoes-dependente",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.762",
+            "tempo": "0.751",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           }
         ],
@@ -42955,20 +42955,20 @@
             "nome": "[RF-SAU-OBJETIVO-005] objetivos-alvo-atingido",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "1.129",
+            "tempo": "1.113",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-005] objetivos-concluidos",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.504",
+            "tempo": "0.439",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           }
         ],
@@ -43776,20 +43776,20 @@
             "nome": "[RF-SAU-OBJETIVO-006] objetivos-excluir",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "1.223",
+            "tempo": "1.105",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-OBJETIVO-006] objetivos-excluir-simples",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "1.137",
+            "tempo": "1.083",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           }
         ],
@@ -44479,30 +44479,30 @@
             "nome": "[RF-SAU-OBJETIVO-007] objetivos-dependente",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.466",
+            "tempo": "0.459",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-OBJETIVO-007] objetivos-aviso-dependente",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.987",
+            "tempo": "0.990",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-007] progresso-acoes-dependente",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.762",
+            "tempo": "0.751",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           }
         ],
@@ -45417,30 +45417,30 @@
             "nome": "[RF-SAU-PROGRESSO-001] progresso-registrar",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.929",
+            "tempo": "0.908",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-PROGRESSO-001] progresso-registrado",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "1.181",
+            "tempo": "1.166",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-PROGRESSO-001] progresso-erro",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.902",
+            "tempo": "0.892",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           }
         ],
@@ -46558,30 +46558,30 @@
             "nome": "[RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-005] progresso-medidas",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.672",
+            "tempo": "0.656",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-OBJETIVO-003][RF-SAU-PROGRESSO-002] progresso-objetivo",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.718",
+            "tempo": "0.693",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-OBJETIVO-003][RF-SAU-PROGRESSO-002] progresso-foco",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "1.346",
+            "tempo": "1.319",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
@@ -46591,17 +46591,17 @@
             "tempo": "0.575",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-PROGRESSO-002] progresso-um-registro",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.551",
+            "tempo": "0.507",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           }
         ],
@@ -47568,20 +47568,20 @@
             "nome": "[RF-SAU-PROGRESSO-003] progresso-registro",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.924",
+            "tempo": "0.891",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-PROGRESSO-003] progresso-partida",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.877",
+            "tempo": "0.860",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           }
         ],
@@ -48225,10 +48225,10 @@
             "nome": "[RF-SAU-PROGRESSO-004] progresso-excluir",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "1.226",
+            "tempo": "1.224",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           }
         ],
@@ -48924,20 +48924,20 @@
             "nome": "[RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-005] progresso-medidas",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.672",
+            "tempo": "0.656",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-PROGRESSO-005] progresso-sem-objetivo",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.632",
+            "tempo": "0.630",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           }
         ],
@@ -49812,20 +49812,20 @@
             "nome": "[RF-SAU-PROGRESSO-006] progresso-dependente",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.700",
+            "tempo": "0.655",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-PROGRESSO-006] progresso-dependente-conta",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.640",
+            "tempo": "0.638",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           }
         ],
@@ -50857,60 +50857,60 @@
             "nome": "[RF-SAU-PROGRESSO-007] avaliacao-corporal-protocolo",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.536",
+            "tempo": "0.533",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-PROGRESSO-007] avaliacao-corporal-dobras3",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.566",
+            "tempo": "0.563",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-PROGRESSO-007] avaliacao-corporal-erro-faixa",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.542",
+            "tempo": "0.537",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-PROGRESSO-007] avaliacao-corporal-confirmar",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "1.102",
+            "tempo": "1.114",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-PROGRESSO-007] avaliacao-corporal-circunferencias",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.917",
+            "tempo": "0.935",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-PROGRESSO-007][RF-SAU-PROGRESSO-008] avaliacao-corporal-dependente",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.626",
+            "tempo": "0.591",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           }
         ],
@@ -52368,40 +52368,40 @@
             "nome": "[RF-SAU-PROGRESSO-008] avaliacao-corporal-perfil",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.405",
+            "tempo": "0.403",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-PROGRESSO-008] avaliacao-corporal-resultado",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.470",
+            "tempo": "0.465",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-PROGRESSO-007][RF-SAU-PROGRESSO-008] avaliacao-corporal-dependente",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "0.626",
+            "tempo": "0.591",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-PROGRESSO-008] avaliacao-corporal-excluir",
             "classe": "GoalsSnapshotTests",
             "status": "passou",
-            "tempo": "1.219",
+            "tempo": "1.030",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "da4dea6d9",
+            "sha": "927126fc2",
             "sha_publicado": ""
           }
         ],
@@ -53526,8 +53526,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 39,
-      "sha": "da4dea6d9",
-      "data": "2026-12-20T00:47:46",
+      "sha": "927126fc2",
+      "data": "2026-12-20T01:38:58",
       "comando": "MFP_SNAPSHOT_PACKAGES='Workouts Goals' scripts/snapshots.sh /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/vigorous-ramanujan-daa554/06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/testes/app-ios__snapshots /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/vigorous-ramanujan-daa554/06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/testes/app-ios__snapshots.xml",
       "codigo_saida": 65,
       "maquina": "Darwin"
@@ -53564,12 +53564,12 @@
       "componente": "web-app",
       "nome": "ui-web",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/testes/web-app__ui-web.xml",
-      "passou": 90,
+      "passou": 91,
       "falhou": 0,
       "pulou": 0,
-      "total": 90,
-      "sha": "a23695b89",
-      "data": "2026-12-19T16:35:28",
+      "total": 91,
+      "sha": "927126fc2",
+      "data": "2026-12-20T01:24:15",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/vigorous-ramanujan-daa554/06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/testes/web-app__ui-web.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -58670,8 +58670,8 @@
       "descricao": "Circunferências completas, lado direito e esquerdo",
       "roteiro": "avaliacao-corporal-circunferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:46",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58691,8 +58691,8 @@
       "descricao": "Circunferências completas, lado direito e esquerdo",
       "roteiro": "avaliacao-corporal-circunferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:46",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58712,8 +58712,8 @@
       "descricao": "Circunferências completas, lado direito e esquerdo",
       "roteiro": "avaliacao-corporal-circunferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:46",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58733,8 +58733,8 @@
       "descricao": "Circunferências completas, lado direito e esquerdo",
       "roteiro": "avaliacao-corporal-circunferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:46",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58754,8 +58754,8 @@
       "descricao": "Circunferências completas, lado direito e esquerdo",
       "roteiro": "avaliacao-corporal-circunferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:46",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58775,8 +58775,8 @@
       "descricao": "Circunferências completas, lado direito e esquerdo",
       "roteiro": "avaliacao-corporal-circunferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:46",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58796,8 +58796,8 @@
       "descricao": "Circunferências completas, lado direito e esquerdo",
       "roteiro": "avaliacao-corporal-circunferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:46",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58817,8 +58817,8 @@
       "descricao": "Circunferências completas, lado direito e esquerdo",
       "roteiro": "avaliacao-corporal-circunferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:46",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58836,8 +58836,8 @@
       "descricao": "Confirmar antes de salvar",
       "roteiro": "avaliacao-corporal-confirmar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:46",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58855,8 +58855,8 @@
       "descricao": "Confirmar antes de salvar",
       "roteiro": "avaliacao-corporal-confirmar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:46",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58874,8 +58874,8 @@
       "descricao": "Confirmar antes de salvar",
       "roteiro": "avaliacao-corporal-confirmar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:46",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58893,8 +58893,8 @@
       "descricao": "Confirmar antes de salvar",
       "roteiro": "avaliacao-corporal-confirmar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58912,8 +58912,8 @@
       "descricao": "Confirmar antes de salvar",
       "roteiro": "avaliacao-corporal-confirmar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58931,8 +58931,8 @@
       "descricao": "Confirmar antes de salvar",
       "roteiro": "avaliacao-corporal-confirmar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58950,8 +58950,8 @@
       "descricao": "Confirmar antes de salvar",
       "roteiro": "avaliacao-corporal-confirmar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58969,8 +58969,8 @@
       "descricao": "Confirmar antes de salvar",
       "roteiro": "avaliacao-corporal-confirmar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -58991,8 +58991,8 @@
       "descricao": "Avaliação do Theo: sem gordura estimada",
       "roteiro": "avaliacao-corporal-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59013,8 +59013,8 @@
       "descricao": "Avaliação do Theo: sem gordura estimada",
       "roteiro": "avaliacao-corporal-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59035,8 +59035,8 @@
       "descricao": "Avaliação do Theo: sem gordura estimada",
       "roteiro": "avaliacao-corporal-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59057,8 +59057,8 @@
       "descricao": "Avaliação do Theo: sem gordura estimada",
       "roteiro": "avaliacao-corporal-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59079,8 +59079,8 @@
       "descricao": "Avaliação do Theo: sem gordura estimada",
       "roteiro": "avaliacao-corporal-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59101,8 +59101,8 @@
       "descricao": "Avaliação do Theo: sem gordura estimada",
       "roteiro": "avaliacao-corporal-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59123,8 +59123,8 @@
       "descricao": "Avaliação do Theo: sem gordura estimada",
       "roteiro": "avaliacao-corporal-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59145,8 +59145,8 @@
       "descricao": "Avaliação do Theo: sem gordura estimada",
       "roteiro": "avaliacao-corporal-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59166,8 +59166,8 @@
       "descricao": "3 dobras, com o “como medir” de cada uma",
       "roteiro": "avaliacao-corporal-dobras3",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59187,8 +59187,8 @@
       "descricao": "3 dobras, com o “como medir” de cada uma",
       "roteiro": "avaliacao-corporal-dobras3",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59208,8 +59208,8 @@
       "descricao": "3 dobras, com o “como medir” de cada uma",
       "roteiro": "avaliacao-corporal-dobras3",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59229,8 +59229,8 @@
       "descricao": "3 dobras, com o “como medir” de cada uma",
       "roteiro": "avaliacao-corporal-dobras3",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:47",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59250,8 +59250,8 @@
       "descricao": "3 dobras, com o “como medir” de cada uma",
       "roteiro": "avaliacao-corporal-dobras3",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:48",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59271,8 +59271,8 @@
       "descricao": "3 dobras, com o “como medir” de cada uma",
       "roteiro": "avaliacao-corporal-dobras3",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:48",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59292,8 +59292,8 @@
       "descricao": "3 dobras, com o “como medir” de cada uma",
       "roteiro": "avaliacao-corporal-dobras3",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:48",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59313,8 +59313,8 @@
       "descricao": "3 dobras, com o “como medir” de cada uma",
       "roteiro": "avaliacao-corporal-dobras3",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:48",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59334,8 +59334,8 @@
       "descricao": "Valor fora da faixa",
       "roteiro": "avaliacao-corporal-erro-faixa",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:48",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59355,8 +59355,8 @@
       "descricao": "Valor fora da faixa",
       "roteiro": "avaliacao-corporal-erro-faixa",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:48",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59376,8 +59376,8 @@
       "descricao": "Valor fora da faixa",
       "roteiro": "avaliacao-corporal-erro-faixa",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:48",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59397,8 +59397,8 @@
       "descricao": "Valor fora da faixa",
       "roteiro": "avaliacao-corporal-erro-faixa",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:48",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59418,8 +59418,8 @@
       "descricao": "Valor fora da faixa",
       "roteiro": "avaliacao-corporal-erro-faixa",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:48",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59439,8 +59439,8 @@
       "descricao": "Valor fora da faixa",
       "roteiro": "avaliacao-corporal-erro-faixa",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:48",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59460,8 +59460,8 @@
       "descricao": "Valor fora da faixa",
       "roteiro": "avaliacao-corporal-erro-faixa",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:48",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59481,8 +59481,8 @@
       "descricao": "Valor fora da faixa",
       "roteiro": "avaliacao-corporal-erro-faixa",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:48",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59500,8 +59500,8 @@
       "descricao": "Excluir a avaliação",
       "roteiro": "avaliacao-corporal-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:48",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59519,8 +59519,8 @@
       "descricao": "Excluir a avaliação",
       "roteiro": "avaliacao-corporal-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:48",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59538,8 +59538,8 @@
       "descricao": "Excluir a avaliação",
       "roteiro": "avaliacao-corporal-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:48",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59557,8 +59557,8 @@
       "descricao": "Excluir a avaliação",
       "roteiro": "avaliacao-corporal-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:49",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59576,8 +59576,8 @@
       "descricao": "Excluir a avaliação",
       "roteiro": "avaliacao-corporal-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:49",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59595,8 +59595,8 @@
       "descricao": "Excluir a avaliação",
       "roteiro": "avaliacao-corporal-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:49",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59614,8 +59614,8 @@
       "descricao": "Excluir a avaliação",
       "roteiro": "avaliacao-corporal-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:49",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59633,8 +59633,8 @@
       "descricao": "Excluir a avaliação",
       "roteiro": "avaliacao-corporal-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:49",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59654,8 +59654,8 @@
       "descricao": "Sem sexo e idade no perfil: perguntar só para o cálculo",
       "roteiro": "avaliacao-corporal-perfil",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:49",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59675,8 +59675,8 @@
       "descricao": "Sem sexo e idade no perfil: perguntar só para o cálculo",
       "roteiro": "avaliacao-corporal-perfil",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:49",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59696,8 +59696,8 @@
       "descricao": "Sem sexo e idade no perfil: perguntar só para o cálculo",
       "roteiro": "avaliacao-corporal-perfil",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:49",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59717,8 +59717,8 @@
       "descricao": "Sem sexo e idade no perfil: perguntar só para o cálculo",
       "roteiro": "avaliacao-corporal-perfil",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:49",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:38:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59738,8 +59738,8 @@
       "descricao": "Sem sexo e idade no perfil: perguntar só para o cálculo",
       "roteiro": "avaliacao-corporal-perfil",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:49",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59759,8 +59759,8 @@
       "descricao": "Sem sexo e idade no perfil: perguntar só para o cálculo",
       "roteiro": "avaliacao-corporal-perfil",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:49",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59780,8 +59780,8 @@
       "descricao": "Sem sexo e idade no perfil: perguntar só para o cálculo",
       "roteiro": "avaliacao-corporal-perfil",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:49",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59801,8 +59801,8 @@
       "descricao": "Sem sexo e idade no perfil: perguntar só para o cálculo",
       "roteiro": "avaliacao-corporal-perfil",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:49",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59820,8 +59820,8 @@
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:50",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59839,8 +59839,8 @@
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:50",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59858,8 +59858,8 @@
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:50",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59877,8 +59877,8 @@
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:50",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59896,8 +59896,8 @@
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:50",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59915,8 +59915,8 @@
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:50",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59934,8 +59934,8 @@
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:50",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59953,8 +59953,8 @@
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:50",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59975,8 +59975,8 @@
       "descricao": "Salvo: gordura estimada e registros",
       "roteiro": "avaliacao-corporal-resultado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:50",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -59997,8 +59997,8 @@
       "descricao": "Salvo: gordura estimada e registros",
       "roteiro": "avaliacao-corporal-resultado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:50",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -60019,8 +60019,8 @@
       "descricao": "Salvo: gordura estimada e registros",
       "roteiro": "avaliacao-corporal-resultado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:50",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -60041,8 +60041,8 @@
       "descricao": "Salvo: gordura estimada e registros",
       "roteiro": "avaliacao-corporal-resultado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:50",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -60063,8 +60063,8 @@
       "descricao": "Salvo: gordura estimada e registros",
       "roteiro": "avaliacao-corporal-resultado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:50",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -60085,8 +60085,8 @@
       "descricao": "Salvo: gordura estimada e registros",
       "roteiro": "avaliacao-corporal-resultado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:50",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -60107,8 +60107,8 @@
       "descricao": "Salvo: gordura estimada e registros",
       "roteiro": "avaliacao-corporal-resultado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:51",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -60129,8 +60129,8 @@
       "descricao": "Salvo: gordura estimada e registros",
       "roteiro": "avaliacao-corporal-resultado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:51",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64115,8 +64115,8 @@
       "descricao": "Ações do objetivo",
       "roteiro": "objetivos-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:51",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64134,8 +64134,8 @@
       "descricao": "Ações do objetivo",
       "roteiro": "objetivos-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:51",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64153,8 +64153,8 @@
       "descricao": "Ações do objetivo",
       "roteiro": "objetivos-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:51",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64172,8 +64172,8 @@
       "descricao": "Ações do objetivo",
       "roteiro": "objetivos-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:51",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64191,8 +64191,8 @@
       "descricao": "Ações do objetivo",
       "roteiro": "objetivos-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:51",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64210,8 +64210,8 @@
       "descricao": "Ações do objetivo",
       "roteiro": "objetivos-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:51",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64229,8 +64229,8 @@
       "descricao": "Ações do objetivo",
       "roteiro": "objetivos-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:51",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64248,8 +64248,8 @@
       "descricao": "Ações do objetivo",
       "roteiro": "objetivos-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:51",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64271,8 +64271,8 @@
       "descricao": "Alvo atingido: oferecer concluir",
       "roteiro": "objetivos-alvo-atingido",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:51",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64294,8 +64294,8 @@
       "descricao": "Alvo atingido: oferecer concluir",
       "roteiro": "objetivos-alvo-atingido",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:51",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64317,8 +64317,8 @@
       "descricao": "Alvo atingido: oferecer concluir",
       "roteiro": "objetivos-alvo-atingido",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:51",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64340,8 +64340,8 @@
       "descricao": "Alvo atingido: oferecer concluir",
       "roteiro": "objetivos-alvo-atingido",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:51",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64363,8 +64363,8 @@
       "descricao": "Alvo atingido: oferecer concluir",
       "roteiro": "objetivos-alvo-atingido",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:51",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64386,8 +64386,8 @@
       "descricao": "Alvo atingido: oferecer concluir",
       "roteiro": "objetivos-alvo-atingido",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:52",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64409,8 +64409,8 @@
       "descricao": "Alvo atingido: oferecer concluir",
       "roteiro": "objetivos-alvo-atingido",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:52",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64432,8 +64432,8 @@
       "descricao": "Alvo atingido: oferecer concluir",
       "roteiro": "objetivos-alvo-atingido",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:52",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64454,8 +64454,8 @@
       "descricao": "Arquivados",
       "roteiro": "objetivos-arquivados",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:52",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64476,8 +64476,8 @@
       "descricao": "Arquivados",
       "roteiro": "objetivos-arquivados",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:52",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64498,8 +64498,8 @@
       "descricao": "Arquivados",
       "roteiro": "objetivos-arquivados",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:52",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64520,8 +64520,8 @@
       "descricao": "Arquivados",
       "roteiro": "objetivos-arquivados",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:52",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64542,8 +64542,8 @@
       "descricao": "Arquivados",
       "roteiro": "objetivos-arquivados",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:52",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64564,8 +64564,8 @@
       "descricao": "Arquivados",
       "roteiro": "objetivos-arquivados",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:52",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64586,8 +64586,8 @@
       "descricao": "Arquivados",
       "roteiro": "objetivos-arquivados",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:52",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64608,8 +64608,8 @@
       "descricao": "Arquivados",
       "roteiro": "objetivos-arquivados",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:52",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64629,8 +64629,8 @@
       "descricao": "Aviso antes do primeiro objetivo do dependente",
       "roteiro": "objetivos-aviso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:52",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64650,8 +64650,8 @@
       "descricao": "Aviso antes do primeiro objetivo do dependente",
       "roteiro": "objetivos-aviso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:52",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64671,8 +64671,8 @@
       "descricao": "Aviso antes do primeiro objetivo do dependente",
       "roteiro": "objetivos-aviso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:52",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64692,8 +64692,8 @@
       "descricao": "Aviso antes do primeiro objetivo do dependente",
       "roteiro": "objetivos-aviso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:53",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64713,8 +64713,8 @@
       "descricao": "Aviso antes do primeiro objetivo do dependente",
       "roteiro": "objetivos-aviso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:53",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64734,8 +64734,8 @@
       "descricao": "Aviso antes do primeiro objetivo do dependente",
       "roteiro": "objetivos-aviso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:53",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64755,8 +64755,8 @@
       "descricao": "Aviso antes do primeiro objetivo do dependente",
       "roteiro": "objetivos-aviso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:53",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64776,8 +64776,8 @@
       "descricao": "Aviso antes do primeiro objetivo do dependente",
       "roteiro": "objetivos-aviso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:53",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64796,8 +64796,8 @@
       "descricao": "Concluídos",
       "roteiro": "objetivos-concluidos",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:53",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64816,8 +64816,8 @@
       "descricao": "Concluídos",
       "roteiro": "objetivos-concluidos",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:53",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64836,8 +64836,8 @@
       "descricao": "Concluídos",
       "roteiro": "objetivos-concluidos",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:53",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64856,8 +64856,8 @@
       "descricao": "Concluídos",
       "roteiro": "objetivos-concluidos",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:53",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64876,8 +64876,8 @@
       "descricao": "Concluídos",
       "roteiro": "objetivos-concluidos",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:53",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64896,8 +64896,8 @@
       "descricao": "Concluídos",
       "roteiro": "objetivos-concluidos",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:53",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64916,8 +64916,8 @@
       "descricao": "Concluídos",
       "roteiro": "objetivos-concluidos",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:53",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64936,8 +64936,8 @@
       "descricao": "Concluídos",
       "roteiro": "objetivos-concluidos",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:53",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64957,8 +64957,8 @@
       "descricao": "Objetivo criado",
       "roteiro": "objetivos-criado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:53",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64978,8 +64978,8 @@
       "descricao": "Objetivo criado",
       "roteiro": "objetivos-criado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:53",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64999,8 +64999,8 @@
       "descricao": "Objetivo criado",
       "roteiro": "objetivos-criado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65020,8 +65020,8 @@
       "descricao": "Objetivo criado",
       "roteiro": "objetivos-criado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65041,8 +65041,8 @@
       "descricao": "Objetivo criado",
       "roteiro": "objetivos-criado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65062,8 +65062,8 @@
       "descricao": "Objetivo criado",
       "roteiro": "objetivos-criado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65083,8 +65083,8 @@
       "descricao": "Objetivo criado",
       "roteiro": "objetivos-criado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65104,8 +65104,8 @@
       "descricao": "Objetivo criado",
       "roteiro": "objetivos-criado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65125,8 +65125,8 @@
       "descricao": "Criar: medida da lista",
       "roteiro": "objetivos-criar-medida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65146,8 +65146,8 @@
       "descricao": "Criar: medida da lista",
       "roteiro": "objetivos-criar-medida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65167,8 +65167,8 @@
       "descricao": "Criar: medida da lista",
       "roteiro": "objetivos-criar-medida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65188,8 +65188,8 @@
       "descricao": "Criar: medida da lista",
       "roteiro": "objetivos-criar-medida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65209,8 +65209,8 @@
       "descricao": "Criar: medida da lista",
       "roteiro": "objetivos-criar-medida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65230,8 +65230,8 @@
       "descricao": "Criar: medida da lista",
       "roteiro": "objetivos-criar-medida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65251,8 +65251,8 @@
       "descricao": "Criar: medida da lista",
       "roteiro": "objetivos-criar-medida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65272,8 +65272,8 @@
       "descricao": "Criar: medida da lista",
       "roteiro": "objetivos-criar-medida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65293,8 +65293,8 @@
       "descricao": "Criar: tipo",
       "roteiro": "objetivos-criar-tipo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65314,8 +65314,8 @@
       "descricao": "Criar: tipo",
       "roteiro": "objetivos-criar-tipo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:54",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65335,8 +65335,8 @@
       "descricao": "Criar: tipo",
       "roteiro": "objetivos-criar-tipo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:55",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65356,8 +65356,8 @@
       "descricao": "Criar: tipo",
       "roteiro": "objetivos-criar-tipo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:55",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65377,8 +65377,8 @@
       "descricao": "Criar: tipo",
       "roteiro": "objetivos-criar-tipo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:55",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65398,8 +65398,8 @@
       "descricao": "Criar: tipo",
       "roteiro": "objetivos-criar-tipo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:55",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65419,8 +65419,8 @@
       "descricao": "Criar: tipo",
       "roteiro": "objetivos-criar-tipo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:55",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65440,8 +65440,8 @@
       "descricao": "Criar: tipo",
       "roteiro": "objetivos-criar-tipo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:55",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65463,8 +65463,8 @@
       "descricao": "Criar: partida, alvo, prazo e nome",
       "roteiro": "objetivos-criar-valores",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:55",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65486,8 +65486,8 @@
       "descricao": "Criar: partida, alvo, prazo e nome",
       "roteiro": "objetivos-criar-valores",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:55",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65509,8 +65509,8 @@
       "descricao": "Criar: partida, alvo, prazo e nome",
       "roteiro": "objetivos-criar-valores",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:55",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65532,8 +65532,8 @@
       "descricao": "Criar: partida, alvo, prazo e nome",
       "roteiro": "objetivos-criar-valores",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:55",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65555,8 +65555,8 @@
       "descricao": "Criar: partida, alvo, prazo e nome",
       "roteiro": "objetivos-criar-valores",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:55",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65578,8 +65578,8 @@
       "descricao": "Criar: partida, alvo, prazo e nome",
       "roteiro": "objetivos-criar-valores",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:55",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65601,8 +65601,8 @@
       "descricao": "Criar: partida, alvo, prazo e nome",
       "roteiro": "objetivos-criar-valores",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:55",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65624,8 +65624,8 @@
       "descricao": "Criar: partida, alvo, prazo e nome",
       "roteiro": "objetivos-criar-valores",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:55",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65645,8 +65645,8 @@
       "descricao": "Objetivos do Theo",
       "roteiro": "objetivos-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:55",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65666,8 +65666,8 @@
       "descricao": "Objetivos do Theo",
       "roteiro": "objetivos-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65687,8 +65687,8 @@
       "descricao": "Objetivos do Theo",
       "roteiro": "objetivos-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65708,8 +65708,8 @@
       "descricao": "Objetivos do Theo",
       "roteiro": "objetivos-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65729,8 +65729,8 @@
       "descricao": "Objetivos do Theo",
       "roteiro": "objetivos-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65750,8 +65750,8 @@
       "descricao": "Objetivos do Theo",
       "roteiro": "objetivos-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65771,8 +65771,8 @@
       "descricao": "Objetivos do Theo",
       "roteiro": "objetivos-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65792,8 +65792,8 @@
       "descricao": "Objetivos do Theo",
       "roteiro": "objetivos-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65814,8 +65814,8 @@
       "descricao": "Editar nome, alvo ou prazo",
       "roteiro": "objetivos-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65836,8 +65836,8 @@
       "descricao": "Editar nome, alvo ou prazo",
       "roteiro": "objetivos-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65858,8 +65858,8 @@
       "descricao": "Editar nome, alvo ou prazo",
       "roteiro": "objetivos-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65880,8 +65880,8 @@
       "descricao": "Editar nome, alvo ou prazo",
       "roteiro": "objetivos-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65902,8 +65902,8 @@
       "descricao": "Editar nome, alvo ou prazo",
       "roteiro": "objetivos-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65924,8 +65924,8 @@
       "descricao": "Editar nome, alvo ou prazo",
       "roteiro": "objetivos-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65946,8 +65946,8 @@
       "descricao": "Editar nome, alvo ou prazo",
       "roteiro": "objetivos-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65968,8 +65968,8 @@
       "descricao": "Editar nome, alvo ou prazo",
       "roteiro": "objetivos-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -65989,8 +65989,8 @@
       "descricao": "Excluir com outros registros: confirmação reforçada",
       "roteiro": "objetivos-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66010,8 +66010,8 @@
       "descricao": "Excluir com outros registros: confirmação reforçada",
       "roteiro": "objetivos-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66031,8 +66031,8 @@
       "descricao": "Excluir com outros registros: confirmação reforçada",
       "roteiro": "objetivos-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:56",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66052,8 +66052,8 @@
       "descricao": "Excluir com outros registros: confirmação reforçada",
       "roteiro": "objetivos-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:57",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66073,8 +66073,8 @@
       "descricao": "Excluir com outros registros: confirmação reforçada",
       "roteiro": "objetivos-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:57",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66094,8 +66094,8 @@
       "descricao": "Excluir com outros registros: confirmação reforçada",
       "roteiro": "objetivos-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:57",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66115,8 +66115,8 @@
       "descricao": "Excluir com outros registros: confirmação reforçada",
       "roteiro": "objetivos-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:57",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66136,8 +66136,8 @@
       "descricao": "Excluir com outros registros: confirmação reforçada",
       "roteiro": "objetivos-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:57",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66157,8 +66157,8 @@
       "descricao": "Excluir só com o registro de partida: confirmação simples",
       "roteiro": "objetivos-excluir-simples",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:57",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66178,8 +66178,8 @@
       "descricao": "Excluir só com o registro de partida: confirmação simples",
       "roteiro": "objetivos-excluir-simples",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:57",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66199,8 +66199,8 @@
       "descricao": "Excluir só com o registro de partida: confirmação simples",
       "roteiro": "objetivos-excluir-simples",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:57",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66220,8 +66220,8 @@
       "descricao": "Excluir só com o registro de partida: confirmação simples",
       "roteiro": "objetivos-excluir-simples",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:57",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66241,8 +66241,8 @@
       "descricao": "Excluir só com o registro de partida: confirmação simples",
       "roteiro": "objetivos-excluir-simples",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:57",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66262,8 +66262,8 @@
       "descricao": "Excluir só com o registro de partida: confirmação simples",
       "roteiro": "objetivos-excluir-simples",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:57",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66283,8 +66283,8 @@
       "descricao": "Excluir só com o registro de partida: confirmação simples",
       "roteiro": "objetivos-excluir-simples",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:57",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66304,8 +66304,8 @@
       "descricao": "Excluir só com o registro de partida: confirmação simples",
       "roteiro": "objetivos-excluir-simples",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:57",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66325,8 +66325,8 @@
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:57",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66346,8 +66346,8 @@
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:58",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66367,8 +66367,8 @@
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:58",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66388,8 +66388,8 @@
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:58",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66409,8 +66409,8 @@
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:58",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66430,8 +66430,8 @@
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:58",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66451,8 +66451,8 @@
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:58",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66472,8 +66472,8 @@
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:58",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66493,8 +66493,8 @@
       "descricao": "Sem objetivos",
       "roteiro": "objetivos-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:58",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66514,8 +66514,8 @@
       "descricao": "Sem objetivos",
       "roteiro": "objetivos-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:58",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66535,8 +66535,8 @@
       "descricao": "Sem objetivos",
       "roteiro": "objetivos-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:58",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66556,8 +66556,8 @@
       "descricao": "Sem objetivos",
       "roteiro": "objetivos-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:58",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66577,8 +66577,8 @@
       "descricao": "Sem objetivos",
       "roteiro": "objetivos-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:58",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66598,8 +66598,8 @@
       "descricao": "Sem objetivos",
       "roteiro": "objetivos-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:58",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66619,8 +66619,8 @@
       "descricao": "Sem objetivos",
       "roteiro": "objetivos-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:58",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66640,8 +66640,8 @@
       "descricao": "Sem objetivos",
       "roteiro": "objetivos-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:58",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66659,8 +66659,8 @@
       "descricao": "Responsável: ações do objetivo do Theo",
       "roteiro": "progresso-acoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66678,8 +66678,8 @@
       "descricao": "Responsável: ações do objetivo do Theo",
       "roteiro": "progresso-acoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66697,8 +66697,8 @@
       "descricao": "Responsável: ações do objetivo do Theo",
       "roteiro": "progresso-acoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66716,8 +66716,8 @@
       "descricao": "Responsável: ações do objetivo do Theo",
       "roteiro": "progresso-acoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66735,8 +66735,8 @@
       "descricao": "Responsável: ações do objetivo do Theo",
       "roteiro": "progresso-acoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66754,8 +66754,8 @@
       "descricao": "Responsável: ações do objetivo do Theo",
       "roteiro": "progresso-acoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66773,8 +66773,8 @@
       "descricao": "Responsável: ações do objetivo do Theo",
       "roteiro": "progresso-acoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66792,8 +66792,8 @@
       "descricao": "Responsável: ações do objetivo do Theo",
       "roteiro": "progresso-acoes-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66813,8 +66813,8 @@
       "descricao": "Responsável registra pelo Theo",
       "roteiro": "progresso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66834,8 +66834,8 @@
       "descricao": "Responsável registra pelo Theo",
       "roteiro": "progresso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66855,8 +66855,8 @@
       "descricao": "Theo, com conta, vê o próprio progresso",
       "roteiro": "progresso-dependente-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66876,8 +66876,8 @@
       "descricao": "Theo, com conta, vê o próprio progresso",
       "roteiro": "progresso-dependente-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66897,8 +66897,8 @@
       "descricao": "Theo, com conta, vê o próprio progresso",
       "roteiro": "progresso-dependente-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66918,8 +66918,8 @@
       "descricao": "Theo, com conta, vê o próprio progresso",
       "roteiro": "progresso-dependente-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66939,8 +66939,8 @@
       "descricao": "Theo, com conta, vê o próprio progresso",
       "roteiro": "progresso-dependente-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66960,8 +66960,8 @@
       "descricao": "Theo, com conta, vê o próprio progresso",
       "roteiro": "progresso-dependente-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -66981,8 +66981,8 @@
       "descricao": "Theo, com conta, vê o próprio progresso",
       "roteiro": "progresso-dependente-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67002,8 +67002,8 @@
       "descricao": "Theo, com conta, vê o próprio progresso",
       "roteiro": "progresso-dependente-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67023,8 +67023,8 @@
       "descricao": "Responsável registra pelo Theo",
       "roteiro": "progresso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67044,8 +67044,8 @@
       "descricao": "Responsável registra pelo Theo",
       "roteiro": "progresso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67065,8 +67065,8 @@
       "descricao": "Responsável registra pelo Theo",
       "roteiro": "progresso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67086,8 +67086,8 @@
       "descricao": "Responsável registra pelo Theo",
       "roteiro": "progresso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:47:59",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67107,8 +67107,8 @@
       "descricao": "Responsável registra pelo Theo",
       "roteiro": "progresso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67128,8 +67128,8 @@
       "descricao": "Responsável registra pelo Theo",
       "roteiro": "progresso-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67150,8 +67150,8 @@
       "descricao": "Registrar: valor e data inválidos",
       "roteiro": "progresso-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67172,8 +67172,8 @@
       "descricao": "Registrar: valor e data inválidos",
       "roteiro": "progresso-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67194,8 +67194,8 @@
       "descricao": "Registrar: valor e data inválidos",
       "roteiro": "progresso-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67216,8 +67216,8 @@
       "descricao": "Registrar: valor e data inválidos",
       "roteiro": "progresso-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67238,8 +67238,8 @@
       "descricao": "Registrar: valor e data inválidos",
       "roteiro": "progresso-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67260,8 +67260,8 @@
       "descricao": "Registrar: valor e data inválidos",
       "roteiro": "progresso-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67282,8 +67282,8 @@
       "descricao": "Registrar: valor e data inválidos",
       "roteiro": "progresso-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67304,8 +67304,8 @@
       "descricao": "Registrar: valor e data inválidos",
       "roteiro": "progresso-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67325,8 +67325,8 @@
       "descricao": "Excluir registro",
       "roteiro": "progresso-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67346,8 +67346,8 @@
       "descricao": "Excluir registro",
       "roteiro": "progresso-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67367,8 +67367,8 @@
       "descricao": "Excluir registro",
       "roteiro": "progresso-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67388,8 +67388,8 @@
       "descricao": "Excluir registro",
       "roteiro": "progresso-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67409,8 +67409,8 @@
       "descricao": "Excluir registro",
       "roteiro": "progresso-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67430,8 +67430,8 @@
       "descricao": "Excluir registro",
       "roteiro": "progresso-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67451,8 +67451,8 @@
       "descricao": "Excluir registro",
       "roteiro": "progresso-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67472,8 +67472,8 @@
       "descricao": "Excluir registro",
       "roteiro": "progresso-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67492,8 +67492,8 @@
       "descricao": "Gráfico: ponto em foco",
       "roteiro": "progresso-foco",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67512,8 +67512,8 @@
       "descricao": "Gráfico: ponto em foco",
       "roteiro": "progresso-foco",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67532,8 +67532,8 @@
       "descricao": "Gráfico: ponto em foco",
       "roteiro": "progresso-foco",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67552,8 +67552,8 @@
       "descricao": "Gráfico: ponto em foco",
       "roteiro": "progresso-foco",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67572,8 +67572,8 @@
       "descricao": "Gráfico: ponto em foco",
       "roteiro": "progresso-foco",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67592,8 +67592,8 @@
       "descricao": "Gráfico: ponto em foco",
       "roteiro": "progresso-foco",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67612,8 +67612,8 @@
       "descricao": "Gráfico: ponto em foco",
       "roteiro": "progresso-foco",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67632,8 +67632,8 @@
       "descricao": "Gráfico: ponto em foco",
       "roteiro": "progresso-foco",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67652,8 +67652,8 @@
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67672,8 +67672,8 @@
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67692,8 +67692,8 @@
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67712,8 +67712,8 @@
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:00",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67732,8 +67732,8 @@
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67752,8 +67752,8 @@
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67772,8 +67772,8 @@
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67792,8 +67792,8 @@
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67817,8 +67817,8 @@
       "descricao": "Andamento do objetivo, gráfico e registros",
       "roteiro": "progresso-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67842,8 +67842,8 @@
       "descricao": "Andamento do objetivo, gráfico e registros",
       "roteiro": "progresso-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67867,8 +67867,8 @@
       "descricao": "Andamento do objetivo, gráfico e registros",
       "roteiro": "progresso-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67892,8 +67892,8 @@
       "descricao": "Andamento do objetivo, gráfico e registros",
       "roteiro": "progresso-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67917,8 +67917,8 @@
       "descricao": "Andamento do objetivo, gráfico e registros",
       "roteiro": "progresso-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67942,8 +67942,8 @@
       "descricao": "Andamento do objetivo, gráfico e registros",
       "roteiro": "progresso-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67967,8 +67967,8 @@
       "descricao": "Andamento do objetivo, gráfico e registros",
       "roteiro": "progresso-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -67992,8 +67992,8 @@
       "descricao": "Andamento do objetivo, gráfico e registros",
       "roteiro": "progresso-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68014,8 +68014,8 @@
       "descricao": "Registro de partida: corrigir, não excluir",
       "roteiro": "progresso-partida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68036,8 +68036,8 @@
       "descricao": "Registro de partida: corrigir, não excluir",
       "roteiro": "progresso-partida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68058,8 +68058,8 @@
       "descricao": "Registro de partida: corrigir, não excluir",
       "roteiro": "progresso-partida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68080,8 +68080,8 @@
       "descricao": "Registro de partida: corrigir, não excluir",
       "roteiro": "progresso-partida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68102,8 +68102,8 @@
       "descricao": "Registro de partida: corrigir, não excluir",
       "roteiro": "progresso-partida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68124,8 +68124,8 @@
       "descricao": "Registro de partida: corrigir, não excluir",
       "roteiro": "progresso-partida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68146,8 +68146,8 @@
       "descricao": "Registro de partida: corrigir, não excluir",
       "roteiro": "progresso-partida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68168,8 +68168,8 @@
       "descricao": "Registro de partida: corrigir, não excluir",
       "roteiro": "progresso-partida",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68189,8 +68189,8 @@
       "descricao": "Registrado: andamento recalculado",
       "roteiro": "progresso-registrado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68210,8 +68210,8 @@
       "descricao": "Registrado: andamento recalculado",
       "roteiro": "progresso-registrado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68231,8 +68231,8 @@
       "descricao": "Registrado: andamento recalculado",
       "roteiro": "progresso-registrado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68252,8 +68252,8 @@
       "descricao": "Registrado: andamento recalculado",
       "roteiro": "progresso-registrado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68273,8 +68273,8 @@
       "descricao": "Registrado: andamento recalculado",
       "roteiro": "progresso-registrado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68294,8 +68294,8 @@
       "descricao": "Registrado: andamento recalculado",
       "roteiro": "progresso-registrado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:01",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68315,8 +68315,8 @@
       "descricao": "Registrado: andamento recalculado",
       "roteiro": "progresso-registrado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68336,8 +68336,8 @@
       "descricao": "Registrado: andamento recalculado",
       "roteiro": "progresso-registrado",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68355,8 +68355,8 @@
       "descricao": "Registrar peso",
       "roteiro": "progresso-registrar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68374,8 +68374,8 @@
       "descricao": "Registrar peso",
       "roteiro": "progresso-registrar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68393,8 +68393,8 @@
       "descricao": "Registrar peso",
       "roteiro": "progresso-registrar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68412,8 +68412,8 @@
       "descricao": "Registrar peso",
       "roteiro": "progresso-registrar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68431,8 +68431,8 @@
       "descricao": "Registrar peso",
       "roteiro": "progresso-registrar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68450,8 +68450,8 @@
       "descricao": "Registrar peso",
       "roteiro": "progresso-registrar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68469,8 +68469,8 @@
       "descricao": "Registrar peso",
       "roteiro": "progresso-registrar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68488,8 +68488,8 @@
       "descricao": "Registrar peso",
       "roteiro": "progresso-registrar",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68509,8 +68509,8 @@
       "descricao": "Corrigir um registro",
       "roteiro": "progresso-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68530,8 +68530,8 @@
       "descricao": "Corrigir um registro",
       "roteiro": "progresso-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68551,8 +68551,8 @@
       "descricao": "Corrigir um registro",
       "roteiro": "progresso-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68572,8 +68572,8 @@
       "descricao": "Corrigir um registro",
       "roteiro": "progresso-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68593,8 +68593,8 @@
       "descricao": "Corrigir um registro",
       "roteiro": "progresso-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68614,8 +68614,8 @@
       "descricao": "Corrigir um registro",
       "roteiro": "progresso-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68635,8 +68635,8 @@
       "descricao": "Corrigir um registro",
       "roteiro": "progresso-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68656,8 +68656,8 @@
       "descricao": "Corrigir um registro",
       "roteiro": "progresso-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68677,8 +68677,8 @@
       "descricao": "Medida sem objetivo: sugerir criar",
       "roteiro": "progresso-sem-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68698,8 +68698,8 @@
       "descricao": "Medida sem objetivo: sugerir criar",
       "roteiro": "progresso-sem-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68719,8 +68719,8 @@
       "descricao": "Medida sem objetivo: sugerir criar",
       "roteiro": "progresso-sem-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68740,8 +68740,8 @@
       "descricao": "Medida sem objetivo: sugerir criar",
       "roteiro": "progresso-sem-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68761,8 +68761,8 @@
       "descricao": "Medida sem objetivo: sugerir criar",
       "roteiro": "progresso-sem-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68782,8 +68782,8 @@
       "descricao": "Medida sem objetivo: sugerir criar",
       "roteiro": "progresso-sem-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68803,8 +68803,8 @@
       "descricao": "Medida sem objetivo: sugerir criar",
       "roteiro": "progresso-sem-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68824,8 +68824,8 @@
       "descricao": "Medida sem objetivo: sugerir criar",
       "roteiro": "progresso-sem-objetivo",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68844,8 +68844,8 @@
       "descricao": "Gráfico como tabela",
       "roteiro": "progresso-tabela",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68864,8 +68864,8 @@
       "descricao": "Gráfico como tabela",
       "roteiro": "progresso-tabela",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:02",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68884,8 +68884,8 @@
       "descricao": "Gráfico como tabela",
       "roteiro": "progresso-tabela",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:03",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68904,8 +68904,8 @@
       "descricao": "Gráfico como tabela",
       "roteiro": "progresso-tabela",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:03",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68924,8 +68924,8 @@
       "descricao": "Gráfico como tabela",
       "roteiro": "progresso-tabela",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:03",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68944,8 +68944,8 @@
       "descricao": "Gráfico como tabela",
       "roteiro": "progresso-tabela",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:03",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68964,8 +68964,8 @@
       "descricao": "Gráfico como tabela",
       "roteiro": "progresso-tabela",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:03",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -68984,8 +68984,8 @@
       "descricao": "Gráfico como tabela",
       "roteiro": "progresso-tabela",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:03",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -69005,8 +69005,8 @@
       "descricao": "Só o valor de partida: um ponto no gráfico",
       "roteiro": "progresso-um-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:03",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -69026,8 +69026,8 @@
       "descricao": "Só o valor de partida: um ponto no gráfico",
       "roteiro": "progresso-um-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:03",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -69047,8 +69047,8 @@
       "descricao": "Só o valor de partida: um ponto no gráfico",
       "roteiro": "progresso-um-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:03",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -69068,8 +69068,8 @@
       "descricao": "Só o valor de partida: um ponto no gráfico",
       "roteiro": "progresso-um-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:03",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -69089,8 +69089,8 @@
       "descricao": "Só o valor de partida: um ponto no gráfico",
       "roteiro": "progresso-um-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:03",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -69110,8 +69110,8 @@
       "descricao": "Só o valor de partida: um ponto no gráfico",
       "roteiro": "progresso-um-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:03",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -69131,8 +69131,8 @@
       "descricao": "Só o valor de partida: um ponto no gráfico",
       "roteiro": "progresso-um-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:03",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -69152,8 +69152,8 @@
       "descricao": "Só o valor de partida: um ponto no gráfico",
       "roteiro": "progresso-um-registro",
       "dados": "app com adaptadores simulados",
-      "sha": "da4dea6d9",
-      "capturado_em": "2026-12-20T00:48:03",
+      "sha": "927126fc2",
+      "capturado_em": "2026-12-20T01:39:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -106810,31 +106810,31 @@
       "id": "03/exercicios",
       "completos": 0,
       "total": 7,
-      "faltam": 197
+      "faltam": 195
     },
     {
       "id": "03/treinos",
       "completos": 0,
       "total": 19,
-      "faltam": 534
+      "faltam": 532
     },
     {
       "id": "03/execucao-de-treino",
       "completos": 0,
       "total": 13,
-      "faltam": 469
+      "faltam": 467
     },
     {
       "id": "03/objetivos",
       "completos": 0,
       "total": 7,
-      "faltam": 138
+      "faltam": 136
     },
     {
       "id": "03/progresso",
       "completos": 0,
       "total": 8,
-      "faltam": 195
+      "faltam": 193
     }
   ]
 }
