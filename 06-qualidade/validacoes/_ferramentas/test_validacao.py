@@ -122,5 +122,42 @@ class RevalidarPorComponenteTest(unittest.TestCase):
             self.revalidar(componentes="and")
 
 
+class RfsMudadosNoPrTest(unittest.TestCase):
+    """DEC-933: só o RF que o PR muda fica estrito; a pendência antiga dos outros continua aviso."""
+
+    HIST = "01-requisitos-funcionais/06-x/capacidades/c/historias-de-usuario/README.md"
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(self.tmp))
+        p = Path(self.tmp, self.HIST)
+        p.parent.mkdir(parents=True)
+        p.write_text("# historias\n\n### RF-X-A-001 — Um\n\nCenário: a\n\n### RF-X-A-002 — Dois\n\nCenário: b\n", encoding="utf-8")
+        self.rr = SimpleNamespace(PASTA_RF="01-requisitos-funcionais")
+
+    def mudados(self, diff):
+        saida = SimpleNamespace(stdout=diff)
+        with mock.patch.object(val, "R", self.tmp), mock.patch.object(val, "rr", self.rr), \
+                mock.patch.object(val.subprocess, "run", return_value=saida):
+            return val.rfs_mudados("origin/main")
+
+    def test_linha_mudada_na_secao_marca_so_aquele_rf(self):
+        diff = f"--- a/{self.HIST}\n+++ b/{self.HIST}\n@@ -9 +9 @@\n-Cenário: x\n+Cenário: b\n"
+        self.assertEqual(self.mudados(diff), {"RF-X-A-002"})
+
+    def test_regra_e_registro_mudados_marcam_os_rfs_citados(self):
+        regras = "01-requisitos-funcionais/06-x/capacidades/c/regras-de-negocio/README.md"
+        diff = (f"--- a/{regras}\n+++ b/{regras}\n@@ -5 +5 @@\n-| RN-X-A-001 | velha | pedido | RF-X-A-001 |\n"
+                "+| RN-X-A-001 | nova | pedido | RF-X-A-001 |\n"
+                "--- a/06-qualidade/validacoes/06-x/c/RF-X-B-003.md\n+++ b/06-qualidade/validacoes/06-x/c/RF-X-B-003.md\n@@ -1 +1 @@\n-a\n+b\n")
+        self.assertEqual(self.mudados(diff), {"RF-X-A-001", "RF-X-B-003"})
+
+    def test_titulo_do_modulo_e_indice_gerado_nao_marcam_rf(self):
+        indice = "06-qualidade/validacoes/06-x/README.md"
+        diff = (f"--- a/{self.HIST}\n+++ b/{self.HIST}\n@@ -1 +1 @@\n-# h\n+# historias\n"
+                f"--- a/{indice}\n+++ b/{indice}\n@@ -3 +3 @@\n-| RF-X-A-001 | NI |\n+| RF-X-A-001 | AUT |\n")
+        self.assertEqual(self.mudados(diff), set())
+
+
 if __name__ == "__main__":
     unittest.main()

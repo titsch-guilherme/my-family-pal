@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0   # the strict validation check compares the PR with its base (DEC-933)
       - name: Conflict markers
         run: python3 -I 07-devops/ci-cd/_ferramentas/verificar_merge.py marcadores
       - name: Text catalog (generated files match the catalog)
@@ -37,7 +39,7 @@ jobs:
       - name: Validation records
         if: always()
         run: |
-          python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar
+          python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar ${{ github.event_name == 'pull_request' && format('--estrito-no-pr origin/{0}', github.base_ref) || '' }}
           python3 -I 06-qualidade/validacoes/_ferramentas/test_validacao.py
       - name: Navigation map (matches the approved flows and screens)
         if: always()
