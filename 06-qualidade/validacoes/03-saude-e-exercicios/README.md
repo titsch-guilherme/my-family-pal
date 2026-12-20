@@ -87,6 +87,6 @@ Registros: 51 de 54 RFs; a revalidar: 46.
 | RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | automatizado ⚠ revalidar (9 artefato(s)) | 13/13 | E13 2026-12-19 `9af3705` Local macOS: Gradle JVM (Android, 753 testes) e Vitest (web-app: treinos 248, objetivos 105, ui-web 90): passou | [RF-SAU-TREINO-014.md](treinos/RF-SAU-TREINO-014.md) |
 | RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | automatizado ⚠ revalidar (9 artefato(s)) | 10/10 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-015.md](treinos/RF-SAU-TREINO-015.md) |
 | RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | automatizado ⚠ revalidar (6 artefato(s)) | 21/21 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-TREINO-016.md](treinos/RF-SAU-TREINO-016.md) |
-| RF-SAU-TREINO-017 | Tirar um treino do plano de treino | em andamento | 4/4 | E1 2026-12-19 `957dba2` Local (Vitest): passou | [RF-SAU-TREINO-017.md](treinos/RF-SAU-TREINO-017.md) |
-| RF-SAU-TREINO-018 | Planos de treino da família: arquivar, escolher e excluir | em andamento | 8/8 | E1 2026-12-19 `957dba2` Local (Vitest): passou | [RF-SAU-TREINO-018.md](treinos/RF-SAU-TREINO-018.md) |
+| RF-SAU-TREINO-017 | Tirar um treino do plano de treino | em andamento | 9/9 | E2 2026-12-20 `5fea750` Local (Vitest; capturas no Chromium): passou | [RF-SAU-TREINO-017.md](treinos/RF-SAU-TREINO-017.md) |
+| RF-SAU-TREINO-018 | Planos de treino da família: arquivar, escolher e excluir | em andamento | 19/19 | E3 2026-12-19 `4c6e14b` Local (Vitest): passou | [RF-SAU-TREINO-018.md](treinos/RF-SAU-TREINO-018.md) |
 | RF-SAU-TREINO-019 | Padrões de série do membro | não iniciado | — | — | — |
