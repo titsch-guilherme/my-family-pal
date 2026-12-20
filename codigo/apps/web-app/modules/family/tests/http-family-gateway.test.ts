@@ -35,3 +35,63 @@ describe('HTTP adapter: invite preview read before the projection catches up', (
     expect(request).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('HTTP adapter: reads after a command wait for the version it wrote (ADR-0078)', () => {
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => void vi.useRealTimers());
+
+  const behind = { status: 409, problem: { type: 'https://my-family-pal.com/errors/projection-behind', title: 'Conflict', status: 409, code: 'projection-behind' } };
+
+  /** A client that answers each request with the next of `answers` (an `{ error }` is thrown as the HTTP error). */
+  const client = (answers: ReadonlyArray<{ data?: object; error?: typeof behind }>) => {
+    const left = [...answers];
+    const request = vi.fn(async (_req: { path: string; query?: Record<string, string> }) => {
+      const next = left.shift() ?? { data: {} };
+      if (next.error) {
+        const { HttpError } = await import('@mfp/web-networking');
+        throw new HttpError({ kind: 'http', correlationId: 'c', ...next.error });
+      }
+      return { status: 200, headers: new Headers(), data: next.data, correlationId: 'c' };
+    });
+    return { request, gateway: createHttpFamilyGateway({ request } as never) };
+  };
+
+  it('[RF-APP-DADOS-006] the family is read with the version the rename wrote, again while behind, and the command counts as versioned', async () => {
+    const { request, gateway } = client([
+      { data: { commandId: 'c1', status: 'completed', versions: [{ aggregateId: 'F1', version: 7 }] } },
+      { error: behind },
+      { data: { familyId: 'F1', name: 'Casa Silva', adminMemberIds: [], activeMemberCount: 1 } },
+      { data: { familyId: 'F1', name: 'Casa Silva', adminMemberIds: [], activeMemberCount: 1 } },
+    ]);
+    await gateway.renameFamily('F1', 'Casa Silva');
+    expect(gateway.versionedCommands?.()).toBe(1);
+    const read = gateway.getFamily('F1');
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(await read).toMatchObject({ name: 'Casa Silva' });
+    expect(request.mock.calls.slice(1, 3).map(([req]) => req.query?.['minVersion'])).toEqual(['7', '7']);
+    // Once read, the version is forgotten: the next read goes as before.
+    await gateway.getFamily('F1');
+    expect(request.mock.calls[3]?.[0].query?.['minVersion']).toBeUndefined();
+  });
+
+  it('[RF-APP-DADOS-006] the context of a new account waits for its version instead of taking a 404 as "not registered"', async () => {
+    const { request, gateway } = client([
+      { data: { commandId: 'c1', status: 'completed', aggregateId: 'U1', versions: [{ aggregateId: 'U1', version: 1 }] } },
+      { error: behind },
+      { data: { userId: 'U1', displayName: 'Ana', family: null, guardianOf: [], termsAcceptedVersion: 't', termsAcceptedAt: null, currentTermsVersion: 't' } },
+    ]);
+    await gateway.registerUserAccount('t');
+    const read = gateway.getMyContext();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(await read).toMatchObject({ userId: 'U1' });
+    expect(request.mock.calls.slice(1).map(([req]) => req.query?.['minVersion'])).toEqual(['1', '1']);
+  });
+
+  it('[RF-APP-DADOS-006] a service without versions is read as before', async () => {
+    const { request, gateway } = client([{ data: { commandId: 'c1', status: 'completed' } }, { data: { items: [] } }]);
+    await gateway.removeMember('F1', 'M2');
+    expect(gateway.versionedCommands?.()).toBe(0);
+    await gateway.listPendingInvites('F1');
+    expect(request.mock.calls[1]?.[0].query?.['minVersion']).toBeUndefined();
+  });
+});

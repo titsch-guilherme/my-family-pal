@@ -1,0 +1,735 @@
+{
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-19-r17",
+  "gerado_em": "2026-12-19T12:12:28",
+  "itens": {
+    "MOD:00-compartilhado": {
+      "tipo": "MOD",
+      "id": "MOD-APP",
+      "titulo": "00-compartilhado",
+      "hash": "fc8e64d10ea480c8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r13"
+    },
+    "PQ:APP-P-01": {
+      "tipo": "PQ",
+      "id": "APP-P-01",
+      "titulo": "O que acontece ao tocar no destino que já está ativo?",
+      "hash": "f7a7dea82e5e1f7b",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-02": {
+      "tipo": "PQ",
+      "id": "APP-P-02",
+      "titulo": "O \"voltar\" do Android na tela raiz de um destino fecha o app ou leva ao Início?",
+      "hash": "04b756e76c5366e9",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-03": {
+      "tipo": "PQ",
+      "id": "APP-P-03",
+      "titulo": "Alimentação tem seções, como Saúde? Quais e em que ordem?",
+      "hash": "540c72b4293c27cd",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-04": {
+      "tipo": "PQ",
+      "id": "APP-P-04",
+      "titulo": "Qual o endereço de cada destino no `web-app`? Alimentação e Saúde têm rota própria?",
+      "hash": "ae92c4dc1fa8f251",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-05": {
+      "tipo": "PQ",
+      "id": "APP-P-05",
+      "titulo": "Onde entram os módulos futuros (calendário, tarefas, tarefas domésticas, medicação, plano de estudo, finanças), já que a barra tem cinco lugares?",
+      "hash": "094b3f6209fd1055",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-06": {
+      "tipo": "PQ",
+      "id": "APP-P-06",
+      "titulo": "Onde ficam o próprio perfil e a conta (sair, excluir conta, idioma)?",
+      "hash": "2042b97b9479f4be",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-07": {
+      "tipo": "PQ",
+      "id": "APP-P-07",
+      "titulo": "Onde fica \"Personalizar navegação\", o Início pode sair da primeira posição e a ordem vale em todos os aparelhos?",
+      "hash": "270623675e6a0d0d",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-08": {
+      "tipo": "PQ",
+      "id": "APP-P-08",
+      "titulo": "Rail e gaveta também usam \"Mais\"?",
+      "hash": "0ab97cff2dc4b370",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-09": {
+      "tipo": "PQ",
+      "id": "APP-P-09",
+      "titulo": "No computador (`web-app` em janela `expanded` ou maior, com mouse), como o membro força a atualização, já que puxar a tela é um gesto de toque?",
+      "hash": "a0948ea7ac1fbf6c",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-10": {
+      "tipo": "PQ",
+      "id": "APP-P-10",
+      "titulo": "Quando a tela avisa que o dado pode estar desatualizado, com conexão?",
+      "hash": "f0172c6d6f64c88b",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-11": {
+      "tipo": "PQ",
+      "id": "APP-P-11",
+      "titulo": "Com o teclado aberto no treino, o que acontece com o painel de descanso?",
+      "hash": "f24ae1e8b5d8fb9f",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-12": {
+      "tipo": "PQ",
+      "id": "APP-P-12",
+      "titulo": "Fechar uma folha com algo digitado e não salvo deve perguntar antes?",
+      "hash": "01cea30a00e6bed2",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-13": {
+      "tipo": "PQ",
+      "id": "APP-P-13",
+      "titulo": "Qual tom para o tema escuro?",
+      "hash": "68f2cf90b39a9838",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-14": {
+      "tipo": "PQ",
+      "id": "APP-P-14",
+      "titulo": "Incluir já o seletor de tema (Sistema, Claro, Escuro) nas preferências do perfil?",
+      "hash": "aeb16870758ddeb5",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-15": {
+      "tipo": "PQ",
+      "id": "APP-P-15",
+      "titulo": "Qual desenho para o logo sem o F?",
+      "hash": "44dce1515ac84ca5",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-16": {
+      "tipo": "PQ",
+      "id": "APP-P-16",
+      "titulo": "O estado `selo` do protótipo NavegacaoPrincipal é igual ao `padrao`, porque Família já mostra o selo do convite expirado nos dois. Aceitar assim?",
+      "hash": "6ca4422f13873afe",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:APP-P-17": {
+      "tipo": "PQ",
+      "id": "APP-P-17",
+      "titulo": "\"Descartar o que você digitou?\" não serve quando só uma escolha mudou. Qual texto usar?",
+      "hash": "5b33c5fbec0b6dfc",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "RF:RF-APP-DADOS-001": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-001",
+      "titulo": "Abrir com o que está guardado e atualizar sozinho",
+      "hash": "f8d657a55b036ada",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-14-r11"
+    },
+    "RF:RF-APP-DADOS-002": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-002",
+      "titulo": "Puxar para atualizar",
+      "hash": "443f9b4de2d3856d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-11-r04"
+    },
+    "RF:RF-APP-DADOS-003": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-003",
+      "titulo": "Sem conexão: a tela continua legível",
+      "hash": "326ab0a489740e6d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-11-r04"
+    },
+    "RF:RF-APP-DADOS-004": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-004",
+      "titulo": "Sem conexão: ações da família ficam indisponíveis",
+      "hash": "f05e0727c32ab673",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-11-r04"
+    },
+    "RF:RF-APP-DADOS-005": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-005",
+      "titulo": "Preferências e trabalho em andamento sem conexão",
+      "hash": "99b73486fa33a773",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-11-r04"
+    },
+    "RF:RF-APP-DADOS-006": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-006",
+      "titulo": "Voltar de uma criação atualiza a tela de origem",
+      "hash": "e6cab35f5602f6cd",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-14-r11"
+    },
+    "CAP:dados-e-conexao": {
+      "tipo": "CAP",
+      "id": "CAP-APP-DADOS",
+      "titulo": "dados-e-conexao",
+      "hash": "c0bdc6babc2d1ad5",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r13"
+    },
+    "RF:RF-APP-NAV-001": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-001",
+      "titulo": "Destinos principais e ordem padrão",
+      "hash": "2f46711022f9d392",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-APP-NAV-002": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-002",
+      "titulo": "Forma da navegação pela largura da janela",
+      "hash": "8c968d5858787216",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r01"
+    },
+    "RF:RF-APP-NAV-003": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-003",
+      "titulo": "Trocar de destino sem perder o lugar",
+      "hash": "f017af15e2c21fb0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "RF:RF-APP-NAV-004": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-004",
+      "titulo": "Destino atual visível e anunciado",
+      "hash": "9d2aa95759c838d7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r01"
+    },
+    "RF:RF-APP-NAV-005": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-005",
+      "titulo": "Onde a navegação aparece e onde some",
+      "hash": "9ef07a6a02b73625",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r01"
+    },
+    "RF:RF-APP-NAV-006": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-006",
+      "titulo": "Selo de atenção num destino",
+      "hash": "0869c5cefb772064",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r01"
+    },
+    "RF:RF-APP-NAV-007": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-007",
+      "titulo": "Seções dentro de um destino, com voltar entre seções",
+      "hash": "4cae2b6a8d293005",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "RF:RF-APP-NAV-008": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-008",
+      "titulo": "Mesma navegação para o dependente",
+      "hash": "cbcaa365c3320001",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r01"
+    },
+    "RF:RF-APP-NAV-009": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-009",
+      "titulo": "Endereços no navegador e \"voltar\"",
+      "hash": "bee3688d7887a070",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "RF:RF-APP-NAV-010": {
+      "tipo": "RF",
+      "id": "RF-APP-NAV-010",
+      "titulo": "Ordem dos destinos configurável e item \"Mais\"",
+      "hash": "bf5a26f9b0383cf8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r02"
+    },
+    "CAP:navegacao-principal": {
+      "tipo": "CAP",
+      "id": "CAP-APP-NAV",
+      "titulo": "navegacao-principal",
+      "hash": "383f9d2759b0c2c5",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "RF:RF-APP-TELA-001": {
+      "tipo": "RF",
+      "id": "RF-APP-TELA-001",
+      "titulo": "Teclado aberto: campo e ação principal visíveis",
+      "hash": "b93b99baf06b9a3d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r15"
+    },
+    "RF:RF-APP-TELA-002": {
+      "tipo": "RF",
+      "id": "RF-APP-TELA-002",
+      "titulo": "Folha que fecha ao arrastar e acompanha o teclado",
+      "hash": "92350fe157a660bf",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r15"
+    },
+    "CAP:teclado-e-folhas": {
+      "tipo": "CAP",
+      "id": "CAP-APP-TELA",
+      "titulo": "teclado-e-folhas",
+      "hash": "692a944d27cf063f",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r15"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "hash": "cc70c6d9153ec7c1",
+      "status_doc": "aprovado",
+      "resolvido": ""
+    },
+    "ART:dados-de-exemplo": {
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos",
+      "hash": "2f16531a54c452be",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-19-r16"
+    },
+    "CT:RF-APP-DADOS-001": {
+      "tipo": "CT",
+      "id": "RF-APP-DADOS-001 · casos de teste",
+      "titulo": "Abrir com o que está guardado e atualizar sozinho",
+      "hash": "914312fb2d4917c5",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-14-r11"
+    },
+    "CT:RF-APP-DADOS-002": {
+      "tipo": "CT",
+      "id": "RF-APP-DADOS-002 · casos de teste",
+      "titulo": "Puxar para atualizar",
+      "hash": "7868a8278a58e143",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r09"
+    },
+    "CT:RF-APP-DADOS-003": {
+      "tipo": "CT",
+      "id": "RF-APP-DADOS-003 · casos de teste",
+      "titulo": "Sem conexão: a tela continua legível",
+      "hash": "d35d00ee0661c837",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r09"
+    },
+    "CT:RF-APP-DADOS-004": {
+      "tipo": "CT",
+      "id": "RF-APP-DADOS-004 · casos de teste",
+      "titulo": "Sem conexão: ações da família ficam indisponíveis",
+      "hash": "2912d78df52bf0dd",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r09"
+    },
+    "CT:RF-APP-DADOS-005": {
+      "tipo": "CT",
+      "id": "RF-APP-DADOS-005 · casos de teste",
+      "titulo": "Preferências e trabalho em andamento sem conexão",
+      "hash": "dc1c798bb3a54ecc",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r09"
+    },
+    "CT:RF-APP-DADOS-006": {
+      "tipo": "CT",
+      "id": "RF-APP-DADOS-006 · casos de teste",
+      "titulo": "Voltar de uma criação atualiza a tela de origem",
+      "hash": "d8d617468362b157",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e"
+    },
+    "CT:RF-APP-NAV-001": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-001 · casos de teste",
+      "titulo": "Destinos principais e ordem padrão",
+      "hash": "48e1b50cb2fdf6a1",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e"
+    },
+    "CT:RF-APP-NAV-002": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-002 · casos de teste",
+      "titulo": "Forma da navegação pela largura da janela",
+      "hash": "2c002b12424aced5",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r09"
+    },
+    "CT:RF-APP-NAV-003": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-003 · casos de teste",
+      "titulo": "Trocar de destino sem perder o lugar",
+      "hash": "6d69e00191d452b2",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e"
+    },
+    "CT:RF-APP-NAV-004": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-004 · casos de teste",
+      "titulo": "Destino atual visível e anunciado",
+      "hash": "794aa2943ea32958",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r09"
+    },
+    "CT:RF-APP-NAV-005": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-005 · casos de teste",
+      "titulo": "Onde a navegação aparece e onde some",
+      "hash": "d74a68b44ae8d78a",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r09"
+    },
+    "CT:RF-APP-NAV-006": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-006 · casos de teste",
+      "titulo": "Selo de atenção num destino",
+      "hash": "d8e862edd0f95a50",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r09"
+    },
+    "CT:RF-APP-NAV-007": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-007 · casos de teste",
+      "titulo": "Seções dentro de um destino, com voltar entre seções",
+      "hash": "857b9c4fc517e004",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-portoes-e-casos-sem-e2e"
+    },
+    "CT:RF-APP-NAV-008": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-008 · casos de teste",
+      "titulo": "Mesma navegação para o dependente",
+      "hash": "02774c58f12f2265",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r09"
+    },
+    "CT:RF-APP-NAV-009": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-009 · casos de teste",
+      "titulo": "Endereços no navegador e \"voltar\"",
+      "hash": "7b79ef3352082c10",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r09"
+    },
+    "CT:RF-APP-NAV-010": {
+      "tipo": "CT",
+      "id": "RF-APP-NAV-010 · casos de teste",
+      "titulo": "Ordem dos destinos configurável e item \"Mais\"",
+      "hash": "31c5f2c86eb9d391",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r09"
+    },
+    "CT:RF-APP-TELA-001": {
+      "tipo": "CT",
+      "id": "RF-APP-TELA-001 · casos de teste",
+      "titulo": "Teclado aberto: campo e ação principal visíveis",
+      "hash": "724c3449c10350b6",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-r15"
+    },
+    "CT:RF-APP-TELA-002": {
+      "tipo": "CT",
+      "id": "RF-APP-TELA-002 · casos de teste",
+      "titulo": "Folha que fecha ao arrastar e acompanha o teclado",
+      "hash": "460409d26f967389",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-17-r15"
+    },
+    "TELA:compartilhado/DadosEConexao": {
+      "tipo": "TELA",
+      "id": "compartilhado/DadosEConexao",
+      "titulo": "Dados e conexão",
+      "hash": "b1fbc59349abd50b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r15"
+    },
+    "TELA:compartilhado/NavegacaoPrincipal": {
+      "tipo": "TELA",
+      "id": "compartilhado/NavegacaoPrincipal",
+      "titulo": "Navegação principal",
+      "hash": "80f0209a67f93ed1",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r15"
+    },
+    "TELA:compartilhado/TecladoEFolhas": {
+      "tipo": "TELA",
+      "id": "compartilhado/TecladoEFolhas",
+      "titulo": "Teclado e folhas",
+      "hash": "f256488a366ea20c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r15"
+    },
+    "COMP:ActionDock": {
+      "tipo": "COMP",
+      "id": "ActionDock",
+      "titulo": "ActionDock",
+      "hash": "d67f7589857e9fd0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r13"
+    },
+    "COMP:Avatar": {
+      "tipo": "COMP",
+      "id": "Avatar",
+      "titulo": "Avatar",
+      "hash": "6401c9f0d21fa338",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Badge": {
+      "tipo": "COMP",
+      "id": "Badge",
+      "titulo": "Badge",
+      "hash": "ee6d5a9ea892e214",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Banner": {
+      "tipo": "COMP",
+      "id": "Banner",
+      "titulo": "Banner",
+      "hash": "ccded58ba9b878c6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Button": {
+      "tipo": "COMP",
+      "id": "Button",
+      "titulo": "Button",
+      "hash": "14619664fcc3d575",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Checkbox": {
+      "tipo": "COMP",
+      "id": "Checkbox",
+      "titulo": "Checkbox",
+      "hash": "ea5728feccf3b51b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Chip": {
+      "tipo": "COMP",
+      "id": "Chip",
+      "titulo": "Chip",
+      "hash": "e8dd6477845bc4e8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Field": {
+      "tipo": "COMP",
+      "id": "Field",
+      "titulo": "Field",
+      "hash": "d52ff7b13a7cc200",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "COMP:IconButton": {
+      "tipo": "COMP",
+      "id": "IconButton",
+      "titulo": "IconButton",
+      "hash": "9f61e15a74322502",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:ListItem": {
+      "tipo": "COMP",
+      "id": "ListItem",
+      "titulo": "ListItem (e MemberRow)",
+      "hash": "e28783b7588ad6d2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:NavigationRail": {
+      "tipo": "COMP",
+      "id": "NavigationRail",
+      "titulo": "NavigationRail",
+      "hash": "6018bfc482d1154d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-17-r15"
+    },
+    "COMP:ProgressBar": {
+      "tipo": "COMP",
+      "id": "ProgressBar",
+      "titulo": "ProgressBar (MacroBar e Spinner)",
+      "hash": "0eee6fe36a1ffd6d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:RestTimer": {
+      "tipo": "COMP",
+      "id": "RestTimer",
+      "titulo": "RestTimer",
+      "hash": "863e1849bde4e57a",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r23 de 03-saude-e-exercicios"
+    },
+    "COMP:SegmentedControl": {
+      "tipo": "COMP",
+      "id": "SegmentedControl",
+      "titulo": "SegmentedControl (e Tabs)",
+      "hash": "7abe6fd2d73d2460",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "COMP:SetRow": {
+      "tipo": "COMP",
+      "id": "SetRow",
+      "titulo": "SetRow (e SetTable)",
+      "hash": "7ca14cadeb36cf5c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r23 de 03-saude-e-exercicios"
+    },
+    "COMP:Sheet": {
+      "tipo": "COMP",
+      "id": "Sheet",
+      "titulo": "Sheet (e Dialog)",
+      "hash": "3bc0c698c67722db",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r13"
+    },
+    "COMP:Skeleton": {
+      "tipo": "COMP",
+      "id": "Skeleton",
+      "titulo": "Skeleton (esqueleto com brilho)",
+      "hash": "8c231d77db883013",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r13"
+    },
+    "COMP:Snackbar": {
+      "tipo": "COMP",
+      "id": "Snackbar",
+      "titulo": "Snackbar (toast)",
+      "hash": "40edabe787a2d1cc",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:TabBar": {
+      "tipo": "COMP",
+      "id": "TabBar",
+      "titulo": "TabBar",
+      "hash": "09a5d97222cbf08e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:TopBar": {
+      "tipo": "COMP",
+      "id": "TopBar",
+      "titulo": "TopBar (AppBar)",
+      "hash": "b587f4f3dccd38b7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "ADR:ADR-0015": {
+      "tipo": "ADR",
+      "id": "ADR-0015",
+      "titulo": "Identidade com Amazon Cognito, Google federado e claims de família",
+      "hash": "d26bb51bf8abee9c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r24 de 01-identidade-e-familia"
+    },
+    "ADR:ADR-0026": {
+      "tipo": "ADR",
+      "id": "ADR-0026",
+      "titulo": "Componentes nativos de cada plataforma, tematizados pelos tokens",
+      "hash": "e7536d6602448f31",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "ADR:ADR-0028": {
+      "tipo": "ADR",
+      "id": "ADR-0028",
+      "titulo": "Layout adaptativo por classes de largura de janela",
+      "hash": "04c17e5ea0a1a7a4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (status `aprovado` no documento)"
+    },
+    "ADR:ADR-0032": {
+      "tipo": "ADR",
+      "id": "ADR-0032",
+      "titulo": "Frontends web: React 19.3.1 em Node 26.14.0, arquitetura hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2",
+      "hash": "07d4d751f4d7dd6c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "ADR:ADR-0038": {
+      "tipo": "ADR",
+      "id": "ADR-0038",
+      "titulo": "Armazenamento local nos apps: o que fica no aparelho, onde e por quanto tempo",
+      "hash": "17364cbd56b44095",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0042": {
+      "tipo": "ADR",
+      "id": "ADR-0042",
+      "titulo": "Offline first para exibir, online first para agir",
+      "hash": "9a65e9cabe7b5052",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-11-r04"
+    },
+    "ADR:ADR-0078": {
+      "tipo": "ADR",
+      "id": "ADR-0078",
+      "titulo": "Ler a própria escrita pela versão do agregado, começando pela família",
+      "hash": "ca9efd9c3e81c159",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r13"
+    },
+    "ADR:ADR-0079": {
+      "tipo": "ADR",
+      "id": "ADR-0079",
+      "titulo": "Tema escuro mais claro",
+      "hash": "6abf646fda2998e4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r14"
+    },
+    "ADR:ADR-0080": {
+      "tipo": "ADR",
+      "id": "ADR-0080",
+      "titulo": "Logo sem a letra, com versão clara e escura",
+      "hash": "81db952b83440d62",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-16-r14"
+    }
+  }
+}
