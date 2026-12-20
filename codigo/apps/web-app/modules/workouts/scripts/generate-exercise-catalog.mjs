@@ -26,7 +26,9 @@ export function render(catalog) {
     '',
     "import type { ExerciseCatalog } from './exercises.ts';",
     '',
-    `export const EXERCISE_CATALOG: ExerciseCatalog = ${JSON.stringify(data, null, 2)};`,
+    '// Parsed at load: with 1.414 exercises the literal is too large for the type checker (TS2590). The artifact schema',
+    '// and tests/exercise-catalog.test.ts keep it in shape.',
+    `export const EXERCISE_CATALOG: ExerciseCatalog = JSON.parse(${JSON.stringify(JSON.stringify(data))}) as ExerciseCatalog;`,
     '',
   ].join('\n');
 }
