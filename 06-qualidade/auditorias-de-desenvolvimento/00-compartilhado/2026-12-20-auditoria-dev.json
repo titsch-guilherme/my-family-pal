@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-20T01:50:36",
-  "sha": "0f496ffa1",
+  "gerado_em": "2026-12-20T02:10:03",
+  "sha": "98bf07f14",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -134,156 +134,156 @@
             "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C01 refreshing keeps the list on screen and only shows the subtle indicator",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.569381916",
+            "tempo": "0.107881792",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C02 Primeira vez no aparelho: the skeleton of the member list until the data arrives, announced once",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.34156125",
+            "tempo": "0.331978125",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C02 Primeira vez no aparelho: the skeleton comes inside the screen, with the title, while the family is not known yet",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.312465709",
+            "tempo": "0.3102725",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C02 Primeira vez no aparelho: a failed first read leaves the skeleton for the error",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.419631625",
+            "tempo": "0.415346542",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C03 Primeira vez com movimento reduzido: the skeleton stands still, without the shine",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.315018208",
+            "tempo": "0.322244625",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C03 Primeira vez com movimento reduzido: without the preference the skeleton shines",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.315199167",
+            "tempo": "0.328253208",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C04 Carga rápida não pisca: data within 300 ms shows the list without the skeleton",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.009439583",
+            "tempo": "0.022836416",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C05 Navegador: back to a screen seen in the same tab it shows the session data at once and refreshes; a reload reads again",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.326348083",
+            "tempo": "0.334877292",
             "criterios": [
               "C05"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-001] C01 a refresh the app makes by itself shows the progress bar, without the indicator of the pull gesture",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.001410292",
+            "tempo": "0.001387042",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "Skeleton > [RF-APP-DADOS-001] C04 Carga rápida não pisca: the flag turns on only after 300 ms of loading",
             "classe": "tests/skeleton.test.tsx",
             "status": "passou",
-            "tempo": "0.014623334",
+            "tempo": "0.021143625",
             "criterios": [
               "C04"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "Skeleton > [RF-APP-DADOS-001] C04 Carga rápida não pisca: data within 300 ms never draws the skeleton",
             "classe": "tests/skeleton.test.tsx",
             "status": "passou",
-            "tempo": "0.035610042",
+            "tempo": "0.007650333",
             "criterios": [
               "C04"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "Skeleton > [RF-APP-DADOS-001] C02 Primeira vez no aparelho: one status with the label, the shapes hidden",
             "classe": "tests/skeleton.test.tsx",
             "status": "passou",
-            "tempo": "0.0412385",
+            "tempo": "0.020221958",
             "criterios": [
               "C02"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "Skeleton > [RF-APP-DADOS-001] C02 Primeira vez no aparelho: the ready shapes draw what each kind of screen will show",
             "classe": "tests/skeleton.test.tsx",
             "status": "passou",
-            "tempo": "0.007238917",
+            "tempo": "0.014405209",
             "criterios": [
               "C02"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -993,97 +993,97 @@
             "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C01 pulling at the top of the list and releasing fetches again",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.01496925",
+            "tempo": "0.017304083",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-001] C01 a refresh the app makes by itself shows the progress bar, without the indicator of the pull gesture",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.001410292",
+            "tempo": "0.001387042",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C02 dragging in the middle of the list only scrolls, without refreshing",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.062087041",
+            "tempo": "0.063408583",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C03 and C04 \"Atualizar\" button on the wide window and \"Atualizado\" announcement",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.013407834",
+            "tempo": "0.016578666",
             "criterios": [
               "C03",
               "C04"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C03 \"Atualizar\" on the wide window also reads again the profile open beside the list",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.016946916",
+            "tempo": "0.021732042",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C03 the phone keeps \"Atualizar\" for screen readers and the keyboard, hidden on screen",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.013044166",
+            "tempo": "0.014824375",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C03 a refresh that fails keeps the list, says so and is not announced as done",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.018842667",
+            "tempo": "0.022949334",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C05 puxar sem conexão mostra a hora dos dados e mantém a lista",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.012244292",
+            "tempo": "0.013821958",
             "criterios": [
               "C05"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -1776,58 +1776,58 @@
             "nome": "RF-APP-DADOS-003 Sem conexão: a tela continua legível > [RF-APP-DADOS-003] C01 sem conexão mostra o guardado com o aviso e a hora",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.011465458",
+            "tempo": "0.013013584",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-003 Sem conexão: a tela continua legível > [RF-APP-DADOS-003] C02 a conexão volta: atualiza sozinha e o aviso some",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.01534525",
+            "tempo": "0.0172085",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-003 Sem conexão: a tela continua legível > [RF-APP-DADOS-003] opening offline says so instead of loading forever, and loads when the connection is back",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.010519208",
+            "tempo": "0.011622708",
             "criterios": [],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-003 Sem conexão: a tela continua legível > [RF-APP-DADOS-003] C03 online there is no stale data notice",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.009279",
+            "tempo": "0.009070625",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS member profiles > [RF-APP-DADOS-003] C01 the profile stays readable offline, with the notice and the time",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.013390125",
+            "tempo": "0.018472041",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -2292,37 +2292,37 @@
             "nome": "RF-APP-DADOS-004 Sem conexão: ações da família ficam indisponíveis > [RF-APP-DADOS-004] C01 and C02 \"Adicionar membro\" unavailable, with the notice, and nothing is queued",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.013918208",
+            "tempo": "0.014762125",
             "criterios": [
               "C01",
               "C02"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-004 Sem conexão: ações da família ficam indisponíveis > [RF-APP-DADOS-004] C03 a ação volta com a conexão, sem sair da tela",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.015113083",
+            "tempo": "0.016030417",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS member profiles > [RF-APP-DADOS-004] C02 an action on the profile while offline warns and sends nothing",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.020109667",
+            "tempo": "0.021511125",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -2798,48 +2798,48 @@
             "nome": "RF-APP-DADOS-005 Preferências sem conexão > [RF-APP-DADOS-005] C01 Preferência sem conexão: salvar a ordem sem rede muda a barra na hora e envia quando a conexão volta",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.015303917",
+            "tempo": "0.013825375",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "ADR-0070 preferências do membro no web-app > [RF-APP-DADOS-005] C01 Preferência sem conexão: a ordem e o aviso dispensado valem na hora e vão ao serviço quando a conexão volta",
             "classe": "tests/member-preferences.test.ts",
             "status": "passou",
-            "tempo": "0.003191333",
+            "tempo": "0.0028355",
             "criterios": [
               "C01"
             ],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "ADR-0070 preferências do membro no web-app > [RF-APP-DADOS-005] C02 Conflito de preferência entre aparelhos: vale a mudança mais recente, não a que chegou por último",
             "classe": "tests/member-preferences.test.ts",
             "status": "passou",
-            "tempo": "0.003183417",
+            "tempo": "0.002857542",
             "criterios": [
               "C02"
             ],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "cr01 SAU-007 nothing of the workout is kept in the browser > [RF-APP-DADOS-005] C03 Trabalho em andamento previsto em requisito: the sets logged without connection wait in the tab and go when it returns",
             "classe": "tests/http-session-gateway-sau.test.ts",
             "status": "passou",
-            "tempo": "0.013139375",
+            "tempo": "0.012366917",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -3266,170 +3266,210 @@
             "nome": "HTTP adapter: reads after a command wait for the version it wrote (ADR-0078) > [RF-APP-DADOS-006] the family is read with the version the rename wrote, again while behind, and the command counts as versioned",
             "classe": "tests/http-family-gateway.test.ts",
             "status": "passou",
-            "tempo": "0.003344708",
+            "tempo": "0.001028167",
             "criterios": [],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "HTTP adapter: reads after a command wait for the version it wrote (ADR-0078) > [RF-APP-DADOS-006] the context of a new account waits for its version instead of taking a 404 as \"not registered\"",
             "classe": "tests/http-family-gateway.test.ts",
             "status": "passou",
-            "tempo": "0.002679584",
+            "tempo": "0.00056375",
             "criterios": [],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "HTTP adapter: reads after a command wait for the version it wrote (ADR-0078) > [RF-APP-DADOS-006] a service without versions is read as before",
             "classe": "tests/http-family-gateway.test.ts",
             "status": "passou",
-            "tempo": "0.000430584",
+            "tempo": "0.000296375",
             "criterios": [],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C02 A lista já tinha itens: Bia is on the list in her place on the way back, without a flash",
             "classe": "tests/rf-app-dados-006.test.tsx",
             "status": "passou",
-            "tempo": "1.596892542",
+            "tempo": "1.145845584",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C02 A lista já tinha itens: an adult invited by link is on the list as pending on the way back",
             "classe": "tests/rf-app-dados-006.test.tsx",
             "status": "passou",
-            "tempo": "0.030408875",
+            "tempo": "0.032451042",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > a query of another module that holds the members (meta.household) gets the new member after the person leaves Família",
             "classe": "tests/rf-app-dados-006.test.tsx",
             "status": "passou",
-            "tempo": "3.038803417",
+            "tempo": "3.0374785",
             "criterios": [],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > a change undone while the reads go on for Saúde does not come back",
             "classe": "tests/rf-app-dados-006.test.tsx",
             "status": "passou",
-            "tempo": "7.592795833",
+            "tempo": "7.629688583",
             "criterios": [],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C02 A lista já tinha itens: writeNewMember adds the member at the end of the cached list, once",
             "classe": "tests/rf-app-dados-006.test.tsx",
             "status": "passou",
-            "tempo": "0.0003465",
+            "tempo": "0.000945",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C01 Criar e voltar: the list shows \"Correr 5 km\" on the way back, without the empty state",
             "classe": "tests/rf-app-dados-006.test.tsx",
             "status": "passou",
-            "tempo": "0.177282791",
+            "tempo": "0.156991541",
             "criterios": [
               "C01"
             ],
             "suite": "goals",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C01 Criar e voltar: rememberCreatedGoal puts the goal on the cached lists that show it",
             "classe": "tests/rf-app-dados-006.test.tsx",
             "status": "passou",
-            "tempo": "0.000950458",
+            "tempo": "0.000414583",
             "criterios": [
               "C01"
             ],
             "suite": "goals",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C03 Voltar sem criar: canceling goes back to the list as it was, without reading again",
             "classe": "tests/rf-app-dados-006.test.tsx",
             "status": "passou",
-            "tempo": "0.187917708",
+            "tempo": "0.1519715",
             "criterios": [
               "C03"
             ],
             "suite": "goals",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: the saved goal stays until the read catches up",
             "classe": "tests/rf-app-dados-006.test.tsx",
             "status": "passou",
-            "tempo": "3.07475025",
+            "tempo": "3.056788042",
             "criterios": [
               "C04"
             ],
             "suite": "goals",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: a read that has the goal ends the wait",
             "classe": "tests/rf-app-dados-006.test.tsx",
             "status": "passou",
-            "tempo": "0.000262375",
+            "tempo": "0.000777875",
             "criterios": [
               "C04"
             ],
             "suite": "goals",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: the goal as saved, at its start value",
             "classe": "tests/rf-app-dados-006.test.tsx",
             "status": "passou",
-            "tempo": "0.000312375",
+            "tempo": "0.001046959",
             "criterios": [
               "C04"
             ],
             "suite": "goals",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C05 Criação feita por outro caminho: a receita criada fora da lista aparece quando a lista abre",
             "classe": "tests/rf-ali-receita-001.test.tsx",
             "status": "passou",
-            "tempo": "0.036798167",
+            "tempo": "0.037371209",
             "criterios": [
               "C05"
             ],
             "suite": "recipes",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] ADR-0078 no fim do treino no web (DEC-901) > [RF-APP-DADOS-006] the plan read after finishing carries the versions and is read again while the projection is behind",
+            "classe": "tests/adr-0078-fim-do-treino.test.ts",
+            "status": "passou",
+            "tempo": "0.023903833",
+            "criterios": [],
+            "suite": "workouts",
+            "sha": "98bf07f14",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] ADR-0078 no fim do treino no web (DEC-901) > [RF-APP-DADOS-006] the workouts list of the library gateway waits for what the session gateway wrote, once",
+            "classe": "tests/adr-0078-fim-do-treino.test.ts",
+            "status": "passou",
+            "tempo": "0.001418333",
+            "criterios": [],
+            "suite": "workouts",
+            "sha": "98bf07f14",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] ADR-0078 no fim do treino no web (DEC-901) > [RF-APP-DADOS-006] a query only carries the kinds it reads, and the session in progress never waits",
+            "classe": "tests/adr-0078-fim-do-treino.test.ts",
+            "status": "passou",
+            "tempo": "0.000771958",
+            "criterios": [],
+            "suite": "workouts",
+            "sha": "98bf07f14",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] ADR-0078 no fim do treino no web (DEC-901) > [RF-APP-DADOS-006] a service without versions is read as before, and the screens keep the waits by time",
+            "classe": "tests/adr-0078-fim-do-treino.test.ts",
+            "status": "passou",
+            "tempo": "0.000386333",
+            "criterios": [],
+            "suite": "workouts",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -3794,7 +3834,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "15 teste(s) passaram; sem resultado de: Android, iOS"
+          "detalhe": "19 teste(s) passaram; sem resultado de: Android, iOS"
         },
         {
           "chave": "visual",
@@ -4156,68 +4196,68 @@
             "nome": "RF-APP-NAV-001 Destinos principais e ordem padrão > [RF-APP-NAV-001] C01 os cinco destinos, na ordem padrão, com rótulo escrito",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.050385125",
+            "tempo": "0.046800125",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-001 Destinos principais e ordem padrão > [RF-APP-NAV-001] C02 mesma ordem e nomes no rail e na gaveta",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.013294083",
+            "tempo": "0.018821583",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-001] C03 módulo que ainda não existe não aparece, nem desativado",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.002975709",
+            "tempo": "0.002550625",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-001] C04 destino novo entra no fim da ordem salva pelo membro",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.000068042",
+            "tempo": "0.000048875",
             "criterios": [
               "C04"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-001 destinations and default order > Home, Food, Health, Assistant and Family, in that order",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.001493834",
+            "tempo": "0.000732917",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-001 destinations and default order > a new module goes at the end and, in the bar, into \"More\"",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000352291",
+            "tempo": "0.000220583",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -4819,7 +4859,7 @@
             "nome": "RF-APP-NAV-002 Forma pela largura da janela > [RF-APP-NAV-002] C01, C02 e C03 barra, rail e gaveta pela classe de largura; C04 a largura decide",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.023085542",
+            "tempo": "0.028203583",
             "criterios": [
               "C01",
               "C02",
@@ -4827,19 +4867,19 @@
               "C04"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-002] C05 mudar a largura não perde o lugar",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.003064209",
+            "tempo": "0.0026985",
             "criterios": [
               "C05"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -5476,100 +5516,100 @@
             "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar: \"Adicionar membro\" > [RF-APP-NAV-003] RN-APP-NAV-004 o nome e a opção continuam ao voltar a Família, e nada é gravado no navegador",
             "classe": "tests/rf-app-nav-003.test.tsx",
             "status": "passou",
-            "tempo": "0.159497083",
+            "tempo": "0.148674416",
             "criterios": [],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar: \"Adicionar membro\" > [RF-APP-NAV-003] RN-APP-NAV-004 voltar à lista de Família encerra o rascunho",
             "classe": "tests/rf-app-nav-003.test.tsx",
             "status": "passou",
-            "tempo": "0.05485625",
+            "tempo": "0.04305875",
             "criterios": [],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar: \"Adicionar membro\" > [RF-APP-NAV-003] RN-APP-NAV-004 depois de adicionar, a tela abre vazia",
             "classe": "tests/rf-app-nav-003.test.tsx",
             "status": "passou",
-            "tempo": "0.033457541",
+            "tempo": "0.029082208",
             "criterios": [],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar: \"Adicionar membro\" > [RF-APP-NAV-003] RN-APP-NAV-004 outro membro que entra na mesma aba não vê o que foi digitado",
             "classe": "tests/rf-app-nav-003.test.tsx",
             "status": "passou",
-            "tempo": "0.03158575",
+            "tempo": "0.019333125",
             "criterios": [],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar > [RF-APP-NAV-003] C01 voltar a um destino retoma onde parou",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.014042625",
+            "tempo": "0.016123334",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar > [RF-APP-NAV-003] C01 voltar a um destino retoma a posição de rolagem",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.016875542",
+            "tempo": "0.022954",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar > [RF-APP-NAV-003] C01 a entrada (/account/start) não vira o último lugar de Família",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.00594625",
+            "tempo": "0.005593459",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar > [RF-APP-NAV-003] C03 tocar no destino atual numa tela interna volta à raiz",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.004500542",
+            "tempo": "0.004241667",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar > [RF-APP-NAV-003] C04 tocar no destino atual já na raiz rola ao topo, sem navegar",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.003823333",
+            "tempo": "0.003387209",
             "criterios": [
               "C04"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -6083,25 +6123,25 @@
             "nome": "RF-APP-NAV-004 Destino atual visível e anunciado > [RF-APP-NAV-004] C01/C02 destino atual com aria-current e cor do módulo; navegação nomeada",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.003705792",
+            "tempo": "0.00313625",
             "criterios": [
               "C01",
               "C02"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-004] C03 teclado no navegador: cada destino é um link focável que abre com Enter",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.003403292",
+            "tempo": "0.003283542",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
@@ -6113,19 +6153,19 @@
               "C04"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "navegação > [RF-APP-NAV-004] C03 o destino aberto pelo teclado continua com o foco quando a gaveta passa a listar as suas seções",
             "classe": "tests/app-components.test.tsx",
             "status": "passou",
-            "tempo": "0.005145875",
+            "tempo": "0.007619042",
             "criterios": [
               "C03"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -6715,49 +6755,49 @@
             "nome": "RF-APP-NAV-005 Onde a navegação aparece > [RF-APP-NAV-005] C01 telas de entrada sem navegação",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.002888875",
+            "tempo": "0.002647333",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-005 Onde a navegação aparece > [RF-APP-NAV-005] C03 tela interna no celular: sem barra; C04 em tela larga: rail continua",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.005513417",
+            "tempo": "0.005075667",
             "criterios": [
               "C03",
               "C04"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-005] C02 telas raiz com navegação",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.017638625",
+            "tempo": "0.016828584",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-005] C05 teclado aberto esconde a barra",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.004219375",
+            "tempo": "0.004160333",
             "criterios": [
               "C05"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -7446,107 +7486,107 @@
             "nome": "RF-APP-NAV-006 Selo de atenção num destino > [RF-APP-NAV-006] C01 convite expirado acende o selo de Família com o número e o texto do leitor de tela",
             "classe": "tests/rf-app-nav-selo.test.tsx",
             "status": "passou",
-            "tempo": "0.372739",
+            "tempo": "0.101068792",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-006 Selo de atenção num destino > [RF-APP-NAV-006] C01 entering the app on Início lights the Family badge without opening Family",
             "classe": "tests/rf-app-nav-selo.test.tsx",
             "status": "passou",
-            "tempo": "0.147957667",
+            "tempo": "0.057580375",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-006 Selo de atenção num destino > [RF-APP-NAV-006] the badge goes away when the shell stops drawing the effect (session ended)",
             "classe": "tests/rf-app-nav-selo.test.tsx",
             "status": "passou",
-            "tempo": "0.055366333",
+            "tempo": "0.053719833",
             "criterios": [],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-006 Selo de atenção num destino > [RF-APP-NAV-006] C01 with more than one failed invite, the text goes plural",
             "classe": "tests/rf-app-nav-selo.test.tsx",
             "status": "passou",
-            "tempo": "0.000296709",
+            "tempo": "0.000413042",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-006 Selo de atenção num destino > [RF-APP-NAV-006] C02 an open invite and a non-admin get no badge",
             "classe": "tests/rf-app-nav-selo.test.tsx",
             "status": "passou",
-            "tempo": "0.019497416",
+            "tempo": "0.011511583",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-006 Selo de atenção num destino > [RF-APP-NAV-006] C03 the badge goes away when the invite is resolved",
             "classe": "tests/rf-app-nav-selo.test.tsx",
             "status": "passou",
-            "tempo": "0.014792917",
+            "tempo": "0.018065",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-006 Selo de atenção > [RF-APP-NAV-006] C01 selo com número e texto para o leitor de tela; C03 some quando resolvido",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.005235791",
+            "tempo": "0.004519625",
             "criterios": [
               "C01",
               "C03"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-006 Selo publicado ao entrar (cr01 CMP-007) > [RF-APP-NAV-006] C01 o shell desenha os sessionEffects dos módulos: o selo aparece no Início sem abrir Família",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.005411792",
+            "tempo": "0.004511459",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-006] C02 novidade comum não leva selo",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.00315925",
+            "tempo": "0.003012083",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -8073,101 +8113,101 @@
             "nome": "RF-APP-NAV-007 Seções dentro de um destino > [RF-APP-NAV-007] C01 Saúde abre em Treinos com o seletor Treinos · Objetivos · Medidas",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.005777042",
+            "tempo": "0.004415209",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-007 Seções dentro de um destino > [RF-APP-NAV-007] C02 o membro escolhido acompanha a troca de seção",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.004793292",
+            "tempo": "0.004247125",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-007 Seções dentro de um destino > [RF-APP-NAV-007] C03 seção lembrada ao voltar ao destino",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.005747167",
+            "tempo": "0.0049935",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-007 Seções dentro de um destino > [RF-APP-NAV-007] C04 seções na gaveta; C05 Alimentação abre em Diário",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.007058625",
+            "tempo": "0.00592825",
             "criterios": [
               "C04",
               "C05"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-007] C07 voltar do navegador leva à seção anterior",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.004479041",
+            "tempo": "0.004026708",
             "criterios": [
               "C07"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-007/-009 owning destination, sections and addresses > each destination opens the route of the first section",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000313709",
+            "tempo": "0.0001535",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-007/-009 owning destination, sections and addresses > seções de Saúde e de Alimentação",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000189875",
+            "tempo": "0.000133791",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-007/-009 owning destination, sections and addresses > profile, account and preferences live in Family; entry and invite stay outside",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.0000915",
+            "tempo": "0.000073792",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-007/-009 owning destination, sections and addresses > root screen of a destination or section",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000184167",
+            "tempo": "0.000120375",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -9179,24 +9219,24 @@
             "nome": "RF-APP-NAV-008 Mesma navegação para o dependente > [RF-APP-NAV-008] C02 a Lia vê só os nomes, sem convites pendentes nem ações de família",
             "classe": "tests/rf-app-nav-dependente.test.tsx",
             "status": "passou",
-            "tempo": "0.0529205",
+            "tempo": "0.053689875",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-008 Mesma navegação para o dependente > [RF-APP-NAV-008] C01 a dependente com conta vinculada vê os mesmos cinco destinos, na mesma ordem",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.002992875",
+            "tempo": "0.002712792",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -9611,36 +9651,36 @@
             "nome": "RF-APP-NAV-009 Endereços > [RF-APP-NAV-009] C01 endereço de cada destino",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.006947084",
+            "tempo": "0.006745375",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-009] C02 recarregar mantém o lugar",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.003103958",
+            "tempo": "0.002813292",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-009] C03 voltar e avançar do navegador",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.0044",
+            "tempo": "0.004013458",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -10181,202 +10221,202 @@
             "nome": "RF-APP-NAV-010 Ordem configurável > [RF-APP-NAV-010] C01 reordenar: Assistente em segundo; C02 Início fixo; C08 a ordem é do membro",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.022598083",
+            "tempo": "0.020692042",
             "criterios": [
               "C01",
               "C02",
               "C08"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-010 Ordem configurável > [RF-APP-NAV-010] C01 depois de salvar, o app confirma \"Ordem da navegação salva\"",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.013331833",
+            "tempo": "0.011813959",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-010 Ordem configurável > [RF-APP-NAV-010] C07 restaurar a ordem padrão, com confirmação",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.015294042",
+            "tempo": "0.014290833",
             "criterios": [
               "C07"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-010] C03 mais de cinco destinos na barra: quatro e Mais; C05 destino atual dentro de Mais; C06 gaveta mostra todos",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.00010875",
+            "tempo": "0.00008575",
             "criterios": [
               "C03",
               "C05",
               "C06"
             ],
             "suite": "shell",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-010 member order and \"More\" > reordenar: Assistente em segundo",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.00022475",
+            "tempo": "0.000118125",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-010 member order and \"More\" > Home stays fixed in the first position",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000244041",
+            "tempo": "0.00011875",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-010 member order and \"More\" > a saved order with a destination that no longer exists or is repeated gets corrected",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000120958",
+            "tempo": "0.000067333",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-010 member order and \"More\" > cinco destinos ou menos: sem \"Mais\"; a gaveta lista todos",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.00055675",
+            "tempo": "0.000303917",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-010 member order and \"More\" > seven destinations: four in the bar + \"More\"; the drawer shows all seven",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000185125",
+            "tempo": "0.000088916",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-NAV-010 member order and \"More\" > restaurar padrão",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.00010725",
+            "tempo": "0.000058625",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "ADR-0070 preferências do membro no web-app > [RF-APP-NAV-010] C08 ao trocar de conta, o que esperava envio não vai com a sessão da outra",
             "classe": "tests/member-preferences.test.ts",
             "status": "passou",
-            "tempo": "0.004091667",
+            "tempo": "0.004019333",
             "criterios": [
               "C08"
             ],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "ADR-0070 preferências do membro no web-app > mudança ainda não aceita pelo serviço fica no aparelho (RF-APP-NAV-010 C01) > [RF-APP-NAV-010] C01 recarregar logo depois de salvar mantém a nova ordem e a reenvia",
             "classe": "tests/member-preferences.test.ts",
             "status": "passou",
-            "tempo": "0.00416025",
+            "tempo": "0.004021625",
             "criterios": [
               "C01",
               "C01"
             ],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "ADR-0070 preferências do membro no web-app > mudança ainda não aceita pelo serviço fica no aparelho (RF-APP-NAV-010 C01) > [RF-APP-NAV-010] C01 recarregar logo depois de o serviço aceitar mantém a nova ordem até a leitura do serviço mostrá-la",
             "classe": "tests/member-preferences.test.ts",
             "status": "passou",
-            "tempo": "0.004301625",
+            "tempo": "0.004113167",
             "criterios": [
               "C01",
               "C01"
             ],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "ADR-0070 preferências do membro no web-app > mudança ainda não aceita pelo serviço fica no aparelho (RF-APP-NAV-010 C01) > [RF-APP-NAV-010] C01 a ordem aceita fica no aparelho sem recarregar, e uma mudança mais nova de outro aparelho vence",
             "classe": "tests/member-preferences.test.ts",
             "status": "passou",
-            "tempo": "0.002779042",
+            "tempo": "0.002699958",
             "criterios": [
               "C01",
               "C01"
             ],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "ADR-0070 preferências do membro no web-app > mudança ainda não aceita pelo serviço fica no aparelho (RF-APP-NAV-010 C01) > [RF-APP-NAV-010] C01 sair da conta apaga do aparelho o que não foi enviado",
             "classe": "tests/member-preferences.test.ts",
             "status": "passou",
-            "tempo": "0.001398833",
+            "tempo": "0.001350459",
             "criterios": [
               "C01",
               "C01"
             ],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "ADR-0070 preferências do membro no web-app > mudança ainda não aceita pelo serviço fica no aparelho (RF-APP-NAV-010 C01) > [RF-APP-NAV-010] C01 a mudança fica guardada até o serviço aceitar, só para o mesmo membro",
             "classe": "tests/member-preferences.test.ts",
             "status": "passou",
-            "tempo": "0.004058875",
+            "tempo": "0.00277275",
             "criterios": [
               "C01",
               "C01"
             ],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "ADR-0070 preferências do membro no web-app > mudança ainda não aceita pelo serviço fica no aparelho (RF-APP-NAV-010 C01) > [RF-APP-NAV-010] C01 falha do serviço com conexão é reenviada sozinha, esperando mais a cada vez",
             "classe": "tests/member-preferences.test.ts",
             "status": "passou",
-            "tempo": "0.00145425",
+            "tempo": "0.001966917",
             "criterios": [
               "C01",
               "C01"
             ],
             "suite": "web-navigation",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -11434,7 +11474,7 @@
               "C01"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
@@ -11446,7 +11486,7 @@
               "C02"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
@@ -11458,7 +11498,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
@@ -11470,7 +11510,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
@@ -11482,7 +11522,7 @@
               "C03"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
@@ -11494,7 +11534,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
@@ -11506,7 +11546,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
@@ -11518,7 +11558,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
@@ -11530,7 +11570,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
@@ -11542,7 +11582,7 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
@@ -11554,67 +11594,67 @@
               "C05"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "keyboard open > [RF-APP-TELA-001] C01 Campo no fim do formulário: the visible area is published and the whole field is brought into view",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.043731625",
+            "tempo": "0.083417666",
             "criterios": [
               "C01"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "keyboard open > [RF-APP-TELA-001] C02 Ação principal com o teclado aberto: the press keeps the keyboard and the first tap acts",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.016634125",
+            "tempo": "0.024063709",
             "criterios": [
               "C02"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "keyboard open > [RF-APP-TELA-001] C04 Passar para o próximo campo: moving the focus with the keyboard open brings the next field into view",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.017367208",
+            "tempo": "0.002613084",
             "criterios": [
               "C04"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "keyboard open > [RF-APP-TELA-001] C03 Série do treino durante o descanso: the rest in one line keeps the time and can be skipped",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.001796834",
+            "tempo": "0.010375667",
             "criterios": [
               "C03"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-TELA-001 Teclado aberto: campo e ação principal visíveis > [RF-APP-TELA-001] C03 Série do treino durante o descanso",
             "classe": "tests/rf-app-tela-001.test.tsx",
             "status": "passou",
-            "tempo": "0.427728958",
+            "tempo": "0.462372541",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -12233,48 +12273,48 @@
             "nome": "RF-APP-TELA-002 Folha que fecha ao arrastar e acompanha o teclado > [RF-APP-TELA-002] C05 Enviando: copiar uma refeição de outro dia",
             "classe": "tests/rf-app-tela-002.test.tsx",
             "status": "passou",
-            "tempo": "0.253200458",
+            "tempo": "0.23725775",
             "criterios": [
               "C05"
             ],
             "suite": "foods",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-TELA-002 Folha que fecha ao arrastar e acompanha o teclado > [RF-APP-TELA-002] C05 Enviando: registrar uma medida",
             "classe": "tests/rf-app-tela-002.test.tsx",
             "status": "passou",
-            "tempo": "0.231311042",
+            "tempo": "0.205654042",
             "criterios": [
               "C05"
             ],
             "suite": "goals",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-TELA-002 Folha que fecha ao arrastar e acompanha o teclado > [RF-APP-TELA-002] C05 Enviando: corrigir um registro",
             "classe": "tests/rf-app-tela-002.test.tsx",
             "status": "passou",
-            "tempo": "0.109718667",
+            "tempo": "0.081546125",
             "criterios": [
               "C05"
             ],
             "suite": "goals",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "RF-APP-TELA-002 Folha que fecha ao arrastar e acompanha o teclado > [RF-APP-TELA-002] C06 Alteração não salva: the entry opens again with what is saved after the change was discarded",
             "classe": "tests/rf-app-tela-002.test.tsx",
             "status": "passou",
-            "tempo": "0.05550975",
+            "tempo": "0.052553084",
             "criterios": [
               "C06"
             ],
             "suite": "goals",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
@@ -12286,7 +12326,7 @@
               "C04"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
@@ -12298,7 +12338,7 @@
               "C02"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
@@ -12310,7 +12350,7 @@
               "C01"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
@@ -12322,211 +12362,211 @@
               "C03"
             ],
             "suite": "teclado",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C01 Arrastar para fechar: follows the finger from the content and closes past half",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.023804125",
+            "tempo": "0.009150125",
             "criterios": [
               "C01"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C01 Arrastar para fechar: a quick flick down closes before half",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.003323167",
+            "tempo": "0.005954792",
             "criterios": [
               "C01"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C02 Desistir de arrastar: a short slow drag goes back",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.002361416",
+            "tempo": "0.003605125",
             "criterios": [
               "C02"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C03 Folha com conteúdo rolado: the content scrolls, the sheet stays",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.001993167",
+            "tempo": "0.004633083",
             "criterios": [
               "C03"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C04 Campo dentro da folha: the actions stay out of the scrolling content, and act on the first tap",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.003719709",
+            "tempo": "0.003332917",
             "criterios": [
               "C04"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C05 Enviando: dragging, the scrim, Esc and Fechar do nothing, and the focus stays",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.003058167",
+            "tempo": "0.003310292",
             "criterios": [
               "C05"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C06 Alteração não salva: dragging asks first; Continuar editando keeps what was typed, Descartar closes",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.006781875",
+            "tempo": "0.00607425",
             "criterios": [
               "C06"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C06 Alteração não salva: with nothing changed, or only a search typed, it closes at once",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.003533583",
+            "tempo": "0.0052575",
             "criterios": [
               "C06"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C08 Só uma escolha mudou: checkbox asks before discarding, and going back to the first choice closes at once",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.036571125",
+            "tempo": "0.016995959",
             "criterios": [
               "C08"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C08 Só uma escolha mudou: checkbox, pressed on its label asks before discarding, and going back to the first choice closes at once",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.0133815",
+            "tempo": "0.009593583",
             "criterios": [
               "C08"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C08 Só uma escolha mudou: option asks before discarding, and going back to the first choice closes at once",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.007995125",
+            "tempo": "0.007925625",
             "criterios": [
               "C08"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C08 Só uma escolha mudou: chip asks before discarding, and going back to the first choice closes at once",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.016131375",
+            "tempo": "0.009407541",
             "criterios": [
               "C08"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C08 Só uma escolha mudou: list asks before discarding, and going back to the first choice closes at once",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.008082458",
+            "tempo": "0.007104166",
             "criterios": [
               "C08"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C08 Só uma escolha mudou: date asks before discarding, and going back to the first choice closes at once",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.032472042",
+            "tempo": "0.023705541",
             "criterios": [
               "C08"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C08 Só uma escolha mudou: an option that already acts has nothing to discard",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.003184875",
+            "tempo": "0.001389083",
             "criterios": [
               "C08"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "sheet > [RF-APP-TELA-002] C07 Fechar sem arrastar: Fechar and Esc close, and the focus goes back to where it was",
             "classe": "tests/keyboard-and-sheets.test.tsx",
             "status": "passou",
-            "tempo": "0.006340084",
+            "tempo": "0.002349625",
             "criterios": [
               "C07"
             ],
             "suite": "ui-web",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-002] C08 Só uma escolha mudou: removing a set asks, discarding brings it back, and with nothing changed it closes at once",
             "classe": "tests/rf-app-tela-002.test.tsx",
             "status": "passou",
-            "tempo": "0.365846667",
+            "tempo": "0.288764667",
             "criterios": [
               "C08"
             ],
             "suite": "workouts",
-            "sha": "0f496ffa1",
+            "sha": "98bf07f14",
             "sha_publicado": ""
           }
         ]
@@ -13363,8 +13403,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 181,
-      "sha": "0f496ffa1",
-      "data": "2026-12-20T01:49:35",
+      "sha": "98bf07f14",
+      "data": "2026-12-20T02:09:13",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/festive-galileo-b8d231/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__family.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -13377,8 +13417,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 161,
-      "sha": "0f496ffa1",
-      "data": "2026-12-20T01:49:55",
+      "sha": "98bf07f14",
+      "data": "2026-12-20T02:09:32",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/festive-galileo-b8d231/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__foods.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -13391,8 +13431,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 105,
-      "sha": "0f496ffa1",
-      "data": "2026-12-20T01:49:39",
+      "sha": "98bf07f14",
+      "data": "2026-12-20T02:09:17",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/festive-galileo-b8d231/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__goals.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -13405,8 +13445,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 36,
-      "sha": "0f496ffa1",
-      "data": "2026-12-20T01:49:51",
+      "sha": "98bf07f14",
+      "data": "2026-12-20T02:09:28",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/festive-galileo-b8d231/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__recipes.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -13419,8 +13459,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 135,
-      "sha": "0f496ffa1",
-      "data": "2026-12-20T01:49:21",
+      "sha": "98bf07f14",
+      "data": "2026-12-20T02:09:00",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/festive-galileo-b8d231/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__shell.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -13433,8 +13473,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 16,
-      "sha": "0f496ffa1",
-      "data": "2026-12-20T01:50:20",
+      "sha": "98bf07f14",
+      "data": "2026-12-20T02:09:57",
       "comando": "node apps/web-app/tooling/check-keyboard.mjs --junit /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/festive-galileo-b8d231/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__teclado.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -13447,8 +13487,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 91,
-      "sha": "0f496ffa1",
-      "data": "2026-12-20T01:49:41",
+      "sha": "98bf07f14",
+      "data": "2026-12-20T02:09:19",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/festive-galileo-b8d231/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__ui-web.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -13461,8 +13501,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 55,
-      "sha": "0f496ffa1",
-      "data": "2026-12-20T01:49:21",
+      "sha": "98bf07f14",
+      "data": "2026-12-20T02:09:00",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/festive-galileo-b8d231/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__web-navigation.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -13471,12 +13511,12 @@
       "componente": "web-app",
       "nome": "workouts",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__workouts.xml",
-      "passou": 259,
+      "passou": 263,
       "falhou": 0,
       "pulou": 0,
-      "total": 259,
-      "sha": "0f496ffa1",
-      "data": "2026-12-20T01:49:47",
+      "total": 263,
+      "sha": "98bf07f14",
+      "data": "2026-12-20T02:09:24",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/festive-galileo-b8d231/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__workouts.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -15667,9 +15707,9 @@
       "tema": "claro",
       "descricao": "Sem conexão, tocar em \"Adicionar membro\": Snackbar e nada enfileirado",
       "roteiro": "dados-acao-indisponivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:23:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
+      "sha": "98bf07f14",
+      "capturado_em": "2026-12-20T02:08:44",
       "origem": "playwright"
     },
     {
@@ -15709,9 +15749,9 @@
       "tema": "claro",
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:23:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
+      "sha": "98bf07f14",
+      "capturado_em": "2026-12-20T02:08:20",
       "origem": "playwright"
     },
     {
@@ -15751,9 +15791,9 @@
       "tema": "claro",
       "descricao": "Atualizando com conexão: só o indicador no topo, sem texto",
       "roteiro": "dados-atualizando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:23:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
+      "sha": "98bf07f14",
+      "capturado_em": "2026-12-20T02:08:34",
       "origem": "playwright"
     },
     {
@@ -15793,9 +15833,9 @@
       "tema": "claro",
       "descricao": "Janela larga: o botão \"Atualizar\" na TopBar",
       "roteiro": "dados-botao-atualizar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:23:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
+      "sha": "98bf07f14",
+      "capturado_em": "2026-12-20T02:08:36",
       "origem": "playwright"
     },
     {
@@ -15835,9 +15875,9 @@
       "tema": "claro",
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:23:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
+      "sha": "98bf07f14",
+      "capturado_em": "2026-12-20T02:08:11",
       "origem": "playwright"
     },
     {
@@ -15877,9 +15917,9 @@
       "tema": "claro",
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:23:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
+      "sha": "98bf07f14",
+      "capturado_em": "2026-12-20T02:08:13",
       "origem": "playwright"
     },
     {
@@ -15921,9 +15961,9 @@
       "tema": "claro",
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:23:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
+      "sha": "98bf07f14",
+      "capturado_em": "2026-12-20T02:08:24",
       "origem": "playwright"
     },
     {
@@ -15965,9 +16005,9 @@
       "tema": "claro",
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:23:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
+      "sha": "98bf07f14",
+      "capturado_em": "2026-12-20T02:08:29",
       "origem": "playwright"
     },
     {
@@ -16007,9 +16047,9 @@
       "tema": "claro",
       "descricao": "Puxar sem conexão: Snackbar com a hora dos dados",
       "roteiro": "dados-puxar-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:23:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
+      "sha": "98bf07f14",
+      "capturado_em": "2026-12-20T02:08:40",
       "origem": "playwright"
     },
     {
@@ -16053,9 +16093,9 @@
       "tema": "claro",
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:23:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
+      "sha": "98bf07f14",
+      "capturado_em": "2026-12-20T02:08:17",
       "origem": "playwright"
     },
     {
@@ -16095,9 +16135,9 @@
       "tema": "claro",
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4100: servidor desta worktree (pid 61969)",
-      "sha": "506a9a775",
-      "capturado_em": "2026-12-19T16:42:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
+      "sha": "98bf07f14",
+      "capturado_em": "2026-12-20T02:08:49",
       "origem": "playwright"
     },
     {
@@ -16515,9 +16555,9 @@
       "tema": "claro",
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3800: servidor desta worktree (pid 79133)",
-      "sha": "930a67932",
-      "capturado_em": "2026-12-19T14:04:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 89231)",
+      "sha": "98bf07f14",
+      "capturado_em": "2026-12-20T02:08:54",
       "origem": "playwright"
     },
     {
@@ -19655,13 +19695,13 @@
       "id": "00/navegacao-principal",
       "completos": 0,
       "total": 10,
-      "faltam": 158
+      "faltam": 180
     },
     {
       "id": "00/teclado-e-folhas",
       "completos": 0,
       "total": 2,
-      "faltam": 27
+      "faltam": 29
     }
   ]
 }
