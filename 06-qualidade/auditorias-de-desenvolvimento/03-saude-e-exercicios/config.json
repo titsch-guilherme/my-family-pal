@@ -404,6 +404,21 @@
       "decisao": "DEC-812",
       "gatilho": "PR da biblioteca da r31",
       "motivo": "C07 (filtros recolhidos) entrou com a r31 depois que o PR 383 (tela de treinos do iPhone) já estava pronto; a biblioteca da r31 é o PR seguinte da thread da tela de treinos. Aprovado pelo Guilherme em 2026-12-20."
+    },
+    {
+      "rf": "RF-SAU-EXERCICIO-001",
+      "telas": [
+        "BibliotecaExercicios"
+      ],
+      "verificacoes": [
+        "design"
+      ],
+      "componentes": [
+        "app-ios"
+      ],
+      "decisao": "DEC-812",
+      "gatilho": "PR da biblioteca da r31",
+      "motivo": "A r31 redesenhou a BibliotecaExercicios (filtros recolhidos); o iPhone ainda mostra a versão anterior até o PR da biblioteca da r31, e as capturas ficam entre 62% e 76% de aderência. As capturas continuam sendo feitas. Extensão aprovada pelo Guilherme em 2026-12-20."
     }
   ],
   "contrato": "health",
