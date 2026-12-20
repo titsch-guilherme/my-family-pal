@@ -6,7 +6,7 @@ import { Button, Chip, ChipGroup, EmptyState, Fab, Field, Screen } from '@mfp/ui
 import { routes } from '@mfp/web-navigation';
 import { DestinationSectionNav } from '@mfp/web-navigation/react';
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { groupsOfMeals, type MealGroup, type RecipeSummary } from '../../../domain/recipe.ts';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
 import { groupName, mealsText, prepText } from './format.ts';
@@ -39,7 +39,9 @@ export function RecipesListPage() {
   const navigate = useNavigate();
   const context = useRecipesContext();
   const [text, setText] = useState('');
-  const [filter, setFilter] = useState<Filter>('');
+  // RF-ALI-CARDAPIO-013 C02: the menu guide opens the list on the meal group of its step (`?meal=`).
+  const [params] = useSearchParams();
+  const [filter, setFilter] = useState<Filter>(() => (CHIPS as readonly string[]).includes(params.get('meal') ?? '') ? (params.get('meal') as MealGroup) : '');
   // A meal group covers two meals (lunch and dinner, the two snacks, RN-ALI-RECEITA-002) and the search filters by one
   // meal: the screen asks for all of them and keeps the group's.
   const search = useRecipeSearch(context.data, text, '');

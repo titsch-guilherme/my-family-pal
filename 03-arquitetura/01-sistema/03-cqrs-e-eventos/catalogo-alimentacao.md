@@ -34,6 +34,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `CMD-DuplicateMeal` | adulto da família | `menuId`, `from`, `to` | `EVT-WeeklyMenuUpdated` | `duplicate_meal` | condicional | RF-ALI-CARDAPIO-010 |
 | `CMD-DuplicateWeeklyMenu` | adulto da família | `sourceWeekStart`, `targetWeekStart`, `replaceExisting` | `EVT-WeeklyMenuGenerated` | `duplicate_weekly_menu` | condicional | RF-ALI-CARDAPIO-012 |
 | `CMD-ApproveWeeklyMenu` | adulto da família | `menuId` | `EVT-WeeklyMenuApproved` | `approve_weekly_menu` | simples | RF-ALI-CARDAPIO-005 |
+| `CMD-DismissMenuSetupGuide` | adulto da família (o próprio guia) | — | `EVT-MenuSetupGuideDismissed` | não exposto | nenhuma | RF-ALI-CARDAPIO-013 |
 | `CMD-CreateRecipe` | adulto da família | `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes` (opcional) | `EVT-RecipeCreated` | `create_recipe` | nenhuma | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008 |
 | `CMD-UpdateRecipe` | adulto da família | `recipeId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes` (opcional) | `EVT-RecipeUpdated` | `update_recipe` | nenhuma | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008 |
 | `CMD-DeleteRecipe` | adulto da família | `recipeId` | `EVT-RecipeDeleted` | `delete_recipe` | simples | RF-ALI-RECEITA-005 |
@@ -58,6 +59,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | ID | Quem pode | Retorna | Ferramenta do assistente | Requisitos |
 |---|---|---|---|---|
 | `QRY-GetWeeklyMenu` | qualquer membro da família (metas de outros adultos visíveis a adultos; dependente com conta vê a própria cobertura) | Cardápio da semana (ou de um dia) com estado, refeições, porções por membro e cobertura das metas. | `get_weekly_menu` | RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-003, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-011, RF-ALI-MACRO-007 |
+| `QRY-GetMenuSetupGuide` | adulto da família (o próprio guia; dependente recebe `visible: false`) | Guia de primeiro uso do cardápio: se aparece e o progresso de cada passo (RN-ALI-CARDAPIO-014), lido dos dados da família. | não exposto | RF-ALI-CARDAPIO-013 |
 | `QRY-SearchRecipes` | qualquer membro da família | Receitas da família por nome e refeição. | `search_recipes` | RF-ALI-RECEITA-001 |
 | `QRY-GetRecipe` | qualquer membro da família | Receita com ingredientes nas medidas do alimento, valores por ingrediente e por porção, nutrientes por porção. | `get_recipe` | RF-ALI-RECEITA-002, RF-ALI-RECEITA-006, RF-ALI-RECEITA-009 |
 | `QRY-SearchFoods` | qualquer membro da família | Busca nos catálogos base e da família por nome ou marca, com filtro de categoria; mostra o selo de verificado. | `search_foods` | RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-015 |
@@ -76,6 +78,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `EVT-WeeklyMenuGenerated` | Cardápio gerado ou replicado (Rascunho). | `menuId`, `weekStart`, `replaced`, `mealCount` | projeções, Início (07) |
 | `EVT-WeeklyMenuUpdated` | Refeição do cardápio trocada, ajustada ou replicada. | `menuId`, `weekStart`, `changed` | projeções, Início (07) |
 | `EVT-WeeklyMenuApproved` | Cardápio aprovado. | `menuId`, `weekStart` | projeções, Início (07) |
+| `EVT-MenuSetupGuideDismissed` | Guia de primeiro uso do cardápio dispensado por um membro. | `memberId` | projeções |
 | `EVT-RecipeCreated` | Receita criada. | `recipeId` | projeções |
 | `EVT-RecipeUpdated` | Receita alterada. | `recipeId` | projeções |
 | `EVT-RecipeDeleted` | Receita excluída. | `recipeId` | projeções |

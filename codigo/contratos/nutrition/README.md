@@ -23,6 +23,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 | [`CMD-DuplicateMeal`](commands/DuplicateMeal.v1.json) | Replica uma refeição do cardápio para outro dia ou refeição da mesma semana. | duplicate_meal | RF-ALI-CARDAPIO-010 |
 | [`CMD-DuplicateWeeklyMenu`](commands/DuplicateWeeklyMenu.v1.json) | Replica um cardápio semanal anterior para outra semana, recalculando as porções pelas metas atuais. | duplicate_weekly_menu | RF-ALI-CARDAPIO-012 |
 | [`CMD-ApproveWeeklyMenu`](commands/ApproveWeeklyMenu.v1.json) | Aprova o cardápio da semana (Rascunho → Aprovado). | approve_weekly_menu | RF-ALI-CARDAPIO-005 |
+| [`CMD-DismissMenuSetupGuide`](commands/DismissMenuSetupGuide.v1.json) | Dispensa o guia de primeiro uso do cardápio só para o membro que dispensou, em todos os aparelhos dele. | não exposto | RF-ALI-CARDAPIO-013 |
 | [`CMD-CreateRecipe`](commands/CreateRecipe.v1.json) | Cria uma receita da família com ingredientes do catálogo em medidas do alimento, porções e refeições em que se aplica. | create_recipe | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008 |
 | [`CMD-UpdateRecipe`](commands/UpdateRecipe.v1.json) | Altera uma receita da família; cardápios já gerados guardam a cópia dos valores. | update_recipe | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008 |
 | [`CMD-DeleteRecipe`](commands/DeleteRecipe.v1.json) | Exclui uma receita da família; cardápios existentes não mudam. | delete_recipe | RF-ALI-RECEITA-005 |
@@ -42,6 +43,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 | [`CMD-SetFavoriteItem`](commands/SetFavoriteItem.v1.json) | Marca ou desmarca um alimento ou receita como favorito do membro. | set_favorite_item | RF-ALI-DIARIO-009 |
 | [`CMD-SetDietaryRestrictions`](commands/SetDietaryRestrictions.v1.json) | Define a dieta e as alergias e intolerâncias do membro (substitui o conjunto). | set_dietary_restrictions | RF-ALI-RESTRICAO-001, RF-ALI-RESTRICAO-002, RF-ALI-RESTRICAO-003 |
 | [`QRY-GetWeeklyMenu`](queries/GetWeeklyMenu.v1.json) | Cardápio da semana (ou de um dia) com estado, refeições, porções por membro e cobertura das metas. | get_weekly_menu | RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-003, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-011, RF-ALI-MACRO-007 |
+| [`QRY-GetMenuSetupGuide`](queries/GetMenuSetupGuide.v1.json) | Guia de primeiro uso do cardápio: se aparece para o membro e o progresso de cada passo, lido dos dados da família. | não exposto | RF-ALI-CARDAPIO-013 |
 | [`QRY-SearchRecipes`](queries/SearchRecipes.v1.json) | Receitas da família por nome e refeição. | search_recipes | RF-ALI-RECEITA-001 |
 | [`QRY-GetRecipe`](queries/GetRecipe.v1.json) | Receita com ingredientes nas medidas do alimento, valores por ingrediente e por porção, nutrientes por porção. | get_recipe | RF-ALI-RECEITA-002, RF-ALI-RECEITA-006, RF-ALI-RECEITA-009 |
 | [`QRY-SearchFoods`](queries/SearchFoods.v1.json) | Busca nos catálogos base e da família por nome ou marca, com filtro de categoria; mostra o selo de verificado. | search_foods | RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-015 |
@@ -55,6 +57,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 | [`EVT-WeeklyMenuGenerated`](events/WeeklyMenuGenerated.v1.json) | Cardápio gerado ou replicado (Rascunho). | não exposto | RF-ALI-CARDAPIO-002, RF-ALI-CARDAPIO-006, RF-ALI-CARDAPIO-012 |
 | [`EVT-WeeklyMenuUpdated`](events/WeeklyMenuUpdated.v1.json) | Refeição do cardápio trocada, ajustada ou replicada. | não exposto | RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-010 |
 | [`EVT-WeeklyMenuApproved`](events/WeeklyMenuApproved.v1.json) | Cardápio aprovado. | não exposto | RF-ALI-CARDAPIO-005 |
+| [`EVT-MenuSetupGuideDismissed`](events/MenuSetupGuideDismissed.v1.json) | Guia de primeiro uso do cardápio dispensado por um membro. | não exposto | RF-ALI-CARDAPIO-013 |
 | [`EVT-RecipeCreated`](events/RecipeCreated.v1.json) | Receita criada. | não exposto | RF-ALI-RECEITA-003 |
 | [`EVT-RecipeUpdated`](events/RecipeUpdated.v1.json) | Receita alterada. | não exposto | RF-ALI-RECEITA-004 |
 | [`EVT-RecipeDeleted`](events/RecipeDeleted.v1.json) | Receita excluída. | não exposto | RF-ALI-RECEITA-005 |

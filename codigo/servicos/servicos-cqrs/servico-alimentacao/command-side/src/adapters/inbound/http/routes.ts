@@ -12,6 +12,7 @@ import CreateFood from '@mfp/contracts/nutrition/commands/CreateFood.v1.json' wi
 import DeleteFood from '@mfp/contracts/nutrition/commands/DeleteFood.v1.json' with { type: 'json' };
 import SetFoodAllergens from '@mfp/contracts/nutrition/commands/SetFoodAllergens.v1.json' with { type: 'json' };
 import ApproveWeeklyMenu from '@mfp/contracts/nutrition/commands/ApproveWeeklyMenu.v1.json' with { type: 'json' };
+import DismissMenuSetupGuide from '@mfp/contracts/nutrition/commands/DismissMenuSetupGuide.v1.json' with { type: 'json' };
 import DuplicateMeal from '@mfp/contracts/nutrition/commands/DuplicateMeal.v1.json' with { type: 'json' };
 import DuplicateWeeklyMenu from '@mfp/contracts/nutrition/commands/DuplicateWeeklyMenu.v1.json' with { type: 'json' };
 import GenerateWeeklyMenu from '@mfp/contracts/nutrition/commands/GenerateWeeklyMenu.v1.json' with { type: 'json' };
@@ -82,6 +83,7 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<GenerateWeeklyMenuBody>('GenerateWeeklyMenu', GenerateWeeklyMenu, handlers.generateWeeklyMenu);
   command<UpdateMenuMealBody>('UpdateMenuMeal', UpdateMenuMeal, handlers.updateMenuMeal);
   command<MenuRef>('ApproveWeeklyMenu', ApproveWeeklyMenu, handlers.approveWeeklyMenu);
+  command<{ familyId: string }>('DismissMenuSetupGuide', DismissMenuSetupGuide, handlers.dismissMenuSetupGuide);
   command<DuplicateMealBody>('DuplicateMeal', DuplicateMeal, handlers.duplicateMeal);
   command<DuplicateWeeklyMenuBody>('DuplicateWeeklyMenu', DuplicateWeeklyMenu, handlers.duplicateWeeklyMenu);
   command<SetDietaryRestrictionsBody>('SetDietaryRestrictions', SetDietaryRestrictions, handlers.setDietaryRestrictions);
