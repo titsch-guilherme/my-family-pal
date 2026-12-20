@@ -101,6 +101,9 @@ import Testing
         let versioned: Bool
         private(set) var minVersions: [String?] = []
         private(set) var waits: [Duration] = []
+        private(set) var contextMinVersions: [String?] = []
+        var contextUser = "u-a"
+        func signIn(_ user: String) { contextUser = user }
         init(projected: Int, versioned: Bool = true) { self.projected = projected; self.versioned = versioned }
         func wait(_ duration: Duration) { waits.append(duration) }
         func project(_ version: Int) { projected = version }
@@ -111,6 +114,11 @@ import Testing
             switch url.lastPathComponent {
             case "RenameFamily":
                 return ok(versioned ? #"{"commandId":"c-1","status":"completed","aggregateId":"f-1","versions":[{"aggregateId":"f-1","version":7}]}"# : #"{"commandId":"c-1","status":"completed"}"#)
+            case "DeleteUserAccount":
+                return ok(#"{"commandId":"c-2","status":"completed","aggregateId":"u-a","versions":[{"aggregateId":"u-a","version":9}]}"#)
+            case "GetMyContext":
+                contextMinVersions.append(minVersion)
+                return ok(#"{"userId":"\#(contextUser)","displayName":"Pessoa"}"#)
             case "GetFamily":
                 minVersions.append(minVersion)
                 if let minVersion, Int(minVersion)! > projected {
@@ -155,6 +163,18 @@ import Testing
         #expect(try await gateway.getFamily("f-1").name == "Casa Silva")
         #expect(await service.minVersions == ["7", "7", "7", "7", "7", nil])
         #expect(await service.waits == [.seconds(1), .seconds(2), .seconds(4), .seconds(8)])
+    }
+
+    @Test("[RNF-CQRS-CONS-001] ADR-0078: depois de excluir a conta, a próxima conta lê o próprio contexto sem a versão da conta excluída")
+    func deletedAccountVersionDoesNotReachTheNextAccount() async throws {
+        let service = Service(projected: 0)
+        let gateway = gateway(service)
+        _ = try await gateway.getMyContext()
+        try await gateway.deleteUserAccount()
+        await service.signIn("u-b")
+        #expect(try await gateway.getMyContext()?.userId == "u-b")
+        #expect(await service.contextMinVersions == [nil, nil])
+        #expect(await service.waits.isEmpty)
     }
 
     @Test("[RNF-CQRS-CONS-001] ADR-0078: serviço sem versões é lido como antes")

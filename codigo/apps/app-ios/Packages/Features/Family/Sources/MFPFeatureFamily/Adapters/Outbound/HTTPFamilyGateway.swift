@@ -227,7 +227,12 @@ public actor HTTPFamilyGateway: FamilyGateway {
     public func registerUserAccount(termsVersion: String) async throws {
         try await command(FamilyContracts.registerUserAccount, ["termsVersion": termsVersion])
     }
-    public func deleteUserAccount() async throws { try await command(FamilyContracts.deleteUserAccount, [:]) }
+    public func deleteUserAccount() async throws {
+        try await command(FamilyContracts.deleteUserAccount, [:])
+        // The account is gone and the app signs out: the next account to sign in in this run must not read its
+        // context with the deleted account's version (ADR-0078; review of PR 382).
+        me = nil
+    }
 }
 
 /// CMD-AcceptInvite body; `leaveCurrentFamily` is left out when nil (RF-IDF-CONVITE-013, cr01 IDF-006).
