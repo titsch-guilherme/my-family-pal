@@ -1,8 +1,9 @@
 // Read your own write by document version (ADR-0078, amendment of 2026-12-20, DEC-900). In health the aggregate is the
 // document. A command answers `versions` as `<kind>/<id>` pairs; a query of one item accepts `minVersion` of that item,
 // and every query accepts `versions` (`session/01J…:3,workout/01J…:2`) and waits for the pairs of the kinds it reads.
-// While the projection is behind any of them, 409 `projection-behind` with `Retry-After`, checked before who may see
-// it, also when the document is not there yet. A removed document is caught up as soon as its tombstone is there.
+// While the projection is behind any of them, 409 `projection-behind` with `Retry-After`, also when the document is not
+// there yet. Only a member of the family is told so: whoever is not gets the 403 first, and cannot tell from a 409 that
+// a document exists. A removed document is caught up as soon as its tombstone is there.
 import { ProjectionBehindError, ValidationError } from '@mfp/service-kit/errors';
 import type { DocKind } from '../domain/model.ts';
 import type { ReadModelRepository } from '../ports/read-model.ts';
@@ -45,6 +46,8 @@ export const assertCaughtUp = async (
   read: ReadModelRepository,
   scope: ReadScope,
   params: { readonly familyId?: unknown; readonly minVersion?: unknown; readonly versions?: unknown; readonly [key: string]: unknown },
+  /** Refuses (403) whoever is not a member of the family; runs only when there is something to wait for. */
+  member: (familyId: string) => Promise<unknown>,
 ): Promise<void> => {
   if (typeof params.familyId !== 'string') return;
   const waits = parseVersions(typeof params.versions === 'string' ? params.versions : undefined).filter((w) => scope.kinds.includes(w.kind));
@@ -54,6 +57,7 @@ export const assertCaughtUp = async (
   }
   if (waits.length === 0) return;
   const familyId = params.familyId;
+  await member(familyId);
   const progress = await Promise.all(waits.map((w) => read.progressOf(familyId, w.kind, w.id)));
   const behind = waits.some((w, i) => {
     const at = progress[i];
