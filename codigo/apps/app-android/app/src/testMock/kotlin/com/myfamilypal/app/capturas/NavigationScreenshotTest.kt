@@ -229,6 +229,20 @@ class NavigationScreenshotTest(private val case: Case) {
                 tap("Saúde")
                 see("Objetivos")
             },
+            Case(listOf("RF-APP-NAV-007"), "nav-secoes-alimentacao") {
+                tap("Alimentação")
+                see("Receitas")
+                see("Alimentos")
+            },
+            // Wide windows: the sections of Saúde in the drawer (C04) and an inner screen with the rail kept (NAV-005 C04).
+            Case(listOf("RF-APP-NAV-007"), "nav-secoes-gaveta", Size.large) {
+                tap("Saúde")
+                see("Objetivos")
+            },
+            Case(listOf("RF-APP-NAV-005"), "nav-tela-interna-larga", Size.medium) {
+                family()
+                tap("Marina")
+            },
             Case(listOf("RF-APP-NAV-008"), "nav-dependente", persona = "dependente") {
                 tap("Família")
                 see("Marina")
