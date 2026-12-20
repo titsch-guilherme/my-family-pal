@@ -114,6 +114,8 @@ import Testing
             switch url.lastPathComponent {
             case "RenameFamily":
                 return ok(versioned ? #"{"commandId":"c-1","status":"completed","aggregateId":"f-1","versions":[{"aggregateId":"f-1","version":7}]}"# : #"{"commandId":"c-1","status":"completed"}"#)
+            case "AcceptInvite":
+                return ok(#"{"commandId":"c-3","status":"completed","aggregateId":"f-1","result":{"familyId":"f-1"},"versions":[{"aggregateId":"f-1","version":7},{"aggregateId":"u-b","version":2}]}"#)
             case "DeleteUserAccount":
                 return ok(#"{"commandId":"c-2","status":"completed","aggregateId":"u-a","versions":[{"aggregateId":"u-a","version":9}]}"#)
             case "GetMyContext":
@@ -175,6 +177,16 @@ import Testing
         #expect(try await gateway.getMyContext()?.userId == "u-b")
         #expect(await service.contextMinVersions == [nil, nil])
         #expect(await service.waits.isEmpty)
+    }
+
+    @Test("[RNF-CQRS-CONS-001] ADR-0078: depois de aceitar um convite, o contexto é lido com a versão da conta que o aceite gravou")
+    func acceptInviteKnowsWhoThePersonIs() async throws {
+        let service = Service(projected: 7)
+        let gateway = gateway(service)
+        await service.signIn("u-b")
+        try await gateway.acceptInvite(token: "t", leaveCurrentFamily: false)
+        _ = try await gateway.getMyContext()
+        #expect(await service.contextMinVersions == ["2"])
     }
 
     @Test("[RNF-CQRS-CONS-001] ADR-0078: serviço sem versões é lido como antes")

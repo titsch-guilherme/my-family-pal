@@ -8,6 +8,8 @@ import MFPNetworking
 public actor HTTPWorkoutsGateway: WorkoutsGateway {
     private let client: APIClient
     private let locale: String
+    /// The versions the health commands wrote; the next reads of their kinds wait for them (ADR-0078, DEC-900, DEC-901).
+    private let versions: ReadYourWrites
     private let encoder = JSONEncoder()
     private var context: Viewer?
     private var exerciseCache: [String: Exercise] = [:]
@@ -16,9 +18,11 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     static let libraryTTL: TimeInterval = 60
 
     /// `timeZone`: the device zone sent in `X-Time-Zone` on every health call (DEC-120), whatever chain the client has.
-    public init(client: APIClient, locale: String = "pt-BR", timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
+    public init(client: APIClient, locale: String = "pt-BR", timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current },
+                versions: ReadYourWrites = ReadYourWrites()) {
         self.client = client.adding([TimeZoneMiddleware(timeZone: timeZone)])
         self.locale = locale
+        self.versions = versions
     }
 
     // MARK: Transporte
@@ -45,17 +49,33 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         }
     }
 
+    /// A health query sends back, in `versions`, the pending versions of the kinds it reads, and is asked again while the
+    /// projection is behind them (ADR-0078 §4–5). The family's queries go as they are.
     private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String]) async throws -> T {
-        try await mapped {
+        let client = self.client
+        let send: @Sendable ([String: String]) async throws -> T = { params in
             try await client.send(.query(path, queryItems: params.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+        }
+        guard let kinds = HealthReadScopes.kinds(ofPath: path) else { return try await mapped { try await send(params) } }
+        return try await mapped {
+            try await versions.readMany({ id in kinds.contains { id.hasPrefix("\($0)/") } }) { pending in
+                var withVersions = params
+                if !pending.isEmpty { withVersions["versions"] = ReadYourWrites.versionsParam(pending) }
+                return try await send(withVersions)
+            }
         }
     }
 
     @discardableResult
     private func command<B: Encodable>(_ path: String, _ body: B, idempotencyKey: String? = nil) async throws -> Data {
         let data = try encoder.encode(body)
-        return try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: idempotencyKey)) }
+        let reply = try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: idempotencyKey)) }
+        await versions.record((try? JSONDecoder().decode(VersionsReply.self, from: reply))?.versions)
+        return reply
     }
+
+    /// What every health command reply says about the documents it wrote (ADR-0078).
+    private struct VersionsReply: Decodable { let versions: [AggregateVersion]? }
 
     private func familyId() async throws -> String { try await viewer().familyId }
 

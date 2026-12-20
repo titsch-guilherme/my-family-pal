@@ -222,7 +222,19 @@ public actor HTTPFamilyGateway: FamilyGateway {
     }
     public func acceptInvite(token: String, leaveCurrentFamily: Bool) async throws {
         let body = AcceptInviteBody(inviteToken: token, leaveCurrentFamily: leaveCurrentFamily ? true : nil)
-        _ = try await recorded(try encoder.encode(body), FamilyContracts.acceptInvite)
+        let data = try await recorded(try encoder.encode(body), FamilyContracts.acceptInvite)
+        // Who the person is comes from the acceptance too: its versions are the family's and the account's. Without it,
+        // the context after joining was read without minVersion and answered 404 (E2E journey 12 of 03, as on the web
+        // in PR 392 and on Android in PR 397).
+        if me == nil, let reply = try? JSONDecoder().decode(AcceptReply.self, from: data) {
+            me = reply.versions?.last { $0.aggregateId != reply.result?.familyId }?.aggregateId
+        }
+    }
+
+    private struct AcceptReply: Decodable {
+        struct Result: Decodable { let familyId: String? }
+        let result: Result?
+        let versions: [AggregateVersion]?
     }
     public func registerUserAccount(termsVersion: String) async throws {
         try await command(FamilyContracts.registerUserAccount, ["termsVersion": termsVersion])
