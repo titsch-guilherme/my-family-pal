@@ -299,6 +299,7 @@ private struct HowMuchPage: View {
     @State private var quantity: String
     @State private var confirm = false
     @State private var picking = false
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     init(model: AddFoodModel, s: AddFoodModel.State, item: Chosen, confirm: Bool = false, snackbar: MfpSnackbarCenter, close: @escaping () -> Void) {
         self.model = model; self.s = s; self.item = item; self.snackbar = snackbar; self.close = close
@@ -332,17 +333,19 @@ private struct HowMuchPage: View {
             return food.map { f in [f.category.map { Fmt.categoryName($0) }, f.liquid ? T.foodsLiquidHint : nil].compactMap { $0 }.joined(separator: " · ") } ?? ""
         }()
         func next() -> Chosen { h.chosen }
-        return FoodsPage(title: item.name, overline: DiaryFmt.mealName(s.meal), large: true, onBack: close, maxWidth: 720, snackbar: snackbar) {
+        return FoodsPage(title: item.name, overline: DiaryFmt.mealName(s.meal), large: true, onBack: close, maxWidth: 720, spacing: MfpSpace.s3, snackbar: snackbar) {
             HStack(spacing: 6) {
                 Text(note + (food?.verified == true && !note.isEmpty ? " ·" : "")).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                 if food?.verified == true { MfpFoodBadge(.verified, T.foodsVerified) }
                 Spacer(minLength: MfpSpace.s2)
                 Button { Task { await model.setFavorite(item, !favorite) } } label: {
+                    // Marked: the filled heart in a tonal circle (prototype AdicionarAlimento `detalhe`).
                     ZStack {
+                        if favorite { Circle().fill(MfpColor.actionSecondaryBg).frame(width: 52, height: 52) }
                         if favorite { SVGPathShape(FoodGlyph.heart).fill().frame(width: 24, height: 24) }
                         MfpStrokeIcon(FoodGlyph.heart, size: 24, lineWidth: 2)
                     }
-                    .foregroundStyle(favorite ? MfpColor.dangerFg : MfpColor.textPrimary)
+                    .foregroundStyle(favorite ? MfpColor.actionSecondaryFg : MfpColor.textPrimary)
                 }
                 .buttonStyle(.mfpIcon())
                 .accessibilityLabel(favorite ? T.nutritionUnmarkFavorite : T.nutritionMarkFavorite)
@@ -384,6 +387,7 @@ private struct HowMuchPage: View {
                         if conflicts.isEmpty { Task { await model.log([next()]) } } else { confirm = true }
                     }
                     .disabled(q == nil)
+                    .frame(minWidth: sizeClass == .regular ? 280 : nil)
                 }
             }
         }
