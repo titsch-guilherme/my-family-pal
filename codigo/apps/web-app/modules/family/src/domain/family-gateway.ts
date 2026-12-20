@@ -50,4 +50,9 @@ export interface FamilyGateway {
   /** RF-IDF-AUTH-004/-011: creates the account with the accepted terms version (accepting an invite as a new user). */
   registerUserAccount(termsVersion: string): Promise<void>;
   deleteUserAccount(): Promise<void>;
+  /**
+   * How many commands of this session answered with the versions they wrote (ADR-0078). While it grows, the reads that
+   * follow already wait for the projection, and the screens stop guessing by time. Absent: never.
+   */
+  versionedCommands?(): number;
 }

@@ -287,8 +287,15 @@ const readsFamily = (query: Query): boolean => query.queryKey[0] === familyKeys.
  * - Away from the module its own queries are not read, so they tell nothing: the reads go on while a screen open in
  *   another module still holds the members of before the command.
  */
-const settle = async (client: QueryClient, before: Shown, written: Shown | null): Promise<void> => {
+const settle = async (client: QueryClient, before: Shown, written: Shown | null, versioned = false): Promise<void> => {
   const read = () => client.invalidateQueries({ predicate: readsFamily });
+  // ADR-0078: the command said which versions it wrote, and every read of the family waits for them in the gateway. One
+  // read is exact, whatever else changed meanwhile; nothing is guessed by time. Only a screen of another module that
+  // holds the members (Saúde) reads another projection and still needs the waits below.
+  if (versioned && !client.getQueryCache().findAll({ predicate: holdsMembers }).some((query) => query.getObserversCount() > 0)) {
+    void read();
+    return;
+  }
   const queries = () => client.getQueryCache().findAll({ queryKey: familyKeys.all });
   const failing = () => queries().some((query) => query.state.status === 'error');
   const watched = () => client.getQueryCache().findAll({ predicate: readsFamily }).some((query) => query.getObserversCount() > 0);
@@ -342,6 +349,7 @@ export function useAction<A extends unknown[], R>(
 ): Action<A, R> {
   const optimistic = options?.optimistic;
   const saved = options?.saved;
+  const { versionedCommands } = useFamilyUseCases();
   const client = useQueryClient();
   const snackbar = useSnackbar();
   const [busy, setBusy] = useState(false);
@@ -357,11 +365,12 @@ export function useAction<A extends unknown[], R>(
       setError(null);
       try {
         const before = shownBy(client);
+        const versionedBefore = versionedCommands();
         const result = await perform(...args);
         onSuccess?.(result, client);
         if (optimistic) optimistic(client, ...args);
         if (saved) saved(client, result, ...args);
-        await settle(client, before, optimistic || saved ? shownBy(client) : null);
+        await settle(client, before, optimistic || saved ? shownBy(client) : null, versionedCommands() > versionedBefore);
         return { ok: true, value: result };
       } catch (caught) {
         setError(caught);
@@ -371,7 +380,7 @@ export function useAction<A extends unknown[], R>(
         setBusy(false);
       }
     },
-    [perform, onSuccess, optimistic, saved, client, snackbar],
+    [perform, onSuccess, optimistic, saved, client, snackbar, versionedCommands],
   );
   return { run, busy, error, reset: () => setError(null) };
 }
