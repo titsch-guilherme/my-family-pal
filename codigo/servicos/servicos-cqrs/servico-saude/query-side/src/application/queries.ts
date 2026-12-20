@@ -295,25 +295,53 @@ export const createQueryHandlers = (deps: QueryDeps) => {
           return false;
         }
       });
-      const plans = (await Promise.all(visible.map((m) => read.list(q.familyId, 'PLAN', m.memberId)))).flat();
+      const [plans, workouts, sessions] = await Promise.all([
+        Promise.all(visible.map((m) => read.list(q.familyId, 'PLAN', m.memberId))).then((all) => all.flat()),
+        Promise.all(visible.map((m) => read.list(q.familyId, 'WORKOUT', m.memberId))).then((all) => all.flat()),
+        completed(q.familyId, q.memberId),
+      ]);
+      const byId = new Map(workouts.map((w) => [w.id, w]));
+      const position = (p: { readonly workoutId: string | null; readonly weekday?: string }) => {
+        const w = p.workoutId ? byId.get(p.workoutId) : undefined;
+        return {
+          ...(p.weekday ? { weekday: p.weekday } : {}),
+          workoutId: p.workoutId,
+          ...(w ? { workoutName: w.name, exerciseCount: w.exercises.length } : {}),
+        };
+      };
       const summary = (p: (typeof plans)[number]) => {
         const slots = p.model === 'cycle' ? (p.cycle ?? []) : (p.days ?? []);
-        const workouts = slots.filter((s) => s.workoutId !== null).length;
-        return { planId: p.id, memberId: p.memberId, name: p.name, model: p.model, days: slots.length, workouts, rests: slots.length - workouts, updatedAt: p.updatedAt };
+        const count = slots.filter((s) => s.workoutId !== null).length;
+        return {
+          planId: p.id,
+          memberId: p.memberId,
+          name: p.name,
+          model: p.model,
+          days: slots.length,
+          workouts: count,
+          rests: slots.length - count,
+          updatedAt: p.updatedAt,
+          positions: slots.map(position),
+        };
       };
       const active = plans.find((p) => p.active && p.memberId === q.memberId);
       const inPlan = new Set([...(active?.days ?? []), ...(active?.cycle ?? [])].flatMap((p) => (p.workoutId ? [p.workoutId] : [])));
-      const workouts = await read.list(q.familyId, 'WORKOUT', q.memberId);
       return {
         active: active ? summary(active) : null,
         saved: plans
           .filter((p) => !p.active)
           .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.id.localeCompare(b.id))
           .map(summary),
-        freeWorkouts: [...workouts]
-          .filter((w) => !inPlan.has(w.id))
+        freeWorkouts: workouts
+          .filter((w) => w.memberId === q.memberId && !inPlan.has(w.id))
           .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))
-          .map((w) => ({ workoutId: w.id, name: w.name, exerciseCount: w.exercises.length })),
+          .map((w) => ({
+            workoutId: w.id,
+            name: w.name,
+            exerciseCount: w.exercises.length,
+            estimatedMinutes: w.estimatedMinutes ?? estimatedMinutes(w),
+            lastSessionAt: sessions.filter((x) => x.workoutId === w.id).map((x) => x.performedAt).sort().at(-1) ?? null,
+          })),
       };
     },
 

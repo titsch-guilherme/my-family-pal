@@ -237,8 +237,8 @@ describe('RF-SAU-EXECUCAO (leitura)', () => {
 });
 
 describe('RF-SAU-TREINO-018 Planos de treino da família (leitura)', () => {
-  interface Summary { planId: string; memberId: string; name: string; model: string; days: number; workouts: number; rests: number }
-  interface Plans { active: Summary | null; saved: Summary[]; freeWorkouts: Array<{ workoutId: string; name: string; exerciseCount: number }> }
+  interface Summary { planId: string; memberId: string; name: string; model: string; days: number; workouts: number; rests: number; positions: Array<Record<string, unknown>> }
+  interface Plans { active: Summary | null; saved: Summary[]; freeWorkouts: Array<{ workoutId: string; name: string; exerciseCount: number; estimatedMinutes: number; lastSessionAt: string | null }> }
   const plans = (h: Harness, memberId: string, who: { userId: string } = PEOPLE.guilherme) => h.ok<Plans>(who, 'ListWorkoutPlans', { memberId });
 
   const family = (h: Harness) =>
@@ -256,7 +256,14 @@ describe('RF-SAU-TREINO-018 Planos de treino da família (leitura)', () => {
     const h = await makeHarness();
     await family(h);
     const result = await plans(h, 'guilherme');
-    expect(result.active).toEqual({ planId: 'P1', memberId: 'guilherme', name: 'ABC com folga', model: 'cycle', days: 8, workouts: 6, rests: 2, updatedAt: expect.any(String) });
+    expect(result.active).toMatchObject({ planId: 'P1', memberId: 'guilherme', name: 'ABC com folga', model: 'cycle', days: 8, workouts: 6, rests: 2 });
+    expect(result.active?.positions.slice(0, 3)).toEqual([
+      { workoutId: 'WA', workoutName: 'Empurrar', exerciseCount: 1 },
+      { workoutId: 'WB', workoutName: 'Puxar', exerciseCount: 1 },
+      { workoutId: null },
+    ]);
+    // Plano semanal guardado da Marina: os 7 dias, com o dia da semana.
+    expect(result.saved.find((p) => p.planId === 'PM')?.positions[0]).toEqual({ weekday: 'mon', workoutId: 'WM' });
     // Planos guardados da família, do mais recente ao mais antigo, cada um com o dono e o resumo.
     expect(result.saved.map((p) => [p.planId, p.memberId, p.days, p.workouts, p.rests])).toEqual([
       ['PT', THEO, 1, 1, 0],
@@ -264,7 +271,7 @@ describe('RF-SAU-TREINO-018 Planos de treino da família (leitura)', () => {
       ['P2', 'guilherme', 2, 1, 1],
     ]);
     // Treinos livres: os do membro fora do plano ativo.
-    expect(result.freeWorkouts).toEqual([{ workoutId: 'WL', name: 'Pernas', exerciseCount: 2 }]);
+    expect(result.freeWorkouts).toEqual([{ workoutId: 'WL', name: 'Pernas', exerciseCount: 2, estimatedMinutes: expect.any(Number), lastSessionAt: null }]);
   });
 
   it('[RF-SAU-TREINO-018] C02 Arquivar o plano ativo', async () => {

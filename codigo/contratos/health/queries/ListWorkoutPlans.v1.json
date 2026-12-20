@@ -98,6 +98,49 @@
                 "updatedAt": {
                   "type": "string",
                   "format": "date-time"
+                },
+                "positions": {
+                  "type": "array",
+                  "maxItems": 28,
+                  "description": "Posições do ciclo, em ordem, ou os 7 dias do plano semanal. `workoutId` nulo = folga.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "weekday": {
+                        "type": "string",
+                        "enum": [
+                          "mon",
+                          "tue",
+                          "wed",
+                          "thu",
+                          "fri",
+                          "sat",
+                          "sun"
+                        ],
+                        "description": "Só no plano semanal."
+                      },
+                      "workoutId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "maxLength": 64
+                      },
+                      "workoutName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
+                      },
+                      "exerciseCount": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "workoutId"
+                    ]
+                  }
                 }
               },
               "required": [
@@ -108,7 +151,8 @@
                 "days",
                 "workouts",
                 "rests",
-                "updatedAt"
+                "updatedAt",
+                "positions"
               ]
             },
             {
@@ -168,6 +212,49 @@
               "updatedAt": {
                 "type": "string",
                 "format": "date-time"
+              },
+              "positions": {
+                "type": "array",
+                "maxItems": 28,
+                "description": "Posições do ciclo, em ordem, ou os 7 dias do plano semanal. `workoutId` nulo = folga.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "weekday": {
+                      "type": "string",
+                      "enum": [
+                        "mon",
+                        "tue",
+                        "wed",
+                        "thu",
+                        "fri",
+                        "sat",
+                        "sun"
+                      ],
+                      "description": "Só no plano semanal."
+                    },
+                    "workoutId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "maxLength": 64
+                    },
+                    "workoutName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    "exerciseCount": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "workoutId"
+                  ]
+                }
               }
             },
             "required": [
@@ -178,7 +265,8 @@
               "days",
               "workouts",
               "rests",
-              "updatedAt"
+              "updatedAt",
+              "positions"
             ]
           },
           "description": "Planos guardados da família, do mais recente ao mais antigo."
@@ -203,12 +291,25 @@
               "exerciseCount": {
                 "type": "integer",
                 "minimum": 0
+              },
+              "estimatedMinutes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "lastSessionAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
               }
             },
             "required": [
               "workoutId",
               "name",
-              "exerciseCount"
+              "exerciseCount",
+              "estimatedMinutes",
+              "lastSessionAt"
             ]
           },
           "description": "Treinos do membro fora do plano ativo, na ordem de criação."
