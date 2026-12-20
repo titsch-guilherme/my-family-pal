@@ -59,6 +59,15 @@ describe('ADR-0078 minVersion e versions nas consultas da saúde (DEC-900)', () 
     }
   });
 
+  it('[RF-APP-DADOS-006] whoever is not of the family gets 403 before any wait, so a 409 never tells that a document exists', async () => {
+    const h = await makeHarness();
+    await h.save(goal('G1', 'guilherme'));
+    expect((await h.get(PEOPLE.outsider, 'GetGoal', { goalId: 'G1', minVersion: 2 })).status).toBe(403);
+    expect((await h.get(PEOPLE.outsider, 'GetGoal', { goalId: 'G-NONE', minVersion: 1 })).status).toBe(403);
+    expect((await h.get(PEOPLE.outsider, 'ListGoals', { memberId: 'guilherme', versions: 'goal/G1:2' })).status).toBe(403);
+    expect((await h.get(PEOPLE.guilherme, 'GetGoal', { goalId: 'G1', minVersion: 2 })).status).toBe(409);
+  });
+
   it('[RF-APP-DADOS-006] READ_SCOPES names every kind each query reads from the projection', async () => {
     const h = await makeHarness();
     await h.save(

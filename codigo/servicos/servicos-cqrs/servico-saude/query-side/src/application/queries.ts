@@ -572,7 +572,7 @@ export const createQueryHandlers = (deps: QueryDeps): Handlers => {
   const wrapped = {} as Record<string, unknown>;
   for (const [name, handle] of Object.entries(handlers) as Array<[keyof Handlers, (caller: Caller, params: Record<string, unknown>) => Promise<unknown>]>) {
     wrapped[name] = async (caller: Caller, params: Record<string, unknown>) => {
-      await assertCaughtUp(deps.read, READ_SCOPES[name], params);
+      await assertCaughtUp(deps.read, READ_SCOPES[name], params, (familyId) => membership(deps, caller.actor, familyId));
       return handle(caller, params);
     };
   }
