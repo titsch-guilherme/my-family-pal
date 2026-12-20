@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-TREINO-012
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-19
+atualizado: 2026-12-20
 ---
 
 # Validação — RF-SAU-TREINO-012 Reordenar exercícios do treino
@@ -26,14 +26,14 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-SAU-TREINO-012` | `2b0e133143ce5d85` | E2 | — |
 | RN | `RN-SAU-TREINO-013` | `ba043842cff6ea22` | E2 | — |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `a7987878361d79fe` | E11 | sau |
-| Tela | `saude-e-exercicios/TreinosPlano` | `b6970de6cdf3a62f` | E11 | — |
+| Tela | `saude-e-exercicios/TreinosPlano` | `b08667f02291c72e` | E12 | and |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E11 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
 | Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
-| Componente | `Chip` | `e8dd6477845bc4e8` | E2 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E12 | and |
 | Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
 | Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
@@ -55,24 +55,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Arrastar | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Arrastar | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino012Test.kt` | Local (JVM, Gradle) | E10 | passou |
-| C01 Arrastar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-012.test.tsx` | Local (Vitest) | E8 | passou |
+| C01 Arrastar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-012.test.tsx` | Local (Vitest) | E12 | passou |
 | C02 Reordenar sem arrastar (acessibilidade) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Reordenar sem arrastar (acessibilidade) | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino012Test.kt` | Local (JVM, Gradle) | E10 | passou |
-| C02 Reordenar sem arrastar (acessibilidade) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-012.test.tsx` | Local (Vitest) | E8 | passou |
+| C02 Reordenar sem arrastar (acessibilidade) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-012.test.tsx` | Local (Vitest) | E12 | passou |
 | C03 Superset se move junto | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Superset se move junto | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino012Test.kt` | Local (JVM, Gradle) | E10 | passou |
-| C03 Superset se move junto | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-012.test.tsx` | Local (Vitest) | E8 | passou |
-| C01 Arrastar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012Tests.swift` | Local (swift test, macOS) | E11 | passou |
-| C02 Reordenar sem arrastar (acessibilidade) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012Tests.swift` | Local (swift test, macOS) | E11 | passou |
-| C03 Superset se move junto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C03 Superset se move junto | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-012.test.tsx` | Local (Vitest) | E12 | passou |
+| C01 Arrastar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012Tests.swift` | Local (swift test, macOS) | E12 | passou |
+| C02 Reordenar sem arrastar (acessibilidade) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012Tests.swift` | Local (swift test, macOS) | E12 | passou |
+| C03 Superset se move junto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012Tests.swift` | Local (swift test, macOS) | E12 | passou |
 | C01 Arrastar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C02 Reordenar sem arrastar (acessibilidade) | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C03 Superset se move junto | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C01 Arrastar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/plano/PlanScreenshotTest.kt` | Local (JVM, Gradle) | E10 | passou |
-| C01 Arrastar | ios | mockado (modelo da tela, serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012Tests.swift` | Local (swift test, macOS) | E11 | passou |
-| C02 Reordenar sem arrastar (acessibilidade) | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012ScreenTests.swift` | Local (swift test, macOS) | E11 | passou |
-| C03 Superset se move junto | ios | mockado (modelo da tela, serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012Tests.swift` | Local (swift test, macOS) | E11 | passou |
-| C01 Arrastar | ios | screenshot (swift-snapshot-testing, simulador) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (xcodebuild, simulador iPhone) | E11 | passou |
+| C01 Arrastar | ios | mockado (modelo da tela, serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012Tests.swift` | Local (swift test, macOS) | E12 | passou |
+| C02 Reordenar sem arrastar (acessibilidade) | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012ScreenTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C03 Superset se move junto | ios | mockado (modelo da tela, serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012Tests.swift` | Local (swift test, macOS) | E12 | passou |
+| C01 Arrastar | ios | screenshot (swift-snapshot-testing, simulador) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (xcodebuild, simulador iPhone) | E12 | passou |
 
 ## 2. Execuções
 
@@ -91,6 +91,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E10 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E11 | 2026-12-19 | `8b0263e82` | Local macOS: swift test (iOS: core 112, workouts 180, goals 99) e snapshots no simulador (87); Vitest (web-app: workouts 248, goals 105, ui-web 90) | passou | branch `claude/project-thread-qu6xmg` (DIV-217, DIV-219 e TRE-01 no iPhone); PR a abrir |
+| E12 | 2026-12-20 | `5c9e1ce5b` | Local macOS: swift test (iOS: core 114, workouts 182, goals 99), snapshots no simulador (88), Maestro (3) e E2E contra dev (7) no iPhone; Vitest (web-app: workouts 259, ui-web 91) e teclado (16) | passou | [PR 383](https://github.com/titsch-guilherme/my-family-pal/pull/383), depois de trazer a main com a r31 (PRs 381 e 386) |
 
 ## 3. RNF verificados junto
 
@@ -110,6 +111,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V5 | 2026-12-17 | só web: Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/TreinosPlano` 08eaf45a→b6970de6; Componente `ActionDock` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` falta em and, ios | C01, C02, C03 | — | E7 |
 | V6 | 2026-12-17 | só and: Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/TreinosPlano` falta em and, ios; Componente `ActionDock` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` falta em and, ios | C01, C02, C03 | — | E9 |
 | V7 | 2026-12-19 | só ios: Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em ios, sau; Tela `saude-e-exercicios/TreinosPlano` falta em ios; Componente `ActionDock` falta em ios; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios | C01, C02, C03 | — | E11 |
+| V8 | 2026-12-20 | só ios, web: Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em sau; Tela `saude-e-exercicios/TreinosPlano` b6970de6→b08667f0; Componente `Chip` e8dd6477→7b4bc821 | C01, C02, C03 | — | E12 |
 
 ## 5. Critérios retirados
 
