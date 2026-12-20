@@ -27,6 +27,8 @@ Uso (a partir da raiz do repositório; só biblioteca padrão, Python 3.9+):
 
 `verificar` sai com código 1 se houver erro (pode virar passo do `ci-docs`); com
 `--estrito` (portão G3, release), registro a revalidar também é erro.
+`--estrito-no-pr <base>` (CI e `gate` do PR, DEC-933), só é erro o registro a revalidar dos RFs que o PR muda:
+seção da história, linha de regra de negócio que cita o RF ou o próprio registro. Os outros continuam aviso.
 `indice` reescreve o README de cada módulo em `validacoes/` e, com `--matriz`,
 a coluna "Teste" da matriz de rastreabilidade.
 
@@ -786,11 +788,72 @@ def todos_registros(arg: str) -> list[str]:
     return regs
 
 
+RF_ID_RE = re.compile(r"RF-[A-Z]+-[A-Z0-9]+-\d{3}")
+HEADING_RF = re.compile(r"^#{1,4} .*?(RF-[A-Z]+-[A-Z0-9]+-\d{3})")
+
+
+def rf_da_linha(linhas: list[str], n: int) -> str | None:
+    """RF da seção da história em que a linha `n` (1-based) está: o último título até ela, se for de RF."""
+    for i in range(min(n, len(linhas)) - 1, -1, -1):
+        if re.match(r"^#{1,4} ", linhas[i]):
+            m = HEADING_RF.match(linhas[i])
+            return m.group(1) if m else None
+    return None
+
+
+def rfs_mudados(base: str) -> set[str]:
+    """RFs que o PR muda desde o merge-base com `base` (DEC-933): linhas da seção do RF na história,
+    linhas das regras de negócio que citam o RF e o registro de validação do RF."""
+    git = lambda *a: subprocess.run(["git", "-C", R, *a], capture_output=True, text=True, check=True).stdout
+    mb = git("merge-base", base, "HEAD").strip() or base
+    diff = git("diff", "-U0", "--no-renames", mb, "--", rr.PASTA_RF, "06-qualidade/validacoes")
+    out: set[str] = set()
+    arq, linhas = "", []
+    for l in diff.splitlines():
+        if l.startswith("+++ "):
+            arq = l[4:].removeprefix("b/").strip()
+            linhas = []
+            if "/historias-de-usuario/" in arq and os.path.exists(os.path.join(R, arq)):
+                linhas = open(os.path.join(R, arq), encoding="utf-8").read().splitlines()
+            m = re.fullmatch(r"06-qualidade/validacoes/.+/(RF-[A-Z]+-[A-Z0-9]+-\d{3})\.md", arq)
+            if m:
+                out.add(m.group(1))
+        elif l.startswith("@@") and linhas:
+            m = re.match(r"@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", l)
+            ini, qtd = int(m.group(1)), int(m.group(2) if m.group(2) is not None else 1)
+            for n in range(max(ini, 1), max(ini, 1) + max(qtd, 1)):
+                rid = rf_da_linha(linhas, n)
+                if rid:
+                    out.add(rid)
+        elif l[:1] in "+-" and not l.startswith(("+++", "---")) and "/regras-de-negocio/" in arq:
+            out |= set(RF_ID_RE.findall(l))
+    return out
+
+
+def a_revalidar(rid: str) -> str | None:
+    """Descrição do que mudou desde a base validada do RF, ou None (sem registro, base aberta ou nada mudou)."""
+    try:
+        mod, rf = localizar_rf(rid)
+    except SystemExit:
+        return None
+    p = caminho_registro_rf(mod, rf["capacidade"], rid)
+    if not os.path.exists(os.path.join(R, p)):
+        return None
+    reg = ler_registro(p)
+    if not reg["base"] or not base_fechada(reg):
+        return None
+    difs = diferencas(reg, base_atual(rid))
+    return "; ".join(descrever_dif(d) for d in difs) or None
+
+
 def cmd_verificar(a) -> None:
     n_err = 0
     regs = todos_registros(a.modulo)
+    mudados = rfs_mudados(a.estrito_no_pr) if a.estrito_no_pr else set()
+    if a.estrito_no_pr:
+        print(f"RFs que o PR muda (estrito, DEC-933): {', '.join(sorted(mudados)) or 'nenhum'}")
     for p in regs:
-        erros, avisos, r = checar_registro(p, a.estrito)
+        erros, avisos, r = checar_registro(p, a.estrito or os.path.basename(p)[:-3] in mudados)
         marca = "ERRO" if erros else ("aviso" if avisos else "ok")
         print(f"[{marca}] {p} — {r['status']} — {r['cobertos']}/{r['total']} critérios")
         for e in erros:
@@ -921,6 +984,8 @@ def main() -> None:
     s = sub.add_parser("verificar", help="confere registros contra histórias, base validada, testes e execuções")
     s.add_argument("modulo", nargs="?", default="todos")
     s.add_argument("--estrito", action="store_true", help="registro a revalidar também é erro (G3, release)")
+    s.add_argument("--estrito-no-pr", dest="estrito_no_pr", metavar="BASE",
+                   help="só os RFs que o PR muda desde BASE: a revalidar é erro (CI e gate, DEC-933)")
     s.set_defaults(f=cmd_verificar)
     s = sub.add_parser("indice", help="regera o índice de cada módulo (e a coluna Teste da matriz com --matriz)")
     s.add_argument("modulo", nargs="?", default="todos")

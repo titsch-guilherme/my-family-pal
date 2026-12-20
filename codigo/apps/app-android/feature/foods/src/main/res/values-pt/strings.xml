@@ -252,11 +252,11 @@
     <string name="targets_enter_resting">Informar meu gasto em repouso</string>
     <string name="targets_enter_resting_hint">Por exemplo, de um exame ou de um profissional.</string>
     <string name="targets_activity_level">Nível de atividade</string>
-    <string name="targets_estimate">Gasto estimado %1$s kcal por dia (%2$s em repouso × %3$s, %4$s), menos %5$s kcal pelo ritmo (%6$s%% de %7$s kg = %8$s kg por semana)</string>
+    <string name="targets_estimate">Gasto estimado %1$s kcal por dia (%2$s em repouso × %3$s, %4$s), menos %5$s kcal pelo ritmo (%6$s%% de %7$s %9$s = %8$s %9$s por semana)</string>
     <string name="targets_suggested">Meta sugerida</string>
     <string name="targets_kcal_per_day">kcal por dia</string>
     <string name="targets_use_this">Usar esta meta</string>
-    <string name="targets_stale_banner">Sua meta sugerida usou o peso de %1$s (%2$s kg). Hoje o registro é %3$s kg. Quer recalcular?</string>
+    <string name="targets_stale_banner">Sua meta sugerida usou o peso de %1$s (%2$s %4$s). Hoje o registro é %3$s %4$s. Quer recalcular?</string>
     <string name="targets_recalculate">Recalcular</string>
     <string name="targets_keep">Manter</string>
     <string name="targets_dependent_banner">Meta da %1$s. Todo adulto da família é responsável por ela. O My Family Pal não substitui a orientação de um pediatra ou nutricionista.</string>

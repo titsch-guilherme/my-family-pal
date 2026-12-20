@@ -320,7 +320,7 @@
     "TEXTO:targets.emptyTitle": "726fc527f665870a",
     "TEXTO:targets.enterResting": "c16a6f9ddde4b539",
     "TEXTO:targets.enterRestingHint": "62cdec11d6235156",
-    "TEXTO:targets.estimate": "b59691f239ae79b2",
+    "TEXTO:targets.estimate": "8d227f112da9ea1a",
     "TEXTO:targets.fromProfile": "52321219fecd152a",
     "TEXTO:targets.fromProfileHint": "18dd31570e086ade",
     "TEXTO:targets.goal": "d5fdb5944817deac",
@@ -343,7 +343,7 @@
     "TEXTO:targets.restingEnergy": "796e160fad695769",
     "TEXTO:targets.restoreSplit": "7280fac7bd981390",
     "TEXTO:targets.setInGrams": "28b798809d06bb99",
-    "TEXTO:targets.staleBanner": "0ea138448f5951fc",
+    "TEXTO:targets.staleBanner": "236827aa8d7c1c58",
     "TEXTO:targets.suggested": "0899819bda587faf",
     "TEXTO:targets.suggestedByGoal": "e24a49d711300c7f",
     "TEXTO:targets.suggestionIntro": "5b1f963ee58a1754",
@@ -527,19 +527,19 @@
     "TEXTO:assessment.male": "179d7046f6c96c16",
     "TEXTO:assessment.sex": "708e3cac4b4dc934",
     "TEXTO:goals.defaultNameReach": "dd4527b2e9d67962",
-    "TEXTO:targets.currentWeightField": "d2f3f9260fc9f008",
+    "TEXTO:targets.currentWeightField": "facb2310f0194fa3",
     "TEXTO:targets.currentWeightHint": "63389d386e9f70f6",
-    "TEXTO:targets.estimateGain": "a8822a43c70f353b",
+    "TEXTO:targets.estimateGain": "1e74211b2a483c65",
     "TEXTO:targets.estimateMaintain": "99aedb568178c56c",
     "TEXTO:targets.floorApplied": "a2362d6eeb8c6109",
     "TEXTO:targets.heightField": "2e0cbb9d56a00ebf",
     "TEXTO:targets.missingProfile": "3967c1b244e52f4e",
-    "TEXTO:targets.paceOption": "5c44e6afc4328192",
+    "TEXTO:targets.paceOption": "0538eef0a469be6c",
     "TEXTO:targets.profileForCalculation": "e9770b2baa0c2c22",
     "TEXTO:targets.restingKcalField": "abaf178af0dddb9d",
-    "TEXTO:targets.targetNotAbove": "81225bf68749eab8",
-    "TEXTO:targets.targetNotBelow": "5c8d8ebe673281da",
-    "TEXTO:targets.targetWeightField": "70725fe3607c2036",
+    "TEXTO:targets.targetNotAbove": "0080f43cb4afb226",
+    "TEXTO:targets.targetNotBelow": "e1c2e5bd8f1b448c",
+    "TEXTO:targets.targetWeightField": "d99411d451a2de5b",
     "TEXTO:targets.targetWeightHint": "efa9dfa2780c0a29",
     "TEXTO:targets.fromWeightGoal": "e5b0e5cdadac524b",
     "TEXTO:menu.guide.add": "4f3ae682e10a1832",
@@ -572,7 +572,9 @@
     "TEXTO:nutrition.fluidOunces": "4d6b38c247514f1a",
     "TEXTO:nutrition.ounces": "b07b7cc94c77295e",
     "TEXTO:nutrition.unitFlOz": "ffb611b07769b894",
-    "TEXTO:nutrition.unitOz": "060f8d0702e0186e"
+    "TEXTO:nutrition.unitOz": "060f8d0702e0186e",
+    "TEXTO:health.unitKg": "6da4caeeba2d29bb",
+    "TEXTO:health.unitLb": "1e0342ffd354f59b"
   },
   "mudancas": [
     {
@@ -3733,6 +3735,96 @@
       "sha": "122f080c4",
       "de": "a9a19abeb664de74",
       "para": "1bb71e93b8049e67"
+    },
+    {
+      "item": "TEXTO:health.unitKg",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-20T08:58:39",
+      "sha": "bfc82b419",
+      "de": "",
+      "para": "6da4caeeba2d29bb"
+    },
+    {
+      "item": "TEXTO:health.unitLb",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-20T08:58:40",
+      "sha": "bfc82b419",
+      "de": "",
+      "para": "1e0342ffd354f59b"
+    },
+    {
+      "item": "TEXTO:targets.currentWeightField",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-20T08:58:41",
+      "sha": "bfc82b419",
+      "de": "d2f3f9260fc9f008",
+      "para": "facb2310f0194fa3"
+    },
+    {
+      "item": "TEXTO:targets.estimate",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-20T08:58:42",
+      "sha": "bfc82b419",
+      "de": "b59691f239ae79b2",
+      "para": "8d227f112da9ea1a"
+    },
+    {
+      "item": "TEXTO:targets.estimateGain",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-20T08:58:42",
+      "sha": "bfc82b419",
+      "de": "a8822a43c70f353b",
+      "para": "1e74211b2a483c65"
+    },
+    {
+      "item": "TEXTO:targets.paceOption",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-20T08:58:43",
+      "sha": "bfc82b419",
+      "de": "5c44e6afc4328192",
+      "para": "0538eef0a469be6c"
+    },
+    {
+      "item": "TEXTO:targets.staleBanner",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-20T08:58:44",
+      "sha": "bfc82b419",
+      "de": "0ea138448f5951fc",
+      "para": "236827aa8d7c1c58"
+    },
+    {
+      "item": "TEXTO:targets.targetNotAbove",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-20T08:58:44",
+      "sha": "bfc82b419",
+      "de": "81225bf68749eab8",
+      "para": "0080f43cb4afb226"
+    },
+    {
+      "item": "TEXTO:targets.targetNotBelow",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-20T08:58:45",
+      "sha": "bfc82b419",
+      "de": "5c8d8ebe673281da",
+      "para": "e1c2e5bd8f1b448c"
+    },
+    {
+      "item": "TEXTO:targets.targetWeightField",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-20T08:58:46",
+      "sha": "bfc82b419",
+      "de": "70725fe3607c2036",
+      "para": "d99411d451a2de5b"
     }
   ]
 }

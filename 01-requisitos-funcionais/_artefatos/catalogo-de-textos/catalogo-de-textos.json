@@ -7548,8 +7548,8 @@
       ]
     },
     "targets.estimate": {
-      "en-US": "Estimated energy use {total} kcal a day ({resting} at rest × {factor}, {level}), minus {deficit} kcal for the pace ({pace}% of {weight} kg = {kgPerWeek} kg a week)",
-      "pt-BR": "Gasto estimado {total} kcal por dia ({resting} em repouso × {factor}, {level}), menos {deficit} kcal pelo ritmo ({pace}% de {weight} kg = {kgPerWeek} kg por semana)",
+      "en-US": "Estimated energy use {total} kcal a day ({resting} at rest × {factor}, {level}), minus {deficit} kcal for the pace ({pace}% of {weight} {unit} = {perWeek} {unit} a week)",
+      "pt-BR": "Gasto estimado {total} kcal por dia ({resting} em repouso × {factor}, {level}), menos {deficit} kcal pelo ritmo ({pace}% de {weight} {unit} = {perWeek} {unit} por semana)",
       "parametros": [
         "total",
         "resting",
@@ -7558,7 +7558,8 @@
         "deficit",
         "pace",
         "weight",
-        "kgPerWeek"
+        "perWeek",
+        "unit"
       ],
       "destinos": [
         "android:foods",
@@ -7594,12 +7595,13 @@
       ]
     },
     "targets.staleBanner": {
-      "en-US": "Your suggested target used your weight from {date} ({oldWeight} kg). Today's record is {newWeight} kg. Recalculate?",
-      "pt-BR": "Sua meta sugerida usou o peso de {date} ({oldWeight} kg). Hoje o registro é {newWeight} kg. Quer recalcular?",
+      "en-US": "Your suggested target used your weight from {date} ({oldWeight} {unit}). Today's record is {newWeight} {unit}. Recalculate?",
+      "pt-BR": "Sua meta sugerida usou o peso de {date} ({oldWeight} {unit}). Hoje o registro é {newWeight} {unit}. Quer recalcular?",
       "parametros": [
         "date",
         "oldWeight",
-        "newWeight"
+        "newWeight",
+        "unit"
       ],
       "destinos": [
         "android:foods",
@@ -13273,7 +13275,8 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:foods"
       ],
       "nota": "Unidade de massa no sistema métrico (ART-MEDIDAS)."
     },
@@ -13286,7 +13289,8 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "web:foods"
       ],
       "nota": "Libras: carga e peso corporal em lb (RN-SAU-EXECUCAO-016, RN-SAU-PROGRESSO-012)."
     },
@@ -20480,8 +20484,11 @@
       ]
     },
     "targets.currentWeightField": {
-      "en-US": "Current weight (kg)",
-      "pt-BR": "Peso atual (kg)",
+      "en-US": "Current weight ({unit})",
+      "pt-BR": "Peso atual ({unit})",
+      "parametros": [
+        "unit"
+      ],
       "destinos": [
         "web:foods"
       ]
@@ -20494,8 +20501,11 @@
       ]
     },
     "targets.targetWeightField": {
-      "en-US": "Target weight (kg)",
-      "pt-BR": "Peso alvo (kg)",
+      "en-US": "Target weight ({unit})",
+      "pt-BR": "Peso alvo ({unit})",
+      "parametros": [
+        "unit"
+      ],
       "destinos": [
         "web:foods"
       ]
@@ -20508,11 +20518,12 @@
       ]
     },
     "targets.paceOption": {
-      "en-US": "{percent}% of body weight · {kg} kg",
-      "pt-BR": "{percent}% do peso · {kg} kg",
+      "en-US": "{percent}% of body weight · {amount} {unit}",
+      "pt-BR": "{percent}% do peso · {amount} {unit}",
       "parametros": [
         "percent",
-        "kg"
+        "amount",
+        "unit"
       ],
       "destinos": [
         "web:foods"
@@ -20560,8 +20571,8 @@
       ]
     },
     "targets.estimateGain": {
-      "en-US": "Estimated energy use {total} kcal a day ({resting} at rest × {factor}, {level}), plus {surplus} kcal for the pace ({pace}% of {weight} kg = {kgPerWeek} kg a week)",
-      "pt-BR": "Gasto estimado {total} kcal por dia ({resting} em repouso × {factor}, {level}), mais {surplus} kcal pelo ritmo ({pace}% de {weight} kg = {kgPerWeek} kg por semana)",
+      "en-US": "Estimated energy use {total} kcal a day ({resting} at rest × {factor}, {level}), plus {surplus} kcal for the pace ({pace}% of {weight} {unit} = {perWeek} {unit} a week)",
+      "pt-BR": "Gasto estimado {total} kcal por dia ({resting} em repouso × {factor}, {level}), mais {surplus} kcal pelo ritmo ({pace}% de {weight} {unit} = {perWeek} {unit} por semana)",
       "parametros": [
         "total",
         "resting",
@@ -20570,7 +20581,8 @@
         "surplus",
         "pace",
         "weight",
-        "kgPerWeek"
+        "perWeek",
+        "unit"
       ],
       "destinos": [
         "web:foods"
@@ -20587,20 +20599,22 @@
       ]
     },
     "targets.targetNotBelow": {
-      "en-US": "To lose weight, the target must be below your current weight ({weight} kg).",
-      "pt-BR": "Para perder peso, o alvo precisa ser menor que o peso atual ({weight} kg).",
+      "en-US": "To lose weight, the target must be below your current weight ({weight} {unit}).",
+      "pt-BR": "Para perder peso, o alvo precisa ser menor que o peso atual ({weight} {unit}).",
       "parametros": [
-        "weight"
+        "weight",
+        "unit"
       ],
       "destinos": [
         "web:foods"
       ]
     },
     "targets.targetNotAbove": {
-      "en-US": "To gain weight, the target must be above your current weight ({weight} kg).",
-      "pt-BR": "Para ganhar peso, o alvo precisa ser maior que o peso atual ({weight} kg).",
+      "en-US": "To gain weight, the target must be above your current weight ({weight} {unit}).",
+      "pt-BR": "Para ganhar peso, o alvo precisa ser maior que o peso atual ({weight} {unit}).",
       "parametros": [
-        "weight"
+        "weight",
+        "unit"
       ],
       "destinos": [
         "web:foods"

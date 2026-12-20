@@ -252,11 +252,11 @@
     <string name="targets_enter_resting">Enter my resting energy</string>
     <string name="targets_enter_resting_hint">For example, from a test or a professional.</string>
     <string name="targets_activity_level">Activity level</string>
-    <string name="targets_estimate">Estimated energy use %1$s kcal a day (%2$s at rest × %3$s, %4$s), minus %5$s kcal for the pace (%6$s%% of %7$s kg = %8$s kg a week)</string>
+    <string name="targets_estimate">Estimated energy use %1$s kcal a day (%2$s at rest × %3$s, %4$s), minus %5$s kcal for the pace (%6$s%% of %7$s %9$s = %8$s %9$s a week)</string>
     <string name="targets_suggested">Suggested target</string>
     <string name="targets_kcal_per_day">kcal a day</string>
     <string name="targets_use_this">Use this target</string>
-    <string name="targets_stale_banner">Your suggested target used your weight from %1$s (%2$s kg). Today\'s record is %3$s kg. Recalculate?</string>
+    <string name="targets_stale_banner">Your suggested target used your weight from %1$s (%2$s %4$s). Today\'s record is %3$s %4$s. Recalculate?</string>
     <string name="targets_recalculate">Recalculate</string>
     <string name="targets_keep">Keep</string>
     <string name="targets_dependent_banner">%1$s\'s target. Every adult in the family is responsible for them. My Family Pal doesn\'t replace the guidance of a pediatrician or dietitian.</string>
