@@ -4,7 +4,8 @@
 // saved. A query only carries the kinds it reads; a service without `versions` is read as before.
 import { HttpError, type HttpClient, type HttpRequest } from '@mfp/web-networking';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { HEALTH_READ_KINDS } from '../src/adapters/outbound/health-calls.ts';
+import { HEALTH_READ_SCOPES } from '@mfp/contracts/health/read-scopes.ts';
+import { createHealthCalls } from '../src/adapters/outbound/health-calls.ts';
 import { createHttpHousehold } from '../src/adapters/outbound/http-household.ts';
 import { createHttpLibraryGateway } from '../src/adapters/outbound/http-library-gateway.ts';
 import { createHttpSessionGateway } from '../src/adapters/outbound/http-session-gateway.ts';
@@ -88,7 +89,7 @@ describe('[RF-APP-DADOS-006] ADR-0078 no fim do treino no web (DEC-901)', () => 
     await gateway.exerciseHistory('m-1', 'dumbbell-pullover');
     expect(versionsOf('GetActiveWorkoutSession')).toEqual([undefined]);
     expect(versionsOf('GetExerciseHistory')).toEqual(['session/s-3:2']);
-    expect(HEALTH_READ_KINDS.GetActiveWorkoutSession).toBeUndefined();
+    expect(HEALTH_READ_SCOPES.GetActiveWorkoutSession.kinds).toEqual([]);
   });
 
   it('[RF-APP-DADOS-006] a service without versions is read as before, and the screens keep the waits by time', async () => {
@@ -98,5 +99,18 @@ describe('[RF-APP-DADOS-006] ADR-0078 no fim do treino no web (DEC-901)', () => 
     await gateway.finishSession({ ...session, sessionId: 's-4' }, options);
     expect(versionsOf('GetWorkoutPlan')).toEqual([undefined]);
     expect(gateway.versionedCommands?.()).toBe(before);
+  });
+
+  it('[RF-APP-DADOS-006] the count of versioned commands belongs to the API client: both gateways of a page share it, another client starts at zero', async () => {
+    const versions = [{ aggregateId: 'session/s-5', version: 4 }];
+    const { http } = service({ ...context, FinishWorkoutSession: finished(versions), GetWorkoutPlan: plan });
+    const household = createHttpHousehold(http);
+    const library = createHttpLibraryGateway(http, household);
+    const gateway = createHttpSessionGateway(http, household, library);
+    const before = gateway.versionedCommands?.() ?? 0;
+    await createHealthCalls(http, household).send('FinishWorkoutSession', { sessionId: 's-5' });
+    expect(gateway.versionedCommands?.()).toBe(before + 1);
+    const other = service({ ...context });
+    expect(createHttpSessionGateway(other.http, createHttpHousehold(other.http)).versionedCommands?.()).toBe(0);
   });
 });
