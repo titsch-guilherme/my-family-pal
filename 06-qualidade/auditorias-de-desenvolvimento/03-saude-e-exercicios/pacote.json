@@ -617,7 +617,10 @@
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "022e3cd40c86d443",
     "TEXTO:common.network": "9e078fad64284c9e",
-    "TEXTO:health.perSide": "d87c6b2f399f1aa5"
+    "TEXTO:health.perSide": "d87c6b2f399f1aa5",
+    "TEXTO:health.unitCm": "e10482d1e48fa973",
+    "TEXTO:health.unitIn": "09abe2902a8c329c",
+    "TEXTO:health.unitLb": "0e5e0bf2789faa64"
   },
   "mudancas": [
     {
@@ -943,6 +946,33 @@
       "sha": "955c7a665",
       "de": "da6f8faae4d3bf53",
       "para": "1f3f9a955f99efe2"
+    },
+    {
+      "item": "TEXTO:health.unitCm",
+      "classe": "decisao",
+      "ref": "DEC-648",
+      "em": "2026-12-19T21:09:18",
+      "sha": "9a476e45f",
+      "de": "",
+      "para": "e10482d1e48fa973"
+    },
+    {
+      "item": "TEXTO:health.unitIn",
+      "classe": "decisao",
+      "ref": "DEC-648",
+      "em": "2026-12-19T21:09:19",
+      "sha": "9a476e45f",
+      "de": "",
+      "para": "09abe2902a8c329c"
+    },
+    {
+      "item": "TEXTO:health.unitLb",
+      "classe": "decisao",
+      "ref": "DEC-648",
+      "em": "2026-12-19T21:09:20",
+      "sha": "9a476e45f",
+      "de": "",
+      "para": "0e5e0bf2789faa64"
     }
   ]
 }
