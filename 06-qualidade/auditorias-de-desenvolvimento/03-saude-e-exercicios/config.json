@@ -318,6 +318,18 @@
       "prototipo_hash": "9c96232036b594bf",
       "aderencia": 0.8273,
       "regioes": []
+    },
+    {
+      "arquivo": "ios-execucao-treino-peso-corporal-compact-nativo.png",
+      "tela": "ExecucaoTreino",
+      "estado": "pesoCorporal",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-657",
+      "prototipo_hash": null,
+      "aderencia": 0.9487,
+      "regioes": [],
+      "regra": "métrica da fonte DM Sans no iOS: a linha \"Costas, bíceps · peso corporal · 1RM não se aplica\" quebra uma palavra antes do protótipo, sem correção local"
     }
   ],
   "telas_por_plataforma": [],
