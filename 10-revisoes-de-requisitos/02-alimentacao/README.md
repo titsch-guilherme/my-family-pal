@@ -16,24 +16,30 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-19T07:52:42. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-19T14:16:10. Não edite à mão._
 
 ## Prontidão atual (2026-12-19)
 
-**71 de 72 RFs prontos para desenvolvimento (98.6%)**; 1 artefatos bloqueando.
+**71 de 77 RFs prontos para desenvolvimento (92.2%)**; 7 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 72 | 72 | 0 |
+| Requisito | 77 | 77 | 0 |
 | Pergunta em aberto | 37 | 36 | 0 |
 | ADR | 15 | 14 | 0 |
-| Componente | 29 | 29 | 0 |
+| Componente | 30 | 30 | 0 |
 | Tela | 7 | 7 | 0 |
 | Fluxo | 3 | 3 | 0 |
 
 Principais bloqueios:
 
+- RF-ALI-ALIMENTO-018: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-ALI-ALIMENTO-019: linha na matriz de rastreabilidade — ausente (1 RF)
 - RF-ALI-CARDAPIO-013: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-ALI-MACRO-013: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-ALI-RECEITA-010: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-ALI-RECEITA-011: linha na matriz de rastreabilidade — ausente (1 RF)
+- Telas da capacidade catalogo-de-receitas (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
@@ -48,6 +54,8 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-19-r19](revisoes/2026-12-19-r19/) | 2026-12-19 | 2026-12-19 | Guilherme | 22 | 0 | 0 |
+| [2026-12-19-r19](revisoes/2026-12-19-r19/) | 2026-12-19 | 2026-12-19 | Guilherme | 22 | 0 | 0 |
 | [2026-12-17-r16](revisoes/2026-12-17-r16/) | 2026-12-17 | 2026-12-17 | Guilherme | 5 | 0 | 0 |
 | [2026-12-14-r15](revisoes/2026-12-14-r15/) | 2026-12-14 | 2026-12-14 | Guilherme | 4 | 0 | 0 |
 | [2026-12-14-r14](revisoes/2026-12-14-r14/) | 2026-12-14 | 2026-12-14 | Guilherme | 3 | 0 | 0 |

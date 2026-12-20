@@ -48,7 +48,7 @@ export const commandUrl = (name: string) => `/api/${SERVICE_SLUG}/v${API_MAJOR}/
 
 export interface Reply<T = Record<string, unknown>> {
   readonly status: number;
-  readonly body: { result: T; aggregateId?: string } & ProblemDetails;
+  readonly body: { result: T; aggregateId?: string; versions?: ReadonlyArray<{ aggregateId: string; version: number }> } & ProblemDetails;
 }
 
 /** Command-side app over the memory adapter, a controllable clock and deterministic tokens. */

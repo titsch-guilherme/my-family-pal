@@ -104,6 +104,14 @@ class RfSauExercicio001ScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-EXERCICIO-001) C01 o exercicio unilateral termina a linha com por lado`() {
+        search("remada")
+        // RN-SAU-EXERCICIO-002: the unilateral base exercise says "por lado"; the bilateral one does not.
+        compose.onNodeWithText("Costas · bíceps · halter único · por lado", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("Costas · bíceps, lombar · barra", useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test
     fun `(RF-SAU-EXERCICIO-001) C06 Buscar com erro de digitacao na tela`() {
         val names = search("agachameto")
         assertTrue("$names", "Agachamento livre" in names.take(3))
@@ -135,6 +143,7 @@ class RfSauExercicio001ScreenTest {
         assertTrue("barbell-bent-over-row" in base.map { it.id })
         base.take(5).forEach { assertEquals(english[it.id], it.name); compose.onNodeWithText(it.name, useUnmergedTree = true).performScrollTo().assertIsDisplayed() }
         absent("Remada curvada com barra")
+        compose.onNodeWithText("Back · biceps · single dumbbell · per side", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
     }
 
     @Test

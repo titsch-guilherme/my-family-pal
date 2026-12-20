@@ -231,3 +231,93 @@ Cenário: Nutrientes por porção
 | C01 Conteúdo por porção | ali | — | and, ios, web | and, ios, web |
 | C02 Nutrientes por porção | ali | — | and, ios, web | and, ios, web |
 
+### RF-ALI-RECEITA-010 — Ver as receitas do app e adicionar à família
+
+**Como** membro adulto, **quero** escolher receitas prontas do app e trazê-las para a família, **para** montar o cardápio sem cadastrar tudo do zero.
+
+- Origem: feedback CAR-04 da primeira rodada de feedbacks (catálogo base de receitas, `BL-ALI-CARGA-02`); só ingredientes e quantidades (DEC-521). Regras: `RN-ALI-RECEITA-011`, `RN-ALI-RECEITA-012`. Tela: `Receitas` (estados `catalogoBase` e `detalheBase`). O passo de receitas do guia do cardápio abre Receitas, onde o filtro "Do app" fica à mão (`RF-ALI-CARDAPIO-013`).
+
+```gherkin
+Cenário: Ver as receitas do app
+  Quando "Guilherme" abre Receitas e toca em "Do app"
+  Então vê as receitas do app com rendimento, calorias por porção, refeições e macros
+  E, com o filtro "Café da manhã", só as do app que servem no café da manhã
+
+Cenário: Ver uma receita do app
+  Quando "Guilherme" abre "Feijão caseiro" do app
+  Então vê os ingredientes com as quantidades e os valores por porção
+  E não vê modo de preparo nem endereço de outro site
+  E não pode editar a receita
+
+Cenário: Adicionar à família
+  Quando "Guilherme" toca em "Adicionar à família" em "Feijão caseiro"
+  Então "Feijão caseiro" passa a ser uma receita da família, que o cardápio pode usar
+  E a receita do app mostra "Na família"
+
+Cenário: A cópia é da família
+  Dado que a família adicionou "Feijão caseiro"
+  Quando "Marina" muda a quantidade de feijão na receita da família
+  Então a receita do app continua como era
+
+Cenário: Receita do app fora do cardápio
+  Dado que a família não adicionou nenhuma receita do app
+  Quando a família gera o cardápio
+  Então o cardápio usa só as receitas da família (RN-ALI-CARDAPIO-006)
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ver as receitas do app | ali | — | and, ios, web | and, ios, web |
+| C02 Ver uma receita do app | — | — | and, ios, web | and, ios, web |
+| C03 Adicionar à família | ali | — | — | and, ios, web |
+| C04 A cópia é da família | ali | — | — | — |
+| C05 Receita do app fora do cardápio | ali | — | — | — |
+
+### RF-ALI-RECEITA-011 — Gerar o catálogo base de receitas e aplicá-lo no deploy
+
+**Como** equipe do produto, **quero** gerar o catálogo base de receitas a partir da planilha do responsável e aplicá-lo pelo deploy, **para** as famílias terem receitas prontas desde a primeira versão.
+
+- Origem: feedback CAR-04 (`BL-ALI-CARGA-02`); planilha "Catálogo e Planejamento Mensal PF", só nome, rendimento e ingredientes com quantidade, link interno (DEC-521); carga pelo deploy como a de alimentos (ADR-0074). Regras: `RN-ALI-RECEITA-013`, `RN-ALI-RECEITA-011`.
+
+```gherkin
+Cenário: Gerar o artefato
+  Dado a planilha do responsável e o catálogo base de alimentos já carregado
+  Quando a equipe roda o script de carga de receitas
+  Então o artefato "catalogo-base-de-receitas" é gerado com nome, rendimento, refeições e ingredientes ligados a alimentos do catálogo base
+  E nenhuma receita traz modo de preparo, tempo ou marca
+
+Cenário: Ingrediente sem par
+  Dado que "Requeijão" não casa com nenhum alimento do catálogo base
+  Quando o artefato é gerado
+  Então as receitas com "Requeijão" ficam na lista para revisão e não entram no artefato
+
+Cenário: Refeições pela planilha
+  Dado que "Cuscuz de milho com manteiga" aparece no café da manhã do planejamento
+  Quando o artefato é gerado
+  Então a receita vale para o café da manhã
+
+Cenário: Carga aplicada no deploy
+  Dado o artefato gerado e conferido
+  Quando o deploy do serviço de alimentação roda (dev no merge; prod com a aprovação do responsável)
+  Então as receitas do app aparecem em Receitas no filtro "Do app"
+  E rodar o deploy de novo com a mesma versão não grava nada
+
+Cenário: Versão nova sem uma receita
+  Dado que uma receita do app saiu da versão nova do artefato
+  Quando o deploy aplica a versão nova
+  Então a receita sai do filtro "Do app", sem ser apagada
+  E as cópias que as famílias já adicionaram continuam como estão
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Gerar o artefato | ali | — | — | — |
+| C02 Ingrediente sem par | ali | — | — | — |
+| C03 Refeições pela planilha | ali | — | — | — |
+| C04 Carga aplicada no deploy | ali | — | — | — |
+| C05 Versão nova sem uma receita | ali | — | — | — |
+
