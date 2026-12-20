@@ -93,6 +93,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Busca no idioma do app | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/plano/PlanScreenshotTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C03 Busca no idioma do app | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E13 | passou |
 | C03 Busca no idioma do app | ios | screenshot (swift-snapshot-testing, simulador) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iOS) | E13 | passou |
+| C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01) | sau | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01) | and | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01) | web | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01) | ios | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 
 ## 2. Execuções
 

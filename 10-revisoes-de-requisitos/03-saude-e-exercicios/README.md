@@ -16,29 +16,36 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-19T07:48:41. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-19T22:57:38. Não edite à mão._
 
 ## Prontidão atual (2026-12-19)
 
-**49 de 49 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**49 de 54 RFs prontos para desenvolvimento (90.7%)**; 7 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 49 | 49 | 0 |
+| Requisito | 54 | 54 | 0 |
 | Pergunta em aberto | 29 | 6 | 0 |
-| ADR | 10 | 10 | 0 |
-| Componente | 25 | 25 | 0 |
+| ADR | 11 | 11 | 0 |
+| Componente | 26 | 26 | 0 |
 | Tela | 7 | 7 | 0 |
 | Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
+- Casos de teste de RF-SAU-TREINO-019 — incoerentes com os cenários (1 RF)
+- RF-SAU-EXECUCAO-015: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-SAU-EXERCICIO-007: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-SAU-TREINO-017: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-SAU-TREINO-018: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-SAU-TREINO-019: linha na matriz de rastreabilidade — ausente (1 RF)
+- Telas da capacidade treinos (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-19 | 49 / 49 | 100.0% | 0 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
+| 2026-12-19 | 49 / 54 | 90.7% | 7 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
 | 2026-12-13 | 47 / 47 | 100.0% | 0 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-12 | 47 / 47 | 100.0% | 0 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
 | 2026-12-11 | 47 / 47 | 100.0% | 0 | [2026-12-11-auditoria.html](auditorias/2026-12-11-auditoria.html) |
@@ -49,6 +56,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-19-r32](revisoes/2026-12-19-r32/) | 2026-12-19 | 2026-12-19 | Guilherme | 7 | 0 | 0 |
 | [2026-12-18-r27](revisoes/2026-12-18-r27/) | 2026-12-18 | 2026-12-18 | Guilherme | 4 | 0 | 0 |
 | [2026-12-17-r26](revisoes/2026-12-17-r26/) | 2026-12-17 | 2026-12-17 | Guilherme | 2 | 0 | 1 |
 | [2026-12-16-r25](revisoes/2026-12-16-r25/) | 2026-12-16 | 2026-12-16 | Guilherme | 1 | 0 | -1 |
