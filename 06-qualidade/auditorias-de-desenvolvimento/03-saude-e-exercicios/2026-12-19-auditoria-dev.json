@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
   "titulo": "03-saude-e-exercicios",
-  "gerado_em": "2026-12-19T23:36:47",
-  "sha": "b424fe4c3",
+  "gerado_em": "2026-12-19T23:37:49",
+  "sha": "7d648b733",
   "rfs": [
     {
       "id": "RF-SAU-EXERCICIO-001",
@@ -105414,31 +105414,31 @@
       "id": "03/exercicios",
       "completos": 0,
       "total": 7,
-      "faltam": 254
+      "faltam": 219
     },
     {
       "id": "03/treinos",
       "completos": 0,
       "total": 19,
-      "faltam": 596
+      "faltam": 561
     },
     {
       "id": "03/execucao-de-treino",
       "completos": 0,
       "total": 13,
-      "faltam": 801
+      "faltam": 766
     },
     {
       "id": "03/objetivos",
       "completos": 0,
       "total": 7,
-      "faltam": 185
+      "faltam": 150
     },
     {
       "id": "03/progresso",
       "completos": 0,
       "total": 8,
-      "faltam": 233
+      "faltam": 198
     }
   ]
 }
