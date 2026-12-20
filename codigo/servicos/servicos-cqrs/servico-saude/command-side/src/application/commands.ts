@@ -8,6 +8,7 @@ import type { AnyDoc, DirectoryMember, DocKey, DocKind, FamilyDirectory, Session
 import * as profiles from '../domain/profile.ts';
 import * as sessions from '../domain/sessions.ts';
 import { finishSummary } from '../domain/summary.ts';
+import { versionsOf } from '../domain/versions.ts';
 import { Work, type Change } from '../domain/work.ts';
 import * as workouts from '../domain/workouts.ts';
 import {
@@ -137,7 +138,13 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
     const result = plan.apply(work, directory as FamilyDirectory, member);
     const change = work.change();
     const answer = plan.result(result);
-    const output: CommandOutput = { aggregateId: plan.aggregateId(result), ...(answer !== undefined ? { result: answer } : {}) };
+    const versions = versionsOf(change);
+    const output: CommandOutput = {
+      aggregateId: plan.aggregateId(result),
+      ...(answer !== undefined ? { result: answer } : {}),
+      // ADR-0078 (DEC-900): what the client waits for on its next read; repeated as is by the idempotent replay.
+      ...(versions.length > 0 ? { versions } : {}),
+    };
     try {
       const meta = {
         correlationId: envelope.correlationId,

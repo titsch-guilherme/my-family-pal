@@ -1,9 +1,9 @@
 ---
 id: CODIGO-SERVICOS-SERVICOS-CQRS-SERVICO-SAUDE-QUERY-SIDE
 status: proposto
-deriva_de: [03-arquitetura/02-por-componente/servicos-cqrs, ADR-0006, ADR-0018, ADR-0019, ADR-0020, ADR-0033]
+deriva_de: [03-arquitetura/02-por-componente/servicos-cqrs, ADR-0006, ADR-0018, ADR-0019, ADR-0020, ADR-0033, ADR-0078]
 afeta: [servicos-cqrs]
-atualizado: 2026-12-12
+atualizado: 2026-12-20
 ---
 
 # query-side (`@mfp/servico-saude-query`)
@@ -13,13 +13,14 @@ Lado de leitura: as 12 queries de `codigo/contratos/health/queries` (`query-api`
 ```
 src/
 ├── domain/        catalogs.ts, model.ts, access.ts (mesma matriz do command-side), views.ts (valores derivados)
-├── application/   queries.ts (autorizam e leem), projector.ts, page-token.ts
+├── application/   queries.ts (autorizam e leem), read-your-writes.ts (espera da versão), projector.ts, page-token.ts
 ├── ports/         read-model.ts: ReadModelRepository, WriteModelSource, Clock
 └── adapters/      inbound/http (uma rota por contrato; idioma por Accept-Language ou `locale`), inbound/sqs, outbound/dynamodb, outbound/memory
 ```
 
 - **Projetor**: eventos `mfp.health.*` fazem reler, na `-write` (leitura consistente), os documentos tocados e copiá-los para a `-read` só se mais novos; exclusão deixa marca (`deleted`), para uma cópia atrasada não voltar. Eventos `mfp.family.*` mantêm `FAMILY#<id>/DIRECTORY` (tipo, papel, conta vinculada e estado de cada membro), usado pela autorização dos dois lados.
 - **Derivados na leitura** (`views.ts`): duração estimada (RN-SAU-TREINO-015), 1RM de Epley e volume (RN-SAU-EXERCICIO-006, RN-SAU-EXECUCAO-007), recordes a partir da segunda sessão (RN-SAU-EXERCICIO-007), andamento do objetivo (RN-SAU-OBJETIVO-004), próximo treino do plano (RN-SAU-TREINO-005, -010), sessão esquecida após 6 h.
+- **Ler a própria escrita** (ADR-0078, DEC-900): antes de cada query, `read-your-writes.ts` confere `minVersion` (consultas de um item: exercício, treino, resumo da sessão, objetivo, perfil) e os pares de `versions` dos tipos que a query lê (`READ_SCOPES` em `queries.ts`), e responde `409 projection-behind` com `Retry-After: 1` enquanto a `-read` estiver atrás, também sem o documento. Antes da espera, quem não é da família recebe o `403`, para não saber por um `409` que um documento existe. A marca de exclusão conta como em dia. O teste `adr-0078-versoes` lê cada query por um modelo que anota os tipos lidos e falha se faltar algum em `READ_SCOPES`.
 - **Sessão em andamento** (`GetActiveWorkoutSession`): lida da `-write` (consistente), porque `LogWorkoutSet` não publica evento e a retomada precisa das séries já registradas.
 
 | Variável | Padrão | Uso |
@@ -28,4 +29,4 @@ src/
 | `WRITE_TABLE_NAME` | `TABLE_NAME` com `-write` | leitura do projetor e da sessão em andamento |
 | `SEED_SAMPLE_FAMILY` | `true` com `memory` | só no `server.ts` local: família de exemplo (sem dados: no perfil memory nenhum evento chega a este processo). A Lambda não a lê (ADR-0067) |
 
-Testes: `rf-sau-*.test.ts` (cenários de leitura), `projector.test.ts`, `http.test.ts`, `architecture.test.ts`.
+Testes: `rf-sau-*.test.ts` (cenários de leitura), `adr-0078-versoes.test.ts`, `projector.test.ts`, `http.test.ts`, `architecture.test.ts`.
