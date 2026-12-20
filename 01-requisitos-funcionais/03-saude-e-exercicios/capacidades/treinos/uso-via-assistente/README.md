@@ -3,7 +3,7 @@ id: UA-SAU-TREINO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos, 01-requisitos-funcionais/04-assistente-ia]
 afeta: [api-agente]
-atualizado: 2026-12-09
+atualizado: 2026-12-19
 ---
 
 # uso-via-assistente — treinos
@@ -19,10 +19,16 @@ Dado de **saúde** e de **dependente**: auditoria minimizada (`RN-IA-LIMITES-010
 | `create_workout` | command | Cria treino com exercícios | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | nenhuma | RF-SAU-TREINO-003, -008 |
 | `update_workout` | command | Altera nome, exercícios, séries e alvos por série, ordem, supersets, trocas, descanso | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | nenhuma | RF-SAU-TREINO-004, -008, -011 a -015 |
 | `delete_workout` | command | Exclui treino (mantém sessões) | qualquer adulto (inclusive sobre outro adulto); responsável (dependente) | simples | RF-SAU-TREINO-005 |
-| `log_workout_session` | command | Registra sessão realizada | qualquer adulto (inclusive sobre outro adulto); dependente com conta (o próprio); responsável (dependente) | nenhuma | RF-SAU-TREINO-007 |
+| `log_workout_session` | command | Registra sessão realizada, com data, hora e duração, sem séries (registro rápido, `RN-SAU-TREINO-006`) | qualquer adulto (inclusive sobre outro adulto); dependente com conta (o próprio); responsável (dependente) | nenhuma | RF-SAU-TREINO-007 |
 | `get_workout_plan` | query | Plano ativo do membro-alvo: modelo (semanal ou por estrutura), ciclo ou dias da semana com folgas, e próximo treino | qualquer adulto (inclusive sobre outro adulto); responsável; dependente com conta (o próprio) | nenhuma | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
 | `set_workout_plan` | command | Cria ou altera o plano (nome, modelo, posições do ciclo com treinos e folgas, ou treino por dia da semana) | qualquer adulto (inclusive sobre outro adulto); responsável (dependente); dependente com conta (o próprio) | nenhuma | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
 | `copy_workout` | command | Copia um treino ou o plano para outro membro | quem pode alterar o destino (`RN-SAU-TREINO-016`) | simples | RF-SAU-TREINO-016 |
+| `remove_workout_from_plan` | command | Tira um treino do plano de treino; ele vira treino livre (`RN-SAU-TREINO-018`) | qualquer adulto (inclusive sobre outro adulto); responsável (dependente); dependente com conta (o próprio) | simples | RF-SAU-TREINO-017 |
+| `list_workout_plans` | query | Plano ativo, planos guardados da família e treinos livres do membro-alvo | quem vê os treinos do dono (`RN-SAU-TREINO-002`) | nenhuma | RF-SAU-TREINO-018 |
+| `archive_workout_plan` | command | Guarda o plano ativo; os treinos viram livres | qualquer adulto (inclusive sobre outro adulto); responsável (dependente); dependente com conta (o próprio) | simples | RF-SAU-TREINO-018 |
+| `choose_workout_plan` | command | Reativa um plano guardado próprio ou copia o de outro membro como plano ativo | quem pode alterar o membro-alvo | simples | RF-SAU-TREINO-018 |
+| `delete_workout_plan` | command | Exclui um plano guardado; os treinos ficam livres | quem pode alterar o dono do plano | simples | RF-SAU-TREINO-018 |
+| `set_training_defaults` | command | Muda os padrões de séries, repetições, tempo e descanso do membro-alvo | o próprio adulto; responsável (dependente) | nenhuma | RF-SAU-TREINO-019 |
 
 ## Exemplos de pedidos
 
@@ -38,6 +44,10 @@ Dado de **saúde** e de **dependente**: auditoria minimizada (`RN-IA-LIMITES-010
 | "No treino de puxar, faz a rosca e o tríceps em superset" | `update_workout` com o grupo; mostra o cartão do treino. |
 | "Troca a remada com barra por remada com halter" | `search_exercises` e `update_workout`; se houver mais de uma opção, pergunta qual. |
 | "Copia meu plano para a Marina" | Confirmação simples ("A cópia é independente"); `copy_workout`. |
+| "Fiz o treino de pernas ontem às 7" | `log_workout_session` com a data de ontem às 07:00 e a duração estimada; confirma. |
+| "Tira o Pernas 2 do meu plano" | Confirmação simples; `remove_workout_from_plan`; diz que o treino ficou em Treinos livres. |
+| "Volta para o plano Força em 5 dias" | `list_workout_plans` e, com confirmação, `choose_workout_plan`. |
+| "Quero que exercício novo venha com 4 séries de 10" | `set_training_defaults`; diz que os treinos de hoje não mudam. |
 
 ## Permissões e limites
 

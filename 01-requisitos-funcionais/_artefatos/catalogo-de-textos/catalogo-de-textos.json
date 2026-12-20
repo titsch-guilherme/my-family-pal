@@ -12320,6 +12320,173 @@
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
+    "menu.guide.overline": {
+      "en-US": "First steps",
+      "pt-BR": "Primeiros passos",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.title": {
+      "en-US": "Set up your first menu",
+      "pt-BR": "Prepare o primeiro cardápio",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.body": {
+      "en-US": "With each adult's target and a few recipes per meal, the menu comes out with no empty meals.",
+      "pt-BR": "Com a meta de cada adulto e algumas receitas por refeição, o cardápio sai sem refeições vazias.",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.dismiss": {
+      "en-US": "Dismiss",
+      "pt-BR": "Dispensar",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.progressLabel": {
+      "en-US": "Guide progress",
+      "pt-BR": "Progresso do guia",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.progress": {
+      "en-US": "{done} of {total} steps done",
+      "pt-BR": "{done} de {total} passos feitos",
+      "parametros": [
+        "done",
+        "total"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.doneStep": {
+      "en-US": "Done. ",
+      "pt-BR": "Feito. ",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.stepTargets": {
+      "en-US": "Each adult's target",
+      "pt-BR": "Meta de cada adulto",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.stepBreakfast": {
+      "en-US": "Breakfast recipes",
+      "pt-BR": "Receitas de café da manhã",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.stepLunchDinner": {
+      "en-US": "Lunch and dinner recipes",
+      "pt-BR": "Receitas de almoço e jantar",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.stepSnack": {
+      "en-US": "Snack recipes",
+      "pt-BR": "Receitas de lanche",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.adults": {
+      "en-US": "{count} of {total} adults",
+      "pt-BR": "{count} de {total} adultos",
+      "parametros": [
+        "count",
+        "total"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.recipes": {
+      "en-US": "{count} of {total} recipes",
+      "pt-BR": "{count} de {total} receitas",
+      "parametros": [
+        "count",
+        "total"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.calculate": {
+      "en-US": "Calculate",
+      "pt-BR": "Calcular",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.calculateFor": {
+      "en-US": "Calculate {name}'s target",
+      "pt-BR": "Calcular a meta de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.add": {
+      "en-US": "Add",
+      "pt-BR": "Adicionar",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.addBreakfast": {
+      "en-US": "Add breakfast recipes",
+      "pt-BR": "Adicionar receitas de café da manhã",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.addLunchDinner": {
+      "en-US": "Add lunch and dinner recipes",
+      "pt-BR": "Adicionar receitas de almoço e jantar",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.addSnack": {
+      "en-US": "Add snack recipes",
+      "pt-BR": "Adicionar receitas de lanche",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
     "menu.chooseRecipe": {
       "en-US": "Choose the recipe",
       "pt-BR": "Escolher a receita",
@@ -12917,6 +13084,16 @@
         "web:workouts"
       ],
       "nota": "Carga de exercício com halteres em par: o valor é de cada halter (RN-SAU-EXERCICIO-002)."
+    },
+    "health.perSide": {
+      "en-US": "per side",
+      "pt-BR": "por lado",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Rótulo do exercício unilateral (perSide no catálogo de exercícios), no fim da linha da biblioteca: \"Costas · bíceps · halter único · por lado\" (RN-SAU-EXERCICIO-002, FB-EXR-03)."
     },
     "health.perDumbbellValue": {
       "en-US": "{value} per dumbbell",

@@ -62,7 +62,7 @@ Cenário: Detalhe
 
 **Como** membro adulto, **quero** cadastrar um treino com seus exercícios, **para** seguir meu plano de exercícios.
 
-- Origem: pedido (iteração 1: "cadastro de treinos"), protótipo `Saude.dc.html` ("Novo treino"). Regras: `RN-SAU-TREINO-001`, `-003`, `-004`. Fluxo: `FL-SAU-TREINO-02`.
+- Origem: pedido (iteração 1: "cadastro de treinos"), protótipo `Saude.dc.html` ("Novo treino"); pedido de 2026-12-15 (primeira rodada de feedbacks, TRE-06 e TRE-07). Regras: `RN-SAU-TREINO-001`, `-003`, `-004`, `-017`, `-019`. Fluxo: `FL-SAU-TREINO-02`.
 
 ```gherkin
 Cenário: Treino válido
@@ -80,6 +80,32 @@ Cenário: Treino sem exercícios
 Cenário: Dependente com conta vinculada
   Dado que o usuário é dependente com conta vinculada
   Então "Novo treino" é oferecido só para o próprio perfil (revisto em 2026-12-08, revisão r01)
+
+Cenário: Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)
+  Quando o usuário toca em "Novo treino" ou em "Adicionar treino" no plano
+  Então a folha "Novo treino" pede primeiro o nome, com "Treino D" já preenchido e selecionado
+  E "Escolher exercícios" abre a biblioteca com o nome no topo
+  E o treino só é criado quando o primeiro exercício é adicionado (RN-SAU-TREINO-004)
+
+Cenário: Entra no plano por padrão (decidido em 2026-12-15, TRE-06)
+  Dado que "Guilherme" tem o plano de treino por estrutura "Empurrar, puxar e pernas" com 8 dias
+  Quando cria o treino "Braços" sem marcar "Treino livre"
+  Então "Braços" entra no fim do ciclo como Dia 9 (RN-SAU-TREINO-017)
+
+Cenário: Dia da semana no plano semanal
+  Dado que "Marina" tem o plano de treino semanal "Semana ABC" com treinos na segunda, quarta e sexta
+  Quando abre "Novo treino"
+  Então a folha pede o dia da semana, com o primeiro dia de folga, terça, já escolhido
+  E o treino criado ocupa esse dia
+
+Cenário: Treino livre
+  Quando o usuário marca "Treino livre" na folha "Novo treino"
+  Então o treino fica fora do plano e aparece em "Treinos livres", na tela Planos de treino
+
+Cenário: Sem plano de treino ativo
+  Dado que o membro não tem plano de treino ativo
+  Quando cria um treino
+  Então a folha diz "Você ainda não tem um plano de treino. Ele fica em Treinos livres." e o treino é criado como livre
 ```
 
 **Casos de teste**
@@ -90,6 +116,11 @@ Cenário: Dependente com conta vinculada
 | C02 Exercício por duração | — | and, ios, web | — | and, ios, web |
 | C03 Treino sem exercícios | agente, sau | and, ios, web | — | and, ios, web |
 | C04 Dependente com conta vinculada | sau | and, ios, web | — | and, ios, web |
+| C05 Nome antes dos exercícios (pedido de 2026-12-15, TRE-07) | — | and, ios, web | and, ios, web | and, ios, web |
+| C06 Entra no plano por padrão (decidido em 2026-12-15, TRE-06) | sau | and, ios, web | — | and, ios, web |
+| C07 Dia da semana no plano semanal | sau | and, ios, web | and, ios, web | — |
+| C08 Treino livre | sau | and, ios, web | — | and, ios, web |
+| C09 Sem plano de treino ativo | sau | and, ios, web | and, ios, web | — |
 
 ### RF-SAU-TREINO-004 — Editar treino
 
@@ -167,7 +198,7 @@ Cenário: Sem lembrete
 
 **Como** membro, **quero** registrar que fiz um treino, **para** acompanhar minha regularidade.
 
-- Origem: protótipo `Saude.dc.html` ("Iniciar treino", "feito há 3 dias"); (decidido em 2026-12-09, SAU-P-04). Regras: `RN-SAU-TREINO-006`. Fluxo: `FL-SAU-TREINO-03`.
+- Origem: protótipo `Saude.dc.html` ("Iniciar treino", "feito há 3 dias"); (decidido em 2026-12-09, SAU-P-04); pedido de 2026-12-15 (primeira rodada de feedbacks, TRE-02: registro rápido no detalhe do treino). Regras: `RN-SAU-TREINO-006`, `-010`. Fluxo: `FL-SAU-TREINO-03`.
 
 ```gherkin
 Cenário: Registrar sessão
@@ -182,6 +213,22 @@ Cenário: Sessão com ajustes
 Cenário: Dependente com conta vinculada
   Dado que o usuário é dependente com conta vinculada
   Então ele pode registrar sessões dos próprios treinos (decidido em 2026-12-07, PQ-026)
+
+Cenário: Registro rápido sem a execução (pedido de 2026-12-15, TRE-02)
+  Dado que o usuário está no detalhe do "Dia 2 · Puxar 1"
+  Quando toca em "Registrar como feito" nas ações do treino
+  Então a folha "Registrar treino feito" mostra a data e a hora de agora e a duração estimada, "58 min", para ajustar
+  E "Registrar" grava a sessão sem séries (RN-SAU-TREINO-006)
+  E o dia mostra "feito hoje" e o próximo do plano passa a ser o Dia 3
+
+Cenário: Registro rápido de um dia anterior
+  Quando o usuário muda a data para ontem às 18:00 e registra
+  Então o dia mostra "feito ontem"
+  E a data não aceita o futuro nem mais de 30 dias atrás
+
+Cenário: Treino em andamento
+  Dado que há uma sessão guiada aberta do mesmo treino
+  Então "Registrar como feito" não aparece e o detalhe oferece "Continuar treino" (RN-SAU-EXECUCAO-001)
 ```
 
 **Casos de teste**
@@ -191,6 +238,9 @@ Cenário: Dependente com conta vinculada
 | C01 Registrar sessão | agente, sau | and, ios, web | and, ios, web | and, ios, web |
 | C02 Sessão com ajustes | — | and, ios, web | — | and, ios, web |
 | C03 Dependente com conta vinculada | sau | and, ios, web | — | and, ios, web |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C05 Registro rápido de um dia anterior | sau | and, ios, web | — | and, ios, web |
+| C06 Treino em andamento | — | and, ios, web | — | — |
 
 ### RF-SAU-TREINO-008 — Gerenciar os treinos de um dependente
 
@@ -250,7 +300,7 @@ Pedido do responsável: expandir a área de treinos usando funcionalidades de um
 
 **Como** membro adulto, **quero** organizar meus treinos num ciclo de treinos e folgas, sem dia fixo da semana (ex.: "A B C folga A B C folga"), **para** seguir minha divisão nos dias em que eu puder treinar.
 
-- Origem: pedido (2026-12-09; referência: plano com "Day 1 … Day 5", "Est. 1h7m, 8 exercícios", "há 5 dias"); (decidido em 2026-12-09, SAU-P-03, SAU-P-15). Regras: `RN-SAU-TREINO-005`, `-010`. Fluxo: `FL-SAU-TREINO-05`.
+- Origem: pedido (2026-12-09; referência: plano com "Day 1 … Day 5", "Est. 1h7m, 8 exercícios", "há 5 dias"); (decidido em 2026-12-09, SAU-P-03, SAU-P-15). Regras: `RN-SAU-TREINO-005`, `-010`. Fluxo: `FL-SAU-TREINO-05`. Pedido de 2026-12-15 (TRE-08, TRE-09): "Por estrutura" é o modelo padrão e o termo "rotation" sai do app e dos documentos.
 
 ```gherkin
 Cenário: Plano por estrutura com folgas
@@ -290,6 +340,12 @@ Cenário: Trocar o modelo do plano
   Dado um plano por estrutura
   Quando o usuário muda para o modelo semanal
   Então o app pede a atribuição de cada treino a um dia da semana (RF-SAU-TREINO-006) e mantém os treinos
+
+Cenário: Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09)
+  Quando o usuário toca em "Criar plano de treino"
+  Então a folha vem com "Por estrutura" já escolhido
+  E cada modelo tem uma linha que o explica: "Treinos e folgas numa sequência que você segue no seu ritmo, sem dia fixo." e "Cada treino num dia fixo da semana, com horário se quiser."
+  E o texto muda junto com o modelo escolhido
 ```
 
 **Casos de teste**
@@ -304,6 +360,7 @@ Cenário: Trocar o modelo do plano
 | C06 Volta ao início | sau | and, ios, web | — | and, ios, web |
 | C07 Reordenar o ciclo | sau | and, ios, web | — | and, ios, web |
 | C08 Trocar o modelo do plano | — | and, ios, web | — | and, ios, web |
+| C09 Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09) | — | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-SAU-TREINO-011 — Alvo por série
 
@@ -477,3 +534,132 @@ Cenário: Sem permissão
 | C03 Cópia independente | — | and, ios, web | — | and, ios, web |
 | C04 Sem permissão | sau | and, ios, web | — | and, ios, web |
 
+
+## Expansão de 2026-12-19 (primeira rodada de feedbacks: planos de treino da família)
+
+Pedido do responsável na primeira rodada de feedbacks (`08-governanca/backlog/revisoes/2026-12-16-primeira-rodada-de-feedbacks`, itens TRE-05, TRE-10, TRE-11 e TRE-13; decisões de 2026-12-15 no consolidado). Tela: [`TreinosPlano`](../../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md), estados `planos`, `escolherPlano`, `arquivarPlano`, `excluirPlano`, `tirarDoPlano`, `novoTreino` e `registrarFeito`.
+
+### RF-SAU-TREINO-017 — Tirar um treino do plano de treino
+
+**Como** membro adulto, **quero** tirar um treino do meu plano de treino sem apagá-lo, **para** mudar a divisão sem perder o treino montado.
+
+- Origem: pedido de 2026-12-15 (primeira rodada de feedbacks, TRE-10). Regras: `RN-SAU-TREINO-010`, `-018`.
+
+```gherkin
+Cenário: Tirar do plano por estrutura
+  Dado que o plano de treino de "Guilherme" é "Empurrar 1, Puxar 1, Pernas 1, Folga, Empurrar 2, Puxar 2, Pernas 2, Folga"
+  Quando ele escolhe "Tirar do plano" nas ações do Dia 3 e confirma "Tirar Pernas 1 do plano?"
+  Então o ciclo fica com 7 dias e os dias seguintes são renumerados
+  E "Pernas 1" continua em "Treinos livres", com o histórico de sessões
+
+Cenário: Tirar do plano semanal
+  Dado que "Marina" tem "B — Pernas e glúteos" na quarta
+  Quando ela tira esse treino do plano
+  Então a quarta passa a ser folga e o treino fica em "Treinos livres"
+
+Cenário: Último treino do ciclo
+  Dado que o ciclo tem um só treino
+  Quando o usuário tenta tirá-lo do plano
+  Então o app explica que o plano precisa de ao menos um treino e oferece "Arquivar plano de treino"
+
+Cenário: O próximo continua certo
+  Dado que o último dia feito foi o Dia 2 e o usuário tira o Dia 1 do plano
+  Então o próximo treino continua sendo o que vinha depois do Puxar 1
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Tirar do plano por estrutura | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Tirar do plano semanal | sau | and, ios, web | — | — |
+| C03 Último treino do ciclo | sau | and, ios, web | — | — |
+| C04 O próximo continua certo | sau | and, ios, web | — | — |
+
+### RF-SAU-TREINO-018 — Planos de treino da família: arquivar, escolher e excluir
+
+**Como** membro adulto, **quero** guardar os planos de treino que não uso mais e escolher um deles, ou um de alguém da família, como meu plano ativo, **para** variar a divisão sem montar tudo de novo.
+
+- Origem: pedido de 2026-12-15 (primeira rodada de feedbacks, TRE-05 e TRE-11). Regras: `RN-SAU-TREINO-002`, `-010`, `-016`.
+
+```gherkin
+Cenário: Tela de planos de treino
+  Quando "Guilherme" toca em "Planos de treino" no cartão do plano
+  Então vê o plano ativo dele, os planos guardados da família, cada um com o dono e o resumo ("Ciclo de 8 dias · 6 treinos, 2 folgas"), e os treinos livres dele
+
+Cenário: Arquivar o plano ativo
+  Quando ele escolhe "Arquivar plano de treino" e confirma
+  Então o plano vai para os planos guardados da família e os treinos dele continuam como treinos livres
+  E Treinos mostra "Sem plano de treino" com "Criar plano de treino" e "Escolher plano de treino"
+
+Cenário: Escolher um plano guardado próprio
+  Dado que "Força em 5 dias" é um plano guardado do Guilherme
+  Quando ele escolhe esse plano
+  Então ele volta a ser o plano ativo, com os mesmos treinos e o histórico
+  E o plano que estava ativo vai para os guardados
+
+Cenário: Escolher o plano guardado de outra pessoa
+  Dado que "Semana ABC" é um plano guardado da Marina
+  Quando o Guilherme escolhe esse plano
+  Então ele recebe uma cópia independente, que vira o plano ativo dele (RN-SAU-TREINO-016)
+  E o plano da Marina não muda
+
+Cenário: Excluir um plano guardado
+  Quando o dono escolhe "Excluir plano de treino" num plano guardado e confirma
+  Então o plano some da lista e os treinos dele continuam como treinos livres, com as sessões
+
+Cenário: Dependente
+  Dado que o responsável vê os planos do Theo
+  Então os planos guardados do Theo aparecem só para os responsáveis e para o Theo com conta (RN-SAU-TREINO-002)
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Tela de planos de treino | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Arquivar o plano ativo | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C03 Escolher um plano guardado próprio | sau | and, ios, web | — | and, ios, web |
+| C04 Escolher o plano guardado de outra pessoa | sau | and, ios, web | — | and, ios, web |
+| C05 Excluir um plano guardado | agente, sau | and, ios, web | and, ios, web | — |
+| C06 Dependente | sau | and, ios, web | — | — |
+
+### RF-SAU-TREINO-019 — Padrões de série do membro
+
+**Como** membro adulto, **quero** definir quantas séries, repetições e quanto descanso um exercício novo recebe, **para** não ajustar cada exercício que adiciono.
+
+- Origem: pedido de 2026-12-15 (primeira rodada de feedbacks, TRE-13; decidido: a preferência é por membro). Regras: `RN-SAU-TREINO-015`, `-019`. Tela: Preferências do membro (módulo 01, ADR-0070).
+
+```gherkin
+Cenário: Mudar os padrões
+  Quando "Guilherme" muda em Preferências > Treinos os padrões para 4 séries de 10 repetições e 2:00 de descanso
+  Então o próximo exercício que ele adiciona a um treino entra com "4 × 10" e descanso de 2:00
+  E os exercícios que já estão nos treinos não mudam
+
+Cenário: Exercício por tempo
+  Dado que o padrão de tempo do Guilherme é 45 s
+  Quando ele adiciona "Prancha"
+  Então ela entra com "4 × 45 s"
+
+Cenário: Sem preferência
+  Dado que o membro nunca mudou os padrões
+  Então um exercício novo entra com 3 × 12, ou 3 × 60 s por tempo, e descanso de 1:30 (RN-SAU-TREINO-015)
+
+Cenário: Padrões de quem monta para outro
+  Dado que o Guilherme monta um treino para a Marina
+  Então os exercícios novos usam os padrões da Marina
+
+Cenário: Responsável define os do dependente
+  Dado que o Guilherme é responsável pelo Theo
+  Então ele pode mudar os padrões do Theo, nas Preferências do Theo
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Mudar os padrões | idf, sau | and, ios, web | and, ios, web | and, ios, web |
+| C02 Exercício por tempo | — | and, ios, web | — | — |
+| C03 Sem preferência | idf | and, ios, web | — | — |
+| C04 Padrões de quem monta para outro | — | and, ios, web | — | and, ios, web |
+| C05 Responsável define os do dependente | idf | and, ios, web | — | — |

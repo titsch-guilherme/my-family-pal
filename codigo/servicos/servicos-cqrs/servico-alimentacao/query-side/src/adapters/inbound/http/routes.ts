@@ -5,6 +5,7 @@ import listRecentAndFavoriteItems from '@mfp/contracts/nutrition/queries/ListRec
 import getFood from '@mfp/contracts/nutrition/queries/GetFood.v1.json' with { type: 'json' };
 import lookupFoodByBarcode from '@mfp/contracts/nutrition/queries/LookupFoodByBarcode.v1.json' with { type: 'json' };
 import getWeeklyMenu from '@mfp/contracts/nutrition/queries/GetWeeklyMenu.v1.json' with { type: 'json' };
+import getMenuSetupGuide from '@mfp/contracts/nutrition/queries/GetMenuSetupGuide.v1.json' with { type: 'json' };
 import getRecipe from '@mfp/contracts/nutrition/queries/GetRecipe.v1.json' with { type: 'json' };
 import searchRecipes from '@mfp/contracts/nutrition/queries/SearchRecipes.v1.json' with { type: 'json' };
 import calculateSuggestedMacroTargets from '@mfp/contracts/nutrition/queries/CalculateSuggestedMacroTargets.v1.json' with { type: 'json' };
@@ -94,5 +95,11 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     name: 'GetWeeklyMenu',
     querySchema: params(getWeeklyMenu),
     handler: ({ actor, query }) => handlers.getWeeklyMenu({ actor, ...query }),
+  });
+  registerQuery<{ familyId: string }, unknown>(app, {
+    ...base,
+    name: 'GetMenuSetupGuide',
+    querySchema: params(getMenuSetupGuide),
+    handler: ({ actor, query }) => handlers.getMenuSetupGuide({ actor, ...query }),
   });
 };

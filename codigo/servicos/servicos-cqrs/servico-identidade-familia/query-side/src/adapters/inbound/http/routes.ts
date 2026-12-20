@@ -26,13 +26,14 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers, fl
       handler: ({ actor, query: params }) => handle(actor, params),
     });
 
-  query<Record<string, never>>('GetMyContext', GetMyContext, (actor) => handlers.getMyContext(actor));
-  query<Record<string, never>>('GetMyPreferences', GetMyPreferences, (actor) => handlers.getMyPreferences(actor));
-  query<{ familyId: string }>('GetFamily', GetFamily, handlers.getFamily);
-  query<{ familyId: string; limit?: number; nextToken?: string }>('ListFamilyMembers', ListFamilyMembers, handlers.listFamilyMembers);
-  query<{ familyId: string; memberId: string }>('GetMemberProfile', GetMemberProfile, handlers.getMemberProfile);
-  query<{ familyId: string }>('ListPendingInvites', ListPendingInvites, handlers.listPendingInvites);
-  query<{ familyId: string; inviteId: string }>('GetInviteShareLink', GetInviteShareLink, handlers.getInviteShareLink);
+  // `minVersion` (ADR-0078): the version a command returned in `versions`; 409 `projection-behind` until it is projected.
+  query<{ minVersion?: number }>('GetMyContext', GetMyContext, handlers.getMyContext);
+  query<{ minVersion?: number }>('GetMyPreferences', GetMyPreferences, handlers.getMyPreferences);
+  query<{ familyId: string; minVersion?: number }>('GetFamily', GetFamily, handlers.getFamily);
+  query<{ familyId: string; limit?: number; nextToken?: string; minVersion?: number }>('ListFamilyMembers', ListFamilyMembers, handlers.listFamilyMembers);
+  query<{ familyId: string; memberId: string; minVersion?: number }>('GetMemberProfile', GetMemberProfile, handlers.getMemberProfile);
+  query<{ familyId: string; minVersion?: number }>('ListPendingInvites', ListPendingInvites, handlers.listPendingInvites);
+  query<{ familyId: string; inviteId: string; minVersion?: number }>('GetInviteShareLink', GetInviteShareLink, handlers.getInviteShareLink);
 
   // The only query without login (RN-IDF-CONVITE-015): public route. The per-IP rate limit of the security model
   // (WAF) only exists once the CloudFront edge is up: an HTTP API takes no WAF, so until then only the stage throttle

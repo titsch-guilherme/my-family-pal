@@ -3,10 +3,11 @@
 // weeks and an empty next week. Generating copies the family's pattern into the week, as a draft, with the coverage
 // warnings of the prototype's `avisos` state; the commands follow the service's rules (DEC-104).
 
-import { addDays, mondayOf, weekDays, type Coverage, type Meal, type MemberRestrictions, type MenuContext, type MenuMeal, type RecipeInfo, type RecipeOption, type WeeklyMenu } from '../../domain/menu.ts';
+import { addDays, mondayOf, weekDays, type Coverage, type Meal, type MemberRestrictions, type MenuContext, type MenuGuide, type MenuMeal, type RecipeInfo, type RecipeOption, type WeeklyMenu } from '../../domain/menu.ts';
 import { MenuError, type MenuGateway, type Slot } from '../../domain/menu-gateway.ts';
 
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily';
+/** `firstMenu`: a family that never had a menu, as in the prototype's `guia` (RF-ALI-CARDAPIO-013). */
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'firstMenu';
 
 export const FAKE_TODAY = '2026-12-12';
 const FAMILY = 'familia-exemplo';
@@ -136,16 +137,27 @@ function planWeek(recipes: ReadonlyArray<FakeRecipe>, days: ReadonlyArray<string
 export interface FakeMenuState {
   readonly persona: FakePersona;
   menus: Record<string, WeeklyMenu>;
+  /** Adults with a macro target (the guide's first step). */
+  withTargets: ReadonlyArray<string>;
+  /** Members who dismissed the guide. */
+  guideDismissed: ReadonlyArray<string>;
   recipes: ReadonlyArray<FakeRecipe>;
   seq: number;
 }
 
 export function createFakeMenuState(persona: FakePersona = 'adult'): FakeMenuState {
   const empty = persona === 'emptyFamily';
+  const first = persona === 'firstMenu';
+  // The guide's example (prototype Cardapio, `guia`): Guilherme has a target and Marina not; 1 breakfast recipe, 3 for
+  // lunch and dinner and none for a snack.
+  const firstRecipes = ['receita-pao-com-ovos-mexidos', 'receita-frango-ao-curry-com-arroz', 'receita-arroz-com-frango-grelhado', 'receita-salada-de-grao-de-bico'];
   return {
     persona,
-    recipes: empty ? [] : FAKE_MENU_RECIPES,
-    menus: empty
+    recipes: empty ? [] : first ? FAKE_MENU_RECIPES.filter((r) => firstRecipes.includes(r.recipeId)) : FAKE_MENU_RECIPES,
+    withTargets: first ? ['guilherme'] : ['guilherme', 'marina'],
+    // The empty family's screens are the week without a menu (`vazio`); the guide has its own persona.
+    guideDismissed: empty ? ['guilherme'] : [],
+    menus: empty || first
       ? {}
       : {
           '2026-11-16': week('2026-11-16', 'cardapio-2026-11-16', 26),
@@ -283,6 +295,35 @@ export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState
     async getRestrictions(_familyId, memberId) {
       await wait(latency);
       return RESTRICTIONS[memberId] ?? null;
+    },
+    // RN-ALI-CARDAPIO-014, as the service reads it (servico-alimentacao, menu-queries.ts).
+    async getSetupGuide() {
+      await wait(latency);
+      const me = state.persona === 'dependent' ? 'lia' : 'guilherme';
+      const adults = MEMBERS.filter((m) => m.kind === 'adult').map((m) => m.memberId);
+      const withTargets = adults.filter((a) => state.withTargets.includes(a)).length;
+      const ready = (meals: ReadonlyArray<Meal>) => state.recipes.filter((r) => r.meals.some((m) => meals.includes(m))).length;
+      const recipeStep = (step: 'breakfast' | 'lunch_dinner' | 'snack', meals: ReadonlyArray<Meal>, required: number) => {
+        const count = ready(meals);
+        return { step, done: count >= required, count, required, memberId: null };
+      };
+      const steps = [
+        { step: 'targets' as const, done: withTargets === adults.length, count: withTargets, required: adults.length, memberId: adults.find((a) => !state.withTargets.includes(a)) ?? null },
+        recipeStep('breakfast', ['breakfast'], 2),
+        recipeStep('lunch_dinner', ['lunch', 'dinner'], 3),
+        recipeStep('snack', ['afternoon_snack', 'late_snack'], 2),
+      ];
+      const guide: MenuGuide = {
+        visible: me !== 'lia' && Object.keys(state.menus).length === 0 && !state.guideDismissed.includes(me),
+        completedSteps: steps.filter((s) => s.done).length,
+        steps,
+      };
+      return guide;
+    },
+    async dismissSetupGuide() {
+      await wait(latency);
+      adult();
+      state.guideDismissed = [...state.guideDismissed, 'guilherme'];
     },
   };
 }
