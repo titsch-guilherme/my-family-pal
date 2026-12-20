@@ -853,6 +853,18 @@
       ]
     },
     {
+      "rf": "RF-ALI-MACRO-010",
+      "telas": [
+        "MetaNutricional"
+      ],
+      "verificacoes": [
+        "execucao"
+      ],
+      "decisao": "DEC-748",
+      "gatilho": "meta sugerida no Android e no iPhone",
+      "motivo": "A execução é verificada por RF, sem limite por componente: no Android e no iPhone ainda não há teste da meta sugerida (DEC-743). Os testes do web que citam o RF continuam rodando nas suítes do 02."
+    },
+    {
       "rf": "RF-ALI-MACRO-012",
       "telas": [
         "MetaNutricional"
@@ -869,6 +881,18 @@
         "app-android",
         "app-ios"
       ]
+    },
+    {
+      "rf": "RF-ALI-MACRO-012",
+      "telas": [
+        "MetaNutricional"
+      ],
+      "verificacoes": [
+        "execucao"
+      ],
+      "decisao": "DEC-748",
+      "gatilho": "meta sugerida no Android e no iPhone",
+      "motivo": "A execução é verificada por RF, sem limite por componente: no Android e no iPhone ainda não há teste da meta sugerida (DEC-743). Os testes do web que citam o RF continuam rodando nas suítes do 02."
     }
   ]
 }
