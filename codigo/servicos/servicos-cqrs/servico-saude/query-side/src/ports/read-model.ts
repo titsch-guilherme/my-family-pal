@@ -6,6 +6,9 @@ export interface StoredDirectory {
   readonly version: number;
 }
 
+/** See `ReadModelRepository.progressOf`. */
+export type DocProgress = { readonly version: number } | 'removed' | undefined;
+
 /**
  * Read model (`-read` table, ADR-0020): copies of the command side's documents, moved forward by the projector, and
  * the family projection built from the identity events. Reads always carry the family.
@@ -13,6 +16,11 @@ export interface StoredDirectory {
 export interface ReadModelRepository {
   get<K extends DocKind>(familyId: string, kind: K, id: string): Promise<DocMap[K] | undefined>;
   list<K extends DocKind>(familyId: string, kind: K, memberId?: string | null): Promise<DocMap[K][]>;
+  /**
+   * How far the projection got with one document (ADR-0078): its version, `removed` when it left a tombstone, or
+   * `undefined` when the projection has not seen it yet.
+   */
+  progressOf(familyId: string, kind: DocKind, id: string): Promise<DocProgress>;
   /** Writes the document only if it is newer than the stored one and was not deleted (tombstone). */
   putIfNewer(doc: AnyDoc): Promise<void>;
   /** Removes the document and leaves a tombstone, so a late copy never brings it back. */
