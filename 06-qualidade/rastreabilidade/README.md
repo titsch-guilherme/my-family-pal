@@ -624,6 +624,24 @@ O Início não tem contrato próprio: cada cartão usa as consultas do módulo d
 | RF-INI-PASSOS-001 | Sugerir os primeiros passos | apps | QRY-GetMyContext, QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `inicio`, `familiaNova` | EA 10/10 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-001.md)) |
 | RF-INI-PASSOS-002 | Passo feito some da lista | apps | QRY-ListFamilyMembers, QRY-SearchRecipes, QRY-ListWorkouts, QRY-ListConversations | RNF-USAB-010 | ADR-0042 | Inicio `passoFeito` | EA 10/10 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-002.md)) |
 | RF-INI-PASSOS-003 | Dispensar os primeiros passos | apps | CMD-UpdateMyPreferences, QRY-GetMyPreferences | RNF-USAB-010 | ADR-0042, ADR-0070 | Inicio `familiaNova` | EA 6/6 ([registro](../validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-003.md)) |
+| RF-INI-PASSOS-004 | Guia por módulo no Início | apps | QRY-ListFamilyMembers, QRY-ListConversations, QRY-GetMemberMacroTargets, QRY-SearchRecipes, QRY-GetWeeklyMenu, QRY-GetFoodDiary, QRY-ListWorkouts, QRY-GetWorkoutPlan, QRY-ListGoals, QRY-GetProgressHistory | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `guiaAlimentacao`, `guiaSaude` | NI |
+
+#### Painel da família (`painel-da-familia`)
+
+Proposta da rodada r09 do 07 (INI-01 e INI-02). Se o painel precisa de uma consulta agregada própria ou combina as consultas dos módulos donos fica para o pacote de implementação.
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-INI-PAINEL-001 | Painel em três formatos | apps | — | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento` (`?size=`) | NI |
+| RF-INI-PAINEL-002 | Diário da família | apps | QRY-GetFoodDiary, QRY-GetMemberMacroTargets, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento`, `feito` | NI |
+| RF-INI-PAINEL-003 | Cardápio de hoje | apps | QRY-GetWeeklyMenu | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento` | NI |
+| RF-INI-PAINEL-004 | Treino de hoje | apps | QRY-GetWorkoutPlan, QRY-GetActiveWorkoutSession, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `treinoEmAndamento`, `feito` | NI |
+| RF-INI-PAINEL-005 | Semana de treinos | apps | QRY-GetWorkoutSessionSummary, QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `guiaSaude` | NI |
+| RF-INI-PAINEL-006 | Objetivos | apps | QRY-ListGoals, QRY-GetProgressHistory | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento` | NI |
+| RF-INI-PAINEL-007 | Dia completo | apps | QRY-GetFoodDiary, QRY-GetWeeklyMenu, QRY-GetWorkoutPlan | RNF-USAB-010 | ADR-0042 | InicioPainel `feito` | NI |
+| RF-INI-PAINEL-008 | Sequência | apps | QRY-GetFoodDiary, QRY-GetWorkoutPlan | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento`, `feito`, `sequenciaZerada` | NI |
+| RF-INI-PAINEL-009 | Estados vazio, em andamento e feito | apps | — | RNF-USAB-010 | ADR-0042 | InicioPainel `vazio`, `andamento`, `feito` | NI |
+| RF-INI-PAINEL-010 | Todos os membros visíveis | apps | QRY-ListFamilyMembers | RNF-USAB-010 | ADR-0042 | InicioPainel `andamento` | NI |
 
 #### Resumo do dia (`resumo-do-dia`)
 

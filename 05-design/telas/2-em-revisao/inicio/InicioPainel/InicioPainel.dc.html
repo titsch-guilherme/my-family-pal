@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Início (painel)</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+/* Painel do Início (RF-INI-PAINEL-001): grade do Widget (2, 4 e 6 colunas, mfp-components.css) */
+.mfp-top-bar__actions a.mfp-avatar { text-decoration: none; }
+.pnl-on-brand { --_fg: var(--mfp-text-on-brand); }
+.pnl-composer { padding-inline: 0; }
+.pnl-guide-tabs { align-self: flex-start; }
+.pnl-guide-tabs a { text-decoration: none; }
+/* RN-INI-RESUMO-007: espaço reservado do tamanho do widget */
+.pnl-skel { border-radius: var(--mfp-radius-2xl); background: var(--mfp-bg-subtle); }
+.pnl-skel--sq { aspect-ratio: 1 / 1; }
+.pnl-skel--rect { grid-column: span 2; height: 168px; }
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+   <div class="proto-shell">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-tab-bar__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+          <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-tab-bar__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+          <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
+        </a>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main">
+      <!-- RF-INI-RESUMO-001: data por extenso, saudação pelo horário local e avatar que leva ao próprio perfil -->
+      <header class="mfp-top-bar mfp-top-bar--large proto-center">
+        <div class="mfp-top-bar__titles">
+          <p class="mfp-top-bar__overline">{{date}}</p>
+          <h1 class="mfp-top-bar__title">{{greeting}}</h1>
+        </div>
+        <div class="mfp-top-bar__actions">
+          <sc-if value="{{showRefresh}}">
+            <button type="button" class="mfp-icon-button proto-only-wide" aria-label="Atualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"></path></svg></button>
+          </sc-if>
+          <a class="mfp-avatar mfp-avatar--sm mfp-avatar--tone-1" href="{{profileHref}}" aria-label="Seu perfil">G</a>
+        </div>
+      </header>
+
+      <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
+        <sc-if value="{{offline}}">
+          <section class="mfp-banner mfp-banner--warning" role="status">
+            <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 9.5-2.4M8.5 15.5a5 5 0 0 1 4-1.4M12 19h.01M3 3l18 18"></path></svg>
+            <div class="mfp-banner__content"><p class="mfp-banner__body">Sem conexão, mostrando dados de 18:42</p></div>
+          </section>
+        </sc-if>
+
+        <sc-if value="{{loading}}">
+          <div class="mfp-widget-area" aria-busy="true" aria-label="Carregando o Início">
+            <div class="mfp-widget-grid">
+              <div class="pnl-skel pnl-skel--sq" aria-hidden="true"></div><div class="pnl-skel pnl-skel--sq" aria-hidden="true"></div>
+              <div class="pnl-skel pnl-skel--rect" aria-hidden="true"></div><div class="pnl-skel pnl-skel--rect" aria-hidden="true"></div>
+              <div class="pnl-skel pnl-skel--sq" aria-hidden="true"></div><div class="pnl-skel pnl-skel--sq" aria-hidden="true"></div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{loaded}}">
+          <div class="mfp-widget-area">
+          <div class="mfp-widget-grid">
+
+            <!-- RF-INI-PAINEL-007: comemoração do dia completo, uma vez por dia -->
+            <sc-if value="{{celebrate}}">
+              <section class="mfp-widget-celebrate mfp-widget-grid__full" role="status">
+                <svg class="mfp-widget-celebrate__art" viewBox="0 0 48 48" aria-hidden="true"><rect fill="var(--mfp-color-salvia-400)" x="6" y="6" width="17" height="21" rx="4.5"></rect><circle fill="var(--mfp-color-rose-300)" cx="33.5" cy="14.5" r="8.5"></circle><rect fill="var(--mfp-color-abeto-300)" x="25" y="25" width="17" height="17" rx="4.5"></rect><rect fill="var(--mfp-color-nogueira-300)" x="6" y="29" width="17" height="13" rx="4.5"></rect></svg>
+                <div><p class="mfp-widget-celebrate__title">Dia completo!</p><p class="mfp-widget-celebrate__body">Refeições registradas e treino feito. Sua sequência chegou a 7 dias.</p></div>
+              </section>
+            </sc-if>
+
+            <!-- RF-INI-PASSOS-004: guia por módulo, o mesmo SetupGuide do cardápio (PR 394) -->
+            <sc-if value="{{hasGuide}}">
+              <section class="mfp-card mfp-setup-guide mfp-widget-grid__full" aria-labelledby="guia-t">
+                <div class="mfp-setup-guide__head"><div><p class="mfp-card__overline">Primeiros passos</p><h2 class="mfp-card__title mfp-card__title--display" id="guia-t">{{guide.title}}</h2></div><a class="mfp-button mfp-button--text mfp-button--sm" href="{{dismissGuideHref}}">Dispensar</a></div>
+                <div class="mfp-segmented pnl-guide-tabs" role="tablist" aria-label="Módulos do guia">
+                  <sc-for list="{{guideTabs}}" as="g"><a class="mfp-segmented__item" role="tab" aria-selected="{{g.selected}}" aria-pressed="{{g.selected}}" href="{{g.href}}">{{g.label}}</a></sc-for>
+                </div>
+                <div><div class="mfp-progress" role="progressbar" aria-label="Progresso do guia" aria-valuemin="0" aria-valuemax="{{guide.total}}" aria-valuenow="{{guide.done}}" aria-valuetext="{{guide.progress}}" style="--mfp-progress-value: {{guide.pct}}"><div class="mfp-progress__fill"></div></div><p class="mfp-progress-label"><span>{{guide.progress}}</span></p></div>
+                <ol class="mfp-setup-guide__steps">
+                  <sc-for list="{{guide.steps}}" as="s">
+                    <li class="{{s.cls}}"><span class="mfp-setup-guide__marker"><sc-if value="{{s.done}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if></span><div class="mfp-setup-guide__content"><p class="mfp-setup-guide__title">{{s.title}}</p><p class="mfp-setup-guide__meta"><sc-if value="{{s.done}}"><span class="mfp-visually-hidden">Feito. </span></sc-if>{{s.meta}}</p></div><sc-if value="{{s.action}}"><a class="mfp-button mfp-button--secondary mfp-button--sm mfp-setup-guide__action" href="{{s.href}}">{{s.action}}</a></sc-if></li>
+                  </sc-for>
+                </ol>
+              </section>
+            </sc-if>
+
+            <!-- RF-INI-RESUMO-002: pilha de avisos -->
+            <sc-if value="{{hasNotice}}">
+              <section class="mfp-card mfp-card--brand mfp-widget-grid__full" aria-labelledby="aviso-t" aria-roledescription="Avisos">
+                <p class="mfp-card__overline">{{notice.overline}}</p>
+                <p class="mfp-card__title mfp-card__title--display" id="aviso-t">{{notice.title}}</p>
+                <div class="mfp-card__actions">
+                  <a class="mfp-button mfp-button--secondary" href="{{notice.href}}">{{notice.action}}</a>
+                  <a class="mfp-button mfp-button--text pnl-on-brand" href="{{notice.dismissHref}}">Dispensar</a>
+                </div>
+              </section>
+            </sc-if>
+
+            <!-- RF-INI-PAINEL-008: Sequência (circular): o widget é o anel, 7 dias completam a volta -->
+            <a class="{{streak.cls}}" href="{{diaryHref}}" aria-label="{{streak.aria}}" style="--mfp-widget-value: {{streak.pct}}">
+              <div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg class="mfp-widget__flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"></path></svg></span><p class="mfp-widget__title">Sequência</p></div>
+              <p class="mfp-widget__value">{{streak.value}}</p>
+              <p class="mfp-widget__meta">{{streak.meta}}</p>
+              <sc-if value="{{streak.foot}}"><p class="mfp-widget__meta"><b>{{streak.foot}}</b></p></sc-if>
+            </a>
+
+            <!-- RF-INI-PAINEL-006: Objetivos (circular) -->
+            <sc-if value="{{healthOk}}">
+              <a class="{{goal.cls}}" href="{{goalsHref}}" aria-label="{{goal.aria}}" style="--mfp-widget-value: {{goal.pct}}">
+                <sc-if value="{{goal.done}}"><span class="mfp-widget__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+                <div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r=".5"></circle></svg></span><p class="mfp-widget__title">Objetivos</p></div>
+                <sc-if value="{{goal.empty}}">
+                  <svg class="mfp-widget__art" viewBox="0 0 48 48" aria-hidden="true"><rect class="a" x="6" y="6" width="17" height="21" rx="4.5"></rect><circle class="b" cx="33.5" cy="14.5" r="8.5"></circle><rect class="c" x="25" y="25" width="17" height="17" rx="4.5"></rect><rect class="n" x="6" y="29" width="17" height="13" rx="4.5"></rect></svg>
+                  <p class="mfp-widget__meta">Nenhum objetivo</p><span class="mfp-button mfp-button--secondary mfp-button--sm">Criar objetivo</span>
+                </sc-if>
+                <sc-if value="{{goal.has}}">
+                  <p class="mfp-widget__value">{{goal.value}}</p><p class="mfp-widget__meta">{{goal.name}}</p><p class="mfp-widget__meta"><b>{{goal.foot}}</b></p>
+                </sc-if>
+              </a>
+            </sc-if>
+            <sc-if value="{{healthError}}">
+              <section class="mfp-widget mfp-widget--circle" role="alert" style="--mfp-widget-value: 0%"><p class="mfp-widget__meta">Não foi possível carregar os objetivos</p><button type="button" class="mfp-button mfp-button--text mfp-button--sm">Tentar de novo</button></section>
+            </sc-if>
+
+            <!-- RF-INI-PAINEL-002: Diário da família (retangular), um anel por membro -->
+            <section class="{{diary.cls}}" aria-labelledby="diario-t">
+              <sc-if value="{{diary.done}}"><span class="mfp-widget__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+              <div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5"></path></svg></span><h2 class="mfp-widget__title" id="diario-t">Diário da família</h2></div>
+              <sc-if value="{{diary.empty}}">
+                <svg class="mfp-widget__art" viewBox="0 0 48 48" aria-hidden="true"><rect class="a" x="6" y="6" width="17" height="21" rx="4.5"></rect><circle class="b" cx="33.5" cy="14.5" r="8.5"></circle><rect class="c" x="25" y="25" width="17" height="17" rx="4.5"></rect><rect class="n" x="6" y="29" width="17" height="13" rx="4.5"></rect></svg>
+                <p class="mfp-widget__label">Registre a primeira refeição</p><p class="mfp-widget__meta">O anel de cada membro enche com o que ele comeu hoje</p>
+                <div class="mfp-widget__foot"><a class="mfp-button mfp-button--secondary mfp-button--sm" href="{{diaryHref}}">Registrar refeição</a></div>
+              </sc-if>
+              <sc-if value="{{diary.has}}">
+                <div class="mfp-widget-members">
+                  <sc-for list="{{diary.members}}" as="m">
+                    <a class="mfp-widget-member" href="{{diaryHref}}" aria-label="{{m.aria}}">
+                      <span class="mfp-widget__ring" style="--mfp-widget-value: {{m.pct}}; --_ring-color: {{m.color}}"><span class="{{m.avatar}}" aria-hidden="true">{{m.initial}}</span><sc-if value="{{m.complete}}"><span class="mfp-widget-member__done" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if></span>
+                      <span class="mfp-widget-member__name">{{m.name}}</span><span class="mfp-widget-member__meta">{{m.meta}}</span>
+                    </a>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </section>
+
+            <!-- RF-INI-PAINEL-003: Cardápio de hoje (retangular) -->
+            <a class="{{menu.cls}}" href="{{menuHref}}" aria-label="{{menu.aria}}">
+              <div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="2"></rect><path d="M8 2v4M16 2v4M4 10h16"></path></svg></span><p class="mfp-widget__title">Cardápio de hoje</p><sc-if value="{{menu.draft}}"><span class="mfp-badge mfp-badge--warning" style="margin-left:auto">Rascunho</span></sc-if></div>
+              <sc-if value="{{menu.empty}}">
+                <svg class="mfp-widget__art" viewBox="0 0 48 48" aria-hidden="true"><rect class="a" x="6" y="6" width="17" height="21" rx="4.5"></rect><circle class="b" cx="33.5" cy="14.5" r="8.5"></circle><rect class="c" x="25" y="25" width="17" height="17" rx="4.5"></rect><rect class="n" x="6" y="29" width="17" height="13" rx="4.5"></rect></svg>
+                <p class="mfp-widget__label">Sem cardápio esta semana</p>
+                <div class="mfp-widget__foot"><span class="mfp-button mfp-button--secondary mfp-button--sm">Gerar cardápio</span></div>
+              </sc-if>
+              <sc-if value="{{menu.has}}">
+                <p class="mfp-widget__label">{{menu.next}}</p>
+                <ul class="mfp-widget-meals">
+                  <sc-for list="{{menu.meals}}" as="r"><li class="{{r.cls}}"><span>{{r.label}}</span><b>{{r.name}}</b></li></sc-for>
+                </ul>
+              </sc-if>
+            </a>
+
+            <!-- RF-INI-PAINEL-004: Treino de hoje (quadrado) -->
+            <sc-if value="{{healthOk}}">
+              <a class="{{today.cls}}" href="{{workoutHref}}" aria-label="{{today.aria}}">
+                <sc-if value="{{today.done}}"><span class="mfp-widget__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+                <div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"></path></svg></span><p class="mfp-widget__title">Treino de hoje</p></div>
+                <sc-if value="{{today.empty}}">
+                  <svg class="mfp-widget__art" viewBox="0 0 48 48" aria-hidden="true"><rect class="a" x="6" y="6" width="17" height="21" rx="4.5"></rect><circle class="b" cx="33.5" cy="14.5" r="8.5"></circle><rect class="c" x="25" y="25" width="17" height="17" rx="4.5"></rect><rect class="n" x="6" y="29" width="17" height="13" rx="4.5"></rect></svg>
+                  <p class="mfp-widget__label">Nenhum plano de treino</p>
+                  <div class="mfp-widget__foot"><span class="mfp-button mfp-button--secondary mfp-button--sm">Criar plano</span></div>
+                </sc-if>
+                <sc-if value="{{today.has}}">
+                  <p class="mfp-widget__label">{{today.title}}</p>
+                  <ul class="mfp-widget-list">
+                    <sc-for list="{{today.rows}}" as="w"><li><span class="{{w.avatar}}" aria-hidden="true">{{w.initial}}</span><span class="mfp-widget-list__name">{{w.name}}</span><span class="{{w.cls}}">{{w.state}}</span></li></sc-for>
+                  </ul>
+                  <sc-if value="{{today.resume}}"><div class="mfp-widget__foot"><span class="mfp-button mfp-button--primary mfp-button--sm">Voltar ao treino</span></div></sc-if>
+                </sc-if>
+              </a>
+
+              <!-- RF-INI-PAINEL-005: Semana de treinos (quadrado) -->
+              <a class="{{week.cls}}" href="{{historyHref}}" aria-label="{{week.aria}}">
+                <div class="mfp-widget__head"><span class="mfp-widget__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span><p class="mfp-widget__title">Semana de treinos</p></div>
+                <p class="mfp-widget__value">{{week.value}}</p><p class="mfp-widget__meta">{{week.meta}}</p>
+                <div class="mfp-widget-week" aria-hidden="true">
+                  <sc-for list="{{week.days}}" as="d"><span class="{{d.cls}}"><span class="mfp-widget-week__dots"><sc-for list="{{d.dots}}" as="c"><span class="mfp-widget-week__dot" style="--_dot: {{c}}"></span></sc-for></span>{{d.label}}</span></sc-for>
+                </div>
+              </a>
+            </sc-if>
+            <sc-if value="{{healthError}}">
+              <section class="mfp-widget mfp-widget--rect" role="alert"><div class="mfp-widget__head"><p class="mfp-widget__title">Treinos</p></div><p class="mfp-widget__label">Não foi possível carregar os treinos</p><div class="mfp-widget__foot"><button type="button" class="mfp-button mfp-button--text mfp-button--sm">Tentar de novo</button></div></section>
+            </sc-if>
+
+            <!-- RF-INI-RESUMO-005: atalho do assistente, sempre o último -->
+            <div class="mfp-composer mfp-composer--entry mfp-widget-grid__full pnl-composer">
+              <a class="mfp-composer__bar" href="{{assistantHref}}">
+                <svg class="mfp-composer__spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>
+                <span class="mfp-composer__placeholder">Peça algo ao assistente…</span>
+                <span class="mfp-icon-button mfp-icon-button--filled" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span>
+              </a>
+            </div>
+          </div>
+          </div>
+        </sc-if>
+      </main>
+
+      <nav class="mfp-tab-bar" aria-label="Navegação principal">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+          <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+            <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-tab-bar__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+            <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
+          </a>
+        </sc-for>
+      </nav>
+    </div>
+   </div>
+    <sc-if value="{{snackbar}}">
+      <div class="proto-snackbar"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">{{snackbar}}</p></div></div>
+    </sc-if>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const state = st.state || q.get('state') || 'andamento';
+    // Dados de exemplo canônicos: hoje é terça-feira, 8 de dezembro de 2026 (semana de 7 a 13);
+    // Guilherme (administrador), Marina (adulta) e Lia (dependente); Ana foi convidada e não entrou.
+    const defs = [
+      ['vazio', '9:00 · família nova: guia por módulo (Família) e widgets vazios'],
+      ['guiaAlimentacao', 'Guia na aba Alimentação: 1 de 4 passos, mesmas contagens do guia do cardápio'],
+      ['guiaSaude', 'Guia na aba Saúde: treino e plano feitos, 2 de 4'],
+      ['andamento', '19:30 · dia em andamento: anéis parciais, 1 de 2 treinos, convite no topo da pilha'],
+      ['treinoEmAndamento', '18:20 · Guilherme no meio do treino: "Voltar ao treino"'],
+      ['feito', '21:30 · dia completo de todos: comemoração, vistos e sequência de 7 dias'],
+      ['sequenciaZerada', 'Ontem não completou: sequência 0 e o recorde'],
+      ['erroSaude', 'O serviço de saúde não responde: só os widgets de saúde falham'],
+      ['semConexao', 'Sem conexão: dados guardados com a hora'],
+      ['carregando', 'Primeira abertura neste aparelho: espaços reservados']
+    ];
+    const self = (s) => keep('InicioPainel.dc.html?state=' + s);
+    const base = '../../../3-aprovado/';
+    const food = base + 'alimentacao/';
+    const health = base + 'saude-e-exercicios/';
+    const family = base + 'identidade-e-familia/';
+    const icons = {
+      home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+      food: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5',
+      health: 'M3 12h4l2-6 4 12 2-6h6',
+      ai: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
+      family: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6'
+    };
+    const isNew = ['vazio', 'guiaAlimentacao', 'guiaSaude'].includes(state);
+    const done = state === 'feito';
+    const offline = state === 'semConexao';
+    const loading = state === 'carregando';
+    const healthError = state === 'erroSaude';
+    const tabs = [
+      { id: 'home', label: 'Início', href: self('andamento'), module: '' },
+      { id: 'food', label: 'Alimentação', href: food + 'Cardapio/Cardapio.dc.html', module: 'alimentacao' },
+      { id: 'health', label: 'Saúde', href: health + 'TreinosPlano/TreinosPlano.dc.html', module: 'saude' },
+      { id: 'ai', label: 'Assistente', href: base + 'assistente-ia/Assistente/Assistente.dc.html', module: 'assistente' },
+      { id: 'family', label: 'Família', href: family + 'Familia/Familia.dc.html', module: '' }
+    ].map((t) => ({
+      ...t, icon: icons[t.id], current: t.id === 'home' ? 'page' : 'false',
+      badge: !isNew && t.id === 'family' && state === 'andamento' ? '1' : '', badgeText: !isNew && t.id === 'family' && state === 'andamento' ? '1 convite falhou' : ''
+    }));
+
+    const hour = { vazio: 9, guiaAlimentacao: 9, guiaSaude: 9, treinoEmAndamento: 18, feito: 21, sequenciaZerada: 12 }[state] || 19;
+    const greeting = (hour >= 5 && hour < 12 ? 'Bom dia' : (hour >= 12 && hour < 18 ? 'Boa tarde' : 'Boa noite')) + ', Guilherme';
+
+    // RN-INI-PASSOS-004/005: guia por módulo com o SetupGuide; abre na primeira aba com passos por fazer
+    const check = (title, meta, action, href, isDone) => ({ title, meta, action: isDone ? '' : action, href, done: isDone ? 'true' : '' });
+    const guides = {
+      familia: { label: 'Família', title: 'Prepare a sua família', steps: [
+        check('Adicionar membros', '0 de 1 membro', 'Adicionar', family + 'Familia/Familia.dc.html', false),
+        check('Falar com o assistente', 'Nenhuma conversa ainda', 'Conversar', base + 'assistente-ia/Assistente/Assistente.dc.html', false)] },
+      alimentacao: { label: 'Alimentação', title: 'Prepare a alimentação', steps: [
+        check('Meta de cada adulto', '1 de 2 adultos', 'Calcular', food + 'MetaNutricional/MetaNutricional.dc.html', false),
+        check('Receitas por refeição', '4 de 9 receitas', 'Adicionar', food + 'Receitas/Receitas.dc.html', false),
+        check('Gerar o primeiro cardápio', 'Nenhum cardápio ainda', 'Gerar', food + 'Cardapio/Cardapio.dc.html', false),
+        check('Registrar a primeira refeição no diário', '1 refeição registrada', 'Registrar', food + 'Diario/Diario.dc.html', true)] },
+      saude: { label: 'Saúde', title: 'Prepare os treinos e objetivos', steps: [
+        check('Cadastrar o primeiro treino', '1 treino', 'Criar', health + 'TreinosPlano/TreinosPlano.dc.html', true),
+        check('Montar o plano de treino', 'Plano da semana pronto', 'Montar', health + 'TreinosPlano/TreinosPlano.dc.html', true),
+        check('Criar um objetivo', 'Nenhum objetivo ainda', 'Criar', health + 'Objetivos/Objetivos.dc.html', false),
+        check('Registrar o primeiro progresso', 'Nenhuma medida ainda', 'Registrar', health + 'Objetivos/Objetivos.dc.html', false)] }
+    };
+    const guideKey = { guiaAlimentacao: 'alimentacao', guiaSaude: 'saude' }[state] || 'familia';
+    const gsel = guides[guideKey];
+    const ordered = gsel.steps.filter((s) => !s.done).concat(gsel.steps.filter((s) => s.done));
+    const firstOpen = ordered.findIndex((s) => !s.done);
+    const gsteps = ordered.map((s, i) => ({ ...s, cls: 'mfp-setup-guide__step' + (s.done ? ' mfp-setup-guide__step--done' : (i === firstOpen ? ' mfp-setup-guide__step--current' : '')) }));
+    const gdone = gsteps.filter((s) => s.done).length;
+    const guide = { title: gsel.title, steps: gsteps, done: String(gdone), total: String(gsteps.length), pct: Math.round(gdone * 100 / gsteps.length) + '%', progress: gdone + ' de ' + gsteps.length + ' passos feitos' };
+    const guideTabs = [['familia', 'vazio'], ['alimentacao', 'guiaAlimentacao'], ['saude', 'guiaSaude']].map(([k, s]) => ({ label: guides[k].label, selected: String(k === guideKey), href: self(s) }));
+
+    // RN-INI-RESUMO-002: pilha de avisos (convite que falhou no topo)
+    let notice = null;
+    if (state === 'andamento' || offline) notice = { overline: '1 de 2', title: 'O convite para Ana não foi entregue', action: 'Ver convite', href: family + 'Familia/Familia.dc.html', dismissHref: self('treinoEmAndamento') };
+
+    // RN-INI-PAINEL-010: quem está usando primeiro, depois a ordem da tela Família; cor do anel = tom do avatar
+    const people = [
+      { name: 'Guilherme', initial: 'G', avatar: 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-1', color: 'var(--mfp-color-salvia-500)' },
+      { name: 'Marina', initial: 'M', avatar: 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-2', color: 'var(--mfp-color-rose-400)' },
+      { name: 'Lia', initial: 'L', avatar: 'mfp-avatar mfp-avatar--sm mfp-avatar--tone-3', color: 'var(--mfp-color-abeto-500)' }
+    ];
+
+    // RN-INI-PAINEL-003: anel = consumido / meta; sem meta, refeições registradas
+    const diaryBy = {
+      andamento: [[1240, 2100], [1800, 1800], [null, 2]],
+      treinoEmAndamento: [[1240, 2100], [1500, 1800], [null, 2]],
+      feito: [[2050, 2100], [1790, 1800], [null, 4]],
+      sequenciaZerada: [[620, 2100], [540, 1800], [null, 1]],
+      erroSaude: [[1240, 2100], [1800, 1800], [null, 2]],
+      semConexao: [[1240, 2100], [1800, 1800], [null, 2]]
+    };
+    const fmt = (n) => n.toLocaleString('pt-BR');
+    const diaryRows = diaryBy[state] || [];
+    const members = diaryRows.map(([v, t], i) => {
+      const p = people[i];
+      const pct = v === null ? Math.round(t * 100 / 4) : Math.min(100, Math.round(v * 100 / t));
+      const meta = v === null ? t + ' refeições' : (pct >= 100 ? 'meta atingida' : pct + '%');
+      const complete = done || (state !== 'sequenciaZerada' && i === 1);
+      return { ...p, pct: pct + '%', meta, complete: complete ? 'true' : '', aria: p.name + ', ' + (v === null ? t + ' de 4 refeições' : fmt(v) + ' de ' + fmt(t) + ' calorias') + (complete ? ', dia completo' : '') };
+    });
+    const diary = { has: !isNew && members.length ? 'true' : '', empty: isNew ? 'true' : '', done: done ? 'true' : '', members,
+      cls: 'mfp-widget mfp-widget--rect mfp-widget--alimentacao' + (isNew ? ' mfp-widget--empty' : '') + (done ? ' mfp-widget--done' : '') };
+
+    // RN-INI-PAINEL-004 / RN-INI-RESUMO-003: cardápio de hoje, a próxima refeição em destaque
+    const mealsAll = [['Café', 'Iogurte com granola'], ['Almoço', 'Frango ao curry com arroz'], ['Lanche', 'Banana com aveia'], ['Jantar', 'Salada de grão-de-bico']];
+    const nextIdx = hour < 11 ? 0 : hour < 14 ? 1 : hour < 17 ? 2 : (hour < 22 ? 3 : 4);
+    const meals = mealsAll.map(([label, name], i) => ({ label, name, cls: 'mfp-widget-meal' + (i < nextIdx ? ' mfp-widget-meal--past' : '') + (i === nextIdx ? ' mfp-widget-meal--next' : '') }));
+    const nextMeal = nextIdx < 4 ? mealsAll[nextIdx] : ['Café da manhã de amanhã', 'Iogurte com granola'];
+    const menuDraft = state === 'andamento' || offline;
+    const menu = { has: isNew ? '' : 'true', empty: isNew ? 'true' : '', draft: !isNew && menuDraft ? 'true' : '', meals,
+      next: 'Próxima · ' + nextMeal[0] + ' · ' + nextMeal[1],
+      aria: isNew ? 'Cardápio de hoje, sem cardápio esta semana' : 'Cardápio de hoje, próxima refeição ' + nextMeal[0] + ', ' + nextMeal[1],
+      cls: 'mfp-widget mfp-widget--rect mfp-widget--alimentacao' + (isNew ? ' mfp-widget--empty' : '') };
+
+    // RN-INI-PAINEL-005: treino de hoje por membro com plano; folga não conta
+    const saudeNew = state === 'vazio' || state === 'guiaAlimentacao';
+    const rowsBy = {
+      andamento: [['18:00', ''], ['feito', 'done'], ['folga', '']],
+      treinoEmAndamento: [['em andamento', ''], ['feito', 'done'], ['folga', '']],
+      feito: [['feito', 'done'], ['feito', 'done'], ['folga', '']],
+      sequenciaZerada: [['18:00', ''], ['19:00', ''], ['folga', '']],
+      semConexao: [['18:00', ''], ['feito', 'done'], ['folga', '']],
+      guiaSaude: [['18:00', '']]
+    };
+    const rows = (rowsBy[state] || []).map(([s, c], i) => ({ ...people[i], state: s, cls: 'mfp-widget-list__state' + (c ? ' mfp-widget-list__state--done' : '') }));
+    const planned = rows.filter((r) => r.state !== 'folga').length;
+    const made = rows.filter((r) => r.state === 'feito').length;
+    const todayTitle = state === 'treinoEmAndamento' ? 'Em andamento' : made + ' de ' + planned + (planned === 1 ? ' feito' : ' feitos');
+    const today = { has: saudeNew ? '' : 'true', empty: saudeNew ? 'true' : '', rows, title: todayTitle, resume: state === 'treinoEmAndamento' ? 'true' : '',
+      done: done ? 'true' : '', aria: saudeNew ? 'Treino de hoje, nenhum plano de treino' : 'Treino de hoje, ' + todayTitle,
+      cls: 'mfp-widget mfp-widget--square mfp-widget--saude' + (saudeNew ? ' mfp-widget--empty' : '') + (done ? ' mfp-widget--done' : '') };
+
+    // RN-INI-PAINEL-006: semana de segunda a domingo; um ponto por membro que treinou
+    const g = people[0].color, m = people[1].color, l = people[2].color;
+    const dotsBy = {
+      andamento: [[g, m], [m]], treinoEmAndamento: [[g, m], [m]], semConexao: [[g, m], [m]],
+      feito: [[g, m], [g, m]], sequenciaZerada: [[g, m], []], guiaSaude: [[], []]
+    };
+    const wd = dotsBy[state] || [[], []];
+    const dayNames = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
+    const days = dayNames.map((label, i) => {
+      const dots = i < wd.length ? wd[i] : [];
+      return { label, dots, cls: 'mfp-widget-week__day' + (i === 1 ? ' mfp-widget-week__day--today' : '') + (dots.length ? '' : ' mfp-widget-week__day--empty') };
+    });
+    const total = wd.reduce((a, d) => a + d.length, 0);
+    const week = { value: total ? total + (total === 1 ? ' treino' : ' treinos') : '0', meta: total ? 'nesta semana' : 'Nenhum treino nesta semana',
+      days, aria: 'Semana de treinos, ' + (total ? total + ' treinos nesta semana' : 'nenhum treino nesta semana'),
+      cls: 'mfp-widget mfp-widget--square mfp-widget--saude' + (total ? '' : ' mfp-widget--empty') };
+
+    // RN-INI-PAINEL-007: o objetivo de quem está usando com maior andamento; +N dos outros
+    const goalNew = state !== 'feito' && isNew;
+    const gpct = done ? 62 : 60;
+    const goal = { has: goalNew ? '' : 'true', empty: goalNew ? 'true' : '', done: '', pct: gpct + '%', value: gpct + '%', name: 'Chegar a 80 kg', foot: '+1 da família',
+      aria: goalNew ? 'Objetivos, nenhum objetivo' : 'Objetivos, Chegar a 80 kg, ' + gpct + '%, e mais 1 da família',
+      cls: 'mfp-widget mfp-widget--circle mfp-widget--saude' + (goalNew ? ' mfp-widget--empty' : '') };
+
+    // RN-INI-PAINEL-009: sequência de dias completos de quem está usando; semana da família
+    const streakBy = { feito: [7, true, 2], sequenciaZerada: [0, false, 0], vazio: [0, false, 0], guiaAlimentacao: [0, false, 0], guiaSaude: [0, false, 0] };
+    const [sn, son, fam] = streakBy[state] || [6, false, 1];
+    const streak = {
+      value: sn + (sn === 1 ? ' dia' : ' dias'),
+      meta: son ? 'Hoje completo' : (state === 'sequenciaZerada' ? 'Recorde: 12 dias' : (isNew ? 'Complete o primeiro dia' : 'Complete hoje para chegar a ' + (sn + 1))),
+      foot: isNew ? '' : 'Família: ' + fam + ' de 7',
+      pct: Math.min(100, Math.round(sn * 100 / 7)) + '%',
+      aria: 'Sequência, ' + sn + ' dias' + (son ? ', hoje completo' : ''),
+      cls: 'mfp-widget mfp-widget--circle mfp-widget--streak' + (son ? ' mfp-widget--done' : ' mfp-widget--off')
+    };
+
+    return {
+      theme, themes, size, sizes, state, tabs,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      tbc: '',
+      date: 'Terça-feira, 8 de dezembro',
+      greeting,
+      profileHref: family + 'PerfilAdulto/PerfilAdulto.dc.html',
+      showRefresh: !loading,
+      offline, loading, loaded: !loading,
+      celebrate: done ? 'true' : '',
+      hasGuide: isNew, guide, guideTabs, dismissGuideHref: self('andamento'),
+      hasNotice: !!notice, notice: notice || {},
+      healthOk: !healthError, healthError,
+      streak, goal, diary, menu, today, week,
+      diaryHref: food + 'Diario/Diario.dc.html',
+      menuHref: food + 'Cardapio/Cardapio.dc.html',
+      workoutHref: health + 'TreinosPlano/TreinosPlano.dc.html',
+      historyHref: health + 'TreinosPlano/TreinosPlano.dc.html',
+      goalsHref: health + 'Objetivos/Objetivos.dc.html',
+      assistantHref: base + 'assistente-ia/Assistente/Assistente.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>

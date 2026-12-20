@@ -3,7 +3,7 @@ id: REV-INI
 status: ativo
 deriva_de: [01-requisitos-funcionais/07-inicio, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/07-inicio, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-14
+atualizado: 2026-12-20
 ---
 
 # Revisões — 07-inicio (`07-inicio`)
@@ -16,27 +16,38 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-14T08:24:10. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-20T07:49:48. Não edite à mão._
 
-## Prontidão atual (2026-12-14)
+## Prontidão atual (2026-12-20)
 
-**14 de 14 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**9 de 25 RFs prontos para desenvolvimento (36.0%)**; 12 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 14 | 14 | 0 |
-| Pergunta em aberto | 11 | 5 | 0 |
-| ADR | 4 | 4 | 0 |
-| Componente | 12 | 12 | 0 |
-| Tela | 1 | 1 | 0 |
+| Requisito | 25 | 14 | 0 |
+| Pergunta em aberto | 17 | 5 | 0 |
+| ADR | 5 | 5 | 0 |
+| Componente | 15 | 14 | 0 |
+| Tela | 2 | 1 | 0 |
 
 Principais bloqueios:
 
+- Componente Widget — em revisão (16 RF)
+- Tela InicioPainel — em revisão (16 RF)
+- Aprovação dos RFs da capacidade painel-da-familia — não aprovados (10 RF)
+- Aprovação dos casos de teste da capacidade painel-da-familia — não aprovados (10 RF)
+- INI-P-14 — Como é a **gamificação**? (PQ-417) — a confirmar (2 RF)
+- INI-P-12 — O painel mostra diário, treino e objetivos de **todos os membros**? Hoje `RN-INI-RESUMO-00 — a confirmar (1 RF)
+- INI-P-13 — O que conta como **dia completo** de um membro? (PQ-416) — a confirmar (1 RF)
+- INI-P-16 — O guia por módulo do Início **substitui** a lista de primeiros passos, e que outras telas  — a confirmar (1 RF)
+- INI-P-17 — "Widgets" também na **tela inicial do sistema** (Android e iOS), fora do app? (PQ-420) — a confirmar (1 RF)
+- Aprovação dos RFs da capacidade primeiros-passos — não aprovados (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-20 | 9 / 25 | 36.0% | 12 | [2026-12-20-auditoria.html](auditorias/2026-12-20-auditoria.html) |
 | 2026-12-14 | 14 / 14 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-13 | 9 / 14 | 64.3% | 2 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-10 | 0 / 14 | 0.0% | 7 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
@@ -45,6 +56,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-20-r09](revisoes/2026-12-20-r09/) | 2026-12-20 | — | — | — | — | — |
 | [2026-12-14-r08](revisoes/2026-12-14-r08/) | 2026-12-14 | 2026-12-14 | Guilherme | 2 | 0 | 0 |
 | [2026-12-13-r07](revisoes/2026-12-13-r07/) | 2026-12-13 | 2026-12-14 | Guilherme | 4 | 0 | 0 |
 | [2026-12-13-r06](revisoes/2026-12-13-r06/) | 2026-12-13 | 2026-12-13 | Guilherme | 3 | 0 | 0 |
