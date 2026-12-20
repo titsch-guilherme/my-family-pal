@@ -1,84 +1,124 @@
 ---
 id: MEM-RESUMO
 status: ativo
-deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
+deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/ways-of-working.md, 08-governanca/decisoes-vigentes.md, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-17
+atualizado: 2026-12-20
 ---
 
 # Resumo do estado do projeto
 
 Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/README.md`). Este resumo aponta para as fontes; em caso de conflito, valem os documentos de `00`–`08`.
 
-## Onde estamos
+## Onde estamos (2026-12-20)
 
-- **Fase:** documentação e desenho, com a **fundação de código criada** (iteração 06), antes da Fase 0 (fundação de nuvem) do roadmap (`00-visao/roadmap`). Em `codigo/` existem o workspace pnpm, `@mfp/contracts` mínimo, `@mfp/service-kit` e o template de microsserviço, os pacotes web, e a fundação de `app-android`, `app-ios`, `web-app` (microfrontends), `web-admin-app` e `landing-page`. Nada foi implantado na AWS; sem serviço de negócio, sem Cognito real.
-- **Documentos:** visão, RF (identidade/família e assistente detalhados; alimentação, saúde e backoffice em primeiro rascunho), RNF, arquitetura de sistema e por componente, design system com componentes, telas e fluxos de identidade e família aprovados na r02 de 2026-12-08 (17 componentes, 13 telas, 4 fluxos; etapas em `05-design/README.md`).
-- **Status:** revisão do responsável incorporada (iteração 07). **Aprovados:** ADRs 0001–0023 e 0025–0030 (0002 com `us-east-1`) e 89 documentos. **Adiados:** ADR-0024 e a revisão dos 5 módulos de RF, que continuam `rascunho`, mas já com as decisões das PQs aplicadas. **Aguardando revisão:** ADRs 0031–0036 e 72 documentos alterados pela iteração 06 depois da revisão. Veja `decisoes-adiadas.md`. Código validado na iteração 06: 194 testes JS em 22 pacotes, 24 testes Android + `verifyArchitecture`, testes Swift e `xcodebuild` Dev/Prod.
+- **Fase:** produto em construção e já no ar. Dev (`dev.my-family-pal.com`) recebe deploy automático a cada merge na `main` que muda o que vai para a AWS; prod (`my-family-pal.com`) tem a landing, a lista de espera e o web-app, com deploy manual só com o "sim" do responsável. Os apps Android e iOS de dev e de prod vão pelo Firebase App Distribution (PR 192, DEC-455). Contas AWS da ADR-0001, IaC da organização e das plataformas, Cognito real (Google e, atrás de flag, e-mail e senha) e observabilidade estão implantados.
+- **Módulos:** 00 (base e navegação), 01 (identidade e família), 02 (alimentação), 03 (saúde e exercícios), 06 (landing) e 07 (Início) têm código no serviço, no web, no Android e no iOS. O 02 está em prod no web desde o PR 328 (DEC-344). O 04 (assistente) tem os requisitos aprovados, mas não tem código de produto: o esqueleto fica escondido no web de dev (PR 174). O 05 (backoffice v1) tem login por passkey, API de gestão em lotes e servidor MCP (PR 71). O 07 teve o painel de widgets aprovado na r10 em 20/12, ainda sem PR (veja "Abertos").
+- **Semana de 14 a 20/12:** cerca de 300 PRs mergeados. Os temas estão em "O que mudou na semana" abaixo.
+- **Congelamento de 2026-12-20:** a pedido do responsável (cota semanal a 95%), as threads pararam por volta das 17 h UTC. Todo o código com commit fora da `main` foi para o GitHub. O estado de cada thread está na branch `claude/open-items-2026-12-20`, em `09-memoria-multi-sessao/open-items-2026-12-20/`, com um arquivo por thread e o índice `00-indice-rodada-de-feedbacks.md`. **Comece por ele ao retomar.**
+- **Máquinas (DEC-790):** o MacBook Pro (`/Users/gcastro/projects/my-family-pal`) é a máquina padrão e o MacBook Air (`/Users/jessicatitschkoski/projects/my-family-pal`) é a segunda. Cada thread usa uma worktree em `.claude/worktrees/<nome>` do clone da máquina. Há um emulador e um simulador por máquina, com revezamento.
 
-- **E2E caixa preta (it. 51, ADR-0066 proposto):** Maestro (`codigo/e2e-mobile`) e Playwright (`codigo/e2e-web`) rodam sem mock contra dev, a partir de conta vazia criada por `CMD-CreateTestAccount`, com login por e-mail e senha que só existe em dev, atrás de toggle (`DEC-220` a `DEC-238`). O PR do login de teste traz serviço, infra e os três clientes; as jornadas E2E vêm em um PR por jornada, depois da publicação em dev. Log: `logs/2026-12-13-51-e2e-caixa-preta-e-login-de-teste.md`.
+## O que mudou na semana (14 a 20/12)
 
-- **Revisão de PR (2026-12-16, `DEC-600`):** cada PR é revisado numa thread nova com a skill `/revisar-pr`, e o log entra no próprio PR, em `08-governanca/atas-e-decisoes/revisoes-de-pr/`. Log: `logs/2026-12-16-skill-de-revisao-de-pr.md`.
+- **Processo (`08-governanca/ways-of-working.md`, aprovado em 17/12):** papéis do responsável, do coordenador e das threads, e o caminho do pedido ao `prod` (DEC-670 a DEC-673).
+  - Revisão de PR numa thread nova com `/revisar-pr`, com o log dentro do PR (DEC-600). A revisão mergeia o que aprova sem pedir ok (DEC-601, DEC-791).
+  - Fila de entrada na `main`, capturas só no fim e PR de até ~1.500 linhas de código de produto (DEC-730 a DEC-732, PR 299). Limpeza de worktrees (DEC-780).
+  - Faixa de números (DEC, ADR, PQ, DIV, rodada) pedida ao coordenador por thread (DEC-672).
+  - Decisões perenes e temporárias, com arquivo morto e o índice gerado [`08-governanca/decisoes-vigentes.md`](../08-governanca/decisoes-vigentes.md) (PR 239). Hoje são 241 perenes, 54 temporárias abertas e 78 ADRs.
+- **Portões:** ADR-0077 (dois portões, PRs 249 e 261) e ADR-0081 (por capacidade, PR 272). O G0 roda uma vez por PR (`gate --base origin/main`) e cobra os RFs que o PR toca. O portão de qualidade roda por capacidade com `--fechamento` e exige as jornadas E2E passando contra dev (DEC-660 a DEC-663, PRs 289 a 292).
+- **E2E caixa preta (ADR-0066):** jornadas Playwright e Maestro contra dev, sem mock, nos módulos 00, 01, 02, 03, 06 e 07 (PRs 106 a 146, 286, 295, 297, 300 a 364). Quem implementa escreve a jornada, e a feature só conta como implementada com ela (DEC-673). A thread do E2E cuida só do passivo anterior a essa regra. Os fluxos mock do Maestro que outra camada já cobre saíram (PRs 214 e 270).
+- **Casos de teste nos requisitos:** cada RF tem a tabela de casos com a camada de cada cenário, cobrada na prontidão (PRs 96 a 105).
+- **Code review cr01 (14/12):** 133 achados. A maior parte foi corrigida nos PRs 153 a 198 (identidade, landing, infra, alimentação, apps).
+- **Login por e-mail e senha (ADR-0071, DEC-350):** atrás de flag. Pool e triggers do Cognito, comandos do serviço, telas da r26 e o web pelo token handler (PRs 123 a 170). Correção do Google que voltava barrado em prod (PR 223).
+- **Base e design system (módulo 00):**
+  - esqueleto na primeira carga e o item salvo na lista ao voltar (lote 1, PRs 228 a 236);
+  - teclado e folhas nas três plataformas (PRs 256, 265, 285 e 266);
+  - tema escuro mais claro (ADR-0079, PR 257);
+  - logo de quatro blocos sem o "F" (ADR-0080, PRs 259 e 365);
+  - ordem da navegação mantida depois de salvar (PRs 366 e 371).
+- **ADR-0078 (ler a própria escrita pela versão do agregado):** a família nas três plataformas (PRs 377 a 382 e 396). Na saúde: serviço, web e Android (PRs 385, 389 a 392 e 397, DEC-900 a DEC-902). Faltam o iPhone da saúde e depois a alimentação.
+- **Identidade e família (01):** Preferências com idioma, unidades e zona de perigo (ADR-0082, r27 e r28, PRs 311, 334, 354 e 355). Também convite vencido (PRs 267 e 276), aviso a quem é removido (PRs 314 e 347) e nome da família na mensagem do convite (DEC-721, PR 350).
+- **Alimentação (02):**
+  - módulo integrado sem G0 (PR 67, DEC-330); Receitas e Cardápio por capacidade (PRs 133 e 135);
+  - catálogo USDA de 8.157 alimentos carregado no deploy (ADR-0074, PR 229) e busca por relevância (ADR-0075, PR 241);
+  - meta sugerida (PRs 343, 345 e 352) e alimentação em prod no web (PR 328);
+  - rodadas r18 e r19 da primeira rodada de feedbacks (PRs 369 e 374);
+  - guia do cardápio e Diário primeiro nas três plataformas (PRs 372, 373 e 394);
+  - "Comi o planejado" e "Trocar" no web (PR 388) e unidades no web (PRs 395 e 398).
+- **Saúde e exercícios (03):**
+  - catálogo de exercícios: 842 revisados em pt-BR (PR 245), busca por relevância (ADR-0076, PRs 243 e 244) e 1.414 exercícios com o CSV e o "por lado" (PR 356, DEC-646);
+  - etapa A da execução (defeitos), nos PRs 251 e 255;
+  - etapa B da execução no serviço, no web e no Android (PRs 262 a 264, 282, 284 e 293);
+  - unidades no treino (PR 375);
+  - r31 da tela de treinos (PR 381), arrastar no iPhone (PR 383) e serviço dos planos de treino (PR 386).
+- **Infra e custo:** alarmes agregados por conta (ADR-0073, PR 221: de 451 para 24 métricas). Controles de plataforma do assistente (ADR-0072, PR 220). A cota de Lambda é de 400 em dev e em prod. Projetor da alimentação corrigido (PR 238).
+- **Primeira rodada de feedbacks (16/12, DEC-522 a DEC-528):** 69 itens repartidos em threads por módulo. No congelamento: 21 na `main`, 26 em parte, 17 só com requisitos aprovados, 1 sem causa confirmada (PLT-06), 1 sem começar (TRE-03) e 3 no backlog. Relatório versionado em `08-governanca/backlog/revisoes/2026-12-20-progresso-da-primeira-rodada/`.
 
-- **Módulo 00, primeira rodada de feedbacks (2026-12-16):** r13 respondida (`DEC-570` a `DEC-573`), r13 e r14 aprovadas e propagadas em 2026-12-17 (`DEC-574`: logo na opção A), `pronto 00` passando. Web do teclado, das folhas e do esqueleto pronto na branch `claude/project-thread-9rlr9x`; faltam tema escuro, logo, Android e iOS. Log: `logs/2026-12-16-modulo-00-primeira-rodada.md`.
-- **Portões por capacidade (2026-12-17, ADR-0081, `DEC-660` a `DEC-662`):** o portão de código roda uma vez por PR (`gate --base origin/main`) e cobra os RFs que o código toca, nos componentes que ele muda; o de qualidade, por capacidade (`gate 03/execucao-de-treino --fechamento`). A auditoria de requisito continua por módulo. Log: `logs/2026-12-17-portoes-por-capacidade.md`.
-- **Ways of working (2026-12-17, `DEC-670` a `DEC-673`):** [`08-governanca/ways-of-working.md`](../08-governanca/ways-of-working.md) reúne papéis, caminho do pedido ao `prod`, portões, uso do Mac e o que espera o ok do responsável. Aprovado pelo responsável, com as seis regras confirmadas. Quem implementa escreve o próprio E2E, e a feature só conta como implementada com ele; a thread do E2E cuida só do passivo (`DEC-673`). Log: `logs/2026-12-17-ways-of-working.md`.
+## Abertos no congelamento
+
+Detalhe e próximo passo de cada um no arquivo da thread dona, na branch `claude/open-items-2026-12-20`.
+
+| O quê | Onde | Thread dona | Próximo passo |
+|---|---|---|---|
+| Etapa B da execução no iPhone, mais a carga em lb (DEC-652) | PR 384 (rascunho), `claude/modulo-03-etapa-b-ios` | Terminar a execução de treino | Rodar de novo as suítes de aparelho, capturas, E2E, portão e merge |
+| Som do fim do descanso (PLT-03, RF-SAU-EXECUCAO-014) | `claude/modulo-03-som-descanso`, sem PR | Terminar a execução de treino | Depois do 384: trazer a `main`, portão e PR |
+| Série padrão de 3 × 12 no iPhone (DIV-217) | `claude/modulo-03-div217-serie-padrao`, sem PR | Terminar a execução de treino | Depois do 384 |
+| Telas da r31 (TRE-02, 04 a 14, EXR-01 e 02) | Requisitos na `main` (PR 381), serviço no PR 386 | Ajustar a tela de treinos | Implementar por capacidade no web, Android e iPhone, com E2E |
+| ADR-0078 no iPhone da saúde | `claude/project-thread-iudonp` (commit `9b548288a`) | ADR-0078 na saúde e na alimentação | Suítes do iOS, E2E e PR; depois a alimentação (DEC-901) |
+| Nomes dos alimentos em pt-BR (CAR-02) | PR 315 (rascunho); visual do Android em `claude/visual-02-android-u09xzi` | Atender os feedbacks da alimentação | Terminar o visual do Android, portão e merge |
+| Alimentação nos apps: Trocar, Comi o planejado, unidades e meta sugerida | Web na `main` | Atender os feedbacks da alimentação | Android e iPhone |
+| ALI-02, ALI-04 e ALI-06, e receitas do app (CAR-04) | Requisitos r18 e r19 na `main` | Atender os feedbacks da alimentação | Código. A planilha do CAR-04 não está no repositório e vai ser pedida de novo |
+| Início em widgets e guia por módulo (INI-01, INI-02) | r10 aprovada em `claude/project-thread-0jnzqe`, sem PR | Redesenhar o Início em widgets | PR dos documentos; depois o código nas três plataformas |
+| Esqueleto nas telas que faltam (DAD-01) | Base na `main` (PR 256) | Cada módulo | Aplicar ao mexer em cada tela |
+
+**Números livres no congelamento:** ADR-0083. A DEC mais alta na `main` é a DEC-932, mas as faixas são por thread; peça a sua ao coordenador (DEC-672). PQ até PQ-414 na `main` (a r10 do 07 usa PQ-415 a PQ-420 na branch dela).
 
 ## Decisões vigentes do responsável
+
+O índice completo de DECs e ADRs está em [`08-governanca/decisoes-vigentes.md`](../08-governanca/decisoes-vigentes.md). A tabela abaixo guarda só as decisões de produto e de base.
 
 | Tema | Decisão | Desde |
 |---|---|---|
 | Produto | Hub centralizador das atividades administrativas da casa; AI Native | it. 01, ampliado na 05 |
 | Clientes | Android Kotlin (minSdk 30), iOS Swift (iOS 26), web-app React, backoffice React, landing React | it. 02 e 05 |
 | Back-end | Microsserviços CQRS + `api-agente` isolada, que age com as capacidades do usuário | it. 02 e 05 |
-| Entrada | Login Google (via Cognito); convite por link no share nativo do OS; dependente como perfil gerenciado | it. 04 e 05 |
+| Entrada | Login Google (via Cognito); convite por link no share nativo do OS; dependente como perfil gerenciado. E-mail e senha atrás de flag (ADR-0071, DEC-350) | it. 04 e 05; 2026-12-14 |
 | Domínio | `my-family-pal.com`: `/` landing, `/app`, `/api`, `/agent`, `admin.`; dev em `dev.my-family-pal.com` | it. 05 |
 | Nuvem | AWS multi-conta, serverless, custo ~0 sem uso | it. 05 |
 | Repositório | Docs em `00`–`09`; código em `codigo/` | it. 05 |
 | Mobile | Multi-modular em dois eixos: módulos técnicos `core` e módulos de domínio `feature`. Android: Kotlin 2.5, Jetpack Compose, Coroutines. iOS: Swift 6.4.3, SwiftUI, Swift Concurrency | it. 06 |
 | Frontends web | Node v26.14.0, React 19.3.1, arquitetura hexagonal; `web-app` em microfrontends (webpack + Module Federation) com quebra similar à do mobile | it. 06 |
 | Microsserviços | Node v26.14.0 + Fastify 5.12.8, hexagonais, com template de serviço | it. 06 |
-| Fundação de código | Criada para cada app frontend (Android, iOS, `web-app`, `web-admin-app`, `landing-page`) | it. 06 |
-| Mercado e idiomas | EUA primário, Brasil secundário; famílias com crianças que pedem gestão ativa; en-US e pt-BR desde o início; unidade configurável (SI no armazenamento); catálogo de alimentos dos EUA primeiro | it. 07 |
-| Região e custos | `us-east-1` (inclusive inferência do LLM por enquanto); Budgets `dev` US$ 20 e `prod` US$ 50; custos fixos inevitáveis aceitos; LLM US$ 1 (meta) e US$ 3 (teto) por família/mês; dashboard de custos | it. 07 |
-| Identidade e acesso | Cognito managed login aceito; plano Essentials; `dev` só com contas Google convidadas; e-mail e senha + vincular Google no backlog (Diretriz 4.8) | it. 07 |
-| Família | Convite 7 dias e uso único; uma família por conta; só administradores convidam; todos os administradores são responsáveis pelos dependentes; adultos veem e editam tudo uns dos outros; perfil com "Sair da família" e "Excluir conta" (exclui também os dados na família); aviso ao adicionar dependente; termos e política a definir | it. 07 |
-| Assistente | Confirmação só por botão (5 min); lote > 5 com lista; exclusão em massa só pela interface; histórico por usuário, 90 dias | it. 07 |
-| Qualidade e CI | Emulador/simulador e builds de loja só locais, com evidência no PR; template de PR por aplicação (Definition of Done); MCP do Xcode; ambiente local completo; GA4 com consentimento nos frontends web | it. 07 |
-| Cores do design system | Ações primárias em abeto (rosé virou acento afetivo `accent-*`); sucesso em sálvia; marca sálvia escura; latão só atenção; cereja só erro | it. 08 |
+| Mercado e idiomas | EUA primário, Brasil secundário; famílias com crianças que pedem gestão ativa; en-US e pt-BR desde o início; idioma e unidades escolhidos pelo membro nas Preferências, com SI no armazenamento (ADR-0082); catálogo de alimentos dos EUA primeiro | it. 07; 2026-12-18 |
+| Região e custos | `us-east-1` (inclusive inferência do LLM por enquanto); Budgets `dev` US$ 20 e `prod` US$ 50; custos fixos inevitáveis aceitos; LLM US$ 1 (meta) e US$ 3 (teto) por família/mês; dashboard de custos; alarmes agregados por conta (ADR-0073) | it. 07; 2026-12-14 |
+| Identidade e acesso | Cognito managed login aceito; plano Essentials; `dev` só com contas Google convidadas | it. 07 |
+| Família | Convite 7 dias e uso único; uma família por conta; só administradores convidam; qualquer adulto gerencia os dependentes (DIV-012); adultos veem e editam tudo uns dos outros; zona de perigo no perfil com "Sair da família" e "Excluir conta" | it. 07; 2026-12-18 |
+| Assistente | Confirmação só por botão (5 min); lote > 5 com lista; exclusão em massa só pela interface; histórico por usuário, 90 dias; qualidade por telemetria (ADR-0053); controles de plataforma (ADR-0072) | it. 07; 2026-12-14 |
+| Qualidade | Nenhum mock na AWS (ADR-0067); E2E caixa preta contra dev (ADR-0066), escrito por quem implementa (DEC-673); portões por PR e por capacidade (ADR-0077, ADR-0081); aderência mínima de 95% ao protótipo (DEC-008) | 2026-12-13 a 2026-12-17 |
+| Cores do design system | Ações primárias em abeto (rosé virou acento afetivo `accent-*`); sucesso em sálvia; marca sálvia escura; latão só atenção; cereja só erro; tema escuro mais claro (ADR-0079) | it. 08; 2026-12-17 |
 | Logotipo e ícone | Símbolo de quatro blocos, sem letra (sálvia, rosé, abeto e nogueira), sem quadrado atrás, com cores por tema (ADR-0080, DEC-574, DEC-633, DEC-637); arquivos em `05-design/marca/logotipo`. O "F na bola rosé" (it. 10) está em `05-design/marca/_arquivo` | 2026-12-17 |
 | Módulo 01 (r01) | "Dependente" (`Dependent`) no lugar de "Menor"; ação primária no ActionDock fixo no rodapé; toda tela em quatro tamanhos (celular, foldable, tablet, web); dependente com conta altera as próprias metas, objetivos e treinos | it. 14 |
 | Licença do repositório | Proprietária, todos os direitos reservados: repositório público só para consulta; `LICENSE` bilíngue e `"license": "UNLICENSED"` nos `package.json` | it. 20 |
 | Módulo 03 (r01) | Plano semanal ou por estrutura (ciclo de treinos e folgas); progresso sem objetivo permitido; planos sugeridos pela IA são requisito do assistente; superset descansa no fim com a soma; Enter e check registram a série; som de três pulsos num canal separado da música; catálogo de exercícios definido nos requisitos (`_artefatos`) | it. 23 |
+| Leitura da própria escrita | O comando devolve a versão do agregado e a consulta espera por ela (`minVersion` no item, `versions` na lista); vale para a família, a saúde e depois a alimentação (ADR-0078, DEC-900 a DEC-902) | 2026-12-19 |
 
 ## Propostas aguardando aprovação
 
-- **Backoffice v1 (2026-12-13):** módulo 05 reescrito (57 RFs, com o teto do assistente configurável pedido na r01 do 04), ADR-0060 a ADR-0062 e `BKO-P-14` a `BKO-P-25`, aprovados na rodada r01 do 05 em 2026-12-13 ([log 48](logs/2026-12-13-48-backoffice-v1.md)).
-- **Aguardando revisão:** ADRs 0031–0034 (iteração 06) e 0035–0036 (ambiente local; workflows e templates de PR), além das 20 escolhas técnicas da ata da iteração 06. ADR-0038 e ADR-0039 foram aprovados na revisão do módulo 03; ADR-0040 (privacidade do treino em segundo plano, it. 24) foi aprovado na r04. Próximo número livre: **ADR-0041**.
-- **Decisões delegadas da observabilidade (it. 39):** 16 escolhas de implementação em [`2026-12-13-implementacao-observabilidade.md`](../08-governanca/atas-e-decisoes/2026-12-13-implementacao-observabilidade.md), aguardando confirmação.
-- **Módulo 04 (assistente): aprovado em 2026-12-13** (rodadas r01 a r03, propagadas). Sem PR aberto na branch `claude/project-thread-mwb5p5`; o `pronto 04-assistente-ia` diz se o pacote está fechado para o código.
-- **Nenhum mock na AWS (it. 52):** ADR-0067 e DEC-240 a DEC-249 aprovados em 2026-12-13 (PR 91); relatório em `06-qualidade/sem-mock/levantamento-2026-12-13.html`.
-- **Controles de plataforma do assistente (2026-12-14):** ADR-0072, RNF-AGENTE-SEG-016 a -019, QUAL-005 e -006, RF-IA-CONVERSA-018 e RF-BKO-USOIA-007 e -008, `SIN-IA-17`, PQ-349 e DEC-500, a partir do post da Netflix sobre agentes; ADR e RFs aprovados em 2026-12-14 nas rodadas 04 r07 e 05 r05, RNF ainda `proposto` ([log](logs/2026-12-14-controles-do-agente-netflix.md)).
-- **Alarmes do CloudWatch (2026-12-14):** ADR-0073 (aprovado em 2026-12-14) e DEC-510 trocam os alarmes por recurso por alarmes da conta. As DLQs só têm alarme em `prod` e o volume de logs ganha teto fixo. A conta cai de 451 para 24 métricas de alarme, de uns US$ 44 para uns US$ 1,40 por mês. Merge e deploy em dev e prod aprovados ([log](logs/2026-12-14-alarmes-do-cloudwatch.md)).
-- **Traduções dos exercícios (2026-12-15):** os 842 exercícios gerados do ART-EXERCICIOS têm nome, sinônimos e passos em pt-BR revisados (`translation: reviewed`) e 148 tiveram a classificação corrigida; correções só pelos arquivos `revisao-*.json` do gerador. Aguarda o PR ([log](logs/2026-12-15-traducoes-dos-exercicios.md)).
+- **RNF dos controles do assistente:** RNF-AGENTE-SEG-016 a -019 continuam `proposto` (o ADR-0072 e os RFs foram aprovados em 2026-12-14).
+- **Decisões delegadas da observabilidade (it. 39):** 16 escolhas em [`2026-12-13-implementacao-observabilidade.md`](../08-governanca/atas-e-decisoes/2026-12-13-implementacao-observabilidade.md), aguardando confirmação.
+- **Revisão dos pedidos do backlog:** a rodada de 2026-12-14 (78 itens, PR 116) aguarda o `decisoes.json`.
 - **Adiados com gatilho:** ADR-0024 (provedor de LLM) e outros itens em `decisoes-adiadas.md`.
 
 ## Pendências abertas
 
-- **Perguntas ao responsável:** `08-governanca/backlog/perguntas-em-aberto.md`: 250 perguntas (PQ-001 a PQ-250). 33 respondidas e 6 adiadas; as demais seguem abertas ou encaminhadas e estão agrupadas por fase e prioridade em `decisoes-adiadas.md` §3. As 10 mais urgentes estão no topo do registro (PQ-148 `nodejs26.x` em `us-east-1`, PQ-191, PQ-180, PQ-182, PQ-188 …).
+- **Primeira rodada de feedbacks:** o que falta de cada um dos 69 itens está no índice da branch `claude/open-items-2026-12-20` (veja "Abertos no congelamento").
+- **Perguntas ao responsável:** [`08-governanca/backlog/perguntas-em-aberto.md`](../08-governanca/backlog/perguntas-em-aberto.md), até a PQ-414. Agrupadas por fase em `decisoes-adiadas.md` §3.
 - **Decisões adiadas:** `09-memoria-multi-sessao/decisoes-adiadas.md`. **Confira os gatilhos antes de começar qualquer componente, épico ou fase.**
-- **Código pendente da iteração 07:** check da landing aceitar GA4 pós-consentimento; criar `.github/workflows/*.yml`, scripts do ambiente local e `codigo/infra/envs/*`; alinhar as portas do ADR-0035.
-- **Validação:** todo RF implementado ganha registro em `06-qualidade/validacoes/` (`/validar-requisito`); o `ci-docs.yml` roda `validacao.py verificar` em todo PR (iteração 31, BKL-024); falta gerar o status dos RNF a partir de `validacoes/rnf/` (iteração 13).
-- **Contratos:** catálogo CQRS completo para identidade e família e para alimentação (iteração 33, proposto); faltam os de saúde e da API do backoffice.
-- **Riscos:** `08-governanca/riscos/README.md` (28 riscos; críticos: Diretriz 4.8 da App Store; convite sem app instalado; novos da iteração 06: RISCO-021 a RISCO-026, como `nodejs26.x` no Lambda e microfrontends com dois bundlers).
-- **Código (iteração 06):** geradores de contratos e de tokens (DTOs e tokens ainda manuais), fontes DM Sans/Fraunces não empacotadas, Cognito real, ids das lojas e `.well-known`, página pública de exclusão de conta, shell do `web-app` acima de 200 KB gzip, núcleo comum do check de arquitetura web (3 cópias).
-- **Pesquisas:** PoC do AgentCore, base de alimentos, validação de hipóteses (`08-governanca/pesquisas`).
-- **Implementação do módulo 01:** 145 specs `pronta` em `11-especificacoes/01-identidade-e-familia` (filas em `_por-componente/`). A `api-agente` tem requisitos e cronograma próprios: specs só dos `RF-IA-*` quando o módulo 04 for aprovado. Pré-requisito: gerar o `servico-identidade-familia`; ligar `especificacao.py verificar` no `ci-docs`.
-- **Revisão do módulo 01:** rodada `2026-12-08-r02` registrada e propagada: 111 itens aprovados, 44/44 RFs prontos para desenvolvimento (`10-revisoes-de-requisitos/01-identidade-e-familia`). A ferramenta ganhou o comando `rebasear` e a normalização 2 do hash (iteração 15).
-- **Design:** alimentação com 7 telas, 6 componentes e 3 fluxos em `1-rascunho` (iteração 33, `05-design/telas/alimentacao.md`), aguardando a revisão r01 do módulo 02; objetivos e progresso com o novo design system; protótipo do backoffice. Treinos: 4 telas, 5 componentes e 2 fluxos em `1-rascunho` (iteração 22, `05-design/telas/saude-e-exercicios.md`).
-- **Fluxo de implementação (iteração 28):** análise do vai e volta nos módulos 01 e 06 em `08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md`; 16 propostas no épico EP-22 do backlog (BKL-002 a BKL-017), em `proposto`. Na iteração 29 entraram BKL-002 a 006, 015 e 017: regras 14 a 17 do `AGENTS.md`, registro `decisoes-de-implementacao.md` (DEC-NNN), skills `merge-seguro`, `iniciar-trabalho`, `preparar-revisao`, `implementar-rf` e `sincronizar-prototipo`, `--confirmado-por` para propagar e hook de pre-commit (`git config core.hooksPath .githooks`). Os demais esperam a branch de integração do módulo 01 chegar à `main`. Na iteração 30, num PR para a integração do módulo 01: telas a atualizar quando o RF muda (BKL-007), dados de exemplo canônicos (BKL-009) e mapa da tela por stack com medidas do protótipo nas specs (BKL-013 e 014); BKL-012 e 016 já estavam nos PRs 24 e 26; BKL-008, 010 e 011 esperam a próxima reaprovação.
-- **Travas da auditoria (iteração 31):** revisão crítica do EP-22 em `08-governanca/atas-e-decisoes/2026-12-11-revisao-critica-ep-22-e-fechamento-modulo-01.md`, aceita pelo responsável (`DEC-021`); BKL-018 a BKL-027 feitos, BKL-028 proposto. Módulo 01: 43 de 44 RFs completos e 1 adiado (`DEC-020`); o `gate 01 --fechamento` passa com a r09 registrada. Aguarda o responsável: aposentar ou não o repositório solto em `/Users/jessicatitschkoski`. Depois do PR 26: integração do módulo 01 para a `main` (`AGENTS.md`, regra 18).
-- **Diagrama draw.io:** conferir layout no diagrams.net.
+- **Prod:** o próximo `deploy-prod` (só com o "sim" do responsável) leva o que entrou na `main` desde o último. Nele, registrar a validação em prod da carga no deploy (CAR-01).
+- **Backlog no congelamento:** cópia dos dados de uma família de prod para dev (DAD-05, PR 247), alimento pela foto do rótulo (ALI-05, espera o assistente) e saúde mental (MEN-01, espera decisão do responsável).
+- **Assistente (04):** requisitos aprovados, sem código de produto. A `api-agente` tem cronograma próprio.
+- **Riscos:** `08-governanca/riscos/README.md`.
+- **Pesquisas:** PoC do AgentCore e validação de hipóteses (`08-governanca/pesquisas`).
 
 ## Índice de iterações
 
@@ -143,3 +183,26 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 53 | 2026-12-13 | Nenhum mock na AWS: ADR-0067 (aprovado), DEC-240 a DEC-249, entrada da Lambda só AWS, gêmeos `*.local`/`*.release` no web, fase 2 da ADR-0051 concluída, `verificar-sem-mock` no synth e na CI, PR 91 | [log](logs/2026-12-13-53-sem-mock-na-aws.md) | ativo |
 | 54 | 2026-12-13 | Catálogo de alimentos do módulo 02 no `servico-alimentacao` (comandos, consultas, IaC) e no web-app (telas Alimentos, 33 testes por cenário); 14 RFs com registro de validação; aderência 23 de 44 em 95%, o resto com exceção e adiamento na `DEC-071`; PR 67 em rascunho | [log](logs/2026-12-13-45-implementar-catalogo-de-alimentos-web.md) |
 | 55 | 2026-12-13 | Teste E2E manual do módulo 01 no web-app de dev, em duas rodadas: 12 fluxos passaram, 4 parciais e 4 falharam; bugs B1 a B10 (correção pedida no [prompt 004](../98-prompt/2026-12-13-004-corrigir-bugs-teste-modulo-01.md)); log trazido para a main em 2026-12-16 | [log](logs/2026-12-13-55-teste-e2e-modulo-01-web-dev.md) | ativo |
+| 21 | 2026-12-09 | Catálogo único de textos e traduções dos apps | [log](logs/2026-12-09-21-catalogo-de-textos.md) | ativo |
+| 26 | 2026-12-10 | Auditoria de desenvolvimento por RF | [log](logs/2026-12-10-26-auditoria-de-desenvolvimento.md) | ativo |
+| 27 | 2026-12-11 | Revisão do backlog | [log](logs/2026-12-11-27-revisao-do-backlog.md) | ativo |
+| 40 | 2026-12-13 | Code review dos PRs abertos (62, 64 a 68) | [log](logs/2026-12-13-40-code-review-prs-abertos.md) | ativo |
+| 50 | 2026-12-13 | App iOS de dev no Mac com Apple ID gratuito | [log](logs/2026-12-13-50-app-ios-no-mac.md) | ativo |
+| 51 | 2026-12-13 | "Sobre o app" nos três apps | [log](logs/2026-12-13-51-implementar-sobre-o-app.md) | ativo |
+| 54 | 2026-12-14 | Sessão do web-app ao abrir um link direto (token handler) | [log](logs/2026-12-14-54-sessao-web-ao-abrir-link.md) | ativo |
+| 55 | 2026-12-14 | Revisão dos pedidos do backlog (78 itens, PR 116) | [log](logs/2026-12-14-55-revisao-dos-pedidos-do-backlog.md) | ativo |
+| 56 | 2026-12-14 | Módulo 02 por capacidade: Receitas (PR 133) | [log](logs/2026-12-14-56-corrigir-receitas-do-modulo-02.md) | ativo |
+| 57 | 2026-12-14 | Módulo 02 por capacidade: Cardápio semanal (PR 135) | [log](logs/2026-12-14-57-corrigir-cardapio-do-modulo-02.md) | ativo |
+| — | 2026-12-14 | Cardápio no protótipo r11 e cr01 da alimentação | [log](logs/2026-12-14-cardapio-r11-e-cr01.md) | ativo |
+| — | 2026-12-14 | Controles de plataforma do assistente (ADR-0072) | [log](logs/2026-12-14-controles-do-agente-netflix.md) | ativo |
+| — | 2026-12-14 | Alarmes do CloudWatch agregados por conta (ADR-0073) | [log](logs/2026-12-14-alarmes-do-cloudwatch.md) | ativo |
+| — | 2026-12-15 | Revisão do pt-BR e da classificação dos 842 exercícios | [log](logs/2026-12-15-traducoes-dos-exercicios.md) | ativo |
+| — | 2026-12-16 | Skill de revisão de PR (DEC-600) | [log](logs/2026-12-16-skill-de-revisao-de-pr.md) | ativo |
+| — | 2026-12-16 | Plano da primeira rodada de feedbacks: 69 itens em threads por módulo (DEC-522 a DEC-528) | [log](logs/2026-12-16-primeira-rodada-de-feedbacks.md) | ativo |
+| — | 2026-12-16 | Módulo 00, primeira rodada de feedbacks (r13 e r14) | [log](logs/2026-12-16-modulo-00-primeira-rodada.md) | ativo |
+| — | 2026-12-17 | Portões por capacidade (ADR-0081) | [log](logs/2026-12-17-portoes-por-capacidade.md) | ativo |
+| — | 2026-12-17 | Ways of working (DEC-670 a DEC-673) | [log](logs/2026-12-17-ways-of-working.md) | ativo |
+| — | 2026-12-19 | Rodada r18 do 02 e r16 do 00 (feedbacks da alimentação, parte 1) | [log](logs/2026-12-19-rodada-r18-alimentacao.md) | ativo |
+| — | 2026-12-19 | Rodada r19 do 02 (feedbacks da alimentação, parte 2) | [log](logs/2026-12-19-rodada-r19-alimentacao.md) | ativo |
+| — | 2026-12-19 | Rodada r31 do 03 (tela de treinos) | [log](logs/2026-12-19-rodada-r31-tela-de-treinos.md) | ativo |
+| — | 2026-12-20 | Congelamento: estado de cada thread e índice dos 69 itens da rodada de feedbacks, na branch `claude/open-items-2026-12-20` | `09-memoria-multi-sessao/open-items-2026-12-20/` | ativo |
