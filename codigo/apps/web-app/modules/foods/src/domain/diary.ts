@@ -27,6 +27,8 @@ export interface DiaryEntry {
   readonly recordedAt: string;
   readonly baseAmount?: number;
   readonly baseUnit?: 'g' | 'mL';
+  /** Logged by "Comi o planejado" (RN-ALI-DIARIO-007), also a swapped item of kind food or recipe: "do cardápio". */
+  readonly fromMenu?: boolean;
 }
 
 export interface Targets {
@@ -161,6 +163,29 @@ export interface DietaryRestrictions {
   readonly restrictions: readonly string[];
   readonly excludedAllergens: readonly string[];
 }
+
+/** "Trocar" in "Registrar <refeição>" (RN-ALI-DIARIO-020): what the member ate in place of the planned item. */
+export interface PlannedReplacement {
+  readonly kind: 'food' | 'recipe';
+  readonly foodId?: string;
+  readonly recipeId?: string;
+  readonly measureId?: string;
+  readonly quantity: number;
+}
+
+/**
+ * RN-ALI-DIARIO-020: the quantity of the new item that keeps the calories of the swapped one (its kcal over the kcal of
+ * one unit of the new item's measure), rounded to the measure's step (0.25 serving or unit; 5 g or 5 mL) and never
+ * below one step. Without calories on either side, `fallback` (the new item's default measure).
+ */
+export function swapQuantity(previousKcal: number, kcalPerUnit: number, step: number, fallback: number): number {
+  if (!(previousKcal > 0) || !(kcalPerUnit > 0)) return fallback;
+  const steps = Math.round(previousKcal / kcalPerUnit / step);
+  return Math.round(Math.max(1, steps) * step * 100) / 100;
+}
+
+/** Step of the quantity of a measure (RN-ALI-DIARIO-020): 5 for grams and milliliters, 0.25 for the others. */
+export const quantityStep = (measureId: string | undefined) => (measureId === 'gram' || measureId === 'milliliter' ? 5 : 0.25);
 
 export interface LogItem {
   readonly kind: 'food' | 'recipe' | 'quick';

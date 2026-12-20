@@ -67,13 +67,13 @@ export function measureLabel(measureName: string | undefined, quantity: number |
 }
 
 /** "2 fatias · 100 g", "1 porção · do cardápio", "80 g"; nothing for quick calories. */
-export function entryMeta(entry: Pick<DiaryEntry, 'kind' | 'quantity' | 'measureName' | 'baseAmount' | 'baseUnit'>): string {
+export function entryMeta(entry: Pick<DiaryEntry, 'kind' | 'quantity' | 'measureName' | 'baseAmount' | 'baseUnit' | 'fromMenu'>): string {
   if (entry.kind === 'quick') return '';
   const q = entry.quantity ?? 1;
   const unit = measureLabel(entry.measureName, q);
   const main = unit === 'g' || unit === 'mL' ? `${num(q, 2)} ${unit}` : `${num(q, 2)} ${unit}`.trim();
   const parts = [main];
-  if (entry.kind === 'planned') parts.push(t.diary.fromMenu);
+  if (entry.kind === 'planned' || entry.fromMenu) parts.push(t.diary.fromMenu);
   else if (entry.baseAmount !== undefined && unit !== 'g' && unit !== 'mL') parts.push(`${num(entry.baseAmount, 0)} ${entry.baseUnit ?? 'g'}`);
   return parts.join(' · ');
 }
