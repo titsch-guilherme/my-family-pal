@@ -145,6 +145,19 @@ onFlowComplete:
 - assertTrue: ${maestro.copiedText == output.pausado}
 - copyTextFrom:
     text: "[0-9]+:[0-9]{2} de treino"
+# O relógio do treino que o iPhone expõe à leitura de tela pode chegar um instante atrasado: lê de novo, por até uns
+# 4 segundos, antes de concluir que ele parou.
+- repeat:
+    times: 4
+    while:
+      true: ${maestro.copiedText == output.relogio}
+    commands:
+      - extendedWaitUntil:
+          visible: "Descanso acabou"
+          timeout: 1000
+          optional: true
+      - copyTextFrom:
+          text: "[0-9]+:[0-9]{2} de treino"
 - assertTrue: ${maestro.copiedText != output.relogio}
 - tapOn: "Mais 15 segundos"
 - copyTextFrom:
