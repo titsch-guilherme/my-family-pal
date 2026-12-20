@@ -16,6 +16,7 @@ import { EditIcon, LeafIcon, MeasureIcon, MoreIcon, TrashIcon } from './icons.ts
 import { t } from './texts.ts';
 import { commandErrorText } from './error-text.ts';
 import { errorCode, useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
+import { useFoodUnits } from './food-units.ts';
 
 export const foodPaths = {
   create: () => `${routes.foods.root()}/new`,
@@ -27,6 +28,7 @@ export const foodPaths = {
 const GRAMS_100 = 'per-100';
 
 export function FoodDetailPage() {
+  useFoodUnits();
   const { foodId = '' } = useParams();
   const navigate = useNavigate();
   const snackbar = useSnackbar();

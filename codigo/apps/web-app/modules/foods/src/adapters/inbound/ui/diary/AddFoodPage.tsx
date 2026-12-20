@@ -40,7 +40,8 @@ import { BarcodeIcon, barcodeLink } from '../BarcodePage.tsx';
 import { BoltIcon, PlusIcon as ChipPlusIcon, SearchIcon, WARNING_PATH } from '../icons.tsx';
 import { t } from '../texts.ts';
 import { searchText, useFood, useFoodAction, useFoodSearch, useRecipeHit, useRecipeSearch } from '../use-foods.ts';
-import { kcal, macroLines, macroPercent, mealName, measureLabel, summaryNumbers } from './diary-format.ts';
+import { baseAmountText, kcal, macroLines, macroPercent, mealName, measureLabel, quantityText, summaryNumbers } from './diary-format.ts';
+import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits } from '../food-units.ts';
 import { measureOption, parseQuantity, recordableMeasures } from './EditEntryPage.tsx';
 import { useDiaryParams, useFoodDiary, useQuickItems, useRestrictions } from './use-diary.ts';
 
@@ -142,9 +143,8 @@ const toLogItem = (c: Chosen): LogItem =>
 
 const quickMeta = (item: QuickItem) => {
   const q = item.lastQuantity ?? 1;
-  const unit = measureLabel(item.measureName, q);
-  const parts = [`${num(q, 2)} ${unit}`.trim()];
-  if (item.baseAmount !== undefined && unit !== 'g' && unit !== 'mL') parts.push(`${num(item.baseAmount, 0)} ${item.baseUnit ?? 'g'}`);
+  const parts = [quantityText(q, item.measureName)];
+  if (item.baseAmount !== undefined && !plainMeasureBase(item.measureName)) parts.push(baseAmountText(item.baseAmount, item.baseUnit ?? 'g'));
   parts.push(`${kcal(item.values.kcal)} kcal`);
   return parts.join(' · ');
 };
@@ -178,6 +178,7 @@ export function AddFoodPage() {
   const diary = useFoodDiary(context?.familyId, memberId, date);
   const quick = useQuickItems(context?.familyId, memberId);
   const restrictions = useRestrictions(context?.familyId, memberId);
+  useFoodUnits();
   const [meal, setMeal] = useState<Meal>(initialMeal);
   const [text, setText] = useState('');
   const search = useFoodSearch(context, text, '');
@@ -405,9 +406,8 @@ export function AddFoodPage() {
   } else if (tab === 'chosen') {
     const total = chosen.reduce((a, c) => a + c.unitValues.kcal * c.quantity, 0);
     const chosenMeta = (c: Chosen) => {
-      const unit = measureLabel(c.measureName, c.quantity);
-      const parts = [`${num(c.quantity, 2)} ${unit}`.trim()];
-      if (c.unitBase && unit !== 'g' && unit !== 'mL') parts.push(`${num(c.unitBase.amount * c.quantity, 0)} ${c.unitBase.unit}`);
+      const parts = [quantityText(c.quantity, c.measureName)];
+      if (c.unitBase && !plainMeasureBase(c.measureName)) parts.push(baseAmountText(c.unitBase.amount * c.quantity, c.unitBase.unit));
       parts.push(`${kcal(c.unitValues.kcal * c.quantity)} kcal`);
       return parts.join(' · ');
     };
@@ -581,11 +581,16 @@ function HowMuchScreen(props: {
   const unit = food.data?.state === 'liquid' ? 'mL' : 'g';
   const initialMeasure = item.measureId ?? measures.find((m) => m.name === item.measureName || m.kind === item.measureName)?.measureId ?? food.data?.defaultMeasureId ?? measures[0]?.measureId ?? '';
   const [measureId, setMeasureId] = useState<string>('');
-  const [quantity, setQuantity] = useState(num(item.quantity, 2));
+  useFoodUnits();
+  // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
+  const initialText = num(typedQuantity(item.quantity, item.measureId ?? item.measureName), 2);
+  const [quantity, setQuantity] = useState(initialText);
   const [confirm, setConfirm] = useState(false);
   const chosenMeasureId = measureId || initialMeasure;
   const measure = measures.find((m) => m.measureId === chosenMeasureId);
-  const q = parseQuantity(quantity);
+  const typed = parseQuantity(quantity);
+  // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.
+  const q = typed === null ? null : quantity === initialText && !measureId ? item.quantity : storedQuantity(typed, chosenMeasureId || item.measureId || item.measureName);
   const unitValues = food.data && measure ? scale(food.data.per100, measure.baseAmount / 100) : item.unitValues;
   const values = scale(unitValues, q ?? 0);
   const conflicts = (food.data?.allergens ?? item.allergens ?? []).filter((a) => excluded.includes(a));
@@ -601,7 +606,12 @@ function HowMuchScreen(props: {
     quantity: q ?? item.quantity,
     ...(measure ? { measureId: measure.measureId, measureName: measure.name ?? measure.kind } : {}),
   });
-  const amountLine = measure ? t.foods.measureWithAmount(t.foods.measureLine(num(q ?? 0, 2), measureName(measure)), amount(measure.baseAmount * (q ?? 0), unit)) : t.foods.measureLine(num(q ?? item.quantity, 2), measureLabel(item.measureName, q ?? item.quantity));
+  const plain = plainMeasureBase(measure?.measureId);
+  const amountLine = plain
+    ? amount(q ?? 0, plain)
+    : measure
+      ? t.foods.measureWithAmount(t.foods.measureLine(num(q ?? 0, 2), measureName(measure)), amount(measure.baseAmount * (q ?? 0), unit))
+      : t.foods.measureLine(num(q ?? item.quantity, 2), measureLabel(item.measureName, q ?? item.quantity));
   const split = food.data && hasSplit(food.data.split) ? food.data.split : calorieSplit(values);
   // A family recipe with a restriction of the member says it in its line, as the prototype (receita); a food warns in a banner.
   const recipeConflict = item.kind === 'recipe' && item.servings && conflicts.length > 0 ? conflicts[0]! : null;
