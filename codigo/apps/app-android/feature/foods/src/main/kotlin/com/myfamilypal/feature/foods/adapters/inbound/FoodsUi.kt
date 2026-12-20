@@ -105,7 +105,8 @@ internal fun FoodsFrame(
     title: String,
     snackbar: SnackbarHostState,
     modifier: Modifier = Modifier,
-    overline: String? = null,
+    // The Alimentação prototypes put "Alimentação" above every title unless the state says otherwise.
+    overline: String? = stringResource(R.string.nav_nutrition),
     back: Boolean = true,
     onBack: (() -> Unit)? = null,
     // Every Alimentação prototype draws mfp-top-bar--large: h1 28 sp, wrapping.

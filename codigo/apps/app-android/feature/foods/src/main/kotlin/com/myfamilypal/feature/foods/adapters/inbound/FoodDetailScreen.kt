@@ -113,6 +113,7 @@ internal fun FoodDetailScreen(
     FoodsFrame(
         title = title,
         snackbar = snackbar,
+        overline = stringResource(R.string.nav_nutrition),
         actions = if (c != null && c.family && c.canEdit) ({ MfpIconButton(FoodIcons.More, moreLabel, { sheet = true }) }) else null,
         dock = if (c != null && !c.family && c.canEdit && !c.alreadyInFamily) ({
             MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) {

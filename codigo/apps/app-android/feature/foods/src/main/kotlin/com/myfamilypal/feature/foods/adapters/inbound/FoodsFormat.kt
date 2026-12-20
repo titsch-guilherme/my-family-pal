@@ -52,9 +52,10 @@ internal object FoodsFormat {
 
     fun defaultMeasureName(value: String) = if (value in KINDS) lower(measureKindName(value)) else value
 
-    /** "12 de nov." style short date of `createdAt`. */
+    /** "12 nov" style short date of `createdAt`. */
     fun shortDate(iso: String): String = runCatching {
-        val pattern = if (locale().language == "pt") "d 'de' MMM" else "MMM d"
+        // Day and month only, as the web's Intl parts ("3 nov"; prototype Alimentos `detalheFamilia`).
+        val pattern = if (locale().language == "pt") "d MMM" else "MMM d"
         DateTimeFormatter.ofPattern(pattern, locale()).format(Instant.parse(iso).atZone(ZoneOffset.UTC)).replace(".", "")
     }.getOrDefault(iso)
 

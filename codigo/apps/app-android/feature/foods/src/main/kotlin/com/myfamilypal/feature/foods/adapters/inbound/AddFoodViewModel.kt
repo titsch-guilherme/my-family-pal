@@ -43,6 +43,8 @@ data class Chosen(
     val measureName: String? = null,
     /** Allergens of a recipe (a food's come from GetFood in "Quanto?"). */
     val allergens: List<String> = emptyList(),
+    /** Servings a recipe yields, for its line in "Quanto?" ("rende 4 porções"). */
+    val servings: Int? = null,
 ) {
     val key get() = "${kind.wire}#$id"
     val values get() = scale(unitValues, quantity)
@@ -59,7 +61,7 @@ data class Chosen(
         }
 
         /** A recipe is chosen with 1 serving (RF-ALI-DIARIO-005 C02). */
-        fun of(item: RecipeHit) = Chosen(ItemKind.Recipe, item.recipeId, item.name, item.perServing, 1.0, measureName = "serving", allergens = item.allergens)
+        fun of(item: RecipeHit) = Chosen(ItemKind.Recipe, item.recipeId, item.name, item.perServing, 1.0, measureName = "serving", allergens = item.allergens, servings = item.servings)
 
         /** A product found by its code: per 100 g (or mL), the values of the label (RF-ALI-ALIMENTO-002 C01). */
         fun per100(food: FoodDetail): Chosen {
@@ -117,6 +119,8 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         val diary: FoodDiary,
         val quick: RecentAndFavorites = RecentAndFavorites(emptyList(), emptyList()),
         val excluded: List<String> = emptyList(),
+        /** The member's restrictions ("intolerância à lactose"), to name why an allergen is avoided. */
+        val restrictions: List<String> = emptyList(),
         val text: String = "",
         val search: Load<Search>? = null,
         val tab: Tab = Tab.Recent,
@@ -247,7 +251,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
                 is MfpResult.Success -> {
                     _state.value = Load.Ready(State(ctx, member, day, Meal.of(meal) ?: Meal.ofHour(diary.now(), day), d.value))
                     refreshQuick()
-                    (diary.gateway.getDietaryRestrictions(ctx.familyId, member) as? MfpResult.Success)?.value?.let { r -> update { it.copy(excluded = r.excludedAllergens) } }
+                    (diary.gateway.getDietaryRestrictions(ctx.familyId, member) as? MfpResult.Success)?.value?.let { r -> update { it.copy(excluded = r.excludedAllergens, restrictions = r.restrictions) } }
                 }
             }
         }

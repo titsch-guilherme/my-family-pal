@@ -10,7 +10,7 @@ class RfAliAlimento003Test : FoodsScreenTest() {
     fun `(RF-ALI-ALIMENTO-003) C01 Detalhes`() {
         s.detail("alimento-pao-de-queijo-da-vo")
         s.exists("Pão de queijo da vó")
-        s.exists("Pães e panificados · cadastrado por Marina em 3 de nov", substring = true)
+        s.exists("Pães e panificados · cadastrado por Marina em 3 nov", substring = true)
         s.exists("120")
         s.exists("1 unidade · 40 g")
         s.exists("Contém leite")

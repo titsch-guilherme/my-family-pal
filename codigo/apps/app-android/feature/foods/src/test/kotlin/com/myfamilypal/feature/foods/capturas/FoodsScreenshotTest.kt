@@ -202,10 +202,11 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             alimentos("RF-ALI-ALIMENTO-001", "alimentos-lista", abas = true) { list() },
             alimentos("RF-ALI-ALIMENTO-001", "alimentos-vazio-familia", abas = true) { list() },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-base") { detail(ARROZ) },
-            alimentos("RF-ALI-ALIMENTO-004", "alimentos-adicionado") {
+            // Added, the app goes back to the list with the snackbar (prototype Alimentos `adicionado`).
+            alimentos("RF-ALI-ALIMENTO-004", "alimentos-adicionado", abas = true) {
                 detail(ARROZ)
                 click("Adicionar ao catálogo da família")
-                detail(ARROZ)
+                list()
             },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-familia") { detail(PAO_DE_QUEIJO) },
             alimentos("RF-ALI-ALIMENTO-006", "alimentos-acoes") {
