@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Progresso dos feedbacks</title>
+<meta name="claude:search" content="Relatório de progresso da primeira rodada de feedbacks do app: situação de 69 itens por módulo, thread dona, próximo passo, cobertura E2E e pendências. Tem barras por módulo e uma lista que filtra por situação.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f8e8e2);--mut:light-dark(#5f4f4a,#c5aea6);--line:light-dark(#d9b3a8,#54413a);--main:light-dark(#0d7680,#4fb9c2);--parte:light-dark(#8ec5c6,#2b6a70);--pr:light-dark(#f3b45c,#7a4d10);--doc:light-dark(#c9d7a4,#4f5d2a);--causa:light-dark(#990f3d,#ef7fa2);--nao:light-dark(#fff7f4,#3a2c27);--back:light-dark(#e6c4ba,#6a544c);--on:light-dark(#fff,#1c1512);--link:light-dark(#0a5f67,#7fd3da)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1120px;margin:auto;padding:clamp(24px,4vw,52px) max(16px,4vw)}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;max-width:20ch;text-wrap:balance}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.1;font-weight:800;margin:52px 0 16px}h3{font-size:19px;line-height:1.25;margin:0;font-weight:800}
+p{margin:6px 0 0;max-width:68ch}small{font-size:14px;color:var(--mut)}a{color:var(--link)}ul{list-style:none;margin:0;padding:0}code{font-size:.9em;overflow-wrap:anywhere}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}
+.k{font:600 14px "Libre Franklin",system-ui,sans-serif;min-height:44px;padding:6px 14px;border:2px solid transparent;border-radius:4px;cursor:pointer;display:flex;gap:8px;align-items:center}.k b{font-size:20px;font-weight:800}
+.k[aria-pressed=true]{border-color:var(--ink);text-decoration:underline}:focus-visible{outline:3px solid var(--causa);outline-offset:2px}
+.main,.causa{color:var(--on)}.main{background:var(--main)}.causa{background:var(--causa)}.pr{background:var(--pr);color:var(--ink)}.doc{background:var(--doc);color:var(--ink)}.parte{background:var(--parte);color:var(--ink)}.nao{background:var(--nao);color:var(--ink)}.back{background:var(--back);color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:14px;align-items:center;color:inherit;text-decoration:none;min-height:44px;border-top:1px solid var(--line);font-weight:600}
+.bar{display:flex;height:30px}.bar i{font:800 14px/30px "Libre Franklin",system-ui,sans-serif;text-align:center;font-style:normal}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--mut)}.sw{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.news{background:var(--ink);color:var(--bg);padding:16px 20px;margin-top:20px;max-width:none}.news a{color:inherit}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px}.need li{border-top:2px solid var(--ink);padding:14px 0 22px}.need small{display:block;margin-top:8px}
+.next li{border-top:1px solid var(--line);padding:12px 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;border-top:1px solid var(--line)}th{width:11em;font-weight:800}
+section{border-top:2px solid var(--ink);padding:18px 0 34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 40px}section li{border-bottom:1px solid var(--line);padding:0 0 14px;margin-bottom:14px}section li div{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+em{font:600 13px/1.5 "Libre Franklin",system-ui,sans-serif;padding:1px 8px;border-radius:3px;font-style:normal}section li p{margin-top:2px;color:var(--mut)}section li p.nx{color:var(--ink)}[hidden]{display:none!important}
+footer{margin-top:40px;font-size:14px;color:var(--mut)}
+@media(max-width:680px){section{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:2px;padding:8px 0}th,td{display:block;width:auto;padding:4px 0}td{border-top:0;padding-bottom:12px}}
+</style></head><body><main>
+<h1>{{H1}}</h1>
+<p>{{INTRO}}</p>
+<p class="news">{{NEWS}}</p>
+<div class="keys">{{KEYS}}</div>
+<div>{{BARS}}</div>
+<div class="legend">{{LEGEND}}</div>
+<h2>Precisa de você</h2>
+<ul class="need">{{NEED}}</ul>
+<h2>Cobertura E2E dos itens</h2>
+<p>Pela DEC-673, um item só conta como implementado quando a própria thread entrega a jornada E2E.</p>
+<table><tbody>{{E2E}}</tbody></table>
+<h2>O que vem depois</h2>
+<ul class="next">{{NEXT}}</ul>
+<h2 id="itens">Os 69 itens</h2><p id="f" role="status"></p>
+{{SECTIONS}}
+<footer>Fontes: documento consolidado de 16/12, relatórios anteriores, PRs mergeados e abertos no GitHub, decisões, memória e threads do projeto. Os resultados de teste são os que as threads e os PRs registraram; não rodei testes para este relatório. “Na main” quer dizer que o código entrou, não que foi testado em aparelho. Gerado por <code>gerar.py</code> nesta pasta, que também escreve o índice <code>09-memoria-multi-sessao/open-items-2026-12-20/00-indice-rodada-de-feedbacks.md</code>.</footer>
+</main>
+<script>{const L=[...document.querySelectorAll('section li')],K=[...document.querySelectorAll('.k')],f=document.getElementById('f');let c='';
+K.forEach(b=>b.onclick=()=>{c=c===b.dataset.f?'':b.dataset.f;K.forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===c));L.forEach(l=>l.hidden=!!c&&l.dataset.s!==c);document.querySelectorAll('section').forEach(s=>s.hidden=!s.querySelector('li:not([hidden])'));f.textContent=c?'Mostrando só: '+b.lastChild.textContent+'. Toque de novo na situação para ver todos.':'';if(c)document.getElementById('itens').scrollIntoView()})}</script></body></html>
