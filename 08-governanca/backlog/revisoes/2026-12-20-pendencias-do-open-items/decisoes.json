@@ -1,0 +1,151 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "open-items-2026-12-20",
+  "rodada": "2026-12-20-pendencias",
+  "gerado_em": "2026-12-20T19:40:00Z",
+  "exportado_em": "2026-12-20T19:30:18.594Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "P01": {
+      "titulo": "Deploy de prod: 712 commits atrás da main",
+      "decisao": "decidido",
+      "opcao": "A",
+      "opcao_texto": "Promover agora o SHA que já passou no deploy-dev (8e84c49b9) e, daí em diante, promoções curtas, uma por dia ou por lote",
+      "recomendada": "A",
+      "segue_recomendacao": true,
+      "feedback": "feito",
+      "destrava": "CAR-01 (registrar a validação em prod), CAR-02 (catálogo em prod), DIV-186 e todos os itens “main” que ainda não estão em prod."
+    },
+    "P02": {
+      "titulo": "Dados de saúde de dependentes em prod sem validação jurídica (allowlist ou COPPA)",
+      "decisao": "decidido",
+      "opcao": "B",
+      "opcao_texto": "Manter prod aberto e contratar a validação jurídica (PQ-050, PQ-054) antes de divulgar",
+      "recomendada": "A",
+      "segue_recomendacao": false,
+      "feedback": "",
+      "destrava": "Libera o deploy de prod (P01) sem expor dados de menores; retoma ADI-009 e ADI-010 quando houver o jurídico."
+    },
+    "P03": {
+      "titulo": "Conta paga do Apple Developer",
+      "decisao": "decidido",
+      "opcao": "B",
+      "opcao_texto": "Adiar até o iPhone entrar no plano de lançamento; você roda run-on-mac.sh hoje e a cada 7 dias",
+      "recomendada": "B",
+      "segue_recomendacao": true,
+      "feedback": "minha conta da apple está com erro para fazer o enroll ja estou com chamado em aberto",
+      "destrava": "Teste do PR 384 e da jornada do iPhone em aparelho; PQ-182 (convite por link no iPhone) só com a opção A."
+    },
+    "P04": {
+      "titulo": "PR 315 (nomes pt-BR): aderência dos apps abaixo de 95%",
+      "decisao": "decidido",
+      "opcao": "A",
+      "opcao_texto": "Manter sem exceção: fazer os dois PRs visuais primeiro e só então mergear o 315",
+      "recomendada": "B",
+      "segue_recomendacao": false,
+      "feedback": "",
+      "destrava": "CAR-02 (catálogo base em pt-BR) e o deploy do catálogo traduzido em prod."
+    },
+    "P05": {
+      "titulo": "PR 315: amostra das traduções e o item da r17 do 02 sem decisão",
+      "decisao": "decidido",
+      "opcao": "A",
+      "opcao_texto": "Aceitar a tradução automática, corrigir os erros conhecidos numa lista de correções e aprovar o catálogo de textos da r17",
+      "recomendada": "A",
+      "segue_recomendacao": true,
+      "feedback": "",
+      "destrava": "CAR-02 e o merge do PR 315."
+    },
+    "P06": {
+      "titulo": "REV-011: troca de modelo na tela de planos de treino",
+      "decisao": "decidido",
+      "opcao": "B",
+      "opcao_texto": "Fazer uma mini-rodada do 03 só com a tela de planos",
+      "recomendada": "A",
+      "segue_recomendacao": false,
+      "feedback": "",
+      "destrava": "TRE-05, TRE-10 e TRE-11 (telas de planos, tirar do plano, arquivar e excluir)."
+    },
+    "P07": {
+      "titulo": "ALI-02: deslizar no Diário e no Cardápio também no web?",
+      "decisao": "decidido",
+      "opcao": "A",
+      "opcao_texto": "Deslizar só nos apps; no web ficam as setas, registrado numa DEC",
+      "recomendada": "A",
+      "segue_recomendacao": true,
+      "feedback": "",
+      "destrava": "ALI-02."
+    },
+    "P08": {
+      "titulo": "CAR-04: planilha das receitas no MacBook Air",
+      "decisao": "decidido",
+      "opcao": "A",
+      "opcao_texto": "Mando a planilha de novo (ou copio para a pasta insumos-02 do Air)",
+      "recomendada": "A",
+      "segue_recomendacao": true,
+      "feedback": "já está no mac Air /Users/jessicatitschkoski/projects/my-family-pal/99-temp/Catálogo e Planejamento Mensal PF - Panelinha.xlsx",
+      "destrava": "CAR-04 (carga do catálogo base de receitas e telas)."
+    },
+    "P09": {
+      "titulo": "Divergências que já afetam prod e a landing",
+      "decisao": "decidido",
+      "opcao": "A",
+      "opcao_texto": "Entram nesta semana, antes das features da rodada",
+      "recomendada": "A",
+      "segue_recomendacao": true,
+      "feedback": "",
+      "destrava": "Nenhum item da rodada diretamente; evita retrabalho na alimentação (ALI-*) e na landing."
+    },
+    "P10": {
+      "titulo": "Observabilidade O1 a O16 sem número de DEC desde 13/12",
+      "decisao": "decidido",
+      "opcao": "C",
+      "opcao_texto": "Rever numa rodada própria",
+      "recomendada": "A",
+      "segue_recomendacao": false,
+      "feedback": "",
+      "destrava": "Tira decisões provisórias da base de todas as threads; sem item da rodada direto."
+    },
+    "P11": {
+      "titulo": "ADRs 0031, 0033, 0034, 0035 e 0036 ainda em “proposto”",
+      "decisao": "decidido",
+      "opcao": "A",
+      "opcao_texto": "Aprovar os cinco em lote",
+      "recomendada": "A",
+      "segue_recomendacao": true,
+      "feedback": "",
+      "destrava": "Documental; tira ruído do portão e das revisões."
+    },
+    "P12": {
+      "titulo": "Fechar três PQs de prioridade alta já resolvidas na prática",
+      "decisao": "decidido",
+      "opcao": "A",
+      "opcao_texto": "Fechar as três como respondidas (a PQ-191 vira correção da validação da landing)",
+      "recomendada": "A",
+      "segue_recomendacao": true,
+      "feedback": "",
+      "destrava": "Limpa o backlog de perguntas; sem item da rodada direto."
+    },
+    "P13": {
+      "titulo": "MEN-01: saúde mental como capacidade nova",
+      "decisao": "decidido",
+      "opcao": "A",
+      "opcao_texto": "Manter no backlog",
+      "recomendada": "A",
+      "segue_recomendacao": true,
+      "feedback": "",
+      "destrava": "MEN-01."
+    },
+    "P14": {
+      "titulo": "DAD-05: copiar os dados da família de prod para dev",
+      "decisao": "decidido",
+      "opcao": "A",
+      "opcao_texto": "Manter no backlog",
+      "recomendada": "A",
+      "segue_recomendacao": true,
+      "feedback": "",
+      "destrava": "DAD-05."
+    }
+  }
+}
