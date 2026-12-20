@@ -98,8 +98,13 @@ struct FoodsDock: View {
     let title: String
     var busy = false
     let action: () -> Void
+    @Environment(\.horizontalSizeClass) private var sizeClass
     var body: some View {
-        MfpActionDock { MfpButton(title, busy: busy, large: true, action: action) }
+        // The food screens' dock button is at least 280 pt wide on regular widths (prototype `.sx-dock`).
+        MfpActionDock {
+            MfpButton(title, busy: busy, large: true, action: action)
+                .frame(minWidth: sizeClass == .regular ? 280 : nil)
+        }
             .accessibilityElement(children: .contain)
             .accessibilityLabel(T.commonMainAction)
     }

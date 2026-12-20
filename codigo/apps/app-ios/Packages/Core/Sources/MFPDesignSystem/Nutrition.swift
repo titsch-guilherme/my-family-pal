@@ -809,7 +809,6 @@ public struct MfpScannerFrame<Camera: View, Actions: View>: View {
 /// The four corners (28 pt each, 3 pt white, radius 14) and the reading line, still when Reduce Motion is on.
 private struct ScannerCorners: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var down = false
     private static var line: Color { Color(red: 0x9F / 255, green: 0xC5 / 255, blue: 0xA8 / 255) }
 
     var body: some View {
@@ -824,17 +823,22 @@ private struct ScannerCorners: View {
                             Rectangle().frame(width: corner, height: corner)
                         }
                 }
-                let position = reduceMotion ? 0.5 : (down ? 0.85 : 0.15)
+                // From the middle, 36 pt up and down every 2.4 s, as `mfp-scan` in the prototype.
                 Rectangle()
                     .fill(Self.line)
                     .frame(width: g.size.width * 0.84, height: 2)
-                    .position(x: g.size.width / 2, y: g.size.height * position)
+                    .keyframeAnimator(initialValue: CGFloat.zero, repeating: !reduceMotion) { line, y in
+                        line.offset(y: y)
+                    } keyframes: { _ in
+                        KeyframeTrack {
+                            CubicKeyframe(reduceMotion ? 0 : 36, duration: 1.2)
+                            CubicKeyframe(reduceMotion ? 0 : -36, duration: 2.4)
+                            CubicKeyframe(0, duration: 1.2)
+                        }
+                    }
+                    .position(x: g.size.width / 2, y: g.size.height / 2)
             }
         }
         .accessibilityHidden(true)
-        .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(.linear(duration: 2.4).repeatForever(autoreverses: true)) { down = true }
-        }
     }
 }

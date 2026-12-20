@@ -64,8 +64,9 @@ struct AddFoodView: View {
     private func listPage(_ s: AddFoodModel.State?, _ chosenCount: Int) -> some View {
         let scan = s?.scan
         // "Diário · Lanche da tarde" (prototype AdicionarAlimento; web mfp-top-bar__overline).
-        let overline = scan == nil ? s.map { T.addFoodOverline(DiaryFmt.mealName($0.meal)) } : nil
-        return FoodsPage(title: title(scan), overline: overline, onBack: { back(scan, chosenCount) }, maxWidth: 720, snackbar: snackbar) {
+        // The reader keeps the meal above its title (prototype `leitor`, `digitarCodigo`).
+        let overline = s.map { scan == nil ? T.addFoodOverline(DiaryFmt.mealName($0.meal)) : DiaryFmt.mealName($0.meal) }
+        return FoodsPage(title: title(scan), overline: overline, large: scan != nil, onBack: { back(scan, chosenCount) }, maxWidth: 720, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError { Task { await model.retry() } }

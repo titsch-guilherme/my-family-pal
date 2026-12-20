@@ -231,7 +231,7 @@ import UIKit
     func adicionarDigitarCodigo() async throws {
         let m = await FoodsWorld().add(meal: .afternoonSnack)
         m.typeCode()
-        m.setCode(yogurtCode)
+        m.setCode(unknownCode)
         try await adicionar("adicionar-alimento-digitar-codigo", m)
     }
 
