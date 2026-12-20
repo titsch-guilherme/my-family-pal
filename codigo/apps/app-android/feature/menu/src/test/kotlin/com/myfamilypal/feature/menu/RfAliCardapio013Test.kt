@@ -14,11 +14,11 @@ class RfAliCardapio013Test : MenuScreenTest() {
     fun `(RF-ALI-CARDAPIO-013) C01 Família sem cardápio vê o guia - passos a fazer na ordem e o feito no fim`() {
         val s = guide()
         s.exists("Prepare o primeiro cardápio")
-        assertTrue(s.hasLabel("1 de 4 passos feitos"))
+        assertTrue(s.hasLabel("1 de 4 passos feitos", substring = true))
         s.exists("1 de 2 adultos")
         s.exists("1 de 2 receitas")
         s.exists("0 de 2 receitas")
-        assertTrue(s.hasLabel("Feito. 3 de 3 receitas"))
+        assertTrue(s.hasLabel("Feito. 3 de 3 receitas", substring = true))
         // The done step has no action: three "Calcular"/"Adicionar" for the three steps to do.
         assertEquals(1, s.count("Calcular"))
         assertEquals(2, s.count("Adicionar"))

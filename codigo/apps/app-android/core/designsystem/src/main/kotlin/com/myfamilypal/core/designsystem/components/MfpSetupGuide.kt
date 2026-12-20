@@ -98,7 +98,7 @@ private fun SetupGuideStepRow(step: MfpSetupGuideStep, current: Boolean, doneTex
         val marker = Modifier.size(24.dp)
         if (step.done) {
             Box(marker.clip(CircleShape).background(c.successFg), contentAlignment = Alignment.Center) {
-                Icon(MfpIcons.Check, contentDescription = null, tint = c.bgSurface, modifier = Modifier.size(16.dp))
+                Icon(MfpGlyphs.Check, contentDescription = null, tint = c.bgSurface, modifier = Modifier.size(16.dp))
             }
         } else {
             Box(marker.border(2.dp, if (current) c.actionPrimaryBg else c.borderStrong, CircleShape))
@@ -113,7 +113,8 @@ private fun SetupGuideStepRow(step: MfpSetupGuideStep, current: Boolean, doneTex
                 step.meta,
                 style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp),
                 color = c.textSecondary,
-                modifier = if (step.done) Modifier.semantics { contentDescription = doneText + step.meta } else Modifier,
+                // Android resources drop the trailing space of "Feito. ": put it back between the two.
+                modifier = if (step.done) Modifier.semantics { contentDescription = doneText.trimEnd() + " " + step.meta } else Modifier,
             )
         }
         if (!step.done && step.actionText != null && step.onAction != null) {
