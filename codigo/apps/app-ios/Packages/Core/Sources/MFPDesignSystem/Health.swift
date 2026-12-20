@@ -150,12 +150,18 @@ public struct MfpStepProgress: View {
             self.previous = previous; self.next = next; self.onPrevious = onPrevious; self.onNext = onNext
         }
     }
+    /// `--summary`: a última página, o resumo da sessão (24 pt, contornada); o toque chama `onSelect(steps.count)`.
+    public struct Summary {
+        let label: String, current: Bool, enabled: Bool
+        public init(label: String, current: Bool, enabled: Bool) { self.label = label; self.current = current; self.enabled = enabled }
+    }
     let steps: [(Step, String)]
     let label: String
     let nav: Nav?
+    let summary: Summary?
     let onSelect: (Int) -> Void
-    public init(steps: [(Step, String)], label: String, nav: Nav? = nil, onSelect: @escaping (Int) -> Void = { _ in }) {
-        self.steps = steps; self.label = label; self.nav = nav; self.onSelect = onSelect
+    public init(steps: [(Step, String)], label: String, nav: Nav? = nil, summary: Summary? = nil, onSelect: @escaping (Int) -> Void = { _ in }) {
+        self.steps = steps; self.label = label; self.nav = nav; self.summary = summary; self.onSelect = onSelect
     }
     public var body: some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -164,6 +170,18 @@ public struct MfpStepProgress: View {
                     Button { onSelect(i) } label: { bar(s.0).frame(maxWidth: .infinity, minHeight: 24).contentShape(.rect) }
                         .buttonStyle(.plain)
                         .accessibilityLabel(s.1)
+                }
+                if let summary {
+                    Button { onSelect(steps.count) } label: {
+                        Group {
+                            if summary.current { Capsule().fill(MfpColor.actionPrimaryBg).frame(height: 6) }
+                            else { Capsule().strokeBorder(MfpColor.borderStrong, lineWidth: 1).frame(height: 6) }
+                        }
+                        .frame(width: 24).frame(minHeight: 24).contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(!summary.enabled)
+                    .accessibilityLabel(summary.label)
                 }
             }
             if let nav {

@@ -31,7 +31,8 @@ public struct SessionView: View {
             }
         }
         .background(MfpColor.bgApp)
-        .overlay(alignment: .bottom) { Color.clear.mfpSnackbar(snackbar).padding(.bottom, 88) }
+        // Sem mensagem, a camada do snackbar não pode tomar os toques do rodapé.
+        .overlay(alignment: .bottom) { Color.clear.mfpSnackbar(snackbar).padding(.bottom, 88).allowsHitTesting(snackbar.current != nil) }
         .mfpDialog(isPresented: Binding(get: { model.sheet != nil }, set: { if !$0 { model.sheet = nil } })) { LiveLayer { sheets } }
         .mfpDialog(isPresented: Binding(get: { model.isForgotten && !model.resumeHandled }, set: { if !$0 { model.resumeHandled = true } })) { resumeDialog }
         .task {
@@ -160,7 +161,7 @@ public struct SessionView: View {
         let steps: [(MfpStepProgress.Step, String)] = s.exercises.enumerated().map { i, e in
             let name = e.exercise.name(Fmt.language)
             if i == s.currentIndex { return (.current, T.sessionStepItemCurrent(i + 1, total, name)) }
-            if e.skipped { return (.skipped, T.sessionStepItem(i + 1, total, name)) }
+            if e.skipped { return (.skipped, T.sessionStepItemSkipped(i + 1, total, name)) }
             if e.isComplete { return (.done, T.sessionStepItemDone(i + 1, total, name)) }
             if e.isPartial { return (.partial, "\(T.sessionStepItem(i + 1, total, name)) (\(T.sessionStepPartial(e.doneCount, e.sets.count)))") }
             return (.pending, T.sessionStepItem(i + 1, total, name))
@@ -171,10 +172,14 @@ public struct SessionView: View {
             label = T.healthJoinDot(label, T.sessionSkipped(skipped.exercise.name(Fmt.language)))
         }
         let nav = MfpStepProgress.Nav(previous: T.sessionPreviousExercise,
-                                      next: model.isLastExercise ? T.summaryTitlePending : T.sessionNextExercise,
+                                      next: model.isLastExercise ? T.sessionSummaryPage : T.sessionNextExercise,
                                       onPrevious: model.canGoPrevious ? { model.goPrevious() } : nil, onNext: { model.goNext() })
         // Um grupo com nome: os segmentos, as setas e o rótulo continuam lidos um a um (o rótulo sozinho os apagava).
-        return MfpStepProgress(steps: steps, label: label, nav: nav) { model.go(to: $0) }
+        // O último segmento é a última página, o resumo (RF-SAU-EXECUCAO-007 C05).
+        let summary = MfpStepProgress.Summary(label: T.sessionSummaryPage, current: false, enabled: s.exercises.contains { $0.doneCount > 0 })
+        return MfpStepProgress(steps: steps, label: label, nav: nav, summary: summary) { i in
+            if i == s.exercises.count { model.finish() } else { model.go(to: i) }
+        }
             .accessibilityElement(children: .contain).accessibilityLabel(T.sessionExercises)
     }
 
