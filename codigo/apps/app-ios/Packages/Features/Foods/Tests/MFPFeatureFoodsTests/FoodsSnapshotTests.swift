@@ -337,9 +337,11 @@ import UIKit
     private let arroz = "alimento-arroz-branco-cozido"
     private let paoDeQueijo = "alimento-pao-de-queijo-da-vo"
 
-    private func lista(_ id: String, _ w: FoodsWorld) async throws {
+    private func lista(_ id: String, _ w: FoodsWorld, notice: FoodsNotice? = nil) async throws {
         let m = await w.list()
+        let mostrar = aviso(notice)
         try await Captura.gravar(id, moldura: .destino, secao: 3) {
+            let _ = mostrar()
             FoodsListView(model: m, sectionNav: Captura.abas(3), snackbar: snackbar, onOpen: { _ in }, onCreate: {})
         }
     }
@@ -361,8 +363,9 @@ import UIKit
     func alimentosAdicionado() async throws {
         let w = FoodsWorld()
         let m = await w.detail(arroz)
-        _ = await m.addToFamily()
-        try await detalhe("alimentos-adicionado", m, notice: w.changes.take())
+        // "Adicionar ao catálogo da família" goes back to the list, where the food now shows (prototype `adicionado`).
+        #expect(await m.addToFamily())
+        try await lista("alimentos-adicionado", w, notice: w.changes.take())
     }
 
     @Test("[RF-ALI-ALIMENTO-003] alimentos-detalhe-familia")
@@ -379,7 +382,7 @@ import UIKit
     func alimentosCriar() async throws {
         let m = await FoodsWorld().form()
         m.edit {
-            $0.name = "Bolo de fubá da tia"; $0.kcal = "340"; $0.carbsG = "52"; $0.proteinG = "5"; $0.fatG = "12"
+            $0.name = "Bolo de fubá da tia"; $0.category = "bread-and-bakery"; $0.kcal = "340"; $0.carbsG = "52"; $0.proteinG = "5"; $0.fatG = "12"
         }
         try await gravar("alimentos-criar", secao: 3) { FoodFormView(model: m, onBack: {}) }
     }
@@ -397,7 +400,7 @@ import UIKit
     @Test("[RF-ALI-ALIMENTO-010] alimentos-medidas")
     func alimentosMedidas() async throws {
         let m = await FoodsWorld().family(paoDeQueijo)
-        m.kind = "custom"
+        m.kind = "serving"
         m.equals = "120"
         m.name = "1 porção da festa"
         try await gravar("alimentos-medidas", secao: 3) { FoodMeasuresView(model: m, snackbar: snackbar, onBack: {}) }

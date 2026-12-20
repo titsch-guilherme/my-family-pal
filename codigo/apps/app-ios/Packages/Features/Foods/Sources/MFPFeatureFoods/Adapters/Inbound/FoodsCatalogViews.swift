@@ -129,7 +129,7 @@ struct FoodDetailView: View {
 
     var body: some View {
         let c = model.content
-        FoodsPage(title: c?.food.name ?? T.foodsTitle, onBack: onBack,
+        FoodsPage(title: c?.food.name ?? T.foodsTitle, large: true, onBack: onBack,
                   onMore: c.map { $0.family && $0.canEdit } == true ? { model.clearError(); model.sheet = true } : nil, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading()
@@ -150,12 +150,15 @@ struct FoodDetailView: View {
 
     private func actions(_ c: FoodDetailModel.Content) -> some View {
         MfpContainedSheet(c.food.name, closeLabel: T.commonClose, onDismiss: { model.sheet = false }) {
-            VStack(spacing: 0) {
-                MfpSheetRow(glyph: FoodGlyph.edit, title: T.nutritionEdit) { model.sheet = false; onNavigate(.edit(c.food.foodId)) }
-                MfpSheetRow(glyph: FoodGlyph.measure, title: T.foodsMeasures) { model.sheet = false; onNavigate(.measures(c.food.foodId)) }
-                MfpSheetRow(glyph: FoodGlyph.leaf, title: T.foodsAllergensAndDiets) { model.sheet = false; onNavigate(.allergens(c.food.foodId)) }
-                MfpSheetRow(glyph: FoodGlyph.trash, title: T.nutritionDelete, danger: true) { model.sheet = false; model.clearError(); model.confirmDelete = true }
+            // The prototype's sheet is an `mfp-list` of interactive items: bordered cards, 8 pt apart, 20 pt from the edges.
+            VStack(spacing: MfpSpace.s2) {
+                ActionCard(glyph: FoodGlyph.edit, title: T.nutritionEdit) { model.sheet = false; onNavigate(.edit(c.food.foodId)) }
+                ActionCard(glyph: FoodGlyph.measure, title: T.foodsMeasures) { model.sheet = false; onNavigate(.measures(c.food.foodId)) }
+                ActionCard(glyph: FoodGlyph.leaf, title: T.foodsAllergensAndDiets) { model.sheet = false; onNavigate(.allergens(c.food.foodId)) }
+                ActionCard(glyph: FoodGlyph.trash, title: T.nutritionDelete, danger: true) { model.sheet = false; model.clearError(); model.confirmDelete = true }
             }
+            .padding(.horizontal, MfpSpace.s5)
+            .padding(.bottom, MfpSpace.s4)
         }
     }
 
@@ -315,8 +318,9 @@ struct FoodFormView: View {
     @State private var picking = false
     private static let formNutrients = ["fiber", "sugars", "sodium"]
 
+    @Environment(\.horizontalSizeClass) private var sizeClass
     var body: some View {
-        FoodsPage(title: model.foodId != nil ? T.foodsEditFood : T.foodsCreateFood, onBack: onBack, maxWidth: 560, spacing: 20) {
+        FoodsPage(title: model.foodId != nil ? T.foodsEditFood : T.foodsCreateFood, large: true, onBack: onBack, maxWidth: 560, spacing: MfpSpace.s3) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError()
@@ -372,7 +376,7 @@ struct FoodFormView: View {
             macros(errors)
             if let preview = storedPreview(f, unit) { Note(preview) }
         } else {
-            PickerField(label: T.foodsCategory, value: f.category, options: categoryOptions) { picking = true }
+            PickerField(label: T.foodsCategory, value: f.category, options: categoryOptions, chevron: false) { picking = true }
             basis(c)
             if !c.editing {
                 MfpSegmentedControl(T.foodsUnitLabel, options: [T.foodsSolid, T.foodsLiquid], selected: f.liquid ? 1 : 0) { i in model.edit { $0.liquid = i == 1 } }
@@ -417,11 +421,17 @@ struct FoodFormView: View {
                  optionalLabel: T.nutritionOptional, kind: .decimal, unit: Fmt.nutrientUnit(id))
     }
 
-    /// Two fields side by side (mfp-nutri-fields: 2 columns, gap 12).
-    private func pair<A: View, B: View>(@ViewBuilder _ first: () -> A, @ViewBuilder second: () -> B) -> some View {
-        HStack(alignment: .top, spacing: MfpSpace.s3) {
-            first().frame(maxWidth: .infinity)
-            second().frame(maxWidth: .infinity)
+    /// Two fields side by side on regular widths, one under the other on the phone (prototype `.sx-fields`: 2 columns from
+    /// 600 pt, gap 12; 16 pt between rows).
+    @ViewBuilder private func pair<A: View, B: View>(@ViewBuilder _ first: () -> A, @ViewBuilder second: () -> B) -> some View {
+        if sizeClass == .regular {
+            HStack(alignment: .top, spacing: MfpSpace.s3) {
+                first().frame(maxWidth: .infinity)
+                second().frame(maxWidth: .infinity)
+            }
+        } else {
+            first()
+            second()
         }
     }
 
@@ -448,7 +458,7 @@ struct FoodMeasuresView: View {
     @State private var picking = false
 
     var body: some View {
-        FoodsPage(title: T.foodsMeasures, onBack: onBack, maxWidth: 560, snackbar: snackbar) {
+        FoodsPage(title: T.foodsMeasures, large: true, onBack: onBack, maxWidth: 560, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError()
@@ -477,7 +487,7 @@ struct FoodMeasuresView: View {
         let unit = Fmt.unit(food.liquid)
         Note(T.foodsMeasuresOf(food.name))
         if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
-        VStack(spacing: 4) {
+        VStack(spacing: MfpSpace.s2) {
             ForEach(food.measures, id: \.measureId) { m in
                 MfpListItem(T.foodsMeasureLine("1", Fmt.measureName(m)), meta: Fmt.amount(m.baseAmount, unit))
             }
@@ -487,7 +497,8 @@ struct FoodMeasuresView: View {
         Panel {
             PanelHeading(T.foodsNewMeasure)
             HStack(alignment: .top, spacing: MfpSpace.s3) {
-                PickerField(label: T.nutritionMeasure, value: model.kind, options: kindOptions) { picking = true }.frame(maxWidth: .infinity)
+                // 120 pt and the amount beside it (prototype `.sx-qty`).
+                PickerField(label: T.nutritionMeasure, value: model.kind, options: kindOptions, chevron: false) { picking = true }.frame(width: 120)
                 MfpField(T.foodsEqualsTo, text: $model.equals, error: model.submitted && model.amountInvalid ? T.foodsErrorPositive : nil, kind: .decimal, unit: unit)
                     .focused($focus, equals: .amount).frame(maxWidth: .infinity)
             }
@@ -504,7 +515,7 @@ struct FoodAllergensView: View {
     let onBack: () -> Void
 
     var body: some View {
-        FoodsPage(title: T.foodsAllergensAndDiets, onBack: onBack, maxWidth: 560) {
+        FoodsPage(title: T.foodsAllergensAndDiets, large: true, onBack: onBack, maxWidth: 560) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError()
@@ -521,14 +532,15 @@ struct FoodAllergensView: View {
         Note(T.foodsAllergensHint(food.name))
         if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         GroupHeading(T.foodsContainsHeading)
-        VStack(alignment: .leading, spacing: 4) {
+        // 55 pt from row to row, as the prototype's 48 pt checkboxes with 8 pt between them.
+        VStack(alignment: .leading, spacing: 11) {
             ForEach(FamilyFoodModel.allergenIds, id: \.self) { id in
                 MfpCheckbox(Fmt.allergenName(id), isOn: Binding(get: { model.allergens.contains(id) },
                                                                  set: { on in if on { model.allergens.insert(id) } else { model.allergens.remove(id) } }))
             }
         }
         GroupHeading(T.foodsFitsDiets)
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 11) {
             ForEach(NutritionNames.diets, id: \.id) { d in
                 let conflict = FamilyFoodModel.conflictingAllergens(d.id, model.allergens)
                 MfpCheckbox(Fmt.dietName(d.id), isOn: Binding(get: { model.fits.contains(d.id) && conflict.isEmpty },
@@ -537,5 +549,31 @@ struct FoodAllergensView: View {
                     .disabled(!conflict.isEmpty)
             }
         }
+    }
+}
+
+/// An `mfp-list-item--interactive` with a leading icon: the same card as `MfpListItem`, with the title in the danger
+/// color for "Excluir" (the prototype colors the whole item).
+struct ActionCard: View {
+    let glyph: String
+    let title: String
+    var danger = false
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: MfpSpace.s3) {
+                MfpStrokeIcon(glyph, size: 22, lineWidth: 2)
+                Text(title).font(MfpFont.sans(16, .body, .bold)).lineLimit(1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary)
+            .padding(.horizontal, 15).padding(.vertical, 11)
+            .frame(minHeight: 64)
+            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+            .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault, lineWidth: 1) }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
     }
 }
