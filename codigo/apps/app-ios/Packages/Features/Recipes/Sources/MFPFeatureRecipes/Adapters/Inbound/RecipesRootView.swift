@@ -21,12 +21,13 @@ public struct RecipesRootView: View {
     /// - Parameters:
     ///   - onLog: "Registrar no diário" with the recipe (nil hides it).
     ///   - onCreateFood: "Cadastrar alimento" while choosing an ingredient (nil hides it).
+    ///   - meal: the meal group the list opens on (`breakfast`, `lunchAndDinner`, `snacks`; the menu guide).
     public init(useCases: RecipesUseCases, changes: RecipesChanges, flow: RecipesFlow = RecipesFlow(), sectionNav: AnyView? = nil,
-                onLog: ((String) -> Void)? = nil, onCreateFood: (() -> Void)? = nil, initial: [RecipesScreen] = [],
+                onLog: ((String) -> Void)? = nil, onCreateFood: (() -> Void)? = nil, initial: [RecipesScreen] = [], meal: String? = nil,
                 onDepthChange: @escaping (Bool) -> Void = { _ in }) {
         self.useCases = useCases; self.changes = changes; self.flow = flow; self.sectionNav = sectionNav
         self.onLog = onLog; self.onCreateFood = onCreateFood; self.initial = initial; self.onDepthChange = onDepthChange
-        _list = State(initialValue: RecipesListModel(useCases: useCases, changes: changes))
+        _list = State(initialValue: RecipesListModel(useCases: useCases, changes: changes, meal: meal))
     }
 
     public var body: some View {

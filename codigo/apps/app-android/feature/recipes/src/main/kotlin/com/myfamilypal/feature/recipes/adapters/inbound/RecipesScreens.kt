@@ -67,7 +67,8 @@ private val CHIPS = listOf(MealGroup.LunchAndDinner, MealGroup.Breakfast, MealGr
 
 /** Receitas (RF-ALI-RECEITA-001; RF-ALI-RESTRICAO-005 C02): prototype Receitas, states `lista` and `vazio`. */
 @Composable
-fun RecipesRoute(viewModel: RecipesListViewModel = hiltViewModel()) {
+fun RecipesRoute(viewModel: RecipesListViewModel = hiltViewModel(), meal: String? = null) {
+    LaunchedEffect(meal) { viewModel.openOn(meal) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)

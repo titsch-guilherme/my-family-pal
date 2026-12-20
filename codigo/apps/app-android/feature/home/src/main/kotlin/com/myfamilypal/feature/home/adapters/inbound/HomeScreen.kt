@@ -212,7 +212,7 @@ private fun stepRoute(step: FirstStep): MfpRoute = when (step) {
 private fun shortcutLabel(s: ShortcutOption): Int = when (s.section) {
     MfpRoute.Menu -> R.string.nav_menu_section
     is MfpRoute.Diary -> R.string.nav_diary
-    MfpRoute.Recipes -> R.string.home_recipes
+    is MfpRoute.Recipes -> R.string.home_recipes
     MfpRoute.Foods -> R.string.home_foods
     MfpRoute.Workouts -> R.string.nav_workouts_section
     MfpRoute.Goals -> R.string.home_goals

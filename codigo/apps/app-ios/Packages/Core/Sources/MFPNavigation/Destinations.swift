@@ -15,10 +15,10 @@ extension Tab {
     /// The bar shows at most five items (RN-APP-NAV-002).
     public static let maxBarItems = 5
 
-    /// Sections, in selector order (empty: the destination is a single screen). APP-P-03 for Food.
+    /// Sections, in selector order (empty: the destination is a single screen). APP-P-03 for Food; Diary first (DEC-526).
     public var sections: [Route] {
         switch self {
-        case .nutrition: [.menu, .diary, .recipes, .foods]
+        case .nutrition: [.diary, .menu, .recipes, .foods]
         case .health: [.workouts, .goals, .measurements]
         default: []
         }
@@ -28,7 +28,7 @@ extension Tab {
     public var root: Route {
         switch self {
         case .home: .home
-        case .nutrition: .menu
+        case .nutrition: .diary
         case .health: .workouts
         case .assistant: .assistant
         case .family: .family
@@ -39,7 +39,7 @@ extension Tab {
     public static func of(_ route: Route) -> Tab? {
         switch route {
         case .home: .home
-        case .menu, .diary, .recipes, .foods, .diaryLogRecipe, .foodCreate, .recipeCreate, .memberTargets: .nutrition
+        case .menu, .diary, .recipes, .foods, .diaryLogRecipe, .foodCreate, .recipeCreate, .recipesOfGroup, .memberTargets: .nutrition
         case .workouts, .goals, .measurements: .health
         case .assistant: .assistant
         case .family, .familyAdd, .familyMember, .account, .navigationSettings,
