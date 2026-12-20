@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/ChooseWorkoutPlan.v1.json",
+  "title": "ChooseWorkoutPlan",
+  "description": "Escolhe um plano guardado como o plano ativo do membro: o próprio volta a ser o ativo, com os mesmos treinos e o histórico; o de outro membro vira uma cópia independente (RN-SAU-TREINO-016). O plano que estava ativo vai para os guardados (RF-SAU-TREINO-018).",
+  "x-contract": {
+    "id": "CMD-ChooseWorkoutPlan",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/ChooseWorkoutPlan",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "events": [
+      "EVT-WorkoutPlanSet",
+      "EVT-WorkoutCreated",
+      "EVT-WorkoutCopied"
+    ],
+    "aggregateId": "planId",
+    "requirements": [
+      "RF-SAU-TREINO-018"
+    ]
+  },
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "planId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Plano ativo do membro depois da escolha: o próprio ou a cópia."
+      },
+      "copied": {
+        "type": "boolean",
+        "description": "`true` quando o plano era de outro membro e foi copiado."
+      }
+    },
+    "required": [
+      "planId",
+      "copied"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "choose_workout_plan",
+    "confirmation": "simple",
+    "description": "Escolhe um plano guardado como o plano ativo do membro: o próprio volta a ser o ativo, com os mesmos treinos e o histórico; o de outro membro vira uma cópia independente (RN-SAU-TREINO-016). O plano que estava ativo vai para os guardados (RF-SAU-TREINO-018)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro que passa a seguir o plano (ULID)."
+    },
+    "planId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Plano guardado escolhido (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "planId"
+  ]
+}

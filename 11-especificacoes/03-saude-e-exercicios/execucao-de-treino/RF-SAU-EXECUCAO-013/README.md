@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXECUCAO-013
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: []
-atualizado: 2026-12-19
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-EXECUCAO-013 — Carga na unidade do usuário

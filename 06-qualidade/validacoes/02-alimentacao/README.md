@@ -3,7 +3,7 @@ id: VAL-MOD-ALI
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-19
+atualizado: 2026-12-20
 ---
 
 # Validações — 02-alimentacao
@@ -77,7 +77,7 @@ Registros: 72 de 77 RFs; a revalidar: 0.
 | RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | em andamento | 24/24 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-DIARIO-003.md](diario-alimentar/RF-ALI-DIARIO-003.md) |
 | RF-ALI-DIARIO-004 | Registrar pelo leitor de código de barras | em andamento | 20/20 | E3 2026-12-18 `7f3eb48` Local (Vitest): passou | [RF-ALI-DIARIO-004.md](diario-alimentar/RF-ALI-DIARIO-004.md) |
 | RF-ALI-DIARIO-005 | Registrar uma receita da família | em andamento | 12/12 | E2 2026-12-13 `d1d4c9c` Local (Vitest): passou | [RF-ALI-DIARIO-005.md](diario-alimentar/RF-ALI-DIARIO-005.md) |
-| RF-ALI-DIARIO-006 | Registrar a refeição planejada no cardápio ("Comi o planejado") | em andamento | 16/17 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-DIARIO-006.md](diario-alimentar/RF-ALI-DIARIO-006.md) |
+| RF-ALI-DIARIO-006 | Registrar a refeição planejada no cardápio ("Comi o planejado") | em andamento | 18/19 | E4 2026-12-20 `3e81083` Local (Vitest): passou | [RF-ALI-DIARIO-006.md](diario-alimentar/RF-ALI-DIARIO-006.md) |
 | RF-ALI-DIARIO-007 | Registrar calorias rápidas | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-DIARIO-007.md](diario-alimentar/RF-ALI-DIARIO-007.md) |
 | RF-ALI-DIARIO-008 | Editar e remover um registro | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-DIARIO-008.md](diario-alimentar/RF-ALI-DIARIO-008.md) |
 | RF-ALI-DIARIO-009 | Favoritos e recentes | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-DIARIO-009.md](diario-alimentar/RF-ALI-DIARIO-009.md) |

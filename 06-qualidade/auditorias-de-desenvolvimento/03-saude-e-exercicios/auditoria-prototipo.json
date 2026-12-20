@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "8a4c76c75",
-  "gerado_em": "2026-12-20T04:34:46",
+  "sha": "2124ba3ed",
+  "gerado_em": "2026-12-20T06:40:37",
   "tamanhos": [
     "compact",
     "medium",
@@ -59,12 +59,32 @@
       "aceitos": [],
       "textos_fora": [
         {
-          "texto": "Filtros",
-          "estado": "lista"
+          "texto": "Início",
+          "estado": "ingles"
+        },
+        {
+          "texto": "Alimentação",
+          "estado": "ingles"
+        },
+        {
+          "texto": "Saúde",
+          "estado": "ingles"
+        },
+        {
+          "texto": "Assistente",
+          "estado": "ingles"
+        },
+        {
+          "texto": "Família",
+          "estado": "ingles"
         },
         {
           "texto": "Filters",
           "estado": "ingles"
+        },
+        {
+          "texto": "Filtros",
+          "estado": "lista"
         },
         {
           "texto": "Limpar",
@@ -76,9 +96,9 @@
         }
       ],
       "textos": {
-        "catalogo": 272,
+        "catalogo": 267,
         "dado": 10,
-        "fora": 4
+        "fora": 9
       },
       "bloqueios": 0
     },
@@ -290,9 +310,9 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 1284,
+      "catalogo": 1279,
       "dado": 49,
-      "fora": 6
+      "fora": 11
     }
   }
 }

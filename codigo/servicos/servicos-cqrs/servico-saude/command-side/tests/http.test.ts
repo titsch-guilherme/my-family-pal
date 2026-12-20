@@ -86,6 +86,7 @@ describe('commands de saúde (HTTP)', () => {
       .map((c) => c.title)
       .sort();
     expect(declared).toEqual([
+      'ChooseWorkoutPlan',
       'CopyWorkout',
       'CreateCustomExercise',
       'CreateGoal',

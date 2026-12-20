@@ -296,8 +296,8 @@ Cenário: Seções na gaveta
 
 Cenário: Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)
   Dado que o membro toca em Alimentação
-  Então a tela raiz mostra o seletor de seção "Cardápio · Diário · Receitas · Alimentos"
-  E abre em Cardápio
+  Então a tela raiz mostra o seletor de seção "Diário · Cardápio · Receitas · Alimentos"
+  E abre em Diário
 
 Cenário: Voltar do Android leva à seção anterior
   Dado que o membro abriu Saúde em Treinos, trocou para Objetivos e depois para Medidas
@@ -379,7 +379,7 @@ Cenário: O conteúdo segue as permissões do módulo
 Cenário: Endereço de cada destino (decidido em 2026-12-10, APP-P-04)
   Dado que o membro está no web-app
   Quando ele toca em Início, Alimentação, Saúde, Assistente ou Família
-  Então o endereço passa a ser /app/home, /app/menu, /app/workouts, /app/assistant ou /app/family, respectivamente
+  Então o endereço passa a ser /app/home, /app/diary, /app/workouts, /app/assistant ou /app/family, respectivamente
 
 Cenário: Recarregar mantém o lugar
   Dado que o membro está em https://{domínio do ambiente}/app/goals

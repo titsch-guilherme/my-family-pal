@@ -1,11 +1,18 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { quantityStep, swapQuantity } from '../src/domain/diary.ts';
 import { meal, renderFoods } from './harness.tsx';
 
 afterEach(cleanup);
 
-const plannedEntries = (h: Awaited<ReturnType<typeof renderFoods>>, memberId: string) => h.state.diary.entries.filter((e) => e.memberId === memberId && e.date === '2026-12-12' && e.kind === 'planned' && e.meal === 'dinner');
+const plannedEntries = (h: Awaited<ReturnType<typeof renderFoods>>, memberId: string) => h.state.diary.entries.filter((e) => e.memberId === memberId && e.date === '2026-12-12' && e.fromMenu && e.meal === 'dinner');
+
+/** "Comi o planejado" opens the sheet "Registrar jantar" (DEC-526). */
+const openSheet = async () => {
+  fireEvent.click(within(await meal('Jantar')).getByRole('button', { name: 'Comi o planejado' }));
+  return screen.findByRole('dialog', { name: 'Registrar jantar' });
+};
 
 describe('RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi o planejado")', () => {
   it('[RF-ALI-DIARIO-006] C01 Comi o planejado: o jantar ganha a receita com a porção do cardápio e a marca "do cardápio"', async () => {
@@ -13,7 +20,12 @@ describe('RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi
     const dinner = await meal('Jantar');
     expect(within(dinner).getByText('Omelete de legumes')).toBeTruthy();
     expect(dinner.textContent).toContain('No cardápio: Omelete de legumes · 1,25 porção');
-    fireEvent.click(within(dinner).getByRole('button', { name: 'Comi o planejado' }));
+    const sheet = await openSheet();
+    // Each item of the planned meal, checked, with the member's portion.
+    expect((within(sheet).getByRole('checkbox', { name: /Omelete de legumes/ }) as HTMLInputElement).checked).toBe(true);
+    expect(sheet.textContent).toContain('Do cardápio · 513 kcal');
+    expect((within(sheet).getByLabelText('Quantidade') as HTMLInputElement).value).toBe('1,25');
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar tudo' }));
     expect(await screen.findByText('Jantar registrado: Omelete de legumes, 1,25 porção.')).toBeTruthy();
     expect(h.calls.logPlannedMeal).toHaveBeenCalledWith(expect.any(String), { memberId: 'guilherme', date: '2026-12-12', meal: 'dinner' });
     await waitFor(async () => expect(within(await meal('Jantar')).queryByRole('button', { name: 'Comi o planejado' })).toBeNull());
@@ -22,16 +34,27 @@ describe('RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi
     expect(plannedEntries(h, 'guilherme')).toHaveLength(1);
   });
 
-  it('[RF-ALI-DIARIO-006] C02 Comi diferente: mudar a porção para 1 mantém a marca "do cardápio"', async () => {
+  it('[RF-ALI-DIARIO-006] C02 Comi diferente: mudar a porção para 1 na folha registra 1 porção "do cardápio"', async () => {
     const h = await renderFoods('/diary');
-    fireEvent.click(within(await meal('Jantar')).getByRole('button', { name: 'Comi o planejado' }));
-    await screen.findByText(/^Jantar registrado/);
-    const entry = plannedEntries(h, 'guilherme')[0]!;
-    await h.gateway.updateDiaryEntry('familia-exemplo', entry.entryId, { quantity: 1 });
-    const updated = plannedEntries(h, 'guilherme')[0]!;
-    expect(updated.quantity).toBe(1);
-    expect(updated.kind).toBe('planned');
-    expect(updated.values.kcal).toBe(410);
+    const sheet = await openSheet();
+    fireEvent.change(within(sheet).getByLabelText('Quantidade'), { target: { value: '1' } });
+    expect(sheet.textContent).toContain('Do cardápio · 410 kcal');
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar tudo' }));
+    expect(await screen.findByText('Jantar registrado: Omelete de legumes, 1 porção.')).toBeTruthy();
+    expect(h.calls.logPlannedMeal).toHaveBeenCalledWith(expect.any(String), { memberId: 'guilherme', date: '2026-12-12', meal: 'dinner', servings: 1 });
+    expect(plannedEntries(h, 'guilherme')[0]).toMatchObject({ quantity: 1, kind: 'planned', values: { kcal: 410 } });
+  });
+
+  it('[RF-ALI-DIARIO-006] C02 Comi diferente: desmarcar o único item não registra nada', async () => {
+    const h = await renderFoods('/diary');
+    const sheet = await openSheet();
+    fireEvent.click(within(sheet).getByRole('checkbox', { name: /Omelete de legumes/ }));
+    expect((within(sheet).getByRole('button', { name: 'Registrar tudo' }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(within(sheet).getByRole('checkbox', { name: /Omelete de legumes/ }));
+    fireEvent.change(within(sheet).getByLabelText('Quantidade'), { target: { value: '1,1' } });
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar tudo' }));
+    expect(await within(sheet).findByText('Informe de 0,25 a 3 porções, de 0,25 em 0,25.')).toBeTruthy();
+    expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();
   });
 
   it('[RF-ALI-DIARIO-006] C03 Sem cardápio para a refeição: o almoço não mostra "Comi o planejado"', async () => {
@@ -43,9 +66,48 @@ describe('RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi
 
   it('[RF-ALI-DIARIO-006] C04 Membro sem meta: o registro usa 1 porção', async () => {
     const h = await renderFoods('/diary?member=lia');
-    const dinner = await meal('Jantar');
-    fireEvent.click(within(dinner).getByRole('button', { name: 'Comi o planejado' }));
+    const sheet = await openSheet();
+    expect((within(sheet).getByLabelText('Quantidade') as HTMLInputElement).value).toBe('1');
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar tudo' }));
     expect(await screen.findByText('Jantar registrado: Omelete de legumes, 1 porção.')).toBeTruthy();
     expect(plannedEntries(h, 'lia')[0]!.quantity).toBe(1);
+  });
+
+  it('[RF-ALI-DIARIO-006] C05 Trocar um item: a quantidade sugerida mantém as calorias (RN-ALI-DIARIO-020)', () => {
+    // The scenario's numbers: the salad's 350 kcal in rice at 115 kcal per escumadeira -> 3 escumadeiras.
+    expect(swapQuantity(350, 115, quantityStep('medida-escumadeira'), 1)).toBe(3);
+    // Grams and milliliters go in steps of 5; servings and units in steps of 0.25.
+    expect(swapQuantity(350, 1.28, quantityStep('gram'), 100)).toBe(275);
+    expect(swapQuantity(512.5, 410, quantityStep('serving'), 1)).toBe(1.25);
+    // Never below one step; without calories, the new item's default quantity.
+    expect(swapQuantity(10, 410, 0.25, 1)).toBe(0.25);
+    expect(swapQuantity(0, 115, 0.25, 1)).toBe(1);
+    expect(swapQuantity(350, 0, 5, 100)).toBe(100);
+  });
+
+  it('[RF-ALI-DIARIO-006] C05 Trocar um item: o arroz entra no lugar da omelete com 4,5 escumadeiras e a marca "do cardápio"', async () => {
+    const h = await renderFoods('/diary');
+    const sheet = await openSheet();
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Trocar Omelete de legumes' }));
+    const search = await screen.findByRole('dialog', { name: 'Trocar Omelete de legumes' });
+    fireEvent.change(within(search).getByRole('searchbox'), { target: { value: 'arroz' } });
+    fireEvent.click(await within(search).findByRole('button', { name: /^Arroz branco cozido/ }));
+    const swapped = await screen.findByRole('dialog', { name: 'Registrar jantar' });
+    await waitFor(() => expect(swapped.textContent).toContain('No lugar de Omelete de legumes · 518 kcal'));
+    expect((within(swapped).getByLabelText('Quantidade') as HTMLInputElement).value).toBe('4,5');
+    expect(swapped.textContent).toContain('Quantidade sugerida para manter as calorias. Você pode mudar.');
+    fireEvent.change(within(swapped).getByLabelText('Quantidade'), { target: { value: '4' } });
+    fireEvent.click(within(swapped).getByRole('button', { name: 'Registrar tudo' }));
+    expect(await screen.findByText('Jantar registrado: Arroz branco cozido, 4 escumadeira.')).toBeTruthy();
+    expect(h.calls.logPlannedMeal).toHaveBeenCalledWith(expect.any(String), {
+      memberId: 'guilherme',
+      date: '2026-12-12',
+      meal: 'dinner',
+      replacement: { kind: 'food', foodId: 'alimento-arroz-branco-cozido', measureId: 'medida-escumadeira', quantity: 4 },
+    });
+    expect(plannedEntries(h, 'guilherme')).toEqual([expect.objectContaining({ kind: 'food', name: 'Arroz branco cozido', quantity: 4, fromMenu: true })]);
+    // Logged from the menu: the dinner no longer offers "Comi o planejado" and the item says "do cardápio".
+    await waitFor(async () => expect(within(await meal('Jantar')).queryByRole('button', { name: 'Comi o planejado' })).toBeNull());
+    expect((await meal('Jantar')).textContent).toContain('do cardápio');
   });
 });

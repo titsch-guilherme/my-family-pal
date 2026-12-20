@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-PROGRESSO-009
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso]
 afeta: []
-atualizado: 2026-12-19
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-PROGRESSO-009 — Peso e medidas na unidade do usuário

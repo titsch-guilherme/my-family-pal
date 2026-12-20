@@ -3,7 +3,7 @@ id: REV-SAU
 status: ativo
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-19
+atualizado: 2026-12-20
 ---
 
 # Revisões — 03-saude-e-exercicios (`03-saude-e-exercicios`)
@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-19T23:34:43. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-20T01:40:35. Não edite à mão._
 
-## Prontidão atual (2026-12-19)
+## Prontidão atual (2026-12-20)
 
-**11 de 56 RFs prontos para desenvolvimento (19.6%)**; 13 artefatos bloqueando.
+**11 de 56 RFs prontos para desenvolvimento (19.6%)**; 11 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -42,12 +42,13 @@ Principais bloqueios:
 - RF-SAU-EXECUCAO-015: linha na matriz de rastreabilidade — ausente (1 RF)
 - RF-SAU-EXERCICIO-007: linha na matriz de rastreabilidade — ausente (1 RF)
 - RF-SAU-PROGRESSO-009: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-SAU-TREINO-017: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-SAU-TREINO-019: linha na matriz de rastreabilidade — ausente (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-20 | 11 / 56 | 19.6% | 11 | [2026-12-20-auditoria.html](auditorias/2026-12-20-auditoria.html) |
 | 2026-12-19 | 11 / 56 | 19.6% | 13 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
 | 2026-12-13 | 47 / 47 | 100.0% | 0 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-12 | 47 / 47 | 100.0% | 0 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |

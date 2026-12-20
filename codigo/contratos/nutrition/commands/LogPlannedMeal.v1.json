@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/nutrition/commands/LogPlannedMeal.v1.json",
   "title": "LogPlannedMeal",
-  "description": "\"Comi o planejado\": registra a refeição do cardápio com a porção do membro.",
+  "description": "\"Comi o planejado\": registra a refeição do cardápio com a porção do membro, ou o item que o membro pôs no lugar.",
   "x-contract": {
     "id": "CMD-LogPlannedMeal",
     "service": "nutrition",
@@ -77,6 +77,49 @@
       "maximum": 3,
       "multipleOf": 0.25,
       "minimum": 0.25
+    },
+    "replacement": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Trocar o item (RN-ALI-DIARIO-020): registra este alimento ou receita no lugar do planejado, com a ligação com a refeição do cardápio. `servings` não vale com ele.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "food",
+            "recipe"
+          ]
+        },
+        "foodId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+        },
+        "recipeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "measureId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Medida: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou id de uma medida própria do alimento."
+        },
+        "quantity": {
+          "type": "number",
+          "maximum": 10000,
+          "multipleOf": 0.01,
+          "exclusiveMinimum": 0,
+          "description": "Quantidade na medida escolhida (positiva, até duas casas); porções numa receita."
+        }
+      },
+      "required": [
+        "kind",
+        "quantity"
+      ]
     }
   },
   "required": [

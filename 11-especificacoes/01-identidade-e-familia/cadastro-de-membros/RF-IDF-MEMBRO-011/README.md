@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-MEMBRO-011
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-19
+atualizado: 2026-12-20
 ---
 
 # RF-IDF-MEMBRO-011 — Idioma do app escolhido pelo usuário

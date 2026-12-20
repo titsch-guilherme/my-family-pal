@@ -138,7 +138,33 @@ data class PreferencesUpdate(
     )
 }
 
-/** Where a member's unsent changes wait on the device (one entry per member; `null` clears it). */
+/**
+ * What of [this] the service's read does not show yet: each field (and notice) newer than in [remote]; `null` when the
+ * read shows all of it.
+ */
+internal fun PreferencesUpdate.notYetRead(remote: MemberPreferences): PreferencesUpdate? {
+    fun <T> ahead(mine: Timed<T>?, theirs: Timed<T>?): Timed<T>? =
+        mine?.takeIf { theirs == null || millis(theirs.updatedAt) < millis(it.updatedAt) }
+    val left = notices.filter { n ->
+        val there = remote.dismissedNotices.firstOrNull { it.key == n.key }
+        if (n.dismissed) there == null || millis(there.dismissedAt) < millis(n.updatedAt)
+        else there != null && millis(there.dismissedAt) < millis(n.updatedAt)
+    }
+    val rest = PreferencesUpdate(
+        navigationOrder = ahead(navigationOrder, remote.navigationOrder),
+        homeShortcuts = ahead(homeShortcuts, remote.homeShortcuts),
+        firstStepsDismissed = ahead(firstStepsDismissed, remote.firstStepsDismissed),
+        language = ahead(language, remote.language),
+        units = ahead(units, remote.units),
+        notices = left,
+    )
+    return rest.takeIf { it != PreferencesUpdate() }
+}
+
+/**
+ * Where a member's unsent changes wait on the device (one entry per member; `null` clears it). The changes the service
+ * accepted and its read does not show yet use the entry [MemberPreferencesStore.sentEntry].
+ */
 interface PendingPreferencesStorage {
     fun read(member: String): String?
     fun write(member: String, value: String?)
@@ -210,6 +236,11 @@ class MemberPreferencesStore(
     private val mutex = Mutex()
     private var backend: PreferencesBackend? = null
     private var queued: PreferencesUpdate? = null
+    /**
+     * Changes the service accepted and its read has not shown yet: the read model follows the command a moment later
+     * (CQRS), so opening the app right after would show the old order (RF-APP-NAV-010 C01). Kept on the device.
+     */
+    private var sent: PreferencesUpdate? = null
     /** One per session: the backend instance can be the same for every account, so a read compares this instead. */
     private var generation = 0L
     /** The signed-in member: their unsent changes wait on the device under this id. */
@@ -221,19 +252,26 @@ class MemberPreferencesStore(
      */
     suspend fun configure(backend: PreferencesBackend?, member: String? = null) {
         mutex.withLock {
-            if (backend == null) this.member?.let { storage?.write(it, null) }
+            if (backend == null) this.member?.let { storage?.write(it, null); storage?.write(sentEntry(it), null) }
             this.backend = backend
             this.member = member.takeIf { backend != null }
             generation++
-            queued = readPending()
-            _state.value = PreferencesState(preferences = queued?.let { MemberPreferences().apply(it) } ?: MemberPreferences(), pending = queued != null)
+            queued = read(this.member)
+            sent = read(this.member?.let(::sentEntry))
+            val accepted = sent?.let { MemberPreferences().apply(it) } ?: MemberPreferences()
+            _state.value = PreferencesState(preferences = queued?.let { accepted.apply(it) } ?: accepted, pending = queued != null)
         }
         refresh()
     }
 
-    private fun readPending(): PreferencesUpdate? {
-        val id = member ?: return null
+    private fun read(entry: String?): PreferencesUpdate? {
+        val id = entry ?: return null
         return storage?.read(id)?.let { runCatching { json.decodeFromString(PreferencesUpdate.serializer(), it) }.getOrNull() }
+    }
+
+    private fun persistSent() {
+        val id = member ?: return
+        runCatching { storage?.write(sentEntry(id), sent?.let { json.encodeToString(PreferencesUpdate.serializer(), it) }) }
     }
 
     /** Writes what this member still has to send (the update on its way and the queued one), or clears it. */
@@ -280,8 +318,11 @@ class MemberPreferencesStore(
         mutex.withLock {
             // Another session started while reading (A signs out and B signs in): A's preferences never reach B.
             if (generation != session) return
+            // What the service accepted stays until its read shows it.
+            sent?.let { sent = it.notYetRead(remote); persistSent() }
+            val accepted = sent
             _state.update { s ->
-                val merged = remote.apply(s.preferences.asUpdate())
+                val merged = remote.apply(s.preferences.asUpdate()).let { m -> accepted?.let { m.apply(it) } ?: m }
                 s.copy(preferences = queued?.let { merged.apply(it) } ?: merged, loaded = true)
             }
         }
@@ -297,21 +338,26 @@ class MemberPreferencesStore(
             while (true) {
                 val sending = queued ?: break
                 queued = null
-                val sent = runCatching { source.save(sending) }.isSuccess
-                if (!sent) {
+                val accepted = runCatching { source.save(sending) }.isSuccess
+                if (!accepted) {
                     queued = queued?.let { sending + it } ?: sending
                     persist(queued)
                     _state.update { it.copy(pending = true) }
                     return
                 }
+                sent = sent?.plus(sending) ?: sending
+                persistSent()
                 persist(queued)
             }
             _state.update { it.copy(pending = false) }
         }
     }
 
-    private companion object {
-        val json = Json { ignoreUnknownKeys = true }
+    companion object {
+        private val json = Json { ignoreUnknownKeys = true }
+
+        /** The storage entry of the accepted changes the service's read has not shown yet. */
+        fun sentEntry(member: String) = "sent.$member"
     }
 
     sealed interface Change<out T> {

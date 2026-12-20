@@ -268,6 +268,103 @@ export const setWorkoutPlan = (
   return plan;
 };
 
+/** The plan and the check that the actor manages its member. */
+const managedPlan = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, planId: string): Plan => {
+  const plan = work.get('PLAN', planId);
+  if (!plan) throw new NotFoundError('Plano não encontrado.', 'plan-not-found');
+  assertAccess(directory, actor, plan.memberId);
+  return plan;
+};
+
+const planNeedsAWorkout = (): DomainError =>
+  new DomainError('plan-needs-a-workout', 'O plano de treino precisa de ao menos um treino. Para deixar de seguir o plano, arquive-o.', 422);
+
+/**
+ * CMD-RemoveWorkoutFromPlan (RF-SAU-TREINO-017, RN-SAU-TREINO-018): the workout leaves the plan and becomes free, with
+ * its sessions. In a cycle the position leaves and the next ones are renumbered; the last position done follows the
+ * workout it pointed to (when it is the position taken out, it passes to the previous one). In a weekly plan the day
+ * becomes a rest day. Taking out the last workout is refused (the app offers to archive the plan).
+ */
+export const removeWorkoutFromPlan = (
+  work: Work,
+  directory: FamilyDirectory,
+  actor: DirectoryMember,
+  input: { readonly planId: string; readonly position?: number; readonly weekday?: string },
+): Plan => {
+  const plan = managedPlan(work, directory, actor, input.planId);
+  if (!plan.active) throw new DomainError('plan-not-active', 'Só o plano ativo tem treinos a tirar.', 409);
+  let next: Plan;
+  if (plan.model === 'cycle') {
+    const cycle = plan.cycle ?? [];
+    const at = input.position;
+    if (at === undefined || at >= cycle.length || cycle[at]?.workoutId === null) {
+      throw invalid('plan-position-invalid', 'Escolha um dia do ciclo que tenha treino.', '/position');
+    }
+    const rest = cycle.filter((_, i) => i !== at);
+    if (rest.every((p) => p.workoutId === null)) throw planNeedsAWorkout();
+    const last = plan.lastPosition;
+    const lastPosition =
+      last === null ? null : last > at ? last - 1 : last < at ? last : at === 0 ? rest.length - 1 : at - 1;
+    next = { ...plan, cycle: rest, lastPosition, updatedAt: work.now };
+  } else {
+    const days = plan.days ?? [];
+    const day = days.find((d) => d.weekday === input.weekday);
+    if (!day || day.workoutId === null) throw invalid('plan-weekday-invalid', 'Escolha um dia da semana que tenha treino.', '/weekday');
+    const rest = days.map((d) => (d.weekday === input.weekday ? { ...d, workoutId: null, time: null } : d));
+    if (rest.every((d) => d.workoutId === null)) throw planNeedsAWorkout();
+    next = { ...plan, days: rest, updatedAt: work.now };
+  }
+  work.put(next);
+  work.emit('WorkoutPlanSet', { planId: plan.id, memberId: plan.memberId, model: plan.model, deactivatedPlanId: null }, plan.memberId, plan.id);
+  return next;
+};
+
+/** CMD-ArchiveWorkoutPlan (RF-SAU-TREINO-018): the active plan goes to the saved plans; its workouts become free. */
+export const archiveWorkoutPlan = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, planId: string): Plan => {
+  const plan = managedPlan(work, directory, actor, planId);
+  if (!plan.active) throw new DomainError('plan-not-active', 'O plano já está guardado.', 409);
+  const archived: Plan = { ...plan, active: false, updatedAt: work.now };
+  work.put(archived);
+  work.emit('WorkoutPlanArchived', { planId, memberId: plan.memberId }, plan.memberId, planId);
+  return archived;
+};
+
+/** CMD-DeleteWorkoutPlan (RF-SAU-TREINO-018): only a saved plan; its workouts stay as free workouts, with the sessions. */
+export const deleteWorkoutPlan = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, planId: string) => {
+  const plan = managedPlan(work, directory, actor, planId);
+  if (plan.active) throw new DomainError('plan-active', 'Guarde o plano antes de excluí-lo.', 409);
+  work.remove('PLAN', planId);
+  work.emit('WorkoutPlanDeleted', { planId, memberId: plan.memberId }, plan.memberId, planId);
+  return { planId };
+};
+
+/**
+ * CMD-ChooseWorkoutPlan (RF-SAU-TREINO-018): a saved plan of the member becomes active again, with the same workouts
+ * and the history; a saved plan of someone else becomes an independent copy (RN-SAU-TREINO-016, CopyWorkout). Either
+ * way the plan that was active goes to the saved plans.
+ */
+export const chooseWorkoutPlan = (
+  work: Work,
+  directory: FamilyDirectory,
+  actor: DirectoryMember,
+  memberId: string,
+  planId: string,
+): { readonly planId: string; readonly copied: boolean } => {
+  assertAccess(directory, actor, memberId);
+  const plan = work.get('PLAN', planId);
+  if (!plan) throw new NotFoundError('Plano não encontrado.', 'plan-not-found');
+  if (plan.memberId !== memberId) {
+    const copy = copyWorkout(work, directory, actor, 'plan', planId, memberId);
+    return { planId: copy.planId as string, copied: true };
+  }
+  if (plan.active) return { planId, copied: false };
+  const previous = work.all('PLAN', memberId).find((p) => p.active);
+  if (previous) work.put({ ...previous, active: false, updatedAt: work.now });
+  work.put({ ...plan, active: true, updatedAt: work.now });
+  work.emit('WorkoutPlanSet', { planId, memberId, model: plan.model, deactivatedPlanId: previous?.id ?? null }, memberId, planId);
+  return { planId, copied: false };
+};
+
 /**
  * Cycle position a session of `workoutId` fulfills: the first position with that workout after the last one done,
  * wrapping around (RN-SAU-TREINO-010). Days are free: time passed does not skip positions.

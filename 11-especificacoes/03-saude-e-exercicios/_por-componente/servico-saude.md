@@ -2,7 +2,7 @@
 id: ESP-FILA-SAU-SAU
 status: gerado
 afeta: [servico-saude]
-atualizado: 2026-12-19
+atualizado: 2026-12-20
 ---
 
 # Fila de `servico-saude` — 03-saude-e-exercicios
@@ -41,29 +41,31 @@ Tudo o que `servico-saude` precisa implementar neste módulo, na ordem sugerida.
 | 20 | RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | [spec](../treinos/RF-SAU-TREINO-014/servico-saude.md) | a atualizar | bloqueada |  |
 | 21 | RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | [spec](../treinos/RF-SAU-TREINO-015/servico-saude.md) | a atualizar | bloqueada |  |
 | 22 | RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | [spec](../treinos/RF-SAU-TREINO-016/servico-saude.md) | implementada | bloqueada |  |
-| 23 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-001/servico-saude.md) | a atualizar | bloqueada |  |
-| 24 | RF-SAU-EXECUCAO-002 | Registrar série | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-002/servico-saude.md) | a atualizar | bloqueada |  |
-| 25 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-003/servico-saude.md) | a atualizar | bloqueada |  |
-| 26 | RF-SAU-EXECUCAO-004 | Timer de descanso | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-004/servico-saude.md) | a atualizar | bloqueada |  |
-| 27 | RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-005/servico-saude.md) | a atualizar | bloqueada |  |
-| 28 | RF-SAU-EXECUCAO-006 | Anotações da sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-006/servico-saude.md) | a atualizar | bloqueada |  |
-| 29 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-007/servico-saude.md) | a atualizar | bloqueada |  |
-| 30 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-008/servico-saude.md) | a atualizar | pronta |  |
-| 31 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-009/servico-saude.md) | a atualizar | bloqueada |  |
-| 32 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-010/servico-saude.md) | a atualizar | bloqueada |  |
-| 33 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-011/servico-saude.md) | a fazer | bloqueada |  |
-| 34 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | [spec](../objetivos/RF-SAU-OBJETIVO-001/servico-saude.md) | implementada | bloqueada |  |
-| 35 | RF-SAU-OBJETIVO-002 | Criar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-002/servico-saude.md) | implementada | bloqueada |  |
-| 36 | RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-003/servico-saude.md) | implementada | pronta |  |
-| 37 | RF-SAU-OBJETIVO-004 | Editar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-004/servico-saude.md) | implementada | bloqueada |  |
-| 38 | RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-005/servico-saude.md) | implementada | bloqueada |  |
-| 39 | RF-SAU-OBJETIVO-006 | Excluir objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-006/servico-saude.md) | implementada | bloqueada |  |
-| 40 | RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | [spec](../objetivos/RF-SAU-OBJETIVO-007/servico-saude.md) | implementada | bloqueada |  |
-| 41 | RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | [spec](../progresso/RF-SAU-PROGRESSO-001/servico-saude.md) | a atualizar | pronta |  |
-| 42 | RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | [spec](../progresso/RF-SAU-PROGRESSO-002/servico-saude.md) | implementada | pronta |  |
-| 43 | RF-SAU-PROGRESSO-003 | Editar registro | [spec](../progresso/RF-SAU-PROGRESSO-003/servico-saude.md) | implementada | pronta |  |
-| 44 | RF-SAU-PROGRESSO-004 | Excluir registro | [spec](../progresso/RF-SAU-PROGRESSO-004/servico-saude.md) | implementada | pronta |  |
-| 45 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | [spec](../progresso/RF-SAU-PROGRESSO-005/servico-saude.md) | implementada | pronta |  |
-| 46 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | [spec](../progresso/RF-SAU-PROGRESSO-006/servico-saude.md) | implementada | pronta |  |
-| 47 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [spec](../progresso/RF-SAU-PROGRESSO-007/servico-saude.md) | implementada | pronta |  |
-| 48 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | [spec](../progresso/RF-SAU-PROGRESSO-008/servico-saude.md) | implementada | pronta |  |
+| 23 | RF-SAU-TREINO-017 | Tirar um treino do plano de treino | [spec](../treinos/RF-SAU-TREINO-017/servico-saude.md) | implementada | bloqueada |  |
+| 24 | RF-SAU-TREINO-018 | Planos de treino da família: arquivar, escolher e excluir | [spec](../treinos/RF-SAU-TREINO-018/servico-saude.md) | a atualizar | bloqueada |  |
+| 25 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-001/servico-saude.md) | a atualizar | bloqueada |  |
+| 26 | RF-SAU-EXECUCAO-002 | Registrar série | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-002/servico-saude.md) | a atualizar | bloqueada |  |
+| 27 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-003/servico-saude.md) | a atualizar | bloqueada |  |
+| 28 | RF-SAU-EXECUCAO-004 | Timer de descanso | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-004/servico-saude.md) | a atualizar | bloqueada |  |
+| 29 | RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-005/servico-saude.md) | a atualizar | bloqueada |  |
+| 30 | RF-SAU-EXECUCAO-006 | Anotações da sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-006/servico-saude.md) | a atualizar | bloqueada |  |
+| 31 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-007/servico-saude.md) | a atualizar | bloqueada |  |
+| 32 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-008/servico-saude.md) | a atualizar | pronta |  |
+| 33 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-009/servico-saude.md) | a atualizar | bloqueada |  |
+| 34 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-010/servico-saude.md) | a atualizar | bloqueada |  |
+| 35 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-011/servico-saude.md) | a fazer | bloqueada |  |
+| 36 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | [spec](../objetivos/RF-SAU-OBJETIVO-001/servico-saude.md) | implementada | bloqueada |  |
+| 37 | RF-SAU-OBJETIVO-002 | Criar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-002/servico-saude.md) | implementada | bloqueada |  |
+| 38 | RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-003/servico-saude.md) | implementada | pronta |  |
+| 39 | RF-SAU-OBJETIVO-004 | Editar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-004/servico-saude.md) | implementada | bloqueada |  |
+| 40 | RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-005/servico-saude.md) | implementada | bloqueada |  |
+| 41 | RF-SAU-OBJETIVO-006 | Excluir objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-006/servico-saude.md) | implementada | bloqueada |  |
+| 42 | RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | [spec](../objetivos/RF-SAU-OBJETIVO-007/servico-saude.md) | implementada | bloqueada |  |
+| 43 | RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | [spec](../progresso/RF-SAU-PROGRESSO-001/servico-saude.md) | a atualizar | pronta |  |
+| 44 | RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | [spec](../progresso/RF-SAU-PROGRESSO-002/servico-saude.md) | implementada | pronta |  |
+| 45 | RF-SAU-PROGRESSO-003 | Editar registro | [spec](../progresso/RF-SAU-PROGRESSO-003/servico-saude.md) | implementada | pronta |  |
+| 46 | RF-SAU-PROGRESSO-004 | Excluir registro | [spec](../progresso/RF-SAU-PROGRESSO-004/servico-saude.md) | implementada | pronta |  |
+| 47 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | [spec](../progresso/RF-SAU-PROGRESSO-005/servico-saude.md) | implementada | pronta |  |
+| 48 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | [spec](../progresso/RF-SAU-PROGRESSO-006/servico-saude.md) | implementada | pronta |  |
+| 49 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [spec](../progresso/RF-SAU-PROGRESSO-007/servico-saude.md) | implementada | pronta |  |
+| 50 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | [spec](../progresso/RF-SAU-PROGRESSO-008/servico-saude.md) | implementada | pronta |  |

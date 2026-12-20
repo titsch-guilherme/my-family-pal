@@ -63,6 +63,14 @@ export interface LogPlannedMealBody {
   readonly date: string;
   readonly meal: string;
   readonly servings?: number;
+  /** "Trocar" (RN-ALI-DIARIO-020): the food or recipe the member ate in place of the planned one. */
+  readonly replacement?: {
+    readonly kind: 'food' | 'recipe';
+    readonly foodId?: string;
+    readonly recipeId?: string;
+    readonly measureId?: string;
+    readonly quantity: number;
+  };
 }
 
 export interface EntryRef {
@@ -222,7 +230,8 @@ export function diaryCommands(deps: DiaryDeps) {
 
     /**
      * CMD-LogPlannedMeal (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007): the meal of the menu becomes an entry of the member,
-     * with the recipe copied in the menu and his serving there (1 when he has no target), marked "from the menu".
+     * with the recipe copied in the menu and his serving there (1 when he has no target), marked "from the menu". With a
+     * `replacement` (RN-ALI-DIARIO-020) the entry is that food or recipe, still linked to the menu meal.
      */
     logPlannedMeal: (env: CommandEnvelope, body: LogPlannedMealBody): Promise<CommandOutput> =>
       run(deps, env, async () => {
@@ -233,7 +242,19 @@ export function diaryCommands(deps: DiaryDeps) {
         const planned = menu?.data.meals.find((m) => m.date === body.date && m.meal === meal);
         if (!menu || !planned) throw new NotFoundError('The menu has no such meal.', 'planned-meal-not-found');
         const ctx = { entryId: nextId(), familyId: body.familyId, memberId: target.memberId, date: body.date, meal, recordedBy: actor.memberId, now: now() };
-        const entry = recipeEntry(ctx, planned.recipe, body.servings ?? memberServing(planned, target.memberId), { menuId: menu.data.menuId, meal });
+        const menuRef = { menuId: menu.data.menuId, meal };
+        const swap = body.replacement;
+        let entry: DiaryEntry;
+        if (swap?.kind === 'food') {
+          const food = swap.foodId ? await loadFood(body.familyId, swap.foodId) : undefined;
+          if (!food) throw new NotFoundError('Food not found in the catalog.', 'food-not-found');
+          entry = { ...foodEntry(ctx, food, swap), menuRef };
+        } else if (swap?.kind === 'recipe') {
+          if (!swap.recipeId) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
+          entry = recipeEntry(ctx, await loadRecipe(body.familyId, swap.recipeId), swap.quantity, menuRef);
+        } else {
+          entry = recipeEntry(ctx, planned.recipe, body.servings ?? memberServing(planned, target.memberId), menuRef);
+        }
         return {
           puts: putEntry(entry, 0),
           events: [logged(body.familyId, target.memberId, body.date, meal, [entry.entryId])],

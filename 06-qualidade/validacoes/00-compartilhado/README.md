@@ -10,7 +10,7 @@ atualizado: 2026-12-19
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 18 de 18 RFs; a revalidar: 11.
+Registros: 18 de 18 RFs; a revalidar: 16.
 
 ### `dados-e-conexao`
 
@@ -20,7 +20,7 @@ Registros: 18 de 18 RFs; a revalidar: 11.
 | RF-APP-DADOS-002 | Puxar para atualizar | automatizado ⚠ revalidar (2 artefato(s)) | 18/18 | E5 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-DADOS-002.md](dados-e-conexao/RF-APP-DADOS-002.md) |
 | RF-APP-DADOS-003 | Sem conexão: a tela continua legível | automatizado ⚠ revalidar (2 artefato(s)) | 11/11 | E5 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-DADOS-003.md](dados-e-conexao/RF-APP-DADOS-003.md) |
 | RF-APP-DADOS-004 | Sem conexão: ações da família ficam indisponíveis | automatizado ⚠ revalidar (2 artefato(s)) | 15/15 | E6 2026-12-18 `268ec3a` Local macOS: Xcode, simulador de iPhone e swift test: passou | [RF-APP-DADOS-004.md](dados-e-conexao/RF-APP-DADOS-004.md) |
-| RF-APP-DADOS-005 | Preferências e trabalho em andamento sem conexão | em andamento | 12/12 | E7 2026-12-18 `b0ec0bd` Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro: passou | [RF-APP-DADOS-005.md](dados-e-conexao/RF-APP-DADOS-005.md) |
+| RF-APP-DADOS-005 | Preferências e trabalho em andamento sem conexão | em andamento ⚠ revalidar (2 artefato(s)) | 12/12 | E7 2026-12-18 `b0ec0bd` Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro: passou | [RF-APP-DADOS-005.md](dados-e-conexao/RF-APP-DADOS-005.md) |
 | RF-APP-DADOS-006 | Voltar de uma criação atualiza a tela de origem | em andamento ⚠ revalidar (2 artefato(s)) | 29/29 | E8 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-DADOS-006.md](dados-e-conexao/RF-APP-DADOS-006.md) |
 
 ### `navegacao-principal`
@@ -28,15 +28,15 @@ Registros: 18 de 18 RFs; a revalidar: 11.
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-APP-NAV-001 | Destinos principais e ordem padrão | automatizado ⚠ revalidar (4 artefato(s)) | 12/12 | E6 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-001.md](navegacao-principal/RF-APP-NAV-001.md) |
-| RF-APP-NAV-002 | Forma da navegação pela largura da janela | automatizado | 17/17 | E11 2026-12-18 `b0ec0bd` Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro: passou | [RF-APP-NAV-002.md](navegacao-principal/RF-APP-NAV-002.md) |
+| RF-APP-NAV-002 | Forma da navegação pela largura da janela | automatizado ⚠ revalidar (2 artefato(s)) | 17/17 | E11 2026-12-18 `b0ec0bd` Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro: passou | [RF-APP-NAV-002.md](navegacao-principal/RF-APP-NAV-002.md) |
 | RF-APP-NAV-003 | Trocar de destino sem perder o lugar | automatizado ⚠ revalidar (4 artefato(s)) | 12/12 | E6 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-003.md](navegacao-principal/RF-APP-NAV-003.md) |
-| RF-APP-NAV-004 | Destino atual visível e anunciado | em andamento ⚠ revalidar (1 artefato(s)) | 17/17 | E9 2026-12-17 `44f1de3` Local macOS: Xcode, simulador de iPhone e swift test: passou | [RF-APP-NAV-004.md](navegacao-principal/RF-APP-NAV-004.md) |
-| RF-APP-NAV-005 | Onde a navegação aparece e onde some | automatizado | 18/18 | E10 2026-12-18 `b0ec0bd` Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro: passou | [RF-APP-NAV-005.md](navegacao-principal/RF-APP-NAV-005.md) |
+| RF-APP-NAV-004 | Destino atual visível e anunciado | em andamento ⚠ revalidar (2 artefato(s)) | 17/17 | E9 2026-12-17 `44f1de3` Local macOS: Xcode, simulador de iPhone e swift test: passou | [RF-APP-NAV-004.md](navegacao-principal/RF-APP-NAV-004.md) |
+| RF-APP-NAV-005 | Onde a navegação aparece e onde some | automatizado ⚠ revalidar (2 artefato(s)) | 18/18 | E10 2026-12-18 `b0ec0bd` Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro: passou | [RF-APP-NAV-005.md](navegacao-principal/RF-APP-NAV-005.md) |
 | RF-APP-NAV-006 | Selo de atenção num destino | automatizado ⚠ revalidar (4 artefato(s)) | 14/14 | E6 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-006.md](navegacao-principal/RF-APP-NAV-006.md) |
-| RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | automatizado | 29/29 | E10 2026-12-18 `b0ec0bd` Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro: passou | [RF-APP-NAV-007.md](navegacao-principal/RF-APP-NAV-007.md) |
+| RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | automatizado ⚠ revalidar (4 artefato(s)) | 29/29 | E12 2026-12-20 `47dc8d1` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-007.md](navegacao-principal/RF-APP-NAV-007.md) |
 | RF-APP-NAV-008 | Mesma navegação para o dependente | automatizado ⚠ revalidar (4 artefato(s)) | 6/6 | E4 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-008.md](navegacao-principal/RF-APP-NAV-008.md) |
-| RF-APP-NAV-009 | Endereços no navegador e "voltar" | automatizado ⚠ revalidar (4 artefato(s)) | 10/10 | E5 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-009.md](navegacao-principal/RF-APP-NAV-009.md) |
-| RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | automatizado | 38/38 | E12 2026-12-19 `f7bfd8f` Local macOS: swift test, xcodebuild no simulador iPhone 18 Pro Max e Maestro: passou | [RF-APP-NAV-010.md](navegacao-principal/RF-APP-NAV-010.md) |
+| RF-APP-NAV-009 | Endereços no navegador e "voltar" | automatizado ⚠ revalidar (6 artefato(s)) | 10/10 | E5 2026-12-17 `1833398` Local macOS: Vitest e Chromium: passou | [RF-APP-NAV-009.md](navegacao-principal/RF-APP-NAV-009.md) |
+| RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | automatizado ⚠ revalidar (2 artefato(s)) | 38/38 | E12 2026-12-19 `f7bfd8f` Local macOS: swift test, xcodebuild no simulador iPhone 18 Pro Max e Maestro: passou | [RF-APP-NAV-010.md](navegacao-principal/RF-APP-NAV-010.md) |
 
 ### `teclado-e-folhas`
 
