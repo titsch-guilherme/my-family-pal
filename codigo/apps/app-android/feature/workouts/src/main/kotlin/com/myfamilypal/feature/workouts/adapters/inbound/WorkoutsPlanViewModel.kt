@@ -109,10 +109,13 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     }
 
     private suspend fun refresh(keepView: Boolean = true) {
+        val before = ui
         val v = vocabulary ?: (exercises.library(null) as? MfpResult.Success)?.value?.catalog?.vocabulary?.also { vocabulary = it }
         when (val r = workouts.overview(memberId)) {
             is MfpResult.Success -> {
-                val previous = ui?.takeIf { keepView && it.overview.member.id == r.value.member.id }
+                // A read can take seconds while the projection catches up with a command (ADR-0078). What the person
+                // opened meanwhile (a workout, a day) stays: the E2E journey Android 03/06 against dev lost that tap.
+                val previous = ui?.takeIf { (keepView || it !== before) && it.overview.member.id == r.value.member.id }
                 _state.value = Load.Ready(previous?.with(r.value) ?: PlanUi(r.value, v ?: ExerciseVocabulary(emptyMap(), emptyMap(), emptyMap())))
             }
             is MfpResult.Failure -> _state.value = Load.Failed(r.error)
