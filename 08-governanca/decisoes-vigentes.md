@@ -12,7 +12,7 @@ atualizado: 2026-12-19
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (236)
+## Decisões de implementação perenes (238)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -252,8 +252,10 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-744 | Meta sugerida: os eventos da Saúde levam os valores que a conta usa. | `RN-ALI-MACRO-014`, `RN-ALI-MACRO-015`, `RF-ALI-MACRO-010`, `-012`; servico-saude (eventos), servico-alimentacao… |
 | DEC-761 | As telas do 01 aprovadas na r27 e na r28 valem nos protótipos de outros módulos que as repetem. | protótipos do 00 e do 01; RF-APP-NAV-010 C04 |
 | DEC-801 | A leitura da própria escrita pela versão do agregado começa agora (ADR-0078), sem esperar outra medida. | ADR-0078; PQ-343; RF-APP-DADOS-006 |
+| DEC-900 | ADR-0078 na saúde e na alimentação: o agregado é o documento. | ADR-0078 (emenda de 2026-12-20); servico-saude, servico-alimentacao, contratos `health` e `nutrition`; RF-APP-DADOS-006 |
+| DEC-901 | ADR-0078 nos apps: a saúde começa pelo fim do treino, a alimentação pelo diário. | ADR-0078; web-app, app-android, app-ios (workouts, nutrição) |
 
-## Decisões de implementação temporárias abertas (50)
+## Decisões de implementação temporárias abertas (51)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -309,6 +311,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-640 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 262 (documentos das rodadas r22 a r25 do módulo 03). O PR entra na `main` com o portão bloqueado nos módulos… |
 | DEC-743 | meta sugerida no web, Android e iPhone | Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido). |
 | DEC-745 | o PR do web da meta sugerida entrar na main | Meta sugerida: o caso "Meta manual" do web fica para o PR do web. |
+| DEC-902 | PR 382 mergeado | ADR-0078 na saúde e na alimentação espera a família entrar. |
 
 ## ADRs aprovados e propostos (78)
 
