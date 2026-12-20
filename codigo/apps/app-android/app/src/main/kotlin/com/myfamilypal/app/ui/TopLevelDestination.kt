@@ -35,7 +35,7 @@ enum class TopLevelDestination(
         fun sectionLabel(route: MfpRoute): Int = when (route) {
             MfpRoute.Menu -> R.string.nav_menu_section
             is MfpRoute.Diary -> R.string.nav_diary
-            MfpRoute.Recipes -> R.string.nav_recipes
+            is MfpRoute.Recipes -> R.string.nav_recipes
             MfpRoute.Foods -> R.string.nav_foods
             MfpRoute.Workouts -> R.string.nav_workouts_section
             MfpRoute.Goals -> R.string.nav_goals

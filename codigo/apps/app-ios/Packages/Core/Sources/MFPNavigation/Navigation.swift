@@ -37,6 +37,9 @@ public enum Route: Hashable, Sendable {
     case foodCreate
     /// Receitas → Nova receita ("Nova receita" of the menu without recipes, RF-ALI-CARDAPIO-002 C03).
     case recipeCreate
+    /// Receitas on a meal group (`breakfast`, `lunchAndDinner`, `snacks`), the web's `?meal=` ("Adicionar" of the menu
+    /// guide, RF-ALI-CARDAPIO-013 C02).
+    case recipesOfGroup(meal: String)
     /// Diário → Metas diárias de macros of a member ("Ver meta da Marina" of the menu warnings, RF-ALI-CARDAPIO-009).
     case memberTargets(memberId: String)
     case workouts

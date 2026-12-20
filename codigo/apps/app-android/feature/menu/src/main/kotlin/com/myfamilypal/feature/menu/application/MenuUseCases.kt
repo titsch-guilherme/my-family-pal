@@ -23,6 +23,8 @@ class MenuUseCases(private val gateway: MenuGateway, private val clock: MenuCloc
     suspend fun duplicateWeek(ctx: MenuContext, source: LocalDate, target: LocalDate, replaceExisting: Boolean) =
         gateway.duplicateWeek(ctx.familyId, source, target, replaceExisting)
     suspend fun recipes(ctx: MenuContext) = gateway.listRecipes(ctx.familyId)
+    suspend fun guide(ctx: MenuContext) = gateway.getSetupGuide(ctx.familyId)
+    suspend fun dismissGuide(ctx: MenuContext) = gateway.dismissSetupGuide(ctx.familyId)
     suspend fun recipe(ctx: MenuContext, recipeId: String) = gateway.getRecipe(ctx.familyId, recipeId)
 
     /** Restrictions of every member; one that fails to load is left out (the warnings are a help, not a gate). */

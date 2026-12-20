@@ -40,6 +40,8 @@ import com.myfamilypal.core.designsystem.components.MfpCheckbox
 import com.myfamilypal.core.designsystem.components.MfpFilterChip
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpSetupGuide
+import com.myfamilypal.core.designsystem.components.MfpSetupGuideStep
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpIcons
 import com.myfamilypal.core.designsystem.components.MfpListItem
@@ -51,6 +53,8 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.menu.R
 import com.myfamilypal.feature.menu.domain.MenuRules
+import com.myfamilypal.feature.menu.domain.MenuGuide
+import com.myfamilypal.feature.menu.domain.MenuGuideStep
 import com.myfamilypal.feature.menu.domain.MenuStatus
 import com.myfamilypal.feature.menu.domain.WeekPosition
 import com.myfamilypal.feature.menu.domain.WeeklyMenu
@@ -131,7 +135,7 @@ private fun WeekScreen(s: MenuWeekViewModel.State, vm: MenuWeekViewModel, snackb
                         // The actions wrap, 8 apart (prototype Cardapio, `avisos`): side by side from medium, one under the other
                         // when they do not fit.
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            if (v.recipes) MfpButton(stringResource(R.string.menu_view_recipes), { vm.navigate(MfpRoute.Recipes) }, style = MfpButtonStyle.Text)
+                            if (v.recipes) MfpButton(stringResource(R.string.menu_view_recipes), { vm.navigate(MfpRoute.Recipes()) }, style = MfpButtonStyle.Text)
                             v.targetOf?.let { id ->
                                 val name = ctx.members.firstOrNull { it.memberId == id }?.displayName.orEmpty()
                                 MfpButton(stringResource(R.string.menu_view_target_of, name), { vm.navigate(MfpRoute.MacroTargets(id)) }, style = MfpButtonStyle.Text)
@@ -146,6 +150,7 @@ private fun WeekScreen(s: MenuWeekViewModel.State, vm: MenuWeekViewModel, snackb
             generating -> GeneratingPanel(s, menu, vm)
             s.menu is Load.Loading -> MenuLoading()
             s.menu is Load.Failed -> MenuLoadError(vm::retryWeek)
+            menu == null && s.canEdit && s.guide?.visible == true -> MenuSetupGuide(s, s.guide, busy, vm::dismissGuide, vm::navigate) { sheet = WeekSheet.Generate }
             menu == null -> MfpEmptyState(
                 title = stringResource(if (s.past) R.string.menu_empty else R.string.menu_empty_title),
                 body = if (s.past) null else stringResource(R.string.menu_empty_body),
@@ -374,4 +379,59 @@ fun MenuTodayRoute(viewModel: MenuTodayViewModel = hiltViewModel()) {
             }
         }
     }
+}
+
+/**
+ * The menu's first-use guide (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; prototype Cardapio, `guia`): the steps that
+ * make the first menu consistent, each with its count; "Gerar cardápio" stays available with steps to do (C04).
+ */
+@Composable
+private fun MenuSetupGuide(
+    s: MenuWeekViewModel.State,
+    guide: MenuGuide,
+    busy: Boolean,
+    onDismiss: () -> Unit,
+    onNavigate: (MfpRoute) -> Unit,
+    onGenerate: () -> Unit,
+) {
+    val res = LocalContext.current.resources
+    val nameOf = { id: String? -> s.context.members.firstOrNull { it.memberId == id }?.displayName.orEmpty() }
+    MfpSetupGuide(
+        overline = stringResource(R.string.menu_guide_overline),
+        title = stringResource(R.string.menu_guide_title),
+        body = stringResource(R.string.menu_guide_body),
+        steps = guide.steps.map { step ->
+            val meta = if (step.step == MenuGuideStep.Kind.Targets) {
+                res.getString(R.string.menu_guide_adults, step.count.toString(), step.required.toString())
+            } else {
+                res.getString(R.string.menu_guide_recipes, step.count.toString(), step.required.toString())
+            }
+            when (step.step) {
+                MenuGuideStep.Kind.Targets -> MfpSetupGuideStep(
+                    step.step.wire, res.getString(R.string.menu_guide_step_targets), meta, step.done,
+                    actionText = res.getString(R.string.menu_guide_calculate),
+                    onAction = { onNavigate(MfpRoute.MacroTargets(step.memberId ?: s.context.memberId)) },
+                    actionLabel = res.getString(R.string.menu_guide_calculate_for, nameOf(step.memberId ?: s.context.memberId)),
+                )
+                else -> {
+                    val (title, label, group) = when (step.step) {
+                        MenuGuideStep.Kind.Breakfast -> Triple(R.string.menu_guide_step_breakfast, R.string.menu_guide_add_breakfast, "breakfast")
+                        MenuGuideStep.Kind.LunchDinner -> Triple(R.string.menu_guide_step_lunch_dinner, R.string.menu_guide_add_lunch_dinner, "lunchAndDinner")
+                        else -> Triple(R.string.menu_guide_step_snack, R.string.menu_guide_add_snack, "snacks")
+                    }
+                    MfpSetupGuideStep(
+                        step.step.wire, res.getString(title), meta, step.done,
+                        actionText = res.getString(R.string.menu_guide_add),
+                        onAction = { onNavigate(MfpRoute.Recipes(group)) },
+                        actionLabel = res.getString(label),
+                    )
+                }
+            }
+        },
+        progressText = { done, total -> res.getString(R.string.menu_guide_progress, done.toString(), total.toString()) },
+        doneText = stringResource(R.string.menu_guide_done_step),
+        dismissText = stringResource(R.string.menu_guide_dismiss),
+        onDismiss = { if (!busy) onDismiss() },
+        footer = { MfpButton(stringResource(R.string.menu_generate), { onGenerate() }, Modifier.fillMaxWidth(), enabled = !busy) },
+    )
 }

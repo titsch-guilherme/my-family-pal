@@ -131,8 +131,13 @@ public final class RecipesListModel {
     public let useCases: RecipesUseCases
     public let changes: RecipesChanges
 
-    public init(useCases: RecipesUseCases, changes: RecipesChanges) {
+    /// Group the list opens on (RF-ALI-CARDAPIO-013 C02, the menu guide's "Adicionar").
+    let opening: Filter?
+
+    /// `meal`: `breakfast`, `lunchAndDinner` or `snacks`; an unknown one is "Todas".
+    public init(useCases: RecipesUseCases, changes: RecipesChanges, meal: String? = nil) {
         self.useCases = useCases; self.changes = changes; seenVersion = changes.version
+        opening = MealGroup.allCases.first { "\($0)" == meal }.map { .group($0) }
     }
 
     var current: State? { state.value }
@@ -154,7 +159,7 @@ public final class RecipesListModel {
         do {
             let ctx = try await useCases.context()
             let all = try await useCases.search(ctx)
-            state = .ready(State(context: ctx, all: all, results: .ready(all)))
+            state = .ready(State(context: ctx, all: all, filter: opening, results: .ready(all)))
             await loadExtras(ctx)
         } catch {
             state = .failed(asRecipesError(error))

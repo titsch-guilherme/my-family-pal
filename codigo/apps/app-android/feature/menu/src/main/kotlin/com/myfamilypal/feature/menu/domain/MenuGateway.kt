@@ -23,6 +23,10 @@ interface MenuGateway {
     suspend fun listRecipes(familyId: String): MfpResult<List<RecipeOption>>
     suspend fun getRecipe(familyId: String, recipeId: String): MfpResult<RecipeInfo>
     suspend fun getRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions?>
+
+    /** The menu's first-use guide (QRY-GetMenuSetupGuide) and its dismissal by the member (CMD-DismissMenuSetupGuide). */
+    suspend fun getSetupGuide(familyId: String): MfpResult<MenuGuide>
+    suspend fun dismissSetupGuide(familyId: String): MfpResult<Unit>
 }
 
 /** "Today" of the menu screens: fixed on 12/12/2026 in the mock variant (the web's `FAKE_TODAY`), the device's date otherwise. */

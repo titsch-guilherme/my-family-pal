@@ -123,6 +123,17 @@ public actor HTTPMenuGateway: MenuGateway {
         return MemberRestrictions(memberId, diet: r.diet, restrictions: r.restrictions ?? [], excludedAllergens: r.excludedAllergens ?? [])
     }
 
+    public func setupGuide(familyId: String) async throws -> MenuGuide {
+        let g: MenuSetupGuideDTO = try await query(NutritionContracts.getMenuSetupGuide, ["familyId": familyId])
+        return MenuGuide(visible: g.visible, steps: (g.steps ?? []).compactMap { s in
+            MenuGuideStep.Kind(rawValue: s.step).map { MenuGuideStep($0, done: s.done, count: s.count, required: s.required, memberId: s.memberId) }
+        })
+    }
+
+    public func dismissSetupGuide(familyId: String) async throws {
+        try await command(NutritionContracts.dismissMenuSetupGuide, DismissMenuSetupGuideBody(familyId: familyId))
+    }
+
     // MARK: Mapping
 
     static func meals(_ list: [String]?) -> [Meal] { (list ?? []).compactMap(Meal.init(rawValue:)) }
