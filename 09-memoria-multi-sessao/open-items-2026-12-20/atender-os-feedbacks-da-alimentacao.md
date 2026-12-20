@@ -5,7 +5,7 @@ Thread do projeto: `cmsg_01BhvHafZXCXoX3zaoHyXggyEJmLLQExCra2y25tb8xUDE`, aberta
 A thread foi congelada a pedido do Guilherme (cota semanal a 95%). Todas as branches desta thread estão no GitHub, sem nada pendente em nenhuma worktree local. Este arquivo é a passagem completa.
 
 Faixas desta thread:
-- DEC-740 a 759. Usadas: 740 a 745, 747 e 748. A 746 foi retirada e está livre de novo. A próxima é a **DEC-749**.
+- DEC-740 a 759. Usadas: 740 a 745, 747, 748 e 749 (lanterna só no escuro, PR 402 do iPhone). A 746 foi retirada e está livre de novo. A próxima é a **DEC-750**. DIV-347 usada no PR 402.
 - DIV: a próxima livre do 02 é a **DIV-337**. Antes de usar, confira em `08-governanca/backlog/divergencias.md` na main.
 - PQ-375 a 394. A PQ-377 foi usada; a 375 e a 376 foram usadas por outra thread.
 
@@ -115,18 +115,20 @@ Depois, abrir o PR com o template `app-android.md` e levar junto as pendências 
 
 ### 3.2 Ajuste visual do iPhone para 95%
 
-Em andamento desde 20/12, numa thread própria (só simulador e xcodebuild). Branch `claude/project-thread-8wusgm`, worktree `.claude/worktrees/mystifying-ritchie-a473d7` no Air, ainda sem PR.
+**[PR 402](https://github.com/titsch-guilherme/my-family-pal/pull/402) aberto em 20/12, com o portão passando** (gate em `b44cc598c`). Branch `claude/project-thread-8wusgm`, worktree `.claude/worktrees/mystifying-ritchie-a473d7` no Air, só simulador e xcodebuild.
 
 Feito, seguindo o Android:
-- Moldura das capturas do Foods com o Diário primeiro; capturas de Adicionar alimento no Lanche da tarde.
-- Design system: `MfpTabs` (abas sublinhadas), placeholder da busca em `text-secondary`, rótulo da barra inferior sem corte ("Alimentação"), barras do resumo compacto 10 pt e 110 pt de largura, MealLog sem regra entre os itens e com o total ao lado só do nome e da faixa, rótulos do resumo do dia numa linha.
-- Alimentos: chip "Ler código de barras" com tela própria (`FoodBarcodeModel`/`FoodBarcodeView`, rota `FoodsScreen.barcode`, leitor compartilhado com Adicionar alimento pelo protocolo `BarcodeScanning`), segunda ação no estado vazio, selo Favorito, 12 pt entre os itens.
-- Adicionar alimento: overline "Diário · <refeição>" (`addFood.overline` ganhou `ios:foods`), seletor de refeição sem chevron e com 48 pt, chips com ícone, + tonal, fibras nas linhas, título de grupo só em Recentes.
-- Diário: cabeçalho do dia 16/13 pt com chevrons de traço, "Ajustar meta" com lápis, resumo e refeições lado a lado a partir de 840 pt de tela (`DiarySplit`), ações das refeições com ícone, folhas "Adicionar em" e do item com 8 pt entre as linhas.
+- Design system: `MfpTabs`, letras e barras do resumo compacto, cabeçalho do MealLog com o selo abaixo, itens sem separador, linha do leitor partindo do meio (keyframes, como `mfp-scan`). O placeholder da busca e o rótulo da barra inferior voltaram ao da main para o PR não puxar o 00.
+- Alimentos: chip "Ler código de barras" com tela própria (`FoodBarcodeModel`/`FoodBarcodeView`, rota `FoodsScreen.barcode`, protocolo `BarcodeScanning`), selo Favorito, 12 pt entre os itens; 5 testes novos (`RfAliAlimento002ListaTests`).
+- Adicionar alimento: sobretítulo da refeição (`addFood.overline` com `ios:foods`, DIV-347), chips com ícone, abas novas, fibras nas linhas; no leitor, a refeição acima do título grande, dock com 280 pt em tela larga; captura nova `adicionar-alimento-codigo-invalido`.
+- Diário: lado a lado a partir de 640 pt (`DiarySplit`), chevrons e título do dia, "Ajustar meta" com lápis, ações com ícone, folhas com 8 pt.
+- Lanterna só no escuro (DEC-749, Guilherme escolheu A às 22:23 UTC); as 8 capturas `adicionar-alimento-leitor` do iPhone entram por exceção (91,7% a 93,0%).
 
-Medido (claro, compact): Diário hoje 77% → 97%, busca de Adicionar alimento 76% → 95%, lista de Alimentos 75% → 95%; Diário hoje passa em todos os tamanhos. Folhas, detalhes e formulários (refeição, editar, Quanto?, criar alimento, detalhe) ainda entre 57% e 90%.
+Medido (média das 4 telas × claro/escuro): Diário 75,5% → 85,6% (24/128 ≥ 95%), Adicionar alimento 75,7% → 82,5% (24/136), Alimentos 74,5% → 77,9% (10/88). Passam em todos os tamanhos: digitar o código, código inválido e não encontrado; `diario-hoje`, `alimentos-lista`, `diario-menu-add` e `diario-ontem` em quase todos.
 
-Para medir: `xcodebuild test` do esquema `MFPFeatureFoods-Package` com `TEST_RUNNER_MFP_SNAPSHOTS_DIR`, depois `auditoria_dev.py importar-capturas 02-alimentacao --plataforma ios --origem swift-snapshot-testing` e `comparar-design.cjs 02-alimentacao --plataforma ios --so <ids>`.
+Falta para 95% (próxima passada, mudança de estrutura e não só de espaçamento): editar registro e calorias rápidas como página (no iPhone são folhas), "registrado" fica em Adicionar com snackbar "Ver diário", detalhe do alimento com título grande e folha de ações em cartões, detalhe da refeição (painel com barra, lista "Itens", "Nutrientes da refeição"), e os tamanhos maiores dos outros estados.
+
+Para medir: `xcodebuild test` do esquema `MFPFeatureFoods-Package` com `TEST_RUNNER_MFP_SNAPSHOTS_DIR`, depois `auditoria_dev.py importar-capturas 02-alimentacao --plataforma ios --origem swift-snapshot-testing` e `comparar-design.cjs 02-alimentacao --plataforma ios --so <ids>`. A suíte `web-app/teclado` do 00 é cobrada porque `Nutrition.swift` mudou: servidor com `MFP_WEB_PORT_OFFSET=1600` e `MFP_WEB_BASE=http://localhost:4600/app/`.
 
 ### 3.3 Depois dos dois PRs visuais
 
