@@ -2,7 +2,7 @@
 // groups and dates. Numbers, dates, weekdays and lists use Intl; the words come from the text catalog.
 
 import { uiLocale } from '@mfp/web-navigation';
-import { equipmentName, logTypeName, muscleName } from '../../../domain/exercises.ts';
+import { equipmentName, isPerSide, logTypeName, muscleName } from '../../../domain/exercises.ts';
 import { daysBetween, setsSummary, workoutMuscleGroups } from '../../../domain/plan.ts';
 import type { DoneSet, Equipment, ExerciseSummary, LogType, Muscle, SetTarget, Weekday, WorkoutExercise } from '../../../domain/workouts.ts';
 import { loadUnitLabel, shownLoad } from './load-unit.ts';
@@ -27,10 +27,14 @@ export const muscle = (m: Muscle): string => muscleName(m, locale() as 'pt-BR' |
 export const equipment = (e: Equipment): string => equipmentName(e, locale() as 'pt-BR' | 'en-US');
 export const logType = (l: LogType): string => logTypeName(l, locale() as 'pt-BR' | 'en-US');
 
-/** "Costas · bíceps · halter único": the first two muscles and the equipment of a list row. */
-export function exerciseMeta(e: ExerciseSummary): string {
+/**
+ * "Costas · bíceps · halter único": the first two muscles and the equipment of a list row. In the library
+ * (`perSide`), a unilateral base exercise ends with "por lado" (RN-SAU-EXERCICIO-002, BibliotecaExercicios).
+ */
+export function exerciseMeta(e: ExerciseSummary, options: { readonly perSide?: boolean } = {}): string {
   const secondary = (e.secondaryMuscles ?? []).filter((m) => !e.primaryMuscles.includes(m));
-  return dot(e.primaryMuscles.map((m, i) => (i === 0 ? muscle(m) : lowerFirst(muscle(m)))).join(', '), secondary.map((m) => lowerFirst(muscle(m))).join(', ') || null, lowerFirst(equipment(e.equipment)));
+  const side = options.perSide && e.origin === 'base' && isPerSide(e.exerciseId) ? t.health.perSide : null;
+  return dot(e.primaryMuscles.map((m, i) => (i === 0 ? muscle(m) : lowerFirst(muscle(m)))).join(', '), secondary.map((m) => lowerFirst(muscle(m))).join(', ') || null, lowerFirst(equipment(e.equipment)), side);
 }
 
 /** "1 h 02", "1 h", "58 min". */

@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-19T07:24:48. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-19T21:08:37. Não edite à mão._
 
 ## Prontidão atual (2026-12-19)
 
-**51 de 51 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**18 de 51 RFs prontos para desenvolvimento (35.3%)**; 5 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -28,17 +28,22 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-19T07:24:48. Não edite �
 | Pergunta em aberto | 29 | 6 | 0 |
 | ADR | 11 | 11 | 0 |
 | Componente | 25 | 25 | 0 |
-| Tela | 7 | 7 | 0 |
+| Tela | 7 | 4 | 0 |
 | Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
+- Tela TreinosPlano — alterada depois da aprovação (16 RF)
+- Tela ExecucaoTreino — alterada depois da aprovação (13 RF)
+- Tela BibliotecaExercicios — alterada depois da aprovação (9 RF)
+- RF-SAU-EXECUCAO-013: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-SAU-PROGRESSO-009: linha na matriz de rastreabilidade — ausente (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-19 | 51 / 51 | 100.0% | 0 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
+| 2026-12-19 | 18 / 51 | 35.3% | 5 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
 | 2026-12-13 | 47 / 47 | 100.0% | 0 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-12 | 47 / 47 | 100.0% | 0 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
 | 2026-12-11 | 47 / 47 | 100.0% | 0 | [2026-12-11-auditoria.html](auditorias/2026-12-11-auditoria.html) |
@@ -49,7 +54,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-19-r28](revisoes/2026-12-19-r28/) | 2026-12-19 | 2026-12-19 | Guilherme | 15 | 0 | 0 |
+| [2026-12-18-r27](revisoes/2026-12-18-r27/) | 2026-12-18 | 2026-12-18 | Guilherme | 4 | 0 | 0 |
 | [2026-12-17-r26](revisoes/2026-12-17-r26/) | 2026-12-17 | 2026-12-17 | Guilherme | 2 | 0 | 1 |
 | [2026-12-16-r25](revisoes/2026-12-16-r25/) | 2026-12-16 | 2026-12-16 | Guilherme | 1 | 0 | -1 |
 | [2026-12-16-r24](revisoes/2026-12-16-r24/) | 2026-12-16 | 2026-12-16 | Guilherme | 2 | 0 | -2 |

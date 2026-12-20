@@ -164,6 +164,7 @@ class HttpHealthStore(
             active = status != "inactive",
             createdBy = createdBy,
             curated = local?.curated ?: false,
+            perSide = local?.perSide ?: false,
         )
     }
 

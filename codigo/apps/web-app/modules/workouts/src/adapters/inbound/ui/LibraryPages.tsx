@@ -240,12 +240,12 @@ export function LibraryPage() {
                 {ctx.swap ? (
                   <label className="mfp-list-item__content bl-pick" htmlFor={`bl-swap-${e.exerciseId}`} style={{ cursor: 'pointer' }}>
                     <span className="mfp-list-item__title">{e.name}</span>
-                    <span className="mfp-list-item__meta">{exerciseMeta(e)}</span>
+                    <span className="mfp-list-item__meta">{exerciseMeta(e, { perSide: true })}</span>
                   </label>
                 ) : (
                   <Link className="mfp-list-item__content" to={detailHref(e.exerciseId)} style={{ textDecoration: 'none', color: 'inherit' }}>
                     <span className="mfp-list-item__title">{e.name}</span>
-                    <span className="mfp-list-item__meta">{exerciseMeta(e)}</span>
+                    <span className="mfp-list-item__meta">{exerciseMeta(e, { perSide: true })}</span>
                   </Link>
                 )}
                 <span className="mfp-list-item__trailing" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>

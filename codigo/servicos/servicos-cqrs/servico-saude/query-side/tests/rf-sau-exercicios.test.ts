@@ -16,7 +16,10 @@ describe('RF-SAU-EXERCICIO-001 Buscar exercícios', () => {
     expect(items.every((i) => [i.name, ...i.synonyms].some((text) => /remada/i.test(text)))).toBe(true);
     expect(items.find((i) => i.exerciseId === 'X-REMADA')?.origin).toBe('family');
     // Sinônimo e acento: "serrote" acha a remada unilateral; "flexao" acha "Flexão de braços".
-    expect((await search(h, { text: 'serrote' })).map((i) => i.exerciseId)).toEqual(['one-arm-dumbbell-row']);
+    // The catalog has variants of it too ("serrote no smith", FB-EXR-04); the curated one comes first (RN-SAU-EXERCICIO-004).
+    const serrote = await search(h, { text: 'serrote' });
+    expect(serrote[0]?.exerciseId).toBe('one-arm-dumbbell-row');
+    expect(serrote.every((i) => i.synonyms.some((text) => /serrote/i.test(text)))).toBe(true);
     expect((await search(h, { text: 'flexao' })).map((i) => i.exerciseId)).toContain('push-up');
   });
 

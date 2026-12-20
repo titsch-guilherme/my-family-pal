@@ -242,6 +242,38 @@
       "decisao": "DEC-651",
       "gatilho": "etapa B da execução no iPhone",
       "motivo": "A série atual do iPhone ainda não tem os campos digitados (carga e repetições), o envio pela barra do teclado nem o registro ao fechar o teclado; entram com a etapa B da execução no iPhone (aprovado pelo Guilherme em 2026-12-19 21:36 UTC, \"Pode seguir com A\")."
+    },
+    {
+      "rf": "RF-SAU-EXERCICIO-005",
+      "componentes": [
+        "app-ios"
+      ],
+      "telas": [
+        "BibliotecaExercicios"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-654",
+      "gatilho": "etapa B da execução e histórico no iPhone",
+      "motivo": "O iPhone ainda não mostra o histórico de outro membro na biblioteca (captura biblioteca-exercicios-historico-membro, RF-SAU-EXERCICIO-005:C03); entra com a etapa B da execução e o histórico no iPhone (aprovado pelo Guilherme em 2026-12-20 01:56 UTC, \"A\")."
+    },
+    {
+      "rf": "RF-SAU-EXERCICIO-006",
+      "componentes": [
+        "app-ios"
+      ],
+      "telas": [
+        "ExecucaoTreino"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-654",
+      "gatilho": "etapa B da execução e histórico no iPhone",
+      "motivo": "O iPhone ainda não mostra a primeira vez de um exercício sem \"Recorde\" na execução (captura execucao-treino-primeira-vez, RF-SAU-EXERCICIO-006:C03); entra com a etapa B da execução e o histórico no iPhone (aprovado pelo Guilherme em 2026-12-20 01:56 UTC, \"A\")."
     }
   ],
   "contrato": "health",

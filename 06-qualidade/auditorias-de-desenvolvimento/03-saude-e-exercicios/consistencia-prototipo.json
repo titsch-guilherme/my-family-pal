@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "1c32d6972",
-  "base": "6e4f3ab10240413a1a113f1dca0ca003c555b683",
-  "gerado_em": "2026-12-19T07:24:32",
+  "sha": "059886c04",
+  "base": "f691de85e4112a8cb1f63b8d543303ddd9391ebe",
+  "gerado_em": "2026-12-19T21:07:11",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "BibliotecaExercicios": {
-      "hash": "414378ebd820d591",
+      "hash": "bd251a61d4f45b1d",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -70,10 +70,35 @@
           "estados_diferentes": 1
         }
       },
-      "mudou": {}
+      "mudou": {
+        "lista": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "ingles": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "filtro": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "trocar": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "ExecucaoTreino": {
-      "hash": "da6f8faae4d3bf53",
+      "hash": "1f3f9a955f99efe2",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -104,7 +129,26 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "trocarNaHora": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "adicionarNaHora": [
+          "medium",
+          "compact",
+          "large",
+          "expanded"
+        ],
+        "trocarBusca": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Objetivos": {
       "hash": "27e019b31fa3f7db",
@@ -209,7 +253,7 @@
       "mudou": {}
     },
     "TreinosPlano": {
-      "hash": "1d272b3235784947",
+      "hash": "d5822cbaf787a2f7",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -240,18 +284,125 @@
           "estados_diferentes": 5
         }
       },
-      "mudou": {}
+      "mudou": {
+        "trocar": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ]
+      }
     }
   },
-  "escopo": {},
-  "achados": [],
+  "escopo": {
+    "BibliotecaExercicios": {
+      "rfs": [
+        "RF-SAU-EXERCICIO-001",
+        "RF-SAU-EXERCICIO-002",
+        "RF-SAU-EXERCICIO-003",
+        "RF-SAU-EXERCICIO-004",
+        "RF-SAU-EXERCICIO-005",
+        "RF-SAU-EXERCICIO-006",
+        "RF-SAU-TREINO-003",
+        "RF-SAU-TREINO-014",
+        "RF-SAU-EXECUCAO-013"
+      ],
+      "capacidades": [
+        "exercicios",
+        "treinos",
+        "execucao-de-treino"
+      ],
+      "telas_sem_mudanca": [
+        "ResumoTreino"
+      ]
+    },
+    "ExecucaoTreino": {
+      "rfs": [
+        "RF-SAU-EXERCICIO-005",
+        "RF-SAU-EXECUCAO-001",
+        "RF-SAU-EXECUCAO-002",
+        "RF-SAU-EXECUCAO-003",
+        "RF-SAU-EXECUCAO-004",
+        "RF-SAU-EXECUCAO-005",
+        "RF-SAU-EXECUCAO-006",
+        "RF-SAU-EXECUCAO-007",
+        "RF-SAU-EXECUCAO-009",
+        "RF-SAU-EXECUCAO-010",
+        "RF-SAU-EXECUCAO-011",
+        "RF-SAU-EXECUCAO-012",
+        "RF-SAU-EXECUCAO-013"
+      ],
+      "capacidades": [
+        "exercicios",
+        "execucao-de-treino"
+      ],
+      "telas_sem_mudanca": [
+        "ResumoTreino"
+      ]
+    },
+    "TreinosPlano": {
+      "rfs": [
+        "RF-SAU-TREINO-001",
+        "RF-SAU-TREINO-002",
+        "RF-SAU-TREINO-003",
+        "RF-SAU-TREINO-004",
+        "RF-SAU-TREINO-005",
+        "RF-SAU-TREINO-006",
+        "RF-SAU-TREINO-008",
+        "RF-SAU-TREINO-010",
+        "RF-SAU-TREINO-011",
+        "RF-SAU-TREINO-012",
+        "RF-SAU-TREINO-013",
+        "RF-SAU-TREINO-014",
+        "RF-SAU-TREINO-015",
+        "RF-SAU-TREINO-016",
+        "RF-SAU-EXECUCAO-001",
+        "RF-SAU-EXECUCAO-013"
+      ],
+      "capacidades": [
+        "treinos",
+        "execucao-de-treino"
+      ],
+      "telas_sem_mudanca": [
+        "ResumoTreino"
+      ]
+    }
+  },
+  "achados": [
+    {
+      "checagem": "parcial",
+      "tela": "BibliotecaExercicios",
+      "detalhe": "`mfp-list-item` \"Remada aberta com halteres no banco inclinado Costas · ombros · halter…\": saiu em BibliotecaExercicios: filtro@compact, filtro@expanded, filtro@large, filtro@medium; continua como era em BibliotecaExercicios: lista@compact, lista@expanded, lista@large, lista@medium",
+      "onde": [
+        "BibliotecaExercicios:lista@compact",
+        "BibliotecaExercicios:lista@expanded",
+        "BibliotecaExercicios:lista@large",
+        "BibliotecaExercicios:lista@medium"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "BibliotecaExercicios",
+      "detalhe": "`mfp-list-item` \"Remada alta com halteres Ombros · costas, bíceps · halteres em par\": saiu em BibliotecaExercicios: filtro@compact, filtro@expanded, filtro@large, filtro@medium; continua como era em BibliotecaExercicios: lista@compact, lista@expanded, lista@large, lista@medium",
+      "onde": [
+        "BibliotecaExercicios:lista@compact",
+        "BibliotecaExercicios:lista@expanded",
+        "BibliotecaExercicios:lista@large",
+        "BibliotecaExercicios:lista@medium"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": false
+    }
+  ],
   "aceitos": [],
   "resumo": {
     "telas": 7,
     "celulas": 400,
-    "telas_mudadas": 0,
+    "telas_mudadas": 3,
     "bloqueios": 0,
-    "conferir": 0,
+    "conferir": 2,
     "aceitos": 0
   }
 }

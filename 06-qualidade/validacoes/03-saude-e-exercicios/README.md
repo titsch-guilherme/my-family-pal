@@ -34,9 +34,9 @@ Registros: 51 de 51 RFs; a revalidar: 46.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | automatizado ⚠ revalidar (5 artefato(s)) | 38/38 | E12 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-001.md](exercicios/RF-SAU-EXERCICIO-001.md) |
-| RF-SAU-EXERCICIO-002 | Ver exercício | automatizado ⚠ revalidar (5 artefato(s)) | 10/10 | E11 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-002.md](exercicios/RF-SAU-EXERCICIO-002.md) |
-| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | automatizado ⚠ revalidar (5 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-003.md](exercicios/RF-SAU-EXERCICIO-003.md) |
+| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | automatizado ⚠ revalidar (1 artefato(s)) | 40/40 | E13 2026-12-19 `2ef6602` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots no simulador (iOS), Maestro e E2E contra dev (Android e iOS): passou | [RF-SAU-EXERCICIO-001.md](exercicios/RF-SAU-EXERCICIO-001.md) |
+| RF-SAU-EXERCICIO-002 | Ver exercício | automatizado ⚠ revalidar (1 artefato(s)) | 12/12 | E12 2026-12-19 `2ef6602` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots no simulador (iOS), Maestro e E2E contra dev (Android e iOS): passou | [RF-SAU-EXERCICIO-002.md](exercicios/RF-SAU-EXERCICIO-002.md) |
+| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | automatizado ⚠ revalidar (6 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-003.md](exercicios/RF-SAU-EXERCICIO-003.md) |
 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | automatizado ⚠ revalidar (5 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-004.md](exercicios/RF-SAU-EXERCICIO-004.md) |
 | RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | automatizado ⚠ revalidar (11 artefato(s)) | 16/16 | E11 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-005.md](exercicios/RF-SAU-EXERCICIO-005.md) |
 | RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | automatizado ⚠ revalidar (8 artefato(s)) | 17/17 | E12 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXERCICIO-006.md](exercicios/RF-SAU-EXERCICIO-006.md) |
