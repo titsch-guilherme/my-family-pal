@@ -405,6 +405,22 @@
       "decisao": "DEC-655",
       "gatilho": "PR do resumo do treino no iPhone, logo depois do PR 384",
       "motivo": "As capturas do iPhone do último exercício (execucao-treino-ultimo), do resumo com séries por fazer (resumo-treino-por-fazer) e da correção no resumo (resumo-treino-corrigir) entram com o PR do resumo no iPhone (aprovado pelo Guilherme em 2026-12-20 02:06 UTC, \"A\")."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "componentes": [
+        "app-ios"
+      ],
+      "telas": [
+        "ExecucaoTreino"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-656",
+      "gatilho": "PR do som do fim do descanso (RF-SAU-EXECUCAO-014)",
+      "motivo": "O menu do exercício no iPhone ainda não tem a linha \"Som do fim do descanso\", que entra com o PR do som (DEC-653); as capturas do menu voltam a ser cobradas nele."
     }
   ],
   "contrato": "health",

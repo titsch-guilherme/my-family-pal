@@ -10,25 +10,25 @@ atualizado: 2026-12-20
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 53 de 56 RFs; a revalidar: 48.
+Registros: 53 de 56 RFs; a revalidar: 47.
 
 ### `execucao-de-treino`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | em andamento ⚠ revalidar (16 artefato(s)) | 29/31 | E16 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-001.md](execucao-de-treino/RF-SAU-EXECUCAO-001.md) |
-| RF-SAU-EXECUCAO-002 | Registrar série | em andamento ⚠ revalidar (2 artefato(s)) | 64/64 | E22 2026-12-19 `9835f2d` Local (Vitest): passou | [RF-SAU-EXECUCAO-002.md](execucao-de-treino/RF-SAU-EXECUCAO-002.md) |
-| RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | automatizado ⚠ revalidar (8 artefato(s)) | 18/18 | E15 2026-12-19 `761be8b` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-003.md](execucao-de-treino/RF-SAU-EXECUCAO-003.md) |
-| RF-SAU-EXECUCAO-004 | Timer de descanso | em andamento ⚠ revalidar (2 artefato(s)) | 74/76 | E18 2026-12-20 `a0e28a7` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-004.md](execucao-de-treino/RF-SAU-EXECUCAO-004.md) |
-| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | em andamento ⚠ revalidar (2 artefato(s)) | 47/47 | E18 2026-12-19 `9835f2d` Local (Vitest): passou | [RF-SAU-EXECUCAO-005.md](execucao-de-treino/RF-SAU-EXECUCAO-005.md) |
+| RF-SAU-EXECUCAO-002 | Registrar série | em andamento | 64/64 | E23 2026-12-20 `4878eda` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-002.md](execucao-de-treino/RF-SAU-EXECUCAO-002.md) |
+| RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | automatizado ⚠ revalidar (8 artefato(s)) | 18/18 | E17 2026-12-20 `553ad3d` Local (Vitest): passou | [RF-SAU-EXECUCAO-003.md](execucao-de-treino/RF-SAU-EXECUCAO-003.md) |
+| RF-SAU-EXECUCAO-004 | Timer de descanso | em andamento ⚠ revalidar (2 artefato(s)) | 74/76 | E19 2026-12-20 `553ad3d` Local (Vitest): passou | [RF-SAU-EXECUCAO-004.md](execucao-de-treino/RF-SAU-EXECUCAO-004.md) |
+| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | em andamento ⚠ revalidar (2 artefato(s)) | 47/47 | E20 2026-12-20 `553ad3d` Local (Vitest): passou | [RF-SAU-EXECUCAO-005.md](execucao-de-treino/RF-SAU-EXECUCAO-005.md) |
 | RF-SAU-EXECUCAO-006 | Anotações da sessão | automatizado ⚠ revalidar (10 artefato(s)) | 10/10 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-006.md](execucao-de-treino/RF-SAU-EXECUCAO-006.md) |
-| RF-SAU-EXECUCAO-007 | Resumo do treino concluído | em andamento ⚠ revalidar (12 artefato(s)) | 35/36 | E14 2026-12-20 `761be8b` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-007.md](execucao-de-treino/RF-SAU-EXECUCAO-007.md) |
+| RF-SAU-EXECUCAO-007 | Resumo do treino concluído | em andamento ⚠ revalidar (6 artefato(s)) | 35/36 | E17 2026-12-20 `4878eda` Local (Vitest): passou | [RF-SAU-EXECUCAO-007.md](execucao-de-treino/RF-SAU-EXECUCAO-007.md) |
 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | em andamento ⚠ revalidar (13 artefato(s)) | 32/33 | E15 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-008.md](execucao-de-treino/RF-SAU-EXECUCAO-008.md) |
 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | automatizado ⚠ revalidar (16 artefato(s)) | 24/24 | E17 2026-12-18 `cab09b0` Local (Vitest): passou | [RF-SAU-EXECUCAO-009.md](execucao-de-treino/RF-SAU-EXECUCAO-009.md) |
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | automatizado ⚠ revalidar (10 artefato(s)) | 15/15 | E10 2026-12-17 `b78968c` Local (JVM, Gradle): passou | [RF-SAU-EXECUCAO-010.md](execucao-de-treino/RF-SAU-EXECUCAO-010.md) |
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | em andamento | 18/18 | E9 2026-12-19 `f1997be` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-011.md](execucao-de-treino/RF-SAU-EXECUCAO-011.md) |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | em andamento | 26/26 | E7 2026-12-19 `f1997be` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-012.md](execucao-de-treino/RF-SAU-EXECUCAO-012.md) |
-| RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | em andamento | 22/22 | E2 2026-12-19 `39aa33f` Local (Vitest): passou | [RF-SAU-EXECUCAO-013.md](execucao-de-treino/RF-SAU-EXECUCAO-013.md) |
+| RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | em andamento | 33/33 | E3 2026-12-20 `4878eda` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-013.md](execucao-de-treino/RF-SAU-EXECUCAO-013.md) |
 | RF-SAU-EXECUCAO-015 | Treino em andamento à vista nas telas principais | não iniciado | — | — | — |
 
 ### `exercicios`

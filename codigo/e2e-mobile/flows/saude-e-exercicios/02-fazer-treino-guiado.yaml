@@ -23,15 +23,15 @@ tags:
 - tapOn: "Pular descanso"
 # O treino se conclui pela última página, o resumo (RF-SAU-EXECUCAO-007 C05).
 - tapOn: "Última página: resumo do treino"
-# Séries por fazer: confirma no diálogo "Concluir com 1 de N séries?" (ResumoTreino `incompleto`).
-- extendedWaitUntil:
-    visible: "Voltar ao treino"
-    timeout: 10000
-- tapOn: "Concluir"
+# O resumo com séries por fazer: "Salvar treino" pergunta antes (RF-SAU-EXECUCAO-007 C03; o botão é "Salvar assim", DIV-162).
 - extendedWaitUntil:
     visible: "Salvar treino"
     timeout: 10000
 - tapOn: "Salvar treino"
+- extendedWaitUntil:
+    visible: "Salvar assim"
+    timeout: 10000
+- tapOn: "Salvar assim"
 - extendedWaitUntil:
     visible:
       text: "Treino salvo.*"

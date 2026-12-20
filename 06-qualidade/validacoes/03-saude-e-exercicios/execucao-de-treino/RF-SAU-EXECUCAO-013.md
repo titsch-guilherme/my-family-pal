@@ -90,6 +90,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Alvo do treino em libras | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013-unidades.test.ts` | Local (Vitest) | E2 | passou |
 | C05 Volume e recordes em libras | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013-unidades.test.ts` | Local (Vitest) | E2 | passou |
 | C04 Alvo do treino em libras | ios | mockado (casos de uso + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E1 | passou |
+| C01 Carga sugerida em libras | ios | mockado (SessionModel e SummaryModel + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C02 Registrar em libras | ios | mockado (SessionModel e SummaryModel + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C03 Botões de passo em libras | ios | mockado (SessionModel e SummaryModel + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C05 Volume e recordes em libras | ios | mockado (SessionModel e SummaryModel + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E3 | passou |
 
 ## 2. Execuções
 
@@ -99,6 +103,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-19 | `5cd996321` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#375 |
 | E2 | 2026-12-19 | `39aa33f38` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#375 |
+| E3 | 2026-12-20 | `4878eda03` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
 
 ## 3. RNF verificados junto
 
