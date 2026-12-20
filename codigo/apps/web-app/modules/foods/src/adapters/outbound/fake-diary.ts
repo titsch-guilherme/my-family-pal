@@ -335,6 +335,14 @@ export function fakeDiaryMethods(
       assertNotFuture(input.date);
       const plan = state.planned[input.memberId]?.[input.date]?.find((p) => p.meal === input.meal);
       if (!plan) throw new FoodsError('planned-meal-not-found');
+      // "Trocar" (RN-ALI-DIARIO-020): the food or recipe eaten in its place, still from the menu.
+      if (input.replacement) {
+        const swapped = foodEntry(input.replacement, { memberId: input.memberId, date: input.date, meal: input.meal, recordedBy: me.memberId });
+        const entry: StoredEntry = { ...swapped, kind: swapped.kind === 'recipe' ? 'planned' : swapped.kind, fromMenu: true };
+        state.entries = [...state.entries, entry];
+        return { entryIds: [entry.entryId] };
+      }
+      const quantity = input.servings ?? plan.portion;
       const recipe = FAKE_DIARY_RECIPES.find((r) => r.recipeId === plan.recipeId);
       const per = recipe?.perServing ?? { kcal: plan.kcal / plan.portion, proteinG: 0, carbsG: 0, fatG: 0 };
       const entry: StoredEntry = {
@@ -346,11 +354,12 @@ export function fakeDiaryMethods(
         kind: 'planned',
         name: plan.recipeName,
         sourceId: plan.recipeId,
-        quantity: plan.portion,
+        quantity,
         measureName: 'serving',
-        values: scale(per, plan.portion),
+        values: scale(per, quantity),
         nutrients: {},
         recordedAt: recordedAt(),
+        fromMenu: true,
       };
       state.entries = [...state.entries, entry];
       return { entryIds: [entry.entryId] };

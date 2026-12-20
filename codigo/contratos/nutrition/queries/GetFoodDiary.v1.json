@@ -206,6 +206,10 @@
                 "type": "string",
                 "format": "date-time"
               },
+              "fromMenu": {
+                "type": "boolean",
+                "description": "Registrado por \"Comi o planejado\" (RN-ALI-DIARIO-007): marca \"do cardápio\", também no item trocado (kind food ou recipe). Ausente nos outros."
+              },
               "baseAmount": {
                 "type": "number",
                 "minimum": 0,

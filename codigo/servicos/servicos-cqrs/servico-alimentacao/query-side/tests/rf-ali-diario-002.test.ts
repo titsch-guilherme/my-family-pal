@@ -49,4 +49,16 @@ describe('RF-ALI-DIARIO-002 Navegar entre os dias', () => {
     const bad = await h.get(PEOPLE.marina, 'GetFoodDiary', { memberId: MEMBERS.marina, date: '2026-02-30' });
     expect([400, 422]).toContain(bad.status);
   });
+
+  it('[RF-ALI-DIARIO-006] C05 Trocar um item: o item trocado mantém a marca "do cardápio"', async () => {
+    const h = await makeHarness();
+    const menuRef = { menuId: 'M1', meal: 'dinner' as const };
+    await seedEntries(h.views, entry({ meal: 'dinner', menuRef }), entry({ meal: 'dinner', kind: 'planned', menuRef }), entry({ meal: 'lunch' }));
+    const r = await h.get<{ entries: Array<{ meal: string; kind: string; fromMenu?: boolean }> }>(PEOPLE.marina, 'GetFoodDiary', { memberId: MEMBERS.marina, date: '2026-12-08' });
+    expect(r.body.entries.map((e) => [e.meal, e.kind, e.fromMenu])).toEqual([
+      ['dinner', 'food', true],
+      ['dinner', 'planned', true],
+      ['lunch', 'food', undefined],
+    ]);
+  });
 });
