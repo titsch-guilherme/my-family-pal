@@ -24,9 +24,9 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Duração estimada` | `c85d5ad333fd3c12` | E2 | — |
 | RN | `RN-SAU-TREINO-015` | `cedce0ae4d1c05d0` | E11 | — |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `041a970cae0c4ee1` | E11 | — |
-| Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `c92f929386029f88` | E11 | — |
+| Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `4f55a7eacd4faec3` | E13 | and, sau |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `a7987878361d79fe` | E11 | — |
-| Tela | `saude-e-exercicios/TreinosPlano` | `b08667f02291c72e` | E12 | and |
+| Tela | `saude-e-exercicios/TreinosPlano` | `6f5c63e830a0f215` | E13 | and |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E11 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
@@ -55,16 +55,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Descanso padrão | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Descanso padrão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino015Test.kt` | Local (JVM, Gradle) | E10 | passou |
-| C01 Descanso padrão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-015.test.tsx` | Local (Vitest) | E12 | passou |
+| C01 Descanso padrão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-015.test.tsx` | Local (Vitest) | E13 | passou |
 | C02 Duração estimada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Duração estimada | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino015Test.kt` | Local (JVM, Gradle) | E10 | passou |
-| C02 Duração estimada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-015.test.tsx` | Local (Vitest) | E12 | passou |
-| C01 Descanso padrão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino015Tests.swift` | Local (swift test, macOS) | E12 | passou |
-| C02 Duração estimada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino015Tests.swift` | Local (swift test, macOS) | E12 | passou |
+| C02 Duração estimada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-015.test.tsx` | Local (Vitest) | E13 | passou |
+| C01 Descanso padrão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino015Tests.swift` | Local (swift test, macOS) | E13 | passou |
+| C02 Duração estimada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino015Tests.swift` | Local (swift test, macOS) | E13 | passou |
 | C01 Descanso padrão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C02 Duração estimada | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
-| C01 Descanso padrão | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012ScreenTests.swift` | Local (swift test, macOS) | E12 | passou |
-| C02 Duração estimada | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012ScreenTests.swift` | Local (swift test, macOS) | E12 | passou |
+| C01 Descanso padrão | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012ScreenTests.swift` | Local (swift test, macOS) | E13 | passou |
+| C02 Duração estimada | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino012ScreenTests.swift` | Local (swift test, macOS) | E13 | passou |
 
 ## 2. Execuções
 
@@ -84,6 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E11 | 2026-12-19 | `8b0263e82` | Local macOS: swift test (iOS: core 112, workouts 180, goals 99) e snapshots no simulador (87); Vitest (web-app: workouts 248, goals 105, ui-web 90) | passou | branch `claude/project-thread-qu6xmg` (DIV-217, DIV-219 e TRE-01 no iPhone); PR a abrir |
 | E12 | 2026-12-20 | `5c9e1ce5b` | Local macOS: swift test (iOS: core 114, workouts 182, goals 99), snapshots no simulador (88), Maestro (3) e E2E contra dev (7) no iPhone; Vitest (web-app: workouts 259, ui-web 91) e teclado (16) | passou | [PR 383](https://github.com/titsch-guilherme/my-family-pal/pull/383), depois de trazer a main com a r31 (PRs 381 e 386) |
+| E13 | 2026-12-20 | `a2956f590` | Local macOS: swift test (iOS: core 114, workouts 182, goals 104) e snapshots no simulador (88); Vitest (web-app: workouts 275, goals 115) e teclado (16) | passou | [PR 383](https://github.com/titsch-guilherme/my-family-pal/pull/383), depois de trazer a main com o PR 375 (unidades) |
 
 ## 3. RNF verificados junto
 
@@ -107,6 +108,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V9 | 2026-12-19 | só web: RN `RN-SAU-TREINO-015` falta em sau, web; Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` falta em sau; Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` falta em sau; Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em sau | C01, C02 | — | E11 |
 | V10 | 2026-12-19 | só sau: RN `RN-SAU-TREINO-015` falta em sau; Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` falta em sau; Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` falta em sau; Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em sau | — | C01: a RN-SAU-TREINO-015 só passou a escrever o padrão 3 × 12, que o serviço já usava (DIV-217); C02: a duração estimada não muda | E11 |
 | V11 | 2026-12-20 | só ios, web: Tela `saude-e-exercicios/TreinosPlano` b6970de6→b08667f0; Componente `Chip` e8dd6477→7b4bc821 | C01, C02 | — | E12 |
+| V12 | 2026-12-20 | só ios, web: Contrato `codigo/contratos/health/queries/GetWorkout.v1.json` c92f9293→4f55a7ea; Tela `saude-e-exercicios/TreinosPlano` b08667f0→6f5c63e8; Componente `Chip` falta em and | C01, C02 | — | E13 |
 
 ## 5. Critérios retirados
 
