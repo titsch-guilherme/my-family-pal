@@ -283,7 +283,7 @@ public struct SessionView: View {
         return VStack(spacing: 0) {
             HStack(spacing: 8) {
                 Text(T.healthColSet).frame(width: 44, alignment: .leading)
-                if load { Text(T.healthUnitKg).frame(maxWidth: .infinity, alignment: .leading) }
+                if load { Text(Fmt.loadUnit).frame(maxWidth: .infinity, alignment: .leading) }
                 Text(e.exercise.logType.hasDuration ? T.summaryDuration : T.healthColReps).frame(maxWidth: .infinity, alignment: .leading)
                 Color.clear.frame(width: 48, height: 1)
             }
@@ -293,7 +293,7 @@ public struct SessionView: View {
                 let state: MfpSetRow.State = set.done ? .done : i == current ? .current : .pending
                 let v = set.value
                 MfpSetRow(index: i + 1, state: state,
-                         load: load ? v.loadKg.map(Fmt.number) ?? "" : nil,
+                         load: load ? v.loadKg.map(Fmt.load) ?? "" : nil,
                          reps: v.durationSeconds.map { Fmt.clock($0) } ?? v.reps.map(String.init) ?? "",
                          hint: state == .current && load && e.exercise.equipment == .dumbbellPair ? T.healthPerDumbbell : nil,
                          recordLabel: set.record ? T.healthRecordBadge : nil,
@@ -498,7 +498,7 @@ public struct SessionView: View {
                     .frame(height: 104, alignment: .bottom).padding(.vertical, 8)  // .ex-chart: 120 com o respiro (border-box)
                     .overlay(alignment: .bottom) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
                     .accessibilityElement()
-                    .accessibilityLabel(T.sessionHistoryChart(values.count, Fmt.list(values.map(Fmt.number)) + " " + T.healthUnitKg))
+                    .accessibilityLabel(T.sessionHistoryChart(values.count, Fmt.list(values.map(Fmt.load)) + " " + Fmt.loadUnit))
                     HStack(spacing: 10) {
                         ForEach(Array(recent.enumerated()), id: \.offset) { _, h in Text(Fmt.shortDate(h.date)).frame(maxWidth: .infinity) }
                     }

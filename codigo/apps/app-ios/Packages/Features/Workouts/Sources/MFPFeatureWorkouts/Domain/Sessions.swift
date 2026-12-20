@@ -613,6 +613,21 @@ public struct LoadSuggestion: Sendable, Equatable {
         [.dumbbellPair, .dumbbellSingle, .kettlebell].contains(equipment) ? 1 : 2.5
     }
 
+    /// Um passo de carga em libras: 2 lb em halteres e kettlebell, 5 lb em barra e máquina (RF-SAU-EXECUCAO-013 C03).
+    public static func stepLb(_ equipment: Equipment) -> Double {
+        [.dumbbellPair, .dumbbellSingle, .kettlebell].contains(equipment) ? 2 : 5
+    }
+
+    private static let kgPerLb = 0.45359237
+
+    /// A carga um passo acima (`direction` 1) ou abaixo (-1), guardada em kg com duas casas. Em libras, o passo vale sobre
+    /// a carga como a tela mostra (uma casa, DEC-647): 61,23 kg (135 lb) + 5 lb = 63,5 kg (140 lb).
+    public static func stepLoad(_ kg: Double, _ equipment: Equipment, _ direction: Double, inPounds: Bool = false) -> Double {
+        guard inPounds else { return hundredths(kg + direction * step(equipment)) }
+        let shown = (kg / kgPerLb * 10).rounded() / 10
+        return hundredths((shown + direction * stepLb(equipment)) * kgPerLb)
+    }
+
     private static func hundredths(_ kg: Double) -> Double { (kg * 100).rounded() / 100 }
 
     /// A carga da maioria das séries da sessão (a maior, no empate).
@@ -622,7 +637,8 @@ public struct LoadSuggestion: Sendable, Equatable {
     }
 
     /// `targets`: repetições alvo de cada série. Nil com menos de 3 sessões, sem repetições alvo ou sem carga na última.
-    public static func of(_ history: [ExerciseHistoryEntry], targets: [Int?], equipment: Equipment) -> LoadSuggestion? {
+    public static func of(_ history: [ExerciseHistoryEntry], targets: [Int?], equipment: Equipment,
+                          inPounds: Bool = false) -> LoadSuggestion? {
         let sessions = history.filter { !$0.sets.isEmpty }.sorted { $0.date > $1.date }
         guard let fallback = targets.last(where: { $0 != nil }) ?? nil, sessions.count >= sessionsToRaise,
               let load = mainLoad(sessions[0].sets) else { return nil }
@@ -632,20 +648,21 @@ public struct LoadSuggestion: Sendable, Equatable {
         let lastThree = sessions.prefix(sessionsToRaise)
         let allReached = lastThree.allSatisfy { $0.sets.enumerated().allSatisfy { reached($0.offset, $0.element) } }
         if allReached, lastThree.allSatisfy({ $0.sets.allSatisfy { $0.loadKg == load } }) {
-            return LoadSuggestion(change: .raise, loadKg: hundredths(load + step), currentKg: load)
+            return LoadSuggestion(change: .raise, loadKg: stepLoad(load, equipment, 1, inPounds: inPounds), currentKg: load)
         }
         func missed(_ h: ExerciseHistoryEntry) -> Bool {
             mainLoad(h.sets) == load && h.sets.enumerated().filter { !reached($0.offset, $0.element) }.count * 2 >= h.sets.count
         }
         if load > step, sessions.prefix(sessionsToLower).allSatisfy(missed) {
-            return LoadSuggestion(change: .lower, loadKg: hundredths(load - step), currentKg: load)
+            return LoadSuggestion(change: .lower, loadKg: stepLoad(load, equipment, -1, inPounds: inPounds), currentKg: load)
         }
         return LoadSuggestion(change: .keep, loadKg: load, currentKg: load, newLoad: allReached)
     }
 
     /// A sugestão do exercício da sessão: só com carga e repetições alvo.
-    public static func of(_ e: SessionExercise) -> LoadSuggestion? {
+    /// `inPounds`: o passo é o de libras, para quem usa lb (RF-SAU-EXECUCAO-013 C03).
+    public static func of(_ e: SessionExercise, inPounds: Bool = false) -> LoadSuggestion? {
         guard e.exercise.logType == .weightReps, e.historyRead != false else { return nil }
-        return of(e.history, targets: e.sets.map(\.target.reps), equipment: e.exercise.equipment)
+        return of(e.history, targets: e.sets.map(\.target.reps), equipment: e.exercise.equipment, inPounds: inPounds)
     }
 }

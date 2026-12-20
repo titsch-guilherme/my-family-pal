@@ -677,7 +677,7 @@ public final class SessionModel {
         guard key != fieldsOf else { return }
         fieldsOf = key
         let v = e.sets[i].value
-        loadText = v.loadKg.map(Fmt.number) ?? ""
+        loadText = v.loadKg.map(Fmt.load) ?? ""
         repsText = v.reps.map(String.init) ?? ""
         shown = (loadText, repsText)
     }
@@ -695,8 +695,9 @@ public final class SessionModel {
         var v = e.sets[i].value
         if e.exercise.logType.hasDuration { return v }
         if e.exercise.logType.hasLoad {
-            guard let kg = Self.load(loadText) else { return nil }
-            v.loadKg = kg
+            guard let typed = Self.load(loadText) else { return nil }
+            // Digitada na unidade de quem usa o app, guardada em kg (RF-SAU-EXECUCAO-013 C02).
+            v.loadKg = Fmt.storedLoad(typed)
         }
         guard let reps = Int(repsText.trimmingCharacters(in: .whitespaces)), reps >= 0 else { return nil }
         v.reps = reps
@@ -708,7 +709,7 @@ public final class SessionModel {
     /// A sugestão do exercício atual, antes da primeira série dele. Aparece quando "Usar" muda alguma carga, ou para
     /// manter; nunca muda a carga sozinha (C05).
     public var loadSuggestion: LoadSuggestion? {
-        guard let e = session?.current, !e.skipped, e.doneCount == 0, let g = LoadSuggestion.of(e) else { return nil }
+        guard let e = session?.current, !e.skipped, e.doneCount == 0, let g = LoadSuggestion.of(e, inPounds: Fmt.inPounds) else { return nil }
         return Self.usable(g, e) || g.change == .keep ? g : nil
     }
 
