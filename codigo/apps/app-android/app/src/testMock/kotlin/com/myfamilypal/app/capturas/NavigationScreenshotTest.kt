@@ -238,6 +238,9 @@ class NavigationScreenshotTest(private val case: Case) {
             Case(listOf("RF-APP-NAV-007"), "nav-secoes-gaveta", Size.large) {
                 tap("Saúde")
                 see("Objetivos")
+                // The prototype shows the third day open in the detail pane.
+                tap("Pernas 1")
+                see("Agachamento livre")
             },
             Case(listOf("RF-APP-NAV-005"), "nav-tela-interna-larga", Size.medium) {
                 family()

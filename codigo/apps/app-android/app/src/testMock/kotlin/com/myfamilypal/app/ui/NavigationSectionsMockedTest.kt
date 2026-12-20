@@ -100,11 +100,15 @@ class NavigationSectionsMockedTest {
 
     @Test
     fun `(RF-APP-NAV-007) C02 O membro escolhido acompanha a troca de secao`() {
+        // Objetivos and Medidas: in the mock variant Treinos has its own seed family, with other member ids, so the
+        // choice made there has nobody to match in the other sections (in dev all of them read the same family).
         health()
-        tap("Marina")
-        see(hasText("Marina") and (isSelected() or isOn()))
         tap("Objetivos")
         onSection("Objetivos")
+        tap("Marina")
+        see(hasText("Marina") and isOn())
+        tap("Medidas")
+        onSection("Medidas")
         see(hasText("Marina") and (isSelected() or isOn()))
     }
 
@@ -169,17 +173,22 @@ class NavigationSectionsMockedTest {
     @Test
     fun `(RF-APP-NAV-005) C05 Teclado aberto`() {
         signIn()
-        tap("Família")
-        tap("Adicionar membro")
+        // A root screen with a field: the search of Alimentos, with the bar under it.
+        tap("Alimentação")
+        tap("Alimentos")
+        onSection("Alimentos")
         app.waitUntil(WAIT) { app.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+        app.waitUntil(WAIT) { app.onAllNodes(hasTestTag(MfpNavTags.TAB_BAR)).fetchSemanticsNodes().isNotEmpty() }
         app.onAllNodes(hasSetTextAction()).onFirst().performClick()
-        app.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Bia")
+        app.onAllNodes(hasSetTextAction()).onFirst().performTextInput("arroz")
+        app.waitForIdle()
         app.runOnUiThread { SimulatedKeyboard.show() }
-        // The bar steps aside while the keyboard is open, and comes back when it closes.
+        // The bar steps aside while the keyboard is open, and comes back when it closes, with what was typed kept.
         app.waitUntil(WAIT) { app.onAllNodes(hasTestTag(MfpNavTags.TAB_BAR)).fetchSemanticsNodes().isEmpty() }
-        see("Bia")
+        see("arroz")
         app.runOnUiThread { SimulatedKeyboard.hide() }
         app.waitUntil(WAIT) { app.onAllNodes(hasTestTag(MfpNavTags.TAB_BAR)).fetchSemanticsNodes().isNotEmpty() }
+        see("arroz")
     }
 
     private companion object {
