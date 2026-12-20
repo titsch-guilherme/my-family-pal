@@ -113,27 +113,18 @@ Depois, abrir o PR com o template `app-android.md` e levar junto as pendências 
 
 ### 3.2 Ajuste visual do iPhone para 95%
 
-Não começou. Medido em 20/12 (claro):
+Em andamento desde 20/12, numa thread própria (só simulador e xcodebuild). Branch `claude/project-thread-8wusgm`, worktree `.claude/worktrees/mystifying-ritchie-a473d7` no Air, ainda sem PR.
 
-| Tela | Aderência |
-|---|---|
-| Diário | 77% |
-| Adicionar alimento | 76% |
-| Alimentos | 75% |
+Feito, seguindo o Android:
+- Moldura das capturas do Foods com o Diário primeiro; capturas de Adicionar alimento no Lanche da tarde.
+- Design system: `MfpTabs` (abas sublinhadas), placeholder da busca em `text-secondary`, rótulo da barra inferior sem corte ("Alimentação"), barras do resumo compacto 10 pt e 110 pt de largura, MealLog sem regra entre os itens e com o total ao lado só do nome e da faixa, rótulos do resumo do dia numa linha.
+- Alimentos: chip "Ler código de barras" com tela própria (`FoodBarcodeModel`/`FoodBarcodeView`, rota `FoodsScreen.barcode`, leitor compartilhado com Adicionar alimento pelo protocolo `BarcodeScanning`), segunda ação no estado vazio, selo Favorito, 12 pt entre os itens.
+- Adicionar alimento: overline "Diário · <refeição>" (`addFood.overline` ganhou `ios:foods`), seletor de refeição sem chevron e com 48 pt, chips com ícone, + tonal, fibras nas linhas, título de grupo só em Recentes.
+- Diário: cabeçalho do dia 16/13 pt com chevrons de traço, "Ajustar meta" com lápis, resumo e refeições lado a lado a partir de 840 pt de tela (`DiarySplit`), ações das refeições com ícone, folhas "Adicionar em" e do item com 8 pt entre as linhas.
 
-Repetir no SwiftUI as mesmas causas do Android:
-- ordem das seções;
-- textos acima do título;
-- abas sublinhadas;
-- grupos em caixa alta;
-- + tonal;
-- chip e rota do leitor na lista;
-- selo Favorito;
-- arredondamento;
-- refeição da captura;
-- folgas de toque.
+Medido (claro, compact): Diário hoje 77% → 97%, busca de Adicionar alimento 76% → 95%, lista de Alimentos 75% → 95%; Diário hoje passa em todos os tamanhos. Folhas, detalhes e formulários (refeição, editar, Quanto?, criar alimento, detalhe) ainda entre 57% e 90%.
 
-Os snapshots estão em `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/FoodsSnapshotTests.swift`. Rodar com `auditoria_dev.py testes 02-alimentacao --executar --componentes app-ios`.
+Para medir: `xcodebuild test` do esquema `MFPFeatureFoods-Package` com `TEST_RUNNER_MFP_SNAPSHOTS_DIR`, depois `auditoria_dev.py importar-capturas 02-alimentacao --plataforma ios --origem swift-snapshot-testing` e `comparar-design.cjs 02-alimentacao --plataforma ios --so <ids>`.
 
 ### 3.3 Depois dos dois PRs visuais
 
