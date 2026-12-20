@@ -216,6 +216,8 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             alimentos("RF-ALI-ALIMENTO-005", "alimentos-criar") {
                 form()
                 type("Nome", "Bolo de fubá da tia")
+                click("Categoria")
+                click("Pães e panificados")
                 type("Calorias, kcal", "340")
                 type("Carboidrato, g", "52")
                 type("Proteína, g", "5")

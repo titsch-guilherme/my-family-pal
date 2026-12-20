@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.SnackbarHostState
@@ -24,6 +25,7 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import com.myfamilypal.core.designsystem.components.MfpSegmentedControl
+import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.FieldError
@@ -67,7 +69,7 @@ internal fun FoodFormScreen(
     FoodsFrame(
         title = stringResource(if (editing) R.string.foods_edit_food else R.string.foods_create_food),
         snackbar = snackbar,
-        gap = 20.dp,
+        gap = 12.dp,
         maxWidth = 560.dp,
         dock = if (state is Load.Ready) ({
             MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) {
@@ -129,6 +131,8 @@ private fun FormBody(c: FoodFormViewModel.Content, error: ActionError?, focus: M
                 options = listOf(stringResource(R.string.foods_per100g), stringResource(R.string.foods_per_label_serving)),
                 selected = if (form.perServing) 1 else 0,
                 onSelect = { i -> onEdit { it.copy(perServing = i == 1) } },
+                // Natural width, as the prototype's three ways of entering (`criar`).
+                inline = true,
             )
         }
     }
@@ -177,7 +181,7 @@ private fun FormBody(c: FoodFormViewModel.Content, error: ActionError?, focus: M
             )
         }
         macros()
-        GroupHeading(stringResource(R.string.foods_other_nutrients_optional))
+        NutriGroup(stringResource(R.string.foods_other_nutrients_optional))
         val extra = (FORM_NUTRIENTS + c.initial.nutrients.keys).distinct()
         extra.chunked(2).forEach { pair ->
             MacroPair(
@@ -206,9 +210,16 @@ private fun MacroField(label: String, unit: String, value: String, error: FieldE
     MfpField(label, value, onChange, modifier, unit = unit, kind = MfpFieldKind.Decimal, error = errorText(error))
 }
 
-/** Two fields side by side (mfp-nutri-fields: 2 columns, gap 12). */
+/** Two fields (mfp-nutri-fields): one column with gap 16 on a compact window, side by side from 600 dp. */
 @Composable
 private fun MacroPair(first: @Composable () -> Unit, second: (@Composable () -> Unit)?) {
+    if (mfpCompactWindow()) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            first()
+            second?.invoke()
+        }
+        return
+    }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         androidx.compose.foundation.layout.Box(Modifier.weight(1f)) { first() }
         androidx.compose.foundation.layout.Box(Modifier.weight(1f)) { second?.invoke() }

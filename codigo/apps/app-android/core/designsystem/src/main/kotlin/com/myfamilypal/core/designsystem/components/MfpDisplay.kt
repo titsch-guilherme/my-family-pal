@@ -304,6 +304,8 @@ fun MfpListItem(
     overline: String? = null,
     compact: Boolean = false,
     divided: Boolean = false,
+    /** Title color; the danger action of a sheet ("Excluir") uses `danger-fg`, as the prototype. */
+    titleColor: Color = Color.Unspecified,
 ) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
@@ -329,7 +331,7 @@ fun MfpListItem(
         leading?.invoke()
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (overline != null) Text(overline, style = MaterialTheme.typography.labelSmall, color = c.textSecondary)
-            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, color = titleColor, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
         }
         if (trailing != null || chevron) {

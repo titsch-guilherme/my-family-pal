@@ -42,6 +42,7 @@ import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpFoodBadge
 import com.myfamilypal.core.designsystem.components.MfpFoodBadgeKind
 import com.myfamilypal.core.designsystem.components.MfpIconButton
+import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpMacroSplit
@@ -114,6 +115,7 @@ internal fun FoodDetailScreen(
         title = title,
         snackbar = snackbar,
         overline = stringResource(R.string.nav_nutrition),
+        gap = 12.dp,
         actions = if (c != null && c.family && c.canEdit) ({ MfpIconButton(FoodIcons.More, moreLabel, { sheet = true }) }) else null,
         dock = if (c != null && !c.family && c.canEdit && !c.alreadyInFamily) ({
             MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) {
@@ -134,6 +136,7 @@ internal fun FoodDetailScreen(
     if (c == null) return
     if (sheet) {
         MfpSheet(onDismiss = { sheet = false }, title = c.food.name, closeLabel = stringResource(R.string.common_close)) {
+          MfpList {
             SheetAction(FoodIcons.Edit, stringResource(R.string.nutrition_edit)) {
                 sheet = false
                 onNavigate(MfpRoute.FoodEdit(c.food.foodId))
@@ -151,6 +154,7 @@ internal fun FoodDetailScreen(
                 onClearError()
                 confirmDelete = true
             }
+          }
         }
     }
     if (confirmDelete) {
@@ -171,7 +175,7 @@ internal fun FoodDetailScreen(
 @Composable
 private fun SheetAction(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, danger: Boolean = false, onClick: () -> Unit) {
     val tint = if (danger) MfpTheme.colors.dangerFg else MfpTheme.colors.textPrimary
-    MfpListItem(title = title, leading = { Icon(icon, contentDescription = null, tint = tint) }, onClick = onClick)
+    MfpListItem(title = title, leading = { Icon(icon, contentDescription = null, tint = tint) }, onClick = onClick, titleColor = if (danger) tint else androidx.compose.ui.graphics.Color.Unspecified)
 }
 
 @Composable
@@ -201,7 +205,7 @@ private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: Action
     if (!c.family) {
         Panel {
             PanelHeading(stringResource(R.string.foods_measures))
-            Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 val unit = FoodsFormat.unit(f.liquid)
                 f.measures.forEach { m ->
                     MfpListItem(
