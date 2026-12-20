@@ -33,6 +33,10 @@ struct RootView: View {
             }
         }
         .task { await dependencies.launch() }
+        // Units of the account, else of the app language, for the screens of every feature (RN-IDF-MEMBRO-018).
+        .onChange(of: router.preferences.preferences.units?.value ?? nil, initial: true) { _, units in
+            UnitsInUse.shared.set(UnitChoice.effective(units, language: .of()))
+        }
         // Signed in (or a family created): the member's preferences come from the service (ADR-0070).
         .onChange(of: router.entry == nil) { _, inMainArea in
             if inMainArea { Task { await dependencies.connectPreferences() } }
@@ -188,6 +192,7 @@ struct RootView: View {
                             onLog: router.allows(.diary) ? { router.go(to: .diaryLogRecipe(recipeId: $0)) } : nil,
                             onCreateFood: router.allows(.foods) ? { router.go(to: .foodCreate) } : nil,
                             initial: router.nutritionEntry == .recipeCreate ? [.create] : [],
+                            meal: { if case .recipesOfGroup(let meal) = router.nutritionEntry { meal } else { nil } }(),
                             onDepthChange: { router.foodsDeep = $0 })
                     case .menu:
                         dependencies.menu.makeRootView(sectionNav: AnyView(nutritionSections), onLink: menuLink, onDepthChange: { router.foodsDeep = $0 })
@@ -229,6 +234,7 @@ struct RootView: View {
     private func menuLink(_ link: MenuLink) {
         switch link {
         case .recipes: router.go(to: .recipes)
+        case .recipesOfGroup(let meal): router.go(to: .recipesOfGroup(meal: meal))
         case .recipeCreate: router.go(to: .recipeCreate)
         case .targets(let id):
             dependencies.foods.changes.memberId = id

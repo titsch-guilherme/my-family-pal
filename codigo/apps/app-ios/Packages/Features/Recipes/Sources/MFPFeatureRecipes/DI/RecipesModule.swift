@@ -17,8 +17,8 @@ public final class RecipesModule: Sendable {
 
     /// Food → Receitas; `initial` opens screens over the list (Nova receita from the menu).
     @MainActor public func makeRootView(sectionNav: AnyView? = nil, onLog: ((String) -> Void)? = nil, onCreateFood: (() -> Void)? = nil,
-                                        initial: [RecipesScreen] = [], onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
+                                        initial: [RecipesScreen] = [], meal: String? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
         RecipesRootView(useCases: useCases, changes: changes, flow: flow, sectionNav: sectionNav, onLog: onLog, onCreateFood: onCreateFood,
-                        initial: initial, onDepthChange: onDepthChange)
+                        initial: initial, meal: meal, onDepthChange: onDepthChange)
     }
 }

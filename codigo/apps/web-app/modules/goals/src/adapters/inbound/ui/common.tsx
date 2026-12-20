@@ -8,7 +8,7 @@ import type { UseQueryResult } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { chartAxis, daysBetween, memberOf, visibleMembers, type Goal, type Household, type Member, type ProgressEntry } from '../../../domain/health.ts';
-import { formatDate, formatNumber, localDateOf, formatValue, subjectName } from './format.ts';
+import { formatDate, formatShown, formatShownNumber, localDateOf, shownUnit, subjectName, toShown, formatValue } from './format.ts';
 import { t } from './texts.ts';
 
 const icon = (d: string) =>
@@ -214,11 +214,14 @@ export function SeriesChart(props: {
   readonly focused?: number | null;
   readonly onFocusPoint?: (index: number | null) => void;
 }) {
-  const { entries, unit, performance } = props;
+  // The chart draws the values in the unit of whoever uses the app (RN-SAU-PROGRESSO-012), so the axis ticks are round in it.
+  const unit = shownUnit(props.unit);
+  const entries = props.entries.map((e) => ({ ...e, value: toShown(e.value, props.unit) }));
+  const { performance } = props;
   const short = performance;
-  const value = (v: number) => formatValue(v, unit, short);
+  const value = (v: number) => formatShown(v, unit, short);
   const single = entries.length === 1;
-  const target = single ? null : props.target;
+  const target = single || props.target === null || props.target === undefined ? null : toShown(props.target, props.unit);
   const axis = chartAxis(
     entries.map((e) => e.value),
     target,
@@ -245,7 +248,7 @@ export function SeriesChart(props: {
       points={entries.map((e) => ({ value: e.value, label: formatDate(e.date), valueText: value(e.value) }))}
       positions={positions}
       domain={axis.domain}
-      yTicks={axis.ticks.map((n) => formatNumber(n, unit, short))}
+      yTicks={axis.ticks.map((n) => formatShownNumber(n, unit, short))}
       xTicks={xIdx.map((i) => formatDate(entries[i]!.date))}
       target={target !== null && target !== undefined ? { value: target, label: t.progress.targetLine(value(target)) } : undefined}
       summary={summary}

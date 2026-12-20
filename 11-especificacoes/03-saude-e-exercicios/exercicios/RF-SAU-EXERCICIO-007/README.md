@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXERCICIO-007
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: []
-atualizado: 2026-12-19
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-EXERCICIO-007 — Vídeo de execução do exercício (link do YouTube da família)

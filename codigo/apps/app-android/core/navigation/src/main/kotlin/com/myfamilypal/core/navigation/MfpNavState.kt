@@ -76,10 +76,11 @@ class MfpNavState(start: MfpRoute) {
         entry.clear()
         current = destination
         val stack = stacks.getValue(destination)
-        if (stack.isEmpty() && route != destination.root && route !in destination.sections) stack.add(destination.root)
-        if (route in destination.sections || route == destination.root) {
+        val section = MfpDestination.sectionOf(route)
+        if (stack.isEmpty() && route != destination.root && section !in destination.sections) stack.add(destination.root)
+        if (section in destination.sections || route == destination.root) {
             // Section or root: moves to the top if already in the stack (back goes to the previous section, RN-APP-NAV-008).
-            stack.remove(route)
+            stack.removeAll { MfpDestination.sectionOf(it) == section }
             stack.add(route)
         } else if (stack.lastOrNull() != route) {
             stack.remove(route)

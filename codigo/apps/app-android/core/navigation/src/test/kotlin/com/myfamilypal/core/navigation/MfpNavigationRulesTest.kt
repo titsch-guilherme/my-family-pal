@@ -88,8 +88,8 @@ class MfpNavigationRulesTest {
     fun `RF-APP-NAV-007 C04 sections in the drawer open the destination on the section C05 Food sections`() {
         val nav = app()
         nav.select(Nutrition)
-        assertEquals(listOf(MfpRoute.Menu, MfpRoute.Diary(), MfpRoute.Recipes, MfpRoute.Foods), Nutrition.sections)
-        assertEquals(MfpRoute.Menu, nav.top)
+        assertEquals(listOf(MfpRoute.Diary(), MfpRoute.Menu, MfpRoute.Recipes(), MfpRoute.Foods), Nutrition.sections)
+        assertEquals(MfpRoute.Diary(), nav.top)
         nav.select(Home)
         nav.navigate(MfpRoute.Goals) // tap on the Goals section, below Health in the drawer
         assertEquals(Health, nav.current)
@@ -128,5 +128,17 @@ class MfpNavigationRulesTest {
         store.save(listOf("Home", "Assistant", "Nutrition", "Health", "Family")) // Guilherme
         store.onSessionChange(signedIn = false) // he signs out; Jessica signs in on the same device
         assertEquals(MfpDestination.defaultOrder, MfpDestination.normalize(store.order.value))
+    }
+
+    @Test
+    fun `RF-ALI-CARDAPIO-013 C02 Receitas on a meal group is still the Receitas section`() {
+        val nav = app()
+        nav.select(Nutrition)
+        nav.navigate(MfpRoute.Menu)
+        nav.navigate(MfpRoute.Recipes("snacks"))
+        assertEquals(MfpRoute.Recipes("snacks"), nav.top)
+        assertTrue(MfpDestination.isRoot(nav.top))
+        nav.navigate(MfpRoute.Recipes())
+        assertEquals(listOf(MfpRoute.Diary(), MfpRoute.Menu, MfpRoute.Recipes()), nav.stackOf(Nutrition))
     }
 }

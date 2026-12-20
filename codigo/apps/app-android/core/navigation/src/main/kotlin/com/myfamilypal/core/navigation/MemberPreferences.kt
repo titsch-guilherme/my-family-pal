@@ -73,6 +73,30 @@ object UnitConversion {
 
     /** A value typed in `unit`, as stored in SI (C05: it shows again as typed). */
     fun toSi(value: Double, unit: Shown): Double = round2(value * unit.factor)
+
+    /**
+     * A value stored in SI, as a screen of the app shows it (DEC-647): up to two decimals in kg, cm, g and ml, up to one in
+     * lb, in, oz and fl oz, so a value typed in them comes back the same (135 lb is stored as 61,23 kg and shows as 135).
+     */
+    fun shown(value: Double, unit: Shown): Double =
+        if (unit in ONE_DECIMAL) Math.round(value / unit.factor * 10) / 10.0 else round2(value / unit.factor)
+
+    private val ONE_DECIMAL = setOf(Shown.Lb, Shown.In, Shown.Oz, Shown.FlOz)
+}
+
+/**
+ * The units in use now (the account's choice, else the default of the app language), for the screens of every feature
+ * (RN-SAU-EXECUCAO-016, RN-SAU-PROGRESSO-012). The app keeps it current; tests set it. International until then.
+ */
+object UnitsInUse {
+    private val _state = kotlinx.coroutines.flow.MutableStateFlow(UnitChoice.International)
+    val state: kotlinx.coroutines.flow.StateFlow<UnitChoice> = _state
+
+    val current: UnitChoice get() = _state.value
+
+    fun set(units: UnitChoice) {
+        _state.value = units
+    }
 }
 
 data class MemberPreferences(

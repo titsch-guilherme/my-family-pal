@@ -51,6 +51,9 @@ enum T {
     static var healthPerSide: String { pick("por lado", "per side") }
     static func healthPerDumbbellValue(_ value: String) -> String { pick("\(value) por halter", "\(value) per dumbbell") }
     static var healthUnitKg: String { pick("kg", "kg") }
+    static var healthUnitLb: String { pick("lb", "lb") }
+    static var healthUnitCm: String { pick("cm", "cm") }
+    static var healthUnitIn: String { pick("in", "in") }
     static func healthDurationHoursMinutes(_ hours: Int, _ minutes: String) -> String { pick("\(hours) h \(minutes)", "\(hours) h \(minutes)") }
     static func healthDurationHours(_ hours: Int) -> String { pick("\(hours) h", "\(hours) h") }
     static func healthDurationMinutes(_ minutes: Int) -> String { pick("\(minutes) min", "\(minutes) min") }

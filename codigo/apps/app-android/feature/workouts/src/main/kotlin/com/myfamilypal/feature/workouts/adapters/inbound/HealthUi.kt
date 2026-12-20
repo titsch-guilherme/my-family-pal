@@ -61,15 +61,40 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Date
 import java.util.Locale
+import androidx.compose.runtime.collectAsState
+import com.myfamilypal.core.navigation.UnitChoice
+import com.myfamilypal.core.navigation.UnitConversion
+import com.myfamilypal.core.navigation.UnitsInUse
 
 // Shared pieces of the workouts screens: formatting in the app language and small UI parts of the prototypes.
 
 @Composable
 internal fun appLocale(): Locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
 
-/** "14 kg", "19,5 kg", "1.288 kg": the load in kg, the unit symbol after the number (PQ-147: kg is the default unit). */
+/**
+ * "14 kg", "19,5 kg", "1.288 kg", or "30,9 lb" for whoever uses lb: a load kept in kg, in the unit of whoever uses the app
+ * (RN-SAU-EXECUCAO-016), also on another member's workout.
+ */
 @Composable
-internal fun kg(value: Double): String = "${number(value)} $KG"
+internal fun kg(value: Double): String = "${number(shownLoad(value, loadUnit()))} ${loadLabel()}"
+
+/** The load unit in use; the screen recomposes when it changes. */
+@Composable
+internal fun loadUnit(): UnitChoice.Mass = UnitsInUse.state.collectAsState().value.trainingLoad
+
+/** "kg" or "lb". */
+@Composable
+internal fun loadLabel(): String = if (loadUnit() == UnitChoice.Mass.Lb) LB else KG
+
+/** A load kept in kg, as the screen shows it: 61,23 kg → 135 (lb), DEC-647. */
+internal fun shownLoad(kg: Double, unit: UnitChoice.Mass = UnitsInUse.current.trainingLoad): Double =
+    if (unit == UnitChoice.Mass.Lb) UnitConversion.shown(kg, UnitConversion.Shown.Lb) else Math.round(kg * 100) / 100.0
+
+/** A load typed on the screen, as kept in kg with two decimals: 135 (lb) → 61,23. */
+internal fun storedLoad(typed: Double, unit: UnitChoice.Mass = UnitsInUse.current.trainingLoad): Double =
+    if (unit == UnitChoice.Mass.Lb) UnitConversion.toSi(typed, UnitConversion.Shown.Lb) else Math.round(typed * 100) / 100.0
+
+internal const val LB = "lb"
 
 @Composable
 internal fun number(value: Double): String = number(value, appLocale())
@@ -176,7 +201,7 @@ internal fun targetText(exercise: WorkoutExercise): String {
     return when {
         min == null || max == null -> stringResource(R.string.workouts_target_short, s.sets, reps)
         min == max -> stringResource(R.string.workouts_target_short_weight, s.sets, reps, kg(min))
-        else -> stringResource(R.string.workouts_target_short_weight, s.sets, reps, stringResource(R.string.workouts_weight_range, number(min), number(max), KG))
+        else -> stringResource(R.string.workouts_target_short_weight, s.sets, reps, stringResource(R.string.workouts_weight_range, number(shownLoad(min, loadUnit())), number(shownLoad(max, loadUnit())), loadLabel()))
     }
 }
 

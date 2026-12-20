@@ -7,6 +7,8 @@ import com.myfamilypal.core.contracts.CommandResult
 import com.myfamilypal.core.contracts.ApproveWeeklyMenuBody
 import com.myfamilypal.core.contracts.CommandAck
 import com.myfamilypal.core.contracts.DietaryRestrictionsDto
+import com.myfamilypal.core.contracts.DismissMenuSetupGuideBody
+import com.myfamilypal.core.contracts.MenuSetupGuideDto
 import com.myfamilypal.core.contracts.DuplicateMealBody
 import com.myfamilypal.core.contracts.DuplicateWeeklyMenuBody
 import com.myfamilypal.core.contracts.FamilyContracts
@@ -31,6 +33,8 @@ import com.myfamilypal.feature.menu.domain.Member
 import com.myfamilypal.feature.menu.domain.MemberRestrictions
 import com.myfamilypal.feature.menu.domain.MenuContext
 import com.myfamilypal.feature.menu.domain.MenuGateway
+import com.myfamilypal.feature.menu.domain.MenuGuide
+import com.myfamilypal.feature.menu.domain.MenuGuideStep
 import com.myfamilypal.feature.menu.domain.MenuMeal
 import com.myfamilypal.feature.menu.domain.MenuServing
 import com.myfamilypal.feature.menu.domain.MenuStatus
@@ -117,6 +121,14 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient) : MenuGate
         api.query<DietaryRestrictionsDto>(N.getDietaryRestrictions, mapOf("familyId" to familyId, "memberId" to memberId)).map<DietaryRestrictionsDto, MemberRestrictions?> {
             MemberRestrictions(memberId, it.diet, it.restrictions, it.excludedAllergens)
         }
+
+    override suspend fun getSetupGuide(familyId: String) =
+        api.query<MenuSetupGuideDto>(N.getMenuSetupGuide, mapOf("familyId" to familyId)).map { g ->
+            MenuGuide(g.visible, g.steps.mapNotNull { s -> MenuGuideStep.Kind.of(s.step)?.let { MenuGuideStep(it, s.done, s.count, s.required, s.memberId) } })
+        }
+
+    override suspend fun dismissSetupGuide(familyId: String) =
+        api.command<DismissMenuSetupGuideBody, CommandAck>(N.dismissMenuSetupGuide, DismissMenuSetupGuideBody(familyId)).map { }
 }
 
 private fun meals(list: List<String>?) = list.orEmpty().mapNotNull { Meal.of(it) }

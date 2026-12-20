@@ -651,7 +651,10 @@
     "TEXTO:workouts.savedPlans": "8e49c5ff7e50e4cb",
     "TEXTO:workouts.savedPlansHint": "b2f4a017fd084a06",
     "TEXTO:workouts.useACopy": "2ac41ba2bb737dbe",
-    "TEXTO:workouts.useThisPlan": "5c922a2d0a21eed2"
+    "TEXTO:workouts.useThisPlan": "5c922a2d0a21eed2",
+    "TEXTO:health.unitCm": "e10482d1e48fa973",
+    "TEXTO:health.unitIn": "09abe2902a8c329c",
+    "TEXTO:health.unitLb": "0e5e0bf2789faa64"
   },
   "mudancas": [
     {
@@ -1319,6 +1322,33 @@
       "sha": "cd3f45386",
       "de": "eb80be1ac0ca4a6a",
       "para": "c63fb9588a03a116"
+    },
+    {
+      "item": "TEXTO:health.unitCm",
+      "classe": "decisao",
+      "ref": "DEC-648",
+      "em": "2026-12-20T01:39:51",
+      "sha": "2124ba3ed",
+      "de": "",
+      "para": "e10482d1e48fa973"
+    },
+    {
+      "item": "TEXTO:health.unitIn",
+      "classe": "decisao",
+      "ref": "DEC-648",
+      "em": "2026-12-20T01:39:52",
+      "sha": "2124ba3ed",
+      "de": "",
+      "para": "09abe2902a8c329c"
+    },
+    {
+      "item": "TEXTO:health.unitLb",
+      "classe": "decisao",
+      "ref": "DEC-648",
+      "em": "2026-12-20T01:39:53",
+      "sha": "2124ba3ed",
+      "de": "",
+      "para": "0e5e0bf2789faa64"
     }
   ]
 }
