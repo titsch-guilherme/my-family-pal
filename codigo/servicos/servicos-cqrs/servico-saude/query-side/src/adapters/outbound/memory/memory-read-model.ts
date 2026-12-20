@@ -1,5 +1,5 @@
 import type { AnyDoc, DocKind, DocMap, FamilyDirectory } from '../../../domain/model.ts';
-import { DirectoryConflictError, type ReadModelRepository, type StoredDirectory, type WriteModelSource } from '../../../ports/read-model.ts';
+import { DirectoryConflictError, type DocProgress, type ReadModelRepository, type StoredDirectory, type WriteModelSource } from '../../../ports/read-model.ts';
 
 const key = (familyId: string, kind: DocKind, id: string) => `${familyId}|${kind}|${id}`;
 
@@ -23,6 +23,11 @@ export class MemoryReadModel implements ReadModelRepository {
         (d): d is DocMap[K] => !('deleted' in d) && d.familyId === familyId && d.kind === kind && (memberId === undefined || d.memberId === memberId),
       ),
     );
+  }
+
+  progressOf(familyId: string, kind: DocKind, id: string): Promise<DocProgress> {
+    const doc = this.docs.get(key(familyId, kind, id));
+    return Promise.resolve(!doc ? undefined : 'deleted' in doc ? 'removed' : { version: doc.version });
   }
 
   putIfNewer(doc: AnyDoc): Promise<void> {
