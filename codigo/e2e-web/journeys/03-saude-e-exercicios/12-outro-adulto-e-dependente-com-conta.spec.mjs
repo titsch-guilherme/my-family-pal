@@ -82,6 +82,8 @@ test('[RF-SAU-TREINO-001][RF-SAU-OBJETIVO-001][RF-SAU-TREINO-008][RF-SAU-TREINO-
     await page.getByLabel('Nome', { exact: true }).fill('Bruno');
     const invite = await shareLink(page, 'Compartilhar convite');
     await signInTo(bruno, env, adult, `/invite/${tokenOf(invite)}?accept=1`);
+    // Accepting ends in Início (RF-IDF-CONVITE-010); a click before that left the acceptance halfway.
+    await expect(bruno).toHaveURL(/\/home$/, SETTLED);
     await nav(bruno).getByRole('link', { name: 'Família', exact: true }).click();
     await expect(members(bruno)).toHaveCount(3, SETTLED);
     await bruno.getByRole('region', { name: 'Consentimento de cookies' }).getByRole('button', { name: 'Recusar' }).click();
