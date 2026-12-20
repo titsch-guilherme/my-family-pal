@@ -15,10 +15,10 @@ enum class MfpDestination {
     Family,
     ;
 
-    /** Seções, na ordem do seletor (vazio: o destino é uma tela só). APP-P-03 para Alimentação. */
+    /** Seções, na ordem do seletor (vazio: o destino é uma tela só). APP-P-03 para Alimentação; Diário primeiro (DEC-526). */
     val sections: List<MfpRoute>
         get() = when (this) {
-            Nutrition -> listOf(MfpRoute.Menu, MfpRoute.Diary(), MfpRoute.Recipes, MfpRoute.Foods)
+            Nutrition -> listOf(MfpRoute.Diary(), MfpRoute.Menu, MfpRoute.Recipes, MfpRoute.Foods)
             Health -> listOf(MfpRoute.Workouts, MfpRoute.Goals, MfpRoute.Measurements)
             else -> emptyList()
         }
@@ -27,7 +27,7 @@ enum class MfpDestination {
     val root: MfpRoute
         get() = when (this) {
             Home -> MfpRoute.Home
-            Nutrition -> MfpRoute.Menu
+            Nutrition -> MfpRoute.Diary()
             Health -> MfpRoute.Workouts
             Assistant -> MfpRoute.Assistant
             Family -> MfpRoute.Family
