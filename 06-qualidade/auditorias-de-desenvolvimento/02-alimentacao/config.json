@@ -665,23 +665,14 @@
     },
     {
       "arquivo": "web-alimentos-detalhe-base-large.png",
-      "decisao": "DEC-071",
+      "decisao": "DEC-747",
       "tela": "Alimentos",
       "estado": "detalheBase",
       "tamanho": "large",
       "tema": "claro",
-      "prototipo_hash": "e7588481b01d2184",
-      "aderencia": 0.9101,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0263,
-          "x": 0.472,
-          "y": 0.453,
-          "w": 0.372,
-          "h": 0.116
-        }
-      ]
+      "prototipo_hash": "e036798145932847",
+      "aderencia": 0.9494,
+      "regioes": []
     },
     {
       "arquivo": "web-alimentos-detalhe-base-medium.png",
