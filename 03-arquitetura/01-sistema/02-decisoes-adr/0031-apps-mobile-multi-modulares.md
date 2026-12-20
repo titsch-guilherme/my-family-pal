@@ -1,9 +1,10 @@
 ---
 id: ADR-0031
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-07-003-apps-arch.md (itens 1, 2 e 6 do pedido), ADR-0022, ADR-0025, ADR-0026, ADR-0030, 02-requisitos-nao-funcionais/01-sistema/manutenibilidade, 02-requisitos-nao-funcionais/01-sistema/compatibilidade]
 afeta: [app-android, app-ios, codigo/apps/app-android, codigo/apps/app-ios, 06-qualidade/estrategia-de-testes, 07-devops/ci-cd]
-atualizado: 2026-12-07
+atualizado: 2026-12-20
+aprovado_em: 2026-12-20   # aprovação em lote do responsável (revisão de pendências do open-items, 19:24 UTC)
 ---
 
 # ADR-0031 — Apps mobile multi-modulares: módulos técnicos (`core`) + módulos de domínio (`feature`), camadas hexagonais; Kotlin 2.5 / Swift 6.4.3

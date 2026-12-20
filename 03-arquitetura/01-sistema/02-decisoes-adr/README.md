@@ -95,10 +95,10 @@ Catálogo de módulos, camadas e versões de toolchain: [`09-modulos-e-camadas`]
 
 | ADR | Título | Status |
 |---|---|---|
-| [ADR-0031](0031-apps-mobile-multi-modulares.md) | Apps mobile multi-modulares: módulos `core` + `feature`, camadas hexagonais; Kotlin 2.5 / Swift 6.4.3 | `proposto` — aguardando revisão |
+| [ADR-0031](0031-apps-mobile-multi-modulares.md) | Apps mobile multi-modulares: módulos `core` + `feature`, camadas hexagonais; Kotlin 2.5 / Swift 6.4.3 | `aprovado` (2026-12-20, em lote) |
 | [ADR-0032](0032-frontends-web-react-hexagonal-e-microfrontends.md) | Frontends web: React 19.3.1 em Node 26.14.0, hexagonal; `web-app` em microfrontends com webpack 5 + Module Federation 2 | `aprovado` (2026-12-08, revisão holística) |
-| [ADR-0033](0033-microsservicos-fastify-hexagonal.md) | Microsserviços: Fastify 5.12.8 em Node 26.14.0, hexagonal, em Lambda via `@fastify/aws-lambda`; template de serviço | `proposto` — aguardando revisão |
-| [ADR-0034](0034-monorepo-js-pnpm-node-26.md) | Monorepo JS/TS: pnpm workspaces em `codigo/`, Node 26.14.0 fixado, TypeScript 7, Vitest, versões exatas | `proposto` — aguardando revisão |
+| [ADR-0033](0033-microsservicos-fastify-hexagonal.md) | Microsserviços: Fastify 5.12.8 em Node 26.14.0, hexagonal, em Lambda via `@fastify/aws-lambda`; template de serviço | `aprovado` (2026-12-20, em lote) |
+| [ADR-0034](0034-monorepo-js-pnpm-node-26.md) | Monorepo JS/TS: pnpm workspaces em `codigo/`, Node 26.14.0 fixado, TypeScript 7, Vitest, versões exatas | `aprovado` (2026-12-20, em lote) |
 
 ### Iteração 07 — ambiente local, CI e Definition of Done
 
@@ -106,8 +106,8 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 | ADR | Título | Status |
 |---|---|---|
-| [ADR-0035](0035-ambiente-local-completo.md) | Ambiente local completo (subir todos os serviços localmente para mudanças transversais, sem depender de `dev`) | `proposto` |
-| [ADR-0036](0036-workflows-github-templates-de-pr-e-testes-locais.md) | Estrutura de `.github/workflows` (`ci-<componente>`, `deploy-dev`/`deploy-prod`, reutilizáveis `_*`), templates de PR por aplicação (Definition of Done) e testes de dispositivo locais com evidência no PR | `proposto` |
+| [ADR-0035](0035-ambiente-local-completo.md) | Ambiente local completo (subir todos os serviços localmente para mudanças transversais, sem depender de `dev`) | `aprovado` (2026-12-20, em lote) |
+| [ADR-0036](0036-workflows-github-templates-de-pr-e-testes-locais.md) | Estrutura de `.github/workflows` (`ci-<componente>`, `deploy-dev`/`deploy-prod`, reutilizáveis `_*`), templates de PR por aplicação (Definition of Done) e testes de dispositivo locais com evidência no PR | `aprovado` (2026-12-20, em lote) |
 
 ### Landing page (2026-12-08)
 

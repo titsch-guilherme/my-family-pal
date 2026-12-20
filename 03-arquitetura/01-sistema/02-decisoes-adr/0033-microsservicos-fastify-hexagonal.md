@@ -1,9 +1,10 @@
 ---
 id: ADR-0033
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-07-003-apps-arch.md (itens 4 e 5 do pedido), ADR-0006, ADR-0007, ADR-0010, ADR-0016, ADR-0018, ADR-0034, 03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles/padroes-obrigatorios.md, 02-requisitos-nao-funcionais/01-sistema/desempenho, 02-requisitos-nao-funcionais/01-sistema/manutenibilidade]
 afeta: [servicos-cqrs, api-agente, codigo/servicos, codigo/pacotes/service-kit, codigo/infra, 06-qualidade/estrategia-de-testes, 07-devops/ci-cd]
-atualizado: 2026-12-07
+atualizado: 2026-12-20
+aprovado_em: 2026-12-20   # aprovação em lote do responsável (revisão de pendências do open-items, 19:24 UTC)
 ---
 
 # ADR-0033 — Microsserviços: Fastify 5.12.8 em Node 26.14.0, hexagonal, em Lambda via `@fastify/aws-lambda`; template de serviço

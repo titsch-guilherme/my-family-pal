@@ -1,9 +1,10 @@
 ---
 id: ADR-0034
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-07-003-apps-arch.md (itens 3, 4 e 6 do pedido), ADR-0016, ADR-0030, ADR-0008, ADR-0009, 02-requisitos-nao-funcionais/01-sistema/manutenibilidade]
 afeta: [web-app, web-admin-app, landing-page, servicos-cqrs, api-agente, codigo, codigo/contratos, codigo/pacotes, codigo/infra, 07-devops/ci-cd]
-atualizado: 2026-12-07
+atualizado: 2026-12-20
+aprovado_em: 2026-12-20   # aprovação em lote do responsável (revisão de pendências do open-items, 19:24 UTC)
 ---
 
 # ADR-0034 — Monorepo JS/TS: pnpm workspaces em `codigo/`, Node 26.14.0 fixado, TypeScript 7, Vitest, versões exatas

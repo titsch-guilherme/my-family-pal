@@ -1,9 +1,10 @@
 ---
 id: ADR-0035
-status: proposto
+status: aprovado
 deriva_de: [08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md (M-5), ADR-0003, ADR-0006, ADR-0007, ADR-0015, ADR-0017, ADR-0019, ADR-0020, ADR-0032, ADR-0033, ADR-0034, 02-requisitos-nao-funcionais/01-sistema/manutenibilidade, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade]
 afeta: [codigo/ambiente-local, servicos-cqrs, api-agente, web-app, web-admin-app, landing-page, app-android, app-ios, 06-qualidade/estrategia-de-testes, 07-devops/ambientes, 07-devops/ci-cd]
-atualizado: 2026-12-07
+atualizado: 2026-12-20
+aprovado_em: 2026-12-20   # aprovação em lote do responsável (revisão de pendências do open-items, 19:24 UTC)
 ---
 
 # ADR-0035 — Ambiente local completo: serviços como processos Node, emuladores em Docker, emissor OIDC local e borda local por path
