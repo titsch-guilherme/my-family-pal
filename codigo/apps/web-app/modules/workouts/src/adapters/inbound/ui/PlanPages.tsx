@@ -1,9 +1,9 @@
 // Tela TreinosPlano (RF-SAU-TREINO-001, -002, -005, -006, -008, -010..-016): the member's plan (by structure or by
 // weekday) with the next workout, the day's exercises with their targets and supersets, the exercise actions (sets,
 // swap, superset, move, remove), copies to another member, the session in progress and the empty state; and the
-// workout form (RF-SAU-TREINO-003, -004) at /workouts/new and /workouts/:workoutId/edit. Taking a workout out of the
-// plan (RF-SAU-TREINO-017), archiving the plan and the state without a plan (RF-SAU-TREINO-018) are here; the plans
-// screen is PlansPage.
+// workout form (RF-SAU-TREINO-003, -004) at /workouts/new and /workouts/:workoutId/edit.
+// Taking a workout out of the plan (RF-SAU-TREINO-017), archiving the plan and the state without a plan
+// (RF-SAU-TREINO-018) are here; the plans screen is PlansPage.
 
 import { ActionDock, Avatar, Badge, Dialog, EmptyState, Field, ListItemContent, ListItemIcon, Screen, SegmentedControl, Sheet, iconButtonClass, listItemClass, useSnackbar } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';

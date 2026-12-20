@@ -1,7 +1,7 @@
 // Use cases of the exercise library, workouts and plans (capacidades exercicios e treinos), one per intention: search,
 // see and manage exercises (RF-SAU-EXERCICIO-001..006), list, see, create, change and delete workouts
-// (RF-SAU-TREINO-001..005, -011..-015), the plan (RF-SAU-TREINO-006, -010), copies (RF-SAU-TREINO-016) and the
-// family's plans: take out of the plan, archive, choose and delete (RF-SAU-TREINO-017, -018).
+// (RF-SAU-TREINO-001..005, -011..-015), the plan (RF-SAU-TREINO-006, -010) and copies (RF-SAU-TREINO-016).
+// The family's plans: take out of the plan, archive, choose and delete (RF-SAU-TREINO-017, -018).
 
 import type { Call, HouseholdGateway } from '../domain/household-gateway.ts';
 import type { LibraryGateway, PlanInput, WorkoutInput } from '../domain/library-gateway.ts';
