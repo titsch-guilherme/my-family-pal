@@ -38,6 +38,11 @@ public struct SummaryView: View {
                             .frame(maxWidth: .infinity)
                     }
                     .safeAreaInset(edge: .bottom, spacing: 0) { dock(s, regular: sizeClass == .regular) }
+                    // Deslizar para a direita volta ao último exercício, sem perder nada (RF-SAU-EXECUCAO-007 C05).
+                    .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { v in
+                        let dx = v.translation.width, dy = v.translation.height
+                        if dx > 80, dx > 2 * abs(dy) { model.backToWorkout() }
+                    })
                 }
                 .background(MfpColor.bgApp)
             }
@@ -52,7 +57,6 @@ public struct SummaryView: View {
         .mfpDialog(isPresented: Binding(get: { model.dialog != nil }, set: { if !$0 { model.dialog = nil } })) { dialog }
         .task {
             await model.load()
-            model.onAppear()
         }
     }
 
@@ -238,7 +242,7 @@ public struct SummaryView: View {
                     .frame(width: 56, height: 56)
                     .accessibilityLabel(T.summaryDiscardWorkout)
                 MfpButton(T.summarySave, busy: model.busy, large: true) {
-                    Task { if await model.save() { onSaved() } }
+                    Task { if await model.requestSave() { onSaved() } }
                 }
                 .disabled(!s.canSave)
                 .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
@@ -257,7 +261,8 @@ public struct SummaryView: View {
         case .incomplete(let done, let total)?:
             MfpDialog(T.summaryIncompleteTitle(done, total), actions: [
                 MfpDialogAction(T.summaryBackToWorkout) { model.backToWorkout() },
-                MfpDialogAction(T.summaryFinish, variant: .primary) { model.dialog = nil },
+                // "Salvar assim" (DIV-162, DEC-565): salva com as séries que faltam.
+                MfpDialogAction(T.summarySaveAnyway, variant: .primary) { model.dialog = nil; Task { if await model.save() { onSaved() } } },
             ], onDismiss: { model.dialog = nil }) {
                 MfpDialogBody(T.summaryIncompleteBody(Fmt.list(model.flow.session.map { SessionRules.pendingExercises($0).map { $0.exercise.name(Fmt.language) } } ?? [])))
             }

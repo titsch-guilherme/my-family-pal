@@ -927,9 +927,14 @@ public final class SummaryModel {
         return SessionRules.structureChanged(s, original: flow.sessionWorkout)
     }
 
-    /// Ao abrir o resumo com séries faltando: "Concluir com 18 de 24 séries?".
-    public func onAppear() {
-        if !savedOffline, let s = flow.session, s.canSave, let p = SessionRules.needsCompletionConfirmation(s) { dialog = .incomplete(done: p.done, total: p.total) }
+    /// "Salvar treino" com séries faltando pergunta antes: "Concluir com 18 de 24 séries?" (RF-SAU-EXECUCAO-007 C03). Devolve
+    /// true quando salvou; com a pergunta na tela, false.
+    public func requestSave() async -> Bool {
+        if !savedOffline, let s = flow.session, s.canSave, let p = SessionRules.needsCompletionConfirmation(s) {
+            dialog = .incomplete(done: p.done, total: p.total)
+            return false
+        }
+        return await save()
     }
 
     public func backToWorkout() {

@@ -174,9 +174,13 @@ import Testing
     @MainActor func backgroundScreen() async throws {
         let (w, m) = try await screen()
         m.logTyped()
-        try await Task.sleep(for: .milliseconds(50))
+        let ends = w.clock.now.addingTimeInterval(60)
+        // Os avisos vão por uma tarefa: espera a atualização chegar (com o Mac carregado, 50 ms não bastam).
+        for _ in 0..<400 where await w.alerts.updates.last.flatMap({ SessionGlance($0, language: .ptBR)?.restEndsAt }) != ends {
+            try await Task.sleep(for: .milliseconds(10))
+        }
         let s = try #require(await w.alerts.updates.last)
-        #expect(SessionGlance(s, language: .ptBR)?.restEndsAt == w.clock.now.addingTimeInterval(60))
+        #expect(SessionGlance(s, language: .ptBR)?.restEndsAt == ends)
     }
 
     @Test("[RF-SAU-EXECUCAO-004] C04 Treino visível fora do app na tela")
@@ -184,7 +188,10 @@ import Testing
         let (w, m) = try await screen()
         m.logTyped()
         m.adjustRest(by: 15)
-        try await Task.sleep(for: .milliseconds(50))
+        let ends = w.clock.now.addingTimeInterval(75)
+        for _ in 0..<400 where await w.alerts.updates.last.flatMap({ SessionGlance($0, language: .ptBR)?.restEndsAt }) != ends {
+            try await Task.sleep(for: .milliseconds(10))
+        }
         let g = try #require(await w.alerts.updates.last.flatMap { SessionGlance($0, language: .ptBR) })
         #expect(g.exerciseName == "Pullover com halter" && g.restEndsAt == w.clock.now.addingTimeInterval(75))
     }

@@ -547,7 +547,7 @@ import UIKit
     func resumoIncompleto() async throws {
         let w = await World()
         let m = try await resumo(w, done: 6)
-        m.onAppear()
+        #expect(await m.requestSave() == false)
         try await gravarResumo("resumo-treino-incompleto", m)
     }
 
