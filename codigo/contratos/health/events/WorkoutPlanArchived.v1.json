@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/events/WorkoutPlanArchived.v1.json",
+  "title": "WorkoutPlanArchived",
+  "description": "Plano ativo guardado; os treinos dele ficam livres. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-WorkoutPlanArchived",
+    "service": "health",
+    "type": "mfp.health.WorkoutPlanArchived.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-SAU-TREINO-018"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "planId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro dono do plano (ULID)."
+    }
+  },
+  "required": [
+    "planId",
+    "memberId"
+  ]
+}

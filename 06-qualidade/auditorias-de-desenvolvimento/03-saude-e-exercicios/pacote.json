@@ -4,12 +4,12 @@
   "sha": "6eb8e8ead",
   "itens": {
     "TELA:AvaliacaoCorporal": "4d0d00242650475b",
-    "TELA:BibliotecaExercicios": "414378ebd820d591",
-    "TELA:ExecucaoTreino": "da6f8faae4d3bf53",
-    "TELA:Objetivos": "27e019b31fa3f7db",
+    "TELA:BibliotecaExercicios": "d45cbf7affcd186f",
+    "TELA:ExecucaoTreino": "1f3f9a955f99efe2",
+    "TELA:Objetivos": "de2b06046e7f60ff",
     "TELA:Progresso": "35fa431d143251b0",
     "TELA:ResumoTreino": "5777270d5e74a682",
-    "TELA:TreinosPlano": "1d272b3235784947",
+    "TELA:TreinosPlano": "9c96232036b594bf",
     "TEXTO:assessment.beforeCalc": "355ea6bb2368b418",
     "TEXTO:assessment.birthDate": "a7f195dd92244e1f",
     "TEXTO:assessment.calcAndSave": "8ccbeb1338ff28ea",
@@ -613,10 +613,45 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "eb80be1ac0ca4a6a",
+    "ROTEIRO": "c63fb9588a03a116",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "022e3cd40c86d443",
-    "TEXTO:common.network": "9e078fad64284c9e"
+    "TEXTO:common.network": "9e078fad64284c9e",
+    "TEXTO:health.perSide": "d87c6b2f399f1aa5",
+    "TEXTO:workouts.aboutDuration": "711527fbaf059f7a",
+    "TEXTO:workouts.activePlanTitle": "f3cacb00f54031ee",
+    "TEXTO:workouts.archive": "6ba2f1d54c856572",
+    "TEXTO:workouts.archiveBody": "5853014368e6b77d",
+    "TEXTO:workouts.archivePlan": "e431816f4a384096",
+    "TEXTO:workouts.archivePlanMeta": "432649c5200cce0d",
+    "TEXTO:workouts.archiveTitle": "02c327cc0588ca78",
+    "TEXTO:workouts.archived": "57c3eaa852c72fda",
+    "TEXTO:workouts.chooseOtherHelp": "cbaf86e1665291e7",
+    "TEXTO:workouts.chooseOwnHelp": "eef7860ca1c6c238",
+    "TEXTO:workouts.choosePlan": "0b9f4878cad097f1",
+    "TEXTO:workouts.createWorkoutPlan": "dc0d689dfa0ffe8d",
+    "TEXTO:workouts.deletePlan": "5a549e99a30680c6",
+    "TEXTO:workouts.deletePlanBody": "dbefc3fd4aa5a4d3",
+    "TEXTO:workouts.freeWorkouts": "22e4db6967e29cf6",
+    "TEXTO:workouts.freeWorkoutsHint": "5898ece29707396e",
+    "TEXTO:workouts.noPlanBody": "433055c9ea184578",
+    "TEXTO:workouts.noPlanTitle": "952519a315a65064",
+    "TEXTO:workouts.notDoneYet": "e6461beb6641f63e",
+    "TEXTO:workouts.planNeedsWorkoutBody": "13cdda1aee68d02b",
+    "TEXTO:workouts.planNeedsWorkoutTitle": "87f49c9b52d7f6c2",
+    "TEXTO:workouts.plans": "e3cd8f74eb8c6b99",
+    "TEXTO:workouts.plansMeta": "68b74dc86f52e54d",
+    "TEXTO:workouts.removeFromPlan": "882620f328436111",
+    "TEXTO:workouts.removeFromPlanCycleBody": "7cf32cc74190f4a9",
+    "TEXTO:workouts.removeFromPlanMeta": "644497475072d83c",
+    "TEXTO:workouts.removeFromPlanTitle": "b3495e44e65a944a",
+    "TEXTO:workouts.removeFromPlanWeeklyBody": "a09d4dab20b87aea",
+    "TEXTO:workouts.removedFromPlan": "c783b1581a9acbad",
+    "TEXTO:workouts.savedOn": "03afe317ded732e3",
+    "TEXTO:workouts.savedPlans": "8e49c5ff7e50e4cb",
+    "TEXTO:workouts.savedPlansHint": "b2f4a017fd084a06",
+    "TEXTO:workouts.useACopy": "2ac41ba2bb737dbe",
+    "TEXTO:workouts.useThisPlan": "5c922a2d0a21eed2"
   },
   "mudancas": [
     {
@@ -897,6 +932,393 @@
       "sha": "513fa949c",
       "de": "329b9f8470dea66e",
       "para": "dd4527b2e9d67962"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "decisao",
+      "ref": "DEC-646",
+      "em": "2026-12-18T19:25:07",
+      "sha": "b5f6520e6",
+      "de": "414378ebd820d591",
+      "para": "b02017b8486b702b"
+    },
+    {
+      "item": "TEXTO:health.perSide",
+      "classe": "decisao",
+      "ref": "DEC-646",
+      "em": "2026-12-18T19:25:08",
+      "sha": "b5f6520e6",
+      "de": "",
+      "para": "d87c6b2f399f1aa5"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "mecanica",
+      "ref": "DIV-234",
+      "em": "2026-12-18T20:02:56",
+      "sha": "c8c35fc2c",
+      "de": "b02017b8486b702b",
+      "para": "bd251a61d4f45b1d"
+    },
+    {
+      "item": "TELA:TreinosPlano",
+      "classe": "mecanica",
+      "ref": "DIV-235",
+      "em": "2026-12-18T23:08:27",
+      "sha": "955c7a665",
+      "de": "1d272b3235784947",
+      "para": "d5822cbaf787a2f7"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "mecanica",
+      "ref": "DIV-235",
+      "em": "2026-12-18T23:08:28",
+      "sha": "955c7a665",
+      "de": "da6f8faae4d3bf53",
+      "para": "1f3f9a955f99efe2"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T22:48:06",
+      "sha": "633dbbea4",
+      "de": "bd251a61d4f45b1d",
+      "para": "d45cbf7affcd186f"
+    },
+    {
+      "item": "TELA:Objetivos",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T22:48:07",
+      "sha": "633dbbea4",
+      "de": "27e019b31fa3f7db",
+      "para": "de2b06046e7f60ff"
+    },
+    {
+      "item": "TELA:TreinosPlano",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T22:48:07",
+      "sha": "633dbbea4",
+      "de": "d5822cbaf787a2f7",
+      "para": "9c96232036b594bf"
+    },
+    {
+      "item": "TEXTO:workouts.aboutDuration",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "711527fbaf059f7a"
+    },
+    {
+      "item": "TEXTO:workouts.activePlanTitle",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "f3cacb00f54031ee"
+    },
+    {
+      "item": "TEXTO:workouts.archive",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "6ba2f1d54c856572"
+    },
+    {
+      "item": "TEXTO:workouts.archiveBody",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "5853014368e6b77d"
+    },
+    {
+      "item": "TEXTO:workouts.archivePlan",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "e431816f4a384096"
+    },
+    {
+      "item": "TEXTO:workouts.archivePlanMeta",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "432649c5200cce0d"
+    },
+    {
+      "item": "TEXTO:workouts.archiveTitle",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "02c327cc0588ca78"
+    },
+    {
+      "item": "TEXTO:workouts.archived",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "57c3eaa852c72fda"
+    },
+    {
+      "item": "TEXTO:workouts.chooseOtherHelp",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "cbaf86e1665291e7"
+    },
+    {
+      "item": "TEXTO:workouts.chooseOwnHelp",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "eef7860ca1c6c238"
+    },
+    {
+      "item": "TEXTO:workouts.choosePlan",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "0b9f4878cad097f1"
+    },
+    {
+      "item": "TEXTO:workouts.createWorkoutPlan",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "dc0d689dfa0ffe8d"
+    },
+    {
+      "item": "TEXTO:workouts.deletePlan",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "5a549e99a30680c6"
+    },
+    {
+      "item": "TEXTO:workouts.deletePlanBody",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "dbefc3fd4aa5a4d3"
+    },
+    {
+      "item": "TEXTO:workouts.freeWorkouts",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "22e4db6967e29cf6"
+    },
+    {
+      "item": "TEXTO:workouts.freeWorkoutsHint",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "5898ece29707396e"
+    },
+    {
+      "item": "TEXTO:workouts.noPlanBody",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "433055c9ea184578"
+    },
+    {
+      "item": "TEXTO:workouts.noPlanTitle",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "952519a315a65064"
+    },
+    {
+      "item": "TEXTO:workouts.notDoneYet",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "e6461beb6641f63e"
+    },
+    {
+      "item": "TEXTO:workouts.planNeedsWorkoutBody",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "13cdda1aee68d02b"
+    },
+    {
+      "item": "TEXTO:workouts.planNeedsWorkoutTitle",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "87f49c9b52d7f6c2"
+    },
+    {
+      "item": "TEXTO:workouts.plans",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "e3cd8f74eb8c6b99"
+    },
+    {
+      "item": "TEXTO:workouts.plansMeta",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "68b74dc86f52e54d"
+    },
+    {
+      "item": "TEXTO:workouts.removeFromPlan",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "882620f328436111"
+    },
+    {
+      "item": "TEXTO:workouts.removeFromPlanCycleBody",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "7cf32cc74190f4a9"
+    },
+    {
+      "item": "TEXTO:workouts.removeFromPlanMeta",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "644497475072d83c"
+    },
+    {
+      "item": "TEXTO:workouts.removeFromPlanTitle",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "b3495e44e65a944a"
+    },
+    {
+      "item": "TEXTO:workouts.removeFromPlanWeeklyBody",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "a09d4dab20b87aea"
+    },
+    {
+      "item": "TEXTO:workouts.removedFromPlan",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "c783b1581a9acbad"
+    },
+    {
+      "item": "TEXTO:workouts.savedOn",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "03afe317ded732e3"
+    },
+    {
+      "item": "TEXTO:workouts.savedPlans",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "8e49c5ff7e50e4cb"
+    },
+    {
+      "item": "TEXTO:workouts.savedPlansHint",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "b2f4a017fd084a06"
+    },
+    {
+      "item": "TEXTO:workouts.useACopy",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "2ac41ba2bb737dbe"
+    },
+    {
+      "item": "TEXTO:workouts.useThisPlan",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:21",
+      "sha": "cd3f45386",
+      "de": "",
+      "para": "5c922a2d0a21eed2"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T23:37:22",
+      "sha": "cd3f45386",
+      "de": "eb80be1ac0ca4a6a",
+      "para": "c63fb9588a03a116"
     }
   ]
 }

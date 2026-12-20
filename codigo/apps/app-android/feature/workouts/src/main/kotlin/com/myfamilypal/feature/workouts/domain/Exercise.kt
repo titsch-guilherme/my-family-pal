@@ -72,6 +72,8 @@ data class Exercise(
     val duplicatedFrom: String? = null,
     /** One of the curated exercises of the catalog (no `source` in ART-EXERCICIOS): above the imported ones in the search (ADR-0076). */
     val curated: Boolean = false,
+    /** Unilateral base exercise (`perSide` in ART-EXERCICIOS): the library row ends with "por lado" (RN-SAU-EXERCICIO-002). */
+    val perSide: Boolean = false,
 ) {
     /** The words the search compares, made once per exercise. */
     val terms: ExerciseTerms by lazy(LazyThreadSafetyMode.PUBLICATION) { ExerciseTerms(name, synonyms) }

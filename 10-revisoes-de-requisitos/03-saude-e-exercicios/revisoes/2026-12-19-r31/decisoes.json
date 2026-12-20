@@ -1,0 +1,235 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-19-r31",
+  "gerado_em": "2026-12-19T16:31:42",
+  "exportado_em": "2026-12-19T21:37:47Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-19 21:37 UTC (\"R31 aprovado\"), mensagem do Guilherme na thread da tela de treinos. Arquivo montado pela thread a partir dessa aprovação, com todos os itens para decidir da rodada.",
+  "itens": {
+    "RF:RF-SAU-EXECUCAO-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "aaf8f35bc5159e07",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-015",
+      "titulo": "Treino em andamento à vista nas telas principais"
+    },
+    "RF:RF-SAU-EXERCICIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5d32be0ec39cfe88",
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-001",
+      "titulo": "Buscar e filtrar exercícios da biblioteca"
+    },
+    "RF:RF-SAU-EXERCICIO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b071299c4f137dfc",
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-003",
+      "titulo": "Criar exercício personalizado da família"
+    },
+    "RF:RF-SAU-EXERCICIO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "240e757c9fe73de2",
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-007",
+      "titulo": "Vídeo de execução do exercício (link do YouTube da família)"
+    },
+    "CAP:exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "999228e591c740ee",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXERCICIO",
+      "titulo": "exercicios"
+    },
+    "RF:RF-SAU-TREINO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a34df83501200b70",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-003",
+      "titulo": "Criar treino"
+    },
+    "RF:RF-SAU-TREINO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a79e504a042f9212",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-007",
+      "titulo": "Registrar sessão de treino realizada"
+    },
+    "RF:RF-SAU-TREINO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c2d0d0ec8659410f",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-010",
+      "titulo": "Plano de treino por estrutura (ciclo com folgas)"
+    },
+    "RF:RF-SAU-TREINO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cce7baf7a40dcd31",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-017",
+      "titulo": "Tirar um treino do plano de treino"
+    },
+    "RF:RF-SAU-TREINO-018": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cd54ac8b34be3895",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-018",
+      "titulo": "Planos de treino da família: arquivar, escolher e excluir"
+    },
+    "RF:RF-SAU-TREINO-019": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bb2a4e6f4c329358",
+      "tipo": "RF",
+      "id": "RF-SAU-TREINO-019",
+      "titulo": "Padrões de série do membro"
+    },
+    "CAP:treinos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c7b2734b027ac6c0",
+      "tipo": "CAP",
+      "id": "CAP-SAU-TREINO",
+      "titulo": "treinos"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cc70c6d9153ec7c1",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "CT:RF-SAU-EXECUCAO-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "11674171044f9e16",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-015 · casos de teste",
+      "titulo": "Treino em andamento à vista nas telas principais"
+    },
+    "CT:RF-SAU-EXERCICIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fb89cf79773371df",
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-001 · casos de teste",
+      "titulo": "Buscar e filtrar exercícios da biblioteca"
+    },
+    "CT:RF-SAU-EXERCICIO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "07e9b4cff17d96d5",
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-003 · casos de teste",
+      "titulo": "Criar exercício personalizado da família"
+    },
+    "CT:RF-SAU-EXERCICIO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1d6227801277d96a",
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-007 · casos de teste",
+      "titulo": "Vídeo de execução do exercício (link do YouTube da família)"
+    },
+    "CT:RF-SAU-TREINO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "756b24a475015e56",
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-003 · casos de teste",
+      "titulo": "Criar treino"
+    },
+    "CT:RF-SAU-TREINO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e69b2f62984e4269",
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-007 · casos de teste",
+      "titulo": "Registrar sessão de treino realizada"
+    },
+    "CT:RF-SAU-TREINO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "19458800a332c02c",
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-010 · casos de teste",
+      "titulo": "Plano de treino por estrutura (ciclo com folgas)"
+    },
+    "CT:RF-SAU-TREINO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e1aed041d49d3fd2",
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-017 · casos de teste",
+      "titulo": "Tirar um treino do plano de treino"
+    },
+    "CT:RF-SAU-TREINO-018": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d79ea43a1bfd89d0",
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-018 · casos de teste",
+      "titulo": "Planos de treino da família: arquivar, escolher e excluir"
+    },
+    "CT:RF-SAU-TREINO-019": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b9af9940f52f88e4",
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-019 · casos de teste",
+      "titulo": "Padrões de série do membro"
+    },
+    "TELA:saude-e-exercicios/BibliotecaExercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3a488a8c1dbfd3ae",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/BibliotecaExercicios",
+      "titulo": "Biblioteca de exercícios"
+    },
+    "TELA:saude-e-exercicios/Objetivos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3e25b02800173be9",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Objetivos",
+      "titulo": "Objetivos"
+    },
+    "TELA:saude-e-exercicios/TreinosPlano": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "10ded26efe5b959e",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/TreinosPlano",
+      "titulo": "Treinos: plano e dias"
+    },
+    "COMP:Chip": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7b4bc821aeb40fc0",
+      "tipo": "COMP",
+      "id": "Chip",
+      "titulo": "Chip"
+    },
+    "COMP:SessionBar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ec1771b240ca363b",
+      "tipo": "COMP",
+      "id": "SessionBar",
+      "titulo": "SessionBar"
+    }
+  }
+}

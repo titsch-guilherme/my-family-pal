@@ -1,6 +1,6 @@
-# Relatório do catálogo de exercícios 2026-12-15
+# Relatório do catálogo de exercícios 2026-12-19
 
-Gerado por `codigo/ferramentas-de-carga/exercicios/gerar.ts` do free-exercise-db no commit `1970b4a8326c2e2f65d289aca7f9b7420fddf48e` (ADR-0074 item 7). 45 curados (45 ligados a um item da fonte), 842 gerados, 12 inativos.
+Gerado por `codigo/ferramentas-de-carga/exercicios/gerar.ts` do free-exercise-db no commit `1970b4a8326c2e2f65d289aca7f9b7420fddf48e` (ADR-0074 item 7). 45 curados (45 ligados a um item da fonte), 842 gerados, 10 inativos.
 
 - **Tradução:** pt-BR revisado em 842 de 842 (`translation: reviewed`, textos em `revisao-nomes.pt-BR.json` e `revisao-passos.pt-BR.json`). A revisão foi feita pelo Claude a pedido do responsável (PQ-355). O que não está na revisão fica com a tradução automática do aparelho (Translation da Apple, cache em `traducoes.pt-BR.json`), marcada `translation: machine`.
 - **Imagens:** não entram (`SAU-P-17`).
@@ -19,8 +19,6 @@ Gerado por `codigo/ferramentas-de-carga/exercicios/gerar.ts` do free-exercise-db
 | neck-smr | sem músculo principal na lista |
 | push-press | sem passos |
 | seated-head-harness-neck-resistance | sem músculo principal na lista |
-| side-bridge | sem passos |
-| side-jackknife | sem passos |
 | side-neck-stretch | sem músculo principal na lista |
 
 ## Classificação corrigida (148 exercícios)

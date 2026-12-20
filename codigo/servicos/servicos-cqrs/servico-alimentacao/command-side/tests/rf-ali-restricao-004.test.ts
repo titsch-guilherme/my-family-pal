@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FAMILY, MEMBERS, PEOPLE, makeHarness } from './helpers.ts';
-import { VARIED, generate, menuOf, seedRecipes } from './menu-helpers.ts';
+import { VARIED, exampleTargets, generate, mealOf, menuOf, seedRecipes } from './menu-helpers.ts';
 
 const restrict = (h: Awaited<ReturnType<typeof makeHarness>>, memberId: string, body: object) =>
   h.ok(PEOPLE.guilherme, 'SetDietaryRestrictions', { familyId: FAMILY, memberId, ...body });
@@ -33,5 +33,20 @@ describe('RF-ALI-RESTRICAO-004 Cardápio respeita as restrições de quem come',
     const { result } = (await generate(h)).body;
     expect(result.warnings).toContain('restrictions:allergen:milk');
     expect(menuOf(h)!.meals.some((m: any) => m.meal === 'afternoon_snack')).toBe(false);
+  });
+
+  it('[RF-ALI-RESTRICAO-004] C04 Troca manual de receita', async () => {
+    // The screen warns and asks for confirmation (RF-ALI-RESTRICAO-004 C04, DEC-117); the service keeps the recipe's
+    // allergens for that warning and, once confirmed, takes the swap: the restriction filters the generation, not a
+    // swap someone chose.
+    const h = await makeHarness();
+    const ids = await seedRecipes(h, [...VARIED, { name: 'Frango xadrez com amendoim', meals: ['lunch', 'dinner'], kcal: 600, allergens: ['peanut'] }]);
+    await exampleTargets(h);
+    await restrict(h, MEMBERS.lia, { restrictions: ['allergy-peanut'] });
+    const { menuId } = (await generate(h)).body.result;
+    await h.ok(PEOPLE.guilherme, 'UpdateMenuMeal', { familyId: FAMILY, menuId, date: '2026-12-10', meal: 'lunch', recipeId: ids['Frango xadrez com amendoim'] });
+    const lunch = mealOf(h, '2026-12-10', 'lunch')!;
+    expect(lunch.recipe.recipeId).toBe(ids['Frango xadrez com amendoim']);
+    expect(lunch.recipe.allergens).toContain('peanut');
   });
 });

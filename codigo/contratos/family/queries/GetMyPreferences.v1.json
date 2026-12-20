@@ -29,7 +29,13 @@
     "params": {
       "type": "object",
       "additionalProperties": false,
-      "properties": {},
+      "properties": {
+        "minVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Versão da conta devolvida em `versions` por um command aceito (ADR-0078). Enquanto a projeção estiver atrás dela, a query responde 409 `projection-behind` com `Retry-After`, também quando o item ainda não existe."
+        }
+      },
       "required": [],
       "description": "Parâmetros da query string."
     },

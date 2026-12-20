@@ -215,7 +215,7 @@ Cenário: Deslizar para mudar a semana (decidido em 2026-12-16, DEC-526)
 
 **Como** membro adulto, **quero** ser avisado quando o catálogo ou as metas não permitem um bom plano, **para** saber o que fazer.
 
-- Origem: derivado; (decidido em 2026-12-12, ALI-P-07). Regras: `RN-ALI-CARDAPIO-007`.
+- Origem: derivado; (decidido em 2026-12-12, ALI-P-07); avisos dispensáveis e empilhados: feedback ALI-04 (`BL-ALI-CARDAPIO-02`), dispensa por membro e volta ao gerar ou ajustar (decidido em 2026-12-19, resposta 2A da rodada r18). Regras: `RN-ALI-CARDAPIO-007`, `RN-ALI-CARDAPIO-015`. Componente: `BannerStack`. Tela: `Cardapio` (estados `rascunho`, `aprovado` e `avisos`).
 
 ```gherkin
 Cenário: Cobertura baixa
@@ -231,6 +231,24 @@ Cenário: Ninguém tem meta
 Cenário: Poucas receitas
   Dado que há menos receitas elegíveis do que o necessário para variar
   Então o app repete receitas acima do limite de variedade e avisa
+
+Cenário: Vários avisos viram um
+  Dado o rascunho da semana com os avisos "Meta de proteína de Marina não atendida", "Poucas receitas compatíveis com as restrições da família" e "Há poucas receitas para variar"
+  Quando "Guilherme" abre o Cardápio
+  Então vê só o primeiro aviso, com "Mais 2 avisos"
+  E, ao tocar em "Mais 2 avisos", vê os três avisos e "Mostrar menos"
+
+Cenário: Dispensar um aviso
+  Dado o rascunho com o aviso "Meta de proteína de Marina não atendida"
+  Quando "Guilherme" toca em "Fechar aviso" nesse aviso
+  Então o aviso some para ele, em todos os aparelhos
+  E "Marina" continua vendo o aviso
+
+Cenário: O aviso dispensado volta quando o cardápio muda
+  Dado que "Guilherme" dispensou o aviso "Meta de proteína de Marina não atendida"
+  Quando alguém ajusta uma refeição da semana ou gera o cardápio de novo
+  E a meta de proteína de "Marina" continua não atendida
+  Então o aviso volta para "Guilherme"
 ```
 
 **Casos de teste**
@@ -240,6 +258,9 @@ Cenário: Poucas receitas
 | C01 Cobertura baixa | ali | — | and, ios, web | and, ios, web |
 | C02 Ninguém tem meta | ali | — | — | and, ios, web |
 | C03 Poucas receitas | ali | — | — | and, ios, web |
+| C04 Vários avisos viram um | — | — | and, ios, web | and, ios, web |
+| C05 Dispensar um aviso | ali | — | — | and, ios, web |
+| C06 O aviso dispensado volta quando o cardápio muda | ali | — | — | and, ios, web |
 
 ### RF-ALI-CARDAPIO-010 — Replicar (duplicar) uma refeição
 

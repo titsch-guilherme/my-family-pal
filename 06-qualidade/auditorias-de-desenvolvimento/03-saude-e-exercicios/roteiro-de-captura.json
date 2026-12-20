@@ -713,6 +713,182 @@
       "como_chegar": "Saúde → TreinosPlano, estado \"copiarDe\" do protótipo: Copiar o plano de alguém da família"
     },
     {
+      "id": "treinos-plano-tirar-do-plano",
+      "tela": "TreinosPlano",
+      "estado": "tirarDoPlano",
+      "rfs": [
+        "RF-SAU-TREINO-017"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-017:C01"
+      ],
+      "descricao": "Tirar do plano: o treino vira livre",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts?state=tirarDoPlano",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"tirarDoPlano\" do protótipo: Tirar do plano: o treino vira livre"
+    },
+    {
+      "id": "treinos-plano-acoes-plano",
+      "tela": "TreinosPlano",
+      "estado": "acoesPlano",
+      "rfs": [
+        "RF-SAU-TREINO-018",
+        "RF-SAU-TREINO-016"
+      ],
+      "criterios": [],
+      "descricao": "Ações do plano de treino: planos, copiar, arquivar",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts?state=acoesPlano",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"acoesPlano\" do protótipo: Ações do plano de treino: planos, copiar, arquivar"
+    },
+    {
+      "id": "treinos-plano-planos",
+      "tela": "TreinosPlano",
+      "estado": "planos",
+      "rfs": [
+        "RF-SAU-TREINO-018"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-018:C01"
+      ],
+      "descricao": "Planos de treino: ativo, guardados da família e treinos livres",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts/plans?state=planos",
+        "tamanhos": [
+          "compact",
+          "expanded"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"planos\" do protótipo: Planos de treino: ativo, guardados da família e treinos livres"
+    },
+    {
+      "id": "treinos-plano-arquivar-plano",
+      "tela": "TreinosPlano",
+      "estado": "arquivarPlano",
+      "rfs": [
+        "RF-SAU-TREINO-018"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-018:C02"
+      ],
+      "descricao": "Arquivar o plano de treino",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts/plans?state=arquivarPlano",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"arquivarPlano\" do protótipo: Arquivar o plano de treino"
+    },
+    {
+      "id": "treinos-plano-sem-plano",
+      "tela": "TreinosPlano",
+      "estado": "semPlano",
+      "rfs": [
+        "RF-SAU-TREINO-018"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-018:C02"
+      ],
+      "descricao": "Sem plano de treino ativo, com os treinos livres",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts?state=semPlano",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"semPlano\" do protótipo: Sem plano de treino ativo, com os treinos livres"
+    },
+    {
+      "id": "treinos-plano-escolher-plano",
+      "tela": "TreinosPlano",
+      "estado": "escolherPlano",
+      "rfs": [
+        "RF-SAU-TREINO-018"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-018:C03"
+      ],
+      "descricao": "Escolher um plano guardado próprio",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts/plans?state=escolherPlano",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"escolherPlano\" do protótipo: Escolher um plano guardado próprio"
+    },
+    {
+      "id": "treinos-plano-escolher-plano-outro",
+      "tela": "TreinosPlano",
+      "estado": "escolherPlanoOutro",
+      "rfs": [
+        "RF-SAU-TREINO-018"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-018:C04"
+      ],
+      "descricao": "Escolher o plano guardado da Marina: vira uma cópia",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts/plans?state=escolherPlanoOutro",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"escolherPlanoOutro\" do protótipo: Escolher o plano guardado da Marina: vira uma cópia"
+    },
+    {
+      "id": "treinos-plano-excluir-plano",
+      "tela": "TreinosPlano",
+      "estado": "excluirPlano",
+      "rfs": [
+        "RF-SAU-TREINO-018"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-018:C05"
+      ],
+      "descricao": "Excluir um plano guardado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts/plans?state=excluirPlano",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"excluirPlano\" do protótipo: Excluir um plano guardado"
+    },
+    {
       "id": "execucao-treino-serie",
       "tela": "ExecucaoTreino",
       "estado": "serie",

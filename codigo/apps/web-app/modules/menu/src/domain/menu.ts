@@ -148,3 +148,19 @@ export function parseServing(text: string): number | null {
   if (!Number.isFinite(n) || n < SERVING_MIN || n > SERVING_MAX || Math.round(n * 4) / 4 !== n) return null;
   return n;
 }
+
+/** A step of the menu's first-use guide (QRY-GetMenuSetupGuide, RN-ALI-CARDAPIO-014), in the guide's order. */
+export interface MenuGuideStep {
+  readonly step: 'targets' | 'breakfast' | 'lunch_dinner' | 'snack';
+  readonly done: boolean;
+  readonly count: number;
+  readonly required: number;
+  /** targets: the first adult without a target, whose target the action opens. */
+  readonly memberId: string | null;
+}
+
+export interface MenuGuide {
+  readonly visible: boolean;
+  readonly completedSteps: number;
+  readonly steps: ReadonlyArray<MenuGuideStep>;
+}
