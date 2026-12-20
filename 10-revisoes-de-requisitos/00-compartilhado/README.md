@@ -16,7 +16,7 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-19T13:58:16. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-19T23:27:16. Não edite à mão._
 
 ## Prontidão atual (2026-12-19)
 
@@ -26,7 +26,7 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-19T13:58:16. Não edite �
 |---|---|---|---|
 | Requisito | 18 | 18 | 0 |
 | Pergunta em aberto | 17 | 10 | 0 |
-| ADR | 9 | 9 | 0 |
+| ADR | 9 | 8 | 0 |
 | Componente | 20 | 20 | 0 |
 | Tela | 3 | 3 | 0 |
 

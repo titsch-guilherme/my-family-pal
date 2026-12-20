@@ -181,6 +181,13 @@
       <sc-if value="{{dockLabel}}">
         <div class="mfp-action-dock" role="group" aria-label="Ação principal"><div class="sx-dock"><a class="mfp-button mfp-button--primary mfp-button--lg" href="{{dockHref}}">{{dockLabel}}</a></div></div>
       </sc-if>
+      <sc-if value="{{hasSession}}">
+        <a class="{{sessionClass}}" href="{{sessionHref}}" aria-label="{{sessionAria}}">
+          <span class="mfp-session-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sessionIcon}}"></path></svg></span>
+          <span class="mfp-session-bar__text"><span class="mfp-session-bar__title">{{sessionTitle}}</span><span class="mfp-session-bar__meta"><span class="mfp-session-bar__time">{{sessionTime}}</span> · {{sessionMeta}}</span></span>
+          <span class="mfp-button mfp-button--primary mfp-button--sm mfp-session-bar__action" aria-hidden="true">Continuar</span>
+        </a>
+      </sc-if>
       <sc-if value="{{showTabs}}">
       <nav class="mfp-tab-bar" aria-label="Navegação principal">
         <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
@@ -319,7 +326,11 @@ class Component extends DCLogic {
       ['dependente', 'Objetivos do Theo (RF-SAU-OBJETIVO-007)'],
       ['avisoDependente', 'Aviso antes do primeiro objetivo do dependente (RN-SAU-OBJETIVO-009)'],
       ['outroAdulto', 'Marina vê os objetivos do Guilherme (RF-SAU-OBJETIVO-001, C03)'],
-      ['dependenteProprio', 'Theo, com conta vinculada, nos próprios objetivos (RF-SAU-OBJETIVO-007, C03)']
+      ['dependenteProprio', 'Theo, com conta vinculada, nos próprios objetivos (RF-SAU-OBJETIVO-007, C03)'],
+      ['treinoEmAndamento', 'Treino em andamento: cartão Continuar acima da navegação (RF-SAU-EXECUCAO-015 C01)'],
+      ['treinoDescanso', 'Treino em andamento com o descanso correndo (RF-SAU-EXECUCAO-015 C03)'],
+      ['treinoPausado', 'Treino em andamento pausado (RF-SAU-EXECUCAO-015 C04)'],
+      ['treinoDoTheo', 'Responsável conduz o treino do Theo (RF-SAU-EXECUCAO-015 C06)']
     ];
     const self = (s) => keep('Objetivos.dc.html?state=' + s);
     const go = (path, s) => keep(path + '?state=' + s);
@@ -348,7 +359,9 @@ class Component extends DCLogic {
     const goalsF = 'Objetivos.dc.html', progF = '../Progresso/Progresso.dc.html', avalF = '../AvaliacaoCorporal/AvaliacaoCorporal.dc.html';
     const sections = [['Treinos', go(plan, 'visaoGeral'), 'treinos'], ['Objetivos', go(goalsF, 'lista'), 'objetivos'], ['Medidas', go(progF, 'medidas'), 'medidas']]
       .map(([label, href, id]) => ({ label, href, pressed: String(id === SECTION) }));
-    const listStates = ['lista', 'criado', 'alvoAtingido', 'acoes', 'excluir', 'excluirSimples', 'concluidos', 'arquivados', 'dependente', 'avisoDependente', 'outroAdulto', 'dependenteProprio'];
+    const sessionStates = ['treinoEmAndamento', 'treinoDescanso', 'treinoPausado', 'treinoDoTheo'];
+    const session = sessionStates.indexOf(state) >= 0;
+    const listStates = ['treinoEmAndamento', 'treinoDescanso', 'treinoPausado', 'treinoDoTheo', 'lista', 'criado', 'alvoAtingido', 'acoes', 'excluir', 'excluirSimples', 'concluidos', 'arquivados', 'dependente', 'avisoDependente', 'outroAdulto', 'dependenteProprio'];
     const isList = listStates.indexOf(state) >= 0;
     const tab = state === 'concluidos' ? 'done' : (state === 'arquivados' ? 'arch' : 'active');
     const statuses = [['Ativos', 'active', 'lista'], ['Concluídos', 'done', 'concluidos'], ['Arquivados', 'arch', 'arquivados']]
@@ -369,7 +382,7 @@ class Component extends DCLogic {
     const railTabs = tabs.map((t) => ({ ...t, hasSections: t.id === 'health', sections: t.id === 'health' ? railSecs : [] }));
     return {
       ...common, railTabs, members, sections, statuses,
-      tbc: 'SAU-P-06 (tipos), SAU-P-10 (concluir), SAU-P-11 (dependentes), SAU-P-12 (excluir)',
+      tbc: 'SAU-P-06 (tipos), SAU-P-10 (concluir), SAU-P-11 (dependentes), SAU-P-12 (excluir); TRE-04 (decisão de 2026-12-15)',
       overline: other ? 'Saúde · Guilherme' : (who === 'theo' && !ownDependent ? 'Saúde · Theo' : 'Saúde'), title: titles[state] || 'Objetivos',
       backHref: create || state === 'editar' ? self('lista') : '', moreHref: '',
       showStatus: isList && who === 'me', isActive: isList && who === 'me' && tab === 'active', isDone: tab === 'done', isArchived: tab === 'arch',
@@ -380,6 +393,16 @@ class Component extends DCLogic {
       snack: state === 'criado' ? 'Objetivo criado: Reduzir a cintura para 86 cm.' : '',
       dockLabel: d[0], dockHref: d[1],
       showTabs: isList || state === 'vazio',
+      hasSession: session,
+      sessionClass: 'mfp-session-bar' + (state === 'treinoDescanso' ? ' mfp-session-bar--rest' : (state === 'treinoPausado' ? ' mfp-session-bar--paused' : '')),
+      sessionIcon: state === 'treinoPausado' ? 'M9 6v12M15 6v12' : 'M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11',
+      sessionTitle: state === 'treinoDoTheo' ? 'Theo · Corpo todo A' : 'Puxar 1',
+      sessionTime: state === 'treinoDescanso' ? 'Descanso 0:45' : (state === 'treinoPausado' ? 'Pausado' : (state === 'treinoDoTheo' ? '08:30' : '12:04')),
+      sessionMeta: state === 'treinoDoTheo' ? 'Exercício 2 de 5' : (state === 'treinoPausado' ? '12:04 · Exercício 3 de 7' : 'Exercício 3 de 7'),
+      sessionAria: state === 'treinoDoTheo' ? 'Treino em andamento do Theo: Corpo todo A, 8 minutos, exercício 2 de 5. Continuar'
+        : (state === 'treinoPausado' ? 'Treino pausado: Puxar 1, 12 minutos, exercício 3 de 7. Continuar'
+        : (state === 'treinoDescanso' ? 'Treino em andamento: Puxar 1, descanso de 45 segundos, exercício 3 de 7. Continuar' : 'Treino em andamento: Puxar 1, 12 minutos, exercício 3 de 7. Continuar')),
+      sessionHref: go('../ExecucaoTreino/ExecucaoTreino.dc.html', state === 'treinoDescanso' ? 'descanso' : (state === 'treinoDoTheo' ? 'dependente' : 'serie')),
       goalHref: go(progF, 'objetivo'), reachedHref: self('alvoAtingido'), listHref: self('lista'), editHref: self('editar'),
       completedHref: self('concluidos'), archivedHref: self('arquivados'), deleteHref: self('excluir'), theoHref: self('dependente'),
       createTypeHref: self('criarTipo'), createMeasureHref: self('criarMedida')

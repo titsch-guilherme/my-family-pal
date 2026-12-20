@@ -54,6 +54,20 @@ export class ConflictError extends DomainError {
 }
 
 /**
+ * Read-your-writes (ADR-0078): the query was asked for `minVersion` and the projection has not reached it yet. Answers
+ * `409 projection-behind` with `Retry-After`, also when the item does not exist in the projection yet, so a 404 keeps
+ * meaning "does not exist".
+ */
+export class ProjectionBehindError extends ConflictError {
+  readonly retryAfterSeconds: number;
+
+  constructor(message = 'The projection does not reflect the requested version yet; try again.', retryAfterSeconds = 1) {
+    super(message, 'projection-behind');
+    this.retryAfterSeconds = retryAfterSeconds;
+  }
+}
+
+/**
  * Thrown by transactional adapters when the idempotency key was already written
  * by another concurrent request. The kit reads the record again and replays the response.
  */

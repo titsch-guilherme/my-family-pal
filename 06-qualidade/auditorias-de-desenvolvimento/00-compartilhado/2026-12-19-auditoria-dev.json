@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-19T14:08:58",
-  "sha": "6a71e7a16",
+  "gerado_em": "2026-12-19T23:27:31",
+  "sha": "4821b5caa",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -128,166 +128,7 @@
       "avisos_registro": [
         "a revalidar: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios → critérios C01, C02, C03, C04, C05"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C01 refreshing keeps the list on screen and only shows the subtle indicator",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.116282291",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C02 Primeira vez no aparelho: the skeleton of the member list until the data arrives, announced once",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.335626959",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C02 Primeira vez no aparelho: the skeleton comes inside the screen, with the title, while the family is not known yet",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.307843667",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C02 Primeira vez no aparelho: a failed first read leaves the skeleton for the error",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.415057041",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C03 Primeira vez com movimento reduzido: the skeleton stands still, without the shine",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.3211655",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C03 Primeira vez com movimento reduzido: without the preference the skeleton shines",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.330024291",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C04 Carga rápida não pisca: data within 300 ms shows the list without the skeleton",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.022617917",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C05 Navegador: back to a screen seen in the same tab it shows the session data at once and refreshes; a reload reads again",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.350457667",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-001] C01 a refresh the app makes by itself shows the progress bar, without the indicator of the pull gesture",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.003041125",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "Skeleton > [RF-APP-DADOS-001] C04 Carga rápida não pisca: the flag turns on only after 300 ms of loading",
-            "classe": "tests/skeleton.test.tsx",
-            "status": "passou",
-            "tempo": "0.009945791",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "Skeleton > [RF-APP-DADOS-001] C04 Carga rápida não pisca: data within 300 ms never draws the skeleton",
-            "classe": "tests/skeleton.test.tsx",
-            "status": "passou",
-            "tempo": "0.001979584",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "Skeleton > [RF-APP-DADOS-001] C02 Primeira vez no aparelho: one status with the label, the shapes hidden",
-            "classe": "tests/skeleton.test.tsx",
-            "status": "passou",
-            "tempo": "0.045268625",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "Skeleton > [RF-APP-DADOS-001] C02 Primeira vez no aparelho: the ready shapes draw what each kind of screen will show",
-            "classe": "tests/skeleton.test.tsx",
-            "status": "passou",
-            "tempo": "0.025483708",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "and-dados-guardado-compact-nativo.png",
         "and-dados-guardado-compact.png",
@@ -655,8 +496,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "13 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -987,107 +828,7 @@
       "avisos_registro": [
         "a revalidar: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios → critérios C01, C02, C03, C04, C05, C06"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C01 pulling at the top of the list and releasing fetches again",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.026779583",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-001] C01 a refresh the app makes by itself shows the progress bar, without the indicator of the pull gesture",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.003041125",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C02 dragging in the middle of the list only scrolls, without refreshing",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.06700275",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C03 and C04 \"Atualizar\" button on the wide window and \"Atualizado\" announcement",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.020272125",
-            "criterios": [
-              "C03",
-              "C04"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C03 \"Atualizar\" on the wide window also reads again the profile open beside the list",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.023398708",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C03 the phone keeps \"Atualizar\" for screen readers and the keyboard, hidden on screen",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.013899583",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C03 a refresh that fails keeps the list, says so and is not announced as done",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.022707583",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C05 puxar sem conexão mostra a hora dos dados e mantém a lista",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.013851209",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "and-dados-atualizado-compact-nativo.png",
         "and-dados-atualizado-compact.png",
@@ -1382,8 +1123,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "8 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -1770,68 +1511,7 @@
       "avisos_registro": [
         "a revalidar: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios → critérios C01, C02, C03"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-DADOS-003 Sem conexão: a tela continua legível > [RF-APP-DADOS-003] C01 sem conexão mostra o guardado com o aviso e a hora",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.013546625",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-003 Sem conexão: a tela continua legível > [RF-APP-DADOS-003] C02 a conexão volta: atualiza sozinha e o aviso some",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.017420958",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-003 Sem conexão: a tela continua legível > [RF-APP-DADOS-003] opening offline says so instead of loading forever, and loads when the connection is back",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.011130834",
-            "criterios": [],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-003 Sem conexão: a tela continua legível > [RF-APP-DADOS-003] C03 online there is no stale data notice",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.010941334",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS member profiles > [RF-APP-DADOS-003] C01 the profile stays readable offline, with the notice and the time",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.01453",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "and-dados-sem-conexao-compact-nativo.png",
         "and-dados-sem-conexao-compact.png",
@@ -2029,8 +1709,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "5 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -2286,47 +1966,7 @@
       "avisos_registro": [
         "a revalidar: Tela `compartilhado/DadosEConexao` falta em and; Componente `NavigationRail` falta em and → critérios C01, C02, C03"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-DADOS-004 Sem conexão: ações da família ficam indisponíveis > [RF-APP-DADOS-004] C01 and C02 \"Adicionar membro\" unavailable, with the notice, and nothing is queued",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.013509375",
-            "criterios": [
-              "C01",
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-004 Sem conexão: ações da família ficam indisponíveis > [RF-APP-DADOS-004] C03 a ação volta com a conexão, sem sair da tela",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.019760083",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS member profiles > [RF-APP-DADOS-004] C02 an action on the profile while offline warns and sends nothing",
-            "classe": "tests/rf-app-dados.test.tsx",
-            "status": "passou",
-            "tempo": "0.021268833",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "and-dados-sem-conexao-compact-nativo.png",
         "and-dados-sem-conexao-compact.png",
@@ -2565,8 +2205,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -2789,61 +2429,10 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a → critérios C01, C02, C03",
+        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a; Componente `Chip` e8dd6477→7b4bc821 → critérios C01, C02, C03",
         "C01 Preferência sem conexão: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-DADOS-005"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-DADOS-005 Preferências sem conexão > [RF-APP-DADOS-005] C01 Preferência sem conexão: salvar a ordem sem rede muda a barra na hora e envia quando a conexão volta",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.016794625",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "ADR-0070 preferências do membro no web-app > [RF-APP-DADOS-005] C01 Preferência sem conexão: a ordem e o aviso dispensado valem na hora e vão ao serviço quando a conexão volta",
-            "classe": "tests/member-preferences.test.ts",
-            "status": "passou",
-            "tempo": "0.0028185",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "ADR-0070 preferências do membro no web-app > [RF-APP-DADOS-005] C02 Conflito de preferência entre aparelhos: vale a mudança mais recente, não a que chegou por último",
-            "classe": "tests/member-preferences.test.ts",
-            "status": "passou",
-            "tempo": "0.00283525",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "cr01 SAU-007 nothing of the workout is kept in the browser > [RF-APP-DADOS-005] C03 Trabalho em andamento previsto em requisito: the sets logged without connection wait in the tab and go when it returns",
-            "classe": "tests/http-session-gateway-sau.test.ts",
-            "status": "passou",
-            "tempo": "0.012475292",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "workouts",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "and-nav-ordem-salva-compact-nativo.png",
         "ios-nav-ordem-salva-compact-escuro-nativo.png",
@@ -3018,7 +2607,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a → critérios C01, C02, C03; C01 Preferência sem conexão: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-DADOS-005"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a; Componente `Chip` e8dd6477→7b4bc821 → critérios C01, C02, C03; C01 Preferência sem conexão: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-DADOS-005"
         },
         {
           "chave": "criterios",
@@ -3036,13 +2625,13 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a; Componente `Chip` e8dd6477→7b4bc821"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -3260,150 +2849,7 @@
       "avisos_registro": [
         "a revalidar: Tela `compartilhado/DadosEConexao` falta em and, ios; Componente `NavigationRail` falta em and, ios → critérios C01, C02, C03, C04, C05"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C02 A lista já tinha itens: Bia is on the list in her place on the way back, without a flash",
-            "classe": "tests/rf-app-dados-006.test.tsx",
-            "status": "passou",
-            "tempo": "1.20395875",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C02 A lista já tinha itens: an adult invited by link is on the list as pending on the way back",
-            "classe": "tests/rf-app-dados-006.test.tsx",
-            "status": "passou",
-            "tempo": "0.040341791",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > a query of another module that holds the members (meta.household) gets the new member after the person leaves Família",
-            "classe": "tests/rf-app-dados-006.test.tsx",
-            "status": "passou",
-            "tempo": "3.034455584",
-            "criterios": [],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > a change undone while the reads go on for Saúde does not come back",
-            "classe": "tests/rf-app-dados-006.test.tsx",
-            "status": "passou",
-            "tempo": "7.652792041",
-            "criterios": [],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C02 A lista já tinha itens: writeNewMember adds the member at the end of the cached list, once",
-            "classe": "tests/rf-app-dados-006.test.tsx",
-            "status": "passou",
-            "tempo": "0.000897291",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C01 Criar e voltar: the list shows \"Correr 5 km\" on the way back, without the empty state",
-            "classe": "tests/rf-app-dados-006.test.tsx",
-            "status": "passou",
-            "tempo": "0.181281958",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "goals",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C01 Criar e voltar: rememberCreatedGoal puts the goal on the cached lists that show it",
-            "classe": "tests/rf-app-dados-006.test.tsx",
-            "status": "passou",
-            "tempo": "0.000455458",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "goals",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C03 Voltar sem criar: canceling goes back to the list as it was, without reading again",
-            "classe": "tests/rf-app-dados-006.test.tsx",
-            "status": "passou",
-            "tempo": "0.147481792",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "goals",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: the saved goal stays until the read catches up",
-            "classe": "tests/rf-app-dados-006.test.tsx",
-            "status": "passou",
-            "tempo": "3.079864459",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "goals",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: a read that has the goal ends the wait",
-            "classe": "tests/rf-app-dados-006.test.tsx",
-            "status": "passou",
-            "tempo": "0.000636625",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "goals",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: the goal as saved, at its start value",
-            "classe": "tests/rf-app-dados-006.test.tsx",
-            "status": "passou",
-            "tempo": "0.000848459",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "goals",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-DADOS-006 Voltar de uma criação atualiza a tela de origem > [RF-APP-DADOS-006] C05 Criação feita por outro caminho: a receita criada fora da lista aparece quando a lista abre",
-            "classe": "tests/rf-ali-receita-001.test.tsx",
-            "status": "passou",
-            "tempo": "0.0275785",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "recipes",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "web-dados-voltou-da-criacao-compact-escuro.png",
         "web-dados-voltou-da-criacao-compact.png"
@@ -3763,8 +3209,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "12 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -4118,80 +3564,9 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02, C03, C04"
+        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02, C03, C04"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-NAV-001 Destinos principais e ordem padrão > [RF-APP-NAV-001] C01 os cinco destinos, na ordem padrão, com rótulo escrito",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.048578375",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-001 Destinos principais e ordem padrão > [RF-APP-NAV-001] C02 mesma ordem e nomes no rail e na gaveta",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.0095095",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-001] C03 módulo que ainda não existe não aparece, nem desativado",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.003535833",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-001] C04 destino novo entra no fim da ordem salva pelo membro",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.00010475",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-001 destinations and default order > Home, Food, Health, Assistant and Family, in that order",
-            "classe": "tests/destinations.test.ts",
-            "status": "passou",
-            "tempo": "0.001275333",
-            "criterios": [],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-001 destinations and default order > a new module goes at the end and, in the bar, into \"More\"",
-            "classe": "tests/destinations.test.ts",
-            "status": "passou",
-            "tempo": "0.000186708",
-            "criterios": [],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "and-nav-barra-compact-nativo.png",
         "and-nav-barra-compact.png",
@@ -4440,7 +3815,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02, C03, C04"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02, C03, C04"
         },
         {
           "chave": "criterios",
@@ -4458,13 +3833,13 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and, ios"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -4780,40 +4155,10 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a → critérios C01, C02, C03, C04, C05",
+        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a; Componente `Chip` e8dd6477→7b4bc821 → critérios C01, C02, C03, C04, C05",
         "C05 Mudar a largura não perde o lugar: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-002"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-NAV-002 Forma pela largura da janela > [RF-APP-NAV-002] C01, C02 e C03 barra, rail e gaveta pela classe de largura; C04 a largura decide",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.029479709",
-            "criterios": [
-              "C01",
-              "C02",
-              "C03",
-              "C04"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-002] C05 mudar a largura não perde o lugar",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.003486333",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "and-nav-barra-compact-nativo.png",
         "and-nav-barra-compact.png",
@@ -5112,7 +4457,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a → critérios C01, C02, C03, C04, C05; C05 Mudar a largura não perde o lugar: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-002"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a; Componente `Chip` e8dd6477→7b4bc821 → critérios C01, C02, C03, C04, C05; C05 Mudar a largura não perde o lugar: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-002"
         },
         {
           "chave": "criterios",
@@ -5130,13 +4475,13 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a; Componente `Chip` e8dd6477→7b4bc821"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -5438,112 +4783,9 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02, C03, C04"
+        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02, C03, C04"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar: \"Adicionar membro\" > [RF-APP-NAV-003] RN-APP-NAV-004 o nome e a opção continuam ao voltar a Família, e nada é gravado no navegador",
-            "classe": "tests/rf-app-nav-003.test.tsx",
-            "status": "passou",
-            "tempo": "0.1359145",
-            "criterios": [],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar: \"Adicionar membro\" > [RF-APP-NAV-003] RN-APP-NAV-004 voltar à lista de Família encerra o rascunho",
-            "classe": "tests/rf-app-nav-003.test.tsx",
-            "status": "passou",
-            "tempo": "0.061311959",
-            "criterios": [],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar: \"Adicionar membro\" > [RF-APP-NAV-003] RN-APP-NAV-004 depois de adicionar, a tela abre vazia",
-            "classe": "tests/rf-app-nav-003.test.tsx",
-            "status": "passou",
-            "tempo": "0.044483666",
-            "criterios": [],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar: \"Adicionar membro\" > [RF-APP-NAV-003] RN-APP-NAV-004 outro membro que entra na mesma aba não vê o que foi digitado",
-            "classe": "tests/rf-app-nav-003.test.tsx",
-            "status": "passou",
-            "tempo": "0.0278355",
-            "criterios": [],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar > [RF-APP-NAV-003] C01 voltar a um destino retoma onde parou",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.0139785",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar > [RF-APP-NAV-003] C01 voltar a um destino retoma a posição de rolagem",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.01711425",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar > [RF-APP-NAV-003] C01 a entrada (/account/start) não vira o último lugar de Família",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.005273666",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar > [RF-APP-NAV-003] C03 tocar no destino atual numa tela interna volta à raiz",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.004009875",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar > [RF-APP-NAV-003] C04 tocar no destino atual já na raiz rola ao topo, sem navegar",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.003552625",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [],
       "design": [],
       "cenarios": [
@@ -5709,7 +4951,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02, C03, C04"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02, C03, C04"
         },
         {
           "chave": "criterios",
@@ -5727,13 +4969,13 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and, ios"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -6043,63 +5285,11 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a → critérios C01, C02, C03, C04",
+        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821 → critérios C01, C02, C03, C04",
         "C02 Leitor de tela: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-004",
         "C04 Fonte grande: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-004"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-NAV-004 Destino atual visível e anunciado > [RF-APP-NAV-004] C01/C02 destino atual com aria-current e cor do módulo; navegação nomeada",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.003374542",
-            "criterios": [
-              "C01",
-              "C02"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-004] C03 teclado no navegador: cada destino é um link focável que abre com Enter",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.0038395",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-NAV-004] C04 Fonte grande: the bar labels stay whole, on one line, at 12 px or more, with 200% zoom on a 640 px window",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "navegação > [RF-APP-NAV-004] C03 o destino aberto pelo teclado continua com o foco quando a gaveta passa a listar as suas seções",
-            "classe": "tests/app-components.test.tsx",
-            "status": "passou",
-            "tempo": "0.010148834",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "and-nav-barra-compact-nativo.png",
         "and-nav-barra-compact.png",
@@ -6388,7 +5578,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a → critérios C01, C02, C03, C04; C02 Leitor de tela: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-004; C04 Fonte grande: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-004"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821 → critérios C01, C02, C03, C04; C02 Leitor de tela: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-004; C04 Fonte grande: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-004"
         },
         {
           "chave": "criterios",
@@ -6406,13 +5596,13 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -6676,62 +5866,10 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a → critérios C01, C02, C03, C04, C05",
+        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a; Componente `Chip` e8dd6477→7b4bc821 → critérios C01, C02, C03, C04, C05",
         "C05 Teclado aberto: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-005"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-NAV-005 Onde a navegação aparece > [RF-APP-NAV-005] C01 telas de entrada sem navegação",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.002679375",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-005 Onde a navegação aparece > [RF-APP-NAV-005] C03 tela interna no celular: sem barra; C04 em tela larga: rail continua",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.005597958",
-            "criterios": [
-              "C03",
-              "C04"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-005] C02 telas raiz com navegação",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.025028",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-005] C05 teclado aberto esconde a barra",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.00440525",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "and-nav-barra-compact-nativo.png",
         "and-nav-tela-interna-compact-nativo.png",
@@ -7022,7 +6160,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a → critérios C01, C02, C03, C04, C05; C05 Teclado aberto: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-005"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a; Componente `Chip` e8dd6477→7b4bc821 → critérios C01, C02, C03, C04, C05; C05 Teclado aberto: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-005"
         },
         {
           "chave": "criterios",
@@ -7040,13 +6178,13 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a; Componente `Chip` e8dd6477→7b4bc821"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -7408,119 +6546,9 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02, C03"
+        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02, C03"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-NAV-006 Selo de atenção num destino > [RF-APP-NAV-006] C01 convite expirado acende o selo de Família com o número e o texto do leitor de tela",
-            "classe": "tests/rf-app-nav-selo.test.tsx",
-            "status": "passou",
-            "tempo": "0.071970291",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-006 Selo de atenção num destino > [RF-APP-NAV-006] C01 entering the app on Início lights the Family badge without opening Family",
-            "classe": "tests/rf-app-nav-selo.test.tsx",
-            "status": "passou",
-            "tempo": "0.055605",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-006 Selo de atenção num destino > [RF-APP-NAV-006] the badge goes away when the shell stops drawing the effect (session ended)",
-            "classe": "tests/rf-app-nav-selo.test.tsx",
-            "status": "passou",
-            "tempo": "0.055049083",
-            "criterios": [],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-006 Selo de atenção num destino > [RF-APP-NAV-006] C01 with more than one failed invite, the text goes plural",
-            "classe": "tests/rf-app-nav-selo.test.tsx",
-            "status": "passou",
-            "tempo": "0.000184917",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-006 Selo de atenção num destino > [RF-APP-NAV-006] C02 an open invite and a non-admin get no badge",
-            "classe": "tests/rf-app-nav-selo.test.tsx",
-            "status": "passou",
-            "tempo": "0.018508875",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-006 Selo de atenção num destino > [RF-APP-NAV-006] C03 the badge goes away when the invite is resolved",
-            "classe": "tests/rf-app-nav-selo.test.tsx",
-            "status": "passou",
-            "tempo": "0.02000325",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-006 Selo de atenção > [RF-APP-NAV-006] C01 selo com número e texto para o leitor de tela; C03 some quando resolvido",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.005041125",
-            "criterios": [
-              "C01",
-              "C03"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-006 Selo publicado ao entrar (cr01 CMP-007) > [RF-APP-NAV-006] C01 o shell desenha os sessionEffects dos módulos: o selo aparece no Início sem abrir Família",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.005884959",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-006] C02 novidade comum não leva selo",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.003390417",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "and-nav-barra-compact-nativo.png",
         "and-nav-selo-compact-nativo.png",
@@ -7733,7 +6761,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -7751,13 +6779,13 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and, ios"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -8018,122 +7046,19 @@
       ],
       "a_revalidar": [
         "app-android",
-        "app-ios"
+        "app-ios",
+        "web-app"
       ],
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Cenário `Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)` falta em and, ios; RN `RN-APP-NAV-008` falta em and, ios; Tela `compartilhado/NavegacaoPrincipal` falta em and, ios → critérios C01, C02, C03, C04, C05, C06, C07, C08, C09",
+        "a revalidar: Cenário `Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)` falta em and, ios; RN `RN-APP-NAV-008` falta em and, ios; Tela `compartilhado/NavegacaoPrincipal` falta em and, ios; Componente `Chip` e8dd6477→7b4bc821 → critérios C01, C02, C03, C04, C05, C06, C07, C08, C09",
         "C03 Seção lembrada ao voltar ao destino: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-007",
         "C02 O membro escolhido acompanha a troca de seção: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-007"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-NAV-007 Seções dentro de um destino > [RF-APP-NAV-007] C01 Saúde abre em Treinos com o seletor Treinos · Objetivos · Medidas",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.005300125",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-007 Seções dentro de um destino > [RF-APP-NAV-007] C02 o membro escolhido acompanha a troca de seção",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.00474125",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-007 Seções dentro de um destino > [RF-APP-NAV-007] C03 seção lembrada ao voltar ao destino",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.005317125",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-007 Seções dentro de um destino > [RF-APP-NAV-007] C04 seções na gaveta; C05 Alimentação abre em Diário",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.006201834",
-            "criterios": [
-              "C04",
-              "C05"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-007] C07 voltar do navegador leva à seção anterior",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.0047115",
-            "criterios": [
-              "C07"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-007/-009 owning destination, sections and addresses > each destination opens the route of the first section",
-            "classe": "tests/destinations.test.ts",
-            "status": "passou",
-            "tempo": "0.000137125",
-            "criterios": [],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-007/-009 owning destination, sections and addresses > seções de Saúde e de Alimentação",
-            "classe": "tests/destinations.test.ts",
-            "status": "passou",
-            "tempo": "0.0001455",
-            "criterios": [],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-007/-009 owning destination, sections and addresses > profile, account and preferences live in Family; entry and invite stay outside",
-            "classe": "tests/destinations.test.ts",
-            "status": "passou",
-            "tempo": "0.000076334",
-            "criterios": [],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-007/-009 owning destination, sections and addresses > root screen of a destination or section",
-            "classe": "tests/destinations.test.ts",
-            "status": "passou",
-            "tempo": "0.000125458",
-            "criterios": [],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "and-nav-secoes-compact-nativo.png",
         "and-nav-secoes-compact.png",
@@ -8543,7 +7468,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Cenário `Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)` falta em and, ios; RN `RN-APP-NAV-008` falta em and, ios; Tela `compartilhado/NavegacaoPrincipal` falta em and, ios → critérios C01, C02, C03, C04, C05, C06, C07, C08, C09; C03 Seção lembrada ao voltar ao destino: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-007; C02 O membro escolhido acompanha a troca de seção: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-007"
+          "detalhe": "a revalidar: Cenário `Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)` falta em and, ios; RN `RN-APP-NAV-008` falta em and, ios; Tela `compartilhado/NavegacaoPrincipal` falta em and, ios; Componente `Chip` e8dd6477→7b4bc821 → critérios C01, C02, C03, C04, C05, C06, C07, C08, C09; C03 Seção lembrada ao voltar ao destino: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-007; C02 O membro escolhido acompanha a troca de seção: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-007"
         },
         {
           "chave": "criterios",
@@ -8566,8 +7491,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -9133,36 +8058,9 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02"
+        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-NAV-008 Mesma navegação para o dependente > [RF-APP-NAV-008] C02 a Lia vê só os nomes, sem convites pendentes nem ações de família",
-            "classe": "tests/rf-app-nav-dependente.test.tsx",
-            "status": "passou",
-            "tempo": "0.073128584",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-008 Mesma navegação para o dependente > [RF-APP-NAV-008] C01 a dependente com conta vinculada vê os mesmos cinco destinos, na mesma ordem",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.003087",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "and-nav-dependente-compact-nativo.png",
         "and-nav-dependente-compact.png",
@@ -9286,7 +8184,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and, ios; Componente `ProgressBar` falta em and, ios → critérios C01, C02"
         },
         {
           "chave": "criterios",
@@ -9304,13 +8202,13 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em and, ios"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and, ios"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -9565,48 +8463,9 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Cenário `Endereço de cada destino (decidido em 2026-12-10, APP-P-04)` 92b2232c→811d32c9; RN `RN-APP-NAV-010` 5b7b60ad→e37f29ca; Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` falta em and; Componente `NavigationRail` falta em and; Componente `ProgressBar` falta em and → critérios C01, C02, C03, C04, C05"
+        "a revalidar: Cenário `Endereço de cada destino (decidido em 2026-12-10, APP-P-04)` 92b2232c→811d32c9; RN `RN-APP-NAV-010` 5b7b60ad→e37f29ca; Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and; Componente `ProgressBar` falta em and → critérios C01, C02, C03, C04, C05"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-NAV-009 Endereços > [RF-APP-NAV-009] C01 endereço de cada destino",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.007617458",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-009] C02 recarregar mantém o lugar",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.003053125",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-009] C03 voltar e avançar do navegador",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.003845542",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [],
       "design": [],
       "cenarios": [
@@ -9763,7 +8622,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Cenário `Endereço de cada destino (decidido em 2026-12-10, APP-P-04)` 92b2232c→811d32c9; RN `RN-APP-NAV-010` 5b7b60ad→e37f29ca; Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` falta em and; Componente `NavigationRail` falta em and; Componente `ProgressBar` falta em and → critérios C01, C02, C03, C04, C05"
+          "detalhe": "a revalidar: Cenário `Endereço de cada destino (decidido em 2026-12-10, APP-P-04)` 92b2232c→811d32c9; RN `RN-APP-NAV-010` 5b7b60ad→e37f29ca; Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and; Componente `ProgressBar` falta em and → critérios C01, C02, C03, C04, C05"
         },
         {
           "chave": "criterios",
@@ -9786,8 +8645,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "3 teste(s) passaram; sem resultado de: Android"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, Web"
         },
         {
           "chave": "visual",
@@ -10134,215 +8993,10 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a → critérios C01, C02, C03, C04, C05, C06, C07, C08",
+        "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a; Componente `Chip` e8dd6477→7b4bc821 → critérios C01, C02, C03, C04, C05, C06, C07, C08",
         "C01 Reordenar os destinos (decidido em 2026-12-10,: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-010"
       ],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-NAV-010 Ordem configurável > [RF-APP-NAV-010] C01 reordenar: Assistente em segundo; C02 Início fixo; C08 a ordem é do membro",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.022263583",
-            "criterios": [
-              "C01",
-              "C02",
-              "C08"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-010 Ordem configurável > [RF-APP-NAV-010] C01 depois de salvar, o app confirma \"Ordem da navegação salva\"",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.011974583",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-010 Ordem configurável > [RF-APP-NAV-010] C07 restaurar a ordem padrão, com confirmação",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.016047708",
-            "criterios": [
-              "C07"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-010] C03 mais de cinco destinos na barra: quatro e Mais; C05 destino atual dentro de Mais; C06 gaveta mostra todos",
-            "classe": "tests/navegacao-principal.test.tsx",
-            "status": "passou",
-            "tempo": "0.000095",
-            "criterios": [
-              "C03",
-              "C05",
-              "C06"
-            ],
-            "suite": "shell",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-010 member order and \"More\" > reordenar: Assistente em segundo",
-            "classe": "tests/destinations.test.ts",
-            "status": "passou",
-            "tempo": "0.000112791",
-            "criterios": [],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-010 member order and \"More\" > Home stays fixed in the first position",
-            "classe": "tests/destinations.test.ts",
-            "status": "passou",
-            "tempo": "0.00013125",
-            "criterios": [],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-010 member order and \"More\" > a saved order with a destination that no longer exists or is repeated gets corrected",
-            "classe": "tests/destinations.test.ts",
-            "status": "passou",
-            "tempo": "0.000055625",
-            "criterios": [],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-010 member order and \"More\" > cinco destinos ou menos: sem \"Mais\"; a gaveta lista todos",
-            "classe": "tests/destinations.test.ts",
-            "status": "passou",
-            "tempo": "0.000302958",
-            "criterios": [],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-010 member order and \"More\" > seven destinations: four in the bar + \"More\"; the drawer shows all seven",
-            "classe": "tests/destinations.test.ts",
-            "status": "passou",
-            "tempo": "0.000085833",
-            "criterios": [],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-NAV-010 member order and \"More\" > restaurar padrão",
-            "classe": "tests/destinations.test.ts",
-            "status": "passou",
-            "tempo": "0.000057042",
-            "criterios": [],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "ADR-0070 preferências do membro no web-app > [RF-APP-NAV-010] C08 ao trocar de conta, o que esperava envio não vai com a sessão da outra",
-            "classe": "tests/member-preferences.test.ts",
-            "status": "passou",
-            "tempo": "0.00425125",
-            "criterios": [
-              "C08"
-            ],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "ADR-0070 preferências do membro no web-app > mudança ainda não aceita pelo serviço fica no aparelho (RF-APP-NAV-010 C01) > [RF-APP-NAV-010] C01 recarregar logo depois de salvar mantém a nova ordem e a reenvia",
-            "classe": "tests/member-preferences.test.ts",
-            "status": "passou",
-            "tempo": "0.00403575",
-            "criterios": [
-              "C01",
-              "C01"
-            ],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "ADR-0070 preferências do membro no web-app > mudança ainda não aceita pelo serviço fica no aparelho (RF-APP-NAV-010 C01) > [RF-APP-NAV-010] C01 recarregar logo depois de o serviço aceitar mantém a nova ordem até a leitura do serviço mostrá-la",
-            "classe": "tests/member-preferences.test.ts",
-            "status": "passou",
-            "tempo": "0.004129583",
-            "criterios": [
-              "C01",
-              "C01"
-            ],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "ADR-0070 preferências do membro no web-app > mudança ainda não aceita pelo serviço fica no aparelho (RF-APP-NAV-010 C01) > [RF-APP-NAV-010] C01 a ordem aceita fica no aparelho sem recarregar, e uma mudança mais nova de outro aparelho vence",
-            "classe": "tests/member-preferences.test.ts",
-            "status": "passou",
-            "tempo": "0.002703417",
-            "criterios": [
-              "C01",
-              "C01"
-            ],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "ADR-0070 preferências do membro no web-app > mudança ainda não aceita pelo serviço fica no aparelho (RF-APP-NAV-010 C01) > [RF-APP-NAV-010] C01 sair da conta apaga do aparelho o que não foi enviado",
-            "classe": "tests/member-preferences.test.ts",
-            "status": "passou",
-            "tempo": "0.001384375",
-            "criterios": [
-              "C01",
-              "C01"
-            ],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "ADR-0070 preferências do membro no web-app > mudança ainda não aceita pelo serviço fica no aparelho (RF-APP-NAV-010 C01) > [RF-APP-NAV-010] C01 a mudança fica guardada até o serviço aceitar, só para o mesmo membro",
-            "classe": "tests/member-preferences.test.ts",
-            "status": "passou",
-            "tempo": "0.004261625",
-            "criterios": [
-              "C01",
-              "C01"
-            ],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "ADR-0070 preferências do membro no web-app > mudança ainda não aceita pelo serviço fica no aparelho (RF-APP-NAV-010 C01) > [RF-APP-NAV-010] C01 falha do serviço com conexão é reenviada sozinha, esperando mais a cada vez",
-            "classe": "tests/member-preferences.test.ts",
-            "status": "passou",
-            "tempo": "0.002118958",
-            "criterios": [
-              "C01",
-              "C01"
-            ],
-            "suite": "web-navigation",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "and-nav-mais-atual-compact-nativo.png",
         "and-nav-mais-personalizar-compact-nativo.png",
@@ -10852,7 +9506,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a → critérios C01, C02, C03, C04, C05, C06, C07, C08; C01 Reordenar os destinos (decidido em 2026-12-10,: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-010"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a; Componente `Chip` e8dd6477→7b4bc821 → critérios C01, C02, C03, C04, C05, C06, C07, C08; C01 Reordenar os destinos (decidido em 2026-12-10,: o teste codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift não cita RF-APP-NAV-010"
         },
         {
           "chave": "criterios",
@@ -10870,13 +9524,13 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a"
+          "detalhe": "a revalidar: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a; Componente `Chip` e8dd6477→7b4bc821"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "17 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -11385,202 +10039,7 @@
       },
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "[RF-APP-TELA-001] C01 Campo no fim do formulário: last field of the form is whole above the dock",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-001] C02 Ação principal com o teclado aberto: the dock sits on the keyboard",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-001] C05 Fonte grande e tela baixa: 200% font on a 320 x 568 phone: the field is in view",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-001] C05 Fonte grande e tela baixa: the action is reachable",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-001] C03 Série do treino durante o descanso: the set, the rest in one line and the action are in view",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-001] C05 Fonte grande e tela baixa: workout on 360 x 640 with 340 px left: no rest panel, the set and the action in view",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-001] C05 Fonte grande e tela baixa: workout on 360 x 640: the rest is back when the keyboard closes",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-001] C05 Fonte grande e tela baixa: workout on 320 x 568 with 308 px left: no rest panel, the set and the action in view",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-001] C05 Fonte grande e tela baixa: workout on 320 x 568: the rest is back when the keyboard closes",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-001] C05 Fonte grande e tela baixa: workout on 375 x 553 with 293 px left: no rest panel, the set and the action in view",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-001] C05 Fonte grande e tela baixa: workout on 375 x 553: the rest is back when the keyboard closes",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "keyboard open > [RF-APP-TELA-001] C01 Campo no fim do formulário: the visible area is published and the whole field is brought into view",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.055808209",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "keyboard open > [RF-APP-TELA-001] C02 Ação principal com o teclado aberto: the press keeps the keyboard and the first tap acts",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.01611475",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "keyboard open > [RF-APP-TELA-001] C04 Passar para o próximo campo: moving the focus with the keyboard open brings the next field into view",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.004341125",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "keyboard open > [RF-APP-TELA-001] C03 Série do treino durante o descanso: the rest in one line keeps the time and can be skipped",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.001669041",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-TELA-001 Teclado aberto: campo e ação principal visíveis > [RF-APP-TELA-001] C03 Série do treino durante o descanso",
-            "classe": "tests/rf-app-tela-001.test.tsx",
-            "status": "passou",
-            "tempo": "0.580649959",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "workouts",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "and-tela-formulario-compact-nativo.png",
         "and-tela-formulario-teclado-compact-nativo.png",
@@ -11884,8 +10343,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "16 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -12189,310 +10648,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {
-        "web-app": [
-          {
-            "nome": "RF-APP-TELA-002 Folha que fecha ao arrastar e acompanha o teclado > [RF-APP-TELA-002] C05 Enviando: copiar uma refeição de outro dia",
-            "classe": "tests/rf-app-tela-002.test.tsx",
-            "status": "passou",
-            "tempo": "0.242513167",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "foods",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-TELA-002 Folha que fecha ao arrastar e acompanha o teclado > [RF-APP-TELA-002] C05 Enviando: registrar uma medida",
-            "classe": "tests/rf-app-tela-002.test.tsx",
-            "status": "passou",
-            "tempo": "0.204601167",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "goals",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-TELA-002 Folha que fecha ao arrastar e acompanha o teclado > [RF-APP-TELA-002] C05 Enviando: corrigir um registro",
-            "classe": "tests/rf-app-tela-002.test.tsx",
-            "status": "passou",
-            "tempo": "0.060349375",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "goals",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "RF-APP-TELA-002 Folha que fecha ao arrastar e acompanha o teclado > [RF-APP-TELA-002] C06 Alteração não salva: the entry opens again with what is saved after the change was discarded",
-            "classe": "tests/rf-app-tela-002.test.tsx",
-            "status": "passou",
-            "tempo": "0.038185167",
-            "criterios": [
-              "C06"
-            ],
-            "suite": "goals",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-002] C04 Campo dentro da folha: the sheet goes up; the field and the action are above the keyboard",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-002] C02 Desistir de arrastar: a short drag follows the finger and goes back",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-002] C01 Arrastar para fechar: a long drag from the content closes",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-002] C03 Folha com conteúdo rolado: in the middle of the content, dragging scrolls it",
-            "classe": "apps/web-app/tooling/check-keyboard.mjs",
-            "status": "passou",
-            "tempo": "0",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "teclado",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C01 Arrastar para fechar: follows the finger from the content and closes past half",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.012366417",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C01 Arrastar para fechar: a quick flick down closes before half",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.003795917",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C02 Desistir de arrastar: a short slow drag goes back",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.002990208",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C03 Folha com conteúdo rolado: the content scrolls, the sheet stays",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.00226125",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C04 Campo dentro da folha: the actions stay out of the scrolling content, and act on the first tap",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.008803416",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C05 Enviando: dragging, the scrim, Esc and Fechar do nothing, and the focus stays",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.013983917",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C06 Alteração não salva: dragging asks first; Continuar editando keeps what was typed, Descartar closes",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.013449375",
-            "criterios": [
-              "C06"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C06 Alteração não salva: with nothing changed, or only a search typed, it closes at once",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.00849325",
-            "criterios": [
-              "C06"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C08 Só uma escolha mudou: checkbox asks before discarding, and going back to the first choice closes at once",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.01979625",
-            "criterios": [
-              "C08"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C08 Só uma escolha mudou: checkbox, pressed on its label asks before discarding, and going back to the first choice closes at once",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.007186375",
-            "criterios": [
-              "C08"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C08 Só uma escolha mudou: option asks before discarding, and going back to the first choice closes at once",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.0095065",
-            "criterios": [
-              "C08"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C08 Só uma escolha mudou: chip asks before discarding, and going back to the first choice closes at once",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.008675042",
-            "criterios": [
-              "C08"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C08 Só uma escolha mudou: list asks before discarding, and going back to the first choice closes at once",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.009319167",
-            "criterios": [
-              "C08"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C08 Só uma escolha mudou: date asks before discarding, and going back to the first choice closes at once",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.026590542",
-            "criterios": [
-              "C08"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C08 Só uma escolha mudou: an option that already acts has nothing to discard",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.001828708",
-            "criterios": [
-              "C08"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "sheet > [RF-APP-TELA-002] C07 Fechar sem arrastar: Fechar and Esc close, and the focus goes back to where it was",
-            "classe": "tests/keyboard-and-sheets.test.tsx",
-            "status": "passou",
-            "tempo": "0.002518125",
-            "criterios": [
-              "C07"
-            ],
-            "suite": "ui-web",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-002] C08 Só uma escolha mudou: removing a set asks, discarding brings it back, and with nothing changed it closes at once",
-            "classe": "tests/rf-app-tela-002.test.tsx",
-            "status": "passou",
-            "tempo": "0.519146042",
-            "criterios": [
-              "C08"
-            ],
-            "suite": "workouts",
-            "sha": "6a71e7a16",
-            "sha_publicado": ""
-          }
-        ]
-      },
+      "testes": {},
       "capturas": [
         "and-tela-folha-arrastando-compact-nativo.png",
         "and-tela-folha-compact-nativo.png",
@@ -12971,8 +11127,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "25 teste(s) passaram; sem resultado de: Android, iOS"
+          "status": "falha",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
         },
         {
           "chave": "visual",
@@ -13285,8 +11441,8 @@
       "execucao": {
         "rotulo": "Testes que citam o RF executados e passando, em cada componente",
         "ok": 0,
-        "aviso": 18,
-        "falha": 0,
+        "aviso": 0,
+        "falha": 18,
         "na": 0,
         "adiado": 0
       },
@@ -13316,134 +11472,7 @@
       }
     }
   },
-  "suites": [
-    {
-      "componente": "web-app",
-      "nome": "family",
-      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__family.xml",
-      "passou": 178,
-      "falhou": 0,
-      "pulou": 0,
-      "total": 178,
-      "sha": "6a71e7a16",
-      "data": "2026-12-19T14:08:09",
-      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/feedbacks-02/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__family.xml",
-      "codigo_saida": 0,
-      "maquina": "Darwin"
-    },
-    {
-      "componente": "web-app",
-      "nome": "foods",
-      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__foods.xml",
-      "passou": 158,
-      "falhou": 0,
-      "pulou": 0,
-      "total": 158,
-      "sha": "6a71e7a16",
-      "data": "2026-12-19T14:08:28",
-      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/feedbacks-02/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__foods.xml",
-      "codigo_saida": 0,
-      "maquina": "Darwin"
-    },
-    {
-      "componente": "web-app",
-      "nome": "goals",
-      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__goals.xml",
-      "passou": 105,
-      "falhou": 0,
-      "pulou": 0,
-      "total": 105,
-      "sha": "6a71e7a16",
-      "data": "2026-12-19T14:08:13",
-      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/feedbacks-02/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__goals.xml",
-      "codigo_saida": 0,
-      "maquina": "Darwin"
-    },
-    {
-      "componente": "web-app",
-      "nome": "recipes",
-      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__recipes.xml",
-      "passou": 35,
-      "falhou": 0,
-      "pulou": 0,
-      "total": 35,
-      "sha": "6a71e7a16",
-      "data": "2026-12-19T14:08:24",
-      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/feedbacks-02/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__recipes.xml",
-      "codigo_saida": 0,
-      "maquina": "Darwin"
-    },
-    {
-      "componente": "web-app",
-      "nome": "shell",
-      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__shell.xml",
-      "passou": 135,
-      "falhou": 0,
-      "pulou": 0,
-      "total": 135,
-      "sha": "6a71e7a16",
-      "data": "2026-12-19T14:07:55",
-      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/feedbacks-02/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__shell.xml",
-      "codigo_saida": 0,
-      "maquina": "Darwin"
-    },
-    {
-      "componente": "web-app",
-      "nome": "teclado",
-      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__teclado.xml",
-      "passou": 16,
-      "falhou": 0,
-      "pulou": 0,
-      "total": 16,
-      "sha": "6a71e7a16",
-      "data": "2026-12-19T14:08:53",
-      "comando": "node apps/web-app/tooling/check-keyboard.mjs --junit /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/feedbacks-02/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__teclado.xml",
-      "codigo_saida": 0,
-      "maquina": "Darwin"
-    },
-    {
-      "componente": "web-app",
-      "nome": "ui-web",
-      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__ui-web.xml",
-      "passou": 90,
-      "falhou": 0,
-      "pulou": 0,
-      "total": 90,
-      "sha": "6a71e7a16",
-      "data": "2026-12-19T14:08:14",
-      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/feedbacks-02/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__ui-web.xml",
-      "codigo_saida": 0,
-      "maquina": "Darwin"
-    },
-    {
-      "componente": "web-app",
-      "nome": "web-navigation",
-      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__web-navigation.xml",
-      "passou": 55,
-      "falhou": 0,
-      "pulou": 0,
-      "total": 55,
-      "sha": "6a71e7a16",
-      "data": "2026-12-19T14:07:56",
-      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/feedbacks-02/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__web-navigation.xml",
-      "codigo_saida": 0,
-      "maquina": "Darwin"
-    },
-    {
-      "componente": "web-app",
-      "nome": "workouts",
-      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__workouts.xml",
-      "passou": 248,
-      "falhou": 0,
-      "pulou": 0,
-      "total": 248,
-      "sha": "6a71e7a16",
-      "data": "2026-12-19T14:08:20",
-      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/feedbacks-02/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__workouts.xml",
-      "codigo_saida": 0,
-      "maquina": "Darwin"
-    }
-  ],
+  "suites": [],
   "capturas": [
     {
       "arquivo": "and-dados-atualizado-compact-nativo.png",
@@ -13462,8 +11491,8 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -13502,8 +11531,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -13544,8 +11573,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -13595,8 +11624,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -13638,8 +11667,8 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -13681,8 +11710,8 @@
       "descricao": "Fonte do sistema em 200% (no navegador, zoom de 200% numa janela de 640 px): os rótulos da barra ficam inteiros, em uma linha",
       "roteiro": "nav-fonte-grande",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -13706,8 +11735,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -13752,8 +11781,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -13794,8 +11823,8 @@
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "roteiro": "nav-mais-atual",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -13815,8 +11844,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -13857,8 +11886,8 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -13879,8 +11908,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -13924,8 +11953,8 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -13966,8 +11995,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -14006,8 +12035,8 @@
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -14048,8 +12077,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -14088,8 +12117,8 @@
       "descricao": "Folha acompanhando o dedo",
       "roteiro": "tela-folha-arrastando",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:30",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -14107,8 +12136,8 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:31",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -14128,8 +12157,8 @@
       "descricao": "Folha com campo acima do teclado",
       "roteiro": "tela-folha-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:31",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -14149,8 +12178,8 @@
       "descricao": "Folha com campo acima do teclado",
       "roteiro": "tela-folha-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:31",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -14168,8 +12197,8 @@
       "descricao": "Formulário sem teclado: ação principal no rodapé",
       "roteiro": "tela-formulario",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:31",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -14189,8 +12218,8 @@
       "descricao": "Teclado aberto: ação encostada nele e campo inteiro",
       "roteiro": "tela-formulario-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:31",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -14210,8 +12239,8 @@
       "descricao": "Série em edição durante o descanso, com o teclado numérico",
       "roteiro": "tela-treino-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:31",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -14231,8 +12260,8 @@
       "descricao": "Série em edição durante o descanso, com o teclado numérico",
       "roteiro": "tela-treino-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "0e533c2b6",
-      "capturado_em": "2026-12-18T19:49:31",
+      "sha": "2c53c34e5",
+      "capturado_em": "2026-12-18T22:29:21",
       "origem": "roborazzi"
     },
     {
@@ -16057,9 +14086,9 @@
       "tema": "claro",
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:23:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4100: servidor desta worktree (pid 61969)",
+      "sha": "506a9a775",
+      "capturado_em": "2026-12-19T16:42:27",
       "origem": "playwright"
     },
     {
@@ -16978,8 +15007,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:00"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:48:43"
       },
       {
         "arquivo": "and-dados-guardado-compact-nativo.png",
@@ -17001,8 +15030,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:01"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:48:44"
       },
       {
         "arquivo": "and-dados-sem-conexao-compact-nativo.png",
@@ -17015,17 +15044,17 @@
         "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
         "prototipo_img": "proto-DadosEConexao-semConexao-compact-light-and.png",
         "diff_img": "diff-and-dados-sem-conexao-compact-nativo.png",
-        "ssim": 0.9072,
+        "ssim": 0.9073,
         "layout": 0.9976,
         "cor": 0.999,
-        "conteudo": 0.7799,
+        "conteudo": 0.7801,
         "aderencia": 0.9527,
         "deslocamento": 4,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:02"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:48:45"
       },
       {
         "arquivo": "and-nav-barra-compact-nativo.png",
@@ -17047,8 +15076,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:04"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:48:47"
       },
       {
         "arquivo": "and-nav-dependente-compact-nativo.png",
@@ -17070,8 +15099,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:05"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:48:48"
       },
       {
         "arquivo": "and-nav-gaveta-expanded-nativo.png",
@@ -17093,8 +15122,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:06"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:48:49"
       },
       {
         "arquivo": "and-nav-gaveta-large-nativo.png",
@@ -17116,8 +15145,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:07"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:48:50"
       },
       {
         "arquivo": "and-nav-mais-personalizar-compact-nativo.png",
@@ -17139,8 +15168,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:08"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:48:52"
       },
       {
         "arquivo": "and-nav-ordem-salva-compact-nativo.png",
@@ -17162,8 +15191,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:10"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:48:53"
       },
       {
         "arquivo": "and-nav-personalizar-compact-nativo.png",
@@ -17185,8 +15214,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:11"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:48:54"
       },
       {
         "arquivo": "and-nav-rail-medium-nativo.png",
@@ -17208,8 +15237,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:12"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:48:55"
       },
       {
         "arquivo": "and-nav-secoes-compact-nativo.png",
@@ -17231,8 +15260,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:13"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:48:56"
       },
       {
         "arquivo": "and-nav-selo-compact-nativo.png",
@@ -17254,8 +15283,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:14"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:48:57"
       },
       {
         "arquivo": "and-nav-tela-interna-compact-nativo.png",
@@ -17277,8 +15306,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:16"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:48:59"
       },
       {
         "arquivo": "and-tela-folha-arrastando-compact-nativo.png",
@@ -17300,8 +15329,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:17"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:49:00"
       },
       {
         "arquivo": "and-tela-folha-compact-nativo.png",
@@ -17323,8 +15352,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:18"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:49:01"
       },
       {
         "arquivo": "and-tela-formulario-compact-nativo.png",
@@ -17346,8 +15375,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:19"
+        "sha": "275cfa5cd",
+        "comparado_em": "2026-12-19T12:49:02"
       },
       {
         "arquivo": "ios-dados-acao-indisponivel-compact-escuro-nativo.png",
@@ -19611,19 +17640,19 @@
       "id": "00/dados-e-conexao",
       "completos": 0,
       "total": 6,
-      "faltam": 112
+      "faltam": 139
     },
     {
       "id": "00/navegacao-principal",
       "completos": 0,
       "total": 10,
-      "faltam": 158
+      "faltam": 243
     },
     {
       "id": "00/teclado-e-folhas",
       "completos": 0,
       "total": 2,
-      "faltam": 29
+      "faltam": 49
     }
   ]
 }

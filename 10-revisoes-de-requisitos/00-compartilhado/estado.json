@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-19T13:58:16",
+  "atualizado": "2026-12-19T23:27:16",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -2545,7 +2545,7 @@
     },
     {
       "data": "2026-12-19",
-      "gerado_em": "2026-12-19T07:52:08",
+      "gerado_em": "2026-12-19T23:27:16",
       "total_rf": 18,
       "prontos": 18,
       "percentual": 100.0,
@@ -2556,11 +2556,11 @@
         "PQ": 10,
         "RF": 18,
         "CAP": 3,
-        "ART": 1,
+        "ART": 2,
         "CT": 18,
         "TELA": 3,
         "COMP": 20,
-        "ADR": 9
+        "ADR": 8
       }
     }
   ]

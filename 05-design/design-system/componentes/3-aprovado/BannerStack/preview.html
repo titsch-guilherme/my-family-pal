@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BannerStack — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.pv-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pv-narrow { max-width: 360px; }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>BannerStack</h1>
+  <p>Vários avisos viram um, que se expande ao tocar (como as notificações do Android). Cada aviso tem Fechar.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div data-demo>
+      <div class="pv-group pv-narrow">
+        <h3>Recolhido: o primeiro aviso e "Mais 2 avisos"</h3>
+        <div class="mfp-banner-stack mfp-banner-stack--collapsed" id="bs-1"><div class="mfp-banner mfp-banner--warning"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Meta de proteína de Marina não atendida</p><p class="mfp-banner__body">Nos dias 15 e 18 a proteína de Marina fica abaixo de 80%.</p><div class="mfp-banner__actions"><a class="mfp-button mfp-button--text mfp-button--sm" href="#">Ver receitas</a></div></div><button class="mfp-icon-button mfp-banner__close" type="button" aria-label="Fechar aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><div class="mfp-banner mfp-banner--warning"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Poucas receitas compatíveis com as restrições da família</p><p class="mfp-banner__body">Mais limitaram: vegetariana, leite.</p><div class="mfp-banner__actions"><a class="mfp-button mfp-button--text mfp-button--sm" href="#">Ver receitas</a></div></div><button class="mfp-icon-button mfp-banner__close" type="button" aria-label="Fechar aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><div class="mfp-banner mfp-banner--warning"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Poucas receitas para variar</p><p class="mfp-banner__body">Algumas se repetem mais de duas vezes na semana.</p><div class="mfp-banner__actions"><a class="mfp-button mfp-button--text mfp-button--sm" href="#">Ver receitas</a></div></div><button class="mfp-icon-button mfp-banner__close" type="button" aria-label="Fechar aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><span class="mfp-banner-stack__peek" aria-hidden="true"></span><span class="mfp-banner-stack__peek" aria-hidden="true"></span><a class="mfp-button mfp-button--text mfp-button--sm mfp-banner-stack__toggle" href="#bs-2" aria-expanded="false" aria-controls="bs-1">Mais 2 avisos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a></div>
+      </div>
+      <div class="pv-group pv-narrow">
+        <h3>Aberto: todos os avisos e "Mostrar menos"</h3>
+        <div class="mfp-banner-stack mfp-banner-stack--expanded" id="bs-2"><div class="mfp-banner mfp-banner--warning"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Meta de proteína de Marina não atendida</p><p class="mfp-banner__body">Nos dias 15 e 18 a proteína de Marina fica abaixo de 80%.</p><div class="mfp-banner__actions"><a class="mfp-button mfp-button--text mfp-button--sm" href="#">Ver receitas</a></div></div><button class="mfp-icon-button mfp-banner__close" type="button" aria-label="Fechar aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><div class="mfp-banner mfp-banner--warning"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Poucas receitas compatíveis com as restrições da família</p><p class="mfp-banner__body">Mais limitaram: vegetariana, leite.</p><div class="mfp-banner__actions"><a class="mfp-button mfp-button--text mfp-button--sm" href="#">Ver receitas</a></div></div><button class="mfp-icon-button mfp-banner__close" type="button" aria-label="Fechar aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><div class="mfp-banner mfp-banner--warning"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Poucas receitas para variar</p><p class="mfp-banner__body">Algumas se repetem mais de duas vezes na semana.</p><div class="mfp-banner__actions"><a class="mfp-button mfp-button--text mfp-button--sm" href="#">Ver receitas</a></div></div><button class="mfp-icon-button mfp-banner__close" type="button" aria-label="Fechar aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><a class="mfp-button mfp-button--text mfp-button--sm mfp-banner-stack__toggle" href="#" aria-expanded="true" aria-controls="bs-2">Mostrar menos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg></a></div>
+      </div>
+      <div class="pv-group pv-narrow">
+        <h3>Dois avisos: uma camada atrás</h3>
+        <div class="mfp-banner-stack mfp-banner-stack--collapsed" id="bs-3"><div class="mfp-banner mfp-banner--warning"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Meta de proteína de Marina não atendida</p><p class="mfp-banner__body">Nos dias 15 e 18 a proteína de Marina fica abaixo de 80%.</p><div class="mfp-banner__actions"><a class="mfp-button mfp-button--text mfp-button--sm" href="#">Ver receitas</a></div></div><button class="mfp-icon-button mfp-banner__close" type="button" aria-label="Fechar aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><div class="mfp-banner mfp-banner--warning"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Poucas receitas compatíveis com as restrições da família</p><p class="mfp-banner__body">Mais limitaram: vegetariana, leite.</p><div class="mfp-banner__actions"><a class="mfp-button mfp-button--text mfp-button--sm" href="#">Ver receitas</a></div></div><button class="mfp-icon-button mfp-banner__close" type="button" aria-label="Fechar aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div><span class="mfp-banner-stack__peek" aria-hidden="true"></span><a class="mfp-button mfp-button--text mfp-button--sm mfp-banner-stack__toggle" href="#" aria-expanded="false" aria-controls="bs-3">Mais 1 avisos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a></div>
+      </div>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+  </section>
+</main>
+<script>
+/* Copia a demonstração do tema claro para o escuro: a marcação tem uma única fonte. */
+(function () {
+  var src = document.querySelector('[data-theme="light"] [data-demo]');
+  var dst = document.querySelector('[data-theme="dark"]');
+  if (!src || !dst) return;
+  var c = src.cloneNode(true);
+  c.querySelectorAll('[id]').forEach(function (e) { e.id += '-d'; });
+  c.querySelectorAll('[for]').forEach(function (e) { e.htmlFor += '-d'; });
+  c.querySelectorAll('input[name]').forEach(function (e) { e.name += '-d'; });
+  ['aria-labelledby', 'aria-describedby', 'aria-controls'].forEach(function (a) {
+    c.querySelectorAll('[' + a + ']').forEach(function (e) {
+      e.setAttribute(a, e.getAttribute(a).split(' ').map(function (x) { return x + '-d'; }).join(' '));
+    });
+  });
+  dst.appendChild(c);
+})();
+</script>
+</body>
+</html>

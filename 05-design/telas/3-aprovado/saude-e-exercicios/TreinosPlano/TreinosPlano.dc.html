@@ -65,6 +65,14 @@
 .tp-day--rest { border-style: dashed; background: transparent; }
 .tp-day--rest .tp-num { background: var(--mfp-bg-subtle); color: var(--mfp-text-secondary); }
 .tp-add { display: flex; gap: 8px; flex-wrap: wrap; }
+.tp-block { display: flex; flex-direction: column; gap: var(--mfp-space-2); }
+.tp-block__title { margin: 0; font: 700 13px/1.3 var(--mfp-font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.tp-block__hint { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.tp-form { display: flex; flex-direction: column; gap: var(--mfp-space-4); padding-bottom: var(--mfp-space-2); }
+.tp-weekdays { display: flex; flex-wrap: wrap; gap: 8px; }
+.tp-plan-sheet__days { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-text-primary); }
+.tp-plan-sheet__days span { color: var(--mfp-text-secondary); }
+.tp-sheet-actions { display: flex; flex-direction: column; gap: var(--mfp-space-2); padding-top: var(--mfp-space-2); }
 .proto-snackbar.tp-snack--dock { bottom: 164px; }
 @container proto (min-width: 600px) { .proto-snackbar.tp-snack--dock { bottom: 104px; } }
 .tp-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
@@ -135,30 +143,78 @@
           <section class="mfp-empty-state" aria-labelledby="es-t">
             <div class="mfp-empty-state__illustration mfp-empty-state__illustration--saude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"></path></svg></div>
             <h2 class="mfp-empty-state__title" id="es-t">Nenhum treino ainda</h2>
-            <p class="mfp-empty-state__body">Crie um treino com os exercícios, as séries e as cargas. Depois, organize os treinos num plano por dia da semana ou numa estrutura de treinos e folgas (como "A B C folga"). Você também pode copiar o plano de alguém da família.</p>
+            <p class="mfp-empty-state__body">Crie um treino com os exercícios, as séries e as cargas. Depois, organize os treinos num plano de treino por estrutura de treinos e folgas (como "A B C folga") ou por dia da semana. Você também pode copiar o plano de alguém da família.</p>
             <div class="mfp-empty-state__actions">
-              <a class="mfp-button mfp-button--primary" href="{{newHref}}">Novo treino</a>
-              <a class="mfp-button mfp-button--outline" href="{{createPlanHref}}">Criar plano</a>
+              <a class="mfp-button mfp-button--primary" href="{{newWorkoutHref}}">Novo treino</a>
+              <a class="mfp-button mfp-button--outline" href="{{createPlanHref}}">Criar plano de treino</a>
               <a class="mfp-button mfp-button--text" href="{{copyFromHref}}">Copiar de alguém da família</a>
               <a class="mfp-button mfp-button--text" href="{{freeHref}}">Treino livre</a>
             </div>
           </section>
         </sc-if>
 
+        <sc-if value="{{isNoPlan}}">
+          <section class="mfp-empty-state" aria-labelledby="np-t">
+            <div class="mfp-empty-state__illustration mfp-empty-state__illustration--saude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19"></path></svg></div>
+            <h2 class="mfp-empty-state__title" id="np-t">Sem plano de treino</h2>
+            <p class="mfp-empty-state__body">Seus treinos continuam aqui, como treinos livres. Crie um plano de treino ou escolha um dos planos guardados da família.</p>
+            <div class="mfp-empty-state__actions">
+              <a class="mfp-button mfp-button--primary" href="{{createPlanHref}}">Criar plano de treino</a>
+              <a class="mfp-button mfp-button--outline" href="{{plansHref}}">Escolher plano de treino</a>
+            </div>
+          </section>
+          <section class="tp-block" aria-labelledby="fl-t">
+            <h2 class="tp-block__title" id="fl-t">Treinos livres</h2>
+            <ul class="mfp-list">
+<li><a class="mfp-list-item" href="{{dayHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Empurrar 1</span><span class="mfp-list-item__meta">8 exercícios · cerca de 1 h 05 · ontem</span></span></a></li>
+<li><a class="mfp-list-item" href="{{dayHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Puxar 1</span><span class="mfp-list-item__meta">7 exercícios · cerca de 58 min · há 6 dias</span></span></a></li>
+<li><a class="mfp-list-item" href="{{dayHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Pernas 1</span><span class="mfp-list-item__meta">7 exercícios · cerca de 1 h 02 · há 5 dias</span></span></a></li>
+            </ul>
+            <div class="tp-add"><a class="mfp-button mfp-button--outline" href="{{newWorkoutHref}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Novo treino</a></div>
+          </section>
+        </sc-if>
+
+        <sc-if value="{{isPlans}}">
+          <section class="tp-block" aria-labelledby="pa-t">
+            <h2 class="tp-block__title" id="pa-t">Plano de treino ativo</h2>
+            <div class="tp-plan">
+              <span class="tp-plan__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19"></path></svg></span>
+              <div class="tp-plan__text"><p class="tp-plan__name">Empurrar, puxar e pernas</p><p class="tp-plan__meta">Por estrutura · Ciclo de 8 dias · 6 treinos, 2 folgas</p></div>
+              <a class="mfp-button mfp-button--outline mfp-button--sm" href="{{archiveHref}}">Arquivar</a>
+            </div>
+          </section>
+          <section class="tp-block" aria-labelledby="pg-t">
+            <h2 class="tp-block__title" id="pg-t">Planos guardados da família</h2>
+            <p class="tp-block__hint">Escolha um para usar. O seu volta como estava; o de outra pessoa vira uma cópia sua.</p>
+            <ul class="mfp-list">
+              <li><a class="mfp-list-item" href="{{chooseOwnHref}}"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-1" aria-hidden="true">G</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Força em 5 dias</span><span class="mfp-list-item__meta">Você · Por estrutura · Ciclo de 6 dias · 5 treinos, 1 folga · guardado em 2 de nov.</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li>
+              <li><a class="mfp-list-item" href="{{chooseOtherHref}}"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-2" aria-hidden="true">M</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Corpo todo 3 vezes</span><span class="mfp-list-item__meta">Marina · Por dia da semana · 3 treinos · guardado em 20 de set.</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li>
+            </ul>
+          </section>
+          <section class="tp-block" aria-labelledby="pl-free-t">
+            <h2 class="tp-block__title" id="pl-free-t">Treinos livres</h2>
+            <p class="tp-block__hint">Treinos fora do plano de treino. Você pode iniciá-los quando quiser.</p>
+            <ul class="mfp-list">
+<li><a class="mfp-list-item" href="{{dayHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Mobilidade de quadril</span><span class="mfp-list-item__meta">5 exercícios · cerca de 20 min · há 9 dias</span></span></a></li>
+<li><a class="mfp-list-item" href="{{dayHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Braços</span><span class="mfp-list-item__meta">6 exercícios · cerca de 45 min · ainda não feito</span></span></a></li>
+            </ul>
+          </section>
+        </sc-if>
+
         <sc-if value="{{hasPlan}}">
-          <section class="tp-plan" aria-label="Plano ativo">
+          <section class="tp-plan" aria-label="Plano de treino ativo">
             <span class="tp-plan__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19"></path></svg></span>
             <div class="tp-plan__text"><p class="tp-plan__name">{{planName}}</p><p class="tp-plan__meta">{{planMeta}}</p></div>
-            <a class="mfp-icon-button mfp-icon-button--outline" href="{{planMenuHref}}" aria-label="Ações do plano"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a>
+            <a class="mfp-icon-button mfp-icon-button--outline" href="{{planMenuHref}}" aria-label="Ações do plano de treino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a>
           </section>
 
-          <div class="mfp-segmented tp-only-compact" role="tablist" aria-label="Visão do plano">
+          <div class="mfp-segmented tp-only-compact" role="tablist" aria-label="Visão do plano de treino">
             <a class="mfp-segmented__item" role="tab" href="{{overviewHref}}" aria-selected="{{tabOverview}}">Visão geral</a>
             <a class="mfp-segmented__item" role="tab" href="{{dayHref}}" aria-selected="{{tabDay}}">{{dayTabLabel}}</a>
           </div>
 
           <div class="tp-split">
-            <section class="tp-pane" hidden="{{hideOverview}}" aria-label="Dias do plano">
+            <section class="tp-pane" hidden="{{hideOverview}}" aria-label="Dias do plano de treino">
               <sc-if value="{{isStructure}}">
               <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Os dias são livres: o próximo treino vem depois do último que você fez, e a folga é uma sugestão de descanso. Arraste para mudar a ordem.</p>
               <ol class="tp-days">
@@ -282,7 +338,7 @@
           </div></li>
               </ol>
               </sc-if>
-              <div class="tp-add"><a class="mfp-button mfp-button--outline" href="{{libHref}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar treino</a><sc-if value="{{isStructure}}"><a class="mfp-button mfp-button--text" href="{{overviewHref}}">Adicionar folga</a></sc-if></div>
+              <div class="tp-add"><a class="mfp-button mfp-button--outline" href="{{newWorkoutHref}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar treino</a><sc-if value="{{isStructure}}"><a class="mfp-button mfp-button--text" href="{{overviewHref}}">Adicionar folga</a></sc-if></div>
             </section>
 
             <section class="tp-pane" hidden="{{hideDay}}" aria-label="Detalhe do dia">
@@ -545,7 +601,7 @@
         <p class="mfp-sheet__body">As séries e repetições ficam. A carga alvo fica em branco quando o equipamento muda.</p>
         <p class="mfp-text-overline mfp-text-secondary" style="margin:0">Mesmos músculos · quadríceps e glúteos</p>
         <ul class="mfp-list mfp-list--divided">
-          <li><a class="mfp-list-item" href="{{dayHref}}"><span class="mfp-list-item__leading"><span class="tp-ex__art" style="width:44px;height:44px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Avanço com halteres</span><span class="mfp-list-item__meta">Quadríceps, glúteos · posteriores de coxa · halteres em par</span></span></a></li><li><a class="mfp-list-item" href="{{dayHref}}"><span class="mfp-list-item__leading"><span class="tp-ex__art" style="width:44px;height:44px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Agachamento goblet</span><span class="mfp-list-item__meta">Quadríceps, glúteos · abdômen · halter único</span></span></a></li><li><a class="mfp-list-item" href="{{dayHref}}"><span class="mfp-list-item__leading"><span class="tp-ex__art" style="width:44px;height:44px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M12 8.5v6.5M7.5 11h9M9 21l3-6 3 6"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Subida no caixote com mochila</span><span class="mfp-list-item__meta">Quadríceps, glúteos · outro</span></span><span class="mfp-list-item__trailing"><span class="mfp-badge mfp-badge--module-saude">Da família</span></span></a></li>
+          <li><a class="mfp-list-item" href="{{dayHref}}"><span class="mfp-list-item__leading"><span class="tp-ex__art" style="width:44px;height:44px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Avanço com halteres</span><span class="mfp-list-item__meta">Quadríceps, glúteos · posteriores de coxa · halteres em par</span></span></a></li><li><a class="mfp-list-item" href="{{dayHref}}"><span class="mfp-list-item__leading"><span class="tp-ex__art" style="width:44px;height:44px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Agachamento goblet</span><span class="mfp-list-item__meta">Quadríceps, glúteos · abdômen · halter único</span></span></a></li><li><a class="mfp-list-item" href="{{dayHref}}"><span class="mfp-list-item__leading"><span class="tp-ex__art" style="width:44px;height:44px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M19 21V4M5 8h14M9 8v7h6V8M9 15v6"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Afundo no Smith</span><span class="mfp-list-item__meta">Quadríceps, glúteos · posteriores de coxa · máquina</span></span></a></li>
         </ul>
         <a class="mfp-button mfp-button--outline mfp-button--block" href="{{libHref}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3"></path></svg>Buscar outro exercício</a>
       </section>
@@ -586,7 +642,7 @@
         <span class="mfp-sheet__handle" aria-hidden="true"></span>
         <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="wa-t">Pernas 1</h2><a class="mfp-icon-button" href="{{dayHref}}" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
         <ul class="mfp-list tp-sheet-list">
-          <li><a class="mfp-list-item" href="{{editHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Editar treino</span></span></a></li><li><a class="mfp-list-item" href="{{copyHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h11v11H8zM5 16V5h11"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Copiar para…</span></span></a></li><li><a class="mfp-list-item" href="{{deleteWorkoutHref}}" style="color:var(--mfp-danger-fg)"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon" style="color:var(--mfp-danger-fg);background:var(--mfp-danger-bg)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Excluir treino</span></span></a></li>
+          <li><a class="mfp-list-item" href="{{logDoneHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12.5l3 3 5-6M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Registrar como feito</span><span class="mfp-list-item__meta">Sem passar pela execução</span></span></a></li><li><a class="mfp-list-item" href="{{editHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Editar treino</span></span></a></li><li><a class="mfp-list-item" href="{{copyHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h11v11H8zM5 16V5h11"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Copiar para…</span></span></a></li><li><a class="mfp-list-item" href="{{removeFromPlanHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h8M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Tirar do plano</span><span class="mfp-list-item__meta">Ele fica em Treinos livres</span></span></a></li><li><a class="mfp-list-item" href="{{deleteWorkoutHref}}" style="color:var(--mfp-danger-fg)"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon" style="color:var(--mfp-danger-fg);background:var(--mfp-danger-bg)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Excluir treino</span></span></a></li>
         </ul>
       </section>
     </sc-if>
@@ -609,9 +665,9 @@
       <div class="proto-overlay">
         <div class="mfp-scrim mfp-scrim--contained"></div>
         <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="pl-t">
-          <h2 class="mfp-dialog__title" id="pl-t">Criar plano</h2>
+          <h2 class="mfp-dialog__title" id="pl-t">Criar plano de treino</h2>
           <div class="mfp-field"><label class="mfp-field__label" for="pn">Nome</label><input class="mfp-field__input" id="pn" type="text" value="Empurrar, puxar e pernas"></div>
-          <div><p class="mfp-field__label" style="margin:0 0 8px">Modelo do plano</p><div class="mfp-segmented" role="radiogroup" aria-label="Modelo do plano"><button type="button" class="mfp-segmented__item" role="radio" aria-checked="true">Por estrutura</button><button type="button" class="mfp-segmented__item" role="radio" aria-checked="false">Por dia da semana</button></div></div>
+          <div><p class="mfp-field__label" style="margin:0 0 8px">Modelo do plano de treino</p><div class="mfp-segmented" role="radiogroup" aria-label="Modelo do plano de treino" aria-describedby="pl-model-help"><button type="button" class="mfp-segmented__item" role="radio" aria-checked="true">Por estrutura</button><button type="button" class="mfp-segmented__item" role="radio" aria-checked="false">Por dia da semana</button></div><p class="mfp-field__help" id="pl-model-help" style="margin:8px 0 0">Treinos e folgas numa sequência que você segue no seu ritmo, sem dia fixo.</p></div>
           <div class="mfp-dialog__actions">
             <a class="mfp-button mfp-button--text" href="{{emptyHref}}">Cancelar</a>
             <a class="mfp-button mfp-button--primary" href="{{overviewHref}}">Salvar</a>
@@ -629,6 +685,130 @@
           <li><a class="mfp-list-item" href="{{weeklyHref}}"><span class="mfp-list-item__leading"><span class="mfp-avatar mfp-avatar--tone-2" aria-hidden="true">M</span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Semana ABC</span><span class="mfp-list-item__meta">Marina</span></span></a></li>
         </ul>
       </section>
+    </sc-if>
+
+    <sc-if value="{{isNewWorkout}}">
+      <div class="mfp-scrim mfp-scrim--contained"></div>
+      <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="nw-t">
+        <span class="mfp-sheet__handle" aria-hidden="true"></span>
+        <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="nw-t">Novo treino</h2><a class="mfp-icon-button" href="{{closeNewHref}}" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
+        <div class="tp-form">
+          <div class="mfp-field"><label class="mfp-field__label" for="nw-name">Nome do treino</label><input class="mfp-field__input" id="nw-name" type="text" value="Treino D"></div>
+          <sc-if value="{{newWeekly}}">
+          <div role="radiogroup" aria-labelledby="nw-day"><p class="mfp-field__label" id="nw-day" style="margin:0 0 8px">Dia no plano de treino</p>
+            <div class="tp-weekdays"><button type="button" class="mfp-chip" aria-pressed="false">Seg · A</button><button type="button" class="mfp-chip" aria-pressed="true">Ter</button><button type="button" class="mfp-chip" aria-pressed="false">Qua · B</button><button type="button" class="mfp-chip" aria-pressed="false">Qui</button><button type="button" class="mfp-chip" aria-pressed="false">Sex · C</button><button type="button" class="mfp-chip" aria-pressed="false">Sáb</button><button type="button" class="mfp-chip" aria-pressed="false">Dom</button></div>
+            <p class="mfp-field__help" style="margin:8px 0 0">Num dia que já tem treino, o novo toma o lugar dele, e o antigo vai para Treinos livres.</p></div>
+          </sc-if>
+          <sc-if value="{{newStructure}}">
+          <p class="mfp-field__help" style="margin:0">Entra no fim do plano de treino, como Dia 9.</p>
+          </sc-if>
+          <label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Treino livre</span><span class="mfp-checkbox__description">Fica fora do plano de treino, em Treinos livres</span></span></label>
+          <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{newHref}}">Escolher exercícios</a>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{isLogDone}}">
+      <div class="mfp-scrim mfp-scrim--contained"></div>
+      <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="ld-t">
+        <span class="mfp-sheet__handle" aria-hidden="true"></span>
+        <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="ld-t">Registrar treino feito</h2><a class="mfp-icon-button" href="{{dayHref}}" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
+        <div class="tp-form">
+          <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Pernas 1 · sem as séries. O Dia 3 conta como feito, e o próximo passa a ser o Dia 4.</p>
+          <div class="mfp-field__pair">
+            <div class="mfp-field"><label class="mfp-field__label" for="ld-date">Data</label><input class="mfp-field__input" id="ld-date" type="text" value="Hoje, 8 de dez."></div>
+            <div class="mfp-field"><label class="mfp-field__label" for="ld-time">Hora</label><input class="mfp-field__input" id="ld-time" type="text" value="08:14" inputmode="numeric"></div>
+          </div>
+          <div class="mfp-field"><label class="mfp-field__label" for="ld-min">Duração</label><div class="mfp-field__control"><input class="mfp-field__input" id="ld-min" type="text" value="58" inputmode="numeric"><span class="mfp-field__unit">min</span></div><p class="mfp-field__help">A estimada do treino. Ajuste se foi diferente.</p></div>
+          <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{loggedHref}}">Registrar</a>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{isRemoveFromPlan}}">
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained"></div>
+        <section class="mfp-dialog" role="alertdialog" aria-modal="true" aria-labelledby="rp-t" aria-describedby="rp-b">
+          <h2 class="mfp-dialog__title" id="rp-t">Tirar “Pernas 1” do plano?</h2>
+          <p class="mfp-dialog__body" id="rp-b">O ciclo fica com 7 dias e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres.</p>
+          <div class="mfp-dialog__actions">
+            <a class="mfp-button mfp-button--text" href="{{dayHref}}">Cancelar</a>
+            <a class="mfp-button mfp-button--primary" href="{{removedFromPlanHref}}">Tirar do plano</a>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isPlanActions}}">
+      <div class="mfp-scrim mfp-scrim--contained"></div>
+      <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="pa2-t">
+        <span class="mfp-sheet__handle" aria-hidden="true"></span>
+        <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="pa2-t">Empurrar, puxar e pernas</h2><a class="mfp-icon-button" href="{{overviewHref}}" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
+        <ul class="mfp-list tp-sheet-list">
+          <li><a class="mfp-list-item" href="{{plansHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Planos de treino</span><span class="mfp-list-item__meta">Guardados da família e treinos livres</span></span></a></li><li><a class="mfp-list-item" href="{{copyHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h11v11H8zM5 16V5h11"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Copiar para…</span></span></a></li><li><a class="mfp-list-item" href="{{archiveHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Arquivar plano de treino</span><span class="mfp-list-item__meta">Os treinos ficam em Treinos livres</span></span></a></li>
+        </ul>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{isArchive}}">
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained"></div>
+        <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="ar-t" aria-describedby="ar-b">
+          <h2 class="mfp-dialog__title" id="ar-t">Arquivar “Empurrar, puxar e pernas”?</h2>
+          <p class="mfp-dialog__body" id="ar-b">Ele fica nos planos guardados da família, e você pode voltar a ele quando quiser. Os 6 treinos continuam em Treinos livres.</p>
+          <div class="mfp-dialog__actions">
+            <a class="mfp-button mfp-button--text" href="{{plansHref}}">Cancelar</a>
+            <a class="mfp-button mfp-button--primary" href="{{archivedHref}}">Arquivar</a>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isChooseOwn}}">
+      <div class="mfp-scrim mfp-scrim--contained"></div>
+      <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="co-t">
+        <span class="mfp-sheet__handle" aria-hidden="true"></span>
+        <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="co-t">Força em 5 dias</h2><a class="mfp-icon-button" href="{{plansHref}}" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
+        <div class="tp-form">
+          <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Seu · Por estrutura · Ciclo de 6 dias · 5 treinos, 1 folga · guardado em 2 de nov.</p>
+          <ol class="tp-plan-sheet__days"><li>Dia 1 · Supino e ombros <span>· 7 exercícios</span></li><li>Dia 2 · Terra e costas <span>· 6 exercícios</span></li><li>Dia 3 · Agachamento <span>· 6 exercícios</span></li><li>Dia 4 · Folga</li><li>Dia 5 · Desenvolvimento <span>· 7 exercícios</span></li><li>Dia 6 · Braços e core <span>· 8 exercícios</span></li></ol>
+          <p class="mfp-field__help" style="margin:0">Ele volta como estava, com o histórico. O plano de treino de agora fica guardado.</p>
+          <div class="tp-sheet-actions">
+            <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{overviewHref}}">Usar este plano de treino</a>
+            <a class="mfp-button mfp-button--text" href="{{deletePlanHref}}" style="color:var(--mfp-danger-fg)">Excluir plano de treino</a>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{isChooseOther}}">
+      <div class="mfp-scrim mfp-scrim--contained"></div>
+      <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="ct-t">
+        <span class="mfp-sheet__handle" aria-hidden="true"></span>
+        <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="ct-t">Corpo todo 3 vezes</h2><a class="mfp-icon-button" href="{{plansHref}}" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
+        <div class="tp-form">
+          <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Da Marina · Por dia da semana · 3 treinos · guardado em 20 de set.</p>
+          <ol class="tp-plan-sheet__days"><li>Seg · Corpo todo A <span>· 6 exercícios</span></li><li>Qua · Corpo todo B <span>· 6 exercícios</span></li><li>Sex · Corpo todo C <span>· 7 exercícios</span></li></ol>
+          <p class="mfp-field__help" style="margin:0">Você recebe uma cópia independente, sem o histórico da Marina. O plano dela não muda, e o seu de agora fica guardado.</p>
+          <div class="tp-sheet-actions">
+            <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{weeklyHref}}">Usar uma cópia</a>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{isDeletePlan}}">
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained"></div>
+        <section class="mfp-dialog" role="alertdialog" aria-modal="true" aria-labelledby="dp-t" aria-describedby="dp-b">
+          <h2 class="mfp-dialog__title" id="dp-t">Excluir “Força em 5 dias”?</h2>
+          <p class="mfp-dialog__body" id="dp-b">O plano de treino some dos planos guardados. Os 5 treinos e as sessões ficam, em Treinos livres.</p>
+          <div class="mfp-dialog__actions">
+            <a class="mfp-button mfp-button--text" href="{{chooseOwnHref}}">Cancelar</a>
+            <a class="mfp-button mfp-button--danger" href="{{plansHref}}">Excluir</a>
+          </div>
+        </section>
+      </div>
     </sc-if>
 
     <sc-if value="{{snack}}">
@@ -692,7 +872,19 @@ class Component extends DCLogic {
       ['excluirTreino', 'Excluir treino: sai do plano, sessões ficam (RF-SAU-TREINO-005)'],
       ['planoSemanal', 'Plano por dia da semana com horário: Marina (RF-SAU-TREINO-006)'],
       ['criarPlano', 'Criar plano: nome e modelo (RF-SAU-TREINO-006, -010)'],
-      ['copiarDe', 'Copiar o plano de alguém da família (RF-SAU-TREINO-016)']
+      ['copiarDe', 'Copiar o plano de alguém da família (RF-SAU-TREINO-016)'],
+      ['novoTreino', 'Novo treino: nome antes dos exercícios, entra no fim do ciclo (RF-SAU-TREINO-003 C05, C06)'],
+      ['novoTreinoSemanal', 'Novo treino no plano semanal: escolher o dia (RF-SAU-TREINO-003 C07)'],
+      ['registrarFeito', 'Registrar como feito, sem a execução (RF-SAU-TREINO-007 C04)'],
+      ['registrado', 'Treino registrado (Snackbar)'],
+      ['tirarDoPlano', 'Tirar do plano: o treino vira livre (RF-SAU-TREINO-017)'],
+      ['acoesPlano', 'Ações do plano de treino: planos, copiar, arquivar (RF-SAU-TREINO-018)'],
+      ['planos', 'Planos de treino: ativo, guardados da família e treinos livres (RF-SAU-TREINO-018 C01)'],
+      ['arquivarPlano', 'Arquivar o plano de treino (RF-SAU-TREINO-018 C02)'],
+      ['semPlano', 'Sem plano de treino ativo, com os treinos livres (RF-SAU-TREINO-018 C02)'],
+      ['escolherPlano', 'Escolher um plano guardado próprio (RF-SAU-TREINO-018 C03)'],
+      ['escolherPlanoOutro', 'Escolher o plano guardado da Marina: vira uma cópia (RF-SAU-TREINO-018 C04)'],
+      ['excluirPlano', 'Excluir um plano guardado (RF-SAU-TREINO-018 C05)']
     ];
     const self = (s) => keep('TreinosPlano.dc.html?state=' + s);
     const go = (path, s) => keep(path + '?state=' + s);
@@ -711,10 +903,13 @@ class Component extends DCLogic {
     };
     const ex = '../ExecucaoTreino/ExecucaoTreino.dc.html';
     const lib = '../BibliotecaExercicios/BibliotecaExercicios.dc.html';
-    const dayLike = ['dia', 'arrastar', 'acoes', 'series', 'trocar', 'removido', 'sessaoAberta', 'acoesTreino'].indexOf(state) >= 0;
-    const overlay = ['acoes', 'series', 'trocar', 'copiar', 'sessaoAberta', 'acoesTreino', 'excluirTreino', 'criarPlano', 'copiarDe'].indexOf(state) >= 0;
+    const dayLike = ['dia', 'arrastar', 'acoes', 'series', 'trocar', 'removido', 'sessaoAberta', 'acoesTreino', 'registrarFeito', 'tirarDoPlano'].indexOf(state) >= 0;
+    const overlay = ['acoes', 'series', 'trocar', 'copiar', 'sessaoAberta', 'acoesTreino', 'excluirTreino', 'criarPlano', 'copiarDe',
+      'novoTreino', 'novoTreinoSemanal', 'registrarFeito', 'tirarDoPlano', 'acoesPlano', 'arquivarPlano', 'escolherPlano', 'escolherPlanoOutro', 'excluirPlano'].indexOf(state) >= 0;
+    const plans = ['planos', 'arquivarPlano', 'escolherPlano', 'escolherPlanoOutro', 'excluirPlano'].indexOf(state) >= 0;
+    const noPlan = state === 'semPlano';
     const guardian = state === 'dependente';
-    const weekly = state === 'planoSemanal';
+    const weekly = state === 'planoSemanal' || state === 'novoTreinoSemanal';
     const edit = state === 'editarTreino' || state === 'excluirTreino';
     const empty = ['vazio', 'criarPlano', 'copiarDe'].indexOf(state) >= 0;
     const who = guardian ? 'theo' : (weekly ? 'marina' : 'me');
@@ -723,21 +918,22 @@ class Component extends DCLogic {
     const goalsF = '../Objetivos/Objetivos.dc.html', progF = '../Progresso/Progresso.dc.html';
     const sections = [['Treinos', self(guardian ? 'dependente' : 'visaoGeral'), true], ['Objetivos', go(goalsF, guardian ? 'dependente' : 'lista'), false], ['Medidas', go(progF, guardian ? 'dependente' : 'medidas'), false]]
       .map(([label, href, on]) => ({ label, href, pressed: String(on) }));
-    const snacks = { removido: 'Mesa flexora saiu do Dia 3.', copiado: 'Plano copiado para Marina. As mudanças daqui em diante não se propagam.' };
+    const snacks = { removido: 'Mesa flexora saiu do Dia 3.', copiado: 'Plano de treino copiado para Marina. As mudanças daqui em diante não se propagam.',
+      registrado: 'Pernas 1 registrado hoje. O próximo é o Dia 4.', semPlano: 'Empurrar, puxar e pernas foi guardado. Os treinos dele estão em Treinos livres.' };
     // Gaveta (large): seções de Saúde abaixo do destino atual (RF-APP-NAV-007, RN-APP-NAV-008).
     const railSecs = sections.map((s) => ({ label: s.label, href: s.href, current: s.pressed === 'true' ? 'page' : 'false' }));
     const railTabs = tabs.map((t) => ({ ...t, hasSections: t.id === 'health', sections: t.id === 'health' ? railSecs : [] }));
     return {
       ...common, railTabs, members, sections,
-      tbc: 'SAU-P-03 (plano semanal ou por estrutura), SAU-P-22 (cópia), DEC-025 (r07), r09',
-      hasBack: edit, backHref: self('dia'),
-      overline: guardian ? 'Saúde · Theo' : (weekly ? 'Saúde · Marina' : (edit ? 'Pernas 1' : 'Saúde')),
-      title: edit ? 'Editar treino' : 'Treinos',
+      tbc: 'SAU-P-03 (plano semanal ou por estrutura), SAU-P-22 (cópia), DEC-025 (r07), r09; TRE-02, TRE-05 a TRE-12 (decisões de 2026-12-15)',
+      hasBack: edit || plans, backHref: plans ? self('visaoGeral') : self('dia'),
+      overline: guardian ? 'Saúde · Theo' : (weekly ? 'Saúde · Marina' : (edit ? 'Pernas 1' : (plans ? 'Saúde · Treinos' : 'Saúde'))),
+      title: edit ? 'Editar treino' : (plans ? 'Planos de treino' : 'Treinos'),
       isGuardian: guardian,
       hasOngoing: state === 'emAndamento' || state === 'sessaoAberta',
       isEmpty: empty,
-      hasPlan: !empty && !edit,
-      isEdit: edit, showNav: !edit, showLegCurl: state !== 'removido' && state !== 'arrastar', isDragging: state === 'arrastar', legsCount: state === 'removido' ? '6 exercícios' : '7 exercícios',
+      hasPlan: !empty && !edit && !plans && !noPlan, isPlans: plans, isNoPlan: noPlan,
+      isEdit: edit, showNav: !edit && !plans, showLegCurl: state !== 'removido' && state !== 'arrastar', isDragging: state === 'arrastar', legsCount: state === 'removido' ? '6 exercícios' : '7 exercícios',
       planName: guardian ? 'Corpo todo' : (weekly ? 'Semana ABC' : 'Empurrar, puxar e pernas'),
       planMeta: guardian ? 'Por estrutura · 2 treinos e 1 folga · montado por Guilherme · próximo: Dia 1, Corpo todo A' : (weekly ? 'Por dia da semana · 3 treinos · próximo: amanhã 18:00' : 'Por estrutura · Ciclo de 8 dias · 6 treinos, 2 folgas · próximo: Dia 2, Puxar 1'),
       isStructure: !weekly, daysMine: !guardian && !weekly, daysTheo: guardian, daysWeek: weekly,
@@ -745,15 +941,20 @@ class Component extends DCLogic {
       dayTabLabel: guardian ? 'Dia 1 · Corpo todo A' : (weekly ? 'Qua · B — Pernas e glúteos' : 'Dia 3 · Pernas 1'),
       tabOverview: String(!dayLike), tabDay: String(dayLike),
       hideOverview: dayLike, hideDay: !dayLike,
-      showStart: (!overlay && !empty && state !== 'emAndamento') || state === 'excluirTreino',
+      showStart: ((!overlay && !empty && state !== 'emAndamento') || state === 'excluirTreino') && !plans && !noPlan,
       startLabel: edit ? 'Salvar' : (dayLike ? 'Iniciar este treino' : (guardian ? 'Iniciar treino · Dia 1' : (weekly ? 'Iniciar treino' : 'Iniciar treino · Dia 2'))),
       dockHref: edit ? self('dia') : (guardian ? go(ex, 'dependente') : (dayLike ? self('sessaoAberta') : go(ex, 'serie'))),
-      showTabs: !edit,
-      isMenu: state === 'acoes', isWorkoutActions: state === 'acoesTreino', isDeleteWorkout: state === 'excluirTreino', isCreatePlan: state === 'criarPlano', isCopyFrom: state === 'copiarDe', isSeries: state === 'series', isSwap: state === 'trocar', isCopy: state === 'copiar', isConflict: state === 'sessaoAberta',
+      showTabs: !edit && !plans,
+      isMenu: state === 'acoes', isWorkoutActions: state === 'acoesTreino', isDeleteWorkout: state === 'excluirTreino', isCreatePlan: state === 'criarPlano', isCopyFrom: state === 'copiarDe', isNewWorkout: state === 'novoTreino' || state === 'novoTreinoSemanal', newWeekly: state === 'novoTreinoSemanal', newStructure: state === 'novoTreino',
+      isLogDone: state === 'registrarFeito', isRemoveFromPlan: state === 'tirarDoPlano', isPlanActions: state === 'acoesPlano', isArchive: state === 'arquivarPlano',
+      isChooseOwn: state === 'escolherPlano', isChooseOther: state === 'escolherPlanoOutro', isDeletePlan: state === 'excluirPlano', isSeries: state === 'series', isSwap: state === 'trocar', isCopy: state === 'copiar', isConflict: state === 'sessaoAberta',
       snack: snacks[state] || '', snackUndo: state === 'removido',
       overviewHref: self('visaoGeral'), dayHref: self('dia'), menuHref: self('acoes'), seriesHref: self('series'),
       swapHref: self('trocar'), removedHref: self('removido'), copyHref: self('copiar'), copiedHref: self('copiado'),
-      planMenuHref: self('copiar'), musclesHref: self('dia'),
+      planMenuHref: self('acoesPlano'), plansHref: self('planos'), archiveHref: self('arquivarPlano'), archivedHref: self('semPlano'),
+      chooseOwnHref: self('escolherPlano'), chooseOtherHref: self('escolherPlanoOutro'), deletePlanHref: self('excluirPlano'),
+      newWorkoutHref: self(weekly ? 'novoTreinoSemanal' : 'novoTreino'), closeNewHref: self(weekly ? 'planoSemanal' : 'visaoGeral'),
+      logDoneHref: self('registrarFeito'), loggedHref: self('registrado'), removeFromPlanHref: self('tirarDoPlano'), removedFromPlanHref: self('visaoGeral'), musclesHref: self('dia'),
       startHref: go(ex, 'serie'), ongoingHref: go(ex, 'serie'), freeHref: go(ex, 'livre'), newHref: go(lib, 'lista'),
       libHref: go(lib, 'lista'),
       workoutActionsHref: self('acoesTreino'), editHref: self('editarTreino'), deleteWorkoutHref: self('excluirTreino'),
