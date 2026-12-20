@@ -48,7 +48,7 @@ enum Captura {
     /// destino (sem TabBar no celular; o rail continua a partir de 600 pt); `nenhuma` são as telas de entrada.
     enum Moldura { case destino, detalhe, nenhuma }
 
-    /// Seções de Alimentação (RF-APP-NAV-007, RN-APP-NAV-008), na ordem do app: Diário · Cardápio · Receitas · Alimentos.
+    /// Seções de Alimentação, na ordem do app (o Diário primeiro): Diário · Cardápio · Receitas · Alimentos.
     static let nomesDasSecoes = ["Diário", "Cardápio", "Receitas", "Alimentos"]
 
     /// Seções de Alimentação na gaveta (`large`), com a da tela em destaque.
