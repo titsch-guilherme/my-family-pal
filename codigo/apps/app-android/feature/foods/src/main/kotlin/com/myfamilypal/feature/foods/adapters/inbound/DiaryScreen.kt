@@ -3,6 +3,8 @@ package com.myfamilypal.feature.foods.adapters.inbound
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -292,7 +294,6 @@ private fun DayContent(
         is Load.Failed -> FoodsLoadError(actions.retry)
         is Load.Ready -> {
             val d = load.value
-            if (day.future && d.plannedMeals.isNotEmpty()) MfpBanner(stringResource(R.string.diary_planned_banner))
             if (day.future && d.plannedMeals.isEmpty()) {
                 MfpBanner(stringResource(R.string.diary_no_menu_for_day), actions = {
                     MfpButton(stringResource(R.string.diary_view_menu), { navigator.navigate(MfpRoute.Menu) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
@@ -300,6 +301,12 @@ private fun DayContent(
             }
             if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
             DaySummary(d, day, onTargets = { navigator.navigate(MfpRoute.MacroTargets(day.memberId)) })
+            // Prototype Diario `futuro` (as the web): the plan notice heads the meals, with the way to the menu.
+            if (day.future && d.plannedMeals.isNotEmpty()) {
+                MfpBanner(stringResource(R.string.diary_planned_banner), icon = FoodIcons.Calendar, actions = {
+                    MfpButton(stringResource(R.string.diary_view_menu), { navigator.navigate(MfpRoute.Menu) }, style = MfpButtonStyle.Secondary)
+                })
+            }
             Meal.entries.forEach { meal -> MealBlock(day, d, meal, busy, actions, onOpen, onCopy) }
             // Restriction notes of the day's items come after the meals (prototype Diario).
             d.entries.forEach { e ->
@@ -330,8 +337,15 @@ private fun DayNavigation(day: DiaryViewModel.Day, onPickDate: () -> Unit, actio
         MfpIconButton(MfpIcons.ChevronRight, stringResource(R.string.diary_next_day), { actions.go(day.date.plusDays(1), null) })
     }
     if (day.date != day.today) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-            MfpButton(stringResource(R.string.nutrition_today), { actions.go(day.today, null) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+        // The prototype's small text button takes 32 dp of the column; the touch target overflows it, as on the web.
+        Row(Modifier.fillMaxWidth().height(32.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+            MfpButton(
+                stringResource(R.string.nutrition_today),
+                { actions.go(day.today, null) },
+                Modifier.wrapContentHeight(unbounded = true),
+                style = MfpButtonStyle.Text,
+                size = MfpButtonSize.Small,
+            )
         }
     }
 }

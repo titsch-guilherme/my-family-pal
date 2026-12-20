@@ -77,6 +77,7 @@ internal object FoodIcons {
     val Search: ImageVector by lazy { mfpStrokeIcon("FoodSearch", "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4") }
     val Edit: ImageVector by lazy { mfpStrokeIcon("FoodEdit", "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4") }
     val Measure: ImageVector by lazy { mfpStrokeIcon("FoodMeasure", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2") }
+    val Calendar: ImageVector by lazy { mfpStrokeIcon("FoodCalendar", "M5 5h14v15H5zM5 9h14M9 3v4M15 3v4") }
     val Leaf: ImageVector by lazy { mfpStrokeIcon("FoodLeaf", "M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7") }
     val Target: ImageVector by lazy { mfpStrokeIcon("FoodTarget", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01") }
     val Barcode: ImageVector by lazy { mfpStrokeIcon("FoodBarcode", "M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8") }
@@ -184,10 +185,10 @@ internal fun GroupHeading(text: String, modifier: Modifier = Modifier) {
  * Uppercase is only the look (CSS text-transform on the web): screen readers and tests get the catalog text.
  */
 @Composable
-internal fun NutriGroup(text: String, modifier: Modifier = Modifier) {
+internal fun NutriGroup(text: String, modifier: Modifier = Modifier, top: androidx.compose.ui.unit.Dp = 6.dp) {
     Text(
         text.uppercase(),
-        modifier.fillMaxWidth().padding(top = 6.dp).clearAndSetSemantics { heading(); this.text = AnnotatedString(text) },
+        modifier.fillMaxWidth().padding(top = top).clearAndSetSemantics { heading(); this.text = AnnotatedString(text) },
         color = MfpTheme.colors.textSecondary, fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.72.sp,
     )
 }

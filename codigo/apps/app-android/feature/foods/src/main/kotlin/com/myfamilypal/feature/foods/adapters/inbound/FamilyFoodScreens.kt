@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -167,14 +168,15 @@ fun FoodAllergensRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltView
     ) { c, error ->
         Note(stringResource(R.string.foods_allergens_hint, c.food.name))
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
-        GroupHeading(stringResource(R.string.foods_contains_heading))
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        // Fieldsets of the prototype: group label, then the 44 dp boxes 12 dp apart (56 dp a row).
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            NutriGroup(stringResource(R.string.foods_contains_heading), top = 0.dp)
             FamilyFoodViewModel.ALLERGEN_IDS.forEach { id ->
                 MfpCheckbox(FoodsFormat.allergenName(id), id in allergens, { on -> allergens = if (on) allergens + id else allergens - id })
             }
         }
-        GroupHeading(stringResource(R.string.foods_fits_diets))
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            NutriGroup(stringResource(R.string.foods_fits_diets), top = 0.dp)
             NutritionNames.diets.forEach { d ->
                 val conflict = FamilyFoodViewModel.conflictingAllergens(d.id, allergens)
                 MfpCheckbox(

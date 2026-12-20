@@ -203,7 +203,12 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
             FoodDiary(
                 date = date,
                 entries = emptyList(),
-                totals = Macros.Zero.copy(kcal = kcal),
+                totals = Macros.Zero.copy(
+                    kcal = kcal,
+                    proteinG = plan.sumOf { (PLANNED_RECIPE_MACROS[it.recipeId]?.proteinG ?: 0.0) * it.portion },
+                    carbsG = plan.sumOf { (PLANNED_RECIPE_MACROS[it.recipeId]?.carbsG ?: 0.0) * it.portion },
+                    fatG = plan.sumOf { (PLANNED_RECIPE_MACROS[it.recipeId]?.fatG ?: 0.0) * it.portion },
+                ),
                 targets = targets,
                 remainingKcal = target?.let { (it - kcal).roundToLong().toDouble() },
                 meals = mealSummaries(Meal.entries.associateWith { m -> plan.filter { it.meal == m }.sumOf { it.kcal } }, target, estimated = true),

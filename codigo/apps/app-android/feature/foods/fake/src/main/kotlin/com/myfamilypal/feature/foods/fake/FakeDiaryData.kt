@@ -189,6 +189,15 @@ internal val PLANNED_TOMORROW: List<PlannedMeal> = listOf(
     PlannedMeal(Meal.Dinner, "receita-omelete-de-legumes", "Omelete de legumes", 1.5, 615.0),
 )
 
+/** Per-serving macros of the planned recipes (kcal, protein, carbs, fat), as the menu fake: a future day's totals are
+ * the estimate of following the menu, macros included (RN-ALI-DIARIO-005, as the service). */
+internal val PLANNED_RECIPE_MACROS: Map<String, Macros> = mapOf(
+    "receita-omelete-de-legumes" to Macros(410.0, 36.0, 15.0, 23.0),
+    "receita-pao-integral-com-ovos-mexidos" to Macros(410.0, 24.0, 42.0, 16.0),
+    "receita-arroz-com-frango-grelhado" to Macros(620.0, 39.0, 62.0, 24.0),
+    "receita-mamao-com-aveia" to Macros(210.0, 7.0, 38.0, 4.0),
+)
+
 internal val FAVORITES: Map<String, List<QuickItem>> = mapOf(
     "guilherme" to listOf(
         QuickItem(ItemKind.Food, "alimento-pao-italiano", "Pão italiano", Macros(228.0, 8.0, 46.0, 1.0), verified = true, lastQuantity = 2.0, lastMeasureId = null, measureName = "fatias", baseAmount = 100.0, liquid = false, nutrients = mapOf("fiber" to 2.0)),
