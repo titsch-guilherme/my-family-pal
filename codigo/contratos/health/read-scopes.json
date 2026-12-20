@@ -1,0 +1,115 @@
+{
+  "$comment": "Tipos de documento que cada query da saúde lê da projeção (ADR-0078, emenda de 2026-12-20, DEC-900). Fonte única: servico-saude espera por ela, o web manda por ela (read-scopes.ts) e os testes do Android e do iPhone conferem a cópia deles com este arquivo.",
+  "queries": {
+    "SearchExercises": {
+      "kinds": [
+        "exercise",
+        "session"
+      ]
+    },
+    "GetExercise": {
+      "kinds": [
+        "exercise"
+      ],
+      "item": {
+        "kind": "exercise",
+        "param": "exerciseId"
+      }
+    },
+    "GetExerciseHistory": {
+      "kinds": [
+        "session"
+      ]
+    },
+    "ListPersonalRecords": {
+      "kinds": [
+        "session",
+        "exercise"
+      ]
+    },
+    "ListWorkouts": {
+      "kinds": [
+        "workout",
+        "session",
+        "plan"
+      ]
+    },
+    "GetWorkout": {
+      "kinds": [
+        "workout",
+        "exercise"
+      ],
+      "item": {
+        "kind": "workout",
+        "param": "workoutId"
+      }
+    },
+    "GetWorkoutPlan": {
+      "kinds": [
+        "plan",
+        "workout",
+        "session",
+        "exercise"
+      ]
+    },
+    "ListWorkoutPlans": {
+      "kinds": [
+        "plan",
+        "workout",
+        "session",
+        "exercise"
+      ]
+    },
+    "GetActiveWorkoutSession": {
+      "kinds": []
+    },
+    "GetWorkoutSessionSummary": {
+      "kinds": [
+        "session",
+        "exercise"
+      ],
+      "item": {
+        "kind": "session",
+        "param": "sessionId"
+      }
+    },
+    "ListGoals": {
+      "kinds": [
+        "goal",
+        "entry"
+      ]
+    },
+    "GetGoal": {
+      "kinds": [
+        "goal",
+        "entry"
+      ],
+      "item": {
+        "kind": "goal",
+        "param": "goalId"
+      }
+    },
+    "GetProgressHistory": {
+      "kinds": [
+        "goal",
+        "entry",
+        "assessment"
+      ]
+    },
+    "ListBodyAssessments": {
+      "kinds": [
+        "assessment",
+        "entry"
+      ]
+    },
+    "GetHealthProfile": {
+      "kinds": [
+        "profile"
+      ],
+      "item": {
+        "kind": "profile",
+        "param": "memberId"
+      }
+    }
+  }
+}

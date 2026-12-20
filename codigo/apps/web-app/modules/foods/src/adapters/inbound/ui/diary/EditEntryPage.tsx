@@ -13,7 +13,8 @@ import type { FoodDetail, Macros, Measure } from '../../../../domain/food.ts';
 import { UNIVERSAL_MEASURES } from '../../../../domain/reference-names.generated.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
-import { grams, num } from '../format.ts';
+import { amount, grams, num } from '../format.ts';
+import { plainMeasureBase, plainMeasureName, storedQuantity, typedQuantity, useFoodUnits } from '../food-units.ts';
 import { t } from '../texts.ts';
 import { useFood, useFoodAction, useFoodsContext } from '../use-foods.ts';
 import { kcal, mealName, measureLabel, timeOf } from './diary-format.ts';
@@ -26,11 +27,12 @@ export function recordableMeasures(food: Pick<FoodDetail, 'measures' | 'state'>)
   return [...food.measures, ...universal];
 }
 
-/** "pote (170 g)", "gramas". */
+/** "pote (170 g)", "gramas"; "pote (6 oz)", "onças" in US (RN-ALI-ALIMENTO-011). */
 export function measureOption(m: Measure, unit: 'g' | 'mL'): string {
-  if (m.measureId === 'gram' || m.measureId === 'milliliter') return UNIVERSAL_MEASURES.find((u) => u.id === m.measureId)![uiLocale()].toLocaleLowerCase(uiLocale());
+  const plain = plainMeasureBase(m.measureId);
+  if (plain) return plainMeasureName(plain, UNIVERSAL_MEASURES.find((u) => u.id === m.measureId)![uiLocale()].toLocaleLowerCase(uiLocale()));
   const name = measureLabel(m.name ?? m.kind, 1);
-  return `${name} (${num(m.baseAmount, 2)} ${unit})`;
+  return `${name} (${amount(m.baseAmount, unit)})`;
 }
 
 export const parseQuantity = (text: string): number | null => {
@@ -73,10 +75,16 @@ function EditEntryForm({ entry, familyId, topBar, meta, back }: { readonly entry
   const isFood = entry.kind === 'food' && !!entry.sourceId;
   const food = useFood(isFood ? context.data : null, entry.sourceId ?? '');
   const action = useFoodAction();
-  const [quantity, setQuantity] = useState(num(entry.quantity ?? 1, 2));
+  useFoodUnits();
+  // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
+  const initialText = num(typedQuantity(entry.quantity ?? 1, entry.measureId), 2);
+  const [quantity, setQuantity] = useState(initialText);
   const [measureId, setMeasureId] = useState(entry.measureId ?? '');
   const [meal, setMeal] = useState<Meal>(entry.meal);
-  const q = parseQuantity(quantity);
+  const typed = parseQuantity(quantity);
+  // Untouched, the kept quantity stays exact: 80 g shown as 2,8 oz does not come back as 79,38 g.
+  const untouched = quantity === initialText && (measureId || entry.measureId) === entry.measureId;
+  const q = typed === null ? null : untouched ? (entry.quantity ?? 1) : storedQuantity(typed, measureId || entry.measureId);
   const hasQuantity = entry.kind !== 'quick';
   const measures = food.data ? recordableMeasures(food.data) : [];
   const unit = food.data?.state === 'liquid' ? 'mL' : 'g';
