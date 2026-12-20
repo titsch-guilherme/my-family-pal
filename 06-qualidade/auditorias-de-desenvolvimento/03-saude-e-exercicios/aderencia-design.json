@@ -2,7 +2,7 @@
   "modulo": "03-saude-e-exercicios",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-20T04:55:04",
+  "atualizado": "2026-12-20T06:44:26",
   "comparacoes": [
     {
       "arquivo": "and-avaliacao-corporal-circunferencias-compact-escuro-nativo.png",
@@ -22690,8 +22690,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:06"
+      "sha": "4d8a14ed4",
+      "comparado_em": "2026-12-20T06:44:13"
     },
     {
       "arquivo": "web-execucao-treino-descanso-compact.png",
@@ -22713,8 +22713,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:07"
+      "sha": "4d8a14ed4",
+      "comparado_em": "2026-12-20T06:44:14"
     },
     {
       "arquivo": "web-execucao-treino-descanso-fim-compact-escuro.png",
@@ -23104,8 +23104,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:08"
+      "sha": "4d8a14ed4",
+      "comparado_em": "2026-12-20T06:44:15"
     },
     {
       "arquivo": "web-execucao-treino-peso-corporal-compact.png",
@@ -23127,8 +23127,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:09"
+      "sha": "4d8a14ed4",
+      "comparado_em": "2026-12-20T06:44:16"
     },
     {
       "arquivo": "web-execucao-treino-primeira-vez-compact-escuro.png",
@@ -23242,8 +23242,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:10"
+      "sha": "4d8a14ed4",
+      "comparado_em": "2026-12-20T06:44:18"
     },
     {
       "arquivo": "web-execucao-treino-serie-compact.png",
@@ -23265,8 +23265,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:11"
+      "sha": "4d8a14ed4",
+      "comparado_em": "2026-12-20T06:44:19"
     },
     {
       "arquivo": "web-execucao-treino-serie-expanded-escuro.png",
@@ -23288,8 +23288,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:13"
+      "sha": "4d8a14ed4",
+      "comparado_em": "2026-12-20T06:44:20"
     },
     {
       "arquivo": "web-execucao-treino-serie-expanded.png",
@@ -23311,8 +23311,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:14"
+      "sha": "4d8a14ed4",
+      "comparado_em": "2026-12-20T06:44:21"
     },
     {
       "arquivo": "web-execucao-treino-serie-large-escuro.png",
@@ -23334,8 +23334,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:15"
+      "sha": "4d8a14ed4",
+      "comparado_em": "2026-12-20T06:44:22"
     },
     {
       "arquivo": "web-execucao-treino-serie-large.png",
@@ -23357,8 +23357,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:16"
+      "sha": "4d8a14ed4",
+      "comparado_em": "2026-12-20T06:44:24"
     },
     {
       "arquivo": "web-execucao-treino-serie-medium-escuro.png",
@@ -23380,8 +23380,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:17"
+      "sha": "4d8a14ed4",
+      "comparado_em": "2026-12-20T06:44:25"
     },
     {
       "arquivo": "web-execucao-treino-serie-medium.png",
@@ -23403,8 +23403,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "dbb7fdcab",
-      "comparado_em": "2026-12-20T02:18:19"
+      "sha": "4d8a14ed4",
+      "comparado_em": "2026-12-20T06:44:26"
     },
     {
       "arquivo": "web-execucao-treino-sugestao-carga-compact-escuro.png",
