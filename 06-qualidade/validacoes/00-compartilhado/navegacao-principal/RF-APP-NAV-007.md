@@ -36,7 +36,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
 | Componente | `Checkbox` | `ea5728feccf3b51b` | E4 | — |
-| Componente | `Chip` | `e8dd6477845bc4e8` | E9 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E12 | and, ios |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
 | Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
 | Componente | `NavigationRail` | `6018bfc482d1154d` | E9 | — |
@@ -55,12 +55,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Seções de Saúde | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C01 Seções de Saúde | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E10 | passou |
-| C01 Seções de Saúde | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E11 | passou |
+| C01 Seções de Saúde | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E12 | passou |
 | C03 Seção lembrada ao voltar ao destino | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E9 | passou |
-| C03 Seção lembrada ao voltar ao destino | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E11 | passou |
-| C04 Seções na gaveta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E11 | passou |
+| C03 Seção lembrada ao voltar ao destino | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E12 | passou |
+| C04 Seções na gaveta | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E12 | passou |
 | C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E10 | passou |
-| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E11 | passou |
+| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E12 | passou |
 | C06 Voltar do Android leva à seção anterior | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C08 Na primeira seção aberta, vale o voltar da navegação principal | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C09 Trocar de seção pelo seletor também empilha | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E9 | passou |
@@ -70,10 +70,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Seções na gaveta | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C04 Seções na gaveta | ios | mockado (app Mock, tela hospedada) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E10 | passou |
 | C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E9 | passou |
-| C07 Voltar do navegador leva à seção anterior | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E11 | passou |
+| C07 Voltar do navegador leva à seção anterior | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E12 | passou |
 | C02 O membro escolhido acompanha a troca de seção | and | — | N/A — o seletor de membro fica nas telas de Saúde, que ainda não existem; volta na validação do módulo de Saúde (DEC-034) | — | E3 | passou |
 | C02 O membro escolhido acompanha a troca de seção | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift` | Local (Xcode, simulador de iPhone) | E10 | passou |
-| C02 O membro escolhido acompanha a troca de seção | web | mockado (React + shell) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E11 | passou |
+| C02 O membro escolhido acompanha a troca de seção | web | mockado (React + shell) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E12 | passou |
 | C06 Voltar do Android leva à seção anterior | ios | — | N/A — cenário do voltar do Android; no web o voltar do navegador é o C07 e no iOS não há voltar do sistema | — | E3 | passou |
 | C06 Voltar do Android leva à seção anterior | web | — | N/A — cenário do voltar do Android; no web o voltar do navegador é o C07 e no iOS não há voltar do sistema | — | E3 | passou |
 | C08 Na primeira seção aberta, vale o voltar da navegação principal | ios | — | N/A — cenário do voltar do Android; no web o voltar do navegador é o C07 e no iOS não há voltar do sistema | — | E3 | passou |
@@ -100,6 +100,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-18 | `78e4834e3` | Local (JVM, Gradle) | passou | Android unit-jvm do 00 na main com os PRs 334 e 266: 1117 testes, nenhuma falha, capturas Roborazzi gravadas de novo |
 | E10 | 2026-12-18 | `b0ec0bdd7` | Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro | passou | PR titsch-guilherme/my-family-pal#355 depois de trazer a main com o PR 357; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` 21 de 21; interface `NavigationUITests` 8 de 8 (abrindo Personalizar navegação por Preferências; o simulador foi apagado e reconfigurado porque, depois do reinício do Mac, não apresentava o teclado de software); jornadas do Maestro no iPhone contra dev: 00 (1 de 1) e 01 (4 de 4); capturas do 00 no iPhone refeitas e comparadas, 112 de 115 aprovadas, todas as deste PR acima de 95% |
 | E11 | 2026-12-19 | `848d1b657` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#373; web com Diário primeiro na Alimentação: shell 135, navegação 55, família 178, metas 105, alimentos 158, receitas 35, treinos 248, ui-web 90 e teclado 16 testes; 15 capturas do 00 comparadas, todas acima de 95% |
+| E12 | 2026-12-20 | `47dc8d19a` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#373 na revisão, com a main depois dos PRs 372, 381 e 379 (o Chip ganhou a variante Removível na r31 do 03): shell 135, navegação 55, família 181, metas 105, alimentos 158, receitas 36, treinos 249, ui-web 91 e teclado 16 testes; nenhuma falha |
 
 ## 3. RNF verificados junto
 
@@ -122,6 +123,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V8 | 2026-12-18 | só and: Tela `compartilhado/NavegacaoPrincipal` falta em and, ios; Componente `Chip` falta em and; Componente `NavigationRail` falta em and; Componente `ProgressBar` falta em and | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E9 |
 | V9 | 2026-12-18 | só ios: Tela `compartilhado/NavegacaoPrincipal` falta em ios | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E10 |
 | V10 | 2026-12-19 | só web: Cenário `Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)` f8b6f81a→7afa877c; RN `RN-APP-NAV-008` 1574ec40→cd1ce751; Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E11 |
+| V11 | 2026-12-19 | só web: Cenário `Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)` falta em and, ios; RN `RN-APP-NAV-008` falta em and, ios; Tela `compartilhado/NavegacaoPrincipal` falta em and, ios; Componente `Chip` e8dd6477→7b4bc821 | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E12 |
 
 ## 5. Critérios retirados
 
