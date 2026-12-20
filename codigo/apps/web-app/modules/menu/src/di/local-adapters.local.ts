@@ -18,13 +18,14 @@ export const FAKE_NOW = () => new Date(2026, 11, 12, 16, 10);
 
 const PERSONA_KEY = 'mfp.dev-fake.foods-persona';
 
-/** Same persona as the foods module (`?persona=dependente` or `?persona=vazio`, kept in sessionStorage). */
+/** Same persona as the foods module (`?persona=dependente` or `?persona=vazio`, kept in sessionStorage); `?persona=guia`
+ * is a family that never had a menu (RF-ALI-CARDAPIO-013). */
 function devPersona(): FakePersona {
   try {
     const asked = new URLSearchParams(globalThis.location?.search ?? '').get('persona');
     if (asked) sessionStorage.setItem(PERSONA_KEY, asked);
     const saved = sessionStorage.getItem(PERSONA_KEY);
-    return saved === 'dependente' ? 'dependent' : saved === 'vazio' ? 'emptyFamily' : 'adult';
+    return saved === 'dependente' ? 'dependent' : saved === 'vazio' ? 'emptyFamily' : saved === 'guia' ? 'firstMenu' : 'adult';
   } catch {
     return 'adult';
   }

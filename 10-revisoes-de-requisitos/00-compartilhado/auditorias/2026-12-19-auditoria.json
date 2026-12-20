@@ -3,7 +3,7 @@
   "titulo": "00-compartilhado",
   "sigla": "APP",
   "data": "2026-12-19",
-  "gerado_em": "2026-12-19T07:52:08",
+  "gerado_em": "2026-12-19T23:27:16",
   "total_rf": 18,
   "prontos": 18,
   "percentual": 100.0,
@@ -2368,12 +2368,11 @@
     },
     "ART": {
       "total": 2,
-      "aprovado": 1,
-      "em_revisao": 1,
+      "aprovado": 2,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 1,
-      "invalidado": 1
+      "rev_aprovado": 2
     },
     "CT": {
       "total": 18,
@@ -2401,11 +2400,12 @@
     },
     "ADR": {
       "total": 9,
-      "aprovado": 9,
-      "em_revisao": 0,
+      "aprovado": 8,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 8
+      "rev_aprovado": 7,
+      "invalidado": 1
     }
   },
   "falhas_por_check": {},
@@ -2466,12 +2466,12 @@
       "invalida_aprovacao": false
     },
     {
-      "chave": "ART:catalogo-de-textos",
-      "tipo": "ART",
-      "id": "ART-TEXTOS",
-      "titulo": "Catálogo de textos dos apps",
+      "chave": "ADR:ADR-0078",
+      "tipo": "ADR",
+      "id": "ADR-0078",
+      "titulo": "Ler a própria escrita pela versão do agregado, começando pela família",
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r18",
+      "rodada": "2026-12-16-r13",
       "invalida_aprovacao": true
     }
   ],
@@ -2508,14 +2508,15 @@
     "RF:RF-APP-NAV-004": "aprovado na rodada 2026-12-10-r01",
     "RF:RF-APP-NAV-005": "aprovado na rodada 2026-12-10-r01",
     "RF:RF-APP-NAV-006": "aprovado na rodada 2026-12-10-r01",
-    "RF:RF-APP-NAV-007": "aprovado na rodada 2026-12-12-r08",
+    "RF:RF-APP-NAV-007": "aprovado na rodada 2026-12-19-r17",
     "RF:RF-APP-NAV-008": "aprovado na rodada 2026-12-10-r01",
-    "RF:RF-APP-NAV-009": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-APP-NAV-009": "aprovado na rodada 2026-12-19-r17",
     "RF:RF-APP-NAV-010": "aprovado na rodada 2026-12-10-r02",
-    "CAP:navegacao-principal": "aprovado na rodada 2026-12-19-r16",
+    "CAP:navegacao-principal": "aprovado na rodada 2026-12-19-r17",
     "RF:RF-APP-TELA-001": "aprovado na rodada 2026-12-17-r15",
     "RF:RF-APP-TELA-002": "aprovado na rodada 2026-12-17-r15",
     "CAP:teclado-e-folhas": "aprovado na rodada 2026-12-17-r15",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-19-r32 de 03-saude-e-exercicios",
     "ART:dados-de-exemplo": "aprovado na rodada 2026-12-19-r16",
     "CT:RF-APP-DADOS-001": "aprovado na rodada 2026-12-14-r11",
     "CT:RF-APP-DADOS-002": "aprovado na rodada 2026-12-13-r09",
@@ -2544,7 +2545,7 @@
     "COMP:Banner": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Button": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Checkbox": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
-    "COMP:Chip": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Chip": "aprovado na rodada 2026-12-19-r31 de 03-saude-e-exercicios",
     "COMP:Field": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
     "COMP:IconButton": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:ListItem": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
@@ -2564,7 +2565,6 @@
     "ADR:ADR-0032": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "ADR:ADR-0038": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
     "ADR:ADR-0042": "aprovado na rodada 2026-12-11-r04",
-    "ADR:ADR-0078": "aprovado na rodada 2026-12-16-r13",
     "ADR:ADR-0079": "aprovado na rodada 2026-12-16-r14",
     "ADR:ADR-0080": "aprovado na rodada 2026-12-16-r14"
   }

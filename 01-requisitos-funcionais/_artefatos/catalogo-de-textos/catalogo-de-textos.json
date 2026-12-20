@@ -12320,6 +12320,173 @@
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
+    "menu.guide.overline": {
+      "en-US": "First steps",
+      "pt-BR": "Primeiros passos",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.title": {
+      "en-US": "Set up your first menu",
+      "pt-BR": "Prepare o primeiro cardápio",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.body": {
+      "en-US": "With each adult's target and a few recipes per meal, the menu comes out with no empty meals.",
+      "pt-BR": "Com a meta de cada adulto e algumas receitas por refeição, o cardápio sai sem refeições vazias.",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.dismiss": {
+      "en-US": "Dismiss",
+      "pt-BR": "Dispensar",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.progressLabel": {
+      "en-US": "Guide progress",
+      "pt-BR": "Progresso do guia",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.progress": {
+      "en-US": "{done} of {total} steps done",
+      "pt-BR": "{done} de {total} passos feitos",
+      "parametros": [
+        "done",
+        "total"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.doneStep": {
+      "en-US": "Done. ",
+      "pt-BR": "Feito. ",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.stepTargets": {
+      "en-US": "Each adult's target",
+      "pt-BR": "Meta de cada adulto",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.stepBreakfast": {
+      "en-US": "Breakfast recipes",
+      "pt-BR": "Receitas de café da manhã",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.stepLunchDinner": {
+      "en-US": "Lunch and dinner recipes",
+      "pt-BR": "Receitas de almoço e jantar",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.stepSnack": {
+      "en-US": "Snack recipes",
+      "pt-BR": "Receitas de lanche",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.adults": {
+      "en-US": "{count} of {total} adults",
+      "pt-BR": "{count} de {total} adultos",
+      "parametros": [
+        "count",
+        "total"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.recipes": {
+      "en-US": "{count} of {total} recipes",
+      "pt-BR": "{count} de {total} receitas",
+      "parametros": [
+        "count",
+        "total"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.calculate": {
+      "en-US": "Calculate",
+      "pt-BR": "Calcular",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.calculateFor": {
+      "en-US": "Calculate {name}'s target",
+      "pt-BR": "Calcular a meta de {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.add": {
+      "en-US": "Add",
+      "pt-BR": "Adicionar",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.addBreakfast": {
+      "en-US": "Add breakfast recipes",
+      "pt-BR": "Adicionar receitas de café da manhã",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.addLunchDinner": {
+      "en-US": "Add lunch and dinner recipes",
+      "pt-BR": "Adicionar receitas de almoço e jantar",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.guide.addSnack": {
+      "en-US": "Add snack recipes",
+      "pt-BR": "Adicionar receitas de lanche",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Guia de primeiro uso do cardápio (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; protótipo Cardapio, estado guia). Android e iPhone entram no PR de cada plataforma."
+    },
     "menu.chooseRecipe": {
       "en-US": "Choose the recipe",
       "pt-BR": "Escolher a receita",
@@ -14960,6 +15127,308 @@
         "ios:workouts"
       ],
       "nota": "RN-SAU-TREINO-007: confirmação simples; as sessões ficam."
+    },
+    "workouts.aboutDuration": {
+      "en-US": "about {duration}",
+      "pt-BR": "cerca de {duration}",
+      "parametros": [
+        "duration"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Duração estimada de um treino livre (\"cerca de 20 min\"); RF-SAU-TREINO-018."
+    },
+    "workouts.createWorkoutPlan": {
+      "en-US": "Create workout plan",
+      "pt-BR": "Criar plano de treino",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Ação do estado sem plano (RF-SAU-TREINO-018 C02)."
+    },
+    "workouts.notDoneYet": {
+      "en-US": "not done yet",
+      "pt-BR": "ainda não feito",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Treino livre que ainda não teve sessão (tela de planos, RF-SAU-TREINO-018)."
+    },
+    "workouts.removeFromPlan": {
+      "en-US": "Take out of the plan",
+      "pt-BR": "Tirar do plano",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Ação do treino do dia; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
+    },
+    "workouts.removeFromPlanMeta": {
+      "en-US": "It stays in Free workouts",
+      "pt-BR": "Ele fica em Treinos livres",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
+    },
+    "workouts.removeFromPlanTitle": {
+      "en-US": "Take “{name}” out of the plan?",
+      "pt-BR": "Tirar “{name}” do plano?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
+    },
+    "workouts.removeFromPlanCycleBody": {
+      "en-US": "The cycle goes down to {days} days and the days after it are renumbered. The workout and its sessions stay, in Free workouts.",
+      "pt-BR": "O ciclo fica com {days} dias e os dias seguintes mudam de número. O treino e as sessões ficam, em Treinos livres.",
+      "parametros": [
+        "days:number"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Plano por estrutura; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
+    },
+    "workouts.removeFromPlanWeeklyBody": {
+      "en-US": "That day becomes a rest day. The workout and its sessions stay, in Free workouts.",
+      "pt-BR": "Esse dia passa a ser folga. O treino e as sessões ficam, em Treinos livres.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Plano semanal (RF-SAU-TREINO-017 C02)."
+    },
+    "workouts.removedFromPlan": {
+      "en-US": "{name} left the plan and is in Free workouts.",
+      "pt-BR": "{name} saiu do plano e está em Treinos livres.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
+    },
+    "workouts.planNeedsWorkoutTitle": {
+      "en-US": "The plan needs at least one workout",
+      "pt-BR": "O plano precisa de ao menos um treino",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-017 C03, código plan-needs-a-workout."
+    },
+    "workouts.planNeedsWorkoutBody": {
+      "en-US": "To stop following the workout plan, archive it. The workouts stay in Free workouts.",
+      "pt-BR": "Para deixar de seguir o plano de treino, arquive-o. Os treinos continuam em Treinos livres.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-017 C03: oferece workouts.archivePlan."
+    },
+    "workouts.plans": {
+      "en-US": "Workout plans",
+      "pt-BR": "Planos de treino",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Ação do plano e título da tela de planos; RF-SAU-TREINO-018 (r31, TreinosPlano)."
+    },
+    "workouts.plansMeta": {
+      "en-US": "The family's saved plans and free workouts",
+      "pt-BR": "Guardados da família e treinos livres",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
+    },
+    "workouts.archivePlan": {
+      "en-US": "Archive workout plan",
+      "pt-BR": "Arquivar plano de treino",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
+    },
+    "workouts.archivePlanMeta": {
+      "en-US": "The workouts stay in Free workouts",
+      "pt-BR": "Os treinos ficam em Treinos livres",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
+    },
+    "workouts.archive": {
+      "en-US": "Archive",
+      "pt-BR": "Arquivar",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Botão do plano ativo na tela de planos e da confirmação; RF-SAU-TREINO-018 (r31, TreinosPlano)."
+    },
+    "workouts.archiveTitle": {
+      "en-US": "Archive “{name}”?",
+      "pt-BR": "Arquivar “{name}”?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 C02."
+    },
+    "workouts.archiveBody": {
+      "en-US": "It goes to the family's saved plans, and you can go back to it any time. The {workouts} stay in Free workouts.",
+      "pt-BR": "Ele fica nos planos guardados da família, e você pode voltar a ele quando quiser. Os {workouts} continuam em Treinos livres.",
+      "parametros": [
+        "workouts"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "workouts vem de workouts.countWorkouts (\"6 treinos\"); RF-SAU-TREINO-018 C02."
+    },
+    "workouts.archived": {
+      "en-US": "{name} was saved. Its workouts are in Free workouts.",
+      "pt-BR": "{name} foi guardado. Os treinos dele estão em Treinos livres.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 C02 (snackbar do estado semPlano)."
+    },
+    "workouts.noPlanTitle": {
+      "en-US": "No workout plan",
+      "pt-BR": "Sem plano de treino",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 C02 (estado semPlano)."
+    },
+    "workouts.noPlanBody": {
+      "en-US": "Your workouts are still here, as free workouts. Create a workout plan or choose one of the family's saved plans.",
+      "pt-BR": "Seus treinos continuam aqui, como treinos livres. Crie um plano de treino ou escolha um dos planos guardados da família.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 C02."
+    },
+    "workouts.choosePlan": {
+      "en-US": "Choose a workout plan",
+      "pt-BR": "Escolher plano de treino",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
+    },
+    "workouts.freeWorkouts": {
+      "en-US": "Free workouts",
+      "pt-BR": "Treinos livres",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Treinos fora do plano ativo; RF-SAU-TREINO-017 e -018."
+    },
+    "workouts.freeWorkoutsHint": {
+      "en-US": "Workouts outside the workout plan. You can start them any time.",
+      "pt-BR": "Treinos fora do plano de treino. Você pode iniciá-los quando quiser.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
+    },
+    "workouts.activePlanTitle": {
+      "en-US": "Active workout plan",
+      "pt-BR": "Plano de treino ativo",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Seção da tela de planos; RF-SAU-TREINO-018 (r31, TreinosPlano)."
+    },
+    "workouts.savedPlans": {
+      "en-US": "The family's saved plans",
+      "pt-BR": "Planos guardados da família",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
+    },
+    "workouts.savedPlansHint": {
+      "en-US": "Choose one to use. Yours comes back as it was; someone else's becomes your own copy.",
+      "pt-BR": "Escolha um para usar. O seu volta como estava; o de outra pessoa vira uma cópia sua.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
+    },
+    "workouts.savedOn": {
+      "en-US": "saved on {date}",
+      "pt-BR": "guardado em {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "date em formato curto (\"2 de nov.\"); RF-SAU-TREINO-018 (r31, TreinosPlano)."
+    },
+    "workouts.useThisPlan": {
+      "en-US": "Use this workout plan",
+      "pt-BR": "Usar este plano de treino",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 C03."
+    },
+    "workouts.chooseOwnHelp": {
+      "en-US": "It comes back as it was, with its history. Your current workout plan is saved.",
+      "pt-BR": "Ele volta como estava, com o histórico. O plano de treino de agora fica guardado.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 C03."
+    },
+    "workouts.useACopy": {
+      "en-US": "Use a copy",
+      "pt-BR": "Usar uma cópia",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 C04."
+    },
+    "workouts.chooseOtherHelp": {
+      "en-US": "You get an independent copy, without {name}'s history. The original plan doesn't change, and your current one is saved.",
+      "pt-BR": "Você recebe uma cópia independente, sem o histórico de {name}. O plano original não muda, e o seu de agora fica guardado.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 C04. Forma sem pronome, que não depende do gênero (o protótipo diz \"da Marina\" e \"dela\")."
+    },
+    "workouts.deletePlan": {
+      "en-US": "Delete workout plan",
+      "pt-BR": "Excluir plano de treino",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-TREINO-018 C05; a confirmação usa workouts.deleteTitle."
+    },
+    "workouts.deletePlanBody": {
+      "en-US": "The workout plan leaves the saved plans. The {workouts} and their sessions stay, in Free workouts.",
+      "pt-BR": "O plano de treino some dos planos guardados. Os {workouts} e as sessões ficam, em Treinos livres.",
+      "parametros": [
+        "workouts"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "workouts vem de workouts.countWorkouts; RF-SAU-TREINO-018 C05."
     },
     "workouts.workoutActions": {
       "en-US": "Workout actions",

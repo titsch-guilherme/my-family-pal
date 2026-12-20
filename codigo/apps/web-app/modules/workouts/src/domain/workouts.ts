@@ -161,6 +161,36 @@ export interface PlanView {
   readonly inactivePlans: ReadonlyArray<{ readonly planId: string; readonly name: string; readonly model: 'weekly' | 'cycle' }>;
 }
 
+/** A plan as the plans screen shows it (QRY-ListWorkoutPlans, RF-SAU-TREINO-018). */
+export interface PlanSummary {
+  readonly planId: string;
+  readonly memberId: string;
+  readonly name: string;
+  readonly model: 'weekly' | 'cycle';
+  /** Days of the cycle (7 in a weekly plan), with how many have a workout and how many are rest. */
+  readonly days: number;
+  readonly workouts: number;
+  readonly rests: number;
+  readonly updatedAt: string;
+  /** Cycle positions in order, or the 7 days of a weekly plan; `workoutId` null = rest. */
+  readonly positions: ReadonlyArray<{ readonly weekday?: Weekday; readonly workoutId: string | null; readonly workoutName?: string; readonly exerciseCount?: number }>;
+}
+
+export interface FreeWorkout {
+  readonly workoutId: string;
+  readonly name: string;
+  readonly exerciseCount: number;
+  readonly estimatedMinutes: number;
+  readonly lastSessionAt: string | null;
+}
+
+/** The plans screen: the member's active plan, the family's saved plans the viewer may see and the free workouts. */
+export interface PlansView {
+  readonly active: PlanSummary | null;
+  readonly saved: ReadonlyArray<PlanSummary>;
+  readonly freeWorkouts: ReadonlyArray<FreeWorkout>;
+}
+
 /* ------------------------------------------------------------------------------------ history, records */
 
 export interface ExerciseHistoryItem {

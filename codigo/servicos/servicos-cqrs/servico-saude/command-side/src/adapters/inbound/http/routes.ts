@@ -1,4 +1,6 @@
 // HTTP input adapter: one route per contract in `codigo/contratos/health/commands`. No business rule here.
+import ArchiveWorkoutPlan from '@mfp/contracts/health/commands/ArchiveWorkoutPlan.v1.json' with { type: 'json' };
+import ChooseWorkoutPlan from '@mfp/contracts/health/commands/ChooseWorkoutPlan.v1.json' with { type: 'json' };
 import CopyWorkout from '@mfp/contracts/health/commands/CopyWorkout.v1.json' with { type: 'json' };
 import CreateCustomExercise from '@mfp/contracts/health/commands/CreateCustomExercise.v1.json' with { type: 'json' };
 import CreateGoal from '@mfp/contracts/health/commands/CreateGoal.v1.json' with { type: 'json' };
@@ -8,6 +10,7 @@ import DeleteCustomExercise from '@mfp/contracts/health/commands/DeleteCustomExe
 import DeleteGoal from '@mfp/contracts/health/commands/DeleteGoal.v1.json' with { type: 'json' };
 import DeleteProgressEntry from '@mfp/contracts/health/commands/DeleteProgressEntry.v1.json' with { type: 'json' };
 import DeleteWorkout from '@mfp/contracts/health/commands/DeleteWorkout.v1.json' with { type: 'json' };
+import DeleteWorkoutPlan from '@mfp/contracts/health/commands/DeleteWorkoutPlan.v1.json' with { type: 'json' };
 import DeleteWorkoutSession from '@mfp/contracts/health/commands/DeleteWorkoutSession.v1.json' with { type: 'json' };
 import DiscardWorkoutSession from '@mfp/contracts/health/commands/DiscardWorkoutSession.v1.json' with { type: 'json' };
 import FinishWorkoutSession from '@mfp/contracts/health/commands/FinishWorkoutSession.v1.json' with { type: 'json' };
@@ -15,6 +18,7 @@ import LogWorkoutSession from '@mfp/contracts/health/commands/LogWorkoutSession.
 import LogWorkoutSet from '@mfp/contracts/health/commands/LogWorkoutSet.v1.json' with { type: 'json' };
 import RecordBodyAssessment from '@mfp/contracts/health/commands/RecordBodyAssessment.v1.json' with { type: 'json' };
 import RecordProgress from '@mfp/contracts/health/commands/RecordProgress.v1.json' with { type: 'json' };
+import RemoveWorkoutFromPlan from '@mfp/contracts/health/commands/RemoveWorkoutFromPlan.v1.json' with { type: 'json' };
 import SetWorkoutPlan from '@mfp/contracts/health/commands/SetWorkoutPlan.v1.json' with { type: 'json' };
 import StartWorkoutSession from '@mfp/contracts/health/commands/StartWorkoutSession.v1.json' with { type: 'json' };
 import UpdateCustomExercise from '@mfp/contracts/health/commands/UpdateCustomExercise.v1.json' with { type: 'json' };
@@ -59,6 +63,10 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
     ['DeleteWorkout', DeleteWorkout, handlers.deleteWorkout],
     ['SetWorkoutPlan', SetWorkoutPlan, handlers.setWorkoutPlan],
     ['CopyWorkout', CopyWorkout, handlers.copyWorkout],
+    ['RemoveWorkoutFromPlan', RemoveWorkoutFromPlan, handlers.removeWorkoutFromPlan],
+    ['ArchiveWorkoutPlan', ArchiveWorkoutPlan, handlers.archiveWorkoutPlan],
+    ['ChooseWorkoutPlan', ChooseWorkoutPlan, handlers.chooseWorkoutPlan],
+    ['DeleteWorkoutPlan', DeleteWorkoutPlan, handlers.deleteWorkoutPlan],
     ['LogWorkoutSession', LogWorkoutSession, handlers.logWorkoutSession],
     ['UpdateWorkoutSession', UpdateWorkoutSession, handlers.updateWorkoutSession],
     ['DeleteWorkoutSession', DeleteWorkoutSession, handlers.deleteWorkoutSession],

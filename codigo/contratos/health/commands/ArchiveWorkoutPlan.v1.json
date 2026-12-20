@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/ArchiveWorkoutPlan.v1.json",
+  "title": "ArchiveWorkoutPlan",
+  "description": "Guarda o plano ativo do membro: ele vai para os planos guardados da família e os treinos dele continuam como treinos livres (RF-SAU-TREINO-018).",
+  "x-contract": {
+    "id": "CMD-ArchiveWorkoutPlan",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/ArchiveWorkoutPlan",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "events": [
+      "EVT-WorkoutPlanArchived"
+    ],
+    "requirements": [
+      "RF-SAU-TREINO-018"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "archive_workout_plan",
+    "confirmation": "simple",
+    "description": "Guarda o plano ativo do membro: ele vai para os planos guardados da família e os treinos dele continuam como treinos livres (RF-SAU-TREINO-018)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "planId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Plano ativo a guardar (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "planId"
+  ]
+}

@@ -1,22 +1,22 @@
 // The family's weekly menu (prototype Cardapio, states semana, vazio, gerar, gerando, rascunho, avisos, aprovar,
-// aprovado, duplicarSemana and semanaPassada): week navigation, day chips, the coverage of the day and its meals.
-// RF-ALI-CARDAPIO-001, -002, -005, -006, -008, -009, -012 and RF-ALI-RESTRICAO-004.
+// aprovado, duplicarSemana, semanaPassada and guia): week navigation, day chips, the coverage of the day and its meals.
+// RF-ALI-CARDAPIO-001, -002, -005, -006, -008, -009, -012, -013 and RF-ALI-RESTRICAO-004.
 
-import { Banner, BannerIcon, Button, Checkbox, Chip, ChipGroup, Dialog, EmptyState, IconButton, ListItem, ProgressBar, Screen, Sheet, useSnackbar } from '@mfp/ui';
+import { Banner, BannerIcon, Button, Checkbox, Chip, ChipGroup, Dialog, EmptyState, IconButton, ListItem, ProgressBar, Screen, SetupGuide, Sheet, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { DestinationSectionNav } from '@mfp/web-navigation/react';
 import { useQueries } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
-import { addDays, isPastWeek, mealsOf, mondayOf, parseWarning, plannedMeals, weekDays, weekPosition, type MenuContext, type MenuWarning, type WeeklyMenu } from '../../../domain/menu.ts';
+import { addDays, isPastWeek, mealsOf, mondayOf, parseWarning, plannedMeals, weekDays, weekPosition, type MenuContext, type MenuGuide, type MenuWarning, type WeeklyMenu } from '../../../domain/menu.ts';
 import { commandErrorText } from './error-text.ts';
 import { dayChip, dayLong, relativeDay, tableRestrictionsText, warningViews, weekRange, weekRangeShort } from './format.ts';
 import { CalendarIcon, CLOCK_PATH, CopyIcon, MoreIcon, NextIcon, BackIcon, SwapIcon, WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
 import { CoveragePanel, FamilyMealCard } from './menu-view.tsx';
 import { t } from './texts.ts';
-import { menuKeys, useMenuAction, useMenuContext, useRecipeOptions, useRestrictions, useWeekParams, useWeeklyMenu } from './use-menu.ts';
+import { menuKeys, useMenuAction, useMenuContext, useMenuGuide, useRecipeOptions, useRestrictions, useWeekParams, useWeeklyMenu } from './use-menu.ts';
 
 /** Weeks offered by "Repetir uma semana" (RF-ALI-CARDAPIO-012): of the four before the one on screen, those already
  * over (prototype Cardapio, `duplicarSemana`). */
@@ -40,12 +40,14 @@ export function WeekPage() {
   const { today, weekStart, day } = useWeekParams();
   const menu = useWeeklyMenu(context.data, weekStart);
   const action = useMenuAction();
+  const noMenu = !!context.data && menu.isSuccess && !menu.data && !isPastWeek(weekStart, today);
+  const guide = useMenuGuide(context.data, noMenu);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [approveOpen, setApproveOpen] = useState(false);
   const [replace, setReplace] = useState<{ readonly source: string } | null>(null);
   const topBar = (actions?: React.ReactNode) => <MenuBar title={t.nav.menuSection} actions={actions} />;
 
-  if (context.isPending || (menu.isPending && !!context.data)) {
+  if (context.isPending || (menu.isPending && !!context.data) || (noMenu && guide.isPending && !!context.data?.canEdit)) {
     return (
       <Screen centered gap={4} topBar={topBar()}>
         <Loading />
@@ -117,6 +119,16 @@ export function WeekPage() {
   let body: React.ReactNode;
   if (generating) {
     body = <GeneratingPanel context={ctx} menu={current} />;
+  } else if (!current && canEdit && guide.data?.visible) {
+    body = (
+      <MenuSetupGuide
+        guide={guide.data}
+        context={ctx}
+        busy={action.busy}
+        onDismiss={() => void action.run(() => gateway.dismissSetupGuide(ctx.familyId))}
+        onGenerate={() => setSheet('generate')}
+      />
+    );
   } else if (!current) {
     body = (
       <EmptyState
@@ -367,5 +379,57 @@ function RepeatWeekSheet(props: { readonly open: boolean; readonly context: Menu
         ))}
       </ul>
     </Sheet>
+  );
+}
+
+const GUIDE_STEP = {
+  targets: { title: () => t.menu.guide.stepTargets, add: () => '' },
+  breakfast: { title: () => t.menu.guide.stepBreakfast, add: () => t.menu.guide.addBreakfast, group: 'breakfast' },
+  lunch_dinner: { title: () => t.menu.guide.stepLunchDinner, add: () => t.menu.guide.addLunchDinner, group: 'lunchAndDinner' },
+  snack: { title: () => t.menu.guide.stepSnack, add: () => t.menu.guide.addSnack, group: 'snacks' },
+} as const;
+
+/**
+ * The menu's first-use guide (RF-ALI-CARDAPIO-013, RN-ALI-CARDAPIO-014; prototype Cardapio, `guia`): the steps that
+ * make the first menu consistent, each with its count. "Gerar cardápio" stays available with steps to do (C04).
+ */
+function MenuSetupGuide({ guide, context, busy, onDismiss, onGenerate }: { readonly guide: MenuGuide; readonly context: MenuContext; readonly busy: boolean; readonly onDismiss: () => void; readonly onGenerate: () => void }) {
+  const navigate = useNavigate();
+  const nameOf = (memberId: string | null) => context.members.find((m) => m.memberId === memberId)?.displayName ?? '';
+  return (
+    <SetupGuide
+      id="menu-guide"
+      overline={t.menu.guide.overline}
+      title={t.menu.guide.title}
+      body={t.menu.guide.body}
+      progressLabel={t.menu.guide.progressLabel}
+      progressText={(d, n) => t.menu.guide.progress(String(d), String(n))}
+      doneText={t.menu.guide.doneStep}
+      dismiss={
+        <Button variant="text" size="sm" disabled={busy} onClick={onDismiss}>
+          {t.menu.guide.dismiss}
+        </Button>
+      }
+      steps={guide.steps.map((s) => {
+        const meta = s.step === 'targets' ? t.menu.guide.adults(String(s.count), String(s.required)) : t.menu.guide.recipes(String(s.count), String(s.required));
+        const step = GUIDE_STEP[s.step];
+        const action =
+          s.step === 'targets' ? (
+            <Button variant="secondary" size="sm" className="mfp-setup-guide__action" aria-label={t.menu.guide.calculateFor(nameOf(s.memberId))} onClick={() => void navigate(routes.diary.targets(s.memberId ?? undefined))}>
+              {t.menu.guide.calculate}
+            </Button>
+          ) : (
+            <Button variant="secondary" size="sm" className="mfp-setup-guide__action" aria-label={step.add()} onClick={() => void navigate(routes.recipes.root('group' in step ? step.group : undefined))}>
+              {t.menu.guide.add}
+            </Button>
+          );
+        return { key: s.step, title: step.title(), meta, done: s.done, action };
+      })}
+      footer={
+        <Button disabled={busy} onClick={onGenerate}>
+          {t.menu.generate}
+        </Button>
+      }
+    />
   );
 }
