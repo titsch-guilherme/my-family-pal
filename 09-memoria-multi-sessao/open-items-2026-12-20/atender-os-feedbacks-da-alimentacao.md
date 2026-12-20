@@ -55,6 +55,8 @@ Decisões:
 
 ### 3.1 Ajuste visual do Android para 95% (libera o PR 315)
 
+**Retomada em 2026-12-20 ~20:00 UTC (thread nova no Air, só Android e PR 315; o iPhone foi para outra thread).** Worktree `.claude/worktrees/visual-02-and`; main trazida (756876c2d), capturas regravadas e medidas (897b3548c). Aprovadas: Diário 10/128 (média 75,9%), Adicionar alimento 0/128 (78,3%), Alimentos 0/88 (78,1%). Os estados base estão perto (Diário hoje e lista de Alimentos a 94,6%); o que derruba são os estados com folha ou aviso em que o app faz diferente do protótipo, como "Alterar registro" (tela inteira no protótipo, folha no app) e o registro, que no protótipo fica em Adicionar alimento com "N itens registrados… Ver diário".
+
 Branch `claude/visual-02-android-u09xzi`, head **1cb8ccec4**, sem PR.
 
 O que mudou:
