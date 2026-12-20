@@ -653,6 +653,8 @@ public final class SessionModel {
     public func logCurrentSet(_ value: LoggedSet? = nil) {
         let t = now
         mutate { SessionRules.logCurrentSet(&$0, value: value, at: t) }
+        // A última série do treino leva à última página, o resumo (RF-SAU-EXECUCAO-007 C01).
+        if let s = session, !s.exercises.isEmpty, s.exercises.allSatisfy({ $0.skipped || $0.isComplete }) { finish() }
     }
 
     // MARK: Campos da série atual (RF-SAU-EXECUCAO-002, RN-SAU-EXECUCAO-004)

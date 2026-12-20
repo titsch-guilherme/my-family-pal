@@ -251,3 +251,22 @@ import Testing
         #expect(f.screen == .session && f.session?.currentIndex == last && f.session?.exercises[0].doneCount == 1)
     }
 }
+
+extension RfSauExecucao007ScreenTests {
+    @Test("[RF-SAU-EXECUCAO-007] C01 Resumo na tela")
+    @MainActor func lastSetOpensSummary() async throws {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.g)
+        f.stack = [.session]
+        f.session = try await w.start("w-pull1")
+        let m = SessionModel(useCases: w.uc, flow: f)
+        // Cada série feita leva adiante; só a última do treino abre o resumo, sem descanso.
+        var guardCount = 0
+        while f.screen == .session, guardCount < 60 {
+            m.logCurrentSet(); m.skipRest(); guardCount += 1
+        }
+        #expect(f.screen == .summary)
+        let s = try #require(f.session)
+        #expect(s.exercises.allSatisfy(\.isComplete) && s.rest == nil && s.endedAt != nil)
+    }
+}
