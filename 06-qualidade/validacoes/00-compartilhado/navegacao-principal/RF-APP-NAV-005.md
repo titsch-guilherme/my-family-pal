@@ -26,13 +26,13 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Tela interna em tela larga` | `da8661234c86c038` | E2 | — |
 | Cenário | `Teclado aberto` | `a4c68213f53e44d1` | E2 | — |
 | RN | `RN-APP-NAV-006` | `829cc01efcb5ad6c` | E2 | — |
-| Tela | `compartilhado/NavegacaoPrincipal` | `80f0209a67f93ed1` | E11 | ios, web |
+| Tela | `compartilhado/NavegacaoPrincipal` | `80f0209a67f93ed1` | E12 | ios |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E4 | — |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
 | Componente | `Checkbox` | `ea5728feccf3b51b` | E4 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E11 | ios, web |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E12 | ios |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
 | Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
 | Componente | `NavigationRail` | `6018bfc482d1154d` | E9 | — |
@@ -50,15 +50,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Telas de entrada sem navegação | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E11 | passou |
-| C01 Telas de entrada sem navegação | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E8 | passou |
-| C01 Telas de entrada sem navegação | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json` | Local (Chromium) | E8 | passou |
-| C03 Tela interna no celular | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E8 | passou |
-| C04 Tela interna em tela larga | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E8 | passou |
+| C01 Telas de entrada sem navegação | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E12 | passou |
+| C01 Telas de entrada sem navegação | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json` | Local (Chromium) | E12 | passou |
+| C03 Tela interna no celular | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E12 | passou |
+| C04 Tela interna em tela larga | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E12 | passou |
 | C01 Telas de entrada sem navegação | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C01 Telas de entrada sem navegação | ios | mockado (app Mock, tela hospedada) | `codigo/apps/app-ios/MyFamilyPalMockTests/NavigationSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E10 | passou |
 | C02 Telas raiz com navegação | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E11 | passou |
 | C02 Telas raiz com navegação | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E10 | passou |
-| C02 Telas raiz com navegação | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E8 | passou |
+| C02 Telas raiz com navegação | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E12 | passou |
 | C03 Tela interna no celular | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E11 | passou |
 | C03 Tela interna no celular | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C04 Tela interna em tela larga | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E11 | passou |
@@ -66,7 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Teclado aberto | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E11 | passou |
 | C05 Teclado aberto | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C05 Teclado aberto | ios | mockado (teste de interface, app Mock no simulador) | `codigo/apps/app-ios/MyFamilyPalMockUITests/NavigationUITests.swift` | Local (Xcode, simulador de iPhone) | E10 | passou |
-| C05 Teclado aberto | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E8 | passou |
+| C05 Teclado aberto | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E12 | passou |
 | C01 Telas de entrada sem navegação | and | screenshot (Roborazzi, app Mock) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/capturas/NavigationEntryScreenshotTest.kt` | Local (JVM, Gradle, app Mock) | E11 | passou |
 | C05 Teclado aberto | and | mockado (app Mock no JVM, Robolectric) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle, app Mock) | E11 | passou |
 
@@ -87,6 +87,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-18 | `78e4834e3` | Local (JVM, Gradle) | passou | Android unit-jvm do 00 na main com os PRs 334 e 266: 1117 testes, nenhuma falha, capturas Roborazzi gravadas de novo |
 | E10 | 2026-12-18 | `b0ec0bdd7` | Local macOS: Xcode, simulador iPhone 18 Pro Max, swift test e Maestro | passou | PR titsch-guilherme/my-family-pal#355 depois de trazer a main com o PR 357; iPhone com a tela Preferências: Core 112, Família 228, Metas 92 e Treinos (sem rede) 17 testes; tela hospedada `NavigationSnapshotTests` 21 de 21; interface `NavigationUITests` 8 de 8 (abrindo Personalizar navegação por Preferências; o simulador foi apagado e reconfigurado porque, depois do reinício do Mac, não apresentava o teclado de software); jornadas do Maestro no iPhone contra dev: 00 (1 de 1) e 01 (4 de 4); capturas do 00 no iPhone refeitas e comparadas, 112 de 115 aprovadas, todas as deste PR acima de 95% |
 | E11 | 2026-12-20 | `5c1465a2f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#393; Android unit-jvm do 00: 1240 testes, nenhuma falha; testes mockados da navegação (app Mock inteiro no JVM) e capturas Roborazzi do roteiro, 118 de 118 acima de 95% |
+| E12 | 2026-12-20 | `b70badbb7` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#393 com a main de 2026-12-20: shell 135, navegação 55, família 182, metas 115, alimentos 161, receitas 36, treinos 275, ui-web 91 e teclado 16 testes; nenhuma falha |
 
 ## 3. RNF verificados junto
 
@@ -108,6 +109,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V7 | 2026-12-18 | só and: Tela `compartilhado/NavegacaoPrincipal` falta em and, ios; Componente `Chip` falta em and; Componente `NavigationRail` falta em and; Componente `ProgressBar` falta em and | C01, C02, C03, C04, C05 | — | E9 |
 | V8 | 2026-12-18 | só ios: Tela `compartilhado/NavegacaoPrincipal` falta em ios | C01, C02, C03, C04 | C05: este PR não muda o teclado nem a barra, a unidade AppRouterTests e a jornada 00/01 do Maestro no iPhone passam em E10, e o teste de interface keyboardHidesTheBar falha igual na main neste Mac depois do reinício e fica em E7 | E10 |
 | V9 | 2026-12-20 | só and: Tela `compartilhado/NavegacaoPrincipal` 716e1995→80f0209a; Componente `Chip` e8dd6477→7b4bc821 | C01, C02, C03, C04, C05 | — | E11 |
+| V10 | 2026-12-20 | só web: Tela `compartilhado/NavegacaoPrincipal` falta em ios, web; Componente `Chip` falta em ios, web | C01, C02, C03, C04, C05 | — | E12 |
 
 ## 5. Critérios retirados
 
