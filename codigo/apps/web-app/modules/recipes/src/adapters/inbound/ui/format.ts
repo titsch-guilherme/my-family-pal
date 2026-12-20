@@ -4,6 +4,7 @@ import { uiLocale } from '@mfp/web-navigation';
 import { groupsOfMeals, type MealGroup, type Meal, type Measure, type RecipeIngredient } from '../../../domain/recipe.ts';
 import { ALLERGENS, MEASURE_KINDS, NUTRIENTS, RESTRICTIONS, UNIVERSAL_MEASURES } from '../../../domain/reference-names.generated.ts';
 import { t } from './texts.ts';
+import { foodSystem, foodUnitLabel, plainMeasureBase, plainMeasureName, shownAmount } from './food-units.ts';
 
 const lang = () => uiLocale();
 
@@ -41,8 +42,8 @@ export function measureLabel(measureName: string | undefined, quantity: number):
   if (!measureName) return '';
   const many = quantity >= 2;
   const universal = UNIVERSAL_MEASURES.find((m) => m.id === measureName);
-  if (universal?.id === 'gram') return 'g';
-  if (universal?.id === 'milliliter') return 'mL';
+  const plain = plainMeasureBase(universal?.id);
+  if (plain) return foodUnitLabel(plain);
   const kind = MEASURE_KINDS.find((k) => k.id === measureName);
   const name = universal ? lower(universal[lang()]) : kind ? lower(kind[lang()]) : measureName;
   if (!many) return name;
@@ -51,20 +52,26 @@ export function measureLabel(measureName: string | undefined, quantity: number):
   return [plural(first), ...rest].join(' ');
 }
 
-/** "500 g", "1 xícara · 185 g", "0,5 colher de sopa (7,5 mL)" style line of an ingredient. */
+/** A food amount kept in g or mL, in the unit of the preferences: "185 g", or "6,5 oz" in US (RN-ALI-ALIMENTO-011). */
+export const foodAmount = (value: number, base: 'g' | 'mL', digits = 1) =>
+  `${num(shownAmount(value, base), foodSystem() === 'us' ? 1 : digits)} ${foodUnitLabel(base)}`;
+
+/** "500 g", "1 xícara · 185 g", "0,5 colher de sopa (7,5 mL)" style line of an ingredient; oz and fl oz in US. */
 export function ingredientMeta(i: Pick<RecipeIngredient, 'quantity' | 'measureName' | 'baseAmount' | 'baseUnit'>): string {
-  const unit = measureLabel(i.measureName, i.quantity);
-  const main = `${num(i.quantity, 2)} ${unit}`.trim();
-  if (unit === 'g' || unit === 'mL' || i.baseAmount === undefined) return main;
-  return `${main} · ${num(i.baseAmount, 1)} ${i.baseUnit ?? 'g'}`;
+  const plain = plainMeasureBase(i.measureName);
+  if (plain) return foodAmount(i.quantity, plain, 2);
+  const main = `${num(i.quantity, 2)} ${measureLabel(i.measureName, i.quantity)}`.trim();
+  if (i.baseAmount === undefined) return main;
+  return `${main} · ${foodAmount(i.baseAmount, i.baseUnit ?? 'g')}`;
 }
 
 /** "mililitros", "xícara (240 mL)", "garrafa (200 mL)". */
 export function measureOption(m: Measure, unit: 'g' | 'mL'): string {
   const universal = UNIVERSAL_MEASURES.find((u) => u.id === m.measureId);
-  if (m.measureId === 'gram' || m.measureId === 'milliliter') return lower(universal![lang()]);
+  const plain = plainMeasureBase(m.measureId);
+  if (plain) return plainMeasureName(plain, lower(universal![lang()]));
   const name = universal ? lower(universal[lang()]) : (m.name ?? lower(MEASURE_KINDS.find((k) => k.id === m.kind)?.[lang()] ?? m.kind));
-  return `${name} (${num(m.baseAmount, 2)} ${unit})`;
+  return `${name} (${foodAmount(m.baseAmount, unit, 2)})`;
 }
 
 /** Measures of a food for an ingredient: its own, then the universal ones of its unit (RF-ALI-RECEITA-008 C02). */

@@ -3,7 +3,7 @@
 import { Badge, Banner, BannerIcon, MacroSplit, NutritionFacts, type NutritionFactsRow } from '@mfp/ui';
 import { hasSplit, scaleMacros, type FoodDetail, type Measure } from '../../../domain/food.ts';
 import { DIETS, RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
-import { allergenName, amount, restrictionName, grams, lower, measureName, nutrientName, nutrientParent, nutrientUnit, num, percent, unitOf } from './format.ts';
+import { allergenName, amount, basis, restrictionName, grams, lower, measureName, nutrientName, nutrientParent, nutrientUnit, num, percent, unitOf } from './format.ts';
 import { WARNING_PATH } from './icons.tsx';
 import { t } from './texts.ts';
 
@@ -64,7 +64,7 @@ export function CaloriePanel({ food, measure }: { readonly food: FoodDetail; rea
 export function FactsPanel({ food, note }: { readonly food: FoodDetail; readonly note?: string | undefined }) {
   return (
     <section className="mfp-nutri-panel" aria-labelledby="food-facts">
-      <h2 id="food-facts">{t.nutrition.factsPer(amount(100, unitOf(food)))}</h2>
+      <h2 id="food-facts">{t.nutrition.factsPer(basis(unitOf(food)))}</h2>
       <NutritionFacts rows={factsRows(food)} />
       {note ? <p className="mfp-nutri-note">{note}</p> : null}
     </section>

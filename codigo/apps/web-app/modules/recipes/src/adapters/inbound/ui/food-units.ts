@@ -1,0 +1,50 @@
+// Unit of the food amounts on the food screens (RN-ALI-ALIMENTO-011): the preference of whoever uses the app, else the
+// default of the app language (RN-IDF-MEMBRO-018). The service keeps grams and millilitres; the screen converts on the
+// way out and on the way in. Nutrients (g, mg, kcal) keep their units.
+
+import { useSyncExternalStore } from 'react';
+import { effectiveUnits, getMemberPreferences, shownFood, storedFood, subscribeMemberPreferences, uiLocale, type FoodBase } from '@mfp/web-navigation';
+
+import { t } from './texts.ts';
+
+export type { FoodBase };
+
+const choice = () => getMemberPreferences().preferences.units?.value ?? null;
+
+/** "metric" or "us": the account's choice, else the default of the language (pt-BR metric, en-US us). */
+export const foodSystem = () => effectiveUnits(choice(), uiLocale()).food;
+
+/** "g", "mL", "oz" or "fl oz". */
+export const foodUnitLabel = (base: FoodBase) => (foodSystem() === 'us' ? (base === 'mL' ? t.nutrition.unitFlOz : t.nutrition.unitOz) : base);
+
+/** Name of the plain measure in a list of measures, in the unit of the preferences: "gramas" or "onças". */
+export const plainMeasureName = (base: FoodBase, metricName: string) =>
+  foodSystem() === 'us' ? (base === 'mL' ? t.nutrition.fluidOunces : t.nutrition.ounces) : metricName;
+
+/** The quantity of a measure as typed on the screen: in oz or fl oz for the plain measures in US, else as kept. */
+export const typedQuantity = (stored: number, measureId: string | undefined) => {
+  const base = plainMeasureBase(measureId);
+  return base ? shownAmount(stored, base) : stored;
+};
+
+/** The quantity typed for a measure, as kept: back to g or mL for the plain measures. */
+export const storedQuantity = (typed: number, measureId: string | undefined) => {
+  const base = plainMeasureBase(measureId);
+  return base ? storedAmount(typed, base) : typed;
+};
+
+/** A food amount kept in g or mL, as the screen shows it (one decimal in oz and fl oz, DEC-647). */
+export const shownAmount = (value: number, base: FoodBase) => shownFood(value, foodSystem(), base);
+
+/** A food amount typed on the screen, as kept in g or mL. */
+export const storedAmount = (typed: number, base: FoodBase) => storedFood(typed, foodSystem(), base);
+
+/** The base of the measures that are a plain amount: "gram" → g, "milliliter" → mL. */
+export const plainMeasureBase = (measureId: string | undefined): FoodBase | null =>
+  measureId === 'gram' ? 'g' : measureId === 'milliliter' ? 'mL' : null;
+
+/** Re-renders the screen when the units change (another tab, or the preference read after the screen opened). */
+export function useFoodUnits(): 'metric' | 'us' {
+  useSyncExternalStore(subscribeMemberPreferences, choice, choice);
+  return foodSystem();
+}
