@@ -597,7 +597,7 @@ private fun QuickCaloriesSheet(busy: Boolean, error: ActionError?, onLog: (LogIt
 
 /** The barcode reader (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002, -008): camera, typed code and code not found. */
 @Composable
-private fun ScanContent(scan: Scan, busy: Boolean, error: ActionError?, vm: AddFoodViewModel, onCreateWithCode: (String) -> Unit) {
+internal fun ScanContent(scan: Scan, busy: Boolean, error: ActionError?, vm: BarcodeScanner, onCreateWithCode: (String) -> Unit) {
     when (scan) {
         Scan.Camera -> CameraReader(vm)
         is Scan.Typing -> MfpField(
@@ -626,7 +626,7 @@ private fun ScanContent(scan: Scan, busy: Boolean, error: ActionError?, vm: AddF
 
 /** The camera with the frame, or why it is not there: the explanation before the system asks, or access denied. */
 @Composable
-private fun CameraReader(vm: AddFoodViewModel) {
+private fun CameraReader(vm: BarcodeScanner) {
     val reader = LocalBarcodeReader.current
     val permission = reader.permission()
     val typeCode = @Composable { style: MfpButtonStyle ->

@@ -81,6 +81,14 @@ data class Chosen(
 
 /** The barcode reader inside "Adicionar alimento" (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002, -008; prototype states
  * `leitor`, `digitarCodigo` and `naoEncontrado`). */
+/** What the reader's screens do, shared by "Adicionar alimento" and the food list's "Ler código de barras". */
+interface BarcodeScanner {
+    fun scanned(raw: String, format: BarcodeFormat)
+    fun typeCode()
+    fun setCode(text: String)
+    fun closeScanner()
+}
+
 sealed interface Scan {
     /** The camera (or, without access, the explanation and the alternatives). */
     data object Camera : Scan
@@ -96,7 +104,7 @@ sealed interface Scan {
 
 /** RF-ALI-DIARIO-003, -004, -005, -007, -009, -011 C01, -014 C05, -017. */
 @HiltViewModel
-class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
+class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes), BarcodeScanner {
     enum class Tab { Recent, Favorites, Chosen }
 
     data class Search(val foods: List<FoodSummary>, val recipes: List<RecipeHit>)
@@ -166,14 +174,14 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         update { it.copy(scan = Scan.Camera) }
     }
 
-    fun typeCode() {
+    override fun typeCode() {
         clearError()
         update { it.copy(scan = Scan.Typing()) }
     }
 
-    fun setCode(text: String) = update { it.copy(scan = Scan.Typing(text, (it.scan as? Scan.Typing)?.tried == true)) }
+    override fun setCode(text: String) = update { it.copy(scan = Scan.Typing(text, (it.scan as? Scan.Typing)?.tried == true)) }
 
-    fun closeScanner() {
+    override fun closeScanner() {
         clearError()
         update { it.copy(scan = null) }
     }
@@ -186,7 +194,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     }
 
     /** A code read by the camera; misreads (check digit) are ignored and the camera keeps reading. */
-    fun scanned(raw: String, format: BarcodeFormat) {
+    override fun scanned(raw: String, format: BarcodeFormat) {
         if (current()?.scan != Scan.Camera || busy.value) return
         Barcodes.scanned(raw, format)?.let { lookup(it) }
     }

@@ -54,6 +54,7 @@ fun FoodsRoute(viewModel: FoodsListViewModel = hiltViewModel()) {
         onCategory = viewModel::setCategory,
         onOpen = { navigator.navigate(MfpRoute.FoodDetail(it)) },
         onCreate = { navigator.navigate(MfpRoute.FoodCreate) },
+        onBarcode = { navigator.navigate(MfpRoute.FoodBarcode) },
         onMore = viewModel::loadMore,
         onRetry = viewModel::retry,
     )
@@ -67,6 +68,7 @@ internal fun FoodsScreen(
     onCategory: (String) -> Unit,
     onOpen: (String) -> Unit,
     onCreate: () -> Unit,
+    onBarcode: () -> Unit = {},
     onMore: () -> Unit,
     onRetry: () -> Unit,
 ) {
@@ -86,7 +88,7 @@ internal fun FoodsScreen(
         when (state) {
             Load.Loading -> FoodsLoading()
             is Load.Failed -> FoodsLoadError(onRetry)
-            is Load.Ready -> ListBody(state.value, onText, onCategory, onOpen, onCreate, onMore, onRetry)
+            is Load.Ready -> ListBody(state.value, onText, onCategory, onOpen, onCreate, onBarcode, onMore, onRetry)
         }
     }
 }
@@ -98,12 +100,17 @@ private fun ListBody(
     onCategory: (String) -> Unit,
     onOpen: (String) -> Unit,
     onCreate: () -> Unit,
+    onBarcode: () -> Unit,
     onMore: () -> Unit,
     onRetry: () -> Unit,
 ) {
     val placeholder = stringResource(R.string.foods_search_placeholder)
     MfpField(label = placeholder, value = s.text, onValueChange = onText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
     if (!s.emptyFamily) {
+        // RF-ALI-ALIMENTO-002: the reader from the list (prototype Alimentos; the web's `mfp-nutri-chips`).
+        FlowRow(Modifier.fillMaxWidth().chipRows()) {
+            MfpFilterChip(stringResource(R.string.add_food_scan_title), selected = false, onClick = onBarcode, icon = FoodIcons.Barcode)
+        }
         val label = stringResource(R.string.foods_category)
         FlowRow(
             Modifier.fillMaxWidth().chipRows().semantics { contentDescription = label }.selectableGroup(),
@@ -125,7 +132,11 @@ private fun ListBody(
                     body = stringResource(R.string.foods_empty_family_body),
                     icon = FoodIcons.Leaf,
                     module = MfpModule.Alimentacao,
-                    actions = create?.let { { it() } },
+                    // Prototype Alimentos `vazioFamilia`: the barcode reader is the empty state's second action, not a chip.
+                    actions = {
+                        create?.invoke()
+                        MfpButton(stringResource(R.string.add_food_scan_title), onBarcode, style = MfpButtonStyle.Outline)
+                    },
                 )
                 items.isEmpty() -> MfpEmptyState(
                     title = if (s.searching) stringResource(R.string.add_food_nothing_found, s.text.trim()) else stringResource(R.string.foods_empty),

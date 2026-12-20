@@ -22,6 +22,8 @@ import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FamilyFoodViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodAllergensRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodBarcodeRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodBarcodeViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodDetailRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodDetailViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodFormRoute
@@ -141,6 +143,7 @@ class FoodsScreens(
     }
 
     fun list() = FoodsListViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodsRoute(vm) } }
+    fun barcode() = FoodBarcodeViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodBarcodeRoute(vm) } }
     fun detail(id: String) = FoodDetailViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodDetailRoute(id, vm) } }
     fun form(id: String? = null, barcode: String? = null) = FoodFormViewModel(world.useCases, world.changes).also { vm -> show { FoodFormRoute(id, vm, barcode) } }
     fun measures(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMeasuresRoute(id, vm) } }
