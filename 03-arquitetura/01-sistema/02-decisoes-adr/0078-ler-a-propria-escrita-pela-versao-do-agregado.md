@@ -1,9 +1,9 @@
 ---
 id: ADR-0078
 status: aprovado
-deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao (RF-APP-DADOS-006, RN-APP-DADOS-008), ADR-0042, ADR-0049, ADR-0018, DEC-371, DEC-372, DEC-384, DEC-527, "PQ-343"]
+deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao (RF-APP-DADOS-006, RN-APP-DADOS-008), ADR-0042, ADR-0049, ADR-0018, DEC-371, DEC-372, DEC-384, DEC-527, DEC-801, "PQ-343"]
 afeta: [servico-identidade-familia, codigo/contratos, codigo/pacotes/service-kit, codigo/pacotes/web-networking, app-android, app-ios, web-app]
-atualizado: 2026-12-16
+atualizado: 2026-12-19
 aprovado_em: 2026-12-16   # revisão holística (00-compartilhado)
 ---
 
@@ -27,9 +27,9 @@ aprovado_em: 2026-12-16   # revisão holística (00-compartilhado)
 7. **Medição:** o serviço conta as respostas `projection-behind` por consulta.
 8. **Ordem:** família primeiro, serviço antes dos apps e web antes de Android e iOS. Alimentação e saúde só depois, cada uma com decisão própria.
 
-## Condição para implementar
+## Quando implementar
 
-A implementação **não começa** com a aprovação deste ADR. Antes, as jornadas E2E medem o atraso entre comando aceito e projeção com a cota normal. Proposta de critério: implementar se o percentil 95 passar de 1 s em algum comando de família, ou se alguma jornada mostrar dado antigo depois de salvar. Abaixo disso, o recuo por tempo fica, e este ADR é revisto.
+Agora, sem esperar outra medida (`DEC-801`, `PQ-343` fechada em 2026-12-19). Em 2026-12-16, com a cota normal, o atraso de identidade e família ficou em p50 0,63 s, p95 0,96 s e máximo 2,2 s: o recuo por tempo espera mais que isso em boa parte dos casos e não distingue o 404 de uma conta nova do 404 de verdade. O responsável escolheu a opção que mostra o dado novo assim que fica pronto. Entra em PRs por capacidade, na ordem do item 8: o serviço de identidade e família com o contrato comum, depois o web, o Android e o iPhone.
 
 ## Alternativas
 
