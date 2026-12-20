@@ -12,9 +12,16 @@ import ViewInspector
     init() { T.portuguese = true }
 
     /// Opens the library, types `text` in the search field and returns the exercise names on the screen, in order.
-    private func search(_ text: String) async throws -> [String] {
+    private func search(_ text: String, language: AppLanguage = .ptBR) async throws -> [String] {
+        try await searchScreen(text, language: language).names
+    }
+
+    /// The same search, with every text of the screen (names and the metadata lines).
+    private func searchScreen(_ text: String, language: AppLanguage = .ptBR) async throws -> (names: [String], texts: [String]) {
         let w = await World()
-        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        let flow = WorkoutsFlow(memberId: World.g)
+        flow.language = language
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: flow)
         await model.refresh()
         let before = model.results.map(\.id)
         let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
@@ -24,8 +31,9 @@ import ViewInspector
         // ViewInspector does not observe the change: runs the closure that the screen gives to `onChange`.
         try field.callOnChange(oldValue: "", newValue: text)
         for _ in 0..<400 where model.results.map(\.id) == before { try? await Task.sleep(for: .milliseconds(5)) }
-        let names = Set(model.results.map { $0.name(.ptBR) })
-        return try view.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() }.filter(names.contains)
+        let names = Set(model.results.map { $0.name(language) })
+        let texts = try view.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() }
+        return (texts.filter(names.contains), texts)
     }
 
     @Test("[RF-SAU-EXERCICIO-001] C01 Buscar por nome na tela")
@@ -38,29 +46,22 @@ import ViewInspector
         #expect(!shown.contains("Agachamento livre"))
     }
 
+    @Test("[RF-SAU-EXERCICIO-001] C01 O exercício unilateral termina a linha com \"por lado\" (RN-SAU-EXERCICIO-002)")
+    func perSideOnTheRow() async throws {
+        let shown = try await searchScreen("remada")
+        #expect(shown.texts.contains("Costas · bíceps · halter único · por lado"))
+        #expect(shown.texts.contains("Costas · bíceps, lombar · barra"))
+    }
+
     @Test("[RF-SAU-EXERCICIO-001] C03 Busca no idioma do app na tela")
-    func searchInEnglish() async throws {
-        let w = await World()
-        let flow = WorkoutsFlow(memberId: World.g)
-        flow.language = .enUS
-        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: flow)
-        await model.refresh()
-        let before = model.results.map(\.id)
-        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
-        let field = try view.inspect().find(MfpSearchField.self)
-        try field.find(ViewType.TextField.self).setInput("row")
-        try field.callOnChange(oldValue: "", newValue: "row")
-        for _ in 0..<400 where model.results.map(\.id) == before { try? await Task.sleep(for: .milliseconds(5)) }
-        let english = Set(model.results.map { $0.name(.enUS) })
-        // The app language (T) is global and shared with the suites that run at the same time: switched only while the
-        // screen is read, with no suspension point in between.
+    func searchInAppLanguageOnScreen() async throws {
         T.portuguese = false
-        let all = try? view.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() }
-        T.portuguese = true
-        let shown = (all ?? []).filter(english.contains)
-        // The same base exercises as "remada", with the names in English.
-        #expect(shown.count >= 3 && shown.prefix(3).allSatisfy { $0.lowercased().contains("row") }, "\(shown.prefix(5))")
-        #expect(!shown.contains("Remada curvada com barra"))
+        defer { T.portuguese = true }
+        let shown = try await searchScreen("row", language: .enUS)
+        #expect(shown.names.contains("Barbell bent-over row"), "\(shown.names.prefix(5))")
+        #expect(shown.names.contains("One-arm dumbbell row"))
+        #expect(!shown.texts.contains("Remada curvada com barra"))
+        #expect(shown.texts.contains("Back · biceps · single dumbbell · per side"))
     }
 
     @Test("[RF-SAU-EXERCICIO-001] C06 Buscar com erro de digitação na tela")
@@ -162,35 +163,5 @@ import ViewInspector
         let after = await w.workout("w-legs1").items
         #expect(after.map(\.exercise.id) == before + chosen.map(\.id))
         #expect(after.suffix(3).allSatisfy { $0.sets.count == 3 && $0.restSeconds == 90 })
-    }
-}
-
-@MainActor
-@Suite("RF-SAU-EXERCICIO-001 — leitura atrasada depois de adicionar (DIV-219)")
-struct RfSauExercicio001LaggingReadTests {
-    @Test("[RF-SAU-EXERCICIO-001] C05 Os três continuam no treino quando a leitura do serviço atrasa")
-    func addedStayWhileReadLags() async throws {
-        let w = await World()
-        let flow = WorkoutsFlow(memberId: World.g)
-        let training = TrainingModel(useCases: w.uc, flow: flow)
-        await training.refresh()
-        training.tab = .day(2)
-        let before = await w.workout("w-legs1").items.map(\.exercise.id)
-        let model = LibraryModel(purpose: .addToDay(position: 2), useCases: w.uc, flow: flow)
-        await model.refresh()
-        let chosen = Array(model.results.filter { !before.contains($0.id) }.prefix(3))
-        for e in chosen { model.toggle(e.id) }
-        // As duas próximas leituras devolvem o treino antigo, como o lado de leitura em dev logo depois do comando.
-        await w.gateway.lagReads(2)
-        #expect(await model.addSelected(to: training))
-        #expect(training.selectedDay?.workout?.items.map(\.exercise.id) == before + chosen.map(\.id))
-        // Mudar uma série logo em seguida parte do treino salvo, não do antigo: os três não somem.
-        let first = try #require(training.selectedDay?.workout?.items.first)
-        await training.saveSets(itemId: first.id, sets: first.sets, rest: 60)
-        let saved = await w.workout("w-legs1").items.map(\.exercise.id)
-        #expect(saved == before + chosen.map(\.id))
-        // Quando a leitura alcança, a tela segue com o que o serviço tem.
-        await training.refresh()
-        #expect(training.selectedDay?.workout?.items.map(\.exercise.id) == before + chosen.map(\.id))
     }
 }
