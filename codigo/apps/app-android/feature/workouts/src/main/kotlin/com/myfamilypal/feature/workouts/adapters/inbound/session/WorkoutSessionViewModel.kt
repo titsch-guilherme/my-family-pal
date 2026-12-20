@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.workouts.adapters.inbound.session
 
+import com.myfamilypal.feature.workouts.adapters.inbound.shownLoad
+import com.myfamilypal.feature.workouts.adapters.inbound.storedLoad
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
@@ -269,7 +271,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     }
 
     private fun suggestion(u: SessionScreenUi): LoadSuggestion? =
-        if (u.preview) null else sessions.loadSuggestion(u.session, u.session.current, u.context.member.dependent)
+        if (u.preview) null else sessions.loadSuggestion(u.session, u.session.current, u.context.member.dependent, com.myfamilypal.core.navigation.UnitsInUse.current.trainingLoad == com.myfamilypal.core.navigation.UnitChoice.Mass.Lb)
 
     private fun edit(change: (SessionScreenUi) -> SessionScreenUi) = _state.update { s -> if (s is SessionLoad.Ready) SessionLoad.Ready(change(s.ui)) else s }
 
@@ -601,10 +603,13 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     companion object {
         const val TICK_MS = 1000L
 
-        /** Two decimals, as plates and dumbbells in pounds need (RF-SAU-EXECUCAO-002 C11). */
-        fun parse(text: String): Double? = text.replace(',', '.').toDoubleOrNull()?.let { Math.round(it * 100) / 100.0 }
+        /**
+         * A load typed in the unit of whoever uses the app, kept in kg with two decimals (RF-SAU-EXECUCAO-002 C11,
+         * RN-SAU-EXECUCAO-016): 135 (lb) → 61,23.
+         */
+        fun parse(text: String): Double? = text.replace(',', '.').toDoubleOrNull()?.let { storedLoad(it) }
 
-        /** 14, 12.5 (the field text; the screen shows it in the app locale). */
-        fun plain(v: Double): String = if (v % 1.0 == 0.0) v.toLong().toString() else v.toString()
+        /** 14, 12.5, or 135 for 61,23 kg in lb (the field text; the screen shows it in the app locale). */
+        fun plain(kg: Double): String = shownLoad(kg).let { v -> if (v % 1.0 == 0.0) v.toLong().toString() else v.toString() }
     }
 }

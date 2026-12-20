@@ -1385,6 +1385,33 @@
    "como_chegar": "Cardapio, estado `vazio` do protótipo: Semana sem cardápio"
   },
   {
+   "id": "cardapio-guia",
+   "tela": "Cardapio",
+   "estado": "guia",
+   "rfs": [
+    "RF-ALI-CARDAPIO-013"
+   ],
+   "criterios": [
+    "RF-ALI-CARDAPIO-013:C01"
+   ],
+   "descricao": "Guia de primeiro uso do cardápio",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu?persona=guia",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `guia` do protótipo: família que nunca teve cardápio (`?persona=guia` no web)"
+  },
+  {
    "id": "cardapio-gerar",
    "tela": "Cardapio",
    "estado": "gerar",
@@ -2100,6 +2127,106 @@
    "como_chegar": "Diario, estado `removido` do protótipo: Registro removido, com Desfazer"
   },
   {
+   "id": "diario-registrar-planejado",
+   "tela": "Diario",
+   "estado": "registrarPlanejado",
+   "rfs": [
+    "RF-ALI-DIARIO-006"
+   ],
+   "criterios": [
+    "C01",
+    "C02"
+   ],
+   "descricao": "Comi o planejado: folha Registrar jantar com os itens do cardápio",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary",
+    "passos": [
+     {
+      "clicar": "Comi o planejado"
+     },
+     {
+      "pausa": 800
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `registrarPlanejado` do protótipo: folha Registrar jantar com os itens do cardápio"
+  },
+  {
+   "id": "diario-trocar-item",
+   "tela": "Diario",
+   "estado": "trocarItem",
+   "rfs": [
+    "RF-ALI-DIARIO-006"
+   ],
+   "criterios": [
+    "C05"
+   ],
+   "descricao": "Trocar um item: arroz no lugar da omelete, com a quantidade que mantém as calorias",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "diary",
+    "passos": [
+     {
+      "clicar": "Comi o planejado"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "clicar": "Trocar Omelete de legumes"
+     },
+     {
+      "pausa": 300
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "arroz"
+      }
+     },
+     {
+      "pausa": 1200
+     },
+     {
+      "clicar": {
+       "texto": "Arroz branco cozido"
+      }
+     },
+     {
+      "pausa": 1000
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Diario, estado `trocarItem` do protótipo: troca de um item com a quantidade que mantém as calorias"
+  },
+  {
    "id": "diario-comi-planejado",
    "tela": "Diario",
    "estado": "comiPlanejado",
@@ -2120,6 +2247,12 @@
     "passos": [
      {
       "clicar": "Comi o planejado"
+     },
+     {
+      "pausa": 500
+     },
+     {
+      "clicar": "Registrar tudo"
      },
      {
       "pausa": 800

@@ -3,7 +3,7 @@ id: CAP-ALI-RECEITA
 status: aprovado   # aprovado na r03 (2026-12-13)
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
-atualizado: 2026-12-13
+atualizado: 2026-12-19
 ---
 
 # catalogo-de-receitas
@@ -28,6 +28,8 @@ Administrador e membro adulto (criam, editam, excluem), dependente com conta vin
 | RF-ALI-RECEITA-006 | Macros calculados da receita | pedido (iteração 1), protótipo `Receitas` | aprovado |
 | RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | referência Lifesum ("0.5 tablespoon (15 ml)"); (decidido em 2026-12-12, ALI-P-28) | aprovado |
 | RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | referência Lifesum ("Meal content (per serving)", "Nutritional information (per serving)"); (decidido em 2026-12-12, ALI-P-27) | aprovado |
+| RF-ALI-RECEITA-010 | Ver as receitas do app e adicionar à família | feedback CAR-04 (`BL-ALI-CARGA-02`, DEC-521) | aprovado |
+| RF-ALI-RECEITA-011 | Gerar o catálogo base de receitas e aplicá-lo no deploy | feedback CAR-04 (`BL-ALI-CARGA-02`, DEC-521, ADR-0074) | aprovado |
 
 ## Backlog
 

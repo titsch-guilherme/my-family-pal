@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-MEMBRO-012-web-app
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread de configuração do 01
 rf: RF-IDF-MEMBRO-012
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: 77c62cf79f76596d
-atualizado: 2026-12-18
+base: 629dca32f804a047
+atualizado: 2026-12-19
 ---
 
 # RF-IDF-MEMBRO-012 · web-app — Unidades de medida do usuário (modos simples e granular)
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-17-r28 (2026-12-18) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r30 (2026-12-19) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | PerfilAdulto, Preferencias |
 | Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
@@ -168,6 +168,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
 - **DEC-745** (2026-12-18): **Meta sugerida: o caso "Meta manual" do web fica para o PR do web.** Estende a DEC-070 só ao caso `RF-ALI-MACRO-012` C02 no `web-app`: o PR do serviço muda os contratos da meta sugerida, o portão conta o web como afetado e cobraria a captura do caso, que chega no PR do web (branch `claude/meta-sugerida-web-u09xzi`,…
 - **DEC-761** (2026-12-18): **As telas do 01 aprovadas na r27 e na r28 valem nos protótipos de outros módulos que as repetem.** São três pontos. "Personalizar navegação" fica dentro de Preferências (protótipo `Preferencias`, IDF-P-25), e não no fim do próprio perfil. O perfil de outro adulto leva as ações destrutivas para a zona de perigo (`Pe…
+- **DEC-901** (2026-12-20): **ADR-0078 nos apps: a saúde começa pelo fim do treino, a alimentação pelo diário.** Na saúde, web, Android e iPhone trocam primeiro a janela de 30 s do fim do treino (sessão salva ou descartada, treino em andamento, treino e plano atualizados) pela leitura até a versão; as outras telas da saúde passam depois, uma d…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -177,7 +178,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 |---|---|
 | `RN-IDF-MEMBRO-017` | **Grupos de unidades** (o que a preferência controla): **Peso corporal** (kg ou lb), **Medidas do corpo** (cm ou in; inclui altura, em ft e in no imperial), **Carga dos treinos** (kg ou lb) e **Alimentos** (g e ml, ou oz e fl oz). Energia fica sempre em kcal; dobras cutâneas ficam sempre em mm. |
 | `RN-IDF-MEMBRO-018` | **Modos**: **simples**, com dois sistemas, "Imperial (EUA)" (lb, in, lb, oz) e "Internacional" (kg, cm, kg, g); e **granular**, com uma unidade por grupo. O padrão de quem nunca escolheu segue o idioma do app: Imperial em en-US e Internacional em pt-BR (PQ-206). Escolher um sistema simples sobrescreve os quatro grupos. A preferência é da conta (ADR-0082, campo `units`, `null` = padrão do idioma) e vale em todos os aparelhos; vale para tudo o que a pessoa vê e registra, inclusive os dados de outros membros. |
-| `RN-IDF-MEMBRO-019` | **Conversão só na apresentação** (`RNF-I18N-008`): os serviços guardam e trafegam só em SI (kg, cm, g, ml, kcal); os apps convertem ao mostrar e ao receber. Valores convertidos para SI guardam duas casas decimais (carga: `EXE-10`, `DEC-525`), e a tela mostra até duas casas, sem zeros à direita. Fatores: 1 lb = 0,45359237 kg; 1 in = 2,54 cm; 1 oz = 28,349523125 g; 1 fl oz = 29,5735295625 ml. |
+| `RN-IDF-MEMBRO-019` | **Conversão só na apresentação** (`RNF-I18N-008`): os serviços guardam e trafegam só em SI (kg, cm, g, ml, kcal); os apps convertem ao mostrar e ao receber. Valores convertidos para SI guardam duas casas decimais (carga: `EXE-10`, `DEC-525`). A tela mostra até duas casas em kg, cm, g e ml, e até **uma** em lb, in, oz e fl oz, sem zeros à direita: assim o valor digitado volta igual (DEC-647). Fatores: 1 lb = 0,45359237 kg; 1 in = 2,54 cm; 1 oz = 28,349523125 g; 1 fl oz = 29,5735295625 ml. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio/README.md).
 
@@ -217,14 +218,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Ida e volta sem perda` | `94d5ca9b3fcea32e` |
 | Cenário | `Modo granular` | `3a16bdaa22fac574` |
 | Cenário | `Modo simples` | `ce3fc2faf959c60e` |
-| Cenário | `Mudar a unidade não muda o valor guardado` | `950cab370e853361` |
+| Cenário | `Mudar a unidade não muda o valor guardado` | `160798b7f24a3211` |
 | Cenário | `Padrão segue o idioma` | `c1d5d41e6e7ffbbb` |
 | Cenário | `Unidade vale para os dados de outros membros` | `4059886f80214748` |
 | RN | `RN-IDF-MEMBRO-017` | `dfe5db9bc64db617` |
 | RN | `RN-IDF-MEMBRO-018` | `73b1eb3e62d71374` |
-| RN | `RN-IDF-MEMBRO-019` | `4acaa53a93073653` |
+| RN | `RN-IDF-MEMBRO-019` | `6c0915f9aadde042` |
 | Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `0064ea24c3086f5b` |
-| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `9ec3e07a675f8509` |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `630002507b628ee0` |
 | Tela | `identidade-e-familia/PerfilAdulto` | `b56b3a4305d54ac9` |
 | Tela | `identidade-e-familia/Preferencias` | `13acab7c0159a51c` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -255,3 +256,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | criada | gerada a partir do RF aprovado |
 | 2026-12-18 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (90f17324→0064ea24); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (8326bd9e→9ec3e07a) |
 | 2026-12-18 | status a fazer → implementada | thread de configuração do 01 |
+| 2026-12-19 | base alterada; status implementada → a atualizar | Cenário `Mudar a unidade não muda o valor guardado` (950cab37→160798b7); RN `RN-IDF-MEMBRO-019` (4acaa53a→6c0915f9) |
+| 2026-12-19 | base alterada | Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (9ec3e07a→63000250) |

@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "c18567bf4",
-  "gerado_em": "2026-12-17T21:18:48",
+  "sha": "2124ba3ed",
+  "gerado_em": "2026-12-20T06:40:37",
   "tamanhos": [
     "compact",
     "medium",
@@ -29,8 +29,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 91,
-        "dado": 11,
+        "catalogo": 92,
+        "dado": 10,
         "fora": 0
       },
       "bloqueios": 0
@@ -38,33 +38,74 @@
     "BibliotecaExercicios": {
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "etapa": "3-aprovado",
-      "hash": "414378ebd820d591",
+      "hash": "d45cbf7affcd186f",
       "estados": [
         "lista",
         "ingles",
         "filtro",
+        "filtros",
         "trocar",
         "vazio",
         "criar",
         "detalhe",
+        "detalheVideo",
+        "adicionarVideo",
+        "videoInvalido",
         "historico",
         "historicoMembro"
       ],
-      "renderizacoes": 36,
+      "renderizacoes": 52,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [],
+      "textos_fora": [
+        {
+          "texto": "Início",
+          "estado": "ingles"
+        },
+        {
+          "texto": "Alimentação",
+          "estado": "ingles"
+        },
+        {
+          "texto": "Saúde",
+          "estado": "ingles"
+        },
+        {
+          "texto": "Assistente",
+          "estado": "ingles"
+        },
+        {
+          "texto": "Família",
+          "estado": "ingles"
+        },
+        {
+          "texto": "Filters",
+          "estado": "ingles"
+        },
+        {
+          "texto": "Filtros",
+          "estado": "lista"
+        },
+        {
+          "texto": "Limpar",
+          "estado": "filtros"
+        },
+        {
+          "texto": "https://youtu.be/…",
+          "estado": "adicionarVideo"
+        }
+      ],
       "textos": {
-        "catalogo": 252,
-        "dado": 16,
-        "fora": 0
+        "catalogo": 267,
+        "dado": 10,
+        "fora": 9
       },
       "bloqueios": 0
     },
     "ExecucaoTreino": {
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
       "etapa": "3-aprovado",
-      "hash": "da6f8faae4d3bf53",
+      "hash": "1f3f9a955f99efe2",
       "estados": [
         "serie",
         "permissao",
@@ -94,7 +135,7 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 211,
+        "catalogo": 213,
         "dado": 1,
         "fora": 0
       },
@@ -103,7 +144,7 @@
     "Objetivos": {
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/Objetivos.dc.html",
       "etapa": "3-aprovado",
-      "hash": "9cd97a54d2c48186",
+      "hash": "de2b06046e7f60ff",
       "estados": [
         "lista",
         "vazio",
@@ -119,16 +160,27 @@
         "excluir",
         "excluirSimples",
         "dependente",
-        "avisoDependente"
+        "avisoDependente",
+        "outroAdulto",
+        "dependenteProprio",
+        "treinoEmAndamento",
+        "treinoDescanso",
+        "treinoPausado",
+        "treinoDoTheo"
       ],
-      "renderizacoes": 60,
+      "renderizacoes": 84,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [],
+      "textos_fora": [
+        {
+          "texto": "Pausado",
+          "estado": "treinoPausado"
+        }
+      ],
       "textos": {
-        "catalogo": 120,
+        "catalogo": 132,
         "dado": 6,
-        "fora": 0
+        "fora": 1
       },
       "bloqueios": 0
     },
@@ -193,7 +245,7 @@
     "TreinosPlano": {
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html",
       "etapa": "3-aprovado",
-      "hash": "1d272b3235784947",
+      "hash": "9c96232036b594bf",
       "estados": [
         "visaoGeral",
         "dia",
@@ -213,24 +265,41 @@
         "excluirTreino",
         "planoSemanal",
         "criarPlano",
-        "copiarDe"
+        "copiarDe",
+        "novoTreino",
+        "novoTreinoSemanal",
+        "registrarFeito",
+        "registrado",
+        "tirarDoPlano",
+        "acoesPlano",
+        "planos",
+        "arquivarPlano",
+        "semPlano",
+        "escolherPlano",
+        "escolherPlanoOutro",
+        "excluirPlano"
       ],
-      "renderizacoes": 76,
+      "renderizacoes": 124,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [],
+      "textos_fora": [
+        {
+          "texto": "Hora",
+          "estado": "registrarFeito"
+        }
+      ],
       "textos": {
-        "catalogo": 208,
+        "catalogo": 278,
         "dado": 14,
-        "fora": 0
+        "fora": 1
       },
       "bloqueios": 0
     }
   },
   "resumo": {
     "telas": 7,
-    "estados": 98,
-    "renderizacoes": 392,
+    "estados": 120,
+    "renderizacoes": 480,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -241,9 +310,9 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 1179,
-      "dado": 56,
-      "fora": 0
+      "catalogo": 1279,
+      "dado": 49,
+      "fora": 11
     }
   }
 }

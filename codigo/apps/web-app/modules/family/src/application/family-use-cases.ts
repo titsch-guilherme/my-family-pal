@@ -68,6 +68,8 @@ export function createFamilyUseCases(gateway: FamilyGateway) {
     switchFamilyAndAccept: (token: string) => gateway.acceptInvite(token, { leaveCurrentFamily: true }),
     /** RF-IDF-AUTH-010 */
     deleteAccount: () => gateway.deleteUserAccount(),
+    /** Commands of this session that answered with versions (ADR-0078): the reads after them wait for the projection. */
+    versionedCommands: (): number => gateway.versionedCommands?.() ?? 0,
   };
 }
 

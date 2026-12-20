@@ -160,6 +160,8 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
 
     /** Saved or discarded in this visit: the answer of a change still on its way must not bring it back to the screen. */
     hasEnded: (s: ActiveSession): boolean => ended.has(s.sessionId),
+    /** Commands answered with `versions` so far (ADR-0078, DEC-900); 0 with a gateway that has none. */
+    versionedCommands: (): number => session.versionedCommands?.() ?? 0,
 
     /**
      * Whether "Usar as cargas de hoje como alvo" has something to take (RN-SAU-EXECUCAO-006): a load done today that is
@@ -194,13 +196,13 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
      *   or without load.
      * - `best`: the marks a set has to beat to be a record (RF-SAU-EXERCICIO-006).
      */
-    async lastTime(member: Member, ex: SessionExercise, call?: Call): Promise<LastTime> {
+    async lastTime(member: Member, ex: SessionExercise, call?: Call, unit: 'kg' | 'lb' = 'kg'): Promise<LastTime> {
       try {
         const history = await session.exerciseHistory(member.memberId, ex.exerciseId, call);
         return {
           note: lastNoteOf(history),
           best: previousBest(history),
-          suggestion: member.kind === 'dependent' || !weighted(ex) ? null : suggestLoad(history, ex.sets.map((x) => x.reps), ex.equipment),
+          suggestion: member.kind === 'dependent' || !weighted(ex) ? null : suggestLoad(history, ex.sets.map((x) => x.reps), ex.equipment, unit),
         };
       } catch {
         return { note: null, best: null, suggestion: null };

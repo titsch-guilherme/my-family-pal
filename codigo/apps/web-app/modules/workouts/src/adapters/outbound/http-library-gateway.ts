@@ -1,14 +1,14 @@
 // HTTP adapter of LibraryGateway: servico-saude (codigo/contratos/health) over @mfp/web-networking — QRY-SearchExercises,
 // QRY-GetExercise, QRY-GetExerciseHistory, QRY-ListPersonalRecords, QRY-ListWorkouts, QRY-GetWorkout,
-// QRY-GetWorkoutPlan and the commands of exercises, workouts and plans. New ids come back in `aggregateId`.
+// QRY-GetWorkoutPlan, QRY-ListWorkoutPlans and the commands of exercises, workouts and plans. New ids come back in `aggregateId`.
 
 import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
 import { uiLocale } from '@mfp/web-navigation';
-import { command, query, type HttpClient } from '@mfp/web-networking';
+import type { HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
-import type { Exercise, ExerciseHistoryItem, ExerciseSummary, PersonalRecord, PlanView, Workout, WorkoutSummary } from '../../domain/workouts.ts';
-import { withTimeZone } from './health-http-client.ts';
+import type { Exercise, ExerciseHistoryItem, ExerciseSummary, PersonalRecord, PlanView, PlansView, Workout, WorkoutSummary } from '../../domain/workouts.ts';
+import { createHealthCalls } from './health-calls.ts';
 import type { HttpHousehold } from './http-household.ts';
 
 const params = (o: Record<string, unknown>): Record<string, string> =>
@@ -24,11 +24,11 @@ const LIBRARY_SETTLING_TTL_MS = 900;
 
 /** The gateway, plus `forget` to drop the cached list (a finished workout changes "last used"). */
 export function createHttpLibraryGateway(client: HttpClient, household: HttpHousehold): LibraryGateway & { readonly forget: () => void } {
-  // X-Time-Zone on every health call (DEC-120): "today", the weekday and the plan's local time are the device's.
-  const http = withTimeZone(client);
-  const get = async <T>(name: string, p: Record<string, unknown>, call?: Call) =>
-    query<T>(http, { service: 'health', name, params: params({ familyId: await household.familyId(call), ...p }), ...(call?.signal ? { signal: call.signal } : {}) });
-  const send = async (name: string, body: Record<string, unknown>) => command(http, { service: 'health', name, body: { familyId: await household.familyId(), ...body } });
+  // X-Time-Zone on every health call (DEC-120): "today", the weekday and the plan's local time are the device's. Each read
+  // waits for the versions this page wrote of what it reads (ADR-0078, DEC-900).
+  const calls = createHealthCalls(client, household);
+  const get = <T>(name: string, p: Record<string, unknown>, call?: Call) => calls.get<T>(name, params(p), call);
+  const send = (name: string, body: Record<string, unknown>) => calls.send(name, body);
   /** Every page of a paged query. */
   const pages = async <T>(name: string, p: Record<string, unknown>, call?: Call): Promise<T[]> => {
     const items: T[] = [];
@@ -120,6 +120,21 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
       const days = plan.days?.map((d) => ({ weekday: d.weekday, workoutId: d.workoutId, ...(d.time !== undefined ? { time: d.time } : {}) }));
       const cycle = plan.cycle?.map((c) => ({ workoutId: c.workoutId }));
       await send('SetWorkoutPlan', { memberId, ...(planId ? { planId } : {}), plan: { name: plan.name, model: plan.model, ...(plan.model === 'weekly' ? { days } : { cycle }) } });
+    },
+    listWorkoutPlans: (memberId, call) => get<PlansView>('ListWorkoutPlans', { memberId }, call),
+    removeWorkoutFromPlan: async (planId, at) => {
+      await send('RemoveWorkoutFromPlan', { planId, ...at });
+    },
+    archiveWorkoutPlan: async (planId) => {
+      await send('ArchiveWorkoutPlan', { planId });
+    },
+    chooseWorkoutPlan: async (memberId, planId) => {
+      const r = await send('ChooseWorkoutPlan', { memberId, planId });
+      const result = (r.result ?? {}) as { planId?: string; copied?: boolean };
+      return { planId: result.planId ?? planId, copied: result.copied ?? false };
+    },
+    deleteWorkoutPlan: async (planId) => {
+      await send('DeleteWorkoutPlan', { planId });
     },
   };
 }

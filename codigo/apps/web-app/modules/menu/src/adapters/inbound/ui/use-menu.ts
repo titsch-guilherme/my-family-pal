@@ -16,7 +16,18 @@ export const menuKeys = {
   recipes: (familyId: string) => ['menu', familyId, 'recipes'] as const,
   recipe: (familyId: string, recipeId: string) => ['menu', familyId, 'recipe', recipeId] as const,
   restrictions: (familyId: string, memberId: string) => ['menu', familyId, 'restrictions', memberId] as const,
+  guide: (familyId: string) => ['menu', familyId, 'guide'] as const,
 };
+
+/**
+ * The menu's first-use guide (RF-ALI-CARDAPIO-013), read only when the week has no menu: its progress is read from the
+ * family's data on every open (RN-ALI-CARDAPIO-014), so a recipe added in Receitas shows when coming back (C03).
+ */
+export function useMenuGuide(context: MenuContext | null | undefined, enabled: boolean) {
+  const gateway = useMenuGateway();
+  const familyId = context?.familyId ?? '';
+  return useQuery({ queryKey: menuKeys.guide(familyId), queryFn: ({ signal }) => gateway.getSetupGuide(familyId, { signal }), enabled: enabled && !!familyId && !!context?.canEdit, staleTime: 0 });
+}
 
 export const errorCode = (error: unknown): string | undefined => {
   if (error instanceof MenuError) return error.code;

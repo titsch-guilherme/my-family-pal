@@ -197,10 +197,10 @@ class SessionUseCases(
      * Raise, keep or lower the load, from the sessions already read (RF-SAU-EXECUCAO-012): before the first set of the
      * exercise, and none for a dependent (RN-SAU-EXECUCAO-015) or without load.
      */
-    fun loadSuggestion(s: WorkoutSession, exercise: Int, dependent: Boolean): LoadSuggestion? {
+    fun loadSuggestion(s: WorkoutSession, exercise: Int, dependent: Boolean, inPounds: Boolean = false): LoadSuggestion? {
         val e = s.exercises.getOrNull(exercise) ?: return null
         if (dependent || e.skipped || e.doneSets > 0 || e.item.logType != LogType.WeightReps) return null
-        val found = LoadSuggestion.of(knownHistory(s, exercise).orEmpty(), e.sets.map { it.reps }, e.item.equipment) ?: return null
+        val found = LoadSuggestion.of(knownHistory(s, exercise).orEmpty(), e.sets.map { it.reps }, e.item.equipment, inPounds) ?: return null
         // With the suggested load already in every set there is nothing to raise or lower.
         return found.takeIf { it.change == LoadChange.Keep || e.sets.any { set -> set.loadKg != it.loadKg } }
     }

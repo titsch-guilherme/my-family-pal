@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "c18567bf4",
-  "base": "89a03cc506e3c63a2ad4562b502276a0954c0238",
-  "gerado_em": "2026-12-17T16:21:02",
+  "sha": "2124ba3ed",
+  "base": "f307cd6b1c5782b4c2d90cf930f932a90a77faaa",
+  "gerado_em": "2026-12-20T01:42:32",
   "telas": {
     "AvaliacaoCorporal": {
       "hash": "4d0d00242650475b",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "BibliotecaExercicios": {
-      "hash": "414378ebd820d591",
+      "hash": "d45cbf7affcd186f",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -60,20 +60,20 @@
           "paineis": 1,
           "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 1
+          "estados_diferentes": 4
         },
         "large": {
           "nav": "gaveta",
           "paineis": 1,
           "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 1
+          "estados_diferentes": 4
         }
       },
       "mudou": {}
     },
     "ExecucaoTreino": {
-      "hash": "da6f8faae4d3bf53",
+      "hash": "1f3f9a955f99efe2",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -107,7 +107,7 @@
       "mudou": {}
     },
     "Objetivos": {
-      "hash": "9cd97a54d2c48186",
+      "hash": "de2b06046e7f60ff",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -209,14 +209,14 @@
       "mudou": {}
     },
     "TreinosPlano": {
-      "hash": "1d272b3235784947",
+      "hash": "9c96232036b594bf",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
           "paineis": 1,
           "grade": 1,
           "dock": "total",
-          "estados_diferentes": 2
+          "estados_diferentes": 7
         },
         "medium": {
           "nav": "rail",
@@ -230,14 +230,14 @@
           "paineis": 2,
           "grade": 1,
           "dock": "fim",
-          "estados_diferentes": 5
+          "estados_diferentes": 11
         },
         "large": {
           "nav": "gaveta",
           "paineis": 2,
           "grade": 1,
           "dock": "fim",
-          "estados_diferentes": 5
+          "estados_diferentes": 11
         }
       },
       "mudou": {}
@@ -248,7 +248,7 @@
   "aceitos": [],
   "resumo": {
     "telas": 7,
-    "celulas": 392,
+    "celulas": 480,
     "telas_mudadas": 0,
     "bloqueios": 0,
     "conferir": 0,

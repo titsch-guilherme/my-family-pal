@@ -164,6 +164,7 @@ class HttpHealthStore(
             active = status != "inactive",
             createdBy = createdBy,
             curated = local?.curated ?: false,
+            perSide = local?.perSide ?: false,
         )
     }
 
@@ -453,7 +454,7 @@ class HttpHealthStore(
 
         fun dayOf(key: String): DayOfWeek? = DayOfWeek.entries.firstOrNull { weekday(it) == key }
 
-        /** Loads in the contract have one decimal (`multipleOf: 0.1`). */
+        /** Loads in the contract have two decimals (`multipleOf: 0.01`): 135 lb is kept as 61,23 kg (DEC-647). */
         fun load(kg: Double): BigDecimal = BigDecimal.valueOf(kg).setScale(2, RoundingMode.HALF_UP).stripTrailingZeros().let { if (it.scale() < 0) it.setScale(0) else it }
 
         fun setTarget(t: SetTarget): JsonObject = buildJsonObject {

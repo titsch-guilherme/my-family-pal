@@ -1,7 +1,8 @@
 // Display of values, dates and measure names in the UI language (RNF-I18N-001). Catalog measures show one decimal
 // ("81,4 kg", "86,0 kg"); targets and free performance units show the shortest form ("78 kg", "2.000 m").
 
-import { uiLocale } from '@mfp/web-navigation';
+import { effectiveUnits, getMemberPreferences, shownFromSi, subscribeMemberPreferences, toSi, uiLocale } from '@mfp/web-navigation';
+import { useSyncExternalStore } from 'react';
 import { measureById, unitSymbol, type MeasureDef } from '../../../domain/measures.ts';
 import { t } from './texts.ts';
 
@@ -13,17 +14,52 @@ const numberFormat = (min: number, max: number) => {
   return f;
 };
 
-const CATALOG_UNITS = new Set(['kg', 'cm', 'mm', 'percent']);
+const CATALOG_UNITS = new Set(['kg', 'cm', 'mm', 'percent', 'lb', 'in']);
 
-/** One fixed decimal for catalog units, shortest (up to two decimals) otherwise or when `short`. */
-export const formatNumber = (value: number, unit: string, short = false): string =>
+/* Units of whoever uses the app (RF-SAU-PROGRESSO-009, RN-SAU-PROGRESSO-012): body weight in kg or lb, body measures
+   in cm or in. The service keeps kg and cm with two decimals; %, mm (skinfolds) and performance units never change. */
+
+/** The unit a value kept in `unit` is shown in: "kg" → "lb" for whoever uses lb; other units as they are. */
+export function shownUnit(unit: string): string {
+  if (unit !== 'kg' && unit !== 'cm') return unit;
+  const units = effectiveUnits(getMemberPreferences().preferences.units?.value, uiLocale());
+  return unit === 'kg' ? units.bodyWeight : units.bodyMeasures;
+}
+
+/** A value kept in `unit`, as the screen shows it: 82,4 kg → 181,7 (lb). */
+export function toShown(value: number, unit: string): number {
+  const shown = shownUnit(unit);
+  return shown === unit ? value : shownFromSi(value, shown as 'lb' | 'in');
+}
+
+/** A value typed on the screen, as kept in `unit` with two decimals: 180 (lb) → 81,65 kg. */
+export function toStored(value: number, unit: string): number {
+  const shown = shownUnit(unit);
+  return shown === unit ? value : toSi(value, shown as 'lb' | 'in');
+}
+
+/** Symbol of the unit a value kept in `unit` is shown in ("kg", "lb", "%"). */
+export const shownSymbol = (unit: string): string => unitSymbol(shownUnit(unit));
+
+const unitsChoice = () => getMemberPreferences().preferences.units?.value ?? null;
+/** Re-renders the screen when the units change (another tab, or the preference read after the screen opened). */
+export const useUnitsChoice = (): unknown => useSyncExternalStore(subscribeMemberPreferences, unitsChoice, unitsChoice);
+
+/** A number already in the shown unit: one fixed decimal for catalog units, shortest (up to two decimals) otherwise. */
+export const formatShownNumber = (value: number, unit: string, short = false): string =>
   CATALOG_UNITS.has(unit) && !short ? numberFormat(1, 1).format(value) : numberFormat(0, 2).format(value);
 
-/** "81,4 kg", "14,9%", "2.000 m". */
-export function formatValue(value: number, unit: string, short = false): string {
-  const n = formatNumber(value, unit, short);
+/** A value kept in `unit`, in the unit of whoever uses the app: "81,4 kg", "179,5 lb". */
+export const formatNumber = (value: number, unit: string, short = false): string => formatShownNumber(toShown(value, unit), shownUnit(unit), short);
+
+/** A number already in the shown unit, with its symbol. */
+export function formatShown(value: number, unit: string, short = false): string {
+  const n = formatShownNumber(value, unit, short);
   return unit === 'percent' ? `${n}${unitSymbol(unit)}` : `${n} ${unitSymbol(unit)}`;
 }
+
+/** "81,4 kg", "14,9%", "2.000 m", "179,5 lb". */
+export const formatValue = (value: number, unit: string, short = false): string => formatShown(toShown(value, unit), shownUnit(unit), short);
 
 /** Signed difference with a true minus sign ("−1,5 cm"). */
 export function formatDelta(delta: number, unit: string): string {

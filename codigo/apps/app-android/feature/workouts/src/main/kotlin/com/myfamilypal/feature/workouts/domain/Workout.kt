@@ -205,7 +205,7 @@ object Workouts {
                 if (s.reps == null && s.durationSeconds == null) add(Problem.Reps)
                 s.reps?.let { if (it !in 1..MAX_REPS) add(Problem.Reps) }
                 s.durationSeconds?.let { if (it !in 1..MAX_DURATION_SECONDS) add(Problem.Duration) }
-                s.loadKg?.let { if (it < 0 || it > MAX_LOAD_KG || kotlin.math.abs(it * 10 - kotlin.math.round(it * 10)) > 1e-6) add(Problem.Load) }
+                s.loadKg?.let { if (it < 0 || it > MAX_LOAD_KG || kotlin.math.abs(it * 100 - kotlin.math.round(it * 100)) > 1e-6) add(Problem.Load) }
             }
         }
     }

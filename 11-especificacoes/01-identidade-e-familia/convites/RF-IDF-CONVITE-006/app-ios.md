@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-006
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 40f1a34d4d52fd29
-atualizado: 2026-12-17
+base: 6318c33d3f442188
+atualizado: 2026-12-19
 ---
 
 # RF-IDF-CONVITE-006 · app-ios — Compartilhar de novo um convite pendente
@@ -159,7 +159,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Reenviar convite válido` | `7ef79e6ad488181f` |
 | RN | `RN-IDF-CONVITE-009` | `cc3fe8a0a3f44935` |
 | RN | `RN-IDF-CONVITE-010` | `76dd43ee80787420` |
-| Contrato | `codigo/contratos/family/queries/GetInviteShareLink.v1.json` | `99c598ec92ccbf07` |
+| Contrato | `codigo/contratos/family/queries/GetInviteShareLink.v1.json` | `1d284f974c679155` |
 | Tela | `identidade-e-familia/MembroPendente` | `21453ae31220c328` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -197,3 +197,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-17 | base alterada | Componente `Card` (b0220584→45548f54) |
+| 2026-12-19 | base alterada | Contrato `codigo/contratos/family/queries/GetInviteShareLink.v1.json` (99c598ec→1d284f97) |

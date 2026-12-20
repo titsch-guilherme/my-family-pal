@@ -430,7 +430,7 @@ Cenário: Modo granular
 Cenário: Mudar a unidade não muda o valor guardado
   Dado que o usuário registrou uma carga de 20 kg
   Quando ele passa "Carga dos treinos" para lb
-  Então a carga aparece como 44,09 lb
+  Então a carga aparece como 44,1 lb
   E o valor guardado continua 20 kg
 
 Cenário: Ida e volta sem perda

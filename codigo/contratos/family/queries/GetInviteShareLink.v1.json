@@ -35,6 +35,11 @@
           "minLength": 1,
           "maxLength": 64,
           "description": "Identificador opaco (ULID)."
+        },
+        "minVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Versão da família devolvida em `versions` por um command aceito (ADR-0078). Enquanto a projeção estiver atrás dela, a query responde 409 `projection-behind` com `Retry-After`, também quando o item ainda não existe."
         }
       },
       "required": [

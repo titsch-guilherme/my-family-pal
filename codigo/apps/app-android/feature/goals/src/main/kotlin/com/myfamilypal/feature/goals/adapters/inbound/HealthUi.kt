@@ -25,6 +25,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.myfamilypal.core.navigation.UnitChoice
+import com.myfamilypal.core.navigation.UnitConversion
+import com.myfamilypal.core.navigation.UnitsInUse
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.height
@@ -157,13 +160,40 @@ internal fun formatNumber(value: Double, locale: Locale, fixed: Int? = null): St
         maximumFractionDigits = fixed ?: 2
     }.format(value)
 
-/** The number of a value as measured (fixed decimals for catalog measures), without the unit. */
-internal fun formatMeasured(metric: Metric, value: Double, locale: Locale): String = formatNumber(value, locale, metric.fixedDecimals())
+/* Units of whoever uses the app (RF-SAU-PROGRESSO-009, RN-SAU-PROGRESSO-012): body weight in kg or lb, body measures in
+   cm or in. The service keeps kg and cm with two decimals; %, mm (skinfolds) and performance units never change. */
 
-/** Number and unit: "81,4 kg", "14,9%", "2.000 m". `measured` false gives the plain form of targets ("78 kg"). */
+/** The unit a catalog value in kg or cm is shown in, or `null` when it shows as kept. */
+internal fun Metric.shownUnit(units: UnitChoice = UnitsInUse.current): UnitConversion.Shown? {
+    if (this !is CatalogMetric) return null
+    return when (unitSymbol) {
+        MeasureUnit.Kg.symbol -> UnitConversion.Shown.Lb.takeIf { units.bodyWeight == UnitChoice.Mass.Lb }
+        MeasureUnit.Cm.symbol -> UnitConversion.Shown.In.takeIf { units.bodyMeasures == UnitChoice.Length.In }
+        else -> null
+    }
+}
+
+/** "kg", "lb", "cm", "in", "%", "mm", or the free unit of a performance goal. */
+internal val Metric.shownSymbol: String
+    get() = when (shownUnit()) {
+        UnitConversion.Shown.Lb -> "lb"
+        UnitConversion.Shown.In -> "in"
+        else -> unitSymbol
+    }
+
+/** A value kept in kg or cm, as the screen shows it: 82,4 kg → 181,7 (lb). */
+internal fun Metric.toShown(value: Double): Double = shownUnit()?.let { UnitConversion.shown(value, it) } ?: value
+
+/** A value typed on the screen, as kept in kg or cm with two decimals: 180 (lb) → 81,65. */
+internal fun Metric.toStored(value: Double): Double = shownUnit()?.let { UnitConversion.toSi(value, it) } ?: value
+
+/** The number of a value as measured (fixed decimals for catalog measures), without the unit, in the shown unit. */
+internal fun formatMeasured(metric: Metric, value: Double, locale: Locale): String = formatNumber(metric.toShown(value), locale, metric.fixedDecimals())
+
+/** Number and unit: "81,4 kg", "14,9%", "2.000 m", "179,5 lb". `measured` false gives the plain form of targets ("78 kg"). */
 internal fun formatValue(metric: Metric, value: Double, locale: Locale, measured: Boolean = true): String {
-    val number = if (measured) formatMeasured(metric, value, locale) else formatNumber(value, locale)
-    return withUnit(number, metric.unitSymbol)
+    val number = if (measured) formatMeasured(metric, value, locale) else formatNumber(metric.toShown(value), locale)
+    return withUnit(number, metric.shownSymbol)
 }
 
 internal fun withUnit(number: String, unit: String): String = if (unit == MeasureUnit.Percent.symbol) "$number$unit" else "$number $unit"

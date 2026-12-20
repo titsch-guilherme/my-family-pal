@@ -1,6 +1,6 @@
 import { DeleteCommand, GetCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
 import type { AnyDoc, DocKind, DocMap, FamilyDirectory } from '../../../domain/model.ts';
-import { DirectoryConflictError, type ReadModelRepository, type StoredDirectory, type WriteModelSource } from '../../../ports/read-model.ts';
+import { DirectoryConflictError, type DocProgress, type ReadModelRepository, type StoredDirectory, type WriteModelSource } from '../../../ports/read-model.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
 const pk = (familyId: string) => `FAMILY#${familyId}`;
@@ -56,6 +56,14 @@ export class DynamoReadModel implements ReadModelRepository {
       .filter((item) => !item.deleted)
       .map((item) => strip<DocMap[K]>(item) as DocMap[K])
       .filter((doc) => memberId === undefined || doc.memberId === memberId);
+  }
+
+  async progressOf(familyId: string, kind: DocKind, id: string): Promise<DocProgress> {
+    const out = (await this.#client.send(
+      new GetCommand({ TableName: this.#table, Key: { PK: pk(familyId), SK: sk(kind, id) }, ProjectionExpression: '#v, #d', ExpressionAttributeNames: { '#v': 'version', '#d': 'deleted' } }),
+    )) as { Item?: Record<string, unknown> } | undefined;
+    if (!out?.Item) return undefined;
+    return out.Item.deleted ? 'removed' : { version: Number(out.Item.version ?? 0) };
   }
 
   async putIfNewer(doc: AnyDoc): Promise<void> {

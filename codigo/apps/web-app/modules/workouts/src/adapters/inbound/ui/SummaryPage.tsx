@@ -16,7 +16,8 @@ import { muscleName } from '../../../domain/exercises.ts';
 import { doneSets, hasChanges, isDone, missingExercises, perDumbbell, recordSets, roundHalf, sessionChanges, setOneRm, setValues, summarize, totalSetCount, weighted, type ActiveSession, type SessionExercise, type SessionSet } from '../../../domain/session.ts';
 import type { Household, Member, Muscle } from '../../../domain/workouts.ts';
 import { ICON, Icon } from './session-icons.tsx';
-import { formatKg, formatNumber, formatRest, formatWeekdayDate, listAnd, parseNumber } from './session-format.ts';
+import { storedLoad, useLoadUnit } from './load-unit.ts';
+import { formatKg, formatLoad, formatNumber, formatRest, formatWeekdayDate, listAnd, parseNumber } from './session-format.ts';
 import { LoadError, Loading, withMember } from './SessionPages.tsx';
 import { keys, settle, shownBy } from './library-common.tsx';
 import { useSessionChanges, useSessionData } from './session-state.ts';
@@ -26,6 +27,8 @@ import { t } from './texts.ts';
 const EXERCISES_SHOWN = 4;
 
 export function SummaryPage() {
+  // Loads in the unit of whoever uses the app; re-renders when it changes (RN-SAU-EXECUCAO-016).
+  useLoadUnit();
   const { state, setSession, retry } = useSessionData();
   if (state.status === 'loading') return <Loading />;
   if (state.status === 'error') return <LoadError onRetry={retry} />;
@@ -96,10 +99,16 @@ function Summary({ household, member, session, setSession }: { readonly househol
 
   // The list keeps what it last read: without this it showed "Treino em andamento", with "Continuar", for the
   // session just saved or discarded, until some other read replaced it (E2E journey 06 against dev, 2026-12-14).
-  const ended = () => {
+  const ended = (versioned = false) => {
     client.setQueryData(keys.session(member.memberId), null);
-    // The reads of the list arrive after the command: one read right away could miss the session ("hoje" did not show
-    // for 20 s, E2E journey 07 against dev, 2026-12-17).
+    // ADR-0078 (DEC-900, DEC-901): the command answered the versions it wrote (the session, the workout, the plan), and
+    // every read of Treinos waits for them in the gateway: one read is exact, nothing is guessed by time.
+    if (versioned) {
+      void client.invalidateQueries({ queryKey: keys.all });
+      return;
+    }
+    // Without versions (an older service), the reads of the list arrive after the command: one read right away could
+    // miss the session ("hoje" did not show for 20 s, E2E journey 07 against dev, 2026-12-17).
     void settle(client, shownBy(client));
   };
 
@@ -107,6 +116,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
     setConfirming(false);
     setSaving(true);
     try {
+      const versionedBefore = uc.versionedCommands();
       const result = await uc.finish(session, {
         ...(note.trim() ? { note: note.trim() } : {}),
         updateWorkout: updateWorkout && canUpdate,
@@ -119,7 +129,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
         return;
       }
       setSession(null);
-      ended();
+      ended(uc.versionedCommands() > versionedBefore);
       if (result.next) snackbar({ text: t.summary.saved(result.next.position ? t.workouts.dayWithName(result.next.position, result.next.workoutName) : result.next.workoutName) });
       // Replaces the summary: "back" does not reopen this workout (RF-SAU-EXECUCAO-008 C06).
       navigate(plan, { replace: true });
@@ -130,6 +140,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
     }
   };
   const discard = async () => {
+    const versionedBefore = uc.versionedCommands();
     try {
       await uc.discard(session);
     } catch {
@@ -138,7 +149,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
       return;
     }
     setSession(null);
-    ended();
+    ended(uc.versionedCommands() > versionedBefore);
     navigate(plan, { replace: true });
   };
 
@@ -392,7 +403,7 @@ function EditSet({ exercise, index, load: typedLoad, onDone }: { readonly exerci
   const set = exercise.sets[index]!;
   const timed = set.reps === undefined && set.durationSeconds !== undefined;
   const count = timed ? set.durationSeconds : set.reps;
-  const [load, setLoad] = useState(typedLoad ?? (set.loadKg === undefined ? '' : formatNumber(set.loadKg)));
+  const [load, setLoad] = useState(typedLoad ?? (set.loadKg === undefined ? '' : formatLoad(set.loadKg)));
   const [reps, setReps] = useState(count === undefined ? '' : formatNumber(count));
   const kg = weighted(exercise) ? parseNumber(load) : null;
   const n = parseNumber(reps);
@@ -401,7 +412,7 @@ function EditSet({ exercise, index, load: typedLoad, onDone }: { readonly exerci
     e.preventDefault();
     if (!filled) return;
     const total = Math.round(n);
-    onDone(setValues({ ...(timed ? { durationSeconds: total } : { reps: total }), ...(kg !== null ? { loadKg: Math.round(kg * 100) / 100 } : {}) }));
+    onDone(setValues({ ...(timed ? { durationSeconds: total } : { reps: total }), ...(kg !== null ? { loadKg: storedLoad(kg) } : {}) }));
   };
   return (
     <form className="mfp-rs-edit" aria-label={t.summary.editSet(index + 1)} onSubmit={submit}>

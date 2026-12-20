@@ -177,8 +177,9 @@ class GoalsViewModel @Inject constructor(useCases: HealthUseCases) : HealthViewM
         val s = ready() ?: return
         val form = _create.value ?: return
         val metric = metricOf(form) ?: return
-        val initial = parseDecimal(form.initial, locale)
-        val target = parseDecimal(form.target, locale)
+        // Typed in the unit of whoever uses the app, kept in kg or cm (RN-SAU-PROGRESSO-012).
+        val initial = parseDecimal(form.initial, locale)?.let { metric.toStored(it) }
+        val target = parseDecimal(form.target, locale)?.let { metric.toStored(it) }
         val errors = buildMap {
             if (!GoalRules.isValidValue(initial)) put("initial", HealthErrors.VALUE_NOT_POSITIVE)
             if (!GoalRules.isValidValue(target)) put("target", HealthErrors.VALUE_NOT_POSITIVE)

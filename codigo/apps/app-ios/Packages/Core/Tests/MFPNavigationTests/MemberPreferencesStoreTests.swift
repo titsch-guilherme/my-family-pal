@@ -24,6 +24,7 @@ import Testing
             saved.append(update)
         }
         func setFailures(_ n: Int) { failures = n }
+        func setRemote(_ r: MemberPreferences) { remote = r }
     }
 
     private func store(_ storage: MemoryStorage? = nil, retry: Duration = .seconds(60)) -> MemberPreferencesStore {
@@ -67,6 +68,46 @@ import Testing
         #expect(await backend.saved.last?.navigationOrder?.value == ["family", "health"])
         #expect(storage.data["u-1"] == nil)
         #expect(!after.pending)
+    }
+
+    @Test("[RF-APP-NAV-010] C01 abrir o app logo depois de o serviço aceitar mantém a nova ordem até a leitura do serviço mostrá-la")
+    func acceptedSurvivesALaggingRead() async {
+        let storage = MemoryStorage()
+        // The service accepts the change, but its read model has not caught up yet.
+        let backend = Backend()
+        let before = store(storage)
+        await before.configure(backend, member: "u-1").value
+        await before.update(navigationOrder: .set(["assistant", "nutrition"])).value
+        #expect(!before.pending)
+        #expect(storage.data["u-1"] == nil)
+        #expect(storage.data[MemberPreferencesStore.sentEntry("u-1")] != nil)
+        // The app opens again and reads the service before its read model has the change.
+        let after = store(storage)
+        let reading = after.configure(backend, member: "u-1")
+        #expect(after.preferences.navigationOrder?.value == ["assistant", "nutrition"])
+        await reading.value
+        #expect(after.preferences.navigationOrder?.value == ["assistant", "nutrition"])
+        // Once the read shows it, the device forgets it.
+        await backend.setRemote(MemberPreferences(navigationOrder: Timed(["assistant", "nutrition"], at: "2026-12-08T12:00:00.000Z")))
+        await after.refresh()
+        #expect(after.preferences.navigationOrder?.value == ["assistant", "nutrition"])
+        #expect(storage.data[MemberPreferencesStore.sentEntry("u-1")] == nil)
+    }
+
+    @Test("[RF-APP-NAV-010] C01 a ordem aceita guardada no aparelho perde para uma mudança mais nova de outro aparelho")
+    func acceptedLosesToANewerRead() async {
+        let storage = MemoryStorage()
+        let backend = Backend()
+        let s = store(storage)
+        await s.configure(backend, member: "u-1").value
+        await s.update(navigationOrder: .set(["health"])).value
+        await backend.setRemote(MemberPreferences(navigationOrder: Timed(["family"], at: "2026-12-08T13:00:00Z")))
+        let after = store(storage)
+        await after.configure(backend, member: "u-1").value
+        #expect(after.preferences.navigationOrder?.value == ["family"])
+        #expect(storage.data[MemberPreferencesStore.sentEntry("u-1")] == nil)
+        after.configure(nil, member: nil)
+        #expect(storage.data.values.isEmpty)
     }
 
     @Test("[RF-APP-NAV-010] C08 outro membro não herda, e sair da conta apaga o que não foi enviado")
