@@ -51,7 +51,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
         private fun alimentos(rf: String, id: String, abas: Boolean = false, roteiro: FoodsScreens.() -> Unit) = Caso(listOf(rf), id, 3, abas, roteiro)
 
         private fun FoodsScreens.escolherDois() {
-            add(meal = "breakfast")
+            add(meal = "afternoon_snack")
             tap("Escolher Iogurte natural integral")
             tap("Escolher Granola")
         }
@@ -105,13 +105,13 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 tap("Mais ações")
             },
             // ------------------------------------------------------------------ Adicionar alimento
-            adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-busca") { add(meal = "breakfast") },
+            adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-busca") { add(meal = "afternoon_snack") },
             adicionar("RF-ALI-ALIMENTO-001", "adicionar-alimento-resultados") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 type("Buscar alimento ou receita", "iogurte")
             },
             adicionar("RF-ALI-DIARIO-009", "adicionar-alimento-favoritos") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 click("Favoritos")
             },
             adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-escolhidos") {
@@ -123,17 +123,17 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 tap("Voltar")
             },
             diario("RF-ALI-DIARIO-017", "adicionar-alimento-registrado") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 click("Maçã")
                 clickLast("Registrar")
                 diary()
             },
             adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-cadastrar") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 click("Cadastrar")
             },
             adicionar("RF-ALI-ALIMENTO-001", "adicionar-alimento-sem-resultado") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 type("Buscar alimento ou receita", "xyzw")
             },
             adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-detalhe") {
@@ -146,7 +146,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             },
             adicionar("RF-ALI-DIARIO-005", "adicionar-alimento-receita") { add(meal = "afternoon_snack", recipe = CURRY) },
             adicionar("RF-ALI-RESTRICAO-005", "adicionar-alimento-aviso") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 openFood("iogurte", "Iogurte natural integral")
                 clickLast("Registrar")
             },
@@ -162,7 +162,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 idle()
             },
             adicionar("RF-ALI-DIARIO-007", "adicionar-alimento-calorias-rapidas") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 click("Calorias rápidas")
             },
             // ------------------------------------------------------------------ Meta nutricional

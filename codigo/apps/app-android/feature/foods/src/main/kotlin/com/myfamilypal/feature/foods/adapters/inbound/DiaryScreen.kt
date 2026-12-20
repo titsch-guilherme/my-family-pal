@@ -323,12 +323,12 @@ private fun DayNavigation(day: DiaryViewModel.Day, onPickDate: () -> Unit, actio
             Modifier
                 .weight(1f)
                 .clickable(role = Role.Button, onClickLabel = pick, onClick = onPickDate)
-                .clearAndSetSemantics { contentDescription = "$title, $subtitle. $pick" }
-                .padding(vertical = 4.dp),
+                .clearAndSetSemantics { contentDescription = "$title, $subtitle. $pick" },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(title, color = MfpTheme.colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-            Text(subtitle, color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
+            // Prototype Diario day header: 16 px 700 title over a 13 px date, tight lines, as tall as the chevrons.
+            Text(title, color = MfpTheme.colors.textPrimary, fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold)
+            Text(subtitle, color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 17.sp)
         }
         MfpIconButton(MfpIcons.ChevronRight, stringResource(R.string.diary_next_day), { actions.go(day.date.plusDays(1), null) })
     }
@@ -381,7 +381,8 @@ internal fun DaySummary(d: FoodDiary, day: DiaryViewModel.Day, onTargets: () -> 
                 short = m.label.take(1),
             )
         },
-        action = { MfpButton(stringResource(R.string.diary_adjust_target), onTargets, style = MfpButtonStyle.Text, size = MfpButtonSize.Small, icon = FoodIcons.Edit) },
+        // The prototype's 40 dp text button: the 48 dp touch target overlaps the card padding instead of growing the card.
+        action = { MfpButton(stringResource(R.string.diary_adjust_target), onTargets, Modifier.chipRows(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small, icon = FoodIcons.Edit) },
     )
 }
 

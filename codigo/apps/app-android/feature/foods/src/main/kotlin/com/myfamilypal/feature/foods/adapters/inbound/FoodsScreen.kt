@@ -106,9 +106,8 @@ private fun ListBody(
     if (!s.emptyFamily) {
         val label = stringResource(R.string.foods_category)
         FlowRow(
-            Modifier.fillMaxWidth().semantics { contentDescription = label }.selectableGroup(),
+            Modifier.fillMaxWidth().chipRows().semantics { contentDescription = label }.selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             MfpFilterChip(stringResource(R.string.foods_all), selected = s.category.isEmpty(), onClick = { onCategory("") }, radio = true, check = false)
             CATEGORY_CHIPS.forEach { id -> MfpFilterChip(FoodsFormat.categoryName(id), selected = s.category == id, onClick = { onCategory(id) }, radio = true, check = false) }

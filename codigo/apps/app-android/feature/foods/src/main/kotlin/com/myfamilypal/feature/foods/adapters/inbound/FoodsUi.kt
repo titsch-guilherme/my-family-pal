@@ -30,6 +30,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -170,14 +174,27 @@ internal fun GroupHeading(text: String, modifier: Modifier = Modifier) {
     )
 }
 
-/** List group title (mfp-nutri-group: "RECENTES", "DA FAMÍLIA (3)"): 12 sp 700 uppercase, 0.06 em tracking, secondary. */
+/**
+ * List group title (mfp-nutri-group: "RECENTES", "DA FAMÍLIA (3)"): 12 sp 700 uppercase, 0.06 em tracking, secondary.
+ * Uppercase is only the look (CSS text-transform on the web): screen readers and tests get the catalog text.
+ */
 @Composable
 internal fun NutriGroup(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
-        modifier.fillMaxWidth().padding(top = 6.dp).semantics { heading() },
+        modifier.fillMaxWidth().padding(top = 6.dp).clearAndSetSemantics { heading(); this.text = AnnotatedString(text) },
         color = MfpTheme.colors.textSecondary, fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.72.sp,
     )
+}
+
+/**
+ * A row of chips as the prototype lays it out: 40 dp pills 8 dp apart. Each chip keeps its 48 dp touch target, which
+ * overlaps the neighbour row by 4 dp instead of pushing the rows apart.
+ */
+internal fun Modifier.chipRows(): Modifier = layout { measurable, constraints ->
+    val slack = 4.dp.roundToPx()
+    val p = measurable.measure(constraints)
+    layout(p.width, (p.height - 2 * slack).coerceAtLeast(0)) { p.place(0, -slack) }
 }
 
 /** Small note under a block ("Fonte: catálogo base…"): 13 sp, secondary. */

@@ -21,6 +21,8 @@ internal object FoodsFormat {
     fun num(value: Double, digits: Int = 1): String = NumberFormat.getNumberInstance(locale()).apply {
         maximumFractionDigits = digits
         minimumFractionDigits = 0
+        // Half up, as the web's Intl.NumberFormat and the prototype ("P 0,5 g" shows "P 1 g"), not Java's half-even.
+        roundingMode = java.math.RoundingMode.HALF_UP
     }.format(value)
 
     /** Grams on a list or legend: whole grams from 1 g, one decimal below ("25 g", "0,3 g"). */

@@ -244,8 +244,10 @@ fun MfpIconButton(
             onCheckedChange = { if (!busy) onClick() },
             modifier = m,
             enabled = enabled,
+            // A toggle keeps its style's look when off (tonal: the secondary fill, as the prototype's "+" on a food row).
             colors = IconButtonDefaults.iconToggleButtonColors(
-                contentColor = c.textPrimary,
+                containerColor = if (style == MfpIconButtonStyle.Tonal) c.actionSecondaryBg else androidx.compose.ui.graphics.Color.Transparent,
+                contentColor = if (style == MfpIconButtonStyle.Tonal) c.actionSecondaryFg else c.textPrimary,
                 checkedContainerColor = c.actionSecondaryBg,
                 checkedContentColor = c.actionSecondaryFg,
                 disabledContainerColor = c.bgSubtle,
