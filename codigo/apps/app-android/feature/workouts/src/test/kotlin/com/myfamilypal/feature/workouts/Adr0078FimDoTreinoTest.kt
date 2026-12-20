@@ -75,7 +75,7 @@ class Adr0078FimDoTreinoTest {
     private suspend fun finish() = assertIs<MfpResult.Success<*>>(store.send("FinishWorkoutSession", buildJsonObject { put("sessionId", "s-1") }, key = "s-1"))
 
     @Test
-    fun `RF-APP-DADOS-006 the plan read after finishing carries the versions it reads and is read again while behind`() = runTest {
+    fun `(RNF-CQRS-CONS-001) ADR-0078 the plan read after finishing carries the versions it reads and is read again while behind`() = runTest {
         finish()
         behindFor["GetWorkoutPlan"] = 1
         assertIs<MfpResult.Success<*>>(store.workoutRepository.activePlan("m-mar"))
@@ -87,7 +87,7 @@ class Adr0078FimDoTreinoTest {
     }
 
     @Test
-    fun `RF-APP-DADOS-006 a query only carries the kinds it reads, and a service without versions is read as before`() = runTest {
+    fun `(RNF-CQRS-CONS-001) ADR-0078 a query only carries the kinds it reads, and a service without versions is read as before`() = runTest {
         finishVersions = """[{"aggregateId":"goal/g-1","version":1}]"""
         finish()
         store.workoutRepository.activePlan("m-mar")
@@ -99,7 +99,7 @@ class Adr0078FimDoTreinoTest {
     }
 
     @Test
-    fun `RF-APP-DADOS-006 the table of kinds is the one of the contracts`() {
+    fun `(RNF-CQRS-CONS-001) ADR-0078 the table of kinds is the one of the contracts`() {
         val file = generateSequence(File(System.getProperty("user.dir")).absoluteFile) { it.parentFile }.map { File(it, "codigo/contratos/health/read-scopes.json") }.first { it.isFile }
         val queries = Json.parseToJsonElement(file.readText()).jsonObject.getValue("queries").jsonObject
         val expected = queries.mapValues { (_, scope) -> scope.jsonObject.getValue("kinds").jsonArray.map { it.jsonPrimitive.content } }

@@ -13,7 +13,7 @@ class ReadYourWritesTest {
     private val behind = MfpResult.Failure(MfpError.Conflict(ReadYourWrites.PROJECTION_BEHIND))
 
     @Test
-    fun `RF-APP-DADOS-006 a list read carries the selected versions, again while behind, then forgets them`() = runTest {
+    fun `(RNF-CQRS-CONS-001) ADR-0078 a list read carries the selected versions, again while behind, then forgets them`() = runTest {
         val versions = ReadYourWrites()
         versions.record(listOf(AggregateVersion("session/s-1", 4), AggregateVersion("goal/g-1", 1), AggregateVersion("plan/p-1", 2)))
         val sent = mutableListOf<String>()
@@ -32,7 +32,7 @@ class ReadYourWritesTest {
     }
 
     @Test
-    fun `RF-APP-DADOS-006 after the last wait the list is read without versions`() = runTest {
+    fun `(RNF-CQRS-CONS-001) ADR-0078 after the last wait the list is read without versions`() = runTest {
         val versions = ReadYourWrites()
         versions.record(listOf(AggregateVersion("workout/w-1", 3)))
         val sent = mutableListOf<String>()
@@ -44,7 +44,7 @@ class ReadYourWritesTest {
     }
 
     @Test
-    fun `RF-APP-DADOS-006 at most 50 pairs, the newest writes, and a newer version moves to the end`() = runTest {
+    fun `(RNF-CQRS-CONS-001) ADR-0078 at most 50 pairs, the newest writes, and a newer version moves to the end`() = runTest {
         val versions = ReadYourWrites()
         (1..60).forEach { versions.record(listOf(AggregateVersion("session/s-$it", 1))) }
         versions.record(listOf(AggregateVersion("session/s-1", 2)))
