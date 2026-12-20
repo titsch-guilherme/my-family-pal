@@ -66,12 +66,18 @@ public struct SummaryView: View {
         }
         if model.actionError != nil { MfpBanner(T.workoutsError, tone: .danger) }
         let canSave = s.canSave
+        // Com séries faltando, a página é o "Resumo do treino" com o que falta, como no web e no Android (RF-SAU-EXECUCAO-007 C05).
+        let pending = canSave && s.doneSets < s.totalSets
         VStack(alignment: .leading, spacing: 6) {
             // Quebra como o navegador ("Nenhuma série / registrada"); o Text evitaria a palavra sozinha na última linha.
-            MfpParagraph(canSave ? T.summaryTitle : T.summaryEmptyTitle, .serif, size: 30, style: .largeTitle, lineHeight: 1.1)
+            MfpParagraph(!canSave ? T.summaryEmptyTitle : pending ? T.summaryTitlePending : T.summaryTitle, .serif, size: 30, style: .largeTitle, lineHeight: 1.1)
                 .accessibilityAddTraits(.isHeader)
             // Sem rede depois de reabrir o app, o nome não é conhecido: nada de saudação em branco.
-            if !canSave || !model.members.isEmpty { Text(subtitle(s, sum)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 14) }
+            if !canSave || pending || !model.members.isEmpty { Text(subtitle(s, sum)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 14) }
+            if pending {
+                Text(T.sessionStepPartial(s.doneSets, s.totalSets)).font(MfpFont.sans(14, .subheadline, .bold)).foregroundStyle(MfpColor.warningFg)
+                    .mfpLineHeight(1.4, size: 14).padding(.top, -2)
+            }
         }
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3), count: regular ? 4 : 2), spacing: MfpSpace.s3) {
             stat(T.summaryDuration, Fmt.duration(minutes: sum.durationMinutes))
@@ -116,6 +122,10 @@ public struct SummaryView: View {
 
     private func subtitle(_ s: WorkoutSession, _ sum: SessionSummary) -> String {
         guard s.canSave else { return T.summaryEmptyBody }
+        if s.doneSets < s.totalSets {
+            let left = SessionRules.pendingExercises(s).map { $0.exercise.name(Fmt.language) }
+            return left.count == 1 ? T.summaryPendingBody(left[0]) : T.summaryIncompleteBody(Fmt.list(left))
+        }
         let name = model.members.first { $0.id == (model.viewerId ?? s.recordedBy) }?.name ?? ""
         if sum.records == 0 { return T.summarySubtitleNoRecords(name) }
         return T.summarySubtitle(name, sum.records == 1 ? T.summaryCountRecordsOne(1) : T.summaryCountRecords(sum.records))
