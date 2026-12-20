@@ -2,7 +2,7 @@
   "modulo": "02-alimentacao",
   "limiar": 0.95,
   "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-  "atualizado": "2026-12-19T17:06:47",
+  "atualizado": "2026-12-20T04:08:13",
   "comparacoes": [
     {
       "arquivo": "and-adicionar-alimento-aviso-compact-escuro-nativo.png",
@@ -44288,8 +44288,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9ca7b94f1",
-      "comparado_em": "2026-12-19T17:06:43"
+      "sha": "1beb168bc",
+      "comparado_em": "2026-12-20T04:08:09"
     },
     {
       "arquivo": "web-cardapio-vazio-expanded.png",
@@ -44311,8 +44311,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9ca7b94f1",
-      "comparado_em": "2026-12-19T17:06:44"
+      "sha": "1beb168bc",
+      "comparado_em": "2026-12-20T04:08:11"
     },
     {
       "arquivo": "web-cardapio-vazio-large.png",
@@ -44334,8 +44334,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "9ca7b94f1",
-      "comparado_em": "2026-12-19T17:06:46"
+      "sha": "1beb168bc",
+      "comparado_em": "2026-12-20T04:08:12"
     },
     {
       "arquivo": "web-cardapio-vazio-medium.png",
@@ -44357,8 +44357,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "9ca7b94f1",
-      "comparado_em": "2026-12-19T17:06:47"
+      "sha": "1beb168bc",
+      "comparado_em": "2026-12-20T04:08:13"
     },
     {
       "arquivo": "web-diario-acima-compact.png",
