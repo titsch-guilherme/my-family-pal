@@ -3,7 +3,7 @@ id: REV-SAU-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/03-saude-e-exercicios/estado.json]
-atualizado: 2026-12-18
+atualizado: 2026-12-19
 ---
 
 # Correções mecânicas — 03-saude-e-exercicios
@@ -23,3 +23,5 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-18 | Tela saude-e-exercicios/BibliotecaExercicios | DIV-234 | DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27 | Linhas dos estados lista, ingles, filtro e trocar da BibliotecaExercicios seguem o catálogo novo | `1a1d8ab3` → `e447aa18` |
 | 2026-12-18 | Tela saude-e-exercicios/TreinosPlano | DIV-235 | DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27 | Sugestões e buscas dos estados de troca e de adicionar na hora seguem o catálogo novo | `b6970de6` → `19936987` |
 | 2026-12-18 | Tela saude-e-exercicios/ExecucaoTreino | DIV-235 | DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27 | Sugestões e buscas dos estados de troca e de adicionar na hora seguem o catálogo novo | `312d0c84` → `29f12d11` |
+| 2026-12-19 | Tela saude-e-exercicios/BibliotecaExercicios | DIV-234, DIV-235 | DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27 | Merge da main na r31 (PR 381): as telas aprovadas na r31 recebem as linhas do catálogo novo que a main já tinha (DIV-234 e DIV-235); nenhum estado da r31 muda | `3a488a8c` → `0e99faf8` |
+| 2026-12-19 | Tela saude-e-exercicios/TreinosPlano | DIV-234, DIV-235 | DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27 | Merge da main na r31 (PR 381): as telas aprovadas na r31 recebem as linhas do catálogo novo que a main já tinha (DIV-234 e DIV-235); nenhum estado da r31 muda | `10ded26e` → `b08667f0` |

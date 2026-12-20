@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SessionBar — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; background: var(--mfp-bg-app); }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; max-width: 390px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.pv-group .mfp-session-bar { margin: 0; }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>SessionBar</h1>
+  <p>Treino em andamento à vista nas telas principais, logo acima da barra de navegação. Rascunho para a rodada r31 do módulo 03.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div data-demo>
+      <div class="pv-group">
+        <h3>Treino correndo</h3>
+        <a class="mfp-session-bar" href="#" aria-label="Treino em andamento: Puxar 1, 12 minutos, exercício 3 de 7. Continuar">
+          <span class="mfp-session-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"></path></svg></span>
+          <span class="mfp-session-bar__text"><span class="mfp-session-bar__title">Puxar 1</span><span class="mfp-session-bar__meta"><span class="mfp-session-bar__time">12:04</span> · Exercício 3 de 7</span></span>
+          <span class="mfp-button mfp-button--primary mfp-button--sm mfp-session-bar__action" aria-hidden="true">Continuar</span>
+        </a>
+      </div>
+      <div class="pv-group">
+        <h3>Descanso correndo (--rest)</h3>
+        <a class="mfp-session-bar mfp-session-bar--rest" href="#" aria-label="Treino em andamento: Puxar 1, descanso de 45 segundos, exercício 3 de 7. Continuar">
+          <span class="mfp-session-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"></path></svg></span>
+          <span class="mfp-session-bar__text"><span class="mfp-session-bar__title">Puxar 1</span><span class="mfp-session-bar__meta"><span class="mfp-session-bar__time">Descanso 0:45</span> · Exercício 3 de 7</span></span>
+          <span class="mfp-button mfp-button--primary mfp-button--sm mfp-session-bar__action" aria-hidden="true">Continuar</span>
+        </a>
+      </div>
+      <div class="pv-group">
+        <h3>Pausado (--paused)</h3>
+        <a class="mfp-session-bar mfp-session-bar--paused" href="#" aria-label="Treino pausado: Puxar 1, 12 minutos, exercício 3 de 7. Continuar">
+          <span class="mfp-session-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg></span>
+          <span class="mfp-session-bar__text"><span class="mfp-session-bar__title">Puxar 1</span><span class="mfp-session-bar__meta"><span class="mfp-session-bar__time">Pausado</span> · 12:04 · Exercício 3 de 7</span></span>
+          <span class="mfp-button mfp-button--primary mfp-button--sm mfp-session-bar__action" aria-hidden="true">Continuar</span>
+        </a>
+      </div>
+      <div class="pv-group">
+        <h3>Sessão de outro membro</h3>
+        <a class="mfp-session-bar" href="#" aria-label="Treino em andamento do Theo: Corpo todo A, 8 minutos, exercício 2 de 5. Continuar">
+          <span class="mfp-session-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"></path></svg></span>
+          <span class="mfp-session-bar__text"><span class="mfp-session-bar__title">Theo · Corpo todo A</span><span class="mfp-session-bar__meta"><span class="mfp-session-bar__time">08:30</span> · Exercício 2 de 5</span></span>
+          <span class="mfp-button mfp-button--primary mfp-button--sm mfp-session-bar__action" aria-hidden="true">Continuar</span>
+        </a>
+      </div>
+      <div class="pv-group">
+        <h3>Hover e foco</h3>
+        <a class="mfp-session-bar is-hover" href="#" aria-label="Treino em andamento: Puxar 1. Continuar">
+          <span class="mfp-session-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"></path></svg></span>
+          <span class="mfp-session-bar__text"><span class="mfp-session-bar__title">Puxar 1</span><span class="mfp-session-bar__meta"><span class="mfp-session-bar__time">12:04</span> · Exercício 3 de 7</span></span>
+          <span class="mfp-button mfp-button--primary mfp-button--sm mfp-session-bar__action" aria-hidden="true">Continuar</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+  </section>
+</main>
+<script>
+/* Copia a demonstração do tema claro para o escuro: a marcação tem uma única fonte. */
+(function () {
+  var src = document.querySelector('[data-theme="light"] [data-demo]');
+  var dst = document.querySelector('[data-theme="dark"]');
+  if (!src || !dst) return;
+  dst.appendChild(src.cloneNode(true));
+})();
+</script>
+</body>
+</html>
