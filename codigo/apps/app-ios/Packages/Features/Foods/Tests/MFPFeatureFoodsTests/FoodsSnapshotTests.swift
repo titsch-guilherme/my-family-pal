@@ -76,9 +76,12 @@ import UIKit
     @Test("[RF-ALI-DIARIO-008] diario-editar")
     func diarioEditar() async throws {
         let m = await FoodsWorld().diary()
-        let e = try requeijao(m)
+        var e = try requeijao(m)
         await m.startEdit(e)
-        try await dia("diario-editar", m, sheet: .edit(e))
+        // Two spoons, as the prototype `editar` shows it.
+        e.values = e.values * (2 / (e.quantity ?? 1)); e.quantity = 2
+        let day = try #require(m.day)
+        try await gravar("diario-editar") { EditEntryPage(model: m, entry: e, who: DiaryFmt.who(day, e), close: {}) }
     }
 
     @Test("[RF-ALI-DIARIO-008] diario-removido")
@@ -252,9 +255,12 @@ import UIKit
         try await adicionar("adicionar-alimento-nao-encontrado", m)
     }
 
+    /// "300 kcal, Festa na escola", as in the prototype.
+    private var festa: QuickCalories { var q = QuickCalories(); q.kcal = "300"; q.name = "Festa na escola"; return q }
+
     @Test("[RF-ALI-DIARIO-007] adicionar-alimento-calorias-rapidas")
     func adicionarCaloriasRapidas() async throws {
-        try await adicionar("adicionar-alimento-calorias-rapidas", await FoodsWorld().add(meal: .afternoonSnack), sheet: .quick)
+        try await adicionar("adicionar-alimento-calorias-rapidas", await FoodsWorld().add(meal: .afternoonSnack), sheet: .quick(festa))
     }
 
     // MARK: Meta nutricional

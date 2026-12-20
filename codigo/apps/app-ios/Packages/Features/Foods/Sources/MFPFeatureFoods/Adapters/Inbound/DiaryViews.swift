@@ -16,12 +16,11 @@ struct DiaryDayView: View {
     @State private var addOpen = false
     @State private var moreOpen = false
     @State private var itemOpen: DiaryEntry?
-    @State private var editing: DiaryEntry?
     @State private var copyTo: Meal?
     @State private var pickDate = false
 
     /// A sheet of the day, open from the start (the capture tests of the roteiro show each one).
-    enum Sheet { case date, add, more, item(DiaryEntry), edit(DiaryEntry), copy(Meal) }
+    enum Sheet { case date, add, more, item(DiaryEntry), copy(Meal) }
 
     init(model: DiaryModel, sectionNav: AnyView?, snackbar: MfpSnackbarCenter, navigator: (any Navigator)?,
          onNavigate: @escaping (FoodsScreen) -> Void, sheet: Sheet? = nil) {
@@ -31,7 +30,6 @@ struct DiaryDayView: View {
         case .add: _addOpen = State(initialValue: true)
         case .more: _moreOpen = State(initialValue: true)
         case .item(let e): _itemOpen = State(initialValue: e)
-        case .edit(let e): _editing = State(initialValue: e)
         case .copy(let m): _copyTo = State(initialValue: m)
         case nil: break
         }
@@ -63,7 +61,6 @@ struct DiaryDayView: View {
         if addOpen { return .add }
         if moreOpen { return .more }
         if let itemOpen { return .item(itemOpen) }
-        if let editing { return .edit(editing) }
         if let copyTo, day.diary.value != nil { return .copy(copyTo) }
         return nil
     }
@@ -103,15 +100,13 @@ struct DiaryDayView: View {
             }
         case .item(let entry):
             itemSheet(day, entry)
-        case .edit(let entry):
-            EditEntrySheet(model: model, entry: entry, close: { editing = nil })
         case .copy(let meal):
             CopyMealSheet(model: model, day: day, toMeal: meal, close: { copyTo = nil; model.clearError() })
         }
     }
 
     private func itemSheet(_ day: DiaryModel.Day, _ entry: DiaryEntry) -> some View {
-        let who = entry.recordedBy == day.context.memberId ? T.diaryYouLower : day.context.memberNames[entry.recordedBy] ?? entry.recordedBy
+        let who = DiaryFmt.who(day, entry)
         let firstMeta = DiaryFmt.entryMeta(entry).components(separatedBy: " · ").first ?? ""
         let title = [entry.name, firstMeta].filter { !$0.isEmpty }.joined(separator: " · ")
         return MfpContainedSheet(title, closeLabel: T.commonClose, onDismiss: { itemOpen = nil }) {
@@ -119,8 +114,8 @@ struct DiaryDayView: View {
                 TapRow(title: entry.kind == .quick || entry.sourceId == nil ? T.diaryEditEntry : T.diaryEditEntryHint,
                        meta: T.diaryEntryLoggedBy(DiaryFmt.mealName(entry.meal), who, DiaryFmt.timeOf(entry.recordedAt))) {
                     itemOpen = nil
-                    editing = entry
                     Task { await model.startEdit(entry) }
+                    onNavigate(.editEntry(entry.entryId))
                 }
                 if entry.kind == .food, let id = entry.sourceId {
                     TapRow(title: T.diaryViewFood) { itemOpen = nil; onNavigate(.detail(id)) }
@@ -365,18 +360,21 @@ private struct MealBlock: View {
 // MARK: - Sheets
 
 /// "Alterar registro": quantity, measure and meal, with the calories recomputed while typing (RF-ALI-DIARIO-008).
-struct EditEntrySheet: View {
+/// "Alterar registro" (RF-ALI-DIARIO-008; prototype Diario `editar`): the entry in a panel, with how much, the measure and
+/// the meal, and the calories it will have; "Salvar" in the dock.
+struct EditEntryPage: View {
     let model: DiaryModel
     let entry: DiaryEntry
+    let who: String
     let close: () -> Void
     @State private var quantity: String
     @State private var measureId: String
     @State private var meal: Meal
     @State private var picking: Picking?
-    private enum Picking { case measure, meal }
+    private enum Picking: Hashable { case measure, meal }
 
-    init(model: DiaryModel, entry: DiaryEntry, close: @escaping () -> Void) {
-        self.model = model; self.entry = entry; self.close = close
+    init(model: DiaryModel, entry: DiaryEntry, who: String, close: @escaping () -> Void) {
+        self.model = model; self.entry = entry; self.who = who; self.close = close
         _quantity = State(initialValue: Fmt.num(entry.quantity ?? 1, 2))
         _measureId = State(initialValue: entry.measureId ?? "")
         _meal = State(initialValue: entry.meal)
@@ -395,47 +393,50 @@ struct EditEntrySheet: View {
         }()
         let measureOptions = measures.map { (id: $0.measureId, name: DiaryFmt.measureOption($0, liquid: food?.liquid ?? false)) }
         let mealOptions = Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }
-        Group {
-            switch picking {
-            case .measure:
-                PickerSheet(label: T.nutritionMeasure, value: measureId, options: measureOptions, pick: { measureId = $0 }, nested: true, close: { picking = nil })
-            case .meal:
-                PickerSheet(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, pick: { if let m = Meal(rawValue: $0) { meal = m } }, nested: true, close: { picking = nil })
-            case nil:
-                MfpContainedSheet(entry.name, closeLabel: T.commonClose, busy: model.busy, onDismiss: close) {
-                    VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                        if hasQuantity {
-                            MfpField(T.diaryQuantity, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal)
-                            if !measures.isEmpty {
-                                PickerField(label: T.nutritionMeasure, value: measureId, options: measureOptions) { picking = .measure }
-                            }
-                        }
-                        PickerField(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions) { picking = .meal }
-                        VStack(alignment: .leading, spacing: 2) {
-                            HStack(alignment: .lastTextBaseline, spacing: 4) {
-                                Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.sans(32, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                                Text("kcal").font(MfpFont.sans(15, .subheadline)).foregroundStyle(MfpColor.textSecondary)
-                            }
-                            Note([T.foodsCarbsShort(Fmt.grams(values.carbsG)), T.foodsProteinShort(Fmt.grams(values.proteinG)),
-                                  T.foodsFatShort(Fmt.grams(values.fatG))].joined(separator: " · "))
-                        }
-                        .accessibilityElement(children: .combine)
-                        if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
-                    }
-                    .padding(.horizontal, MfpSpace.s4)
-                } actions: {
-                    MfpButton(T.commonSave, busy: model.busy) {
-                        Task {
-                            if await model.saveEdit(entry, meal: meal, measureId: measureId.isEmpty ? nil : measureId, quantity: hasQuantity ? q : nil) { close() }
+        FoodsPage(title: T.diaryEditEntry, large: true, onBack: close) {
+            Panel {
+                VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                    PanelHeading(entry.name)
+                    Note(T.diaryEntryLoggedBy(DiaryFmt.mealName(entry.meal), who, DiaryFmt.timeOf(entry.recordedAt)))
+                }
+                if hasQuantity {
+                    // 120 pt for how much and the measure beside it (prototype `.sx-qty`).
+                    HStack(alignment: .top, spacing: MfpSpace.s3) {
+                        MfpField(T.diaryQuantity, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal)
+                            .frame(width: measures.isEmpty ? nil : 120)
+                        if !measures.isEmpty {
+                            PickerField(label: T.nutritionMeasure, value: measureId, options: measureOptions, chevron: false) { picking = .measure }
                         }
                     }
-                    .disabled(hasQuantity && q == nil)
-                    .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s4)
+                }
+                PickerField(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, chevron: false) { picking = .meal }
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(alignment: .lastTextBaseline, spacing: 4) {
+                        Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.sans(32, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                        Text("kcal").font(MfpFont.sans(15, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                    }
+                    Note([T.foodsCarbsShort(Fmt.grams(values.carbsG)), T.foodsProteinShort(Fmt.grams(values.proteinG)),
+                          T.foodsFatShort(Fmt.grams(values.fatG))].joined(separator: " · "))
+                }
+                .accessibilityElement(children: .combine)
+            }
+            if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
+        } dock: {
+            FoodsDock(title: T.commonSave, busy: model.busy) {
+                guard !hasQuantity || q != nil else { return }
+                Task {
+                    if await model.saveEdit(entry, meal: meal, measureId: measureId.isEmpty ? nil : measureId, quantity: hasQuantity ? q : nil) { close() }
                 }
             }
         }
-        .mfpSheetChoice("measure", measureId)
-        .mfpSheetChoice("meal", meal)
+        .mfpSheet(item: picking) { kind in
+            switch kind {
+            case .measure:
+                PickerSheet(label: T.nutritionMeasure, value: measureId, options: measureOptions, pick: { measureId = $0 }, close: { picking = nil })
+            case .meal:
+                PickerSheet(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, pick: { if let m = Meal(rawValue: $0) { meal = m } }, close: { picking = nil })
+            }
+        }
     }
 }
 

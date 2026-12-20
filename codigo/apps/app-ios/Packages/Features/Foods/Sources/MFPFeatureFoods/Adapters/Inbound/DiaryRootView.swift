@@ -90,6 +90,10 @@ public struct DiaryRootView: View {
             if let restrictionsEdit { AllergiesView(model: restrictionsEdit, onBack: { flow.pop() }) }
         case .nutrients:
             NutrientsView(model: model, onBack: { flow.pop() })
+        case .editEntry(let id):
+            if let day = model.day, let entry = day.diary.value?.entries.first(where: { $0.entryId == id }) {
+                EditEntryPage(model: model, entry: entry, who: DiaryFmt.who(day, entry), close: { flow.pop(); model.clearError() })
+            }
         case .detail, .create, .edit, .measures, .allergens:
             FoodsCatalogScreen(screen: flow.screen!, models: models, snackbar: snackbar, flow: flow)
         default:

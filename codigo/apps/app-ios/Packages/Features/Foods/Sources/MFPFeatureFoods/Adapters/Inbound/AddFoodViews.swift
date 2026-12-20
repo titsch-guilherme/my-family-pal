@@ -15,12 +15,13 @@ struct AddFoodView: View {
     @State private var detail: Chosen?
     @State private var createOpen = false
     @State private var quickOpen = false
+    private var quickForm = QuickCalories()
     @State private var discardOpen = false
     private let confirmFirst: Bool
 
     /// What is open from the start (the capture tests of the roteiro show each one); `confirm`: the restriction
     /// confirmation of "Quanto?".
-    enum Sheet { case detail(Chosen, confirm: Bool), create, quick, discard }
+    enum Sheet { case detail(Chosen, confirm: Bool), create, quick(QuickCalories = QuickCalories()), discard }
 
     init(model: AddFoodModel, snackbar: MfpSnackbarCenter, navigator: (any Navigator)?, onBack: @escaping () -> Void,
          onNavigate: @escaping (FoodsScreen) -> Void, sheet: Sheet? = nil) {
@@ -29,7 +30,7 @@ struct AddFoodView: View {
         switch sheet {
         case .detail(let c, let first): _detail = State(initialValue: c); confirm = first
         case .create: _createOpen = State(initialValue: true)
-        case .quick: _quickOpen = State(initialValue: true)
+        case .quick(let form): _quickOpen = State(initialValue: true); quickForm = form
         case .discard: _discardOpen = State(initialValue: true)
         case nil: break
         }
@@ -44,6 +45,9 @@ struct AddFoodView: View {
             if let item = detail, let s, s.scan == nil {
                 HowMuchPage(model: model, s: s, item: s.current(item), confirm: confirmFirst, snackbar: snackbar,
                             close: { detail = nil; model.clearError() })
+            } else if quickOpen, let s, s.scan == nil {
+                // "Calorias rápidas" is a page too (prototype AdicionarAlimento `caloriasRapidas`).
+                QuickCaloriesPage(model: model, meal: s.meal, form: quickForm, snackbar: snackbar, close: { quickOpen = false; model.clearError() })
             } else {
                 listPage(s, chosenCount)
             }
@@ -85,7 +89,7 @@ struct AddFoodView: View {
                 FoodsDock(title: T.addFoodLogCount(String(chosenCount)), busy: model.busy) { Task { await model.log(s.chosen) } }
             }
         }
-        .mfpSheet(item: s == nil ? nil : createOpen ? Sheet.create : quickOpen ? Sheet.quick : nil) { sheet($0) }
+        .mfpSheet(item: s == nil ? nil : createOpen ? Sheet.create : nil) { sheet($0) }
     }
 
     private func title(_ scan: Scan?) -> String {
@@ -123,8 +127,6 @@ struct AddFoodView: View {
                 }
                 .padding(.horizontal, MfpSpace.s4)
             }
-        } else if case .quick = kind {
-            QuickCaloriesSheet(model: model, close: { quickOpen = false; model.clearError() })
         }
     }
 }
@@ -398,33 +400,51 @@ private struct HowMuchCalories: View {
     }
 }
 
-/// RF-ALI-DIARIO-007: quick calories, with the macros if known.
-private struct QuickCaloriesSheet: View {
+/// RF-ALI-DIARIO-007: quick calories, with the macros if known (prototype AdicionarAlimento `caloriasRapidas`: a page,
+/// the meal above the title, calories first, "Registrar" in the dock).
+private struct QuickCaloriesPage: View {
     let model: AddFoodModel
+    let meal: Meal
+    let snackbar: MfpSnackbarCenter
     let close: () -> Void
-    @State private var form = QuickCalories()
+    @State private var form: QuickCalories
     @State private var tried = false
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    init(model: AddFoodModel, meal: Meal, form: QuickCalories, snackbar: MfpSnackbarCenter, close: @escaping () -> Void) {
+        self.model = model; self.meal = meal; self.snackbar = snackbar; self.close = close
+        _form = State(initialValue: form)
+    }
 
     var body: some View {
         let kcalOk = form.kcalOk
-        MfpContainedSheet(T.addFoodQuickCalories, closeLabel: T.commonClose, busy: model.busy, onDismiss: close) {
-            VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                Note(T.addFoodQuickHint)
-                MfpField(T.addFoodDescription, text: $form.name, help: T.addFoodDescriptionHint, optionalLabel: T.nutritionOptional, maxLength: 60)
-                MfpField(T.nutritionCalories, text: $form.kcal, error: tried && !kcalOk ? T.addFoodQuickLimit : nil, kind: .integer, unit: "kcal")
+        FoodsPage(title: T.addFoodQuickCalories, overline: DiaryFmt.mealName(meal), large: true, onBack: close, maxWidth: 720,
+                  spacing: MfpSpace.s3, snackbar: snackbar) {
+            Note(T.addFoodQuickHint)
+            MfpField(T.nutritionCalories, text: $form.kcal, error: tried && !kcalOk ? T.addFoodQuickLimit : nil, kind: .integer, unit: "kcal")
+            MfpField(T.addFoodDescription, text: $form.name, help: T.addFoodDescriptionHint, optionalLabel: T.nutritionOptional, maxLength: 60)
+            // The macros two by two on regular widths (prototype `.sx-fields`), one under the other on the phone.
+            if sizeClass == .regular {
+                HStack(alignment: .top, spacing: MfpSpace.s3) {
+                    macro(T.nutritionCarbs, $form.carbs).frame(maxWidth: .infinity)
+                    macro(T.nutritionProtein, $form.protein).frame(maxWidth: .infinity)
+                }
+                HStack(alignment: .top, spacing: MfpSpace.s3) {
+                    macro(T.nutritionFat, $form.fat).frame(maxWidth: .infinity)
+                    Color.clear.frame(maxWidth: .infinity, maxHeight: 0)
+                }
+            } else {
                 macro(T.nutritionCarbs, $form.carbs)
                 macro(T.nutritionProtein, $form.protein)
                 macro(T.nutritionFat, $form.fat)
-                if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
             }
-            .padding(.horizontal, MfpSpace.s4)
-        } actions: {
-            MfpButton(T.nutritionLog, busy: model.busy) {
+            if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
+        } dock: {
+            FoodsDock(title: T.nutritionLog, busy: model.busy) {
                 tried = true
                 guard let q = form.input() else { return }
                 Task { await model.logQuick(q.values, name: q.name, defaultName: T.addFoodQuickCalories) }
             }
-            .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s4)
         }
     }
 
