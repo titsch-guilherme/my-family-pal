@@ -3,10 +3,10 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-19",
-  "gerado_em": "2026-12-19T22:50:45",
+  "gerado_em": "2026-12-19T22:57:38",
   "total_rf": 54,
-  "prontos": 44,
-  "percentual": 81.5,
+  "prontos": 49,
+  "percentual": 90.7,
   "rfs": [
     {
       "id": "RF-SAU-EXECUCAO-001",
@@ -1722,8 +1722,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "C07: título diferente do cenário (“Filtros recolhidos (pedido de 2026-12-15, EXR-01)”)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-19-r32; cenários por camada: Unitário 2, Mockado 7, Screenshot 5, E2E 6"
         },
         {
           "grupo": "Requisito",
@@ -1810,9 +1810,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXERCICIO-002",
@@ -1980,8 +1980,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "C04: título diferente do cenário (“Atalho na busca (pedido de 2026-12-15, EXR-02)”)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-19-r32; cenários por camada: Unitário 2, Mockado 4, Screenshot 2, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -2068,9 +2068,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-EXERCICIO-004",
@@ -4818,8 +4818,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "C05: título diferente do cenário (“Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)”); C06: título diferente do cenário (“Entra no plano por padrão (decidido em 2026-12-15, TRE-06)”)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-19-r32; cenários por camada: Unitário 6, Mockado 9, Screenshot 3, E2E 7"
         },
         {
           "grupo": "Requisito",
@@ -4906,9 +4906,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-004",
@@ -5334,8 +5334,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "C04: título diferente do cenário (“Registro rápido sem a execução (pedido de 2026-12-15, TRE-02”)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-19-r32; cenários por camada: Unitário 4, Mockado 6, Screenshot 2, E2E 5"
         },
         {
           "grupo": "Requisito",
@@ -5422,9 +5422,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-008",
@@ -5721,8 +5721,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "C09: título diferente do cenário (“Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09”)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-19-r32; cenários por camada: Unitário 5, Mockado 9, Screenshot 3, E2E 7"
         },
         {
           "grupo": "Requisito",
@@ -5809,9 +5809,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-TREINO-011",
@@ -6977,61 +6977,6 @@
   ],
   "bloqueios": [
     {
-      "chave": "CT:RF-SAU-EXERCICIO-001",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-SAU-EXERCICIO-001",
-      "situacao": "incoerentes com os cenários",
-      "rfs": [
-        "RF-SAU-EXERCICIO-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-SAU-EXERCICIO-003",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-SAU-EXERCICIO-003",
-      "situacao": "incoerentes com os cenários",
-      "rfs": [
-        "RF-SAU-EXERCICIO-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-SAU-TREINO-003",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-SAU-TREINO-003",
-      "situacao": "incoerentes com os cenários",
-      "rfs": [
-        "RF-SAU-TREINO-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-SAU-TREINO-007",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-SAU-TREINO-007",
-      "situacao": "incoerentes com os cenários",
-      "rfs": [
-        "RF-SAU-TREINO-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-SAU-TREINO-010",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-SAU-TREINO-010",
-      "situacao": "incoerentes com os cenários",
-      "rfs": [
-        "RF-SAU-TREINO-010"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "CT:RF-SAU-TREINO-019",
       "tipo": "CT",
       "rotulo": "Casos de teste de RF-SAU-TREINO-019",
@@ -7139,21 +7084,19 @@
     },
     "CAP": {
       "total": 5,
-      "aprovado": 4,
-      "em_revisao": 1,
+      "aprovado": 5,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 4,
-      "invalidado": 1
+      "rev_aprovado": 5
     },
     "ART": {
       "total": 4,
-      "aprovado": 3,
-      "em_revisao": 1,
+      "aprovado": 4,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 3,
-      "invalidado": 1
+      "rev_aprovado": 4
     },
     "CT": {
       "total": 54,
@@ -7198,7 +7141,7 @@
   },
   "falhas_por_check": {
     "Linha na matriz de rastreabilidade": 5,
-    "Casos de teste com camada": 6,
+    "Casos de teste com camada": 1,
     "Tela desenhada": 1
   },
   "pqs_abertas": [],
@@ -7247,24 +7190,6 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-09-r01",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "CAP:exercicios",
-      "tipo": "CAP",
-      "id": "CAP-SAU-EXERCICIO",
-      "titulo": "exercicios",
-      "decisao": "aprovado",
-      "rodada": "2026-12-19-r31",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ART:catalogo-de-textos",
-      "tipo": "ART",
-      "id": "ART-TEXTOS",
-      "titulo": "Catálogo de textos dos apps",
-      "decisao": "aprovado",
-      "rodada": "2026-12-19-r31",
-      "invalida_aprovacao": true
     }
   ],
   "telas_a_atualizar": [
@@ -7356,6 +7281,7 @@
     "RF:RF-SAU-EXERCICIO-005": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-EXERCICIO-006": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-EXERCICIO-007": "aprovado na rodada 2026-12-19-r31",
+    "CAP:exercicios": "aprovado na rodada 2026-12-19-r32",
     "RF:RF-SAU-OBJETIVO-001": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-OBJETIVO-002": "aprovado na rodada 2026-12-12-r10",
     "RF:RF-SAU-OBJETIVO-003": "aprovado na rodada 2026-12-09-r02",
@@ -7396,6 +7322,7 @@
     "ART:catalogo-de-exercicios": "aprovado na rodada 2026-12-18-r27",
     "ART:catalogo-de-medidas": "aprovado na rodada 2026-12-10-r03",
     "ART:catalogo-de-objetivos-nutricionais": "aprovado na rodada 2026-12-12-r02 de 02-alimentacao",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-19-r32",
     "CT:RF-SAU-EXECUCAO-001": "aprovado na rodada 2026-12-16-r23",
     "CT:RF-SAU-EXECUCAO-002": "aprovado na rodada 2026-12-17-r26",
     "CT:RF-SAU-EXECUCAO-003": "aprovado na rodada 2026-12-13-r16",
@@ -7409,9 +7336,9 @@
     "CT:RF-SAU-EXECUCAO-011": "aprovado na rodada 2026-12-16-r23",
     "CT:RF-SAU-EXECUCAO-012": "aprovado na rodada 2026-12-16-r23",
     "CT:RF-SAU-EXECUCAO-015": "aprovado na rodada 2026-12-19-r31",
-    "CT:RF-SAU-EXERCICIO-001": "aprovado na rodada 2026-12-19-r31",
+    "CT:RF-SAU-EXERCICIO-001": "aprovado na rodada 2026-12-19-r32",
     "CT:RF-SAU-EXERCICIO-002": "aprovado na rodada 2026-12-13-r16",
-    "CT:RF-SAU-EXERCICIO-003": "aprovado na rodada 2026-12-19-r31",
+    "CT:RF-SAU-EXERCICIO-003": "aprovado na rodada 2026-12-19-r32",
     "CT:RF-SAU-EXERCICIO-004": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-EXERCICIO-005": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-EXERCICIO-006": "aprovado na rodada 2026-12-13-r16",
@@ -7433,14 +7360,14 @@
     "CT:RF-SAU-PROGRESSO-008": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-TREINO-001": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-TREINO-002": "aprovado na rodada 2026-12-13-r16",
-    "CT:RF-SAU-TREINO-003": "aprovado na rodada 2026-12-19-r31",
+    "CT:RF-SAU-TREINO-003": "aprovado na rodada 2026-12-19-r32",
     "CT:RF-SAU-TREINO-004": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-TREINO-005": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-TREINO-006": "aprovado na rodada 2026-12-13-r16",
-    "CT:RF-SAU-TREINO-007": "aprovado na rodada 2026-12-19-r31",
+    "CT:RF-SAU-TREINO-007": "aprovado na rodada 2026-12-19-r32",
     "CT:RF-SAU-TREINO-008": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-TREINO-009": "aprovado na rodada 2026-12-13-r16",
-    "CT:RF-SAU-TREINO-010": "aprovado na rodada 2026-12-19-r31",
+    "CT:RF-SAU-TREINO-010": "aprovado na rodada 2026-12-19-r32",
     "CT:RF-SAU-TREINO-011": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-TREINO-012": "aprovado na rodada 2026-12-13-r16",
     "CT:RF-SAU-TREINO-013": "aprovado na rodada 2026-12-13-r16",
