@@ -168,6 +168,12 @@ const memberWorkoutState = async (repo: HealthRepository, familyId: string, memb
   ...(await repo.list(familyId, 'PLAN', memberId)),
 ];
 
+/** The plan and the other plans of its member (the plan rules look at the active one). */
+const planState = async (repo: HealthRepository, familyId: string, planId: string) => {
+  const plan = await repo.get(familyId, 'PLAN', planId);
+  return plan ? [plan, ...(await repo.list(familyId, 'PLAN', plan.memberId as string))] : [plan];
+};
+
 const memberProgress = async (repo: HealthRepository, familyId: string, memberId: string) => [
   ...(await repo.list(familyId, 'GOAL', memberId)),
   ...(await repo.list(familyId, 'ENTRY', memberId)),
@@ -294,6 +300,46 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         // The copy is the new aggregate: the plan (scope plan) or the workout (scope workout).
         aggregateId: (r) => r.planId ?? (r.workoutIds[0] as string),
         result: (r) => ({ workoutIds: r.workoutIds, planId: r.planId }),
+      }),
+
+    removeWorkoutFromPlan: (env: CommandEnvelope, body: Fam & { planId: string; position?: number; weekday?: string }) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: (r) => planState(r, body.familyId, body.planId),
+        apply: (work, dir, actor) => workouts.removeWorkoutFromPlan(work, dir, actor, body),
+        aggregateId: (r) => r.id,
+        result: none,
+      }),
+
+    archiveWorkoutPlan: (env: CommandEnvelope, body: Fam & { planId: string }) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: (r) => planState(r, body.familyId, body.planId),
+        apply: (work, dir, actor) => workouts.archiveWorkoutPlan(work, dir, actor, body.planId),
+        aggregateId: (r) => r.id,
+        result: none,
+      }),
+
+    deleteWorkoutPlan: (env: CommandEnvelope, body: Fam & { planId: string }) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: (r) => planState(r, body.familyId, body.planId),
+        apply: (work, dir, actor) => workouts.deleteWorkoutPlan(work, dir, actor, body.planId),
+        aggregateId: (r) => r.planId,
+        result: none,
+      }),
+
+    chooseWorkoutPlan: (env: CommandEnvelope, body: Fam & { memberId: string; planId: string }) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => {
+          const source = await r.get(body.familyId, 'PLAN', body.planId);
+          const sourceState = source && source.memberId !== body.memberId ? await memberWorkoutState(r, body.familyId, source.memberId as string) : [];
+          return [source, ...sourceState, ...(await memberWorkoutState(r, body.familyId, body.memberId))];
+        },
+        apply: (work, dir, actor) => workouts.chooseWorkoutPlan(work, dir, actor, body.memberId, body.planId),
+        aggregateId: (r) => r.planId,
+        result: (r) => ({ planId: r.planId, copied: r.copied }),
       }),
 
     // --- sessões ----------------------------------------------------------------------------------------------

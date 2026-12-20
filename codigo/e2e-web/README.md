@@ -34,7 +34,7 @@ pnpm install
 pnpm --filter @mfp/e2e-web exec playwright install chromium   # uma vez por máquina
 pnpm --filter @mfp/e2e-web e2e                                # todas as jornadas, contra dev
 pnpm --filter @mfp/e2e-web e2e journeys/01-identidade-e-familia
-pnpm --filter @mfp/e2e-web e2e journeys/00-compartilhado          # navegação principal, dados e conexão
+pnpm --filter @mfp/e2e-web e2e journeys/00-compartilhado          # navegação principal, dados e conexão; teclado e folhas no celular
 pnpm --filter @mfp/e2e-web lint                               # verificação de caixa preta
 pnpm --filter @mfp/e2e-web test                               # testes de unidade do apoio
 ```

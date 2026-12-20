@@ -564,3 +564,156 @@ describe('RF-SAU-TREINO-016 Copiar treino ou plano', () => {
     expect(await h.refused(PEOPLE.outsider, 'CopyWorkout', { scope: 'workout', sourceId: theirs, targetMemberId: THEO }, 403)).toBe('not-a-family-member');
   });
 });
+
+describe('RF-SAU-TREINO-017 Tirar um treino do plano de treino', () => {
+  /** Empurrar 1, Puxar 1, Pernas 1, Folga, Empurrar 2, Puxar 2, Pernas 2, Folga. */
+  const pushPullLegs = async (h: Harness) => {
+    const ids: string[] = [];
+    for (const name of ['Empurrar 1', 'Puxar 1', 'Pernas 1', 'Empurrar 2', 'Puxar 2', 'Pernas 2']) ids.push(await h.simpleWorkout('guilherme', name));
+    const [e1, p1, l1, e2, p2, l2] = ids as [string, string, string, string, string, string];
+    const planId = await cyclePlan(h, [e1, p1, l1, null, e2, p2, l2, null]);
+    return { planId, e1, p1, l1, e2, p2, l2 };
+  };
+
+  it('[RF-SAU-TREINO-017] C01 Tirar do plano por estrutura', async () => {
+    const h = await makeHarness();
+    const { planId, l1, e2 } = await pushPullLegs(h);
+    await quickLog(h, l1, '2026-12-07T10:00:00.000Z');
+    expect(await h.created(PEOPLE.guilherme, 'RemoveWorkoutFromPlan', { planId, position: 2 })).toBe(planId);
+    const plan = h.doc<Plan>('PLAN', planId) as Plan;
+    // O ciclo fica com 7 dias, renumerados: a folga passa a ser o Dia 3.
+    expect(plan.cycle?.map((p) => p.workoutId)).toHaveLength(7);
+    expect(plan.cycle?.[2]?.workoutId).toBeNull();
+    expect(plan.cycle?.[3]?.workoutId).toBe(e2);
+    // O treino continua, com as sessões, como treino livre.
+    expect(h.doc<Workout>('WORKOUT', l1)).toBeDefined();
+    expect([...h.repo.docs.values()].filter((d): d is Session => d.kind === 'SESSION' && d.workoutId === l1)).toHaveLength(1);
+    expect(h.lastEvent()).toMatchObject({ type: 'mfp.health.WorkoutPlanSet.v1', data: { planId, deactivatedPlanId: null } });
+  });
+
+  it('[RF-SAU-TREINO-017] C02 Tirar do plano semanal', async () => {
+    const h = await makeHarness();
+    const b = await h.simpleWorkout('marina', 'B — Pernas e glúteos', EX.squat, PEOPLE.marina);
+    const a = await h.simpleWorkout('marina', 'A — Peito', EX.bench, PEOPLE.marina);
+    const planId = await h.created(PEOPLE.marina, 'SetWorkoutPlan', { memberId: 'marina', plan: { name: 'Semana', model: 'weekly', days: weekly({ mon: a, wed: b }) } });
+    await h.ok(PEOPLE.marina, 'RemoveWorkoutFromPlan', { planId, weekday: 'wed' });
+    const plan = h.doc<Plan>('PLAN', planId) as Plan;
+    expect(plan.days).toHaveLength(7);
+    expect(plan.days?.find((d) => d.weekday === 'wed')?.workoutId).toBeNull();
+    expect(plan.days?.find((d) => d.weekday === 'mon')?.workoutId).toBe(a);
+    expect(h.doc<Workout>('WORKOUT', b)).toBeDefined();
+    // Dia sem treino não tem o que tirar.
+    expect(await h.refused(PEOPLE.marina, 'RemoveWorkoutFromPlan', { planId, weekday: 'thu' })).toBe('plan-weekday-invalid');
+  });
+
+  it('[RF-SAU-TREINO-017] C03 Último treino do ciclo', async () => {
+    const h = await makeHarness();
+    const { a } = await abc(h);
+    const planId = await cyclePlan(h, [a, null]);
+    expect(await h.refused(PEOPLE.guilherme, 'RemoveWorkoutFromPlan', { planId, position: 0 })).toBe('plan-needs-a-workout');
+    expect(await h.refused(PEOPLE.guilherme, 'RemoveWorkoutFromPlan', { planId, position: 1 })).toBe('plan-position-invalid');
+    // O app oferece arquivar o plano no lugar.
+    await h.ok(PEOPLE.guilherme, 'ArchiveWorkoutPlan', { planId });
+    expect(h.doc<Plan>('PLAN', planId)?.active).toBe(false);
+  });
+
+  it('[RF-SAU-TREINO-017] C04 O próximo continua certo', async () => {
+    const h = await makeHarness();
+    const { planId, e1, p1, l1 } = await pushPullLegs(h);
+    await quickLog(h, e1, '2026-12-06T10:00:00.000Z');
+    await quickLog(h, p1, '2026-12-07T10:00:00.000Z');
+    expect(h.doc<Plan>('PLAN', planId)?.lastPosition).toBe(1);
+    await h.ok(PEOPLE.guilherme, 'RemoveWorkoutFromPlan', { planId, position: 0 });
+    // O último feito (Puxar 1) passou para o índice 0; o próximo é o Pernas 1.
+    expect(h.doc<Plan>('PLAN', planId)?.lastPosition).toBe(0);
+    expect((await quickLog(h, l1, '2026-12-08T10:00:00.000Z')).planPosition).toBe(1);
+  });
+
+  it('tirar a posição do último feito passa para a anterior', async () => {
+    const h = await makeHarness();
+    const { planId, e1, p1 } = await pushPullLegs(h);
+    await quickLog(h, e1, '2026-12-06T10:00:00.000Z');
+    await quickLog(h, p1, '2026-12-07T10:00:00.000Z');
+    await h.ok(PEOPLE.guilherme, 'RemoveWorkoutFromPlan', { planId, position: 1 });
+    expect(h.doc<Plan>('PLAN', planId)?.lastPosition).toBe(0);
+    // Só o plano ativo; e só quem pode mexer nos treinos do membro.
+    await h.ok(PEOPLE.guilherme, 'ArchiveWorkoutPlan', { planId });
+    expect(await h.refused(PEOPLE.guilherme, 'RemoveWorkoutFromPlan', { planId, position: 0 }, 409)).toBe('plan-not-active');
+    expect(await h.refused(PEOPLE.lia, 'RemoveWorkoutFromPlan', { planId, position: 0 }, 403)).toBe('dependent-own-data-only');
+    expect(await h.refused(PEOPLE.guilherme, 'RemoveWorkoutFromPlan', { planId: 'nao-existe', position: 0 }, 404)).toBe('plan-not-found');
+  });
+});
+
+describe('RF-SAU-TREINO-018 Planos de treino da família: arquivar, escolher e excluir', () => {
+  it('[RF-SAU-TREINO-018] C02 Arquivar o plano ativo', async () => {
+    const h = await makeHarness();
+    const { a, b, c } = await abc(h);
+    const planId = await cyclePlan(h, [a, b, c, null]);
+    expect(await h.created(PEOPLE.guilherme, 'ArchiveWorkoutPlan', { planId })).toBe(planId);
+    expect(h.doc<Plan>('PLAN', planId)).toMatchObject({ active: false, cycle: [{ workoutId: a }, { workoutId: b }, { workoutId: c }, { workoutId: null }] });
+    expect([a, b, c].every((id) => h.doc<Workout>('WORKOUT', id))).toBe(true);
+    expect(h.lastEvent()).toMatchObject({ type: 'mfp.health.WorkoutPlanArchived.v1', data: { planId, memberId: 'guilherme' } });
+    expect(await h.refused(PEOPLE.guilherme, 'ArchiveWorkoutPlan', { planId }, 409)).toBe('plan-not-active');
+  });
+
+  it('[RF-SAU-TREINO-018] C03 Escolher um plano guardado próprio', async () => {
+    const h = await makeHarness();
+    const { a, b, c } = await abc(h);
+    const strength = await cyclePlan(h, [a, b, c, null]);
+    await quickLog(h, a, '2026-12-06T10:00:00.000Z');
+    const other = await cyclePlan(h, [c, null]);
+    expect(h.doc<Plan>('PLAN', strength)?.active).toBe(false);
+    const reply = await h.send<{ planId: string; copied: boolean }>(PEOPLE.guilherme, 'ChooseWorkoutPlan', { memberId: 'guilherme', planId: strength });
+    expect(reply.body).toMatchObject({ aggregateId: strength, result: { planId: strength, copied: false } });
+    // Volta com os mesmos treinos e o histórico; o que estava ativo vai para os guardados.
+    expect(h.doc<Plan>('PLAN', strength)).toMatchObject({ active: true, lastPosition: 0, cycle: [{ workoutId: a }, { workoutId: b }, { workoutId: c }, { workoutId: null }] });
+    expect(h.doc<Plan>('PLAN', other)?.active).toBe(false);
+    expect(h.lastEvent()).toMatchObject({ type: 'mfp.health.WorkoutPlanSet.v1', data: { planId: strength, deactivatedPlanId: other } });
+  });
+
+  it('[RF-SAU-TREINO-018] C04 Escolher o plano guardado de outra pessoa', async () => {
+    const h = await makeHarness();
+    const ma = await h.simpleWorkout('marina', 'A', EX.bench, PEOPLE.marina);
+    const mb = await h.simpleWorkout('marina', 'B', EX.squat, PEOPLE.marina);
+    const abcMarina = await h.created(PEOPLE.marina, 'SetWorkoutPlan', { memberId: 'marina', plan: { name: 'Semana ABC', model: 'weekly', days: weekly({ mon: ma, wed: mb }) } });
+    await h.ok(PEOPLE.marina, 'ArchiveWorkoutPlan', { planId: abcMarina });
+    const before = h.doc<Plan>('PLAN', abcMarina);
+    const { a } = await abc(h);
+    const mine = await cyclePlan(h, [a, null]);
+    const { planId, copied } = await h.ok<{ planId: string; copied: boolean }>(PEOPLE.guilherme, 'ChooseWorkoutPlan', { memberId: 'guilherme', planId: abcMarina });
+    expect(copied).toBe(true);
+    expect(planId).not.toBe(abcMarina);
+    const copy = h.doc<Plan>('PLAN', planId) as Plan;
+    expect(copy).toMatchObject({ memberId: 'guilherme', name: 'Semana ABC', active: true, copiedFrom: abcMarina });
+    expect(copy.days?.filter((d) => d.workoutId).every((d) => h.doc<Workout>('WORKOUT', d.workoutId as string)?.memberId === 'guilherme')).toBe(true);
+    expect(h.doc<Plan>('PLAN', mine)?.active).toBe(false);
+    // O plano da Marina não muda.
+    expect(h.doc<Plan>('PLAN', abcMarina)).toEqual(before);
+  });
+
+  it('[RF-SAU-TREINO-018] C05 Excluir um plano guardado', async () => {
+    const h = await makeHarness();
+    const { a, b } = await abc(h);
+    const planId = await cyclePlan(h, [a, b, null]);
+    await quickLog(h, a, '2026-12-06T10:00:00.000Z');
+    expect(await h.refused(PEOPLE.guilherme, 'DeleteWorkoutPlan', { planId }, 409)).toBe('plan-active');
+    await h.ok(PEOPLE.guilherme, 'ArchiveWorkoutPlan', { planId });
+    expect(await h.created(PEOPLE.guilherme, 'DeleteWorkoutPlan', { planId })).toBe(planId);
+    expect(h.doc<Plan>('PLAN', planId)).toBeUndefined();
+    expect(h.doc<Workout>('WORKOUT', a)).toBeDefined();
+    expect([...h.repo.docs.values()].filter((d) => d.kind === 'SESSION')).toHaveLength(1);
+    expect(h.lastEvent()).toMatchObject({ type: 'mfp.health.WorkoutPlanDeleted.v1', data: { planId, memberId: 'guilherme' } });
+  });
+
+  it('[RF-SAU-TREINO-018] C06 Dependente', async () => {
+    const h = await makeHarness();
+    const theo = await h.simpleWorkout(THEO, 'Treino do Theo');
+    const planId = await cyclePlan(h, [theo, null], THEO);
+    await h.ok(PEOPLE.marina, 'ArchiveWorkoutPlan', { planId });
+    // A Lia (dependente) não mexe nem escolhe o plano do Theo.
+    expect(await h.refused(PEOPLE.lia, 'DeleteWorkoutPlan', { planId }, 403)).toBe('dependent-own-data-only');
+    expect(await h.refused(PEOPLE.lia, 'ChooseWorkoutPlan', { memberId: 'lia', planId }, 403)).toBe('dependent-own-data-only');
+    await h.ok(PEOPLE.guilherme, 'ChooseWorkoutPlan', { memberId: THEO, planId });
+    expect(h.doc<Plan>('PLAN', planId)?.active).toBe(true);
+  });
+});

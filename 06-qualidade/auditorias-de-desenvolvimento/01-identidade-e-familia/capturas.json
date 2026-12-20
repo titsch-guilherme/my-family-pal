@@ -10420,9 +10420,9 @@
       "tema": "claro",
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941); localhost:3300: servidor desta worktree (pid 36492)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:26:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4100: servidor desta worktree (pid 61969)",
+      "sha": "506a9a775",
+      "capturado_em": "2026-12-19T16:42:29",
       "origem": "playwright"
     },
     {
@@ -10464,9 +10464,9 @@
       "tema": "claro",
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3600: servidor desta worktree (pid 8941); localhost:3300: servidor desta worktree (pid 36492)",
-      "sha": "827539562",
-      "capturado_em": "2026-12-18T15:26:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4100: servidor desta worktree (pid 61969)",
+      "sha": "506a9a775",
+      "capturado_em": "2026-12-19T16:42:32",
       "origem": "playwright"
     },
     {
@@ -11782,5 +11782,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-19T17:04:28"
+  "atualizado": "2026-12-19T16:42:32"
 }

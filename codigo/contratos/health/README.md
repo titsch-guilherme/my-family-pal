@@ -25,6 +25,11 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 | [`CMD-DeleteWorkout`](commands/DeleteWorkout.v1.json) | Exclui o treino, tira-o do plano e mantém as sessões registradas. | delete_workout | RF-SAU-TREINO-005 |
 | [`CMD-SetWorkoutPlan`](commands/SetWorkoutPlan.v1.json) | Cria ou altera o plano de treino do membro e o torna o plano ativo (no máximo um ativo; os outros ficam inativos e podem ser reativados com `planId`). | set_workout_plan | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
 | [`QRY-GetWorkoutPlan`](queries/GetWorkoutPlan.v1.json) | Plano ativo do membro, com o próximo treino; e os planos inativos. | get_workout_plan | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
+| [`QRY-ListWorkoutPlans`](queries/ListWorkoutPlans.v1.json) | Tela de planos de treino: o plano ativo do membro, os planos guardados da família que quem pergunta pode ver e os treinos livres do membro. | list_workout_plans | RF-SAU-TREINO-018 |
+| [`CMD-RemoveWorkoutFromPlan`](commands/RemoveWorkoutFromPlan.v1.json) | Tira um treino do plano sem excluí-lo (posição do ciclo ou dia da semana); o treino vira livre, com as sessões. | remove_workout_from_plan | RF-SAU-TREINO-017 |
+| [`CMD-ArchiveWorkoutPlan`](commands/ArchiveWorkoutPlan.v1.json) | Guarda o plano ativo; os treinos dele ficam livres. | archive_workout_plan | RF-SAU-TREINO-018 |
+| [`CMD-ChooseWorkoutPlan`](commands/ChooseWorkoutPlan.v1.json) | Escolhe um plano guardado como o ativo: o próprio volta; o de outro membro vira cópia independente. | choose_workout_plan | RF-SAU-TREINO-018 |
+| [`CMD-DeleteWorkoutPlan`](commands/DeleteWorkoutPlan.v1.json) | Exclui um plano guardado; os treinos dele ficam livres. | delete_workout_plan | RF-SAU-TREINO-018 |
 | [`CMD-LogWorkoutSession`](commands/LogWorkoutSession.v1.json) | Registro rápido de uma sessão feita (sem execução guiada); séries opcionais. | log_workout_session | RF-SAU-TREINO-007 |
 | [`CMD-UpdateWorkoutSession`](commands/UpdateWorkoutSession.v1.json) | Corrige uma sessão salva (data, duração, séries, notas); recalcula recordes. | não exposto | RF-SAU-TREINO-007, RF-SAU-EXERCICIO-006 |
 | [`CMD-DeleteWorkoutSession`](commands/DeleteWorkoutSession.v1.json) | Exclui uma sessão salva; recalcula recordes. | não exposto | RF-SAU-TREINO-007, RF-SAU-EXERCICIO-006 |
@@ -33,6 +38,8 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 | [`EVT-WorkoutUpdated`](events/WorkoutUpdated.v1.json) | Treino alterado. | não exposto | RF-SAU-TREINO-004 |
 | [`EVT-WorkoutDeleted`](events/WorkoutDeleted.v1.json) | Treino excluído (sai do plano; sessões ficam). | não exposto | RF-SAU-TREINO-005 |
 | [`EVT-WorkoutPlanSet`](events/WorkoutPlanSet.v1.json) | Plano criado, alterado ou reativado (passa a ser o ativo). | não exposto | RF-SAU-TREINO-006, RF-SAU-TREINO-010 |
+| [`EVT-WorkoutPlanArchived`](events/WorkoutPlanArchived.v1.json) | Plano ativo guardado; os treinos dele ficam livres. | não exposto | RF-SAU-TREINO-018 |
+| [`EVT-WorkoutPlanDeleted`](events/WorkoutPlanDeleted.v1.json) | Plano guardado excluído; os treinos dele ficam livres. | não exposto | RF-SAU-TREINO-018 |
 | [`EVT-WorkoutCopied`](events/WorkoutCopied.v1.json) | Treino ou plano copiado para outro membro. | não exposto | RF-SAU-TREINO-016 |
 | [`EVT-WorkoutSessionCompleted`](events/WorkoutSessionCompleted.v1.json) | Sessão salva (registro rápido ou execução guiada); faz o plano avançar e atualiza histórico e recordes. | não exposto | RF-SAU-TREINO-007, RF-SAU-EXECUCAO-007, RF-SAU-EXECUCAO-008 |
 | [`EVT-WorkoutSessionUpdated`](events/WorkoutSessionUpdated.v1.json) | Sessão salva corrigida. | não exposto | RF-SAU-TREINO-007 |

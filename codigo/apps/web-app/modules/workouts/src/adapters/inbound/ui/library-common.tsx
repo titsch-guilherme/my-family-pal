@@ -42,6 +42,7 @@ export const PlanIcon = icon('M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19');
 export const BodyMapIcon = icon('M12 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 3M8 9h8l-1 6h-6zM9 15l-1 6M15 15l1 6M8 9l-3 5M16 9l3 5');
 export const ClockIcon = icon('M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0');
 export const CopyIcon = icon('M8 8h11v11H8zM5 16V5h11');
+export const ArchiveIcon = icon('M4 5h16v4H4zM6 9v10h12V9M10 13h4');
 
 /** Art of an exercise by its equipment (the illustrations come with the curation, PQ-242). */
 export function ExerciseArt(props: { readonly equipment: string; readonly className?: string }) {
@@ -58,6 +59,8 @@ const ROOT = 'health-workouts';
 export const keys = {
   household: [ROOT, 'household'] as const,
   plan: (memberId: string) => [ROOT, 'plan', memberId] as const,
+  /** The plans screen: active, the family's saved plans and the free workouts (RF-SAU-TREINO-018). */
+  plans: (memberId: string) => [ROOT, 'plan', memberId, 'plans'] as const,
   /** The member's workout in progress, as the list shows it. */
   session: (memberId: string) => [ROOT, 'plan', memberId, 'session'] as const,
   workout: (workoutId: string) => [ROOT, 'workout', workoutId] as const,
