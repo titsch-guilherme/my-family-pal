@@ -228,8 +228,8 @@ public final class GoalFormModel: GoalsActionModel {
             measureId = g.measure.measureId
             performanceName = g.measure.performanceName ?? ""
             performanceUnit = g.unit
-            initialText = GoalsFormat.number(g.initialValue, minDecimals: g.measure.measureId == nil ? 0 : 1)
-            targetText = GoalsFormat.number(g.targetValue)
+            initialText = GoalsFormat.number(GoalsFormat.shown(g.initialValue, g.unit, g.measure), minDecimals: g.measure.measureId == nil ? 0 : 1)
+            targetText = GoalsFormat.number(GoalsFormat.shown(g.targetValue, g.unit, g.measure))
             deadline = g.deadline
             title = g.title
             titleEdited = true
@@ -271,8 +271,9 @@ public final class GoalFormModel: GoalsActionModel {
             .filter { q.isEmpty || $0.namePt.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil).contains(q) }
     }
 
-    public var initialValue: Double? { GoalsFormat.parse(initialText) }
-    public var targetValue: Double? { GoalsFormat.parse(targetText) }
+    /// Typed in the unit of whoever uses the app, kept in kg or cm (RN-SAU-PROGRESSO-012).
+    public var initialValue: Double? { GoalsFormat.parse(initialText).map { GoalsFormat.stored($0, unit, measure) } }
+    public var targetValue: Double? { GoalsFormat.parse(targetText).map { GoalsFormat.stored($0, unit, measure) } }
 
     public var canContinue: Bool {
         switch step {
@@ -292,7 +293,7 @@ public final class GoalFormModel: GoalsActionModel {
 
     public func next() {
         guard canContinue, let s = Step(rawValue: step.rawValue + 1) else { return }
-        if s == .values, editing == nil, initialText.isEmpty, let m = measure, let l = latest(m) { initialText = GoalsFormat.number(l.value, minDecimals: m.measureId == nil ? 0 : 1) }
+        if s == .values, editing == nil, initialText.isEmpty, let m = measure, let l = latest(m) { initialText = GoalsFormat.number(GoalsFormat.shown(l.value, l.unit, m), minDecimals: m.measureId == nil ? 0 : 1) }
         step = s
     }
 
@@ -401,10 +402,13 @@ public final class ProgressModel: GoalsActionModel {
 
     public func openEdit(_ e: ProgressEntry) {
         guard data?.canEditEntries == true else { return }
-        form = EntryForm(entry: e, valueText: GoalsFormat.number(e.value, minDecimals: e.measure.measureId == nil ? 0 : 1), date: e.date, note: e.note ?? "")
+        form = EntryForm(entry: e, valueText: GoalsFormat.number(GoalsFormat.shown(e.value, e.unit, e.measure), minDecimals: e.measure.measureId == nil ? 0 : 1), date: e.date, note: e.note ?? "")
     }
 
-    public var formValue: Double? { form.flatMap { GoalsFormat.parse($0.valueText) } }
+    /// Typed in the unit of whoever uses the app, kept in kg or cm (RN-SAU-PROGRESSO-012).
+    public var formValue: Double? {
+        form.flatMap { f in GoalsFormat.parse(f.valueText).map { GoalsFormat.stored($0, f.entry?.unit ?? unit, f.entry?.measure ?? measure) } }
+    }
     /// Valor escrito e inválido (vazio não é erro ainda).
     public var valueInvalid: Bool { guard let f = form, !f.valueText.isEmpty else { return false }; return !GoalRules.isValidValue(formValue) }
     public var dateInFuture: Bool { guard let f = form, let d = data else { return false }; return f.date > d.today }
@@ -493,7 +497,7 @@ public final class AssessmentModel: GoalsActionModel {
 
     public var values: [String: Double] {
         var out: [String: Double] = [:]
-        for id in measureIds { if let t = texts[id], let v = GoalsFormat.parse(t) { out[id] = v } }
+        for id in measureIds { if let t = texts[id], let v = GoalsFormat.parse(t) { out[id] = GoalsFormat.stored(v, catalog.measure(id)?.unit ?? "", .catalog(id)) } }
         return out
     }
 
@@ -506,7 +510,8 @@ public final class AssessmentModel: GoalsActionModel {
     /// Problema de cada medida com texto (vazias não são erro até salvar).
     public func issue(_ id: String) -> AssessmentIssue? {
         guard let t = texts[id], !t.isEmpty else { return nil }
-        guard let v = GoalsFormat.parse(t), GoalRules.isValidValue(v) else { return .invalid(id) }
+        guard let typed = GoalsFormat.parse(t), GoalRules.isValidValue(typed) else { return .invalid(id) }
+        let v = GoalsFormat.stored(typed, catalog.measure(id)?.unit ?? "", .catalog(id))
         if let r = catalog.measure(id)?.range, !r.contains(v) { return .outOfRange(id, r) }
         return nil
     }
@@ -595,6 +600,31 @@ public enum GoalsFormat {
         f.minimumFractionDigits = minDecimals
         f.maximumFractionDigits = 2
         return f.string(from: NSNumber(value: v)) ?? "\(v)"
+    }
+
+    // Units of whoever uses the app (RF-SAU-PROGRESSO-009, RN-SAU-PROGRESSO-012): body weight in kg or lb, body
+    // measures in cm or in. The service keeps kg and cm with two decimals; %, mm (skinfolds) and performance units never
+    // change, even a performance goal in kg.
+
+    /// The unit a catalog value in kg or cm is shown in, or nil when it shows as kept.
+    public static func shownUnit(_ unit: String, _ measure: MeasureKey?) -> UnitConversion.Shown? {
+        guard measure?.measureId != nil else { return nil }
+        let units = UnitsInUse.shared.units
+        switch unit {
+        case "kg": return units.bodyWeight == .lb ? .lb : nil
+        case "cm": return units.bodyMeasures == .in ? .in : nil
+        default: return nil
+        }
+    }
+
+    /// A value kept in kg or cm, as the screen shows it: 82,4 kg → 181,7 (lb).
+    public static func shown(_ v: Double, _ unit: String, _ measure: MeasureKey?) -> Double {
+        shownUnit(unit, measure).map { UnitConversion.shown(v, $0) } ?? v
+    }
+
+    /// A value typed on the screen, as kept in kg or cm with two decimals: 180 (lb) → 81,65.
+    public static func stored(_ v: Double, _ unit: String, _ measure: MeasureKey?) -> Double {
+        shownUnit(unit, measure).map { UnitConversion.toSi(v, $0) } ?? v
     }
 
     /// Aceita vírgula ou ponto decimal; ponto seguido de 3 dígitos é milhar ("2.000").

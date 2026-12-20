@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-009
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 7a6806c53992c3fd
-atualizado: 2026-12-17
+base: 5ce05d45563b185a
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-EXECUCAO-009 · app-ios — Retomar sessão interrompida
@@ -237,6 +237,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-565** (2026-12-17): **Escolhas da etapa B no web que o protótipo não mostra.** (a) Fechar o teclado registra a série só quando algo foi digitado nela: abrir e fechar o teclado sem mexer não registra. (b) A linha do superset some quando todas as séries do grupo estão feitas, e no segundo exercício ela continua dizendo "primeiro → segund…
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
 - **DEC-642** (2026-12-17): **Três desenhos de treino aprovados.** `TreinosPlano` ganha o estado `arrastar`: o exercício solto da lista, com borda verde e sombra, sobre o tracejado do lugar onde vai ficar. `BibliotecaExercicios` ganha `historicoMembro`: o histórico de outro membro, com o nome dele na linha de cima. `ExecucaoTreino` ganha `prim…
+- **DEC-654** (2026-12-20): **As capturas do iPhone do histórico de outro membro na biblioteca e da primeira vez de um exercício na execução ficam para a etapa B da execução e o histórico no iPhone.** O iPhone ainda não tem esses estados (`biblioteca-exercicios-historico-membro`, RF-SAU-EXERCICIO-005:C03, e `execucao-treino-primeira-vez`, RF-S…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -285,16 +286,16 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/commands/DiscardWorkoutSession.v1.json` | `89f247d70bff0eef` |
 | Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `66b64dc0544dc057` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `e189f1fba6ce8b9b` |
-| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `d3b3e9027f0160a7` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `312d0c849d02b71e` |
-| Tela | `saude-e-exercicios/ResumoTreino` | `2da0fd57333fdc76` |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6f96ab9e4556e274` |
+| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `adb9ccccee6e38f6` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `287139c174acd9d6` |
+| Tela | `saude-e-exercicios/ResumoTreino` | `caf2074fbc05d718` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
@@ -333,3 +334,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (55a1f095→66b64dc0); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (9cb2d868→fb45a089); Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (969fd7a4→e189f1fb); Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` (892e6632→d3b3e902) |
 | 2026-12-17 | base alterada | Componente `ActionDock` (8b6041c4→d67f7589); Componente `NavigationRail` (4feab192→6018bfc4); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (a8eae146→312d0c84) |
+| 2026-12-19 | base alterada | Componente `Card` (b0220584→45548f54); Tela `saude-e-exercicios/ExecucaoTreino` (312d0c84→a5a528c3); Tela `saude-e-exercicios/ResumoTreino` (2da0fd57→caf2074f) |
+| 2026-12-19 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (a5a528c3→287139c1) |
+| 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821) |
+| 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` (e189f1fb→6f96ab9e); Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` (d3b3e902→adb9cccc) |

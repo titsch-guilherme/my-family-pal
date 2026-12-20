@@ -235,8 +235,8 @@ public struct ProgressDetailView: View {
         if let g = model.goal {
             MfpStatGroup([
                 .init(T.progressCurrent, value: GFmt.entry(g.currentValue, g.measure, unit)),
-                .init(T.goalsTarget, value: GFmt.plain(g.targetValue, unit)),
-                .init(T.progressRemaining, value: GFmt.plain(g.remaining, unit)),
+                .init(T.goalsTarget, value: GFmt.plain(g.targetValue, unit, g.measure)),
+                .init(T.progressRemaining, value: GFmt.plain(g.remaining, unit, g.measure)),
                 .init(T.goalsDeadline, value: g.deadline.map(GFmt.day) ?? T.goalsNoDeadline,
                       meta: g.deadline.map { T.goalsDaysLeft(GoalRules.daysLeft($0, today: d.today)) }),
             ])
@@ -251,8 +251,8 @@ public struct ProgressDetailView: View {
     }
 
     private func signed(_ v: Double, _ unit: String) -> String {
-        let n = GFmt.number(abs(v), min: measure.measureId == nil ? 0 : 1)
-        return GFmt.withUnit((v < 0 ? "\u{2212}" : v > 0 ? "+" : "") + n, unit)
+        let n = GFmt.number(GoalsFormat.shown(abs(v), unit, measure), min: measure.measureId == nil ? 0 : 1)
+        return GFmt.withUnit((v < 0 ? "\u{2212}" : v > 0 ? "+" : "") + n, GFmt.unit(unit, measure))
     }
 
     private func goalProgress(_ g: Goal) -> some View {
@@ -318,22 +318,23 @@ public struct ProgressDetailView: View {
 
     @ViewBuilder private func chart(_ d: MemberHealth) -> some View {
         let points = model.chartPoints
-        let values = points.map(\.value)
-        let target = points.count > 1 ? model.goal?.targetValue : nil
-        let (range, ys) = Self.axis(values, target: target)
         let unit = model.unit
+        // The chart draws the values in the unit of whoever uses the app (RN-SAU-PROGRESSO-012), so the ticks are round in it.
+        let values = points.map { GoalsFormat.shown($0.value, unit, measure) }
+        let target = points.count > 1 ? model.goal.map { GoalsFormat.shown($0.targetValue, unit, measure) } : nil
+        let (range, ys) = Self.axis(values, target: target)
         let digits = measure.measureId == nil ? 0 : 1
         let label: String = {
             guard let f = points.first, let l = points.last else { return measureName }
             if points.count == 1 { return T.progressChartLabelSingle(measureName, GFmt.entry(f.value, measure, unit), GFmt.day(f.date)) }
             let a = GFmt.entry(f.value, measure, unit), b = GFmt.entry(l.value, measure, unit)
-            return target.map { T.progressChartLabel(measureName, a, GFmt.day(f.date), b, GFmt.day(l.date), GFmt.plain($0, unit)) }
+            return target.map { T.progressChartLabel(measureName, a, GFmt.day(f.date), b, GFmt.day(l.date), GFmt.withUnit(GFmt.number($0), GFmt.unit(unit, measure))) }
                 ?? T.progressChartLabelNoTarget(measureName, a, GFmt.day(f.date), b, GFmt.day(l.date))
         }()
         MfpProgressChart(title: measureName, trailing: periodLabel(points), values: values, positions: Self.timePositions(points),
                          xLabels: xLabels(points),
                          yLabels: ys.map { GFmt.fixed($0, digits) }, yRange: range, target: target,
-                         targetLabel: target.map { T.progressTargetLine(GFmt.entry($0, measure, unit)) }, label: label,
+                         targetLabel: target.map { T.progressTargetLine(GFmt.withUnit(GFmt.entryNumber($0, measure), GFmt.unit(unit, measure))) }, label: label,
                          focus: model.focus, focusValue: model.focus.flatMap { points.indices.contains($0) ? GFmt.entry(points[$0].value, measure, unit) : nil },
                          focusCaption: model.focus.flatMap { points.indices.contains($0) ? GFmt.day(points[$0].date) : nil })
     }
@@ -405,7 +406,7 @@ public struct ProgressDetailView: View {
                     }
                     MfpField(measureName, text: Binding(get: { model.form?.valueText ?? "" }, set: { model.form?.valueText = $0 }),
                              help: entry == nil ? model.goal.map { T.progressCountsFor($0.title) } : nil,
-                             error: model.valueInvalid ? T.progressErrorPositive : nil, kind: .decimal, unit: model.unit)
+                             error: model.valueInvalid ? T.progressErrorPositive : nil, kind: .decimal, unit: GFmt.unit(model.form?.entry?.unit ?? model.unit, model.form?.entry?.measure ?? model.measure))
                     DateFieldRow(label: T.progressDate, day: Binding(get: { model.form?.date }, set: { if let d = $0 { model.form?.date = d } }),
                                  today: model.data?.today,
                                  error: model.dateInFuture ? T.progressErrorFutureDate : nil)

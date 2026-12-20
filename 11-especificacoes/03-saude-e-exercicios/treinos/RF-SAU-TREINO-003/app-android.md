@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-003
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: f0ab532a69c3022b
-atualizado: 2026-12-18
+base: 309e01d532df1644
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-TREINO-003 · app-android — Criar treino
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r31 (2026-12-19) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | BibliotecaExercicios, TreinosPlano |
 | Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
@@ -52,8 +52,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [BibliotecaExercicios](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) | `lista`, `ingles`, `filtro`, `trocar`, `vazio`, `criar`, `detalhe`, `historico`, `historicoMembro` | compact, medium, expanded, large | [BibliotecaExercicios.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html) | 3-aprovado |
-| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `arrastar`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio`, `acoesTreino`, `editarTreino`, `excluirTreino`, `planoSemanal`, `criarPlano`, `copiarDe` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
+| [BibliotecaExercicios](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) | `lista`, `ingles`, `filtro`, `filtros`, `trocar`, `vazio`, `criar`, `detalhe`, `detalheVideo`, `adicionarVideo`, `videoInvalido`, `historico`, `historicoMembro` | compact, medium, expanded, large | [BibliotecaExercicios.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html) | 3-aprovado |
+| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `arrastar`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio`, `acoesTreino`, `editarTreino`, `excluirTreino`, `planoSemanal`, `criarPlano`, `copiarDe`, `novoTreino`, `novoTreinoSemanal`, `registrarFeito`, `registrado`, `tirarDoPlano`, `acoesPlano`, `planos`, `arquivarPlano`, `semPlano`, `escolherPlano`, `escolherPlanoOutro`, `excluirPlano` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -61,12 +61,12 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|---|---|
 | BibliotecaExercicios | compact | sem navegação | 1 | 2 colunas | botão de largura total | o próprio |
 | BibliotecaExercicios | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| BibliotecaExercicios | expanded | NavigationRail (1 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| BibliotecaExercicios | large | rail expandido (gaveta) (1 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| TreinosPlano | compact | TabBar (inferior) (2 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
+| BibliotecaExercicios | expanded | NavigationRail (4 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| BibliotecaExercicios | large | rail expandido (gaveta) (4 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| TreinosPlano | compact | TabBar (inferior) (7 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
 | TreinosPlano | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
-| TreinosPlano | expanded | NavigationRail (5 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
-| TreinosPlano | large | rail expandido (gaveta) (5 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
+| TreinosPlano | expanded | NavigationRail (11 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
+| TreinosPlano | large | rail expandido (gaveta) (11 estado(s) diferem) | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -100,23 +100,24 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | BibliotecaExercicios | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | BibliotecaExercicios | `mfp-badge` | `module-saude` | `MfpBadge` | ✓ |
 | BibliotecaExercicios | `mfp-banner` | `info` | `MfpBanner` | ✓ |
-| BibliotecaExercicios | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `MfpButton` | ✓ |
+| BibliotecaExercicios | `mfp-button` | `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
 | BibliotecaExercicios | `mfp-card` | — | `MfpCard` | ✓ |
 | BibliotecaExercicios | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
-| BibliotecaExercicios | `mfp-chip` | — | `MfpChip` | ✓ |
+| BibliotecaExercicios | `mfp-chip` | `removable` | `MfpChip` | ✓ |
 | BibliotecaExercicios | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| BibliotecaExercicios | `mfp-field` | `leading` | `MfpField` | ✓ |
+| BibliotecaExercicios | `mfp-field` | `error`, `leading` | `MfpField` | ✓ |
 | BibliotecaExercicios | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | BibliotecaExercicios | `mfp-list-item` | — | `MfpListItem` | ✓ |
 | BibliotecaExercicios | `mfp-muscle-legend` | — | `MfpMuscleLegend` | ✓ |
 | BibliotecaExercicios | `mfp-muscle-map` | — | `MfpMuscleMap` | ✓ |
 | BibliotecaExercicios | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | BibliotecaExercicios | `mfp-segmented` | — | `MfpSegmented` | ✓ |
+| BibliotecaExercicios | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | BibliotecaExercicios | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
 | BibliotecaExercicios | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
 | TreinosPlano | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | TreinosPlano | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-3` | `MfpAvatar` | ✓ |
-| TreinosPlano | `mfp-badge` | `module-saude`, `success` | `MfpBadge` | ✓ |
+| TreinosPlano | `mfp-badge` | `success` | `MfpBadge` | ✓ |
 | TreinosPlano | `mfp-banner` | `info`, `success` | `MfpBanner` | ✓ |
 | TreinosPlano | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
 | TreinosPlano | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
@@ -157,6 +158,13 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - BibliotecaExercicios: `.bl-rec`: padding 10px 12px · border-radius 12px
 - BibliotecaExercicios: `.bl-rec dt`: font 500 12px/1.3 "DM Sans"
 - BibliotecaExercicios: `.bl-rec dd`: margin 2px 0 0 · font 600 18px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- BibliotecaExercicios: `.bl-tools`: gap 8px
+- BibliotecaExercicios: `.bl-tools__hint`: margin 0 · font 400 13px/1.4 "DM Sans"
+- BibliotecaExercicios: `.bl-count`: min-width 22px
+- BibliotecaExercicios: `.bl-panel`: gap 16px · padding-bottom 8px
+- BibliotecaExercicios: `.bl-video`: gap 8px
+- BibliotecaExercicios: `.bl-video__link`: margin 0 · font 400 13px/1.4 "DM Sans"
+- BibliotecaExercicios: `.bl-video__row`: gap 8px
 - BibliotecaExercicios: `.bl-rec small`: font 400 12px/1.3 "DM Sans"
 - TreinosPlano: `.tp-section`: width 100%
 - TreinosPlano: `.tp-members`: gap 8px · padding 2px 0 4px
@@ -195,6 +203,13 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - TreinosPlano: `.tp-copy-dest`: gap 8px
 - TreinosPlano: `.tp-ongoing`: gap 12px
 - TreinosPlano: `.tp-add`: gap 8px
+- TreinosPlano: `.tp-block`: gap 8px
+- TreinosPlano: `.tp-block__title`: margin 0 · font 700 13px/1.3 "DM Sans"
+- TreinosPlano: `.tp-block__hint`: margin 0 · font 400 13px/1.4 "DM Sans"
+- TreinosPlano: `.tp-form`: gap 16px · padding-bottom 8px
+- TreinosPlano: `.tp-weekdays`: gap 8px
+- TreinosPlano: `.tp-plan-sheet__days`: margin 0 · padding 0 · gap 6px · font 400 14px/1.4 "DM Sans"
+- TreinosPlano: `.tp-sheet-actions`: gap 8px · padding-top 8px
 - TreinosPlano: `.tp-week`: gap 6px · margin 0 · padding 0
 - TreinosPlano: `.tp-week li`: gap 2px · padding 8px 0 · border-radius 12px · border 1px dashed var(--mfp-border-default) · font 400 12px/1.2 "DM Sans"
 - TreinosPlano: `.tp-week li strong`: font 600 18px/1.1 "Fraunces", Georgia, "Times New Roman", serif
@@ -229,9 +244,13 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-619** (2026-12-17): **O serviço diz ao app de qual família a pessoa foi removida.** `GetMyContext` ganha o campo opcional `removedFromFamilyName`, com o nome que a família tinha na hora. Ele só vem para quem foi removido por outra pessoa e está sem família, e some quando ela cria ou entra em outra. Quem sai por conta própria não o rece…
 - **DEC-641** (2026-12-17): **A tela em inglês da busca de exercícios está aprovada.** O protótipo `BibliotecaExercicios` ganha o estado `ingles`, com os textos en-US do catálogo, e a captura dele prova o RF-SAU-EXERCICIO-001 C03 (Busca no idioma do app). Os outros estados do protótipo não mudam. A exceção para esse caso no PR 264 deixa de ser…
 - **DEC-642** (2026-12-17): **Três desenhos de treino aprovados.** `TreinosPlano` ganha o estado `arrastar`: o exercício solto da lista, com borda verde e sombra, sobre o tracejado do lugar onde vai ficar. `BibliotecaExercicios` ganha `historicoMembro`: o histórico de outro membro, com o nome dele na linha de cima. `ExecucaoTreino` ganha `prim…
+- **DEC-646** (2026-12-19): **Catálogo de exercícios com o CSV e "por lado" (r27 do 03).** O catálogo passa a 1.414 exercícios com os 527 novos do `per-side-catalogo.csv` (única fonte, pedido de 2026-12-19), e `perSide` marca 484 unilaterais, que terminam a linha da biblioteca com "por lado". Das cópias com o mesmo nome, a nova fica inativa (9…
+- **DEC-654** (2026-12-20): **As capturas do iPhone do histórico de outro membro na biblioteca e da primeira vez de um exercício na execução ficam para a etapa B da execução e o histórico no iPhone.** O iPhone ainda não tem esses estados (`biblioteca-exercicios-historico-membro`, RF-SAU-EXERCICIO-005:C03, e `execucao-treino-primeira-vez`, RF-S…
 - **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
 - **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
 - **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
+- **DEC-810** (2026-12-19): **Tela de treinos: a rodada r31 do 03 vale para o pacote de implementação.** Os protótipos `TreinosPlano`, `BibliotecaExercicios` e `Objetivos` mudaram depois do carimbo do pacote do 03 para os itens da tela de treinos (novo treino, registrar treino feito, tirar do plano, ações e lista de planos, sem plano, filtros…
+- **DEC-811** (2026-12-20): **Três diferenças do protótipo r31 aceitas na tela de planos do web (PR 386).** (1) O menu do plano mantém a troca de modelo ("Por dia da semana" / "Por estrutura"), que o RF-SAU-TREINO-010 C08 aprovado pede e o protótipo `acoesPlano` tirou; o item volta ao protótipo `TreinosPlano` na próxima rodada do 03. (2) A lis…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -242,6 +261,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 | `RN-SAU-TREINO-001` | Um **treino** pertence a **um membro**. Tem nome (1 a 60 caracteres, obrigatório; ex.: "Treino A — Peito e tríceps"), duração estimada em minutos (opcional, 1 a 300) e uma lista ordenada de exercícios (1 a 50). |
 | `RN-SAU-TREINO-003` | Um **exercício do treino** aponta para um exercício da **biblioteca** (base ou personalizado da família, `RN-SAU-EXERCICIO-001`) e tem séries (1 a 20), cada uma com alvo de **repetições (1 a 200) ou duração** (em segundos, 1 a 7200), conforme o tipo de registro do exercício (`RN-SAU-EXERCICIO-002`), e carga opcional em kg como valor interno (0 a 999, uma casa decimal), exibida na unidade configurada no app (PQ-147). Em exercício de par de halteres, a carga é **por halter** (`SAU-P-19`). Revisto em 2026-12-09: o nome livre deu lugar à biblioteca; quem não acha o exercício cria um personalizado em um passo. |
 | `RN-SAU-TREINO-004` | Um treino precisa de ao menos um exercício para ser salvo. Nomes de treino podem repetir. |
+| `RN-SAU-TREINO-017` | **Treino novo entra no plano de treino** (decidido em 2026-12-15, TRE-06 e TRE-07): a folha "Novo treino" pede o nome antes dos exercícios (padrão: a próxima letra livre, "Treino D") e, com plano ativo, o lugar no plano. No plano por estrutura, o treino entra no fim do ciclo; no semanal, no dia escolhido na folha (padrão: o primeiro dia de folga a partir de hoje; um dia com treino troca o treino daquele dia, e o anterior vira livre). Marcar "Treino livre" deixa o treino fora do plano. Sem plano ativo, o treino é livre. O mesmo fluxo vale para "Novo treino", "Adicionar treino" no plano e a criação do plano de treino. O treino só é gravado com o primeiro exercício (`RN-SAU-TREINO-004`). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/regras-de-negocio/README.md).
 
@@ -259,6 +279,11 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 Exercício por duração | provável N/A | Mockado, E2E | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino003Test.kt` |
 | C03 Treino sem exercícios | provável N/A | Mockado, E2E | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino003Test.kt` |
 | C04 Dependente com conta vinculada | provável N/A | Mockado, E2E | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino003Test.kt` |
+| C05 Nome antes dos exercícios (pedido de 2026-12-15, TRE-07) | cobre | Mockado, Screenshot, E2E | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino003Test.kt` |
+| C06 Entra no plano por padrão (decidido em 2026-12-15, TRE-06) | provável N/A | Mockado, E2E | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino003Test.kt` |
+| C07 Dia da semana no plano semanal | cobre | Mockado, Screenshot | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino003Test.kt` |
+| C08 Treino livre | cobre | Mockado, E2E | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino003Test.kt` |
+| C09 Sem plano de treino ativo | cobre | Mockado, Screenshot | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino003Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-TREINO-003] <título do cenário>`, para `grep -r RF-SAU-TREINO-003 codigo/` achar todos.
 
@@ -274,18 +299,24 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-TREINO-003` | `47d618f0fa0a1af7` |
+| RF | `RF-SAU-TREINO-003` | `83b870e3d85c32d0` |
 | Cenário | `Dependente com conta vinculada` | `38643ce06bf2b962` |
+| Cenário | `Dia da semana no plano semanal` | `66a361e2b19b3332` |
+| Cenário | `Entra no plano por padrão (decidido em 2026-12-15, TRE-06)` | `7ecf58e137e84c2a` |
 | Cenário | `Exercício por duração` | `046b04b6f076ffb7` |
+| Cenário | `Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)` | `c5ae89b6da3a0535` |
+| Cenário | `Sem plano de treino ativo` | `e9ab544e139eddca` |
+| Cenário | `Treino livre` | `5a5fbeb43b3427f8` |
 | Cenário | `Treino sem exercícios` | `ddccb995137a7e29` |
 | Cenário | `Treino válido` | `06bf199185f64b8a` |
 | RN | `RN-SAU-TREINO-001` | `e685180e084c1b63` |
 | RN | `RN-SAU-TREINO-003` | `10c61064eee30d13` |
 | RN | `RN-SAU-TREINO-004` | `3ad99b820b294a25` |
+| RN | `RN-SAU-TREINO-017` | `dd109eaf1382e1d0` |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `041a970cae0c4ee1` |
 | Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `6186bb39b2420217` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `b6970de6cdf3a62f` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `ce079c512e58db4d` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `6f5c63e830a0f215` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -293,7 +324,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
@@ -332,3 +363,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (e66aab34→17035746) |
 | 2026-12-17 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (17035746→6186bb39); Tela `saude-e-exercicios/TreinosPlano` (08eaf45a→b6970de6) |
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54) |
+| 2026-12-19 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (6186bb39→4c52150e); Tela `saude-e-exercicios/TreinosPlano` (b6970de6→02fe7525) |
+| 2026-12-19 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (4c52150e→c618764c); Tela `saude-e-exercicios/TreinosPlano` (02fe7525→f06d7c64) |
+| 2026-12-19 | base alterada | Cenário `Dia da semana no plano semanal` (novo); Cenário `Entra no plano por padrão (decidido em 2026-12-15, TRE-06)` (novo); Cenário `Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)` (novo); Cenário `Sem plano de treino ativo` (novo); Cenário `Treino livre` (novo); Componente `Chip` (e8dd6477→7b4bc821); RF `RF-SAU-TREINO-003` (47d618f0→83b870e3); RN `RN-SAU-TREINO-017` (novo); Tela `saude-e-exercicios/BibliotecaExercicios` (c618764c→ce079c51); Tela `saude-e-exercicios/TreinosPlano` (f06d7c64→6f5c63e8) |

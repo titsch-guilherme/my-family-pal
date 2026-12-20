@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-SAU
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-19
+atualizado: 2026-12-20
 ---
 
 # Fila de `web-app` — 03-saude-e-exercicios
@@ -69,8 +69,8 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 19 | RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | [spec](../treinos/RF-SAU-TREINO-014/web-app.md) | a atualizar | pronta |  |
 | 20 | RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | [spec](../treinos/RF-SAU-TREINO-015/web-app.md) | a atualizar | pronta |  |
 | 21 | RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | [spec](../treinos/RF-SAU-TREINO-016/web-app.md) | a atualizar | pronta |  |
-| 22 | RF-SAU-TREINO-017 | Tirar um treino do plano de treino | [spec](../treinos/RF-SAU-TREINO-017/web-app.md) | a fazer | pronta |  |
-| 23 | RF-SAU-TREINO-018 | Planos de treino da família: arquivar, escolher e excluir | [spec](../treinos/RF-SAU-TREINO-018/web-app.md) | a fazer | pronta |  |
+| 22 | RF-SAU-TREINO-017 | Tirar um treino do plano de treino | [spec](../treinos/RF-SAU-TREINO-017/web-app.md) | a atualizar | pronta |  |
+| 23 | RF-SAU-TREINO-018 | Planos de treino da família: arquivar, escolher e excluir | [spec](../treinos/RF-SAU-TREINO-018/web-app.md) | a atualizar | pronta |  |
 | 24 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-001/web-app.md) | a atualizar | pronta |  |
 | 25 | RF-SAU-EXECUCAO-002 | Registrar série | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-002/web-app.md) | a atualizar | pronta |  |
 | 26 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-003/web-app.md) | a atualizar | pronta |  |

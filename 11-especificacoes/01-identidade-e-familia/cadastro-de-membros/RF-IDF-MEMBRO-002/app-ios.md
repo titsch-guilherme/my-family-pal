@@ -7,8 +7,8 @@ rf: RF-IDF-MEMBRO-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 54fac0a03179d5fb
-atualizado: 2026-12-17
+base: 8ad387761c563c6f
+atualizado: 2026-12-19
 ---
 
 # RF-IDF-MEMBRO-002 · app-ios — Perfil do dependente
@@ -156,7 +156,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-IDF-MEMBRO-002` | `8214285795f8c44c` |
 | Cenário | `Conteúdo do perfil` | `54c88ad8b048b840` |
 | RN | `RN-IDF-MEMBRO-005` | `5d7b906bb180b129` |
-| Contrato | `codigo/contratos/family/queries/GetMemberProfile.v1.json` | `4c12e8e393560f1b` |
+| Contrato | `codigo/contratos/family/queries/GetMemberProfile.v1.json` | `9803632076c0fa6e` |
 | Tela | `identidade-e-familia/Dependente` | `b95613b41e591c9c` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -193,3 +193,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada; status implementada → a atualizar | Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-17 | base alterada | Componente `Card` (b0220584→45548f54) |
+| 2026-12-19 | base alterada | Contrato `codigo/contratos/family/queries/GetMemberProfile.v1.json` (4c12e8e3→98036320) |

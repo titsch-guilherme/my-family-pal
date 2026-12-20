@@ -86,6 +86,8 @@ class LanguageAndUnitsTest {
     }
 
     @Test fun `RF-IDF-MEMBRO-012 C04 Mudar a unidade não muda o valor guardado - só o mostrado`() {
+        // 20 kg guardados aparecem como 44,1 lb (uma casa em lb, RN-IDF-MEMBRO-019).
+        assertEquals(44.1, UnitConversion.shown(20.0, UnitConversion.Shown.Lb), 0.0)
         val stored = 80.0
         assertEquals(176.37, UnitConversion.fromSi(stored, UnitConversion.Shown.Lb), 0.0)
         assertEquals(80.0, UnitConversion.fromSi(stored, UnitConversion.Shown.Kg), 0.0)

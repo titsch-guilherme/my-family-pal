@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXECUCAO-011
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-EXECUCAO-011 — Pausar e retomar o treino

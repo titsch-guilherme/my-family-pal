@@ -8,9 +8,9 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
 import { entryKey, goalFromCreation, parseDecimal, type GoalType, type NewGoal, type Household, type Member, type ProgressEntry } from '../../../domain/health.ts';
-import { BODY_FAT, BODY_WEIGHT, CATALOG, activeMeasures, groupName, measureById, unitSymbol, type MeasureDef } from '../../../domain/measures.ts';
+import { BODY_FAT, BODY_WEIGHT, CATALOG, activeMeasures, groupName, measureById, type MeasureDef } from '../../../domain/measures.ts';
 import { GoalsDateField, HealthHeader, HealthTopBar, LoadState, SearchIcon, memberQuery, overlineFor, useMemberParam } from './common.tsx';
-import { formatDate, formatNumber, formatValue, lowerFirst, measureName, measureSubject, skinfoldTitle } from './format.ts';
+import { formatDate, formatNumber, formatValue, lowerFirst, measureName, measureSubject, shownSymbol, skinfoldTitle, toStored, useUnitsChoice } from './format.ts';
 import { goalReadBack, rememberCreatedGoal, useCommand, useGoal, useHistory, useHousehold } from './state.ts';
 import { t } from './texts.ts';
 
@@ -37,6 +37,7 @@ function MeasureOption(props: { readonly measure: MeasureDef; readonly latest: P
 }
 
 export function GoalCreatePage() {
+  useUnitsChoice();
   const household = useHousehold();
   const [member] = useMemberParam(household.data);
   const proto = useProtoState();
@@ -96,8 +97,11 @@ export function GoalCreatePage() {
   // Entries before the goal's start: the latest one becomes the start value when the person keeps it.
   const startsAtLatest = !!latest && start === formatNumber(latest.value, latest.unit);
   const previousCount = chosen ? entries.filter((e) => e.measureId === chosen && !(startsAtLatest && e.entryId === latest?.entryId)).length : 0;
-  const startValue = parseDecimal(start);
-  const targetValue = parseDecimal(values.target ?? '');
+  // Typed in the unit of whoever uses the app, kept in kg or cm (RN-SAU-PROGRESSO-012).
+  const typedStart = parseDecimal(start);
+  const typedTarget = parseDecimal(values.target ?? '');
+  const startValue = typedStart === null ? null : toStored(typedStart, unit);
+  const targetValue = typedTarget === null ? null : toStored(typedTarget, unit);
   const subject = measure ? measureName(measure.id) : values.perfName.trim();
   const short = type === 'performance';
   const defaultTitle =
@@ -213,7 +217,7 @@ export function GoalCreatePage() {
             <Field
               label={t.goals.startValue}
               inputMode="decimal"
-              {...(unit ? { unit: unitSymbol(unit) } : {})}
+              {...(unit ? { unit: shownSymbol(unit) } : {})}
               value={start}
               onChange={(e) => setValues({ ...values, start: e.target.value })}
               help={latest ? t.goals.startValueHelp(formatDate(latest.date)) : undefined}
@@ -221,7 +225,7 @@ export function GoalCreatePage() {
             <Field
               label={t.goals.target}
               inputMode="decimal"
-              {...(unit ? { unit: unitSymbol(unit) } : {})}
+              {...(unit ? { unit: shownSymbol(unit) } : {})}
               value={values.target ?? ''}
               onChange={(e) => setValues({ ...values, target: e.target.value })}
               error={tried && same ? t.goals.targetMustDiffer : undefined}
@@ -242,6 +246,7 @@ export function GoalCreatePage() {
 }
 
 export function GoalEditPage() {
+  useUnitsChoice();
   const { goalId } = useParams();
   const household = useHousehold();
   const goal = useGoal(goalId);
@@ -258,7 +263,8 @@ export function GoalEditPage() {
   const target = edits.target ?? formatNumber(g.targetValue, g.unit, true);
   const deadline = edits.deadline ?? g.deadline ?? '';
   const title = edits.title ?? g.title;
-  const targetValue = parseDecimal(target);
+  const typedTarget = parseDecimal(target);
+  const targetValue = typedTarget === null ? null : toStored(typedTarget, g.unit);
   const same = targetValue !== null && targetValue === g.initialValue;
   const valid = targetValue !== null && targetValue > 0 && !same && title.trim().length > 0 && title.trim().length <= 80;
   const back = `${routes.goals.root()}${memberQuery(hh, member)}`;
@@ -290,7 +296,7 @@ export function GoalEditPage() {
       <HealthHeader household={hh} member={member} to={(id) => `${routes.goals.root()}${id === hh.viewerMemberId ? '' : `?member=${id}`}`} guardianText={t.goals.guardianBanner} />
       <div className="mfp-goals-form mfp-goals-opt">
         <Field label={t.goals.startValue} value={formatValue(g.initialValue, g.unit, short)} disabled help={t.goals.startValueLockedHelp} />
-        <Field label={t.goals.target} inputMode="decimal" unit={unitSymbol(g.unit)} value={target} onChange={(e) => setEdits({ ...edits, target: e.target.value })} error={tried && same ? t.goals.targetMustDiffer : undefined} />
+        <Field label={t.goals.target} inputMode="decimal" unit={shownSymbol(g.unit)} value={target} onChange={(e) => setEdits({ ...edits, target: e.target.value })} error={tried && same ? t.goals.targetMustDiffer : undefined} />
         <GoalsDateField label={t.goals.deadline} optionalLabel={t.common.optional} value={deadline ?? ''} today={uc.today()} shortcuts="deadline" onChange={(next) => setEdits({ ...edits, deadline: next })} />
         <Field label={t.goals.name} value={title} maxLength={80} onChange={(e) => setEdits({ ...edits, title: e.target.value })} />
       </div>

@@ -556,6 +556,55 @@ Cenário: A sugestão não muda a carga
 | C04 Histórico insuficiente | and, ios, web | and, ios, web | — | and, ios, web | — |
 | C05 A sugestão não muda a carga | — | and, ios, web | — | — | depende de 3 sessões anteriores, fora do E2E |
 
+### RF-SAU-EXECUCAO-013 — Carga na unidade do usuário
+
+**Como** membro que usa libras, **quero** ver e registrar as cargas em lb no treino, na execução e no histórico, **para** não converter de cabeça.
+
+- Origem: 1ª rodada de feedbacks (CFG-02, unidades no treino), ADR-0082 §3. Telas: protótipos `ExecucaoTreino`, `TreinosPlano`, `ResumoTreino` e `BibliotecaExercicios` (só a unidade do texto muda, DEC-649). Regras: `RN-SAU-EXECUCAO-016`; `RN-SAU-EXECUCAO-004`; `RN-IDF-MEMBRO-018`, `-019`.
+
+```gherkin
+Cenário: Carga sugerida em libras
+  Dado que a carga na preferência do usuário é lb
+  E que a última sessão do "Pullover com halter" usou 14 kg por halter
+  Então a série 1 aparece com 30,9 lb por halter
+
+Cenário: Registrar em libras
+  Dado que a carga na preferência do usuário é lb
+  Quando o usuário registra 135 lb na série do "Supino reto com barra"
+  Então a série, o resumo e o histórico mostram 135 lb
+  E o serviço guarda 61,23 kg
+
+Cenário: Botões de passo em libras
+  Dado que a carga na preferência do usuário é lb
+  Então o passo da carga é 5 lb na barra e na máquina e 2 lb nos halteres
+
+Cenário: Alvo do treino em libras
+  Dado que a carga na preferência do usuário é lb
+  E que o alvo do "Leg press 45°" é 3 × 12 com 100 kg
+  Então o treino mostra "3 × 12 · 220,5 lb"
+  E editar o alvo para 225 lb guarda 102,06 kg
+
+Cenário: Volume e recordes em libras
+  Dado que a carga na preferência do usuário é lb
+  Então o volume do resumo, o histórico e os recordes do exercício aparecem em lb
+
+Cenário: Treino de outro membro na unidade de quem vê
+  Dado que o usuário usa lb e Marina usa kg
+  Quando o usuário abre um treino de Marina
+  Então as cargas aparecem em lb
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Carga sugerida em libras | and, ios, web | and, ios, web | — | — | — |
+| C02 Registrar em libras | and, ios, web | and, ios, web | — | and, ios, web | a jornada troca a unidade em Preferências e registra uma série |
+| C03 Botões de passo em libras | and, ios, web | and, ios, web | — | — | — |
+| C04 Alvo do treino em libras | and, ios, web | and, ios, web | — | — | — |
+| C05 Volume e recordes em libras | and, ios, web | and, ios, web | — | — | — |
+| C06 Treino de outro membro na unidade de quem vê | — | and, ios, web | — | — | — |
+
 ### RF-SAU-EXECUCAO-015 — Treino em andamento à vista nas telas principais
 
 **Como** membro, **quero** ver o treino em andamento em qualquer tela principal do app, **para** voltar a ele com um toque depois de olhar outra coisa.

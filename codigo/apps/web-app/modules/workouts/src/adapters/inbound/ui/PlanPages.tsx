@@ -19,6 +19,7 @@ import type { ExerciseSummary, Household, Member, Plan, PlanDay, Weekday, Workou
 import { BodyMapIcon, ClockIcon, ExerciseArt, HandleIcon, LinkIcon, LoadState, MembersHeader, MoreIcon, PlanIcon, PlusIcon, SearchIcon, TrashIcon, EditIcon, CopyIcon, ArchiveIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { clock, dot, duration, lastDone, list, target, weekdayName, workoutGroups } from './library-format.ts';
 import { CopyDialog, ExerciseActionsSheet, MusclesSheet, SetsSheet, SupersetSheet, SwapSheet } from './plan-sheets.tsx';
+import { useLoadUnit } from './load-unit.ts';
 import { FreeWorkouts } from './PlansPage.tsx';
 import { t } from './texts.ts';
 
@@ -83,6 +84,8 @@ const sameExercises = (a: ReadonlyArray<WorkoutExercise>, b: ReadonlyArray<Worko
 };
 
 export function PlanPage() {
+  // Loads in the unit of whoever uses the app; re-renders when it changes (RN-SAU-EXECUCAO-016).
+  useLoadUnit();
   const uc = useLibraryUseCases();
   // Back at the root of Treinos, the workout that was being created is over (saved or given up).
   useEffect(() => {
@@ -1097,6 +1100,8 @@ function CopyFromFamilySheet(props: { readonly open: boolean; readonly household
 let newWorkoutDraft: { readonly memberId: string; readonly exercises: ReadonlyArray<WorkoutExercise> } | null = null;
 
 export function WorkoutEditPage() {
+  // Loads in the unit of whoever uses the app; re-renders when it changes (RN-SAU-EXECUCAO-016).
+  useLoadUnit();
   const uc = useLibraryUseCases();
   const { workoutId } = useParams();
   const [params] = useSearchParams();
