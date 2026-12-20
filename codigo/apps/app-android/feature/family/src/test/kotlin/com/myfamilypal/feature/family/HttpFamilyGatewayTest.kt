@@ -112,6 +112,7 @@ class HttpFamilyGatewayTest {
                     when (request.url.encodedPath.substringAfterLast('/')) {
                         "RenameFamily" -> respond("""{"commandId":"c-1","status":"completed","aggregateId":"f-1","versions":[{"aggregateId":"f-1","version":7}]}""", HttpStatusCode.OK, json)
                         "RemoveMember" -> respond("""{"commandId":"c-2","status":"completed","aggregateId":"f-1"}""", HttpStatusCode.OK, json)
+                        "AcceptInvite" -> respond("""{"commandId":"c-4","status":"completed","aggregateId":"f-1","result":{"familyId":"f-1","memberId":"m-2"},"versions":[{"aggregateId":"f-1","version":4},{"aggregateId":"u-a","version":2}]}""", HttpStatusCode.OK, json)
                         "DeleteUserAccount" -> respond("""{"commandId":"c-3","status":"completed","aggregateId":"u-a","versions":[{"aggregateId":"u-a","version":9}]}""", HttpStatusCode.OK, json)
                         "GetMyContext" -> {
                             contextMinVersions += minVersion
@@ -164,6 +165,14 @@ class HttpFamilyGatewayTest {
         assertEquals("u-b", gateway.getMyContext().ok()?.userId)
         assertEquals(listOf<String?>(null, null), contextMinVersions)
         assertEquals(0, testScheduler.currentTime)
+    }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 after accepting an invite, the context of an account registered elsewhere waits for its version`() = runTest {
+        val gateway = versioned { 0 }
+        gateway.acceptInvite("token", leaveCurrentFamily = false).ok()
+        gateway.getMyContext().ok()
+        assertEquals("2", contextMinVersions.first())
     }
 
     @Test

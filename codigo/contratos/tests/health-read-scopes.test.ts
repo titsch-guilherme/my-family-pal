@@ -27,6 +27,14 @@ describe('ADR-0078 escopos de leitura das queries da saúde (DEC-900)', () => {
     }
   });
 
+  it('[ADR-0078] só tipos de documento da saúde, sem repetir', () => {
+    const KINDS = ['exercise', 'workout', 'plan', 'session', 'goal', 'entry', 'assessment', 'profile'];
+    for (const scope of Object.values(HEALTH_READ_SCOPES)) {
+      for (const kind of scope.kinds) expect(KINDS).toContain(kind);
+      expect(new Set(scope.kinds).size).toBe(scope.kinds.length);
+    }
+  });
+
   it('[ADR-0078] nome fora da tabela não espera nada', () => {
     expect(healthReadScope('Unknown').kinds).toEqual([]);
   });
