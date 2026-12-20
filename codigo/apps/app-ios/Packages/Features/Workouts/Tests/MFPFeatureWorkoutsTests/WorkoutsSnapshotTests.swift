@@ -246,7 +246,7 @@ import UIKit
         try await gravarBiblioteca("biblioteca-exercicios-lista", m, t)
     }
 
-    @Test("[RF-SAU-EXERCICIO-001] biblioteca-exercicios-ingles")
+    @Test("[RF-SAU-EXERCICIO-001] C03 biblioteca-exercicios-ingles")
     func bibliotecaIngles() async throws {
         // O aparelho em inglês (C03): a mesma busca, "row", com os nomes e os textos em en-US.
         T.portuguese = false
@@ -271,24 +271,6 @@ import UIKit
             await m.toggle(equipment: .dumbbellPair)
         }
         try await gravarBiblioteca("biblioteca-exercicios-filtro", m, t)
-    }
-
-    @Test("[RF-SAU-EXERCICIO-001] C03 biblioteca-exercicios-ingles")
-    func bibliotecaIngles() async throws {
-        T.portuguese = false
-        defer { T.portuguese = true }
-        let w = await World()
-        let training = await plano(w, tab: .day(2))
-        training.flow.language = .enUS
-        // Como o estado "ingles" do protótipo: a lista do Dia 3 com a busca "row" e as duas remadas escolhidas.
-        let m = LibraryModel(purpose: .addToDay(position: 2), useCases: w.uc, flow: training.flow)
-        m.query = "row"
-        await m.refresh()
-        m.toggle("one-arm-dumbbell-row"); m.toggle("barbell-bent-over-row")
-        await m.refresh()
-        try await Captura.gravar("biblioteca-exercicios-ingles", tamanhos: [.compact]) {
-            LibraryView(model: m, training: training, onBack: {}, onOpen: { _ in }, onDone: {})
-        }
     }
 
     @Test("[RF-SAU-TREINO-014] biblioteca-exercicios-trocar")
