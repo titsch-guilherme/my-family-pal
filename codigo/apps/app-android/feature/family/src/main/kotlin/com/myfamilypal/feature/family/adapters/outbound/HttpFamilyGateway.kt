@@ -165,7 +165,12 @@ class HttpFamilyGateway @Inject constructor(private val api: ApiClient, private 
     override suspend fun revokeInvite(familyId: String, inviteId: String) =
         ack(C.revokeInvite, RevokeInviteBody(familyId, inviteId))
     override suspend fun acceptInvite(token: String, leaveCurrentFamily: Boolean) =
-        ack(C.acceptInvite, AcceptInviteBody(token, leaveCurrentFamily.takeIf { it }))
+        result<AcceptInviteBody, FamilyIdResult>(C.acceptInvite, AcceptInviteBody(token, leaveCurrentFamily.takeIf { it })).map { reply ->
+            // A new account registers through the account module, so this gateway may not know it yet. Its context must
+            // still wait for the version the acceptance wrote, or the first read answers 404 ("no family") while the
+            // projection is behind (E2E against dev, 2026-12-20). The account is the aggregate that is not the family.
+            if (me == null) me = reply.versions.lastOrNull { it.aggregateId != reply.result.familyId }?.aggregateId
+        }
     override suspend fun registerUserAccount(termsVersion: String) =
         acked(C.registerUserAccount, RegisterUserAccountBody(termsVersion)).map { reply -> reply.aggregateId?.let { me = it }; Unit }
     // The account is gone and the app signs out: the next account to sign in in this run must not read its context with
