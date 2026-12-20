@@ -2290,6 +2290,11 @@ def portao_de_codigo(a) -> None:
     plats = {p for p, raizes in RAIZ_PLAT.items() if any(na_pasta(f, x) for f in alterados for x in raizes)}
     mods_tocados = sorted({c.split("/")[0] for c in caps})
     bloqueios += suites_do_pr(cfgs, afetados, set(mods_tocados), alterados)
+    # DEC-933: o RF que o próprio PR muda (história, regra ou registro) não entra com a validação a revalidar,
+    # mesmo sem código no PR; a dívida dos RFs que o PR não muda segue as regras acima (DEC-662)
+    for rid in sorted(val.rfs_mudados(base)):
+        if (o_que := val.a_revalidar(rid)):
+            bloqueios.append(f"{rid}: o PR muda o RF e a validação ficou a revalidar — {o_que} (`validacao.py revalidar {rid}`, DEC-933)")
 
     resumo_caps = []
     cat_base = None
