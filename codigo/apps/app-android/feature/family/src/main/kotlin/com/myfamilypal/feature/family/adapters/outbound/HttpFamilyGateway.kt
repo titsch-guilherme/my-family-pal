@@ -168,7 +168,9 @@ class HttpFamilyGateway @Inject constructor(private val api: ApiClient, private 
         ack(C.acceptInvite, AcceptInviteBody(token, leaveCurrentFamily.takeIf { it }))
     override suspend fun registerUserAccount(termsVersion: String) =
         acked(C.registerUserAccount, RegisterUserAccountBody(termsVersion)).map { reply -> reply.aggregateId?.let { me = it }; Unit }
-    override suspend fun deleteUserAccount() = ack(C.deleteUserAccount, EmptyBody())
+    // The account is gone and the app signs out: the next account to sign in in this run must not read its context with
+    // the deleted account's version (ADR-0078; review of PR 380).
+    override suspend fun deleteUserAccount() = ack(C.deleteUserAccount, EmptyBody()).also { if (it is MfpResult.Success) me = null }
 }
 
 // Unknown values fall back to the most restrictive default.

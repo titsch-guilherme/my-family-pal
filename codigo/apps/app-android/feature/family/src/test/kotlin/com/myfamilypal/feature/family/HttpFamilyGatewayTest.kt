@@ -97,6 +97,8 @@ class HttpFamilyGatewayTest {
 
     // ADR-0078 (DEC-801): the reads after a command wait for the version it wrote.
     private val minVersions = mutableListOf<String?>()
+    private val contextMinVersions = mutableListOf<String?>()
+    private var contextUser = "u-a"
     private val behind = """{"type":"https://my-family-pal.com/errors/projection-behind","title":"Conflict","status":409,"code":"projection-behind"}"""
 
     /** A family service that has projected [projected] of the family F1: older reads with `minVersion` get 409. */
@@ -110,6 +112,11 @@ class HttpFamilyGatewayTest {
                     when (request.url.encodedPath.substringAfterLast('/')) {
                         "RenameFamily" -> respond("""{"commandId":"c-1","status":"completed","aggregateId":"f-1","versions":[{"aggregateId":"f-1","version":7}]}""", HttpStatusCode.OK, json)
                         "RemoveMember" -> respond("""{"commandId":"c-2","status":"completed","aggregateId":"f-1"}""", HttpStatusCode.OK, json)
+                        "DeleteUserAccount" -> respond("""{"commandId":"c-3","status":"completed","aggregateId":"u-a","versions":[{"aggregateId":"u-a","version":9}]}""", HttpStatusCode.OK, json)
+                        "GetMyContext" -> {
+                            contextMinVersions += minVersion
+                            respond("""{"userId":"$contextUser","displayName":"Pessoa"}""", HttpStatusCode.OK, json)
+                        }
                         "GetFamily" -> {
                             minVersions += minVersion
                             if (minVersion != null && minVersion.toInt() > projected()) {
@@ -146,6 +153,17 @@ class HttpFamilyGatewayTest {
         assertEquals("Casa Silva", gateway.getFamily("f-1").ok().name)
         assertEquals(listOf<String?>("7", "7", "7", "7", "7", null), minVersions)
         assertEquals(15_000, testScheduler.currentTime)
+    }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 after deleting the account the next account reads its own context without the deleted account's version`() = runTest {
+        val gateway = versioned { 0 }
+        gateway.getMyContext().ok()
+        gateway.deleteUserAccount().ok()
+        contextUser = "u-b"
+        assertEquals("u-b", gateway.getMyContext().ok()?.userId)
+        assertEquals(listOf<String?>(null, null), contextMinVersions)
+        assertEquals(0, testScheduler.currentTime)
     }
 
     @Test
