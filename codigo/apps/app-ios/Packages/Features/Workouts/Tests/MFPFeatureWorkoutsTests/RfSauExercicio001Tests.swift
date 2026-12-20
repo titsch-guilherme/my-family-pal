@@ -65,6 +65,10 @@ import Testing
         #expect(items.count == 9)
         #expect(items.suffix(2).map(\.exercise.id) == ["one-arm-dumbbell-row", "dumbbell-pullover"])
         #expect(items.suffix(2).allSatisfy { $0.sets.count == 3 && $0.restSeconds == 90 })
+        // DEC-645: 3 × 12 repetições (RN-SAU-TREINO-015), igual ao Android e ao web.
+        #expect(items.suffix(2).allSatisfy { $0.sets.allSatisfy { $0.reps == 12 && $0.durationSeconds == nil } })
+        let plank = WorkoutRules.newItem(id: "new-plank", exercise: ex("plank"))
+        #expect(plank.sets.count == 3 && plank.sets.allSatisfy { $0.durationSeconds == 60 && $0.reps == nil })
         var updated = legs
         updated.items = items
         try await w.uc.updateWorkout(updated, member: w.member(World.g), viewer: w.viewer())

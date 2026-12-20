@@ -156,6 +156,18 @@ class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, change
     val state: StateFlow<Load<State>> = _state.asStateFlow()
     private var searchJob: Job? = null
 
+    /** Group the list opens on (`Receitas` route's `meal`, RF-ALI-CARDAPIO-013 C02); applied once. */
+    private var opening: Filter? = null
+    private var opened = false
+
+    /** Opens the list on a meal group (`breakfast`, `lunchAndDinner`, `snacks`); an unknown one is "Todas". */
+    fun openOn(meal: String?) {
+        if (opened) return
+        opened = true
+        opening = MealGroup.entries.firstOrNull { it.name.replaceFirstChar(Char::lowercase) == meal }?.let { Filter.Group(it) }
+        update { it.copy(filter = opening) }
+    }
+
     init {
         load()
         reloadOnChanges { refresh() }
@@ -173,7 +185,7 @@ class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, change
             when (val all = useCases.search(ctx)) {
                 is MfpResult.Failure -> _state.value = Load.Failed(all.error)
                 is MfpResult.Success -> {
-                    _state.value = Load.Ready(State(ctx, all.value))
+                    _state.value = Load.Ready(State(ctx, all.value, filter = opening))
                     loadExtras(ctx)
                 }
             }

@@ -24,7 +24,7 @@ object RecipesModule {
     @Provides
     @IntoSet
     fun provideNavEntries(): NavEntryInstaller = NavEntryInstaller { scope ->
-        scope.entry<MfpRoute.Recipes> { RecipesRoute() }
+        scope.entry<MfpRoute.Recipes> { RecipesRoute(meal = it.meal) }
         scope.entry<MfpRoute.RecipeDetail> { RecipeDetailRoute(it.recipeId) }
         scope.entry<MfpRoute.RecipeCreate> { RecipeFormRoute(null) }
         scope.entry<MfpRoute.RecipeEdit> { RecipeFormRoute(it.recipeId) }

@@ -29,6 +29,9 @@ public protocol MenuGateway: Sendable {
     func listRecipes(familyId: String) async throws -> [RecipeOption]
     func recipe(familyId: String, recipeId: String) async throws -> RecipeInfo
     func restrictions(familyId: String, memberId: String) async throws -> MemberRestrictions?
+    /// The menu's first-use guide (QRY-GetMenuSetupGuide) and its dismissal by the member (CMD-DismissMenuSetupGuide).
+    func setupGuide(familyId: String) async throws -> MenuGuide
+    func dismissSetupGuide(familyId: String) async throws
 }
 
 /// "Today" of the menu screens: fixed on 12/12/2026 in the Mock variant (the web's `FAKE_TODAY`), the device's date otherwise.
