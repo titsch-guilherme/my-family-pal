@@ -230,6 +230,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-642 | Três desenhos de treino aprovados. | RF-SAU-TREINO-012; RF-SAU-EXERCICIO-005, -006; protótipos `TreinosPlano`, `BibliotecaExercicios`, `ExecucaoTreino` |
 | DEC-643 | Dois desenhos de Objetivos aprovados. | RF-SAU-OBJETIVO-001, -007; RN-SAU-OBJETIVO-009; protótipo `Objetivos`; DIV-170 |
 | DEC-644 | Aviso ao sair do treino no web com algo ainda sendo salvo. | RF-SAU-EXECUCAO-009 C01; RN-SAU-EXECUCAO-010; cr01 SAU-007; web-app |
+| DEC-646 | Catálogo de exercícios com o CSV e "por lado" (r27 do 03). | RN-SAU-EXERCICIO-002; ART-EXERCICIOS; BibliotecaExercicios; FB-EXR-03, FB-EXR-04 |
 | DEC-660 | As validações de código e de qualidade são por capacidade; a auditoria de requisito continua por módulo. Palavras dele: "as threads continuam trabalhando por modulo, mas as… | ADR-0081; `auditoria_dev.py gate`; `AGENTS.md`, regras 18 e 22 |
 | DEC-661 | No portão de código, só os RFs que o PR toca bloqueiam | ADR-0081, itens 3 e 4; `auditoria_dev.py gate` |
 | DEC-662 | A dívida antiga do RF tocado bloqueia o PR nos componentes que ele muda, e a thread do PR resolve; o caso planejado para E2E que ainda não tem jornada só bloqueia o portão de… | ADR-0081, item 4; `auditoria_dev.py gate` |
@@ -253,7 +254,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-761 | As telas do 01 aprovadas na r27 e na r28 valem nos protótipos de outros módulos que as repetem. | protótipos do 00 e do 01; RF-APP-NAV-010 C04 |
 | DEC-801 | A leitura da própria escrita pela versão do agregado começa agora (ADR-0078), sem esperar outra medida. | ADR-0078; PQ-343; RF-APP-DADOS-006 |
 
-## Decisões de implementação temporárias abertas (50)
+## Decisões de implementação temporárias abertas (51)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -307,6 +308,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-615 | a jornada 03 do iOS religar | No iPhone, 23 casos da jornada 03 desativada ficam provados pelos testes do próprio app enquanto ela não volta. |
 | DEC-617 | `PR 281 mergeado` | O PR 281 entra com o caso RF-IDF-FAMILIA-006 C01 marcado como falho. |
 | DEC-640 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 262 (documentos das rodadas r22 a r25 do módulo 03). O PR entra na `main` com o portão bloqueado nos módulos… |
+| DEC-654 | etapa B da execução e histórico no iPhone na main | As capturas do iPhone do histórico de outro membro na biblioteca e da primeira vez de um exercício na execução ficam para a etapa B da… |
 | DEC-743 | meta sugerida no web, Android e iPhone | Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido). |
 | DEC-745 | o PR do web da meta sugerida entrar na main | Meta sugerida: o caso "Meta manual" do web fica para o PR do web. |
 
