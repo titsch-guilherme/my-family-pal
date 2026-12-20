@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-20T02:22:53",
-  "sha": "8d90b9f0c",
+  "gerado_em": "2026-12-20T02:28:40",
+  "sha": "b933bdeca",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -58820,9 +58820,9 @@
       "tema": "claro",
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70709)",
-      "sha": "4d8a14ed4",
-      "capturado_em": "2026-12-20T01:43:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:27:09",
       "origem": "playwright"
     },
     {
@@ -58888,9 +58888,9 @@
       "tema": "claro",
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70709)",
-      "sha": "4d8a14ed4",
-      "capturado_em": "2026-12-20T01:43:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:27:11",
       "origem": "playwright"
     },
     {
@@ -59673,7 +59673,7 @@
     "modulo": "01-identidade-e-familia",
     "limiar": 0.95,
     "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-    "atualizado": "2026-12-20T07:07:13",
+    "atualizado": "2026-12-20T07:28:31",
     "comparacoes": [
       {
         "arquivo": "and-aceitar-convite-compact-escuro-nativo.png",
@@ -68877,8 +68877,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4d8a14ed4",
-        "comparado_em": "2026-12-20T06:44:28"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:30"
       },
       {
         "arquivo": "web-preferencias-dependente-compact.png",
@@ -68946,8 +68946,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4d8a14ed4",
-        "comparado_em": "2026-12-20T06:44:29"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:31"
       },
       {
         "arquivo": "web-preferencias-unidades-compact.png",

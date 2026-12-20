@@ -11,7 +11,7 @@ Gerado por `auditoria_dev.py auditar 03-saude-e-exercicios` (não edite à mão)
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-20 | `8d90b9f0c` | 0/56 | 182/235 | 1165 | [2026-12-20-auditoria-dev.html](2026-12-20-auditoria-dev.html) |
+| 2026-12-20 | `b933bdeca` | 0/56 | 182/235 | 1165 | [2026-12-20-auditoria-dev.html](2026-12-20-auditoria-dev.html) |
 | 2026-12-19 | `012bc6bae` | 0/54 | 171/224 | 1165 | [2026-12-19-auditoria-dev.html](2026-12-19-auditoria-dev.html) |
 | 2026-12-17 | `3fceb143d` | 0/49 | 160/185 | 1128 | [2026-12-17-auditoria-dev.html](2026-12-17-auditoria-dev.html) |
 | 2026-12-16 | `57e324e14` | 0/47 | 160/160 | 990 | [2026-12-16-auditoria-dev.html](2026-12-16-auditoria-dev.html) |

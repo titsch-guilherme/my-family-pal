@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
   "titulo": "03-saude-e-exercicios",
-  "gerado_em": "2026-12-20T02:22:54",
-  "sha": "8d90b9f0c",
+  "gerado_em": "2026-12-20T02:28:41",
+  "sha": "b933bdeca",
   "rfs": [
     {
       "id": "RF-SAU-EXERCICIO-001",
@@ -895,120 +895,120 @@
             "nome": "RF-SAU-EXERCICIO-001 > [RF-SAU-EXERCICIO-001] C01 Buscar por nome",
             "classe": "tests/rf-sau-exercicio-001.test.tsx",
             "status": "passou",
-            "tempo": "0.218637416",
+            "tempo": "0.235329042",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-001 > [RF-SAU-EXERCICIO-001] C01 o exercício unilateral termina a linha com \"por lado\" (RN-SAU-EXERCICIO-002)",
             "classe": "tests/rf-sau-exercicio-001.test.tsx",
             "status": "passou",
-            "tempo": "0.081324125",
+            "tempo": "0.069085209",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-001 > [RF-SAU-EXERCICIO-001] C06 Buscar com erro de digitação",
             "classe": "tests/rf-sau-exercicio-001.test.tsx",
             "status": "passou",
-            "tempo": "0.125051041",
+            "tempo": "0.051690916",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-001 > [RF-SAU-EXERCICIO-001] C02 Filtrar por grupo muscular e equipamento",
             "classe": "tests/rf-sau-exercicio-001.test.tsx",
             "status": "passou",
-            "tempo": "0.161081167",
+            "tempo": "0.105399333",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-001 > [RF-SAU-EXERCICIO-001] C02 um filtro escolhido logo depois de outro não desfaz o primeiro",
             "classe": "tests/rf-sau-exercicio-001.test.tsx",
             "status": "passou",
-            "tempo": "0.077779667",
+            "tempo": "0.024267125",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-001 > [RF-SAU-EXERCICIO-001] C03 Busca no idioma do app",
             "classe": "tests/rf-sau-exercicio-001.test.tsx",
             "status": "passou",
-            "tempo": "0.010100708",
+            "tempo": "0.006702",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-001 > [RF-SAU-EXERCICIO-001] C03 Busca no idioma do app na tela",
             "classe": "tests/rf-sau-exercicio-001.test.tsx",
             "status": "passou",
-            "tempo": "0.067052708",
+            "tempo": "0.035903",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-001 > [RF-SAU-EXERCICIO-001] C04 Nada encontrado",
             "classe": "tests/rf-sau-exercicio-001.test.tsx",
             "status": "passou",
-            "tempo": "0.043986584",
+            "tempo": "0.020678334",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-001 > [RF-SAU-EXERCICIO-001] C05 Escolher vários para o treino",
             "classe": "tests/rf-sau-exercicio-001.test.tsx",
             "status": "passou",
-            "tempo": "0.199836917",
+            "tempo": "0.085959584",
             "criterios": [
               "C05"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-001 > [RF-SAU-EXERCICIO-001] C05 as escolhas ficam quando a busca muda, e entram com um alvo que o serviço aceita",
             "classe": "tests/rf-sau-exercicio-001.test.tsx",
             "status": "passou",
-            "tempo": "0.212152458",
+            "tempo": "0.071322875",
             "criterios": [
               "C05"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -2540,24 +2540,24 @@
             "nome": "RF-SAU-EXERCICIO-002 > [RF-SAU-EXERCICIO-002] C01 Detalhe de um exercício base",
             "classe": "tests/rf-sau-exercicio-002.test.tsx",
             "status": "passou",
-            "tempo": "0.103474041",
+            "tempo": "0.079940416",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-002 > [RF-SAU-EXERCICIO-002] C02 Atalho para o histórico",
             "classe": "tests/rf-sau-exercicio-002.test.tsx",
             "status": "passou",
-            "tempo": "0.042436667",
+            "tempo": "0.0308725",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -3317,48 +3317,48 @@
             "nome": "RF-SAU-EXERCICIO-003 > [RF-SAU-EXERCICIO-003] C01 Criar",
             "classe": "tests/rf-sau-exercicio-003.test.tsx",
             "status": "passou",
-            "tempo": "0.125095833",
+            "tempo": "0.080438125",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-003 > [RF-SAU-EXERCICIO-003] C01 o exercício criado abre mesmo com a leitura atrasada",
             "classe": "tests/rf-sau-exercicio-003.test.tsx",
             "status": "passou",
-            "tempo": "0.853689417",
+            "tempo": "0.839902833",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-003 > [RF-SAU-EXERCICIO-003] C02 Campos mínimos",
             "classe": "tests/rf-sau-exercicio-003.test.tsx",
             "status": "passou",
-            "tempo": "0.029178834",
+            "tempo": "0.023351208",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-003 > [RF-SAU-EXERCICIO-003] C03 Sem grupo muscular",
             "classe": "tests/rf-sau-exercicio-003.test.tsx",
             "status": "passou",
-            "tempo": "0.025178916",
+            "tempo": "0.019870542",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -4452,36 +4452,36 @@
             "nome": "RF-SAU-EXERCICIO-004 > [RF-SAU-EXERCICIO-004] C01 Editar",
             "classe": "tests/rf-sau-exercicio-004.test.tsx",
             "status": "passou",
-            "tempo": "0.2052945",
+            "tempo": "0.183897875",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-004 > [RF-SAU-EXERCICIO-004] C02 Excluir em uso",
             "classe": "tests/rf-sau-exercicio-004.test.tsx",
             "status": "passou",
-            "tempo": "0.109553625",
+            "tempo": "0.049851125",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-004 > [RF-SAU-EXERCICIO-004] C03 Exercício base não é editável",
             "classe": "tests/rf-sau-exercicio-004.test.tsx",
             "status": "passou",
-            "tempo": "0.056467917",
+            "tempo": "0.024832875",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -5392,48 +5392,48 @@
             "nome": "RF-SAU-EXERCICIO-005 > [RF-SAU-EXERCICIO-005] C01 Histórico",
             "classe": "tests/rf-sau-exercicio-005.test.tsx",
             "status": "passou",
-            "tempo": "0.232633958",
+            "tempo": "0.137107083",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-005 > [RF-SAU-EXERCICIO-005] C02 Durante a execução",
             "classe": "tests/rf-sau-exercicio-005.test.tsx",
             "status": "passou",
-            "tempo": "0.0488775",
+            "tempo": "0.07545025",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-005 > [RF-SAU-EXERCICIO-005] C03 Histórico de outro membro",
             "classe": "tests/rf-sau-exercicio-005.test.tsx",
             "status": "passou",
-            "tempo": "0.035195083",
+            "tempo": "0.028222583",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-005 > [RF-SAU-EXERCICIO-005] C02 Durante a execução: cargas diferentes nas séries aparecem com os quilos",
             "classe": "tests/rf-sau-exercicio-005.test.tsx",
             "status": "passou",
-            "tempo": "0.110800708",
+            "tempo": "0.06549225",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -6521,96 +6521,96 @@
             "nome": "HTTP session gateway (x-result answers) > [RF-SAU-EXERCICIO-006] C01 takes the marks to beat from the history when the service has no record yet, and reads it once",
             "classe": "tests/http-session-gateway.test.ts",
             "status": "passou",
-            "tempo": "0.002484834",
+            "tempo": "0.002774708",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-006 > [RF-SAU-EXERCICIO-006] C01 Recorde na sessão",
             "classe": "tests/rf-sau-exercicio-006.test.tsx",
             "status": "passou",
-            "tempo": "0.015068792",
+            "tempo": "0.025590541",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-006 > [RF-SAU-EXERCICIO-006] C02 Lista de recordes",
             "classe": "tests/rf-sau-exercicio-006.test.tsx",
             "status": "passou",
-            "tempo": "0.180772625",
+            "tempo": "0.113341834",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-006 > [RF-SAU-EXERCICIO-006] C03 Primeira vez não é recorde",
             "classe": "tests/rf-sau-exercicio-006.test.tsx",
             "status": "passou",
-            "tempo": "0.000197",
+            "tempo": "0.000385625",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-006 > [RF-SAU-EXERCICIO-006] C01 Recorde na sessão: a série ganha o selo e o resumo conta 1 recorde",
             "classe": "tests/rf-sau-exercicio-006.test.tsx",
             "status": "passou",
-            "tempo": "0.149797458",
+            "tempo": "0.129971541",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-006 > [RF-SAU-EXERCICIO-006] C03 Primeira vez não é recorde: nenhuma série ganha o selo",
             "classe": "tests/rf-sau-exercicio-006.test.tsx",
             "status": "passou",
-            "tempo": "0.062446333",
+            "tempo": "0.032980125",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-006 > [RF-SAU-EXERCICIO-006] C01 Recorde na sessão: vale já na segunda sessão, quando o serviço ainda não tem recorde nenhum",
             "classe": "tests/rf-sau-exercicio-006.test.tsx",
             "status": "passou",
-            "tempo": "0.112215458",
+            "tempo": "0.086277",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXERCICIO-006 > [RF-SAU-EXERCICIO-006] C01 the marks to beat come from every finished session",
             "classe": "tests/rf-sau-exercicio-006.test.tsx",
             "status": "passou",
-            "tempo": "0.000256333",
+            "tempo": "0.000360666",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -8235,36 +8235,36 @@
             "nome": "RF-SAU-TREINO-001 > [RF-SAU-TREINO-001] C01 Lista",
             "classe": "tests/rf-sau-treino-001.test.tsx",
             "status": "passou",
-            "tempo": "0.218945334",
+            "tempo": "0.109549",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-001 > [RF-SAU-TREINO-001] C02 Sem treinos",
             "classe": "tests/rf-sau-treino-001.test.tsx",
             "status": "passou",
-            "tempo": "0.028547208",
+            "tempo": "0.022661917",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-001 > [RF-SAU-TREINO-001] C03 Outro adulto",
             "classe": "tests/rf-sau-treino-001.test.tsx",
             "status": "passou",
-            "tempo": "0.047214792",
+            "tempo": "0.03048175",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -9185,24 +9185,24 @@
             "nome": "RF-SAU-TREINO-002 > [RF-SAU-TREINO-002] C01 Detalhe",
             "classe": "tests/rf-sau-treino-002.test.tsx",
             "status": "passou",
-            "tempo": "0.167540208",
+            "tempo": "0.091945416",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-002 > [RF-SAU-TREINO-002] C01 Detalhe: resumo de músculos do treino (decisão 1 da r11: primário 2, secundário 1, pernas juntas, 4 pontos)",
             "classe": "tests/rf-sau-treino-002.test.tsx",
             "status": "passou",
-            "tempo": "0.000568875",
+            "tempo": "0.00040025",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -10134,96 +10134,96 @@
             "nome": "RF-SAU-TREINO-003 > [RF-SAU-TREINO-003] C01 Treino válido",
             "classe": "tests/rf-sau-treino-003.test.tsx",
             "status": "passou",
-            "tempo": "0.484832834",
+            "tempo": "0.132277708",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-003 > [RF-SAU-TREINO-003] C01 o treino salvo aparece na lista mesmo com a leitura atrasada",
             "classe": "tests/rf-sau-treino-003.test.tsx",
             "status": "passou",
-            "tempo": "1.06697775",
+            "tempo": "1.061211666",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-003 > [RF-SAU-TREINO-003] C01 série sem repetições nem duração é recusada, como no serviço",
             "classe": "tests/rf-sau-treino-003.test.tsx",
             "status": "passou",
-            "tempo": "0.0153415",
+            "tempo": "0.008685583",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-003 > [RF-SAU-TREINO-003] C01 as séries já ajustadas ficam ao voltar da biblioteca com mais um exercício",
             "classe": "tests/rf-sau-treino-003.test.tsx",
             "status": "passou",
-            "tempo": "0.1544985",
+            "tempo": "0.100002416",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-003 > [RF-SAU-TREINO-003] C04 as séries ajustadas no treino novo de um membro não aparecem no treino novo de outro",
             "classe": "tests/rf-sau-treino-003.test.tsx",
             "status": "passou",
-            "tempo": "0.06771475",
+            "tempo": "0.033456834",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-003 > [RF-SAU-TREINO-003] C02 Exercício por duração",
             "classe": "tests/rf-sau-treino-003.test.tsx",
             "status": "passou",
-            "tempo": "0.034430417",
+            "tempo": "0.020225542",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-003 > [RF-SAU-TREINO-003] C03 Treino sem exercícios",
             "classe": "tests/rf-sau-treino-003.test.tsx",
             "status": "passou",
-            "tempo": "0.015368292",
+            "tempo": "0.01048575",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-003 > [RF-SAU-TREINO-003] C04 Dependente com conta vinculada",
             "classe": "tests/rf-sau-treino-003.test.tsx",
             "status": "passou",
-            "tempo": "0.03558225",
+            "tempo": "0.020903083",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -11975,12 +11975,12 @@
             "nome": "RF-SAU-TREINO-004 > [RF-SAU-TREINO-004] C01 Atualizar carga",
             "classe": "tests/rf-sau-treino-004.test.tsx",
             "status": "passou",
-            "tempo": "0.359966416",
+            "tempo": "0.363766834",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -12673,12 +12673,12 @@
             "nome": "RF-SAU-TREINO-005 > [RF-SAU-TREINO-005] C01 Exclusão",
             "classe": "tests/rf-sau-treino-005.test.tsx",
             "status": "passou",
-            "tempo": "0.326037667",
+            "tempo": "0.323644166",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -13578,48 +13578,48 @@
             "nome": "RF-SAU-TREINO-006 > [RF-SAU-TREINO-006] C01 Montar o plano",
             "classe": "tests/rf-sau-treino-006.test.tsx",
             "status": "passou",
-            "tempo": "0.343391875",
+            "tempo": "0.288433292",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-006 > [RF-SAU-TREINO-006] C02 Próximo treino",
             "classe": "tests/rf-sau-treino-006.test.tsx",
             "status": "passou",
-            "tempo": "0.055051959",
+            "tempo": "0.058959208",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-006 > [RF-SAU-TREINO-006] C03 Folga",
             "classe": "tests/rf-sau-treino-006.test.tsx",
             "status": "passou",
-            "tempo": "0.040849416",
+            "tempo": "0.028812917",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-006 > [RF-SAU-TREINO-006] C04 Sem lembrete",
             "classe": "tests/rf-sau-treino-006.test.tsx",
             "status": "passou",
-            "tempo": "0.073876667",
+            "tempo": "0.0300155",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -14748,36 +14748,36 @@
             "nome": "RF-SAU-TREINO-007 > [RF-SAU-TREINO-007] C01 Registrar sessão",
             "classe": "tests/rf-sau-treino-007.test.tsx",
             "status": "passou",
-            "tempo": "0.222862542",
+            "tempo": "0.170533041",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-007 > [RF-SAU-TREINO-007] C02 Sessão com ajustes",
             "classe": "tests/rf-sau-treino-007.test.tsx",
             "status": "passou",
-            "tempo": "0.089826416",
+            "tempo": "0.052064625",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-007 > [RF-SAU-TREINO-007] C03 Dependente com conta vinculada",
             "classe": "tests/rf-sau-treino-007.test.tsx",
             "status": "passou",
-            "tempo": "0.038452542",
+            "tempo": "0.034040125",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -16085,36 +16085,36 @@
             "nome": "RF-SAU-TREINO-008 > [RF-SAU-TREINO-008] C01 Responsável",
             "classe": "tests/rf-sau-treino-008.test.tsx",
             "status": "passou",
-            "tempo": "0.209714334",
+            "tempo": "0.219971792",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-008 > [RF-SAU-TREINO-008] C02 Membro adulto também é responsável",
             "classe": "tests/rf-sau-treino-008.test.tsx",
             "status": "passou",
-            "tempo": "0.051452042",
+            "tempo": "0.043339583",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-008 > [RF-SAU-TREINO-008] C03 Quem não é responsável",
             "classe": "tests/rf-sau-treino-008.test.tsx",
             "status": "passou",
-            "tempo": "0.05225375",
+            "tempo": "0.02015125",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -17562,144 +17562,144 @@
             "nome": "RF-SAU-TREINO-010 > [RF-SAU-TREINO-010] C01 Plano por estrutura com folgas",
             "classe": "tests/rf-sau-treino-010.test.tsx",
             "status": "passou",
-            "tempo": "0.534249875",
+            "tempo": "0.09025175",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-010 > [RF-SAU-TREINO-010] C02 Exemplos de estrutura",
             "classe": "tests/rf-sau-treino-010.test.tsx",
             "status": "passou",
-            "tempo": "0.000226083",
+            "tempo": "0.000171833",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-010 > [RF-SAU-TREINO-010] C02 Exemplos de estrutura na tela: 1 2 3 - 1 2 3 -",
             "classe": "tests/rf-sau-treino-010.test.tsx",
             "status": "passou",
-            "tempo": "0.048490084",
+            "tempo": "0.030338583",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-010 > [RF-SAU-TREINO-010] C02 Exemplos de estrutura na tela: 1 2 3 4 - 1 2 3 4 -",
             "classe": "tests/rf-sau-treino-010.test.tsx",
             "status": "passou",
-            "tempo": "0.042058583",
+            "tempo": "0.023729792",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-010 > [RF-SAU-TREINO-010] C02 Exemplos de estrutura na tela: 1 2 3 4 5",
             "classe": "tests/rf-sau-treino-010.test.tsx",
             "status": "passou",
-            "tempo": "0.048370083",
+            "tempo": "0.021306459",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-010 > [RF-SAU-TREINO-010] C03 ciclo de <tamanho> dias",
             "classe": "tests/rf-sau-treino-010.test.tsx",
             "status": "passou",
-            "tempo": "0.042876542",
+            "tempo": "0.023285958",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-010 > [RF-SAU-TREINO-010] C04 Próximo treino pula a folga",
             "classe": "tests/rf-sau-treino-010.test.tsx",
             "status": "passou",
-            "tempo": "0.061133833",
+            "tempo": "0.029895041",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-010 > [RF-SAU-TREINO-010] C05 Dias livres",
             "classe": "tests/rf-sau-treino-010.test.tsx",
             "status": "passou",
-            "tempo": "0.035408458",
+            "tempo": "0.025894792",
             "criterios": [
               "C05"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-010 > [RF-SAU-TREINO-010] C06 Volta ao início",
             "classe": "tests/rf-sau-treino-010.test.tsx",
             "status": "passou",
-            "tempo": "0.000180084",
+            "tempo": "0.00014075",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-010 > [RF-SAU-TREINO-010] C06 Volta ao início na tela",
             "classe": "tests/rf-sau-treino-010.test.tsx",
             "status": "passou",
-            "tempo": "0.036711292",
+            "tempo": "0.027206042",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-010 > [RF-SAU-TREINO-010] C07 Reordenar o ciclo",
             "classe": "tests/rf-sau-treino-010.test.tsx",
             "status": "passou",
-            "tempo": "0.079947667",
+            "tempo": "0.045457625",
             "criterios": [
               "C07"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-010 > [RF-SAU-TREINO-010] C08 Trocar o modelo do plano",
             "classe": "tests/rf-sau-treino-010.test.tsx",
             "status": "passou",
-            "tempo": "0.095007125",
+            "tempo": "0.078713167",
             "criterios": [
               "C08"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -19476,144 +19476,144 @@
             "nome": "RF-SAU-TREINO-011 > [RF-SAU-TREINO-011] C01 Séries diferentes",
             "classe": "tests/rf-sau-treino-011.test.tsx",
             "status": "passou",
-            "tempo": "0.497194625",
+            "tempo": "0.18533125",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-011 > [RF-SAU-TREINO-011] C02 Séries iguais",
             "classe": "tests/rf-sau-treino-011.test.tsx",
             "status": "passou",
-            "tempo": "0.074472167",
+            "tempo": "0.064608458",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-011 > [RF-SAU-TREINO-011] C03 uma leitura atrasada não desfaz o ajuste na alteração seguinte",
             "classe": "tests/rf-sau-treino-011.test.tsx",
             "status": "passou",
-            "tempo": "0.299786542",
+            "tempo": "0.230697166",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-011 > [RF-SAU-TREINO-011] C03 desfazer uma alteração com a leitura atrasada não traz a alteração de volta na seguinte",
             "classe": "tests/rf-sau-treino-011.test.tsx",
             "status": "passou",
-            "tempo": "1.235448584",
+            "tempo": "1.185689125",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-011 > [RF-SAU-TREINO-011] C03 duas alterações seguidas vão ao serviço uma de cada vez, e a que falha não fica na tela",
             "classe": "tests/rf-sau-treino-011.test.tsx",
             "status": "passou",
-            "tempo": "0.406185083",
+            "tempo": "0.311488291",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-011 > [RF-SAU-TREINO-011] C03 Ajuste em lote",
             "classe": "tests/rf-sau-treino-011.test.tsx",
             "status": "passou",
-            "tempo": "0.1361805",
+            "tempo": "0.142471875",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-011 > [RF-SAU-TREINO-011] C01 Séries diferentes: a carga aceita vírgula e duas casas decimais",
             "classe": "tests/rf-sau-treino-011.test.tsx",
             "status": "passou",
-            "tempo": "0.145292709",
+            "tempo": "0.126134291",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "reads after a command (RN-APP-DADOS-002) > [RF-SAU-TREINO-011] C01 com a leitura em dia, a leitura que mostra a mudança e mais uma, 1 s depois",
             "classe": "tests/settle-after-command.test.tsx",
             "status": "passou",
-            "tempo": "0.02064625",
+            "tempo": "0.017765833",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "reads after a command (RN-APP-DADOS-002) > [RF-SAU-TREINO-011] C01 com a leitura atrasada, lê de novo em 1, 2 e 4 s e para uma leitura depois da mudança",
             "classe": "tests/settle-after-command.test.tsx",
             "status": "passou",
-            "tempo": "0.005553708",
+            "tempo": "0.008885792",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "reads after a command (RN-APP-DADOS-002) > [RF-SAU-TREINO-011] C01 uma leitura já mostra a mudança e outra ainda é recusada: as releituras seguem até ela chegar",
             "classe": "tests/settle-after-command.test.tsx",
             "status": "passou",
-            "tempo": "0.004687584",
+            "tempo": "0.0066025",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "reads after a command (RN-APP-DADOS-002) > [RF-SAU-TREINO-011] C01 com a tela fechada, as releituras param",
             "classe": "tests/settle-after-command.test.tsx",
             "status": "passou",
-            "tempo": "0.002891833",
+            "tempo": "0.003973375",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "reads after a command (RN-APP-DADOS-002) > [RF-SAU-TREINO-011] C01 sem mudança nenhuma, desiste depois de 8 s",
             "classe": "tests/settle-after-command.test.tsx",
             "status": "passou",
-            "tempo": "0.003143",
+            "tempo": "0.003856708",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -20592,84 +20592,84 @@
             "nome": "RF-SAU-TREINO-012 > [RF-SAU-TREINO-012] C01 Arrastar",
             "classe": "tests/rf-sau-treino-012.test.tsx",
             "status": "passou",
-            "tempo": "0.636440416",
+            "tempo": "0.299350209",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-012 > [RF-SAU-TREINO-012] C01 Arrastar: soltar fora da lista não muda a ordem",
             "classe": "tests/rf-sau-treino-012.test.tsx",
             "status": "passou",
-            "tempo": "0.067480541",
+            "tempo": "0.061680375",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-012 > [RF-SAU-TREINO-012] C02 Reordenar sem arrastar (acessibilidade)",
             "classe": "tests/rf-sau-treino-012.test.tsx",
             "status": "passou",
-            "tempo": "0.136486833",
+            "tempo": "0.119850709",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-012 > [RF-SAU-TREINO-012] C03 Superset se move junto (pelo menu de um dos exercícios)",
             "classe": "tests/rf-sau-treino-012.test.tsx",
             "status": "passou",
-            "tempo": "0.117103125",
+            "tempo": "0.101467542",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-012 > [RF-SAU-TREINO-012] C03 Superset se move junto (arrastando o bloco)",
             "classe": "tests/rf-sau-treino-012.test.tsx",
             "status": "passou",
-            "tempo": "0.092590875",
+            "tempo": "0.089210709",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-012 > [RF-SAU-TREINO-012] C03 Superset se move junto (arrastando na edição do treino)",
             "classe": "tests/rf-sau-treino-012.test.tsx",
             "status": "passou",
-            "tempo": "0.050529625",
+            "tempo": "0.037596583",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-012 > [RF-SAU-TREINO-012] C03 Superset se move junto (regra)",
             "classe": "tests/rf-sau-treino-012.test.tsx",
             "status": "passou",
-            "tempo": "0.000276375",
+            "tempo": "0.000160334",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -21670,48 +21670,48 @@
             "nome": "RF-SAU-TREINO-013 > [RF-SAU-TREINO-013] C01 Criar superset",
             "classe": "tests/rf-sau-treino-013.test.tsx",
             "status": "passou",
-            "tempo": "0.355229042",
+            "tempo": "0.22253125",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-013 > [RF-SAU-TREINO-013] C01 o superset feito num treino novo é salvo com ele",
             "classe": "tests/rf-sau-treino-013.test.tsx",
             "status": "passou",
-            "tempo": "0.060728542",
+            "tempo": "0.053315958",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-013 > [RF-SAU-TREINO-013] C02 Desfazer superset",
             "classe": "tests/rf-sau-treino-013.test.tsx",
             "status": "passou",
-            "tempo": "0.158561625",
+            "tempo": "0.116354542",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-013 > [RF-SAU-TREINO-013] C03 Descanso do superset",
             "classe": "tests/rf-sau-treino-013.test.tsx",
             "status": "passou",
-            "tempo": "0.039371",
+            "tempo": "0.036247042",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -22747,24 +22747,24 @@
             "nome": "RF-SAU-TREINO-014 > [RF-SAU-TREINO-014] C01 Sugestões de troca",
             "classe": "tests/rf-sau-treino-014.test.tsx",
             "status": "passou",
-            "tempo": "0.309060458",
+            "tempo": "0.299599708",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-014 > [RF-SAU-TREINO-014] C02 Troca mantém as séries",
             "classe": "tests/rf-sau-treino-014.test.tsx",
             "status": "passou",
-            "tempo": "0.307226875",
+            "tempo": "0.150150083",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -23522,36 +23522,36 @@
             "nome": "RF-SAU-TREINO-015 > [RF-SAU-TREINO-015] C01 Descanso padrão",
             "classe": "tests/rf-sau-treino-015.test.tsx",
             "status": "passou",
-            "tempo": "0.001407041",
+            "tempo": "0.000734625",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-015 > [RF-SAU-TREINO-015] C01 Descanso padrão (o exercício adicionado começa em 1:30 e o descanso alterado é salvo)",
             "classe": "tests/rf-sau-treino-015.test.tsx",
             "status": "passou",
-            "tempo": "0.263326792",
+            "tempo": "0.306236875",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-015 > [RF-SAU-TREINO-015] C02 Duração estimada",
             "classe": "tests/rf-sau-treino-015.test.tsx",
             "status": "passou",
-            "tempo": "0.092987084",
+            "tempo": "0.052195542",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -24486,72 +24486,72 @@
             "nome": "RF-SAU-TREINO-016 > [RF-SAU-TREINO-016] C01 Copiar para outro adulto",
             "classe": "tests/rf-sau-treino-016.test.tsx",
             "status": "passou",
-            "tempo": "0.2850385",
+            "tempo": "0.25251175",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-016 > [RF-SAU-TREINO-016] C02 Copiar para um dependente",
             "classe": "tests/rf-sau-treino-016.test.tsx",
             "status": "passou",
-            "tempo": "0.139495083",
+            "tempo": "0.122523333",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-016 > [RF-SAU-TREINO-016] C03 Cópia independente",
             "classe": "tests/rf-sau-treino-016.test.tsx",
             "status": "passou",
-            "tempo": "0.00932325",
+            "tempo": "0.007274417",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-016 > [RF-SAU-TREINO-016] C04 Sem permissão",
             "classe": "tests/rf-sau-treino-016.test.tsx",
             "status": "passou",
-            "tempo": "0.004867625",
+            "tempo": "0.00224075",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-016 > [RF-SAU-TREINO-016] C03 Cópia independente na tela",
             "classe": "tests/rf-sau-treino-016.test.tsx",
             "status": "passou",
-            "tempo": "0.139433083",
+            "tempo": "0.13064675",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-016 > [RF-SAU-TREINO-016] C04 Sem permissão na tela: um dependente só vê a si",
             "classe": "tests/rf-sau-treino-016.test.tsx",
             "status": "passou",
-            "tempo": "0.052617583",
+            "tempo": "0.053458792",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -25411,48 +25411,48 @@
             "nome": "RF-SAU-TREINO-017 > [RF-SAU-TREINO-017] C01 Tirar do plano por estrutura",
             "classe": "tests/rf-sau-treino-017.test.tsx",
             "status": "passou",
-            "tempo": "0.63200175",
+            "tempo": "0.147052625",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-017 > [RF-SAU-TREINO-017] C02 Tirar do plano semanal",
             "classe": "tests/rf-sau-treino-017.test.tsx",
             "status": "passou",
-            "tempo": "0.127094084",
+            "tempo": "0.054114958",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-017 > [RF-SAU-TREINO-017] C03 Último treino do ciclo",
             "classe": "tests/rf-sau-treino-017.test.tsx",
             "status": "passou",
-            "tempo": "0.142916333",
+            "tempo": "0.078900917",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-017 > [RF-SAU-TREINO-017] C04 O próximo continua certo",
             "classe": "tests/rf-sau-treino-017.test.tsx",
             "status": "passou",
-            "tempo": "0.106277417",
+            "tempo": "0.050941375",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -26142,72 +26142,72 @@
             "nome": "RF-SAU-TREINO-018 > [RF-SAU-TREINO-018] C01 Tela de planos de treino",
             "classe": "tests/rf-sau-treino-018.test.tsx",
             "status": "passou",
-            "tempo": "0.487133583",
+            "tempo": "0.176321125",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-018 > [RF-SAU-TREINO-018] C02 Arquivar o plano ativo",
             "classe": "tests/rf-sau-treino-018.test.tsx",
             "status": "passou",
-            "tempo": "0.09996825",
+            "tempo": "0.096153084",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-018 > [RF-SAU-TREINO-018] C03 Escolher um plano guardado próprio",
             "classe": "tests/rf-sau-treino-018.test.tsx",
             "status": "passou",
-            "tempo": "0.051873791",
+            "tempo": "0.053945167",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-018 > [RF-SAU-TREINO-018] C04 Escolher o plano guardado de outra pessoa",
             "classe": "tests/rf-sau-treino-018.test.tsx",
             "status": "passou",
-            "tempo": "0.090881625",
+            "tempo": "0.048084875",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-018 > [RF-SAU-TREINO-018] C05 Excluir um plano guardado",
             "classe": "tests/rf-sau-treino-018.test.tsx",
             "status": "passou",
-            "tempo": "0.0510545",
+            "tempo": "0.0508315",
             "criterios": [
               "C05"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-TREINO-018 > [RF-SAU-TREINO-018] C06 Dependente",
             "classe": "tests/rf-sau-treino-018.test.tsx",
             "status": "passou",
-            "tempo": "0.028682291",
+            "tempo": "0.016794667",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -28288,120 +28288,120 @@
             "nome": "RF-SAU-EXECUCAO-001 Iniciar sessão guiada > [RF-SAU-EXECUCAO-001] C01 Iniciar o próximo dia do plano",
             "classe": "tests/rf-sau-execucao-001.test.tsx",
             "status": "passou",
-            "tempo": "0.205865042",
+            "tempo": "0.070078459",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-001 Iniciar sessão guiada > [RF-SAU-EXECUCAO-001] C02 Iniciar outro treino",
             "classe": "tests/rf-sau-execucao-001.test.tsx",
             "status": "passou",
-            "tempo": "0.054822125",
+            "tempo": "0.028395209",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-001 Iniciar sessão guiada > [RF-SAU-EXECUCAO-001] C03 Treino livre",
             "classe": "tests/rf-sau-execucao-001.test.tsx",
             "status": "passou",
-            "tempo": "0.041055792",
+            "tempo": "0.013888791",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-001 Iniciar sessão guiada > [RF-SAU-EXECUCAO-001] C04 Já há uma sessão em andamento",
             "classe": "tests/rf-sau-execucao-001.test.tsx",
             "status": "passou",
-            "tempo": "0.229614",
+            "tempo": "0.031024666",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-001 Iniciar sessão guiada > [RF-SAU-EXECUCAO-001] C04 Já há uma sessão em andamento, com uma série ainda a caminho do serviço",
             "classe": "tests/rf-sau-execucao-001.test.tsx",
             "status": "passou",
-            "tempo": "0.120964541",
+            "tempo": "0.079794083",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-001 Iniciar sessão guiada > [RF-SAU-EXECUCAO-001] C01 Iniciar o próximo dia do plano, depois de uma falha",
             "classe": "tests/rf-sau-execucao-001.test.tsx",
             "status": "passou",
-            "tempo": "0.064883583",
+            "tempo": "0.017044375",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-001 Iniciar sessão guiada > [RF-SAU-EXECUCAO-001] C01 Iniciar o próximo dia do plano, com a resposta do início perdida",
             "classe": "tests/rf-sau-execucao-001.test.tsx",
             "status": "passou",
-            "tempo": "0.033432291",
+            "tempo": "0.018834833",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-001 Iniciar sessão guiada > [RF-SAU-EXECUCAO-001] C05 Abrir o treino sem iniciar",
             "classe": "tests/rf-sau-execucao-001.test.tsx",
             "status": "passou",
-            "tempo": "0.159477583",
+            "tempo": "0.049848208",
             "criterios": [
               "C05"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-001 Iniciar sessão guiada > [RF-SAU-EXECUCAO-001] C06 Tocar num exercício com o treino em andamento",
             "classe": "tests/rf-sau-execucao-001.test.tsx",
             "status": "passou",
-            "tempo": "0.0450085",
+            "tempo": "0.015964541",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-001 Iniciar sessão guiada > [RF-SAU-EXECUCAO-001] C05 Abrir o treino sem iniciar: voltar do detalhe do exercício traz o mesmo treino",
             "classe": "tests/rf-sau-execucao-001.test.tsx",
             "status": "passou",
-            "tempo": "0.079966208",
+            "tempo": "0.035053208",
             "criterios": [
               "C05"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -30319,228 +30319,228 @@
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C01 Valores sugeridos",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.179684459",
+            "tempo": "0.098812459",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C02 Registrar com um toque",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.095966",
+            "tempo": "0.099756583",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C03 Ajustar antes de registrar",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.198084667",
+            "tempo": "0.035150583",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C04 Registrar pela tecla de envio do teclado",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.0579475",
+            "tempo": "0.04560875",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C05 Registrar pelo check da linha",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.056445",
+            "tempo": "0.023613541",
             "criterios": [
               "C05"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C06 Peso corporal",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.029726833",
+            "tempo": "0.023831625",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C07 Corrigir série já registrada",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.072996584",
+            "tempo": "0.037345709",
             "criterios": [
               "C07"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C02 Registrar com um toque, sem esperar o serviço",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.042041375",
+            "tempo": "0.025170708",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C07 Corrigir série já registrada, sem esperar o serviço",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.071967167",
+            "tempo": "0.066377875",
             "criterios": [
               "C07"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C02 Registrar com um toque, com falha do serviço",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.049216792",
+            "tempo": "0.041623833",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C02 Registrar com um toque, duas séries seguidas com o serviço lento",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.050738833",
+            "tempo": "0.029902709",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C08 Registrar ao fechar o teclado",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.048408333",
+            "tempo": "0.016308041",
             "criterios": [
               "C08"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C08 Registrar ao fechar o teclado: tocar em outro controle não registra",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.060038708",
+            "tempo": "0.017940375",
             "criterios": [
               "C08"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C08 Registrar ao fechar o teclado: \"Registrar série\" registra uma vez",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.038983125",
+            "tempo": "0.017362792",
             "criterios": [
               "C08"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C09 Fechar o teclado com campo vazio",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.017300625",
+            "tempo": "0.023519708",
             "criterios": [
               "C09"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C10 Carga da série anterior",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.090372625",
+            "tempo": "0.041872584",
             "criterios": [
               "C10"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C11 Carga com duas casas decimais",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.045751375",
+            "tempo": "0.031420292",
             "criterios": [
               "C11"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-002 Registrar série > [RF-SAU-EXECUCAO-002] C11 Carga com duas casas decimais: no histórico e nos recordes",
             "classe": "tests/rf-sau-execucao-002.test.tsx",
             "status": "passou",
-            "tempo": "0.023390167",
+            "tempo": "0.014702333",
             "criterios": [
               "C11"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-002] C10 Carga da série anterior (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.002276458",
+            "tempo": "0.001116375",
             "criterios": [
               "C10"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -32369,48 +32369,48 @@
             "nome": "RF-SAU-EXECUCAO-003 Ajustar séries durante a sessão > [RF-SAU-EXECUCAO-003] C01 Acrescentar série",
             "classe": "tests/rf-sau-execucao-003.test.tsx",
             "status": "passou",
-            "tempo": "0.2237715",
+            "tempo": "0.174595209",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-003 Ajustar séries durante a sessão > [RF-SAU-EXECUCAO-003] C01 Acrescentar série: com todas feitas, o foco vai para a carga da nova",
             "classe": "tests/rf-sau-execucao-003.test.tsx",
             "status": "passou",
-            "tempo": "0.052288417",
+            "tempo": "0.069013708",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-003 Ajustar séries durante a sessão > [RF-SAU-EXECUCAO-003] C02 Remover série",
             "classe": "tests/rf-sau-execucao-003.test.tsx",
             "status": "passou",
-            "tempo": "0.063024833",
+            "tempo": "0.048646417",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-003 Ajustar séries durante a sessão > [RF-SAU-EXECUCAO-003] C03 O treino não muda sozinho",
             "classe": "tests/rf-sau-execucao-003.test.tsx",
             "status": "passou",
-            "tempo": "0.044494334",
+            "tempo": "0.035458625",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -33853,168 +33853,168 @@
             "nome": "RF-SAU-EXECUCAO-004 Timer de descanso > [RF-SAU-EXECUCAO-004] C01 Descanso automático",
             "classe": "tests/rf-sau-execucao-004.test.tsx",
             "status": "passou",
-            "tempo": "0.480905541",
+            "tempo": "0.154113084",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-004 Timer de descanso > [RF-SAU-EXECUCAO-004] C02 Ajustar e pular",
             "classe": "tests/rf-sau-execucao-004.test.tsx",
             "status": "passou",
-            "tempo": "0.119094625",
+            "tempo": "0.090872791",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-004 Timer de descanso > [RF-SAU-EXECUCAO-004] C03 Fim do descanso com o app em segundo plano",
             "classe": "tests/rf-sau-execucao-004.test.tsx",
             "status": "passou",
-            "tempo": "0.044158083",
+            "tempo": "0.035657875",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-004 Timer de descanso > [RF-SAU-EXECUCAO-004] C04 Treino visível fora do app (apps mobile)",
             "classe": "tests/rf-sau-execucao-004.test.tsx",
             "status": "passou",
-            "tempo": "0.0407655",
+            "tempo": "0.021168291",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-004 Timer de descanso > [RF-SAU-EXECUCAO-004] C05 Web sem segundo plano",
             "classe": "tests/rf-sau-execucao-004.test.tsx",
             "status": "passou",
-            "tempo": "0.048346041",
+            "tempo": "0.267429417",
             "criterios": [
               "C05"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-004 Timer de descanso > [RF-SAU-EXECUCAO-004] C06 Superset",
             "classe": "tests/rf-sau-execucao-004.test.tsx",
             "status": "passou",
-            "tempo": "0.066633291",
+            "tempo": "0.025618917",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-004 Timer de descanso > [RF-SAU-EXECUCAO-004] C06 Superset criado no treino com a sessão aberta",
             "classe": "tests/rf-sau-execucao-004.test.tsx",
             "status": "passou",
-            "tempo": "0.032697375",
+            "tempo": "0.019679542",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-004 Timer de descanso > [RF-SAU-EXECUCAO-004] C07 Som nos últimos 3 segundos",
             "classe": "tests/rf-sau-execucao-004.test.tsx",
             "status": "passou",
-            "tempo": "1.019984125",
+            "tempo": "0.769605375",
             "criterios": [
               "C07"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-004 Timer de descanso > [RF-SAU-EXECUCAO-004] C08 Movimento reduzido",
             "classe": "tests/rf-sau-execucao-004.test.tsx",
             "status": "passou",
-            "tempo": "0.022107333",
+            "tempo": "0.268762708",
             "criterios": [
               "C08"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-004 Timer de descanso > [RF-SAU-EXECUCAO-004] C09 Pausar o descanso",
             "classe": "tests/rf-sau-execucao-004.test.tsx",
             "status": "passou",
-            "tempo": "0.076456333",
+            "tempo": "0.053690708",
             "criterios": [
               "C09"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-004 Timer de descanso > [RF-SAU-EXECUCAO-004] C10 Guardar o novo descanso",
             "classe": "tests/rf-sau-execucao-004.test.tsx",
             "status": "passou",
-            "tempo": "0.096495541",
+            "tempo": "0.082775667",
             "criterios": [
               "C10"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-004 Timer de descanso > [RF-SAU-EXECUCAO-004] C07 Som nos últimos 3 segundos, desligado no menu",
             "classe": "tests/rf-sau-execucao-004.test.tsx",
             "status": "passou",
-            "tempo": "0.062893292",
+            "tempo": "0.054469959",
             "criterios": [
               "C07"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-004] C09 Pausar o descanso (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.000585916",
+            "tempo": "0.000238833",
             "criterios": [
               "C09"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-004] C10 Guardar o novo descanso (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.001372958",
+            "tempo": "0.000696458",
             "criterios": [
               "C10"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -36317,228 +36317,228 @@
             "nome": "[RF-SAU-EXECUCAO-005] the sheet does not offer what the session already has (RN-SAU-TREINO-014) > [RF-SAU-EXECUCAO-005] C02 Trocar na hora",
             "classe": "tests/http-session-gateway.test.ts",
             "status": "passou",
-            "tempo": "0.0007745",
+            "tempo": "0.000667542",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-SAU-EXECUCAO-005] the sheet does not offer what the session already has (RN-SAU-TREINO-014) > [RF-SAU-EXECUCAO-005] C03 Adicionar exercício na hora",
             "classe": "tests/http-session-gateway.test.ts",
             "status": "passou",
-            "tempo": "0.000233625",
+            "tempo": "0.000227084",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão > [RF-SAU-EXECUCAO-005] C01 Ir para outro exercício",
             "classe": "tests/rf-sau-execucao-005.test.tsx",
             "status": "passou",
-            "tempo": "0.524303584",
+            "tempo": "0.130492458",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão > [RF-SAU-EXECUCAO-005] C02 Trocar na hora",
             "classe": "tests/rf-sau-execucao-005.test.tsx",
             "status": "passou",
-            "tempo": "0.14644425",
+            "tempo": "0.149820875",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão > [RF-SAU-EXECUCAO-005] C02 Trocar na hora: buscar outro exercício na própria folha",
             "classe": "tests/rf-sau-execucao-005.test.tsx",
             "status": "passou",
-            "tempo": "0.261021333",
+            "tempo": "0.186686583",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão > [RF-SAU-EXECUCAO-005] C03 Adicionar exercício na hora",
             "classe": "tests/rf-sau-execucao-005.test.tsx",
             "status": "passou",
-            "tempo": "0.073363042",
+            "tempo": "0.056285166",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão > [RF-SAU-EXECUCAO-005] C04 Pular exercício",
             "classe": "tests/rf-sau-execucao-005.test.tsx",
             "status": "passou",
-            "tempo": "0.027194542",
+            "tempo": "0.015489208",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão > [RF-SAU-EXECUCAO-005] C05 Deslizar entre exercícios",
             "classe": "tests/rf-sau-execucao-005.test.tsx",
             "status": "passou",
-            "tempo": "0.051065",
+            "tempo": "0.025832292",
             "criterios": [
               "C05"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão > [RF-SAU-EXECUCAO-005] C06 Exercício com registro e não concluído",
             "classe": "tests/rf-sau-execucao-005.test.tsx",
             "status": "passou",
-            "tempo": "0.018875166",
+            "tempo": "0.008009208",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão > [RF-SAU-EXECUCAO-005] C07 Mudar o superset na sessão",
             "classe": "tests/rf-sau-execucao-005.test.tsx",
             "status": "passou",
-            "tempo": "0.112518083",
+            "tempo": "0.075885542",
             "criterios": [
               "C07"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão > [RF-SAU-EXECUCAO-005] C07 Mudar o superset na sessão: o grupo tem no máximo 4 exercícios",
             "classe": "tests/rf-sau-execucao-005.test.tsx",
             "status": "passou",
-            "tempo": "0.0428725",
+            "tempo": "0.026060042",
             "criterios": [
               "C07"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão > [RF-SAU-EXECUCAO-005] C08 Ver o detalhe do exercício",
             "classe": "tests/rf-sau-execucao-005.test.tsx",
             "status": "passou",
-            "tempo": "0.057784583",
+            "tempo": "0.040165916",
             "criterios": [
               "C08"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão > [RF-SAU-EXECUCAO-005] C08 Ver o detalhe do exercício, com a troca de página ainda a caminho do serviço",
             "classe": "tests/rf-sau-execucao-005.test.tsx",
             "status": "passou",
-            "tempo": "0.332144666",
+            "tempo": "0.322930875",
             "criterios": [
               "C08"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão > [RF-SAU-EXECUCAO-005] C02 Trocar na hora: a carga digitada e não registrada não passa para o novo exercício",
             "classe": "tests/rf-sau-execucao-005.test.tsx",
             "status": "passou",
-            "tempo": "0.047285208",
+            "tempo": "0.036707042",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão > [RF-SAU-EXECUCAO-005] C03 Adicionar exercício na hora: o que foi digitado fica no exercício em que foi digitado",
             "classe": "tests/rf-sau-execucao-005.test.tsx",
             "status": "passou",
-            "tempo": "0.133762958",
+            "tempo": "0.074670709",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-005] C06 Exercício com registro e não concluído (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.000947583",
+            "tempo": "0.000513708",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-005] C07 Mudar o superset na sessão (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.000506167",
+            "tempo": "0.000277916",
             "criterios": [
               "C07"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-005] C07 Mudar o superset na sessão: de 2 a 4 exercícios (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.0004195",
+            "tempo": "0.000215084",
             "criterios": [
               "C07"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-005] C07 Mudar o superset na sessão: exercício adicionado no meio do grupo (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.000480875",
+            "tempo": "0.000222458",
             "criterios": [
               "C07"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -38275,61 +38275,61 @@
             "nome": "[RF-SAU-EXECUCAO-006] C01 Nota do exercício: the note of the last session comes from the service > [RF-SAU-EXECUCAO-006] C01 reads it from GetExerciseHistory, which is the only answer that has it",
             "classe": "tests/http-session-gateway.test.ts",
             "status": "passou",
-            "tempo": "0.02299875",
+            "tempo": "0.0192775",
             "criterios": [
               "C01",
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-006 Anotações da sessão > [RF-SAU-EXECUCAO-006] C01 Nota do exercício",
             "classe": "tests/rf-sau-execucao-006.test.tsx",
             "status": "passou",
-            "tempo": "0.242301708",
+            "tempo": "0.228338041",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-006 Anotações da sessão > [RF-SAU-EXECUCAO-006] C01 Nota do exercício: só a da última sessão, lida do histórico (RN-SAU-EXECUCAO-009)",
             "classe": "tests/rf-sau-execucao-006.test.tsx",
             "status": "passou",
-            "tempo": "0.104930875",
+            "tempo": "0.093237542",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-006 Anotações da sessão > [RF-SAU-EXECUCAO-006] C01 Nota do exercício: sem histórico legível, a execução segue sem a nota",
             "classe": "tests/rf-sau-execucao-006.test.tsx",
             "status": "passou",
-            "tempo": "0.067143834",
+            "tempo": "0.038177792",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-006 Anotações da sessão > [RF-SAU-EXECUCAO-006] C02 Nota geral",
             "classe": "tests/rf-sau-execucao-006.test.tsx",
             "status": "passou",
-            "tempo": "0.082495916",
+            "tempo": "0.034181916",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -39550,132 +39550,132 @@
             "nome": "RF-SAU-EXECUCAO-007 Resumo do treino concluído > [RF-SAU-EXECUCAO-007] C01 Resumo",
             "classe": "tests/rf-sau-execucao-007.test.tsx",
             "status": "passou",
-            "tempo": "0.531790375",
+            "tempo": "0.19475625",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-007 Resumo do treino concluído > [RF-SAU-EXECUCAO-007] C02 Recordes em destaque",
             "classe": "tests/rf-sau-execucao-007.test.tsx",
             "status": "passou",
-            "tempo": "0.043956625",
+            "tempo": "0.061964583",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-007 Resumo do treino concluído > [RF-SAU-EXECUCAO-007] C03 Séries não feitas",
             "classe": "tests/rf-sau-execucao-007.test.tsx",
             "status": "passou",
-            "tempo": "0.104253709",
+            "tempo": "0.047376709",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-007 Resumo do treino concluído > [RF-SAU-EXECUCAO-007] C04 Volume com halteres",
             "classe": "tests/rf-sau-execucao-007.test.tsx",
             "status": "passou",
-            "tempo": "0.014863083",
+            "tempo": "0.012144417",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-007 Resumo do treino concluído > [RF-SAU-EXECUCAO-007] C01 Resumo: a última série do treino leva à última página",
             "classe": "tests/rf-sau-execucao-007.test.tsx",
             "status": "passou",
-            "tempo": "0.107488125",
+            "tempo": "0.058001625",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-007 Resumo do treino concluído > [RF-SAU-EXECUCAO-007] C05 Ir ao resumo e voltar",
             "classe": "tests/rf-sau-execucao-007.test.tsx",
             "status": "passou",
-            "tempo": "0.10836125",
+            "tempo": "0.099530458",
             "criterios": [
               "C05"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-007 Resumo do treino concluído > [RF-SAU-EXECUCAO-007] C06 Corrigir uma série no resumo",
             "classe": "tests/rf-sau-execucao-007.test.tsx",
             "status": "passou",
-            "tempo": "0.030838333",
+            "tempo": "0.022053834",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-007 Resumo do treino concluído > [RF-SAU-EXECUCAO-007] C06 Corrigir uma série no resumo: duas correções seguidas chegam antes de salvar",
             "classe": "tests/rf-sau-execucao-007.test.tsx",
             "status": "passou",
-            "tempo": "0.113618167",
+            "tempo": "0.117621292",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-007 Resumo do treino concluído > [RF-SAU-EXECUCAO-007] C06 Corrigir uma série no resumo, com falha do serviço",
             "classe": "tests/rf-sau-execucao-007.test.tsx",
             "status": "passou",
-            "tempo": "0.035613",
+            "tempo": "0.029224834",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-007 Resumo do treino concluído > [RF-SAU-EXECUCAO-007] C01 Resumo: sem a última série, que o serviço recusou, o resumo não abre",
             "classe": "tests/rf-sau-execucao-007.test.tsx",
             "status": "passou",
-            "tempo": "0.064522",
+            "tempo": "0.036397916",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-007] C06 Corrigir uma série no resumo (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.000692417",
+            "tempo": "0.000333875",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -41577,144 +41577,144 @@
             "nome": "RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino > [RF-SAU-EXECUCAO-008] C01 Salvar",
             "classe": "tests/rf-sau-execucao-008.test.tsx",
             "status": "passou",
-            "tempo": "0.502706959",
+            "tempo": "0.214542917",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino > [RF-SAU-EXECUCAO-008] C01 depois de salvar, uma leitura atrasada não traz \"Treino em andamento\" de volta",
             "classe": "tests/rf-sau-execucao-008.test.tsx",
             "status": "passou",
-            "tempo": "0.136395084",
+            "tempo": "0.108829875",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino > [RF-SAU-EXECUCAO-008] C01 depois de salvar, a lista lida antes da projeção é lida de novo",
             "classe": "tests/rf-sau-execucao-008.test.tsx",
             "status": "passou",
-            "tempo": "1.06552675",
+            "tempo": "1.046663291",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino > [RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças",
             "classe": "tests/rf-sau-execucao-008.test.tsx",
             "status": "passou",
-            "tempo": "0.033091917",
+            "tempo": "0.031727792",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino > [RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças: treino livre vira treino novo (RN-SAU-EXECUCAO-006)",
             "classe": "tests/rf-sau-execucao-008.test.tsx",
             "status": "passou",
-            "tempo": "0.044927",
+            "tempo": "0.027902042",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino > [RF-SAU-EXECUCAO-008] C03 Atualizar as cargas alvo",
             "classe": "tests/rf-sau-execucao-008.test.tsx",
             "status": "passou",
-            "tempo": "0.053746375",
+            "tempo": "0.031973916",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino > [RF-SAU-EXECUCAO-008] C04 Descartar",
             "classe": "tests/rf-sau-execucao-008.test.tsx",
             "status": "passou",
-            "tempo": "0.043415708",
+            "tempo": "0.041490792",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino > [RF-SAU-EXECUCAO-008] C05 Sem séries",
             "classe": "tests/rf-sau-execucao-008.test.tsx",
             "status": "passou",
-            "tempo": "0.020762",
+            "tempo": "0.010932",
             "criterios": [
               "C05"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-008 Falha do serviço > [RF-SAU-EXECUCAO-008] C04 Descartar, com falha do serviço",
             "classe": "tests/rf-sau-execucao-008.test.tsx",
             "status": "passou",
-            "tempo": "0.049093292",
+            "tempo": "0.031010667",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-008 Falha do serviço > [RF-SAU-EXECUCAO-008] C01 Salvar, com falha do serviço",
             "classe": "tests/rf-sau-execucao-008.test.tsx",
             "status": "passou",
-            "tempo": "0.041637917",
+            "tempo": "0.056232917",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-008 Falha do serviço > [RF-SAU-EXECUCAO-008] C06 Voltar depois de salvar",
             "classe": "tests/rf-sau-execucao-008.test.tsx",
             "status": "passou",
-            "tempo": "0.130683584",
+            "tempo": "0.085055542",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças: o adicionado ou trocado hoje e pulado não aparece (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.000579625",
+            "tempo": "0.000277917",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -43527,84 +43527,84 @@
             "nome": "cr01 SAU-008 the draft revision comes from the service > [RF-SAU-EXECUCAO-009] C01 resuming in another browser starts from the revision the service keeps",
             "classe": "tests/http-session-gateway-sau.test.ts",
             "status": "passou",
-            "tempo": "0.012846958",
+            "tempo": "0.015825417",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "cr01 SAU-007 nothing of the workout is kept in the browser > [RF-SAU-EXECUCAO-009] C02 a save without connection keeps no set, load or note, and is sent when the connection returns",
             "classe": "tests/http-session-gateway-sau.test.ts",
             "status": "passou",
-            "tempo": "0.013169917",
+            "tempo": "0.015176709",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-009 Retomar sessão interrompida > [RF-SAU-EXECUCAO-009] C01 App fechado",
             "classe": "tests/rf-sau-execucao-009.test.tsx",
             "status": "passou",
-            "tempo": "0.268494167",
+            "tempo": "0.212817417",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-009 Retomar sessão interrompida > [RF-SAU-EXECUCAO-009] C01 sair com uma série ainda a caminho do serviço: o navegador pergunta antes, também fora da execução",
             "classe": "tests/rf-sau-execucao-009.test.tsx",
             "status": "passou",
-            "tempo": "0.111535791",
+            "tempo": "0.118314709",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-009 Retomar sessão interrompida > [RF-SAU-EXECUCAO-009] C02 Sem rede",
             "classe": "tests/rf-sau-execucao-009.test.tsx",
             "status": "passou",
-            "tempo": "0.079783583",
+            "tempo": "0.053058541",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-009 Retomar sessão interrompida > [RF-SAU-EXECUCAO-009] C03 Sessão esquecida",
             "classe": "tests/rf-sau-execucao-009.test.tsx",
             "status": "passou",
-            "tempo": "0.082747667",
+            "tempo": "0.029453791",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-009 Retomar sessão interrompida > [RF-SAU-EXECUCAO-009] C01 sair logo depois de começar: a lista mostra o treino em andamento mesmo com a leitura atrasada",
             "classe": "tests/rf-sau-execucao-009.test.tsx",
             "status": "passou",
-            "tempo": "0.1460125",
+            "tempo": "0.090167791",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -44503,36 +44503,36 @@
             "nome": "RF-SAU-EXECUCAO-010 Sessão guiada de um dependente > [RF-SAU-EXECUCAO-010] C01 Responsável conduz",
             "classe": "tests/rf-sau-execucao-010.test.tsx",
             "status": "passou",
-            "tempo": "0.27081675",
+            "tempo": "0.2162005",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-010 Sessão guiada de um dependente > [RF-SAU-EXECUCAO-010] C02 Dependente com conta",
             "classe": "tests/rf-sau-execucao-010.test.tsx",
             "status": "passou",
-            "tempo": "0.025565041",
+            "tempo": "0.020314",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-010 Sessão guiada de um dependente > [RF-SAU-EXECUCAO-010] C03 Sessões simultâneas na família",
             "classe": "tests/rf-sau-execucao-010.test.tsx",
             "status": "passou",
-            "tempo": "0.033637291",
+            "tempo": "0.034787959",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -45294,72 +45294,72 @@
             "nome": "RF-SAU-EXECUCAO-011 Pausar e retomar o treino > [RF-SAU-EXECUCAO-011] C01 Pausar o treino",
             "classe": "tests/rf-sau-execucao-011.test.tsx",
             "status": "passou",
-            "tempo": "0.158807916",
+            "tempo": "0.261790667",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-011 Pausar e retomar o treino > [RF-SAU-EXECUCAO-011] C02 Retomar",
             "classe": "tests/rf-sau-execucao-011.test.tsx",
             "status": "passou",
-            "tempo": "0.066803667",
+            "tempo": "0.052668667",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-011 Pausar e retomar o treino > [RF-SAU-EXECUCAO-011] C02 Retomar registrando uma série",
             "classe": "tests/rf-sau-execucao-011.test.tsx",
             "status": "passou",
-            "tempo": "0.042080625",
+            "tempo": "0.055514666",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-011] C01 Pausar o treino: os dois relógios param (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.000377125",
+            "tempo": "0.000146625",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-011] C02 Retomar: a pausa não entra na duração (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.000342083",
+            "tempo": "0.000171584",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-011] C02 Retomar: o descanso pausado à parte continua em pausa (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.000220834",
+            "tempo": "0.000125292",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -46057,108 +46057,108 @@
             "nome": "RF-SAU-EXECUCAO-012 Indicação de aumentar, manter ou diminuir a carga > [RF-SAU-EXECUCAO-012] C01 Aumentar",
             "classe": "tests/rf-sau-execucao-012.test.tsx",
             "status": "passou",
-            "tempo": "0.173189709",
+            "tempo": "0.099502916",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-012 Indicação de aumentar, manter ou diminuir a carga > [RF-SAU-EXECUCAO-012] C03 Manter: a carga mudou entre os treinos, com todas as séries no alvo",
             "classe": "tests/rf-sau-execucao-012.test.tsx",
             "status": "passou",
-            "tempo": "0.052031833",
+            "tempo": "0.031291083",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-012 Indicação de aumentar, manter ou diminuir a carga > [RF-SAU-EXECUCAO-012] C04 Histórico insuficiente",
             "classe": "tests/rf-sau-execucao-012.test.tsx",
             "status": "passou",
-            "tempo": "0.079055708",
+            "tempo": "0.068822708",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-012 Indicação de aumentar, manter ou diminuir a carga > [RF-SAU-EXECUCAO-012] C05 A sugestão não muda a carga",
             "classe": "tests/rf-sau-execucao-012.test.tsx",
             "status": "passou",
-            "tempo": "0.082535042",
+            "tempo": "0.05093525",
             "criterios": [
               "C05"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-012 Indicação de aumentar, manter ou diminuir a carga > [RF-SAU-EXECUCAO-012] C04 Histórico insuficiente: sem indicação para dependente (RN-SAU-EXECUCAO-015)",
             "classe": "tests/rf-sau-execucao-012.test.tsx",
             "status": "passou",
-            "tempo": "0.039437958",
+            "tempo": "0.042649709",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-012] C01 Aumentar (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.007822542",
+            "tempo": "0.004468875",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-012] C02 Diminuir (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.000161083",
+            "tempo": "0.000069458",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-012] C03 Manter (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.0000735",
+            "tempo": "0.000037833",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "Regras da execução do treino > [RF-SAU-EXECUCAO-012] C04 Histórico insuficiente (regra)",
             "classe": "tests/session-rules.test.ts",
             "status": "passou",
-            "tempo": "0.000192208",
+            "tempo": "0.00005125",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -46964,132 +46964,132 @@
             "nome": "RF-SAU-EXECUCAO-013 (unitário) > [RF-SAU-EXECUCAO-013] C01 Carga sugerida em libras: a sugestão sobe um passo de lb sobre o valor mostrado",
             "classe": "tests/rf-sau-execucao-013-unidades.test.ts",
             "status": "passou",
-            "tempo": "0.010904042",
+            "tempo": "0.010181208",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-013 (unitário) > [RF-SAU-EXECUCAO-013] C02 Registrar em libras: 135 lb digitadas ficam 61,23 kg e voltam como 135",
             "classe": "tests/rf-sau-execucao-013-unidades.test.ts",
             "status": "passou",
-            "tempo": "0.00036325",
+            "tempo": "0.000221583",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-013 (unitário) > [RF-SAU-EXECUCAO-013] C03 Botões de passo em libras: 5 lb na barra, 2 lb no halter",
             "classe": "tests/rf-sau-execucao-013-unidades.test.ts",
             "status": "passou",
-            "tempo": "0.000157875",
+            "tempo": "0.000092917",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-013 (unitário) > [RF-SAU-EXECUCAO-013] C04 Alvo do treino em libras: 100 kg aparecem como 220,5 lb",
             "classe": "tests/rf-sau-execucao-013-unidades.test.ts",
             "status": "passou",
-            "tempo": "0.000240917",
+            "tempo": "0.0001305",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-013 (unitário) > [RF-SAU-EXECUCAO-013] C05 Volume e recordes em libras: 6.748 kg de volume aparecem como 14.876,8",
             "classe": "tests/rf-sau-execucao-013-unidades.test.ts",
             "status": "passou",
-            "tempo": "0.000192417",
+            "tempo": "0.000106",
             "criterios": [
               "C05"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-013 Carga na unidade do usuário > [RF-SAU-EXECUCAO-013] C01 Carga sugerida em libras",
             "classe": "tests/rf-sau-execucao-013.test.tsx",
             "status": "passou",
-            "tempo": "0.157295834",
+            "tempo": "0.076108125",
             "criterios": [
               "C01"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-013 Carga na unidade do usuário > [RF-SAU-EXECUCAO-013] C02 Registrar em libras",
             "classe": "tests/rf-sau-execucao-013.test.tsx",
             "status": "passou",
-            "tempo": "0.079441791",
+            "tempo": "0.074883292",
             "criterios": [
               "C02"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-013 Carga na unidade do usuário > [RF-SAU-EXECUCAO-013] C03 Botões de passo em libras",
             "classe": "tests/rf-sau-execucao-013.test.tsx",
             "status": "passou",
-            "tempo": "0.069900583",
+            "tempo": "0.023031042",
             "criterios": [
               "C03"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-013 Carga na unidade do usuário > [RF-SAU-EXECUCAO-013] C04 Alvo do treino em libras",
             "classe": "tests/rf-sau-execucao-013.test.tsx",
             "status": "passou",
-            "tempo": "0.213995875",
+            "tempo": "0.245359375",
             "criterios": [
               "C04"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-013 Carga na unidade do usuário > [RF-SAU-EXECUCAO-013] C05 Volume e recordes em libras",
             "classe": "tests/rf-sau-execucao-013.test.tsx",
             "status": "passou",
-            "tempo": "0.057966375",
+            "tempo": "0.045335834",
             "criterios": [
               "C05"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           },
           {
             "nome": "RF-SAU-EXECUCAO-013 Carga na unidade do usuário > [RF-SAU-EXECUCAO-013] C06 Treino de outro membro na unidade de quem vê",
             "classe": "tests/rf-sau-execucao-013.test.tsx",
             "status": "passou",
-            "tempo": "0.057811417",
+            "tempo": "0.039914041",
             "criterios": [
               "C06"
             ],
             "suite": "workouts",
-            "sha": "4d8a14ed4",
+            "sha": "b933bdeca",
             "sha_publicado": ""
           }
         ]
@@ -67587,12 +67587,12 @@
       "componente": "web-app",
       "nome": "workouts",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/testes/web-app__workouts.xml",
-      "passou": 270,
+      "passou": 274,
       "falhou": 0,
       "pulou": 0,
-      "total": 270,
-      "sha": "4d8a14ed4",
-      "data": "2026-12-20T01:43:07",
+      "total": 274,
+      "sha": "b933bdeca",
+      "data": "2026-12-20T02:25:16",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/unidades-03/06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/testes/web-app__workouts.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -88542,9 +88542,9 @@
       "tema": "claro",
       "descricao": "Adicionar exercício depois deste: folha com busca",
       "roteiro": "execucao-treino-adicionar-na-hora",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:20",
       "origem": "playwright"
     },
     {
@@ -88584,9 +88584,9 @@
       "tema": "claro",
       "descricao": "Responsável conduz o treino do Theo",
       "roteiro": "execucao-treino-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:50:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:11",
       "origem": "playwright"
     },
     {
@@ -88626,9 +88626,9 @@
       "tema": "claro",
       "descricao": "Guardar o novo descanso",
       "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:33",
       "origem": "playwright"
     },
     {
@@ -88678,9 +88678,9 @@
       "tema": "claro",
       "descricao": "Descanso automático com ±15 s e recorde",
       "roteiro": "execucao-treino-descanso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70709)",
-      "sha": "4d8a14ed4",
-      "capturado_em": "2026-12-20T01:43:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:00",
       "origem": "playwright"
     },
     {
@@ -88720,9 +88720,9 @@
       "tema": "claro",
       "descricao": "Fim do descanso",
       "roteiro": "execucao-treino-descanso-fim",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:50:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:02",
       "origem": "playwright"
     },
     {
@@ -88762,9 +88762,9 @@
       "tema": "claro",
       "descricao": "Só o descanso em pausa",
       "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:30",
       "origem": "playwright"
     },
     {
@@ -88846,9 +88846,9 @@
       "tema": "claro",
       "descricao": "Treino livre: começa vazio",
       "roteiro": "execucao-treino-livre",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:16",
       "origem": "playwright"
     },
     {
@@ -88888,9 +88888,9 @@
       "tema": "claro",
       "descricao": "Ações na hora: trocar, adicionar, pular",
       "roteiro": "execucao-treino-menu",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:50:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:09",
       "origem": "playwright"
     },
     {
@@ -88930,9 +88930,9 @@
       "tema": "claro",
       "descricao": "Ver o treino antes de iniciar",
       "roteiro": "execucao-treino-nao-iniciado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:25",
       "origem": "playwright"
     },
     {
@@ -88972,9 +88972,9 @@
       "tema": "claro",
       "descricao": "Treino em pausa",
       "roteiro": "execucao-treino-pausado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:28",
       "origem": "playwright"
     },
     {
@@ -89010,9 +89010,9 @@
       "tema": "claro",
       "descricao": "Antes do 1º descanso: pedir aviso de notificação",
       "roteiro": "execucao-treino-permissao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:50:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:25:57",
       "origem": "playwright"
     },
     {
@@ -89052,9 +89052,9 @@
       "tema": "claro",
       "descricao": "Exercício só de repetições: barra fixa",
       "roteiro": "execucao-treino-peso-corporal",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70709)",
-      "sha": "4d8a14ed4",
-      "capturado_em": "2026-12-20T01:43:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:04",
       "origem": "playwright"
     },
     {
@@ -89136,9 +89136,9 @@
       "tema": "claro",
       "descricao": "Treino esquecido aberto",
       "roteiro": "execucao-treino-retomar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:50:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:13",
       "origem": "playwright"
     },
     {
@@ -89194,9 +89194,9 @@
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70709)",
-      "sha": "4d8a14ed4",
-      "capturado_em": "2026-12-20T01:43:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:25:48",
       "origem": "playwright"
     },
     {
@@ -89252,9 +89252,9 @@
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70709)",
-      "sha": "4d8a14ed4",
-      "capturado_em": "2026-12-20T01:43:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:25:53",
       "origem": "playwright"
     },
     {
@@ -89310,9 +89310,9 @@
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70709)",
-      "sha": "4d8a14ed4",
-      "capturado_em": "2026-12-20T01:43:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:25:55",
       "origem": "playwright"
     },
     {
@@ -89368,9 +89368,9 @@
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 70709)",
-      "sha": "4d8a14ed4",
-      "capturado_em": "2026-12-20T01:43:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:25:50",
       "origem": "playwright"
     },
     {
@@ -89410,9 +89410,9 @@
       "tema": "claro",
       "descricao": "Sugestão de aumentar a carga",
       "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:35",
       "origem": "playwright"
     },
     {
@@ -89462,9 +89462,9 @@
       "tema": "claro",
       "descricao": "Superset: sem descanso até o segundo",
       "roteiro": "execucao-treino-superset",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:50:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:07",
       "origem": "playwright"
     },
     {
@@ -89504,9 +89504,9 @@
       "tema": "claro",
       "descricao": "Trocar só hoje: buscar outro exercício na própria folha",
       "roteiro": "execucao-treino-trocar-busca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:23",
       "origem": "playwright"
     },
     {
@@ -89546,9 +89546,9 @@
       "tema": "claro",
       "descricao": "Trocar só hoje: folha com os mesmos músculos",
       "roteiro": "execucao-treino-trocar-na-hora",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:18",
       "origem": "playwright"
     },
     {
@@ -89588,9 +89588,9 @@
       "tema": "claro",
       "descricao": "Último exercício, com \"Concluir treino\" no rodapé",
       "roteiro": "execucao-treino-ultimo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:38",
       "origem": "playwright"
     },
     {
@@ -91182,9 +91182,9 @@
       "tema": "claro",
       "descricao": "Corrigir uma série no resumo",
       "roteiro": "resumo-treino-corrigir",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:52:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:27:05",
       "origem": "playwright"
     },
     {
@@ -91224,9 +91224,9 @@
       "tema": "claro",
       "descricao": "Descartar o treino",
       "roteiro": "resumo-treino-descartar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:51",
       "origem": "playwright"
     },
     {
@@ -91266,9 +91266,9 @@
       "tema": "claro",
       "descricao": "Concluir com séries por fazer",
       "roteiro": "resumo-treino-incompleto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:49",
       "origem": "playwright"
     },
     {
@@ -91304,9 +91304,9 @@
       "tema": "claro",
       "descricao": "Treino livre: salvar como treino novo, com o nome (RN-SAU-EXECUCAO-006)",
       "roteiro": "resumo-treino-livre",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:27:00",
       "origem": "playwright"
     },
     {
@@ -91346,9 +91346,9 @@
       "tema": "claro",
       "descricao": "Última página com séries por fazer",
       "roteiro": "resumo-treino-por-fazer",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:27:03",
       "origem": "playwright"
     },
     {
@@ -91404,9 +91404,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:40",
       "origem": "playwright"
     },
     {
@@ -91462,9 +91462,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:45",
       "origem": "playwright"
     },
     {
@@ -91520,9 +91520,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:47",
       "origem": "playwright"
     },
     {
@@ -91578,9 +91578,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:42",
       "origem": "playwright"
     },
     {
@@ -91626,9 +91626,9 @@
       "tema": "claro",
       "descricao": "Treino salvo",
       "roteiro": "resumo-treino-salvo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:54",
       "origem": "playwright"
     },
     {
@@ -91668,9 +91668,9 @@
       "tema": "claro",
       "descricao": "Sem recordes e sem séries: só descartar",
       "roteiro": "resumo-treino-sem-recorde",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:58",
       "origem": "playwright"
     },
     {
@@ -91710,9 +91710,9 @@
       "tema": "claro",
       "descricao": "Salvo sem rede",
       "roteiro": "resumo-treino-sem-rede",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:51:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:26:56",
       "origem": "playwright"
     },
     {
@@ -92609,9 +92609,9 @@
       "tema": "claro",
       "descricao": "Iniciar com um treino já em andamento",
       "roteiro": "treinos-plano-sessao-aberta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:50:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:25:43",
       "origem": "playwright"
     },
     {
@@ -92718,9 +92718,9 @@
       "tema": "claro",
       "descricao": "Sem treinos ainda: Novo treino, plano ou treino livre",
       "roteiro": "treinos-plano-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20116)",
-      "sha": "855d21488",
-      "capturado_em": "2026-12-19T23:50:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 96302)",
+      "sha": "b933bdeca",
+      "capturado_em": "2026-12-20T02:25:46",
       "origem": "playwright"
     },
     {
@@ -92977,7 +92977,7 @@
     "modulo": "03-saude-e-exercicios",
     "limiar": 0.95,
     "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-    "atualizado": "2026-12-20T07:21:14",
+    "atualizado": "2026-12-20T07:28:28",
     "comparacoes": [
       {
         "arquivo": "and-avaliacao-corporal-circunferencias-compact-escuro-nativo.png",
@@ -116241,8 +116241,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:09"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:39"
       },
       {
         "arquivo": "web-execucao-treino-dependente-compact-escuro.png",
@@ -116287,8 +116287,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:10"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:40"
       },
       {
         "arquivo": "web-execucao-treino-descanso-ajustado-compact-escuro.png",
@@ -116333,8 +116333,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:11"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:41"
       },
       {
         "arquivo": "web-execucao-treino-descanso-compact-escuro.png",
@@ -116356,8 +116356,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4d8a14ed4",
-        "comparado_em": "2026-12-20T06:44:13"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:43"
       },
       {
         "arquivo": "web-execucao-treino-descanso-compact.png",
@@ -116379,8 +116379,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4d8a14ed4",
-        "comparado_em": "2026-12-20T06:44:14"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:44"
       },
       {
         "arquivo": "web-execucao-treino-descanso-fim-compact-escuro.png",
@@ -116425,8 +116425,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:12"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:45"
       },
       {
         "arquivo": "web-execucao-treino-descanso-pausado-compact-escuro.png",
@@ -116471,8 +116471,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:13"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:46"
       },
       {
         "arquivo": "web-execucao-treino-historico-compact-escuro.png",
@@ -116563,8 +116563,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:15"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:47"
       },
       {
         "arquivo": "web-execucao-treino-menu-compact-escuro.png",
@@ -116609,8 +116609,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:16"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:49"
       },
       {
         "arquivo": "web-execucao-treino-nao-iniciado-compact-escuro.png",
@@ -116655,8 +116655,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:17"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:50"
       },
       {
         "arquivo": "web-execucao-treino-pausado-compact-escuro.png",
@@ -116701,8 +116701,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:18"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:51"
       },
       {
         "arquivo": "web-execucao-treino-permissao-compact-escuro.png",
@@ -116747,8 +116747,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:19"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:52"
       },
       {
         "arquivo": "web-execucao-treino-peso-corporal-compact-escuro.png",
@@ -116770,8 +116770,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4d8a14ed4",
-        "comparado_em": "2026-12-20T06:44:15"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:53"
       },
       {
         "arquivo": "web-execucao-treino-peso-corporal-compact.png",
@@ -116793,8 +116793,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4d8a14ed4",
-        "comparado_em": "2026-12-20T06:44:16"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:54"
       },
       {
         "arquivo": "web-execucao-treino-primeira-vez-compact-escuro.png",
@@ -116885,8 +116885,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:20"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:56"
       },
       {
         "arquivo": "web-execucao-treino-serie-compact-escuro.png",
@@ -116908,8 +116908,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4d8a14ed4",
-        "comparado_em": "2026-12-20T06:44:18"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:57"
       },
       {
         "arquivo": "web-execucao-treino-serie-compact.png",
@@ -116931,8 +116931,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4d8a14ed4",
-        "comparado_em": "2026-12-20T06:44:19"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:58"
       },
       {
         "arquivo": "web-execucao-treino-serie-expanded-escuro.png",
@@ -116954,8 +116954,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4d8a14ed4",
-        "comparado_em": "2026-12-20T06:44:20"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:27:59"
       },
       {
         "arquivo": "web-execucao-treino-serie-expanded.png",
@@ -116977,8 +116977,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4d8a14ed4",
-        "comparado_em": "2026-12-20T06:44:21"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:01"
       },
       {
         "arquivo": "web-execucao-treino-serie-large-escuro.png",
@@ -117000,8 +117000,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4d8a14ed4",
-        "comparado_em": "2026-12-20T06:44:22"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:02"
       },
       {
         "arquivo": "web-execucao-treino-serie-large.png",
@@ -117023,8 +117023,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4d8a14ed4",
-        "comparado_em": "2026-12-20T06:44:24"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:03"
       },
       {
         "arquivo": "web-execucao-treino-serie-medium-escuro.png",
@@ -117046,8 +117046,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4d8a14ed4",
-        "comparado_em": "2026-12-20T06:44:25"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:04"
       },
       {
         "arquivo": "web-execucao-treino-serie-medium.png",
@@ -117069,8 +117069,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "4d8a14ed4",
-        "comparado_em": "2026-12-20T06:44:26"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:06"
       },
       {
         "arquivo": "web-execucao-treino-sugestao-carga-compact-escuro.png",
@@ -117115,8 +117115,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:22"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:07"
       },
       {
         "arquivo": "web-execucao-treino-superset-compact-escuro.png",
@@ -117161,8 +117161,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:23"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:08"
       },
       {
         "arquivo": "web-execucao-treino-trocar-busca-compact-escuro.png",
@@ -117207,8 +117207,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:24"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:09"
       },
       {
         "arquivo": "web-execucao-treino-trocar-na-hora-compact-escuro.png",
@@ -117253,8 +117253,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:25"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:10"
       },
       {
         "arquivo": "web-execucao-treino-ultimo-compact-escuro.png",
@@ -117299,8 +117299,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:26"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:11"
       },
       {
         "arquivo": "web-objetivos-acoes-compact-escuro.png",
@@ -119047,8 +119047,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:49"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:12"
       },
       {
         "arquivo": "web-resumo-treino-descartar-compact-escuro.png",
@@ -119093,8 +119093,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:50"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:14"
       },
       {
         "arquivo": "web-resumo-treino-incompleto-compact-escuro.png",
@@ -119139,8 +119139,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:51"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:15"
       },
       {
         "arquivo": "web-resumo-treino-livre-compact-escuro.png",
@@ -119185,8 +119185,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:52"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:16"
       },
       {
         "arquivo": "web-resumo-treino-por-fazer-compact-escuro.png",
@@ -119231,8 +119231,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:53"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:17"
       },
       {
         "arquivo": "web-resumo-treino-resumo-compact-escuro.png",
@@ -119277,8 +119277,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:55"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:18"
       },
       {
         "arquivo": "web-resumo-treino-resumo-expanded-escuro.png",
@@ -119323,8 +119323,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:56"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:20"
       },
       {
         "arquivo": "web-resumo-treino-resumo-large-escuro.png",
@@ -119369,8 +119369,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:57"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:21"
       },
       {
         "arquivo": "web-resumo-treino-resumo-medium-escuro.png",
@@ -119415,8 +119415,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:58"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:22"
       },
       {
         "arquivo": "web-resumo-treino-salvo-compact-escuro.png",
@@ -119461,8 +119461,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:54:59"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:23"
       },
       {
         "arquivo": "web-resumo-treino-sem-recorde-compact-escuro.png",
@@ -119507,8 +119507,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:55:01"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:24"
       },
       {
         "arquivo": "web-resumo-treino-sem-rede-compact-escuro.png",
@@ -119553,8 +119553,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:55:02"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:26"
       },
       {
         "arquivo": "web-treinos-plano-acoes-compact-escuro.png",
@@ -120578,8 +120578,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:55:03"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:27"
       },
       {
         "arquivo": "web-treinos-plano-tirar-do-plano-compact.png",
@@ -120693,8 +120693,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "855d21488",
-        "comparado_em": "2026-12-20T04:55:04"
+        "sha": "b933bdeca",
+        "comparado_em": "2026-12-20T07:28:28"
       },
       {
         "arquivo": "web-treinos-plano-visao-geral-compact-escuro.png",
@@ -120888,19 +120888,19 @@
       "id": "03/exercicios",
       "completos": 0,
       "total": 7,
-      "faltam": 320
+      "faltam": 319
     },
     {
       "id": "03/treinos",
       "completos": 0,
       "total": 19,
-      "faltam": 652
+      "faltam": 647
     },
     {
       "id": "03/execucao-de-treino",
       "completos": 0,
       "total": 14,
-      "faltam": 646
+      "faltam": 615
     },
     {
       "id": "03/objetivos",
