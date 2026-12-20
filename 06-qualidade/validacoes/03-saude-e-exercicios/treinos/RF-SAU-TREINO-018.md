@@ -19,40 +19,40 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-SAU-TREINO-018` | `138da444eb90ddbc` | — |
-| Cenário | `Tela de planos de treino` | `bd188c4c9cdb8a07` | — |
-| Cenário | `Arquivar o plano ativo` | `98370fc1b4c7374a` | — |
-| Cenário | `Escolher um plano guardado próprio` | `4c6bae7d94256b05` | — |
-| Cenário | `Escolher o plano guardado de outra pessoa` | `aeeeaeafd7bcb50c` | — |
-| Cenário | `Excluir um plano guardado` | `0472086d1bf56767` | — |
-| Cenário | `Dependente` | `7ff2cee2212151fe` | — |
-| RN | `RN-SAU-TREINO-010` | `1642deefcbd2beff` | — |
-| Contrato | `codigo/contratos/health/commands/ArchiveWorkoutPlan.v1.json` | `4f03f13eda96eca8` | — |
-| Contrato | `codigo/contratos/health/commands/ChooseWorkoutPlan.v1.json` | `b1d2f48fa646f5b6` | — |
-| Contrato | `codigo/contratos/health/commands/DeleteWorkoutPlan.v1.json` | `64bcbf40c85b6e11` | — |
-| Contrato | `codigo/contratos/health/queries/ListWorkoutPlans.v1.json` | `4e6fcb3e2f25497e` | — |
-| Contrato | `codigo/contratos/health/events/WorkoutCopied.v1.json` | `1ff08d31e3a23e48` | — |
-| Contrato | `codigo/contratos/health/events/WorkoutPlanArchived.v1.json` | `c27eca5592d65440` | — |
-| Contrato | `codigo/contratos/health/events/WorkoutPlanDeleted.v1.json` | `6f30c6e755e49657` | — |
-| Tela | `saude-e-exercicios/TreinosPlano` | `b08667f02291c72e` | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | — |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| RF | `RF-SAU-TREINO-018` | `138da444eb90ddbc` | E1 |
+| Cenário | `Tela de planos de treino` | `bd188c4c9cdb8a07` | E1 |
+| Cenário | `Arquivar o plano ativo` | `98370fc1b4c7374a` | E1 |
+| Cenário | `Escolher um plano guardado próprio` | `4c6bae7d94256b05` | E1 |
+| Cenário | `Escolher o plano guardado de outra pessoa` | `aeeeaeafd7bcb50c` | E1 |
+| Cenário | `Excluir um plano guardado` | `0472086d1bf56767` | E1 |
+| Cenário | `Dependente` | `7ff2cee2212151fe` | E1 |
+| RN | `RN-SAU-TREINO-010` | `1642deefcbd2beff` | E1 |
+| Contrato | `codigo/contratos/health/commands/ArchiveWorkoutPlan.v1.json` | `4f03f13eda96eca8` | E1 |
+| Contrato | `codigo/contratos/health/commands/ChooseWorkoutPlan.v1.json` | `b1d2f48fa646f5b6` | E1 |
+| Contrato | `codigo/contratos/health/commands/DeleteWorkoutPlan.v1.json` | `64bcbf40c85b6e11` | E1 |
+| Contrato | `codigo/contratos/health/queries/ListWorkoutPlans.v1.json` | `4e6fcb3e2f25497e` | E1 |
+| Contrato | `codigo/contratos/health/events/WorkoutCopied.v1.json` | `1ff08d31e3a23e48` | E1 |
+| Contrato | `codigo/contratos/health/events/WorkoutPlanArchived.v1.json` | `c27eca5592d65440` | E1 |
+| Contrato | `codigo/contratos/health/events/WorkoutPlanDeleted.v1.json` | `6f30c6e755e49657` | E1 |
+| Tela | `saude-e-exercicios/TreinosPlano` | `b08667f02291c72e` | E1 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -60,12 +60,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Tela de planos de treino | sau |  |  |  |  |  |
-| C02 Arquivar o plano ativo | sau |  |  |  |  |  |
-| C03 Escolher um plano guardado próprio | sau |  |  |  |  |  |
-| C04 Escolher o plano guardado de outra pessoa | sau |  |  |  |  |  |
-| C05 Excluir um plano guardado | sau |  |  |  |  |  |
-| C06 Dependente | sau |  |  |  |  |  |
+| C01 Tela de planos de treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Arquivar o plano ativo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Arquivar o plano ativo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Escolher um plano guardado próprio | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Escolher o plano guardado de outra pessoa | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Excluir um plano guardado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Dependente | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Dependente | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -73,6 +75,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-19 | `957dba227` | Local (Vitest) | passou | [PR 386](https://github.com/titsch-guilherme/my-family-pal/pull/386); suítes do serviço: command-side 236 e query-side 93, todas passaram |
 
 ## 3. RNF verificados junto
 
@@ -85,6 +88,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-19 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
 
 ## 5. Critérios retirados
 
