@@ -235,3 +235,54 @@ describe('RF-SAU-EXECUCAO (leitura)', () => {
     expect((await h.ok<{ session: { stale: boolean } }>(PEOPLE.guilherme, 'GetActiveWorkoutSession', { memberId: 'guilherme' })).session.stale).toBe(false);
   });
 });
+
+describe('RF-SAU-TREINO-018 Planos de treino da família (leitura)', () => {
+  interface Summary { planId: string; memberId: string; name: string; model: string; days: number; workouts: number; rests: number }
+  interface Plans { active: Summary | null; saved: Summary[]; freeWorkouts: Array<{ workoutId: string; name: string; exerciseCount: number }> }
+  const plans = (h: Harness, memberId: string, who: { userId: string } = PEOPLE.guilherme) => h.ok<Plans>(who, 'ListWorkoutPlans', { memberId });
+
+  const family = (h: Harness) =>
+    h.save(
+      workout('WA', 'guilherme', 'Empurrar', [{ exerciseId: 'barbell-bench-press' }]),
+      workout('WB', 'guilherme', 'Puxar', [{ exerciseId: 'barbell-bent-over-row' }]),
+      workout('WL', 'guilherme', 'Pernas', [{ exerciseId: 'back-squat' }, { exerciseId: 'plank' }]),
+      plan('P1', 'guilherme', { name: 'ABC com folga', cycle: ['WA', 'WB', null, 'WA', 'WB', null, 'WA', 'WB'].map((workoutId) => ({ workoutId })) }),
+      plan('P2', 'guilherme', { name: 'Força em 5 dias', active: false, cycle: [{ workoutId: 'WL' }, { workoutId: null }], updatedAt: '2026-12-03T00:00:00.000Z' }),
+      plan('PM', 'marina', { name: 'Semana ABC', model: 'weekly', active: false, days: WEEK.map((weekday) => ({ weekday, workoutId: weekday === 'mon' ? 'WM' : null })), updatedAt: '2026-12-04T00:00:00.000Z' }),
+      plan('PT', THEO, { name: 'Plano do Theo', active: false, cycle: [{ workoutId: 'WT' }], updatedAt: '2026-12-05T00:00:00.000Z' }),
+    );
+
+  it('[RF-SAU-TREINO-018] C01 Tela de planos de treino', async () => {
+    const h = await makeHarness();
+    await family(h);
+    const result = await plans(h, 'guilherme');
+    expect(result.active).toEqual({ planId: 'P1', memberId: 'guilherme', name: 'ABC com folga', model: 'cycle', days: 8, workouts: 6, rests: 2, updatedAt: expect.any(String) });
+    // Planos guardados da família, do mais recente ao mais antigo, cada um com o dono e o resumo.
+    expect(result.saved.map((p) => [p.planId, p.memberId, p.days, p.workouts, p.rests])).toEqual([
+      ['PT', THEO, 1, 1, 0],
+      ['PM', 'marina', 7, 1, 6],
+      ['P2', 'guilherme', 2, 1, 1],
+    ]);
+    // Treinos livres: os do membro fora do plano ativo.
+    expect(result.freeWorkouts).toEqual([{ workoutId: 'WL', name: 'Pernas', exerciseCount: 2 }]);
+  });
+
+  it('[RF-SAU-TREINO-018] C02 Arquivar o plano ativo', async () => {
+    const h = await makeHarness();
+    await family(h);
+    await h.save(plan('P1', 'guilherme', { name: 'ABC com folga', active: false, cycle: [{ workoutId: 'WA' }, { workoutId: 'WB' }] }));
+    const result = await plans(h, 'guilherme');
+    expect(result.active).toBeNull();
+    expect(result.freeWorkouts.map((w) => w.workoutId)).toEqual(['WA', 'WB', 'WL']);
+    expect(result.saved.map((p) => p.planId)).toContain('P1');
+  });
+
+  it('[RF-SAU-TREINO-018] C06 Dependente', async () => {
+    const h = await makeHarness();
+    await family(h);
+    // Os planos do Theo aparecem para os responsáveis; a Lia (dependente) vê só os dela e não pergunta pelos outros.
+    expect((await plans(h, 'marina', PEOPLE.marina)).saved.map((p) => p.planId)).toContain('PT');
+    expect(await h.refused(PEOPLE.lia, 'ListWorkoutPlans', { memberId: 'guilherme' })).toBe('dependent-own-data-only');
+    expect((await plans(h, 'lia', PEOPLE.lia)).saved).toEqual([]);
+  });
+});

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/RemoveWorkoutFromPlan.v1.json",
+  "title": "RemoveWorkoutFromPlan",
+  "description": "Tira um treino do plano de treino sem excluí-lo: no plano por estrutura a posição sai do ciclo e as seguintes são renumeradas; no semanal o dia vira folga. O treino vira livre, com as sessões; o plano precisa de ao menos um treino (RN-SAU-TREINO-018).",
+  "x-contract": {
+    "id": "CMD-RemoveWorkoutFromPlan",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/RemoveWorkoutFromPlan",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "events": [
+      "EVT-WorkoutPlanSet"
+    ],
+    "requirements": [
+      "RF-SAU-TREINO-017"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "remove_workout_from_plan",
+    "confirmation": "simple",
+    "description": "Tira um treino do plano de treino sem excluí-lo: no plano por estrutura a posição sai do ciclo e as seguintes são renumeradas; no semanal o dia vira folga. O treino vira livre, com as sessões; o plano precisa de ao menos um treino (RN-SAU-TREINO-018)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "planId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Plano ativo do membro (ULID)."
+    },
+    "position": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 27,
+      "description": "Posição (0-based) do ciclo a tirar, no plano por estrutura."
+    },
+    "weekday": {
+      "type": "string",
+      "enum": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ],
+      "description": "Dia da semana do plano semanal a deixar de folga."
+    }
+  },
+  "required": [
+    "familyId",
+    "planId"
+  ]
+}

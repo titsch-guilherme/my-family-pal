@@ -3,14 +3,14 @@ id: ESP-SAU
 status: gerado
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-19
 ---
 
 # Specs de implementação — 03-saude-e-exercicios
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 03-saude-e-exercicios`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**192 specs** em 49 RFs, **192 prontas** para implementar (160 a atualizar, 7 a fazer, 25 implementada).
+**200 specs** em 54 RFs, **200 prontas** para implementar (160 a atualizar, 13 a fazer, 27 implementada).
 
 **Filas por componente:** [`servico-saude`](_por-componente/servico-saude.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -24,6 +24,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-SAU-EXERCICIO-004](exercicios/RF-SAU-EXERCICIO-004/README.md) | Editar e excluir exercício personalizado | [OK](exercicios/RF-SAU-EXERCICIO-004/servico-saude.md) | [AT](exercicios/RF-SAU-EXERCICIO-004/app-android.md) | [AT](exercicios/RF-SAU-EXERCICIO-004/app-ios.md) | [AT](exercicios/RF-SAU-EXERCICIO-004/web-app.md) |
 | [RF-SAU-EXERCICIO-005](exercicios/RF-SAU-EXERCICIO-005/README.md) | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | [AT](exercicios/RF-SAU-EXERCICIO-005/servico-saude.md) | [AT](exercicios/RF-SAU-EXERCICIO-005/app-android.md) | [AT](exercicios/RF-SAU-EXERCICIO-005/app-ios.md) | [AT](exercicios/RF-SAU-EXERCICIO-005/web-app.md) |
 | [RF-SAU-EXERCICIO-006](exercicios/RF-SAU-EXERCICIO-006/README.md) | Recordes pessoais por exercício | [AT](exercicios/RF-SAU-EXERCICIO-006/servico-saude.md) | [AT](exercicios/RF-SAU-EXERCICIO-006/app-android.md) | [AT](exercicios/RF-SAU-EXERCICIO-006/app-ios.md) | [AT](exercicios/RF-SAU-EXERCICIO-006/web-app.md) |
+| [RF-SAU-EXERCICIO-007](exercicios/RF-SAU-EXERCICIO-007/README.md) | Vídeo de execução do exercício (link do YouTube da família) |  |  |  |  |
 | [RF-SAU-TREINO-001](treinos/RF-SAU-TREINO-001/README.md) | Listar os treinos do membro | [OK](treinos/RF-SAU-TREINO-001/servico-saude.md) | [AT](treinos/RF-SAU-TREINO-001/app-android.md) | [AT](treinos/RF-SAU-TREINO-001/app-ios.md) | [AT](treinos/RF-SAU-TREINO-001/web-app.md) |
 | [RF-SAU-TREINO-002](treinos/RF-SAU-TREINO-002/README.md) | Ver treino | [AT](treinos/RF-SAU-TREINO-002/servico-saude.md) | [AT](treinos/RF-SAU-TREINO-002/app-android.md) | [AT](treinos/RF-SAU-TREINO-002/app-ios.md) | [AT](treinos/RF-SAU-TREINO-002/web-app.md) |
 | [RF-SAU-TREINO-003](treinos/RF-SAU-TREINO-003/README.md) | Criar treino | [AT](treinos/RF-SAU-TREINO-003/servico-saude.md) | [AT](treinos/RF-SAU-TREINO-003/app-android.md) | [AT](treinos/RF-SAU-TREINO-003/app-ios.md) | [AT](treinos/RF-SAU-TREINO-003/web-app.md) |
@@ -40,6 +41,9 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-SAU-TREINO-014](treinos/RF-SAU-TREINO-014/README.md) | Trocar um exercício do treino por outro equivalente | [AT](treinos/RF-SAU-TREINO-014/servico-saude.md) | [AT](treinos/RF-SAU-TREINO-014/app-android.md) | [AT](treinos/RF-SAU-TREINO-014/app-ios.md) | [AT](treinos/RF-SAU-TREINO-014/web-app.md) |
 | [RF-SAU-TREINO-015](treinos/RF-SAU-TREINO-015/README.md) | Descanso por exercício e duração estimada do treino | [AT](treinos/RF-SAU-TREINO-015/servico-saude.md) | [AT](treinos/RF-SAU-TREINO-015/app-android.md) | [AT](treinos/RF-SAU-TREINO-015/app-ios.md) | [AT](treinos/RF-SAU-TREINO-015/web-app.md) |
 | [RF-SAU-TREINO-016](treinos/RF-SAU-TREINO-016/README.md) | Copiar treino ou plano para outro membro da família | [OK](treinos/RF-SAU-TREINO-016/servico-saude.md) | [AT](treinos/RF-SAU-TREINO-016/app-android.md) | [AT](treinos/RF-SAU-TREINO-016/app-ios.md) | [AT](treinos/RF-SAU-TREINO-016/web-app.md) |
+| [RF-SAU-TREINO-017](treinos/RF-SAU-TREINO-017/README.md) | Tirar um treino do plano de treino | [OK](treinos/RF-SAU-TREINO-017/servico-saude.md) | [AF](treinos/RF-SAU-TREINO-017/app-android.md) | [AF](treinos/RF-SAU-TREINO-017/app-ios.md) | [AF](treinos/RF-SAU-TREINO-017/web-app.md) |
+| [RF-SAU-TREINO-018](treinos/RF-SAU-TREINO-018/README.md) | Planos de treino da família: arquivar, escolher e excluir | [OK](treinos/RF-SAU-TREINO-018/servico-saude.md) | [AF](treinos/RF-SAU-TREINO-018/app-android.md) | [AF](treinos/RF-SAU-TREINO-018/app-ios.md) | [AF](treinos/RF-SAU-TREINO-018/web-app.md) |
+| [RF-SAU-TREINO-019](treinos/RF-SAU-TREINO-019/README.md) | Padrões de série do membro |  |  |  |  |
 | [RF-SAU-EXECUCAO-001](execucao-de-treino/RF-SAU-EXECUCAO-001/README.md) | Iniciar sessão guiada | [AT](execucao-de-treino/RF-SAU-EXECUCAO-001/servico-saude.md) | [AT](execucao-de-treino/RF-SAU-EXECUCAO-001/app-android.md) | [AT](execucao-de-treino/RF-SAU-EXECUCAO-001/app-ios.md) | [AT](execucao-de-treino/RF-SAU-EXECUCAO-001/web-app.md) |
 | [RF-SAU-EXECUCAO-002](execucao-de-treino/RF-SAU-EXECUCAO-002/README.md) | Registrar série | [AT](execucao-de-treino/RF-SAU-EXECUCAO-002/servico-saude.md) | [AT](execucao-de-treino/RF-SAU-EXECUCAO-002/app-android.md) | [AT](execucao-de-treino/RF-SAU-EXECUCAO-002/app-ios.md) | [AT](execucao-de-treino/RF-SAU-EXECUCAO-002/web-app.md) |
 | [RF-SAU-EXECUCAO-003](execucao-de-treino/RF-SAU-EXECUCAO-003/README.md) | Ajustar séries durante a sessão | [AT](execucao-de-treino/RF-SAU-EXECUCAO-003/servico-saude.md) | [AT](execucao-de-treino/RF-SAU-EXECUCAO-003/app-android.md) | [AT](execucao-de-treino/RF-SAU-EXECUCAO-003/app-ios.md) | [AT](execucao-de-treino/RF-SAU-EXECUCAO-003/web-app.md) |
@@ -52,6 +56,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-SAU-EXECUCAO-010](execucao-de-treino/RF-SAU-EXECUCAO-010/README.md) | Sessão guiada de um dependente | [AT](execucao-de-treino/RF-SAU-EXECUCAO-010/servico-saude.md) | [AT](execucao-de-treino/RF-SAU-EXECUCAO-010/app-android.md) | [AT](execucao-de-treino/RF-SAU-EXECUCAO-010/app-ios.md) | [AT](execucao-de-treino/RF-SAU-EXECUCAO-010/web-app.md) |
 | [RF-SAU-EXECUCAO-011](execucao-de-treino/RF-SAU-EXECUCAO-011/README.md) | Pausar e retomar o treino | [AF](execucao-de-treino/RF-SAU-EXECUCAO-011/servico-saude.md) | [AF](execucao-de-treino/RF-SAU-EXECUCAO-011/app-android.md) | [AF](execucao-de-treino/RF-SAU-EXECUCAO-011/app-ios.md) | [AF](execucao-de-treino/RF-SAU-EXECUCAO-011/web-app.md) |
 | [RF-SAU-EXECUCAO-012](execucao-de-treino/RF-SAU-EXECUCAO-012/README.md) | Indicação de aumentar, manter ou diminuir a carga |  | [AF](execucao-de-treino/RF-SAU-EXECUCAO-012/app-android.md) | [AF](execucao-de-treino/RF-SAU-EXECUCAO-012/app-ios.md) | [AF](execucao-de-treino/RF-SAU-EXECUCAO-012/web-app.md) |
+| [RF-SAU-EXECUCAO-015](execucao-de-treino/RF-SAU-EXECUCAO-015/README.md) | Treino em andamento à vista nas telas principais |  |  |  |  |
 | [RF-SAU-OBJETIVO-001](objetivos/RF-SAU-OBJETIVO-001/README.md) | Listar e ver os objetivos do membro | [OK](objetivos/RF-SAU-OBJETIVO-001/servico-saude.md) | [AT](objetivos/RF-SAU-OBJETIVO-001/app-android.md) | [AT](objetivos/RF-SAU-OBJETIVO-001/app-ios.md) | [AT](objetivos/RF-SAU-OBJETIVO-001/web-app.md) |
 | [RF-SAU-OBJETIVO-002](objetivos/RF-SAU-OBJETIVO-002/README.md) | Criar objetivo | [OK](objetivos/RF-SAU-OBJETIVO-002/servico-saude.md) | [AT](objetivos/RF-SAU-OBJETIVO-002/app-android.md) | [AT](objetivos/RF-SAU-OBJETIVO-002/app-ios.md) | [AT](objetivos/RF-SAU-OBJETIVO-002/web-app.md) |
 | [RF-SAU-OBJETIVO-003](objetivos/RF-SAU-OBJETIVO-003/README.md) | Ver andamento do objetivo | [OK](objetivos/RF-SAU-OBJETIVO-003/servico-saude.md) | [AT](objetivos/RF-SAU-OBJETIVO-003/app-android.md) | [AT](objetivos/RF-SAU-OBJETIVO-003/app-ios.md) | [AT](objetivos/RF-SAU-OBJETIVO-003/web-app.md) |

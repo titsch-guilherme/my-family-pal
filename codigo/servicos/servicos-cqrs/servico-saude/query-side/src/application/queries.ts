@@ -280,6 +280,43 @@ export const createQueryHandlers = (deps: QueryDeps) => {
       };
     },
 
+    /**
+     * Planos de treino (RF-SAU-TREINO-018): the member's active plan, the saved plans of the family the caller may see
+     * (RN-SAU-TREINO-002: a dependent's only for guardians and the dependent) and the member's free workouts.
+     */
+    listWorkoutPlans: async ({ actor }: Caller, q: { familyId: string; memberId: string }) => {
+      const { directory, me } = await reader(deps, actor, q.familyId, q.memberId);
+      const visible = directory.members.filter((m) => {
+        if (m.status === 'removed') return false;
+        try {
+          assertAccess(directory, me, m.memberId);
+          return true;
+        } catch {
+          return false;
+        }
+      });
+      const plans = (await Promise.all(visible.map((m) => read.list(q.familyId, 'PLAN', m.memberId)))).flat();
+      const summary = (p: (typeof plans)[number]) => {
+        const slots = p.model === 'cycle' ? (p.cycle ?? []) : (p.days ?? []);
+        const workouts = slots.filter((s) => s.workoutId !== null).length;
+        return { planId: p.id, memberId: p.memberId, name: p.name, model: p.model, days: slots.length, workouts, rests: slots.length - workouts, updatedAt: p.updatedAt };
+      };
+      const active = plans.find((p) => p.active && p.memberId === q.memberId);
+      const inPlan = new Set([...(active?.days ?? []), ...(active?.cycle ?? [])].flatMap((p) => (p.workoutId ? [p.workoutId] : [])));
+      const workouts = await read.list(q.familyId, 'WORKOUT', q.memberId);
+      return {
+        active: active ? summary(active) : null,
+        saved: plans
+          .filter((p) => !p.active)
+          .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.id.localeCompare(b.id))
+          .map(summary),
+        freeWorkouts: [...workouts]
+          .filter((w) => !inPlan.has(w.id))
+          .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))
+          .map((w) => ({ workoutId: w.id, name: w.name, exerciseCount: w.exercises.length })),
+      };
+    },
+
     // --- sessões ----------------------------------------------------------------------------------------------
     getActiveWorkoutSession: async ({ actor }: Caller, q: { familyId: string; memberId: string }) => {
       await reader(deps, actor, q.familyId, q.memberId);
