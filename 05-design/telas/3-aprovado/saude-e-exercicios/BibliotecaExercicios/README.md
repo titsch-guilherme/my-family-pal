@@ -22,6 +22,8 @@ Protótipo: [`BibliotecaExercicios.dc.html`](BibliotecaExercicios.dc.html) (abri
 
 Busca, botão "Filtros" que abre os Chips de grupo muscular e de equipamento numa folha (os escolhidos ficam abaixo da busca como Chips removíveis), e a lista com nome, grupo principal e equipamento. Exercícios da família têm o Badge "Da família". No modo "Adicionar ao treino", cada item tem um checkbox e a ActionDock diz "Adicionar 2 ao Dia 3"; no modo "Trocar", a lista começa por "Mesmos músculos". O detalhe usa uma ilustração própria (marcador até a curadoria definir as ilustrações, PQ-242), o MuscleMap, os passos e o aviso de que o app não substitui profissional. O histórico mostra o gráfico do 1RM estimado (Segmented Control para maior carga e volume), os **recordes** em cartões rosé e as sessões com as séries.
 
+Exercício unilateral (`perSide` no catálogo, `RN-SAU-EXERCICIO-002`) termina a linha com "por lado" (em inglês, "per side"), como "Costas · bíceps · halter único · por lado" (FB-EXR-03, 2026-12-19).
+
 Visão do módulo, rastreabilidade e decisões aplicadas: [`saude-e-exercicios.md`](../../../saude-e-exercicios.md).
 
 ## Critério para aprovar

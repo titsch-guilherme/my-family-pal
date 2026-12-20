@@ -1,0 +1,35 @@
+{
+  "origem": "Rodada r27 do módulo 03 (2026-12-19): inativos por falta de passos que voltam a ser ativos, com os passos escritos aqui",
+  "exercicios": {
+    "side-bridge": {
+      "motivo": "exercício comum, unilateral no per-side-catalogo.csv; a fonte não tem passos",
+      "steps": {
+        "pt-BR": [
+          "Deite de lado com as pernas estendidas e apoie o antebraço no chão, com o cotovelo embaixo do ombro.",
+          "Levante o quadril até o corpo formar uma linha reta da cabeça aos pés, com o abdômen contraído.",
+          "Segure a posição pelo tempo da série sem deixar o quadril cair e repita do outro lado."
+        ],
+        "en-US": [
+          "Lie on your side with your legs straight and rest your forearm on the floor, elbow under your shoulder.",
+          "Lift your hips until your body forms a straight line from head to feet, keeping your abs tight.",
+          "Hold the position for the set time without letting your hips drop, then repeat on the other side."
+        ]
+      }
+    },
+    "side-jackknife": {
+      "motivo": "exercício comum, unilateral no per-side-catalogo.csv; a fonte não tem passos",
+      "steps": {
+        "pt-BR": [
+          "Deite de lado com as pernas estendidas e o braço de baixo apoiado à frente do corpo; ponha a outra mão atrás da cabeça.",
+          "Eleve as pernas e o tronco ao mesmo tempo, aproximando o cotovelo de cima do quadril.",
+          "Volte devagar à posição inicial, faça as repetições e troque de lado."
+        ],
+        "en-US": [
+          "Lie on your side with your legs straight and your lower arm on the floor in front of you; put your other hand behind your head.",
+          "Raise your legs and torso at the same time, bringing your top elbow toward your hip.",
+          "Lower slowly to the start, complete the reps and switch sides."
+        ]
+      }
+    }
+  }
+}

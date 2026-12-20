@@ -8,7 +8,7 @@ atualizado: 2026-12-19
 
 # Rodada 2026-12-19-r31 — 03-saude-e-exercicios
 
-Revisor: **Guilherme** · exportado em 2026-12-19T21:37:47Z · registrado em 2026-12-19T16:38:36
+Revisor: **Guilherme** · exportado em 2026-12-19T21:37:47Z · registrado em 2026-12-19T22:47:59
 
 Resultado: **28 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 28 itens.
 
@@ -46,4 +46,13 @@ Resultado: **28 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 2
 | Tela | saude-e-exercicios/TreinosPlano | Treinos: plano e dias | — |
 | Componente | Chip | Chip | — |
 | Componente | SessionBar | SessionBar | — |
+
+## Atenção
+
+Estes itens mudaram entre a geração da página e o registro; a decisão vale para a versão revisada e a próxima auditoria os marca como alterados:
+
+- CAP:exercicios
+- ART:catalogo-de-textos
+- TELA:saude-e-exercicios/BibliotecaExercicios
+- TELA:saude-e-exercicios/TreinosPlano
 

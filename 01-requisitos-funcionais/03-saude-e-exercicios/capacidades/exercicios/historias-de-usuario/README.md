@@ -63,7 +63,7 @@ Cenário: Filtros recolhidos (pedido de 2026-12-15, EXR-01)
 | C04 Nada encontrado | — | and, ios, web | and, ios, web | and, ios, web |
 | C05 Escolher vários para o treino | — | and, ios, web | — | and, ios, web |
 | C06 Buscar com erro de digitação | sau | and, ios, web | — | — |
-| C07 Filtros recolhidos | — | and, ios, web | and, ios, web | and, ios, web |
+| C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01) | — | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-SAU-EXERCICIO-002 — Ver exercício
 
@@ -121,7 +121,7 @@ Cenário: Atalho na busca (pedido de 2026-12-15, EXR-02)
 | C01 Criar | agente, sau | and, ios, web | — | and, ios, web |
 | C02 Campos mínimos | sau | and, ios, web | — | and, ios, web |
 | C03 Sem grupo muscular | — | and, ios, web | and, ios, web | and, ios, web |
-| C04 Atalho na busca | — | and, ios, web | and, ios, web | and, ios, web |
+| C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | — | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-SAU-EXERCICIO-004 — Editar e excluir exercício personalizado
 

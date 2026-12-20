@@ -116,8 +116,8 @@ Cenário: Sem plano de treino ativo
 | C02 Exercício por duração | — | and, ios, web | — | and, ios, web |
 | C03 Treino sem exercícios | agente, sau | and, ios, web | — | and, ios, web |
 | C04 Dependente com conta vinculada | sau | and, ios, web | — | and, ios, web |
-| C05 Nome antes dos exercícios | — | and, ios, web | and, ios, web | and, ios, web |
-| C06 Entra no plano por padrão | sau | and, ios, web | — | and, ios, web |
+| C05 Nome antes dos exercícios (pedido de 2026-12-15, TRE-07) | — | and, ios, web | and, ios, web | and, ios, web |
+| C06 Entra no plano por padrão (decidido em 2026-12-15, TRE-06) | sau | and, ios, web | — | and, ios, web |
 | C07 Dia da semana no plano semanal | sau | and, ios, web | and, ios, web | — |
 | C08 Treino livre | sau | and, ios, web | — | and, ios, web |
 | C09 Sem plano de treino ativo | sau | and, ios, web | and, ios, web | — |
@@ -238,7 +238,7 @@ Cenário: Treino em andamento
 | C01 Registrar sessão | agente, sau | and, ios, web | and, ios, web | and, ios, web |
 | C02 Sessão com ajustes | — | and, ios, web | — | and, ios, web |
 | C03 Dependente com conta vinculada | sau | and, ios, web | — | and, ios, web |
-| C04 Registro rápido sem a execução | agente, sau | and, ios, web | and, ios, web | and, ios, web |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | agente, sau | and, ios, web | and, ios, web | and, ios, web |
 | C05 Registro rápido de um dia anterior | sau | and, ios, web | — | and, ios, web |
 | C06 Treino em andamento | — | and, ios, web | — | — |
 
@@ -360,7 +360,7 @@ Cenário: Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09)
 | C06 Volta ao início | sau | and, ios, web | — | and, ios, web |
 | C07 Reordenar o ciclo | sau | and, ios, web | — | and, ios, web |
 | C08 Trocar o modelo do plano | — | and, ios, web | — | and, ios, web |
-| C09 Criar plano de treino | — | and, ios, web | and, ios, web | and, ios, web |
+| C09 Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09) | — | and, ios, web | and, ios, web | and, ios, web |
 
 ### RF-SAU-TREINO-011 — Alvo por série
 

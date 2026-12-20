@@ -4,12 +4,12 @@
   "sha": "6eb8e8ead",
   "itens": {
     "TELA:AvaliacaoCorporal": "4d0d00242650475b",
-    "TELA:BibliotecaExercicios": "d5ae1775ad017b11",
-    "TELA:ExecucaoTreino": "da6f8faae4d3bf53",
+    "TELA:BibliotecaExercicios": "d45cbf7affcd186f",
+    "TELA:ExecucaoTreino": "1f3f9a955f99efe2",
     "TELA:Objetivos": "de2b06046e7f60ff",
     "TELA:Progresso": "35fa431d143251b0",
     "TELA:ResumoTreino": "5777270d5e74a682",
-    "TELA:TreinosPlano": "39008965f72e8dce",
+    "TELA:TreinosPlano": "9c96232036b594bf",
     "TEXTO:assessment.beforeCalc": "355ea6bb2368b418",
     "TEXTO:assessment.birthDate": "a7f195dd92244e1f",
     "TEXTO:assessment.calcAndSave": "8ccbeb1338ff28ea",
@@ -616,7 +616,8 @@
     "ROTEIRO": "eb80be1ac0ca4a6a",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "022e3cd40c86d443",
-    "TEXTO:common.network": "9e078fad64284c9e"
+    "TEXTO:common.network": "9e078fad64284c9e",
+    "TEXTO:health.perSide": "d87c6b2f399f1aa5"
   },
   "mudancas": [
     {
@@ -901,18 +902,63 @@
     {
       "item": "TELA:BibliotecaExercicios",
       "classe": "decisao",
-      "ref": "DEC-810",
-      "em": "2026-12-19T17:41:07",
-      "sha": "15dc96b98",
+      "ref": "DEC-646",
+      "em": "2026-12-18T19:25:07",
+      "sha": "b5f6520e6",
       "de": "414378ebd820d591",
-      "para": "d5ae1775ad017b11"
+      "para": "b02017b8486b702b"
+    },
+    {
+      "item": "TEXTO:health.perSide",
+      "classe": "decisao",
+      "ref": "DEC-646",
+      "em": "2026-12-18T19:25:08",
+      "sha": "b5f6520e6",
+      "de": "",
+      "para": "d87c6b2f399f1aa5"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "mecanica",
+      "ref": "DIV-234",
+      "em": "2026-12-18T20:02:56",
+      "sha": "c8c35fc2c",
+      "de": "b02017b8486b702b",
+      "para": "bd251a61d4f45b1d"
+    },
+    {
+      "item": "TELA:TreinosPlano",
+      "classe": "mecanica",
+      "ref": "DIV-235",
+      "em": "2026-12-18T23:08:27",
+      "sha": "955c7a665",
+      "de": "1d272b3235784947",
+      "para": "d5822cbaf787a2f7"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "mecanica",
+      "ref": "DIV-235",
+      "em": "2026-12-18T23:08:28",
+      "sha": "955c7a665",
+      "de": "da6f8faae4d3bf53",
+      "para": "1f3f9a955f99efe2"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "decisao",
+      "ref": "DEC-810",
+      "em": "2026-12-19T22:48:06",
+      "sha": "633dbbea4",
+      "de": "bd251a61d4f45b1d",
+      "para": "d45cbf7affcd186f"
     },
     {
       "item": "TELA:Objetivos",
       "classe": "decisao",
       "ref": "DEC-810",
-      "em": "2026-12-19T17:41:08",
-      "sha": "15dc96b98",
+      "em": "2026-12-19T22:48:07",
+      "sha": "633dbbea4",
       "de": "27e019b31fa3f7db",
       "para": "de2b06046e7f60ff"
     },
@@ -920,10 +966,10 @@
       "item": "TELA:TreinosPlano",
       "classe": "decisao",
       "ref": "DEC-810",
-      "em": "2026-12-19T17:41:09",
-      "sha": "15dc96b98",
-      "de": "1d272b3235784947",
-      "para": "39008965f72e8dce"
+      "em": "2026-12-19T22:48:07",
+      "sha": "633dbbea4",
+      "de": "d5822cbaf787a2f7",
+      "para": "9c96232036b594bf"
     }
   ]
 }

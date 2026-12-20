@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-19T16:38:36",
+  "atualizado": "2026-12-19T22:50:45",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -767,8 +767,9 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3a488a8c1dbfd3ae",
+      "hash": "0e99faf8fa07ba99",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXERCICIO-001": "5d32be0ec39cfe88",
         "RF-SAU-EXERCICIO-002": "b75bb12a059324f6",
         "RF-SAU-EXERCICIO-003": "b071299c4f137dfc",
@@ -865,12 +866,49 @@
           "feedback": "correção mecânica (DEC-642: três desenhos de treino aprovados pelo responsável); DIV-171"
         },
         {
+          "rodada": "2026-12-18-r27",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1a1d8ab3403942e1"
+        },
+        {
+          "rodada": "2026-12-18-r27",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27",
+          "divergencias": [
+            "DIV-234"
+          ],
+          "hash": "e447aa18697e50c1",
+          "hash_anterior": "1a1d8ab3403942e1",
+          "feedback": "correção mecânica (DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27); DIV-234"
+        },
+        {
           "rodada": "2026-12-19-r31",
           "data": "2026-12-19",
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3a488a8c1dbfd3ae"
+        },
+        {
+          "rodada": "2026-12-19-r31",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27",
+          "divergencias": [
+            "DIV-234",
+            "DIV-235"
+          ],
+          "hash": "0e99faf8fa07ba99",
+          "hash_anterior": "3a488a8c1dbfd3ae",
+          "feedback": "correção mecânica (DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27); DIV-234, DIV-235"
         }
       ]
     },
@@ -883,7 +921,7 @@
       "data": "2026-12-16",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "312d0c849d02b71e",
+      "hash": "29f12d11cdd6976e",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
@@ -977,6 +1015,20 @@
           "hash": "312d0c849d02b71e",
           "hash_anterior": "a8eae146f18e86ca",
           "feedback": "correção mecânica (DEC-642: três desenhos de treino aprovados pelo responsável); DIV-171"
+        },
+        {
+          "rodada": "2026-12-16-r23",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27",
+          "divergencias": [
+            "DIV-235"
+          ],
+          "hash": "29f12d11cdd6976e",
+          "hash_anterior": "312d0c849d02b71e",
+          "feedback": "correção mecânica (DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27); DIV-235"
         }
       ]
     },
@@ -1065,8 +1117,9 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "10ded26efe5b959e",
+      "hash": "b08667f02291c72e",
       "rfs_hash": {
+        "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
         "RF-SAU-TREINO-001": "c33ca4a39aa7db51",
         "RF-SAU-TREINO-002": "961253c8c4b81275",
@@ -1190,12 +1243,41 @@
           "feedback": "correção mecânica (DEC-642: três desenhos de treino aprovados pelo responsável); DIV-171"
         },
         {
+          "rodada": "2026-12-16-r25",
+          "data": "2026-12-18",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27",
+          "divergencias": [
+            "DIV-235"
+          ],
+          "hash": "19936987caac6858",
+          "hash_anterior": "b6970de6cdf3a62f",
+          "feedback": "correção mecânica (DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27); DIV-235"
+        },
+        {
           "rodada": "2026-12-19-r31",
           "data": "2026-12-19",
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
           "hash": "10ded26efe5b959e"
+        },
+        {
+          "rodada": "2026-12-19-r31",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27",
+          "divergencias": [
+            "DIV-234",
+            "DIV-235"
+          ],
+          "hash": "b08667f02291c72e",
+          "hash_anterior": "10ded26efe5b959e",
+          "feedback": "correção mecânica (DEC-646: o catálogo de exercícios de 2026-12-19 aprovado na r27); DIV-234, DIV-235"
         }
       ]
     },
@@ -1800,6 +1882,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f7b58b39d83160d7"
+        },
+        {
+          "rodada": "2026-12-18-r27",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a865ef9b8d9fa6a2"
         },
         {
           "rodada": "2026-12-19-r31",
@@ -2721,14 +2811,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "15ddee1c84bca266"
+        },
+        {
+          "rodada": "2026-12-18-r27",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "45494cdfa66a3686"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-15-r20",
-      "data": "2026-12-15",
+      "rodada": "2026-12-18-r27",
+      "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "15ddee1c84bca266"
+      "hash": "45494cdfa66a3686"
     },
     "FLUXO:saude-e-exercicios/01-montar-plano": {
       "tipo": "FLUXO",
@@ -3462,6 +3560,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "89436302932d65ac"
+        },
+        {
+          "rodada": "2026-12-18-r27",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f793a69850d86457"
         },
         {
           "rodada": "2026-12-19-r31",
@@ -5399,17 +5505,17 @@
       }
     },
     {
-      "rodada": "2026-12-19-r31",
-      "gerada_em": "2026-12-19T16:31:42",
-      "itens": 193,
-      "registrada_em": "2026-12-19T16:38:36",
+      "rodada": "2026-12-18-r27",
+      "gerada_em": "2026-12-18T19:23:05",
+      "itens": 181,
+      "registrada_em": "2026-12-18T19:24:47",
       "revisor": "Guilherme",
-      "aprovados": 28,
+      "aprovados": 4,
       "rejeitados": 0,
       "pendentes": 0,
       "propagado": {
-        "em": "2026-12-19T16:38:36",
-        "confirmado_por": "Guilherme, thread da tela de treinos, 2026-12-19 21:37 UTC (\"R31 aprovado\")"
+        "em": "2026-12-18T19:24:47",
+        "confirmado_por": "Guilherme, thread do módulo 03 no projeto, 2026-12-19 00:21 UTC: \"Aprivado\""
       }
     }
   ],
@@ -5512,6 +5618,27 @@
         "FLUXO": 2,
         "COMP": 25,
         "ADR": 8
+      }
+    },
+    {
+      "data": "2026-12-19",
+      "gerado_em": "2026-12-19T22:50:45",
+      "total_rf": 54,
+      "prontos": 44,
+      "percentual": 81.5,
+      "bloqueios": 12,
+      "arquivo": "2026-12-19-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 6,
+        "RF": 54,
+        "CAP": 4,
+        "ART": 3,
+        "CT": 54,
+        "TELA": 7,
+        "FLUXO": 2,
+        "COMP": 26,
+        "ADR": 11
       }
     }
   ]
