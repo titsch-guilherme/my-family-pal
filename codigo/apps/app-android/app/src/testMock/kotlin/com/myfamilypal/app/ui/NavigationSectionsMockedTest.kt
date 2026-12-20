@@ -140,7 +140,7 @@ class NavigationSectionsMockedTest {
     fun `(RF-APP-NAV-007) C08 Na primeira secao aberta, vale o voltar da navegacao principal`() {
         health()
         back()
-        // The main navigation back of a root destination goes to Início (RF-APP-NAV-009).
+        // The main navigation back of a root destination goes to Início.
         see(inBar("Início") and isSelected())
         assertEquals("Saúde is no longer the current destination", 0, app.onAllNodes(inBar("Saúde") and isSelected()).fetchSemanticsNodes().size)
     }
