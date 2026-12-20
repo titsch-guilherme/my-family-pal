@@ -140,13 +140,9 @@ export function PlannedMealSheet(props: {
       onClose={onClose}
       closeLabel={t.common.close}
       dismissible={!action.busy}
-      actions={
-        <button type="button" className="mfp-button mfp-button--primary mfp-button--block" disabled={chosen.length === 0} aria-busy={action.busy || undefined} onClick={() => void logAll()}>
-          {t.diary.logAll}
-        </button>
-      }
     >
-      <div className="mfp-nutri-stack" style={{ padding: '0 16px 8px' }}>
+      {/* The prototype's 16 px under the button, as its sheet content (Diario, `registrarPlanejado`). */}
+      <div className="mfp-nutri-stack" style={{ padding: '0 16px 16px' }}>
         {action.error ? (
           <Banner tone="danger" role="alert">
             {commandErrorText(action.error)}
@@ -188,6 +184,10 @@ export function PlannedMealSheet(props: {
             </div>
           );
         })}
+        {/* Inside the sheet's content, under the items, as the prototype (not in a dock). */}
+        <button type="button" className="mfp-button mfp-button--primary" disabled={chosen.length === 0} aria-busy={action.busy || undefined} onClick={() => void logAll()}>
+          {t.diary.logAll}
+        </button>
       </div>
     </Sheet>
   );

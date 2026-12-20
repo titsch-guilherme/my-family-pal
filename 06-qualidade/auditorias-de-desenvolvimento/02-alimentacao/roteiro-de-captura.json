@@ -2151,6 +2151,9 @@
      },
      {
       "pausa": 800
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
@@ -2209,6 +2212,9 @@
      },
      {
       "pausa": 1000
+     },
+     {
+      "topo": true
      }
     ],
     "tamanhos": [
