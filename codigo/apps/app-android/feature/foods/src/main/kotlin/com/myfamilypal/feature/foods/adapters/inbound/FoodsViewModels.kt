@@ -233,8 +233,10 @@ class FoodsListViewModel @Inject constructor(private val diary: DiaryUseCases, u
 
     private fun search(next: State, debounce: Boolean) {
         searchJob?.cancel()
-        // Keep the last results on screen while typing; a new category or a reload shows the spinner.
-        _state.value = Load.Ready(if (debounce) next else next.copy(results = Load.Loading))
+        // Keep the last results on screen while typing; a new category or a reload shows the spinner. The favorites
+        // arrive on their own: a reload that started from an older state must not drop them.
+        val shown = if (debounce) next else next.copy(results = Load.Loading)
+        _state.value = Load.Ready(shown.copy(favorites = current()?.favorites?.takeIf { it.isNotEmpty() } ?: next.favorites))
         searchJob = viewModelScope.launch {
             if (debounce) delay(SEARCH_DEBOUNCE_MS)
             val r = useCases.search(next.context, next.text, next.category.ifEmpty { null })

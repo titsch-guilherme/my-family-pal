@@ -203,6 +203,8 @@ internal val FAVORITES: Map<String, List<QuickItem>> = mapOf(
         QuickItem(ItemKind.Food, "alimento-pao-italiano", "Pão italiano", Macros(228.0, 8.0, 46.0, 1.0), verified = true, lastQuantity = 2.0, lastMeasureId = null, measureName = "fatias", baseAmount = 100.0, liquid = false, nutrients = mapOf("fiber" to 2.0)),
         QuickItem(ItemKind.Food, "alimento-iogurte-natural-integral", "Iogurte natural integral", Macros(104.0, 6.0, 8.0, 5.0), verified = true, lastQuantity = 1.0, lastMeasureId = null, measureName = "pote", baseAmount = 170.0, liquid = false, nutrients = emptyMap()),
         QuickItem(ItemKind.Food, "alimento-granola", "Granola", Macros(130.0, 3.0, 20.0, 4.0), verified = false, lastQuantity = 3.0, lastMeasureId = null, measureName = "colheres de sopa", baseAmount = 30.0, liquid = false, nutrients = mapOf("fiber" to 2.0)),
+        // The family's Granola caseira carries the Favorito badge on the Alimentos list (prototype Alimentos `lista`).
+        QuickItem(ItemKind.Food, "alimento-granola-caseira", "Granola caseira", Macros(130.0, 3.0, 20.0, 4.0), verified = false, lastQuantity = 3.0, lastMeasureId = null, measureName = "colheres de sopa", baseAmount = 30.0, liquid = false, nutrients = mapOf("fiber" to 2.0)),
     ),
 )
 

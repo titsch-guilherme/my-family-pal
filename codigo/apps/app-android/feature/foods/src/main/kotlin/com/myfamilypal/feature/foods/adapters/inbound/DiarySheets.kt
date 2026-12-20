@@ -39,6 +39,7 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
@@ -228,7 +229,8 @@ internal fun CopyMealSheet(
                 onPick = { Meal.of(it)?.let { m -> otherMeal = m } },
             )
             MfpButton(stringResource(R.string.diary_copy_to), { onCopy(otherDate, otherMeal, toMeal, onClose) }, modifier = Modifier.fillMaxWidth(), busy = busy)
-        } else {
+        } else MfpList {
+            // One list, as the prototype `copiarRefeicao` (.mfp-list, 8 dp between the items).
             when (sources) {
                 Load.Loading -> FoodsLoading()
                 is Load.Failed -> Unit

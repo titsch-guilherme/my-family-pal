@@ -88,6 +88,8 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             diario("RF-ALI-DIARIO-010", "diario-copiar-refeicao") {
                 diary()
                 clickAt("Copiar de outro dia", 2)
+                // The prototype draws the sheet over the top of the day.
+                top()
             },
             diario("RF-ALI-DIARIO-010", "diario-copiado") {
                 diary()
@@ -123,7 +125,9 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 click("Escolhidos (2)")
             },
             adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-descartar") {
+                // The prototype leaves from the Escolhidos tab, the two chosen items behind the dialog.
                 escolherDois()
+                click("Escolhidos (2)")
                 tap("Voltar")
             },
             adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-registrado") {
@@ -136,7 +140,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             },
             adicionar("RF-ALI-ALIMENTO-001", "adicionar-alimento-sem-resultado") {
                 add(meal = "afternoon_snack")
-                type("Buscar alimento ou receita", "xyzw")
+                type("Buscar alimento ou receita", "bolo de fubá da tia")
             },
             adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-detalhe") {
                 add(meal = "afternoon_snack")

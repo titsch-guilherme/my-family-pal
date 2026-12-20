@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
@@ -40,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpFilterChip
 import com.myfamilypal.core.designsystem.components.MfpDialog
@@ -205,11 +207,11 @@ internal fun AddFoodScreen(
     if (createOpen) {
         MfpSheet(onDismiss = { createOpen = false }, title = stringResource(R.string.add_food_create_what), closeLabel = stringResource(R.string.common_close)) {
             MfpList {
-                MfpListItem(title = stringResource(R.string.add_food_new_food), meta = stringResource(R.string.add_food_new_food_hint), onClick = {
+                MfpListItem(title = stringResource(R.string.add_food_new_food), leading = { CreatePlus() }, meta = stringResource(R.string.add_food_new_food_hint), onClick = {
                     createOpen = false
                     navigator.navigate(MfpRoute.FoodCreate)
                 })
-                MfpListItem(title = stringResource(R.string.add_food_new_recipe), meta = stringResource(R.string.add_food_new_recipe_hint), onClick = {
+                MfpListItem(title = stringResource(R.string.add_food_new_recipe), leading = { CreatePlus() }, meta = stringResource(R.string.add_food_new_recipe_hint), onClick = {
                     createOpen = false
                     navigator.navigate(MfpRoute.Recipes())
                 })
@@ -222,7 +224,8 @@ internal fun AddFoodScreen(
             body = stringResource(R.string.add_food_discard_body, FoodsFormat.joinNames(s.chosen.map { it.name })),
             confirm = stringResource(R.string.add_food_discard),
             dismiss = stringResource(R.string.add_food_keep_choosing),
-            danger = true,
+            // As the web and the prototype `descartar`: nothing is logged yet, so leaving is not destructive.
+            danger = false,
             onConfirm = {
                 discardOpen = false
                 navigator.back()
@@ -284,7 +287,15 @@ private fun AddFoodContent(
                 MfpEmptyState(
                     title = stringResource(R.string.add_food_nothing_found, s.text.trim()),
                     body = stringResource(R.string.add_food_nothing_found_body),
-                    actions = { MfpButton(stringResource(R.string.add_food_create), onCreate) },
+                    // As the web and the prototype `semResultado`: the module's search illustration and the two ways
+                    // to create, the food first.
+                    icon = FoodIcons.Search,
+                    module = MfpModule.Alimentacao,
+                    actions = if (s.context.canEdit) ({
+                        val navigator = LocalMfpNavigator.current
+                        MfpButton(stringResource(R.string.foods_create_food), { navigator.navigate(MfpRoute.FoodCreate) }, Modifier.fillMaxWidth())
+                        MfpButton(stringResource(R.string.add_food_create_recipe), { navigator.navigate(MfpRoute.Recipes()) }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
+                    }) else null,
                 )
             } else {
                 // As the web (DEC-742): the family group (recipes and family foods) then the base catalog, each with the
@@ -683,6 +694,10 @@ private fun QuickCaloriesScreen(mealName: String, busy: Boolean, error: ActionEr
 }
 
 /** The barcode reader (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002, -008): camera, typed code and code not found. */
+/** The small plus that leads each way to create, as the web's ChipPlusIcon in the "Cadastrar o quê?" sheet. */
+@Composable
+private fun CreatePlus() = androidx.compose.material3.Icon(MfpGlyphs.Add, contentDescription = null, tint = MfpTheme.colors.textSecondary, modifier = Modifier.size(16.dp))
+
 @Composable
 internal fun ScanContent(scan: Scan, busy: Boolean, error: ActionError?, vm: BarcodeScanner, onCreateWithCode: (String) -> Unit) {
     when (scan) {
