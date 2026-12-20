@@ -32,6 +32,11 @@ import ViewInspector
         try field.callOnChange(oldValue: "", newValue: text)
         for _ in 0..<400 where model.results.map(\.id) == before { try? await Task.sleep(for: .milliseconds(5)) }
         let names = Set(model.results.map { $0.name(language) })
+        // The texts follow `T.portuguese`, shared by the suites that run at the same time: it changes only here, where
+        // nothing awaits, so no other test reads the screen in the wrong language.
+        let english = language != .ptBR
+        if english { T.portuguese = false }
+        defer { if english { T.portuguese = true } }
         let texts = try view.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() }
         return (texts.filter(names.contains), texts)
     }
@@ -55,8 +60,6 @@ import ViewInspector
 
     @Test("[RF-SAU-EXERCICIO-001] C03 Busca no idioma do app na tela")
     func searchInAppLanguageOnScreen() async throws {
-        T.portuguese = false
-        defer { T.portuguese = true }
         let shown = try await searchScreen("row", language: .enUS)
         #expect(shown.names.contains("Barbell bent-over row"), "\(shown.names.prefix(5))")
         #expect(shown.names.contains("One-arm dumbbell row"))

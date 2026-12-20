@@ -140,7 +140,20 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
 
     public func workouts(memberId: String) async throws -> [Workout] {
         try check()
+        if laggingReads > 0, let old = lagSnapshot {
+            laggingReads -= 1
+            return old.filter { $0.memberId == memberId }
+        }
         return workoutOrder.compactMap { workoutsById[$0] }.filter { $0.memberId == memberId }
+    }
+
+    var laggingReads = 0
+    var lagSnapshot: [Workout]?
+    /// As próximas `reads` leituras de treinos devolvem os treinos como estão agora, mesmo depois de salvar: o lado de
+    /// leitura atrasado do serviço em dev (DIV-219).
+    public func lagReads(_ reads: Int) {
+        lagSnapshot = workoutOrder.compactMap { workoutsById[$0] }
+        laggingReads = reads
     }
 
     @discardableResult
