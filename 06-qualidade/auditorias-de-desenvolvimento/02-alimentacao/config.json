@@ -215,13 +215,6 @@
       "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
     },
     {
-      "rf": "RF-ALI-ALIMENTO-011",
-      "criterios": [
-        "C02"
-      ],
-      "motivo": "Configuração fora deste módulo (unidade de medida, lanche da noite do cardápio); provado por teste de unidade."
-    },
-    {
       "rf": "RF-ALI-ALIMENTO-014",
       "criterios": [
         "C02"
