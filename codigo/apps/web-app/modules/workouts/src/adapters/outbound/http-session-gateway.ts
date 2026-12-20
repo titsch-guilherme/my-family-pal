@@ -7,7 +7,7 @@
 // comes from the service too (cr01 SAU-008).
 
 import { uiLocale } from '@mfp/web-navigation';
-import { command, query, readUntilProjected, type HttpClient } from '@mfp/web-networking';
+import { readUntilProjected, type HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import { pausedMs } from '../../domain/session-pause.ts';
@@ -15,7 +15,7 @@ import { previousBest, type PreviousBest } from '../../domain/exercises.ts';
 import { isDone, withPreviousBest, type ActiveSession, type FinishResult, type SessionExercise, type SessionSet } from '../../domain/session.ts';
 import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
 import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord, PlanView, Workout } from '../../domain/workouts.ts';
-import { withTimeZone } from './health-http-client.ts';
+import { createHealthCalls } from './health-calls.ts';
 import type { HttpHousehold } from './http-household.ts';
 
 interface WireSet extends SessionSet {
@@ -139,11 +139,10 @@ export interface SessionLibrary {
 }
 
 export function createHttpSessionGateway(client: HttpClient, household: HttpHousehold, library?: SessionLibrary): SessionGateway {
-  // X-Time-Zone on every health call (DEC-120).
-  const http = withTimeZone(client);
-  const get = async <T>(name: string, params: Record<string, string>, call?: Call) =>
-    query<T>(http, { service: 'health', name, params: { familyId: await household.familyId(call), ...params }, ...(call?.signal ? { signal: call.signal } : {}) });
-  const send = async <T>(name: string, body: object) => (await command<T>(http, { service: 'health', name, body: { familyId: await household.familyId(), ...body } })) as unknown as { result?: T } & T;
+  // X-Time-Zone on every health call (DEC-120) and the wait for the versions this page wrote (ADR-0078, DEC-900).
+  const calls = createHealthCalls(client, household);
+  const get = <T>(name: string, params: Record<string, string>, call?: Call) => calls.get<T>(name, params, call);
+  const send = async <T>(name: string, body: object) => (await calls.send<T>(name, body)) as unknown as { result?: T } & T;
 
   const details = new Map<string, Promise<WireExerciseDetail | null>>();
   const detail = (exerciseId: string, call?: Call) => {
@@ -259,6 +258,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
     });
 
   return {
+    versionedCommands: calls.versionedCommands,
     async getActiveSession(memberId, call) {
       const { session } = await get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId }, call);
       if (session) return toSession(session, call);
