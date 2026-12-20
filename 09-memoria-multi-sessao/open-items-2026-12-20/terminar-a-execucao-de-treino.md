@@ -122,5 +122,8 @@ daemons de outras threads.
 | CFG-01 libras na execução (RF-SAU-EXECUCAO-013) | main (375) | main (375) | 384 | merge do 384; E2E do C02 |
 | EXR-03/04 (catálogo do CSV, "por lado") | main (356) | main | main | nada |
 
+No iPhone, EXE-01, EXE-09, EXE-13 e EXE-18 estão na etapa B segundo o RF, mas não têm commit com o nome deles no 384:
+conferir no diff e nos testes do 384 (casos de RF-SAU-EXECUCAO-001, -003, -008) antes de dar o item por fechado.
+
 Os itens de plataforma do módulo 00 (EXE-05 teclado, PLT-01/02 folhas, PLT-07 tema escuro, DAD-01 esqueleto) são da
 thread do 00; os da tela de treinos (TRE-*, EXR-01/02) são da thread "Melhorar a tela de treinos".
