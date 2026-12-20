@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/queries/GetMenuSetupGuide.v1.json",
+  "title": "GetMenuSetupGuide",
+  "description": "Guia de primeiro uso do cardápio: se aparece para o membro e o progresso de cada passo, lido dos dados da família.",
+  "x-contract": {
+    "id": "QRY-GetMenuSetupGuide",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/GetMenuSetupGuide",
+    "authorization": "adult (o próprio guia); dependent recebe visible false",
+    "requirements": [
+      "RF-ALI-CARDAPIO-013"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Guia de primeiro uso do cardápio: se aparece para o membro e o progresso de cada passo, lido dos dados da família."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        }
+      },
+      "required": [
+        "familyId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visible": {
+          "type": "boolean",
+          "description": "Adulto, a família nunca gerou nem replicou um cardápio e o membro não dispensou o guia."
+        },
+        "completedSteps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "step": {
+                "type": "string",
+                "enum": [
+                  "targets",
+                  "breakfast",
+                  "lunch_dinner",
+                  "snack"
+                ],
+                "description": "Passo, na ordem do guia (RN-ALI-CARDAPIO-014)."
+              },
+              "done": {
+                "type": "boolean"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000,
+                "description": "Adultos com meta (targets) ou receitas elegíveis da refeição."
+              },
+              "required": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000,
+                "description": "Total de adultos (targets) ou mínimo de receitas da refeição."
+              },
+              "memberId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 64,
+                "description": "targets: o primeiro adulto sem meta, que a ação abre; null nos outros passos ou com o passo feito."
+              }
+            },
+            "required": [
+              "step",
+              "done",
+              "count",
+              "required",
+              "memberId"
+            ]
+          }
+        }
+      },
+      "required": [
+        "visible",
+        "completedSteps",
+        "steps"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}
