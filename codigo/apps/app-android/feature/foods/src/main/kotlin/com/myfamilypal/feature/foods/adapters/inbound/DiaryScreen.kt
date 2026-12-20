@@ -132,7 +132,8 @@ internal fun DiaryScreen(
     FoodsFrame(
         title = stringResource(R.string.nav_diary),
         snackbar = snackbar,
-        overline = stringResource(R.string.nav_nutrition),
+        // As the web and the prototype Diário `marina` and `lia`: another member's diary names them in the overline.
+        overline = stringResource(R.string.nav_nutrition) + (day?.takeIf { !it.self && it.memberName.isNotEmpty() }?.let { " · ${it.memberName}" } ?: ""),
         back = false,
         large = true,
         actions = { MfpIconButton(FoodIcons.More, stringResource(R.string.nutrition_more_actions), { moreOpen = true }) },
@@ -364,7 +365,8 @@ internal fun DaySummary(d: FoodDiary, day: DiaryViewModel.Day, onTargets: () -> 
             centerValue = DiaryFormat.kcal(n.consumed),
             centerUnit = if (day.date == day.today) stringResource(R.string.diary_kcal_today) else "kcal",
             hint = stringResource(R.string.diary_set_target_hint),
-            action = { MfpButton(stringResource(R.string.diary_set_target), onTargets, style = MfpButtonStyle.Secondary, size = MfpButtonSize.Small) },
+            // Prototype Diário `lia`: the md button (48 dp), as the web.
+            action = { MfpButton(stringResource(R.string.diary_set_target), onTargets, style = MfpButtonStyle.Secondary) },
         )
         return
     }

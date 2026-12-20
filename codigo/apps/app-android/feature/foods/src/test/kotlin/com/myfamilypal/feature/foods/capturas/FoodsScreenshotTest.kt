@@ -238,6 +238,8 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 type("Carboidrato, g", "20")
                 type("Proteína, g", "3")
                 type("Gordura, g", "4,2")
+                // The prototype shows the form from its top, Nome first.
+                top()
             },
             alimentos("RF-ALI-ALIMENTO-010", "alimentos-medidas") {
                 measures(PAO_DE_QUEIJO)

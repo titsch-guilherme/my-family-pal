@@ -15,6 +15,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.Alignment
@@ -149,11 +150,12 @@ internal fun EditEntryScreen(
     ) {
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
         Panel {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PanelHeading(entry.name)
                 Note(meta)
             }
             if (hasQuantity) {
+                // .mfp-nutri-qty: the quantity 120 dp wide, the measure takes the rest.
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     MfpField(
                         label = stringResource(R.string.diary_quantity),
@@ -161,7 +163,7 @@ internal fun EditEntryScreen(
                         onValueChange = { quantity = it },
                         kind = MfpFieldKind.Decimal,
                         error = if (q == null) stringResource(R.string.add_food_quantity_invalid) else null,
-                        modifier = Modifier.weight(1f),
+                        modifier = if (measures.isNotEmpty()) Modifier.width(120.dp) else Modifier.weight(1f),
                     )
                     if (measures.isNotEmpty()) {
                         PickerField(
@@ -169,7 +171,7 @@ internal fun EditEntryScreen(
                             value = measureId,
                             options = measures.map { it.measureId to DiaryFormat.measureOption(res, it, foodOfEntry!!.liquid) },
                             onPick = { measureId = it },
-                            modifier = Modifier.weight(1.6f),
+                            modifier = Modifier.weight(1f),
                         )
                     }
                 }
