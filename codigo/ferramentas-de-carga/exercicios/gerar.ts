@@ -328,7 +328,8 @@ if (import.meta.main) {
   for (const [id, r] of Object.entries(revived)) {
     const i = generated.findIndex((e) => e.id === id);
     if (i < 0) throw new Error(`reativados.json: ${id} is not a generated exercise`);
-    generated[i] = { ...generated[i]!, status: 'active', steps: r.steps };
+    // The steps are written in both languages here, so the translation counts as reviewed on every run.
+    generated[i] = { ...generated[i]!, status: 'active', steps: r.steps, translation: 'reviewed' };
   }
   const added = readAdded(here);
   const perSide = readPerSide(here);
