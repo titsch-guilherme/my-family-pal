@@ -2,11 +2,11 @@
 id: TELA-ALI-CARDAPIO
 status: aprovado
 modulo: alimentacao
-componentes: [Button, IconButton, Banner, Badge, Avatar, Card, Chip, Field, Checkbox, ListItem, EmptyState, ProgressBar, SegmentedControl, TopBar, TabBar, NavigationRail, ActionDock, Sheet, Snackbar, MealCard, SetupGuide]
+componentes: [Button, IconButton, Banner, Badge, Avatar, Card, Chip, Field, Checkbox, ListItem, EmptyState, ProgressBar, SegmentedControl, TopBar, TabBar, NavigationRail, ActionDock, Sheet, Snackbar, MealCard, SetupGuide, BannerStack]
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/telas/alimentacao.md]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-19
-aprovado_em: 2026-12-12
+aprovado_em: 2026-12-19
 ---
 
 # Cardápio
@@ -18,7 +18,7 @@ Protótipo: [`Cardapio.dc.html`](Cardapio.dc.html) (abrir por um servidor local,
 | Estados (`?state=`) | `semana`, `guia`, `vazio`, `gerar`, `gerando`, `rascunho`, `avisos`, `aprovar`, `aprovado`, `refeicao`, `trocarReceita`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): uma coluna no celular; a partir de `expanded`, a cobertura das metas fica à esquerda e as refeições do dia à direita; NavigationRail a partir de `medium` |
 | Requisitos | RF-ALI-CARDAPIO-001 a -013; RF-ALI-RESTRICAO-004; RF-ALI-MACRO-007; decisões ALI-P-04, ALI-P-20, ALI-P-26, ALI-P-35 |
-| Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [MealCard](../../../../design-system/componentes/3-aprovado/MealCard/README.md), [SetupGuide](../../../../design-system/componentes/3-aprovado/SetupGuide/README.md) |
+| Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [MealCard](../../../../design-system/componentes/3-aprovado/MealCard/README.md), [SetupGuide](../../../../design-system/componentes/3-aprovado/SetupGuide/README.md), [BannerStack](../../../../design-system/componentes/3-aprovado/BannerStack/README.md) |
 
 Seção "Cardápio", a segunda da alimentação, depois do Diário (`RN-APP-NAV-008`, DEC-526); deslizar muda a semana (RF-ALI-CARDAPIO-008 C03). O cardápio é **um só para a família**; cada refeição usa o [MealCard](../../../../design-system/componentes/3-aprovado/MealCard/README.md) aprovado, com as porções de cada membro. A cobertura das metas por pessoa fica num painel (ProgressBar), com visibilidade por `RF-ALI-MACRO-007`. Gerar abre um Sheet com o lanche da noite opcional e substituir o rascunho (pedidos pontuais no backlog, `BL-ALI-CARDAPIO-01`); quando as metas não fecham, um Banner `warning` explica e aponta para receitas ou metas. A geração é feita no serviço (ADR-0050).
 
@@ -34,6 +34,12 @@ Sincronização da rodada r11 (2026-12-14, liberada pelo responsável), para ali
 - `semanaPassada` ganha os chips dos dias e perde o botão de ajustar (semana passada não se edita).
 - `refeicao` e `duplicarSemana` sem o ícone à esquerda dos itens; porções de exemplo em 1.
 - Sheets `gerar`, `duplicarRefeicao` e `duplicarSemana` com o botão Fechar no cabeçalho.
+
+Avisos dispensáveis e empilhados (feedback ALI-04, rodada r19 do 02, `RN-ALI-CARDAPIO-015`):
+
+- `rascunho` e `aprovado` mostram os avisos de atenção numa pilha recolhida (componente [BannerStack](../../../../design-system/componentes/3-aprovado/BannerStack/README.md)): o primeiro aviso, as camadas e "Mais 2 avisos". O "Rascunho" (informação) fica fora da pilha.
+- `avisos` é a pilha aberta, com "Mostrar menos".
+- Cada aviso tem o Fechar do Banner ("Fechar aviso"), que dispensa o aviso só para quem fechou.
 
 Visão do módulo, rastreabilidade e decisões aplicadas: [`alimentacao.md`](../../../alimentacao.md).
 

@@ -54,6 +54,7 @@ object ExerciseCatalogSource {
                 steps = o["steps"].takeUnless { it == JsonNull }.localizedList(),
                 active = o["status"]?.jsonPrimitive?.content != "inactive",
                 curated = "source" !in o,
+                perSide = o["perSide"]?.jsonPrimitive?.content == "true",
             )
         }
         return ExerciseCatalog(vocabulary, exercises, Locale.forLanguageTag(tag))

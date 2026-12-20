@@ -3,7 +3,7 @@ id: DS-COMP-CHIP
 status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, web-admin-app]
-atualizado: 2026-12-09
+atualizado: 2026-12-19
 aprovado_em: 2026-12-09
 ---
 
@@ -31,7 +31,10 @@ Prévia: [`preview.html`](preview.html) (claro e escuro lado a lado). Classes em
 |---|---|---|---|
 | Filtro (múltipla escolha) | `mfp-chip` + `aria-pressed` | Filtros de receitas, restrições ("Sem peixe") | `bg-surface`, `border-strong`; selecionado `action-secondary-bg/fg`, borda `action-primary-bg` |
 | Escolha única | `mfp-chip` + `role="radio"` + `aria-checked` dentro de `role="radiogroup"` | Objetivo exibido (Peso, Cintura); 2 a 5 opções curtas | idem |
+| Removível | `mfp-chip--removable` + `mfp-chip__remove` (×), `aria-label="Tirar o filtro Costas"` | Filtro já escolhido, mostrado fora do painel de filtros (busca de exercícios, EXR-01); tocar em qualquer parte tira o filtro | `action-secondary-bg/fg`, borda `action-primary-bg`, × com `state-hover` |
 | Sugestão | `mfp-chip--suggestion` | Pedidos prontos no [Composer](../Composer/README.md) do assistente; ao tocar, envia o texto | `border-default`, ícone `module-assistente-fg` |
+
+Ajustado para a rodada r31 do módulo 03 (2026-12-19): variante **Removível**, pedida na primeira rodada de feedbacks (EXR-01, filtros recolhidos na busca de exercícios); as outras variantes não mudam; aguarda reaprovação nessa rodada.
 
 Para alternar **vistas** de uma tela (Cardápio, Receitas, Alimentos) use [SegmentedControl](../SegmentedControl/README.md), não chips.
 
@@ -57,6 +60,7 @@ Para alternar **vistas** de uma tela (Cardápio, Receitas, Alimentos) use [Segme
 - Selecionado: texto 9,55:1 (claro) e 8,78:1 (escuro); borda abeto contra a superfície 7,59:1 e 6,16:1. Não selecionado: `text-primary` sobre `bg-surface` 16,53:1 e 15,18:1.
 - A seleção tem três sinais: marca de seleção, peso 700 e cor. Nunca só a cor.
 - Grupo de filtros com `role="group"` e `aria-label` ("Filtrar receitas"); escolha única com `role="radiogroup"` e setas para mover.
+- Removível: o chip inteiro é um botão com `aria-label` "Tirar o filtro <rótulo>"; o × é decorativo (`aria-hidden`). Depois de tirar, o foco vai para o chip seguinte ou, sem chips, para o botão Filtros.
 - Área de toque de 48 px garantida pelo pseudo-elemento; mantenha 8 px entre chips.
 - Sugestões do assistente: o rótulo é o próprio pedido; ao tocar, o texto vai para a conversa (nunca executa ação sem passar pela [ConfirmCard](../ConfirmCard/README.md) quando a ação exigir).
 
@@ -72,4 +76,5 @@ Para alternar **vistas** de uma tela (Cardápio, Receitas, Alimentos) use [Segme
 |---|---|---|---|
 | Filtro | `FilterChip(selected, onClick, label, leadingIcon = if (selected) { Icon(Check) } else null, colors = FilterChipDefaults.filterChipColors(selectedContainerColor = MfpColors.actionSecondaryBg, ...), shape = CircleShape)` | `Toggle(isOn:) { Text("Sem peixe") }.toggleStyle(.mfpChip)` (ToggleStyle próprio em cápsula) | `<Chip pressed={...}>` → `button.mfp-chip[aria-pressed]` |
 | Escolha única | `FilterChip` dentro de `Row(Modifier.selectableGroup())` com `Modifier.selectable(role = Role.RadioButton)` | `Picker(selection:)` com `.pickerStyle(.mfpChips)` ou `.segmented` quando couber | `role="radio"` + `aria-checked` (React Aria `RadioGroup`) |
+| Removível | `InputChip(selected = true, onClick = remove, label, trailingIcon = { Icon(Close) })` | `Button(action: remove) { Label("Costas", systemImage: "xmark").labelStyle(.mfpTrailingIcon) }.buttonStyle(.mfpChip(selected: true))` | `<Chip removable onRemove={...}>` → `button.mfp-chip.mfp-chip--removable` |
 | Sugestão | `SuggestionChip(onClick, label, icon)` | `Button { } label: { Label(texto, systemImage: "sparkle") }.buttonStyle(.mfpChip)` | `variant="suggestion"` |

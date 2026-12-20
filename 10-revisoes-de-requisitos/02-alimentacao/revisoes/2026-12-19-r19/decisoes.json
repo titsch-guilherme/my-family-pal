@@ -1,0 +1,187 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-19-r19",
+  "gerado_em": "2026-12-19T14:03:05",
+  "exportado_em": "2026-12-19T19:13:41Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread da alimentação em 2026-12-19 19:13 UTC (\"Ok, r19 aprovado\"), depois do ajuste das refeições do alimento no cardápio pedido às 18:57 UTC. Arquivo montado pela thread a partir dessa aprovação, com todos os itens para decidir da rodada.",
+  "itens": {
+    "RF:RF-ALI-CARDAPIO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "94d28aee1b5b0f59",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-009",
+      "titulo": "Avisos quando não é possível atender as metas"
+    },
+    "CAP:cardapio-semanal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d3277a225447b416",
+      "tipo": "CAP",
+      "id": "CAP-ALI-CARDAPIO",
+      "titulo": "cardapio-semanal"
+    },
+    "RF:RF-ALI-ALIMENTO-018": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fdf7a0f4d32b60b2",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-018",
+      "titulo": "Cadastrar alimento composto"
+    },
+    "RF:RF-ALI-ALIMENTO-019": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0ffab381efd643de",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-019",
+      "titulo": "Refeições em que o alimento entra no cardápio"
+    },
+    "CAP:catalogo-de-alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8520beb8cd021e88",
+      "tipo": "CAP",
+      "id": "CAP-ALI-ALIMENTO",
+      "titulo": "catalogo-de-alimentos"
+    },
+    "RF:RF-ALI-RECEITA-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5ed4d788356dd3d2",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-010",
+      "titulo": "Ver as receitas do app e adicionar à família"
+    },
+    "RF:RF-ALI-RECEITA-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "24db2fd8fc59cf29",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-011",
+      "titulo": "Gerar o catálogo base de receitas e aplicá-lo no deploy"
+    },
+    "CAP:catalogo-de-receitas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "34f627eae04666c7",
+      "tipo": "CAP",
+      "id": "CAP-ALI-RECEITA",
+      "titulo": "catalogo-de-receitas"
+    },
+    "RF:RF-ALI-MACRO-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6c37b535b809027f",
+      "tipo": "RF",
+      "id": "RF-ALI-MACRO-013",
+      "titulo": "Alimentos do dia a dia, descontados da meta no cardápio"
+    },
+    "CAP:macros-por-membro": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "833922b48f7426ec",
+      "tipo": "CAP",
+      "id": "CAP-ALI-MACRO",
+      "titulo": "macros-por-membro"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cc70c6d9153ec7c1",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "CT:RF-ALI-CARDAPIO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6b8c091b4d413426",
+      "tipo": "CT",
+      "id": "RF-ALI-CARDAPIO-009 · casos de teste",
+      "titulo": "Avisos quando não é possível atender as metas"
+    },
+    "CT:RF-ALI-ALIMENTO-018": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "da68b4d5b396861f",
+      "tipo": "CT",
+      "id": "RF-ALI-ALIMENTO-018 · casos de teste",
+      "titulo": "Cadastrar alimento composto"
+    },
+    "CT:RF-ALI-ALIMENTO-019": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d4ef6ccc9c13bb82",
+      "tipo": "CT",
+      "id": "RF-ALI-ALIMENTO-019 · casos de teste",
+      "titulo": "Refeições em que o alimento entra no cardápio"
+    },
+    "CT:RF-ALI-RECEITA-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8fb46d5ce93eb8f0",
+      "tipo": "CT",
+      "id": "RF-ALI-RECEITA-010 · casos de teste",
+      "titulo": "Ver as receitas do app e adicionar à família"
+    },
+    "CT:RF-ALI-RECEITA-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "38a518ed3bebe0e3",
+      "tipo": "CT",
+      "id": "RF-ALI-RECEITA-011 · casos de teste",
+      "titulo": "Gerar o catálogo base de receitas e aplicá-lo no deploy"
+    },
+    "CT:RF-ALI-MACRO-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c729abfe7e67dc8b",
+      "tipo": "CT",
+      "id": "RF-ALI-MACRO-013 · casos de teste",
+      "titulo": "Alimentos do dia a dia, descontados da meta no cardápio"
+    },
+    "TELA:alimentacao/Alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "10d638328d76f057",
+      "tipo": "TELA",
+      "id": "alimentacao/Alimentos",
+      "titulo": "Alimentos"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a880bd22c99f8975",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    },
+    "TELA:alimentacao/MetaNutricional": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f803fac3208f455d",
+      "tipo": "TELA",
+      "id": "alimentacao/MetaNutricional",
+      "titulo": "Meta nutricional"
+    },
+    "TELA:alimentacao/Receitas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "59f2320576b397d3",
+      "tipo": "TELA",
+      "id": "alimentacao/Receitas",
+      "titulo": "Receitas"
+    },
+    "COMP:BannerStack": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9d22d682b2284825",
+      "tipo": "COMP",
+      "id": "BannerStack",
+      "titulo": "BannerStack"
+    }
+  }
+}

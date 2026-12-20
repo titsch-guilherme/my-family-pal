@@ -147,7 +147,8 @@ public struct LibraryView: View {
     }
 
     /// `secondaryLimit`: quantos auxiliares aparecem (as folhas da sessão mostram até dois).
-    static func meta(_ e: Exercise, secondaryLimit: Int = .max) -> String {
+    /// `perSide`: na biblioteca, o exercício base unilateral termina com "por lado" (RN-SAU-EXERCICIO-002).
+    static func meta(_ e: Exercise, secondaryLimit: Int = .max, perSide: Bool = false) -> String {
         // Como no protótipo (r09): principais ", " · auxiliares ", " · equipamento ("Costas, peito · tríceps · halteres em par").
         let lower = { (g: MuscleGroup) in MuscleNames.name(g).lowercased(with: Fmt.locale) }
         var parts: [String] = []
@@ -155,7 +156,9 @@ public struct LibraryView: View {
             parts.append(([MuscleNames.name(first)] + e.primary.dropFirst().map(lower)).joined(separator: ", "))
         }
         if !e.secondary.isEmpty { parts.append(e.secondary.prefix(secondaryLimit).map(lower).joined(separator: ", ")) }
-        return (parts + [MuscleNames.name(e.equipment).lowercased(with: Fmt.locale)]).joined(separator: " · ")
+        parts.append(MuscleNames.name(e.equipment).lowercased(with: Fmt.locale))
+        if perSide, e.origin == .base, BaseExerciseCatalog.perSide.contains(e.id) { parts.append(T.healthPerSide) }
+        return parts.joined(separator: " · ")
     }
 
     private func row(_ e: Exercise, divided: Bool) -> some View {
@@ -170,7 +173,7 @@ public struct LibraryView: View {
                         Text(e.name(Fmt.language)).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
                             .lineLimit(1).truncationMode(.tail)
                             .mfpLineHeight(1.3, size: 16)
-                        Text(Self.meta(e)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+                        Text(Self.meta(e, perSide: true)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)  // .mfp-list-item__meta quebra sem limite
                             .mfpLineHeight(1.4, size: 13)
                     }
