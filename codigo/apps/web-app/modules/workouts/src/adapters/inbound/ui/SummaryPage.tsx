@@ -99,10 +99,16 @@ function Summary({ household, member, session, setSession }: { readonly househol
 
   // The list keeps what it last read: without this it showed "Treino em andamento", with "Continuar", for the
   // session just saved or discarded, until some other read replaced it (E2E journey 06 against dev, 2026-12-14).
-  const ended = () => {
+  const ended = (versioned = false) => {
     client.setQueryData(keys.session(member.memberId), null);
-    // The reads of the list arrive after the command: one read right away could miss the session ("hoje" did not show
-    // for 20 s, E2E journey 07 against dev, 2026-12-17).
+    // ADR-0078 (DEC-900, DEC-901): the command answered the versions it wrote (the session, the workout, the plan), and
+    // every read of Treinos waits for them in the gateway: one read is exact, nothing is guessed by time.
+    if (versioned) {
+      void client.invalidateQueries({ queryKey: keys.all });
+      return;
+    }
+    // Without versions (an older service), the reads of the list arrive after the command: one read right away could
+    // miss the session ("hoje" did not show for 20 s, E2E journey 07 against dev, 2026-12-17).
     void settle(client, shownBy(client));
   };
 
@@ -110,6 +116,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
     setConfirming(false);
     setSaving(true);
     try {
+      const versionedBefore = uc.versionedCommands();
       const result = await uc.finish(session, {
         ...(note.trim() ? { note: note.trim() } : {}),
         updateWorkout: updateWorkout && canUpdate,
@@ -122,7 +129,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
         return;
       }
       setSession(null);
-      ended();
+      ended(uc.versionedCommands() > versionedBefore);
       if (result.next) snackbar({ text: t.summary.saved(result.next.position ? t.workouts.dayWithName(result.next.position, result.next.workoutName) : result.next.workoutName) });
       // Replaces the summary: "back" does not reopen this workout (RF-SAU-EXECUCAO-008 C06).
       navigate(plan, { replace: true });
@@ -133,6 +140,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
     }
   };
   const discard = async () => {
+    const versionedBefore = uc.versionedCommands();
     try {
       await uc.discard(session);
     } catch {
@@ -141,7 +149,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
       return;
     }
     setSession(null);
-    ended();
+    ended(uc.versionedCommands() > versionedBefore);
     navigate(plan, { replace: true });
   };
 

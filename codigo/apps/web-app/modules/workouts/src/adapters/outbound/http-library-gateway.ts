@@ -4,11 +4,11 @@
 
 import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
 import { uiLocale } from '@mfp/web-navigation';
-import { command, query, type HttpClient } from '@mfp/web-networking';
+import type { HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import type { Exercise, ExerciseHistoryItem, ExerciseSummary, PersonalRecord, PlanView, PlansView, Workout, WorkoutSummary } from '../../domain/workouts.ts';
-import { withTimeZone } from './health-http-client.ts';
+import { createHealthCalls } from './health-calls.ts';
 import type { HttpHousehold } from './http-household.ts';
 
 const params = (o: Record<string, unknown>): Record<string, string> =>
@@ -24,11 +24,11 @@ const LIBRARY_SETTLING_TTL_MS = 900;
 
 /** The gateway, plus `forget` to drop the cached list (a finished workout changes "last used"). */
 export function createHttpLibraryGateway(client: HttpClient, household: HttpHousehold): LibraryGateway & { readonly forget: () => void } {
-  // X-Time-Zone on every health call (DEC-120): "today", the weekday and the plan's local time are the device's.
-  const http = withTimeZone(client);
-  const get = async <T>(name: string, p: Record<string, unknown>, call?: Call) =>
-    query<T>(http, { service: 'health', name, params: params({ familyId: await household.familyId(call), ...p }), ...(call?.signal ? { signal: call.signal } : {}) });
-  const send = async (name: string, body: Record<string, unknown>) => command(http, { service: 'health', name, body: { familyId: await household.familyId(), ...body } });
+  // X-Time-Zone on every health call (DEC-120): "today", the weekday and the plan's local time are the device's. Each read
+  // waits for the versions this page wrote of what it reads (ADR-0078, DEC-900).
+  const calls = createHealthCalls(client, household);
+  const get = <T>(name: string, p: Record<string, unknown>, call?: Call) => calls.get<T>(name, params(p), call);
+  const send = (name: string, body: Record<string, unknown>) => calls.send(name, body);
   /** Every page of a paged query. */
   const pages = async <T>(name: string, p: Record<string, unknown>, call?: Call): Promise<T[]> => {
     const items: T[] = [];

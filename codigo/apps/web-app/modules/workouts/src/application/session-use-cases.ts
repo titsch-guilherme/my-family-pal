@@ -160,6 +160,8 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
 
     /** Saved or discarded in this visit: the answer of a change still on its way must not bring it back to the screen. */
     hasEnded: (s: ActiveSession): boolean => ended.has(s.sessionId),
+    /** Commands answered with `versions` so far (ADR-0078, DEC-900); 0 with a gateway that has none. */
+    versionedCommands: (): number => session.versionedCommands?.() ?? 0,
 
     /**
      * Whether "Usar as cargas de hoje como alvo" has something to take (RN-SAU-EXECUCAO-006): a load done today that is
