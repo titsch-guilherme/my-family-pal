@@ -346,7 +346,8 @@ public struct MfpEnergySummary<Action: View>: View {
                 HStack(alignment: .top, spacing: narrow ? 6 : 8) {
                     ForEach(macros, id: \.self) { m in
                         VStack(alignment: .leading, spacing: 0) {
-                            Text(m.label).font(sans(13, .medium)).foregroundStyle(MfpColor.textSecondary)
+                            // One line, as the prototype ("Carboidrato" in the 300 pt column of the wide layout).
+                            Text(m.label).font(sans(13, .medium)).foregroundStyle(MfpColor.textSecondary).lineLimit(1).fixedSize()
                             Text(m.text).font(sans(narrow ? 13 : 14, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
                                 .padding(.top, 2).padding(.bottom, 8)
                             Spacer(minLength: 0)
@@ -375,7 +376,7 @@ public struct MfpEnergySummary<Action: View>: View {
     @ViewBuilder private func side(_ s: (String, String)?, _ narrow: Bool) -> some View {
         VStack(spacing: 0) {
             if let s {
-                Text(s.0).font(sans(13, .medium)).foregroundStyle(MfpColor.moduleAlimentacaoFg).multilineTextAlignment(.center)
+                Text(s.0).font(sans(13, .medium)).foregroundStyle(MfpColor.moduleAlimentacaoFg).multilineTextAlignment(.center).lineLimit(1).fixedSize()
                 Text(s.1).font(MfpFont.serif(narrow ? 18 : 22, .title2)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
             }
         }
@@ -518,23 +519,26 @@ public struct MfpMealLog<PlannedAction: View, Actions: View>: View {
 
     private var rule: some View { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
 
+    /// The total spans the name and range rows only (`grid-row: 1 / span 2`); the status goes below, under the name.
     private var head: some View {
-        HStack(spacing: MfpSpace.s3) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(name).font(sans(17, .bold)).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
-                if let range { Text(range).font(sans(13)).foregroundStyle(MfpColor.textSecondary) }
-                if let status {
-                    Text(status.text).font(sans(12, .semibold))
-                        .foregroundStyle(status.within ? MfpColor.successFg : MfpColor.textSecondary)
-                        .padding(.horizontal, 8).padding(.vertical, 2)
-                        .background(status.within ? MfpColor.successBg : MfpColor.bgSubtle, in: .capsule)
-                        .padding(.top, 4)
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: MfpSpace.s3) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(name).font(sans(17, .bold)).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+                    if let range { Text(range).font(sans(13)).foregroundStyle(MfpColor.textSecondary) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(alignment: .trailing, spacing: 0) {
+                    Text(total).font(sans(17, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    Text(unit).font(sans(12)).foregroundStyle(MfpColor.textSecondary)
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            VStack(alignment: .trailing, spacing: 0) {
-                Text(total).font(sans(17, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                Text(unit).font(sans(12)).foregroundStyle(MfpColor.textSecondary)
+            if let status {
+                Text(status.text).font(sans(12, .semibold))
+                    .foregroundStyle(status.within ? MfpColor.successFg : MfpColor.textSecondary)
+                    .padding(.horizontal, 8).padding(.vertical, 2)
+                    .background(status.within ? MfpColor.successBg : MfpColor.bgSubtle, in: .capsule)
+                    .padding(.top, 6)
             }
         }
         .padding(MfpSpace.s4)
@@ -554,14 +558,14 @@ public extension MfpMealLog where PlannedAction == EmptyView {
     }
 }
 
-/// Item list of a MealLog (also used alone on the meal detail): 52 pt rows divided by a 1 pt rule.
+/// Item list of a MealLog (also used alone on the meal detail): 52 pt rows. No rule between them: each prototype row is
+/// the first child of its own `li`, so `.mfp-meal-log__item:first-child { border-top: 0 }` leaves them all without one.
 public struct MfpMealLogItems: View {
     let items: [MfpMealLogItem]
     public init(_ items: [MfpMealLogItem]) { self.items = items }
     public var body: some View {
         VStack(spacing: 0) {
-            ForEach(Array(items.enumerated()), id: \.element.id) { i, item in
-                if i > 0 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+            ForEach(items, id: \.id) { item in
                 Group {
                     if let action = item.action { Button(action: action) { row(item) }.buttonStyle(.plain) } else { row(item) }
                 }

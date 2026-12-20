@@ -74,7 +74,8 @@ struct DiaryDayView: View {
             DiaryDatePicker(date: day.date, max: nil, onPick: { d in Task { await model.go(date: d) } }, close: { pickDate = false })
         case .add:
             MfpContainedSheet(T.diaryAddTo, closeLabel: T.commonClose, onDismiss: { addOpen = false }) {
-                VStack(spacing: 4) {
+                // The sheet's 16 pt between header and list, and the list's 8 pt between rows (prototype Diario `menuAdd`).
+                VStack(spacing: MfpSpace.s2) {
                     ForEach(Meal.allCases, id: \.self) { meal in
                         let now = day.date == day.today && meal == day.meal
                         Button { addOpen = false; onNavigate(.add(meal: meal)) } label: {
@@ -87,7 +88,7 @@ struct DiaryDayView: View {
                         TapRow(title: T.diaryExercise, meta: T.diaryExerciseHint) { addOpen = false; navigator?.go(to: .workouts) }
                     }
                 }
-                .padding(.horizontal, MfpSpace.s4)
+                .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2)
             }
         case .more:
             MfpContainedSheet(T.navDiary, closeLabel: T.commonClose, onDismiss: { moreOpen = false }) {
@@ -114,7 +115,7 @@ struct DiaryDayView: View {
         let firstMeta = DiaryFmt.entryMeta(entry).components(separatedBy: " · ").first ?? ""
         let title = [entry.name, firstMeta].filter { !$0.isEmpty }.joined(separator: " · ")
         return MfpContainedSheet(title, closeLabel: T.commonClose, onDismiss: { itemOpen = nil }) {
-            VStack(spacing: 4) {
+            VStack(spacing: MfpSpace.s2) {
                 TapRow(title: entry.kind == .quick || entry.sourceId == nil ? T.diaryEditEntry : T.diaryEditEntryHint,
                        meta: T.diaryEntryLoggedBy(DiaryFmt.mealName(entry.meal), who, DiaryFmt.timeOf(entry.recordedAt))) {
                     itemOpen = nil
@@ -133,7 +134,45 @@ struct DiaryDayView: View {
                 }
                 TapRow(title: T.diaryRemove) { itemOpen = nil; Task { await model.remove(entry) } }
             }
-            .padding(.horizontal, MfpSpace.s4)
+            .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2)
+        }
+    }
+}
+
+/// The day's summary and its meals (prototype Diario `sx-split`): one column on the phone and the narrow iPad; side by
+/// side from 840 pt of screen (the 720 pt column of the expanded and large sizes), `minmax(300px, 2fr) 3fr`, 16 apart.
+struct DiarySplit: Layout {
+    static let wide: CGFloat = 640
+    let gap = MfpSpace.s4
+
+    private func columns(_ width: CGFloat) -> (CGFloat, CGFloat)? {
+        guard width >= Self.wide else { return nil }
+        let first = max(300, (width - gap) * 2 / 5)
+        return (first, width - gap - first)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 0
+        if let (a, b) = columns(width), subviews.count == 2 {
+            let h1 = subviews[0].sizeThatFits(.init(width: a, height: nil)).height
+            let h2 = subviews[1].sizeThatFits(.init(width: b, height: nil)).height
+            return CGSize(width: width, height: max(h1, h2))
+        }
+        let heights = subviews.map { $0.sizeThatFits(.init(width: width, height: nil)).height }
+        return CGSize(width: width, height: heights.reduce(0, +) + gap * CGFloat(max(subviews.count - 1, 0)))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        if let (a, b) = columns(bounds.width), subviews.count == 2 {
+            subviews[0].place(at: bounds.origin, proposal: .init(width: a, height: nil))
+            subviews[1].place(at: CGPoint(x: bounds.minX + a + gap, y: bounds.minY), proposal: .init(width: b, height: nil))
+            return
+        }
+        var y = bounds.minY
+        for v in subviews {
+            let h = v.sizeThatFits(.init(width: bounds.width, height: nil)).height
+            v.place(at: CGPoint(x: bounds.minX, y: y), proposal: .init(width: bounds.width, height: h))
+            y += h + gap
         }
     }
 }
@@ -183,13 +222,17 @@ private struct DiaryDayContent: View {
                 }
             }
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
-            DaySummary(diary: d, day: day) { onNavigate(.targets) }
-            ForEach(Meal.allCases, id: \.self) { meal in
-                MealBlock(model: model, day: day, diary: d, meal: meal, onNavigate: onNavigate, onOpen: onOpen, onCopy: onCopy)
-            }
-            // Restriction notes of the day's items come after the meals (prototype Diario).
-            ForEach(d.entries) { e in
-                ForEach(e.warnings, id: \.self) { w in MfpBanner(DiaryFmt.warningNote(e.name, code: w, member: day.memberName), tone: .warning) }
+            DiarySplit {
+                DaySummary(diary: d, day: day) { onNavigate(.targets) }
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    ForEach(Meal.allCases, id: \.self) { meal in
+                        MealBlock(model: model, day: day, diary: d, meal: meal, onNavigate: onNavigate, onOpen: onOpen, onCopy: onCopy)
+                    }
+                    // Restriction notes of the day's items come after the meals (prototype Diario).
+                    ForEach(d.entries) { e in
+                        ForEach(e.warnings, id: \.self) { w in MfpBanner(DiaryFmt.warningNote(e.name, code: w, member: day.memberName), tone: .warning) }
+                    }
+                }
             }
         }
     }
@@ -303,8 +346,8 @@ private struct MealBlock: View {
             }
         } actions: {
             HStack(spacing: 4) {
-                MfpButton(T.nutritionAdd, variant: .text, size: .small, fullWidth: false) { onNavigate(.add(meal: meal)) }
-                MfpButton(T.diaryCopyFromOtherDay, variant: .text, size: .small, fullWidth: false) { onCopy(meal) }
+                MfpButton(T.nutritionAdd, variant: .text, size: .small, glyph: MfpGlyph.add, fullWidth: false) { onNavigate(.add(meal: meal)) }
+                MfpButton(T.diaryCopyFromOtherDay, variant: .text, size: .small, glyph: FoodGlyph.copy, fullWidth: false) { onCopy(meal) }
             }
         }
     }
