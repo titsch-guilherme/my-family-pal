@@ -13,10 +13,13 @@ class RfAliDiario008Test : FoodsScreenTest() {
         s.diary()
         s.click("Pão italiano")
         s.click("Alterar quantidade, medida ou refeição")
+        s.edit()
         s.fill(compose, "Quantidade", "1")
         s.exists("114")
         s.click("Salvar")
         assertEquals(1.0, entry("Pão italiano")?.quantity)
+        assertEquals(1, s.world.navigator.backs)
+        s.diary()
         s.exists("1 fatia · 50 g")
     }
 
@@ -25,6 +28,7 @@ class RfAliDiario008Test : FoodsScreenTest() {
         s.diary()
         s.click("Banana")
         s.click("Alterar quantidade, medida ou refeição")
+        s.edit()
         s.click("Refeição")
         s.clickLast("Lanche da tarde")
         s.click("Salvar")

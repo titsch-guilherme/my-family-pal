@@ -46,6 +46,7 @@ import com.myfamilypal.core.designsystem.components.MfpEnergySummary
 import com.myfamilypal.core.designsystem.components.MfpFab
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpIcons
+import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMealLog
 import com.myfamilypal.core.designsystem.components.MfpMealLogItem
@@ -72,7 +73,6 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
     val copySources by viewModel.copySources.collectAsStateWithLifecycle()
-    val editFood by viewModel.editFood.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
@@ -82,15 +82,12 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
         error = error,
         snackbar = snackbar,
         copySources = copySources,
-        editFood = editFood,
         actions = DiaryActions(
             go = viewModel::go,
             retry = viewModel::retry,
             atePlanned = viewModel::atePlanned,
             remove = viewModel::remove,
             setFavorite = viewModel::setFavorite,
-            startEdit = viewModel::startEdit,
-            saveEdit = viewModel::saveEdit,
             loadCopySources = viewModel::loadCopySources,
             copy = viewModel::copy,
             clearError = viewModel::clearError,
@@ -105,8 +102,6 @@ internal class DiaryActions(
     val atePlanned: (PlannedMeal) -> Unit,
     val remove: (DiaryEntry) -> Unit,
     val setFavorite: (DiaryEntry, Boolean) -> Unit,
-    val startEdit: (DiaryEntry) -> Unit,
-    val saveEdit: (DiaryEntry, Meal, String?, Double?, () -> Unit) -> Unit,
     val loadCopySources: (Meal) -> Unit,
     val copy: (LocalDate, Meal, Meal, () -> Unit) -> Unit,
     val clearError: () -> Unit,
@@ -119,7 +114,6 @@ internal fun DiaryScreen(
     error: ActionError?,
     snackbar: SnackbarHostState,
     copySources: Load<List<CopySource>>,
-    editFood: com.myfamilypal.feature.foods.domain.FoodDetail?,
     actions: DiaryActions,
 ) {
     val navigator = LocalMfpNavigator.current
@@ -128,10 +122,10 @@ internal fun DiaryScreen(
     var addOpen by rememberSaveable { mutableStateOf(false) }
     var moreOpen by rememberSaveable { mutableStateOf(false) }
     var itemOpen by remember { mutableStateOf<DiaryEntry?>(null) }
-    var editing by remember { mutableStateOf<DiaryEntry?>(null) }
     var copyTo by remember { mutableStateOf<Meal?>(null) }
     var pickDate by rememberSaveable { mutableStateOf(false) }
     val addLabel = stringResource(R.string.nutrition_add)
+
 
     FoodsFrame(
         title = stringResource(R.string.nav_diary),
@@ -162,49 +156,53 @@ internal fun DiaryScreen(
 
     if (addOpen) {
         MfpSheet(onDismiss = { addOpen = false }, title = stringResource(R.string.diary_add_to), closeLabel = stringResource(R.string.common_close)) {
-            Meal.entries.forEach { meal ->
-                val now = day.date == day.today && meal == day.meal
+            MfpList {
+                Meal.entries.forEach { meal ->
+                    val now = day.date == day.today && meal == day.meal
+                    MfpListItem(
+                        title = DiaryFormat.mealName(res, meal),
+                        meta = if (now) "${stringResource(R.string.diary_now)} · ${DiaryFormat.clock(day.now.toLocalTime())}" else null,
+                        trailing = if (now) ({ MfpBadge(stringResource(R.string.diary_now), tone = MfpTone.Success) }) else null,
+                        onClick = {
+                            addOpen = false
+                            navigator.navigate(MfpRoute.DiaryAdd(day.memberId, day.date.toString(), meal.wire))
+                        },
+                    )
+                }
                 MfpListItem(
-                    title = DiaryFormat.mealName(res, meal),
-                    meta = if (now) "${stringResource(R.string.diary_now)} · ${DiaryFormat.clock(day.now.toLocalTime())}" else null,
-                    trailing = if (now) ({ MfpBadge(stringResource(R.string.diary_now), tone = MfpTone.Success) }) else null,
+                    title = stringResource(R.string.diary_exercise),
+                    meta = stringResource(R.string.diary_exercise_hint),
                     onClick = {
                         addOpen = false
-                        navigator.navigate(MfpRoute.DiaryAdd(day.memberId, day.date.toString(), meal.wire))
+                        navigator.navigate(MfpRoute.Workouts)
                     },
                 )
             }
-            MfpListItem(
-                title = stringResource(R.string.diary_exercise),
-                meta = stringResource(R.string.diary_exercise_hint),
-                onClick = {
-                    addOpen = false
-                    navigator.navigate(MfpRoute.Workouts)
-                },
-            )
         }
     }
 
     if (moreOpen) {
         MfpSheet(onDismiss = { moreOpen = false }, title = stringResource(R.string.nav_diary), closeLabel = stringResource(R.string.common_close)) {
-            MfpListItem(title = stringResource(R.string.targets_title), onClick = {
-                moreOpen = false
-                navigator.navigate(MfpRoute.MacroTargets(day.memberId))
-            })
-            MfpListItem(title = stringResource(R.string.restrictions_title), onClick = {
-                moreOpen = false
-                navigator.navigate(MfpRoute.Restrictions(day.memberId))
-            })
-            MfpListItem(title = stringResource(R.string.diary_nutrients_today), onClick = {
-                moreOpen = false
-                navigator.navigate(MfpRoute.DiaryNutrients(day.memberId, day.date.toString()))
-            })
-            if (day.canLog) {
-                MfpListItem(title = stringResource(R.string.diary_copy_meal_from_other_day), onClick = {
+            MfpList {
+                MfpListItem(title = stringResource(R.string.targets_title), onClick = {
                     moreOpen = false
-                    actions.loadCopySources(day.meal)
-                    copyTo = day.meal
+                    navigator.navigate(MfpRoute.MacroTargets(day.memberId))
                 })
+                MfpListItem(title = stringResource(R.string.restrictions_title), onClick = {
+                    moreOpen = false
+                    navigator.navigate(MfpRoute.Restrictions(day.memberId))
+                })
+                MfpListItem(title = stringResource(R.string.diary_nutrients_today), onClick = {
+                    moreOpen = false
+                    navigator.navigate(MfpRoute.DiaryNutrients(day.memberId, day.date.toString()))
+                })
+                if (day.canLog) {
+                    MfpListItem(title = stringResource(R.string.diary_copy_meal_from_other_day), onClick = {
+                        moreOpen = false
+                        actions.loadCopySources(day.meal)
+                        copyTo = day.meal
+                    })
+                }
             }
         }
     }
@@ -213,36 +211,35 @@ internal fun DiaryScreen(
         val who = if (entry.recordedBy == day.context.memberId) stringResource(R.string.diary_you_lower) else day.context.memberNames[entry.recordedBy] ?: entry.recordedBy
         val title = listOf(entry.name, DiaryFormat.entryMeta(res, entry).substringBefore(" · ")).filter { it.isNotEmpty() }.joinToString(" · ")
         MfpSheet(onDismiss = { itemOpen = null }, title = title, closeLabel = stringResource(R.string.common_close)) {
-            MfpListItem(
-                title = stringResource(if (entry.kind == EntryKind.Quick || entry.sourceId == null) R.string.diary_edit_entry else R.string.diary_edit_entry_hint),
-                meta = stringResource(R.string.diary_entry_logged_by, DiaryFormat.mealName(res, entry.meal), who, DiaryFormat.timeOf(entry.recordedAt)),
-                onClick = {
+            MfpList {
+                MfpListItem(
+                    title = stringResource(if (entry.kind == EntryKind.Quick || entry.sourceId == null) R.string.diary_edit_entry else R.string.diary_edit_entry_hint),
+                    meta = stringResource(R.string.diary_entry_logged_by, DiaryFormat.mealName(res, entry.meal), who, DiaryFormat.timeOf(entry.recordedAt)),
+                    onClick = {
+                        itemOpen = null
+                        navigator.navigate(MfpRoute.DiaryEntryEdit(day.memberId, day.date.toString(), entry.entryId))
+                    },
+                )
+                if (entry.kind == EntryKind.Food && entry.sourceId != null) {
+                    MfpListItem(title = stringResource(R.string.diary_view_food), onClick = {
+                        itemOpen = null
+                        navigator.navigate(MfpRoute.FoodDetail(entry.sourceId))
+                    })
+                }
+                if (entry.sourceId != null) {
+                    val favorite = day.isFavorite(entry)
+                    MfpListItem(title = stringResource(if (favorite) R.string.nutrition_unmark_favorite else R.string.nutrition_mark_favorite), onClick = {
+                        itemOpen = null
+                        actions.setFavorite(entry, !favorite)
+                    })
+                }
+                MfpListItem(title = stringResource(R.string.diary_remove), onClick = {
                     itemOpen = null
-                    actions.startEdit(entry)
-                    editing = entry
-                },
-            )
-            if (entry.kind == EntryKind.Food && entry.sourceId != null) {
-                MfpListItem(title = stringResource(R.string.diary_view_food), onClick = {
-                    itemOpen = null
-                    navigator.navigate(MfpRoute.FoodDetail(entry.sourceId))
+                    actions.remove(entry)
                 })
             }
-            if (entry.sourceId != null) {
-                val favorite = day.isFavorite(entry)
-                MfpListItem(title = stringResource(if (favorite) R.string.nutrition_unmark_favorite else R.string.nutrition_mark_favorite), onClick = {
-                    itemOpen = null
-                    actions.setFavorite(entry, !favorite)
-                })
-            }
-            MfpListItem(title = stringResource(R.string.diary_remove), onClick = {
-                itemOpen = null
-                actions.remove(entry)
-            })
         }
     }
-
-    editing?.let { entry -> EditEntrySheet(entry, editFood, busy, error, onSave = actions.saveEdit, onClose = { editing = null }) }
 
     copyTo?.let { meal ->
         if (diary != null) {

@@ -61,6 +61,9 @@ sealed interface MfpRoute : NavKey {
     @Serializable data class DiaryMeal(val memberId: String, val date: String, val meal: String) : MfpRoute
     @Serializable data class DiaryNutrients(val memberId: String, val date: String) : MfpRoute
 
+    /** "Alterar registro" of one diary entry (RF-ALI-DIARIO-008; prototype Diario `editar`). */
+    @Serializable data class DiaryEntryEdit(val memberId: String, val date: String, val entryId: String) : MfpRoute
+
     /** Meta nutricional de um membro: ver, editar e histórico. */
     @Serializable data class MacroTargets(val memberId: String) : MfpRoute
     @Serializable data class MacroTargetsEdit(val memberId: String) : MfpRoute

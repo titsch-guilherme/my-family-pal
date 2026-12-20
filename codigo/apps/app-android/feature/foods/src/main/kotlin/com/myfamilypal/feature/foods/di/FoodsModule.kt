@@ -14,6 +14,7 @@ import com.myfamilypal.feature.foods.domain.FoodsClock
 import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AddFoodRoute
 import com.myfamilypal.feature.foods.adapters.inbound.MealDetailRoute
+import com.myfamilypal.feature.foods.adapters.inbound.EditEntryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.NutrientsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsEditRoute
@@ -58,6 +59,7 @@ object FoodsModule {
         scope.entry<MfpRoute.DiaryAdd> { AddFoodRoute(it.memberId, it.date, it.meal, it.recipeId) }
         scope.entry<MfpRoute.DiaryMeal> { MealDetailRoute(it.memberId, it.date, it.meal) }
         scope.entry<MfpRoute.DiaryNutrients> { NutrientsRoute(it.memberId, it.date) }
+        scope.entry<MfpRoute.DiaryEntryEdit> { EditEntryRoute(it.memberId, it.date, it.entryId) }
         scope.entry<MfpRoute.MacroTargets> { TargetsRoute(it.memberId) }
         scope.entry<MfpRoute.MacroTargetsEdit> { TargetsEditRoute(it.memberId) }
         scope.entry<MfpRoute.MacroTargetsHistory> { TargetsHistoryRoute(it.memberId) }

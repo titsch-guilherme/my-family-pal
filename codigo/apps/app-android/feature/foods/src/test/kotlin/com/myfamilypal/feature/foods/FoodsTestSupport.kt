@@ -35,6 +35,7 @@ import com.myfamilypal.feature.foods.adapters.inbound.FoodsRoute
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
+import com.myfamilypal.feature.foods.adapters.inbound.EditEntryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AddFoodRoute
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsEditRoute
@@ -151,6 +152,10 @@ class FoodsScreens(
     fun diary(member: String? = null, date: String? = null) = DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { DiaryRoute(member, date, vm) } }
     fun meal(meal: String, member: String = "guilherme", date: String = "2026-12-12") =
         DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { MealDetailRoute(member, date, meal, vm) } }
+    /** Follows the last "Alterar registro" the diary opened (MfpRoute.DiaryEntryEdit). */
+    fun edit() = (world.navigator.routes.last() as com.myfamilypal.core.navigation.MfpRoute.DiaryEntryEdit).let { r ->
+        DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { EditEntryRoute(r.memberId, r.date, r.entryId, vm) } }
+    }
     fun nutrients(member: String = "guilherme", date: String = "2026-12-12") =
         DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { NutrientsRoute(member, date, vm) } }
     private fun targetsVm() = TargetsViewModel(world.diary, world.useCases, world.changes)
@@ -176,6 +181,13 @@ class FoodsScreens(
     fun type(label: String, text: String) {
         compose.onAllNodes(hasContentDescription(label, substring = true) and hasSetTextAction())[0].performTextReplacement(text)
         idle(400)
+    }
+
+    /** Back to the top of the screen's scroll, as the prototype states draw it after a tap further down. */
+    fun top() {
+        compose.onAllNodes(androidx.compose.ui.test.hasScrollToIndexAction() or androidx.compose.ui.test.hasScrollAction())[0]
+            .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) { it(0f, -100_000f) }
+        idle()
     }
 
     /** Runs what is due on the main looper, moving the clock [ms] forward (debounce, reloads). */

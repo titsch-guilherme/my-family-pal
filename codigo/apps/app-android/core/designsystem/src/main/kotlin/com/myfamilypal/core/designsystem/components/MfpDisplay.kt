@@ -279,6 +279,12 @@ fun MfpIconButton(
 
 // ---------------------------------------------------------------------------------------------- ListItem
 
+/** `mfp-list`: list items one under the other, 8 dp apart (`--mfp-space-2`), as the sheets of the prototypes draw them. */
+@Composable
+fun MfpList(modifier: Modifier = Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+}
+
 /**
  * Uma linha de lista: um único alvo clicável (ações secundárias ficam no detalhe). Em cartão (padrão) cada linha é um
  * cartão `bg-surface` com borda; `divided = true` é a linha dentro de um [MfpDividedList]. `compact` reduz a 48 dp e

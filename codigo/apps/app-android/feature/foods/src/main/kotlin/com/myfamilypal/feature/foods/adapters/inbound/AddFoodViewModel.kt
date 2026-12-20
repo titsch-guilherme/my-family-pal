@@ -138,6 +138,10 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
 
     /** The food of "Quanto?", for its measures and allergens. */
     val detailFood: StateFlow<FoodDetail?> = _detailFood.asStateFlow()
+    private val _logs = MutableStateFlow(0)
+
+    /** Counts the registrations, so "Quanto?" and "Calorias rápidas" close after one. */
+    val logs: StateFlow<Int> = _logs.asStateFlow()
     private val _opening = MutableStateFlow<Chosen?>(null)
 
     /** "Quanto?" to open on arrival: the recipe of "Registrar no diário" with 1 serving (RF-ALI-RECEITA-002). */
@@ -309,10 +313,10 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         run({ diary.gateway.setFavoriteItem(s.context.familyId, s.memberId, c.kind, c.id, favorite) }) { refreshQuick() }
     }
 
-    /** CMD-LogFood with the items; back to the diary, which says what was logged. */
+    /** CMD-LogFood with the items; the snackbar says what was logged. */
     fun log(items: List<Chosen>, quickName: String? = null) {
         val s = current() ?: return
-        run({ diary.log(s.context, s.memberId, s.date, s.meal, items.map { it.toLogItem() }) }) { done(s, items.size, items.singleOrNull()?.name ?: quickName) }
+        run({ diary.log(s.context, s.memberId, s.date, s.meal, items.map { it.toLogItem() }) }) { done(s, items.size, items.singleOrNull()?.name ?: quickName, items) }
     }
 
     /** RF-ALI-DIARIO-007: quick calories (description optional). */
@@ -321,8 +325,16 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         run({ diary.log(s.context, s.memberId, s.date, s.meal, listOf(item)) }) { done(s, 1, item.name ?: defaultName) }
     }
 
-    private fun done(s: State, count: Int, name: String?) {
-        changes.changed(FoodsNotice.Logged(count, name, s.meal))
-        emit(FoodsEffect.Back)
+    /**
+     * The person stays here to add more (prototype AdicionarAlimento `registrado`, as the web): the logged items leave the
+     * chosen ones, the day's summary counts them and the snackbar's "Ver diário" goes back.
+     */
+    private fun done(s: State, count: Int, name: String?, logged: List<Chosen> = emptyList()) {
+        changes.changed()
+        _logs.value++
+        update { it.copy(chosen = it.chosen.filterNot { c -> logged.any { l -> l.key == c.key } }, tab = Tab.Recent, text = "", search = null) }
+        viewModelScope.launch { (diary.day(s.context, s.memberId, s.date) as? MfpResult.Success)?.value?.let { d -> update { it.copy(diary = d) } } }
+        refreshQuick()
+        emit(FoodsEffect.Logged(FoodsNotice.Logged(count, name, s.meal)))
     }
 }

@@ -22,7 +22,7 @@ class RfAliDiario003Test : FoodsScreenTest() {
         assertEquals(Meal.Breakfast, entry.meal)
         assertEquals(2.0, entry.quantity)
         assertEquals("medida-fatia", entry.measureId)
-        assertEquals(1, s.world.navigator.backs)
+        assertEquals(0, s.world.navigator.backs)
     }
 
     @Test

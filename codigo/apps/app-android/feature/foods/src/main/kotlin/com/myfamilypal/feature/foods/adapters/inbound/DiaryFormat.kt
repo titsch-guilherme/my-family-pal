@@ -70,6 +70,8 @@ internal object DiaryFormat {
 
     /** Plural of a measure name in pt-BR or en-US ("fatia" → "fatias", "porção" → "porções"); compound names stay. */
     private fun plural(name: String): String = when {
+        // "colher de sopa" → "colheres de sopa" (prototype AdicionarAlimento: "3 colheres de sopa · 30 g").
+        name.contains(" de ") && pt() -> plural(name.substringBefore(' ')) + " " + name.substringAfter(' ')
         name.contains(' ') -> name
         !pt() -> if (name.endsWith("s")) name else "${name}s"
         name.endsWith("ão") -> name.removeSuffix("ão") + "ões"
@@ -82,7 +84,9 @@ internal object DiaryFormat {
     /** Name of the measure of an entry: the custom name, a kind ("fatia") or a universal one ("g", "xícara"). */
     fun measureLabel(res: Resources, measureName: String?, quantity: Double?): String {
         if (measureName.isNullOrEmpty()) return ""
-        val many = quantity != null && quantity != 1.0
+        // The language decides where the plural starts: 2 in pt-BR ("1,25 porção", RF-ALI-DIARIO-006 C01; DIV-215),
+        // anything but 1 in en-US ("1.5 servings"), as the web's Intl.PluralRules.
+        val many = quantity != null && android.icu.text.PluralRules.forLocale(locale()).select(quantity) != "one"
         if (measureName == "serving") return if (many) FoodsFormat.lower(res.getString(R.string.nutrition_servings)) else res.getString(R.string.nutrition_serving)
         NutritionNames.measureKinds.firstOrNull { it.id == measureName }?.let { kind ->
             val name = FoodsFormat.lower(kind.name(locale()))

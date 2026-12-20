@@ -110,7 +110,7 @@ private fun TargetsSplit(t: Targets) {
 @Composable
 private fun BigKcal(value: Double) {
     Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(DiaryFormat.kcal(value), color = MfpTheme.colors.textPrimary, fontSize = 34.sp, fontWeight = FontWeight.Bold, lineHeight = 38.sp)
+        BigNumber(DiaryFormat.kcal(value))
         Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
     }
 }

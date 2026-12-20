@@ -72,6 +72,9 @@ sealed interface FoodsEffect {
 
     /** A Snackbar with "Desfazer" (RF-ALI-DIARIO-006, -008). */
     data class Undoable(val notice: FoodsNotice, val undo: () -> Unit) : FoodsEffect
+
+    /** What was logged, with "Ver diário", which goes back to the diary (prototype AdicionarAlimento `registrado`). */
+    data class Logged(val notice: FoodsNotice) : FoodsEffect
 }
 
 /** A refused command: the problem+json `code` (or `network`) and what the refusal names. */

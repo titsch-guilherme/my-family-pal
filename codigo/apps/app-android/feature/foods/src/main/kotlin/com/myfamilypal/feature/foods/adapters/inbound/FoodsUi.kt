@@ -43,6 +43,7 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpField
+import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpSectionNav
 import com.myfamilypal.core.designsystem.components.MfpSheet
@@ -107,15 +108,18 @@ internal fun FoodsFrame(
     overline: String? = null,
     back: Boolean = true,
     onBack: (() -> Unit)? = null,
-    large: Boolean = false,
+    // Every Alimentação prototype draws mfp-top-bar--large: h1 28 sp, wrapping.
+    large: Boolean = true,
     actions: (@Composable () -> Unit)? = null,
     dock: (@Composable () -> Unit)? = null,
     fab: (@Composable () -> Unit)? = null,
     gap: Dp = 16.dp,
     maxWidth: Dp = 720.dp,
+    scroll: androidx.compose.foundation.ScrollState? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
+    val scrollState = scroll ?: rememberDestinationScrollState()
     Scaffold(
         modifier = modifier,
         containerColor = MfpTheme.colors.bgApp,
@@ -136,7 +140,7 @@ internal fun FoodsFrame(
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
             val margin = if (mfpCompactWindow()) 16.dp else 24.dp
             Column(
-                Modifier.fillMaxSize().verticalScroll(rememberDestinationScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = if (fab != null) 96.dp else 24.dp),
+                Modifier.fillMaxSize().verticalScroll(scrollState).padding(start = margin, end = margin, top = 8.dp, bottom = if (fab != null) 96.dp else 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Column(Modifier.widthIn(max = maxWidth).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap), content = content)
@@ -198,6 +202,17 @@ internal fun Modifier.chipRows(): Modifier = layout { measurable, constraints ->
 }
 
 /** Small note under a block ("Fonte: catálogo base…"): 13 sp, secondary. */
+/** The big number of a panel (prototypes' `sx-big`: 600 34/1.1 display, tabular figures). */
+@Composable
+internal fun BigNumber(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text,
+        modifier,
+        color = MfpTheme.colors.textPrimary,
+        style = androidx.compose.material3.MaterialTheme.typography.displayLarge.copy(fontSize = 34.sp, lineHeight = 37.sp, fontFeatureSettings = "tnum"),
+    )
+}
+
 @Composable
 internal fun Note(text: String, modifier: Modifier = Modifier) {
     Text(text, modifier.fillMaxWidth(), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)
@@ -225,6 +240,10 @@ internal fun CollectEffects(effects: Flow<FoodsEffect>, snackbar: SnackbarHostSt
                 is FoodsEffect.Undoable -> launch {
                     val result = snackbar.showSnackbar(MfpSnackbarVisuals(noticeText(context, effect.notice), actionLabel = context.getString(R.string.nutrition_undo)))
                     if (result == SnackbarResult.ActionPerformed) effect.undo()
+                }
+                is FoodsEffect.Logged -> launch {
+                    val result = snackbar.showSnackbar(MfpSnackbarVisuals(noticeText(context, effect.notice), actionLabel = context.getString(R.string.add_food_view_diary)))
+                    if (result == SnackbarResult.ActionPerformed) navigator.back()
                 }
             }
         }
@@ -292,12 +311,14 @@ internal fun PickerField(label: String, value: String, options: List<Pair<String
     }
     if (open) {
         MfpSheet(onDismiss = { open = false }, title = label, closeLabel = stringResource(R.string.common_close)) {
-            options.forEach { (id, name) ->
-                MfpListItem(title = name.ifEmpty { "—" }, selected = id == value, onClick = {
-                    choosing()
-                    onPick(id)
-                    open = false
-                })
+            MfpList {
+                options.forEach { (id, name) ->
+                    MfpListItem(title = name.ifEmpty { "—" }, selected = id == value, onClick = {
+                        choosing()
+                        onPick(id)
+                        open = false
+                    })
+                }
             }
         }
     }

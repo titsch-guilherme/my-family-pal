@@ -101,6 +101,9 @@ object MfpGlyphs {
     val Lock: ImageVector by lazy { mfpStrokeIcon("Lock", "M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 11V8a4 4 0 0 1 8 0v3") }
     /** Triangle alert: reinforced confirmations (Dialog icon) and Field error. */
     val Warning: ImageVector by lazy { mfpStrokeIcon("Warning", "M12 3 2 21h20zM12 10v5M12 18v.5") }
+
+    /** The rounded triangle of `mfp-banner--warning` in the prototypes. */
+    val WarningRound: ImageVector by lazy { mfpStrokeIcon("WarningRound", "M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z") }
     /** Leave (arrow out of a door): switch family. */
     val Leave: ImageVector by lazy { mfpStrokeIcon("Leave", "M10 17l5-5-5-5M15 12H3M21 3v18") }
     /** Shield (dependent privacy). */

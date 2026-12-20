@@ -1,5 +1,10 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
+import androidx.activity.compose.BackHandler
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.runtime.LaunchedEffect
+import com.myfamilypal.core.navigation.LocalMfpNavigator
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,6 +14,11 @@ import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.ui.Alignment
+import com.myfamilypal.core.designsystem.components.MfpActionDock
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,18 +54,64 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
 
-// Sheets of the diary: "Alterar registro" (RF-ALI-DIARIO-008), "Copiar de outro dia" (RF-ALI-DIARIO-010) and the
+// The diary's "Alterar registro" screen (RF-ALI-DIARIO-008), "Copiar de outro dia" (RF-ALI-DIARIO-010) and the
 // calendar of RF-ALI-DIARIO-002 C02 (the platform date picker, DEC-107).
 
 private fun scale(m: Macros, k: Double) = Macros(m.kcal * k, m.proteinG * k, m.carbsG * k, m.fatG * k)
 
-/** "Alterar registro": quantity, measure and meal, with the calories recomputed while typing. */
+/** "Alterar registro" of one entry (RF-ALI-DIARIO-008 C01, C02): its own route, without the tab bar (prototype Diario `editar`). */
 @Composable
-internal fun EditEntrySheet(
+fun EditEntryRoute(memberId: String, date: String, entryId: String, viewModel: DiaryViewModel = hiltViewModel()) {
+    LaunchedEffect(memberId, date) { viewModel.load(memberId, date) }
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val busy by viewModel.busy.collectAsStateWithLifecycle()
+    val error by viewModel.error.collectAsStateWithLifecycle()
+    val editFood by viewModel.editFood.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    CollectEffects(viewModel.effects, snackbar)
+    val navigator = LocalMfpNavigator.current
+    val day = (state as? Load.Ready)?.value
+    val entry = ((day?.diary as? Load.Ready)?.value)?.entries?.firstOrNull { it.entryId == entryId }
+    LaunchedEffect(entry?.entryId) { if (entry != null) viewModel.startEdit(entry) }
+    // While the change is sent, going back keeps the screen (RF-APP-TELA-002 C05).
+    BackHandler(enabled = busy) {}
+    val close = {
+        if (!busy) {
+            viewModel.clearError()
+            navigator.back()
+        }
+    }
+    if (day == null || entry == null) {
+        FoodsFrame(title = stringResource(R.string.diary_edit_entry), overline = stringResource(R.string.nav_nutrition), snackbar = snackbar, onBack = close) {
+            if (state is Load.Failed || day?.diary is Load.Failed) FoodsLoadError(viewModel::retry) else FoodsLoading()
+        }
+        return
+    }
+    val who = if (entry.recordedBy == day.context.memberId) stringResource(R.string.diary_you_lower) else day.context.memberNames[entry.recordedBy] ?: entry.recordedBy
+    EditEntryScreen(
+        entry,
+        stringResource(R.string.diary_entry_logged_by, DiaryFormat.mealName(LocalContext.current.resources, entry.meal), who, DiaryFormat.timeOf(entry.recordedAt)),
+        editFood,
+        busy,
+        error,
+        snackbar,
+        onSave = { e, meal, measure, quantity, _ -> viewModel.saveEdit(e, meal, measure, quantity) { navigator.back() } },
+        onClose = close,
+    )
+}
+
+/**
+ * "Alterar registro" (prototype Diario `editar`, the web's EditEntryPage): a screen of its own with the entry's panel —
+ * quantity and measure side by side, the meal, and the calories recomputed while typing — and "Salvar" in the dock.
+ */
+@Composable
+internal fun EditEntryScreen(
     entry: DiaryEntry,
+    meta: String,
     food: FoodDetail?,
     busy: Boolean,
     error: ActionError?,
+    snackbar: SnackbarHostState,
     onSave: (DiaryEntry, Meal, String?, Double?, () -> Unit) -> Unit,
     onClose: () -> Unit,
 ) {
@@ -73,52 +129,70 @@ internal fun EditEntrySheet(
         foodOfEntry != null && measure != null -> scale(foodOfEntry.per100, measure.baseAmount * q / 100)
         else -> scale(entry.values, q / (entry.quantity ?: 1.0))
     }
-    MfpSheet(onDismiss = onClose, title = entry.name, closeLabel = stringResource(R.string.common_close), busy = busy, actions = {
-        MfpButton(
-            stringResource(R.string.common_save),
-            { onSave(entry, meal, measureId.ifEmpty { null }, if (hasQuantity) q else null, onClose) },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = !hasQuantity || q != null,
-            busy = busy,
-        )
-    }) {
-        if (hasQuantity) {
-            MfpField(
-                label = stringResource(R.string.diary_quantity),
-                value = quantity,
-                onValueChange = { quantity = it },
-                kind = MfpFieldKind.Decimal,
-                error = if (q == null) stringResource(R.string.add_food_quantity_invalid) else null,
+    FoodsFrame(
+        title = stringResource(R.string.diary_edit_entry),
+        overline = stringResource(R.string.nav_nutrition),
+        snackbar = snackbar,
+        onBack = onClose,
+        dock = {
+            MfpActionDock {
+                MfpButton(
+                    stringResource(R.string.common_save),
+                    { onSave(entry, meal, measureId.ifEmpty { null }, if (hasQuantity) q else null, onClose) },
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !hasQuantity || q != null,
+                    busy = busy,
+                )
+            }
+        },
+    ) {
+        if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+        Panel {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                PanelHeading(entry.name)
+                Note(meta)
+            }
+            if (hasQuantity) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    MfpField(
+                        label = stringResource(R.string.diary_quantity),
+                        value = quantity,
+                        onValueChange = { quantity = it },
+                        kind = MfpFieldKind.Decimal,
+                        error = if (q == null) stringResource(R.string.add_food_quantity_invalid) else null,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (measures.isNotEmpty()) {
+                        PickerField(
+                            label = stringResource(R.string.nutrition_measure),
+                            value = measureId,
+                            options = measures.map { it.measureId to DiaryFormat.measureOption(res, it, foodOfEntry!!.liquid) },
+                            onPick = { measureId = it },
+                            modifier = Modifier.weight(1.6f),
+                        )
+                    }
+                }
+            }
+            PickerField(
+                label = stringResource(R.string.nutrition_meal),
+                value = meal.wire,
+                options = Meal.entries.map { it.wire to DiaryFormat.mealName(res, it) },
+                onPick = { Meal.of(it)?.let { m -> meal = m } },
             )
-            if (measures.isNotEmpty()) {
-                PickerField(
-                    label = stringResource(R.string.nutrition_measure),
-                    value = measureId,
-                    options = measures.map { it.measureId to DiaryFormat.measureOption(res, it, foodOfEntry!!.liquid) },
-                    onPick = { measureId = it },
+            Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    BigNumber(DiaryFormat.kcal(values.kcal))
+                    Text("kcal", Modifier.padding(bottom = 4.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp)
+                }
+                Note(
+                    listOf(
+                        res.getString(R.string.foods_carbs_short, FoodsFormat.grams(values.carbsG)),
+                        res.getString(R.string.foods_protein_short, FoodsFormat.grams(values.proteinG)),
+                        res.getString(R.string.foods_fat_short, FoodsFormat.grams(values.fatG)),
+                    ).joinToString(" · "),
                 )
             }
         }
-        PickerField(
-            label = stringResource(R.string.nutrition_meal),
-            value = meal.wire,
-            options = Meal.entries.map { it.wire to DiaryFormat.mealName(res, it) },
-            onPick = { Meal.of(it)?.let { m -> meal = m } },
-        )
-        Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }) {
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(DiaryFormat.kcal(values.kcal), color = MfpTheme.colors.textPrimary, fontSize = 32.sp, fontWeight = FontWeight.Bold)
-                Text("kcal", color = MfpTheme.colors.textSecondary, fontSize = 15.sp, modifier = Modifier.semantics { })
-            }
-            Note(
-                listOf(
-                    res.getString(R.string.foods_carbs_short, FoodsFormat.grams(values.carbsG)),
-                    res.getString(R.string.foods_protein_short, FoodsFormat.grams(values.proteinG)),
-                    res.getString(R.string.foods_fat_short, FoodsFormat.grams(values.fatG)),
-                ).joinToString(" · "),
-            )
-        }
-        if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
     }
 }
 

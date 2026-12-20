@@ -263,8 +263,8 @@ internal fun CaloriePanel(food: FoodDetail, measure: Measure?) {
     Panel(Modifier.semantics { contentDescription = caloriesLabel }) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(FoodsFormat.num(values.kcal, 0), color = MfpTheme.colors.textPrimary, fontSize = 34.sp, fontWeight = FontWeight.Bold, lineHeight = 38.sp)
-                Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                BigNumber(FoodsFormat.num(values.kcal, 0))
+                Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
             }
             Text(line, color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
         }

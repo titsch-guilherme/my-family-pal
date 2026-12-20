@@ -54,6 +54,7 @@ import com.myfamilypal.core.designsystem.components.MfpFoodMacro
 import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpIconButtonStyle
+import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpMacroSplit
@@ -110,12 +111,30 @@ internal fun AddFoodScreen(
     var createOpen by remember { mutableStateOf(false) }
     var quickOpen by remember { mutableStateOf(false) }
     var discardOpen by remember { mutableStateOf(false) }
+    val logs by vm.logs.collectAsStateWithLifecycle()
+    val scroll = com.myfamilypal.core.navigation.rememberDestinationScrollState()
+    LaunchedEffect(logs) {
+        if (logs > 0) {
+            detail = null
+            quickOpen = false
+            // Back to the top, where the day's summary already counts what was just logged (as the web).
+            scroll.scrollTo(0)
+        }
+    }
     val chosenCount = s?.chosen?.size ?: 0
     val scan = s?.scan
     // The reader's states go back to the camera, and the camera back to the search (prototype `leitor`, `digitarCodigo`).
     val scanBack = { if (scan is Scan.Camera) vm.closeScanner() else vm.openScanner() }
     val back = { if (scan != null) scanBack() else if (chosenCount > 0) discardOpen = true else navigator.back() }
     BackHandler(enabled = chosenCount > 0 || scan != null) { back() }
+
+    if (s != null && quickOpen && scan == null) {
+        QuickCaloriesScreen(DiaryFormat.mealName(res, s.meal), busy, error, snackbar, onLog = { vm.logQuick(it, res.getString(R.string.add_food_quick_calories)) }, onClose = {
+            quickOpen = false
+            vm.clearError()
+        })
+        return
+    }
 
     // "Quanto?" of one item is a screen of its own (prototype AdicionarAlimento: detalhe, liquido, receita).
     val open = detail
@@ -158,6 +177,7 @@ internal fun AddFoodScreen(
         overline = if (scan == null && s != null) stringResource(R.string.add_food_overline, DiaryFormat.mealName(res, s.meal)) else null,
         snackbar = snackbar,
         onBack = back,
+        scroll = scroll,
         dock = when {
             scan is Scan.Typing -> ({ MfpActionDock { MfpButton(stringResource(R.string.add_food_search), vm::searchTyped, Modifier.fillMaxWidth(), busy = busy) } })
             scan == null && chosenCount > 0 -> ({
@@ -181,21 +201,17 @@ internal fun AddFoodScreen(
 
     if (createOpen) {
         MfpSheet(onDismiss = { createOpen = false }, title = stringResource(R.string.add_food_create_what), closeLabel = stringResource(R.string.common_close)) {
-            MfpListItem(title = stringResource(R.string.add_food_new_food), meta = stringResource(R.string.add_food_new_food_hint), onClick = {
-                createOpen = false
-                navigator.navigate(MfpRoute.FoodCreate)
-            })
-            MfpListItem(title = stringResource(R.string.add_food_new_recipe), meta = stringResource(R.string.add_food_new_recipe_hint), onClick = {
-                createOpen = false
-                navigator.navigate(MfpRoute.Recipes())
-            })
+            MfpList {
+                MfpListItem(title = stringResource(R.string.add_food_new_food), meta = stringResource(R.string.add_food_new_food_hint), onClick = {
+                    createOpen = false
+                    navigator.navigate(MfpRoute.FoodCreate)
+                })
+                MfpListItem(title = stringResource(R.string.add_food_new_recipe), meta = stringResource(R.string.add_food_new_recipe_hint), onClick = {
+                    createOpen = false
+                    navigator.navigate(MfpRoute.Recipes())
+                })
+            }
         }
-    }
-    if (quickOpen) {
-        QuickCaloriesSheet(busy, error, onLog = { vm.logQuick(it, res.getString(R.string.add_food_quick_calories)) }, onClose = {
-            quickOpen = false
-            vm.clearError()
-        })
     }
     if (discardOpen) {
         MfpDialog(
@@ -509,8 +525,8 @@ private fun HowMuchScreen(
         Panel(Modifier.semantics { contentDescription = caloriesLabel }) {
             Row(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(DiaryFormat.kcal(values.kcal), color = MfpTheme.colors.textPrimary, fontSize = 34.sp, fontWeight = FontWeight.Bold, lineHeight = 38.sp)
-                    Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    BigNumber(DiaryFormat.kcal(values.kcal))
+                    Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 }
                 Text(line, color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
             }
@@ -554,9 +570,12 @@ private fun HowMuchScreen(
     }
 }
 
-/** RF-ALI-DIARIO-007: quick calories, with the macros if known. */
+/**
+ * RF-ALI-DIARIO-007: quick calories, with the macros if known — a screen of its own (prototype AdicionarAlimento
+ * `caloriasRapidas`, the web's QuickCaloriesPage): the meal above the title, the calories first and "Registrar" in the dock.
+ */
 @Composable
-private fun QuickCaloriesSheet(busy: Boolean, error: ActionError?, onLog: (LogItem.Quick) -> Unit, onClose: () -> Unit) {
+private fun QuickCaloriesScreen(mealName: String, busy: Boolean, error: ActionError?, snackbar: SnackbarHostState, onLog: (LogItem.Quick) -> Unit, onClose: () -> Unit) {
     var name by remember { mutableStateOf("") }
     var kcalText by remember { mutableStateOf("") }
     var carbs by remember { mutableStateOf("") }
@@ -570,16 +589,26 @@ private fun QuickCaloriesSheet(busy: Boolean, error: ActionError?, onLog: (LogIt
     val valid = kcalOk && macroOk(carbs) && macroOk(protein) && macroOk(fat) && name.trim().length <= 60
     val optional = stringResource(R.string.nutrition_optional)
     val macroError = stringResource(R.string.add_food_macro_limit)
-    MfpSheet(onDismiss = onClose, title = stringResource(R.string.add_food_quick_calories), closeLabel = stringResource(R.string.common_close), busy = busy, actions = {
-        MfpButton(stringResource(R.string.nutrition_log), {
-            tried = true
-            if (valid) {
-                onLog(LogItem.Quick(Macros(k!!, number(protein) ?: 0.0, number(carbs) ?: 0.0, number(fat) ?: 0.0), name.trim().ifEmpty { null }))
+    // While it is sent, going back keeps the screen (RF-APP-TELA-002 C05).
+    BackHandler { if (!busy) onClose() }
+    FoodsFrame(
+        title = stringResource(R.string.add_food_quick_calories),
+        overline = mealName,
+        snackbar = snackbar,
+        onBack = { if (!busy) onClose() },
+        gap = 12.dp,
+        dock = {
+            MfpActionDock {
+                MfpButton(stringResource(R.string.nutrition_log), {
+                    tried = true
+                    if (valid) {
+                        onLog(LogItem.Quick(Macros(k!!, number(protein) ?: 0.0, number(carbs) ?: 0.0, number(fat) ?: 0.0), name.trim().ifEmpty { null }))
+                    }
+                }, Modifier.fillMaxWidth(), busy = busy)
             }
-        }, Modifier.fillMaxWidth(), busy = busy)
-    }) {
+        },
+    ) {
         Note(stringResource(R.string.add_food_quick_hint))
-        MfpField(label = stringResource(R.string.add_food_description), value = name, onValueChange = { name = it }, optionalLabel = optional, help = stringResource(R.string.add_food_description_hint), maxLength = 60)
         MfpField(
             label = stringResource(R.string.nutrition_calories),
             value = kcalText,
@@ -588,6 +617,7 @@ private fun QuickCaloriesSheet(busy: Boolean, error: ActionError?, onLog: (LogIt
             unit = "kcal",
             error = if (tried && !kcalOk) stringResource(R.string.add_food_quick_limit) else null,
         )
+        MfpField(label = stringResource(R.string.add_food_description), value = name, onValueChange = { name = it }, optionalLabel = optional, help = stringResource(R.string.add_food_description_hint), maxLength = 60)
         MfpField(label = stringResource(R.string.nutrition_carbs), value = carbs, onValueChange = { carbs = it }, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(carbs)) macroError else null)
         MfpField(label = stringResource(R.string.nutrition_protein), value = protein, onValueChange = { protein = it }, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(protein)) macroError else null)
         MfpField(label = stringResource(R.string.nutrition_fat), value = fat, onValueChange = { fat = it }, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(fat)) macroError else null)

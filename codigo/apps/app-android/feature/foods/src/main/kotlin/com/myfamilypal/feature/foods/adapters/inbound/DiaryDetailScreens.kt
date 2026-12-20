@@ -135,7 +135,7 @@ private fun MealDetail(day: DiaryViewModel.Day, diary: FoodDiary, meal: Meal) {
         Note(totalLabel)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(DiaryFormat.kcal(sum.kcal), color = MfpTheme.colors.textPrimary, fontSize = 34.sp, fontWeight = FontWeight.Bold, lineHeight = 38.sp)
+                BigNumber(DiaryFormat.kcal(sum.kcal))
                 Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             }
             summary?.status?.let {

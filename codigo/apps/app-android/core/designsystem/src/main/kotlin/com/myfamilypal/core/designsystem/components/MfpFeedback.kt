@@ -111,7 +111,9 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 
 private fun toneIcon(tone: MfpTone): ImageVector = when (tone) {
     MfpTone.Success -> MfpGlyphs.CheckCircle
-    MfpTone.Warning, MfpTone.Danger -> MfpIcons.Alert
+    // mfp-banner--warning draws the rounded triangle; danger keeps the circle.
+    MfpTone.Warning -> MfpGlyphs.WarningRound
+    MfpTone.Danger -> MfpIcons.Alert
     MfpTone.Info, MfpTone.Neutral -> MfpGlyphs.Info
 }
 

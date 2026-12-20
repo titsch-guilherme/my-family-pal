@@ -68,10 +68,12 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 diary()
                 click("Requeijão")
             },
-            diario("RF-ALI-DIARIO-008", "diario-editar") {
+            diario("RF-ALI-DIARIO-008", "diario-editar", abas = false) {
                 diary()
                 click("Requeijão")
                 click("Alterar quantidade, medida ou refeição")
+                edit()
+                type("Quantidade", "2")
             },
             diario("RF-ALI-DIARIO-008", "diario-removido") {
                 diary()
@@ -81,6 +83,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             diario("RF-ALI-DIARIO-006", "diario-comi-planejado") {
                 diary()
                 click("Comi o planejado")
+                top()
             },
             diario("RF-ALI-DIARIO-010", "diario-copiar-refeicao") {
                 diary()
@@ -90,6 +93,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 diary()
                 clickAt("Copiar de outro dia", 0)
                 click("Ontem · Café da manhã", substring = true)
+                top()
             },
             diario("RF-ALI-DIARIO-002", "diario-ontem") { diary(date = "2026-12-11") },
             diario("RF-ALI-DIARIO-002", "diario-futuro") { diary(date = "2026-12-13") },
@@ -122,11 +126,9 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 escolherDois()
                 tap("Voltar")
             },
-            diario("RF-ALI-DIARIO-017", "adicionar-alimento-registrado") {
-                add(meal = "afternoon_snack")
-                click("Maçã")
-                clickLast("Registrar")
-                diary()
+            adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-registrado") {
+                escolherDois()
+                clickLast("Registrar 2 itens")
             },
             adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-cadastrar") {
                 add(meal = "afternoon_snack")
@@ -164,6 +166,8 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             adicionar("RF-ALI-DIARIO-007", "adicionar-alimento-calorias-rapidas") {
                 add(meal = "afternoon_snack")
                 click("Calorias rápidas")
+                type("Calorias", "300")
+                type("Descrição", "Festa na escola")
             },
             // ------------------------------------------------------------------ Meta nutricional
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-ver") { targets() },
