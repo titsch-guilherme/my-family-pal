@@ -211,6 +211,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0080](0080-logo-sem-a-letra-e-por-tema.md) | Logo sem a letra, recorte da arte da marca, com versão clara, escura e de uma cor (FB-MAR-01, FB-MAR-02) | proposto |
 | [ADR-0081](0081-portoes-por-capacidade.md) | Portões de código e de qualidade por capacidade; a auditoria de requisito continua por módulo. Complementa a ADR-0077 | aprovado |
 | [ADR-0082](0082-idioma-e-unidades-nas-preferencias-do-membro.md) | Idioma e unidades nas preferências do membro (campos `language` e `units`), idioma por plataforma e conversão só nos apps. Complementa o ADR-0070 | proposto |
+| [ADR-0083](0083-rastreabilidade-por-hash-e-suspect-links.md) | Rastreabilidade por hash: link guarda o hash da seção validada (`rastreabilidade.lock` gerado), suspect links com propagação direta bloqueando, cabeçalho SPDX e `Derives-From` no código, trailers e commits assinados, âncora externa opcional | proposto |
 
 ## Relações importantes entre ADRs
 

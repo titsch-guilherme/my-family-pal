@@ -1,0 +1,10 @@
+{
+  "capacidades": [
+    "01-requisitos-funcionais/06-landing-page/capacidades/pagina-nao-encontrada"
+  ],
+  "codigo": [
+    "codigo/apps/landing-page/src/modules/marketing",
+    "codigo/apps/landing-page/tests"
+  ],
+  "parcial": true
+}

@@ -1,0 +1,79 @@
+{
+  "links": {
+    "RN-LND-INEXISTENTE-001 -> RF-LND-INEXISTENTE-001": {
+      "commit": "56c70ac60abe",
+      "em": "2026-12-20",
+      "hash": "19d104f1911a1f3d",
+      "validado_por": "Guilherme (linha de base)"
+    },
+    "RN-LND-INEXISTENTE-002 -> RF-LND-INEXISTENTE-001": {
+      "commit": "56c70ac60abe",
+      "em": "2026-12-20",
+      "hash": "19d104f1911a1f3d",
+      "validado_por": "Guilherme (linha de base)"
+    },
+    "RN-LND-INEXISTENTE-003 -> RF-LND-INEXISTENTE-002": {
+      "commit": "56c70ac60abe",
+      "em": "2026-12-20",
+      "hash": "ac0ec2790a57c400",
+      "validado_por": "Guilherme (linha de base)"
+    },
+    "TELA:Landing404 -> RF-LND-INEXISTENTE-001": {
+      "commit": "56c70ac60abe",
+      "em": "2026-12-20",
+      "hash": "19d104f1911a1f3d",
+      "validado_por": "Guilherme (linha de base)"
+    },
+    "codigo/apps/landing-page/src/modules/marketing/adapters/inbound/ui/NotFoundPage.tsx -> RF-LND-INEXISTENTE-001": {
+      "commit": "56c70ac60abe",
+      "em": "2026-12-20",
+      "hash": "19d104f1911a1f3d",
+      "validado_por": "Guilherme (linha de base)"
+    },
+    "codigo/apps/landing-page/src/modules/marketing/adapters/inbound/ui/NotFoundPage.tsx -> RN-LND-INEXISTENTE-001": {
+      "commit": "56c70ac60abe",
+      "em": "2026-12-20",
+      "hash": "863ca5963e9b7228",
+      "validado_por": "Guilherme (linha de base)"
+    },
+    "codigo/apps/landing-page/src/modules/marketing/adapters/inbound/ui/NotFoundPage.tsx -> RN-LND-INEXISTENTE-002": {
+      "commit": "56c70ac60abe",
+      "em": "2026-12-20",
+      "hash": "759e373dc02ab455",
+      "validado_por": "Guilherme (linha de base)"
+    },
+    "codigo/apps/landing-page/src/modules/marketing/domain/not-found.ts -> RF-LND-INEXISTENTE-001": {
+      "commit": "56c70ac60abe",
+      "em": "2026-12-20",
+      "hash": "19d104f1911a1f3d",
+      "validado_por": "Guilherme (linha de base)"
+    },
+    "codigo/apps/landing-page/src/modules/marketing/domain/not-found.ts -> RN-LND-INEXISTENTE-001": {
+      "commit": "56c70ac60abe",
+      "em": "2026-12-20",
+      "hash": "863ca5963e9b7228",
+      "validado_por": "Guilherme (linha de base)"
+    },
+    "codigo/apps/landing-page/src/modules/marketing/domain/not-found.ts -> RN-LND-INEXISTENTE-002": {
+      "commit": "56c70ac60abe",
+      "em": "2026-12-20",
+      "hash": "759e373dc02ab455",
+      "validado_por": "Guilherme (linha de base)"
+    },
+    "codigo/apps/landing-page/tests/rf-lnd-inexistente.test.tsx -> RF-LND-INEXISTENTE-001": {
+      "commit": "56c70ac60abe",
+      "em": "2026-12-20",
+      "hash": "19d104f1911a1f3d",
+      "validado_por": "Guilherme (linha de base)"
+    },
+    "codigo/apps/landing-page/tests/rf-lnd-inexistente.test.tsx -> RF-LND-INEXISTENTE-002": {
+      "commit": "56c70ac60abe",
+      "em": "2026-12-20",
+      "hash": "ac0ec2790a57c400",
+      "validado_por": "Guilherme (linha de base)"
+    }
+  },
+  "normalizacao": 5,
+  "raiz": "990c3e9a551e5ba81e14f435d0fb580a09906eda32a28d779fd4bf0777333ba3",
+  "versao": 1
+}

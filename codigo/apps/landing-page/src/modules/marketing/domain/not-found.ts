@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Guilherme Titschkoski
+// SPDX-License-Identifier: LicenseRef-MFP-Proprietary
+// Derives-From: RF-LND-INEXISTENTE-001, RN-LND-INEXISTENTE-001, RN-LND-INEXISTENTE-002
+
 // 404 (RF-LND-INEXISTENTE-001): own page, in the language of the address prefix, never indexed.
 
 import type { Localized } from './locale.ts';
