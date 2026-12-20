@@ -606,6 +606,23 @@ a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { backg
 .mfp-banner__actions { display: flex; flex-wrap: wrap; gap: var(--mfp-space-2); margin-top: var(--mfp-space-3); }
 .mfp-banner__close { margin: -10px -10px -10px 0; }
 
+/* ---------------------------------------------------------------- BannerStack (vários avisos viram um) */
+
+.mfp-banner-stack { display: flex; flex-direction: column; gap: var(--mfp-space-2); }
+.mfp-banner-stack--expanded { gap: var(--mfp-space-2); }
+.mfp-banner-stack--collapsed { gap: 0; }
+.mfp-banner-stack--collapsed > .mfp-banner { position: relative; z-index: 1; }
+.mfp-banner-stack--collapsed > .mfp-banner ~ .mfp-banner { display: none; }
+.mfp-banner-stack__peek {
+  display: block; height: 6px; margin: 0 var(--mfp-space-3);
+  background: var(--mfp-warning-bg);
+  border: 1px solid color-mix(in srgb, var(--mfp-warning-fg) 28%, transparent); border-top: 0;
+  border-radius: 0 0 var(--mfp-radius-md) var(--mfp-radius-md);
+}
+.mfp-banner-stack__peek + .mfp-banner-stack__peek { margin: 0 var(--mfp-space-6); opacity: .7; }
+.mfp-banner-stack__toggle { align-self: flex-start; margin-top: var(--mfp-space-1); }
+.mfp-banner-stack__toggle svg { width: 18px; height: 18px; }
+
 /* ---------------------------------------------------------------- EmptyState */
 
 .mfp-empty-state {
