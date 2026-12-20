@@ -138,9 +138,17 @@ Registrados para depois, como combinado.
 | ALI-05 | Alimento pela foto do rótulo | `back` | No backlog. Espera o assistente existir. | Nenhuma (backlog) | Retomar quando o assistente existir. | `atender-os-feedbacks-da-alimentacao.md` |
 | MEN-01 | Saúde mental como nova capacidade | `back` | No backlog. Precisa reabrir a SAU-P-13 e responder a PQ-088. | Nenhuma (backlog) | Decisão do Guilherme. | `atender-os-feedbacks-da-alimentacao.md` |
 
+## Item novo fora da rodada (observabilidade)
+
+Pedido do Guilherme em 2026-12-20 (rodada própria O1 a O16, decisão O13 mudada). Não está no `gerar.py`: ao regerar o índice, inclua esta seção em `SECOES`.
+
+| Item | Título | Situação | Onde está | Thread dona | Próximo passo | Arquivos de thread |
+|---|---|---|---|---|---|---|
+| OBS-01 | Crashlytics nos apps | `nao` | Decisão O13 mudada na rodada própria da observabilidade (2026-12-20). Projetos Firebase de dev e prod já existem. Código não começou. | Nenhuma ainda | Setup do Crashlytics no Android e no iOS, usando os projetos Firebase de dev e prod, atrás do `SanitizingTelemetry` (O12) e com o UUID de instalação (O14). | `configurar-o-crashlytics-nos-apps.md` |
+
 ## Cobertura
 
-Arquivos de thread nesta pasta: `adr-0078-saude-e-alimentacao.md`, `ajustar-a-tela-de-treinos.md`, `atender-os-feedbacks-da-alimentacao.md`, `melhorar-base-e-design-system.md`, `redesenhar-inicio-widgets.md`, `relatar-as-correcoes-da-rodada-de-feedbacks.md`, `terminar-a-execucao-de-treino.md`.
+Arquivos de thread nesta pasta: `adr-0078-saude-e-alimentacao.md`, `ajustar-a-tela-de-treinos.md`, `atender-os-feedbacks-da-alimentacao.md`, `configurar-o-crashlytics-nos-apps.md`, `melhorar-base-e-design-system.md`, `redesenhar-inicio-widgets.md`, `relatar-as-correcoes-da-rodada-de-feedbacks.md`, `terminar-a-execucao-de-treino.md`.
 
 Todos os 69 itens são citados por pelo menos um arquivo de thread.
 
