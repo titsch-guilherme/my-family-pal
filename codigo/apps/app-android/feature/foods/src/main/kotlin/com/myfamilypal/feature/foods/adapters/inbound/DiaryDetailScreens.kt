@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -25,8 +26,10 @@ import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
-import com.myfamilypal.core.designsystem.components.MfpFoodItem
-import com.myfamilypal.core.designsystem.components.MfpFoodMacro
+import com.myfamilypal.core.designsystem.components.MfpGlyphs
+import com.myfamilypal.core.designsystem.components.MfpMealLogItem
+import com.myfamilypal.core.designsystem.components.MfpMealLogItems
+import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpMacroSplit
 import com.myfamilypal.core.designsystem.components.MfpMacroSplitRow
@@ -131,25 +134,34 @@ private fun MealDetail(day: DiaryViewModel.Day, diary: FoodDiary, meal: Meal) {
     val split = FoodRules.calorieSplit(sum)
     val sums = sumNutrients(entries)
     val totalLabel = stringResource(R.string.diary_meal_total)
+    val range = summary?.range
     Panel(Modifier.semantics { contentDescription = totalLabel }) {
-        Note(totalLabel)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                BigNumber(DiaryFormat.kcal(sum.kcal))
-                Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-            }
-            summary?.status?.let {
-                val text = stringResource(
-                    when (it) {
-                        MealStatus.Within -> R.string.diary_within_range
-                        MealStatus.Below -> R.string.diary_below_range
-                        MealStatus.Above -> R.string.diary_above_range
-                    },
-                )
-                MfpBadge(text, tone = if (it == MealStatus.Within) MfpTone.Success else MfpTone.Neutral)
+        Note("${DiaryFormat.mealName(res, meal)} · ${DiaryFormat.dayTitle(res, day.date, day.today).first.lowercase(java.util.Locale.getDefault())}")
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            BigNumber(DiaryFormat.kcal(sum.kcal))
+            Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        }
+        val status = summary?.status
+        if (range != null || status != null) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) {
+                    range?.let { Note(stringResource(R.string.diary_recommended_range, DiaryFormat.kcal(it.minKcal), DiaryFormat.kcal(it.maxKcal))) }
+                }
+                status?.let {
+                    val text = stringResource(
+                        when (it) {
+                            MealStatus.Within -> R.string.diary_within_range
+                            MealStatus.Below -> R.string.diary_below_range
+                            MealStatus.Above -> R.string.diary_above_range
+                        },
+                    )
+                    MfpBadge(text, tone = if (it == MealStatus.Within) MfpTone.Success else MfpTone.Neutral)
+                }
             }
         }
-        summary?.range?.let { Note(stringResource(R.string.diary_recommended_range, DiaryFormat.kcal(it.minKcal), DiaryFormat.kcal(it.maxKcal))) }
+        if (range != null && range.maxKcal > 0) {
+            MfpProgressBar(totalLabel, value = sum.kcal.toFloat() / range.maxKcal.toFloat(), showLabel = false)
+        }
     }
     if (split.any) {
         Panel {
@@ -164,29 +176,21 @@ private fun MealDetail(day: DiaryViewModel.Day, diary: FoodDiary, meal: Meal) {
             )
         }
     }
-    GroupHeading(stringResource(R.string.diary_items))
-    entries.forEach { e ->
-        MfpFoodItem(
-            name = e.name,
-            meta = listOf(DiaryFormat.entryMeta(res, e), "${DiaryFormat.kcal(e.values.kcal)} kcal").filter { it.isNotEmpty() }.joinToString(" · "),
-            macros = listOf(
-                MfpFoodMacro(stringResource(R.string.foods_carbs_short, FoodsFormat.num(e.values.carbsG, 0)), MfpMacro.Kind.Carboidrato),
-                MfpFoodMacro(stringResource(R.string.foods_protein_short, FoodsFormat.num(e.values.proteinG, 0)), MfpMacro.Kind.Proteina),
-                MfpFoodMacro(stringResource(R.string.foods_fat_short, FoodsFormat.num(e.values.fatG, 0)), MfpMacro.Kind.Gordura),
-            ),
-        )
+    Panel {
+        PanelHeading(stringResource(R.string.diary_items))
+        MfpMealLogItems(entries.map { e -> MfpMealLogItem(e.entryId, e.name, "${DiaryFormat.kcal(e.values.kcal)} kcal", DiaryFormat.entryMeta(res, e).ifEmpty { null }) })
+    }
+    Panel {
+        PanelHeading(stringResource(R.string.diary_meal_nutrients))
+        MfpNutritionFacts(nutrientRows(sums, sum), note = partialNote(sums))
     }
     if (day.canLog) {
         MfpButton(
             stringResource(R.string.diary_add_to_meal),
             { navigator.navigate(MfpRoute.DiaryAdd(day.memberId, day.date.toString(), meal.wire)) },
-            Modifier.fillMaxWidth(),
-            style = MfpButtonStyle.Outline,
+            style = MfpButtonStyle.Secondary,
+            icon = MfpGlyphs.Add,
         )
-    }
-    Panel {
-        PanelHeading(stringResource(R.string.diary_meal_nutrients))
-        MfpNutritionFacts(nutrientRows(sums, sum), note = partialNote(sums))
     }
 }
 
