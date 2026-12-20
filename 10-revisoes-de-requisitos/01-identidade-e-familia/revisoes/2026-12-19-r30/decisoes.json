@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-19-r30",
+  "gerado_em": "2026-12-19T08:04:01",
+  "exportado_em": "2026-12-19T12:25:57Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Só o RF-IDF-MEMBRO-012: o exemplo do C04 passa de \"44,09 lb\" para \"44,1 lb\", de acordo com a RN-IDF-MEMBRO-019 (até uma casa em lb, DEC-647). Aprovado pelo Guilherme na thread do módulo 03 em 2026-12-19 12:25 UTC (\"Sim, aprovado, pode alterar\"), em resposta à pergunta das 12:25 UTC sobre esse exemplo. O artefato de dados de exemplo fica fora: a mudança dele não é desta branch.",
+  "itens": {
+    "RF:RF-IDF-MEMBRO-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c01cb4a24f9ea60d",
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-012",
+      "titulo": "Unidades de medida do usuário (modos simples e granular)"
+    }
+  }
+}

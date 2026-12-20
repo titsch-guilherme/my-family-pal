@@ -288,3 +288,47 @@ Cenário: Sempre estimado
 | C04 Dependente | sau | and, ios, web | — | and, ios, web |
 | C05 Sempre estimado | sau | and, ios, web | and, ios, web | and, ios, web |
 
+
+### RF-SAU-PROGRESSO-009 — Peso e medidas na unidade do usuário
+
+**Como** membro que usa libras e polegadas, **quero** ver e registrar peso e medidas nessas unidades, **para** acompanhar o corpo como estou acostumado.
+
+- Origem: 1ª rodada de feedbacks (CFG-02, unidades no treino), ADR-0082 §3. Telas: protótipos `Objetivos`, `Progresso` e `AvaliacaoCorporal` (só a unidade do texto muda, DEC-649). Regras: `RN-SAU-PROGRESSO-012`; `RN-SAU-OBJETIVO-002`; `RN-IDF-MEMBRO-018`, `-019`.
+
+```gherkin
+Cenário: Objetivo de peso em libras
+  Dado que o peso corporal na preferência do usuário é lb
+  E o objetivo "Chegar a 78 kg" com último registro 82,4 kg
+  Então o objetivo mostra atual 181,7 lb e alvo 172 lb
+
+Cenário: Registrar peso em libras
+  Dado que o peso corporal na preferência do usuário é lb
+  Quando o usuário registra 180 no objetivo de peso
+  Então o registro aparece como 180 lb
+  E o serviço guarda 81,65 kg
+
+Cenário: Medidas em polegadas
+  Dado que as medidas do corpo na preferência do usuário são in
+  E a cintura registrada com 84 cm
+  Então Medidas mostra a cintura com 33,1 in
+
+Cenário: Gordura, dobras e desempenho não mudam
+  Dado que o usuário usa o sistema Imperial (EUA)
+  Então gordura corporal continua em %, dobras cutâneas em mm e "Corrida 5 km" em min
+
+Cenário: Criar objetivo em libras
+  Dado que o peso corporal na preferência do usuário é lb
+  Quando o usuário cria um objetivo de peso com alvo 170
+  Então o título padrão é "Chegar a 170 lb"
+  E o serviço guarda o alvo como 77,11 kg
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Objetivo de peso em libras | and, ios, web | and, ios, web | — | — | — |
+| C02 Registrar peso em libras | and, ios, web | and, ios, web | — | and, ios, web | a jornada troca a unidade em Preferências e registra um peso |
+| C03 Medidas em polegadas | and, ios, web | and, ios, web | — | — | — |
+| C04 Gordura, dobras e desempenho não mudam | and, ios, web | — | — | — | — |
+| C05 Criar objetivo em libras | and, ios, web | and, ios, web | — | — | — |

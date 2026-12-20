@@ -69,8 +69,8 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
   await test.step('biblioteca: buscar por nome, filtrar por grupo e equipamento', async () => {
     await page.getByRole('link', { name: 'Biblioteca de exercícios' }).click();
     await search(page).fill('remada');
-    await expect(results(page).getByText('Remada curvada com barra')).toBeVisible();
-    await expect(results(page).getByText('Remada unilateral com halter')).toBeVisible();
+    await expect(results(page).getByText('Remada curvada com barra', { exact: true })).toBeVisible();
+    await expect(results(page).getByText('Remada unilateral com halter', { exact: true })).toBeVisible();
     await expect(results(page).getByText('Agachamento livre')).toHaveCount(0);
     // By relevance (RN-SAU-EXERCICIO-004): no name that starts with the word comes after one that only has it further on.
     const names = await results(page).getByRole('listitem').getByRole('link').allTextContents();
@@ -85,7 +85,7 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await expect(equipment.getByRole('button', { name: 'Halteres' })).toHaveAttribute('aria-pressed', 'true');
     await expect(groups.getByRole('button', { name: 'Costas' })).toHaveAttribute('aria-pressed', 'true');
     await expect(results(page).getByText('Pullover com halter', { exact: true })).toBeVisible();
-    await expect(results(page).getByText('Remada curvada com barra')).toHaveCount(0);
+    await expect(results(page).getByText('Remada curvada com barra', { exact: true })).toHaveCount(0);
     await equipment.getByRole('button', { name: 'Halteres' }).click();
     await expect(equipment.getByRole('button', { name: 'Halteres' })).toHaveAttribute('aria-pressed', 'false');
     await groups.getByRole('button', { name: 'Todos' }).click();
@@ -145,7 +145,7 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
     await page.getByRole('link', { name: 'Novo treino' }).click();
     await search(page).fill('supino reto');
-    await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }));
+    await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra', exact: true }));
     await page.getByRole('button', { name: /^Adicionar 1/ }).click();
     await page.getByRole('button', { name: 'Ações de Supino reto com barra' }).click();
     await dialog(page).getByRole('button', { name: 'Remover do dia' }).click();
@@ -160,7 +160,7 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
   await test.step('novo treino: escolher vários na biblioteca, com a busca mudando no meio', async () => {
     await page.getByRole('link', { name: 'Novo treino' }).click();
     await search(page).fill('supino reto');
-    await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }));
+    await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra', exact: true }));
     await search(page).fill('prancha');
     await tick(page.getByRole('checkbox', { name: 'Escolher Prancha', exact: true }));
     await search(page).fill(OWN);

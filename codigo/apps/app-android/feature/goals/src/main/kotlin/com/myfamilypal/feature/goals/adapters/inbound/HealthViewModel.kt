@@ -214,7 +214,7 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
             step = 3,
             type = goal.type,
             initial = formatMeasured(goal.metric, goal.initialValue, locale),
-            target = formatNumber(goal.target, locale),
+            target = formatNumber(goal.metric.toShown(goal.target), locale),
             deadline = goal.deadline,
             title = goal.title,
             titleEdited = true,
@@ -232,7 +232,7 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
     fun saveEdit() {
         val (goalId, form) = _edit.value ?: return
         val goal = ready()?.goal(goalId) ?: return
-        val target = parseDecimal(form.target, locale)
+        val target = parseDecimal(form.target, locale)?.let { goal.metric.toStored(it) }
         val errors = buildMap {
             if (!GoalRules.isValidValue(target)) put("target", HealthErrors.VALUE_NOT_POSITIVE)
             else if (target == goal.initialValue) put("target", HealthErrors.TARGET_EQUALS_INITIAL)

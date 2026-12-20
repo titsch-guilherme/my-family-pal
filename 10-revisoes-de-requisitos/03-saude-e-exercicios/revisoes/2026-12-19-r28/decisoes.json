@@ -1,0 +1,131 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-19-r28",
+  "gerado_em": "2026-12-19T00:51:18",
+  "exportado_em": "2026-12-19T12:20:18Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado por mensagem na thread do projeto em 2026-12-19 12:20 UTC (\"r28 aprovada\"), depois do resumo da rodada enviado às 12:19 UTC. Confirma as DEC-647 a DEC-650, registradas antes como \"a revisar\".",
+  "itens": {
+    "MOD:03-saude-e-exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d14aa6c7825eb8c0",
+      "tipo": "MOD",
+      "id": "MOD-SAU",
+      "titulo": "03-saude-e-exercicios"
+    },
+    "RF:RF-SAU-EXECUCAO-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "923683aba82a0e10",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-013",
+      "titulo": "Carga na unidade do usuário"
+    },
+    "CAP:execucao-de-treino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e39f703f8b843e3b",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXECUCAO",
+      "titulo": "execucao-de-treino"
+    },
+    "RF:RF-SAU-PROGRESSO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "201ec02cd24b5ee3",
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-009",
+      "titulo": "Peso e medidas na unidade do usuário"
+    },
+    "CAP:progresso": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "466e93a34df85e62",
+      "tipo": "CAP",
+      "id": "CAP-SAU-PROGRESSO",
+      "titulo": "progresso"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2d7e00fd05f62295",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "CT:RF-SAU-EXECUCAO-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b60680e84483bfaa",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-013 · casos de teste",
+      "titulo": "Carga na unidade do usuário"
+    },
+    "CT:RF-SAU-PROGRESSO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9aecb4b18744cab8",
+      "tipo": "CT",
+      "id": "RF-SAU-PROGRESSO-009 · casos de teste",
+      "titulo": "Peso e medidas na unidade do usuário"
+    },
+    "TELA:saude-e-exercicios/AvaliacaoCorporal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4de3104e8222ea8f",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/AvaliacaoCorporal",
+      "titulo": "Avaliação corporal"
+    },
+    "TELA:saude-e-exercicios/BibliotecaExercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4c52150e45369014",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/BibliotecaExercicios",
+      "titulo": "Biblioteca de exercícios"
+    },
+    "TELA:saude-e-exercicios/ExecucaoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a5a528c3380a48e6",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ExecucaoTreino",
+      "titulo": "Execução guiada do treino"
+    },
+    "TELA:saude-e-exercicios/Objetivos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3e59e6f383644cc0",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Objetivos",
+      "titulo": "Objetivos"
+    },
+    "TELA:saude-e-exercicios/Progresso": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9f43ec4e93a66890",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Progresso",
+      "titulo": "Progresso e medidas"
+    },
+    "TELA:saude-e-exercicios/ResumoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "caf2074fbc05d718",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ResumoTreino",
+      "titulo": "Resumo do treino concluído"
+    },
+    "TELA:saude-e-exercicios/TreinosPlano": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "02fe75250ee5bac1",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/TreinosPlano",
+      "titulo": "Treinos: plano e dias"
+    }
+  }
+}

@@ -94,4 +94,17 @@ describe('HTTP adapter: reads after a command wait for the version it wrote (ADR
     await gateway.listPendingInvites('F1');
     expect(request.mock.calls[1]?.[0].query?.['minVersion']).toBeUndefined();
   });
+
+  it('[RF-APP-DADOS-006] after accepting an invite, the context of an account registered elsewhere waits for its version instead of a 404', async () => {
+    const { request, gateway } = client([
+      { data: { commandId: 'c1', status: 'completed', result: { familyId: 'F1', memberId: 'M2' }, versions: [{ aggregateId: 'F1', version: 4 }, { aggregateId: 'U2', version: 2 }] } },
+      { error: behind },
+      { data: { userId: 'U2', displayName: 'Bruno', family: { familyId: 'F1' }, guardianOf: [], termsAcceptedVersion: 't', termsAcceptedAt: null, currentTermsVersion: 't' } },
+    ]);
+    expect(await gateway.acceptInvite('token')).toEqual({ familyId: 'F1', memberId: 'M2' });
+    const read = gateway.getMyContext();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(await read).toMatchObject({ userId: 'U2' });
+    expect(request.mock.calls.slice(1).map(([req]) => req.query?.['minVersion'])).toEqual(['2', '2']);
+  });
 });

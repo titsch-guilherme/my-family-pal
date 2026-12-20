@@ -33,7 +33,7 @@ const cycle = async (page) => (await days(page).locator('p').filter({ hasText: /
 /** Picks one exercise of the library into the workout being built and saves it with the name. */
 const buildWorkout = async (page, name, exercise) => {
   await search(page).fill(exercise);
-  await tick(page.getByRole('checkbox', { name: `Escolher ${exercise}` }));
+  await tick(page.getByRole('checkbox', { name: `Escolher ${exercise}`, exact: true }));
   await page.getByRole('button', { name: /^Adicionar 1/ }).click();
   await page.getByRole('textbox', { name: 'Nome do treino' }).fill(name);
   await page.getByRole('button', { name: 'Salvar' }).click();

@@ -7,8 +7,8 @@ rf: RF-IDF-AUTH-011
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: a3b2947a6c3dfbe6
-atualizado: 2026-12-18
+base: 19ed21d6c81ad0d2
+atualizado: 2026-12-19
 ---
 
 # RF-IDF-AUTH-011 · app-ios — Aceitar Termos de Uso e Política de Privacidade no primeiro acesso
@@ -152,7 +152,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Primeiro acesso` | `90ff3141539beddb` |
 | RN | `RN-IDF-AUTH-011` | `48b549b4b25bf456` |
 | Contrato | `codigo/contratos/family/commands/RegisterUserAccount.v1.json` | `4c5bc1a827c8907d` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `743ad7f7ee967f27` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `c674cea51bdbff49` |
 | Tela | `identidade-e-familia/Termos` | `8e122878645c8ee7` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -183,3 +183,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (22df786f→90ef4685) |
 | 2026-12-18 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (90ef4685→743ad7f7) |
+| 2026-12-19 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (743ad7f7→c674cea5) |

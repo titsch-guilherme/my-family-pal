@@ -75,8 +75,15 @@ export function createHttpFamilyGateway(http: HttpClient): FamilyGateway {
     renewInvite: (familyId, memberId) => invite('RenewInvite', { familyId, memberId }),
     createAccountLinkInvite: (familyId, memberId) => invite('CreateAccountLinkInvite', { familyId, memberId }),
     revokeInvite: async (familyId, inviteId) => void (await send('RevokeInvite', { familyId, inviteId })),
-    acceptInvite: (inviteToken, options) =>
-      send<{ familyId: string; memberId: string }>('AcceptInvite', options?.leaveCurrentFamily ? { inviteToken, leaveCurrentFamily: true } : { inviteToken }),
+    async acceptInvite(inviteToken, options) {
+      const accepted = await accept<{ familyId: string; memberId: string }>('AcceptInvite', options?.leaveCurrentFamily ? { inviteToken, leaveCurrentFamily: true } : { inviteToken });
+      // A new account registers through the account module, so this gateway may not know it yet. Its context must still
+      // wait for the version the acceptance wrote, or the first read answers 404 ("no family") while the projection is
+      // behind. The account is the aggregate of the answer that is not a family (the service lists the accounts last).
+      const families = new Set([accepted.result?.familyId]);
+      me ??= [...(accepted.versions ?? [])].reverse().find((v) => !families.has(v.aggregateId))?.aggregateId;
+      return (accepted.result ?? {}) as { familyId: string; memberId: string };
+    },
     async registerUserAccount(termsVersion) {
       me = (await accept('RegisterUserAccount', { termsVersion })).aggregateId ?? me;
     },

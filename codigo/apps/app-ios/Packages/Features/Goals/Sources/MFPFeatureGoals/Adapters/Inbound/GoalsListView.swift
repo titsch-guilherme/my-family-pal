@@ -8,8 +8,8 @@ func flashText(_ e: GoalsFlashEvent) -> String {
     case .goalCreated(let t): T.goalsCreated(t)
     case .goalUpdated: T.commonSave
     case .goalCompleted(let t), .goalArchived(let t), .goalReactivated(let t), .goalDeleted(let t): t
-    case .entryRecorded(_, let unit, let remaining):
-        remaining.map { T.progressRecorded(GFmt.plain($0, unit)) } ?? T.progressRecordedNoGoal
+    case .entryRecorded(let measure, let unit, let remaining):
+        remaining.map { T.progressRecorded(GFmt.plain($0, unit, measure)) } ?? T.progressRecordedNoGoal
     case .entryUpdated: T.progressRecordedNoGoal
     case .entryDeleted: T.progressRecordedNoGoal
     case .assessmentDeleted: T.progressRecordedNoGoal
@@ -123,7 +123,7 @@ public struct GoalsListView: View {
     }
 
     private func reachedDialog(_ g: Goal) -> some View {
-        MfpDialog(T.goalsReachedTitle(GFmt.plain(g.targetValue, g.unit)), actions: [
+        MfpDialog(T.goalsReachedTitle(GFmt.plain(g.targetValue, g.unit, g.measure)), actions: [
             MfpDialogAction(T.commonNotNow) { model.skipReachedPrompt() },
             MfpDialogAction(T.goalsCompleteGoal, variant: .primary) { Task { _ = await model.complete(g) } },
         ], onDismiss: { model.skipReachedPrompt() }) {

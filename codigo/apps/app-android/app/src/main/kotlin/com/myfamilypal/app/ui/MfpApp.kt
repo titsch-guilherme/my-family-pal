@@ -120,6 +120,10 @@ fun MfpApp(
     val arranged = MfpDestination.arrange(order)
     val noPreferences = remember { MutableStateFlow(com.myfamilypal.core.navigation.PreferencesState()) }
     val preferences by (memberPreferences?.state ?: noPreferences).collectAsStateWithLifecycle()
+    // Units of the account, else of the app language, for the screens of every feature (RN-IDF-MEMBRO-018).
+    val unitsLanguage = com.myfamilypal.core.navigation.AppLanguage.ofSystem(androidx.compose.ui.platform.LocalConfiguration.current.locales[0].toLanguageTag())
+    val unitsInUse = com.myfamilypal.core.navigation.UnitChoice.effective(preferences.preferences.units?.value, unitsLanguage)
+    androidx.compose.runtime.SideEffect { com.myfamilypal.core.navigation.UnitsInUse.set(unitsInUse) }
     val homeShortcuts = com.myfamilypal.core.navigation.HomeShortcuts.resolve(preferences.preferences.homeShortcuts?.value, order)
     val badges by MfpDestinationBadges.badges.collectAsStateWithLifecycle()
     var moreOpen by remember { mutableStateOf(false) }
