@@ -84,6 +84,19 @@ Nenhuma tem PR. Nada foi apagado no Air.
 
 Varredura das branches `local/*` do clone com `git cherry` contra `origin/main`: ver a seção seguinte, preenchida depois que as outras threads terminarem.
 
-## Varredura das branches locais (pendente)
+## Varredura das branches locais do clone do Air (2026-12-20 ~17:00 UTC)
 
-Aguardando o aviso do coordenador de que as outras threads terminaram.
+Rodei `git cherry origin/main <branch>` em todas as branches locais do clone `/Users/jessicatitschkoski/projects/my-family-pal`, depois que as outras threads terminaram. Das 23 com commit fora da main, 15 já estavam no origin com o mesmo SHA, ou atrás dele. Nenhuma estava à frente ou divergente. As 8 abaixo só existiam no Air e foram **enviadas agora**. Nada foi apagado.
+
+| Branch | SHA | Commits fora da main | Último commit fora da main |
+|---|---|---|---|
+| `claude/alimentos-pt-br-e2e-sem-conexao` | `4862ac253` | 13 | 2026-12-18: o diário de alimentação fica só leitura sem conexão no web, Android e iPhone (RN-ALI-DIARIO-019) |
+| `claude/modulo-03-etapa-b-web` | `f12d8c5dc` | 16 | 2026-12-16: regera as specs do 03 depois de ligar os testes do web |
+| `claude/modulo-03-prontidao` | `31483d5c2` | 10 | 2026-12-16: registra a r25 do 03 e carimba o pacote do módulo |
+| `local/convite-releitura` | `8f1d7282d` | 1 | 2026-12-16: WIP de reler o convite (local) |
+| `local/ensaio-mfpchip` | `729402fe9` | 4 | 2026-12-16: ensaio das telas do 03 com o chip original (só evidência) |
+| `local/jornada-07-para-treino` | `563d79923` | 1 | 2026-12-17: marcar a caixa de exercício novo pelo rótulo nas jornadas web 05 a 07 |
+| `local/sobre-web-e2e` | `f941878fe` | 2 | 2026-12-16: reler um convite no Android e no iOS enquanto ainda pode não estar projetado |
+| `open-items-relatorio` | `83cb8a936` | 4 | 2026-12-20: consolidação dos itens em aberto no congelamento (branch local do relatório do coordenador) |
+
+Várias delas são provavelmente trabalho já entregue por outro caminho, porque o `git cherry` só reconhece commits com o mesmo patch. Quem retomar confere com `git diff origin/main...<branch>` antes de reaproveitar.
