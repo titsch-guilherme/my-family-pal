@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-007
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-17
+atualizado: 2026-12-19
 ---
 
 # Validação — RF-SAU-EXECUCAO-007 Resumo do treino concluído
@@ -20,40 +20,40 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Tipo | Artefato | Hash | Validado por | Falta revalidar |
 |---|---|---|---|---|
 | RF | `RF-SAU-EXECUCAO-007` | `85c4fae4b1c66f0e` | E2 | — |
-| Cenário | `Resumo` | `9b56a52b92e8b242` | E10 | ios, sau |
+| Cenário | `Resumo` | `9b56a52b92e8b242` | E14 | sau |
 | Cenário | `Recordes em destaque` | `f3cdc0b02f1cf2f9` | E2 | — |
-| Cenário | `Séries não feitas` | `75be57b1a2ea8e07` | E10 | ios, sau |
+| Cenário | `Séries não feitas` | `75be57b1a2ea8e07` | E14 | sau |
 | Cenário | `Volume com halteres` | `4675e39aa8505b2a` | E2 | — |
-| Cenário | `Ir ao resumo e voltar` | `748cc12581f7577b` | E10 | ios, sau |
-| Cenário | `Corrigir uma série no resumo` | `902c0c3544ca7f96` | E10 | ios, sau |
+| Cenário | `Ir ao resumo e voltar` | `748cc12581f7577b` | E14 | sau |
+| Cenário | `Corrigir uma série no resumo` | `902c0c3544ca7f96` | E14 | sau |
 | RN | `RN-SAU-EXECUCAO-007` | `0e2a457d6dae9b1e` | E2 | — |
-| RN | `RN-SAU-EXECUCAO-008` | `03684589299e1f45` | E10 | ios, sau |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `66b64dc0544dc057` | E10 | ios, sau |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `4b18825efd3465ee` | E10 | ios, sau |
+| RN | `RN-SAU-EXECUCAO-008` | `03684589299e1f45` | E14 | sau |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `66b64dc0544dc057` | E14 | sau |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `4b18825efd3465ee` | E14 | sau |
 | Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `8e39c5b81c4f221a` | E2 | — |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` | E2 | — |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `312d0c849d02b71e` | E10 | ios |
-| Tela | `saude-e-exercicios/ResumoTreino` | `2da0fd57333fdc76` | E10 | ios |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E10 | ios |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `312d0c849d02b71e` | E14 | — |
+| Tela | `saude-e-exercicios/ResumoTreino` | `2da0fd57333fdc76` | E14 | — |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E14 | — |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Card` | `b02205848c0fef54` | E2 | — |
+| Componente | `Card` | `45548f5420e11dbb` | E14 | and, web |
 | Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
-| Componente | `Chip` | `e8dd6477845bc4e8` | E10 | ios |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E10 | ios |
+| Componente | `Chip` | `e8dd6477845bc4e8` | E14 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E14 | — |
 | Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E10 | ios |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E14 | — |
 | Componente | `MuscleMap` | `e811b723aa42df93` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E10 | ios |
-| Componente | `RestTimer` | `863e1849bde4e57a` | E10 | ios |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E10 | ios |
-| Componente | `Sheet` | `3bc0c698c67722db` | E10 | ios |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E14 | — |
+| Componente | `RestTimer` | `863e1849bde4e57a` | E14 | — |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E14 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E14 | — |
 | Componente | `Snackbar` | `40edabe787a2d1cc` | E2 | — |
 | Componente | `StatGroup` | `cc5cce7564c42049` | E2 | — |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E10 | ios |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E14 | — |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E10 | ios |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E14 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -135,6 +135,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-17 | só web: Cenário `Resumo` falta em and, ios, sau; Cenário `Séries não feitas` falta em and, ios, sau; Cenário `Ir ao resumo e voltar` falta em and, ios, sau; Cenário `Corrigir uma série no resumo` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-008` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `ActionDock` 8b6041c4→d67f7589; Componente `Chip` falta em and, ios; Componente `EmptyState` falta em and, ios; Componente `ListItem` falta em and, ios; Componente `NavigationRail` 4feab192→6018bfc4; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` d93df143→3bc0c698; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03, C04, C05, C06 | — | E6 |
 | V4 | 2026-12-17 | só web: Cenário `Resumo` falta em and, ios, sau; Cenário `Séries não feitas` falta em and, ios, sau; Cenário `Ir ao resumo e voltar` falta em and, ios, sau; Cenário `Corrigir uma série no resumo` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-008` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` a8eae146→312d0c84; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `ActionDock` falta em and, ios; Componente `Chip` falta em and, ios; Componente `EmptyState` falta em and, ios; Componente `ListItem` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` falta em and, ios; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03, C04, C05, C06 | — | E7 |
 | V5 | 2026-12-17 | só and: Cenário `Resumo` falta em and, ios, sau; Cenário `Séries não feitas` falta em and, ios, sau; Cenário `Ir ao resumo e voltar` falta em and, ios, sau; Cenário `Corrigir uma série no resumo` falta em and, ios, sau; RN `RN-SAU-EXECUCAO-008` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `ActionDock` falta em and, ios; Componente `Chip` falta em and, ios; Componente `EmptyState` falta em and, ios; Componente `ListItem` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` falta em and, ios; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03, C04, C05, C06 | — | E10 |
+| V6 | 2026-12-19 | só ios: Cenário `Resumo` falta em ios, sau; Cenário `Séries não feitas` falta em ios, sau; Cenário `Ir ao resumo e voltar` falta em ios, sau; Cenário `Corrigir uma série no resumo` falta em ios, sau; RN `RN-SAU-EXECUCAO-008` falta em ios, sau; Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em ios, sau; Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` falta em ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Tela `saude-e-exercicios/ResumoTreino` falta em ios; Componente `ActionDock` falta em ios; Componente `Card` b0220584→45548f54; Componente `Chip` falta em ios; Componente `EmptyState` falta em ios; Componente `ListItem` falta em ios; Componente `NavigationRail` falta em ios; Componente `RestTimer` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `StepProgress` falta em ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em ios | C01, C02, C03, C04, C05 | C06: corrigir uma série no resumo ainda não existe no iPhone e fica para o PR do resumo no iPhone (DEC-655) | E14 |
 
 ## 5. Critérios retirados
 
