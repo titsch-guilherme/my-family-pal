@@ -9,7 +9,8 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useRecipesGateway } from '../../../di/recipes-dependencies.tsx';
 import { ingredientPerServing, restrictionConflicts, type RecipeIngredient } from '../../../domain/recipe.ts';
 import { commandErrorText } from './error-text.ts';
-import { allergenName, ingredientMeta, kcal, lower, mealsText, num, prepText, restrictionName, weeksText } from './format.ts';
+import { allergenName, foodAmount, ingredientMeta, kcal, lower, mealsText, num, prepText, restrictionName, weeksText } from './format.ts';
+import { useFoodUnits } from './food-units.ts';
 import { EditIcon, HeartIcon, MoreIcon, PlusIcon, TrashIcon, WARNING_PATH } from './icons.tsx';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
 import { factsRows, SplitOf } from './recipe-view.tsx';
@@ -21,6 +22,7 @@ import { errorCode, useFavoriteRecipes, useMyRestrictions, useRecipe, useRecipeA
 const restrictionFor = (allergen: string, restrictions: readonly string[]) => restrictions.find((id) => (RESTRICTIONS.find((r) => r.id === id)?.allergens as readonly string[] | undefined)?.includes(allergen));
 
 export function RecipeDetailPage() {
+  useFoodUnits();
   const { recipeId = '' } = useParams();
   const navigate = useNavigate();
   const gateway = useRecipesGateway();
@@ -148,7 +150,7 @@ export function RecipeDetailPage() {
             {ingredient && share ? (
               <p className="mfp-nutri-note">
                 {t.recipes.ingredientPerServing(
-                  share.baseAmount === undefined ? ingredientMeta(ingredient) : `${num(share.baseAmount, 1)} ${ingredient.baseUnit ?? 'g'}`,
+                  share.baseAmount === undefined ? ingredientMeta(ingredient) : foodAmount(share.baseAmount, ingredient.baseUnit ?? 'g'),
                   kcal(share.values.kcal),
                   num(share.values.carbsG, 1),
                   num(share.values.proteinG, 1),

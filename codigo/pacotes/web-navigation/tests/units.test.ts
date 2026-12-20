@@ -1,7 +1,7 @@
 // Unidades da conta (RF-IDF-MEMBRO-012, ADR-0082) e o idioma no merge das preferências (RF-IDF-MEMBRO-011).
 import { describe, expect, it } from 'vitest';
 import { applyUpdate, configureMemberPreferences, getMemberPreferences, updateMemberPreferences } from '../src/member-preferences.ts';
-import { IMPERIAL_UNITS, INTERNATIONAL_UNITS, effectiveUnits, fromSi, shownFromSi, toSi, unitSystem } from '../src/units.ts';
+import { IMPERIAL_UNITS, INTERNATIONAL_UNITS, effectiveUnits, foodUnit, fromSi, shownFood, shownFromSi, storedFood, toSi, unitSystem } from '../src/units.ts';
 
 describe('RF-IDF-MEMBRO-012 Unidades de medida', () => {
   it('[RF-IDF-MEMBRO-012] C01 sem escolha, Imperial (EUA) em en-US e Internacional em pt-BR', () => {
@@ -78,5 +78,16 @@ describe('Idioma e unidades no store de preferências (ADR-0082)', () => {
     updateMemberPreferences({ units: IMPERIAL_UNITS });
     expect(getMemberPreferences().preferences.units?.value).toEqual({ bodyWeight: 'lb', bodyMeasures: 'in', trainingLoad: 'lb', food: 'us' });
     configureMemberPreferences(null);
+  });
+});
+
+describe('RF-ALI-ALIMENTO-011 Quantidade de alimento na unidade da conta', () => {
+  it('[RF-ALI-ALIMENTO-011] C02 200 mL aparecem como 6,8 fl oz no sistema dos EUA e voltam em mL', () => {
+    expect(foodUnit('us', 'mL')).toBe('fl oz');
+    expect(foodUnit('metric', 'g')).toBe('g');
+    expect(shownFood(200, 'us', 'mL')).toBe(6.8);
+    expect(shownFood(200, 'metric', 'mL')).toBe(200);
+    expect(storedFood(5, 'us', 'g')).toBe(141.75);
+    expect(storedFood(5, 'metric', 'g')).toBe(5);
   });
 });

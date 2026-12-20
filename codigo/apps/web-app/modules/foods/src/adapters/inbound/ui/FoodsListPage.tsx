@@ -14,6 +14,7 @@ import { LeafIcon, SearchIcon } from './icons.tsx';
 import { t } from './texts.ts';
 import { useQuickItems } from './diary/use-diary.ts';
 import { searchText, useFoodSearch, useFoodsContext } from './use-foods.ts';
+import { useFoodUnits } from './food-units.ts';
 
 /** Category chips of the list, as in the approved prototype (DEC-071). */
 export const CATEGORY_CHIPS = ['bread-and-bakery', 'fruits', 'dairy', 'poultry', 'beverages'] as const;
@@ -68,6 +69,7 @@ function FoodRow({ item, favorite = false }: { readonly item: FoodSummary; reado
 }
 
 export function FoodsListPage() {
+  useFoodUnits();
   const navigate = useNavigate();
   const context = useFoodsContext();
   const [text, setText] = useState('');

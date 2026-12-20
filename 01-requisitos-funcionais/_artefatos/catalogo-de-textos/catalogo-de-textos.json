@@ -8592,6 +8592,46 @@
         "web:menu"
       ]
     },
+    "nutrition.unitOz": {
+      "en-US": "oz",
+      "pt-BR": "oz",
+      "destinos": [
+        "web:foods",
+        "web:recipes",
+        "web:menu"
+      ],
+      "nota": "Onças: quantidade de alimento sólido no sistema dos EUA (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-019)."
+    },
+    "nutrition.unitFlOz": {
+      "en-US": "fl oz",
+      "pt-BR": "fl oz",
+      "destinos": [
+        "web:foods",
+        "web:recipes",
+        "web:menu"
+      ],
+      "nota": "Onças fluidas: quantidade de líquido no sistema dos EUA (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-019)."
+    },
+    "nutrition.ounces": {
+      "en-US": "ounces",
+      "pt-BR": "onças",
+      "destinos": [
+        "web:foods",
+        "web:recipes",
+        "web:menu"
+      ],
+      "nota": "Nome da medida universal de massa no sistema dos EUA, na lista de medidas (no métrico, gramas)."
+    },
+    "nutrition.fluidOunces": {
+      "en-US": "fluid ounces",
+      "pt-BR": "onças fluidas",
+      "destinos": [
+        "web:foods",
+        "web:recipes",
+        "web:menu"
+      ],
+      "nota": "Nome da medida universal de volume no sistema dos EUA, na lista de medidas (no métrico, mililitros)."
+    },
     "nutrition.serving": {
       "en-US": "serving",
       "pt-BR": "porção",

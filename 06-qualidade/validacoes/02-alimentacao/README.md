@@ -43,7 +43,7 @@ Registros: 72 de 77 RFs; a revalidar: 0.
 | RF-ALI-ALIMENTO-008 | Código de barras não encontrado | em andamento | 4/4 | E3 2026-12-18 `7f3eb48` Local (Vitest): passou | [RF-ALI-ALIMENTO-008.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-008.md) |
 | RF-ALI-ALIMENTO-009 | Catálogo base somente leitura para a família | em andamento | 2/2 | E1 2026-12-13 `5ce50c1` Local (Vitest): passou | [RF-ALI-ALIMENTO-009.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-009.md) |
 | RF-ALI-ALIMENTO-010 | Medidas do alimento ("Quanto?") | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-010.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-010.md) |
-| RF-ALI-ALIMENTO-011 | Alimento líquido em mililitros | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-011.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-011.md) |
+| RF-ALI-ALIMENTO-011 | Alimento líquido em mililitros | em andamento | 9/9 | E3 2026-12-20 `ccbd480` Local (Vitest e Chromium): passou | [RF-ALI-ALIMENTO-011.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-011.md) |
 | RF-ALI-ALIMENTO-012 | Categoria do alimento | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-012.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-012.md) |
 | RF-ALI-ALIMENTO-013 | Informação nutricional completa | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-013.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-013.md) |
 | RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-014.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-014.md) |
