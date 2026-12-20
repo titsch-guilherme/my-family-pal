@@ -5,7 +5,7 @@ tags:
   - ios
 ---
 # Fluxo 02 (FLUXO-SAU-02): inicia o próximo treino, registra a série (recusa o aviso), pula o descanso,
-# conclui pelo menu e salva o resumo. Telas TreinosPlano, ExecucaoTreino e ResumoTreino.
+# conclui pela última página e salva o resumo. Telas TreinosPlano, ExecucaoTreino e ResumoTreino.
 - runFlow: ../../subflows/abrir-treinos.yaml
 - startRecording: ${PLAT}-fazer-treino-guiado-fluxo-compact
 - tapOn: "Iniciar treino · Dia 2"
@@ -21,8 +21,8 @@ tags:
     visible: "Pular descanso"
     timeout: 10000
 - tapOn: "Pular descanso"
-- tapOn: "Mais ações do exercício"
-- tapOn: "Concluir treino agora"
+# O treino se conclui pela última página, o resumo (RF-SAU-EXECUCAO-007 C05).
+- tapOn: "Última página: resumo do treino"
 # Séries por fazer: confirma no diálogo "Concluir com 1 de N séries?" (ResumoTreino `incompleto`).
 - extendedWaitUntil:
     visible: "Voltar ao treino"

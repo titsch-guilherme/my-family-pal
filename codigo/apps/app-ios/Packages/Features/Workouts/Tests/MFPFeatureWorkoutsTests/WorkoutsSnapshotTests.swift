@@ -379,6 +379,8 @@ import UIKit
                                      sets: reps.map { LoggedSet(loadKg: 14, reps: $0) })
             }
             s.exercises[i].historyRead = true
+            // Como o estado `sugestaoCarga` do protótipo: sem nota da última vez.
+            s.exercises[i].lastNote = nil
             f.session = s
             await w.store.save(s)
         }

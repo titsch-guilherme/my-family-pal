@@ -456,6 +456,8 @@ public struct SessionView: View {
     }
 
     private func menu(_ e: SessionExercise) -> some View {
+        // Como o menu da etapa B (DEC-528, DEC-560): "Pular exercício" fica na tela e o treino se conclui pelo resumo,
+        // a última página; o som do fim do descanso entra com o PR do som (DEC-653).
         MfpContainedSheet(e.exercise.name(Fmt.language), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
                 HealthActionRow(glyph: HealthGlyph.swap, title: T.sessionSwapToday, meta: T.sessionSwapTodayHelp) { Task { await model.openSwap() } }
@@ -465,9 +467,7 @@ public struct SessionView: View {
                 } else if model.canSupersetNext {
                     HealthActionRow(glyph: HealthGlyph.superset, title: T.sessionSupersetWithNext, meta: T.sessionSupersetHint) { model.toggleSuperset() }
                 }
-                HealthActionRow(glyph: HealthGlyph.skip, title: T.sessionSkipExercise) { model.skipExercise() }
                 HealthActionRow(glyph: HealthGlyph.chart, title: T.sessionViewHistory) { model.sheet = .history }
-                HealthActionRow(glyph: HealthGlyph.check, title: T.sessionFinishNow, meta: T.sessionFinishNowHelp) { model.finish() }
             }
             // Alinhada ao cabeçalho da folha (20 pt), 7,5 abaixo dele como no protótipo (r12).
             .padding(.horizontal, MfpSpace.s5).padding(.top, 7.5)
@@ -576,7 +576,7 @@ public struct SessionView: View {
     private func exerciseRows(_ list: [Exercise], pick: @escaping (Exercise) -> Void) -> some View {
         ForEach(Array(list.enumerated()), id: \.element.id) { i, x in
             Button { pick(x) } label: {
-                MfpListItem(x.name(Fmt.language), meta: LibraryView.meta(x, secondaryLimit: 2), divided: true, showsTrailing: x.isFamily) {
+                MfpListItem(x.name(Fmt.language), meta: LibraryView.meta(x), divided: true, showsTrailing: x.isFamily) {
                     // `.ex-art` de 44 com o desenho de 40 do CSS da tela (r12).
                     LibraryView.art(x, size: 44, icon: 40, radius: MfpRadius.lg, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg,
                                     lineWidth: 40 / 12)
