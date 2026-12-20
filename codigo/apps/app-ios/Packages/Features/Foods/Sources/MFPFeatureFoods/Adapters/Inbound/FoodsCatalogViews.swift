@@ -14,6 +14,7 @@ struct FoodsListView: View {
     let snackbar: MfpSnackbarCenter
     let onOpen: (String) -> Void
     let onCreate: () -> Void
+    var onBarcode: () -> Void = {}
 
     var body: some View {
         let s = model.state.value
@@ -32,6 +33,8 @@ struct FoodsListView: View {
     @ViewBuilder private func body(_ s: FoodsListModel.State) -> some View {
         MfpSearchField(T.foodsSearchPlaceholder, text: Binding(get: { s.text }, set: { model.setText($0) }), placeholder: T.foodsSearchPlaceholder)
         if !s.emptyFamily {
+            // RF-ALI-ALIMENTO-002: the reader from the list (prototype Alimentos; the web's `mfp-nutri-chips`).
+            MfpChip(T.addFoodScanTitle, check: false, action: onBarcode) { MfpStrokeIcon(FoodGlyph.barcode, size: 18, lineWidth: 2) }
             MfpCluster(spacing: MfpSpace.s2) {
                 MfpChip(T.foodsAll, selected: s.category.isEmpty, check: false) { Task { await model.setCategory("") } }
                 ForEach(categoryChips, id: \.self) { id in
@@ -47,7 +50,11 @@ struct FoodsListView: View {
         case .ready(let r):
             if s.emptyFamily {
                 MfpEmptyState(T.foodsEmptyFamilyTitle, message: T.foodsEmptyFamilyBody, glyph: FoodGlyph.leaf) {
-                    if s.context.canEdit { MfpButton(T.foodsCreateFood, fullWidth: false, action: onCreate) }
+                    // Prototype Alimentos `vazioFamilia`: the barcode reader is the empty state's second action, not a chip.
+                    VStack(spacing: MfpSpace.s2) {
+                        if s.context.canEdit { MfpButton(T.foodsCreateFood, fullWidth: false, action: onCreate) }
+                        MfpButton(T.addFoodScanTitle, variant: .outline, fullWidth: false, action: onBarcode)
+                    }
                 }
             } else if r.items.isEmpty {
                 MfpEmptyState(s.searching ? T.addFoodNothingFound(s.text.trimmingCharacters(in: .whitespaces)) : T.foodsEmpty,
@@ -57,11 +64,11 @@ struct FoodsListView: View {
             } else {
                 if !r.family.isEmpty {
                     GroupHeading(T.foodsFromFamilyCount(String(r.family.count)))
-                    stack(r.family)
+                    stack(r.family, favorites: s.favorites)
                 }
                 if !r.base.isEmpty {
                     GroupHeading(T.foodsBaseCatalog)
-                    stack(r.base)
+                    stack(r.base, favorites: s.favorites)
                 }
                 if r.nextCursor != nil {
                     MfpButton(T.foodsLoadMore, variant: .outline, busy: r.loadingMore) { Task { await model.loadMore() } }
@@ -70,20 +77,22 @@ struct FoodsListView: View {
         }
     }
 
-    private func stack(_ items: [FoodSummary]) -> some View {
-        VStack(spacing: MfpSpace.s2) {
-            ForEach(items) { item in FoodRow(item: item) { onOpen(item.foodId) } }
+    private func stack(_ items: [FoodSummary], favorites: Set<String>) -> some View {
+        VStack(spacing: MfpSpace.s3) {
+            ForEach(items) { item in FoodRow(item: item, favorite: favorites.contains(item.foodId)) { onOpen(item.foodId) } }
         }
     }
 }
 
 struct FoodRow: View {
     let item: FoodSummary
+    var favorite = false
     var selected = false
     let action: () -> Void
     var body: some View {
+        let badges: [(MfpFoodBadgeKind, String)] = (item.verified ? [(.verified, T.foodsVerified)] : []) + (favorite ? [(.favorite, T.nutritionFavorite)] : [])
         MfpFoodItem(item.name, meta: foodMeta(item), macros: foodMacros(item.perDefault, nutrients: item.nutrients),
-                    badges: item.verified ? [(.verified, T.foodsVerified)] : [], selected: selected, action: action)
+                    badges: badges, selected: selected, action: action)
     }
 }
 

@@ -24,19 +24,19 @@ import UIKit
 
     private func dia(_ id: String, _ m: DiaryModel, sheet: DiaryDayView.Sheet? = nil, notice: FoodsNotice? = nil) async throws {
         let mostrar = aviso(notice)
-        try await Captura.gravar(id, moldura: .destino, secao: 1) {
+        try await Captura.gravar(id, moldura: .destino, secao: 0) {
             let _ = mostrar()
-            DiaryDayView(model: m, sectionNav: Captura.abas(1), snackbar: snackbar, navigator: nil, onNavigate: { _ in }, sheet: sheet)
+            DiaryDayView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, navigator: nil, onNavigate: { _ in }, sheet: sheet)
         }
     }
 
     private func adicionar(_ id: String, _ m: AddFoodModel, sheet: AddFoodView.Sheet? = nil) async throws {
-        try await Captura.gravar(id, secao: 1) {
+        try await Captura.gravar(id, secao: 0) {
             AddFoodView(model: m, snackbar: snackbar, navigator: nil, onBack: {}, onNavigate: { _ in }, sheet: sheet)
         }
     }
 
-    private func gravar<V: View>(_ id: String, secao: Int = 1, notice: FoodsNotice? = nil, @ViewBuilder _ tela: () -> V) async throws {
+    private func gravar<V: View>(_ id: String, secao: Int = 0, notice: FoodsNotice? = nil, @ViewBuilder _ tela: () -> V) async throws {
         let mostrar = aviso(notice)
         try await Captura.gravar(id, secao: secao) {
             let _ = mostrar()
@@ -139,25 +139,25 @@ import UIKit
     // MARK: Adicionar alimento
 
     @Test("[RF-ALI-DIARIO-003] adicionar-alimento-busca")
-    func adicionarBusca() async throws { try await adicionar("adicionar-alimento-busca", await FoodsWorld().add(meal: .breakfast)) }
+    func adicionarBusca() async throws { try await adicionar("adicionar-alimento-busca", await FoodsWorld().add(meal: .afternoonSnack)) }
 
     @Test("[RF-ALI-ALIMENTO-001] adicionar-alimento-resultados")
     func adicionarResultados() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         _ = await search(m, "iogurte")
         try await adicionar("adicionar-alimento-resultados", m)
     }
 
     @Test("[RF-ALI-DIARIO-009] adicionar-alimento-favoritos")
     func adicionarFavoritos() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         m.setTab(.favorites)
         try await adicionar("adicionar-alimento-favoritos", m)
     }
 
     @Test("[RF-ALI-DIARIO-017] adicionar-alimento-escolhidos")
     func adicionarEscolhidos() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         for n in ["Iogurte natural integral", "Granola"] { m.toggle(try quick(m, n)) }
         m.setTab(.chosen)
         try await adicionar("adicionar-alimento-escolhidos", m)
@@ -165,7 +165,7 @@ import UIKit
 
     @Test("[RF-ALI-DIARIO-017] adicionar-alimento-descartar")
     func adicionarDescartar() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         for n in ["Iogurte natural integral", "Granola"] { m.toggle(try quick(m, n)) }
         try await adicionar("adicionar-alimento-descartar", m, sheet: .discard)
     }
@@ -173,7 +173,7 @@ import UIKit
     @Test("[RF-ALI-DIARIO-017] adicionar-alimento-registrado")
     func adicionarRegistrado() async throws {
         let w = FoodsWorld()
-        let m = await w.add(meal: .breakfast)
+        let m = await w.add(meal: .afternoonSnack)
         await m.log([try quick(m, "Maçã")])
         let notice = w.changes.take()
         try await dia("adicionar-alimento-registrado", await w.diary(), notice: notice)
@@ -181,12 +181,12 @@ import UIKit
 
     @Test("[RF-ALI-DIARIO-003] adicionar-alimento-cadastrar")
     func adicionarCadastrar() async throws {
-        try await adicionar("adicionar-alimento-cadastrar", await FoodsWorld().add(meal: .breakfast), sheet: .create)
+        try await adicionar("adicionar-alimento-cadastrar", await FoodsWorld().add(meal: .afternoonSnack), sheet: .create)
     }
 
     @Test("[RF-ALI-ALIMENTO-001] adicionar-alimento-sem-resultado")
     func adicionarSemResultado() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         _ = await search(m, "xyzw")
         try await adicionar("adicionar-alimento-sem-resultado", m)
     }
@@ -215,21 +215,21 @@ import UIKit
 
     @Test("[RF-ALI-RESTRICAO-005] adicionar-alimento-aviso")
     func adicionarAviso() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         let c = try await open(m, "iogurte", "Iogurte natural integral")
         try await adicionar("adicionar-alimento-aviso", m, sheet: .detail(c, confirm: true))
     }
 
     @Test("[RF-ALI-DIARIO-004] adicionar-alimento-leitor")
     func adicionarLeitor() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         m.openScanner()
         try await adicionar("adicionar-alimento-leitor", m)
     }
 
     @Test("[RF-ALI-DIARIO-004] adicionar-alimento-digitar-codigo")
     func adicionarDigitarCodigo() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         m.typeCode()
         m.setCode(yogurtCode)
         try await adicionar("adicionar-alimento-digitar-codigo", m)
@@ -237,7 +237,7 @@ import UIKit
 
     @Test("[RF-ALI-ALIMENTO-008] adicionar-alimento-nao-encontrado")
     func adicionarNaoEncontrado() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         m.openScanner()
         await m.scanned(unknownCode, format: .ean13)
         try await adicionar("adicionar-alimento-nao-encontrado", m)
@@ -245,7 +245,7 @@ import UIKit
 
     @Test("[RF-ALI-DIARIO-007] adicionar-alimento-calorias-rapidas")
     func adicionarCaloriasRapidas() async throws {
-        try await adicionar("adicionar-alimento-calorias-rapidas", await FoodsWorld().add(meal: .breakfast), sheet: .quick)
+        try await adicionar("adicionar-alimento-calorias-rapidas", await FoodsWorld().add(meal: .afternoonSnack), sheet: .quick)
     }
 
     // MARK: Meta nutricional

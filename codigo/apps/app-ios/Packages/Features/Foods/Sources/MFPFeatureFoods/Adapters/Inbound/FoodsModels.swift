@@ -55,6 +55,8 @@ public enum FoodsScreen: Hashable, Sendable {
     case edit(String)
     case measures(String)
     case allergens(String)
+    /// "Ler código de barras" from the list (RF-ALI-ALIMENTO-002, -008).
+    case barcode
     // Diary (RF-ALI-DIARIO-*)
     case add(meal: Meal?)
     /// Adicionar alimento with the recipe of "Registrar no diário" in "Quanto?" (RF-ALI-RECEITA-002).
@@ -97,6 +99,8 @@ public final class FoodsFlow {
     public var screen: FoodsScreen? { stack.last }
     public func push(_ s: FoodsScreen) { stack.append(s) }
     public func pop() { _ = stack.popLast() }
+    /// Swaps the screen on top (the reader gives way to the food found or the form with the code).
+    public func replace(_ s: FoodsScreen) { pop(); push(s) }
 }
 
 /// Shared runner of the catalog models: one command at a time, the failure kept for the view.
@@ -159,6 +163,8 @@ public final class FoodsListModel {
         public var text = ""
         public var category = ""
         public var results: Load<Results> = .loading
+        /// Ids of the foods the user marked, with the badge on the list too (DEC-740, DIV-304).
+        public var favorites: Set<String> = []
         public var searching: Bool { !FoodsUseCases.searchText(text).isEmpty }
         /// "A família ainda não cadastrou alimentos": no search, no category and no family food (RF-ALI-ALIMENTO-015).
         public var emptyFamily: Bool { !searching && category.isEmpty && results.value?.family.isEmpty == true }
@@ -191,8 +197,16 @@ public final class FoodsListModel {
 
     private func loadContext() async {
         state = .loading
-        do { await search(State(context: try await useCases.context()), debounced: false) }
-        catch { state = .failed(asFoodsError(error)) }
+        let context: FoodsContext
+        do { context = try await useCases.context() } catch { state = .failed(asFoodsError(error)); return }
+        await search(State(context: context), debounced: false)
+        await loadFavorites(context)
+    }
+
+    private func loadFavorites(_ context: FoodsContext) async {
+        guard let quick = try? await useCases.favorites(context, member: context.memberId) else { return }
+        let ids = Set(quick.favorites.filter { $0.itemKind == .food }.map(\.itemId))
+        if var s = current { s.favorites = ids; state = .ready(s) }
     }
 
     public func setText(_ text: String) {

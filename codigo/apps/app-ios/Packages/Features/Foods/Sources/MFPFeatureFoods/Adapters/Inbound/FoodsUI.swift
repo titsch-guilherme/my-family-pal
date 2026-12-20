@@ -188,6 +188,7 @@ struct PickerField: View {
     let label: String
     let value: String
     let options: [(id: String, name: String)]
+    var chevron = true
     let open: () -> Void
     var body: some View {
         let shown = options.first { $0.id == value }?.name ?? ""
@@ -197,10 +198,10 @@ struct PickerField: View {
                 HStack {
                     Text(shown.isEmpty ? " " : shown).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
                     Spacer(minLength: 0)
-                    MfpChevron().foregroundStyle(MfpColor.textSecondary)
+                    if chevron { MfpChevron().foregroundStyle(MfpColor.textSecondary) }
                 }
                 .padding(.horizontal, 14)
-                .frame(minHeight: 52)
+                .frame(minHeight: 48)
                 .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
                 .overlay { RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderControl) }
             }

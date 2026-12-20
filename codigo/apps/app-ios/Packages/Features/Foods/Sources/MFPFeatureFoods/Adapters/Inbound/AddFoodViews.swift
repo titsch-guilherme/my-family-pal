@@ -63,7 +63,9 @@ struct AddFoodView: View {
 
     private func listPage(_ s: AddFoodModel.State?, _ chosenCount: Int) -> some View {
         let scan = s?.scan
-        return FoodsPage(title: title(scan), onBack: { back(scan, chosenCount) }, maxWidth: 720, snackbar: snackbar) {
+        // "Diário · Lanche da tarde" (prototype AdicionarAlimento; web mfp-top-bar__overline).
+        let overline = scan == nil ? s.map { T.addFoodOverline(DiaryFmt.mealName($0.meal)) } : nil
+        return FoodsPage(title: title(scan), overline: overline, onBack: { back(scan, chosenCount) }, maxWidth: 720, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError { Task { await model.retry() } }
@@ -126,9 +128,9 @@ struct AddFoodView: View {
     }
 }
 
-private func macrosOf(_ m: Macros) -> [MfpFoodMacro] {
-    [MfpFoodMacro(T.foodsCarbsShort(Fmt.num(m.carbsG, 0)), kind: .carbs), MfpFoodMacro(T.foodsProteinShort(Fmt.num(m.proteinG, 0)), kind: .protein),
-     MfpFoodMacro(T.foodsFatShort(Fmt.num(m.fatG, 0)), kind: .fat)]
+private func macrosOf(_ m: Macros, nutrients: [String: Double] = [:]) -> [MfpFoodMacro] {
+    // Fiber when the food has it, as the prototype and the food list draw it.
+    foodMacros(m, nutrients: nutrients)
 }
 
 private struct AddFoodContent: View {
@@ -142,17 +144,18 @@ private struct AddFoodContent: View {
 
     var body: some View {
         CompactSummary(s: s)
-        PickerField(label: T.nutritionMeal, value: s.meal.rawValue, options: Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }) { pickingMeal = true }
+        // A choice drawn as the editable field (select.mfp-field__input in the prototype), without the chevron.
+        PickerField(label: T.nutritionMeal, value: s.meal.rawValue, options: Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }, chevron: false) { pickingMeal = true }
         MfpSearchField(T.addFoodSearchPlaceholder, text: Binding(get: { s.text }, set: { model.setText($0) }), placeholder: T.addFoodSearchPlaceholder)
         MfpCluster(spacing: MfpSpace.s2) {
             // RF-ALI-DIARIO-004: the reader is the app's (the web only types the code, ADR-0048).
             MfpChip(T.addFoodBarcode, action: { model.openScanner() }) { MfpStrokeIcon(FoodGlyph.barcode, size: 18, lineWidth: 2) }
-            MfpChip(T.addFoodQuickCalories, action: onQuick)
-            if s.context.canEdit { MfpChip(T.addFoodCreate, action: onCreate) }
+            MfpChip(T.addFoodQuickCalories, action: onQuick) { MfpStrokeIcon(FoodGlyph.flash, size: 18, lineWidth: 2) }
+            if s.context.canEdit { MfpChip(T.addFoodCreate, action: onCreate) { MfpStrokeIcon(MfpGlyph.add, size: 18, lineWidth: 2) } }
         }
         if showError, let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         let tabs = [T.addFoodTabRecent, T.addFoodTabFavorites, s.chosen.isEmpty ? T.addFoodTabChosen : T.addFoodTabChosenCount(String(s.chosen.count))]
-        MfpSegmentedControl(T.addFoodTitle, options: tabs, selected: s.searching ? -1 : s.tab.rawValue) { i in
+        MfpTabs(T.addFoodTitle, options: tabs, selected: s.searching ? -1 : s.tab.rawValue) { i in
             if let tab = AddFoodModel.Tab(rawValue: i) { model.setTab(tab) }
         }
         list
@@ -162,8 +165,9 @@ private struct AddFoodContent: View {
             }
     }
 
+    /// The food items 12 pt apart (sx-stack); the group title keeps the page's 16 pt above the first item.
     @ViewBuilder private var list: some View {
-        VStack(alignment: .leading, spacing: MfpSpace.s2) {
+        VStack(alignment: .leading, spacing: MfpSpace.s3) {
             if s.searching {
                 switch s.search {
                 case nil, .loading?: FoodsLoading()
@@ -196,7 +200,8 @@ private struct AddFoodContent: View {
                 }
             } else {
                 let recent = s.tab == .recent
-                GroupHeading(recent ? T.addFoodTabRecent : T.addFoodTabFavorites)
+                // Prototype: the group title only on Recentes; Favoritos goes straight to the list.
+                if recent { GroupHeading(T.addFoodTabRecent).padding(.bottom, MfpSpace.s1) }
                 ForEach(recent ? s.quick.recent : s.quick.favorites) { item in QuickRow(model: model, s: s, item: item, onDetail: onDetail) }
             }
         }
@@ -218,7 +223,7 @@ private struct QuickRow: View {
         if item.verified { badges.append((.verified, T.foodsVerified)) }
         if item.itemKind == .recipe { badges.append((.recipe, T.nutritionRecipe)) }
         if s.isFavorite(c.id) { badges.append((.favorite, T.nutritionFavorite)) }
-        return MfpFoodItem(item.name, meta: meta, macros: macrosOf(item.values), badges: badges, selected: s.isChosen(c.id), action: { onDetail(c) }) {
+        return MfpFoodItem(item.name, meta: meta, macros: macrosOf(item.values, nutrients: item.nutrients), badges: badges, selected: s.isChosen(c.id), action: { onDetail(c) }) {
             ChooseButton(model: model, s: s, c: c)
         }
     }
@@ -231,7 +236,7 @@ private struct ChooseButton: View {
     let c: Chosen
     var body: some View {
         let on = s.isChosen(c.id)
-        MfpIconButton(on ? T.addFoodUnchoose(c.name) : T.addFoodChoose(c.name), glyph: on ? MfpGlyph.check : MfpGlyph.add, variant: on ? .filled : .outline) {
+        MfpIconButton(on ? T.addFoodUnchoose(c.name) : T.addFoodChoose(c.name), glyph: on ? MfpGlyph.check : MfpGlyph.add, variant: on ? .filled : .tonal) {
             model.toggle(c)
         }
         .accessibilityAddTraits(on ? .isSelected : [])
@@ -427,9 +432,10 @@ private struct QuickCaloriesSheet: View {
     }
 }
 
-/// The barcode reader (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002, -008): camera, typed code and code not found.
-private struct ScanContent: View {
-    let model: AddFoodModel
+/// The barcode reader (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002, -008): camera, typed code and code not found. Shared by
+/// Adicionar alimento and "Ler código de barras" of the food list.
+struct ScanContent<Model: BarcodeScanning>: View {
+    let model: Model
     let scan: Scan
     let showError: Bool
     let onCreateWithCode: (String) -> Void
@@ -456,8 +462,8 @@ private struct ScanContent: View {
 }
 
 /// The camera with the frame, or why it is not there: the explanation before the system asks, or access denied.
-private struct CameraReader: View {
-    let model: AddFoodModel
+private struct CameraReader<Model: BarcodeScanning>: View {
+    let model: Model
     @Environment(\.barcodeReader) private var reader
     @State private var access: CameraAccess?
     @State private var torch = false

@@ -203,13 +203,13 @@ private struct DayNavigation: View {
     var body: some View {
         let (title, subtitle) = DiaryFmt.dayTitle(day.date, today: day.today)
         HStack {
-            MfpIconButton(T.diaryPreviousDay, systemImage: "chevron.left") { go(day.date.adding(days: -1)) }
+            MfpIconButton(T.diaryPreviousDay, glyph: "M15 18l-6-6 6-6") { go(day.date.adding(days: -1)) }
             Button(action: onPickDate) {
                 VStack(spacing: 0) {
-                    Text(title).font(MfpFont.sans(17, .headline, .bold)).foregroundStyle(MfpColor.textPrimary)
+                    // Prototype Diario day header: 16 pt 700 title over a 13 pt date, as tall as the chevrons.
+                    Text(title).font(MfpFont.sans(16, .headline, .bold)).foregroundStyle(MfpColor.textPrimary)
                     Text(subtitle).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                 }
-                .padding(.vertical, 4)
                 .frame(maxWidth: .infinity)
                 .contentShape(.rect)
             }
@@ -217,7 +217,7 @@ private struct DayNavigation: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(title), \(subtitle)")
             .accessibilityHint(T.diaryPickAnotherDate)
-            MfpIconButton(T.diaryNextDay, systemImage: "chevron.right") { go(day.date.adding(days: 1)) }
+            MfpIconButton(T.diaryNextDay, glyph: "M9 18l6-6-6-6") { go(day.date.adding(days: 1)) }
         }
         if day.date != day.today {
             HStack { MfpButton(T.nutritionToday, variant: .text, size: .small, fullWidth: false) { go(day.today) } }
@@ -252,7 +252,7 @@ struct DaySummary: View {
                                    description: T.diaryMacroOf(m.label, DiaryFmt.kcal(m.consumed), DiaryFmt.kcal(m.target)), short: String(m.label.prefix(1)))
                 }
             ) {
-                MfpButton(T.diaryAdjustTarget, variant: .text, size: .small, fullWidth: false, action: onTargets)
+                MfpButton(T.diaryAdjustTarget, variant: .text, glyph: FoodGlyph.edit, fullWidth: false, action: onTargets)
             }
         } else {
             MfpEnergySummary(label: T.diaryDaySummary, progress: 0, centerLabel: consumedLabel, centerValue: DiaryFmt.kcal(n.consumed),

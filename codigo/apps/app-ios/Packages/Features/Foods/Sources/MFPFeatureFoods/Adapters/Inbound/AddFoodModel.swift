@@ -126,7 +126,7 @@ public enum Scan: Equatable, Sendable {
 
 /// RF-ALI-DIARIO-003, -004, -005, -007, -009, -011 C01, -014 C05, -017.
 @Observable @MainActor
-public final class AddFoodModel: FoodsCommandModel {
+public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     public enum Tab: Int, CaseIterable, Sendable { case recent, favorites, chosen }
 
     public struct Search: Equatable, Sendable { public let foods: [FoodSummary], recipes: [RecipeHit] }

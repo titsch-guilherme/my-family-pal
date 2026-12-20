@@ -78,6 +78,7 @@ enum T {
     static func addFoodDiscardBody(_ names: String) -> String { pick("\(names) ainda não foram registrados.", "\(names) have not been logged yet.") }
     static var addFoodKeepChoosing: String { pick("Continuar escolhendo", "Keep selecting") }
     static var addFoodDiscard: String { pick("Descartar", "Discard") }
+    static func addFoodOverline(_ meal: String) -> String { pick("Diário · \(meal)", "Diary · \(meal)") }
     static func addFoodLogCount(_ count: String) -> String { pick("Registrar \(count) itens", "Log \(count) items") }
     static func addFoodLoggedCount(_ count: String, _ meal: String) -> String { pick("\(count) itens registrados no \(meal).", "\(count) items logged to \(meal).") }
     static var addFoodViewDiary: String { pick("Ver diário", "View diary") }

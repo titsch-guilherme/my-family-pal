@@ -103,6 +103,9 @@ public struct MfpTabBar: View {
                             .lineLimit(look.lineLimit)
                             .minimumScaleFactor(look.minimumScaleFactor)
                             .dynamicTypeSize(look.textSize)
+                            // "Alimentação" in bold is a little wider than the item: it spills over the side padding, as
+                            // the prototype's label, instead of being cut ("Alimentaç…").
+                            .fixedSize()
                     }
                     .padding(.vertical, 4)
                     .padding(.horizontal, 2)

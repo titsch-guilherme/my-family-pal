@@ -5726,7 +5726,8 @@
         "meal"
       ],
       "destinos": [
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ]
     },
     "addFood.logCount": {

@@ -430,12 +430,14 @@ public struct MfpEnergySummaryCompact: View {
                 VStack(spacing: 5) {
                     ForEach(macros, id: \.self) { m in
                         HStack(spacing: 6) {
-                            Text(m.short).font(sans(10, .semibold)).foregroundStyle(MfpColor.textSecondary).frame(width: 10).accessibilityHidden(true)
+                            // 10/1 as the CSS: each row is 10 pt high, 5 pt apart.
+                            Text(m.short).font(sans(10, .semibold)).foregroundStyle(MfpColor.textSecondary).frame(width: 10, height: 10).accessibilityHidden(true)
                             MacroTrack(percent: m.percent, color: m.kind.tint, height: 5, description: m.description)
                         }
                     }
                 }
-                .frame(width: 104)
+                // `minmax(88px, 34%)` of the 324 pt grid on the phone.
+                .frame(width: 110)
             }
         }
         .padding(.horizontal, MfpSpace.s3).padding(.vertical, 10)
@@ -702,6 +704,45 @@ public struct MfpSegmentedControl: View {
         .padding(4)
         .frame(maxWidth: inline ? nil : .infinity)
         .background(MfpColor.bgSubtle, in: .capsule)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label)
+    }
+}
+
+// MARK: - Tabs
+
+/// Tabs (mfp-tabs, DS-COMP-TABS): a row over a 1 pt rule; each tab 48 pt high with 16 pt sides, 15 pt 500 secondary; the
+/// selected one 700 primary with a 3 pt underline in the primary action color. `selected` −1 leaves none selected (the
+/// search results replace the tabs' lists). Scrolls sideways when the tabs do not fit. Port of the Android `MfpTabs`.
+public struct MfpTabs: View {
+    let label: String
+    let options: [String]
+    let selected: Int
+    let onSelect: (Int) -> Void
+    public init(_ label: String, options: [String], selected: Int, onSelect: @escaping (Int) -> Void) {
+        self.label = label; self.options = options; self.selected = selected; self.onSelect = onSelect
+    }
+    public var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 4) {
+                ForEach(Array(options.enumerated()), id: \.offset) { i, text in
+                    let on = i == selected
+                    Button { onSelect(i) } label: {
+                        Text(text).font(sans(15, on ? .bold : .medium)).lineLimit(1)
+                            .foregroundStyle(on ? MfpColor.textPrimary : MfpColor.textSecondary)
+                            .padding(.horizontal, MfpSpace.s4)
+                            .frame(minHeight: 48)
+                            .overlay(alignment: .bottom) { if on { Rectangle().fill(MfpColor.actionPrimaryBg).frame(height: 3) } }
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
+                }
+            }
+        }
+        .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .overlay(alignment: .bottom) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
     }
