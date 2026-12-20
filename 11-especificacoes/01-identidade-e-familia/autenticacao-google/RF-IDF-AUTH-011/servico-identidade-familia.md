@@ -7,8 +7,8 @@ rf: RF-IDF-AUTH-011
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 6c6f0f2fb9975fcd
-atualizado: 2026-12-18
+base: d18447d7eadc21b6
+atualizado: 2026-12-19
 ---
 
 # RF-IDF-AUTH-011 · servico-identidade-familia — Aceitar Termos de Uso e Política de Privacidade no primeiro acesso
@@ -86,7 +86,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Primeiro acesso` | `90ff3141539beddb` |
 | RN | `RN-IDF-AUTH-011` | `48b549b4b25bf456` |
 | Contrato | `codigo/contratos/family/commands/RegisterUserAccount.v1.json` | `4c5bc1a827c8907d` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `743ad7f7ee967f27` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `c674cea51bdbff49` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -111,3 +111,4 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | 2026-12-13 | status a atualizar → implementada |  |
 | 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (22df786f→90ef4685) |
 | 2026-12-18 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (90ef4685→743ad7f7) |
+| 2026-12-19 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (743ad7f7→c674cea5) |

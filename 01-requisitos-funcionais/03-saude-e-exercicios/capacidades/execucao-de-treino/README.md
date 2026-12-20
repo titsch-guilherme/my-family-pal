@@ -36,6 +36,7 @@ Membro adulto e administrador (as próprias sessões e, sem delegação, as de o
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | 1ª rodada de feedbacks (FB-EXE-02); DEC-528 | aprovado |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | 1ª rodada de feedbacks (FB-EXE-11); DEC-528 | aprovado |
 | RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | 1ª rodada de feedbacks (CFG-02, unidades no treino); ADR-0082 | aprovado |
+| RF-SAU-EXECUCAO-015 | Treino em andamento à vista nas telas principais | 1ª rodada de feedbacks (TRE-04) | aprovado |
 
 ## Documentos
 

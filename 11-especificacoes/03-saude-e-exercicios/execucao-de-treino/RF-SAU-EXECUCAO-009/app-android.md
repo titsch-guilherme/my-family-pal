@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-009
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: af3280ab83e6188e
+base: 0aa23c825e967689
 atualizado: 2026-12-19
 ---
 
@@ -301,7 +301,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
@@ -344,3 +344,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (312d0c84→a5a528c3); Tela `saude-e-exercicios/ResumoTreino` (2da0fd57→caf2074f) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (a5a528c3→287139c1) |
+| 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821) |

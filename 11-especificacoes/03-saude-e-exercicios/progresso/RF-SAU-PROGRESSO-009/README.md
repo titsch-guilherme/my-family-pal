@@ -28,4 +28,4 @@ Sem contrato: os componentes () são independentes entre si.
 
 ## Design
 
-[AvaliacaoCorporal](../../../../05-design/telas/3-aprovado/saude-e-exercicios/AvaliacaoCorporal/README.md), [Objetivos](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/README.md), [Progresso](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Progresso/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, Card, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, NavigationRail, ProgressBar, ProgressChart, SegmentedControl, Sheet, Snackbar, StatGroup, TabBar, TopBar
+[AvaliacaoCorporal](../../../../05-design/telas/3-aprovado/saude-e-exercicios/AvaliacaoCorporal/README.md), [Objetivos](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/README.md), [Progresso](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Progresso/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, Card, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, NavigationRail, ProgressBar, ProgressChart, SegmentedControl, SessionBar, Sheet, Snackbar, StatGroup, TabBar, TopBar

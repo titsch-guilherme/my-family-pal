@@ -35,6 +35,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | ProgressChart | [ProgressChart/web-app.md](../../00-design-system/ProgressChart/web-app.md) | a fazer | pronta |
 | RestTimer | [RestTimer/web-app.md](../../00-design-system/RestTimer/web-app.md) | a fazer | pronta |
 | SegmentedControl | [SegmentedControl/web-app.md](../../00-design-system/SegmentedControl/web-app.md) | a fazer | pronta |
+| SessionBar | [SessionBar/web-app.md](../../00-design-system/SessionBar/web-app.md) | a fazer | pronta |
 | SetRow | [SetRow/web-app.md](../../00-design-system/SetRow/web-app.md) | a fazer | pronta |
 | Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | a atualizar | pronta |
 | Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | em implementação | pronta |
@@ -59,7 +60,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 10 | RF-SAU-TREINO-004 | Editar treino | [spec](../treinos/RF-SAU-TREINO-004/web-app.md) | a atualizar | bloqueada |  |
 | 11 | RF-SAU-TREINO-005 | Excluir treino | [spec](../treinos/RF-SAU-TREINO-005/web-app.md) | a atualizar | bloqueada |  |
 | 12 | RF-SAU-TREINO-006 | Plano semanal de treinos | [spec](../treinos/RF-SAU-TREINO-006/web-app.md) | a atualizar | bloqueada |  |
-| 13 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | [spec](../treinos/RF-SAU-TREINO-007/web-app.md) | a atualizar | pronta |  |
+| 13 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | [spec](../treinos/RF-SAU-TREINO-007/web-app.md) | a atualizar | bloqueada |  |
 | 14 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | [spec](../treinos/RF-SAU-TREINO-008/web-app.md) | a atualizar | bloqueada |  |
 | 15 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | [spec](../treinos/RF-SAU-TREINO-010/web-app.md) | a atualizar | bloqueada |  |
 | 16 | RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | [spec](../treinos/RF-SAU-TREINO-011/web-app.md) | a atualizar | bloqueada |  |
@@ -80,13 +81,13 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 31 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-010/web-app.md) | a atualizar | bloqueada |  |
 | 32 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-011/web-app.md) | a fazer | bloqueada |  |
 | 33 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-012/web-app.md) | a fazer | bloqueada |  |
-| 34 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | [spec](../objetivos/RF-SAU-OBJETIVO-001/web-app.md) | a atualizar | pronta |  |
-| 35 | RF-SAU-OBJETIVO-002 | Criar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-002/web-app.md) | a atualizar | pronta |  |
+| 34 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | [spec](../objetivos/RF-SAU-OBJETIVO-001/web-app.md) | a atualizar | bloqueada |  |
+| 35 | RF-SAU-OBJETIVO-002 | Criar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-002/web-app.md) | a atualizar | bloqueada |  |
 | 36 | RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-003/web-app.md) | a atualizar | pronta |  |
-| 37 | RF-SAU-OBJETIVO-004 | Editar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-004/web-app.md) | a atualizar | pronta |  |
-| 38 | RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-005/web-app.md) | a atualizar | pronta |  |
-| 39 | RF-SAU-OBJETIVO-006 | Excluir objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-006/web-app.md) | a atualizar | pronta |  |
-| 40 | RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | [spec](../objetivos/RF-SAU-OBJETIVO-007/web-app.md) | a atualizar | pronta |  |
+| 37 | RF-SAU-OBJETIVO-004 | Editar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-004/web-app.md) | a atualizar | bloqueada |  |
+| 38 | RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-005/web-app.md) | a atualizar | bloqueada |  |
+| 39 | RF-SAU-OBJETIVO-006 | Excluir objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-006/web-app.md) | a atualizar | bloqueada |  |
+| 40 | RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | [spec](../objetivos/RF-SAU-OBJETIVO-007/web-app.md) | a atualizar | bloqueada |  |
 | 41 | RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | [spec](../progresso/RF-SAU-PROGRESSO-001/web-app.md) | a atualizar | pronta |  |
 | 42 | RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | [spec](../progresso/RF-SAU-PROGRESSO-002/web-app.md) | a atualizar | pronta |  |
 | 43 | RF-SAU-PROGRESSO-003 | Editar registro | [spec](../progresso/RF-SAU-PROGRESSO-003/web-app.md) | a atualizar | pronta |  |

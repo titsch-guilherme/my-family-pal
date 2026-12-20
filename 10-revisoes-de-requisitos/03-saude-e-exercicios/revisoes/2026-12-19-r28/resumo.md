@@ -8,7 +8,7 @@ atualizado: 2026-12-19
 
 # Rodada 2026-12-19-r28 — 03-saude-e-exercicios
 
-Revisor: **Guilherme** · exportado em 2026-12-19T12:20:18Z · registrado em 2026-12-19T21:08:36
+Revisor: **Guilherme** · exportado em 2026-12-19T12:20:18Z · registrado em 2026-12-19T23:32:16
 
 Resultado: **15 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 15 itens.
 
@@ -41,5 +41,6 @@ Estes itens mudaram entre a geração da página e o registro; a decisão vale p
 - ART:catalogo-de-textos
 - TELA:saude-e-exercicios/BibliotecaExercicios
 - TELA:saude-e-exercicios/ExecucaoTreino
+- TELA:saude-e-exercicios/Objetivos
 - TELA:saude-e-exercicios/TreinosPlano
 

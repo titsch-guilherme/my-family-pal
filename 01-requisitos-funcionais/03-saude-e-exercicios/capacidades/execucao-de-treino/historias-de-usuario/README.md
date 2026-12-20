@@ -604,3 +604,51 @@ Cenário: Treino de outro membro na unidade de quem vê
 | C04 Alvo do treino em libras | and, ios, web | and, ios, web | — | — | — |
 | C05 Volume e recordes em libras | and, ios, web | and, ios, web | — | — | — |
 | C06 Treino de outro membro na unidade de quem vê | — | and, ios, web | — | — | — |
+
+### RF-SAU-EXECUCAO-015 — Treino em andamento à vista nas telas principais
+
+**Como** membro, **quero** ver o treino em andamento em qualquer tela principal do app, **para** voltar a ele com um toque depois de olhar outra coisa.
+
+- Origem: pedido de 2026-12-15 (primeira rodada de feedbacks, TRE-04: "cartão com o botão continuar flutuando acima do menu de navegação, em todas as telas principais"). Regras: `RN-SAU-EXECUCAO-001`, `-010`, `-014`; `RN-APP-NAV-005`. Componente: `SessionBar` (novo).
+
+```gherkin
+Cenário: Cartão Continuar
+  Dado que "Guilherme" tem o treino "Puxar 1" em andamento há 12 minutos, no exercício 3 de 7
+  Quando ele vai para Início, Alimentação, Família ou outra seção de Saúde
+  Então vê, logo acima da barra de navegação, o cartão "Puxar 1 · 12:04 · Exercício 3 de 7" com o botão "Continuar"
+  E tocar no cartão ou em "Continuar" abre a execução na série em que ele parou
+
+Cenário: Onde não aparece
+  Então o cartão não aparece na própria execução, no resumo do treino, em folhas e diálogos, nem nas telas internas sem a barra de navegação
+
+Cenário: Descanso correndo
+  Dado que o descanso está correndo
+  Então o cartão mostra "Descanso 0:45" no lugar do tempo do treino, e o tempo segue sem abrir a execução
+
+Cenário: Pausado
+  Dado que o treino está pausado (RF-SAU-EXECUCAO-011)
+  Então o cartão mostra "Pausado" e o tempo parado
+
+Cenário: Tela larga
+  Dado o app no tablet ou no web, com a barra lateral
+  Então o cartão fica no rodapé da área de conteúdo, alinhado à coluna, sem cobrir a barra lateral
+
+Cenário: Sessão de outro membro
+  Dado que o Guilherme conduz o treino do Theo
+  Então o cartão diz "Theo · Corpo todo A" e "Continuar" abre a sessão do Theo
+
+Cenário: Leitor de tela
+  Então o cartão é um botão só, lido como "Treino em andamento: Puxar 1, 12 minutos, exercício 3 de 7. Continuar"
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Cartão Continuar | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Onde não aparece | — | and, ios, web | — | — |
+| C03 Descanso correndo | — | and, ios, web | and, ios, web | — |
+| C04 Pausado | — | and, ios, web | — | — |
+| C05 Tela larga | — | and, ios, web | and, ios, web | — |
+| C06 Sessão de outro membro | — | and, ios, web | — | — |
+| C07 Leitor de tela | — | and, ios, web | — | — |

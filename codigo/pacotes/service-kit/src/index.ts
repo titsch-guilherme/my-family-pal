@@ -10,6 +10,7 @@ export {
   ERROR_TYPE_BASE,
   ForbiddenError,
   NotFoundError,
+  ProjectionBehindError,
   UnauthorizedError,
   ValidationError,
   type ErrorFieldDetail,

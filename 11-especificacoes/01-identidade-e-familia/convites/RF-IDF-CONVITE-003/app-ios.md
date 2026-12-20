@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-003
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: c9c98d6ff742aa5f
-atualizado: 2026-12-17
+base: f9bec4ab18df14fa
+atualizado: 2026-12-19
 ---
 
 # RF-IDF-CONVITE-003 · app-ios — Membro pendente após compartilhar
@@ -165,8 +165,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Folha de compartilhamento fechada sem enviar` | `04b0cfe52752cc0b` |
 | Cenário | `Membro pendente aparece na lista` | `85fd0cebaab88d7f` |
 | RN | `RN-IDF-CONVITE-004` | `81931f5f10babfea` |
-| Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `0f942220e7b67379` |
-| Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `6aa6900c4ade182c` |
+| Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `e84e018c307ba105` |
+| Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `013acaf2c66fa9e1` |
 | Tela | `identidade-e-familia/Familia` | `c992c05b7a94ade2` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -209,3 +209,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-17 | base alterada | Contrato `codigo/contratos/family/queries/ListPendingInvites.v1.json` (f70e0f03→6aa6900c) |
+| 2026-12-19 | base alterada | Contrato `codigo/contratos/family/queries/ListFamilyMembers.v1.json` (0f942220→e84e018c); Contrato `codigo/contratos/family/queries/ListPendingInvites.v1.json` (6aa6900c→013acaf2) |

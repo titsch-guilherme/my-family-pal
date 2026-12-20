@@ -7,7 +7,7 @@ rf: RF-SAU-EXERCICIO-003
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 594ee77178be3dc4
+base: b7f98ff605cce9a7
 atualizado: 2026-12-19
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r31 (2026-12-19) |
 | Auditoria de prontidão do RF | ⛔ | Telas aprovadas: BibliotecaExercicios (alterada depois da aprovação) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -67,6 +67,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C01 Criar | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicio-003.test.ts` |
 | C02 Campos mínimos | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicio-003.test.ts` |
 | C03 Sem grupo muscular | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicio-003.test.ts` |
+| C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicio-003.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXERCICIO-003] <título do cenário>`, para `grep -r RF-SAU-EXERCICIO-003 codigo/` achar todos.
 
@@ -82,7 +83,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-EXERCICIO-003` | `4355936aa87bab6a` |
+| RF | `RF-SAU-EXERCICIO-003` | `ff1d96d44f1fc077` |
+| Cenário | `Atalho na busca (pedido de 2026-12-15, EXR-02)` | `bd6b9eeba099646f` |
 | Cenário | `Campos mínimos` | `deda0c591ce1f2da` |
 | Cenário | `Criar` | `98dcb7b7ca98c6f4` |
 | Cenário | `Sem grupo muscular` | `2e2ca89f59dc0315` |
@@ -106,3 +108,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/CreateCustomExercise.v1.json` (3a4b3bde→f1e4bf55) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-19 | base alterada; status implementada → a atualizar | RN `RN-SAU-EXERCICIO-002` (a800938f→c626d49c) |
+| 2026-12-19 | base alterada | Cenário `Atalho na busca (pedido de 2026-12-15, EXR-02)` (novo); RF `RF-SAU-EXERCICIO-003` (4355936a→ff1d96d4) |

@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXERCICIO-001-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-SAU-EXERCICIO-001
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 923bccf5ea373d98
-atualizado: 2026-12-16
+base: a13fd0e56abc757f
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-EXERCICIO-001 · servico-saude — Buscar e filtrar exercícios da biblioteca
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-15-r22 (2026-12-17) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r31 (2026-12-19) |
 | Auditoria de prontidão do RF | ⛔ | Telas aprovadas: BibliotecaExercicios (alterada depois da aprovação) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -69,6 +69,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C04 Nada encontrado | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicio-001.test.ts` |
 | C05 Escolher vários para o treino | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicio-001.test.ts` |
 | C06 Buscar com erro de digitação | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicio-001.test.ts` |
+| C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01) | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicio-001.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXERCICIO-001] <título do cenário>`, para `grep -r RF-SAU-EXERCICIO-001 codigo/` achar todos.
 
@@ -84,12 +85,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-EXERCICIO-001` | `e64e4755ee6ed462` |
+| RF | `RF-SAU-EXERCICIO-001` | `390dccf08559bb2c` |
 | Cenário | `Busca no idioma do app` | `9fda2640ce032131` |
 | Cenário | `Buscar com erro de digitação` | `44146b2e90e19f12` |
 | Cenário | `Buscar por nome` | `b2a612276a94b2aa` |
 | Cenário | `Escolher vários para o treino` | `a904beca20e3c2ee` |
 | Cenário | `Filtrar por grupo muscular e equipamento` | `8856be35c026cf9d` |
+| Cenário | `Filtros recolhidos (pedido de 2026-12-15, EXR-01)` | `aed21bebc558a30b` |
 | Cenário | `Nada encontrado` | `c8f4a44f6e26b55f` |
 | RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` |
 | RN | `RN-SAU-EXERCICIO-004` | `02ea0427918bded1` |
@@ -110,3 +112,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-15 | base alterada; status implementada → a atualizar | Cenário `Buscar com erro de digitação` (novo); Cenário `Buscar por nome` (a0267280→b2a61227); Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (87ffae86→cc753e7e); RN `RN-SAU-EXERCICIO-004` (af91975c→02ea0427) |
 | 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-19 | base alterada; status implementada → a atualizar | Cenário `Filtros recolhidos (pedido de 2026-12-15, EXR-01)` (novo); RF `RF-SAU-EXERCICIO-001` (e64e4755→390dccf0) |

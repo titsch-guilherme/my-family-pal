@@ -1,4 +1,4 @@
-import { Headers, type CommandAccepted } from '@mfp/contracts';
+import { Headers, type AggregateVersion, type CommandAccepted } from '@mfp/contracts';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { Actor, RequestContext } from './context.ts';
 import { ConflictError, DuplicateRequestError, UnauthorizedError, ValidationError } from './errors.ts';
@@ -29,6 +29,8 @@ const IDEMPOTENCY_KEY_FORMAT = /^[A-Za-z0-9._:-]{8,128}$/;
 export interface CommandOutput<TResult = unknown> {
   readonly aggregateId?: string;
   readonly result?: TResult;
+  /** Aggregates the command changed, with their new versions (ADR-0078). */
+  readonly versions?: ReadonlyArray<AggregateVersion>;
 }
 
 /** Default `200` body of a completed command (`CommandAccepted` contract). */
@@ -37,6 +39,7 @@ export const commandResponse = <TResult>(commandId: string, output: CommandOutpu
   status: 'completed',
   ...(output.aggregateId !== undefined ? { aggregateId: output.aggregateId } : {}),
   ...(output.result !== undefined ? { result: output.result } : {}),
+  ...(output.versions !== undefined && output.versions.length > 0 ? { versions: output.versions } : {}),
 });
 
 export interface IdempotencyContext {

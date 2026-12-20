@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-003
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: bb1748f5ae8b262a
-atualizado: 2026-12-16
+base: c5bddeb061b83fd5
+atualizado: 2026-12-19
 ---
 
 # RF-SAU-TREINO-003 · servico-saude — Criar treino
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r31 (2026-12-19) |
 | Auditoria de prontidão do RF | ⛔ | Telas aprovadas: BibliotecaExercicios (alterada depois da aprovação), TreinosPlano (alterada depois da aprovação) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -52,6 +52,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | `RN-SAU-TREINO-001` | Um **treino** pertence a **um membro**. Tem nome (1 a 60 caracteres, obrigatório; ex.: "Treino A — Peito e tríceps"), duração estimada em minutos (opcional, 1 a 300) e uma lista ordenada de exercícios (1 a 50). |
 | `RN-SAU-TREINO-003` | Um **exercício do treino** aponta para um exercício da **biblioteca** (base ou personalizado da família, `RN-SAU-EXERCICIO-001`) e tem séries (1 a 20), cada uma com alvo de **repetições (1 a 200) ou duração** (em segundos, 1 a 7200), conforme o tipo de registro do exercício (`RN-SAU-EXERCICIO-002`), e carga opcional em kg como valor interno (0 a 999, uma casa decimal), exibida na unidade configurada no app (PQ-147). Em exercício de par de halteres, a carga é **por halter** (`SAU-P-19`). Revisto em 2026-12-09: o nome livre deu lugar à biblioteca; quem não acha o exercício cria um personalizado em um passo. |
 | `RN-SAU-TREINO-004` | Um treino precisa de ao menos um exercício para ser salvo. Nomes de treino podem repetir. |
+| `RN-SAU-TREINO-017` | **Treino novo entra no plano de treino** (decidido em 2026-12-15, TRE-06 e TRE-07): a folha "Novo treino" pede o nome antes dos exercícios (padrão: a próxima letra livre, "Treino D") e, com plano ativo, o lugar no plano. No plano por estrutura, o treino entra no fim do ciclo; no semanal, no dia escolhido na folha (padrão: o primeiro dia de folga a partir de hoje; um dia com treino troca o treino daquele dia, e o anterior vira livre). Marcar "Treino livre" deixa o treino fora do plano. Sem plano ativo, o treino é livre. O mesmo fluxo vale para "Novo treino", "Adicionar treino" no plano e a criação do plano de treino. O treino só é gravado com o primeiro exercício (`RN-SAU-TREINO-004`). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/regras-de-negocio/README.md).
 
@@ -69,6 +70,11 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 Exercício por duração | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-003.test.ts` |
 | C03 Treino sem exercícios | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-003.test.ts` |
 | C04 Dependente com conta vinculada | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-003.test.ts` |
+| C05 Nome antes dos exercícios (pedido de 2026-12-15, TRE-07) | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-003.test.ts` |
+| C06 Entra no plano por padrão (decidido em 2026-12-15, TRE-06) | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-003.test.ts` |
+| C07 Dia da semana no plano semanal | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-003.test.ts` |
+| C08 Treino livre | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-003.test.ts` |
+| C09 Sem plano de treino ativo | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-003.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-TREINO-003] <título do cenário>`, para `grep -r RF-SAU-TREINO-003 codigo/` achar todos.
 
@@ -84,14 +90,20 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-TREINO-003` | `47d618f0fa0a1af7` |
+| RF | `RF-SAU-TREINO-003` | `83b870e3d85c32d0` |
 | Cenário | `Dependente com conta vinculada` | `38643ce06bf2b962` |
+| Cenário | `Dia da semana no plano semanal` | `66a361e2b19b3332` |
+| Cenário | `Entra no plano por padrão (decidido em 2026-12-15, TRE-06)` | `7ecf58e137e84c2a` |
 | Cenário | `Exercício por duração` | `046b04b6f076ffb7` |
+| Cenário | `Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)` | `c5ae89b6da3a0535` |
+| Cenário | `Sem plano de treino ativo` | `e9ab544e139eddca` |
+| Cenário | `Treino livre` | `5a5fbeb43b3427f8` |
 | Cenário | `Treino sem exercícios` | `ddccb995137a7e29` |
 | Cenário | `Treino válido` | `06bf199185f64b8a` |
 | RN | `RN-SAU-TREINO-001` | `e685180e084c1b63` |
 | RN | `RN-SAU-TREINO-003` | `10c61064eee30d13` |
 | RN | `RN-SAU-TREINO-004` | `3ad99b820b294a25` |
+| RN | `RN-SAU-TREINO-017` | `dd109eaf1382e1d0` |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `041a970cae0c4ee1` |
 | Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` |
 <!-- gerado:fim -->
@@ -110,3 +122,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (a3a2fd22→defd01bc) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-16 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (defd01bc→041a970c) |
+| 2026-12-19 | base alterada | Cenário `Dia da semana no plano semanal` (novo); Cenário `Entra no plano por padrão (decidido em 2026-12-15, TRE-06)` (novo); Cenário `Nome antes dos exercícios (pedido de 2026-12-15, TRE-07)` (novo); Cenário `Sem plano de treino ativo` (novo); Cenário `Treino livre` (novo); RF `RF-SAU-TREINO-003` (47d618f0→83b870e3); RN `RN-SAU-TREINO-017` (novo) |

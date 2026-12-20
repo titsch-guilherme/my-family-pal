@@ -1,6 +1,6 @@
 import type { ProblemDetails } from '@mfp/contracts';
 import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import { DomainError, ERROR_TYPE_BASE, type ErrorFieldDetail } from '../errors.ts';
+import { DomainError, ERROR_TYPE_BASE, ProjectionBehindError, type ErrorFieldDetail } from '../errors.ts';
 
 export const PROBLEM_CONTENT_TYPE = 'application/problem+json; charset=utf-8';
 
@@ -84,6 +84,7 @@ export const installErrorHandler = (app: FastifyInstance): void => {
     if (error instanceof DomainError) {
       request.errorCode = error.code;
       log.warn({ operation, outcome: 'rejected', error_code: error.code }, 'request rejected');
+      if (error instanceof ProjectionBehindError) void reply.header('retry-after', String(error.retryAfterSeconds));
       return sendProblem(reply, buildProblem(request, error.status, error.code, error.message, error.errors));
     }
 

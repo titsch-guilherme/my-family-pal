@@ -358,3 +358,40 @@ Cenário: Meta manual
 | C01 Peso mudou | ali | — | and, ios, web | and, ios, web |
 | C02 Meta manual | ali | — | and, ios, web | and, ios, web |
 
+### RF-ALI-MACRO-013 — Alimentos do dia a dia, descontados da meta no cardápio
+
+**Como** membro com meta, **quero** marcar os alimentos que como todo dia fora das refeições do cardápio, **para** o cardápio não passar da minha meta por causa deles.
+
+- Origem: feedback ALI-06 da primeira rodada de feedbacks ("Cardápio considera alimentos fora das refeições": os alimentos que já existem e os novos); alimentos marcados por membro e descontados da meta no cardápio (decidido em 2026-12-19, resposta 1A da rodada r18). Regras: `RN-ALI-MACRO-017`, `RN-ALI-CARDAPIO-016`. Tela: `MetaNutricional` (estados `ver` e `diaADia`).
+
+```gherkin
+Cenário: Marcar um alimento do dia a dia
+  Dado que "Guilherme" tem meta de 2.200 kcal
+  Quando ele adiciona "Whey protein" (30 g) e "Café com leite" (1 xícara) aos alimentos do dia a dia
+  Então a meta mostra "Alimentos do dia a dia" com 2 alimentos e 191 kcal por dia
+
+Cenário: O cardápio desconta da meta
+  Dado que "Guilherme" tem meta de 2.200 kcal e 191 kcal de alimentos do dia a dia
+  Quando a família gera o cardápio da semana
+  Então as porções de "Guilherme" são calculadas para 2.009 kcal nas refeições
+  E a cobertura do dia de "Guilherme" soma as refeições e os alimentos do dia a dia
+
+Cenário: Membro sem meta
+  Dado que "Lia" não tem meta
+  Então a tela de meta de "Lia" não oferece alimentos do dia a dia
+
+Cenário: Tirar um alimento
+  Dado que "Guilherme" tem "Whey protein" nos alimentos do dia a dia
+  Quando ele tira "Whey protein"
+  Então o próximo cardápio gerado ou ajustado já não desconta o "Whey protein"
+  E os cardápios aprovados antes continuam como estavam
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Marcar um alimento do dia a dia | ali | — | and, ios, web | and, ios, web |
+| C02 O cardápio desconta da meta | ali | — | — | and, ios, web |
+| C03 Membro sem meta | — | — | — | and, ios, web |
+| C04 Tirar um alimento | ali | — | — | and, ios, web |
