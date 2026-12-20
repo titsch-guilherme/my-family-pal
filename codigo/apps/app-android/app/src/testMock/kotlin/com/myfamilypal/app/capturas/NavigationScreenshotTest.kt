@@ -233,6 +233,9 @@ class NavigationScreenshotTest(private val case: Case) {
                 tap("Alimentação")
                 see("Receitas")
                 see("Alimentos")
+                // Diário opens first (DEC-526); the prototype's state shows the Cardápio section.
+                tap("Cardápio")
+                see("Esta semana")
             },
             // Wide windows: the sections of Saúde in the drawer (C04) and an inner screen with the rail kept (NAV-005 C04).
             Case(listOf("RF-APP-NAV-007"), "nav-secoes-gaveta", Size.large) {
