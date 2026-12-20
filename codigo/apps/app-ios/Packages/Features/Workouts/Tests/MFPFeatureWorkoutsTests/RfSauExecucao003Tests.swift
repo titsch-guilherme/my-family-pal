@@ -39,3 +39,42 @@ import Testing
         #expect(await w.workout("w-legs1").items == original.items)
     }
 }
+
+/// Acrescentar e remover série na tela da execução (mockado: SessionModel sobre os repositórios em memória).
+@Suite struct RfSauExecucao003ScreenTests {
+    @MainActor func screen() async throws -> (World, SessionModel) {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.g)
+        f.session = try await w.start("w-pull1")
+        let m = SessionModel(useCases: w.uc, flow: f)
+        m.syncFields()
+        return (w, m)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-003] C01 Acrescentar série na tela")
+    @MainActor func addScreen() async throws {
+        let (_, m) = try await screen()
+        let before = try #require(m.session?.current?.sets.count)
+        m.addSet()
+        #expect(m.session?.current?.sets.count == before + 1)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-003] C02 Remover série na tela")
+    @MainActor func removeScreen() async throws {
+        let (_, m) = try await screen()
+        m.logCurrentSet()
+        m.skipRest()
+        let e = try #require(m.session?.current)
+        // Sai a última por fazer, sem confirmação; "Desfazer" a devolve no mesmo lugar.
+        let r = try #require(e.removableSet)
+        #expect(r == e.sets.count - 1)
+        m.removeSet(r)
+        #expect(m.session?.current?.sets.count == e.sets.count - 1)
+        #expect(T.sessionSetRemoved(r + 1) == "Série \(r + 1) removida.")
+        m.undoRemoveSet()
+        #expect(m.session?.current?.sets == e.sets)
+        // Com uma série só, não há o que remover.
+        while let last = m.session?.current?.removableSet { m.removeSet(last) }
+        #expect(m.session?.current?.sets.count == 1)
+    }
+}

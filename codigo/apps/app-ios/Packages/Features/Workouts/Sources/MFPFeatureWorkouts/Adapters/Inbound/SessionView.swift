@@ -15,6 +15,8 @@ public struct SessionView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.scenePhase) private var scenePhase
     @FocusState private var field: MfpSetField?
+    /// "Série N removida." com "Desfazer" (RF-SAU-EXECUCAO-003 C02).
+    @State private var snackbar = MfpSnackbarCenter()
 
     public init(model: SessionModel, onExit: @escaping () -> Void, onLibrary: @escaping (LibraryPurpose) -> Void,
                 onHistory: @escaping (String) -> Void, onDiscarded: @escaping () -> Void, onDetail: @escaping (String) -> Void = { _ in }) {
@@ -29,6 +31,7 @@ public struct SessionView: View {
             }
         }
         .background(MfpColor.bgApp)
+        .overlay(alignment: .bottom) { Color.clear.mfpSnackbar(snackbar).padding(.bottom, 88) }
         .mfpDialog(isPresented: Binding(get: { model.sheet != nil }, set: { if !$0 { model.sheet = nil } })) { LiveLayer { sheets } }
         .mfpDialog(isPresented: Binding(get: { model.isForgotten && !model.resumeHandled }, set: { if !$0 { model.resumeHandled = true } })) { resumeDialog }
         .task {
@@ -86,6 +89,10 @@ public struct SessionView: View {
             }
             .frame(maxWidth: wide ? .infinity : 720)
             .frame(maxWidth: .infinity)
+            // O teclado numérico do iPhone não tem tecla de fechar: arrastar a tela o fecha, e a série é registrada
+            // (RF-SAU-EXECUCAO-002 C08).
+            .scrollDismissesKeyboard(.immediately)
+            .scrollBounceBehavior(.always)
             // Deslizar para a esquerda vai ao próximo exercício; para a direita, ao anterior (RF-SAU-EXECUCAO-005 C05).
             .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { v in
                 let dx = v.translation.width, dy = v.translation.height
@@ -94,6 +101,17 @@ public struct SessionView: View {
             })
             bottom(s, regular: regular)
         }
+    }
+
+    private func setAction(_ glyph: String, _ text: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: MfpSpace.s2) { MfpStrokeIcon(glyph, size: 20); Text(text) }
+                .font(MfpFont.sans(15, .subheadline, .semibold)).foregroundStyle(MfpColor.actionPrimaryBg)
+                .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                .padding(.horizontal, MfpSpace.s4)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
     }
 
     private func top(_ s: WorkoutSession) -> some View {
@@ -281,15 +299,17 @@ public struct SessionView: View {
                             : nil,
                          onCheck: { if state == .current && index == model.session?.currentIndex { logTyped() } else { logged(index, i) } })
             }
-            Button { model.addSet() } label: {
-                HStack(spacing: MfpSpace.s2) { MfpStrokeIcon(HealthGlyph.plus, size: 20); Text(T.healthAddSet) }
-                    .font(MfpFont.sans(15, .subheadline, .semibold)).foregroundStyle(MfpColor.actionPrimaryBg)
-                    .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-                    .padding(.horizontal, MfpSpace.s4)
-                    .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
-                    .contentShape(.rect)
+            // "Adicionar série" e, ao lado, "Remover série" quando há uma série por fazer que pode sair (RF-SAU-EXECUCAO-003).
+            HStack(spacing: 0) {
+                setAction(HealthGlyph.plus, T.healthAddSet) { model.addSet() }
+                if let r = e.removableSet, index == model.session?.currentIndex {
+                    setAction(HealthGlyph.minus, T.sessionRemoveSet) {
+                        model.removeSet(r)
+                        snackbar.show(MfpSnackbarMessage(T.sessionSetRemoved(r + 1), actionLabel: T.commonUndo)) { model.undoRemoveSet() }
+                    }
+                }
             }
-            .buttonStyle(.plain)
+            .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(T.sessionSetsOf(e.exercise.name(Fmt.language)))

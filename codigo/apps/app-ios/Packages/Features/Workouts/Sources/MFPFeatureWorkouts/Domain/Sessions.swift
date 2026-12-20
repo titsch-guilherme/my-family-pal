@@ -47,6 +47,8 @@ public struct SessionExercise: Sendable, Equatable, Identifiable, Codable {
     }
 
     public var doneCount: Int { sets.filter(\.done).count }
+    /// A série que "Remover série" tira: a última ainda por fazer, nunca a única do exercício (RF-SAU-EXECUCAO-003 C02).
+    public var removableSet: Int? { sets.count > 1 ? sets.lastIndex { !$0.done } : nil }
     public var currentSetIndex: Int? { sets.firstIndex { !$0.done } }
     public var isComplete: Bool { !sets.isEmpty && sets.allSatisfy(\.done) }
     /// Com registro e não concluído: o segmento fica pela metade (RF-SAU-EXECUCAO-005 C06).

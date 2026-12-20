@@ -14,6 +14,7 @@ enum HealthGlyph {
     static let more = "M5 12h.01M12 12h.01M19 12h.01"
     static let handle = "M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"
     static let plus = "M12 5v14M5 12h14"
+    static let minus = "M5 12h14"
     static let body = "M12 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 3M8 9h8l-1 6h-6zM9 15l-1 6M15 15l1 6M8 9l-3 5M16 9l3 5"
     static let machine = "M5 21V4M19 21V4M5 8h14M9 8v7h6V8M9 15v6"
     static let person = "M12 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M12 8.5v6.5M7.5 11h9M9 21l3-6 3 6"
