@@ -264,6 +264,7 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
             _busy.value = true
             _actionError.value = null
             val before = shown()
+            val versionedBefore = useCases.gateway.versionedCommands()
             val result = block()
             _busy.value = false
             when (result) {
@@ -274,6 +275,10 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
                     if (leavesScreen) {
                         // The screen is gone for good (left the family, member removed): reading it again would only
                         // queue a late "go to Criar sua família" that replaces whatever the person opens next.
+                    } else if (useCases.gateway.versionedCommands() > versionedBefore) {
+                        // ADR-0078: the command said which versions it wrote, and the gateway's reads wait for them. One
+                        // read is exact, whatever else changed meanwhile; nothing is guessed by time.
+                        if (before == null) refresh() else reload()
                     } else {
                         settle(before, if (optimistic) shown() else null, confirmed = confirmed)
                     }
@@ -403,11 +408,15 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
     fun refreshOnReturn() {
         val changed = commandCount() != seenCommands
         seenCommands = commandCount()
+        // ADR-0078: the commands since then answered with their versions, which the reads already waited for.
+        val versioned = useCases.gateway.versionedCommands() - seenVersioned >= commandCount() - seenCommandsVersioned
+        seenVersioned = useCases.gateway.versionedCommands()
+        seenCommandsVersioned = commandCount()
         val expected = takeExpectedOnList()
         viewModelScope.launch {
             val before = shown()
             when {
-                before == null || !changed -> reload()
+                before == null || !changed || versioned -> reload()
                 expected.isEmpty() -> settle(before, null, SETTLE_DELAYS_MS.take(2))
                 else -> settle(before, null) { now -> (now as? FamilyData)?.let { data -> expected.all { it(data) } } == true }
             }
@@ -415,6 +424,8 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
     }
 
     private var seenCommands = commandCount()
+    private var seenVersioned = useCases.gateway.versionedCommands()
+    private var seenCommandsVersioned = commandCount()
 
     override fun shown(): Any? = (_state.value as? Load.Ready)?.value
 
