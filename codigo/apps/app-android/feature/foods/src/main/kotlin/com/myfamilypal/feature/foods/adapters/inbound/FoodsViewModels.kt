@@ -8,6 +8,7 @@ import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.feature.foods.application.DiaryUseCases
+import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.FoodDetail
@@ -151,13 +152,14 @@ abstract class FoodsBaseViewModel(protected val useCases: FoodsUseCases, protect
 
 /** RF-ALI-ALIMENTO-001, -012, -015: the family's foods, then the base, with search and category chips. */
 @HiltViewModel
-class FoodsListViewModel @Inject constructor(useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
+class FoodsListViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
     data class Results(val items: List<FoodSummary>, val nextCursor: String?, val loadingMore: Boolean = false) {
         val family get() = items.filter { it.source == FoodSource.Family }
         val base get() = items.filter { it.source == FoodSource.Base }
     }
 
-    data class State(val context: FoodsContext, val text: String, val category: String, val results: Load<Results>) {
+    /** `favorites`: ids of the foods the user marked, with the badge on the list too (DEC-740, DIV-304). */
+    data class State(val context: FoodsContext, val text: String, val category: String, val results: Load<Results>, val favorites: Set<String> = emptySet()) {
         val searching get() = FoodsUseCases.searchText(text).isNotEmpty()
 
         /** "A família ainda não cadastrou alimentos": no search, no category and no family food (RF-ALI-ALIMENTO-015). */
@@ -180,9 +182,18 @@ class FoodsListViewModel @Inject constructor(useCases: FoodsUseCases, changes: F
         viewModelScope.launch {
             when (val r = useCases.context()) {
                 is MfpResult.Failure -> _state.value = Load.Failed(r.error)
-                is MfpResult.Success -> search(State(r.value, "", "", Load.Loading), debounce = false)
+                is MfpResult.Success -> {
+                    search(State(r.value, "", "", Load.Loading), debounce = false)
+                    loadFavorites(r.value)
+                }
             }
         }
+    }
+
+    private fun loadFavorites(context: FoodsContext) = viewModelScope.launch {
+        val quick = (diary.favorites(context, context.memberId) as? MfpResult.Success)?.value ?: return@launch
+        val ids = quick.favorites.filter { it.itemKind == ItemKind.Food }.map { it.itemId }.toSet()
+        current()?.let { _state.value = Load.Ready(it.copy(favorites = ids)) }
     }
 
     fun setText(text: String) = current()?.let { s ->

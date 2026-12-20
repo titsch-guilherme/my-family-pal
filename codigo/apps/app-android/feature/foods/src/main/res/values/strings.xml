@@ -75,6 +75,7 @@
     <string name="add_food_discard_body">%1$s have not been logged yet.</string>
     <string name="add_food_keep_choosing">Keep selecting</string>
     <string name="add_food_discard">Discard</string>
+    <string name="add_food_overline">Diary · %1$s</string>
     <string name="add_food_log_count">Log %1$s items</string>
     <string name="add_food_logged_count">%1$s items logged to %2$s.</string>
     <string name="add_food_view_diary">View diary</string>

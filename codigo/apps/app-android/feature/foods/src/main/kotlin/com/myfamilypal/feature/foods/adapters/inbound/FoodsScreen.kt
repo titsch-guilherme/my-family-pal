@@ -76,6 +76,7 @@ internal fun FoodsScreen(
     FoodsFrame(
         title = stringResource(R.string.foods_title),
         snackbar = snackbar,
+        overline = stringResource(R.string.nav_nutrition),
         back = false,
         large = true,
         gap = 16.dp,
@@ -138,12 +139,12 @@ private fun ListBody(
                     val family = r.value.family
                     val base = r.value.base
                     if (family.isNotEmpty()) {
-                        GroupHeading(stringResource(R.string.foods_from_family_count, family.size.toString()))
-                        FoodStack(family, onOpen)
+                        NutriGroup(stringResource(R.string.foods_from_family_count, family.size.toString()))
+                        FoodStack(family, s.favorites, onOpen)
                     }
                     if (base.isNotEmpty()) {
-                        GroupHeading(stringResource(R.string.foods_base_catalog))
-                        FoodStack(base, onOpen)
+                        NutriGroup(stringResource(R.string.foods_base_catalog))
+                        FoodStack(base, s.favorites, onOpen)
                     }
                     if (r.value.nextCursor != null) {
                         MfpButton(stringResource(R.string.foods_load_more), onMore, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline, busy = r.value.loadingMore)
@@ -155,20 +156,24 @@ private fun ListBody(
 }
 
 @Composable
-private fun FoodStack(items: List<FoodSummary>, onOpen: (String) -> Unit) {
+private fun FoodStack(items: List<FoodSummary>, favorites: Set<String>, onOpen: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        items.forEach { item -> FoodRow(item) { onOpen(item.foodId) } }
+        items.forEach { item -> FoodRow(item, favorite = item.foodId in favorites) { onOpen(item.foodId) } }
     }
 }
 
 @Composable
-internal fun FoodRow(item: FoodSummary, onClick: () -> Unit) {
+internal fun FoodRow(item: FoodSummary, favorite: Boolean = false, onClick: () -> Unit) {
     val verified = stringResource(R.string.foods_verified)
+    val favoriteLabel = stringResource(R.string.nutrition_favorite)
     MfpFoodItem(
         name = item.name,
         meta = foodMeta(item),
         macros = foodMacros(item),
-        badges = if (item.verified) listOf(MfpFoodBadgeKind.Verified to verified) else emptyList(),
+        badges = listOfNotNull(
+            if (item.verified) MfpFoodBadgeKind.Verified to verified else null,
+            if (favorite) MfpFoodBadgeKind.Favorite to favoriteLabel else null,
+        ),
         onClick = onClick,
     )
 }

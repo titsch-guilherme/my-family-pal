@@ -136,6 +136,7 @@ internal fun DiaryScreen(
     FoodsFrame(
         title = stringResource(R.string.nav_diary),
         snackbar = snackbar,
+        overline = stringResource(R.string.nav_nutrition),
         back = false,
         large = true,
         actions = { MfpIconButton(FoodIcons.More, stringResource(R.string.nutrition_more_actions), { moreOpen = true }) },
@@ -380,7 +381,7 @@ internal fun DaySummary(d: FoodDiary, day: DiaryViewModel.Day, onTargets: () -> 
                 short = m.label.take(1),
             )
         },
-        action = { MfpButton(stringResource(R.string.diary_adjust_target), onTargets, style = MfpButtonStyle.Text, size = MfpButtonSize.Small) },
+        action = { MfpButton(stringResource(R.string.diary_adjust_target), onTargets, style = MfpButtonStyle.Text, size = MfpButtonSize.Small, icon = FoodIcons.Edit) },
     )
 }
 

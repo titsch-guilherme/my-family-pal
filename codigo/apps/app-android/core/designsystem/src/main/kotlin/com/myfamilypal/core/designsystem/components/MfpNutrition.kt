@@ -10,6 +10,9 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -678,6 +681,39 @@ fun MfpSegmentedControl(label: String, options: List<String>, selected: Int, onS
                 contentAlignment = Alignment.Center,
             ) {
                 Text(text, style = sans(14f, 1.2f, if (on) FontWeight.Bold else FontWeight.Medium), color = if (on) c.actionSecondaryFg else c.textSecondary, maxLines = 1)
+            }
+        }
+    }
+}
+
+/**
+ * Tabs (mfp-tabs, DS-COMP-TABS): a row over a 1 dp rule; each tab 48 dp high with 16 dp sides, 15 sp 500 secondary;
+ * the selected one 700 primary with a 3 dp underline in the primary action color. `selected` −1 leaves none selected
+ * (the search results replace the tabs' lists). Scrolls sideways when the tabs do not fit.
+ */
+@Composable
+fun MfpTabs(label: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    Row(
+        modifier
+            .fillMaxWidth()
+            .drawBehind { drawLine(c.borderDefault, Offset(0f, size.height - 0.5.dp.toPx()), Offset(size.width, size.height - 0.5.dp.toPx()), strokeWidth = 1.dp.toPx()) }
+            .horizontalScroll(rememberScrollState())
+            .semantics { contentDescription = label }
+            .selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        options.forEachIndexed { index, text ->
+            val on = index == selected
+            Box(
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .selectable(selected = on, onClick = { onSelect(index) }, role = Role.Tab)
+                    .drawBehind { if (on) drawRect(c.actionPrimaryBg, Offset(0f, size.height - 3.dp.toPx()), Size(size.width, 3.dp.toPx())) }
+                    .padding(horizontal = 16.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(text, style = sans(15f, 1.2f, if (on) FontWeight.Bold else FontWeight.Medium), color = if (on) c.textPrimary else c.textSecondary, maxLines = 1)
             }
         }
     }

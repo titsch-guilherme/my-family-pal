@@ -39,7 +39,6 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpField
-import com.myfamilypal.core.designsystem.components.MfpIcons
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpSectionNav
 import com.myfamilypal.core.designsystem.components.MfpSheet
@@ -171,6 +170,16 @@ internal fun GroupHeading(text: String, modifier: Modifier = Modifier) {
     )
 }
 
+/** List group title (mfp-nutri-group: "RECENTES", "DA FAMÍLIA (3)"): 12 sp 700 uppercase, 0.06 em tracking, secondary. */
+@Composable
+internal fun NutriGroup(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text.uppercase(),
+        modifier.fillMaxWidth().padding(top = 6.dp).semantics { heading() },
+        color = MfpTheme.colors.textSecondary, fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.72.sp,
+    )
+}
+
 /** Small note under a block ("Fonte: catálogo base…"): 13 sp, secondary. */
 @Composable
 internal fun Note(text: String, modifier: Modifier = Modifier) {
@@ -259,9 +268,8 @@ internal fun PickerField(label: String, value: String, options: List<Pair<String
     val choosing = rememberMfpChoice(value)
     val shown = options.firstOrNull { it.first == value }?.second.orEmpty()
     Box(modifier) {
-        MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, trailing = {
-            androidx.compose.material3.Icon(MfpIcons.ChevronRight, contentDescription = null, tint = MfpTheme.colors.textSecondary)
-        })
+        // A choice field drawn as the editable field (select.mfp-field__input in the prototype), not the dimmed read-only one.
+        MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, select = true)
         // Covers the field so a tap opens the options (the field itself is read-only).
         Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { if (onOpen != null) onOpen() else open = true })
     }

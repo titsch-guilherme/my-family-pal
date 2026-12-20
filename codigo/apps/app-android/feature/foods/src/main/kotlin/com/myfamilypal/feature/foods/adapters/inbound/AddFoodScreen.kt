@@ -60,7 +60,7 @@ import com.myfamilypal.core.designsystem.components.MfpMacroSplit
 import com.myfamilypal.core.designsystem.components.MfpMacroSplitRow
 import com.myfamilypal.core.designsystem.components.MfpNutritionFacts
 import com.myfamilypal.core.designsystem.components.MfpScannerFrame
-import com.myfamilypal.core.designsystem.components.MfpSegmentedControl
+import com.myfamilypal.core.designsystem.components.MfpTabs
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpEnergyCompactStrong
@@ -154,6 +154,8 @@ internal fun AddFoodScreen(
             is Scan.Typing -> stringResource(R.string.add_food_type_code)
             else -> stringResource(R.string.add_food_scan_title)
         },
+        // "Diário · Lanche da tarde" (prototype AdicionarAlimento; web mfp-top-bar__overline).
+        overline = if (scan == null && s != null) stringResource(R.string.add_food_overline, DiaryFormat.mealName(res, s.meal)) else null,
         snackbar = snackbar,
         onBack = back,
         dock = when {
@@ -234,8 +236,8 @@ private fun AddFoodContent(
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         // RF-ALI-DIARIO-004: the reader is the app's (the web only types the code, ADR-0048).
         MfpFilterChip(stringResource(R.string.add_food_barcode), selected = false, onClick = vm::openScanner, icon = FoodIcons.Barcode)
-        MfpFilterChip(stringResource(R.string.add_food_quick_calories), selected = false, onClick = onQuick)
-        if (s.context.canEdit) MfpFilterChip(stringResource(R.string.add_food_create), selected = false, onClick = onCreate)
+        MfpFilterChip(stringResource(R.string.add_food_quick_calories), selected = false, onClick = onQuick, icon = FoodIcons.Flash)
+        if (s.context.canEdit) MfpFilterChip(stringResource(R.string.add_food_create), selected = false, onClick = onCreate, icon = MfpGlyphs.Add)
     }
     if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
     val tabs = listOf(
@@ -243,7 +245,7 @@ private fun AddFoodContent(
         stringResource(R.string.add_food_tab_favorites),
         if (s.chosen.isEmpty()) stringResource(R.string.add_food_tab_chosen) else stringResource(R.string.add_food_tab_chosen_count, s.chosen.size.toString()),
     )
-    MfpSegmentedControl(stringResource(R.string.add_food_title), tabs, if (s.searching) -1 else s.tab.ordinal, { vm.setTab(AddFoodViewModel.Tab.entries[it]) })
+    MfpTabs(stringResource(R.string.add_food_title), tabs, if (s.searching) -1 else s.tab.ordinal, { vm.setTab(AddFoodViewModel.Tab.entries[it]) })
 
     val chooseButton: @Composable (Chosen) -> Unit = { c ->
         val on = s.isChosen(c.key)
@@ -251,7 +253,7 @@ private fun AddFoodContent(
             if (on) MfpGlyphs.Check else MfpGlyphs.Add,
             stringResource(if (on) R.string.add_food_unchoose else R.string.add_food_choose, c.name),
             { vm.toggle(c) },
-            style = if (on) MfpIconButtonStyle.Filled else MfpIconButtonStyle.Outline,
+            style = if (on) MfpIconButtonStyle.Filled else MfpIconButtonStyle.Tonal,
             checked = on,
         )
     }
@@ -296,17 +298,20 @@ private fun AddFoodContent(
         }
         else -> {
             val recent = s.tab == AddFoodViewModel.Tab.Recent
-            GroupHeading(stringResource(if (recent) R.string.add_food_tab_recent else R.string.add_food_tab_favorites))
+            // Prototype: the group title only on Recentes; Favoritos goes straight to the list.
+            if (recent) NutriGroup(stringResource(R.string.add_food_tab_recent))
             (if (recent) s.quick.recent else s.quick.favorites).forEach { QuickRow(it, s, onDetail, chooseButton) }
         }
     }
 }
 
 @Composable
-private fun macrosOf(m: Macros) = listOf(
+private fun macrosOf(m: Macros, fiber: Double? = null) = listOfNotNull(
     MfpFoodMacro(stringResource(R.string.foods_carbs_short, FoodsFormat.num(m.carbsG, 0)), MfpMacro.Kind.Carboidrato),
     MfpFoodMacro(stringResource(R.string.foods_protein_short, FoodsFormat.num(m.proteinG, 0)), MfpMacro.Kind.Proteina),
     MfpFoodMacro(stringResource(R.string.foods_fat_short, FoodsFormat.num(m.fatG, 0)), MfpMacro.Kind.Gordura),
+    // Fiber when the food has it, as the prototype and the food list draw it.
+    fiber?.takeIf { it > 0 }?.let { MfpFoodMacro("${FoodsFormat.nutrientName("fiber")} ${FoodsFormat.num(it, 0)} ${FoodsFormat.nutrientUnit("fiber")}") },
 )
 
 @Composable
@@ -325,7 +330,7 @@ private fun QuickRow(item: QuickItem, s: AddFoodViewModel.State, onDetail: (Chos
         if (item.itemKind == ItemKind.Recipe) MfpFoodBadgeKind.Recipe to stringResource(R.string.nutrition_recipe) else null,
         if (s.isFavorite(c.key)) MfpFoodBadgeKind.Favorite to stringResource(R.string.nutrition_favorite) else null,
     )
-    MfpFoodItem(name = item.name, meta = meta, macros = macrosOf(item.values), badges = badges, selected = s.isChosen(c.key), onClick = { onDetail(c) }, action = { chooseButton(c) })
+    MfpFoodItem(name = item.name, meta = meta, macros = macrosOf(item.values, item.nutrients["fiber"]), badges = badges, selected = s.isChosen(c.key), onClick = { onDetail(c) }, action = { chooseButton(c) })
 }
 
 @Composable

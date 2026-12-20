@@ -77,18 +77,21 @@ object Moldura {
         MfpNavGlyphs.destination("familia", "Família", MfpNavGlyphs.FAMILY),
     )
 
-    /** Sections of Alimentação (RF-APP-NAV-007), in the app's order. */
-    private val secoes = listOf<Pair<String, MfpRoute>>(
-        "Cardápio" to MfpRoute.Menu,
-        "Diário" to MfpRoute.Diary(),
-        "Receitas" to MfpRoute.Recipes(),
-        "Alimentos" to MfpRoute.Foods,
+    /**
+     * Sections of Alimentação (RF-APP-NAV-007) in the app's order, Diário first (DEC-526, MfpDestinations); each keeps
+     * the `secao` number of the cases (0 Cardápio, 1 Diário, 2 Receitas, 3 Alimentos).
+     */
+    private val secoes = listOf<Triple<Int, String, MfpRoute>>(
+        Triple(1, "Diário", MfpRoute.Diary()),
+        Triple(0, "Cardápio", MfpRoute.Menu),
+        Triple(2, "Receitas", MfpRoute.Recipes()),
+        Triple(3, "Alimentos", MfpRoute.Foods),
     )
 
     fun de(v: Variante<*>): @Composable (@Composable () -> Unit) -> Unit = { tela ->
         val sections = DestinationSections(
             label = "Seções de alimentação",
-            items = secoes.mapIndexed { i, (label, route) -> DestinationSections.Item(label, route, i == v.caso.secao) },
+            items = secoes.map { (secao, label, route) -> DestinationSections.Item(label, route, secao == v.caso.secao) },
         )
         foco = LocalFocusManager.current
         CompositionLocalProvider(LocalDestinationSections provides sections) {
