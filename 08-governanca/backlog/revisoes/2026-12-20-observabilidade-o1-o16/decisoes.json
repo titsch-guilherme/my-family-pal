@@ -1,0 +1,74 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "observabilidade",
+  "rodada": "2026-12-20-o1-o16",
+  "exportado_em": "2026-12-20T19:36:23.424Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "O1": {
+      "opcao": "A",
+      "feedback": ""
+    },
+    "O2": {
+      "opcao": "A",
+      "feedback": ""
+    },
+    "O3": {
+      "opcao": "A",
+      "feedback": ""
+    },
+    "O4": {
+      "opcao": "A",
+      "feedback": ""
+    },
+    "O5": {
+      "opcao": "A",
+      "feedback": ""
+    },
+    "O6": {
+      "opcao": "A",
+      "feedback": ""
+    },
+    "O7": {
+      "opcao": "A",
+      "feedback": ""
+    },
+    "O8": {
+      "opcao": "A",
+      "feedback": ""
+    },
+    "O9": {
+      "opcao": "A",
+      "feedback": ""
+    },
+    "O10": {
+      "opcao": "A",
+      "feedback": ""
+    },
+    "O11": {
+      "opcao": "A",
+      "feedback": ""
+    },
+    "O12": {
+      "opcao": "A",
+      "feedback": ""
+    },
+    "O13": {
+      "opcao": "B",
+      "feedback": "fazer o setup do crashlytics no android e no IOS ,ja temos projeto no firebase para dev e prod"
+    },
+    "O14": {
+      "opcao": "A",
+      "feedback": ""
+    },
+    "O15": {
+      "opcao": "A",
+      "feedback": ""
+    },
+    "O16": {
+      "opcao": "A",
+      "feedback": ""
+    }
+  }
+}
