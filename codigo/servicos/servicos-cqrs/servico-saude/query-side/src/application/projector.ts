@@ -31,6 +31,9 @@ const touched = (name: string, data: Data): { refs: Ref[]; memberKinds: DocKind[
       return { refs: ids('WORKOUT', str(data, 'workoutId')), memberKinds: ['PLAN'] };
     case 'WorkoutPlanSet':
       return { refs: ids('PLAN', str(data, 'planId'), str(data, 'deactivatedPlanId')), memberKinds: [] };
+    case 'WorkoutPlanArchived':
+    case 'WorkoutPlanDeleted':
+      return { refs: ids('PLAN', str(data, 'planId')), memberKinds: [] };
     case 'WorkoutCopied':
       return { refs: [], memberKinds: ['WORKOUT', 'PLAN'] };
     case 'WorkoutSessionStarted':

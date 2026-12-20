@@ -36,7 +36,7 @@ export interface BaseCatalogSource {
 }
 
 /** Kinds of the command side's records mirrored as they are (a member's data). */
-export type MirroredKind = 'entry' | 'targets' | 'targetsversion' | 'restrictions' | 'favorite' | 'recipe' | 'menu';
+export type MirroredKind = 'entry' | 'targets' | 'targetsversion' | 'restrictions' | 'favorite' | 'recipe' | 'menu' | 'guide';
 
 /** A record of the write table: what the command side stores, with its optimistic version. */
 export interface MirroredRecord<T = unknown> {

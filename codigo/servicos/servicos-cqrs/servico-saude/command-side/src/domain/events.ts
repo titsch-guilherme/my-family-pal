@@ -21,6 +21,8 @@ export interface EventDataMap {
     readonly model: 'weekly' | 'cycle';
     readonly deactivatedPlanId: string | null;
   };
+  readonly WorkoutPlanArchived: { readonly planId: string; readonly memberId: string };
+  readonly WorkoutPlanDeleted: { readonly planId: string; readonly memberId: string };
   readonly WorkoutCopied: {
     readonly scope: 'workout' | 'plan';
     readonly sourceId: string;

@@ -197,6 +197,24 @@ export function menuCommands(deps: MenuDeps) {
     duplicateMeal: (env: CommandEnvelope, body: DuplicateMealBody): Promise<CommandOutput> =>
       changeMenu(env, body, async (menu, members, by, at) => ({ menu: duplicateMeal(menu, body.from, body.to, members, by, at), changed: body.to })),
 
+    /**
+     * CMD-DismissMenuSetupGuide (RF-ALI-CARDAPIO-013 C06, RN-ALI-CARDAPIO-014): hides the menu's first-use guide only
+     * for the member who dismissed it, on all of his devices. Dismissing again changes nothing.
+     */
+    dismissMenuSetupGuide: (env: CommandEnvelope, body: { readonly familyId: string }): Promise<CommandOutput> =>
+      run(deps, env, async () => {
+        const member = await adultMember(deps, env.actor, body.familyId);
+        const id = `${member.memberId}#menu`;
+        const current = await deps.store.get<{ dismissedAt: string }>(body.familyId, 'guide', id);
+        if (current) return { events: [], aggregateId: member.memberId };
+        const at = now();
+        return {
+          puts: [{ record: { familyId: body.familyId, kind: 'guide', id, version: 1, data: { memberId: member.memberId, guide: 'menu', dismissedAt: at.toISOString() } }, expectedVersion: 0 }],
+          events: [event('MenuSetupGuideDismissed', { eventId: nextId(), kind: 'guide', aggregateId: id, familyId: body.familyId, now: at, data: { memberId: member.memberId } })],
+          aggregateId: member.memberId,
+        };
+      }),
+
     /** CMD-ApproveWeeklyMenu (RF-ALI-CARDAPIO-005). */
     approveWeeklyMenu: (env: CommandEnvelope, body: MenuRef): Promise<CommandOutput> =>
       run(deps, env, async () => {

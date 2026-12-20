@@ -21,6 +21,7 @@ Histórico e recordes são dado de **saúde** e, de dependente, também de **dep
 | `delete_custom_exercise` | command | Exclui exercício personalizado (sai dos treinos; histórico fica) | adulto; dependente com conta (os que criou) | simples | RF-SAU-EXERCICIO-004 |
 | `get_exercise_history` | query | Sessões, séries e 1RM estimado de um membro num exercício | qualquer adulto (inclusive sobre outro adulto); responsável; dependente com conta (o próprio) | nenhuma | RF-SAU-EXERCICIO-005 |
 | `list_personal_records` | query | Recordes do membro (num exercício ou os mais recentes) | idem | nenhuma | RF-SAU-EXERCICIO-006 |
+| `set_exercise_video` | command | Guarda, troca ou tira o link do YouTube da família num exercício (`RN-SAU-EXERCICIO-009`); o assistente devolve o link, sem abrir nem resumir o vídeo | adulto | nenhuma | RF-SAU-EXERCICIO-007 |
 
 ## Exemplos de pedidos
 

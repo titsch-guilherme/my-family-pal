@@ -26,12 +26,23 @@ export interface ProblemDetails {
   readonly errors?: ReadonlyArray<{ readonly pointer: string; readonly detail: string }>;
 }
 
+/** Versão de um agregado depois de um command aceito (ADR-0078). */
+export interface AggregateVersion {
+  readonly aggregateId: string;
+  readonly version: number;
+}
+
 /** Resposta padrão de um command aceito (síncrono ou assíncrono). */
 export interface CommandAccepted<TResult = unknown> {
   readonly commandId: string;
   readonly status: 'completed' | 'accepted';
   readonly aggregateId?: string;
   readonly result?: TResult;
+  /**
+   * Agregados que o command mudou, com a versão de cada um (ADR-0078). O cliente manda a versão como `minVersion` na
+   * leitura seguinte e relê enquanto a resposta for 409 `projection-behind`. Opcional: só os serviços que já o adotaram.
+   */
+  readonly versions?: ReadonlyArray<AggregateVersion>;
 }
 
 /** Envelope CloudEvents 1.0 com as extensões do projeto (ADR-0018). */

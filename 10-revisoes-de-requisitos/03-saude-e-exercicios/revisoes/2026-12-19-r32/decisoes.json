@@ -1,0 +1,67 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-19-r32",
+  "gerado_em": "2026-12-19T22:55:58",
+  "exportado_em": "2026-12-20T04:05:00Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado pelo coordenador em 2026-12-20 03:54 UTC com a delegação do Guilherme até as 12:00 UTC (mensagem dele de 2026-12-20 02:07 UTC, \"Ok pode seguir assim\"), na revisão do PR 381. Os casos de teste passam a usar o título exato do cenário aprovado na r31, sem mudar camada nem plataforma; a capacidade exercicios e o catálogo de textos são a soma do aprovado na r27 (main) com o aprovado na r31, trazida pelo merge. DEC-930. Para o Guilherme revisar quando voltar.",
+  "itens": {
+    "CAP:exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fde3cadca07b725c",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXERCICIO",
+      "titulo": "exercicios"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d6bb8688876d55e7",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "CT:RF-SAU-EXERCICIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7819415858c6bc17",
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-001 · casos de teste",
+      "titulo": "Buscar e filtrar exercícios da biblioteca"
+    },
+    "CT:RF-SAU-EXERCICIO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4f04cf0c42b7d94b",
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-003 · casos de teste",
+      "titulo": "Criar exercício personalizado da família"
+    },
+    "CT:RF-SAU-TREINO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "874fba23734181b3",
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-003 · casos de teste",
+      "titulo": "Criar treino"
+    },
+    "CT:RF-SAU-TREINO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "585c81db491e2f18",
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-007 · casos de teste",
+      "titulo": "Registrar sessão de treino realizada"
+    },
+    "CT:RF-SAU-TREINO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "29521ed3899f320e",
+      "tipo": "CT",
+      "id": "RF-SAU-TREINO-010 · casos de teste",
+      "titulo": "Plano de treino por estrutura (ciclo com folgas)"
+    }
+  }
+}
