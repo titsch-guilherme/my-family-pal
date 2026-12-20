@@ -30,6 +30,7 @@ import com.myfamilypal.core.contracts.RenameFamilyBody
 import com.myfamilypal.core.contracts.RevokeInviteBody
 import com.myfamilypal.core.contracts.UpdateMemberProfileBody
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.feature.family.domain.ContextFamily
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.FamilySummary
@@ -49,25 +50,41 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.time.Duration.Companion.milliseconds
 
-/** HTTP adapter of [FamilyGateway] over `:core:networking`. Invite links of this run stay in memory only. */
+/**
+ * HTTP adapter of [FamilyGateway] over `:core:networking`. Invite links of this run stay in memory only. Reads after a
+ * command wait for the version it wrote (ADR-0078): the family's in the family queries, the account's in GetMyContext.
+ */
 @Singleton
-class HttpFamilyGateway @Inject constructor(private val api: ApiClient) : FamilyGateway {
+class HttpFamilyGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : FamilyGateway {
+    /** The signed-in account (its aggregate id): from the context and from the registration. */
+    @Volatile private var me: String? = null
+    private val versioned = java.util.concurrent.atomic.AtomicInteger()
+
+    override fun versionedCommands(): Int = versioned.get()
+
+    /** A query of [aggregateId], with the version a command of this run wrote, until the projection has it. */
+    private suspend inline fun <reified T> get(path: String, params: Map<String, String>, aggregateId: String?): MfpResult<T> =
+        versions.read(aggregateId) { minVersion -> api.query<T>(path, if (minVersion == null) params else params + ("minVersion" to minVersion.toString())) }
+
+    private fun recorded(written: List<com.myfamilypal.core.contracts.AggregateVersion>) {
+        if (versions.record(written)) versioned.incrementAndGet()
+    }
 
     override suspend fun getMyContext(): MfpResult<MyContext?> =
-        when (val result = api.query<MyContextDto>(C.getMyContextPath)) {
-            is MfpResult.Success -> MfpResult.Success(result.value.toDomain())
+        when (val result = get<MyContextDto>(C.getMyContextPath, emptyMap(), me)) {
+            is MfpResult.Success -> MfpResult.Success(result.value.toDomain().also { me = it.userId })
             is MfpResult.Failure -> if (result.error is MfpError.NotFound) MfpResult.Success(null) else result
         }
 
     override suspend fun getFamily(familyId: String) =
-        api.query<FamilyDto>(C.getFamilyPath, mapOf("familyId" to familyId)).map { FamilySummary(it.familyId, it.name, it.adminMemberIds, it.activeMemberCount) }
+        get<FamilyDto>(C.getFamilyPath, mapOf("familyId" to familyId), familyId).map { FamilySummary(it.familyId, it.name, it.adminMemberIds, it.activeMemberCount) }
 
     override suspend fun listMembers(familyId: String): MfpResult<List<MemberItem>> {
         val items = mutableListOf<MemberItem>()
         var next: String? = null
         do {
             val params = buildMap { put("familyId", familyId); put("limit", "100"); next?.let { put("nextToken", it) } }
-            when (val page = api.query<ListFamilyMembersResponse>(C.listFamilyMembersPath, params)) {
+            when (val page = get<ListFamilyMembersResponse>(C.listFamilyMembersPath, params, familyId)) {
                 is MfpResult.Failure -> return page
                 is MfpResult.Success -> {
                     items += page.value.items.filter { it.status != "removed" }.map { it.toDomain() }
@@ -79,12 +96,12 @@ class HttpFamilyGateway @Inject constructor(private val api: ApiClient) : Family
     }
 
     override suspend fun getMemberProfile(familyId: String, memberId: String) =
-        api.query<MemberProfileDto>(C.getMemberProfilePath, mapOf("familyId" to familyId, "memberId" to memberId)).map {
+        get<MemberProfileDto>(C.getMemberProfilePath, mapOf("familyId" to familyId, "memberId" to memberId), familyId).map {
             MemberProfile(FamilyMemberDto(it.memberId, it.displayName, it.kind, it.role, it.status, it.hasLinkedAccount, it.isGuardianOf).toDomain(), it.email)
         }
 
     override suspend fun listPendingInvites(familyId: String) =
-        api.query<ListPendingInvitesResponse>(C.listPendingInvitesPath, mapOf("familyId" to familyId)).map { response ->
+        get<ListPendingInvitesResponse>(C.listPendingInvitesPath, mapOf("familyId" to familyId), familyId).map { response ->
             response.items.map {
                 PendingInvite(it.inviteId, inviteType(it.type), it.targetMemberId, it.invitedName, if (it.state == "open") InviteState.Open else InviteState.Expired, it.expiresAt)
             }
@@ -114,24 +131,30 @@ class HttpFamilyGateway @Inject constructor(private val api: ApiClient) : Family
         }
 
     override suspend fun getInviteShareLink(familyId: String, inviteId: String) =
-        api.query<InviteShareLinkDto>(C.getInviteShareLinkPath, mapOf("familyId" to familyId, "inviteId" to inviteId)).map { it.url }
+        get<InviteShareLinkDto>(C.getInviteShareLinkPath, mapOf("familyId" to familyId, "inviteId" to inviteId), familyId).map { it.url }
 
-    private suspend inline fun <reified B : Any> ack(path: String, body: B): MfpResult<Unit> = api.command<B, CommandAck>(path, body).map { }
+    private suspend inline fun <reified B : Any> acked(path: String, body: B): MfpResult<CommandAck> =
+        api.command<B, CommandAck>(path, body).also { if (it is MfpResult.Success) recorded(it.value.versions) }
+
+    private suspend inline fun <reified B : Any> ack(path: String, body: B): MfpResult<Unit> = acked(path, body).map { }
+
+    private suspend inline fun <reified B : Any, reified R> result(path: String, body: B): MfpResult<CommandResult<R>> =
+        api.command<B, CommandResult<R>>(path, body).also { if (it is MfpResult.Success) recorded(it.value.versions) }
 
     private suspend inline fun <reified B : Any> invite(path: String, body: B): MfpResult<InviteLink> =
-        api.command<B, CommandResult<InviteLinkDto>>(path, body).map { reply ->
+        result<B, InviteLinkDto>(path, body).map { reply ->
             val it = reply.result
             InviteLink(it.inviteId, it.memberId, inviteType(it.type), it.url, it.expiresAt, it.validityDays)
         }
 
-    override suspend fun createFamily(name: String) = api.command<CreateFamilyBody, CommandResult<FamilyIdResult>>(C.createFamily, CreateFamilyBody(name)).map { it.result.familyId }
+    override suspend fun createFamily(name: String) = result<CreateFamilyBody, FamilyIdResult>(C.createFamily, CreateFamilyBody(name)).map { it.result.familyId }
     override suspend fun renameFamily(familyId: String, name: String) = ack(C.renameFamily, RenameFamilyBody(familyId, name))
     override suspend fun changeMemberRole(familyId: String, memberId: String, role: MemberRole) =
         ack(C.changeMemberRole, ChangeMemberRoleBody(familyId, memberId, if (role == MemberRole.Admin) "admin" else "member"))
     override suspend fun removeMember(familyId: String, memberId: String) = ack(C.removeMember, MemberRefBody(familyId, memberId))
     override suspend fun leaveFamily(familyId: String) = ack(C.leaveFamily, FamilyRefBody(familyId))
     override suspend fun addDependent(familyId: String, displayName: String) =
-        api.command<AddDependentBody, CommandResult<MemberIdResult>>(C.addDependent, AddDependentBody(familyId, displayName)).map { it.result.memberId }
+        result<AddDependentBody, MemberIdResult>(C.addDependent, AddDependentBody(familyId, displayName)).map { it.result.memberId }
     override suspend fun updateMemberProfile(familyId: String, memberId: String, displayName: String) =
         ack(C.updateMemberProfile, UpdateMemberProfileBody(familyId, memberId, displayName))
     override suspend fun unlinkAccount(familyId: String, memberId: String) = ack(C.unlinkAccount, MemberRefBody(familyId, memberId))
@@ -143,8 +166,11 @@ class HttpFamilyGateway @Inject constructor(private val api: ApiClient) : Family
         ack(C.revokeInvite, RevokeInviteBody(familyId, inviteId))
     override suspend fun acceptInvite(token: String, leaveCurrentFamily: Boolean) =
         ack(C.acceptInvite, AcceptInviteBody(token, leaveCurrentFamily.takeIf { it }))
-    override suspend fun registerUserAccount(termsVersion: String) = ack(C.registerUserAccount, RegisterUserAccountBody(termsVersion))
-    override suspend fun deleteUserAccount() = ack(C.deleteUserAccount, EmptyBody())
+    override suspend fun registerUserAccount(termsVersion: String) =
+        acked(C.registerUserAccount, RegisterUserAccountBody(termsVersion)).map { reply -> reply.aggregateId?.let { me = it }; Unit }
+    // The account is gone and the app signs out: the next account to sign in in this run must not read its context with
+    // the deleted account's version (ADR-0078; review of PR 380).
+    override suspend fun deleteUserAccount() = ack(C.deleteUserAccount, EmptyBody()).also { if (it is MfpResult.Success) me = null }
 }
 
 // Unknown values fall back to the most restrictive default.

@@ -52,11 +52,20 @@ public struct ProblemDetails: Codable, Equatable, Sendable {
     }
 }
 
+/// One aggregate a command changed and the version it reached (`CommandAccepted.versions`, ADR-0078).
+public struct AggregateVersion: Codable, Equatable, Sendable {
+    public let aggregateId: String
+    public let version: Int
+    public init(aggregateId: String, version: Int) { self.aggregateId = aggregateId; self.version = version }
+}
+
 public struct CommandAccepted: Codable, Equatable, Sendable {
     public let commandId: String
     public let status: String
     public let aggregateId: String?
-    public init(commandId: String, status: String, aggregateId: String? = nil) {
-        self.commandId = commandId; self.status = status; self.aggregateId = aggregateId
+    /// The aggregates the command changed, with their versions (ADR-0078); absent from a service that has not adopted it.
+    public let versions: [AggregateVersion]?
+    public init(commandId: String, status: String, aggregateId: String? = nil, versions: [AggregateVersion]? = nil) {
+        self.commandId = commandId; self.status = status; self.aggregateId = aggregateId; self.versions = versions
     }
 }

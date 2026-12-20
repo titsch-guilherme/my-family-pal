@@ -81,6 +81,47 @@ class MemberPreferencesStoreTest {
         assertEquals(false, after.state.value.pending)
     }
 
+    /** The service accepts every change; its read answers [remote], which may lag behind. */
+    private class LaggingBackend(var remote: MemberPreferences = MemberPreferences()) : PreferencesBackend {
+        override suspend fun load() = remote
+        override suspend fun save(update: PreferencesUpdate) = Unit
+    }
+
+    @Test fun `RF-APP-NAV-010 C01 abrir o app logo depois de o serviço aceitar mantém a nova ordem até a leitura mostrá-la`() = runTest {
+        val storage = MemoryStorage()
+        val backend = LaggingBackend()
+        val before = MemberPreferencesStore(storage) { at }
+        before.configure(backend, member = "u-1")
+        before.update(navigationOrder = MemberPreferencesStore.Change.Set(listOf("assistant", "nutrition")))
+        assertEquals(false, before.state.value.pending)
+        assertEquals(false, storage.data.containsKey("u-1"))
+        assertEquals(true, storage.data.containsKey(MemberPreferencesStore.sentEntry("u-1")))
+        // The app opens again and reads the service before its read model has the change.
+        val after = MemberPreferencesStore(storage) { at }
+        after.configure(backend, member = "u-1")
+        assertEquals(listOf("assistant", "nutrition"), after.state.value.preferences.navigationOrder?.value)
+        // Once the read shows it, the device forgets it.
+        backend.remote = MemberPreferences(navigationOrder = Timed(listOf("assistant", "nutrition"), at.toString()))
+        after.refresh()
+        assertEquals(listOf("assistant", "nutrition"), after.state.value.preferences.navigationOrder?.value)
+        assertEquals(false, storage.data.containsKey(MemberPreferencesStore.sentEntry("u-1")))
+    }
+
+    @Test fun `RF-APP-NAV-010 C01 a ordem aceita guardada no aparelho perde para uma mudança mais nova de outro aparelho`() = runTest {
+        val storage = MemoryStorage()
+        val backend = LaggingBackend()
+        val store = MemberPreferencesStore(storage) { at }
+        store.configure(backend, member = "u-1")
+        store.update(navigationOrder = MemberPreferencesStore.Change.Set(listOf("health")))
+        backend.remote = MemberPreferences(navigationOrder = Timed(listOf("family"), "2026-12-08T13:00:00Z"))
+        val after = MemberPreferencesStore(storage) { at }
+        after.configure(backend, member = "u-1")
+        assertEquals(listOf("family"), after.state.value.preferences.navigationOrder?.value)
+        assertEquals(false, storage.data.containsKey(MemberPreferencesStore.sentEntry("u-1")))
+        after.configure(null)
+        assertEquals(emptyMap<String, String>(), storage.data)
+    }
+
     @Test fun `RF-APP-NAV-010 C01 outro membro não herda e sair da conta apaga o que não foi enviado`() = runTest {
         val storage = MemoryStorage()
         val store = MemberPreferencesStore(storage) { at }

@@ -29,7 +29,19 @@ export interface ReadYourWrites {
    * that answers (the read model only moves forward) and when the waits run out.
    */
   read<T>(aggregateId: string | undefined, read: (minVersion: number | undefined) => Promise<T>, signal?: AbortSignal): Promise<T>;
+  /**
+   * The same for a read of many aggregates (a list), for services whose aggregate is the document (health, DEC-900): the
+   * versions this session wrote of the aggregates `select` takes (at most 50, the newest writes) go in the read, and are
+   * forgotten on the first read that answers or when the waits run out. With none, one plain read.
+   */
+  readMany<T>(select: (aggregateId: string) => boolean, read: (versions: ReadonlyArray<AggregateVersion>) => Promise<T>, signal?: AbortSignal): Promise<T>;
 }
+
+/** Most pairs one read carries (the health contracts cap `versions` at 50). */
+export const MAX_VERSIONS_PER_READ = 50;
+
+/** `versions` of a query: `<aggregateId>:<version>` pairs separated by commas (DEC-900). */
+export const versionsParam = (versions: ReadonlyArray<AggregateVersion>): string => versions.map((v) => `${v.aggregateId}:${v.version}`).join(',');
 
 const wait = (ms: number, signal?: AbortSignal) =>
   new Promise<void>((resolve, reject) => {
@@ -51,11 +63,33 @@ export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHI
     // A command that wrote a newer version meanwhile keeps its own wait.
     if (written.get(aggregateId) === version) written.delete(aggregateId);
   };
+  /** Asks `attempt` until it answers, waiting between the `projection-behind` answers; then the plain read (ADR-0078 §5). */
+  const waiting = async <T>(attempt: () => Promise<T>, caughtUp: () => void, plain: () => Promise<T>, signal?: AbortSignal): Promise<T> => {
+    for (let index = 0; ; index += 1) {
+      try {
+        const answer = await attempt();
+        caughtUp();
+        return answer;
+      } catch (error) {
+        if (!isProjectionBehind(error)) throw error;
+        const delay = delays[index];
+        if (delay === undefined) break;
+        await wait(delay, signal);
+      }
+    }
+    // Never hold the screen: after the last wait, whatever the projection has.
+    caughtUp();
+    return plain();
+  };
   return {
     record(versions) {
       if (!versions || versions.length === 0) return false;
       for (const { aggregateId, version } of versions) {
-        if (typeof aggregateId === 'string' && Number.isInteger(version) && version > (written.get(aggregateId) ?? 0)) written.set(aggregateId, version);
+        if (typeof aggregateId === 'string' && Number.isInteger(version) && version > (written.get(aggregateId) ?? 0)) {
+          // Re-inserted, so the map keeps the newest writes last (`readMany` takes those).
+          written.delete(aggregateId);
+          written.set(aggregateId, version);
+        }
       }
       return true;
     },
@@ -63,21 +97,23 @@ export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHI
     async read(aggregateId, read, signal) {
       const version = aggregateId ? written.get(aggregateId) : undefined;
       if (!aggregateId || version === undefined) return read(undefined);
-      for (let attempt = 0; ; attempt += 1) {
-        try {
-          const answer = await read(version);
-          forget(aggregateId, version);
-          return answer;
-        } catch (error) {
-          if (!isProjectionBehind(error)) throw error;
-          const delay = delays[attempt];
-          if (delay === undefined) break;
-          await wait(delay, signal);
-        }
-      }
-      // Never hold the screen: after the last wait, whatever the projection has (ADR-0078 §5).
-      forget(aggregateId, version);
-      return read(undefined);
+      return waiting(
+        () => read(version),
+        () => forget(aggregateId, version),
+        () => read(undefined),
+        signal,
+      );
+    },
+    async readMany(select, read, signal) {
+      // Map order is insertion order and `record` re-inserts a newer version, so the newest writes are the last ones.
+      const pending = [...written].filter(([aggregateId]) => select(aggregateId)).slice(-MAX_VERSIONS_PER_READ).map(([aggregateId, version]) => ({ aggregateId, version }));
+      if (pending.length === 0) return read([]);
+      return waiting(
+        () => read(pending),
+        () => pending.forEach((v) => forget(v.aggregateId, v.version)),
+        () => read([]),
+        signal,
+      );
     },
   };
 }

@@ -326,7 +326,19 @@ public class FamilyActionModel {
         actionError = nil
         defer { busy = false }
         do {
+            let versionedBefore = await useCases.gateway.versionedCommands()
             let value = try await block()
+            if await useCases.gateway.versionedCommands() > versionedBefore {
+                // ADR-0078: the command said which versions it wrote, and the gateway's reads wait for them. One read
+                // is exact, whatever else changed meanwhile; nothing is guessed by time.
+                if let optimistic {
+                    optimistic()
+                    settling = Task { [weak self] in await self?.refresh() }
+                } else {
+                    await refresh()
+                }
+                return value
+            }
             // Without `optimistic` the reload is immediate. The read model may still be behind then, so the reload
             // repeats with growing waits until a read shows the write (E2E journey 03 against dev, 2026-12-14).
             let mark = readChanges

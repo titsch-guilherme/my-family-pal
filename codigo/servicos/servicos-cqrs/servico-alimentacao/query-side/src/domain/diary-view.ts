@@ -33,6 +33,8 @@ export interface DiaryEntryRecord {
   readonly notForDiets: ReadonlyArray<string>;
   readonly recordedBy: string;
   readonly recordedAt: string;
+  /** "Comi o planejado" (RN-ALI-DIARIO-007): the menu meal it came from; absent in records before it. */
+  readonly menuRef?: { readonly menuId: string; readonly meal: Meal } | null;
 }
 
 export interface Targets {
@@ -160,6 +162,7 @@ export function entryView(entry: DiaryEntryRecord, restrictions: RestrictionsRec
     warnings: warningsOf(entry, restrictions),
     recordedBy: entry.recordedBy,
     recordedAt: entry.recordedAt,
+    ...(entry.menuRef ? { fromMenu: true } : {}),
     ...(entry.baseAmount !== null ? { baseAmount: entry.baseAmount } : {}),
     ...(entry.baseUnit !== null ? { baseUnit: entry.baseUnit } : {}),
   };
