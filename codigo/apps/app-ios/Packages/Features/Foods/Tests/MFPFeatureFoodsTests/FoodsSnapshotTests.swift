@@ -177,9 +177,13 @@ import UIKit
     func adicionarRegistrado() async throws {
         let w = FoodsWorld()
         let m = await w.add(meal: .afternoonSnack)
-        await m.log([try quick(m, "Maçã")])
-        let notice = w.changes.take()
-        try await dia("adicionar-alimento-registrado", await w.diary(), notice: notice)
+        await m.log([try quick(m, "Maçã"), try quick(m, "Granola")])
+        // Stays on Adicionar alimento with "2 itens registrados no Lanche da tarde." and "Ver diário".
+        let notice = try #require(w.changes.take())
+        try await Captura.gravar("adicionar-alimento-registrado", secao: 0) {
+            let _ = snackbar.show(MfpSnackbarMessage(noticeText(notice), actionLabel: T.addFoodViewDiary))
+            AddFoodView(model: m, snackbar: snackbar, navigator: nil, onBack: {}, onNavigate: { _ in })
+        }
     }
 
     @Test("[RF-ALI-DIARIO-003] adicionar-alimento-cadastrar")

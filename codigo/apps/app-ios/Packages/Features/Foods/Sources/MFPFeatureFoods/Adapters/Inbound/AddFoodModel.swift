@@ -136,7 +136,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         public let memberId: String
         public let date: DiaryDay
         public var meal: Meal
-        public let diary: FoodDiary
+        public var diary: FoodDiary
         public var quick = RecentAndFavorites(recent: [], favorites: [])
         public var excluded: [String] = []
         public var text = ""
@@ -165,8 +165,11 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     public private(set) var detailFood: FoodDetail?
     /// "Quanto?" to open: the product found by its code, or the recipe of "Registrar no diário" (RF-ALI-RECEITA-002).
     public var opening: Chosen?
-    /// Set once the items are logged: the view goes back to the diary, which says what was logged.
+    /// Set once items are logged.
     public private(set) var done = false
+    /// How many times items were logged here: the person stays to add more (prototype AdicionarAlimento `registrado`)
+    /// and the view says what was logged, with "Ver diário".
+    public private(set) var logs = 0
     /// Waits between searches while typing (300 ms; tests set 0).
     public var debounce: Duration = .milliseconds(300)
     /// Waits between lookups of a code just registered (eventual consistency; tests set 0).
@@ -281,7 +284,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     public func log(_ items: [Chosen], quickName: String? = nil) async {
         guard let s = current else { return }
         if await run({ try await useCases.log(s.context, member: s.memberId, date: s.date, meal: s.meal, items: items.map(\.logItem)) }) {
-            finish(s, count: items.count, name: items.count == 1 ? items[0].name : quickName)
+            await finish(s, count: items.count, name: items.count == 1 ? items[0].name : quickName, logged: items.map(\.id))
         }
     }
 
@@ -289,13 +292,21 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     public func logQuick(_ values: Macros, name: String?, defaultName: String) async {
         guard let s = current else { return }
         if await run({ try await useCases.log(s.context, member: s.memberId, date: s.date, meal: s.meal, items: [.quick(values: values, name: name)]) }) {
-            finish(s, count: 1, name: name ?? defaultName)
+            await finish(s, count: 1, name: name ?? defaultName, logged: [])
         }
     }
 
-    private func finish(_ s: State, count: Int, name: String?) {
+    private func finish(_ s: State, count: Int, name: String?, logged: [String]) async {
         changes.changed(.logged(count: count, name: name, meal: s.meal))
+        let diary = try? await useCases.day(s.context, member: s.memberId, date: s.date)
+        update { st in
+            st.chosen.removeAll { logged.contains($0.id) }
+            st.tab = .recent; st.text = ""; st.search = nil; st.scan = nil; st.found = nil
+            if let diary { st.diary = diary }
+        }
+        await refreshQuick()
         done = true
+        logs += 1
     }
 
     // MARK: Barcode reader

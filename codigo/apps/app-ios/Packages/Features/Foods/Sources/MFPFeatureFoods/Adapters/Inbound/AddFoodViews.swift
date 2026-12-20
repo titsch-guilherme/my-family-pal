@@ -61,7 +61,13 @@ struct AddFoodView: View {
             }
         }
         .task { await model.load() }
-        .onChange(of: model.done) { _, done in if done { onBack() } }
+        .onChange(of: model.logs) { _, _ in
+            // Logged: back to the list to add more; the snackbar says what was logged, with "Ver diário".
+            detail = nil; quickOpen = false
+            if let notice = model.changes.take() {
+                snackbar.show(MfpSnackbarMessage(noticeText(notice), actionLabel: T.addFoodViewDiary), action: onBack)
+            }
+        }
         .onChange(of: model.opening) { _, c in if let c { model.opening = nil; detail = c } }
     }
 
