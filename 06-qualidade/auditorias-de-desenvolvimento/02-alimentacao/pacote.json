@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "c33cbe47f1fcfb11",
-    "ROTEIRO": "4b91844d42825794",
+    "ROTEIRO": "2acaef0045de314c",
     "TEXTO:common.back": "dd8e123c1abbe8e1",
     "TEXTO:common.cancel": "7caab2e9843c91ec",
     "TEXTO:common.close": "cbaa13b245368cbc",
@@ -560,7 +560,15 @@
     "TEXTO:menu.guide.stepLunchDinner": "87f383107500aa85",
     "TEXTO:menu.guide.stepSnack": "71aeee01eea54420",
     "TEXTO:menu.guide.stepTargets": "950d60a5e7affa01",
-    "TEXTO:menu.guide.title": "8df83a249a9d02c9"
+    "TEXTO:menu.guide.title": "8df83a249a9d02c9",
+    "TEXTO:diary.fromMenuItem": "8f0d461ce3a15998",
+    "TEXTO:diary.insteadOf": "708e0e94d2f77779",
+    "TEXTO:diary.logAll": "624c443e786a176c",
+    "TEXTO:diary.plannedSheetTitle": "8081b02a7dd6269e",
+    "TEXTO:diary.servingsInvalid": "b1bb03e2a5f42a5a",
+    "TEXTO:diary.swap": "0eb92c0b32033f86",
+    "TEXTO:diary.swapFor": "bf49f821d9cb474c",
+    "TEXTO:diary.swapSuggested": "29816bdb87595f2c"
   },
   "mudancas": [
     {
@@ -3415,6 +3423,87 @@
       "sha": "1beb168bc",
       "de": "ceaed7999003a3f6",
       "para": "195d524c36f3a2f6"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-20T00:20:43",
+      "sha": "605fde886",
+      "de": "4b91844d42825794",
+      "para": "2acaef0045de314c"
+    },
+    {
+      "item": "TEXTO:diary.fromMenuItem",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-20T00:20:44",
+      "sha": "605fde886",
+      "de": "",
+      "para": "8f0d461ce3a15998"
+    },
+    {
+      "item": "TEXTO:diary.insteadOf",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-20T00:20:44",
+      "sha": "605fde886",
+      "de": "",
+      "para": "708e0e94d2f77779"
+    },
+    {
+      "item": "TEXTO:diary.logAll",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-20T00:20:45",
+      "sha": "605fde886",
+      "de": "",
+      "para": "624c443e786a176c"
+    },
+    {
+      "item": "TEXTO:diary.plannedSheetTitle",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-20T00:20:46",
+      "sha": "605fde886",
+      "de": "",
+      "para": "8081b02a7dd6269e"
+    },
+    {
+      "item": "TEXTO:diary.servingsInvalid",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-20T00:20:47",
+      "sha": "605fde886",
+      "de": "",
+      "para": "b1bb03e2a5f42a5a"
+    },
+    {
+      "item": "TEXTO:diary.swap",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-20T00:20:48",
+      "sha": "605fde886",
+      "de": "",
+      "para": "0eb92c0b32033f86"
+    },
+    {
+      "item": "TEXTO:diary.swapFor",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-20T00:20:49",
+      "sha": "605fde886",
+      "de": "",
+      "para": "bf49f821d9cb474c"
+    },
+    {
+      "item": "TEXTO:diary.swapSuggested",
+      "classe": "decisao",
+      "ref": "DEC-526",
+      "em": "2026-12-20T00:20:50",
+      "sha": "605fde886",
+      "de": "",
+      "para": "29816bdb87595f2c"
     }
   ]
 }
