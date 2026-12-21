@@ -89,14 +89,16 @@ struct DiaryDayView: View {
             }
         case .more:
             MfpContainedSheet(T.navDiary, closeLabel: T.commonClose, onDismiss: { moreOpen = false }) {
-                VStack(spacing: 0) {
-                    MfpSheetRow(glyph: FoodGlyph.target, title: T.targetsTitle) { moreOpen = false; onNavigate(.targets) }
-                    MfpSheetRow(glyph: FoodGlyph.leaf, title: T.restrictionsTitle) { moreOpen = false; onNavigate(.restrictions) }
-                    MfpSheetRow(glyph: FoodGlyph.measure, title: T.diaryNutrientsToday) { moreOpen = false; onNavigate(.nutrients) }
+                // Bordered rows 8 pt apart, as "Adicionar em" (prototype Diario `maisAcoes`).
+                VStack(spacing: MfpSpace.s2) {
+                    TapRow(title: T.targetsTitle) { moreOpen = false; onNavigate(.targets) }
+                    TapRow(title: T.restrictionsTitle) { moreOpen = false; onNavigate(.restrictions) }
+                    TapRow(title: T.diaryNutrientsToday) { moreOpen = false; onNavigate(.nutrients) }
                     if day.canLog {
-                        MfpSheetRow(glyph: FoodGlyph.copy, title: T.diaryCopyMealFromOtherDay) { moreOpen = false; copy(day.meal) }
+                        TapRow(title: T.diaryCopyMealFromOtherDay) { moreOpen = false; copy(day.meal) }
                     }
                 }
+                .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2)
             }
         case .item(let entry):
             itemSheet(day, entry)
@@ -699,13 +701,14 @@ struct NutrientsView: View {
     let onBack: () -> Void
 
     var body: some View {
-        DiaryDetailPage(title: T.diaryNutrientsToday, model: model, onBack: onBack) { _, diary in
+        DiaryDetailPage(title: T.diaryNutrientsToday, large: true, model: model, onBack: onBack) { _, diary in
             let sums = sumNutrients(diary.entries)
             Panel {
                 PanelHeading(T.diaryNutrientsToday)
                 MfpNutritionFacts(nutrientRows(sums, diary.totals), note: partialNote(sums))
-                Note(T.diaryValuesFrozen)
             }
+            // Under the panel (prototype Diario `nutrientes`).
+            Note(T.diaryValuesFrozen)
         }
     }
 }
