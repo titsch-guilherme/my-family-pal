@@ -139,6 +139,8 @@ Médias agora: Adicionar alimento 93,5% (56/136 ≥ 95%), Diário 91,4% (32/128)
 
 Para a thread do Android seguir: editar e calorias rápidas como página, ficar em Adicionar depois de registrar, cartões na folha de ações, "3 nov", busca agrupada e os dois botões do "Nada encontrado".
 
+**Pausado em 21/12 às 01:00 UTC a pedido do Guilherme**, tudo enviado (último commit da branch: aderência medida). Testes do iPhone verdes nesse ponto (core 114, foods 133, receitas 22, cardápio 33, capturas 83); o portão não foi rodado de novo depois da segunda passada e os números do corpo do PR 402 ainda são os da primeira.
+
 Falta para 95%: copiar refeição, nutrientes (notas parciais por nutriente), alérgenos, cadastrar, detalhe da família (painel "No cardápio", RF-ALI-ALIMENTO-019 ainda não feito em nenhuma plataforma) e a aba "Pelos ingredientes" (RF-ALI-ALIMENTO-018). No fim: testes, recaptura completa, portão com `--publicar` e números do PR.
 
 Para medir: `xcodebuild test` do esquema `MFPFeatureFoods-Package` com `TEST_RUNNER_MFP_SNAPSHOTS_DIR`, depois `auditoria_dev.py importar-capturas 02-alimentacao --plataforma ios --origem swift-snapshot-testing` e `comparar-design.cjs 02-alimentacao --plataforma ios --so <ids>`. A suíte `web-app/teclado` do 00 é cobrada porque `Nutrition.swift` mudou: servidor com `MFP_WEB_PORT_OFFSET=1600` e `MFP_WEB_BASE=http://localhost:4600/app/`.
