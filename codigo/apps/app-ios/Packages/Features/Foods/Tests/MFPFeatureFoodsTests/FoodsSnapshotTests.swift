@@ -194,7 +194,7 @@ import UIKit
     @Test("[RF-ALI-ALIMENTO-001] adicionar-alimento-sem-resultado")
     func adicionarSemResultado() async throws {
         let m = await FoodsWorld().add(meal: .afternoonSnack)
-        _ = await search(m, "xyzw")
+        _ = await search(m, "bolo de fubá da tia")
         try await adicionar("adicionar-alimento-sem-resultado", m)
     }
 

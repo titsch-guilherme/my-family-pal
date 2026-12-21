@@ -87,7 +87,8 @@ struct AddFoodView: View {
                     ScanContent(model: model, scan: scan, showError: detail == nil) { onNavigate(.create(barcode: $0)) }
                 } else {
                     AddFoodContent(model: model, s: s, showError: detail == nil && !quickOpen, onDetail: open, onQuick: { quickOpen = true },
-                                   onCreate: { createOpen = true })
+                                   onCreate: { createOpen = true }, onNewFood: { onNavigate(.create(barcode: nil)) },
+                                   onNewRecipe: navigator?.allows(.recipes) != false ? { navigator?.go(to: .recipes) } : nil)
                 }
             }
         } dock: {
@@ -156,6 +157,8 @@ private struct AddFoodContent: View {
     let onDetail: (Chosen) -> Void
     let onQuick: () -> Void
     let onCreate: () -> Void
+    let onNewFood: () -> Void
+    let onNewRecipe: (() -> Void)?
     @State private var pickingMeal = false
 
     var body: some View {
@@ -198,8 +201,14 @@ private struct AddFoodContent: View {
                 case .failed?: FoodsLoadError()
                 case .ready(let r)?:
                     if r.foods.isEmpty && r.recipes.isEmpty {
+                        // "Cadastrar alimento" and "Criar receita" (prototype AdicionarAlimento `semResultado`, as on the web).
                         MfpEmptyState(T.addFoodNothingFound(s.text.trimmingCharacters(in: .whitespaces)), message: T.addFoodNothingFoundBody, glyph: FoodGlyph.search) {
-                            MfpButton(T.addFoodCreate, fullWidth: false, action: onCreate)
+                            if s.context.canEdit {
+                                VStack(spacing: MfpSpace.s3) {
+                                    MfpButton(T.foodsCreateFood, action: onNewFood)
+                                    if let onNewRecipe { MfpButton(T.addFoodCreateRecipe, variant: .outline, action: onNewRecipe) }
+                                }
+                            }
                         }
                     } else {
                         // The family's foods and recipes first, then the base catalog, each under its title (prototype
