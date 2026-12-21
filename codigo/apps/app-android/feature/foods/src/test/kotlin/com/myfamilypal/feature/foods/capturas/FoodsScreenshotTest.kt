@@ -93,8 +93,9 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             },
             diario("RF-ALI-DIARIO-010", "diario-copiado") {
                 diary()
-                clickAt("Copiar de outro dia", 0)
-                click("Ontem · Café da manhã", substring = true)
+                // The prototype copies yesterday's afternoon snack: two items, 1.481 kcal in the day.
+                clickAt("Copiar de outro dia", 2)
+                click("Ontem · Lanche da tarde", substring = true)
                 top()
             },
             diario("RF-ALI-DIARIO-002", "diario-ontem") { diary(date = "2026-12-11") },

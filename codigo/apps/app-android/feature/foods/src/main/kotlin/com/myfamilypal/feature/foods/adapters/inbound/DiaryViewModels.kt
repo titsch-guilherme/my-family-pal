@@ -224,8 +224,23 @@ class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCa
         run({ diary.copy(day.context, day.memberId, fromDate, fromMeal, day.date, toMeal) }) { result ->
             changed()
             onDone()
-            emit(FoodsEffect.Snackbar(FoodsNotice.Copied(result.entryIds.size, toMeal)))
+            // As the web and the prototype `copiado`: "Desfazer" takes the copied items out again.
+            val ids = result.entryIds
+            emit(
+                FoodsEffect.Undoable(FoodsNotice.Copied(ids.size, toMeal)) {
+                    run({ removeAll(day, ids) }) { changed() }
+                },
+            )
         }
+    }
+
+    /** Removes the entries one by one, stopping at the first failure. */
+    private suspend fun removeAll(day: Day, ids: List<String>): MfpResult<Unit> {
+        for (id in ids) {
+            val r = diary.remove(day.context, id)
+            if (r is MfpResult.Failure) return r
+        }
+        return MfpResult.Success(Unit)
     }
 
     companion object {

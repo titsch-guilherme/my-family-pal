@@ -211,13 +211,11 @@ internal fun DiaryScreen(
     }
 
     itemOpen?.let { entry ->
-        val who = if (entry.recordedBy == day.context.memberId) stringResource(R.string.diary_you_lower) else day.context.memberNames[entry.recordedBy] ?: entry.recordedBy
         val title = listOf(entry.name, DiaryFormat.entryMeta(res, entry).substringBefore(" · ")).filter { it.isNotEmpty() }.joinToString(" · ")
         MfpSheet(onDismiss = { itemOpen = null }, title = title, closeLabel = stringResource(R.string.common_close)) {
             MfpList {
                 MfpListItem(
                     title = stringResource(if (entry.kind == EntryKind.Quick || entry.sourceId == null) R.string.diary_edit_entry else R.string.diary_edit_entry_hint),
-                    meta = stringResource(R.string.diary_entry_logged_by, DiaryFormat.mealName(res, entry.meal), who, DiaryFormat.timeOf(entry.recordedAt)),
                     onClick = {
                         itemOpen = null
                         navigator.navigate(MfpRoute.DiaryEntryEdit(day.memberId, day.date.toString(), entry.entryId))
@@ -236,7 +234,8 @@ internal fun DiaryScreen(
                         actions.setFavorite(entry, !favorite)
                     })
                 }
-                MfpListItem(title = stringResource(R.string.diary_remove), onClick = {
+                // As the web and the prototype `itemAcoes`: Remover in the danger colour, no meta on the edit line.
+                MfpListItem(title = stringResource(R.string.diary_remove), titleColor = MfpTheme.colors.dangerFg, onClick = {
                     itemOpen = null
                     actions.remove(entry)
                 })
