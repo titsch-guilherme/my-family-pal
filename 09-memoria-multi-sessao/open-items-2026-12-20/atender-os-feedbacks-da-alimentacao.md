@@ -128,7 +128,18 @@ Feito, seguindo o Android:
 
 Medido (média das 4 telas × claro/escuro): Diário 75,5% → 85,6% (24/128 ≥ 95%), Adicionar alimento 75,7% → 82,5% (24/136), Alimentos 74,5% → 77,9% (10/88). Passam em todos os tamanhos: digitar o código, código inválido e não encontrado; `diario-hoje`, `alimentos-lista`, `diario-menu-add` e `diario-ontem` em quase todos.
 
-Falta para 95% (próxima passada, mudança de estrutura e não só de espaçamento): editar registro e calorias rápidas como página (no iPhone são folhas), "registrado" fica em Adicionar com snackbar "Ver diário", detalhe do alimento com título grande e folha de ações em cartões, detalhe da refeição (painel com barra, lista "Itens", "Nutrientes da refeição"), e os tamanhos maiores dos outros estados.
+Segunda passada (20/12 à noite, commits já no PR 402, portão ainda não rodado de novo):
+- Alterar registro e Calorias rápidas viraram páginas (rota `FoodsScreen.editEntry`; Calorias primeiro, macros dois a dois em tela larga). Depois de registrar, fica em Adicionar com o snackbar "Ver diário" (como o web).
+- Detalhe da refeição com painel "Café da manhã · hoje", faixa, selo e barra; Itens em painel; lado a lado a partir do expanded.
+- "Quanto?": título grande, 12 pt entre os blocos, aviso com a restrição do membro ("intolerância à lactose", DEC-740) no banner e no título da confirmação, linha da receita com "rende N porções", favorito em círculo tonal, "Registrar" com 280 pt em tela larga.
+- Alimentos: detalhe e medidas com 12 pt, folha de ações em cartões (`ActionCard`), data "3 nov", lista volta após "Adicionar à família"; excluir e descartar sem ícone; avisos com o triângulo.
+- Busca agrupada em "Da família" e "Catálogo base"; "Nada encontrado" com "Cadastrar alimento" e "Criar receita"; "Mais ações" do Diário em cartões; dia futuro com o aviso do cardápio abaixo do resumo e "Ver o cardápio".
+
+Médias agora: Adicionar alimento 93,5% (56/136 ≥ 95%), Diário 91,4% (32/128), Alimentos 89,6% (17/88). Receita, aviso, detalhe, calorias rápidas e mais ações passam de 95% na maioria dos tamanhos.
+
+Para a thread do Android seguir: editar e calorias rápidas como página, ficar em Adicionar depois de registrar, cartões na folha de ações, "3 nov", busca agrupada e os dois botões do "Nada encontrado".
+
+Falta para 95%: copiar refeição, nutrientes (notas parciais por nutriente), alérgenos, cadastrar, detalhe da família (painel "No cardápio", RF-ALI-ALIMENTO-019 ainda não feito em nenhuma plataforma) e a aba "Pelos ingredientes" (RF-ALI-ALIMENTO-018). No fim: testes, recaptura completa, portão com `--publicar` e números do PR.
 
 Para medir: `xcodebuild test` do esquema `MFPFeatureFoods-Package` com `TEST_RUNNER_MFP_SNAPSHOTS_DIR`, depois `auditoria_dev.py importar-capturas 02-alimentacao --plataforma ios --origem swift-snapshot-testing` e `comparar-design.cjs 02-alimentacao --plataforma ios --so <ids>`. A suíte `web-app/teclado` do 00 é cobrada porque `Nutrition.swift` mudou: servidor com `MFP_WEB_PORT_OFFSET=1600` e `MFP_WEB_BASE=http://localhost:4600/app/`.
 
