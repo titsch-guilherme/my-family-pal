@@ -163,7 +163,8 @@ struct FoodDetailView: View {
     }
 
     private var deleteDialog: some View {
-        MfpDialog(T.nutritionDeleteNamed(model.content?.food.name ?? ""), danger: true, actions: [
+        // No icon over the title (prototype Alimentos `excluir`); "Excluir" stays the danger action.
+        MfpDialog(T.nutritionDeleteNamed(model.content?.food.name ?? ""), actions: [
             MfpDialogAction(T.commonCancel) { model.confirmDelete = false },
             MfpDialogAction(T.nutritionDelete, variant: .danger, busy: model.busy) { Task { if await model.delete() { onBack() } } },
         ], onDismiss: { model.confirmDelete = false }) {
@@ -277,7 +278,7 @@ struct RestrictionNotes: View {
         if content.allergensMissing {
             Note(T.nutritionAllergensMissing)
         } else {
-            ForEach(foodRestrictionWarnings(content), id: \.self) { MfpBanner($0, tone: .warning) }
+            ForEach(foodRestrictionWarnings(content), id: \.self) { MfpBanner($0, tone: .warning, glyph: MfpGlyph.warning) }
         }
     }
 }

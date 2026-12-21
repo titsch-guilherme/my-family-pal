@@ -208,7 +208,6 @@ private struct DiaryDayContent: View {
         case .loading: FoodsLoading()
         case .failed: FoodsLoadError { Task { await model.retry() } }
         case .ready(let d):
-            if day.future && !d.plannedMeals.isEmpty { MfpBanner(T.diaryPlannedBanner) }
             if day.future && d.plannedMeals.isEmpty {
                 MfpBanner(T.diaryNoMenuForDay) {
                     if navigator?.allows(.menu) != false {
@@ -218,14 +217,24 @@ private struct DiaryDayContent: View {
             }
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
             DiarySplit {
-                DaySummary(diary: d, day: day) { onNavigate(.targets) }
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    DaySummary(diary: d, day: day) { onNavigate(.targets) }
+                    // A planned day says so under the summary, with "Ver o cardápio" (prototype Diario `futuro`).
+                    if day.future && !d.plannedMeals.isEmpty {
+                        MfpBanner(T.diaryPlannedBanner, glyph: FoodGlyph.calendar) {
+                            if navigator?.allows(.menu) != false {
+                                MfpButton(T.diaryViewMenu, variant: .secondary, size: .small, fullWidth: false) { navigator?.go(to: .menu) }
+                            }
+                        }
+                    }
+                }
                 VStack(alignment: .leading, spacing: MfpSpace.s4) {
                     ForEach(Meal.allCases, id: \.self) { meal in
                         MealBlock(model: model, day: day, diary: d, meal: meal, onNavigate: onNavigate, onOpen: onOpen, onCopy: onCopy)
                     }
                     // Restriction notes of the day's items come after the meals (prototype Diario).
                     ForEach(d.entries) { e in
-                        ForEach(e.warnings, id: \.self) { w in MfpBanner(DiaryFmt.warningNote(e.name, code: w, member: day.memberName), tone: .warning) }
+                        ForEach(e.warnings, id: \.self) { w in MfpBanner(DiaryFmt.warningNote(e.name, code: w, member: day.memberName), tone: .warning, glyph: MfpGlyph.warning) }
                     }
                 }
             }

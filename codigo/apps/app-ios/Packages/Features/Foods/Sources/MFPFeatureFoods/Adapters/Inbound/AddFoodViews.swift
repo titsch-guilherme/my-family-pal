@@ -54,9 +54,10 @@ struct AddFoodView: View {
             }
         }
         .mfpDialog(isPresented: $discardOpen) {
-            MfpDialog(T.addFoodDiscardTitle(String(chosenCount)), danger: true, actions: [
+            // A plain question with "Descartar" filled (prototype AdicionarAlimento `descartar`).
+            MfpDialog(T.addFoodDiscardTitle(String(chosenCount)), actions: [
                 MfpDialogAction(T.addFoodKeepChoosing) { discardOpen = false },
-                MfpDialogAction(T.addFoodDiscard, variant: .danger) { discardOpen = false; onBack() },
+                MfpDialogAction(T.addFoodDiscard, variant: .primary) { discardOpen = false; onBack() },
             ], onDismiss: { discardOpen = false }) {
                 MfpDialogBody(T.addFoodDiscardBody(Fmt.joinNames(s?.chosen.map(\.name) ?? [])))
             }
@@ -357,7 +358,7 @@ private struct HowMuchPage: View {
                     .font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                     .onAppear { AccessibilityNotification.Announcement(T.addFoodProductFoundAt(item.name)).post() }
             }
-            if recipeConflict == nil { ForEach(warnings, id: \.self) { MfpBanner($0, tone: .warning) } }
+            if recipeConflict == nil { ForEach(warnings, id: \.self) { MfpBanner($0, tone: .warning, glyph: MfpGlyph.warning) } }
             HStack(alignment: .top, spacing: MfpSpace.s3) {
                 MfpField(T.addFoodHowMuch, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal)
                     .frame(width: 120)
