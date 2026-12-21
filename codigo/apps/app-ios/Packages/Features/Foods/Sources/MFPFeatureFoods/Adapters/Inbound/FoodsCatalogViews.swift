@@ -130,7 +130,7 @@ struct FoodDetailView: View {
     var body: some View {
         let c = model.content
         FoodsPage(title: c?.food.name ?? T.foodsTitle, large: true, onBack: onBack,
-                  onMore: c.map { $0.family && $0.canEdit } == true ? { model.clearError(); model.sheet = true } : nil, snackbar: snackbar) {
+                  onMore: c.map { $0.family && $0.canEdit } == true ? { model.clearError(); model.sheet = true } : nil, spacing: MfpSpace.s3, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed(let e):
@@ -458,7 +458,7 @@ struct FoodMeasuresView: View {
     @State private var picking = false
 
     var body: some View {
-        FoodsPage(title: T.foodsMeasures, large: true, onBack: onBack, maxWidth: 560, snackbar: snackbar) {
+        FoodsPage(title: T.foodsMeasures, large: true, onBack: onBack, maxWidth: 560, spacing: MfpSpace.s3, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError()
