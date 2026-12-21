@@ -58,7 +58,6 @@ private fun FamilyFoodFrame(
         title = title,
         snackbar = snackbar,
         gap = 16.dp,
-        maxWidth = 560.dp,
         dock = if (state is Load.Ready) ({ MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) { dock(busy) } }) else null,
     ) {
         when (val s = state) {

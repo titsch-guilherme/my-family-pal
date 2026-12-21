@@ -70,7 +70,6 @@ internal fun FoodFormScreen(
         title = stringResource(if (editing) R.string.foods_edit_food else R.string.foods_create_food),
         snackbar = snackbar,
         gap = 12.dp,
-        maxWidth = 560.dp,
         dock = if (state is Load.Ready) ({
             MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) {
                 MfpButton(stringResource(R.string.common_save), { save() }, large = true, busy = busy)
