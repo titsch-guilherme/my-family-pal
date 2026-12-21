@@ -124,11 +124,13 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-escolhidos") {
                 escolherDois()
                 click("Escolhidos (2)")
+                top()
             },
             adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-descartar") {
                 // The prototype leaves from the Escolhidos tab, the two chosen items behind the dialog.
                 escolherDois()
                 click("Escolhidos (2)")
+                top()
                 tap("Voltar")
             },
             adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-registrado") {

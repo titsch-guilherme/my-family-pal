@@ -83,7 +83,8 @@ internal val DIARY_ENTRIES: List<FakeEntry> = listOf(
     FakeEntry("guilherme", LocalDate.parse("2026-12-11"), DiaryEntry(
         entryId = "registro-013", meal = Meal.AfternoonSnack, kind = EntryKind.Food, name = "Granola", values = Macros(130.0, 3.0, 20.0, 4.0),
         recordedBy = "guilherme", recordedAt = "2026-12-11T16:10:00-03:00", sourceId = "alimento-granola", quantity = 3.0, measureName = "colheres de sopa", measureId = "medida-colher-de-sopa",
-        nutrients = emptyMap(), baseAmount = 30.0, liquid = false,
+        // The fibre of the label, as the Recentes card of the prototype ("Fibras 2 g").
+        nutrients = mapOf("fiber" to 2.0), baseAmount = 30.0, liquid = false,
     )),
     FakeEntry("guilherme", LocalDate.parse("2026-12-11"), DiaryEntry(
         entryId = "registro-014", meal = Meal.Dinner, kind = EntryKind.Quick, name = "Jantar fora", values = Macros(584.0, 60.3, 60.0, 12.1),
