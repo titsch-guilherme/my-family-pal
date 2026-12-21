@@ -179,7 +179,12 @@ internal fun AddFoodScreen(
             else -> stringResource(R.string.add_food_scan_title)
         },
         // "Diário · Lanche da tarde" (prototype AdicionarAlimento; web mfp-top-bar__overline).
-        overline = if (scan == null && s != null) stringResource(R.string.add_food_overline, DiaryFormat.mealName(res, s.meal)) else null,
+        // Reading a code, the meal alone (prototype `leitor`: "Lanche da tarde").
+        overline = when {
+            s == null -> null
+            scan == null -> stringResource(R.string.add_food_overline, DiaryFormat.mealName(res, s.meal))
+            else -> DiaryFormat.mealName(res, s.meal)
+        },
         snackbar = snackbar,
         onBack = back,
         scroll = scroll,

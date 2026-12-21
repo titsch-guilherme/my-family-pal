@@ -6,7 +6,6 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -121,7 +120,20 @@ private fun ScannerCorners(modifier: Modifier) {
     val context = LocalContext.current
     val animate = remember { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f }
     val position by if (animate) {
-        rememberInfiniteTransition(label = "scan").animateFloat(0.15f, 0.85f, infiniteRepeatable(tween(2400, easing = LinearEasing), RepeatMode.Reverse), label = "line")
+        // Starts in the middle, where the prototype draws the line, then sweeps down, up and back (2.4 s each way).
+        rememberInfiniteTransition(label = "scan").animateFloat(
+            0.5f,
+            0.5f,
+            infiniteRepeatable(
+                androidx.compose.animation.core.keyframes {
+                    durationMillis = 4800
+                    0.85f at 1200 using LinearEasing
+                    0.15f at 3600 using LinearEasing
+                },
+                RepeatMode.Restart,
+            ),
+            label = "line",
+        )
     } else {
         remember { androidx.compose.runtime.mutableFloatStateOf(0.5f) }
     }

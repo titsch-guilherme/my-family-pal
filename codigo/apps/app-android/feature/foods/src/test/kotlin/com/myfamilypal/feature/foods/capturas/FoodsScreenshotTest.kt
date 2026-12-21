@@ -157,11 +157,12 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 openFood("iogurte", "Iogurte natural integral")
                 clickLast("Registrar")
             },
-            adicionar("RF-ALI-DIARIO-004", "adicionar-alimento-leitor") { openReader(meal = "breakfast") },
+            adicionar("RF-ALI-DIARIO-004", "adicionar-alimento-leitor") { openReader(meal = "afternoon_snack") },
             adicionar("RF-ALI-DIARIO-004", "adicionar-alimento-digitar-codigo") {
-                openReader(meal = "breakfast")
+                // The prototype types the biscuit's code into the afternoon snack.
+                openReader(meal = "afternoon_snack")
                 click("Digitar o código")
-                type("Código de barras", YOGURT_CODE)
+                type("Código de barras", "7891000100103")
             },
             adicionar("RF-ALI-ALIMENTO-008", "adicionar-alimento-nao-encontrado") {
                 openReader(meal = "breakfast")
