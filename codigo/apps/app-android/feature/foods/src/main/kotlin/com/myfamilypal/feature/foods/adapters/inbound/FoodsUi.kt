@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -126,14 +127,19 @@ internal fun FoodsFrame(
         modifier = modifier,
         containerColor = MfpTheme.colors.bgApp,
         topBar = {
-            MfpTopBar(
-                title = title,
-                overline = overline,
-                large = large,
-                onBack = if (back) onBack ?: navigator::back else null,
-                backLabel = stringResource(R.string.common_back),
-                actions = actions,
-            )
+            // The bar lines up with the content column (prototypes at expanded and large: title over the 720 dp column).
+            val barMargin = if (mfpCompactWindow()) 16.dp else 24.dp
+            Box(Modifier.fillMaxWidth().background(MfpTheme.colors.bgApp), contentAlignment = Alignment.TopCenter) {
+                MfpTopBar(
+                    title = title,
+                    modifier = Modifier.widthIn(max = maxWidth + barMargin * 2),
+                    overline = overline,
+                    large = large,
+                    onBack = if (back) onBack ?: navigator::back else null,
+                    backLabel = stringResource(R.string.common_back),
+                    actions = actions,
+                )
+            }
         },
         bottomBar = { dock?.invoke() },
         floatingActionButton = { if (snackbar.currentSnackbarData == null) fab?.invoke() },
