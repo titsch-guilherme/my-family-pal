@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.platform.testTag
@@ -335,3 +336,30 @@ internal fun PickerField(label: String, value: String, options: List<Pair<String
     }
 }
 
+/**
+ * Two columns of the Alimentação pages (.mfp-nutri-split / .sx-split): one column, or, from a 700 dp content column
+ * (expanded and large windows), [left] at 2fr (at least 300 dp) and [right] at 3fr, 16 dp apart; [gap] between the
+ * blocks of each column.
+ */
+@Composable
+internal fun NutriSplit(
+    gap: Dp = 16.dp,
+    left: @Composable ColumnScope.() -> Unit,
+    right: @Composable ColumnScope.() -> Unit,
+) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth >= 700.dp) {
+            val between = 16.dp
+            val leftWidth = maxOf(300.dp, (maxWidth - between) * 2 / 5)
+            androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(between), verticalAlignment = Alignment.Top) {
+                Column(Modifier.width(leftWidth), verticalArrangement = Arrangement.spacedBy(gap), content = left)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(gap), content = right)
+            }
+        } else {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap)) {
+                left()
+                right()
+            }
+        }
+    }
+}

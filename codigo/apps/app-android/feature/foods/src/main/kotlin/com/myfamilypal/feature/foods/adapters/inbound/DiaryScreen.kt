@@ -302,8 +302,8 @@ private fun DayContent(
                 })
             }
             if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
-            DiarySplit(
-                summary = { DaySummary(d, day, onTargets = { navigator.navigate(MfpRoute.MacroTargets(day.memberId)) }) },
+            NutriSplit(
+                left = { DaySummary(d, day, onTargets = { navigator.navigate(MfpRoute.MacroTargets(day.memberId)) }) },
             ) {
                 // Prototype Diario `futuro` (as the web): the plan notice heads the meals, with the way to the menu.
                 if (day.future && d.plannedMeals.isNotEmpty()) {
@@ -316,29 +316,6 @@ private fun DayContent(
                 d.entries.forEach { e ->
                     e.warnings.forEach { w -> MfpBanner(DiaryFormat.warningNote(res, e.name, w, day.memberName), tone = MfpTone.Warning) }
                 }
-            }
-        }
-    }
-}
-
-/**
- * The day's summary and its meals (.sx-split / .mfp-nutri-split): one column, or, from a 700 dp column (expanded and
- * large windows), the summary on the left (2fr, at least 300 dp) and the meals on the right (3fr), 16 dp apart.
- */
-@Composable
-private fun DiarySplit(summary: @Composable () -> Unit, meals: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
-        if (maxWidth >= 700.dp) {
-            val gap = 16.dp
-            val left = maxOf(300.dp, (maxWidth - gap) * 2 / 5)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.Top) {
-                Box(Modifier.width(left)) { summary() }
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp), content = meals)
-            }
-        } else {
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                summary()
-                meals()
             }
         }
     }
