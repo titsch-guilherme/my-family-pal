@@ -118,7 +118,7 @@ internal fun FoodDetailScreen(
         gap = 12.dp,
         actions = if (c != null && c.family && c.canEdit) ({ MfpIconButton(FoodIcons.More, moreLabel, { sheet = true }) }) else null,
         dock = if (c != null && !c.family && c.canEdit && !c.alreadyInFamily) ({
-            MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) {
+            MfpActionDock(nutri = true, modifier = Modifier.semantics { contentDescription = mainLabel }) {
                 MfpButton(stringResource(R.string.foods_add_to_family), onAdd, large = true, busy = busy)
             }
         }) else null,

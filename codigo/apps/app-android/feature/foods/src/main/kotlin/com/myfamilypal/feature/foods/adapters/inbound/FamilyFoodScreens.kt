@@ -58,7 +58,7 @@ private fun FamilyFoodFrame(
         title = title,
         snackbar = snackbar,
         gap = 16.dp,
-        dock = if (state is Load.Ready) ({ MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) { dock(busy) } }) else null,
+        dock = if (state is Load.Ready) ({ MfpActionDock(nutri = true, modifier = Modifier.semantics { contentDescription = mainLabel }) { dock(busy) } }) else null,
     ) {
         when (val s = state) {
             Load.Loading -> FoodsLoading()

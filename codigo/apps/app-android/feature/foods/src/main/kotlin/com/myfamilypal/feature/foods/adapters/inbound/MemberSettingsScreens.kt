@@ -259,7 +259,7 @@ private fun TargetsForm(title: String, s: MemberData<MemberTargets>, busy: Boole
     FoodsFrame(
         title = title,
         snackbar = snackbar,
-        dock = { MfpActionDock { MfpButton(stringResource(R.string.common_save), ::save, Modifier.fillMaxWidth(), enabled = !(percentMode && sum != 100), busy = busy) } },
+        dock = { MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.common_save), ::save, Modifier.fillMaxWidth(), enabled = !(percentMode && sum != 100), busy = busy) } },
     ) {
         TargetsBanner(s)
         MfpSegmentedControl(
@@ -394,7 +394,7 @@ private fun RestrictionsEdit(
         state,
         snackbar,
         viewModel::retry,
-        dock = { s -> MfpActionDock { MfpButton(stringResource(R.string.common_save), { onSave(s.data) }, Modifier.fillMaxWidth(), enabled = changed(s.data), busy = busy) } },
+        dock = { s -> MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.common_save), { onSave(s.data) }, Modifier.fillMaxWidth(), enabled = changed(s.data), busy = busy) } },
     ) { s ->
         RestrictionsBanner(s)
         content(s)

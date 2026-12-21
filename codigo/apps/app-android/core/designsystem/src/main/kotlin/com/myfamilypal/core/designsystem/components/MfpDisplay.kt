@@ -530,7 +530,14 @@ fun mfpCompactWindow(): Boolean = LocalConfiguration.current.screenWidthDp < 600
  * `withTabBar = true` quando a TabBar logo abaixo já trata a área segura.
  */
 @Composable
-fun MfpActionDock(modifier: Modifier = Modifier, withTabBar: Boolean = false, content: @Composable () -> Unit) {
+fun MfpActionDock(
+    modifier: Modifier = Modifier,
+    withTabBar: Boolean = false,
+    // Alimentação (prototypes' `sx-dock`, web `mfp-nutri-action-dock`): from 600 dp the main button, the last one,
+    // is at least 280 dp and the others take their own width.
+    nutri: Boolean = false,
+    content: @Composable () -> Unit,
+) {
     val bg = MfpTheme.colors.bgApp
     val docks = LocalMfpDocks.current
     val self = remember { Any() }
@@ -551,7 +558,7 @@ fun MfpActionDock(modifier: Modifier = Modifier, withTabBar: Boolean = false, co
             horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (compact) Box(Modifier.weight(1f)) { DockFill { content() } } else DockButtons(content)
+            if (compact) Box(Modifier.weight(1f)) { DockFill { content() } } else DockButtons(content, nutri)
         }
     }
 }
@@ -567,11 +574,14 @@ val LocalMfpDocks = compositionLocalOf<MfpDocks?> { null }
 
 /** From 600 dp each dock button hugs its label with `min-width: 220px` (mfp-action-dock > .mfp-button), 12 apart. */
 @Composable
-private fun DockButtons(content: @Composable () -> Unit) {
+private fun DockButtons(content: @Composable () -> Unit, nutri: Boolean = false) {
     Layout(content) { measurables, constraints ->
         val gap = 12.dp.roundToPx()
-        val min = 220.dp.roundToPx().coerceAtMost(constraints.maxWidth)
-        val placeables = measurables.map { it.measure(constraints.copy(minWidth = min, minHeight = 0)) }
+        val min = (if (nutri) 280.dp else 220.dp).roundToPx().coerceAtMost(constraints.maxWidth)
+        val placeables = measurables.mapIndexed { i, m ->
+            val own = if (nutri && i < measurables.lastIndex) 0 else min
+            m.measure(constraints.copy(minWidth = own, minHeight = 0))
+        }
         val width = placeables.sumOf { it.width } + gap * (placeables.size - 1).coerceAtLeast(0)
         val height = placeables.maxOfOrNull { it.height } ?: 0
         layout(width, height) {

@@ -137,7 +137,7 @@ internal fun EditEntryScreen(
         snackbar = snackbar,
         onBack = onClose,
         dock = {
-            MfpActionDock {
+            MfpActionDock(nutri = true) {
                 MfpButton(
                     stringResource(R.string.common_save),
                     { onSave(entry, meal, measureId.ifEmpty { null }, if (hasQuantity) q else null, onClose) },

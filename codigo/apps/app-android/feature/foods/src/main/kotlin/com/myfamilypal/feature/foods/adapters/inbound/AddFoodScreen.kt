@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpActionDock
+import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpModule
@@ -189,9 +190,9 @@ internal fun AddFoodScreen(
         onBack = back,
         scroll = scroll,
         dock = when {
-            scan is Scan.Typing -> ({ MfpActionDock { MfpButton(stringResource(R.string.add_food_search), vm::searchTyped, Modifier.fillMaxWidth(), busy = busy) } })
+            scan is Scan.Typing -> ({ MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.add_food_search), vm::searchTyped, Modifier.fillMaxWidth(), busy = busy) } })
             scan == null && chosenCount > 0 -> ({
-                MfpActionDock { MfpButton(stringResource(R.string.add_food_log_count, chosenCount.toString()), { vm.log(s!!.chosen) }, Modifier.fillMaxWidth(), busy = busy) }
+                MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.add_food_log_count, chosenCount.toString()), { vm.log(s!!.chosen) }, Modifier.fillMaxWidth(), busy = busy) }
             })
             else -> null
         },
@@ -530,10 +531,17 @@ private fun HowMuchScreen(
         gap = 12.dp,
         onBack = onClose,
         dock = {
-            MfpActionDock {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    MfpButton(stringResource(R.string.add_food_choose_one), { onChoose(next()) }, style = MfpButtonStyle.Outline, enabled = q != null)
-                    MfpButton(stringResource(R.string.nutrition_log), { if (conflicts.isNotEmpty()) confirm = true else onLog(next()) }, Modifier.weight(1f), enabled = q != null, busy = busy)
+            MfpActionDock(nutri = true) {
+                val choose = @Composable { MfpButton(stringResource(R.string.add_food_choose_one), { onChoose(next()) }, style = MfpButtonStyle.Outline, enabled = q != null) }
+                if (mfpCompactWindow()) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        choose()
+                        MfpButton(stringResource(R.string.nutrition_log), { if (conflicts.isNotEmpty()) confirm = true else onLog(next()) }, Modifier.weight(1f), enabled = q != null, busy = busy)
+                    }
+                } else {
+                    // Wider, as the prototype at expanded: Escolher at its own width, Registrar 280 dp on the right.
+                    choose()
+                    MfpButton(stringResource(R.string.nutrition_log), { if (conflicts.isNotEmpty()) confirm = true else onLog(next()) }, enabled = q != null, busy = busy)
                 }
             }
         },
@@ -671,7 +679,7 @@ private fun QuickCaloriesScreen(mealName: String, busy: Boolean, error: ActionEr
         onBack = { if (!busy) onClose() },
         gap = 12.dp,
         dock = {
-            MfpActionDock {
+            MfpActionDock(nutri = true) {
                 MfpButton(stringResource(R.string.nutrition_log), {
                     tried = true
                     if (valid) {

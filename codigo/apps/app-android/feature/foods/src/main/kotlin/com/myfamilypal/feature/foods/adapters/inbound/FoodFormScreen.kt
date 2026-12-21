@@ -71,7 +71,7 @@ internal fun FoodFormScreen(
         snackbar = snackbar,
         gap = 12.dp,
         dock = if (state is Load.Ready) ({
-            MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) {
+            MfpActionDock(nutri = true, modifier = Modifier.semantics { contentDescription = mainLabel }) {
                 MfpButton(stringResource(R.string.common_save), { save() }, large = true, busy = busy)
             }
         }) else null,
