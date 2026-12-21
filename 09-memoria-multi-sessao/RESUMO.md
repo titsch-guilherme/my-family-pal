@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/ways-of-working.md, 08-governanca/decisoes-vigentes.md, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-20
+atualizado: 2026-12-21
 ---
 
 # Resumo do estado do projeto
@@ -206,3 +206,4 @@ O índice completo de DECs e ADRs está em [`08-governanca/decisoes-vigentes.md`
 | — | 2026-12-19 | Rodada r19 do 02 (feedbacks da alimentação, parte 2) | [log](logs/2026-12-19-rodada-r19-alimentacao.md) | ativo |
 | — | 2026-12-19 | Rodada r31 do 03 (tela de treinos) | [log](logs/2026-12-19-rodada-r31-tela-de-treinos.md) | ativo |
 | — | 2026-12-20 | Congelamento: estado de cada thread e índice dos 69 itens da rodada de feedbacks, na branch `claude/open-items-2026-12-20` | `09-memoria-multi-sessao/open-items-2026-12-20/` | ativo |
+| — | 2026-12-21 | Arquitetura do CQRS: desenho draw.io e narrativa elo por elo, com as divergências entre documento e código | [log](logs/2026-12-21-arquitetura-cqrs.md) | ativo |
