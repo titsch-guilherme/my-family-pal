@@ -171,7 +171,7 @@ private struct AddFoodContent: View {
         }
         if showError, let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         let tabs = [T.addFoodTabRecent, T.addFoodTabFavorites, s.chosen.isEmpty ? T.addFoodTabChosen : T.addFoodTabChosenCount(String(s.chosen.count))]
-        MfpTabs(T.addFoodTitle, options: tabs, selected: s.searching ? -1 : s.tab.rawValue) { i in
+        MfpTabs(T.addFoodTitle, options: tabs, selected: s.tab.rawValue) { i in
             if let tab = AddFoodModel.Tab(rawValue: i) { model.setTab(tab) }
         }
         list
@@ -179,6 +179,14 @@ private struct AddFoodContent: View {
                 PickerSheet(label: T.nutritionMeal, value: s.meal.rawValue, options: Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) },
                                 pick: { if let m = Meal(rawValue: $0) { model.setMeal(m) } }, close: { pickingMeal = false })
             }
+    }
+
+    private func foodRow(_ f: FoodSummary) -> some View {
+        let c = s.current(.of(f))
+        var badges: [(MfpFoodBadgeKind, String)] = f.verified ? [(.verified, T.foodsVerified)] : []
+        if s.isFavorite(c.id) { badges.append((.favorite, T.nutritionFavorite)) }
+        return MfpFoodItem(f.name, meta: foodMeta(f), macros: foodMacros(f.perDefault, nutrients: f.nutrients), badges: badges,
+                           selected: s.isChosen(c.id), action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
     }
 
     /// The food items 12 pt apart (sx-stack); the group title keeps the page's 16 pt above the first item.
@@ -194,26 +202,33 @@ private struct AddFoodContent: View {
                             MfpButton(T.addFoodCreate, fullWidth: false, action: onCreate)
                         }
                     } else {
-                        ForEach(r.recipes) { item in
-                            let c = s.current(.of(item))
-                            MfpFoodItem(item.name, meta: "\(Fmt.num(1)) \(T.nutritionServing) · \(DiaryFmt.kcal(item.perServing.kcal)) kcal",
-                                        macros: macrosOf(item.perServing), badges: [(.recipe, T.nutritionRecipe)], selected: s.isChosen(c.id),
-                                        action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+                        // The family's foods and recipes first, then the base catalog, each under its title (prototype
+                        // AdicionarAlimento `resultados`).
+                        let family = r.foods.filter { $0.source != .base }, base = r.foods.filter { $0.source == .base }
+                        if !family.isEmpty || !r.recipes.isEmpty {
+                            GroupHeading(T.foodsFromFamily).padding(.bottom, MfpSpace.s1)
+                            ForEach(r.recipes) { item in
+                                let c = s.current(.of(item))
+                                MfpFoodItem(item.name, meta: "\(Fmt.num(1)) \(T.nutritionServing) · \(DiaryFmt.kcal(item.perServing.kcal)) kcal",
+                                            macros: macrosOf(item.perServing), badges: [(.recipe, T.nutritionRecipe)], selected: s.isChosen(c.id),
+                                            action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+                            }
+                            ForEach(family) { f in foodRow(f) }
                         }
-                        ForEach(r.foods) { f in
-                            let c = s.current(.of(f))
-                            MfpFoodItem(f.name, meta: foodMeta(f), macros: foodMacros(f.perDefault, nutrients: f.nutrients),
-                                        badges: f.verified ? [(.verified, T.foodsVerified)] : [], selected: s.isChosen(c.id),
-                                        action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+                        if !base.isEmpty {
+                            GroupHeading(T.foodsBaseCatalog).padding(.top, family.isEmpty && r.recipes.isEmpty ? 0 : MfpSpace.s2).padding(.bottom, MfpSpace.s1)
+                            ForEach(base) { f in foodRow(f) }
                         }
                     }
                 }
             } else if s.tab == .chosen {
-                Note(T.addFoodChosenSummary(String(s.chosen.count), DiaryFmt.kcal(s.chosen.reduce(0) { $0 + $1.values.kcal })))
                 ForEach(s.chosen) { c in
                     MfpFoodItem(c.name, meta: "\(Fmt.num(c.quantity, 2)) \(DiaryFmt.measureLabel(c.measureName, c.quantity)) · \(DiaryFmt.kcal(c.values.kcal)) kcal",
-                                macros: macrosOf(c.values), selected: true, action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+                                macros: macrosOf(c.values), badges: s.isFavorite(c.id) ? [(.favorite, T.nutritionFavorite)] : [], selected: true,
+                                action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
                 }
+                // The summary under the list (prototype AdicionarAlimento `escolhidos`).
+                Note(T.addFoodChosenSummary(String(s.chosen.count), DiaryFmt.kcal(s.chosen.reduce(0) { $0 + $1.values.kcal })))
             } else {
                 let recent = s.tab == .recent
                 // Prototype: the group title only on Recentes; Favoritos goes straight to the list.
