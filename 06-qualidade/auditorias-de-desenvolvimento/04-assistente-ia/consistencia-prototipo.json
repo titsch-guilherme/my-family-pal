@@ -1,8 +1,8 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "f21e3a756",
+  "sha": "5091c6f77",
   "base": "21bb0fee1564b542440178cf211da673d8359009",
-  "gerado_em": "2026-12-22T14:10:45",
+  "gerado_em": "2026-12-22T15:59:41",
   "telas": {
     "AcoesDoAssistente": {
       "hash": "7a5e94a36e5bbb96",
@@ -73,7 +73,7 @@
       "mudou": {}
     },
     "ConexaoMcp": {
-      "hash": "3926aa7c2f88769f",
+      "hash": "671895500404b013",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -107,7 +107,7 @@
       "mudou": {}
     },
     "HistoricoConversas": {
-      "hash": "ef641790c05260da",
+      "hash": "98373f9e239a0d53",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -146,7 +146,7 @@
   "aceitos": [],
   "resumo": {
     "telas": 4,
-    "celulas": 456,
+    "celulas": 460,
     "telas_mudadas": 0,
     "bloqueios": 0,
     "conferir": 0,

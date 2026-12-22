@@ -3144,9 +3144,11 @@
    "tela": "ConexaoMcp",
    "estado": "semAcesso",
    "rfs": [
+    "RF-IA-MCP-001",
     "RF-IA-MCP-007"
    ],
    "criterios": [
+    "RF-IA-MCP-001:C04",
     "RF-IA-MCP-007:C04"
    ],
    "descricao": "Acesso retirado pela equipe",

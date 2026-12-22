@@ -3,10 +3,10 @@
   "titulo": "04-assistente-ia",
   "sigla": "IA",
   "data": "2026-12-22",
-  "gerado_em": "2026-12-22T13:54:44",
+  "gerado_em": "2026-12-22T15:58:35",
   "total_rf": 59,
-  "prontos": 53,
-  "percentual": 89.8,
+  "prontos": 57,
+  "percentual": 96.6,
   "rfs": [
     {
       "id": "RF-IA-MCP-001",
@@ -46,7 +46,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-22-r08; cenários por camada: Unitário 6, Mockado 5"
+          "detalhe": "aprovados na rodada 2026-12-22-r09; cenários por camada: Unitário 7, Mockado 6"
         },
         {
           "grupo": "Requisito",
@@ -230,28 +230,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/assistente-ia/ cita o RF. Matriz: —"
+          "status": "ok",
+          "detalhe": "ConexaoMcp, HistoricoConversas"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -262,9 +262,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IA-MCP-003",
@@ -359,28 +359,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/assistente-ia/ cita o RF. Matriz: —"
+          "status": "ok",
+          "detalhe": "ConexaoMcp"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -391,9 +391,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IA-MCP-004",
@@ -562,7 +562,7 @@
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
           "status": "ok",
-          "detalhe": "aprovados na rodada 2026-12-22-r08; cenários por camada: Unitário 5, Mockado 6"
+          "detalhe": "aprovados na rodada 2026-12-22-r09; cenários por camada: Unitário 6, Mockado 7"
         },
         {
           "grupo": "Requisito",
@@ -746,28 +746,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/assistente-ia/ cita o RF. Matriz: —"
+          "status": "ok",
+          "detalhe": "AcoesDoAssistente"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -778,9 +778,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IA-MCP-007",
@@ -875,28 +875,28 @@
           "grupo": "Design",
           "chave": "tela",
           "rotulo": "Tela desenhada",
-          "status": "falha",
-          "detalhe": "Nenhuma tela em 05-design/telas/<etapa>/assistente-ia/ cita o RF. Matriz: —"
+          "status": "ok",
+          "detalhe": "ConexaoMcp"
         },
         {
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "tamanhos",
           "rotulo": "Layouts por tamanho de tela",
-          "status": "na",
-          "detalhe": ""
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
         },
         {
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -907,9 +907,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IA-MCP-008",
@@ -7627,19 +7627,11 @@
       "rotulo": "Telas da capacidade acesso-por-mcp (não desenhadas)",
       "situacao": "ausentes",
       "rfs": [
-        "RF-IA-MCP-001",
-        "RF-IA-MCP-002",
-        "RF-IA-MCP-003",
-        "RF-IA-MCP-006",
-        "RF-IA-MCP-007"
+        "RF-IA-MCP-001"
       ],
       "ausente": true,
       "detalhes": [
-        "MCP-001 Só o membro liberado usa o MCP",
-        "MCP-002 Conectar um cliente de IA com a conta do app",
-        "MCP-003 Aviso e aceite antes de conectar",
-        "MCP-006 O que foi feito por MCP aparece em \"Ações do assistente\"",
-        "MCP-007 Ver e desconectar os clientes conectados"
+        "MCP-001 Só o membro liberado usa o MCP"
       ]
     },
     {
@@ -7706,20 +7698,20 @@
       "rev_aprovado": 59
     },
     "TELA": {
-      "total": 3,
-      "aprovado": 3,
+      "total": 4,
+      "aprovado": 4,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 3
+      "rev_aprovado": 4
     },
     "COMP": {
-      "total": 22,
-      "aprovado": 22,
+      "total": 25,
+      "aprovado": 25,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 22
+      "rev_aprovado": 25
     },
     "ADR": {
       "total": 25,
@@ -7731,7 +7723,7 @@
     }
   },
   "falhas_por_check": {
-    "Tela desenhada": 6
+    "Tela desenhada": 2
   },
   "pqs_abertas": [],
   "adiadas": [
@@ -7826,15 +7818,15 @@
     "PQ:IA-P-30": "decidida (registrada no módulo)",
     "PQ:IA-P-31": "decidida (registrada no módulo)",
     "PQ:IA-P-32": "decidida (registrada no módulo)",
-    "RF:RF-IA-MCP-001": "aprovado na rodada 2026-12-22-r08",
-    "RF:RF-IA-MCP-002": "aprovado na rodada 2026-12-22-r08",
-    "RF:RF-IA-MCP-003": "aprovado na rodada 2026-12-22-r08",
+    "RF:RF-IA-MCP-001": "aprovado na rodada 2026-12-22-r09",
+    "RF:RF-IA-MCP-002": "aprovado na rodada 2026-12-22-r09",
+    "RF:RF-IA-MCP-003": "aprovado na rodada 2026-12-22-r09",
     "RF:RF-IA-MCP-004": "aprovado na rodada 2026-12-22-r08",
-    "RF:RF-IA-MCP-005": "aprovado na rodada 2026-12-22-r08",
-    "RF:RF-IA-MCP-006": "aprovado na rodada 2026-12-22-r08",
-    "RF:RF-IA-MCP-007": "aprovado na rodada 2026-12-22-r08",
+    "RF:RF-IA-MCP-005": "aprovado na rodada 2026-12-22-r09",
+    "RF:RF-IA-MCP-006": "aprovado na rodada 2026-12-22-r09",
+    "RF:RF-IA-MCP-007": "aprovado na rodada 2026-12-22-r09",
     "RF:RF-IA-MCP-008": "aprovado na rodada 2026-12-22-r08",
-    "CAP:acesso-por-mcp": "aprovado na rodada 2026-12-22-r08",
+    "CAP:acesso-por-mcp": "aprovado na rodada 2026-12-22-r09",
     "RF:RF-IA-TREINO-001": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-TREINO-002": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-TREINO-003": "aprovado na rodada 2026-12-13-r02",
@@ -7895,13 +7887,13 @@
     "RF:RF-IA-REGISTRO-001": "aprovado na rodada 2026-12-13-r02",
     "CAP:registro-alimentar": "aprovado na rodada 2026-12-13-r02",
     "ART:catalogo-de-exercicios": "aprovado na rodada 2026-12-18-r27 de 03-saude-e-exercicios",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-22-r08",
-    "ART:dados-de-exemplo": "aprovado na rodada 2026-12-19-r16 de 00-compartilhado",
-    "CT:RF-IA-MCP-001": "aprovado na rodada 2026-12-22-r08",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-22-r09",
+    "ART:dados-de-exemplo": "aprovado na rodada 2026-12-22-r09",
+    "CT:RF-IA-MCP-001": "aprovado na rodada 2026-12-22-r09",
     "CT:RF-IA-MCP-002": "aprovado na rodada 2026-12-22-r08",
     "CT:RF-IA-MCP-003": "aprovado na rodada 2026-12-22-r08",
     "CT:RF-IA-MCP-004": "aprovado na rodada 2026-12-22-r08",
-    "CT:RF-IA-MCP-005": "aprovado na rodada 2026-12-22-r08",
+    "CT:RF-IA-MCP-005": "aprovado na rodada 2026-12-22-r09",
     "CT:RF-IA-MCP-006": "aprovado na rodada 2026-12-22-r08",
     "CT:RF-IA-MCP-007": "aprovado na rodada 2026-12-22-r08",
     "CT:RF-IA-MCP-008": "aprovado na rodada 2026-12-22-r08",
@@ -7956,19 +7948,23 @@
     "CT:RF-IA-PLANOS-001": "aprovado na rodada 2026-12-13-r04",
     "CT:RF-IA-RECEITA-001": "aprovado na rodada 2026-12-13-r04",
     "CT:RF-IA-REGISTRO-001": "aprovado na rodada 2026-12-13-r04",
-    "TELA:assistente-ia/AcoesDoAssistente": "aprovado na rodada 2026-12-12-r01",
+    "TELA:assistente-ia/AcoesDoAssistente": "aprovado na rodada 2026-12-22-r09",
     "TELA:assistente-ia/Assistente": "aprovado na rodada 2026-12-13-r03",
-    "TELA:assistente-ia/HistoricoConversas": "aprovado na rodada 2026-12-12-r01",
+    "TELA:assistente-ia/ConexaoMcp": "aprovado na rodada 2026-12-22-r09",
+    "TELA:assistente-ia/HistoricoConversas": "aprovado na rodada 2026-12-22-r09",
+    "COMP:ActionDock": "aprovado na rodada 2026-12-16-r13 de 00-compartilhado",
     "COMP:Avatar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Banner": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Button": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Card": "aprovado na rodada 2026-12-17-r27 de 01-identidade-e-familia",
     "COMP:ChatBubble": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Checkbox": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Chip": "aprovado na rodada 2026-12-19-r31 de 03-saude-e-exercicios",
     "COMP:Composer": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:ConfirmCard": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:EmptyState": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "COMP:Field": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
     "COMP:IconButton": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:ListItem": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:NavigationRail": "aprovado na rodada 2026-12-17-r15 de 00-compartilhado",

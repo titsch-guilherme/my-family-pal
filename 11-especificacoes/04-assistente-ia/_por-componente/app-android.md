@@ -47,7 +47,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-IA-MCP-001 | Só o membro liberado usa o MCP | [spec](../acesso-por-mcp/RF-IA-MCP-001/app-android.md) | a fazer | bloqueada |  |
+| 1 | RF-IA-MCP-001 | Só o membro liberado usa o MCP | [spec](../acesso-por-mcp/RF-IA-MCP-001/app-android.md) | a fazer | pronta |  |
 | 2 | RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | [spec](../acesso-por-mcp/RF-IA-MCP-002/app-android.md) | a fazer | pronta |  |
 | 3 | RF-IA-MCP-003 | Aviso e aceite antes de conectar | [spec](../acesso-por-mcp/RF-IA-MCP-003/app-android.md) | a fazer | pronta |  |
 | 4 | RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | [spec](../acesso-por-mcp/RF-IA-MCP-006/app-android.md) | a fazer | pronta |  |

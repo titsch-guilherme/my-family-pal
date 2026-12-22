@@ -5316,6 +5316,10 @@
  "acesso_mcp": {
   "observacao": "Exemplo da tela Conectar outra IA (RF-IA-MCP-002, -003 e -007). O contrato do servico-identidade-familia ainda será publicado.",
   "serverUrl": "https://my-family-pal.com/mcp",
+  "liberacao": {
+   "operador": "Rafa",
+   "grantedAt": "2026-12-04T18:00:00Z"
+  },
   "aceite": {
    "acceptedAt": "2026-12-05T14:00:00Z",
    "noticeVersion": 1

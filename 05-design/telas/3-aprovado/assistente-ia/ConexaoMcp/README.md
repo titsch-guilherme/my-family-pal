@@ -19,7 +19,7 @@ O arquivo é **gerado**: não edite o HTML. Os dados vêm dos [dados de exemplo]
 |---|---|
 | Estados (`?state=`) | `aviso`, `avisoNovo`, `conectar`, `copiado`, `conectado`, `desconectar`, `desconectado`, `retirarAceite`, `aceiteRetirado`, `semAcesso` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): uma coluna em todos os tamanhos, na largura de leitura; NavigationRail a partir de `medium` |
-| Requisitos | RF-IA-MCP-002, RF-IA-MCP-003, RF-IA-MCP-007 |
+| Requisitos | RF-IA-MCP-001, RF-IA-MCP-002, RF-IA-MCP-003, RF-IA-MCP-007 |
 | Componentes do design system | [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md) |
 
 Onde o membro liberado aceita o aviso, copia o endereço do servidor e desconecta os apps de IA. Só quem a equipe liberou vê a entrada, em Conversas. A tela diz "app de IA" e "Conectar outra IA"; "MCP" aparece só no rótulo do endereço, porque é o termo que o cliente usa.
@@ -33,7 +33,7 @@ Onde o membro liberado aceita o aviso, copia o endereço do servidor e desconect
 - `conectado`: um app conectado, com a data e o último uso.
 - `desconectar` e `desconectado`: confirmação e resultado.
 - `retirarAceite` e `aceiteRetirado`: confirmação e resultado; todos os apps são desconectados.
-- `semAcesso`: a equipe retirou o acesso, e a pessoa chegou por um caminho antigo.
+- `semAcesso`: a equipe retirou o acesso, e a pessoa chegou por um caminho antigo (RF-IA-MCP-001 e RF-IA-MCP-007).
 
 Visão do módulo e pontos a confirmar: [`assistente-ia.md`](../../../assistente-ia.md#conectar-outra-ia-pontos-a-confirmar).
 

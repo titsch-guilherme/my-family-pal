@@ -10,7 +10,7 @@ atualizado: 2026-12-22
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 04-assistente-ia`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**193 specs** em 59 RFs, **185 prontas** para implementar (193 a fazer).
+**193 specs** em 59 RFs, **189 prontas** para implementar (193 a fazer).
 
 **Filas por componente:** [`servico-identidade-familia`](_por-componente/servico-identidade-familia.md) · [`servico-alimentacao`](_por-componente/servico-alimentacao.md) · [`servico-saude`](_por-componente/servico-saude.md) · [`api-agente`](_por-componente/api-agente.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -18,7 +18,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 
 | RF | Título | `id-fam` | `ali` | `sau` | `agente` | `and` | `ios` | `web` |
 |---|---|---|---|---|---|---|---|---|
-| [RF-IA-MCP-001](acesso-por-mcp/RF-IA-MCP-001/README.md) | Só o membro liberado usa o MCP | [AF ⛔](acesso-por-mcp/RF-IA-MCP-001/servico-identidade-familia.md) |  |  |  | [AF ⛔](acesso-por-mcp/RF-IA-MCP-001/app-android.md) | [AF ⛔](acesso-por-mcp/RF-IA-MCP-001/app-ios.md) | [AF ⛔](acesso-por-mcp/RF-IA-MCP-001/web-app.md) |
+| [RF-IA-MCP-001](acesso-por-mcp/RF-IA-MCP-001/README.md) | Só o membro liberado usa o MCP | [AF](acesso-por-mcp/RF-IA-MCP-001/servico-identidade-familia.md) |  |  |  | [AF](acesso-por-mcp/RF-IA-MCP-001/app-android.md) | [AF](acesso-por-mcp/RF-IA-MCP-001/app-ios.md) | [AF](acesso-por-mcp/RF-IA-MCP-001/web-app.md) |
 | [RF-IA-MCP-002](acesso-por-mcp/RF-IA-MCP-002/README.md) | Conectar um cliente de IA com a conta do app | [AF](acesso-por-mcp/RF-IA-MCP-002/servico-identidade-familia.md) |  |  |  | [AF](acesso-por-mcp/RF-IA-MCP-002/app-android.md) | [AF](acesso-por-mcp/RF-IA-MCP-002/app-ios.md) | [AF](acesso-por-mcp/RF-IA-MCP-002/web-app.md) |
 | [RF-IA-MCP-003](acesso-por-mcp/RF-IA-MCP-003/README.md) | Aviso e aceite antes de conectar | [AF](acesso-por-mcp/RF-IA-MCP-003/servico-identidade-familia.md) |  |  |  | [AF](acesso-por-mcp/RF-IA-MCP-003/app-android.md) | [AF](acesso-por-mcp/RF-IA-MCP-003/app-ios.md) | [AF](acesso-por-mcp/RF-IA-MCP-003/web-app.md) |
 | [RF-IA-MCP-004](acesso-por-mcp/RF-IA-MCP-004/README.md) | As mesmas ferramentas do assistente, com as permissões da pessoa | [AF](acesso-por-mcp/RF-IA-MCP-004/servico-identidade-familia.md) |  |  |  |  |  |  |

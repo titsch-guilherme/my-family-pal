@@ -1,6 +1,6 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-22T15:57:08",
+  "atualizado": "2026-12-22T16:00:15",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -163,6 +163,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "28f70454ab3afdb9"
+        },
+        {
+          "rodada": "2026-12-22-r09",
+          "data": "2026-12-22",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-943: vale o RF-IA-MCP-001 aprovado",
+          "divergencias": [
+            "DIV-362"
+          ],
+          "hash": "58e4b226b7d202e4",
+          "hash_anterior": "28f70454ab3afdb9",
+          "feedback": "correção mecânica (DEC-943: vale o RF-IA-MCP-001 aprovado); DIV-362"
         }
       ],
       "decisao": "aprovado",
@@ -170,7 +184,7 @@
       "data": "2026-12-22",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "28f70454ab3afdb9"
+      "hash": "58e4b226b7d202e4"
     },
     "PQ:IA-P-07": {
       "tipo": "PQ",
@@ -3904,6 +3918,20 @@
           "hash": "ffefb73b0e28a8f9",
           "hash_anterior": "610d2aa2e244d1ed",
           "feedback": "correção mecânica (DEC-944: tela aprovada, passou para 3-aprovado); DIV-361"
+        },
+        {
+          "rodada": "2026-12-22-r09",
+          "data": "2026-12-22",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-944 e DEC-943: vale o RF-IA-MCP-001 aprovado",
+          "divergencias": [
+            "DIV-362"
+          ],
+          "hash": "08c5e4cac56581de",
+          "hash_anterior": "ffefb73b0e28a8f9",
+          "feedback": "correção mecânica (DEC-944 e DEC-943: vale o RF-IA-MCP-001 aprovado); DIV-362"
         }
       ],
       "decisao": "aprovado",
@@ -3911,8 +3939,9 @@
       "data": "2026-12-22",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ffefb73b0e28a8f9",
+      "hash": "08c5e4cac56581de",
       "rfs_hash": {
+        "RF-IA-MCP-001": "fe871fab7f48b13c",
         "RF-IA-MCP-002": "f9ab05a9d61da24b",
         "RF-IA-MCP-003": "0113cc5b3647cd1b",
         "RF-IA-MCP-007": "648b61244c18e6c6"
@@ -4057,10 +4086,10 @@
     },
     {
       "data": "2026-12-22",
-      "gerado_em": "2026-12-22T13:54:44",
+      "gerado_em": "2026-12-22T15:58:35",
       "total_rf": 59,
-      "prontos": 53,
-      "percentual": 89.8,
+      "prontos": 57,
+      "percentual": 96.6,
       "bloqueios": 2,
       "arquivo": "2026-12-22-auditoria.html",
       "aprovados": {
@@ -4070,8 +4099,8 @@
         "CAP": 9,
         "ART": 3,
         "CT": 59,
-        "TELA": 3,
-        "COMP": 22,
+        "TELA": 4,
+        "COMP": 25,
         "ADR": 25
       }
     }

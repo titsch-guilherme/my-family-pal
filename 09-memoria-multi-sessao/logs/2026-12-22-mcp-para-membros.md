@@ -14,4 +14,5 @@ status: ativo
 - PQ-422 e PQ-423 agora estão nas regras (`RN-IA-MCP-001` e `-006`, `RN-BKO-USOIA-009`) e em dois cenários novos (`RF-IA-MCP-001` C07 e `RF-IA-MCP-005` C07), com o código `assistant_paused`.
 - `ListMyAssistantActions` ganhou o campo opcional `client` (nome do app de IA). O `navigation_map.py` passou a aceitar tela em `2-em-revisao`.
 - Aprovação das telas: Guilherme, 2026-12-22 20:55 UTC ("ambos as revisoes aprovadas"), r09 do 04 (14 itens) e r07 do 05 (8 itens); os lugares e o nome viraram a DEC-944. Depois, só correção mecânica (DIV-361): a entrada também aparece sem conversas guardadas.
+- Portão `pronto` do 04: tudo do MCP passa (DIV-362: "Rafa" nos dados de exemplo e RF-IA-MCP-001 na tela). Continua não pronto só por `RF-IA-CONVERSA-018` (assistente pausado, da r07), que nunca teve estado desenhado no `Assistente`.
 - Falta: contratos e schemas do acesso, prova de conceito do login (PQ-424) e validação jurídica (PQ-421). O desenho draw.io do contexto não ganhou o componente.

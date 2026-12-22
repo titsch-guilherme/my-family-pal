@@ -15,7 +15,7 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-IA-MCP-001 | Só o membro liberado usa o MCP | [spec](../acesso-por-mcp/RF-IA-MCP-001/servico-identidade-familia.md) | a fazer | bloqueada |  |
+| 1 | RF-IA-MCP-001 | Só o membro liberado usa o MCP | [spec](../acesso-por-mcp/RF-IA-MCP-001/servico-identidade-familia.md) | a fazer | pronta |  |
 | 2 | RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | [spec](../acesso-por-mcp/RF-IA-MCP-002/servico-identidade-familia.md) | a fazer | pronta |  |
 | 3 | RF-IA-MCP-003 | Aviso e aceite antes de conectar | [spec](../acesso-por-mcp/RF-IA-MCP-003/servico-identidade-familia.md) | a fazer | pronta |  |
 | 4 | RF-IA-MCP-004 | As mesmas ferramentas do assistente, com as permissões da pessoa | [spec](../acesso-por-mcp/RF-IA-MCP-004/servico-identidade-familia.md) | a fazer | pronta |  |
