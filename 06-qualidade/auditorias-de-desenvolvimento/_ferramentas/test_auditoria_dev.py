@@ -929,5 +929,25 @@ class PastaImagensTest(unittest.TestCase):
             self.assertEqual(Path(ad.pasta_imagens("01-x", "design")), self.base / "other" / "thread-a" / "01-x" / "design")
 
 
+class OutroServicoTest(unittest.TestCase):
+    """A screen may read a query of another service: its sample answer is checked against that service's contract."""
+
+    def dados(self, result):
+        schema = {"properties": {"result": {"type": "object", "properties": {"access": {"enum": ["granted"]}}, "required": ["access"]}}}
+        fixture = {"contrato": "agent", "data_de_referencia": "2026-12-08", "respostas": {},
+                   "respostas_de_outros_servicos": {"family": {"GetMyMcpAccess": [{"caso": "a", "result": result}]}}}
+        ctx = {"rfs": [{"telas": ["T"], "contratos": ["QRY-GetMyMcpAccess"]}]}
+        with mock.patch.object(ad, "ler_json", side_effect=lambda p, d=None: schema if "/family/queries/" in p else fixture if p.endswith("04-x.json") else d), \
+                mock.patch.object(ad, "config", return_value={}), mock.patch.object(ad, "_telas_do_modulo", return_value={}):
+            return ad.dados_do_modulo("04-x", ctx)
+
+    def test_a_valid_answer_counts_as_the_example(self):
+        d = self.dados({"access": "granted"})
+        self.assertEqual((d["erros"], d["com_exemplo"]), ([], ["GetMyMcpAccess"]))
+
+    def test_an_answer_outside_the_contract_is_an_error(self):
+        self.assertTrue(self.dados({})["erros"])
+
+
 if __name__ == "__main__":
     unittest.main()

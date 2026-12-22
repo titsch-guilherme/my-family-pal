@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-IA-MCP-003-servico-identidade-familia
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-MCP-003
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-identidade-familia]
-base: 47387f585c48ef9a
+base: 77e20cadb3675f71
 atualizado: 2026-12-22
 ---
 
@@ -24,11 +24,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r08 (2026-12-22) |
-| Auditoria de prontidão do RF | ⛔ | Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/assistente-ia/ cita o RF. Matriz: — |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r09 (2026-12-22) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-30 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -39,7 +40,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 3. Contratos
 
-Sem contrato próprio. Matriz: —.
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `QRY-GetMyMcpAccess` | responde no `query-side` (projeção) | [GetMyMcpAccess.v1.json](../../../../codigo/contratos/family/queries/GetMyMcpAccess.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
+| `CMD-AcceptMcpNotice` | trata no `command-side` (handler + agregado + outbox) | [AcceptMcpNotice.v1.json](../../../../codigo/contratos/family/commands/AcceptMcpNotice.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
+| `CMD-WithdrawMcpNotice` | trata no `command-side` (handler + agregado + outbox) | [WithdrawMcpNotice.v1.json](../../../../codigo/contratos/family/commands/WithdrawMcpNotice.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
 
 ## 4. Regras de negócio
 
@@ -69,7 +74,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/04-assistente-ia/acesso-por-mcp/RF-IA-MCP-003.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-MCP-003 --componentes id-fam,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `id-fam`), acrescenta a execução e, no fim, `revalidar` e `indice 04-assistente-ia --matriz` (`/validar-requisito`).
+- **Registro de validação:** `06-qualidade/validacoes/04-assistente-ia/acesso-por-mcp/RF-IA-MCP-003.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-MCP-003 --componentes id-fam,mcp-mem,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `id-fam`), acrescenta a execução e, no fim, `revalidar` e `indice 04-assistente-ia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -78,13 +83,16 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-MCP-003` | `e4497d101938084c` |
+| RF | `RF-IA-MCP-003` | `e3228999b11da54b` |
 | Cenário | `Aceite registrado` | `9de05a2a14e0b482` |
 | Cenário | `Aviso` | `d399f8f55c1f7fea` |
 | Cenário | `Sem aceite não funciona` | `43567bcb95d9052f` |
 | Cenário | `Texto novo` | `8fa0b49733eb3612` |
 | Cenário | `Voltar atrás` | `d9341582bb855d7f` |
 | RN | `RN-IA-MCP-004` | `80a595eb550193da` |
+| Contrato | `codigo/contratos/family/commands/AcceptMcpNotice.v1.json` | `e665d22e275dcba3` |
+| Contrato | `codigo/contratos/family/commands/WithdrawMcpNotice.v1.json` | `666132ef965217cd` |
+| Contrato | `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` | `77420748965e4257` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -98,3 +106,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
+| 2026-12-22 | base alterada | RF `RF-IA-MCP-003` (e4497d10→e3228999) |
+| 2026-12-22 | base alterada | Contrato `codigo/contratos/family/commands/AcceptMcpNotice.v1.json` (novo); Contrato `codigo/contratos/family/commands/WithdrawMcpNotice.v1.json` (novo); Contrato `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` (novo) |

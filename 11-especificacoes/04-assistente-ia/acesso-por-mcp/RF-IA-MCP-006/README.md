@@ -3,7 +3,7 @@ id: ESP-RF-IA-MCP-006
 status: gerado
 rf: RF-IA-MCP-006
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp]
-afeta: [api-agente, app-android, app-ios, web-app]
+afeta: [api-agente, mcp-membros, app-android, app-ios, web-app]
 atualizado: 2026-12-22
 ---
 
@@ -11,16 +11,17 @@ atualizado: 2026-12-22
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-IA-MCP-006](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario/README.md#rf-ia-mcp-006--o-que-foi-feito-por-mcp-aparece-em-ações-do-assistente) · capacidade `acesso-por-mcp` · revisão: aprovado em 2026-12-22-r08 · registro de validação: `06-qualidade/validacoes/04-assistente-ia/acesso-por-mcp/RF-IA-MCP-006.md`
+Requisito: [RF-IA-MCP-006](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario/README.md#rf-ia-mcp-006--o-que-foi-feito-por-mcp-aparece-em-ações-do-assistente) · capacidade `acesso-por-mcp` · revisão: aprovado em 2026-12-22-r09 · registro de validação: `06-qualidade/validacoes/04-assistente-ia/acesso-por-mcp/RF-IA-MCP-006.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `api-agente` | [api-agente.md](api-agente.md) | a fazer | bloqueada |
-| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
-| `web-app` | [web-app.md](web-app.md) | a fazer | bloqueada |
+| `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
+| `mcp-membros` | [mcp-membros.md](mcp-membros.md) | a fazer | pronta |
+| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -29,8 +30,8 @@ Requisito: [RF-IA-MCP-006](../../../../01-requisitos-funcionais/04-assistente-ia
 ## Ordem e paralelismo
 
 1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
-2. **Em paralelo:** `api-agente`, `app-android`, `app-ios`, `web-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
+2. **Em paralelo:** `api-agente`, `mcp-membros`, `app-android`, `app-ios`, `web-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
 
 ## Design
 
-Sem tela.
+[AcoesDoAssistente](../../../../05-design/telas/3-aprovado/assistente-ia/AcoesDoAssistente/README.md) · componentes do design system: Badge, EmptyState, IconButton, ListItem, NavigationRail, TopBar

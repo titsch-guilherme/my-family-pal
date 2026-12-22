@@ -21,3 +21,17 @@ ambos aprovados
 ## Prompt 4 (18:50 UTC)
 
 migre a sessão do MCP para o mac air
+
+## Prompt 5 (20:54 UTC)
+
+no r09, qual o fluxo que o usuário faz para chegar na tela assistente-ia/ConexaoMcp — Conectar outra IA?
+
+## Prompt 6 (20:55 UTC)
+
+Resposta às rodadas r09 do 04 e r07 do 05.
+
+ambos as revisoes aprovadas
+
+## Prompt 7 (21:08 UTC)
+
+r10 aprovado

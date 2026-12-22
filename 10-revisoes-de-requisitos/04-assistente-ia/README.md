@@ -16,30 +16,28 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-22T13:54:44. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-22T16:09:24. Não edite à mão._
 
 ## Prontidão atual (2026-12-22)
 
-**53 de 59 RFs prontos para desenvolvimento (89.8%)**; 2 artefatos bloqueando.
+**59 de 59 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 59 | 59 | 0 |
 | Pergunta em aberto | 32 | 32 | 0 |
 | ADR | 25 | 25 | 0 |
-| Componente | 22 | 22 | 0 |
-| Tela | 3 | 3 | 0 |
+| Componente | 25 | 25 | 0 |
+| Tela | 4 | 4 | 0 |
 
 Principais bloqueios:
 
-- Telas da capacidade acesso-por-mcp (não desenhadas) — ausentes (5 RF)
-- Telas da capacidade conversacao (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-22 | 53 / 59 | 89.8% | 2 | [2026-12-22-auditoria.html](auditorias/2026-12-22-auditoria.html) |
+| 2026-12-22 | 57 / 59 | 96.6% | 2 | [2026-12-22-auditoria.html](auditorias/2026-12-22-auditoria.html) |
 | 2026-12-14 | 50 / 50 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
 | 2026-12-12 | 0 / 37 | 0.0% | 28 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
 
@@ -47,6 +45,8 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-22-r10](revisoes/2026-12-22-r10/) | 2026-12-22 | 2026-12-22 | Guilherme | 3 | 0 | 0 |
+| [2026-12-22-r09](revisoes/2026-12-22-r09/) | 2026-12-22 | 2026-12-22 | Guilherme | 14 | 0 | 0 |
 | [2026-12-22-r08](revisoes/2026-12-22-r08/) | 2026-12-22 | 2026-12-22 | Guilherme | 24 | 0 | 0 |
 | [2026-12-14-r07](revisoes/2026-12-14-r07/) | 2026-12-14 | 2026-12-14 | Guilherme | 4 | 0 | 0 |
 | [2026-12-13-r04](revisoes/2026-12-13-r04/) | 2026-12-13 | 2026-12-13 | Guilherme | 50 | 0 | 0 |

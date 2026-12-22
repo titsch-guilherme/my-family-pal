@@ -10349,6 +10349,36 @@
         "date"
       ]
     },
+    "assistant.paused.title": {
+      "en-US": "Assistant paused",
+      "pt-BR": "Assistente pausado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.paused.bodyUntil": {
+      "en-US": "The assistant is back on {date}. The rest of the app keeps working.",
+      "pt-BR": "O assistente volta em {date}. As telas do app continuam funcionando.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "date"
+      ]
+    },
+    "assistant.paused.body": {
+      "en-US": "The rest of the app keeps working. Questions: support@my-family-pal.com",
+      "pt-BR": "As telas do app continuam funcionando. Dúvidas: support@my-family-pal.com",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
     "assistant.unavailable.title": {
       "en-US": "Assistant unavailable right now",
       "pt-BR": "Assistente indisponível no momento",
@@ -10742,6 +10772,340 @@
       ],
       "parametros": [
         "name"
+      ]
+    },
+    "assistant.actions.viaClient": {
+      "en-US": "via {client}",
+      "pt-BR": "pelo {client}",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "client"
+      ]
+    },
+    "assistant.mcp.title": {
+      "en-US": "Connect another AI",
+      "pt-BR": "Conectar outra IA",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noticeTitle": {
+      "en-US": "Before you connect",
+      "pt-BR": "Antes de conectar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noticeIntro": {
+      "en-US": "You can use My Family Pal from another AI app, such as Claude. Here is what that means:",
+      "pt-BR": "Você pode usar o My Family Pal em outro app de IA, como o Claude. Veja o que isso significa:",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noticeData": {
+      "en-US": "The AI app receives the data you look up through it, including health data and data about your dependents.",
+      "pt-BR": "O app de IA recebe os dados que você consultar por ele, inclusive os de saúde e os dos dependentes.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noticeContract": {
+      "en-US": "How it uses that data is covered by your agreement with that app, not by ours.",
+      "pt-BR": "O uso desses dados segue o seu contrato com esse app, e não o nosso.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noticeActions": {
+      "en-US": "It can also change data on your behalf, always with your permissions.",
+      "pt-BR": "Ele também pode alterar dados em seu nome, sempre com as suas permissões.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noticeRevoke": {
+      "en-US": "You can disconnect at any time.",
+      "pt-BR": "Você pode desconectar quando quiser.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.accept": {
+      "en-US": "I understand and want to connect",
+      "pt-BR": "Entendi e quero conectar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.acceptedOn": {
+      "en-US": "You accepted the notice on {date}",
+      "pt-BR": "Você aceitou o aviso em {date}",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "date"
+      ]
+    },
+    "assistant.mcp.updatedTitle": {
+      "en-US": "The notice has changed",
+      "pt-BR": "O aviso mudou",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.updatedBody": {
+      "en-US": "Read and accept the new text so your AI app can work again.",
+      "pt-BR": "Leia e aceite o texto novo para o seu app de IA voltar a funcionar.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.howTitle": {
+      "en-US": "How to connect",
+      "pt-BR": "Como conectar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.address": {
+      "en-US": "Server address (MCP)",
+      "pt-BR": "Endereço do servidor (MCP)",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.copy": {
+      "en-US": "Copy address",
+      "pt-BR": "Copiar endereço",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.copied": {
+      "en-US": "Address copied",
+      "pt-BR": "Endereço copiado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.step1": {
+      "en-US": "In Claude, on a computer, open the connectors page.",
+      "pt-BR": "No Claude, no computador, abra a página de conectores.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.step2": {
+      "en-US": "Add a custom connector and paste the address.",
+      "pt-BR": "Adicione um conector personalizado e cole o endereço.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.step3": {
+      "en-US": "Sign in with the account you use in My Family Pal.",
+      "pt-BR": "Entre com a conta que você usa no My Family Pal.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.clientsTitle": {
+      "en-US": "Connected apps",
+      "pt-BR": "Apps conectados",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.clientsEmpty": {
+      "en-US": "No connected apps",
+      "pt-BR": "Nenhum app conectado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.clientsEmptyBody": {
+      "en-US": "Follow the steps above to connect your first one.",
+      "pt-BR": "Siga os passos acima para conectar o primeiro.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.clientMeta": {
+      "en-US": "Connected on {date} · last used {lastUse}",
+      "pt-BR": "Conectado em {date} · último uso: {lastUse}",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "date",
+        "lastUse"
+      ]
+    },
+    "assistant.mcp.disconnect": {
+      "en-US": "Disconnect",
+      "pt-BR": "Desconectar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.disconnectTitle": {
+      "en-US": "Disconnect {client}?",
+      "pt-BR": "Desconectar {client}?",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "client"
+      ]
+    },
+    "assistant.mcp.disconnectBody": {
+      "en-US": "It can no longer see or change your data. You can connect it again at any time.",
+      "pt-BR": "Ele deixa de ver e alterar os seus dados. Você pode conectar de novo quando quiser.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.disconnected": {
+      "en-US": "{client} disconnected",
+      "pt-BR": "{client} desconectado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "client"
+      ]
+    },
+    "assistant.mcp.withdraw": {
+      "en-US": "Withdraw acceptance",
+      "pt-BR": "Retirar o aceite",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.withdrawTitle": {
+      "en-US": "Withdraw your acceptance?",
+      "pt-BR": "Retirar o aceite do aviso?",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.withdrawBody": {
+      "en-US": "Every connected AI app stops working. To use them again, accept the notice and reconnect.",
+      "pt-BR": "Todos os apps de IA conectados param de funcionar. Para voltar a usar, aceite o aviso e conecte de novo.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.withdrawConfirm": {
+      "en-US": "Withdraw and disconnect",
+      "pt-BR": "Retirar e desconectar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.withdrawn": {
+      "en-US": "Acceptance withdrawn. Apps disconnected.",
+      "pt-BR": "Aceite retirado. Apps desconectados.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noAccessTitle": {
+      "en-US": "Access not enabled",
+      "pt-BR": "Acesso não liberado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.mcp.noAccessBody": {
+      "en-US": "Our team enables connections to another AI one person at a time. Questions? Write to {email}.",
+      "pt-BR": "A nossa equipe libera a conexão com outra IA, uma pessoa por vez. Dúvidas? Escreva para {email}.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "email"
+      ]
+    },
+    "assistant.mcp.contact": {
+      "en-US": "Contact support",
+      "pt-BR": "Falar com o suporte",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
       ]
     },
     "assistant.card.draft": {

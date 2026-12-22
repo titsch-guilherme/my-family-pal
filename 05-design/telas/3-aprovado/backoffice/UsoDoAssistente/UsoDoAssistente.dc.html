@@ -39,6 +39,7 @@
         <button type="button" class="mfp-tabs__tab" role="tab" aria-selected="{{tPainel}}" onClick="{{toPainel}}">Visão do mês</button>
         <button type="button" class="mfp-tabs__tab" role="tab" aria-selected="{{tConfig}}" onClick="{{toConfig}}">Teto e limites</button>
         <button type="button" class="mfp-tabs__tab" role="tab" aria-selected="{{tFam}}" onClick="{{toFam}}">Por família</button>
+        <button type="button" class="mfp-tabs__tab" role="tab" aria-selected="{{tMcp}}" onClick="{{toMcp}}">Acesso ao MCP</button>
       </div>
 
       <sc-if value="{{s.painel}}">
@@ -109,6 +110,33 @@
             <tr><td><a class="mfp-data-table__row-link" href="../FichaFamilia/FichaFamilia.dc.html?state=comExcecao">Família Lima</a></td><td>USD 0,50</td><td>15/01/2027</td><td>Uso fora do padrão em análise</td><td>Rafa</td></tr>
           </tbody></table></div>
       </sc-if>
+
+      <sc-if value="{{s.mcp}}">
+        <div class="mfp-data-table__wrap"><table class="mfp-data-table">
+          <caption>Membros com o MCP liberado (2)</caption>
+          <thead><tr><th scope="col">Membro</th><th scope="col">Família</th><th scope="col">Liberado por</th><th scope="col">Quando</th><th scope="col">Último uso</th></tr></thead>
+          <tbody>
+            <tr><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toMcpHist}}">Guilherme</button></td><td><a class="mfp-data-table__row-link" href="../FichaFamilia/FichaFamilia.dc.html">Família de Guilherme</a></td><td>Rafa</td><td>05/12/2026</td><td>hoje, 12:40</td></tr>
+            <tr><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{toMcpHist}}">Paula</button></td><td><a class="mfp-data-table__row-link" href="../FichaFamilia/FichaFamilia.dc.html">Família Andrade</a></td><td>Rafa</td><td>06/12/2026</td><td>ainda não usou</td></tr>
+          </tbody></table></div>
+        <p class="mfp-text-caption mfp-text-secondary">Só o acesso e o último uso. O que cada membro pediu não aparece aqui. Para liberar ou retirar, abra a ficha do membro.</p>
+      </sc-if>
+
+      <sc-if value="{{s.mcpHistorico}}">
+        <div class="bko-row"><button type="button" class="mfp-button mfp-button--text" onClick="{{toMcp}}">Voltar à lista</button><a class="mfp-button mfp-button--outline" href="{{fichaMcp}}">Abrir a ficha de Guilherme</a></div>
+        <div class="mfp-data-table__wrap"><table class="mfp-data-table">
+          <caption>Acesso de Guilherme ao MCP</caption>
+          <thead><tr><th scope="col">Quando</th><th scope="col">O que mudou</th><th scope="col">Motivo</th><th scope="col">Por</th><th scope="col">Canal</th></tr></thead>
+          <tbody>
+            <tr><td>05/12/2026, 10:55</td><td>Liberado</td><td>Teste com a equipe</td><td>Rafa</td><td>web</td></tr>
+            <tr><td>04/12/2026, 18:20</td><td>Retirado</td><td>Conta bloqueada</td><td>sistema</td><td>—</td></tr>
+            <tr><td>03/12/2026, 09:10</td><td>Liberado</td><td>Pedido do membro (caso 4790)</td><td>Rafa</td><td>MCP</td></tr>
+          </tbody></table></div>
+      </sc-if>
+
+      <sc-if value="{{s.mcpVazio}}">
+        <section class="mfp-empty-state"><h2 class="mfp-empty-state__title">Nenhum membro liberado</h2><p class="mfp-empty-state__body">O acesso é liberado na ficha de cada membro.</p><div class="mfp-empty-state__actions"><a class="mfp-button mfp-button--outline" href="../Busca/Busca.dc.html">Buscar um membro</a></div></section>
+      </sc-if>
     </main>
   </div>
   <sc-if value="{{dockOpen}}">
@@ -144,7 +172,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["painel", "Visão do mês"], ["config", "Teto e limites"], ["impacto", "Teto mais baixo: aviso de impacto"], ["familias", "Exceções por família"]];
+    const STATES = [["painel", "Visão do mês"], ["config", "Teto e limites"], ["impacto", "Teto mais baixo: aviso de impacto"], ["familias", "Exceções por família"], ["mcp", "Acesso ao MCP: membros liberados"], ["mcpHistorico", "Acesso ao MCP: histórico de um membro"], ["mcpVazio", "Acesso ao MCP: ninguém liberado"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
     const papel = st.papel || q.get('papel') || 'admin';
@@ -156,7 +184,9 @@ class Component extends DCLogic {
     const v = { faixas, configAny, nav: B.nav('uso', papelEf), op: B.op(papelEf),
       teto: s.impacto ? '2,00' : '3,00', motivo: s.impacto ? 'Custo do mês acima do orçamento' : '',
       tPainel: String(!!s.painel), tConfig: String(!!configAny), tFam: String(!!s.familias),
-      toPainel: go('painel'), toConfig: go('config'), toFam: go('familias') };
+      toPainel: go('painel'), toConfig: go('config'), toFam: go('familias'),
+      tMcp: String(!!(s.mcp || s.mcpHistorico || s.mcpVazio)), toMcp: go('mcp'), toMcpHist: go('mcpHistorico'),
+      fichaMcp: '../FichaUsuario/FichaUsuario.dc.html?state=' + (papelEf === 'admin' ? 'mcpLiberado' : 'mcpSuporte') };
     return Object.assign({
       theme, themes: B.themes(this, theme), sizes: B.sizes(), nav: B.nav('uso', papel), op: B.op(papel),
       state, s, states: STATES.map(([id, label]) => ({ id, label })), onState: (e) => this.setState({ state: e.target.value }),
