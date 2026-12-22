@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/admin/events/MemberMcpAccessRevoked.v1.json",
+  "title": "MemberMcpAccessRevoked",
+  "description": "MCP retirado de um membro, por um operador ou pelo sistema (saída, remoção, exclusão ou bloqueio da conta; nesse caso `actor.type = system`). Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-MemberMcpAccessRevoked",
+    "service": "family",
+    "type": "mfp.family.MemberMcpAccessRevoked.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4), com `actor.type = operator`",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-BKO-MCPMEM-002"
+    ],
+    "status": "proposto"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "userId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "cause": {
+      "type": "string",
+      "enum": [
+        "operator",
+        "member-left",
+        "member-removed",
+        "account-deleted",
+        "user-blocked"
+      ]
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "userId",
+    "cause"
+  ]
+}

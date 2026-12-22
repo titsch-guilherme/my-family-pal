@@ -92,6 +92,8 @@ Schemas: [`codigo/contratos/family/admin/`](../../../codigo/contratos/family/adm
 | `CMD-AdminDemoteMember` (espelho de `CMD-ChangeMemberRole`) | Admin da plataforma, Suporte | `familyId`, `memberId`, `role` | `EVT-MemberRoleChanged` | duas etapas | `demote_member` | RF-BKO-ACAO-005, RF-BKO-ACAO-009, RF-BKO-API-006 |
 | `CMD-AdminRemoveMember` (espelho de `CMD-RemoveMember`) | Admin da plataforma, Suporte | `familyId`, `memberId` | `EVT-MemberRemoved` | duas etapas + passkey | `remove_member` | RF-BKO-ACAO-006, RF-BKO-API-006, RF-BKO-ACESSO-004 |
 | `CMD-AdminDeleteUserAccount` (espelho de `CMD-DeleteUserAccount`) | Admin da plataforma | `userId`, `privacyRequest` | `EVT-MemberLeft`, `EVT-FamilyDeleted`, `EVT-UserAccountDeleted` | duas etapas + passkey | `delete_user_account` | RF-BKO-ACAO-008, RF-BKO-API-006, RF-BKO-ACESSO-004 |
+| `CMD-AdminGrantMemberMcpAccess` | Admin da plataforma | `familyId`, `memberId` | `EVT-MemberMcpAccessGranted` | duas etapas + passkey | `grant_member_mcp_access` | RF-BKO-MCPMEM-001, RF-BKO-MCPMEM-002 |
+| `CMD-AdminRevokeMemberMcpAccess` | Admin da plataforma | `familyId`, `memberId` | `EVT-MemberMcpAccessRevoked` | duas etapas | `revoke_member_mcp_access` | RF-BKO-MCPMEM-002 |
 
 #### Queries
 
@@ -102,11 +104,14 @@ Schemas: [`codigo/contratos/family/admin/`](../../../codigo/contratos/family/adm
 | `QRY-AdminGetFamily` | Admin da plataforma, Suporte, Leitura | `familyId` | sim | não | `get_family` | RF-BKO-VISAO-003, RF-BKO-API-002 |
 | `QRY-AdminGetFamilyTimeline` | Admin da plataforma, Suporte, Leitura | `familyId`, `userId`, `types`, `cursor` | sim | não | `get_family_timeline` | RF-BKO-VISAO-006 |
 | `QRY-AdminGetUserDataExport` | Admin da plataforma | `exportId` | sim | não | `get_user_data_export` | RF-BKO-ACAO-007, RF-BKO-MCP-006 |
+| `QRY-AdminListMemberMcpAccess` | Admin da plataforma, Suporte, Leitura | `memberId`, `cursor` | não | não | `list_member_mcp_access` | RF-BKO-MCPMEM-001, RF-BKO-MCPMEM-003 |
 
 #### Eventos
 
 | ID | Fato | Dados | Consumidores | Requisitos |
 |---|---|---|---|---|
+| `EVT-MemberMcpAccessGranted` | MCP liberado para um membro. | `familyId`, `memberId`, `userId` | projeções | RF-BKO-MCPMEM-001 |
+| `EVT-MemberMcpAccessRevoked` | MCP retirado de um membro, por um operador ou pelo sistema (saída, remoção, exclusão ou bloqueio da conta; nesse caso `actor.type = system`). | `familyId`, `memberId`, `userId`, `cause` | projeções | RF-BKO-MCPMEM-002 |
 | `EVT-UserBlocked` | Usuário bloqueado por um operador: os serviços recusam o token dele e o app mostra a conta bloqueada. | `userId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-001 |
 | `EVT-UserUnblocked` | Usuário desbloqueado. | `userId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-001 |
 | `EVT-FamilyBlocked` | Família bloqueada por um operador. | `familyId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-002 |

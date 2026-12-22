@@ -218,13 +218,13 @@ Contratos do membro (aceite, clientes conectados) a definir depois da aprovaçã
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IA-MCP-001 | Só o membro liberado usa o MCP | and, ios, web, mcp-mem, id-fam | — | RNF-MCPMEM-SEG-001 | ADR-0084 | — | NI |
-| RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | and, ios, web, mcp-mem, id-fam | — | RNF-MCPMEM-SEG-002, RNF-MCPMEM-SEG-003, RNF-MCPMEM-COMPAT-001 | ADR-0084 | — | NI |
-| RF-IA-MCP-003 | Aviso e aceite antes de conectar | and, ios, web, mcp-mem, id-fam | — | RNF-PRIV-002, RNF-MCPMEM-PRIV-001 | ADR-0084 | — | NI |
+| RF-IA-MCP-001 | Só o membro liberado usa o MCP | and, ios, web, mcp-mem, id-fam | QRY-GetMyMcpAccess | RNF-MCPMEM-SEG-001 | ADR-0084 | R1 ConexaoMcp | NI |
+| RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | and, ios, web, mcp-mem, id-fam | QRY-GetMyMcpAccess | RNF-MCPMEM-SEG-002, RNF-MCPMEM-SEG-003, RNF-MCPMEM-COMPAT-001 | ADR-0084 | R1 ConexaoMcp, HistoricoConversas | NI |
+| RF-IA-MCP-003 | Aviso e aceite antes de conectar | and, ios, web, mcp-mem, id-fam | QRY-GetMyMcpAccess, CMD-AcceptMcpNotice, CMD-WithdrawMcpNotice | RNF-PRIV-002, RNF-MCPMEM-PRIV-001 | ADR-0084 | R1 ConexaoMcp | NI |
 | RF-IA-MCP-004 | As mesmas ferramentas do assistente, com as permissões da pessoa | mcp-mem, id-fam | — | RNF-MCPMEM-MANUT-001, RNF-MCPMEM-SEG-003 | ADR-0084 | — | NI |
 | RF-IA-MCP-005 | Prévia e confirmação, e ações que ficam só no app | mcp-mem | — | RNF-MCPMEM-SEG-004 | ADR-0084 | — | NI |
 | RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | and, ios, web, agente, mcp-mem | QRY-ListMyAssistantActions | RNF-MCPMEM-OBS-001 | ADR-0084 | — | NI |
-| RF-IA-MCP-007 | Ver e desconectar os clientes conectados | and, ios, web, mcp-mem | — | RNF-MCPMEM-SEG-001 | ADR-0084 | — | NI |
+| RF-IA-MCP-007 | Ver e desconectar os clientes conectados | and, ios, web, mcp-mem | QRY-GetMyMcpAccess, CMD-DisconnectMcpClient | RNF-MCPMEM-SEG-001 | ADR-0084 | R1 ConexaoMcp | NI |
 | RF-IA-MCP-008 | Erros, limites e conteúdo para o cliente | mcp-mem | — | RNF-MCPMEM-SEG-005, RNF-MCPMEM-CUSTO-001 | ADR-0084 | — | NI |
 
 #### Acompanhamento de treino (`acompanhamento-de-treino`)
@@ -460,7 +460,7 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 | RF-BKO-ACESSO-001 | Entrar com passkey | admin, mcp | `QRY-AdminGetMyOperator` (login no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
 | RF-BKO-ACESSO-002 | Primeiro acesso: cadastrar passkey e método de reserva | admin, mcp | `CMD-AdminInviteOperator`, `QRY-AdminGetMyOperator` (cadastro dos métodos no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
 | RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | admin, mcp | `QRY-AdminGetMyOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
-| RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | admin, mcp | `CMD-AdminRemoveMember`, `CMD-AdminDeleteUserAccount`, `CMD-AdminDeactivateOperator`, `CMD-AdminResetOperatorFactors`, `CMD-AdminSetAssistantMonthlyCap`, `CMD-AdminSetFamilyAssistantCapException`, `CMD-AdminSetAssistantRequestLimits`, `CMD-AdminSuspendAssistant`, `CMD-AdminSetToolConfirmationOverride` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar, 3 FichaUsuario | NI |
+| RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | admin, mcp | `CMD-AdminRemoveMember`, `CMD-AdminDeleteUserAccount`, `CMD-AdminDeactivateOperator`, `CMD-AdminResetOperatorFactors`, `CMD-AdminGrantMemberMcpAccess`, `CMD-AdminSetAssistantMonthlyCap`, `CMD-AdminSetFamilyAssistantCapException`, `CMD-AdminSetAssistantRequestLimits`, `CMD-AdminSuspendAssistant`, `CMD-AdminSetToolConfirmationOverride` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar, 3 FichaUsuario | NI |
 | RF-BKO-ACESSO-005 | Sessão com prazo e saída | admin, mcp | `CMD-AdminSignOutEverywhere` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
 | RF-BKO-ACESSO-006 | Gerir operadores | admin, mcp | `QRY-AdminListOperators`, `CMD-AdminInviteOperator`, `CMD-AdminChangeOperatorRoles`, `CMD-AdminDeactivateOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 9 Operadores | NI |
 | RF-BKO-ACESSO-007 | Papel limita o que aparece e o que executa | admin, mcp | `QRY-AdminGetMyOperator`, `CMD-AdminChangeOperatorRoles` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 2 Busca, 9 Operadores | NI |
@@ -551,9 +551,9 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-BKO-MCPMEM-001 | Liberar o MCP para um membro | admin, mcp, id-fam | a definir depois da aprovação do ADR-0084 | RNF-MCPMEM-SEG-001, RNF-ADMIN-SEG-005 | ADR-0084, ADR-0061 | — | NI |
-| RF-BKO-MCPMEM-002 | Retirar o MCP de um membro | admin, mcp, id-fam | a definir depois da aprovação do ADR-0084 | RNF-MCPMEM-SEG-001, RNF-ADMIN-SEG-005 | ADR-0084, ADR-0061 | — | NI |
-| RF-BKO-MCPMEM-003 | Ver quem tem acesso ao MCP | admin, mcp, id-fam | a definir depois da aprovação do ADR-0084 | RNF-MCPMEM-SEG-001, RNF-ADMIN-SEG-005 | ADR-0084, ADR-0061 | — | NI |
+| RF-BKO-MCPMEM-001 | Liberar o MCP para um membro | admin, mcp, id-fam | `QRY-AdminListMemberMcpAccess`, `CMD-AdminGrantMemberMcpAccess` | RNF-MCPMEM-SEG-001, RNF-ADMIN-SEG-005 | ADR-0084, ADR-0061 | 3 FichaUsuario | NI |
+| RF-BKO-MCPMEM-002 | Retirar o MCP de um membro | admin, mcp, id-fam | `CMD-AdminGrantMemberMcpAccess`, `CMD-AdminRevokeMemberMcpAccess` | RNF-MCPMEM-SEG-001, RNF-ADMIN-SEG-005 | ADR-0084, ADR-0061 | 3 FichaUsuario | NI |
+| RF-BKO-MCPMEM-003 | Ver quem tem acesso ao MCP | admin, mcp, id-fam | `QRY-AdminListMemberMcpAccess` | RNF-MCPMEM-SEG-001, RNF-ADMIN-SEG-005 | ADR-0084, ADR-0061 | 7 UsoDoAssistente | NI |
 
 ### 1.6 Landing page (`RF-LND-*`)
 
