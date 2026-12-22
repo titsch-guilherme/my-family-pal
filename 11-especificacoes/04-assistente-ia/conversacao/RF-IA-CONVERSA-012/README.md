@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-CONVERSA-012
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao]
 afeta: [api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-17
 ---
 
 # RF-IA-CONVERSA-012 — Limite de uso atingido e assistente indisponível

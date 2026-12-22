@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-ios]
-base: 4f931a9a7c1469dd
-atualizado: 2026-12-22
+base: 9226c58e713f0c22
+atualizado: 2026-12-17
 ---
 
 # RF-IA-LIMITES-001 · app-ios — Agir com as capacidades do usuário autenticado
@@ -217,7 +217,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `ChatBubble` | `67acb76a2d00f116` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Chip` | `7b4bc821aeb40fc0` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
 | Componente | `Composer` | `87b07821f778a31d` |
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
@@ -250,4 +250,3 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Componente `WorkoutCoach` (6fdf5e5c→9185ee18); Tela `assistente-ia/Assistente` (4fb9a3bb→0bc9a1af) |
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4); Componente `RestTimer` (14d6d037→863e1849); Componente `StepProgress` (84ba4408→31f51219) |
-| 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821) |

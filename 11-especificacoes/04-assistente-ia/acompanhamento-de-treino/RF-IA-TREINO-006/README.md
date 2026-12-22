@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-TREINO-006
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino]
 afeta: [servico-saude, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-17
 ---
 
 # RF-IA-TREINO-006 — Andamento do treino e troca de exercício

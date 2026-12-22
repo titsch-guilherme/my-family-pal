@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-CONVERSA-007
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao]
 afeta: [api-agente]
-atualizado: 2026-12-22
+atualizado: 2026-12-17
 ---
 
 # RF-IA-CONVERSA-007 — Pedido fora do que o app faz ou não permitido

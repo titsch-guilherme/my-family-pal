@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-LIMITES-007
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites]
 afeta: [api-agente]
-atualizado: 2026-12-22
+atualizado: 2026-12-17
 ---
 
 # RF-IA-LIMITES-007 — Dados de outro adulto (sem restrição entre adultos)
