@@ -1,7 +1,7 @@
 ---
 id: ARQ-COMP-MCP-MEMBROS
 status: proposto
-deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp, ADR-0084, ADR-0015, ADR-0017, ADR-0033]
+deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp, ADR-0084, DEC-947, ADR-0015, ADR-0017, ADR-0033]
 afeta: [mcp-membros, servico-identidade-familia]
 atualizado: 2026-12-22
 ---
@@ -32,7 +32,7 @@ sequenceDiagram
   C->>M: chamada sem token
   M-->>C: 401 + resource_metadata
   C->>P: Authorization Code + PKCE (conta do app)
-  P-->>C: token (aud: mcp, escopo mfp-mcp/use)
+  P-->>C: token (aud: endereço do MCP, escopo endereço/use)
   C->>M: tools/call delete_recipe
   M->>I: liberação ativa e aceite vigente?
   I-->>M: sim
@@ -45,6 +45,19 @@ sequenceDiagram
   S-->>M: resultado (actor.via = mcp)
   M-->>C: resultado
 ```
+
+## Login no pool das famílias
+
+Provado em `dev` em 2026-12-22 (`PQ-424`), com um pool separado e já apagado. Precisa o item 4 do ADR-0084 (`DEC-947`).
+
+| Item | Definição |
+|---|---|
+| Páginas de login | Gerenciadas (*managed login*, `auth.loginPages: 'managed'`). Nas clássicas, o Cognito recusa CIMD e descarta o destino pedido |
+| Recurso | *Resource server* do pool cujo identificador é o endereço do MCP, com o escopo `<endereço do MCP>/use`. Escopo de outro recurso é recusado |
+| Clientes aceitos | Política CIMD só com os documentos `https://claude.ai/oauth/mcp-oauth-client-metadata` (claude.ai, Desktop e celular) e `https://claude.ai/oauth/claude-code-client-metadata` (Claude Code) |
+| Claims do token | `aud` = endereço do MCP, `scope` = `<endereço do MCP>/use`, `client_id` = endereço do documento do cliente. A renovação mantém o `aud` |
+| Sem dados pessoais | O gatilho `preTokenGeneration` põe hoje e-mail, nome, foto e famílias em todo token de acesso. Antes de o app client `mcp-members` existir, ele precisa reconhecer esse cliente e deixar os dados de fora |
+| Ainda não provado | Conta Google e páginas gerenciadas no mesmo pool: é a primeira conferência depois da troca em `dev` |
 
 ## Camadas (hexagonal, como os serviços)
 
