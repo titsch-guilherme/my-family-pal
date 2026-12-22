@@ -13,7 +13,7 @@ aprovado_em: 2026-12-22
 
 Protótipo: [`ConexaoMcp.dc.html`](ConexaoMcp.dc.html) (abrir por um servidor local, ver [como abrir](../../../assistente-ia.md#como-abrir)).
 
-O arquivo é **gerado**: não edite o HTML. Os dados vêm dos [dados de exemplo](../../../../../01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json) (`acesso_mcp`), e os rótulos vêm do catálogo de textos (`assistant.mcp.*`). Para mudar, edite a fonte e rode `python3 -I 05-design/_ferramentas/gerar_prototipos_assistente.py`.
+O arquivo é **gerado**: não edite o HTML. Os dados vêm dos [dados de exemplo](../../../../../01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json) (`GetMyMcpAccess`), e os rótulos vêm do catálogo de textos (`assistant.mcp.*`). Para mudar, edite a fonte e rode `python3 -I 05-design/_ferramentas/gerar_prototipos_assistente.py`.
 
 | | |
 |---|---|

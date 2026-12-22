@@ -7,7 +7,7 @@ rf: RF-IA-MCP-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-ios]
-base: 28dc3aae7fdf4889
+base: 64ea315e82348aab
 atualizado: 2026-12-22
 ---
 
@@ -28,6 +28,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ConexaoMcp |
 | Componentes do design system em `3-aprovado` | ✅ | 10 componentes |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-26, IA-P-29, IA-P-31 |
 
 **Pronta.**
@@ -41,7 +42,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 3. Contratos
 
-Sem contrato próprio. Matriz: —.
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `QRY-GetMyMcpAccess` | consulta (`GET`); respeita a consistência eventual | [GetMyMcpAccess.v1.json](../../../../codigo/contratos/family/queries/GetMyMcpAccess.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `MFPContracts`.
 
 ## 4. Interface: telas, design system e fluxos
 
@@ -185,7 +190,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Saída da família` | `f2ab43b38d0ef76b` |
 | RN | `RN-IA-MCP-001` | `33a9a732e52028c5` |
 | RN | `RN-IA-MCP-002` | `4b8253c9d7014f89` |
-| Tela | `assistente-ia/ConexaoMcp` | `08c5e4cac56581de` |
+| Contrato | `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` | `77420748965e4257` |
+| Tela | `assistente-ia/ConexaoMcp` | `554e67412b7b64c6` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -211,3 +217,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
 | 2026-12-22 | base alterada | Cenário `Assistente pausado` (novo); RF `RF-IA-MCP-001` (38e334ff→59973714); RN `RN-IA-MCP-001` (47480396→33a9a732) |
 | 2026-12-22 | base alterada | Componente `ActionDock` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `EmptyState` (novo); Componente `Field` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TopBar` (novo); Tela `assistente-ia/ConexaoMcp` (novo) |
+| 2026-12-22 | base alterada | Contrato `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` (novo); Tela `assistente-ia/ConexaoMcp` (08c5e4ca→554e6741) |

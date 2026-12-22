@@ -1,37 +1,30 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "c811985e6",
-  "data": "2026-12-22T16:01:58",
-  "pronto": false,
-  "bloqueios": 4,
+  "sha": "fc019d208",
+  "data": "2026-12-22T16:09:44",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "35 RF(s) não prontos: RF-IA-TREINO-001, RF-IA-TREINO-002, RF-IA-TREINO-003, RF-IA-TREINO-004, RF-IA-TREINO-005, RF-IA-TREINO-006, RF-IA-TREINO-007, RF-IA-TREINO-008…",
-        "3 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-TEXTOS, ART-DADOS-EXEMPLO, assistente-ia/Assistente"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "24 de 59 RFs prontos"
+      "resumo": "59 de 59 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [
-        "a auditoria do protótipo é anterior ao protótipo atual de: Assistente (rode de novo)"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "460 renderizações em 4 telas"
+      "resumo": "468 renderizações em 4 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
-      "bloqueios": [
-        "a consistência dos protótipos é anterior ao protótipo atual de: Assistente (rode de novo)"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "460 células em 4 telas"
+      "resumo": "468 células em 4 telas"
     },
     {
       "chave": "textos",
@@ -66,7 +59,7 @@
       "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "4 de 4 consultas com resposta de exemplo"
+      "resumo": "5 de 5 consultas com resposta de exemplo"
     },
     {
       "chave": "specs",

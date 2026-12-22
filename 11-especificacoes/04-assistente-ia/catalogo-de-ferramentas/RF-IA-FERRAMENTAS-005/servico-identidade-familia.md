@@ -7,8 +7,8 @@ rf: RF-IA-FERRAMENTAS-005
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-identidade-familia]
-base: 2eadbb4036247712
-atualizado: 2026-12-13
+base: 214ff44fa123919e
+atualizado: 2026-12-22
 ---
 
 # RF-IA-FERRAMENTAS-005 · servico-identidade-familia — Membro-alvo nas ferramentas
@@ -83,7 +83,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Membro-alvo não permitido` | `d82fa7b3ebfad7d2` |
 | Cenário | `Membro-alvo permitido` | `6e1736776754a204` |
 | RN | `RN-IA-FERRAMENTAS-005` | `063a335c3ba857a8` |
-| Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `0f942220e7b67379` |
+| Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `e84e018c307ba105` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -98,3 +98,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | RF `RF-IA-FERRAMENTAS-005` (0b0238ab→9b5f54d1) |
+| 2026-12-22 | base alterada | Contrato `codigo/contratos/family/queries/ListFamilyMembers.v1.json` (0f942220→e84e018c) |

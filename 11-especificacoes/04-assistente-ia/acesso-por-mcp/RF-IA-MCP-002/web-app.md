@@ -7,7 +7,7 @@ rf: RF-IA-MCP-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [web-app]
-base: d65069bdbd731a14
+base: 83732e8f46d1cf83
 atualizado: 2026-12-22
 ---
 
@@ -28,6 +28,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ConexaoMcp, HistoricoConversas |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
 **Pronta.**
 
@@ -40,7 +41,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 3. Contratos
 
-Sem contrato próprio. Matriz: —.
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `QRY-GetMyMcpAccess` | consulta (`GET`); respeita a consistência eventual | [GetMyMcpAccess.v1.json](../../../../codigo/contratos/family/queries/GetMyMcpAccess.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `@mfp/contracts`.
 
 ## 4. Interface: telas, design system e fluxos
 
@@ -61,9 +66,6 @@ Sem contrato próprio. Matriz: —.
 | HistoricoConversas | medium | NavigationRail | 1 | — | — | o próprio |
 | HistoricoConversas | expanded | NavigationRail | 1 | — | — | o próprio |
 | HistoricoConversas | large | rail expandido (gaveta) | 1 | — | — | o próprio |
-
-- ConexaoMcp: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
-- HistoricoConversas: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -250,7 +252,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem login` | `eb03a4b97eef7bcc` |
 | Cenário | `Token de outro lugar` | `9202bbd39444e290` |
 | RN | `RN-IA-MCP-003` | `8ad844eef419ccec` |
-| Tela | `assistente-ia/ConexaoMcp` | `ffefb73b0e28a8f9` |
+| Contrato | `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` | `77420748965e4257` |
+| Tela | `assistente-ia/ConexaoMcp` | `554e67412b7b64c6` |
 | Tela | `assistente-ia/HistoricoConversas` | `bc492838e9762d33` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -278,3 +281,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
 | 2026-12-22 | base alterada | Componente `ActionDock` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `EmptyState` (novo); Componente `Field` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); RF `RF-IA-MCP-002` (13ed91cd→b9adf236); Tela `assistente-ia/ConexaoMcp` (novo); Tela `assistente-ia/HistoricoConversas` (novo) |
+| 2026-12-22 | base alterada | Contrato `codigo/contratos/family/queries/GetMyMcpAccess.v1.json` (novo); Tela `assistente-ia/ConexaoMcp` (ffefb73b→554e6741) |

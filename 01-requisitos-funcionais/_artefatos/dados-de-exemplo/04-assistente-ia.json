@@ -5338,24 +5338,84 @@
    }
   }
  },
- "acesso_mcp": {
-  "observacao": "Exemplo da tela Conectar outra IA (RF-IA-MCP-002, -003 e -007). O contrato do servico-identidade-familia ainda será publicado.",
-  "serverUrl": "https://my-family-pal.com/mcp",
-  "liberacao": {
-   "operador": "Rafa",
-   "grantedAt": "2026-12-04T18:00:00Z"
-  },
-  "aceite": {
-   "acceptedAt": "2026-12-05T14:00:00Z",
-   "noticeVersion": 1
-  },
-  "clientes": [
-   {
-    "connectionId": "mcpc-1",
-    "name": "Claude",
-    "connectedAt": "2026-12-05T14:06:00Z",
-    "lastUsedAt": "2026-12-08T12:40:00Z"
-   }
-  ]
+ "respostas_de_outros_servicos": {
+  "family": {
+   "GetMyMcpAccess": [
+    {
+     "caso": "conectado",
+     "result": {
+      "access": "granted",
+      "serverUrl": "https://my-family-pal.com/mcp",
+      "notice": {
+       "currentVersion": 1,
+       "acceptedVersion": 1,
+       "acceptedAt": "2026-12-05T14:00:00Z"
+      },
+      "clients": [
+       {
+        "connectionId": "mcpc-1",
+        "name": "Claude",
+        "connectedAt": "2026-12-05T14:06:00Z",
+        "lastUsedAt": "2026-12-08T12:40:00Z"
+       }
+      ]
+     }
+    },
+    {
+     "caso": "sem-cliente",
+     "result": {
+      "access": "granted",
+      "serverUrl": "https://my-family-pal.com/mcp",
+      "notice": {
+       "currentVersion": 1,
+       "acceptedVersion": 1,
+       "acceptedAt": "2026-12-05T14:00:00Z"
+      },
+      "clients": []
+     }
+    },
+    {
+     "caso": "aviso",
+     "result": {
+      "access": "granted",
+      "serverUrl": "https://my-family-pal.com/mcp",
+      "notice": {
+       "currentVersion": 1
+      },
+      "clients": []
+     }
+    },
+    {
+     "caso": "aviso-novo",
+     "result": {
+      "access": "granted",
+      "serverUrl": "https://my-family-pal.com/mcp",
+      "notice": {
+       "currentVersion": 2,
+       "acceptedVersion": 1,
+       "acceptedAt": "2026-12-05T14:00:00Z"
+      },
+      "clients": [
+       {
+        "connectionId": "mcpc-1",
+        "name": "Claude",
+        "connectedAt": "2026-12-05T14:06:00Z",
+        "lastUsedAt": "2026-12-08T12:40:00Z"
+       }
+      ]
+     }
+    },
+    {
+     "caso": "sem-acesso",
+     "result": {
+      "access": "not_granted"
+     }
+    }
+   ]
+  }
+ },
+ "liberacao_do_mcp": {
+  "operador": "Rafa",
+  "grantedAt": "2026-12-05T13:55:00Z"
  }
 }

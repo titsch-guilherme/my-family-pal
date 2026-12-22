@@ -971,7 +971,8 @@ ESTILO_MCP = """.sx-steps { margin: 0; padding-left: 22px; display: flex; flex-d
 
 def tela_mcp() -> str:
     """Conectar outra IA (RF-IA-MCP-002, -003 e -007): só quem foi liberado vê a entrada."""
-    dados = ler(DADOS)["acesso_mcp"]
+    casos = ler(DADOS)["respostas_de_outros_servicos"]["family"]["GetMyMcpAccess"]
+    dados = next(c["result"] for c in casos if c["caso"] == "conectado")
     suporte = "support@my-family-pal.com"
 
     def data(iso: str) -> str:
@@ -988,7 +989,7 @@ def tela_mcp() -> str:
             f'<input class="mfp-field__input" id="ad" readonly value="{e(dados["serverUrl"])}"></div>'
             f'<a class="mfp-button mfp-button--secondary" href="{L("ConexaoMcp", "copiado")}">{t("assistant.mcp.copy")}</a></div>'
             f'<ol class="sx-steps">{passos_}</ol></section>')
-    retirar = (f'<div class="sx-stack"><p class="sx-note">{t("assistant.mcp.acceptedOn", date=data(dados["aceite"]["acceptedAt"]))}</p>'
+    retirar = (f'<div class="sx-stack"><p class="sx-note">{t("assistant.mcp.acceptedOn", date=data(dados["notice"]["acceptedAt"]))}</p>'
                f'<a class="mfp-button mfp-button--text" style="color:var(--mfp-danger-fg);align-self:flex-start" href="{L("ConexaoMcp", "retirarAceite")}">{t("assistant.mcp.withdraw")}</a></div>')
 
     def apps(clientes: list[dict]) -> str:
@@ -1005,8 +1006,8 @@ def tela_mcp() -> str:
     sem_acesso = (f'<section class="mfp-empty-state" aria-labelledby="sa"><div class="mfp-empty-state__illustration mfp-empty-state__illustration--assistente">{svg(I["link"])}</div>'
                   f'<h2 class="mfp-empty-state__title" id="sa">{t("assistant.mcp.noAccessTitle")}</h2><p class="mfp-empty-state__body">{t("assistant.mcp.noAccessBody", email=suporte)}</p>'
                   f'<div class="mfp-empty-state__actions"><a class="mfp-button mfp-button--primary" href="mailto:{suporte}">{t("assistant.mcp.contact")}</a></div></section>')
-    vazio, cheio = como + apps([]) + retirar, apps(dados["clientes"]) + como + retirar
-    nome = dados["clientes"][0]["name"]
+    vazio, cheio = como + apps([]) + retirar, apps(dados["clients"]) + como + retirar
+    nome = dados["clients"][0]["name"]
     volta = {"back": ["HistoricoConversas", "comMcp"], "tabs": False}
     estados = [
         {"id": "aviso", "label": "Aviso antes de conectar (RF-IA-MCP-003)", **volta},

@@ -23,11 +23,12 @@ Requisito: [RF-IA-MCP-007](../../../../01-requisitos-funcionais/04-assistente-ia
 
 ## Contratos (costura entre componentes)
 
-—
+`QRY-GetMyMcpAccess` ([GetMyMcpAccess.v1.json](../../../../codigo/contratos/family/queries/GetMyMcpAccess.v1.json)), `CMD-DisconnectMcpClient` ([DisconnectMcpClient.v1.json](../../../../codigo/contratos/family/commands/DisconnectMcpClient.v1.json))
 
 ## Ordem e paralelismo
 
-Sem contrato: os componentes (`app-android`, `app-ios`, `web-app`) são independentes entre si.
+1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
+2. **Em paralelo:** `app-android`, `app-ios`, `web-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
 
 ## Design
 

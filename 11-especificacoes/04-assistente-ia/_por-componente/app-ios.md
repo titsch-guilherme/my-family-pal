@@ -83,7 +83,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 34 | RF-IA-CONVERSA-015 | Ditado por voz | [spec](../conversacao/RF-IA-CONVERSA-015/app-ios.md) | a fazer | pronta |  |
 | 35 | RF-IA-CONVERSA-016 | Cartões de visualização | [spec](../conversacao/RF-IA-CONVERSA-016/app-ios.md) | a fazer | pronta |  |
 | 36 | RF-IA-CONVERSA-017 | Avaliar a resposta | [spec](../conversacao/RF-IA-CONVERSA-017/app-ios.md) | a fazer | pronta |  |
-| 37 | RF-IA-CONVERSA-018 | Assistente pausado pela equipe | [spec](../conversacao/RF-IA-CONVERSA-018/app-ios.md) | a fazer | bloqueada |  |
+| 37 | RF-IA-CONVERSA-018 | Assistente pausado pela equipe | [spec](../conversacao/RF-IA-CONVERSA-018/app-ios.md) | a fazer | pronta |  |
 | 38 | RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | [spec](../planos-de-treino/RF-IA-PLANOS-001/app-ios.md) | a fazer | pronta |  |
 | 39 | RF-IA-RECEITA-001 | Criar uma receita a partir de foto ou de texto | [spec](../receita-por-foto-ou-texto/RF-IA-RECEITA-001/app-ios.md) | a fazer | pronta |  |
 | 40 | RF-IA-REGISTRO-001 | Registrar uma refeição a partir de uma descrição livre | [spec](../registro-alimentar/RF-IA-REGISTRO-001/app-ios.md) | a fazer | pronta |  |

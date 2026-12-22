@@ -22,3 +22,5 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-22 | Tela assistente-ia/ConexaoMcp | DIV-361 | DEC-944: tela aprovada, passou para 3-aprovado | só o caminho dos links entre as telas, porque a pasta mudou na aprovação | `610d2aa2` → `ffefb73b` |
 | 2026-12-22 | Tela assistente-ia/ConexaoMcp | DIV-362 | DEC-944 e DEC-943: vale o RF-IA-MCP-001 aprovado | RF-IA-MCP-001 citado no README da tela, sem mudar o desenho | `ffefb73b` → `08c5e4ca` |
 | 2026-12-22 | Artefato ART-DADOS-EXEMPLO | DIV-362 | DEC-943: vale o RF-IA-MCP-001 aprovado | operador da liberação do MCP nos dados de exemplo, nome já usado no cenário aprovado | `28f70454` → `58e4b226` |
+| 2026-12-22 | Tela assistente-ia/ConexaoMcp | DIV-363 | DEC-944: telas aprovadas na r09, com os mesmos valores | dados do MCP no formato do contrato publicado, sem mudar o desenho | `08c5e4ca` → `554e6741` |
+| 2026-12-22 | Artefato ART-DADOS-EXEMPLO | DIV-363 | DEC-944: telas aprovadas na r09, com os mesmos valores | dados do MCP no formato do contrato publicado, sem mudar o desenho | `3d0ae452` → `94493612` |
