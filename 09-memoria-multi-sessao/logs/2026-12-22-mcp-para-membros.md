@@ -20,4 +20,6 @@ status: ativo
 - Portão `pronto` do 04 volta a passar: exemplo de `GetMyMcpAccess` no formato do contrato (DIV-363), com `respostas_de_outros_servicos` aceito pelo `auditoria_dev.py`.
 - PR 404 na `main` em 2026-12-22 21:34 UTC (bb19b313f). Das pendências da revisão: `mcp-mem` entrou no `especificacao.py` (8 specs de `mcp-membros`), PQ-422 e PQ-423 já estavam nas regras e nos cenários (r09 e r07) e os contratos foram publicados. A nota nos ADRs 0052 e 0062 não foi feita: ADR aprovado não se edita, e o índice de ADRs já registra a relação.
 - Dono dos clientes conectados: `servico-identidade-familia`, porque o app só fala com `/api` e a retirada desconecta na mesma gravação. O contrato interno de conferência, conexão e último uso sai com o código do servidor.
+- Pacote do 04: 45 mudanças classificadas (DEC-944, DEC-945, DIV-363) e quatro textos comuns com destinos novos vindos da `main` (DIV-364).
+- Portão de código: não passa neste PR, e não é para passar. Ele cobra teste, registro de validação e captura dos RFs que os contratos citam, e as telas e o servidor ainda não têm código. O PR declara isso, sem exceção registrada; quem revisa decide se vale N/A, como em PR sem código de produto.
 - Falta: prova de conceito do login (PQ-424) e validação jurídica (PQ-421). O desenho draw.io do contexto não ganhou o componente.
