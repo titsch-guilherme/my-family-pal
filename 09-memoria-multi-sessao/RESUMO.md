@@ -73,6 +73,8 @@ Detalhe e próximo passo de cada um no arquivo da thread dona, na branch `claude
 
 **Números livres no congelamento:** ADR-0083. A DEC mais alta na `main` é a DEC-932, mas as faixas são por thread; peça a sua ao coordenador (DEC-672). PQ até PQ-414 na `main` (a r10 do 07 usa PQ-415 a PQ-420 na branch dela).
 
+**Faixa reservada em 2026-12-22 (MCP para membros, módulo 04):** ADR-0084, DEC-940 a DEC-949, PQ-421 a PQ-425 e a rodada r08 do 04. O ADR-0083 foi recusado (DEC-933) e não se reaproveita.
+
 ## Decisões vigentes do responsável
 
 O índice completo de DECs e ADRs está em [`08-governanca/decisoes-vigentes.md`](../08-governanca/decisoes-vigentes.md). A tabela abaixo guarda só as decisões de produto e de base.
