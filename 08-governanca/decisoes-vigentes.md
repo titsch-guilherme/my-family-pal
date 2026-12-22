@@ -270,7 +270,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-944 | Onde o MCP para membros aparece. | Rodadas r09 do 04 e r07 do 05; telas `ConexaoMcp`, `HistoricoConversas`, `FichaUsuario` e `UsoDoAssistente` |
 | DEC-945 | Aviso de assistente pausado. | RF-IA-CONVERSA-018; rodada r10 do 04; tela `Assistente` |
 
-## Decisões de implementação temporárias abertas (61)
+## Decisões de implementação temporárias abertas (62)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -337,6 +337,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-902 | PR 382 mergeado | ADR-0078 na saúde e na alimentação espera a família entrar. |
 | DEC-931 | as jornadas 12 do 03 e 01 do 00 passarem contra dev depois do deploy do PR 392 | O PR 392 entra com o portão bloqueado só pela suíte E2E do 03 no web. |
 | DEC-932 | a jornada 12 do 03 passar contra dev depois do deploy do PR 396 | O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web. |
+| DEC-946 | o código dos RFs citados entrar com as provas | Exceção do portão de código só para o PR 405 (telas, contratos e specs do MCP para membros). |
 
 ## ADRs aprovados e propostos (79)
 
