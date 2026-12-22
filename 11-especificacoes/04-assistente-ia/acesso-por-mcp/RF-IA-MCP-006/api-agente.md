@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-IA-MCP-006-api-agente
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-MCP-006
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 3fd7ca5a22b1d977
+base: 29b32b695273183c
 atualizado: 2026-12-22
 ---
 
@@ -24,11 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r08 (2026-12-22) |
-| Auditoria de prontidão do RF | ⛔ | Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/assistente-ia/ cita o RF. Matriz: — |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r09 (2026-12-22) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -84,13 +84,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-MCP-006` | `0f628870d41ec7ae` |
+| RF | `RF-IA-MCP-006` | `86b93b03db98cced` |
 | Cenário | `Ação com o nome do cliente` | `2e63becc5980cde1` |
 | Cenário | `Ação sobre um dependente` | `8a30caeac81f3156` |
 | Cenário | `Sem valores de saúde` | `ecb79d25c307dcb1` |
 | Cenário | `Tentativa recusada` | `2d49f37a084f82fd` |
 | RN | `RN-IA-MCP-008` | `902af151497f0ce2` |
-| Contrato | `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` | `b9f489c8a51cf153` |
+| Contrato | `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` | `465dea118f2ecddd` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -104,3 +104,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
+| 2026-12-22 | base alterada | Contrato `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` (b9f489c8→465dea11); RF `RF-IA-MCP-006` (0f628870→86b93b03) |

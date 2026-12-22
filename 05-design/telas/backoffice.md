@@ -74,7 +74,7 @@ Escolhas do desenho que os requisitos não fixam. Aceitas como propostas na apro
 
 ### Acesso ao MCP para membros
 
-Escolhas do desenho de 2026-12-22. Valem depois da rodada r07 do módulo 05.
+Escolhas do desenho de 2026-12-22, aprovadas na rodada r07 do módulo 05 (DEC-944).
 
 1. **Liberar e retirar na ficha do usuário:** um cartão "Acesso ao MCP", com a confirmação curta das outras ações. A ficha da família não ganha botão nenhum.
 2. **Lista na tela Uso do assistente:** uma aba "Acesso ao MCP", em vez de um destino novo na navegação. Suporte e Leitura abrem a tela para consultar essa aba.

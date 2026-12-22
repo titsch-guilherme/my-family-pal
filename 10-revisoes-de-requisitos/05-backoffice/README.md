@@ -16,29 +16,24 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-22T14:10:57. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-22T15:56:32. Não edite à mão._
 
 ## Prontidão atual (2026-12-22)
 
-**44 de 62 RFs prontos para desenvolvimento (71.0%)**; 6 artefatos bloqueando.
+**60 de 62 RFs prontos para desenvolvimento (96.8%)**; 1 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 62 | 59 | 0 |
+| Requisito | 62 | 62 | 0 |
 | Pergunta em aberto | 13 | 13 | 0 |
 | ADR | 13 | 13 | 0 |
 | Componente | 16 | 16 | 0 |
-| Tela | 9 | 7 | 0 |
+| Tela | 9 | 9 | 0 |
 | Fluxo | 3 | 3 | 0 |
 
 Principais bloqueios:
 
-- Tela FichaUsuario — alterada depois da aprovação (10 RF)
-- Tela UsoDoAssistente — alterada depois da aprovação (6 RF)
 - Telas da capacidade uso-do-assistente (não desenhadas) — ausentes (2 RF)
-- RF-BKO-MCPMEM-001 — Liberar o MCP para um membro — alterado depois da aprovação (1 RF)
-- RF-BKO-MCPMEM-002 — Retirar o MCP de um membro — alterado depois da aprovação (1 RF)
-- RF-BKO-MCPMEM-003 — Ver quem tem acesso ao MCP — alterado depois da aprovação (1 RF)
 
 ## Auditorias
 
@@ -52,7 +47,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-22-r07](revisoes/2026-12-22-r07/) | 2026-12-22 | — | — | — | — | — |
+| [2026-12-22-r07](revisoes/2026-12-22-r07/) | 2026-12-22 | 2026-12-22 | Guilherme | 8 | 0 | 0 |
 | [2026-12-22-r06](revisoes/2026-12-22-r06/) | 2026-12-22 | 2026-12-22 | Guilherme | 10 | 0 | 0 |
 | [2026-12-14-r05](revisoes/2026-12-14-r05/) | 2026-12-14 | 2026-12-14 | Guilherme | 6 | 0 | 0 |
 | [2026-12-14-r04](revisoes/2026-12-14-r04/) | 2026-12-14 | 2026-12-14 | Guilherme | 1 | 0 | 0 |

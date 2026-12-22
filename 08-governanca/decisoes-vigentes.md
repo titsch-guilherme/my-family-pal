@@ -12,7 +12,7 @@ atualizado: 2026-12-22
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (251)
+## Decisões de implementação perenes (252)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -267,6 +267,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-941 | O membro liberado usa pelo MCP as mesmas ferramentas do assistente, para consultar e alterar | ADR-0084 §6; `RF-IA-MCP-004` |
 | DEC-942 | No MCP para membros, a confirmação simples é prévia seguida de confirmação, e as ações de confirmação reforçada ficam só no app. | ADR-0084 §7; `RF-IA-MCP-005` |
 | DEC-943 | Dependente com conta não pode ser liberado para o MCP; só adultos. | ADR-0084 §2; `RF-IA-MCP-001`, `RF-BKO-MCPMEM-001` |
+| DEC-944 | Onde o MCP para membros aparece. | Rodadas r09 do 04 e r07 do 05; telas `ConexaoMcp`, `HistoricoConversas`, `FichaUsuario` e `UsoDoAssistente` |
 
 ## Decisões de implementação temporárias abertas (61)
 

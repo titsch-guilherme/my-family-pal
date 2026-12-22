@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-IA-MCP-003-servico-identidade-familia
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IA-MCP-003
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-identidade-familia]
-base: 47387f585c48ef9a
+base: 31acaa4e24a06443
 atualizado: 2026-12-22
 ---
 
@@ -24,11 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r08 (2026-12-22) |
-| Auditoria de prontidão do RF | ⛔ | Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/assistente-ia/ cita o RF. Matriz: — |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r09 (2026-12-22) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-30 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -78,7 +78,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-MCP-003` | `e4497d101938084c` |
+| RF | `RF-IA-MCP-003` | `e3228999b11da54b` |
 | Cenário | `Aceite registrado` | `9de05a2a14e0b482` |
 | Cenário | `Aviso` | `d399f8f55c1f7fea` |
 | Cenário | `Sem aceite não funciona` | `43567bcb95d9052f` |
@@ -98,3 +98,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
+| 2026-12-22 | base alterada | RF `RF-IA-MCP-003` (e4497d10→e3228999) |

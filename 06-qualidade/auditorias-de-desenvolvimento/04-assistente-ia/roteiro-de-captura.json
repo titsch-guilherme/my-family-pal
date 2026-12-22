@@ -2839,6 +2839,33 @@
    "como_chegar": "Assistente → Conversas, estado \"comMcp\" do protótipo: Pessoa liberada para o MCP vê a entrada"
   },
   {
+   "id": "historico-conversas-vaziaComMcp",
+   "tela": "HistoricoConversas",
+   "estado": "vaziaComMcp",
+   "rfs": [
+    "RF-IA-MCP-002"
+   ],
+   "criterios": [
+    "RF-IA-MCP-002:C02"
+   ],
+   "descricao": "Pessoa liberada, nenhuma conversa guardada",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/conversations",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas, estado \"vaziaComMcp\" do protótipo: Pessoa liberada, nenhuma conversa guardada"
+  },
+  {
    "id": "acoes-do-assistente-mcp",
    "tela": "AcoesDoAssistente",
    "estado": "mcp",

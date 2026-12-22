@@ -900,11 +900,13 @@ def tela_historico() -> str:
         {"id": "apagar-tudo", "label": "Apagar todas as conversas (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "overlay": "tudo"},
         {"id": "vazia", "label": "Nenhuma conversa guardada (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"]},
         {"id": "comMcp", "label": "Pessoa liberada para o MCP: entrada Conectar outra IA (RF-IA-MCP-002)", "back": ["Assistente", "inicio"]},
+        {"id": "vaziaComMcp", "label": "Pessoa liberada, nenhuma conversa guardada (RF-IA-MCP-002)", "back": ["Assistente", "inicio"]},
     ]
     cheia = lista("lista")
     menos_uma = cheia.replace(cheia[cheia.index('<li class="sx-row">'):cheia.index("</li>") + 5], "", 1)
     blocos = {"lista": cheia, "apagar": cheia, "apagada": menos_uma, "apagar-tudo": cheia, "vazia": lista("vazia"),
-              "comMcp": cheia.replace(rodape_lista(True), rodape_lista(True, True))}
+              "comMcp": cheia.replace(rodape_lista(True), rodape_lista(True, True)),
+              "vaziaComMcp": lista("vazia").replace(rodape_lista(False), rodape_lista(False, True))}
 
     def dialogo(o: str, titulo: str, botao: str, destino: str) -> str:
         return (f'    <sc-if value="{{{{o_{o}}}}}"><div class="proto-overlay"><div class="mfp-scrim mfp-scrim--contained"></div>'
@@ -1117,7 +1119,7 @@ def main() -> None:
     if verificar:
         print("protótipos do assistente: " + ("em dia" if not velhos else "desatualizados: " + ", ".join(velhos)))
         sys.exit(1 if velhos else 0)
-    print(f"{len(telas)} protótipos gerados em {SAIDA} ({len(ASSISTENTE)} + 6 + 4 + 10 estados); alterados: {', '.join(velhos) or 'nenhum'}")
+    print(f"{len(telas)} protótipos gerados em {SAIDA} ({len(ASSISTENTE)} + 7 + 4 + 10 estados); alterados: {', '.join(velhos) or 'nenhum'}")
 
 
 if __name__ == "__main__":

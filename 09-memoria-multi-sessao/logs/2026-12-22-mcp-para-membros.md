@@ -13,4 +13,5 @@ status: ativo
 - Telas desenhadas no MacBook Air, em revisão nas rodadas r09 do 04 (14 itens) e r07 do 05 (8 itens): `ConexaoMcp` (nova), `HistoricoConversas` (entrada "Conectar outra IA"), `AcoesDoAssistente` ("pelo Claude"), `FichaUsuario` (cartão "Acesso ao MCP") e `UsoDoAssistente` (aba "Acesso ao MCP"). As escolhas do desenho estão em "pontos a confirmar" em `assistente-ia.md` e `backoffice.md`.
 - PQ-422 e PQ-423 agora estão nas regras (`RN-IA-MCP-001` e `-006`, `RN-BKO-USOIA-009`) e em dois cenários novos (`RF-IA-MCP-001` C07 e `RF-IA-MCP-005` C07), com o código `assistant_paused`.
 - `ListMyAssistantActions` ganhou o campo opcional `client` (nome do app de IA). O `navigation_map.py` passou a aceitar tela em `2-em-revisao`.
-- Falta: aprovação das duas rodadas, contratos e schemas do acesso, prova de conceito do login (PQ-424) e validação jurídica (PQ-421). O desenho draw.io do contexto não ganhou o componente.
+- Aprovação das telas: Guilherme, 2026-12-22 20:55 UTC ("ambos as revisoes aprovadas"), r09 do 04 (14 itens) e r07 do 05 (8 itens); os lugares e o nome viraram a DEC-944. Depois, só correção mecânica (DIV-361): a entrada também aparece sem conversas guardadas.
+- Falta: contratos e schemas do acesso, prova de conceito do login (PQ-424) e validação jurídica (PQ-421). O desenho draw.io do contexto não ganhou o componente.

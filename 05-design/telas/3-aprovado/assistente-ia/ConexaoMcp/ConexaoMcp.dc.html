@@ -142,8 +142,7 @@ class Component extends DCLogic {
     let state = st.state || q.get('state') || CFG.states[0].id;
     if (ids.indexOf(state) < 0) state = CFG.states[0].id;
     const S = CFG.states[ids.indexOf(state)];
-    const FORA = {"Assistente": "../../../3-aprovado/assistente-ia/Assistente/Assistente.dc.html", "HistoricoConversas": "../../../3-aprovado/assistente-ia/HistoricoConversas/HistoricoConversas.dc.html"};
-    const path = (t) => FORA[t] ? FORA[t] : t === CFG.name ? t + '.dc.html' : (t.indexOf('/') >= 0 ? t : '../' + t + '/' + t + '.dc.html');
+    const path = (t) => t === CFG.name ? t + '.dc.html' : (t.indexOf('/') >= 0 ? t : '../' + t + '/' + t + '.dc.html');
     const link = (t, s) => keep(path(t) + (s ? '?state=' + s : ''));
     const vals = {};
     CFG.links.forEach(([t, s]) => { vals['L_' + t.replace(/[^A-Za-z0-9]/g, '') + '_' + s.replace(/[^A-Za-z0-9]/g, '') ] = link(t, s); });

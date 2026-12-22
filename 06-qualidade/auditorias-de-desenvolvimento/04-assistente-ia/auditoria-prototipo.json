@@ -1,7 +1,7 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "f21e3a756",
-  "gerado_em": "2026-12-22T19:10:50",
+  "sha": "9fec3531d",
+  "gerado_em": "2026-12-22T20:57:20",
   "tamanhos": [
     "compact",
     "medium",
@@ -141,33 +141,10 @@
       },
       "bloqueios": 0
     },
-    "HistoricoConversas": {
-      "prototipo": "05-design/telas/3-aprovado/assistente-ia/HistoricoConversas/HistoricoConversas.dc.html",
-      "etapa": "3-aprovado",
-      "hash": "ef641790c05260da",
-      "estados": [
-        "lista",
-        "apagar",
-        "apagada",
-        "apagar-tudo",
-        "vazia",
-        "comMcp"
-      ],
-      "renderizacoes": 24,
-      "achados": [],
-      "aceitos": [],
-      "textos_fora": [],
-      "textos": {
-        "catalogo": 34,
-        "dado": 0,
-        "fora": 0
-      },
-      "bloqueios": 0
-    },
     "ConexaoMcp": {
-      "prototipo": "05-design/telas/2-em-revisao/assistente-ia/ConexaoMcp/ConexaoMcp.dc.html",
-      "etapa": "2-em-revisao",
-      "hash": "3926aa7c2f88769f",
+      "prototipo": "05-design/telas/3-aprovado/assistente-ia/ConexaoMcp/ConexaoMcp.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "671895500404b013",
       "estados": [
         "aviso",
         "avisoNovo",
@@ -190,12 +167,36 @@
         "fora": 0
       },
       "bloqueios": 0
+    },
+    "HistoricoConversas": {
+      "prototipo": "05-design/telas/3-aprovado/assistente-ia/HistoricoConversas/HistoricoConversas.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "98373f9e239a0d53",
+      "estados": [
+        "lista",
+        "apagar",
+        "apagada",
+        "apagar-tudo",
+        "vazia",
+        "comMcp",
+        "vaziaComMcp"
+      ],
+      "renderizacoes": 28,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 34,
+        "dado": 0,
+        "fora": 0
+      },
+      "bloqueios": 0
     }
   },
   "resumo": {
     "telas": 4,
-    "estados": 114,
-    "renderizacoes": 456,
+    "estados": 115,
+    "renderizacoes": 460,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {

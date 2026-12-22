@@ -17,16 +17,19 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
+| ActionDock | [ActionDock/app-android.md](../../00-design-system/ActionDock/app-android.md) | a atualizar | pronta |
 | Avatar | [Avatar/app-android.md](../../00-design-system/Avatar/app-android.md) | em implementação | pronta |
 | Badge | [Badge/app-android.md](../../00-design-system/Badge/app-android.md) | em implementação | pronta |
 | Banner | [Banner/app-android.md](../../00-design-system/Banner/app-android.md) | em implementação | pronta |
 | Button | [Button/app-android.md](../../00-design-system/Button/app-android.md) | em implementação | pronta |
+| Card | [Card/app-android.md](../../00-design-system/Card/app-android.md) | a atualizar | pronta |
 | ChatBubble | [ChatBubble/app-android.md](../../00-design-system/ChatBubble/app-android.md) | a fazer | pronta |
 | Checkbox | [Checkbox/app-android.md](../../00-design-system/Checkbox/app-android.md) | em implementação | pronta |
 | Chip | [Chip/app-android.md](../../00-design-system/Chip/app-android.md) | a fazer | pronta |
 | Composer | [Composer/app-android.md](../../00-design-system/Composer/app-android.md) | a fazer | pronta |
 | ConfirmCard | [ConfirmCard/app-android.md](../../00-design-system/ConfirmCard/app-android.md) | a fazer | pronta |
 | EmptyState | [EmptyState/app-android.md](../../00-design-system/EmptyState/app-android.md) | em implementação | pronta |
+| Field | [Field/app-android.md](../../00-design-system/Field/app-android.md) | em implementação | pronta |
 | IconButton | [IconButton/app-android.md](../../00-design-system/IconButton/app-android.md) | em implementação | pronta |
 | ListItem | [ListItem/app-android.md](../../00-design-system/ListItem/app-android.md) | em implementação | pronta |
 | NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | a atualizar | pronta |
@@ -45,10 +48,10 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
 | 1 | RF-IA-MCP-001 | Só o membro liberado usa o MCP | [spec](../acesso-por-mcp/RF-IA-MCP-001/app-android.md) | a fazer | bloqueada |  |
-| 2 | RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | [spec](../acesso-por-mcp/RF-IA-MCP-002/app-android.md) | a fazer | bloqueada |  |
-| 3 | RF-IA-MCP-003 | Aviso e aceite antes de conectar | [spec](../acesso-por-mcp/RF-IA-MCP-003/app-android.md) | a fazer | bloqueada |  |
-| 4 | RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | [spec](../acesso-por-mcp/RF-IA-MCP-006/app-android.md) | a fazer | bloqueada |  |
-| 5 | RF-IA-MCP-007 | Ver e desconectar os clientes conectados | [spec](../acesso-por-mcp/RF-IA-MCP-007/app-android.md) | a fazer | bloqueada |  |
+| 2 | RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | [spec](../acesso-por-mcp/RF-IA-MCP-002/app-android.md) | a fazer | pronta |  |
+| 3 | RF-IA-MCP-003 | Aviso e aceite antes de conectar | [spec](../acesso-por-mcp/RF-IA-MCP-003/app-android.md) | a fazer | pronta |  |
+| 4 | RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | [spec](../acesso-por-mcp/RF-IA-MCP-006/app-android.md) | a fazer | pronta |  |
+| 5 | RF-IA-MCP-007 | Ver e desconectar os clientes conectados | [spec](../acesso-por-mcp/RF-IA-MCP-007/app-android.md) | a fazer | pronta |  |
 | 6 | RF-IA-TREINO-001 | Entrar e sair do modo treino | [spec](../acompanhamento-de-treino/RF-IA-TREINO-001/app-android.md) | a fazer | pronta |  |
 | 7 | RF-IA-TREINO-002 | Painel do treino em andamento | [spec](../acompanhamento-de-treino/RF-IA-TREINO-002/app-android.md) | a fazer | pronta |  |
 | 8 | RF-IA-TREINO-003 | Registrar a série por toque, por fala ou por texto | [spec](../acompanhamento-de-treino/RF-IA-TREINO-003/app-android.md) | a fazer | pronta |  |

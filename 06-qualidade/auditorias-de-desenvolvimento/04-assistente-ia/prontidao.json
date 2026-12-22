@@ -1,28 +1,41 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "7909f4cf",
-  "data": "2026-12-13T10:35:02",
-  "pronto": true,
-  "bloqueios": 0,
+  "sha": "9fec3531d",
+  "data": "2026-12-22T15:58:20",
+  "pronto": false,
+  "bloqueios": 5,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [],
+      "bloqueios": [
+        "2 RF(s) não prontos: RF-IA-MCP-001, RF-IA-CONVERSA-018"
+      ],
       "avisos": [],
-      "resumo": "50 de 50 RFs prontos"
+      "resumo": "57 de 59 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "408 renderizações em 3 telas"
+      "resumo": "460 renderizações em 4 telas"
+    },
+    {
+      "chave": "consistencia",
+      "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
+      "bloqueios": [
+        "a consistência dos protótipos é anterior ao protótipo atual de: ConexaoMcp, HistoricoConversas (rode de novo)"
+      ],
+      "avisos": [],
+      "resumo": "456 células em 4 telas"
     },
     {
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
-      "bloqueios": [],
+      "bloqueios": [
+        "1 texto(s) de cenário fora do catálogo, ex.: RF-IA-MCP-001: \"Rafa\" não está no catálogo de textos (pt-BR)"
+      ],
       "avisos": [
         "RF-IA-TREINO-005: \"Pular exercício\" não aparece em nenhum protótipo do módulo (telas do RF: Assistente)",
         "RF-IA-TREINO-006: \"Exercício pulado\" não aparece em nenhum protótipo do módulo (telas do RF: Assistente)",
@@ -36,7 +49,10 @@
     {
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
-      "bloqueios": [],
+      "bloqueios": [
+        "8 de 225 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-IA-MCP-002 C01 \"Conectar\"; RF-IA-MCP-002 C04 \"Sem login\"; RF-IA-MCP-002 C05 \"Cliente fora da lista\"",
+        "RF-IA-CONVERSA-018: a história cita a tela `Assistente`, mas o README da tela não lista o RF em \"Requisitos\""
+      ],
       "avisos": [
         "RF-IA-TREINO-003: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-IA-TREINO-004: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
@@ -45,7 +61,7 @@
         "RF-IA-TREINO-007: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-IA-TREINO-008: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "205 de 205 cenários ligados a um estado (29 deles são comportamento do modelo, observado em uso por telemetria)"
+      "resumo": "217 de 225 cenários ligados a um estado (29 deles são comportamento do modelo, observado em uso por telemetria)"
     },
     {
       "chave": "dados",
@@ -80,7 +96,7 @@
       "titulo": "Observação do assistente coerente (sinais de telemetria)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "16 sinais; 149 cenários do módulo observados em uso"
+      "resumo": "17 sinais; 151 cenários do módulo observados em uso"
     }
   ]
 }

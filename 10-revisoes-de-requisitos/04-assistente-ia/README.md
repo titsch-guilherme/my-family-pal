@@ -16,32 +16,24 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-22T14:10:57. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-22T15:57:09. Não edite à mão._
 
 ## Prontidão atual (2026-12-22)
 
-**50 de 59 RFs prontos para desenvolvimento (84.7%)**; 13 artefatos bloqueando.
+**57 de 59 RFs prontos para desenvolvimento (96.6%)**; 2 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 59 | 53 | 0 |
+| Requisito | 59 | 59 | 0 |
 | Pergunta em aberto | 32 | 32 | 0 |
 | ADR | 25 | 25 | 0 |
 | Componente | 25 | 25 | 0 |
-| Tela | 4 | 1 | 0 |
+| Tela | 4 | 4 | 0 |
 
 Principais bloqueios:
 
-- Tela ConexaoMcp — em revisão (3 RF)
-- Tela AcoesDoAssistente — alterada depois da aprovação (2 RF)
-- Tela HistoricoConversas — alterada depois da aprovação (2 RF)
-- RF-IA-MCP-001 — Só o membro liberado usa o MCP — alterado depois da aprovação (1 RF)
-- RF-IA-MCP-002 — Conectar um cliente de IA com a conta do app — alterado depois da aprovação (1 RF)
-- RF-IA-MCP-003 — Aviso e aceite antes de conectar — alterado depois da aprovação (1 RF)
-- RF-IA-MCP-005 — Prévia e confirmação, e ações que ficam só no app — alterado depois da aprovação (1 RF)
-- RF-IA-MCP-006 — O que foi feito por MCP aparece em "Ações do assistente" — alterado depois da aprovação (1 RF)
-- RF-IA-MCP-007 — Ver e desconectar os clientes conectados — alterado depois da aprovação (1 RF)
-- Casos de teste de RF-IA-MCP-001 — alterados depois da aprovação (1 RF)
+- Telas da capacidade acesso-por-mcp (não desenhadas) — ausentes (1 RF)
+- Telas da capacidade conversacao (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
@@ -55,7 +47,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-22-r09](revisoes/2026-12-22-r09/) | 2026-12-22 | — | — | — | — | — |
+| [2026-12-22-r09](revisoes/2026-12-22-r09/) | 2026-12-22 | 2026-12-22 | Guilherme | 14 | 0 | 0 |
 | [2026-12-22-r08](revisoes/2026-12-22-r08/) | 2026-12-22 | 2026-12-22 | Guilherme | 24 | 0 | 0 |
 | [2026-12-14-r07](revisoes/2026-12-14-r07/) | 2026-12-14 | 2026-12-14 | Guilherme | 4 | 0 | 0 |
 | [2026-12-13-r04](revisoes/2026-12-13-r04/) | 2026-12-13 | 2026-12-13 | Guilherme | 50 | 0 | 0 |

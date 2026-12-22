@@ -15,7 +15,7 @@ Tudo o que `api-agente` precisa implementar neste módulo, na ordem sugerida. Pe
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | [spec](../acesso-por-mcp/RF-IA-MCP-006/api-agente.md) | a fazer | bloqueada |  |
+| 1 | RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | [spec](../acesso-por-mcp/RF-IA-MCP-006/api-agente.md) | a fazer | pronta |  |
 | 2 | RF-IA-TREINO-001 | Entrar e sair do modo treino | [spec](../acompanhamento-de-treino/RF-IA-TREINO-001/api-agente.md) | a fazer | pronta |  |
 | 3 | RF-IA-TREINO-002 | Painel do treino em andamento | [spec](../acompanhamento-de-treino/RF-IA-TREINO-002/api-agente.md) | a fazer | pronta |  |
 | 4 | RF-IA-TREINO-003 | Registrar a série por toque, por fala ou por texto | [spec](../acompanhamento-de-treino/RF-IA-TREINO-003/api-agente.md) | a fazer | pronta |  |

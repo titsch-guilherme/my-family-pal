@@ -17,7 +17,7 @@ O arquivo é **gerado**: não edite o HTML. As conversas vêm dos [dados de exem
 
 | | |
 |---|---|
-| Estados (`?state=`) | `lista`, `apagar`, `apagada`, `apagar-tudo`, `vazia`, `comMcp` |
+| Estados (`?state=`) | `lista`, `apagar`, `apagada`, `apagar-tudo`, `vazia`, `comMcp`, `vaziaComMcp` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): uma coluna em todos os tamanhos, na largura de leitura; NavigationRail a partir de `medium` |
 | Requisitos | RF-IA-CONVERSA-009, RF-IA-MCP-002 |
 | Componentes do design system | [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md) |
@@ -31,7 +31,8 @@ Lista das conversas guardadas do usuário do chat, da mais recente para a mais a
 - `apagada`: a conversa saiu da lista.
 - `apagar-tudo`: confirmação para apagar todas.
 - `vazia`: nenhuma conversa guardada.
-- `comMcp`: a pessoa liberada para o MCP vê também "Conectar outra IA", que abre a [ConexaoMcp](../../../2-em-revisao/assistente-ia/ConexaoMcp/README.md). Os outros estados são de quem não foi liberado.
+- `comMcp`: a pessoa liberada para o MCP vê também "Conectar outra IA", que abre a [ConexaoMcp](../ConexaoMcp/README.md). Os outros estados são de quem não foi liberado.
+- `vaziaComMcp`: a mesma entrada, para quem foi liberado e ainda não tem conversas.
 
 Visão do módulo, rastreabilidade e perguntas que a tela desenha: [`assistente-ia.md`](../../../assistente-ia.md).
 

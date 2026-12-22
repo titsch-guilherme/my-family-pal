@@ -1,11 +1,12 @@
 ---
 id: TELA-IA-MCP
-status: proposto
+status: aprovado
 modulo: assistente-ia
 componentes: [Card, ListItem, Field, Button, Banner, EmptyState, Snackbar, ActionDock, TopBar, NavigationRail]
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 05-design/telas/assistente-ia.md, 03-arquitetura/01-sistema/02-decisoes-adr/0084-servidor-mcp-para-membros, 01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-22
+aprovado_em: 2026-12-22
 ---
 
 # Conectar outra IA

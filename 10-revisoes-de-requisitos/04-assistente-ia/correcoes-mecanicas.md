@@ -18,3 +18,5 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-22 | Pergunta em aberto IA-P-30 | DIV-360 | DEC-054: a linha passou a registrar a decisão já aprovada na rodada | decisão do responsável registrada na própria linha da pergunta | `e0d386bd` → `ee7cdd1b` |
 | 2026-12-22 | Pergunta em aberto IA-P-31 | DIV-360 | DEC-054: a linha passou a registrar a decisão já aprovada na rodada | decisão do responsável registrada na própria linha da pergunta | `9af204cd` → `1475ce47` |
 | 2026-12-22 | Pergunta em aberto IA-P-32 | DIV-360 | DEC-054: a linha passou a registrar a decisão já aprovada na rodada | decisão do responsável registrada na própria linha da pergunta | `0d78b741` → `45ad2bec` |
+| 2026-12-22 | Tela assistente-ia/HistoricoConversas | DIV-361 | DEC-944: a pessoa liberada vê a entrada Conectar outra IA em Conversas | estado vaziaComMcp: a entrada aparece também sem conversas guardadas | `ab8f8566` → `bc492838` |
+| 2026-12-22 | Tela assistente-ia/ConexaoMcp | DIV-361 | DEC-944: tela aprovada, passou para 3-aprovado | só o caminho dos links entre as telas, porque a pasta mudou na aprovação | `610d2aa2` → `ffefb73b` |

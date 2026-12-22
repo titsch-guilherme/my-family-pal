@@ -7,7 +7,7 @@ rf: RF-IA-MCP-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [web-app]
-base: 8a3ce8ccae369830
+base: 7b4f9cef5ca6fa0b
 atualizado: 2026-12-22
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r08 (2026-12-22) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r09 (2026-12-22) |
 | Auditoria de prontidão do RF | ⛔ | Tela desenhada: Nenhuma tela em 05-design/telas/<etapa>/assistente-ia/ cita o RF. Matriz: — |
 | Telas em `3-aprovado` | ⚠️ | RF sem tela desenhada (confirme se a interface é do sistema) |
 | Componentes do design system em `3-aprovado` | ✅ | 0 componentes |
@@ -53,7 +53,7 @@ Nenhuma tela desenhada liga este RF (interface do sistema ou comportamento sem t
 
 | Regra | Texto |
 |---|---|
-| `RN-IA-MCP-001` | **Liberação individual:** o acesso ao MCP é de um membro de uma família e nasce desligado. Só um operador libera ou retira, um membro por vez, no backoffice (`RN-BKO-MCPMEM-001`). Não existe liberação por família, por papel nem pelo administrador da família. A liberação é conferida em toda chamada; retirada, vale na chamada seguinte. |
+| `RN-IA-MCP-001` | **Liberação individual:** o acesso ao MCP é de um membro de uma família e nasce desligado. Só um operador libera ou retira, um membro por vez, no backoffice (`RN-BKO-MCPMEM-001`). Não existe liberação por família, por papel nem pelo administrador da família. A liberação é conferida em toda chamada; retirada, vale na chamada seguinte. A pausa do assistente da pessoa ou da família (`RN-BKO-USOIA-009`) para também o MCP enquanto durar, sem retirar a liberação nem desconectar os clientes. |
 | `RN-IA-MCP-002` | **Quem pode ser liberado:** adulto ativo com conta. Dependente não pode, nem com conta vinculada. Sair da família, ser removido, ter a conta excluída ou bloqueada encerra o acesso, que não passa para outra família. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/regras-de-negocio/README.md).
@@ -73,6 +73,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C04 Acesso retirado | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/acesso-por-mcp/tests/rf-ia-mcp-001.test.tsx` |
 | C05 Dependente não entra | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/acesso-por-mcp/tests/rf-ia-mcp-001.test.tsx` |
 | C06 Saída da família | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/acesso-por-mcp/tests/rf-ia-mcp-001.test.tsx` |
+| C07 Assistente pausado | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/apps/web-app/modules/acesso-por-mcp/tests/rf-ia-mcp-001.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IA-MCP-001] <título do cenário>`, para `grep -r RF-IA-MCP-001 codigo/` achar todos.
 
@@ -88,14 +89,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-MCP-001` | `38e334ff6687d0cc` |
+| RF | `RF-IA-MCP-001` | `59973714b3318040` |
 | Cenário | `Acesso retirado` | `29ce0624a053ac2e` |
+| Cenário | `Assistente pausado` | `c80a8a8d979f4fac` |
 | Cenário | `Dependente não entra` | `8cc1cb856a5caba9` |
 | Cenário | `Liberar um membro não libera a família` | `b6f2cb176f254275` |
 | Cenário | `Nasce desligado` | `16e9c0e8724963e1` |
 | Cenário | `O administrador da família não libera` | `43bf9839df350e95` |
 | Cenário | `Saída da família` | `f2ab43b38d0ef76b` |
-| RN | `RN-IA-MCP-001` | `4748039664154543` |
+| RN | `RN-IA-MCP-001` | `33a9a732e52028c5` |
 | RN | `RN-IA-MCP-002` | `4b8253c9d7014f89` |
 <!-- gerado:fim -->
 
@@ -110,3 +112,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
+| 2026-12-22 | base alterada | Cenário `Assistente pausado` (novo); RF `RF-IA-MCP-001` (38e334ff→59973714); RN `RN-IA-MCP-001` (47480396→33a9a732) |
