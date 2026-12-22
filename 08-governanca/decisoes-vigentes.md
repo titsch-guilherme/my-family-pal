@@ -12,7 +12,7 @@ atualizado: 2026-12-22
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (253)
+## Decisões de implementação perenes (254)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -269,6 +269,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-943 | Dependente com conta não pode ser liberado para o MCP; só adultos. | ADR-0084 §2; `RF-IA-MCP-001`, `RF-BKO-MCPMEM-001` |
 | DEC-944 | Onde o MCP para membros aparece. | Rodadas r09 do 04 e r07 do 05; telas `ConexaoMcp`, `HistoricoConversas`, `FichaUsuario` e `UsoDoAssistente` |
 | DEC-945 | Aviso de assistente pausado. | RF-IA-CONVERSA-018; rodada r10 do 04; tela `Assistente` |
+| DEC-947 | Páginas de login gerenciadas no pool das famílias. | ADR-0084 (item 4); `03-arquitetura/02-por-componente/mcp-membros`; PQ-424; `auth.loginPages` em `codigo/infra/envs` |
 
 ## Decisões de implementação temporárias abertas (62)
 

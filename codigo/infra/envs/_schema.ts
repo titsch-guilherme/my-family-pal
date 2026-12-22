@@ -34,6 +34,11 @@ export interface EnvConfig {
      * must be out of the SES sandbox before the flag is turned on.
      */
     readonly codeEmail: 'cognito' | 'ses';
+    /**
+     * Login page of the families' pool domain (ADR-0084): only `managed` accepts the metadata document of an MCP
+     * client (CIMD) and writes the requested resource as the token audience. The apps go straight to Google.
+     */
+    readonly loginPages: 'classic' | 'managed';
   };
   readonly api: { readonly corsOrigins: readonly string[] };
   /** Transactional e-mail of the waitlist (ADR-0037 §2): SES domain identity with Easy DKIM and the sender. */
