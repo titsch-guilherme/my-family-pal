@@ -3,7 +3,7 @@ id: ESP-RF-IA-MCP-006
 status: gerado
 rf: RF-IA-MCP-006
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp]
-afeta: [api-agente, app-android, app-ios, web-app]
+afeta: [api-agente, mcp-membros, app-android, app-ios, web-app]
 atualizado: 2026-12-22
 ---
 
@@ -18,6 +18,7 @@ Requisito: [RF-IA-MCP-006](../../../../01-requisitos-funcionais/04-assistente-ia
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
+| `mcp-membros` | [mcp-membros.md](mcp-membros.md) | a fazer | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
 | `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
@@ -29,7 +30,7 @@ Requisito: [RF-IA-MCP-006](../../../../01-requisitos-funcionais/04-assistente-ia
 ## Ordem e paralelismo
 
 1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
-2. **Em paralelo:** `api-agente`, `app-android`, `app-ios`, `web-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
+2. **Em paralelo:** `api-agente`, `mcp-membros`, `app-android`, `app-ios`, `web-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
 
 ## Design
 

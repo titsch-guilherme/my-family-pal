@@ -224,7 +224,7 @@ Contratos do membro (aceite, clientes conectados) a definir depois da aprovaçã
 | RF-IA-MCP-004 | As mesmas ferramentas do assistente, com as permissões da pessoa | mcp-mem, id-fam | — | RNF-MCPMEM-MANUT-001, RNF-MCPMEM-SEG-003 | ADR-0084 | — | NI |
 | RF-IA-MCP-005 | Prévia e confirmação, e ações que ficam só no app | mcp-mem | — | RNF-MCPMEM-SEG-004 | ADR-0084 | — | NI |
 | RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | and, ios, web, agente, mcp-mem | QRY-ListMyAssistantActions | RNF-MCPMEM-OBS-001 | ADR-0084 | — | NI |
-| RF-IA-MCP-007 | Ver e desconectar os clientes conectados | and, ios, web, mcp-mem | QRY-GetMyMcpAccess, CMD-DisconnectMcpClient | RNF-MCPMEM-SEG-001 | ADR-0084 | R1 ConexaoMcp | NI |
+| RF-IA-MCP-007 | Ver e desconectar os clientes conectados | and, ios, web, mcp-mem, id-fam | QRY-GetMyMcpAccess, CMD-DisconnectMcpClient | RNF-MCPMEM-SEG-001 | ADR-0084 | R1 ConexaoMcp | NI |
 | RF-IA-MCP-008 | Erros, limites e conteúdo para o cliente | mcp-mem | — | RNF-MCPMEM-SEG-005, RNF-MCPMEM-CUSTO-001 | ADR-0084 | — | NI |
 
 #### Acompanhamento de treino (`acompanhamento-de-treino`)

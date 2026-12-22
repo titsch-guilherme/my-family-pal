@@ -14,8 +14,8 @@ Servidor MCP para membros liberados um a um: expõe as ferramentas do assistente
 |---|---|
 | Endereço | `https://my-family-pal.com/mcp` (dev: `https://dev.my-family-pal.com/mcp`) |
 | Stack | Node 26.14.0 + Fastify 5.12.8 num Lambda (ADR-0006, ADR-0033), Streamable HTTP, sem estado entre requisições |
-| Estado próprio | Tabela DynamoDB com ids de confirmação (TTL de 5 minutos), clientes conectados e contadores de limite |
-| Estado de outro dono | Liberação e aceite, no `servico-identidade-familia` |
+| Estado próprio | Tabela DynamoDB com ids de confirmação (TTL de 5 minutos) e contadores de limite |
+| Estado de outro dono | Liberação, aceite e clientes conectados, no `servico-identidade-familia`: o app lê e desconecta por `/api`, e retirar a liberação ou o aceite desconecta tudo na mesma gravação. O `mcp-membros` só informa a conexão e o último uso, na conferência de cada chamada (contrato interno a definir com o código do servidor) |
 | Código | `codigo/servicos/mcp-membros` (a criar) |
 | Isolamento | Não é o `api-agente` nem o `mcp-backoffice`; não chama modelo de linguagem; sem acesso direto a tabelas de serviços |
 
@@ -49,7 +49,7 @@ sequenceDiagram
 ## Camadas (hexagonal, como os serviços)
 
 - `domain`: ferramenta, nível de confirmação efetivo, prévia, confirmação, limite.
-- `application`: listar ferramentas por papel, executar (leitura, escrita direta, escrita em duas etapas, só no app), listar e desconectar clientes.
+- `application`: listar ferramentas por papel, executar (leitura, escrita direta, escrita em duas etapas, só no app).
 - `adapters/inbound`: `POST /mcp`, `GET /.well-known/oauth-protected-resource/mcp`, validação do JWT.
 - `adapters/outbound`: consulta de liberação, emissor de token derivado, cliente HTTP de `/api`, DynamoDB, evento de ação.
 - `generated/`: ferramentas geradas dos contratos com `x-assistant.exposed`, com teste de paridade.

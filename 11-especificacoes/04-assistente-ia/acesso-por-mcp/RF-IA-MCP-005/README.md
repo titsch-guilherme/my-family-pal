@@ -3,7 +3,7 @@ id: ESP-RF-IA-MCP-005
 status: gerado
 rf: RF-IA-MCP-005
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp]
-afeta: []
+afeta: [mcp-membros]
 atualizado: 2026-12-22
 ---
 
@@ -17,6 +17,7 @@ Requisito: [RF-IA-MCP-005](../../../../01-requisitos-funcionais/04-assistente-ia
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
+| `mcp-membros` | [mcp-membros.md](mcp-membros.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -24,7 +25,7 @@ Requisito: [RF-IA-MCP-005](../../../../01-requisitos-funcionais/04-assistente-ia
 
 ## Ordem e paralelismo
 
-Sem contrato: os componentes () são independentes entre si.
+Sem contrato: os componentes (`mcp-membros`) são independentes entre si.
 
 ## Design
 

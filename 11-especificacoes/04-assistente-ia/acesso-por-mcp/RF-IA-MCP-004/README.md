@@ -3,7 +3,7 @@ id: ESP-RF-IA-MCP-004
 status: gerado
 rf: RF-IA-MCP-004
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp]
-afeta: [servico-identidade-familia]
+afeta: [servico-identidade-familia, mcp-membros]
 atualizado: 2026-12-22
 ---
 
@@ -18,6 +18,7 @@ Requisito: [RF-IA-MCP-004](../../../../01-requisitos-funcionais/04-assistente-ia
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
+| `mcp-membros` | [mcp-membros.md](mcp-membros.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -25,7 +26,7 @@ Requisito: [RF-IA-MCP-004](../../../../01-requisitos-funcionais/04-assistente-ia
 
 ## Ordem e paralelismo
 
-Sem contrato: os componentes (`servico-identidade-familia`) são independentes entre si.
+Sem contrato: os componentes (`servico-identidade-familia`, `mcp-membros`) são independentes entre si.
 
 ## Design
 

@@ -63,15 +63,16 @@ STATUS_ATIVOS = ("em implementação", "implementada")
 SIGLA_STATUS = {"a fazer": "AF", "em implementação": "EI", "implementada": "OK", "a atualizar": "AT", "obsoleta": "OB"}
 
 ABREV = {"and": "app-android", "ios": "app-ios", "web": "web-app", "admin": "web-admin-app",
-         "land": "landing-page", "agente": "api-agente", "id-fam": "servico-identidade-familia",
+         "land": "landing-page", "agente": "api-agente", "mcp-mem": "mcp-membros", "id-fam": "servico-identidade-familia",
          "ali": "servico-alimentacao", "sau": "servico-saude"}
 SIGLA = {v: k for k, v in ABREV.items()}
 UI = {"app-android", "app-ios", "web-app", "web-admin-app", "landing-page"}
 SERVICOS = {"servico-identidade-familia", "servico-alimentacao", "servico-saude"}
-ORDEM_COMP = ["servico-identidade-familia", "servico-alimentacao", "servico-saude", "api-agente",
+ORDEM_COMP = ["servico-identidade-familia", "servico-alimentacao", "servico-saude", "api-agente", "mcp-membros",
               "app-android", "app-ios", "web-app", "landing-page", "web-admin-app"]
 # Componentes que só recebem specs dos RFs do próprio módulo (decisão do responsável em 2026-12-08)
-MODULO_DEDICADO = {"api-agente": "04-assistente-ia"}
+MODULO_DEDICADO = {"api-agente": "04-assistente-ia", "mcp-membros": "04-assistente-ia"}
+CHAMA_CONTRATOS = ("api-agente", "mcp-membros")  # chamam os contratos dos serviços; não os tratam
 PLATAFORMAS_DS_ALVO = ["app-android", "app-ios", "web-app"]
 USAM_UI_DO_WEB = ("landing-page", "web-admin-app")  # usam o mesmo @mfp/ui do web-app: a spec do componente é a do web-app
 
@@ -168,6 +169,16 @@ PLAT = {
         "verificar": "`pnpm --filter <pacote da api-agente> run \"/^(typecheck|test|lint)$/\"` (a criar com o código)",
         "onde": "CI ci-api-agente · dev (avaliação)",
         "pr": ".github/PULL_REQUEST_TEMPLATE/api-agente.md",
+    },
+    "mcp-membros": {
+        "raiz": "codigo/servicos/mcp-membros",
+        "modulo": "src",
+        "camadas": "src/{{domain,application,adapters/inbound,adapters/outbound,generated}}",
+        "teste": "tests/{arquivo}.test.ts",
+        "niveis": "unidade (liberação, confirmação, limites) e servidor com os serviços simulados (token, erros, paridade das ferramentas geradas)",
+        "verificar": "`pnpm --filter <pacote do mcp-membros> run \"/^(typecheck|test|lint)$/\"` (a criar com o código)",
+        "onde": "CI (a criar com o código) · dev (cliente de IA real, manual)",
+        "pr": ".github/pull_request_template.md",
     },
 }
 
@@ -491,7 +502,7 @@ def prontidao(ctx: dict, r: dict, comp: str) -> tuple[bool, list[tuple[str, bool
         if r["fluxos"]:
             nao_f = [f["nome"] for f in r["fluxos"] if f["etapa"] != "3-aprovado"]
             cks.append(("Fluxos em `3-aprovado`", not nao_f, ", ".join(f["nome"] for f in r["fluxos"]) if not nao_f else "fora: " + ", ".join(nao_f)))
-    usados = [c for c in r["contratos"] if not ((comp in UI or comp == "api-agente") and c.startswith("EVT-"))]
+    usados = [c for c in r["contratos"] if not ((comp in UI or comp in CHAMA_CONTRATOS) and c.startswith("EVT-"))]
     if usados:
         falta = [c for c in usados if not sch.get(c.split("-", 1)[1])]
         cks.append(("Schemas dos contratos em `codigo/contratos`", not falta, f"{len(usados)} publicados" if not falta else "sem schema: " + ", ".join(falta)))
@@ -535,16 +546,18 @@ def nivel_e_teste(comp: str, r: dict, svc_lado: str) -> tuple[str, str]:
         return "unidade + integração", f"codigo/servicos/servicos-cqrs/{comp}/{svc_lado}/tests/{arquivo}.test.ts"
     if comp == "api-agente":
         return "unidade + avaliação", f"codigo/servicos/api-agente/tests/tools/{arquivo}.test.ts"
+    if comp == "mcp-membros":
+        return "unidade + servidor simulado", f"codigo/servicos/mcp-membros/tests/{arquivo}.test.ts"
     return "", ""
 
 
 def papel_contrato(comp: str, c: str) -> str:
-    if comp in UI or comp == "api-agente":
-        quem = "ferramenta chama" if comp == "api-agente" else "envia"
+    if comp in UI or comp in CHAMA_CONTRATOS:
+        quem = "envia" if comp in UI else "ferramenta chama"
         if c.startswith("CMD-"):
             return f"{quem} (`POST`, com `Idempotency-Key` por tentativa)"
         if c.startswith("QRY-"):
-            return "consulta (`GET`); respeita a consistência eventual" if comp != "api-agente" else "ferramenta consulta"
+            return "consulta (`GET`); respeita a consistência eventual" if comp in UI else "ferramenta consulta"
         return "—"
     if c.startswith("CMD-"):
         return "trata no `command-side` (handler + agregado + outbox)"
@@ -576,6 +589,11 @@ def secao_onde(comp: str, r: dict, saida: str, ctx: dict) -> str:
         out.append(f"- **Componente:** `codigo/servicos/api-agente/` ({'código existente' if existe else 'só README: o código nasce com o primeiro RF do assistente'}); rota `/agent`.")
         out.append(f"- **Ferramentas:** uma por linha da tabela abaixo, registradas no {link(CATALOGO_IA, saida, 'catálogo de ferramentas')}. A ferramenta só chama contratos CQRS publicados, com o token do usuário do chat (invariante 4, ADR-0017).")
         out.append(f"- **Arquitetura e ficha:** {link('03-arquitetura/02-por-componente/api-agente/README.md', saida, '03-arquitetura/02-por-componente/api-agente')} · {link('04-componentes/api-agente/README.md', saida, '04-componentes/api-agente')}.")
+    elif comp == "mcp-membros":
+        existe = os.path.isdir(os.path.join(R, "codigo/servicos/mcp-membros/src/domain"))
+        out.append(f"- **Componente:** `codigo/servicos/mcp-membros/` ({'código existente' if existe else 'a criar com o primeiro RF do MCP'}); rota `/mcp`.")
+        out.append(f"- **Ferramentas:** geradas dos contratos com `x-assistant.exposed`, as mesmas do {link(CATALOGO_IA, saida, 'catálogo de ferramentas')}. Cada chamada confere antes a liberação e o aceite, e fala com os serviços só com o token derivado (ADR-0084).")
+        out.append(f"- **Arquitetura e ficha:** {link('03-arquitetura/02-por-componente/mcp-membros/README.md', saida, '03-arquitetura/02-por-componente/mcp-membros')} · {link('04-componentes/mcp-membros/README.md', saida, '04-componentes/mcp-membros')}.")
     return "\n".join(out)
 
 
@@ -584,7 +602,7 @@ def secao_contratos(comp: str, r: dict, saida: str, ctx: dict) -> str:
     cat = ctx["inv"].get("contratos_catalogo", {})
     linhas = []
     for c in r["contratos"]:
-        if (comp in UI or comp == "api-agente") and c.startswith("EVT-"):
+        if (comp in UI or comp in CHAMA_CONTRATOS) and c.startswith("EVT-"):
             continue
         ps = sch.get(c.split("-", 1)[1], [])
         s = ", ".join(link(p, saida, os.path.basename(p)) for p in ps) or "⛔ sem schema"
@@ -594,10 +612,10 @@ def secao_contratos(comp: str, r: dict, saida: str, ctx: dict) -> str:
     if not linhas:
         return f"Sem contrato próprio. Matriz: {extra or '—'}."
     nota = ""
-    if comp in UI or comp == "api-agente":
+    if comp in UI or comp in CHAMA_CONTRATOS:
         nota = ("\n\nImplemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E "
                 "do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de "
-                + ("`@mfp/contracts`." if comp in ("web-app", *USAM_UI_DO_WEB, "api-agente") else "`:core:contracts`." if comp == "app-android" else "`MFPContracts`."))
+                + ("`@mfp/contracts`." if comp in ("web-app", *USAM_UI_DO_WEB, *CHAMA_CONTRATOS) else "`:core:contracts`." if comp == "app-android" else "`MFPContracts`."))
     return "| Contrato | Papel neste componente | Schema | Catálogo |\n|---|---|---|---|\n" + "\n".join(linhas) + nota
 
 
