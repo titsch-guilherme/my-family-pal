@@ -71,6 +71,9 @@
     <string name="assistant_error_permission">Você não tem mais permissão para isso.</string>
     <string name="assistant_limit_title">Limite do mês atingido</string>
     <string name="assistant_limit_body">O assistente volta em %1$s. As telas do app continuam funcionando.</string>
+    <string name="assistant_paused_title">Assistente pausado</string>
+    <string name="assistant_paused_body_until">O assistente volta em %1$s. As telas do app continuam funcionando.</string>
+    <string name="assistant_paused_body">As telas do app continuam funcionando. Dúvidas: support@my-family-pal.com</string>
     <string name="assistant_unavailable_title">Assistente indisponível no momento</string>
     <string name="assistant_unavailable_body">Tente de novo em alguns minutos. As telas do app continuam funcionando.</string>
     <string name="assistant_offline">Sem conexão. O assistente precisa de internet.</string>

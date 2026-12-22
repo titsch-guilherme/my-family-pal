@@ -671,6 +671,60 @@
    "como_chegar": "Aba Assistente, com a conversa gravada `limite` dos dados de exemplo (04-assistente-ia.json): Limite do mês atingido"
   },
   {
+   "id": "assistente-pausado",
+   "tela": "Assistente",
+   "estado": "pausado",
+   "rfs": [
+    "RF-IA-CONVERSA-018"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-018:C01"
+   ],
+   "descricao": "Assistente pausado, com data para voltar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `pausado` dos dados de exemplo (04-assistente-ia.json): Assistente pausado, com data para voltar"
+  },
+  {
+   "id": "assistente-pausado-sem-data",
+   "tela": "Assistente",
+   "estado": "pausado-sem-data",
+   "rfs": [
+    "RF-IA-CONVERSA-018"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-018:C02"
+   ],
+   "descricao": "Assistente pausado, sem data",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `pausado-sem-data` dos dados de exemplo (04-assistente-ia.json): Assistente pausado, sem data"
+  },
+  {
    "id": "assistente-muitos-pedidos",
    "tela": "Assistente",
    "estado": "muitos-pedidos",

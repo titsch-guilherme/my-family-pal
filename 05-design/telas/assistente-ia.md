@@ -40,7 +40,7 @@ Abra `http://localhost:8000/05-design/telas/3-aprovado/assistente-ia/Assistente/
 
 | # | Tela | O que mostra | Estados | Requisitos |
 |---|---|---|---|---|
-| 1 | [Assistente](3-aprovado/assistente-ia/Assistente/README.md) | A conversa: início com sugestões por papel, resposta chegando com "Parar", cartões de resultado, confirmação simples e reforçada, propostas de plano, refeição e receita, escolha por botões, ações do aparelho, erros, limites e aviso de emergência. Desde a r02: cartões de visualização, foto na conversa, ditado por voz, avaliação da resposta, limite de tentativas e o **modo treino** | 94 | RF-IA-CONVERSA-001, -004 a -006, -008 a -017; RF-IA-LIMITES-001, -004, -005, -010, -011, -013, -014, -015; RF-IA-TREINO-001 a -008; RF-IA-PLANOS-001; RF-IA-REGISTRO-001; RF-IA-RECEITA-001; RF-IA-CARDAPIO-001 |
+| 1 | [Assistente](3-aprovado/assistente-ia/Assistente/README.md) | A conversa: início com sugestões por papel, resposta chegando com "Parar", cartões de resultado, confirmação simples e reforçada, propostas de plano, refeição e receita, escolha por botões, ações do aparelho, erros, limites e aviso de emergência. Desde a r02: cartões de visualização, foto na conversa, ditado por voz, avaliação da resposta, limite de tentativas e o **modo treino**. Desde 2026-12-22: assistente pausado pela equipe | 96 | RF-IA-CONVERSA-001, -004 a -006, -008 a -018; RF-IA-LIMITES-001, -004, -005, -010, -011, -013, -014, -015; RF-IA-TREINO-001 a -008; RF-IA-PLANOS-001; RF-IA-REGISTRO-001; RF-IA-RECEITA-001; RF-IA-CARDAPIO-001 |
 | 2 | [HistoricoConversas](3-aprovado/assistente-ia/HistoricoConversas/README.md) | Conversas guardadas, apagar uma ou todas, atalho para as ações do assistente e, para quem foi liberado, para conectar outra IA | 7 | RF-IA-CONVERSA-009; RF-IA-MCP-002 |
 | 3 | [AcoesDoAssistente](3-aprovado/assistente-ia/AcoesDoAssistente/README.md) | O que o assistente fez, tentou ou teve recusado em nome da pessoa (e sobre os dependentes), sem valores de saúde, com o nome do app de IA quando o pedido veio por MCP | 4 | RF-IA-LIMITES-013; RF-IA-MCP-006 |
 | 4 | [ConexaoMcp](3-aprovado/assistente-ia/ConexaoMcp/README.md) | Aviso e aceite, endereço e passos para conectar um app de IA, apps conectados e desconexão | 10 | RF-IA-MCP-002, -003, -007 |
@@ -141,6 +141,6 @@ Escolhas do desenho de 2026-12-22 que os requisitos não fixam, aprovadas na rod
 
 ## Pacote de implementação
 
-- Auditoria do protótipo: `node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditar-prototipo.cjs 04-assistente-ia` (115 estados em 4 tamanhos; zero texto fora do catálogo).
+- Auditoria do protótipo: `node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditar-prototipo.cjs 04-assistente-ia` (117 estados em 4 tamanhos; zero texto fora do catálogo).
 - Matriz cenário → estado → captura: [`roteiro-de-captura.json`](../../06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json).
 - Prontidão: `python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pronto 04-assistente-ia`.

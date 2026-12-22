@@ -15,4 +15,5 @@ status: ativo
 - `ListMyAssistantActions` ganhou o campo opcional `client` (nome do app de IA). O `navigation_map.py` passou a aceitar tela em `2-em-revisao`.
 - Aprovação das telas: Guilherme, 2026-12-22 20:55 UTC ("ambos as revisoes aprovadas"), r09 do 04 (14 itens) e r07 do 05 (8 itens); os lugares e o nome viraram a DEC-944. Depois, só correção mecânica (DIV-361): a entrada também aparece sem conversas guardadas.
 - Portão `pronto` do 04: tudo do MCP passa (DIV-362: "Rafa" nos dados de exemplo e RF-IA-MCP-001 na tela). Continua não pronto só por `RF-IA-CONVERSA-018` (assistente pausado, da r07), que nunca teve estado desenhado no `Assistente`.
+- Assistente pausado desenhado (`pausado` e `pausado-sem-data`), com os textos do requisito aprovado e `paused`/`pausedUntil` em `QRY-GetAssistantStart`. Rodada r10 do 04, com 3 itens (tela, textos e dados de exemplo), à espera do Guilherme.
 - Falta: contratos e schemas do acesso, prova de conceito do login (PQ-424) e validação jurídica (PQ-421). O desenho draw.io do contexto não ganhou o componente.

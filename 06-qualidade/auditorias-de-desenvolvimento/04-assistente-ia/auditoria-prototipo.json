@@ -1,7 +1,7 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "9fec3531d",
-  "gerado_em": "2026-12-22T20:57:20",
+  "sha": "c811985e6",
+  "gerado_em": "2026-12-22T21:02:23",
   "tamanhos": [
     "compact",
     "medium",
@@ -33,7 +33,7 @@
     "Assistente": {
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html",
       "etapa": "3-aprovado",
-      "hash": "f26b65382459d97c",
+      "hash": "a97dea23450c8b55",
       "estados": [
         "inicio",
         "inicio-membro",
@@ -59,6 +59,8 @@
         "nao-enviada",
         "sem-conexao",
         "limite",
+        "pausado",
+        "pausado-sem-data",
         "muitos-pedidos",
         "indisponivel",
         "longa",
@@ -130,12 +132,12 @@
         "treino-recolhido-saida",
         "treino-dependente"
       ],
-      "renderizacoes": 376,
+      "renderizacoes": 384,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 496,
+        "catalogo": 499,
         "dado": 12,
         "fora": 0
       },
@@ -195,8 +197,8 @@
   },
   "resumo": {
     "telas": 4,
-    "estados": 115,
-    "renderizacoes": 460,
+    "estados": 117,
+    "renderizacoes": 468,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -207,7 +209,7 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 618,
+      "catalogo": 621,
       "dado": 13,
       "fora": 0
     }

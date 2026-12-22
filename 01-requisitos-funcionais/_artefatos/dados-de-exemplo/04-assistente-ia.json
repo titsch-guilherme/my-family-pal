@@ -70,6 +70,31 @@
     }
    },
    {
+    "caso": "pausado",
+    "result": {
+     "availability": "paused",
+     "actingAs": {
+      "memberId": "guilherme",
+      "displayName": "Guilherme"
+     },
+     "suggestions": [],
+     "photoInput": true,
+     "pausedUntil": "2026-12-20"
+    }
+   },
+   {
+    "caso": "pausado-sem-data",
+    "result": {
+     "availability": "paused",
+     "actingAs": {
+      "memberId": "guilherme",
+      "displayName": "Guilherme"
+     },
+     "suggestions": [],
+     "photoInput": true
+    }
+   },
+   {
     "caso": "indisponivel",
     "result": {
      "availability": "unavailable",

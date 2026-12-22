@@ -755,6 +755,8 @@ ASSISTENTE = [
     ("nao-enviada", "Mensagem não enviada (RF-IA-CONVERSA-013)", "nao-enviada", "admin", {"faixa": "offline"}),
     ("sem-conexao", "Sem conexão (RF-IA-CONVERSA-013)", "sem-conexao", "admin", {"faixa": "offline", "modo": "bloqueado"}),
     ("limite", "Limite do mês atingido (RF-IA-CONVERSA-012)", None, "limite", {"faixa": "limite", "modo": "bloqueado"}),
+    ("pausado", "Assistente pausado, com data para voltar (RF-IA-CONVERSA-018)", None, "pausado", {"faixa": "pausado", "modo": "bloqueado"}),
+    ("pausado-sem-data", "Assistente pausado, sem data (RF-IA-CONVERSA-018)", None, "pausado-sem-data", {"faixa": "pausado", "modo": "bloqueado"}),
     ("muitos-pedidos", "Muitos pedidos em pouco tempo (RF-IA-CONVERSA-012)", "muitos-pedidos", "admin", {}),
     ("indisponivel", "Assistente indisponível (RF-IA-CONVERSA-012)", "indisponivel", "admin", {}),
     ("longa", "Mensagem longa demais (RF-IA-CONVERSA-012)", None, "admin", {"modo": "longa", "rascunho": "longa"}),
@@ -839,6 +841,10 @@ def tela_assistente() -> str:
             partes.append(faixa("warning", "offline", "", t("assistant.offline")))
         if x.get("faixa") == "limite":
             partes.append(faixa("info", "info", t("assistant.limit.title"), t("assistant.limit.body", date="1º de janeiro")))
+        if x.get("faixa") == "pausado":
+            ate = inicio.get("pausedUntil")
+            corpo = t("assistant.paused.bodyUntil", date=f"{ate[8:10]}/{ate[5:7]}") if ate else t("assistant.paused.body")
+            partes.append(faixa("info", "info", t("assistant.paused.title"), corpo))
         if x.get("faixa") == "microfone":
             partes.append(faixa("warning", "mic", "", t("assistant.voice.denied"))
                           + f'<div class="sx-card-actions"><button class="mfp-button mfp-button--outline mfp-button--sm" type="button">{t("assistant.voice.openSettings")}</button></div>')

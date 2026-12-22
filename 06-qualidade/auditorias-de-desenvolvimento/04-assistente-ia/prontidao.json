@@ -1,30 +1,35 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "5091c6f77",
-  "data": "2026-12-22T16:00:21",
+  "sha": "c811985e6",
+  "data": "2026-12-22T16:01:58",
   "pronto": false,
-  "bloqueios": 2,
+  "bloqueios": 4,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
       "bloqueios": [
-        "1 RF(s) não prontos: RF-IA-CONVERSA-018"
+        "35 RF(s) não prontos: RF-IA-TREINO-001, RF-IA-TREINO-002, RF-IA-TREINO-003, RF-IA-TREINO-004, RF-IA-TREINO-005, RF-IA-TREINO-006, RF-IA-TREINO-007, RF-IA-TREINO-008…",
+        "3 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-TEXTOS, ART-DADOS-EXEMPLO, assistente-ia/Assistente"
       ],
       "avisos": [],
-      "resumo": "58 de 59 RFs prontos"
+      "resumo": "24 de 59 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [],
+      "bloqueios": [
+        "a auditoria do protótipo é anterior ao protótipo atual de: Assistente (rode de novo)"
+      ],
       "avisos": [],
       "resumo": "460 renderizações em 4 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
-      "bloqueios": [],
+      "bloqueios": [
+        "a consistência dos protótipos é anterior ao protótipo atual de: Assistente (rode de novo)"
+      ],
       "avisos": [],
       "resumo": "460 células em 4 telas"
     },
@@ -45,9 +50,7 @@
     {
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
-      "bloqueios": [
-        "RF-IA-CONVERSA-018: a história cita a tela `Assistente`, mas o README da tela não lista o RF em \"Requisitos\""
-      ],
+      "bloqueios": [],
       "avisos": [
         "RF-IA-MCP-001: cita regras ou requisitos de BKO (telas: ConexaoMcp); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-IA-TREINO-003: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
@@ -56,7 +59,7 @@
         "RF-IA-TREINO-006: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-IA-TREINO-007: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "232 de 232 cenários ligados a um estado (29 deles são comportamento do modelo, observado em uso por telemetria)"
+      "resumo": "237 de 237 cenários ligados a um estado (30 deles são comportamento do modelo, observado em uso por telemetria)"
     },
     {
       "chave": "dados",

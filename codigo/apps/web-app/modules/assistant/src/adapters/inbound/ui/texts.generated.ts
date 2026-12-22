@@ -97,6 +97,11 @@ export const PT_BR = {
       title: 'Limite do mês atingido',
       body: (date: string) => `O assistente volta em ${date}. As telas do app continuam funcionando.`,
     },
+    paused: {
+      title: 'Assistente pausado',
+      bodyUntil: (date: string) => `O assistente volta em ${date}. As telas do app continuam funcionando.`,
+      body: 'As telas do app continuam funcionando. Dúvidas: support@my-family-pal.com',
+    },
     unavailable: {
       title: 'Assistente indisponível no momento',
       body: 'Tente de novo em alguns minutos. As telas do app continuam funcionando.',
@@ -422,6 +427,11 @@ export const EN_US: Texts = {
     limit: {
       title: 'Monthly limit reached',
       body: (date: string) => `The assistant is back on ${date}. The rest of the app keeps working.`,
+    },
+    paused: {
+      title: 'Assistant paused',
+      bodyUntil: (date: string) => `The assistant is back on ${date}. The rest of the app keeps working.`,
+      body: 'The rest of the app keeps working. Questions: support@my-family-pal.com',
     },
     unavailable: {
       title: 'Assistant unavailable right now',

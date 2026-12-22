@@ -345,6 +345,14 @@
     "C02"
    ],
    "motivo": "A linha é a mesma do estado `mcp` de AcoesDoAssistente, com o nome de quem pediu, que o estado `lista` já mostra. Provado por teste de interface e do api-agente."
+  },
+  {
+   "rf": "RF-IA-CONVERSA-018",
+   "criterios": [
+    "C03",
+    "C05"
+   ],
+   "motivo": "Quem não está pausado, ou deixou de estar, vê a tela de sempre (estado `inicio`). Provado por teste do api-agente e, no C05, também de interface."
   }
  ],
  "estados_sem_captura": [],

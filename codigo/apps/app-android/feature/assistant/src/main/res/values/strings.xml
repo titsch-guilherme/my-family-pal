@@ -71,6 +71,9 @@
     <string name="assistant_error_permission">You no longer have permission to do this.</string>
     <string name="assistant_limit_title">Monthly limit reached</string>
     <string name="assistant_limit_body">The assistant is back on %1$s. The rest of the app keeps working.</string>
+    <string name="assistant_paused_title">Assistant paused</string>
+    <string name="assistant_paused_body_until">The assistant is back on %1$s. The rest of the app keeps working.</string>
+    <string name="assistant_paused_body">The rest of the app keeps working. Questions: support@my-family-pal.com</string>
     <string name="assistant_unavailable_title">Assistant unavailable right now</string>
     <string name="assistant_unavailable_body">Try again in a few minutes. The rest of the app keeps working.</string>
     <string name="assistant_offline">No connection. The assistant needs the internet.</string>

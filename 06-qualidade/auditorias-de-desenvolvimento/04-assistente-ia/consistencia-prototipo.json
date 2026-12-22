@@ -1,8 +1,8 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "5091c6f77",
+  "sha": "c811985e6",
   "base": "21bb0fee1564b542440178cf211da673d8359009",
-  "gerado_em": "2026-12-22T15:59:41",
+  "gerado_em": "2026-12-22T16:05:28",
   "telas": {
     "AcoesDoAssistente": {
       "hash": "7a5e94a36e5bbb96",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Assistente": {
-      "hash": "f26b65382459d97c",
+      "hash": "a97dea23450c8b55",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -146,7 +146,7 @@
   "aceitos": [],
   "resumo": {
     "telas": 4,
-    "celulas": 460,
+    "celulas": 468,
     "telas_mudadas": 0,
     "bloqueios": 0,
     "conferir": 0,

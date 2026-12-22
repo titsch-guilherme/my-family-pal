@@ -1,6 +1,6 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-22T16:00:15",
+  "atualizado": "2026-12-22T16:05:34",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -4042,6 +4042,12 @@
         "em": "2026-12-22T15:56:14",
         "confirmado_por": "Guilherme, thread \"Liberar MCP do assistente para membros\", 2026-12-22 20:55 UTC (ambos as revisoes aprovadas)"
       }
+    },
+    {
+      "rodada": "2026-12-22-r10",
+      "gerada_em": "2026-12-22T16:05:34",
+      "itens": 217,
+      "registrada_em": null
     }
   ],
   "auditorias": [

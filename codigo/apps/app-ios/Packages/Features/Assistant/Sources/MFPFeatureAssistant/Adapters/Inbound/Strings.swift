@@ -76,6 +76,9 @@ enum T {
     static var assistantErrorPermission: String { pick("Você não tem mais permissão para isso.", "You no longer have permission to do this.") }
     static var assistantLimitTitle: String { pick("Limite do mês atingido", "Monthly limit reached") }
     static func assistantLimitBody(_ date: String) -> String { pick("O assistente volta em \(date). As telas do app continuam funcionando.", "The assistant is back on \(date). The rest of the app keeps working.") }
+    static var assistantPausedTitle: String { pick("Assistente pausado", "Assistant paused") }
+    static func assistantPausedBodyUntil(_ date: String) -> String { pick("O assistente volta em \(date). As telas do app continuam funcionando.", "The assistant is back on \(date). The rest of the app keeps working.") }
+    static var assistantPausedBody: String { pick("As telas do app continuam funcionando. Dúvidas: support@my-family-pal.com", "The rest of the app keeps working. Questions: support@my-family-pal.com") }
     static var assistantUnavailableTitle: String { pick("Assistente indisponível no momento", "Assistant unavailable right now") }
     static var assistantUnavailableBody: String { pick("Tente de novo em alguns minutos. As telas do app continuam funcionando.", "Try again in a few minutes. The rest of the app keeps working.") }
     static var assistantOffline: String { pick("Sem conexão. O assistente precisa de internet.", "No connection. The assistant needs the internet.") }
