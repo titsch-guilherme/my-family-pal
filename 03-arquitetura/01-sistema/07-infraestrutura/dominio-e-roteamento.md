@@ -37,7 +37,7 @@ Nenhum host novo é criado por ambiente: adicionar `test` gera automaticamente `
 | Web-app | `https://my-family-pal.com/app/` | `https://dev.my-family-pal.com/app/` |
 | API CQRS | `https://my-family-pal.com/api/...` | `https://dev.my-family-pal.com/api/...` |
 | Assistente | `https://my-family-pal.com/agent/...` | `https://dev.my-family-pal.com/agent/...` |
-| MCP para membros (proposto, ADR-0084) | `https://my-family-pal.com/mcp` | `https://dev.my-family-pal.com/mcp` |
+| MCP para membros (ADR-0084) | `https://my-family-pal.com/mcp` | `https://dev.my-family-pal.com/mcp` |
 | Convite | `https://my-family-pal.com/invite/{token}` | `https://dev.my-family-pal.com/invite/{token}` |
 | App Links / Universal Links | `https://my-family-pal.com/.well-known/assetlinks.json` e `/.well-known/apple-app-site-association` | idem em `dev.` (apontando para as variantes dev dos apps) |
 | Backoffice | `https://admin.my-family-pal.com/` | `https://admin.dev.my-family-pal.com/` |
@@ -60,7 +60,7 @@ Uma distribuição CloudFront por ambiente. Os comportamentos foram reduzidos a 
 
 **Por que `/api` e `/agent` usam tipos diferentes de API Gateway.** `/api/*` aponta para um **API Gateway HTTP API** ([ADR-0006](../02-decisoes-adr/0006-compute-servicos-cqrs-lambda.md)): requisição/resposta curtas (timeout de integração de 30 s), autorizador JWT nativo e menor custo por milhão de chamadas. `/agent/*` aponta para o **AgentCore Runtime** (alvo do [ADR-0007](../02-decisoes-adr/0007-compute-api-agente.md)); no **plano B** do mesmo ADR, a origem passa a ser uma Lambda atrás de **API Gateway REST API** com *response streaming* (modo `STREAM`, até 15 min por requisição), porque o HTTP API não faz streaming de resposta e a Lambda Function URL com OAC exige `x-amz-content-sha256` do cliente em `POST` (seção 6). Assim cada path usa o tipo de API que atende o seu padrão de tráfego, sem mudar o mapa de URLs.
 
-Prefixos reservados no domínio principal: `/app`, `/api`, `/agent`, `/mcp` (proposto, ADR-0084), `/invite`, `/.well-known`. A landing não pode criar páginas com esses prefixos.
+Prefixos reservados no domínio principal: `/app`, `/api`, `/agent`, `/mcp` (ADR-0084), `/invite`, `/.well-known`. A landing não pode criar páginas com esses prefixos.
 
 ### Convites (`/invite/{token}`)
 

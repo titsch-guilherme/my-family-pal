@@ -3,10 +3,10 @@
   "titulo": "04-assistente-ia",
   "sigla": "IA",
   "data": "2026-12-22",
-  "gerado_em": "2026-12-22T09:07:04",
+  "gerado_em": "2026-12-22T13:54:44",
   "total_rf": 59,
-  "prontos": 50,
-  "percentual": 84.7,
+  "prontos": 53,
+  "percentual": 89.8,
   "rfs": [
     {
       "id": "RF-IA-MCP-001",
@@ -24,8 +24,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -45,8 +45,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 6, Mockado 5"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-22-r08; cenários por camada: Unitário 6, Mockado 5"
         },
         {
           "grupo": "Requisito",
@@ -73,8 +73,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0084 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0084"
         },
         {
           "grupo": "Arquitetura",
@@ -133,7 +133,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -153,8 +153,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -174,8 +174,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 2, Mockado 7, Screenshot 1, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-22-r08; cenários por camada: Unitário 2, Mockado 7, Screenshot 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -202,8 +202,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0084 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0084"
         },
         {
           "grupo": "Arquitetura",
@@ -262,7 +262,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -282,8 +282,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -303,8 +303,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 5, Screenshot 1, E2E 2"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-22-r08; cenários por camada: Unitário 4, Mockado 5, Screenshot 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -331,8 +331,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0084 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0084"
         },
         {
           "grupo": "Arquitetura",
@@ -391,7 +391,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -411,8 +411,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -432,8 +432,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 6"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-22-r08; cenários por camada: Unitário 5, Mockado 6"
         },
         {
           "grupo": "Requisito",
@@ -460,8 +460,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0084 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0084"
         },
         {
           "grupo": "Arquitetura",
@@ -520,9 +520,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 3,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IA-MCP-005",
@@ -540,8 +540,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -561,8 +561,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 6"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-22-r08; cenários por camada: Unitário 5, Mockado 6"
         },
         {
           "grupo": "Requisito",
@@ -589,8 +589,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0084 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0084"
         },
         {
           "grupo": "Arquitetura",
@@ -649,9 +649,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 3,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IA-MCP-006",
@@ -669,8 +669,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -690,8 +690,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 4, Screenshot 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-22-r08; cenários por camada: Unitário 4, Mockado 4, Screenshot 1"
         },
         {
           "grupo": "Requisito",
@@ -718,8 +718,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0084 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0084"
         },
         {
           "grupo": "Arquitetura",
@@ -778,7 +778,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -798,8 +798,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -819,8 +819,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 1, Mockado 4, Screenshot 4, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-22-r08; cenários por camada: Unitário 1, Mockado 4, Screenshot 4, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -847,8 +847,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0084 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0084"
         },
         {
           "grupo": "Arquitetura",
@@ -907,7 +907,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 1,
       "avisos": 1,
       "pronto": false
     },
@@ -927,8 +927,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -948,8 +948,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 4, Mockado 5"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-22-r08; cenários por camada: Unitário 4, Mockado 5"
         },
         {
           "grupo": "Requisito",
@@ -976,8 +976,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0084 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0084"
         },
         {
           "grupo": "Arquitetura",
@@ -1036,9 +1036,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 3,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IA-TREINO-001",
@@ -7622,69 +7622,6 @@
   ],
   "bloqueios": [
     {
-      "chave": "RFCAP:acesso-por-mcp",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade acesso-por-mcp",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-IA-MCP-001",
-        "RF-IA-MCP-002",
-        "RF-IA-MCP-003",
-        "RF-IA-MCP-004",
-        "RF-IA-MCP-005",
-        "RF-IA-MCP-006",
-        "RF-IA-MCP-007",
-        "RF-IA-MCP-008"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "MCP-001 `proposto`",
-        "MCP-002 `proposto`",
-        "MCP-003 `proposto`",
-        "MCP-004 `proposto`",
-        "MCP-005 `proposto`",
-        "MCP-006 `proposto`",
-        "MCP-007 `proposto`",
-        "MCP-008 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:acesso-por-mcp",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade acesso-por-mcp",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-IA-MCP-001",
-        "RF-IA-MCP-002",
-        "RF-IA-MCP-003",
-        "RF-IA-MCP-004",
-        "RF-IA-MCP-005",
-        "RF-IA-MCP-006",
-        "RF-IA-MCP-007",
-        "RF-IA-MCP-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "ADR:ADR-0084",
-      "tipo": "ADR",
-      "rotulo": "ADR-0084 — Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado",
-      "situacao": "proposto",
-      "rfs": [
-        "RF-IA-MCP-001",
-        "RF-IA-MCP-002",
-        "RF-IA-MCP-003",
-        "RF-IA-MCP-004",
-        "RF-IA-MCP-005",
-        "RF-IA-MCP-006",
-        "RF-IA-MCP-007",
-        "RF-IA-MCP-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "TELA-AUSENTE:acesso-por-mcp",
       "tipo": "TELA",
       "rotulo": "Telas da capacidade acesso-por-mcp (não desenhadas)",
@@ -7706,36 +7643,6 @@
       ]
     },
     {
-      "chave": "PQ:IA-P-30",
-      "tipo": "PQ",
-      "rotulo": "IA-P-30 — O envio de dados de saúde e de dependentes a um cliente de terceiros precisa de validação ",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-IA-MCP-003"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:IA-P-31",
-      "tipo": "PQ",
-      "rotulo": "IA-P-31 — Pausar o assistente de uma pessoa ou família também para o MCP dela? (PQ-422)",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-IA-MCP-001"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:IA-P-32",
-      "tipo": "PQ",
-      "rotulo": "IA-P-32 — Muitas alterações seguidas sem confirmação pedem prévia, como o lote do assistente (`RF-IA",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-IA-MCP-005"
-      ],
-      "ausente": false
-    },
-    {
       "chave": "TELA-AUSENTE:conversacao",
       "tipo": "TELA",
       "rotulo": "Telas da capacidade conversacao (não desenhadas)",
@@ -7752,54 +7659,51 @@
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 1
+      "rev_aprovado": 1
     },
     "PQ": {
       "total": 32,
-      "aprovado": 29,
-      "em_revisao": 3,
+      "aprovado": 32,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 16
+      "rev_aprovado": 19
     },
     "RF": {
       "total": 59,
-      "aprovado": 51,
-      "em_revisao": 8,
+      "aprovado": 59,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 51
+      "rev_aprovado": 59
     },
     "CAP": {
       "total": 9,
-      "aprovado": 7,
-      "em_revisao": 2,
+      "aprovado": 9,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 7,
-      "invalidado": 1
+      "rev_aprovado": 9
     },
     "ART": {
       "total": 3,
-      "aprovado": 2,
-      "em_revisao": 1,
+      "aprovado": 3,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 2,
-      "invalidado": 1
+      "rev_aprovado": 3
     },
     "CT": {
       "total": 59,
-      "aprovado": 51,
-      "em_revisao": 8,
+      "aprovado": 59,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 51
+      "rev_aprovado": 59
     },
     "TELA": {
       "total": 3,
@@ -7819,36 +7723,17 @@
     },
     "ADR": {
       "total": 25,
-      "aprovado": 24,
-      "em_revisao": 1,
+      "aprovado": 25,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 21
+      "rev_aprovado": 22
     }
   },
   "falhas_por_check": {
-    "Requisito aprovado": 8,
-    "Casos de teste com camada": 8,
-    "ADRs aprovados": 8,
     "Tela desenhada": 6
   },
-  "pqs_abertas": [
-    {
-      "id": "IA-P-30",
-      "titulo": "O envio de dados de saúde e de dependentes a um cliente de terceiros precisa de validação jurídica antes de liberar alguém? (PQ-421)",
-      "sugestao": "Sim, antes de liberar qualquer pessoa de fora da equipe em `prod`, junto com a PQ-050. Em `dev`, liberar só a equipe não espera"
-    },
-    {
-      "id": "IA-P-31",
-      "titulo": "Pausar o assistente de uma pessoa ou família também para o MCP dela? (PQ-422)",
-      "sugestao": "Sim: a pausa serve para conter abuso e incidente, e o MCP seria uma saída. Retirar só o MCP continua possível"
-    },
-    {
-      "id": "IA-P-32",
-      "titulo": "Muitas alterações seguidas sem confirmação pedem prévia, como o lote do assistente (`RF-IA-LIMITES-011`)? (PQ-423)",
-      "sugestao": "Sim: a partir da 6ª alteração em 5 minutos, a ferramenta de confirmação \"nenhuma\" passa a exigir prévia"
-    }
-  ],
+  "pqs_abertas": [],
   "adiadas": [
     {
       "id": "ADI-005",
@@ -7861,7 +7746,7 @@
       "id": "ADI-007",
       "item": "Revisão do módulo 05: backoffice (RFs)",
       "falta": "Aprovar os RFs (catálogo base, usuários e famílias, monitoramento do assistente, dashboard de custos da PQ-038); perguntas BKO-P-* abertas",
-      "estado": "aprovado (2026-12-13): módulo v1 reescrito (57 RFs em 8 capacidades, inclusive o teto do assistente configurável) e aprovado inteiro na rodada r01, com ADR-0060 a ADR-0062 (`10-revisoes-de-requisitos/05-backoffice`)",
+      "estado": "aprovado (2026-12-13): módulo v1 reescrito (57 RFs em 8 capacidades, inclusive o teto do assistente configurável) e aprovado inteiro na rodada r01, com ADR-0060 a ADR-0062 (`10-revisoes-de-requisitos/05-backoffice`); 2026-12-22, revisão r06: 3 RFs de acesso ao MCP de membros aprovados",
       "retomar": "`IMPL:web-admin-app`"
     },
     {
@@ -7897,15 +7782,6 @@
   "revisao_adiada": false,
   "alterados_desde_decisao": [
     {
-      "chave": "MOD:04-assistente-ia",
-      "tipo": "MOD",
-      "id": "MOD-IA",
-      "titulo": "04-assistente-ia",
-      "decisao": "aprovado",
-      "rodada": "2026-12-14-r05",
-      "invalida_aprovacao": true
-    },
-    {
       "chave": "PQ:IA-P-08",
       "tipo": "PQ",
       "id": "IA-P-08",
@@ -7913,28 +7789,11 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-12-r01",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "CAP:catalogo-de-ferramentas",
-      "tipo": "CAP",
-      "id": "CAP-IA-FERRAMENTAS",
-      "titulo": "catalogo-de-ferramentas",
-      "decisao": "aprovado",
-      "rodada": "2026-12-14-r06",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ART:catalogo-de-textos",
-      "tipo": "ART",
-      "id": "ART-TEXTOS",
-      "titulo": "Catálogo de textos dos apps",
-      "decisao": "aprovado",
-      "rodada": "2026-12-19-r28",
-      "invalida_aprovacao": true
     }
   ],
   "telas_a_atualizar": [],
   "resolvidos": {
+    "MOD:04-assistente-ia": "aprovado na rodada 2026-12-22-r08",
     "PQ:IA-P-01": "decidida (registrada no módulo)",
     "PQ:IA-P-02": "decidida (registrada no módulo)",
     "PQ:IA-P-03": "decidida (registrada no módulo)",
@@ -7964,6 +7823,18 @@
     "PQ:IA-P-27": "decidida (registrada no módulo)",
     "PQ:IA-P-28": "decidida (registrada no módulo)",
     "PQ:IA-P-29": "decidida (registrada no módulo)",
+    "PQ:IA-P-30": "decidida (registrada no módulo)",
+    "PQ:IA-P-31": "decidida (registrada no módulo)",
+    "PQ:IA-P-32": "decidida (registrada no módulo)",
+    "RF:RF-IA-MCP-001": "aprovado na rodada 2026-12-22-r08",
+    "RF:RF-IA-MCP-002": "aprovado na rodada 2026-12-22-r08",
+    "RF:RF-IA-MCP-003": "aprovado na rodada 2026-12-22-r08",
+    "RF:RF-IA-MCP-004": "aprovado na rodada 2026-12-22-r08",
+    "RF:RF-IA-MCP-005": "aprovado na rodada 2026-12-22-r08",
+    "RF:RF-IA-MCP-006": "aprovado na rodada 2026-12-22-r08",
+    "RF:RF-IA-MCP-007": "aprovado na rodada 2026-12-22-r08",
+    "RF:RF-IA-MCP-008": "aprovado na rodada 2026-12-22-r08",
+    "CAP:acesso-por-mcp": "aprovado na rodada 2026-12-22-r08",
     "RF:RF-IA-TREINO-001": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-TREINO-002": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-TREINO-003": "aprovado na rodada 2026-12-13-r02",
@@ -7981,6 +7852,7 @@
     "RF:RF-IA-FERRAMENTAS-004": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-FERRAMENTAS-005": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-FERRAMENTAS-006": "aprovado na rodada 2026-12-13-r02",
+    "CAP:catalogo-de-ferramentas": "aprovado na rodada 2026-12-22-r08",
     "RF:RF-IA-LIMITES-001": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-LIMITES-002": "aprovado na rodada 2026-12-13-r02",
     "RF:RF-IA-LIMITES-003": "aprovado na rodada 2026-12-13-r02",
@@ -8023,7 +7895,16 @@
     "RF:RF-IA-REGISTRO-001": "aprovado na rodada 2026-12-13-r02",
     "CAP:registro-alimentar": "aprovado na rodada 2026-12-13-r02",
     "ART:catalogo-de-exercicios": "aprovado na rodada 2026-12-18-r27 de 03-saude-e-exercicios",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-22-r08",
     "ART:dados-de-exemplo": "aprovado na rodada 2026-12-19-r16 de 00-compartilhado",
+    "CT:RF-IA-MCP-001": "aprovado na rodada 2026-12-22-r08",
+    "CT:RF-IA-MCP-002": "aprovado na rodada 2026-12-22-r08",
+    "CT:RF-IA-MCP-003": "aprovado na rodada 2026-12-22-r08",
+    "CT:RF-IA-MCP-004": "aprovado na rodada 2026-12-22-r08",
+    "CT:RF-IA-MCP-005": "aprovado na rodada 2026-12-22-r08",
+    "CT:RF-IA-MCP-006": "aprovado na rodada 2026-12-22-r08",
+    "CT:RF-IA-MCP-007": "aprovado na rodada 2026-12-22-r08",
+    "CT:RF-IA-MCP-008": "aprovado na rodada 2026-12-22-r08",
     "CT:RF-IA-TREINO-001": "aprovado na rodada 2026-12-13-r04",
     "CT:RF-IA-TREINO-002": "aprovado na rodada 2026-12-13-r04",
     "CT:RF-IA-TREINO-003": "aprovado na rodada 2026-12-13-r04",
@@ -8123,6 +8004,7 @@
     "ADR:ADR-0063": "aprovado na rodada 2026-12-13-r02",
     "ADR:ADR-0064": "aprovado na rodada 2026-12-13-r02",
     "ADR:ADR-0065": "aprovado na rodada 2026-12-13-r02",
-    "ADR:ADR-0072": "aprovado na rodada 2026-12-14-r07"
+    "ADR:ADR-0072": "aprovado na rodada 2026-12-14-r07",
+    "ADR:ADR-0084": "aprovado na rodada 2026-12-22-r08"
   }
 }

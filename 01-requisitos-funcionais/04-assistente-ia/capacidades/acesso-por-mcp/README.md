@@ -1,6 +1,6 @@
 ---
 id: CAP-IA-MCP
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 98-prompt/2026-12-22-001-mcp-para-membros.md, DEC-940, DEC-941, DEC-942, DEC-943]
 afeta: [mcp-membros, servico-identidade-familia, api-agente, app-android, app-ios, web-app]
 atualizado: 2026-12-22
@@ -24,14 +24,14 @@ Membro adulto liberado; cliente de IA conectado; operador (só para liberar e re
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IA-MCP-001 | Só o membro liberado usa o MCP | pedido (2026-12-22); DEC-940, DEC-943 | proposto |
-| RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | pedido (2026-12-22); derivado | proposto |
-| RF-IA-MCP-003 | Aviso e aceite antes de conectar | derivado (dados de saúde e de dependentes); RNF-PRIV-002 | proposto |
-| RF-IA-MCP-004 | As mesmas ferramentas do assistente, com as permissões da pessoa | DEC-941 | proposto |
-| RF-IA-MCP-005 | Prévia e confirmação, e ações que ficam só no app | DEC-942 | proposto |
-| RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | derivado; RF-IA-LIMITES-013 | proposto |
-| RF-IA-MCP-007 | Ver e desconectar os clientes conectados | derivado | proposto |
-| RF-IA-MCP-008 | Erros, limites e conteúdo para o cliente | derivado | proposto |
+| RF-IA-MCP-001 | Só o membro liberado usa o MCP | pedido (2026-12-22); DEC-940, DEC-943 | aprovado |
+| RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | pedido (2026-12-22); derivado | aprovado |
+| RF-IA-MCP-003 | Aviso e aceite antes de conectar | derivado (dados de saúde e de dependentes); RNF-PRIV-002 | aprovado |
+| RF-IA-MCP-004 | As mesmas ferramentas do assistente, com as permissões da pessoa | DEC-941 | aprovado |
+| RF-IA-MCP-005 | Prévia e confirmação, e ações que ficam só no app | DEC-942 | aprovado |
+| RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | derivado; RF-IA-LIMITES-013 | aprovado |
+| RF-IA-MCP-007 | Ver e desconectar os clientes conectados | derivado | aprovado |
+| RF-IA-MCP-008 | Erros, limites e conteúdo para o cliente | derivado | aprovado |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).
 

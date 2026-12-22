@@ -19,7 +19,7 @@ Servidor MCP para membros liberados um a um: as ferramentas do assistente, usada
 | Módulos | ferramentas geradas dos contratos com `x-assistant.exposed` |
 | URL | `https://my-family-pal.com/mcp` (dev: `https://dev.my-family-pal.com/mcp`) |
 | Dono | A definir |
-| Status | rascunho, proposto em 2026-12-22; sem código |
+| Status | ADR-0084 aprovado em 2026-12-22; sem código |
 
 ## Requisitos de origem
 

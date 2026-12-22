@@ -11,3 +11,13 @@ Quero mudar uma decisão no módulo de assistente, eu tinha decidido que o MCP s
 Resposta às quatro recomendações da thread (quem libera, o que o membro pode fazer, como confirmar e se dependente pode ser liberado).
 
 Pode seguir as 4 recomendações
+
+## Prompt 3 (18:50 UTC)
+
+Resposta às rodadas r08 do 04 e r06 do 05.
+
+ambos aprovados
+
+## Prompt 4 (18:50 UTC)
+
+migre a sessão do MCP para o mac air

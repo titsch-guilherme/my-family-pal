@@ -1,9 +1,10 @@
 ---
 id: ADR-0084
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-22-001-mcp-para-membros.md, DEC-940, DEC-941, DEC-942, DEC-943, 01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp, 01-requisitos-funcionais/05-backoffice/capacidades/acesso-mcp-de-membros, ADR-0003, ADR-0015, ADR-0017, ADR-0052, ADR-0061, ADR-0062]
 afeta: [mcp-membros, servico-identidade-familia, servico-alimentacao, servico-saude, api-agente, web-admin-app, mcp-backoffice, app-android, app-ios, web-app, codigo/contratos, codigo/infra]
 atualizado: 2026-12-22
+aprovado_em: 2026-12-22   # revisão holística (04-assistente-ia)
 ---
 
 # ADR-0084 — Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado

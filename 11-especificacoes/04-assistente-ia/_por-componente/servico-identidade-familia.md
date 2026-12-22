@@ -18,7 +18,7 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 | 1 | RF-IA-MCP-001 | Só o membro liberado usa o MCP | [spec](../acesso-por-mcp/RF-IA-MCP-001/servico-identidade-familia.md) | a fazer | bloqueada |  |
 | 2 | RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | [spec](../acesso-por-mcp/RF-IA-MCP-002/servico-identidade-familia.md) | a fazer | bloqueada |  |
 | 3 | RF-IA-MCP-003 | Aviso e aceite antes de conectar | [spec](../acesso-por-mcp/RF-IA-MCP-003/servico-identidade-familia.md) | a fazer | bloqueada |  |
-| 4 | RF-IA-MCP-004 | As mesmas ferramentas do assistente, com as permissões da pessoa | [spec](../acesso-por-mcp/RF-IA-MCP-004/servico-identidade-familia.md) | a fazer | bloqueada |  |
+| 4 | RF-IA-MCP-004 | As mesmas ferramentas do assistente, com as permissões da pessoa | [spec](../acesso-por-mcp/RF-IA-MCP-004/servico-identidade-familia.md) | a fazer | pronta |  |
 | 5 | RF-IA-FERRAMENTAS-005 | Membro-alvo nas ferramentas | [spec](../catalogo-de-ferramentas/RF-IA-FERRAMENTAS-005/servico-identidade-familia.md) | a fazer | pronta |  |
 | 6 | RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-003/servico-identidade-familia.md) | a fazer | pronta |  |
 | 7 | RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-006/servico-identidade-familia.md) | a fazer | pronta |  |

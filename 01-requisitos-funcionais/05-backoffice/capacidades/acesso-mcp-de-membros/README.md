@@ -1,6 +1,6 @@
 ---
 id: CAP-BKO-MCPMEM
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/05-backoffice, 01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp, 98-prompt/2026-12-22-001-mcp-para-membros.md, DEC-940, DEC-943]
 afeta: [web-admin-app, mcp-backoffice, servico-identidade-familia]
 atualizado: 2026-12-22
@@ -22,9 +22,9 @@ Administrador da plataforma (libera e retira); Suporte e Leitura (consultam).
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-BKO-MCPMEM-001 | Liberar o MCP para um membro | pedido (2026-12-22); DEC-940, DEC-943 | proposto |
-| RF-BKO-MCPMEM-002 | Retirar o MCP de um membro | pedido (2026-12-22); DEC-940 | proposto |
-| RF-BKO-MCPMEM-003 | Ver quem tem acesso ao MCP | derivado | proposto |
+| RF-BKO-MCPMEM-001 | Liberar o MCP para um membro | pedido (2026-12-22); DEC-940, DEC-943 | aprovado |
+| RF-BKO-MCPMEM-002 | Retirar o MCP de um membro | pedido (2026-12-22); DEC-940 | aprovado |
+| RF-BKO-MCPMEM-003 | Ver quem tem acesso ao MCP | derivado | aprovado |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).
 

@@ -3,7 +3,7 @@
   "titulo": "05-backoffice",
   "sigla": "BKO",
   "data": "2026-12-22",
-  "gerado_em": "2026-12-22T09:07:04",
+  "gerado_em": "2026-12-22T13:53:17",
   "total_rf": 62,
   "prontos": 57,
   "percentual": 91.9,
@@ -1056,8 +1056,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1077,8 +1077,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 5, Mockado 6, Screenshot 4, E2E 3"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-22-r06; cenários por camada: Unitário 5, Mockado 6, Screenshot 4, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -1105,8 +1105,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0084 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0084, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -1165,7 +1165,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -1185,8 +1185,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1206,8 +1206,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 2, Screenshot 1, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-22-r06; cenários por camada: Unitário 3, Mockado 2, Screenshot 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1234,8 +1234,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0084 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0084, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -1294,7 +1294,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -1314,8 +1314,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1335,8 +1335,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "a aprovar; cenários por camada: Unitário 3, Mockado 4, Screenshot 3, E2E 1"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-22-r06; cenários por camada: Unitário 3, Mockado 4, Screenshot 3, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1363,8 +1363,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0084 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0084, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -1423,7 +1423,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -8009,49 +8009,6 @@
   ],
   "bloqueios": [
     {
-      "chave": "RFCAP:acesso-mcp-de-membros",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade acesso-mcp-de-membros",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-BKO-MCPMEM-001",
-        "RF-BKO-MCPMEM-002",
-        "RF-BKO-MCPMEM-003"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "MCPMEM-001 `proposto`",
-        "MCPMEM-002 `proposto`",
-        "MCPMEM-003 `proposto`"
-      ]
-    },
-    {
-      "chave": "CTCAP:acesso-mcp-de-membros",
-      "tipo": "CT",
-      "rotulo": "Aprovação dos casos de teste da capacidade acesso-mcp-de-membros",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-BKO-MCPMEM-001",
-        "RF-BKO-MCPMEM-002",
-        "RF-BKO-MCPMEM-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "ADR:ADR-0084",
-      "tipo": "ADR",
-      "rotulo": "ADR-0084 — Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado",
-      "situacao": "proposto",
-      "rfs": [
-        "RF-BKO-MCPMEM-001",
-        "RF-BKO-MCPMEM-002",
-        "RF-BKO-MCPMEM-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
       "chave": "TELA-AUSENTE:acesso-mcp-de-membros",
       "tipo": "TELA",
       "rotulo": "Telas da capacidade acesso-mcp-de-membros (não desenhadas)",
@@ -8087,12 +8044,11 @@
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 1
+      "rev_aprovado": 1
     },
     "PQ": {
       "total": 13,
@@ -8104,36 +8060,35 @@
     },
     "RF": {
       "total": 62,
-      "aprovado": 59,
-      "em_revisao": 3,
+      "aprovado": 62,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 59
+      "rev_aprovado": 62
     },
     "CAP": {
       "total": 9,
-      "aprovado": 8,
-      "em_revisao": 1,
+      "aprovado": 9,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 8
+      "rev_aprovado": 9
     },
     "ART": {
       "total": 2,
-      "aprovado": 1,
-      "em_revisao": 1,
+      "aprovado": 2,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 1,
-      "invalidado": 1
+      "rev_aprovado": 2
     },
     "CT": {
       "total": 62,
-      "aprovado": 59,
-      "em_revisao": 3,
+      "aprovado": 62,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 59
+      "rev_aprovado": 62
     },
     "TELA": {
       "total": 9,
@@ -8161,17 +8116,14 @@
     },
     "ADR": {
       "total": 13,
-      "aprovado": 12,
-      "em_revisao": 1,
+      "aprovado": 13,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 11
+      "rev_aprovado": 12
     }
   },
   "falhas_por_check": {
-    "Requisito aprovado": 3,
-    "Casos de teste com camada": 3,
-    "ADRs aprovados": 3,
     "Tela desenhada": 5
   },
   "pqs_abertas": [],
@@ -8180,7 +8132,7 @@
       "id": "ADI-007",
       "item": "Revisão do módulo 05: backoffice (RFs)",
       "falta": "Aprovar os RFs (catálogo base, usuários e famílias, monitoramento do assistente, dashboard de custos da PQ-038); perguntas BKO-P-* abertas",
-      "estado": "aprovado (2026-12-13): módulo v1 reescrito (57 RFs em 8 capacidades, inclusive o teto do assistente configurável) e aprovado inteiro na rodada r01, com ADR-0060 a ADR-0062 (`10-revisoes-de-requisitos/05-backoffice`)",
+      "estado": "aprovado (2026-12-13): módulo v1 reescrito (57 RFs em 8 capacidades, inclusive o teto do assistente configurável) e aprovado inteiro na rodada r01, com ADR-0060 a ADR-0062 (`10-revisoes-de-requisitos/05-backoffice`); 2026-12-22, revisão r06: 3 RFs de acesso ao MCP de membros aprovados",
       "retomar": "`IMPL:web-admin-app`"
     },
     {
@@ -8207,28 +8159,10 @@
   ],
   "avisos": [],
   "revisao_adiada": false,
-  "alterados_desde_decisao": [
-    {
-      "chave": "MOD:05-backoffice",
-      "tipo": "MOD",
-      "id": "MOD-BKO",
-      "titulo": "05-backoffice",
-      "decisao": "aprovado",
-      "rodada": "2026-12-13-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ART:catalogo-de-textos",
-      "tipo": "ART",
-      "id": "ART-TEXTOS",
-      "titulo": "Catálogo de textos dos apps",
-      "decisao": "aprovado",
-      "rodada": "2026-12-19-r28",
-      "invalida_aprovacao": true
-    }
-  ],
+  "alterados_desde_decisao": [],
   "telas_a_atualizar": [],
   "resolvidos": {
+    "MOD:05-backoffice": "aprovado na rodada 2026-12-22-r06",
     "PQ:BKO-P-06": "decidida (registrada no módulo)",
     "PQ:BKO-P-14": "decidida (registrada no módulo)",
     "PQ:BKO-P-15": "decidida (registrada no módulo)",
@@ -8251,6 +8185,10 @@
     "RF:RF-BKO-ACESSO-007": "aprovado na rodada 2026-12-13-r01",
     "RF:RF-BKO-ACESSO-008": "aprovado na rodada 2026-12-13-r01",
     "CAP:acesso-de-operadores": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-MCPMEM-001": "aprovado na rodada 2026-12-22-r06",
+    "RF:RF-BKO-MCPMEM-002": "aprovado na rodada 2026-12-22-r06",
+    "RF:RF-BKO-MCPMEM-003": "aprovado na rodada 2026-12-22-r06",
+    "CAP:acesso-mcp-de-membros": "aprovado na rodada 2026-12-22-r06",
     "RF:RF-BKO-ACAO-001": "aprovado na rodada 2026-12-13-r01",
     "RF:RF-BKO-ACAO-002": "aprovado na rodada 2026-12-13-r01",
     "RF:RF-BKO-ACAO-003": "aprovado na rodada 2026-12-13-r01",
@@ -8309,6 +8247,7 @@
     "RF:RF-BKO-VISAO-005": "aprovado na rodada 2026-12-13-r01",
     "RF:RF-BKO-VISAO-006": "aprovado na rodada 2026-12-13-r01",
     "CAP:visao-do-usuario-e-da-familia": "aprovado na rodada 2026-12-13-r01",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-22-r08 de 04-assistente-ia",
     "ART:dados-de-exemplo": "aprovado na rodada 2026-12-19-r16 de 00-compartilhado",
     "CT:RF-BKO-ACESSO-001": "aprovado na rodada 2026-12-13-r03",
     "CT:RF-BKO-ACESSO-002": "aprovado na rodada 2026-12-13-r03",
@@ -8318,6 +8257,9 @@
     "CT:RF-BKO-ACESSO-006": "aprovado na rodada 2026-12-13-r03",
     "CT:RF-BKO-ACESSO-007": "aprovado na rodada 2026-12-13-r03",
     "CT:RF-BKO-ACESSO-008": "aprovado na rodada 2026-12-13-r03",
+    "CT:RF-BKO-MCPMEM-001": "aprovado na rodada 2026-12-22-r06",
+    "CT:RF-BKO-MCPMEM-002": "aprovado na rodada 2026-12-22-r06",
+    "CT:RF-BKO-MCPMEM-003": "aprovado na rodada 2026-12-22-r06",
     "CT:RF-BKO-ACAO-001": "aprovado na rodada 2026-12-13-r03",
     "CT:RF-BKO-ACAO-002": "aprovado na rodada 2026-12-13-r03",
     "CT:RF-BKO-ACAO-003": "aprovado na rodada 2026-12-13-r03",
@@ -8408,6 +8350,7 @@
     "ADR:ADR-0061": "aprovado na rodada 2026-12-13-r01",
     "ADR:ADR-0062": "aprovado na rodada 2026-12-13-r01",
     "ADR:ADR-0063": "aprovado na rodada 2026-12-13-r02 de 04-assistente-ia",
-    "ADR:ADR-0072": "aprovado na rodada 2026-12-14-r07 de 04-assistente-ia"
+    "ADR:ADR-0072": "aprovado na rodada 2026-12-14-r07 de 04-assistente-ia",
+    "ADR:ADR-0084": "aprovado na rodada 2026-12-22-r08 de 04-assistente-ia"
   }
 }
