@@ -12,12 +12,12 @@ atualizado: 2026-12-22
 
 | ID | Regra | Origem | Requisitos |
 |---|---|---|---|
-| RN-IA-MCP-001 | **Liberação individual:** o acesso ao MCP é de um membro de uma família e nasce desligado. Só um operador libera ou retira, um membro por vez, no backoffice (`RN-BKO-MCPMEM-001`). Não existe liberação por família, por papel nem pelo administrador da família. A liberação é conferida em toda chamada; retirada, vale na chamada seguinte. | pedido (2026-12-22); DEC-940 | RF-IA-MCP-001 |
+| RN-IA-MCP-001 | **Liberação individual:** o acesso ao MCP é de um membro de uma família e nasce desligado. Só um operador libera ou retira, um membro por vez, no backoffice (`RN-BKO-MCPMEM-001`). Não existe liberação por família, por papel nem pelo administrador da família. A liberação é conferida em toda chamada; retirada, vale na chamada seguinte. A pausa do assistente da pessoa ou da família (`RN-BKO-USOIA-009`) para também o MCP enquanto durar, sem retirar a liberação nem desconectar os clientes. | pedido (2026-12-22); DEC-940; IA-P-31 | RF-IA-MCP-001 |
 | RN-IA-MCP-002 | **Quem pode ser liberado:** adulto ativo com conta. Dependente não pode, nem com conta vinculada. Sair da família, ser removido, ter a conta excluída ou bloqueada encerra o acesso, que não passa para outra família. | DEC-943 | RF-IA-MCP-001 |
 | RN-IA-MCP-003 | **Login:** o cliente se conecta com o login do app, no navegador, e age como a pessoa que entrou. Só clientes de IA da lista aceita se autorizam; no início, os clientes Claude. O token serve só para este servidor: não abre `/api`, `/agent` nem o backoffice, e tokens desses lugares não abrem o servidor. | derivado; ADR-0084 §4 e §5 | RF-IA-MCP-002 |
 | RN-IA-MCP-004 | **Aviso e aceite:** antes de qualquer chamada, a pessoa aceita no app o aviso de que os dados consultados, inclusive os de saúde e os dos dependentes, vão para o cliente escolhido. O aceite guarda a data e a versão do texto; versão nova pede novo aceite; retirar o aceite desconecta todos os clientes. | RNF-PRIV-002 | RF-IA-MCP-003 |
 | RN-IA-MCP-005 | **Ferramentas:** as do catálogo do assistente, geradas dos mesmos contratos, com as permissões da pessoa e a autorização final do serviço (`RN-IA-LIMITES-001`, `-004`, `-008`, `-009` e `-014`). Ficam de fora as de proposta (`propose_*`). As que dependem do aparelho fazem a parte do serviço e indicam o app para o resto; o link de convite nunca vai para o cliente. | DEC-941 | RF-IA-MCP-004 |
-| RN-IA-MCP-006 | **Confirmação simples:** a primeira chamada devolve uma prévia montada pelo sistema (não pelo cliente) e um id de confirmação de uso único, válido por 5 minutos e preso à pessoa, ao cliente, à ferramenta e aos dados. Só a segunda chamada com o id executa, e a permissão é conferida de novo. É uma exceção, só neste canal, à confirmação por botão (`RN-IA-LIMITES-007`, PQ-040). | DEC-942 | RF-IA-MCP-005 |
+| RN-IA-MCP-006 | **Confirmação simples:** a primeira chamada devolve uma prévia montada pelo sistema (não pelo cliente) e um id de confirmação de uso único, válido por 5 minutos e preso à pessoa, ao cliente, à ferramenta e aos dados. Só a segunda chamada com o id executa, e a permissão é conferida de novo. É uma exceção, só neste canal, à confirmação por botão (`RN-IA-LIMITES-007`, PQ-040). A partir da 6ª alteração da pessoa em 5 minutos, somando os clientes, a ferramenta de confirmação "nenhuma" também passa a exigir a prévia. | DEC-942; IA-P-32 | RF-IA-MCP-005 |
 | RN-IA-MCP-007 | **Só no app:** ação de confirmação reforçada (hoje remover membro, sair da família e converter dependente em adulto) e as que já são só pela interface (`RN-IA-LIMITES-006`) não executam pelo MCP. O nível é o maior entre o do contrato e o exigido pela equipe (`RN-BKO-USOIA-010`); o condicional é resolvido na chamada. | DEC-942 | RF-IA-MCP-005 |
 | RN-IA-MCP-008 | **Registro:** toda alteração executada, tentada ou recusada, e toda consulta a dado de saúde ou de dependente, é registrada como no assistente (`RN-IA-LIMITES-010`), com o canal MCP e o nome do cliente. As ações aparecem em "Ações do assistente" para as mesmas pessoas de `RN-IA-LIMITES-015`, sem valores de saúde. | derivado | RF-IA-MCP-006 |
 | RN-IA-MCP-009 | **Clientes conectados:** cada conexão guarda o cliente, a data e o último uso. A pessoa desconecta qualquer uma. Desconectar não retira a liberação; retirar a liberação desconecta todas. | derivado | RF-IA-MCP-007 |
@@ -29,10 +29,11 @@ atualizado: 2026-12-22
 | Situação | Código |
 |---|---|
 | Membro não liberado, ou acesso retirado | `access_not_granted` |
+| Assistente pausado para a pessoa ou a família | `assistant_paused` |
 | Aviso não aceito, ou versão nova do texto | `consent_required` |
 | Prévia vencida, usada, de outro cliente ou com dados diferentes | `confirmation_invalid` |
 | Ação que só existe no app | `open_in_app` |
 | Fora da família ou inexistente | `not_found` |
 | Limite de chamadas | `rate_limited` |
 
-Os textos da tela do membro entram no [catálogo de textos](../../../../_artefatos/catalogo-de-textos/README.md) junto com o desenho dela.
+Os textos da tela do membro estão no [catálogo de textos](../../../../_artefatos/catalogo-de-textos/README.md), nas chaves `assistant.mcp.*` e `assistant.actions.viaClient`.

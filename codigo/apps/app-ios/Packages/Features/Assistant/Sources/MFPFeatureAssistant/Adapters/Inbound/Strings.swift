@@ -119,6 +119,41 @@ enum T {
     static func assistantMenuNotApplied(_ detail: String) -> String { pick("Não deu para atender: \(detail)", "Couldn't apply: \(detail)") }
     static var assistantMealAfternoonSnack: String { pick("Lanche da tarde", "Afternoon snack") }
     static func assistantActionsRequestedBy(_ name: String) -> String { pick("Pedido por \(name)", "Requested by \(name)") }
+    static func assistantActionsViaClient(_ client: String) -> String { pick("pelo \(client)", "via \(client)") }
+    static var assistantMcpTitle: String { pick("Conectar outra IA", "Connect another AI") }
+    static var assistantMcpNoticeTitle: String { pick("Antes de conectar", "Before you connect") }
+    static var assistantMcpNoticeIntro: String { pick("Você pode usar o My Family Pal em outro app de IA, como o Claude. Veja o que isso significa:", "You can use My Family Pal from another AI app, such as Claude. Here is what that means:") }
+    static var assistantMcpNoticeData: String { pick("O app de IA recebe os dados que você consultar por ele, inclusive os de saúde e os dos dependentes.", "The AI app receives the data you look up through it, including health data and data about your dependents.") }
+    static var assistantMcpNoticeContract: String { pick("O uso desses dados segue o seu contrato com esse app, e não o nosso.", "How it uses that data is covered by your agreement with that app, not by ours.") }
+    static var assistantMcpNoticeActions: String { pick("Ele também pode alterar dados em seu nome, sempre com as suas permissões.", "It can also change data on your behalf, always with your permissions.") }
+    static var assistantMcpNoticeRevoke: String { pick("Você pode desconectar quando quiser.", "You can disconnect at any time.") }
+    static var assistantMcpAccept: String { pick("Entendi e quero conectar", "I understand and want to connect") }
+    static func assistantMcpAcceptedOn(_ date: String) -> String { pick("Você aceitou o aviso em \(date)", "You accepted the notice on \(date)") }
+    static var assistantMcpUpdatedTitle: String { pick("O aviso mudou", "The notice has changed") }
+    static var assistantMcpUpdatedBody: String { pick("Leia e aceite o texto novo para o seu app de IA voltar a funcionar.", "Read and accept the new text so your AI app can work again.") }
+    static var assistantMcpHowTitle: String { pick("Como conectar", "How to connect") }
+    static var assistantMcpAddress: String { pick("Endereço do servidor (MCP)", "Server address (MCP)") }
+    static var assistantMcpCopy: String { pick("Copiar endereço", "Copy address") }
+    static var assistantMcpCopied: String { pick("Endereço copiado", "Address copied") }
+    static var assistantMcpStep1: String { pick("No Claude, no computador, abra a página de conectores.", "In Claude, on a computer, open the connectors page.") }
+    static var assistantMcpStep2: String { pick("Adicione um conector personalizado e cole o endereço.", "Add a custom connector and paste the address.") }
+    static var assistantMcpStep3: String { pick("Entre com a conta que você usa no My Family Pal.", "Sign in with the account you use in My Family Pal.") }
+    static var assistantMcpClientsTitle: String { pick("Apps conectados", "Connected apps") }
+    static var assistantMcpClientsEmpty: String { pick("Nenhum app conectado", "No connected apps") }
+    static var assistantMcpClientsEmptyBody: String { pick("Siga os passos acima para conectar o primeiro.", "Follow the steps above to connect your first one.") }
+    static func assistantMcpClientMeta(_ date: String, _ lastUse: String) -> String { pick("Conectado em \(date) · último uso: \(lastUse)", "Connected on \(date) · last used \(lastUse)") }
+    static var assistantMcpDisconnect: String { pick("Desconectar", "Disconnect") }
+    static func assistantMcpDisconnectTitle(_ client: String) -> String { pick("Desconectar \(client)?", "Disconnect \(client)?") }
+    static var assistantMcpDisconnectBody: String { pick("Ele deixa de ver e alterar os seus dados. Você pode conectar de novo quando quiser.", "It can no longer see or change your data. You can connect it again at any time.") }
+    static func assistantMcpDisconnected(_ client: String) -> String { pick("\(client) desconectado", "\(client) disconnected") }
+    static var assistantMcpWithdraw: String { pick("Retirar o aceite", "Withdraw acceptance") }
+    static var assistantMcpWithdrawTitle: String { pick("Retirar o aceite do aviso?", "Withdraw your acceptance?") }
+    static var assistantMcpWithdrawBody: String { pick("Todos os apps de IA conectados param de funcionar. Para voltar a usar, aceite o aviso e conecte de novo.", "Every connected AI app stops working. To use them again, accept the notice and reconnect.") }
+    static var assistantMcpWithdrawConfirm: String { pick("Retirar e desconectar", "Withdraw and disconnect") }
+    static var assistantMcpWithdrawn: String { pick("Aceite retirado. Apps desconectados.", "Acceptance withdrawn. Apps disconnected.") }
+    static var assistantMcpNoAccessTitle: String { pick("Acesso não liberado", "Access not enabled") }
+    static func assistantMcpNoAccessBody(_ email: String) -> String { pick("A nossa equipe libera a conexão com outra IA, uma pessoa por vez. Dúvidas? Escreva para \(email).", "Our team enables connections to another AI one person at a time. Questions? Write to \(email).") }
+    static var assistantMcpContact: String { pick("Falar com o suporte", "Contact support") }
     static var assistantCardDraft: String { pick("Rascunho", "Draft") }
     static var assistantPhotoAttach: String { pick("Anexar foto", "Attach photo") }
     static var assistantPhotoTake: String { pick("Tirar foto", "Take photo") }

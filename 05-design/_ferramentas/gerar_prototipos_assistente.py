@@ -26,6 +26,12 @@ DADOS = "01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.j
 BASE = "01-requisitos-funcionais/_artefatos/dados-de-exemplo/dados-de-exemplo.json"
 CATALOGO = "01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json"
 SAIDA = "05-design/telas/3-aprovado/assistente-ia"
+ETAPAS = ("1-rascunho", "2-em-revisao", "3-aprovado")
+
+
+def etapa(tela: str) -> str:
+    """Etapa em que a tela está hoje: a ConexaoMcp nasce em revisão e muda de pasta quando é aprovada."""
+    return next((x for x in reversed(ETAPAS) if os.path.isdir(os.path.join(R, "05-design/telas", x, "assistente-ia", tela))), "2-em-revisao")
 
 
 def ler(rel: str):
@@ -61,6 +67,7 @@ def svg(d: str, cls: str = "") -> str:
 
 
 I = {
+    "link": "M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7",
     "spark": "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z",
     "send": "M5 12h14M13 6l6 6-6 6",
     "stop": "M7 7h10v10H7z",
@@ -703,10 +710,18 @@ def L(tela: str, estado: str) -> str:
 
 def montar(nome: str, titulo: str, estados: list[dict], blocos: dict[str, str], rodapes: dict[str, str], acoes: str, links: list[list[str]],
            sobrepostos: str = "", overlays: list[str] | None = None, tbc: str = "", estilo: str = "") -> str:
+    def liga(html_: str) -> str:
+        # Tela ligada que está noutra etapa: o caminho entre pastas troca a etapa também.
+        fora = {x: f"../../../{etapa(x)}/assistente-ia/{x}/{x}.dc.html" for x in {a for a, _ in links} | {"Assistente"} if etapa(x) != etapa(nome)}
+        if not fora:
+            return html_
+        antes = "const path = (t) => t === CFG.name"
+        assert antes in html_
+        return html_.replace(antes, f"const FORA = {json.dumps(fora, sort_keys=True)};\n    const path = (t) => FORA[t] ? FORA[t] : t === CFG.name")
     b = "\n".join(f'        <sc-if value="{{{{b_{chave(s["id"])}}}}}">{blocos[s["id"]]}</sc-if>' for s in estados)
     r = "\n".join(f'      <sc-if value="{{{{b_{chave(s["id"])}}}}}">{rodapes[s["id"]]}</sc-if>' for s in estados if rodapes.get(s["id"]))
     cfg = {"name": nome, "title": titulo, "tbc": tbc, "links": links, "overlays": overlays or [], "states": estados}
-    return (CABECA.replace("@@TITULO@@", e(titulo)).replace("@@ESTILO@@", ESTILO + estilo).replace("@@ACOES@@", acoes).replace("@@BLOCOS@@", b)
+    return liga(CABECA.replace("@@TITULO@@", e(titulo)).replace("@@ESTILO@@", ESTILO + estilo).replace("@@ACOES@@", acoes).replace("@@BLOCOS@@", b)
             .replace("@@RODAPE@@", r).replace("@@SOBREPOSTOS@@", sobrepostos).replace("@@CFG@@", json.dumps(cfg, ensure_ascii=False)))
 
 
@@ -868,12 +883,15 @@ def tela_historico() -> str:
             f'<a class="mfp-icon-button" href="{L("HistoricoConversas", "apagar")}" aria-label="{t("assistant.history.delete")}">{svg(I["trash"])}</a></li>' for c in itens)
         return f'<div class="sx-stack"><ul class="mfp-list mfp-list--divided sx-list">{linhas}</ul></div>' + rodape_lista(True)
 
-    def rodape_lista(com_apagar: bool) -> str:
+    def rodape_lista(com_apagar: bool, mcp: bool = False) -> str:
+        conectar = (f'<li><a class="mfp-list-item" href="{L("ConexaoMcp", "conectado")}"><span class="mfp-list-item__icon mfp-list-item__icon--assistente">{svg(I["link"])}</span>'
+                    f'<span class="mfp-list-item__content"><span class="mfp-list-item__title">{t("assistant.mcp.title")}</span></span><span class="mfp-list-item__chevron">{svg(I["chevron"])}</span></a></li>') if mcp else ""
+        divisor = " mfp-list--divided" if mcp else ""
         apagar = (f'<a class="mfp-button mfp-button--text" style="color:var(--mfp-danger-fg);align-self:flex-start" href="{L("HistoricoConversas", "apagar-tudo")}">{t("assistant.history.deleteAll")}</a>'
                   if com_apagar else "")
         return (f'<div class="sx-stack"><p class="sx-note">{t("assistant.history.retention")}</p>{apagar}'
-                f'<ul class="mfp-list sx-list"><li><a class="mfp-list-item" href="{L("AcoesDoAssistente", "lista")}"><span class="mfp-list-item__icon mfp-list-item__icon--assistente">{svg(I["list"])}</span>'
-                f'<span class="mfp-list-item__content"><span class="mfp-list-item__title">{t("assistant.actions.title")}</span></span><span class="mfp-list-item__chevron">{svg(I["chevron"])}</span></a></li></ul></div>')
+                f'<ul class="mfp-list{divisor} sx-list"><li><a class="mfp-list-item" href="{L("AcoesDoAssistente", "lista")}"><span class="mfp-list-item__icon mfp-list-item__icon--assistente">{svg(I["list"])}</span>'
+                f'<span class="mfp-list-item__content"><span class="mfp-list-item__title">{t("assistant.actions.title")}</span></span><span class="mfp-list-item__chevron">{svg(I["chevron"])}</span></a></li>{conectar}</ul></div>')
 
     estados = [
         {"id": "lista", "label": "Conversas guardadas (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"]},
@@ -881,10 +899,12 @@ def tela_historico() -> str:
         {"id": "apagada", "label": "Conversa apagada (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "snack": TEXTOS["assistant.history.deleted"]["pt-BR"]},
         {"id": "apagar-tudo", "label": "Apagar todas as conversas (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"], "overlay": "tudo"},
         {"id": "vazia", "label": "Nenhuma conversa guardada (RF-IA-CONVERSA-009)", "back": ["Assistente", "inicio"]},
+        {"id": "comMcp", "label": "Pessoa liberada para o MCP: entrada Conectar outra IA (RF-IA-MCP-002)", "back": ["Assistente", "inicio"]},
     ]
     cheia = lista("lista")
     menos_uma = cheia.replace(cheia[cheia.index('<li class="sx-row">'):cheia.index("</li>") + 5], "", 1)
-    blocos = {"lista": cheia, "apagar": cheia, "apagada": menos_uma, "apagar-tudo": cheia, "vazia": lista("vazia")}
+    blocos = {"lista": cheia, "apagar": cheia, "apagada": menos_uma, "apagar-tudo": cheia, "vazia": lista("vazia"),
+              "comMcp": cheia.replace(rodape_lista(True), rodape_lista(True, True))}
 
     def dialogo(o: str, titulo: str, botao: str, destino: str) -> str:
         return (f'    <sc-if value="{{{{o_{o}}}}}"><div class="proto-overlay"><div class="mfp-scrim mfp-scrim--contained"></div>'
@@ -895,7 +915,7 @@ def tela_historico() -> str:
     sobre = dialogo("apagar", "assistant.history.deleteTitle", "assistant.history.deleteConfirm", "apagada") + "\n" + dialogo("tudo", "assistant.history.deleteAllTitle", "assistant.history.deleteAllConfirm", "vazia")
     acoes = botao_icone(t("assistant.newConversation"), "plus", L("Assistente", "inicio"))
     links = [["Assistente", "inicio"], ["Assistente", "retomada"], ["HistoricoConversas", "lista"], ["HistoricoConversas", "apagar"], ["HistoricoConversas", "apagada"],
-             ["HistoricoConversas", "apagar-tudo"], ["HistoricoConversas", "vazia"], ["AcoesDoAssistente", "lista"]]
+             ["HistoricoConversas", "apagar-tudo"], ["HistoricoConversas", "vazia"], ["AcoesDoAssistente", "lista"], ["ConexaoMcp", "conectado"]]
     return montar("HistoricoConversas", TEXTOS["assistant.history.title"]["pt-BR"], estados, blocos, {}, acoes, links, sobre, ["apagar", "tudo"])
 
 
@@ -917,6 +937,8 @@ def tela_acoes() -> str:
                 meta.append(t("assistant.actions.requestedBy", name=a["requestedBy"]))
             if a["confirmation"] == "confirmed":
                 meta.append(t("assistant.actions.confirmedByYou"))
+            if a.get("client"):
+                meta.append(t("assistant.actions.viaClient", client=a["client"]["name"]))
             k, cls = ("assistant.actions.undone", "") if a.get("undone") else selo[a["outcome"]]
             linhas.append(f'<li><div class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__title">{e(a["summary"])}</span>'
                           f'<span class="mfp-list-item__meta">{" · ".join(meta)}</span></span><span class="mfp-list-item__trailing"><span class="mfp-badge{cls}">{t(k)}</span></span></div></li>')
@@ -926,9 +948,85 @@ def tela_acoes() -> str:
         {"id": "lista", "label": "Ações em nome do Guilherme e sobre a Lia (RF-IA-LIMITES-013)", "back": ["HistoricoConversas", "lista"], "tabs": False},
         {"id": "membro", "label": "Ações em nome da Marina (RF-IA-LIMITES-013)", "back": ["HistoricoConversas", "lista"], "tabs": False},
         {"id": "vazia", "label": "Nenhuma ação (RF-IA-LIMITES-013)", "back": ["HistoricoConversas", "lista"], "tabs": False},
+        {"id": "mcp", "label": "Ações pedidas pelo Claude, por MCP (RF-IA-MCP-006)", "back": ["HistoricoConversas", "comMcp"], "tabs": False},
     ]
-    blocos = {"lista": lista("admin"), "membro": lista("membro"), "vazia": lista("vazia")}
-    return montar("AcoesDoAssistente", TEXTOS["assistant.actions.title"]["pt-BR"], estados, blocos, {}, "", [["HistoricoConversas", "lista"]])
+    blocos = {"lista": lista("admin"), "membro": lista("membro"), "vazia": lista("vazia"), "mcp": lista("mcp")}
+    return montar("AcoesDoAssistente", TEXTOS["assistant.actions.title"]["pt-BR"], estados, blocos, {}, "", [["HistoricoConversas", "lista"], ["HistoricoConversas", "comMcp"]])
+
+
+ESTILO_MCP = """.sx-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: var(--mfp-space-2); font: 400 15px/1.5 var(--mfp-font-sans); }
+.sx-section { display: flex; flex-direction: column; gap: var(--mfp-space-3); }
+.sx-address { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--mfp-space-3); }
+.sx-address .mfp-field { flex: 1 1 240px; min-width: 0; }
+"""
+
+
+def tela_mcp() -> str:
+    """Conectar outra IA (RF-IA-MCP-002, -003 e -007): só quem foi liberado vê a entrada."""
+    dados = ler(DADOS)["acesso_mcp"]
+    suporte = "support@my-family-pal.com"
+
+    def data(iso: str) -> str:
+        return f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}"
+
+    pontos = "".join(f"<li>{t('assistant.mcp.' + k)}</li>" for k in ("noticeData", "noticeContract", "noticeActions", "noticeRevoke"))
+    aviso = (f'<section class="mfp-card sx-section" aria-labelledby="av"><h2 class="mfp-card__title" id="av">{t("assistant.mcp.noticeTitle")}</h2>'
+             f'<p class="mfp-card__body">{t("assistant.mcp.noticeIntro")}</p><ul class="sx-steps">{pontos}</ul></section>')
+    mudou = faixa("warning", "warn", t("assistant.mcp.updatedTitle"), t("assistant.mcp.updatedBody"))
+    aceitar = f'<div class="mfp-action-dock proto-center"><a class="mfp-button mfp-button--primary mfp-button--lg" href="{L("ConexaoMcp", "conectar")}">{t("assistant.mcp.accept")}</a></div>'
+    passos_ = "".join(f"<li>{t('assistant.mcp.step' + str(n))}</li>" for n in (1, 2, 3))
+    como = (f'<section class="mfp-card sx-section" aria-labelledby="cm"><h2 class="mfp-card__title" id="cm">{t("assistant.mcp.howTitle")}</h2>'
+            f'<div class="sx-address"><div class="mfp-field"><label class="mfp-field__label" for="ad">{t("assistant.mcp.address")}</label>'
+            f'<input class="mfp-field__input" id="ad" readonly value="{e(dados["serverUrl"])}"></div>'
+            f'<a class="mfp-button mfp-button--secondary" href="{L("ConexaoMcp", "copiado")}">{t("assistant.mcp.copy")}</a></div>'
+            f'<ol class="sx-steps">{passos_}</ol></section>')
+    retirar = (f'<div class="sx-stack"><p class="sx-note">{t("assistant.mcp.acceptedOn", date=data(dados["aceite"]["acceptedAt"]))}</p>'
+               f'<a class="mfp-button mfp-button--text" style="color:var(--mfp-danger-fg);align-self:flex-start" href="{L("ConexaoMcp", "retirarAceite")}">{t("assistant.mcp.withdraw")}</a></div>')
+
+    def apps(clientes: list[dict]) -> str:
+        if clientes:
+            corpo = '<ul class="mfp-list mfp-list--divided sx-list">' + "".join(
+                f'<li class="sx-row"><div class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__title">{e(c["name"])}</span>'
+                f'<span class="mfp-list-item__meta">{t("assistant.mcp.clientMeta", date=data(c["connectedAt"]), lastUse=quando(c["lastUsedAt"]).lower())}</span></span></div>'
+                f'<a class="mfp-button mfp-button--text" href="{L("ConexaoMcp", "desconectar")}" aria-label="{t("assistant.mcp.disconnect")} {e(c["name"])}">{t("assistant.mcp.disconnect")}</a></li>'
+                for c in clientes) + "</ul>"
+        else:
+            corpo = f'<div class="mfp-card"><p class="mfp-card__title">{t("assistant.mcp.clientsEmpty")}</p><p class="mfp-card__body">{t("assistant.mcp.clientsEmptyBody")}</p></div>'
+        return f'<section class="sx-section" aria-labelledby="ap"><h2 class="mfp-text-h3" id="ap">{t("assistant.mcp.clientsTitle")}</h2>{corpo}</section>'
+
+    sem_acesso = (f'<section class="mfp-empty-state" aria-labelledby="sa"><div class="mfp-empty-state__illustration mfp-empty-state__illustration--assistente">{svg(I["link"])}</div>'
+                  f'<h2 class="mfp-empty-state__title" id="sa">{t("assistant.mcp.noAccessTitle")}</h2><p class="mfp-empty-state__body">{t("assistant.mcp.noAccessBody", email=suporte)}</p>'
+                  f'<div class="mfp-empty-state__actions"><a class="mfp-button mfp-button--primary" href="mailto:{suporte}">{t("assistant.mcp.contact")}</a></div></section>')
+    vazio, cheio = como + apps([]) + retirar, apps(dados["clientes"]) + como + retirar
+    nome = dados["clientes"][0]["name"]
+    volta = {"back": ["HistoricoConversas", "comMcp"], "tabs": False}
+    estados = [
+        {"id": "aviso", "label": "Aviso antes de conectar (RF-IA-MCP-003)", **volta},
+        {"id": "avisoNovo", "label": "O texto do aviso mudou (RF-IA-MCP-003)", **volta},
+        {"id": "conectar", "label": "Como conectar, nenhum app ainda (RF-IA-MCP-002, -007)", **volta},
+        {"id": "copiado", "label": "Endereço copiado (RF-IA-MCP-002)", **volta, "snack": TEXTOS["assistant.mcp.copied"]["pt-BR"]},
+        {"id": "conectado", "label": "Um app conectado (RF-IA-MCP-007)", **volta},
+        {"id": "desconectar", "label": "Desconectar: confirmação (RF-IA-MCP-007)", **volta, "overlay": "desconectar"},
+        {"id": "desconectado", "label": "App desconectado (RF-IA-MCP-007)", **volta, "snack": TEXTOS["assistant.mcp.disconnected"]["pt-BR"].replace("{client}", nome)},
+        {"id": "retirarAceite", "label": "Retirar o aceite: confirmação (RF-IA-MCP-003)", **volta, "overlay": "retirar"},
+        {"id": "aceiteRetirado", "label": "Aceite retirado (RF-IA-MCP-003)", **volta, "snack": TEXTOS["assistant.mcp.withdrawn"]["pt-BR"]},
+        {"id": "semAcesso", "label": "Acesso retirado pela equipe (RF-IA-MCP-007)", "back": ["HistoricoConversas", "lista"], "tabs": False},
+    ]
+    blocos = {"aviso": aviso, "avisoNovo": mudou + aviso, "conectar": vazio, "copiado": vazio, "conectado": cheio, "desconectar": cheio,
+              "desconectado": vazio, "retirarAceite": cheio, "aceiteRetirado": aviso, "semAcesso": sem_acesso}
+    rodapes = {"aviso": aceitar, "avisoNovo": aceitar, "aceiteRetirado": aceitar}
+
+    def dialogo(o: str, titulo: str, corpo: str, botao: str, destino: str) -> str:
+        return (f'    <sc-if value="{{{{o_{o}}}}}"><div class="proto-overlay"><div class="mfp-scrim mfp-scrim--contained"></div>'
+                f'<section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="dl-{o}" aria-describedby="db-{o}"><h2 class="mfp-dialog__title" id="dl-{o}">{titulo}</h2>'
+                f'<p class="mfp-dialog__body" id="db-{o}">{corpo}</p><div class="mfp-dialog__actions">'
+                f'<a class="mfp-button mfp-button--text" href="{L("ConexaoMcp", "conectado")}">{t("assistant.confirm.cancel")}</a>'
+                f'<a class="mfp-button mfp-button--danger" href="{L("ConexaoMcp", destino)}">{botao}</a></div></section></div></sc-if>')
+    sobre = (dialogo("desconectar", t("assistant.mcp.disconnectTitle", client=nome), t("assistant.mcp.disconnectBody"), t("assistant.mcp.disconnect"), "desconectado") + "\n"
+             + dialogo("retirar", t("assistant.mcp.withdrawTitle"), t("assistant.mcp.withdrawBody"), t("assistant.mcp.withdrawConfirm"), "aceiteRetirado"))
+    links = [["ConexaoMcp", s["id"]] for s in estados] + [["HistoricoConversas", "comMcp"], ["HistoricoConversas", "lista"]]
+    return montar("ConexaoMcp", TEXTOS["assistant.mcp.title"]["pt-BR"], estados, blocos, rodapes, "", links, sobre, ["desconectar", "retirar"], estilo=ESTILO_MCP)
+
 
 
 PREVIA = """<!doctype html>
@@ -994,7 +1092,7 @@ def previas() -> dict[str, str]:
 
 
 def main() -> None:
-    telas = {"Assistente": tela_assistente(), "HistoricoConversas": tela_historico(), "AcoesDoAssistente": tela_acoes()}
+    telas = {"Assistente": tela_assistente(), "HistoricoConversas": tela_historico(), "AcoesDoAssistente": tela_acoes(), "ConexaoMcp": tela_mcp()}
     verificar = "--verificar" in sys.argv
     velhos = []
     for nome, conteudo in previas().items():
@@ -1007,7 +1105,7 @@ def main() -> None:
                 with open(arq, "w", encoding="utf-8") as f:
                     f.write(conteudo)
     for nome, conteudo in telas.items():
-        pasta = os.path.join(R, SAIDA, nome)
+        pasta = os.path.join(R, "05-design/telas", etapa(nome), "assistente-ia", nome)
         os.makedirs(pasta, exist_ok=True)
         arq = os.path.join(pasta, f"{nome}.dc.html")
         atual = open(arq, encoding="utf-8").read() if os.path.exists(arq) else ""
@@ -1019,7 +1117,7 @@ def main() -> None:
     if verificar:
         print("protótipos do assistente: " + ("em dia" if not velhos else "desatualizados: " + ", ".join(velhos)))
         sys.exit(1 if velhos else 0)
-    print(f"{len(telas)} protótipos gerados em {SAIDA} ({len(ASSISTENTE)} + 5 + 3 estados); alterados: {', '.join(velhos) or 'nenhum'}")
+    print(f"{len(telas)} protótipos gerados em {SAIDA} ({len(ASSISTENTE)} + 6 + 4 + 10 estados); alterados: {', '.join(velhos) or 'nenhum'}")
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ Operadores: **Rafa** (administrador da plataforma) e **Bia** (suporte). Família
 
 **Como** administrador da plataforma, **quero** liberar o MCP para um membro específico, **para** abrir o serviço aos poucos e só a quem eu escolher.
 
-- Origem: pedido (2026-12-22); DEC-940, DEC-943. Regras: `RN-BKO-MCPMEM-001` a `-003`. Tela: ficha do membro (a desenhar).
+- Origem: pedido (2026-12-22); DEC-940, DEC-943. Regras: `RN-BKO-MCPMEM-001` a `-003`. Tela: `FichaUsuario`.
 
 ```gherkin
 Cenário: Liberar
@@ -59,7 +59,7 @@ Cenário: Trilha
 
 **Como** administrador da plataforma, **quero** retirar o acesso de um membro a qualquer momento, **para** conter um abuso ou um incidente na hora.
 
-- Origem: pedido (2026-12-22); DEC-940. Regras: `RN-BKO-MCPMEM-001`, `-004`. Tela: ficha do membro (a desenhar).
+- Origem: pedido (2026-12-22); DEC-940. Regras: `RN-BKO-MCPMEM-001`, `-004`. Tela: `FichaUsuario`.
 
 ```gherkin
 Cenário: Retirar
@@ -90,7 +90,7 @@ Cenário: Fim automático
 
 **Como** operador, **quero** ver a lista de membros com acesso ao MCP, **para** saber quem está liberado e revisar quem não usa mais.
 
-- Origem: derivado. Regras: `RN-BKO-MCPMEM-002`, `-005`. Tela: a desenhar.
+- Origem: derivado. Regras: `RN-BKO-MCPMEM-002`, `-005`. Tela: `UsoDoAssistente` (aba "Acesso ao MCP").
 
 ```gherkin
 Cenário: Lista

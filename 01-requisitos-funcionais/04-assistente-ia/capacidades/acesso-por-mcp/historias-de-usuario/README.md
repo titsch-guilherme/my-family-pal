@@ -14,7 +14,7 @@ Pessoas dos [dados de exemplo](../../../../_artefatos/dados-de-exemplo/README.md
 
 **Como** responsável pelo produto, **quero** que cada membro só use o MCP depois de liberado, um a um, **para** controlar quem leva dados da família para um cliente de IA.
 
-- Origem: pedido (2026-12-22): "é necessário que o acesso ao MCP seja liberado membro a membro"; DEC-940, DEC-943. Regras: `RN-IA-MCP-001`, `RN-IA-MCP-002`. Quem libera: `RF-BKO-MCPMEM-001`.
+- Origem: pedido (2026-12-22): "é necessário que o acesso ao MCP seja liberado membro a membro"; DEC-940, DEC-943, IA-P-31. Regras: `RN-IA-MCP-001`, `RN-IA-MCP-002`. Quem libera: `RF-BKO-MCPMEM-001`.
 
 ```gherkin
 Cenário: Nasce desligado
@@ -43,6 +43,12 @@ Cenário: Saída da família
   Quando "Guilherme" sai da família ou é removido dela
   Então o acesso dele termina
   E entrar em outra família não traz o acesso de volta
+
+Cenário: Assistente pausado
+  Dado que a equipe pausou o assistente da família de "Guilherme"
+  Quando o cliente dele chama qualquer ferramenta
+  Então recebe o erro "assistant_paused" e nada é lido nem alterado
+  E quando a pausa termina o cliente volta a funcionar sem conectar de novo
 ```
 
 **Casos de teste**
@@ -55,12 +61,13 @@ Cenário: Saída da família
 | C04 Acesso retirado | mcp-mem, id-fam | mcp-mem | — | — |
 | C05 Dependente não entra | id-fam | mcp-mem | — | — |
 | C06 Saída da família | id-fam | — | — | — |
+| C07 Assistente pausado | mcp-mem | mcp-mem | — | — |
 
 ### RF-IA-MCP-002 — Conectar um cliente de IA com a conta do app
 
 **Como** membro liberado, **quero** conectar o meu cliente de IA com a conta que já uso no app, **para** não criar outra senha nem copiar chaves.
 
-- Origem: pedido (2026-12-22); derivado. Regras: `RN-IA-MCP-003`. Fluxo: `FL-IA-MCP-01`. Tela: a desenhar.
+- Origem: pedido (2026-12-22); derivado. Regras: `RN-IA-MCP-003`. Fluxo: `FL-IA-MCP-01`. Telas: `ConexaoMcp` e `HistoricoConversas` (entrada).
 
 ```gherkin
 Cenário: Conectar
@@ -111,7 +118,7 @@ Cenário: O token do cliente não abre o resto
 
 **Como** membro liberado, **quero** saber que dados saem do My Family Pal quando conecto um cliente de IA, **para** decidir se quero isso.
 
-- Origem: derivado (dados de saúde e de dependentes); RNF-PRIV-002. Regras: `RN-IA-MCP-004`. Tela: a desenhar.
+- Origem: derivado (dados de saúde e de dependentes); RNF-PRIV-002. Regras: `RN-IA-MCP-004`. Tela: `ConexaoMcp`.
 
 ```gherkin
 Cenário: Aviso
@@ -202,7 +209,7 @@ Cenário: Ação que depende do aparelho
 
 **Como** membro liberado, **quero** ver o que vai acontecer antes de uma ação sensível, **para** que um pedido mal entendido não apague dados nem afete alguém.
 
-- Origem: DEC-942 (exceção à PQ-040 neste canal). Regras: `RN-IA-MCP-006`, `RN-IA-MCP-007`. Fluxo: `FL-IA-MCP-02`. Níveis: `RF-IA-LIMITES-004`.
+- Origem: DEC-942 (exceção à PQ-040 neste canal), IA-P-32. Regras: `RN-IA-MCP-006`, `RN-IA-MCP-007`. Fluxo: `FL-IA-MCP-02`. Níveis: `RF-IA-LIMITES-004`.
 
 ```gherkin
 Cenário: Prévia primeiro
@@ -231,6 +238,11 @@ Cenário: Exigência a mais da equipe
   Dado que a equipe passou a exigir confirmação simples em "log_food"
   Quando o cliente chama "log_food"
   Então recebe a prévia, como nas outras ferramentas de confirmação simples
+
+Cenário: Muitas alterações seguidas
+  Dado que os clientes de "Guilherme" fizeram 5 alterações nos últimos 5 minutos
+  Quando um deles chama "log_food"
+  Então recebe a prévia, mesmo sendo uma ferramenta de confirmação "nenhuma"
 ```
 
 **Casos de teste**
@@ -243,12 +255,13 @@ Cenário: Exigência a mais da equipe
 | C04 Só no app | mcp-mem | mcp-mem | — | — |
 | C05 Sem confirmação | — | mcp-mem | — | — |
 | C06 Exigência a mais da equipe | mcp-mem | mcp-mem | — | — |
+| C07 Muitas alterações seguidas | mcp-mem | mcp-mem | — | — |
 
 ### RF-IA-MCP-006 — O que foi feito por MCP aparece em "Ações do assistente"
 
 **Como** membro liberado, **quero** ver no app o que o meu cliente de IA fez em meu nome, **para** conferir e perceber algo que eu não pedi.
 
-- Origem: derivado; RF-IA-LIMITES-013. Regras: `RN-IA-MCP-008`, `RN-IA-LIMITES-015`. Tela: `AcoesDoAssistente` (identificação do cliente, a desenhar).
+- Origem: derivado; RF-IA-LIMITES-013. Regras: `RN-IA-MCP-008`, `RN-IA-LIMITES-015`. Tela: `AcoesDoAssistente`.
 
 ```gherkin
 Cenário: Ação com o nome do cliente
@@ -282,7 +295,7 @@ Cenário: Tentativa recusada
 
 **Como** membro liberado, **quero** ver os clientes de IA conectados à minha conta e desconectar qualquer um, **para** cortar o acesso sem depender da equipe.
 
-- Origem: derivado. Regras: `RN-IA-MCP-009`. Tela: a desenhar.
+- Origem: derivado. Regras: `RN-IA-MCP-009`. Tela: `ConexaoMcp`.
 
 ```gherkin
 Cenário: Lista

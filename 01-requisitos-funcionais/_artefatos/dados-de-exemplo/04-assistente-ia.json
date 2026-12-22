@@ -4932,6 +4932,69 @@
     "result": {
      "items": []
     }
+   },
+   {
+    "caso": "mcp",
+    "result": {
+     "items": [
+      {
+       "actionId": "act-160",
+       "occurredAt": "2026-12-08T12:40:00Z",
+       "tool": "delete_recipe",
+       "summary": "Excluiu a receita Sopa de legumes",
+       "outcome": "done",
+       "confirmation": "confirmed",
+       "client": {
+        "name": "Claude"
+       }
+      },
+      {
+       "actionId": "act-161",
+       "occurredAt": "2026-12-08T12:20:00Z",
+       "tool": "log_food",
+       "summary": "Registrou o lanche da tarde",
+       "outcome": "done",
+       "confirmation": "none",
+       "target": {
+        "memberId": "lia",
+        "displayName": "Lia"
+       },
+       "client": {
+        "name": "Claude"
+       }
+      },
+      {
+       "actionId": "act-162",
+       "occurredAt": "2026-12-08T12:10:00Z",
+       "tool": "log_progress_entry",
+       "summary": "Registrou o peso",
+       "outcome": "done",
+       "confirmation": "none",
+       "client": {
+        "name": "Claude"
+       }
+      },
+      {
+       "actionId": "act-163",
+       "occurredAt": "2026-12-07T18:30:00Z",
+       "tool": "create_invite",
+       "summary": "Criar um convite",
+       "outcome": "declined",
+       "confirmation": "none",
+       "client": {
+        "name": "Claude"
+       }
+      },
+      {
+       "actionId": "act-148",
+       "occurredAt": "2026-12-07T09:10:00Z",
+       "tool": "cancel_invite",
+       "summary": "Cancelou o convite do Pedro",
+       "outcome": "done",
+       "confirmation": "confirmed"
+      }
+     ]
+    }
    }
   ]
  },
@@ -5249,5 +5312,21 @@
     ]
    }
   }
+ },
+ "acesso_mcp": {
+  "observacao": "Exemplo da tela Conectar outra IA (RF-IA-MCP-002, -003 e -007). O contrato do servico-identidade-familia ainda será publicado.",
+  "serverUrl": "https://my-family-pal.com/mcp",
+  "aceite": {
+   "acceptedAt": "2026-12-05T14:00:00Z",
+   "noticeVersion": 1
+  },
+  "clientes": [
+   {
+    "connectionId": "mcpc-1",
+    "name": "Claude",
+    "connectedAt": "2026-12-05T14:06:00Z",
+    "lastUsedAt": "2026-12-08T12:40:00Z"
+   }
+  ]
  }
 }

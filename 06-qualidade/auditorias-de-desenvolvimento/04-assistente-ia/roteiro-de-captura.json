@@ -1,5 +1,5 @@
 {
- "descricao": "Roteiro de captura do módulo 04. Um item por estado dos três protótipos. As telas mostram conversas gravadas (dados de exemplo no formato de QRY-GetConversation) e, no modo treino, retratos de sessão gravados; nunca a resposta ao vivo do modelo. A captura é determinística; o comportamento do modelo é observado em uso, por telemetria (ADR-0053).",
+ "descricao": "Roteiro de captura do módulo 04. Um item por estado dos quatro protótipos. As telas mostram conversas gravadas (dados de exemplo no formato de QRY-GetConversation) e, no modo treino, retratos de sessão gravados; nunca a resposta ao vivo do modelo. A captura é determinística; o comportamento do modelo é observado em uso, por telemetria (ADR-0053).",
  "capturas": [
   {
    "id": "assistente-inicio",
@@ -2809,6 +2809,335 @@
     ]
    },
    "como_chegar": "Assistente → Conversas → Ações do assistente, estado \"vazia\" do protótipo: Nenhuma ação"
+  },
+  {
+   "id": "historico-conversas-comMcp",
+   "tela": "HistoricoConversas",
+   "estado": "comMcp",
+   "rfs": [
+    "RF-IA-MCP-002"
+   ],
+   "criterios": [
+    "RF-IA-MCP-002:C02",
+    "RF-IA-MCP-002:C03"
+   ],
+   "descricao": "Pessoa liberada para o MCP vê a entrada",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/conversations",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas, estado \"comMcp\" do protótipo: Pessoa liberada para o MCP vê a entrada"
+  },
+  {
+   "id": "acoes-do-assistente-mcp",
+   "tela": "AcoesDoAssistente",
+   "estado": "mcp",
+   "rfs": [
+    "RF-IA-MCP-006"
+   ],
+   "criterios": [
+    "RF-IA-MCP-006:C01",
+    "RF-IA-MCP-006:C03",
+    "RF-IA-MCP-006:C04"
+   ],
+   "descricao": "Ações pedidas pelo Claude",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/actions",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Ações do assistente, estado \"mcp\" do protótipo: Ações pedidas pelo Claude"
+  },
+  {
+   "id": "conexao-mcp-aviso",
+   "tela": "ConexaoMcp",
+   "estado": "aviso",
+   "rfs": [
+    "RF-IA-MCP-003"
+   ],
+   "criterios": [
+    "RF-IA-MCP-003:C01"
+   ],
+   "descricao": "Aviso antes de conectar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/mcp",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"aviso\" do protótipo: Aviso antes de conectar"
+  },
+  {
+   "id": "conexao-mcp-avisoNovo",
+   "tela": "ConexaoMcp",
+   "estado": "avisoNovo",
+   "rfs": [
+    "RF-IA-MCP-003"
+   ],
+   "criterios": [
+    "RF-IA-MCP-003:C05"
+   ],
+   "descricao": "Texto do aviso mudou",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/mcp",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"avisoNovo\" do protótipo: Texto do aviso mudou"
+  },
+  {
+   "id": "conexao-mcp-conectar",
+   "tela": "ConexaoMcp",
+   "estado": "conectar",
+   "rfs": [
+    "RF-IA-MCP-002",
+    "RF-IA-MCP-007"
+   ],
+   "criterios": [
+    "RF-IA-MCP-002:C02",
+    "RF-IA-MCP-007:C03"
+   ],
+   "descricao": "Como conectar, nenhum app",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/mcp",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"conectar\" do protótipo: Como conectar, nenhum app"
+  },
+  {
+   "id": "conexao-mcp-copiado",
+   "tela": "ConexaoMcp",
+   "estado": "copiado",
+   "rfs": [
+    "RF-IA-MCP-002"
+   ],
+   "criterios": [
+    "RF-IA-MCP-002:C02"
+   ],
+   "descricao": "Endereço copiado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/mcp",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"copiado\" do protótipo: Endereço copiado"
+  },
+  {
+   "id": "conexao-mcp-conectado",
+   "tela": "ConexaoMcp",
+   "estado": "conectado",
+   "rfs": [
+    "RF-IA-MCP-007"
+   ],
+   "criterios": [
+    "RF-IA-MCP-007:C01"
+   ],
+   "descricao": "Um app conectado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/mcp",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"conectado\" do protótipo: Um app conectado"
+  },
+  {
+   "id": "conexao-mcp-desconectar",
+   "tela": "ConexaoMcp",
+   "estado": "desconectar",
+   "rfs": [
+    "RF-IA-MCP-007"
+   ],
+   "criterios": [
+    "RF-IA-MCP-007:C02"
+   ],
+   "descricao": "Confirmação para desconectar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/mcp",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"desconectar\" do protótipo: Confirmação para desconectar"
+  },
+  {
+   "id": "conexao-mcp-desconectado",
+   "tela": "ConexaoMcp",
+   "estado": "desconectado",
+   "rfs": [
+    "RF-IA-MCP-007"
+   ],
+   "criterios": [
+    "RF-IA-MCP-007:C02"
+   ],
+   "descricao": "App desconectado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/mcp",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"desconectado\" do protótipo: App desconectado"
+  },
+  {
+   "id": "conexao-mcp-retirarAceite",
+   "tela": "ConexaoMcp",
+   "estado": "retirarAceite",
+   "rfs": [
+    "RF-IA-MCP-003"
+   ],
+   "criterios": [
+    "RF-IA-MCP-003:C04"
+   ],
+   "descricao": "Confirmação para retirar o aceite",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/mcp",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"retirarAceite\" do protótipo: Confirmação para retirar o aceite"
+  },
+  {
+   "id": "conexao-mcp-aceiteRetirado",
+   "tela": "ConexaoMcp",
+   "estado": "aceiteRetirado",
+   "rfs": [
+    "RF-IA-MCP-003"
+   ],
+   "criterios": [
+    "RF-IA-MCP-003:C04"
+   ],
+   "descricao": "Aceite retirado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/mcp",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"aceiteRetirado\" do protótipo: Aceite retirado"
+  },
+  {
+   "id": "conexao-mcp-semAcesso",
+   "tela": "ConexaoMcp",
+   "estado": "semAcesso",
+   "rfs": [
+    "RF-IA-MCP-007"
+   ],
+   "criterios": [
+    "RF-IA-MCP-007:C04"
+   ],
+   "descricao": "Acesso retirado pela equipe",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/mcp",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Conectar outra IA, estado \"semAcesso\" do protótipo: Acesso retirado pela equipe"
   }
  ]
 }
