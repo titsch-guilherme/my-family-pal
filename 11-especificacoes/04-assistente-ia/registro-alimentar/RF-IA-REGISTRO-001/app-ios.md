@@ -7,8 +7,8 @@ rf: RF-IA-REGISTRO-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/registro-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-ios]
-base: d71c01178c8ca427
-atualizado: 2026-12-17
+base: 704ad25ca6aa6c3c
+atualizado: 2026-12-22
 ---
 
 # RF-IA-REGISTRO-001 · app-ios — Registrar uma refeição a partir de uma descrição livre
@@ -247,7 +247,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/agent/commands/ResolvePendingAction.v1.json` | `774efa688466f33a` |
 | Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
 | Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `f8bab0cf0a46df0a` |
-| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `1e5d8a306cb5c3dd` |
+| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `9112ddfd34b7ff75` |
 | Tela | `assistente-ia/Assistente` | `0bc9a1af310e1def` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -255,7 +255,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `ChatBubble` | `67acb76a2d00f116` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `Composer` | `87b07821f778a31d` |
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
@@ -290,3 +290,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4); Componente `RestTimer` (14d6d037→863e1849); Componente `StepProgress` (84ba4408→31f51219) |
+| 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (1e5d8a30→9112ddfd) |

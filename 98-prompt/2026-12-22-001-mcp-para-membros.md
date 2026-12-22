@@ -5,3 +5,9 @@ Mensagem do responsável no projeto.
 ## Prompt 1 (12:36 UTC)
 
 Quero mudar uma decisão no módulo de assistente, eu tinha decidido que o MCP seria apenas para uso no back office, mas quero mudar a decisão, ter um serviço de MCP também para membros, o serviço de MCP não fica liberado para qualquer membro, é necessário que o acesso ao MCP seja liberado membro a membro
+
+## Prompt 2 (13:34 UTC)
+
+Resposta às quatro recomendações da thread (quem libera, o que o membro pode fazer, como confirmar e se dependente pode ser liberado).
+
+Pode seguir as 4 recomendações

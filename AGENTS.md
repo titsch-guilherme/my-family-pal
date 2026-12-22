@@ -21,7 +21,7 @@ Entrada: login com conta Google e, atrás de toggle, com e-mail e senha (RFs apr
 | Tema | Decisão |
 |---|---|
 | Domínio | `my-family-pal.com` é a referência para todos os documentos |
-| Mapa de domínio | `my-family-pal.com` e `www.` → landing-page; `/app` → web-app; `/api` → API dos microsserviços; `/agent` → assistente; `admin.my-family-pal.com` → backoffice (`/api` → API de gestão; `/mcp` → servidor MCP do backoffice, proposto no ADR-0062) |
+| Mapa de domínio | `my-family-pal.com` e `www.` → landing-page; `/app` → web-app; `/api` → API dos microsserviços; `/agent` → assistente; `/mcp` → servidor MCP para membros liberados um a um (proposto no ADR-0084); `admin.my-family-pal.com` → backoffice (`/api` → API de gestão; `/mcp` → servidor MCP do backoffice, proposto no ADR-0062) |
 | Registrador e CLI | Registro de `my-family-pal.com` no **GoDaddy**, gerido com o CLI `gddy` e a skill `gddy:gddy` (plugin declarado em `.claude/settings.json`); zona DNS autoritativa no Route 53 via CDK. Detalhes e regras em `07-devops/dominio-e-dns` |
 | Ambientes | `prod` (`my-family-pal.com`) e `dev` (`dev.my-family-pal.com`); ambiente é parâmetro, para acrescentar `test.`/`performance-test.` depois |
 | Nuvem | AWS, contas separadas por ambiente, serviços gerenciados, escala horizontal, custo tendendo a zero sem uso |
@@ -131,7 +131,7 @@ myfamilypal/
 
 Design system no código: `@mfp/ui` (web), `:core:designsystem` (Android) e target `MFPDesignSystem` de `Packages/Core` (iOS); tokens vêm de `05-design/design-system/tokens/tokens.json`.
 
-Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page`, `api-agente`, `mcp-backoffice` (servidor MCP do backoffice, ADR-0062) e `servicos-cqrs` (`servico-identidade-familia`, `servico-alimentacao`, `servico-saude`, `servico-lista-de-espera`). O mesmo nome é usado em `02/02-por-componente`, `03/02-por-componente`, `04-componentes` e `codigo/`.
+Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page`, `api-agente`, `mcp-backoffice` (servidor MCP do backoffice, ADR-0062), `mcp-membros` (servidor MCP para membros liberados, proposto no ADR-0084) e `servicos-cqrs` (`servico-identidade-familia`, `servico-alimentacao`, `servico-saude`, `servico-lista-de-espera`). O mesmo nome é usado em `02/02-por-componente`, `03/02-por-componente`, `04-componentes` e `codigo/`.
 
 `99-temp/` é rascunho local, ignorado pelo git. Nada lá é fonte de verdade.
 

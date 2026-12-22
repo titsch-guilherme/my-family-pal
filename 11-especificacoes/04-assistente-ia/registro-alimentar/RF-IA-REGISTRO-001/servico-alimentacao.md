@@ -7,8 +7,8 @@ rf: RF-IA-REGISTRO-001
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/registro-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-alimentacao]
-base: 01d6db885a2c3e78
-atualizado: 2026-12-14
+base: f8c92658eb30b202
+atualizado: 2026-12-22
 ---
 
 # RF-IA-REGISTRO-001 · servico-alimentacao — Registrar uma refeição a partir de uma descrição livre
@@ -120,7 +120,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/agent/commands/ResolvePendingAction.v1.json` | `774efa688466f33a` |
 | Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6081e6d66b13e00f` |
 | Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `f8bab0cf0a46df0a` |
-| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `1e5d8a306cb5c3dd` |
+| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `9112ddfd34b7ff75` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -138,3 +138,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-REGISTRO-001` (eba3a041→2383b24c) |
 | 2026-12-13 | base alterada | RF `RF-IA-REGISTRO-001` (2383b24c→d0171365) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (70963a04→6081e6d6) |
+| 2026-12-22 | base alterada | Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (1e5d8a30→9112ddfd) |

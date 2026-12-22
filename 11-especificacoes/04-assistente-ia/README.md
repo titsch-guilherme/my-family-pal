@@ -3,14 +3,14 @@ id: ESP-IA
 status: gerado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-22
 ---
 
 # Specs de implementação — 04-assistente-ia
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 04-assistente-ia`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**173 specs** em 51 RFs, **169 prontas** para implementar (173 a fazer).
+**193 specs** em 59 RFs, **169 prontas** para implementar (193 a fazer).
 
 **Filas por componente:** [`servico-identidade-familia`](_por-componente/servico-identidade-familia.md) · [`servico-alimentacao`](_por-componente/servico-alimentacao.md) · [`servico-saude`](_por-componente/servico-saude.md) · [`api-agente`](_por-componente/api-agente.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -18,6 +18,14 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 
 | RF | Título | `id-fam` | `ali` | `sau` | `agente` | `and` | `ios` | `web` |
 |---|---|---|---|---|---|---|---|---|
+| [RF-IA-MCP-001](acesso-por-mcp/RF-IA-MCP-001/README.md) | Só o membro liberado usa o MCP | [AF ⛔](acesso-por-mcp/RF-IA-MCP-001/servico-identidade-familia.md) |  |  |  | [AF ⛔](acesso-por-mcp/RF-IA-MCP-001/app-android.md) | [AF ⛔](acesso-por-mcp/RF-IA-MCP-001/app-ios.md) | [AF ⛔](acesso-por-mcp/RF-IA-MCP-001/web-app.md) |
+| [RF-IA-MCP-002](acesso-por-mcp/RF-IA-MCP-002/README.md) | Conectar um cliente de IA com a conta do app | [AF ⛔](acesso-por-mcp/RF-IA-MCP-002/servico-identidade-familia.md) |  |  |  | [AF ⛔](acesso-por-mcp/RF-IA-MCP-002/app-android.md) | [AF ⛔](acesso-por-mcp/RF-IA-MCP-002/app-ios.md) | [AF ⛔](acesso-por-mcp/RF-IA-MCP-002/web-app.md) |
+| [RF-IA-MCP-003](acesso-por-mcp/RF-IA-MCP-003/README.md) | Aviso e aceite antes de conectar | [AF ⛔](acesso-por-mcp/RF-IA-MCP-003/servico-identidade-familia.md) |  |  |  | [AF ⛔](acesso-por-mcp/RF-IA-MCP-003/app-android.md) | [AF ⛔](acesso-por-mcp/RF-IA-MCP-003/app-ios.md) | [AF ⛔](acesso-por-mcp/RF-IA-MCP-003/web-app.md) |
+| [RF-IA-MCP-004](acesso-por-mcp/RF-IA-MCP-004/README.md) | As mesmas ferramentas do assistente, com as permissões da pessoa | [AF ⛔](acesso-por-mcp/RF-IA-MCP-004/servico-identidade-familia.md) |  |  |  |  |  |  |
+| [RF-IA-MCP-005](acesso-por-mcp/RF-IA-MCP-005/README.md) | Prévia e confirmação, e ações que ficam só no app |  |  |  |  |  |  |  |
+| [RF-IA-MCP-006](acesso-por-mcp/RF-IA-MCP-006/README.md) | O que foi feito por MCP aparece em "Ações do assistente" |  |  |  | [AF ⛔](acesso-por-mcp/RF-IA-MCP-006/api-agente.md) | [AF ⛔](acesso-por-mcp/RF-IA-MCP-006/app-android.md) | [AF ⛔](acesso-por-mcp/RF-IA-MCP-006/app-ios.md) | [AF ⛔](acesso-por-mcp/RF-IA-MCP-006/web-app.md) |
+| [RF-IA-MCP-007](acesso-por-mcp/RF-IA-MCP-007/README.md) | Ver e desconectar os clientes conectados |  |  |  |  | [AF ⛔](acesso-por-mcp/RF-IA-MCP-007/app-android.md) | [AF ⛔](acesso-por-mcp/RF-IA-MCP-007/app-ios.md) | [AF ⛔](acesso-por-mcp/RF-IA-MCP-007/web-app.md) |
+| [RF-IA-MCP-008](acesso-por-mcp/RF-IA-MCP-008/README.md) | Erros, limites e conteúdo para o cliente |  |  |  |  |  |  |  |
 | [RF-IA-TREINO-001](acompanhamento-de-treino/RF-IA-TREINO-001/README.md) | Entrar e sair do modo treino |  |  | [AF](acompanhamento-de-treino/RF-IA-TREINO-001/servico-saude.md) | [AF](acompanhamento-de-treino/RF-IA-TREINO-001/api-agente.md) | [AF](acompanhamento-de-treino/RF-IA-TREINO-001/app-android.md) | [AF](acompanhamento-de-treino/RF-IA-TREINO-001/app-ios.md) | [AF](acompanhamento-de-treino/RF-IA-TREINO-001/web-app.md) |
 | [RF-IA-TREINO-002](acompanhamento-de-treino/RF-IA-TREINO-002/README.md) | Painel do treino em andamento |  |  | [AF](acompanhamento-de-treino/RF-IA-TREINO-002/servico-saude.md) | [AF](acompanhamento-de-treino/RF-IA-TREINO-002/api-agente.md) | [AF](acompanhamento-de-treino/RF-IA-TREINO-002/app-android.md) | [AF](acompanhamento-de-treino/RF-IA-TREINO-002/app-ios.md) | [AF](acompanhamento-de-treino/RF-IA-TREINO-002/web-app.md) |
 | [RF-IA-TREINO-003](acompanhamento-de-treino/RF-IA-TREINO-003/README.md) | Registrar a série por toque, por fala ou por texto |  |  | [AF](acompanhamento-de-treino/RF-IA-TREINO-003/servico-saude.md) | [AF](acompanhamento-de-treino/RF-IA-TREINO-003/api-agente.md) | [AF](acompanhamento-de-treino/RF-IA-TREINO-003/app-android.md) | [AF](acompanhamento-de-treino/RF-IA-TREINO-003/app-ios.md) | [AF](acompanhamento-de-treino/RF-IA-TREINO-003/web-app.md) |

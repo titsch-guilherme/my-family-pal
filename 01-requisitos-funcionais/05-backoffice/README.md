@@ -3,7 +3,7 @@ id: MOD-BKO
 status: aprovado
 deriva_de: [98-prompt/2026-12-13-007-backoffice-v1.md, 00-visao/proposta-de-valor, 00-visao/roadmap, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios]
 afeta: [web-admin-app, mcp-backoffice, servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-13
+atualizado: 2026-12-22
 ---
 
 # 05-backoffice
@@ -51,6 +51,7 @@ O operador precisa entender a situação de uma família em segundos e resolver 
 | Servidor MCP com paridade total, com o mesmo login e confirmação em duas etapas para o que muda dados | Uso do assistente da família pelo operador (decidido em 2026-12-07, IA-P-12) |
 | Trilha de auditoria de todos os canais | Painel completo de monitoramento do assistente (16 sinais, `BL-BKO-01`, BKO-P-24) e dashboard de custos de AWS (BKO-P-19); painéis de negócio |
 | Uso do assistente: teto mensal por família configurável (padrão e exceção por família), limites por pedido do agente e consumo de cada família (pedido do responsável na r01 do 04, IA-P-17) | |
+| Acesso ao MCP para membros: liberar e retirar, um membro por vez (DEC-940; o serviço está no módulo 04) | Liberação por família, em lote ou pelo administrador da família |
 
 Tecnologia (pool do Cognito, API administrativa, servidor MCP) está nos ADR-0060, ADR-0061 e ADR-0062 e em `03-arquitetura`. Este módulo descreve só o comportamento.
 
@@ -93,6 +94,7 @@ Tecnologia (pool do Cognito, API administrativa, servidor MCP) está nos ADR-006
 | [gestao-de-catalogo-base](capacidades/gestao-de-catalogo-base/README.md) | Catálogo base de alimentos, com alterações em lote, prévia e desfazer | `RF-BKO-CATBASE-001` a `-008` |
 | [servidor-mcp](capacidades/servidor-mcp/README.md) | Todas as operações do backoffice por MCP, com o mesmo login e confirmação em duas etapas | `RF-BKO-MCP-001` a `-008` |
 | [uso-do-assistente](capacidades/uso-do-assistente/README.md) | Teto mensal de uso do assistente por família (padrão e exceção), limites por pedido do agente e consumo por família | `RF-BKO-USOIA-001` a `-006` |
+| [acesso-mcp-de-membros](capacidades/acesso-mcp-de-membros/README.md) | Liberar e retirar o MCP para membros, um membro por vez, e ver quem tem acesso (pedido de 2026-12-22, DEC-940) | `RF-BKO-MCPMEM-001` a `-003` |
 | [trilha-de-auditoria](capacidades/trilha-de-auditoria/README.md) | Registro imutável de leituras e ações de todos os canais, com consulta | `RF-BKO-AUDIT-001` a `-003` |
 
 ## Estados e termos do módulo
