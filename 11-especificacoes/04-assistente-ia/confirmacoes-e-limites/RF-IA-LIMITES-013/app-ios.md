@@ -7,7 +7,7 @@ rf: RF-IA-LIMITES-013
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-ios]
-base: d1916080f110df0c
+base: fc7401b893fe4454
 atualizado: 2026-12-22
 ---
 
@@ -247,7 +247,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Resultado de cada ação` | `c621eea686c6d9bd` |
 | Cenário | `Sem valores de saúde` | `e4ed69d2de7873e9` |
 | RN | `RN-IA-LIMITES-015` | `28b2aa4a9231bffe` |
-| Contrato | `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` | `012e076c8007d566` |
+| Contrato | `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` | `465dea118f2ecddd` |
 | Tela | `assistente-ia/AcoesDoAssistente` | `78ea27b0aeeaa4f2` |
 | Tela | `assistente-ia/Assistente` | `4eeb0ef75f061d51` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -293,3 +293,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4); Componente `RestTimer` (14d6d037→863e1849); Componente `StepProgress` (84ba4408→31f51219) |
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Contrato `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` (b9f489c8→465dea11); Tela `assistente-ia/AcoesDoAssistente` (53c5f035→78ea27b0); Tela `assistente-ia/Assistente` (0bc9a1af→4eeb0ef7) |
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` (465dea11→012e076c) |
+| 2026-12-22 | base alterada | Contrato `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` (012e076c→465dea11) |

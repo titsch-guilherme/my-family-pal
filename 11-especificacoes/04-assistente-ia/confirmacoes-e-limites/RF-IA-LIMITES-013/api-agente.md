@@ -7,7 +7,7 @@ rf: RF-IA-LIMITES-013
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 46279362d4606899
+base: d449816acde90f2e
 atualizado: 2026-12-22
 ---
 
@@ -103,7 +103,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Resultado de cada ação` | `c621eea686c6d9bd` |
 | Cenário | `Sem valores de saúde` | `e4ed69d2de7873e9` |
 | RN | `RN-IA-LIMITES-015` | `28b2aa4a9231bffe` |
-| Contrato | `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` | `012e076c8007d566` |
+| Contrato | `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` | `465dea118f2ecddd` |
 | Ferramenta | `list_my_assistant_actions` | `95e9d46249637371` |
 <!-- gerado:fim -->
 
@@ -122,3 +122,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Ferramenta `list_my_assistant_actions` (e10b0d51→95e9d462); RF `RF-IA-LIMITES-013` (288bb1bc→83192814) |
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` (b9f489c8→465dea11) |
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` (465dea11→012e076c) |
+| 2026-12-22 | base alterada | Contrato `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` (012e076c→465dea11) |

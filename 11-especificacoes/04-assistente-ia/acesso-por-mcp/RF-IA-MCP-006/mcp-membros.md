@@ -7,7 +7,7 @@ rf: RF-IA-MCP-006
 componente: mcp-membros
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [mcp-membros]
-base: 3326272e3e05b8a6
+base: 29b32b695273183c
 atualizado: 2026-12-22
 ---
 
@@ -86,7 +86,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem valores de saúde` | `ecb79d25c307dcb1` |
 | Cenário | `Tentativa recusada` | `2d49f37a084f82fd` |
 | RN | `RN-IA-MCP-008` | `902af151497f0ce2` |
-| Contrato | `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` | `012e076c8007d566` |
+| Contrato | `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` | `465dea118f2ecddd` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -101,3 +101,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` (465dea11→012e076c) |
+| 2026-12-22 | base alterada | Contrato `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` (012e076c→465dea11) |

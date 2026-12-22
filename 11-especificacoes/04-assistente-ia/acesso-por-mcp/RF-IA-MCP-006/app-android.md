@@ -7,7 +7,7 @@ rf: RF-IA-MCP-006
 componente: app-android
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acesso-por-mcp/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-android]
-base: e12085f6da617542
+base: f69161d71a2e9483
 atualizado: 2026-12-22
 ---
 
@@ -173,7 +173,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem valores de saúde` | `ecb79d25c307dcb1` |
 | Cenário | `Tentativa recusada` | `2d49f37a084f82fd` |
 | RN | `RN-IA-MCP-008` | `902af151497f0ce2` |
-| Contrato | `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` | `012e076c8007d566` |
+| Contrato | `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` | `465dea118f2ecddd` |
 | Tela | `assistente-ia/AcoesDoAssistente` | `78ea27b0aeeaa4f2` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
@@ -196,3 +196,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
 | 2026-12-22 | base alterada | Componente `Badge` (novo); Componente `EmptyState` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `TopBar` (novo); Contrato `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` (b9f489c8→465dea11); RF `RF-IA-MCP-006` (0f628870→86b93b03); Tela `assistente-ia/AcoesDoAssistente` (novo) |
 | 2026-12-22 | base alterada | Contrato `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` (465dea11→012e076c) |
+| 2026-12-22 | base alterada | Contrato `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` (012e076c→465dea11) |
