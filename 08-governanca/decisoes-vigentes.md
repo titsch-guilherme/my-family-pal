@@ -3,7 +3,7 @@ id: GOV-DECISOES-VIGENTES
 status: ativo
 deriva_de: [08-governanca/atas-e-decisoes/decisoes-de-implementacao.md, 03-arquitetura/01-sistema/02-decisoes-adr]
 afeta: [AGENTS.md, .claude/skills]
-atualizado: 2026-12-19
+atualizado: 2026-12-22
 ---
 
 # Decisões vigentes
@@ -12,7 +12,7 @@ atualizado: 2026-12-19
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (241)
+## Decisões de implementação perenes (251)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -230,7 +230,12 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-642 | Três desenhos de treino aprovados. | RF-SAU-TREINO-012; RF-SAU-EXERCICIO-005, -006; protótipos `TreinosPlano`, `BibliotecaExercicios`, `ExecucaoTreino` |
 | DEC-643 | Dois desenhos de Objetivos aprovados. | RF-SAU-OBJETIVO-001, -007; RN-SAU-OBJETIVO-009; protótipo `Objetivos`; DIV-170 |
 | DEC-644 | Aviso ao sair do treino no web com algo ainda sendo salvo. | RF-SAU-EXECUCAO-009 C01; RN-SAU-EXECUCAO-010; cr01 SAU-007; web-app |
+| DEC-645 | Padrão de séries de um exercício novo no treino: 3 × 12 repetições, ou 3 × 60 s quando o registro é por tempo, nas três plataformas. | RN-SAU-TREINO-015; RF-SAU-EXERCICIO-001 C05; RF-SAU-TREINO-015 C01; DIV-217; app-ios |
 | DEC-646 | Catálogo de exercícios com o CSV e "por lado" (r27 do 03). | RN-SAU-EXERCICIO-002; ART-EXERCICIOS; BibliotecaExercicios; FB-EXR-03, FB-EXR-04 |
+| DEC-647 | Em libras e polegadas, a tela mostra até uma casa decimal. | RN-IDF-MEMBRO-019; RN-SAU-EXECUCAO-016; RN-SAU-PROGRESSO-012; RF-SAU-EXECUCAO-013; RF-SAU-PROGRESSO-009 |
+| DEC-648 | As unidades do 03 entram como dois RFs novos, não como cenários em cada RF. | RF-SAU-EXECUCAO-013; RF-SAU-PROGRESSO-009 |
+| DEC-649 | Sem estados novos nos protótipos para as unidades. | RF-SAU-EXECUCAO-013; RF-SAU-PROGRESSO-009 |
+| DEC-650 | O título padrão de um objetivo novo é gerado na unidade de quem cria e guardado como texto | RN-SAU-OBJETIVO-001; RN-SAU-PROGRESSO-012; RF-SAU-PROGRESSO-009 C05 |
 | DEC-660 | As validações de código e de qualidade são por capacidade; a auditoria de requisito continua por módulo. Palavras dele: "as threads continuam trabalhando por modulo, mas as… | ADR-0081; `auditoria_dev.py gate`; `AGENTS.md`, regras 18 e 22 |
 | DEC-661 | No portão de código, só os RFs que o PR toca bloqueiam | ADR-0081, itens 3 e 4; `auditoria_dev.py gate` |
 | DEC-662 | A dívida antiga do RF tocado bloqueia o PR nos componentes que ele muda, e a thread do PR resolve; o caso planejado para E2E que ainda não tem jornada só bloqueia o portão de… | ADR-0081, item 4; `auditoria_dev.py gate` |
@@ -257,8 +262,13 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-900 | ADR-0078 na saúde e na alimentação: o agregado é o documento. | ADR-0078 (emenda de 2026-12-20); servico-saude, servico-alimentacao, contratos `health` e `nutrition`; RF-APP-DADOS-006 |
 | DEC-901 | ADR-0078 nos apps: a saúde começa pelo fim do treino, a alimentação pelo diário. | ADR-0078; web-app, app-android, app-ios (workouts, nutrição) |
 | DEC-930 | Casos de teste da r31 com o título exato do cenário (rodada r32 do 03). | `01-requisitos-funcionais/03-saude-e-exercicios` (casos de teste); rodada… |
+| DEC-933 | Validação a revalidar bloqueia só o RF que o PR muda. | ADR-0077, ADR-0081; DEC-662; `validacao.py`, `auditoria_dev.py gate`, `.github/workflows/ci-docs.yml` |
+| DEC-940 | Haverá um serviço de MCP também para membros, com acesso liberado membro a membro pelo operador, no backoffice. | ADR-0084 (substitui a linha do servidor MCP no ADR-0052); `04-assistente-ia/capacidades/acesso-por-mcp`;… |
+| DEC-941 | O membro liberado usa pelo MCP as mesmas ferramentas do assistente, para consultar e alterar | ADR-0084 §6; `RF-IA-MCP-004` |
+| DEC-942 | No MCP para membros, a confirmação simples é prévia seguida de confirmação, e as ações de confirmação reforçada ficam só no app. | ADR-0084 §7; `RF-IA-MCP-005` |
+| DEC-943 | Dependente com conta não pode ser liberado para o MCP; só adultos. | ADR-0084 §2; `RF-IA-MCP-001`, `RF-BKO-MCPMEM-001` |
 
-## Decisões de implementação temporárias abertas (54)
+## Decisões de implementação temporárias abertas (61)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -312,14 +322,21 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-615 | a jornada 03 do iOS religar | No iPhone, 23 casos da jornada 03 desativada ficam provados pelos testes do próprio app enquanto ela não volta. |
 | DEC-617 | `PR 281 mergeado` | O PR 281 entra com o caso RF-IDF-FAMILIA-006 C01 marcado como falho. |
 | DEC-640 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 262 (documentos das rodadas r22 a r25 do módulo 03). O PR entra na `main` com o portão bloqueado nos módulos… |
+| DEC-651 | etapa B da execução no iPhone | O adiamento da DEC-652 vale também para o RF-SAU-EXECUCAO-002 no iPhone. |
+| DEC-652 | etapa B da execução no iPhone | A carga na unidade de quem usa o app (RF-SAU-EXECUCAO-013) chega ao iPhone junto com a etapa B da execução. |
 | DEC-654 | etapa B da execução e histórico no iPhone na main | As capturas do iPhone do histórico de outro membro na biblioteca e da primeira vez de um exercício na execução ficam para a etapa B da… |
 | DEC-743 | meta sugerida no web, Android e iPhone | Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido). |
 | DEC-745 | o PR do web da meta sugerida entrar na main | Meta sugerida: o caso "Meta manual" do web fica para o PR do web. |
 | DEC-746 | o PR do Diário primeiro no web entrar na main | Guia do cardápio no web: exceção do portão para o Cardápio vazio no web largo. |
+| DEC-747 | o código da r19 no web entrar na main | Detalhe de alimento do catálogo base no web largo: exceção renovada para o protótipo da r19. |
+| DEC-748 | a meta sugerida no Android e no iPhone | Meta sugerida adiada só nos apps. |
 | DEC-811 | a próxima rodada do 03 aprovar o protótipo TreinosPlano | Três diferenças do protótipo r31 aceitas na tela de planos do web (PR 386). |
+| DEC-812 | o PR da biblioteca da r31 | Adiamento do C07 do RF-SAU-EXERCICIO-001 (filtros recolhidos) no iPhone e no web até o PR da biblioteca da r31. |
 | DEC-902 | PR 382 mergeado | ADR-0078 na saúde e na alimentação espera a família entrar. |
+| DEC-931 | as jornadas 12 do 03 e 01 do 00 passarem contra dev depois do deploy do PR 392 | O PR 392 entra com o portão bloqueado só pela suíte E2E do 03 no web. |
+| DEC-932 | a jornada 12 do 03 passar contra dev depois do deploy do PR 396 | O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web. |
 
-## ADRs aprovados e propostos (78)
+## ADRs aprovados e propostos (79)
 
 ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), no próprio arquivo.
 
@@ -403,3 +420,4 @@ ADRs são perenes: deixam de valer só pelo status (substituído ou rejeitado), 
 | [ADR-0080 — Logo sem a letra, com versão clara e escura](../03-arquitetura/01-sistema/02-decisoes-adr/0080-logo-sem-a-letra-e-por-tema.md) | aprovado |
 | [ADR-0081 — Portões de código e de qualidade por capacidade](../03-arquitetura/01-sistema/02-decisoes-adr/0081-portoes-por-capacidade.md) | aprovado |
 | [ADR-0082 — Idioma e unidades nas preferências do membro](../03-arquitetura/01-sistema/02-decisoes-adr/0082-idioma-e-unidades-nas-preferencias-do-membro.md) | aprovado |
+| [ADR-0084 — Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado](../03-arquitetura/01-sistema/02-decisoes-adr/0084-servidor-mcp-para-membros.md) | aprovado |

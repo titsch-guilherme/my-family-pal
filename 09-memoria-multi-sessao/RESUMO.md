@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/ways-of-working.md, 08-governanca/decisoes-vigentes.md, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-21
+atualizado: 2026-12-22
 ---
 
 # Resumo do estado do projeto
@@ -71,7 +71,9 @@ Detalhe e próximo passo de cada um no arquivo da thread dona, na branch `claude
 | Início em widgets e guia por módulo (INI-01, INI-02) | r10 aprovada em `claude/project-thread-0jnzqe`, sem PR | Redesenhar o Início em widgets | PR dos documentos; depois o código nas três plataformas |
 | Esqueleto nas telas que faltam (DAD-01) | Base na `main` (PR 256) | Cada módulo | Aplicar ao mexer em cada tela |
 
-**Números livres no congelamento:** ADR-0083. A DEC mais alta na `main` é a DEC-932, mas as faixas são por thread; peça a sua ao coordenador (DEC-672). PQ até PQ-414 na `main` (a r10 do 07 usa PQ-415 a PQ-420 na branch dela).
+**Números livres no congelamento:** ADR-0085 (o 0083 foi recusado e o 0084 está em uso). A DEC mais alta na `main` é a DEC-932, mas as faixas são por thread; peça a sua ao coordenador (DEC-672). PQ até PQ-414 na `main` (a r10 do 07 usa PQ-415 a PQ-420 na branch dela).
+
+**Faixa reservada em 2026-12-22 (MCP para membros, módulo 04):** ADR-0084, DEC-940 a DEC-949, PQ-421 a PQ-425 e a rodada r08 do 04. O ADR-0083 foi recusado (DEC-933) e não se reaproveita.
 
 ## Decisões vigentes do responsável
 
@@ -207,3 +209,4 @@ O índice completo de DECs e ADRs está em [`08-governanca/decisoes-vigentes.md`
 | — | 2026-12-19 | Rodada r31 do 03 (tela de treinos) | [log](logs/2026-12-19-rodada-r31-tela-de-treinos.md) | ativo |
 | — | 2026-12-20 | Congelamento: estado de cada thread e índice dos 69 itens da rodada de feedbacks, na branch `claude/open-items-2026-12-20` | `09-memoria-multi-sessao/open-items-2026-12-20/` | ativo |
 | — | 2026-12-21 | Arquitetura do CQRS: desenho draw.io e narrativa elo por elo, com as divergências entre documento e código | [log](logs/2026-12-21-arquitetura-cqrs.md) | ativo |
+| — | 2026-12-22 | MCP para membros, liberado membro a membro: ADR-0084, 8 RFs no 04 e 3 no 05, aprovados nas rodadas r08 e r06 (DEC-940 a DEC-943); faltam as telas (próxima rodada), os contratos e a prova do login em dev | [log](logs/2026-12-22-mcp-para-membros.md) | ativo |

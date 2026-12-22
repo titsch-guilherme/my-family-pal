@@ -273,7 +273,7 @@ def expandir_ids(texto: str) -> set[str]:
 
 CAMADAS = ["unitário", "mockado", "screenshot", "e2e"]
 ROTULO_CAMADA = {"unitário": "Unitário", "mockado": "Mockado", "screenshot": "Screenshot", "e2e": "E2E"}
-COMPONENTES_ABREV = {"and", "ios", "web", "admin", "land", "agente", "mcp", "id-fam", "ali", "sau", "espera", "infra"}
+COMPONENTES_ABREV = {"and", "ios", "web", "admin", "land", "agente", "mcp", "mcp-mem", "id-fam", "ali", "sau", "espera", "infra"}
 UI_ABREV = {"and", "ios", "web", "admin", "land"}
 MARCA_CASOS = re.compile(r"^\*\*Casos de teste\*\*.*$", re.M)
 CENARIO_RE = re.compile(r"^\s*(?:Cen[áa]rio|Esquema do [Cc]en[áa]rio|Scenario(?: Outline)?):\s*(.+?)\s*$", re.M)

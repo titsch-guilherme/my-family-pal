@@ -603,6 +603,10 @@ MATRIX_OVERRIDE = {
     "RF-BKO-MCP-008": ALL_EX,
     "RF-BKO-AUDIT-001": ALL_EX + "; `QRY-AdminSearchAuditLog`",
     "RF-BKO-AUDIT-003": "`QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog`",
+    # Proposed requirements: the contracts are published here once ADR-0084 is approved.
+    "RF-BKO-MCPMEM-001": "a definir depois da aprovação do ADR-0084",
+    "RF-BKO-MCPMEM-002": "a definir depois da aprovação do ADR-0084",
+    "RF-BKO-MCPMEM-003": "a definir depois da aprovação do ADR-0084",
 }
 EXTRA_RF = {
     "RF-BKO-ACESSO-004": [o for o in OPS if o["kind"] == "C" and CLASSES[o["cls"]][1]],

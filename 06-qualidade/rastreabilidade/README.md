@@ -14,7 +14,7 @@ Matriz que liga **requisito → quem o implementa → contrato → qualidade exi
 
 - **Status de teste** (última coluna "Teste"): **gerada** a partir dos [registros de validação](../validacoes/README.md) por `validacao.py indice <modulo> --matriz`, no formato `<sigla> <cobertos>/<critérios>` seguido do link "registro" para o arquivo do RF, ex.: `AUT 6/6` → `../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-001.md`. Siglas: `NI` não iniciado, `EA` em andamento, `AUT` automatizado, `DEV` verificado em dev, `PROD` verificado em prod, `REG` regrediu; `⚠ revalidar (n)` = n artefatos da base validada (história, cenário, regra, contrato, tela, componente ou fluxo) mudaram depois da validação ([revisitar](../validacoes/README.md#revisitar-a-validação-quando-algo-muda)). `NI` = não iniciado. A fundação de código (iteração 06, [seção 3](#3-fundações-de-componente-iteração-06)) tem testes de esqueleto e um fluxo de exemplo, mas nenhum cobre ainda os critérios de aceite de um RF; por isso nada passa de `NI`.
 - **Contratos:** IDs de `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md` (rascunho); schemas em `codigo/contratos/`. `pendente (cat. ali)`, `pendente (cat. sau)` e `pendente (API admin)` = catálogo do serviço ainda não escrito. `—` = sem contrato (fluxo só de cliente ou de plataforma). `(lacuna)` = o RF ou a ferramenta do assistente pede algo que o catálogo ainda não tem.
-- **Componentes:** `and` = `app-android`, `ios` = `app-ios`, `web` = `web-app`, `id-fam` = serviço `identidade-família` (`servicos-cqrs`), `agente` = `api-agente`, `land` = `landing-page` (página `/invite/{token}`), `espera` = `servico-lista-de-espera` (proposto no ADR-0037, condicional à PQ-009), `ali` = `servico-alimentacao`, `sau` = `servico-saude`, `admin` = `web-admin-app`, `apps` = `and, ios, web`.
+- **Componentes:** `and` = `app-android`, `ios` = `app-ios`, `web` = `web-app`, `id-fam` = serviço `identidade-família` (`servicos-cqrs`), `agente` = `api-agente`, `land` = `landing-page` (página `/invite/{token}`), `espera` = `servico-lista-de-espera` (proposto no ADR-0037, condicional à PQ-009), `ali` = `servico-alimentacao`, `sau` = `servico-saude`, `admin` = `web-admin-app`, `mcp` = `mcp-backoffice`, `mcp-mem` = `mcp-membros`, `apps` = `and, ios, web`.
 - **RNF:** IDs de `02-requisitos-nao-funcionais/`. RNF transversais a quase todas as linhas (`RNF-SEG-008`, `RNF-OBS-001`, `RNF-OBS-003`, `RNF-USAB-001`, `RNF-USAB-003`, `RNF-COMPAT-004`) valem para tudo e são citados só onde pesam mais.
 - **ADRs:** todos `proposto`. Os que valem para todas as linhas: ADR-0006 (Lambda), ADR-0016 (TypeScript), ADR-0018 (contratos), ADR-0020 (DynamoDB).
 - **Tela:** número, nome e estado (`?state=`) da tela em `05-design/telas/identidade-e-familia.md` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Dependente, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite, 12 Termos, 13 InicioDependente), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/_arquivo/0-prototipo-inicial/`; `R1 <Tela>` = tela em rascunho em `05-design/telas/1-rascunho/<modulo>/<Tela>/` (treinos, desde 2026-12-09). No módulo 05, `<n> <Tela>` = tela de `05-design/telas/backoffice.md` (aprovadas na r02 de 2026-12-13) e `sem tela (API e MCP)` = RF sem interface própria, provado pelo contrato e pelos testes da API e do MCP. `n/p` = não prototipada.
@@ -211,6 +211,21 @@ Contratos próprios do assistente: [`catalogo-assistente.md`](../../03-arquitetu
 | RF-IA-CONVERSA-016 | Cartões de visualização | and, ios, web, agente, ali, sau | QRY-GetConversation | RNF-USAB-012, RNF-AGENTE-QUAL-001 | ADR-0056 | R1 Assistente | NI |
 | RF-IA-CONVERSA-017 | Avaliar a resposta | and, ios, web, agente | CMD-RateAssistantMessage, QRY-GetConversation | RNF-AGENTE-QUAL-002, RNF-AGENTE-PRIV-004 | ADR-0053 | R1 Assistente | NI |
 | RF-IA-CONVERSA-018 | Assistente pausado pela equipe | and, ios, web, agente | QRY-GetAssistantStart, CMD-SendMessage | RNF-AGENTE-SEG-017 | ADR-0072 | R1 Assistente (estado novo) | NI |
+
+#### Acesso por MCP (`acesso-por-mcp`)
+
+Contratos do membro (aceite, clientes conectados) a definir depois da aprovação do ADR-0084; as ferramentas são os contratos do assistente. Telas a desenhar.
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IA-MCP-001 | Só o membro liberado usa o MCP | and, ios, web, mcp-mem, id-fam | — | RNF-MCPMEM-SEG-001 | ADR-0084 | — | NI |
+| RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | and, ios, web, mcp-mem, id-fam | — | RNF-MCPMEM-SEG-002, RNF-MCPMEM-SEG-003, RNF-MCPMEM-COMPAT-001 | ADR-0084 | — | NI |
+| RF-IA-MCP-003 | Aviso e aceite antes de conectar | and, ios, web, mcp-mem, id-fam | — | RNF-PRIV-002, RNF-MCPMEM-PRIV-001 | ADR-0084 | — | NI |
+| RF-IA-MCP-004 | As mesmas ferramentas do assistente, com as permissões da pessoa | mcp-mem, id-fam | — | RNF-MCPMEM-MANUT-001, RNF-MCPMEM-SEG-003 | ADR-0084 | — | NI |
+| RF-IA-MCP-005 | Prévia e confirmação, e ações que ficam só no app | mcp-mem | — | RNF-MCPMEM-SEG-004 | ADR-0084 | — | NI |
+| RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | and, ios, web, agente, mcp-mem | QRY-ListMyAssistantActions | RNF-MCPMEM-OBS-001 | ADR-0084 | — | NI |
+| RF-IA-MCP-007 | Ver e desconectar os clientes conectados | and, ios, web, mcp-mem | — | RNF-MCPMEM-SEG-001 | ADR-0084 | — | NI |
+| RF-IA-MCP-008 | Erros, limites e conteúdo para o cliente | mcp-mem | — | RNF-MCPMEM-SEG-005, RNF-MCPMEM-CUSTO-001 | ADR-0084 | — | NI |
 
 #### Acompanhamento de treino (`acompanhamento-de-treino`)
 
@@ -531,6 +546,14 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 | RF-BKO-AUDIT-001 | Registrar leituras e ações de todos os canais | admin, mcp, id-fam, ali, sau | todas as operações do catálogo administrativo (ex.: `QRY-AdminGetFamily`, `CMD-AdminBlockUser`); `QRY-AdminSearchAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha | NI |
 | RF-BKO-AUDIT-002 | Consultar a trilha | admin, mcp, id-fam, ali, sau | `QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha | NI |
 | RF-BKO-AUDIT-003 | Trilha imutável e com retenção definida | admin, mcp, id-fam, ali, sau | `QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha | NI |
+
+#### Acesso ao MCP de membros (`acesso-mcp-de-membros`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-BKO-MCPMEM-001 | Liberar o MCP para um membro | admin, mcp, id-fam | a definir depois da aprovação do ADR-0084 | RNF-MCPMEM-SEG-001, RNF-ADMIN-SEG-005 | ADR-0084, ADR-0061 | — | NI |
+| RF-BKO-MCPMEM-002 | Retirar o MCP de um membro | admin, mcp, id-fam | a definir depois da aprovação do ADR-0084 | RNF-MCPMEM-SEG-001, RNF-ADMIN-SEG-005 | ADR-0084, ADR-0061 | — | NI |
+| RF-BKO-MCPMEM-003 | Ver quem tem acesso ao MCP | admin, mcp, id-fam | a definir depois da aprovação do ADR-0084 | RNF-MCPMEM-SEG-001, RNF-ADMIN-SEG-005 | ADR-0084, ADR-0061 | — | NI |
 
 ### 1.6 Landing page (`RF-LND-*`)
 

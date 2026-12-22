@@ -211,6 +211,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0080](0080-logo-sem-a-letra-e-por-tema.md) | Logo sem a letra, recorte da arte da marca, com versão clara, escura e de uma cor (FB-MAR-01, FB-MAR-02) | proposto |
 | [ADR-0081](0081-portoes-por-capacidade.md) | Portões de código e de qualidade por capacidade; a auditoria de requisito continua por módulo. Complementa a ADR-0077 | aprovado |
 | [ADR-0082](0082-idioma-e-unidades-nas-preferencias-do-membro.md) | Idioma e unidades nas preferências do membro (campos `language` e `units`), idioma por plataforma e conversão só nos apps. Complementa o ADR-0070 | proposto |
+| [ADR-0084](0084-servidor-mcp-para-membros.md) | Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado. Complementa o ADR-0062 | aprovado |
 
 ## Relações importantes entre ADRs
 
@@ -229,6 +230,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | ADR-0035 (ambiente local) e ADR-0036 (workflows e PR) | **Complementam** ADR-0009 (CI/CD com GitHub Actions e OIDC: estrutura dos workflows) e ADR-0022/ADR-0031 (testes com emulador/simulador só locais, evidência no PR); ADR-0033/ADR-0034 (serviços e workspace rodando localmente) |
 | ADR-0037 (lista de espera, aprovado e ajustado) | ADR-0018/ADR-0019/ADR-0020/ADR-0033 (serviço CQRS novo pelo template), ADR-0003 e ADR-0023 (rota pública sem login no apex, como `QRY-GetInvitePreview`), ADR-0013 (modo da landing por configuração), ADR-0014 (sem e-mail em logs e telemetria); primeiro uso do Amazon SES |
 | ADR-0038 (token de convite cifrado) | ADR-0023 (convites: o hash continua a única chave de busca), ADR-0020 (campo no agregado `Family`), ADR-0033 (`@mfp/service-kit/crypto`), ADR-0014 (token nunca em log ou telemetria); primeiro uso da AWS KMS com chave própria |
+| ADR-0084 (MCP para membros) | **Substitui** a linha do servidor MCP no ADR-0052; **complementa** ADR-0062 (MCP dos operadores) e ADR-0003 (`/mcp` no domínio principal); primeiro uso da opção B do ADR-0017; ADR-0015 (pool das famílias), ADR-0061 (contratos administrativos) |
 | ADR-0034 (monorepo JS/TS) | **Complementa** ADR-0016 (Node 26.14.0, workspace) e ADR-0030 (organização de `codigo/`); base de ADR-0032 e ADR-0033 |
 | Notas de implementação (iteração 06) | ADR-0023 (prévia do convite buscada no cliente por `QRY-GetInvitePreview`), ADR-0025 e ADR-0029 (gerador de tokens, fontes e ícones ainda não implementados), ADR-0026 (nomes dos módulos de design system), ADR-0031 (XcodeGen, `verifyArchitecture` em vez de Konsist, contornos do Hilt/`compileSdk`), ADR-0032 (`@mfp/web-runtime`, `./Module`, runtime MF do shell, checagem por Vitest), ADR-0033 (Ajv + JSON Schema, idempotência por usuário), ADR-0034 (`lint` = checagem de arquitetura) receberam notas datadas sem mudar a decisão principal |
 
@@ -245,6 +247,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0083**; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
+1. Pegue o próximo número livre (hoje **ADR-0085**; o ADR-0083 foi recusado, DEC-933, e não se reaproveita; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.
