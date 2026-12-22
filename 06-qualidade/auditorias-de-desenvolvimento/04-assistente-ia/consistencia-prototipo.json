@@ -1,11 +1,11 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "35a67d03",
-  "base": "35a67d0397e34aa0b6bd7cee0f89444414ca9f42",
-  "gerado_em": "2026-12-14T07:26:56",
+  "sha": "f21e3a756",
+  "base": "21bb0fee1564b542440178cf211da673d8359009",
+  "gerado_em": "2026-12-22T14:10:45",
   "telas": {
     "AcoesDoAssistente": {
-      "hash": "e329f89d7c2cb382",
+      "hash": "7a5e94a36e5bbb96",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -72,8 +72,42 @@
       },
       "mudou": {}
     },
+    "ConexaoMcp": {
+      "hash": "3926aa7c2f88769f",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "total",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "fim",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
     "HistoricoConversas": {
-      "hash": "5acddb7a9ea44bc4",
+      "hash": "ef641790c05260da",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -111,8 +145,8 @@
   "achados": [],
   "aceitos": [],
   "resumo": {
-    "telas": 3,
-    "celulas": 408,
+    "telas": 4,
+    "celulas": 456,
     "telas_mudadas": 0,
     "bloqueios": 0,
     "conferir": 0,
