@@ -7,7 +7,7 @@
     "id": "EVT-MemberMcpAccessRevoked",
     "service": "family",
     "type": "mfp.family.MemberMcpAccessRevoked.v1",
-    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4), com `actor.type = operator`",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4), com `actor.type = operator` ou `system` (fim automático)",
     "consumers": [
       "projeções"
     ],

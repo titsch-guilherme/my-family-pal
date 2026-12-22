@@ -382,6 +382,7 @@ EVENT_CONSUMERS = {
     "BaseFoodChanged": ["servico-alimentacao (busca e recálculo de receitas)"],
     "CatalogBatchApplied": ["servico-alimentacao (relatório do lote)"],
 }
+SYSTEM_ENDED = ("MemberMcpAccessRevoked",)  # events the system also raises, without an operator
 HEADER_PARAMS = ("term", "reason")
 ROLE_PT = {"platform-admin": "Admin da plataforma", "support": "Suporte", "catalog-curator": "Curador", "read-only": "Leitura"}
 KIND_DIR = {"C": "commands", "Q": "queries", "E": "events"}
@@ -411,7 +412,7 @@ def build(op):
     if kind == "E":
         base["description"] = op["desc"] + " Schema do campo `data` do envelope."
         base["x-contract"] = {"id": cid(op), "service": svc, "type": f"mfp.{svc}.{name}.v1",
-                              "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4), com `actor.type = operator`",
+                              "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4), com `actor.type = operator`" + (" ou `system` (fim automático)" if op["name"] in SYSTEM_ENDED else ""),
                               "consumers": EVENT_CONSUMERS.get(name, []), "requirements": op["rfs"], "status": "proposto"}
         base.update(copy.deepcopy(op["data"]))
         return base
