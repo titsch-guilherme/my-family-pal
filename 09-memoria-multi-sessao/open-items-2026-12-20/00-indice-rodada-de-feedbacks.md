@@ -140,11 +140,33 @@ Registrados para depois, como combinado.
 
 ## Item novo fora da rodada (observabilidade)
 
-Pedido do Guilherme em 2026-12-20 (rodada própria O1 a O16, decisão O13 mudada). Não está no `gerar.py`: ao regerar o índice, inclua esta seção em `SECOES`.
+Pedido do Guilherme em 2026-12-20 (rodada própria O1 a O16, decisão O13 mudada). Não está no `gerar.py`, que só aceita os 69 itens congelados e reescreve este arquivo: ao regerar o índice, copie esta seção de volta à mão.
 
 | Item | Título | Situação | Onde está | Thread dona | Próximo passo | Arquivos de thread |
 |---|---|---|---|---|---|---|
 | OBS-01 | Crashlytics nos apps | `nao` | Decisão O13 mudada na rodada própria da observabilidade (2026-12-20). Projetos Firebase de dev e prod já existem. Código não começou. | Nenhuma ainda | Setup do Crashlytics no Android e no iOS, usando os projetos Firebase de dev e prod, atrás do `SanitizingTelemetry` (O12) e com o UUID de instalação (O14). | `configurar-o-crashlytics-nos-apps.md` |
+
+## Item novo fora da rodada (alimentação, Módulo 02)
+
+Pedido do Guilherme em 2026-12-22, depois do congelamento; não conta nos 69. Não está no `gerar.py`, que só aceita os 69 itens congelados e reescreve este arquivo: ao regerar o índice, copie esta seção de volta à mão.
+
+| Item | Título | Situação | Onde está | Thread dona | Próximo passo | Arquivos de thread |
+|---|---|---|---|---|---|---|
+| ALI-09 | Ingrediente flexível na receita, ajustado pela meta de cada membro | `nao` | Só registrado. Sem requisito, protótipo ou código. | Atender os feedbacks da alimentação | Levar a uma rodada de requisitos do 02 (receitas e cardápio), quando o Guilherme pedir. | `atender-os-feedbacks-da-alimentacao.md` |
+
+Texto do Guilherme (ALI-09):
+
+> **O ingrediente de uma receita ter uma opção dizendo que é flexível para composição dinâmica de acordo com a meta de cada membro**
+>
+> basicamente, dentro de uma receita temos sempre alguns ingredientes
+> Arroz, feijão, carne moída, legumes, etc.
+>
+> mas os macro nutrientes de uma refeição ficam "engessados" e não da pra atender a familia de forma satisfatoria
+> a ideia é que com essa opcão eu possa dizer que o arroz e a carne moída daquela receita podem ser ajustados de acordo com os macros da meta
+>
+> e o gerador de cardapio considera essa flexiblidade para atender os macro nutrientes do dia, sempre tentando mexer o minimo possivel de uma receita, no dia, se uma pessoa tem uma meta de carbohidratos muito alta, o gerador de cardapio aumenta o pão do cafe da manha, o arroz no almoco, o macarrao na janta, para não sobrecarregar uma refeição só
+
+Regra vigente que o item toca: hoje o gerador só muda a porção inteira da receita por membro, em passos de 0,25 entre 0,5 e 3 (`RN-ALI-CARDAPIO-004`), então a proporção entre os macros da receita não muda.
 
 ## Cobertura
 

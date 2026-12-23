@@ -24,6 +24,7 @@ Faixas desta thread:
 | CAR-02 parte 2 | Produtos de marca com código de barras (Open Food Facts, GTIN) | ADR-0046 | — | — | — | Não começou. Carga do OFF, depois das capacidades |
 | CAR-04 | Catálogo base de receitas (DEC-521: só ingredientes e quantidades) | r19 aprovada: RF-ALI-RECEITA-010/011, RN-ALI-RECEITA-011..013, estados catalogoBase/detalheBase em Receitas | **falta** | **falta** | **falta** | Carga e telas. **A planilha não está no Mac Air** (veja a seção 4) |
 | PR 315 | Nomes pt-BR do catálogo base (ADR-0075 D, DEC-346/347), branch `claude/alimentos-pt-br-54486` | r17 do 02 | pronto | aderência abaixo de 95% | aderência abaixo de 95% | Levar Diário, Adicionar alimento e Alimentos a 95% no Android e no iPhone (seção 3). O Guilherme pediu "sem exceção" |
+| ALI-09 (novo, 2026-12-22) | Ingrediente flexível na receita, ajustado pelo gerador do cardápio conforme a meta de cada membro. Texto do Guilherme no [índice](00-indice-rodada-de-feedbacks.md) | **falta** | — | — | — | Só registrado, fora dos 69 itens. Requisitos primeiro (receitas e cardápio) |
 | ALI-05, MEN-01 | Backlog | — | — | — | — | Fora da rodada (esperam o assistente / reabrir SAU-P-13) |
 
 Divergências do 02 abertas pela rodada e ainda com parte nos apps:
