@@ -6,6 +6,8 @@ export type Fetch = (url: string, init: RequestInit) => Promise<Response>;
 
 const TIMEOUT_MS = 5_000;
 const RETRIES = 1;
+/** Short wait before the repetition (ADR-0063 §3). */
+const RETRY_WAIT_MS = 200;
 
 /** Which conversation a call comes from, for the services to record (RNF-AGENTE-SEG-016). */
 const CONVERSATION_HEADER = 'x-conversation-id';
@@ -48,6 +50,7 @@ export class ServiceClient {
       ...(conversationId ? { [CONVERSATION_HEADER]: conversationId } : {}),
     };
     for (let attempt = 0; attempt <= RETRIES; attempt += 1) {
+      if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, RETRY_WAIT_MS));
       const response = await this.#get(url.href, headers);
       if (response?.ok) {
         // The timeout also covers the body: a cut or invalid one is a temporary error like any other.

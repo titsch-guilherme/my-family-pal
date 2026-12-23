@@ -9,6 +9,12 @@ export interface TextDelta {
   readonly delta: string;
 }
 
+/** Up to `length` UTF-16 units, without leaving half of an emoji: some clients refuse the event that carries it. */
+const start = (text: string, length: number): string => {
+  const isHalf = text.length > length && /[\uD800-\uDBFF]/.test(text.charAt(length - 1));
+  return text.slice(0, isHalf ? length - 1 : length);
+};
+
 /** Text of the answer as it arrives, already split into the parts the person sees. */
 export class AnswerText {
   readonly #parts: string[] = [];
@@ -24,7 +30,11 @@ export class AnswerText {
       }
       const partIndex = this.#parts.length - 1;
       const current = this.#parts[partIndex] ?? '';
-      const delta = rest.slice(0, Math.min(MAX_DELTA, MAX_PART - current.length));
+      const delta = start(rest, Math.min(MAX_DELTA, MAX_PART - current.length));
+      if (!delta) {
+        this.#open = false;
+        continue;
+      }
       this.#parts[partIndex] = current + delta;
       deltas.push({ partIndex, delta });
       rest = rest.slice(delta.length);

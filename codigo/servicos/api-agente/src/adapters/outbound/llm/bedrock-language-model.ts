@@ -156,7 +156,8 @@ class Answer {
       } else if (reasoning) {
         const { redacted, signature } = reasoning;
         blocks.push({ type: 'opaque', value: redacted ? { redactedContent: redacted } : { reasoningText: { text: reasoning.text, ...(signature ? { signature } : {}) } } });
-      } else if (text) {
+      } else if (text.trim()) {
+        // The provider refuses a blank text sent back to it.
         blocks.push({ type: 'text', text });
       }
     }

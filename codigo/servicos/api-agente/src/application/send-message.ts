@@ -1,5 +1,6 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
+import { AnswerText } from '../domain/answer-text.ts';
 import { previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
 import { costOf, monthOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
@@ -62,7 +63,7 @@ const replay =
     emit({ type: 'message.started', conversationId, messageId });
     message.parts.forEach((part, partIndex) => {
       const text = part.type === 'text' ? String(part.text) : '';
-      for (let i = 0; i < text.length; i += 2_000) emit({ type: 'text.delta', messageId, partIndex, delta: text.slice(i, i + 2_000) });
+      for (const { delta } of new AnswerText().add(text)) emit({ type: 'text.delta', messageId, partIndex, delta });
     });
     if (message.state === 'failed') emit({ type: 'message.failed', messageId, notice: message.parts.find(isNotice) ?? NOTICES.failed });
     // Still being written: the stream ends without a final event, and the app reads the conversation (ADR-0056 §5).
@@ -90,7 +91,12 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     const watch = async (): Promise<void> => {
       while (!done.signal.aborted) {
         await sleep(deps.stopPollMs, undefined, { signal: done.signal });
-        if (await conversations.stopRequested(userId, conversationId, messageId)) return stop.abort();
+        // A failed look does not end the watch: "Parar" would be ignored until the end of the answer.
+        const requested = await conversations.stopRequested(userId, conversationId, messageId).catch((error: unknown) => {
+          log.error(error);
+          return false;
+        });
+        if (requested) return stop.abort();
       }
     };
     watch().catch((error: unknown) => {

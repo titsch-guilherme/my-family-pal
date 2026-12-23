@@ -135,6 +135,23 @@ describe('one request of a conversation', () => {
     expect(table.items).toHaveLength(before);
   });
 
+  it('the answer and "Parar" written at the same instant are both kept', async () => {
+    const { table, repository } = setup();
+    await repository.startTurn('g', turn('b', 1, 0));
+    table.conflicts = 2;
+    await repository.requestStop('g', 'b', 'm1-2');
+    expect(await repository.stopRequested('g', 'b', 'm1-2')).toBe(true);
+    table.conflicts = 2;
+    await repository.finishTurn('g', 'b', answer('m1-2', 'interrupted'), { updatedAt: at(1) });
+    expect((await repository.find('g', 'b'))?.messages.at(-1)).toMatchObject({ messageId: 'm1-2', state: 'interrupted' });
+  });
+
+  it('a first request sent twice at once is being answered, and not missing', async () => {
+    const { table, repository } = setup();
+    table.conflicts = 1;
+    expect(await repository.startTurn('g', turn('new', 1, 0, 'oi'))).toEqual({ state: 'busy' });
+  });
+
   it('is stopped by its owner, or by deleting the conversation', async () => {
     const { table, repository } = setup();
     await repository.startTurn('g', turn('b', 1, 0));

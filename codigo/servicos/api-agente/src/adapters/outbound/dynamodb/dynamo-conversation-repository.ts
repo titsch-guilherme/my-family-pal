@@ -72,6 +72,27 @@ const reasonsOf = (error: unknown): readonly string[] =>
 /** Lost to a condition, or to another write of the same conversation at the same time. */
 const isCancelled = (error: unknown): boolean => reasonsOf(error).some((code) => code === 'ConditionalCheckFailed' || code === 'TransactionConflict');
 
+/** Another write of the same item was in progress: the same call may go through right after. The SDK does not repeat it. */
+const isConflict = (error: unknown): boolean => {
+  const reasons = reasonsOf(error);
+  return (error as Cancelled).name === 'TransactionConflictException' || (reasons.includes('TransactionConflict') && !reasons.includes('ConditionalCheckFailed'));
+};
+
+const MAX_CONFLICT_ATTEMPTS = 5;
+
+/** "Parar" and the end of the answer write the same conversation, often at the same instant. */
+const repeatingConflicts = async (write: () => Promise<unknown>): Promise<void> => {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      await write();
+      return;
+    } catch (error) {
+      if (!isConflict(error) || attempt === MAX_CONFLICT_ATTEMPTS) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 25 * 2 ** attempt));
+    }
+  }
+};
+
 const isConditionFailed = (error: unknown): boolean =>
   (error as Cancelled).name === 'ConditionalCheckFailedException' || reasonsOf(error).includes('ConditionalCheckFailed');
 
@@ -192,26 +213,30 @@ export class DynamoConversationRepository implements ConversationRepository {
     // Refused: the reasons tell which condition failed, but not what to answer.
     const [before, conversation] = await Promise.all([this.#get<{ conversationId: string; messageId: string }>(sent), this.#get<ConversationSummary>(head)]);
     if (before) return { state: 'duplicate', conversationId: before.conversationId, messageId: before.messageId };
+    // A new conversation is only refused by the same request arriving twice at once.
+    if (title !== undefined) return { state: 'busy' };
     return { state: conversation && conversation.updatedAt > turn.retainedAfter ? 'busy' : 'missing' };
   }
 
   async finishTurn(userId: string, conversationId: string, answer: Message, head: { updatedAt: string; preview?: string }): Promise<void> {
     try {
-      await this.#client.send(
-        new TransactWriteCommand({
-          TransactItems: [
-            {
-              Update: {
-                TableName: this.#tableName,
-                Key: { PK: userKey(userId), SK: conversationKey(conversationId) },
-                UpdateExpression: `SET updatedAt = :now${head.preview ? ', preview = :preview' : ''} REMOVE activeMessageId, activeUntil, stopMessageId`,
-                ConditionExpression: 'activeMessageId = :id',
-                ExpressionAttributeValues: { ':now': head.updatedAt, ':id': answer.messageId, ...(head.preview ? { ':preview': head.preview } : {}) },
+      await repeatingConflicts(() =>
+        this.#client.send(
+          new TransactWriteCommand({
+            TransactItems: [
+              {
+                Update: {
+                  TableName: this.#tableName,
+                  Key: { PK: userKey(userId), SK: conversationKey(conversationId) },
+                  UpdateExpression: `SET updatedAt = :now${head.preview ? ', preview = :preview' : ''} REMOVE activeMessageId, activeUntil, stopMessageId`,
+                  ConditionExpression: 'activeMessageId = :id',
+                  ExpressionAttributeValues: { ':now': head.updatedAt, ':id': answer.messageId, ...(head.preview ? { ':preview': head.preview } : {}) },
+                },
               },
-            },
-            { Put: { TableName: this.#tableName, Item: this.#messageItem(userId, conversationId, answer) } },
-          ],
-        }),
+              { Put: { TableName: this.#tableName, Item: this.#messageItem(userId, conversationId, answer) } },
+            ],
+          }),
+        ),
       );
     } catch (error) {
       if (!isConditionFailed(error)) throw error;
@@ -220,14 +245,16 @@ export class DynamoConversationRepository implements ConversationRepository {
 
   async requestStop(userId: string, conversationId: string, messageId: string): Promise<void> {
     try {
-      await this.#client.send(
-        new UpdateCommand({
-          TableName: this.#tableName,
-          Key: { PK: userKey(userId), SK: conversationKey(conversationId) },
-          UpdateExpression: 'SET stopMessageId = :id',
-          ConditionExpression: 'activeMessageId = :id',
-          ExpressionAttributeValues: { ':id': messageId },
-        }),
+      await repeatingConflicts(() =>
+        this.#client.send(
+          new UpdateCommand({
+            TableName: this.#tableName,
+            Key: { PK: userKey(userId), SK: conversationKey(conversationId) },
+            UpdateExpression: 'SET stopMessageId = :id',
+            ConditionExpression: 'activeMessageId = :id',
+            ExpressionAttributeValues: { ':id': messageId },
+          }),
+        ),
       );
     } catch (error) {
       if (!isConditionFailed(error)) throw error;

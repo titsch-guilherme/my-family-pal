@@ -105,6 +105,17 @@ describe('RF-IA-CONVERSA-011 Resposta em tempo real, com opção de parar', () =
     expect((await chat.send({ conversationId, text: 'continua' })).events.at(-1)).toMatchObject({ state: 'complete' });
   });
 
+  it('"Parar" works even when looking for it failed once', async () => {
+    const chat = await makeChat(new ScriptedModel({ deltas: ['Vou '], until: new Promise(() => undefined) }));
+    const look = chat.conversations.stopRequested.bind(chat.conversations);
+    let failures = 1;
+    chat.conversations.stopRequested = (...args) => (failures-- > 0 ? Promise.reject(new Error('throttled')) : look(...args));
+    const answer = chat.send('conta uma história');
+    const { conversationId, messageId } = await chat.beingAnswered();
+    await chat.post('StopResponse', { conversationId, messageId }, 'guilherme');
+    expect((await answer).events.at(-1)).toMatchObject({ type: 'message.completed', state: 'interrupted' });
+  });
+
   it('a conversation deleted while it is answered does not come back', async () => {
     const chat = await makeChat(new ScriptedModel({ deltas: ['Vou '], until: new Promise(() => undefined) }));
     const answer = chat.send('oi');

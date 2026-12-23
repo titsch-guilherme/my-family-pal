@@ -194,11 +194,11 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
             checkSignals();
             return event;
           }
-          if (stopped.aborted) break;
+          // Counted below, like any call cut halfway.
+          if (stopped.aborted) throw new ModelError(false);
           received += event.delta.length;
           for (const delta of text.add(event.delta)) emit({ type: 'text.delta', messageId, ...delta });
         }
-        checkSignals();
         throw new ModelError(true);
       } catch (error) {
         if (error instanceof TurnEnd) throw error;
