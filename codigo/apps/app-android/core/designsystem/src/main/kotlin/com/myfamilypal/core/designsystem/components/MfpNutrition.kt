@@ -487,7 +487,8 @@ fun MfpMealLog(
         }
         if (actions != null) {
             Rule(c.borderDefault)
-            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
+            // The prototype's 8 px around 40 px buttons: the small buttons keep a 48 dp touch target, so 4 dp here.
+            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
         }
     }
 }

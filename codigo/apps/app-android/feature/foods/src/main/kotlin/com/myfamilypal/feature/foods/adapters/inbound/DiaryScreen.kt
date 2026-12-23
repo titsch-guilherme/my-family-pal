@@ -303,7 +303,9 @@ private fun DayContent(
                 })
             }
             if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+            // Prototype Diario: the meals stack 12 px apart (.sx-stack, --mfp-space-3).
             NutriSplit(
+                gap = 12.dp,
                 left = { DaySummary(d, day, onTargets = { navigator.navigate(MfpRoute.MacroTargets(day.memberId)) }) },
             ) {
                 // Prototype Diario `futuro` (as the web): the plan notice heads the meals, with the way to the menu.
