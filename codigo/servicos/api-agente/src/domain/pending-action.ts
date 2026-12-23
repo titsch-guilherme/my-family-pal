@@ -1,3 +1,4 @@
+import type { ChatRole } from './suggestions.ts';
 import type { Conversation, Message, MessagePart } from './conversation.ts';
 
 /** How long a confirmation waits for the touch (RN-IA-LIMITES-007). */
@@ -33,6 +34,9 @@ export interface ActionStep {
   readonly command: PendingCommand;
   /** The change in one line, in the language of the person. */
   readonly line: string;
+  readonly level: ConfirmationSummary['level'];
+  /** Who it is about, when it is about someone. */
+  readonly target?: ConfirmationSummary['target'];
 }
 
 /** An action the model proposed and only a touch of the person sends out. */
@@ -61,6 +65,8 @@ export interface PendingAction {
   readonly conversationId: string;
   readonly messageId: string;
   readonly familyId: string;
+  /** Whose name it is in, as they were when it was proposed. */
+  readonly actor: { readonly memberId: string; readonly displayName: string; readonly role: ChatRole };
   /** Sent out in this order, until the first that fails. */
   readonly steps: readonly ActionStep[];
   readonly expiresAt: string;

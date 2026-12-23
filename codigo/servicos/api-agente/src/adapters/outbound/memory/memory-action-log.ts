@@ -1,0 +1,29 @@
+import type { ActionRecord } from '../../../domain/action-record.ts';
+import type { ActionLog, ActionScope } from '../../../ports/action-log.ts';
+
+/** Local runs and tests only (ADR-0067). */
+export class MemoryActionLog implements ActionLog {
+  readonly #records = new Map<string, ActionRecord>();
+
+  /** Everything on record, oldest first. */
+  get all(): readonly ActionRecord[] {
+    return [...this.#records.values()];
+  }
+
+  write(record: ActionRecord): Promise<void> {
+    this.#records.set(record.actionId, record);
+    return Promise.resolve();
+  }
+
+  list(scope: ActionScope, { after, before, limit }: { after: string; before?: string; limit: number }): Promise<readonly ActionRecord[]> {
+    const isIn = (record: ActionRecord): boolean =>
+      'userId' in scope ? record.userId === scope.userId : record.familyId === scope.familyId && record.targetMemberId === scope.memberId;
+    return Promise.resolve(
+      this.all
+        .filter((record) => isIn(record) && record.kind === 'change' && record.outcome && record.summary && record.occurredAt > after)
+        .filter(({ actionId }) => before === undefined || actionId < before)
+        .sort((a, b) => (a.actionId < b.actionId ? 1 : -1))
+        .slice(0, limit),
+    );
+  }
+}

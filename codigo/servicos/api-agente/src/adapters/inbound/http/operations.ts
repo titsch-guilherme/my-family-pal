@@ -6,6 +6,7 @@ import StopResponse from '@mfp/contracts/agent/commands/StopResponse.v1.json' wi
 import GetAssistantStart from '@mfp/contracts/agent/queries/GetAssistantStart.v1.json' with { type: 'json' };
 import GetConversation from '@mfp/contracts/agent/queries/GetConversation.v1.json' with { type: 'json' };
 import ListConversations from '@mfp/contracts/agent/queries/ListConversations.v1.json' with { type: 'json' };
+import ListMyAssistantActions from '@mfp/contracts/agent/queries/ListMyAssistantActions.v1.json' with { type: 'json' };
 import type { JsonSchema } from '@mfp/service-kit';
 import type { Handlers } from '../../../application/handlers.ts';
 import type { Answer } from '../../../application/send-message.ts';
@@ -60,10 +61,11 @@ const command = (contract: CommandContract, run: Run): Operation => ({
   run,
 });
 
-export const operationsOf = ({ getAssistantStart, conversations, resolvePendingAction, sendMessage }: Handlers): readonly Operation[] => [
+export const operationsOf = ({ getAssistantStart, conversations, listMyActions, resolvePendingAction, sendMessage }: Handlers): readonly Operation[] => [
   query(GetAssistantStart, getAssistantStart),
   query(ListConversations, conversations.list),
   query(GetConversation, conversations.get),
+  query(ListMyAssistantActions, listMyActions),
   { name: SendMessage.title, kind: 'stream', inputSchema: bodySchema(SendMessage), open: sendMessage },
   command(ResolvePendingAction, resolvePendingAction),
   command(StopResponse, conversations.stop),

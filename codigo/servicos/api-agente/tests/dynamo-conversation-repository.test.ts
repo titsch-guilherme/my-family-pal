@@ -169,7 +169,7 @@ describe('one request of a conversation', () => {
 
   it('waits for one touch: decided once, with one outcome, and cleared by another request', async () => {
     const { table, repository } = setup();
-    const action = { pendingActionId: 'p1', conversationId: 'b', messageId: 'm1-2', familyId: 'f', steps: [{ tool: 't', command: { service: 's', name: 'C', body: {} }, line: 'l' }], expiresAt: at(5), state: 'pending' } as const;
+    const action = { pendingActionId: 'p1', conversationId: 'b', messageId: 'm1-2', familyId: 'f', actor: { memberId: 'guilherme', displayName: 'Guilherme', role: 'admin' }, steps: [{ tool: 't', command: { service: 's', name: 'C', body: {} }, line: 'l', level: 'simple' }], expiresAt: at(5), state: 'pending' } as const;
     await repository.startTurn('g', turn('b', 1, 0));
     await repository.finishTurn('g', 'b', answer('m1-2', 'complete'), { updatedAt: at(1), pendingAction: action });
     expect((await repository.find('g', 'b'))?.pendingActionId).toBe('p1');

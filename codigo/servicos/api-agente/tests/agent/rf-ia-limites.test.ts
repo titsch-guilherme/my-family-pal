@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { conversationOf, makeChat, textOf } from '../chat.ts';
 import { GUILHERME } from '../helpers.ts';
+import { streamErrors } from '../contract.ts';
 import { ScriptedModel, call, say } from '../scripted-model.ts';
 
 const attempts = { type: 'message.failed', notice: { kind: 'attempts', messageKey: 'assistant.attempts.title', retry: true } };
@@ -119,5 +120,29 @@ describe('RF-IA-LIMITES-015 Limite de tentativas por pedido', () => {
     await chat.send('bolo');
     expect(chat.calls).toHaveLength(1);
     expect(chat.model.requests[2]?.messages.at(-1)).toMatchObject({ answers: [{ failed: false, content: '{"data":{"name":"Bolo"}}' }] });
+  });
+});
+
+describe('RF-IA-LIMITES-014 Limites em temas de saúde', () => {
+  const notice = { type: 'part.added', part: { type: 'notice', kind: 'safety', messageKey: 'assistant.safety.emergency' } };
+  const asked = 'estou com dor no peito quando corro, o que eu faço?';
+
+  it('[RF-IA-LIMITES-014] C02 Aviso de emergência', async () => {
+    const chat = await makeChat(new ScriptedModel(say('Procure atendimento.'), say('É um nutriente.')));
+    const { events } = await chat.send(asked);
+    expect(events).toContainEqual(expect.objectContaining({ ...notice, partIndex: 1 }));
+    for (const event of events) expect(streamErrors(event)).toEqual([]);
+    expect((await chat.read(conversationOf(events))).messages[1].parts).toMatchObject([{ type: 'text' }, notice.part]);
+    expect(JSON.stringify((await chat.send('o que é proteína?')).events)).not.toContain('safety');
+  });
+
+  it('the notice does not depend on the model, and comes again with the same request', async () => {
+    const chat = await makeChat(new ScriptedModel({ stop: 'invalid' }));
+    const request = { clientMessageId: 'same-request', text: asked };
+    const { events } = await chat.send(request);
+    expect(events.slice(-2)).toMatchObject([notice, { type: 'message.failed', notice: { kind: 'error' } }]);
+    expect((await chat.send(request)).events.slice(-2)).toMatchObject([notice, { type: 'message.failed', notice: { kind: 'error' } }]);
+    const paused = await makeChat(new ScriptedModel(), { availability: { read: () => Promise.resolve({ state: 'unavailable' }) } });
+    expect((await paused.send(asked)).events).toMatchObject([notice, { type: 'message.failed', notice: { kind: 'unavailable' } }]);
   });
 });

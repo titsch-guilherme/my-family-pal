@@ -2,10 +2,13 @@ import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
 import type { Message, MessagePart } from '../domain/conversation.ts';
 import { NOTICES, notSaved } from '../domain/notices.ts';
 import { isExpired, withCard, type PendingAction } from '../domain/pending-action.ts';
+import { actionIdOf, entryOf, type ActionEntry } from '../domain/action-record.ts';
+import type { ActionLog } from '../ports/action-log.ts';
 import type { Caller } from '../ports/caller.ts';
 import type { Clock, ConversationRepository } from '../ports/conversation-repository.ts';
 import type { MemberContext, MemberContextReader } from '../ports/member-context.ts';
 import type { CommandSender, ToolOutcome } from '../ports/tools.ts';
+import { recordedOutcome, recorderFor } from './action-recorder.ts';
 
 /** Longer than a command can take: whoever was executing it is gone, and the same key makes it safe to send again. */
 const ABANDONED_AFTER_MS = 60_000;
@@ -15,6 +18,7 @@ export interface ResolvePendingActionDeps {
   readonly conversations: ConversationRepository;
   readonly commands: CommandSender;
   readonly clock: Clock;
+  readonly actions: ActionLog;
 }
 
 export interface Resolution {
@@ -26,14 +30,16 @@ const unfinished = ({ pendingActionId, steps }: PendingAction, made: number, fai
   const reason = failure === 'denied' ? [NOTICES.permission] : [];
   if (made === 0) return failure === 'denied' ? reason : [NOTICES.failed];
   return [
-    ...steps.slice(0, made).map(({ command, line }, index) => ({ type: 'result_card' as const, actionId: `${pendingActionId}-${index + 1}`, domain: command.service, title: line })),
+    ...steps.slice(0, made).map(({ command, line }, index) => ({ type: 'result_card' as const, actionId: actionIdOf(pendingActionId, index), domain: command.service, title: line })),
     ...steps.slice(made).map(({ line }) => notSaved(line)),
     ...reason,
   ];
 };
 
 /** CMD-ResolvePendingAction: a touch on the card, the only way an action is confirmed (RF-IA-LIMITES-005). */
-export const resolvePendingActionHandler = ({ members, conversations, commands, clock }: ResolvePendingActionDeps) => {
+export const resolvePendingActionHandler = ({ members, conversations, commands, clock, actions }: ResolvePendingActionDeps) => {
+  const recorder = recorderFor({ actions, clock });
+
   const cardMessage = async (userId: string, { conversationId, messageId }: PendingAction): Promise<Message | undefined> =>
     (await conversations.find(userId, conversationId))?.messages.find((each) => each.messageId === messageId);
 
@@ -50,8 +56,15 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     const keyOf = (index: number): string => (steps.length === 1 ? `agent-${pendingActionId}` : `agent-${pendingActionId}-${index + 1}`);
     let made = 0;
     let failure: ToolOutcome['state'] | undefined;
-    for (const [index, { command }] of steps.entries()) {
+    const record = recorder({ caller, member, conversationId });
+    const entries: ActionEntry[] = [];
+    for (const [index, step] of steps.entries()) {
+      const { command } = step;
+      const entry: ActionEntry = { ...entryOf(step), confirmation: 'confirmed', ...(action.confirmedAt ? { confirmedAt: action.confirmedAt } : {}) };
+      // On record before it goes out. When that fails, it is like an execution that stopped halfway: a later touch goes on.
+      await record(actionIdOf(pendingActionId, index), entry);
       const { state } = await commands.send(command, { caller, member, conversationId, idempotencyKey: keyOf(index) });
+      entries.push({ ...entry, outcome: recordedOutcome(state) });
       // What was made stays, and nothing after the first failure goes out (RN-IA-LIMITES-013).
       if (state !== 'ok') {
         failure = state;
@@ -61,6 +74,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     }
     const outcome = failure ? unfinished(action, made, failure) : [];
     await conversations.finishAction(caller.userId, { ...action, state: failure ? 'failed' : 'done' }, { ...message, parts: [...message.parts, ...outcome] });
+    await Promise.all(entries.map((entry, index) => record(actionIdOf(pendingActionId, index), entry)));
     return { state: failure ? 'failed' : 'confirmed' };
   };
 
@@ -100,6 +114,10 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     const decided: PendingAction = confirmed ? { ...action, state: 'confirmed', confirmedAt: now.toISOString() } : { ...action, state: 'cancelled' };
     const message = withCard(before, pendingActionId, confirmed ? 'confirmed' : 'cancelled');
     if (!(await conversations.decideAction(userId, decided, message))) return alreadyDecided(caller, (await conversations.findAction(userId, pendingActionId)) ?? action);
-    return member ? execute(caller, decided, message, member) : { state: 'cancelled' };
+    if (member) return execute(caller, decided, message, member);
+    const { conversationId, familyId, actor } = action;
+    const record = recorder({ caller, member: { familyId, ...actor }, conversationId });
+    await Promise.all(action.steps.map((step, index) => record(actionIdOf(pendingActionId, index), { ...entryOf(step), outcome: 'cancelled' })));
+    return { state: 'cancelled' };
   };
 };
