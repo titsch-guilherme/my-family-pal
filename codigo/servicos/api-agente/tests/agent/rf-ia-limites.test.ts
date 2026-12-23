@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { MemoryConversationRepository } from '../../src/adapters/outbound/memory/memory-conversation-repository.ts';
 import { conversationOf, makeChat, textOf } from '../chat.ts';
 import { GUILHERME } from '../helpers.ts';
 import { streamErrors } from '../contract.ts';
@@ -134,6 +135,13 @@ describe('RF-IA-LIMITES-014 Limites em temas de saúde', () => {
     for (const event of events) expect(streamErrors(event)).toEqual([]);
     expect((await chat.read(conversationOf(events))).messages[1].parts).toMatchObject([{ type: 'text' }, notice.part]);
     expect(JSON.stringify((await chat.send('o que é proteína?')).events)).not.toContain('safety');
+  });
+
+  it('the notice comes even when the answer cannot be stored', async () => {
+    const conversations = new MemoryConversationRepository();
+    conversations.finishTurn = () => Promise.reject(new Error('throttled'));
+    const { events } = await (await makeChat(new ScriptedModel(say('Procure atendimento.')), { conversations })).send(asked);
+    expect(events.slice(-2)).toMatchObject([{ ...notice, partIndex: 1 }, { type: 'message.failed', notice: { kind: 'error' } }]);
   });
 
   it('the notice does not depend on the model, and comes again with the same request', async () => {

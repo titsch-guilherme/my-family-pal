@@ -1,8 +1,10 @@
 // Commands of the family food catalog (capability catalogo-de-alimentos; contracts CMD-CreateFood, -UpdateFood,
-// -DeleteFood, -AddFoodToFamilyCatalog, -AddFoodMeasure, -SetFoodAllergens).
+// -DeleteFood, -AddFoodToFamilyCatalog, -AddFoodMeasure, -SetFoodAllergens,
+// -SetFoodMenuMeals).
 
 import type { CommandOutput } from '@mfp/service-kit';
 import { DomainError, NotFoundError, ConflictError } from '@mfp/service-kit/errors';
+import type { Meal } from '../domain/diary.ts';
 import { event } from '../domain/events.ts';
 import {
   addMeasure,
@@ -17,7 +19,8 @@ import {
   type Macros,
   type MeasureInput,
 } from '../domain/food.ts';
-import type { BaseCatalog, StoredRecord } from '../ports/write-store.ts';
+import { menuMealsOf, type FoodMenuMeals } from '../domain/menu.ts';
+import type { BaseCatalog, Put, StoredRecord } from '../ports/write-store.ts';
 import { usesFood } from '../domain/recipe.ts';
 import { listRecipes, recipeSetGuard, recipesAfterFoodChange } from './recipe-commands.ts';
 import { adultMember, run, type CommandEnvelope, type RunDeps } from './run.ts';
@@ -64,6 +67,10 @@ export interface AddFoodMeasureBody extends FoodRef {
 export interface SetFoodAllergensBody extends FoodRef {
   readonly allergens: string[];
   readonly notForDiets?: string[];
+}
+
+export interface SetFoodMenuMealsBody extends FoodRef {
+  readonly meals: ReadonlyArray<Meal>;
 }
 
 const put = (food: FamilyFood, expectedVersion: number) => ({
@@ -134,6 +141,19 @@ export function foodCommands(deps: FoodDeps) {
       ...(recipes.followUp ? { followUp: recipes.followUp } : {}),
     };
   };
+  /**
+   * The family's marking of a food, a record of its own (RN-ALI-ALIMENTO-021): a base food is marked without a copy.
+   * The version only grows, so an empty list stays recorded.
+   */
+  const markMeals = (familyId: string, foodId: string, meals: ReadonlyArray<Meal>, by: string, current: StoredRecord<FoodMenuMeals> | undefined) => {
+    const at = deps.clock.now();
+    const data: FoodMenuMeals = { foodId, meals, updatedBy: by, updatedAt: at.toISOString() };
+    const version = current?.version ?? 0;
+    const record: Put = { record: { familyId, kind: 'foodmeals', id: foodId, version: version + 1, data }, expectedVersion: version };
+    return { put: record, event: event('FoodMenuMealsSet', { eventId: nextId(), kind: 'foodmeals', aggregateId: foodId, familyId, now: at, data: { foodId } }) };
+  };
+  const mealsRecord = (ref: FoodRef) => deps.store.get<FoodMenuMeals>(ref.familyId, 'foodmeals', ref.foodId);
+
   return {
     /** CMD-CreateFood. */
     createFood: (env: CommandEnvelope, body: CreateFoodBody): Promise<CommandOutput> => {
@@ -161,9 +181,14 @@ export function foodCommands(deps: FoodDeps) {
         if (existing) throw new ConflictError('This base food is already in the family catalog.', 'already-in-family');
         const food = copyBaseFood({ base, foodId: nextId(), familyId: body.familyId, defaultMeasure: body.defaultMeasure, createdBy: member.memberId, now: deps.clock.now(), nextId });
         assertBarcodeFree(foods, food.barcode);
+        // The copy takes the place of the base item in the family's lists, so the marked meals go with it.
+        const marked = await mealsRecord({ familyId: body.familyId, foodId: base.foodId });
+        const moved = marked?.data.meals.length
+          ? [markMeals(body.familyId, base.foodId, [], member.memberId, marked), markMeals(body.familyId, food.foodId, marked.data.meals, member.memberId, undefined)]
+          : [];
         return {
-          puts: [put(food, 0), ...guardsOf(food).map((g) => putGuard(food.familyId, g, food.foodId))],
-          events: [changed(deps, food, 'FoodCreated', { fromBaseFoodId: base.foodId })],
+          puts: [put(food, 0), ...guardsOf(food).map((g) => putGuard(food.familyId, g, food.foodId)), ...moved.map((m) => m.put)],
+          events: [changed(deps, food, 'FoodCreated', { fromBaseFoodId: base.foodId }), ...moved.map((m) => m.event)],
           aggregateId: food.foodId,
           result: { foodId: food.foodId },
         };
@@ -200,11 +225,13 @@ export function foodCommands(deps: FoodDeps) {
             using.map((r) => ({ pointer: `/recipes/${r.data.recipeId}`, detail: r.data.name })),
           );
         }
+        const marked = await mealsRecord(body);
         return {
           // The recipe set guard: a recipe created or edited meanwhile makes this deletion read again (cr01 ALI-006).
           puts: [await recipeSetGuard(deps.store, body.familyId)],
           deletes: [
             { familyId: body.familyId, kind: 'food', id: body.foodId, expectedVersion: found.version },
+            ...(marked ? [{ familyId: body.familyId, kind: 'foodmeals' as const, id: body.foodId, expectedVersion: marked.version }] : []),
             ...(await deleteGuards(deps, body.familyId, guardsOf(found.data))),
           ],
           events: [
@@ -232,6 +259,27 @@ export function foodCommands(deps: FoodDeps) {
         const found = await loadFood(deps, body);
         const food = setAllergens(found.data, body.allergens, body.notForDiets, deps.clock.now());
         return updatedPlan(food, found.version);
+      });
+    },
+
+    /**
+     * CMD-SetFoodMenuMeals (RF-ALI-ALIMENTO-019): the meals the generated menu may use the food in. A base food is not
+     * copied nor changed; once the family has its copy, the copy is the one to mark.
+     */
+    setFoodMenuMeals: (env: CommandEnvelope, body: SetFoodMenuMealsBody): Promise<CommandOutput> => {
+      return run(deps, env, async () => {
+        const member = await adultMember(deps, env.actor, body.familyId);
+        const meals = menuMealsOf(body.meals);
+        const [current, family] = await Promise.all([mealsRecord(body), deps.store.get<FamilyFood>(body.familyId, 'food', body.foodId)]);
+        if (!family) {
+          const base = await deps.baseCatalog.get(body.foodId);
+          // An item deactivated after the family marked it can still be changed (RN-ALI-ALIMENTO-001).
+          if (!base || (!base.active && !current)) throw new NotFoundError('Food not found in the catalog.', 'food-not-found');
+          if (await deps.store.get(body.familyId, 'guard', baseGuard(body.foodId))) throw new ConflictError('This base food is already in the family catalog.', 'already-in-family');
+        }
+        if ((current?.data.meals ?? []).join() === meals.join()) return { events: [], aggregateId: body.foodId };
+        const marked = markMeals(body.familyId, body.foodId, meals, member.memberId, current);
+        return { puts: [marked.put], events: [marked.event], aggregateId: body.foodId };
       });
     },
   };

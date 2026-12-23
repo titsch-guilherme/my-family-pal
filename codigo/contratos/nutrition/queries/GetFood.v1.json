@@ -14,7 +14,8 @@
       "RF-ALI-ALIMENTO-011",
       "RF-ALI-ALIMENTO-013",
       "RF-ALI-ALIMENTO-014",
-      "RF-ALI-ALIMENTO-015"
+      "RF-ALI-ALIMENTO-015",
+      "RF-ALI-ALIMENTO-019"
     ]
   },
   "x-assistant": {
@@ -302,6 +303,23 @@
           "type": "string",
           "format": "date-time",
           "description": "Quando foi cadastrado."
+        },
+        "menuMeals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "breakfast",
+              "lunch",
+              "afternoon_snack",
+              "dinner",
+              "late_snack"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 0,
+          "maxItems": 5,
+          "description": "Refeições em que o cardápio gerado pode usar o alimento, marcadas pela família (RF-ALI-ALIMENTO-019), na ordem do dia; vazia quando ele não é usado."
         }
       },
       "required": [

@@ -12,6 +12,7 @@ import {
   dayPrefix,
   entryKey,
   foodEntry,
+  plannedEntry,
   quickEntry,
   recipeEntry,
   restrictionWarnings,
@@ -230,7 +231,7 @@ export function diaryCommands(deps: DiaryDeps) {
 
     /**
      * CMD-LogPlannedMeal (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007): the meal of the menu becomes an entry of the member,
-     * with the recipe copied in the menu and his serving there (1 when he has no target), marked "from the menu". With a
+     * with the dish copied in the menu and his serving there (1 when he has no target), marked "from the menu". With a
      * `replacement` (RN-ALI-DIARIO-020) the entry is that food or recipe, still linked to the menu meal.
      */
     logPlannedMeal: (env: CommandEnvelope, body: LogPlannedMealBody): Promise<CommandOutput> =>
@@ -253,7 +254,7 @@ export function diaryCommands(deps: DiaryDeps) {
           if (!swap.recipeId) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
           entry = recipeEntry(ctx, await loadRecipe(body.familyId, swap.recipeId), swap.quantity, menuRef);
         } else {
-          entry = recipeEntry(ctx, planned.recipe, body.servings ?? memberServing(planned, target.memberId), menuRef);
+          entry = plannedEntry(ctx, planned.recipe, body.servings ?? memberServing(planned, target.memberId), menuRef);
         }
         return {
           puts: putEntry(entry, 0),

@@ -45,7 +45,8 @@ export class BackofficeIdentityStack extends Stack {
       mfa: cognito.Mfa.REQUIRED,
       mfaSecondFactor: { otp: true, sms: false, email: false },
       passkeyUserVerification: cognito.PasskeyUserVerification.REQUIRED,
-      passkeyRelyingPartyId: `${backoffice.cognitoPrefix}.auth.${config.region}.amazoncognito.com`,
+      // No relying party id: Cognito refuses the prefix domain here, because the pool exists before its domain does.
+      // Unset, it defaults to the prefix domain of the pool (DEC-1012).
       passwordPolicy: {
         minLength: 16,
         requireLowercase: true,
