@@ -3,13 +3,14 @@ import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@
 import { AnswerText } from '../domain/answer-text.ts';
 import { previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
 import { costOf, monthOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
+import { CONFIRMATION_MS, confirmationCard, currentCards, summaryOf, type PendingAction } from '../domain/pending-action.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
 import { HISTORY_FOR_MODEL, transcriptOf } from '../domain/transcript.ts';
 import type { AvailabilityReader } from '../ports/availability-reader.ts';
 import type { Caller } from '../ports/caller.ts';
-import type { Clock, ConversationRepository } from '../ports/conversation-repository.ts';
+import type { Clock, ConversationRepository, SentRequest } from '../ports/conversation-repository.ts';
 import type { LanguageModel, ModelMessage } from '../ports/language-model.ts';
 import type { MemberContext, MemberContextReader } from '../ports/member-context.ts';
 import type { ToolCatalog } from '../ports/tools.ts';
@@ -65,6 +66,9 @@ const replay =
       const text = part.type === 'text' ? String(part.text) : '';
       for (const { delta } of new AnswerText().add(text)) emit({ type: 'text.delta', messageId, partIndex, delta });
     });
+    message.parts.forEach((part, partIndex) => {
+      if (part.type !== 'text' && part.type !== 'notice') emit({ type: 'part.added', messageId, partIndex, part });
+    });
     if (message.state === 'failed') emit({ type: 'message.failed', messageId, notice: message.parts.find(isNotice) ?? NOTICES.failed });
     // Still being written: the stream ends without a final event, and the app reads the conversation (ADR-0056 §5).
     else if (message.state !== 'streaming') emit({ type: 'message.completed', messageId, state: message.state === 'interrupted' ? 'interrupted' : 'complete' });
@@ -74,10 +78,10 @@ const replay =
 const toModel = (messages: readonly Message[]): ModelMessage[] =>
   transcriptOf(messages).map(({ role, text }) => (role === 'user' ? { role, text } : { role, blocks: [{ type: 'text', text }] }));
 
-const messageFrom = (base: Message, { outcome, parts }: TurnResult): Message => ({
+const messageFrom = (base: Message, { outcome, parts }: TurnResult, cards: readonly MessagePart[]): Message => ({
   ...base,
   state: outcome.state,
-  parts: outcome.state === 'failed' ? [...parts, outcome.notice] : parts,
+  parts: outcome.state === 'failed' ? [...parts, ...cards, outcome.notice] : [...parts, ...cards],
 });
 
 /** CMD-SendMessage (RF-IA-CONVERSA-002, -011, -012; RF-IA-LIMITES-015). */
@@ -105,6 +109,19 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     return { stopped: stop.signal, end: () => done.abort() };
   };
 
+  /** The action waiting for the touch, and its card as the last part of the answer. */
+  const pendingFrom = ({ member, conversationId, message }: Started, { outcome }: TurnResult): { action: PendingAction; card: MessagePart } | undefined => {
+    if (outcome.state !== 'complete' || !outcome.drafts) return undefined;
+    const { drafts } = outcome;
+    const now = clock.now().getTime();
+    const pendingActionId = newId(now);
+    const expiresAt = new Date(now + CONFIRMATION_MS).toISOString();
+    return {
+      action: { pendingActionId, conversationId, messageId: message.messageId, familyId: member.familyId, steps: drafts.map(({ step }) => step), expiresAt, state: 'pending' },
+      card: confirmationCard(pendingActionId, summaryOf(drafts), member.displayName, expiresAt),
+    };
+  };
+
   interface Started {
     readonly caller: Caller;
     readonly member: MemberContext;
@@ -115,8 +132,9 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
   }
 
   const answer =
-    ({ caller, member, request, assistant, conversationId, message }: Started): Answer =>
+    (started: Started): Answer =>
     async (emit, log) => {
+      const { caller, member, request, assistant, conversationId, message } = started;
       const { messageId } = message;
       const { userId } = caller;
       const startedAt = clock.now();
@@ -126,7 +144,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       try {
         // The person's message and the answer being written are already there.
         const found = await conversations.find(userId, conversationId, HISTORY_FOR_MODEL + 1);
-        const history = (found?.messages ?? []).filter((each) => each.messageId !== messageId);
+        const history = (found ? currentCards(found, startedAt) : []).filter((each) => each.messageId !== messageId);
         result = await runTurn(
           { model: assistant.model, limits, emit, log },
           {
@@ -139,11 +157,15 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             stopped: watcher.stopped,
           },
         );
-        const finished = messageFrom(message, result);
+        const pending = pendingFrom(started, result);
+        const cards = [...result.cards.map((card) => ({ ...card, actionId: newId(clock.now().getTime()) })), ...(pending ? [pending.card] : [])];
+        const finished = messageFrom(message, result, cards);
         const cost = costOf(result.usage, assistant.prices);
         if (cost > 0) await usage.addFamilyCost(member.familyId, monthOf(startedAt), cost).catch(log.error);
         const preview = previewOf(finished);
-        await conversations.finishTurn(userId, conversationId, finished, { updatedAt: clock.now().toISOString(), ...(preview ? { preview } : {}) });
+        await conversations.finishTurn(userId, conversationId, finished, { updatedAt: clock.now().toISOString(), ...(preview ? { preview } : {}), ...(pending ? { pendingAction: pending.action } : {}) });
+        // Only now: a card the person sees is one they can touch.
+        for (const [index, part] of cards.entries()) emit({ type: 'part.added', messageId, partIndex: result.parts.length + index, part });
       } catch (error) {
         log.error(error);
         emit({ type: 'message.failed', messageId, notice: NOTICES.failed });
@@ -170,6 +192,13 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       emit(outcome.state === 'failed' ? { type: 'message.failed', messageId, notice: outcome.notice } : { type: 'message.completed', messageId, state: outcome.state });
     };
 
+  const resent = async (userId: string, { conversationId, messageId }: SentRequest, now: Date): Promise<Answer> => {
+    const found = await conversations.find(userId, conversationId);
+    const existing = found?.messages.find((each) => each.messageId === messageId);
+    if (!found || !existing) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
+    return replay(conversationId, currentCards({ ...found, messages: [existing] }, now)[0] ?? existing);
+  };
+
   return async (caller: Caller, request: MessageRequest): Promise<Answer> => {
     const text = requestText(request);
     if (!text) throw new ValidationError('This version answers text and suggestions only.', [{ pointer: '/text', detail: 'required' }]);
@@ -178,6 +207,9 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     if (!member) throw new ForbiddenError('The assistant needs a family.', 'not-a-family-member');
 
     const now = clock.now();
+    // Sent again: it takes nothing from the limits, and they do not hide an answer that already exists.
+    const sent = await conversations.findSent(caller.userId, request.clientMessageId);
+    if (sent) return resent(caller.userId, sent, now);
     const userMessageId = newId(now.getTime());
     const messageId = newId(now.getTime() + 1);
     const current = await availability.read(caller.userId, member);
@@ -208,12 +240,9 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
         throw new ConflictError('Another request of this conversation is being answered.', 'request-in-progress');
       case 'missing':
         throw new NotFoundError('Conversation not found.', 'conversation-not-found');
-      case 'duplicate': {
-        const found = await conversations.find(caller.userId, started.conversationId);
-        const existing = found?.messages.find((each) => each.messageId === started.messageId);
-        if (!existing) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
-        return replay(started.conversationId, existing);
-      }
+      // Arrived twice at the same time.
+      case 'duplicate':
+        return resent(caller.userId, started, now);
     }
   };
 };
