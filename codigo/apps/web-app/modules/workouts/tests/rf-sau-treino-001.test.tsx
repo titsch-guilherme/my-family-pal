@@ -10,7 +10,7 @@ afterEach(cleanup);
 describe('RF-SAU-TREINO-001', () => {
   it('[RF-SAU-TREINO-001] C01 Lista', async () => {
     await renderWorkouts('/workouts');
-    const days = within(await screen.findByRole('list', { name: 'Dias do plano' }));
+    const days = within(await screen.findByRole('list', { name: 'Dias do plano de treino' }));
     const push = days.getByText('Empurrar 1').closest('a')!;
     expect(push.textContent).toContain('cerca de 1 h 05');
     expect(push.textContent).toContain('8 exercícios');
@@ -21,17 +21,14 @@ describe('RF-SAU-TREINO-001', () => {
   it('[RF-SAU-TREINO-001] C02 Sem treinos', async () => {
     await renderWorkouts('/workouts?state=vazio');
     expect(await screen.findByText('Nenhum treino ainda')).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Novo treino' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Novo treino' })).toBeTruthy();
   });
 
   it('[RF-SAU-TREINO-001] C03 Outro adulto', async () => {
-    await renderWorkouts(`/workouts?member=${MARINA}`, {
-      edit: (f) => {
-        f.state.library.workouts.set('w-marina', { workoutId: 'w-marina', memberId: MARINA, name: 'Força Marina', exercises: [], estimatedMinutes: 40, estimatedMinutesSource: 'manual', updatedAt: '2026-12-01T10:00:00.000Z' });
-      },
-    });
+    await renderWorkouts(`/workouts?member=${MARINA}`);
     const chips = within(await screen.findByRole('group', { name: 'De quem são os treinos' }));
     expect(chips.getByRole('link', { name: /Marina/ }).getAttribute('aria-pressed')).toBe('true');
-    expect(await screen.findByText('Força Marina')).toBeTruthy();
+    const days = within(await screen.findByRole('list', { name: 'Dias do plano de treino' }));
+    expect(days.getByText('A — Peito e tríceps')).toBeTruthy();
   });
 });

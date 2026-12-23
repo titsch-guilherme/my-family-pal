@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import type { PlanLog, PlanPeriod } from '../src/domain/model.ts';
 import { MAX_PERIODS } from '../src/domain/plan-log.ts';
-import { FAMILY, PEOPLE, iso, makeHarness, type Harness } from './helpers.ts';
+import { EX, FAMILY, PEOPLE, iso, makeHarness, type Harness } from './helpers.ts';
 
 const G = PEOPLE.guilherme;
 const log = (h: Harness, memberId = 'guilherme'): ReadonlyArray<PlanPeriod> | undefined => h.doc<PlanLog>('PLANLOG', memberId)?.periods;
@@ -44,6 +44,18 @@ describe('[RF-INI-PAINEL-008] vigência do plano de treino', () => {
     await h.ok(G, 'ChooseWorkoutPlan', { memberId: 'guilherme', planId });
     await h.ok(G, 'DeleteWorkout', { workoutId: b });
     expect(log(h)?.slice(2).map((p) => p.plan && [p.plan.cycle?.map((c) => c.workoutId), p.plan.lastPosition])).toEqual([null, [[a, b], 0], [[a, null], 0]]);
+  });
+
+  it('[RF-INI-PAINEL-008] a workout created with its place in the plan starts a period; a free one does not', async () => {
+    // Review of PR 432: the log was not read with the plan, and the command failed once the log existed.
+    const h = await makeHarness();
+    const a = await h.simpleWorkout('guilherme', 'A');
+    await h.created(G, 'SetWorkoutPlan', { memberId: 'guilherme', plan: cycle(a) });
+    await h.simpleWorkout('guilherme', 'Livre');
+    expect(log(h)).toHaveLength(2);
+    const b = await h.created(G, 'CreateWorkout', { memberId: 'guilherme', name: 'B', exercises: [{ exerciseId: EX.bench, sets: [{ reps: 10 }] }], placement: { cycle: 'end' } });
+    expect(log(h)).toHaveLength(3);
+    expect(log(h)?.at(-1)?.plan?.cycle).toEqual([{ workoutId: a }, { workoutId: b }]);
   });
 
   it('[RF-INI-PAINEL-008] a plan copied to another member goes to the log of that member only', async () => {
