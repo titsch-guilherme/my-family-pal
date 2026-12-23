@@ -23,7 +23,7 @@ describe('RF-SAU-TREINO-007', () => {
     const fake = await renderWorkouts('/workouts', {
       edit: (f) => recordFakeSession(f.state.library, { sessionId: 's-today', memberId: 'm-guilherme', workoutId: 'w-legs-1', workoutName: 'Pernas 1', performedAt: TODAY_7AM, exercises: [] }),
     });
-    const days = within(await screen.findByRole('list', { name: 'Dias do plano' }));
+    const days = within(await screen.findByRole('list', { name: 'Dias do plano de treino' }));
     await waitFor(() => expect(days.getByText('Pernas 1').closest('a')!.textContent).toContain('hoje'));
     expect(fake.state.library.sessions.at(-1)).toMatchObject({ workoutId: 'w-legs-1', performedAt: TODAY_7AM, planPosition: 2 });
   });
@@ -59,7 +59,7 @@ describe('RF-SAU-TREINO-007', () => {
     fireEvent.click(sheet.getByRole('button', { name: 'Registrar' }));
     expect(await screen.findByText('Puxar 1 registrado hoje. O próximo é o Dia 3.')).toBeTruthy();
     expect(fake.state.library.sessions.at(-1)).toMatchObject({ memberId: GUILHERME, workoutId: 'w-pull-1', performedAt: new Date(2026, 11, 8, 19, 42).toISOString(), durationMinutes: Number(minutes), planPosition: 1, exercises: [] });
-    const days = within(screen.getByRole('list', { name: 'Dias do plano', hidden: true }));
+    const days = within(screen.getByRole('list', { name: 'Dias do plano de treino', hidden: true }));
     await waitFor(() => expect(days.getByText('Puxar 1').closest('a')!.textContent).toContain('hoje'));
     await waitFor(() => expect(days.getByText('Pernas 1').closest('a')!.textContent).toContain('Próximo'));
   });
@@ -113,7 +113,7 @@ describe('RF-SAU-TREINO-007', () => {
     fireEvent.click(sheet.getByRole('button', { name: 'Registrar' }));
     expect(await screen.findByText('Puxar 1 registrado ontem. O próximo é o Dia 3.')).toBeTruthy();
     expect(fake.state.library.sessions.at(-1)!.performedAt).toBe(new Date(2026, 11, 7, 18).toISOString());
-    const days = within(screen.getByRole('list', { name: 'Dias do plano', hidden: true }));
+    const days = within(screen.getByRole('list', { name: 'Dias do plano de treino', hidden: true }));
     await waitFor(() => expect(days.getByText('Puxar 1').closest('a')!.textContent).toContain('ontem'));
   });
 

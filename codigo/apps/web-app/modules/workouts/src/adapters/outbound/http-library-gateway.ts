@@ -101,7 +101,7 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
 
     listWorkouts: (memberId, call) => pages<WorkoutSummary>('ListWorkouts', { memberId }, call),
     getWorkout: (workoutId, call) => get<Workout>('GetWorkout', { workoutId }, call),
-    createWorkout: async (memberId, workout) => ({ workoutId: (await send('CreateWorkout', { memberId, ...workout })).aggregateId ?? '' }),
+    createWorkout: async (memberId, workout, placement) => ({ workoutId: (await send('CreateWorkout', { memberId, ...workout, ...(placement ? { placement } : {}) })).aggregateId ?? '' }),
     updateWorkout: async (workoutId, workout) => {
       await send('UpdateWorkout', { workoutId, ...workout });
     },

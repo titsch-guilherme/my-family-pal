@@ -91,7 +91,7 @@ describe('Accordion, StoreBadge, ConsentBanner', () => {
     expect(screen.getByRole('link', { name: 'Get My Family Pal on Google Play' })).toBeTruthy();
   });
 
-  it('offers reject, preferences and accept as buttons of the same size, without trapping focus', () => {
+  it('[RF-LND-COOKIES-002] offers reject and accept with the same look and size, without trapping focus', () => {
     const calls: string[] = [];
     render(
       <ConsentBanner
@@ -109,7 +109,8 @@ describe('Accordion, StoreBadge, ConsentBanner', () => {
     const region = screen.getByRole('region', { name: 'Cookie consent' });
     const reject = within(region).getByRole('button', { name: 'Reject' });
     const accept = within(region).getByRole('button', { name: 'Accept' });
-    expect(reject.className.includes('mfp-button--sm') && accept.className.includes('mfp-button--sm')).toBe(true);
+    expect(reject.className).toBe(accept.className);
+    expect(reject.className).toContain('mfp-button--secondary mfp-button--sm');
     act(() => reject.click());
     act(() => accept.click());
     expect(calls).toEqual(['reject', 'accept']);

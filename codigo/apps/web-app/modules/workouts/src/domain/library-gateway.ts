@@ -21,6 +21,7 @@ import type {
   Workout,
   WorkoutSummary,
 } from './workouts.ts';
+import type { PlanPlacement } from './new-workout.ts';
 
 /** One exercise of a workout as the commands take it (names and log types come from the library). */
 export interface WorkoutExerciseInput {
@@ -60,7 +61,8 @@ export interface LibraryGateway {
   /* workouts */
   listWorkouts(memberId: string, call?: Call): Promise<ReadonlyArray<WorkoutSummary>>;
   getWorkout(workoutId: string, call?: Call): Promise<Workout>;
-  createWorkout(memberId: string, workout: WorkoutInput): Promise<{ readonly workoutId: string }>;
+  /** With a placement it enters the active plan in the same command; without one it is a free workout. */
+  createWorkout(memberId: string, workout: WorkoutInput, placement?: PlanPlacement): Promise<{ readonly workoutId: string }>;
   updateWorkout(workoutId: string, workout: WorkoutInput): Promise<void>;
   deleteWorkout(workoutId: string): Promise<void>;
   copyWorkout(scope: 'workout' | 'plan', sourceId: string, targetMemberId: string): Promise<CopyResult>;
