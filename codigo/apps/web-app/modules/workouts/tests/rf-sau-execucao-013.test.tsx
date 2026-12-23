@@ -28,6 +28,15 @@ describe('RF-SAU-EXECUCAO-013 Carga na unidade do usuário', () => {
     expect(screen.getByRole('columnheader', { name: 'lb' })).toBeTruthy();
   });
 
+  it('[RF-SAU-EXECUCAO-013] C01 Registrar a carga sugerida em libras não a muda', async () => {
+    await useUnits();
+    const fake = await open('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    // 30,9 lb read back would be 14,02 kg.
+    await click('Registrar série');
+    await waitFor(() => expect(sessionOf(fake).exercises[3]!.sets[0]).toMatchObject({ loadKg: 14, reps: 12 }));
+  });
+
   it('[RF-SAU-EXECUCAO-013] C02 Registrar em libras', async () => {
     await useUnits();
     const fake = await open('/workouts/session?state=serie');

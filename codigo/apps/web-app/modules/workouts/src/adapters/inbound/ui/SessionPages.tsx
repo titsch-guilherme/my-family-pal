@@ -59,7 +59,7 @@ import type { ExerciseChoice } from '../../../domain/session-gateway.ts';
 import type { ExerciseHistoryItem, Household, Member } from '../../../domain/workouts.ts';
 import { ICON, Icon, artOf, listArtOf } from './session-icons.tsx';
 import { loadUnitLabel, storedLoad, useLoadUnit } from './load-unit.ts';
-import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLoad, formatLongDate, formatNumber, formatRest, formatShortTime, formatTime, listAnd, musclesText, parseNumber } from './session-format.ts';
+import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLoad, formatLongDate, formatNumber, formatRest, formatShortTime, formatTime, listAnd, loadAccepted, musclesText, parseNumber, repsAccepted, secondsAccepted } from './session-format.ts';
 import { leadsDependent, useSessionChanges, useSessionData, useTick } from './session-state.ts';
 import { sessionSteps, useSwipe } from './session-steps.ts';
 import { setsLine } from './library-format.ts';
@@ -257,16 +257,24 @@ const initialOverlay = (proto: string | null): Overlay =>
 const PROTO_ADD_SEARCH = 'encolhimento';
 const PROTO_SWAP_SEARCH = 'supino';
 
-/** Values of a set for its log type: the shown numbers become the logged ones (RN-SAU-EXECUCAO-003). */
-function valuesOf(ex: SessionExercise, load: string, reps: string): SessionSet {
+/**
+ * Values of a set for its log type: the shown numbers become the logged ones (RN-SAU-EXECUCAO-003). Null with a number
+ * the service does not take. `kept` is the load of a field nobody typed in: reading its text back from lb would turn
+ * 14 kg into 14,02 and give a false record.
+ */
+function valuesOf(ex: SessionExercise, load: string, reps: string, kept?: number): SessionSet | null {
   const out: { loadKg?: number; reps?: number; durationSeconds?: number } = {};
   const r = parseNumber(reps);
   if (ex.logType === 'duration' || ex.logType === 'distance_duration') {
-    if (r !== null && r > 0) out.durationSeconds = Math.round(r);
-  } else if (r !== null && r > 0) out.reps = Math.round(r);
+    if (r !== null) out.durationSeconds = Math.round(r);
+  } else if (r !== null) out.reps = Math.round(r);
   const l = parseNumber(load);
-  if (weighted(ex) && l !== null) out.loadKg = storedLoad(l);
-  return out;
+  if (weighted(ex) && l !== null) out.loadKg = kept ?? storedLoad(l);
+  const accepted =
+    (out.reps === undefined || repsAccepted(out.reps)) &&
+    (out.durationSeconds === undefined || secondsAccepted(out.durationSeconds)) &&
+    (out.loadKg === undefined || loadAccepted(out.loadKg));
+  return accepted ? out : null;
 }
 
 const shownValue = (ex: SessionExercise, set: SessionSet): string => {
@@ -408,12 +416,15 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     // The last set of the workout: the summary is the next page (RF-SAU-EXECUCAO-007 C01).
     if (latest.current.exercises.every(isFinished)) void openSummary();
   };
-  const typedValues = (e: number, s: number): SessionSet => {
+  const typedValues = (e: number, s: number): SessionSet | null => {
     const exercise = latest.current.exercises[e]!;
-    return valuesOf(exercise, draftOf(e, s, 'load', shownLoad(exercise, s)), draftOf(e, s, 'reps', shownValue(exercise, exercise.sets[s]!)));
+    const suggested = shownLoad(exercise, s);
+    const load = draftOf(e, s, 'load', suggested);
+    return valuesOf(exercise, load, draftOf(e, s, 'reps', shownValue(exercise, exercise.sets[s]!)), load === suggested ? suggestedLoad(exercise, s) : undefined);
   };
   const submit = (e: number, s: number) => {
     const values = typedValues(e, s);
+    if (!values) return;
     if (device.noticePermission() === 'default' && !device.noticeAsked()) {
       pendingLog.current = { ex: e, set: s, values };
       setOverlay({ kind: 'permission' });
@@ -424,12 +435,14 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   const answerNotice = async (allow: boolean) => {
     setOverlay(null);
     await device.answerNotice(allow);
-    const p = pendingLog.current ?? (ex && current >= 0 ? { ex: index, set: current, values: typedValues(index, current) } : null);
+    const values = ex && current >= 0 ? typedValues(index, current) : null;
+    const p = pendingLog.current ?? (values ? { ex: index, set: current, values } : null);
     pendingLog.current = null;
     if (p) doLog(p.ex, p.set, p.values);
   };
   const correct = (e: number, s: number) => {
     const values = typedValues(e, s);
+    if (!values) return;
     setEditing(null);
     clearDrafts(e, s);
     void run((x) => uc.corrected(x, e, s, values), (x) => uc.saveSet(x, e, s));
@@ -442,6 +455,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     const exercise = latest.current.exercises[e]!;
     if (drafts[key(e, s, 'load')] === undefined && drafts[key(e, s, 'reps')] === undefined) return;
     const values = typedValues(e, s);
+    if (!values) return;
     if ((weighted(exercise) && values.loadKg === undefined) || (values.reps === undefined && values.durationSeconds === undefined)) return;
     if (editing === s) correct(e, s);
     else if (!isDone(exercise.sets[s]!)) submit(e, s);

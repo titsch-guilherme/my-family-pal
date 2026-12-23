@@ -17,7 +17,7 @@ import { doneSets, hasChanges, isDone, missingExercises, perDumbbell, recordSets
 import type { Household, Member, Muscle } from '../../../domain/workouts.ts';
 import { ICON, Icon } from './session-icons.tsx';
 import { storedLoad, useLoadUnit } from './load-unit.ts';
-import { formatKg, formatLoad, formatNumber, formatRest, formatWeekdayDate, listAnd, parseNumber } from './session-format.ts';
+import { formatKg, formatLoad, formatNumber, formatRest, formatWeekdayDate, listAnd, loadAccepted, parseNumber, repsAccepted, secondsAccepted } from './session-format.ts';
 import { LoadError, Loading, withMember } from './SessionPages.tsx';
 import { keys, settle, shownBy } from './library-common.tsx';
 import { useSessionChanges, useSessionData } from './session-state.ts';
@@ -405,14 +405,17 @@ function EditSet({ exercise, index, load: typedLoad, onDone }: { readonly exerci
   const count = timed ? set.durationSeconds : set.reps;
   const [load, setLoad] = useState(typedLoad ?? (set.loadKg === undefined ? '' : formatLoad(set.loadKg)));
   const [reps, setReps] = useState(count === undefined ? '' : formatNumber(count));
-  const kg = weighted(exercise) ? parseNumber(load) : null;
+  const typedKg = weighted(exercise) ? parseNumber(load) : null;
+  // With the text as it came, the load stays the one kept: reading it back from lb would change it.
+  const kg = typedKg === null ? null : set.loadKg !== undefined && load === formatLoad(set.loadKg) ? set.loadKg : storedLoad(typedKg);
   const n = parseNumber(reps);
-  const filled = n !== null && n > 0 && (!weighted(exercise) || kg !== null || set.loadKg === undefined);
+  const filled =
+    n !== null && (timed ? secondsAccepted : repsAccepted)(Math.round(n)) && (kg !== null ? loadAccepted(kg) : !weighted(exercise) || set.loadKg === undefined);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!filled) return;
     const total = Math.round(n);
-    onDone(setValues({ ...(timed ? { durationSeconds: total } : { reps: total }), ...(kg !== null ? { loadKg: storedLoad(kg) } : {}) }));
+    onDone(setValues({ ...(timed ? { durationSeconds: total } : { reps: total }), ...(kg !== null ? { loadKg: kg } : {}) }));
   };
   return (
     <form className="mfp-rs-edit" aria-label={t.summary.editSet(index + 1)} onSubmit={submit}>

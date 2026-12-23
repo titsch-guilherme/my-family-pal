@@ -22,6 +22,11 @@ export const formatKg = (kg: number): string => `${numberFormat(2).format(shownL
 /** The number of a load in the unit in use, as an input shows it ("14", "30,9"). */
 export const formatLoad = (kg: number): string => formatNumber(shownLoad(kg));
 
+/** What the service takes in a set (FinishWorkoutSession): outside it, saving would refuse the whole workout. */
+export const repsAccepted = (n: number): boolean => n >= 1 && n <= 200;
+export const secondsAccepted = (n: number): boolean => n >= 1 && n <= 7200;
+export const loadAccepted = (kg: number): boolean => kg >= 0 && kg <= 999;
+
 /** Parses what the person typed ("17,5", "17.5"); null when it is not a number. */
 export function parseNumber(text: string): number | null {
   const clean = text.trim().replace(/\s/g, '').replace(',', '.');
