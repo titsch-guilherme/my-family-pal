@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
   "titulo": "03-saude-e-exercicios",
-  "gerado_em": "2026-12-23T21:54:58",
-  "sha": "520c9ca01",
+  "gerado_em": "2026-12-23T21:58:13",
+  "sha": "cd82560ed",
   "rfs": [
     {
       "id": "RF-SAU-EXERCICIO-001",
@@ -28540,6 +28540,14 @@
         "and-execucao-treino-segundo-plano-compact.png",
         "and-execucao-treino-superset-compact-escuro-nativo.png",
         "and-execucao-treino-superset-compact-nativo.png",
+        "ios-execucao-treino-descanso-ajustado-compact-escuro-nativo.png",
+        "ios-execucao-treino-descanso-ajustado-compact-nativo.png",
+        "ios-execucao-treino-descanso-ajustado-expanded-escuro-nativo.png",
+        "ios-execucao-treino-descanso-ajustado-expanded-nativo.png",
+        "ios-execucao-treino-descanso-ajustado-large-escuro-nativo.png",
+        "ios-execucao-treino-descanso-ajustado-large-nativo.png",
+        "ios-execucao-treino-descanso-ajustado-medium-escuro-nativo.png",
+        "ios-execucao-treino-descanso-ajustado-medium-nativo.png",
         "ios-execucao-treino-descanso-compact-escuro-nativo.png",
         "ios-execucao-treino-descanso-compact-nativo.png",
         "ios-execucao-treino-descanso-expanded-escuro-nativo.png",
@@ -28556,6 +28564,14 @@
         "ios-execucao-treino-descanso-large-nativo.png",
         "ios-execucao-treino-descanso-medium-escuro-nativo.png",
         "ios-execucao-treino-descanso-medium-nativo.png",
+        "ios-execucao-treino-descanso-pausado-compact-escuro-nativo.png",
+        "ios-execucao-treino-descanso-pausado-compact-nativo.png",
+        "ios-execucao-treino-descanso-pausado-expanded-escuro-nativo.png",
+        "ios-execucao-treino-descanso-pausado-expanded-nativo.png",
+        "ios-execucao-treino-descanso-pausado-large-escuro-nativo.png",
+        "ios-execucao-treino-descanso-pausado-large-nativo.png",
+        "ios-execucao-treino-descanso-pausado-medium-escuro-nativo.png",
+        "ios-execucao-treino-descanso-pausado-medium-nativo.png",
         "ios-execucao-treino-permissao-compact-escuro-nativo.png",
         "ios-execucao-treino-permissao-compact-nativo.png",
         "ios-execucao-treino-permissao-expanded-escuro-nativo.png",
@@ -28586,23 +28602,7 @@
         "web-execucao-treino-permissao-compact-escuro.png",
         "web-execucao-treino-permissao-compact.png",
         "web-execucao-treino-superset-compact-escuro.png",
-        "web-execucao-treino-superset-compact.png",
-        "ios-execucao-treino-descanso-ajustado-compact-escuro-nativo.png",
-        "ios-execucao-treino-descanso-ajustado-compact-nativo.png",
-        "ios-execucao-treino-descanso-ajustado-expanded-escuro-nativo.png",
-        "ios-execucao-treino-descanso-ajustado-expanded-nativo.png",
-        "ios-execucao-treino-descanso-ajustado-large-escuro-nativo.png",
-        "ios-execucao-treino-descanso-ajustado-large-nativo.png",
-        "ios-execucao-treino-descanso-ajustado-medium-escuro-nativo.png",
-        "ios-execucao-treino-descanso-ajustado-medium-nativo.png",
-        "ios-execucao-treino-descanso-pausado-compact-escuro-nativo.png",
-        "ios-execucao-treino-descanso-pausado-compact-nativo.png",
-        "ios-execucao-treino-descanso-pausado-expanded-escuro-nativo.png",
-        "ios-execucao-treino-descanso-pausado-expanded-nativo.png",
-        "ios-execucao-treino-descanso-pausado-large-escuro-nativo.png",
-        "ios-execucao-treino-descanso-pausado-large-nativo.png",
-        "ios-execucao-treino-descanso-pausado-medium-escuro-nativo.png",
-        "ios-execucao-treino-descanso-pausado-medium-nativo.png"
+        "web-execucao-treino-superset-compact.png"
       ],
       "design": [
         "ios-execucao-treino-permissao-medium-nativo.png",
@@ -28633,8 +28633,8 @@
         "ios-execucao-treino-descanso-large-nativo.png",
         "ios-execucao-treino-descanso-pausado-large-nativo.png",
         "ios-execucao-treino-descanso-pausado-medium-nativo.png",
-        "ios-execucao-treino-descanso-medium-nativo.png",
         "ios-execucao-treino-descanso-ajustado-medium-escuro-nativo.png",
+        "ios-execucao-treino-descanso-medium-nativo.png",
         "ios-execucao-treino-descanso-ajustado-large-nativo.png",
         "ios-execucao-treino-descanso-fim-medium-escuro-nativo.png",
         "ios-execucao-treino-descanso-ajustado-medium-nativo.png",
@@ -28646,8 +28646,8 @@
         "ios-execucao-treino-descanso-compact-escuro-nativo.png",
         "ios-execucao-treino-descanso-fim-large-escuro-nativo.png",
         "ios-execucao-treino-descanso-large-escuro-nativo.png",
-        "ios-execucao-treino-superset-large-nativo.png",
         "ios-execucao-treino-descanso-pausado-large-escuro-nativo.png",
+        "ios-execucao-treino-superset-large-nativo.png",
         "ios-execucao-treino-descanso-pausado-compact-escuro-nativo.png",
         "ios-execucao-treino-permissao-large-escuro-nativo.png",
         "ios-execucao-treino-descanso-ajustado-large-escuro-nativo.png",
@@ -29360,8 +29360,6 @@
           "capturas": [
             "and-execucao-treino-descanso-pausado-compact-escuro-nativo.png",
             "and-execucao-treino-descanso-pausado-compact-nativo.png",
-            "web-execucao-treino-descanso-pausado-compact-escuro.png",
-            "web-execucao-treino-descanso-pausado-compact.png",
             "ios-execucao-treino-descanso-pausado-compact-escuro-nativo.png",
             "ios-execucao-treino-descanso-pausado-compact-nativo.png",
             "ios-execucao-treino-descanso-pausado-expanded-escuro-nativo.png",
@@ -29369,7 +29367,9 @@
             "ios-execucao-treino-descanso-pausado-large-escuro-nativo.png",
             "ios-execucao-treino-descanso-pausado-large-nativo.png",
             "ios-execucao-treino-descanso-pausado-medium-escuro-nativo.png",
-            "ios-execucao-treino-descanso-pausado-medium-nativo.png"
+            "ios-execucao-treino-descanso-pausado-medium-nativo.png",
+            "web-execucao-treino-descanso-pausado-compact-escuro.png",
+            "web-execucao-treino-descanso-pausado-compact.png"
           ]
         },
         {
@@ -29445,8 +29445,6 @@
           "capturas": [
             "and-execucao-treino-descanso-ajustado-compact-escuro-nativo.png",
             "and-execucao-treino-descanso-ajustado-compact-nativo.png",
-            "web-execucao-treino-descanso-ajustado-compact-escuro.png",
-            "web-execucao-treino-descanso-ajustado-compact.png",
             "ios-execucao-treino-descanso-ajustado-compact-escuro-nativo.png",
             "ios-execucao-treino-descanso-ajustado-compact-nativo.png",
             "ios-execucao-treino-descanso-ajustado-expanded-escuro-nativo.png",
@@ -29454,7 +29452,9 @@
             "ios-execucao-treino-descanso-ajustado-large-escuro-nativo.png",
             "ios-execucao-treino-descanso-ajustado-large-nativo.png",
             "ios-execucao-treino-descanso-ajustado-medium-escuro-nativo.png",
-            "ios-execucao-treino-descanso-ajustado-medium-nativo.png"
+            "ios-execucao-treino-descanso-ajustado-medium-nativo.png",
+            "web-execucao-treino-descanso-ajustado-compact-escuro.png",
+            "web-execucao-treino-descanso-ajustado-compact.png"
           ]
         },
         {
@@ -37949,8 +37949,6 @@
       "capturas": [
         "and-execucao-treino-pausado-compact-escuro-nativo.png",
         "and-execucao-treino-pausado-compact-nativo.png",
-        "web-execucao-treino-pausado-compact-escuro.png",
-        "web-execucao-treino-pausado-compact.png",
         "ios-execucao-treino-pausado-compact-escuro-nativo.png",
         "ios-execucao-treino-pausado-compact-nativo.png",
         "ios-execucao-treino-pausado-expanded-escuro-nativo.png",
@@ -37958,7 +37956,9 @@
         "ios-execucao-treino-pausado-large-escuro-nativo.png",
         "ios-execucao-treino-pausado-large-nativo.png",
         "ios-execucao-treino-pausado-medium-escuro-nativo.png",
-        "ios-execucao-treino-pausado-medium-nativo.png"
+        "ios-execucao-treino-pausado-medium-nativo.png",
+        "web-execucao-treino-pausado-compact-escuro.png",
+        "web-execucao-treino-pausado-compact.png"
       ],
       "design": [
         "ios-execucao-treino-pausado-expanded-nativo.png",
@@ -38048,8 +38048,6 @@
           "capturas": [
             "and-execucao-treino-pausado-compact-escuro-nativo.png",
             "and-execucao-treino-pausado-compact-nativo.png",
-            "web-execucao-treino-pausado-compact-escuro.png",
-            "web-execucao-treino-pausado-compact.png",
             "ios-execucao-treino-pausado-compact-escuro-nativo.png",
             "ios-execucao-treino-pausado-compact-nativo.png",
             "ios-execucao-treino-pausado-expanded-escuro-nativo.png",
@@ -38057,7 +38055,9 @@
             "ios-execucao-treino-pausado-large-escuro-nativo.png",
             "ios-execucao-treino-pausado-large-nativo.png",
             "ios-execucao-treino-pausado-medium-escuro-nativo.png",
-            "ios-execucao-treino-pausado-medium-nativo.png"
+            "ios-execucao-treino-pausado-medium-nativo.png",
+            "web-execucao-treino-pausado-compact-escuro.png",
+            "web-execucao-treino-pausado-compact.png"
           ]
         },
         {
@@ -38652,8 +38652,6 @@
       "capturas": [
         "and-execucao-treino-sugestao-carga-compact-escuro-nativo.png",
         "and-execucao-treino-sugestao-carga-compact-nativo.png",
-        "web-execucao-treino-sugestao-carga-compact-escuro.png",
-        "web-execucao-treino-sugestao-carga-compact.png",
         "ios-execucao-treino-sugestao-carga-compact-escuro-nativo.png",
         "ios-execucao-treino-sugestao-carga-compact-nativo.png",
         "ios-execucao-treino-sugestao-carga-expanded-escuro-nativo.png",
@@ -38661,7 +38659,9 @@
         "ios-execucao-treino-sugestao-carga-large-escuro-nativo.png",
         "ios-execucao-treino-sugestao-carga-large-nativo.png",
         "ios-execucao-treino-sugestao-carga-medium-escuro-nativo.png",
-        "ios-execucao-treino-sugestao-carga-medium-nativo.png"
+        "ios-execucao-treino-sugestao-carga-medium-nativo.png",
+        "web-execucao-treino-sugestao-carga-compact-escuro.png",
+        "web-execucao-treino-sugestao-carga-compact.png"
       ],
       "design": [
         "ios-execucao-treino-sugestao-carga-compact-nativo.png",
@@ -38751,8 +38751,6 @@
           "capturas": [
             "and-execucao-treino-sugestao-carga-compact-escuro-nativo.png",
             "and-execucao-treino-sugestao-carga-compact-nativo.png",
-            "web-execucao-treino-sugestao-carga-compact-escuro.png",
-            "web-execucao-treino-sugestao-carga-compact.png",
             "ios-execucao-treino-sugestao-carga-compact-escuro-nativo.png",
             "ios-execucao-treino-sugestao-carga-compact-nativo.png",
             "ios-execucao-treino-sugestao-carga-expanded-escuro-nativo.png",
@@ -38760,7 +38758,9 @@
             "ios-execucao-treino-sugestao-carga-large-escuro-nativo.png",
             "ios-execucao-treino-sugestao-carga-large-nativo.png",
             "ios-execucao-treino-sugestao-carga-medium-escuro-nativo.png",
-            "ios-execucao-treino-sugestao-carga-medium-nativo.png"
+            "ios-execucao-treino-sugestao-carga-medium-nativo.png",
+            "web-execucao-treino-sugestao-carga-compact-escuro.png",
+            "web-execucao-treino-sugestao-carga-compact.png"
           ]
         },
         {
@@ -64090,6 +64090,174 @@
       "origem": "swift-snapshot-testing"
     },
     {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-ajustado-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoAjustado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C10"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Guardar o novo descanso",
+      "roteiro": "execucao-treino-descanso-ajustado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
       "arquivo": "ios-execucao-treino-descanso-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -64463,6 +64631,174 @@
       "dados": "app com adaptadores simulados",
       "sha": "51b781613",
       "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-descanso-pausado-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoPausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-004:C09"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Só o descanso em pausa",
+      "roteiro": "execucao-treino-descanso-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -64964,6 +65300,174 @@
       "tema": "claro",
       "descricao": "Ações na hora: trocar, adicionar, pular",
       "roteiro": "execucao-treino-menu",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-pausado-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "pausado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-011"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-011:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Treino em pausa",
+      "roteiro": "execucao-treino-pausado",
       "dados": "app com adaptadores simulados",
       "sha": "51b781613",
       "capturado_em": "2026-12-23T15:06:57",
@@ -65747,6 +66251,174 @@
       "tema": "claro",
       "descricao": "Registrar série: valores sugeridos",
       "roteiro": "execucao-treino-serie",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
+      "dados": "app com adaptadores simulados",
+      "sha": "51b781613",
+      "capturado_em": "2026-12-23T15:06:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-execucao-treino-sugestao-carga-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ExecucaoTreino",
+      "estado": "sugestaoCarga",
+      "rfs": [
+        "RF-SAU-EXECUCAO-012"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-012:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Sugestão de aumentar a carga",
+      "roteiro": "execucao-treino-sugestao-carga",
       "dados": "app com adaptadores simulados",
       "sha": "51b781613",
       "capturado_em": "2026-12-23T15:06:58",
@@ -76445,6 +77117,27 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-biblioteca-exercicios-adicionar-video-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "adicionarVideo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Adicionar o vídeo de execução",
+      "roteiro": "biblioteca-exercicios-adicionar-video",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:33",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-biblioteca-exercicios-criar-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -76483,9 +77176,9 @@
       "tema": "claro",
       "descricao": "Criar exercício da família",
       "roteiro": "biblioteca-exercicios-criar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:22",
       "origem": "playwright"
     },
     {
@@ -76531,9 +77224,32 @@
       "tema": "claro",
       "descricao": "Detalhe do exercício; base pode ser duplicado como exercício da família",
       "roteiro": "biblioteca-exercicios-detalhe",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-detalhe-video-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "detalheVideo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-007:C01",
+        "RF-SAU-EXERCICIO-007:C04",
+        "RF-SAU-EXERCICIO-007:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Detalhe do exercício com o vídeo da família",
+      "roteiro": "biblioteca-exercicios-detalhe-video",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:29",
       "origem": "playwright"
     },
     {
@@ -76574,9 +77290,9 @@
       "tema": "claro",
       "descricao": "Filtros: costas + halteres",
       "roteiro": "biblioteca-exercicios-filtro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:11",
       "origem": "playwright"
     },
     {
@@ -76595,9 +77311,9 @@
       "tema": "claro",
       "descricao": "Filtros abertos: grupos musculares e equipamentos",
       "roteiro": "biblioteca-exercicios-filtros",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:14",
       "origem": "playwright"
     },
     {
@@ -76641,9 +77357,9 @@
       "tema": "claro",
       "descricao": "Histórico, 1RM estimado e recordes",
       "roteiro": "biblioteca-exercicios-historico",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:40",
       "origem": "playwright"
     },
     {
@@ -76683,9 +77399,9 @@
       "tema": "claro",
       "descricao": "Histórico de outro membro",
       "roteiro": "biblioteca-exercicios-historico-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:44",
       "origem": "playwright"
     },
     {
@@ -76725,9 +77441,9 @@
       "tema": "claro",
       "descricao": "Busca com o aparelho em inglês",
       "roteiro": "biblioteca-exercicios-ingles",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:14:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:07",
       "origem": "playwright"
     },
     {
@@ -76775,9 +77491,9 @@
       "tema": "claro",
       "descricao": "Escolher exercícios para o treino",
       "roteiro": "biblioteca-exercicios-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:21:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:55:52",
       "origem": "playwright"
     },
     {
@@ -76825,9 +77541,9 @@
       "tema": "claro",
       "descricao": "Escolher exercícios para o treino",
       "roteiro": "biblioteca-exercicios-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:21:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:55:59",
       "origem": "playwright"
     },
     {
@@ -76875,9 +77591,9 @@
       "tema": "claro",
       "descricao": "Escolher exercícios para o treino",
       "roteiro": "biblioteca-exercicios-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:21:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:03",
       "origem": "playwright"
     },
     {
@@ -76925,9 +77641,9 @@
       "tema": "claro",
       "descricao": "Escolher exercícios para o treino",
       "roteiro": "biblioteca-exercicios-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:21:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:55:55",
       "origem": "playwright"
     },
     {
@@ -77011,9 +77727,30 @@
       "tema": "claro",
       "descricao": "Busca sem resultado",
       "roteiro": "biblioteca-exercicios-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-biblioteca-exercicios-video-invalido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "BibliotecaExercicios",
+      "estado": "videoInvalido",
+      "rfs": [
+        "RF-SAU-EXERCICIO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Link que não é do YouTube",
+      "roteiro": "biblioteca-exercicios-video-invalido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:37",
       "origem": "playwright"
     },
     {
@@ -77189,9 +77926,9 @@
       "tema": "claro",
       "descricao": "Descanso automático com ±15 s e recorde",
       "roteiro": "execucao-treino-descanso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:47",
       "origem": "playwright"
     },
     {
@@ -77315,9 +78052,9 @@
       "tema": "claro",
       "descricao": "Histórico do exercício sem sair",
       "roteiro": "execucao-treino-historico",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:54",
       "origem": "playwright"
     },
     {
@@ -77605,9 +78342,9 @@
       "tema": "claro",
       "descricao": "Primeira vez do exercício: nenhuma série recebe \"Recorde\"",
       "roteiro": "execucao-treino-primeira-vez",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:51",
       "origem": "playwright"
     },
     {
@@ -79915,9 +80652,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:23:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:56:58",
       "origem": "playwright"
     },
     {
@@ -79973,9 +80710,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:24:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:57:05",
       "origem": "playwright"
     },
     {
@@ -80031,9 +80768,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:24:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:57:09",
       "origem": "playwright"
     },
     {
@@ -80089,9 +80826,9 @@
       "tema": "claro",
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
-      "sha": "463103d43",
-      "capturado_em": "2026-12-23T20:23:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 31364)",
+      "sha": "520c9ca01",
+      "capturado_em": "2026-12-23T21:57:02",
       "origem": "playwright"
     },
     {
@@ -81588,743 +82325,6 @@
       "sha": "463103d43",
       "capturado_em": "2026-12-23T20:21:49",
       "origem": "playwright"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-ajustado-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoAjustado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C10"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Guardar o novo descanso",
-      "roteiro": "execucao-treino-descanso-ajustado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:56",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-descanso-pausado-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "descansoPausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-004"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-004:C09"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Só o descanso em pausa",
-      "roteiro": "execucao-treino-descanso-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-pausado-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "pausado",
-      "rfs": [
-        "RF-SAU-EXECUCAO-011"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-011:C01"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Treino em pausa",
-      "roteiro": "execucao-treino-pausado",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:57",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-compact-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "compact",
-      "tema": "escuro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-compact-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-expanded-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-expanded-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-large-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "large",
-      "tema": "escuro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-large-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "large",
-      "tema": "claro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-medium-escuro-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "medium",
-      "tema": "escuro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "ios-execucao-treino-sugestao-carga-medium-nativo.png",
-      "tipo": "imagem",
-      "plataforma": "ios",
-      "tela": "ExecucaoTreino",
-      "estado": "sugestaoCarga",
-      "rfs": [
-        "RF-SAU-EXECUCAO-012"
-      ],
-      "criterios": [
-        "RF-SAU-EXECUCAO-012:C01"
-      ],
-      "tamanho": "medium",
-      "tema": "claro",
-      "descricao": "Sugestão de aumentar a carga",
-      "roteiro": "execucao-treino-sugestao-carga",
-      "dados": "app com adaptadores simulados",
-      "sha": "51b781613",
-      "capturado_em": "2026-12-23T15:06:58",
-      "origem": "swift-snapshot-testing"
-    },
-    {
-      "arquivo": "web-biblioteca-exercicios-adicionar-video-compact.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "BibliotecaExercicios",
-      "estado": "adicionarVideo",
-      "rfs": [
-        "RF-SAU-EXERCICIO-007"
-      ],
-      "criterios": [
-        "RF-SAU-EXERCICIO-007:C01"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Adicionar o vídeo de execução",
-      "roteiro": "biblioteca-exercicios-adicionar-video",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:26",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-biblioteca-exercicios-detalhe-video-compact.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "BibliotecaExercicios",
-      "estado": "detalheVideo",
-      "rfs": [
-        "RF-SAU-EXERCICIO-007"
-      ],
-      "criterios": [
-        "RF-SAU-EXERCICIO-007:C01",
-        "RF-SAU-EXERCICIO-007:C04",
-        "RF-SAU-EXERCICIO-007:C05"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Detalhe do exercício com o vídeo da família",
-      "roteiro": "biblioteca-exercicios-detalhe-video",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:22",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-biblioteca-exercicios-video-invalido-compact.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "BibliotecaExercicios",
-      "estado": "videoInvalido",
-      "rfs": [
-        "RF-SAU-EXERCICIO-007"
-      ],
-      "criterios": [
-        "RF-SAU-EXERCICIO-007:C03"
-      ],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Link que não é do YouTube",
-      "roteiro": "biblioteca-exercicios-video-invalido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 19041)",
-      "sha": "833c73562",
-      "capturado_em": "2026-12-23T20:15:30",
-      "origem": "playwright"
     }
   ],
   "ambiente": {},
@@ -82332,7 +82332,7 @@
     "modulo": "03-saude-e-exercicios",
     "limiar": 0.95,
     "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-    "atualizado": "2026-12-23T19:48:53",
+    "atualizado": "2026-12-23T21:57:41",
     "comparacoes": [
       {
         "arquivo": "and-avaliacao-corporal-circunferencias-compact-escuro-nativo.png",
@@ -91666,6 +91666,190 @@
         "comparado_em": "2026-12-20T15:41:14"
       },
       {
+        "arquivo": "ios-execucao-treino-descanso-ajustado-compact-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-ajustado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoAjustado",
+        "tamanho": "compact",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-compact-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-compact-escuro-nativo.png",
+        "ssim": 0.949,
+        "layout": 0.9997,
+        "cor": 0.9857,
+        "conteudo": 0.8136,
+        "aderencia": 0.9716,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:15"
+      },
+      {
+        "arquivo": "ios-execucao-treino-descanso-ajustado-compact-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-ajustado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoAjustado",
+        "tamanho": "compact",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-compact-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-compact-nativo.png",
+        "ssim": 0.9325,
+        "layout": 1,
+        "cor": 0.9902,
+        "conteudo": 0.7441,
+        "aderencia": 0.9643,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:17"
+      },
+      {
+        "arquivo": "ios-execucao-treino-descanso-ajustado-expanded-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-ajustado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoAjustado",
+        "tamanho": "expanded",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-expanded-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-expanded-escuro-nativo.png",
+        "ssim": 0.9407,
+        "layout": 0.9999,
+        "cor": 0.9777,
+        "conteudo": 0.6025,
+        "aderencia": 0.9659,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:18"
+      },
+      {
+        "arquivo": "ios-execucao-treino-descanso-ajustado-expanded-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-ajustado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoAjustado",
+        "tamanho": "expanded",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-expanded-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-expanded-nativo.png",
+        "ssim": 0.9271,
+        "layout": 1,
+        "cor": 0.983,
+        "conteudo": 0.5485,
+        "aderencia": 0.9602,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:19"
+      },
+      {
+        "arquivo": "ios-execucao-treino-descanso-ajustado-large-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-ajustado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoAjustado",
+        "tamanho": "large",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-large-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-large-escuro-nativo.png",
+        "ssim": 0.9513,
+        "layout": 0.9997,
+        "cor": 0.9786,
+        "conteudo": 0.4724,
+        "aderencia": 0.9713,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:20"
+      },
+      {
+        "arquivo": "ios-execucao-treino-descanso-ajustado-large-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-ajustado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoAjustado",
+        "tamanho": "large",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-large-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-large-nativo.png",
+        "ssim": 0.9407,
+        "layout": 0.9998,
+        "cor": 0.9873,
+        "conteudo": 0.4553,
+        "aderencia": 0.9678,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:22"
+      },
+      {
+        "arquivo": "ios-execucao-treino-descanso-ajustado-medium-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-ajustado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoAjustado",
+        "tamanho": "medium",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-medium-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-medium-escuro-nativo.png",
+        "ssim": 0.9419,
+        "layout": 0.9966,
+        "cor": 0.9887,
+        "conteudo": 0.6684,
+        "aderencia": 0.9677,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:23"
+      },
+      {
+        "arquivo": "ios-execucao-treino-descanso-ajustado-medium-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-ajustado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoAjustado",
+        "tamanho": "medium",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-medium-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-medium-nativo.png",
+        "ssim": 0.9398,
+        "layout": 0.9999,
+        "cor": 0.9908,
+        "conteudo": 0.6001,
+        "aderencia": 0.968,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:24"
+      },
+      {
         "arquivo": "ios-execucao-treino-descanso-compact-escuro-nativo.png",
         "plataforma": "ios",
         "roteiro": "execucao-treino-descanso",
@@ -92032,6 +92216,190 @@
         "status": "ok",
         "sha": "b5a6d3ef4",
         "comparado_em": "2026-12-20T15:41:44"
+      },
+      {
+        "arquivo": "ios-execucao-treino-descanso-pausado-compact-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoPausado",
+        "tamanho": "compact",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-compact-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-pausado-compact-escuro-nativo.png",
+        "ssim": 0.9483,
+        "layout": 0.9997,
+        "cor": 0.9851,
+        "conteudo": 0.7993,
+        "aderencia": 0.9711,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:45"
+      },
+      {
+        "arquivo": "ios-execucao-treino-descanso-pausado-compact-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoPausado",
+        "tamanho": "compact",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-compact-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-pausado-compact-nativo.png",
+        "ssim": 0.932,
+        "layout": 1,
+        "cor": 0.9883,
+        "conteudo": 0.7316,
+        "aderencia": 0.9636,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:47"
+      },
+      {
+        "arquivo": "ios-execucao-treino-descanso-pausado-expanded-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoPausado",
+        "tamanho": "expanded",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-expanded-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-pausado-expanded-escuro-nativo.png",
+        "ssim": 0.9401,
+        "layout": 0.9999,
+        "cor": 0.9771,
+        "conteudo": 0.5945,
+        "aderencia": 0.9654,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:48"
+      },
+      {
+        "arquivo": "ios-execucao-treino-descanso-pausado-expanded-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoPausado",
+        "tamanho": "expanded",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-expanded-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-pausado-expanded-nativo.png",
+        "ssim": 0.9265,
+        "layout": 1,
+        "cor": 0.9818,
+        "conteudo": 0.5407,
+        "aderencia": 0.9596,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:49"
+      },
+      {
+        "arquivo": "ios-execucao-treino-descanso-pausado-large-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoPausado",
+        "tamanho": "large",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-large-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-pausado-large-escuro-nativo.png",
+        "ssim": 0.951,
+        "layout": 0.9997,
+        "cor": 0.9781,
+        "conteudo": 0.4655,
+        "aderencia": 0.971,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:50"
+      },
+      {
+        "arquivo": "ios-execucao-treino-descanso-pausado-large-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoPausado",
+        "tamanho": "large",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-large-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-pausado-large-nativo.png",
+        "ssim": 0.9405,
+        "layout": 0.9998,
+        "cor": 0.9864,
+        "conteudo": 0.4489,
+        "aderencia": 0.9675,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:52"
+      },
+      {
+        "arquivo": "ios-execucao-treino-descanso-pausado-medium-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoPausado",
+        "tamanho": "medium",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-medium-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-pausado-medium-escuro-nativo.png",
+        "ssim": 0.9414,
+        "layout": 0.9966,
+        "cor": 0.9882,
+        "conteudo": 0.6603,
+        "aderencia": 0.9673,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:53"
+      },
+      {
+        "arquivo": "ios-execucao-treino-descanso-pausado-medium-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-descanso-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "descansoPausado",
+        "tamanho": "medium",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-medium-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-descanso-pausado-medium-nativo.png",
+        "ssim": 0.9394,
+        "layout": 0.9999,
+        "cor": 0.9895,
+        "conteudo": 0.5915,
+        "aderencia": 0.9676,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:41:54"
       },
       {
         "arquivo": "ios-execucao-treino-historico-compact-escuro-nativo.png",
@@ -92670,6 +93038,190 @@
         "status": "abaixo",
         "sha": "b5a6d3ef4",
         "comparado_em": "2026-12-20T15:42:24"
+      },
+      {
+        "arquivo": "ios-execucao-treino-pausado-compact-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "pausado",
+        "tamanho": "compact",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-pausado-compact-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-pausado-compact-escuro-nativo.png",
+        "ssim": 0.949,
+        "layout": 0.9997,
+        "cor": 0.9854,
+        "conteudo": 0.8059,
+        "aderencia": 0.9715,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:42:25"
+      },
+      {
+        "arquivo": "ios-execucao-treino-pausado-compact-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "pausado",
+        "tamanho": "compact",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-pausado-compact-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-pausado-compact-nativo.png",
+        "ssim": 0.9321,
+        "layout": 1,
+        "cor": 0.9883,
+        "conteudo": 0.7336,
+        "aderencia": 0.9637,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:42:27"
+      },
+      {
+        "arquivo": "ios-execucao-treino-pausado-expanded-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "pausado",
+        "tamanho": "expanded",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-pausado-expanded-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-pausado-expanded-escuro-nativo.png",
+        "ssim": 0.9404,
+        "layout": 0.9999,
+        "cor": 0.9773,
+        "conteudo": 0.5973,
+        "aderencia": 0.9657,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:42:28"
+      },
+      {
+        "arquivo": "ios-execucao-treino-pausado-expanded-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "pausado",
+        "tamanho": "expanded",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-pausado-expanded-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-pausado-expanded-nativo.png",
+        "ssim": 0.9266,
+        "layout": 1,
+        "cor": 0.9819,
+        "conteudo": 0.5412,
+        "aderencia": 0.9597,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:42:29"
+      },
+      {
+        "arquivo": "ios-execucao-treino-pausado-large-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "pausado",
+        "tamanho": "large",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-pausado-large-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-pausado-large-escuro-nativo.png",
+        "ssim": 0.9512,
+        "layout": 0.9997,
+        "cor": 0.9783,
+        "conteudo": 0.4671,
+        "aderencia": 0.9712,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:42:30"
+      },
+      {
+        "arquivo": "ios-execucao-treino-pausado-large-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "pausado",
+        "tamanho": "large",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-pausado-large-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-pausado-large-nativo.png",
+        "ssim": 0.9405,
+        "layout": 0.9998,
+        "cor": 0.9864,
+        "conteudo": 0.4493,
+        "aderencia": 0.9675,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:42:32"
+      },
+      {
+        "arquivo": "ios-execucao-treino-pausado-medium-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "pausado",
+        "tamanho": "medium",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-pausado-medium-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-pausado-medium-escuro-nativo.png",
+        "ssim": 0.9419,
+        "layout": 0.9966,
+        "cor": 0.9886,
+        "conteudo": 0.6644,
+        "aderencia": 0.9676,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:42:33"
+      },
+      {
+        "arquivo": "ios-execucao-treino-pausado-medium-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-pausado",
+        "tela": "ExecucaoTreino",
+        "estado": "pausado",
+        "tamanho": "medium",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-pausado-medium-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-pausado-medium-nativo.png",
+        "ssim": 0.9394,
+        "layout": 0.9999,
+        "cor": 0.9898,
+        "conteudo": 0.5928,
+        "aderencia": 0.9676,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:42:34"
       },
       {
         "arquivo": "ios-execucao-treino-permissao-compact-escuro-nativo.png",
@@ -93407,6 +93959,190 @@
         "status": "ok",
         "sha": "b5a6d3ef4",
         "comparado_em": "2026-12-20T15:43:14"
+      },
+      {
+        "arquivo": "ios-execucao-treino-sugestao-carga-compact-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-sugestao-carga",
+        "tela": "ExecucaoTreino",
+        "estado": "sugestaoCarga",
+        "tamanho": "compact",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-compact-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-sugestao-carga-compact-escuro-nativo.png",
+        "ssim": 0.9373,
+        "layout": 0.9986,
+        "cor": 0.9888,
+        "conteudo": 0.6919,
+        "aderencia": 0.966,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:43:15"
+      },
+      {
+        "arquivo": "ios-execucao-treino-sugestao-carga-compact-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-sugestao-carga",
+        "tela": "ExecucaoTreino",
+        "estado": "sugestaoCarga",
+        "tamanho": "compact",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-compact-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-sugestao-carga-compact-nativo.png",
+        "ssim": 0.9172,
+        "layout": 0.9987,
+        "cor": 0.9916,
+        "conteudo": 0.5957,
+        "aderencia": 0.9565,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:43:17"
+      },
+      {
+        "arquivo": "ios-execucao-treino-sugestao-carga-expanded-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-sugestao-carga",
+        "tela": "ExecucaoTreino",
+        "estado": "sugestaoCarga",
+        "tamanho": "expanded",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-expanded-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-sugestao-carga-expanded-escuro-nativo.png",
+        "ssim": 0.9379,
+        "layout": 0.9979,
+        "cor": 0.98,
+        "conteudo": 0.5223,
+        "aderencia": 0.9643,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:43:18"
+      },
+      {
+        "arquivo": "ios-execucao-treino-sugestao-carga-expanded-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-sugestao-carga",
+        "tela": "ExecucaoTreino",
+        "estado": "sugestaoCarga",
+        "tamanho": "expanded",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-expanded-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-sugestao-carga-expanded-nativo.png",
+        "ssim": 0.9169,
+        "layout": 0.9999,
+        "cor": 0.9944,
+        "conteudo": 0.4489,
+        "aderencia": 0.9573,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:43:19"
+      },
+      {
+        "arquivo": "ios-execucao-treino-sugestao-carga-large-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-sugestao-carga",
+        "tela": "ExecucaoTreino",
+        "estado": "sugestaoCarga",
+        "tamanho": "large",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-large-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-sugestao-carga-large-escuro-nativo.png",
+        "ssim": 0.9463,
+        "layout": 0.9987,
+        "cor": 0.9825,
+        "conteudo": 0.3752,
+        "aderencia": 0.9693,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:43:20"
+      },
+      {
+        "arquivo": "ios-execucao-treino-sugestao-carga-large-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-sugestao-carga",
+        "tela": "ExecucaoTreino",
+        "estado": "sugestaoCarga",
+        "tamanho": "large",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-large-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-sugestao-carga-large-nativo.png",
+        "ssim": 0.9297,
+        "layout": 0.9999,
+        "cor": 0.9953,
+        "conteudo": 0.3235,
+        "aderencia": 0.9639,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:43:22"
+      },
+      {
+        "arquivo": "ios-execucao-treino-sugestao-carga-medium-escuro-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-sugestao-carga",
+        "tela": "ExecucaoTreino",
+        "estado": "sugestaoCarga",
+        "tamanho": "medium",
+        "tema": "escuro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-medium-dark-ios.png",
+        "diff_img": "diff-ios-execucao-treino-sugestao-carga-medium-escuro-nativo.png",
+        "ssim": 0.947,
+        "layout": 0.9986,
+        "cor": 0.9867,
+        "conteudo": 0.5431,
+        "aderencia": 0.9704,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:43:23"
+      },
+      {
+        "arquivo": "ios-execucao-treino-sugestao-carga-medium-nativo.png",
+        "plataforma": "ios",
+        "roteiro": "execucao-treino-sugestao-carga",
+        "tela": "ExecucaoTreino",
+        "estado": "sugestaoCarga",
+        "tamanho": "medium",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
+        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-medium-light-ios.png",
+        "diff_img": "diff-ios-execucao-treino-sugestao-carga-medium-nativo.png",
+        "ssim": 0.9329,
+        "layout": 1,
+        "cor": 0.995,
+        "conteudo": 0.4422,
+        "aderencia": 0.9655,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "b5a6d3ef4",
+        "comparado_em": "2026-12-20T15:43:24"
       },
       {
         "arquivo": "ios-execucao-treino-superset-compact-escuro-nativo.png",
@@ -105066,6 +105802,29 @@
         "comparado_em": "2026-12-20T04:54:07"
       },
       {
+        "arquivo": "web-biblioteca-exercicios-adicionar-video-compact.png",
+        "plataforma": "web",
+        "roteiro": "biblioteca-exercicios-adicionar-video",
+        "tela": "BibliotecaExercicios",
+        "estado": "adicionarVideo",
+        "tamanho": "compact",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+        "prototipo_img": "proto-BibliotecaExercicios-adicionarVideo-compact-light-web.png",
+        "diff_img": "diff-web-biblioteca-exercicios-adicionar-video-compact.png",
+        "ssim": 0.9982,
+        "layout": 1,
+        "cor": 0.9973,
+        "conteudo": 0.5471,
+        "aderencia": 0.9985,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:12"
+      },
+      {
         "arquivo": "web-biblioteca-exercicios-criar-compact-escuro.png",
         "plataforma": "web",
         "roteiro": "biblioteca-exercicios-criar",
@@ -105108,8 +105867,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "833c73562",
-        "comparado_em": "2026-12-23T20:16:12"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:13"
       },
       {
         "arquivo": "web-biblioteca-exercicios-detalhe-compact-escuro.png",
@@ -105154,8 +105913,31 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "833c73562",
-        "comparado_em": "2026-12-23T20:16:13"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:15"
+      },
+      {
+        "arquivo": "web-biblioteca-exercicios-detalhe-video-compact.png",
+        "plataforma": "web",
+        "roteiro": "biblioteca-exercicios-detalhe-video",
+        "tela": "BibliotecaExercicios",
+        "estado": "detalheVideo",
+        "tamanho": "compact",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+        "prototipo_img": "proto-BibliotecaExercicios-detalheVideo-compact-light-web.png",
+        "diff_img": "diff-web-biblioteca-exercicios-detalhe-video-compact.png",
+        "ssim": 0.9976,
+        "layout": 1,
+        "cor": 0.9946,
+        "conteudo": 0.6201,
+        "aderencia": 0.9977,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:16"
       },
       {
         "arquivo": "web-biblioteca-exercicios-filtro-compact-escuro.png",
@@ -105200,8 +105982,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "833c73562",
-        "comparado_em": "2026-12-23T20:16:16"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:18"
       },
       {
         "arquivo": "web-biblioteca-exercicios-filtros-compact.png",
@@ -105223,8 +106005,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "833c73562",
-        "comparado_em": "2026-12-23T20:16:17"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:19"
       },
       {
         "arquivo": "web-biblioteca-exercicios-historico-compact-escuro.png",
@@ -105269,8 +106051,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "833c73562",
-        "comparado_em": "2026-12-23T20:16:18"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:20"
       },
       {
         "arquivo": "web-biblioteca-exercicios-historico-membro-compact-escuro.png",
@@ -105315,8 +106097,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "833c73562",
-        "comparado_em": "2026-12-23T20:16:20"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:22"
       },
       {
         "arquivo": "web-biblioteca-exercicios-ingles-compact-escuro.png",
@@ -105361,8 +106143,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "833c73562",
-        "comparado_em": "2026-12-23T20:16:21"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:23"
       },
       {
         "arquivo": "web-biblioteca-exercicios-lista-compact-escuro.png",
@@ -105407,8 +106189,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "463103d43",
-        "comparado_em": "2026-12-23T20:24:12"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:24"
       },
       {
         "arquivo": "web-biblioteca-exercicios-lista-expanded-escuro.png",
@@ -105453,8 +106235,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "463103d43",
-        "comparado_em": "2026-12-23T20:24:13"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:26"
       },
       {
         "arquivo": "web-biblioteca-exercicios-lista-large-escuro.png",
@@ -105499,8 +106281,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "463103d43",
-        "comparado_em": "2026-12-23T20:24:15"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:27"
       },
       {
         "arquivo": "web-biblioteca-exercicios-lista-medium-escuro.png",
@@ -105545,8 +106327,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "463103d43",
-        "comparado_em": "2026-12-23T20:24:16"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:28"
       },
       {
         "arquivo": "web-biblioteca-exercicios-trocar-compact-escuro.png",
@@ -105637,8 +106419,31 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "833c73562",
-        "comparado_em": "2026-12-23T20:16:28"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:30"
+      },
+      {
+        "arquivo": "web-biblioteca-exercicios-video-invalido-compact.png",
+        "plataforma": "web",
+        "roteiro": "biblioteca-exercicios-video-invalido",
+        "tela": "BibliotecaExercicios",
+        "estado": "videoInvalido",
+        "tamanho": "compact",
+        "tema": "claro",
+        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+        "prototipo_img": "proto-BibliotecaExercicios-videoInvalido-compact-light-web.png",
+        "diff_img": "diff-web-biblioteca-exercicios-video-invalido-compact.png",
+        "ssim": 0.9982,
+        "layout": 1,
+        "cor": 0.9973,
+        "conteudo": 0.5471,
+        "aderencia": 0.9985,
+        "deslocamento": 0,
+        "regioes": [],
+        "limiar": 0.95,
+        "status": "ok",
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:31"
       },
       {
         "arquivo": "web-execucao-treino-adicionar-na-hora-compact-escuro.png",
@@ -105821,8 +106626,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "833c73562",
-        "comparado_em": "2026-12-23T20:16:31"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:33"
       },
       {
         "arquivo": "web-execucao-treino-descanso-fim-compact-escuro.png",
@@ -105959,8 +106764,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "833c73562",
-        "comparado_em": "2026-12-23T20:16:33"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:34"
       },
       {
         "arquivo": "web-execucao-treino-livre-compact-escuro.png",
@@ -106281,8 +107086,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "833c73562",
-        "comparado_em": "2026-12-23T20:16:34"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:35"
       },
       {
         "arquivo": "web-execucao-treino-retomar-compact-escuro.png",
@@ -108719,8 +109524,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "463103d43",
-        "comparado_em": "2026-12-23T20:24:20"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:37"
       },
       {
         "arquivo": "web-resumo-treino-resumo-expanded-escuro.png",
@@ -108765,8 +109570,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "463103d43",
-        "comparado_em": "2026-12-23T20:24:22"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:38"
       },
       {
         "arquivo": "web-resumo-treino-resumo-large-escuro.png",
@@ -108811,8 +109616,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "463103d43",
-        "comparado_em": "2026-12-23T20:24:23"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:40"
       },
       {
         "arquivo": "web-resumo-treino-resumo-medium-escuro.png",
@@ -108857,8 +109662,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "463103d43",
-        "comparado_em": "2026-12-23T20:24:25"
+        "sha": "520c9ca01",
+        "comparado_em": "2026-12-23T21:57:41"
       },
       {
         "arquivo": "web-resumo-treino-salvo-compact-escuro.png",
@@ -110377,811 +111182,6 @@
         "status": "ok",
         "sha": "463103d43",
         "comparado_em": "2026-12-23T20:25:14"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-ajustado-compact-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-ajustado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoAjustado",
-        "tamanho": "compact",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-compact-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-compact-escuro-nativo.png",
-        "ssim": 0.949,
-        "layout": 0.9997,
-        "cor": 0.9857,
-        "conteudo": 0.8136,
-        "aderencia": 0.9716,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:15"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-ajustado-compact-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-ajustado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoAjustado",
-        "tamanho": "compact",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-compact-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-compact-nativo.png",
-        "ssim": 0.9325,
-        "layout": 1,
-        "cor": 0.9902,
-        "conteudo": 0.7441,
-        "aderencia": 0.9643,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:17"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-ajustado-expanded-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-ajustado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoAjustado",
-        "tamanho": "expanded",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-expanded-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-expanded-escuro-nativo.png",
-        "ssim": 0.9407,
-        "layout": 0.9999,
-        "cor": 0.9777,
-        "conteudo": 0.6025,
-        "aderencia": 0.9659,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:18"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-ajustado-expanded-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-ajustado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoAjustado",
-        "tamanho": "expanded",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-expanded-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-expanded-nativo.png",
-        "ssim": 0.9271,
-        "layout": 1,
-        "cor": 0.983,
-        "conteudo": 0.5485,
-        "aderencia": 0.9602,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:19"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-ajustado-large-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-ajustado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoAjustado",
-        "tamanho": "large",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-large-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-large-escuro-nativo.png",
-        "ssim": 0.9513,
-        "layout": 0.9997,
-        "cor": 0.9786,
-        "conteudo": 0.4724,
-        "aderencia": 0.9713,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:20"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-ajustado-large-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-ajustado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoAjustado",
-        "tamanho": "large",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-large-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-large-nativo.png",
-        "ssim": 0.9407,
-        "layout": 0.9998,
-        "cor": 0.9873,
-        "conteudo": 0.4553,
-        "aderencia": 0.9678,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:22"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-ajustado-medium-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-ajustado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoAjustado",
-        "tamanho": "medium",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-medium-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-medium-escuro-nativo.png",
-        "ssim": 0.9419,
-        "layout": 0.9966,
-        "cor": 0.9887,
-        "conteudo": 0.6684,
-        "aderencia": 0.9677,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:23"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-ajustado-medium-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-ajustado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoAjustado",
-        "tamanho": "medium",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoAjustado-medium-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-ajustado-medium-nativo.png",
-        "ssim": 0.9398,
-        "layout": 0.9999,
-        "cor": 0.9908,
-        "conteudo": 0.6001,
-        "aderencia": 0.968,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:24"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-pausado-compact-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoPausado",
-        "tamanho": "compact",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-compact-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-pausado-compact-escuro-nativo.png",
-        "ssim": 0.9483,
-        "layout": 0.9997,
-        "cor": 0.9851,
-        "conteudo": 0.7993,
-        "aderencia": 0.9711,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:45"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-pausado-compact-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoPausado",
-        "tamanho": "compact",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-compact-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-pausado-compact-nativo.png",
-        "ssim": 0.932,
-        "layout": 1,
-        "cor": 0.9883,
-        "conteudo": 0.7316,
-        "aderencia": 0.9636,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:47"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-pausado-expanded-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoPausado",
-        "tamanho": "expanded",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-expanded-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-pausado-expanded-escuro-nativo.png",
-        "ssim": 0.9401,
-        "layout": 0.9999,
-        "cor": 0.9771,
-        "conteudo": 0.5945,
-        "aderencia": 0.9654,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:48"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-pausado-expanded-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoPausado",
-        "tamanho": "expanded",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-expanded-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-pausado-expanded-nativo.png",
-        "ssim": 0.9265,
-        "layout": 1,
-        "cor": 0.9818,
-        "conteudo": 0.5407,
-        "aderencia": 0.9596,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:49"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-pausado-large-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoPausado",
-        "tamanho": "large",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-large-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-pausado-large-escuro-nativo.png",
-        "ssim": 0.951,
-        "layout": 0.9997,
-        "cor": 0.9781,
-        "conteudo": 0.4655,
-        "aderencia": 0.971,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:50"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-pausado-large-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoPausado",
-        "tamanho": "large",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-large-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-pausado-large-nativo.png",
-        "ssim": 0.9405,
-        "layout": 0.9998,
-        "cor": 0.9864,
-        "conteudo": 0.4489,
-        "aderencia": 0.9675,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:52"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-pausado-medium-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoPausado",
-        "tamanho": "medium",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-medium-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-pausado-medium-escuro-nativo.png",
-        "ssim": 0.9414,
-        "layout": 0.9966,
-        "cor": 0.9882,
-        "conteudo": 0.6603,
-        "aderencia": 0.9673,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:53"
-      },
-      {
-        "arquivo": "ios-execucao-treino-descanso-pausado-medium-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-descanso-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "descansoPausado",
-        "tamanho": "medium",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-descansoPausado-medium-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-descanso-pausado-medium-nativo.png",
-        "ssim": 0.9394,
-        "layout": 0.9999,
-        "cor": 0.9895,
-        "conteudo": 0.5915,
-        "aderencia": 0.9676,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:41:54"
-      },
-      {
-        "arquivo": "ios-execucao-treino-pausado-compact-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "pausado",
-        "tamanho": "compact",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-pausado-compact-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-pausado-compact-escuro-nativo.png",
-        "ssim": 0.949,
-        "layout": 0.9997,
-        "cor": 0.9854,
-        "conteudo": 0.8059,
-        "aderencia": 0.9715,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:42:25"
-      },
-      {
-        "arquivo": "ios-execucao-treino-pausado-compact-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "pausado",
-        "tamanho": "compact",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-pausado-compact-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-pausado-compact-nativo.png",
-        "ssim": 0.9321,
-        "layout": 1,
-        "cor": 0.9883,
-        "conteudo": 0.7336,
-        "aderencia": 0.9637,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:42:27"
-      },
-      {
-        "arquivo": "ios-execucao-treino-pausado-expanded-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "pausado",
-        "tamanho": "expanded",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-pausado-expanded-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-pausado-expanded-escuro-nativo.png",
-        "ssim": 0.9404,
-        "layout": 0.9999,
-        "cor": 0.9773,
-        "conteudo": 0.5973,
-        "aderencia": 0.9657,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:42:28"
-      },
-      {
-        "arquivo": "ios-execucao-treino-pausado-expanded-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "pausado",
-        "tamanho": "expanded",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-pausado-expanded-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-pausado-expanded-nativo.png",
-        "ssim": 0.9266,
-        "layout": 1,
-        "cor": 0.9819,
-        "conteudo": 0.5412,
-        "aderencia": 0.9597,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:42:29"
-      },
-      {
-        "arquivo": "ios-execucao-treino-pausado-large-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "pausado",
-        "tamanho": "large",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-pausado-large-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-pausado-large-escuro-nativo.png",
-        "ssim": 0.9512,
-        "layout": 0.9997,
-        "cor": 0.9783,
-        "conteudo": 0.4671,
-        "aderencia": 0.9712,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:42:30"
-      },
-      {
-        "arquivo": "ios-execucao-treino-pausado-large-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "pausado",
-        "tamanho": "large",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-pausado-large-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-pausado-large-nativo.png",
-        "ssim": 0.9405,
-        "layout": 0.9998,
-        "cor": 0.9864,
-        "conteudo": 0.4493,
-        "aderencia": 0.9675,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:42:32"
-      },
-      {
-        "arquivo": "ios-execucao-treino-pausado-medium-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "pausado",
-        "tamanho": "medium",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-pausado-medium-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-pausado-medium-escuro-nativo.png",
-        "ssim": 0.9419,
-        "layout": 0.9966,
-        "cor": 0.9886,
-        "conteudo": 0.6644,
-        "aderencia": 0.9676,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:42:33"
-      },
-      {
-        "arquivo": "ios-execucao-treino-pausado-medium-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-pausado",
-        "tela": "ExecucaoTreino",
-        "estado": "pausado",
-        "tamanho": "medium",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-pausado-medium-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-pausado-medium-nativo.png",
-        "ssim": 0.9394,
-        "layout": 0.9999,
-        "cor": 0.9898,
-        "conteudo": 0.5928,
-        "aderencia": 0.9676,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:42:34"
-      },
-      {
-        "arquivo": "ios-execucao-treino-sugestao-carga-compact-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-sugestao-carga",
-        "tela": "ExecucaoTreino",
-        "estado": "sugestaoCarga",
-        "tamanho": "compact",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-compact-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-sugestao-carga-compact-escuro-nativo.png",
-        "ssim": 0.9373,
-        "layout": 0.9986,
-        "cor": 0.9888,
-        "conteudo": 0.6919,
-        "aderencia": 0.966,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:43:15"
-      },
-      {
-        "arquivo": "ios-execucao-treino-sugestao-carga-compact-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-sugestao-carga",
-        "tela": "ExecucaoTreino",
-        "estado": "sugestaoCarga",
-        "tamanho": "compact",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-compact-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-sugestao-carga-compact-nativo.png",
-        "ssim": 0.9172,
-        "layout": 0.9987,
-        "cor": 0.9916,
-        "conteudo": 0.5957,
-        "aderencia": 0.9565,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:43:17"
-      },
-      {
-        "arquivo": "ios-execucao-treino-sugestao-carga-expanded-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-sugestao-carga",
-        "tela": "ExecucaoTreino",
-        "estado": "sugestaoCarga",
-        "tamanho": "expanded",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-expanded-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-sugestao-carga-expanded-escuro-nativo.png",
-        "ssim": 0.9379,
-        "layout": 0.9979,
-        "cor": 0.98,
-        "conteudo": 0.5223,
-        "aderencia": 0.9643,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:43:18"
-      },
-      {
-        "arquivo": "ios-execucao-treino-sugestao-carga-expanded-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-sugestao-carga",
-        "tela": "ExecucaoTreino",
-        "estado": "sugestaoCarga",
-        "tamanho": "expanded",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-expanded-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-sugestao-carga-expanded-nativo.png",
-        "ssim": 0.9169,
-        "layout": 0.9999,
-        "cor": 0.9944,
-        "conteudo": 0.4489,
-        "aderencia": 0.9573,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:43:19"
-      },
-      {
-        "arquivo": "ios-execucao-treino-sugestao-carga-large-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-sugestao-carga",
-        "tela": "ExecucaoTreino",
-        "estado": "sugestaoCarga",
-        "tamanho": "large",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-large-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-sugestao-carga-large-escuro-nativo.png",
-        "ssim": 0.9463,
-        "layout": 0.9987,
-        "cor": 0.9825,
-        "conteudo": 0.3752,
-        "aderencia": 0.9693,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:43:20"
-      },
-      {
-        "arquivo": "ios-execucao-treino-sugestao-carga-large-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-sugestao-carga",
-        "tela": "ExecucaoTreino",
-        "estado": "sugestaoCarga",
-        "tamanho": "large",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-large-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-sugestao-carga-large-nativo.png",
-        "ssim": 0.9297,
-        "layout": 0.9999,
-        "cor": 0.9953,
-        "conteudo": 0.3235,
-        "aderencia": 0.9639,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:43:22"
-      },
-      {
-        "arquivo": "ios-execucao-treino-sugestao-carga-medium-escuro-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-sugestao-carga",
-        "tela": "ExecucaoTreino",
-        "estado": "sugestaoCarga",
-        "tamanho": "medium",
-        "tema": "escuro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-medium-dark-ios.png",
-        "diff_img": "diff-ios-execucao-treino-sugestao-carga-medium-escuro-nativo.png",
-        "ssim": 0.947,
-        "layout": 0.9986,
-        "cor": 0.9867,
-        "conteudo": 0.5431,
-        "aderencia": 0.9704,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:43:23"
-      },
-      {
-        "arquivo": "ios-execucao-treino-sugestao-carga-medium-nativo.png",
-        "plataforma": "ios",
-        "roteiro": "execucao-treino-sugestao-carga",
-        "tela": "ExecucaoTreino",
-        "estado": "sugestaoCarga",
-        "tamanho": "medium",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html",
-        "prototipo_img": "proto-ExecucaoTreino-sugestaoCarga-medium-light-ios.png",
-        "diff_img": "diff-ios-execucao-treino-sugestao-carga-medium-nativo.png",
-        "ssim": 0.9329,
-        "layout": 1,
-        "cor": 0.995,
-        "conteudo": 0.4422,
-        "aderencia": 0.9655,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "b5a6d3ef4",
-        "comparado_em": "2026-12-20T15:43:24"
-      },
-      {
-        "arquivo": "web-biblioteca-exercicios-adicionar-video-compact.png",
-        "plataforma": "web",
-        "roteiro": "biblioteca-exercicios-adicionar-video",
-        "tela": "BibliotecaExercicios",
-        "estado": "adicionarVideo",
-        "tamanho": "compact",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-        "prototipo_img": "proto-BibliotecaExercicios-adicionarVideo-compact-light-web.png",
-        "diff_img": "diff-web-biblioteca-exercicios-adicionar-video-compact.png",
-        "ssim": 0.9982,
-        "layout": 1,
-        "cor": 0.9973,
-        "conteudo": 0.5471,
-        "aderencia": 0.9985,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "833c73562",
-        "comparado_em": "2026-12-23T20:16:10"
-      },
-      {
-        "arquivo": "web-biblioteca-exercicios-detalhe-video-compact.png",
-        "plataforma": "web",
-        "roteiro": "biblioteca-exercicios-detalhe-video",
-        "tela": "BibliotecaExercicios",
-        "estado": "detalheVideo",
-        "tamanho": "compact",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-        "prototipo_img": "proto-BibliotecaExercicios-detalheVideo-compact-light-web.png",
-        "diff_img": "diff-web-biblioteca-exercicios-detalhe-video-compact.png",
-        "ssim": 0.9976,
-        "layout": 1,
-        "cor": 0.9946,
-        "conteudo": 0.6201,
-        "aderencia": 0.9977,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "833c73562",
-        "comparado_em": "2026-12-23T20:16:14"
-      },
-      {
-        "arquivo": "web-biblioteca-exercicios-video-invalido-compact.png",
-        "plataforma": "web",
-        "roteiro": "biblioteca-exercicios-video-invalido",
-        "tela": "BibliotecaExercicios",
-        "estado": "videoInvalido",
-        "tamanho": "compact",
-        "tema": "claro",
-        "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
-        "prototipo_img": "proto-BibliotecaExercicios-videoInvalido-compact-light-web.png",
-        "diff_img": "diff-web-biblioteca-exercicios-video-invalido-compact.png",
-        "ssim": 0.9982,
-        "layout": 1,
-        "cor": 0.9973,
-        "conteudo": 0.5471,
-        "aderencia": 0.9985,
-        "deslocamento": 0,
-        "regioes": [],
-        "limiar": 0.95,
-        "status": "ok",
-        "sha": "833c73562",
-        "comparado_em": "2026-12-23T20:16:30"
       }
     ]
   },
@@ -111191,19 +111191,19 @@
       "id": "03/exercicios",
       "completos": 0,
       "total": 7,
-      "faltam": 301
+      "faltam": 281
     },
     {
       "id": "03/treinos",
       "completos": 0,
       "total": 19,
-      "faltam": 661
+      "faltam": 659
     },
     {
       "id": "03/execucao-de-treino",
       "completos": 0,
       "total": 14,
-      "faltam": 434
+      "faltam": 429
     },
     {
       "id": "03/objetivos",
