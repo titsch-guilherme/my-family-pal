@@ -82,6 +82,8 @@ export const routes = {
   },
   assistant: {
     root: () => '/assistant',
+    /** The person's own conversations (RF-IA-CONVERSA-009). */
+    conversations: () => '/assistant/conversations',
   },
 } as const;
 

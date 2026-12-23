@@ -1,5 +1,5 @@
 import type { AssistantGateway, AssistantRequest } from '../domain/assistant-gateway.ts';
-import { answerInProgress, asked, cut, EMPTY_CONVERSATION, isAnswering, notSent, readAgain, received, type Conversation } from '../domain/conversation.ts';
+import { answerInProgress, asked, cut, decided, EMPTY_CONVERSATION, isAnswering, notSent, readAgain, received, type Conversation, type Decision, type Resolution } from '../domain/conversation.ts';
 
 export type AskRequest = Omit<AssistantRequest, 'conversationId'>;
 
@@ -11,8 +11,12 @@ export interface Talk {
   readonly ask: (request: AskRequest) => Promise<void>;
   /** Stops where it is. What had already started on the service ends there, and shows when it is read again. */
   readonly stop: () => Promise<void>;
+  /** The touch on a card. A second one is ignored while the first is on its way (RF-IA-LIMITES-005). */
+  readonly decide: (pendingActionId: string, decision: Decision) => Promise<void>;
   /** Reads the conversation from the service: what was really done (RF-IA-CONVERSA-013). */
   readonly reload: () => Promise<void>;
+  /** Goes on with a conversation of the history (RF-IA-CONVERSA-009). Fails when it cannot be read. */
+  readonly resume: (conversationId: string) => Promise<void>;
   /** Empty again. An answer still being written ends on the service, out of sight. */
   readonly restart: () => void;
 }
@@ -39,7 +43,7 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
     },
 
     async ask(request) {
-      if (isAnswering(conversation)) return;
+      if (isAnswering(conversation) || conversation.deciding !== undefined) return;
       const mine = new AbortController();
       live = mine;
       const { conversationId } = conversation;
@@ -69,12 +73,27 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
       if (answer && conversationId) await gateway.stop(conversationId, answer.messageId).catch(() => undefined);
     },
 
+    async decide(pendingActionId, decision) {
+      if (conversation.deciding !== undefined || isAnswering(conversation)) return;
+      const { conversationId } = conversation;
+      set({ ...conversation, deciding: pendingActionId });
+      const resolution = await gateway.decide(pendingActionId, decision).catch((): Resolution => undefined);
+      if (conversation.conversationId === conversationId && conversation.deciding === pendingActionId) set(decided(conversation, resolution));
+    },
+
     async reload() {
       const { conversationId } = conversation;
-      if (!conversationId || live) return;
+      if (!conversationId || live || conversation.deciding) return;
       const stored = await gateway.conversation(conversationId);
       // Something newer than what was read began meanwhile.
-      if (!live && conversation.conversationId === conversationId) set(readAgain(conversation, stored));
+      if (!live && !conversation.deciding && conversation.conversationId === conversationId) set(readAgain(conversation, stored));
+    },
+
+    async resume(conversationId) {
+      const stored = await gateway.conversation(conversationId);
+      hangUp();
+      // Its last answer may still be being written: it is read again until it ends.
+      set(stored.messages.some((message) => message.state === 'streaming') ? cut(stored) : stored);
     },
 
     restart() {

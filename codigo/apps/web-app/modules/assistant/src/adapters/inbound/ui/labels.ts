@@ -12,6 +12,16 @@ const day = (date: string, month: 'long' | '2-digit'): string =>
   new Intl.DateTimeFormat(locale(), { day: month === 'long' ? 'numeric' : '2-digit', month, timeZone: 'UTC' })
     .format(new Date(`${date.slice(0, 10)}T00:00:00Z`))
     .replace(/^1 de /, '1º de ');
+/** "Hoje, 13:01", "Ontem, 09:01", "5 dez": in the time of the device. */
+export function moment(instant: string, now = new Date()): string {
+  const at = new Date(instant);
+  const midnight = (date: Date) => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  const daysAgo = Math.round((midnight(now) - midnight(at)) / 86_400_000);
+  if (daysAgo > 1) return new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' }).format(at).replace(' de ', ' ').replace(/\.$/, '');
+  const day = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' }).format(-Math.max(daysAgo, 0), 'day');
+  const time = new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit' }).format(at);
+  return `${day.charAt(0).toUpperCase()}${day.slice(1)}, ${time}`;
+}
 /** "20/12" / "12/20". */
 export const shortDay = (date: string): string => day(date, '2-digit');
 
@@ -30,6 +40,68 @@ export function statusText(key: string): string {
       return t.assistant.status.saving;
     default:
       return t.assistant.status.thinking;
+  }
+}
+
+/** Text of a confirmation by its key in the catalog, or `undefined` when this version does not have it. */
+export function cardText(key: string, params: Readonly<Record<string, string>> = {}): string | undefined {
+  const name = params.name ?? '';
+  switch (key) {
+    case 'assistant.confirm.title.cancelInvite':
+      return t.assistant.confirm.title.cancelInvite(name);
+    case 'assistant.confirm.title.removeMember':
+      return t.assistant.confirm.title.removeMember(name);
+    case 'assistant.confirm.title.batch':
+      return t.assistant.confirm.title.batch(params.count ?? '');
+    case 'assistant.confirm.title.replaceMenu':
+      return t.assistant.confirm.title.replaceMenu;
+    case 'assistant.confirm.confirm':
+      return t.assistant.confirm.confirm;
+    case 'assistant.confirm.removeMember':
+      return t.assistant.confirm.removeMember(name);
+    case 'assistant.confirm.irreversible':
+      return t.assistant.confirm.irreversible;
+    case 'assistant.confirm.label.who':
+      return t.assistant.confirm.label.who;
+    case 'assistant.confirm.label.effect':
+      return t.assistant.confirm.label.effect;
+    case 'assistant.confirm.label.data':
+      return t.assistant.confirm.label.data;
+    case 'assistant.confirm.label.change':
+      return t.assistant.confirm.label.change;
+    // Titles of the dialogs of the screens that make the same change.
+    case 'adult.promoteTitle':
+      return t.adult.promoteTitle(name);
+    case 'adult.demoteTitle':
+      return t.adult.demoteTitle(name);
+    case 'adult.demoteSelfTitle':
+      return t.adult.demoteSelfTitle;
+    case 'adult.leaveTitle':
+      return t.adult.leaveTitle(params.family ?? '');
+    case 'adult.leave':
+      return t.adult.leave;
+    case 'adult.editName':
+      return t.adult.editName;
+    case 'family.rename':
+      return t.family.rename;
+    case 'family.addDependent':
+      return t.family.addDependent;
+    case 'dependent.unlinkTitle':
+      return t.dependent.unlinkTitle(name);
+    case 'dependent.convertTitle':
+      return t.dependent.convertTitle(name);
+    case 'dependent.convertConfirm':
+      return t.dependent.convertConfirm;
+    case 'dependent.removeTitle':
+      return t.dependent.removeTitle(name);
+    case 'dependent.removeConfirm':
+      return t.dependent.removeConfirm;
+    case 'nutrition.deleteNamed':
+      return t.nutrition.deleteNamed(name);
+    case 'workouts.deleteTitle':
+      return t.workouts.deleteTitle(name);
+    default:
+      return undefined;
   }
 }
 

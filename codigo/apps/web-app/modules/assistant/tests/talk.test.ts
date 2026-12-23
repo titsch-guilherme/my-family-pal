@@ -58,6 +58,10 @@ describe('conversation', () => {
 const gatewayWith = (send: AssistantGateway['send'], more: Partial<AssistantGateway> = {}): AssistantGateway => ({
   start: () => Promise.reject(new Error('not used')),
   conversation: () => Promise.reject(new Error('not used')),
+  conversations: () => Promise.resolve([]),
+  deleteConversation: () => Promise.resolve(),
+  deleteAllConversations: () => Promise.resolve(),
+  decide: () => Promise.resolve('confirmed'),
   stop: () => Promise.resolve(),
   send,
   ...more,

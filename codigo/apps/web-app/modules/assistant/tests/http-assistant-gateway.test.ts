@@ -44,4 +44,26 @@ describe('HTTP gateway of the assistant', () => {
       { method: 'POST', path: '/agent/v1/commands/StopResponse', body: { conversationId: 'c1', messageId: 'a1' } },
     ]);
   });
+
+  it('reads every page of the history', async () => {
+    const pages = [
+      { items: [{ conversationId: 'c1', title: 'Um', updatedAt: 'x', preview: 'não vai para a tela' }], nextCursor: 'n' },
+      { items: [{ conversationId: 'c2', title: 'Dois', updatedAt: 'y' }] },
+    ];
+    const queries: unknown[] = [];
+    const gateway = createHttpAssistantGateway({
+      request: (request: HttpRequest) => {
+        queries.push(request.query);
+        return Promise.resolve({ status: 200, data: pages[queries.length - 1] });
+      },
+    } as unknown as StreamingHttpClient);
+    expect((await gateway.conversations()).map((item) => Object.values(item))).toEqual([['c1', 'Um', 'x'], ['c2', 'Dois', 'y']]);
+    expect(queries).toEqual([{ limit: 50 }, { limit: 50, cursor: 'n' }]);
+  });
+
+  it('sends the touch on a card', async () => {
+    const { requests, gateway } = http({ data: { state: 'confirmed' } });
+    expect(await gateway.decide('p1', 'confirm')).toBe('confirmed');
+    expect(requests).toMatchObject([{ path: '/agent/v1/commands/ResolvePendingAction', body: { pendingActionId: 'p1', decision: 'confirm' } }]);
+  });
 });

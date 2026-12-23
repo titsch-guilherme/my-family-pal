@@ -1,0 +1,126 @@
+// The screens of the module over a scripted gateway: the test says what the service answers, and when.
+import { SnackbarProvider } from '@mfp/ui';
+import { parseRuntimeConfig } from '@mfp/web-config';
+import { createWebRuntime } from '@mfp/web-runtime';
+import { WebRuntimeProvider } from '@mfp/web-runtime/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router';
+import { afterEach, vi } from 'vitest';
+import { AssistantPage } from '../src/adapters/inbound/ui/AssistantPage.tsx';
+import { ConversationsPage } from '../src/adapters/inbound/ui/ConversationsPage.tsx';
+import { AssistantDependenciesProvider } from '../src/di/assistant-dependencies.tsx';
+import type { AssistantGateway, AssistantRequest, AssistantStart, ConversationSummary } from '../src/domain/assistant-gateway.ts';
+import type { AnswerEvent, Conversation, Decision, NoticePart, Resolution } from '../src/domain/conversation.ts';
+
+document.documentElement.lang = 'pt-BR';
+
+export const START: AssistantStart = {
+  availability: 'available',
+  actingAs: { memberId: 'guilherme', displayName: 'Guilherme' },
+  suggestions: ['weeklyMenu', 'logMeal', 'createWorkout', 'invite'],
+};
+
+/** A service that says what the test tells it to, when the test tells it to. */
+export class ScriptedGateway implements AssistantGateway {
+  readonly requests: AssistantRequest[] = [];
+  readonly stopped: string[] = [];
+  /** Still being written, unless the test says otherwise. */
+  stored: Conversation = { conversationId: 'c1', messages: [{ messageId: 'a1', role: 'assistant', state: 'streaming', parts: [] }] };
+  reads = 0;
+  #queue: (AnswerEvent | 'end' | Error)[] = [];
+  #wake = () => {};
+
+  startAnswer: AssistantStart;
+  constructor(startAnswer: AssistantStart = START) {
+    this.startAnswer = startAnswer;
+  }
+  start = () => Promise.resolve(this.startAnswer);
+  conversation = () => {
+    this.reads += 1;
+    return Promise.resolve(this.stored);
+  };
+  history: ConversationSummary[] = [];
+  conversations = () => Promise.resolve([...this.history]);
+  deleteConversation = (conversationId: string) => {
+    this.history = this.history.filter((item) => item.conversationId !== conversationId);
+    return Promise.resolve();
+  };
+  deleteAllConversations = () => {
+    this.history = [];
+    return Promise.resolve();
+  };
+  readonly decisions: [string, Decision][] = [];
+  resolution: Promise<Resolution> = Promise.resolve('confirmed');
+  decide = (pendingActionId: string, decision: Decision) => {
+    this.decisions.push([pendingActionId, decision]);
+    return this.resolution;
+  };
+  stop = (_conversationId: string, messageId: string) => {
+    this.stopped.push(messageId);
+    return Promise.resolve();
+  };
+  async *send(request: AssistantRequest): AsyncGenerator<AnswerEvent> {
+    this.requests.push(request);
+    for (;;) {
+      const next = this.#queue.shift();
+      if (next === 'end') return;
+      if (next instanceof Error) throw next;
+      if (next) yield next;
+      else await new Promise<void>((resolve) => (this.#wake = resolve));
+    }
+  }
+  say = (...events: (AnswerEvent | 'end' | Error)[]) =>
+    act(async () => {
+      this.#queue.push(...events);
+      this.#wake();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+}
+
+export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant') {
+  const runtime = createWebRuntime(parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} }), {
+    app: 'web-app',
+    origin: 'http://localhost',
+    fetch: async () => Response.json({}),
+  });
+  render(
+    <WebRuntimeProvider runtime={runtime}>
+      <MemoryRouter initialEntries={[path]}>
+        <SnackbarProvider>
+          <AssistantDependenciesProvider gateway={gateway} {...(conversation ? { conversation } : {})}>
+            <Routes>
+              <Route path="/assistant" element={<AssistantPage />} />
+              <Route path="/assistant/conversations" element={<ConversationsPage />} />
+            </Routes>
+          </AssistantDependenciesProvider>
+        </SnackbarProvider>
+      </MemoryRouter>
+    </WebRuntimeProvider>,
+  );
+  await act(async () => {});
+  return gateway;
+}
+
+export const field = () => screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Mensagem para o assistente' });
+export const button = (name: string) => screen.getByRole<HTMLButtonElement>('button', { name });
+export const write = (text: string) => fireEvent.change(field(), { target: { value: text } });
+export const send = async (text: string) => {
+  write(text);
+  await act(async () => void fireEvent.click(button('Enviar')));
+};
+export const setOnline = (value: boolean) =>
+  act(async () => {
+    Object.defineProperty(navigator, 'onLine', { configurable: true, value });
+    window.dispatchEvent(new Event(value ? 'online' : 'offline'));
+  });
+
+export const STARTED: AnswerEvent = { type: 'message.started', conversationId: 'c1', messageId: 'a1' };
+export const says = (delta: string): AnswerEvent => ({ type: 'text.delta', messageId: 'a1', partIndex: 0, delta });
+export const DONE: AnswerEvent = { type: 'message.completed', messageId: 'a1', state: 'complete' };
+export const refuse = (notice: Omit<NoticePart, 'type'>): AnswerEvent => ({ type: 'message.failed', messageId: 'x', notice: { type: 'notice', ...notice } });
+
+afterEach(async () => {
+  await setOnline(true);
+  cleanup();
+  vi.useRealTimers();
+});

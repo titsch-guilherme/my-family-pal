@@ -1,4 +1,4 @@
-import type { AnswerEvent, Conversation } from './conversation.ts';
+import type { AnswerEvent, Conversation, Decision, Resolution } from './conversation.ts';
 
 export interface AssistantStart {
   readonly availability: 'available' | 'limit_reached' | 'paused' | 'unavailable';
@@ -7,6 +7,13 @@ export interface AssistantStart {
   readonly actingAs: { readonly memberId: string; readonly displayName: string };
   /** Ids of the suggestions the role allows, in the order to show them (RN-IA-CONVERSA-007). */
   readonly suggestions: readonly string[];
+}
+
+export interface ConversationSummary {
+  readonly conversationId: string;
+  readonly title: string;
+  /** Instant of the last message. */
+  readonly updatedAt: string;
 }
 
 export interface AssistantRequest {
@@ -22,7 +29,13 @@ export interface AssistantRequest {
 export interface AssistantGateway {
   start(options?: { readonly signal?: AbortSignal }): Promise<AssistantStart>;
   conversation(conversationId: string, options?: { readonly signal?: AbortSignal }): Promise<Conversation>;
+  /** Every conversation of the person, newest first (RF-IA-CONVERSA-009). */
+  conversations(options?: { readonly signal?: AbortSignal }): Promise<readonly ConversationSummary[]>;
+  deleteConversation(conversationId: string): Promise<void>;
+  deleteAllConversations(): Promise<void>;
   /** The answer as it arrives. Fails when the request is not accepted or the connection falls. */
   send(request: AssistantRequest, options?: { readonly signal?: AbortSignal }): AsyncIterable<AnswerEvent>;
+  /** The touch on a confirmation card. Safe to repeat: the service carries out an action only once. */
+  decide(pendingActionId: string, decision: Decision): Promise<Resolution>;
   stop(conversationId: string, messageId: string): Promise<void>;
 }

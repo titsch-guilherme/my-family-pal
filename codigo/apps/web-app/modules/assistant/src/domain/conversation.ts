@@ -29,11 +29,25 @@ export interface NoticePart {
   readonly params?: Readonly<Record<string, string>>;
   readonly retry?: boolean;
 }
+/** A change waiting for the person's touch (RF-IA-LIMITES-005). Everything it says comes from the service. */
+export interface ConfirmationPart {
+  readonly type: 'confirmation';
+  readonly pendingActionId: string;
+  readonly level: 'simple' | 'reinforced';
+  readonly titleKey: string;
+  readonly titleParams?: Readonly<Record<string, string>>;
+  readonly details: ReadonlyArray<{ readonly labelKey: string; readonly value: string }>;
+  readonly consequenceKey?: string;
+  readonly confirmLabelKey: string;
+  readonly actor: string;
+  readonly state: 'pending' | 'confirmed' | 'cancelled' | 'expired' | 'superseded';
+  readonly expiresAt?: string;
+}
 /** A part this version of the app does not draw yet: kept in its place, never shown. */
 export interface UnknownPart {
   readonly type: 'unknown';
 }
-export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | UnknownPart;
+export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | UnknownPart;
 
 export type MessageState = 'complete' | 'streaming' | 'interrupted' | 'failed' | 'not_sent';
 
@@ -60,6 +74,8 @@ export interface Conversation {
   readonly messages: readonly Message[];
   /** What the assistant is doing until the next text or card: the key of a text of the catalog. */
   readonly activity?: string;
+  /** Card whose touch is on its way to the service. */
+  readonly deciding?: string;
   /** What is on the screen may not be what was done (a cut, or "Parar"): the service has to be read again. */
   readonly outdated?: boolean;
 }
@@ -75,10 +91,32 @@ const change = (conversation: Conversation, messageId: string, update: (message:
   messages: conversation.messages.map((message) => (message.messageId === messageId ? update(message) : message)),
 });
 
+/** Closes the pending cards: the one with the id, or all of them. */
+const withCards = (conversation: Conversation, state: ConfirmationPart['state'], pendingActionId?: string): Conversation => ({
+  ...conversation,
+  messages: conversation.messages.map((message) => ({
+    ...message,
+    parts: message.parts.map((part) =>
+      part.type === 'confirmation' && part.state === 'pending' && (pendingActionId ?? part.pendingActionId) === part.pendingActionId ? { ...part, state } : part,
+    ),
+  })),
+});
+
+export type Decision = 'confirm' | 'reject';
+/** What the service made of a touch. `undefined`: no answer came back, and only reading again tells. */
+export type Resolution = 'confirmed' | 'cancelled' | 'expired' | 'failed' | undefined;
+
+export function decided({ deciding, ...conversation }: Conversation, resolution: Resolution): Conversation {
+  const next = { ...conversation, outdated: true };
+  // One that failed was confirmed: what went wrong comes in the messages.
+  return resolution && deciding ? withCards(next, resolution === 'failed' ? 'confirmed' : resolution, deciding) : next;
+}
+
 /** The request shows right away, before the service answers. Sending again puts it at the end instead of repeating it. */
 export function asked(conversation: Conversation, clientMessageId: string, text: string): Conversation {
   const message: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts: [{ type: 'text', text }] };
-  const others = conversation.messages.filter((other) => other.messageId !== clientMessageId && other.refuses !== clientMessageId);
+  // Another request takes the place of a change still to be confirmed.
+  const others = withCards(conversation, 'superseded').messages.filter((other) => other.messageId !== clientMessageId && other.refuses !== clientMessageId);
   return { ...conversation, messages: [...others, message], activity: THINKING };
 }
 

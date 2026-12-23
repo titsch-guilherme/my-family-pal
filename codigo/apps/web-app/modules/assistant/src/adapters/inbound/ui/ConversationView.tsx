@@ -4,7 +4,9 @@
 import { Banner, Button, Chat, ChatBubble, ChatResult, ChatStatus, ChatText } from '@mfp/ui';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { textOf, type Conversation, type Message, type NoticePart, type ResultCardPart } from '../../../domain/conversation.ts';
+import { textOf, type Conversation, type Decision, type Message, type NoticePart, type ResultCardPart } from '../../../domain/conversation.ts';
+import { ConfirmationCard } from './ConfirmationCard.tsx';
+import { Glyph } from './Glyph.tsx';
 import { noticeText, pathOf, statusText } from './labels.ts';
 import { t } from './texts.ts';
 
@@ -13,14 +15,6 @@ const DOMAIN_ICON: Readonly<Record<ResultCardPart['domain'], string>> = {
   nutrition: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5',
   family: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7',
 };
-
-export function Glyph({ d }: { readonly d: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={d} />
-    </svg>
-  );
-}
 
 function ResultCard({ part }: { readonly part: ResultCardPart }) {
   const path = part.link && pathOf(part.link);
@@ -83,7 +77,12 @@ function UserMessage({ message, onRetry }: { readonly message: Message; readonly
 }
 
 /** Text and result cards share a bubble; a notice or a status stands between bubbles. */
-function AssistantMessage({ message, onRetry }: { readonly message: Message; readonly onRetry: (() => void) | undefined }) {
+function AssistantMessage({ message, deciding, onRetry, onDecide }: {
+  readonly message: Message;
+  readonly deciding: string | undefined;
+  readonly onRetry: (() => void) | undefined;
+  readonly onDecide: ConversationViewProps['onDecide'];
+}) {
   const blocks: ReactNode[] = [];
   let inside: ReactNode[] = [];
   const close = (last = false) => {
@@ -120,6 +119,20 @@ function AssistantMessage({ message, onRetry }: { readonly message: Message; rea
         close();
         blocks.push(<Notice key={`notice-${index}`} part={part} onRetry={part.retry && message.state === 'failed' ? onRetry : undefined} />);
         break;
+      case 'confirmation': {
+        close();
+        const { pendingActionId } = part;
+        blocks.push(
+          <ConfirmationCard
+            key={pendingActionId}
+            part={part}
+            deciding={deciding === pendingActionId}
+            onDecide={onDecide && ((decision) => onDecide(pendingActionId, decision))}
+            onAskAgain={onRetry}
+          />,
+        );
+        break;
+      }
       case 'unknown':
         break;
     }
@@ -132,9 +145,10 @@ export interface ConversationViewProps {
   readonly conversation: Conversation;
   /** Asks again what this message says, or answers. `undefined` while nothing can be sent. */
   readonly onRetry: ((message: Message) => void) | undefined;
+  readonly onDecide: ((pendingActionId: string, decision: Decision) => void) | undefined;
 }
 
-export function ConversationView({ conversation, onRetry }: ConversationViewProps) {
+export function ConversationView({ conversation, onRetry, onDecide }: ConversationViewProps) {
   return (
     <Chat label={t.nav.assistant}>
       {conversation.messages.map((message) => {
@@ -142,7 +156,7 @@ export function ConversationView({ conversation, onRetry }: ConversationViewProp
         return message.role === 'user' ? (
           <UserMessage key={message.messageId} message={message} onRetry={retry} />
         ) : (
-          <AssistantMessage key={message.messageId} message={message} onRetry={retry} />
+          <AssistantMessage key={message.messageId} message={message} deciding={conversation.deciding} onRetry={retry} onDecide={onDecide} />
         );
       })}
       {conversation.activity ? <ChatStatus>{statusText(conversation.activity)}</ChatStatus> : null}

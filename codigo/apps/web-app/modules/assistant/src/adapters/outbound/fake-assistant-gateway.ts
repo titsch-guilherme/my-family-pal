@@ -2,8 +2,8 @@
 // approved prototype (`?state=`), with the conversations of
 // 01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json.
 
-import type { AssistantGateway, AssistantStart } from '../../domain/assistant-gateway.ts';
-import type { AnswerEvent, Conversation, Message, MessagePart, MessageState } from '../../domain/conversation.ts';
+import type { AssistantGateway, AssistantStart, ConversationSummary } from '../../domain/assistant-gateway.ts';
+import type { AnswerEvent, ConfirmationPart, Conversation, Message, MessagePart, MessageState } from '../../domain/conversation.ts';
 
 const ADMIN: AssistantStart = {
   availability: 'available',
@@ -32,7 +32,70 @@ const CHICKEN = 'quais receitas com frango temos?';
 const CHICKEN_PART = 'Vocês têm 3 receitas com frango: Frango ao curry com arroz integral,';
 const WEIGHT = 'registra que a marina pesou 62 kg hoje';
 
+const inFiveMinutes = () => new Date(Date.now() + 300_000).toISOString();
+const effect = (value: string) => ({ labelKey: 'assistant.confirm.label.effect', value });
+const cancelInvite = (state: ConfirmationPart['state']): ConfirmationPart => ({
+  type: 'confirmation',
+  pendingActionId: 'pa-pedro',
+  level: 'simple',
+  titleKey: 'assistant.confirm.title.cancelInvite',
+  titleParams: { name: 'Pedro' },
+  details: [{ labelKey: 'assistant.confirm.label.who', value: 'Pedro' }, effect('O link do convite deixa de funcionar')],
+  confirmLabelKey: 'assistant.confirm.confirm',
+  actor: 'Guilherme',
+  state,
+  ...(state === 'pending' ? { expiresAt: inFiveMinutes() } : {}),
+});
+const removeMarina = (state: ConfirmationPart['state'], ...more: ConfirmationPart['details']): ConfirmationPart => ({
+  ...cancelInvite(state),
+  pendingActionId: 'pa-marina',
+  level: 'reinforced',
+  titleKey: 'assistant.confirm.title.removeMember',
+  titleParams: { name: 'Marina' },
+  details: [{ labelKey: 'assistant.confirm.label.who', value: 'Marina' }, effect('Marina perde o acesso à família'), ...more],
+  consequenceKey: 'assistant.confirm.irreversible',
+  confirmLabelKey: 'assistant.confirm.removeMember',
+});
+const batch: ConfirmationPart = {
+  ...cancelInvite('pending'),
+  pendingActionId: 'pa-lote',
+  titleKey: 'assistant.confirm.title.batch',
+  titleParams: { count: '6' },
+  details: [
+    'A · Peito e tríceps: descanso de 60 s em 4 exercícios',
+    'B · Costas e bíceps: descanso de 60 s em 4 exercícios',
+    'C · Pernas: descanso de 60 s em 4 exercícios',
+    'D · Ombros e core: descanso de 60 s em 4 exercícios',
+    'Treino de corrida: descanso de 60 s em 2 exercícios',
+    'Mobilidade: descanso de 60 s em 3 exercícios',
+  ].map((value) => ({ labelKey: 'assistant.confirm.label.change', value })),
+};
+const INVITE = 'cancela o convite do pedro';
+const CAN_CANCEL = text('Posso cancelar. Confirme no cartão.');
+const REMOVE = 'remove a marina da família';
+const CHECK = text('Remover alguém não pode ser desfeito. Confira o que muda.');
+/** What the assistant says after the card was decided. */
+const afterwards = (conversation: Conversation, ...parts: readonly MessagePart[]): Conversation => ({
+  ...conversation,
+  messages: [...conversation.messages, { messageId: `${conversation.conversationId}-3`, role: 'assistant', state: 'complete', parts }],
+});
+
 export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
+  confirmacao: exchange('confirmacao', INVITE, 'complete', CAN_CANCEL, cancelInvite('pending')),
+  reforcada: exchange('reforcada', REMOVE, 'complete', CHECK, removeMarina('pending', { labelKey: 'assistant.confirm.label.data', value: 'Os dados dela nesta família são apagados' })),
+  confirmada: afterwards(exchange('confirmada', INVITE, 'complete', CAN_CANCEL, cancelInvite('confirmed')), text('Convite cancelado.'), {
+    type: 'result_card',
+    actionId: 'act-029',
+    domain: 'family',
+    title: 'Convite do Pedro',
+    meta: 'Cancelado',
+    link: { destination: 'family.members' },
+  }),
+  cancelada: afterwards(exchange('cancelada', INVITE, 'complete', CAN_CANCEL, cancelInvite('cancelled')), text('Tudo bem, não cancelei o convite.')),
+  expirada: exchange('expirada', INVITE, 'complete', CAN_CANCEL, cancelInvite('expired')),
+  retomada: exchange('retomada', INVITE, 'complete', CAN_CANCEL, cancelInvite('expired')),
+  lote: exchange('lote', 'troca o descanso para 60 segundos em todos os exercícios dos meus treinos', 'complete', text('São 6 alterações. Confira a lista antes de confirmar.'), batch),
+  'sem-permissao': afterwards(exchange('sem-permissao', REMOVE, 'complete', CHECK, removeMarina('cancelled')), { type: 'notice', kind: 'permission', messageKey: 'assistant.error.permission' }),
   pensando: exchange('pensando', WEIGHT, 'streaming', { type: 'tool_status', statusKey: 'assistant.status.thinking', state: 'running' }),
   respondendo: exchange('respondendo', CHICKEN, 'streaming', { type: 'tool_status', statusKey: 'assistant.status.reading', state: 'running' }, text(CHICKEN_PART)),
   interrompida: exchange('interrompida', CHICKEN, 'interrupted', text(CHICKEN_PART)),
@@ -56,6 +119,23 @@ export const PROTOTYPE_DRAFTS: Readonly<Record<string, string>> = {
   longa: '…e no sábado quero repetir o almoço de quinta, com a mesma quantidade para todo mundo aqui de casa.'.padStart(2140, 'Quero montar o cardápio da semana. '),
 };
 
+/** Of the prototype's history: two of today, one of yesterday and two older ones. */
+const prototypeHistory = (): ConversationSummary[] => {
+  const at = (daysAgo: number, hours: number, minutes: number) => {
+    const date = new Date();
+    date.setDate(date.getDate() - daysAgo);
+    date.setHours(hours, minutes, 0, 0);
+    return date.toISOString();
+  };
+  return [
+    { conversationId: 'conv-refeicao', title: 'Almoço de hoje', updatedAt: at(0, 13, 1) },
+    { conversationId: 'conv-plano', title: 'Treino de força', updatedAt: at(0, 12, 3) },
+    { conversationId: 'conv-retomada', title: 'Convite do Pedro', updatedAt: at(1, 9, 1) },
+    { conversationId: 'conv-cardapio', title: 'Cardápio sem peixe', updatedAt: '2026-12-05T18:20:00Z' },
+    { conversationId: 'conv-receita-salva', title: 'Creme de abóbora', updatedAt: '2026-11-28T14:05:00Z' },
+  ];
+};
+
 export interface FakeAssistantOptions {
   readonly state?: string;
   /** Pause between the events of an answer. */
@@ -64,8 +144,8 @@ export interface FakeAssistantOptions {
 
 export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAssistantOptions = {}): AssistantGateway {
   const stored = new Map<string, Conversation>();
-  const recorded = PROTOTYPE_CONVERSATIONS[state];
-  if (recorded?.conversationId) stored.set(recorded.conversationId, recorded);
+  for (const conversation of Object.values(PROTOTYPE_CONVERSATIONS)) if (conversation.conversationId) stored.set(conversation.conversationId, conversation);
+  let history = state === 'vazia' ? [] : prototypeHistory();
   let next = 0;
   const step = () => new Promise((resolve) => setTimeout(resolve, stepMs));
   const save = (conversationId: string, ...messages: readonly Message[]) => {
@@ -77,6 +157,26 @@ export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAss
     start: () => Promise.resolve(STARTS[state] ?? ADMIN),
     conversation: (conversationId) => Promise.resolve(stored.get(conversationId) ?? { conversationId, messages: [] }),
     stop: () => Promise.resolve(),
+    decide: (pendingActionId, decision) => {
+      const cardState = decision === 'confirm' ? 'confirmed' : 'cancelled';
+      for (const [id, conversation] of stored) {
+        const messages = conversation.messages.map((message) => ({
+          ...message,
+          parts: message.parts.map((part) => (part.type === 'confirmation' && part.pendingActionId === pendingActionId && part.state === 'pending' ? { ...part, state: cardState } as const : part)),
+        }));
+        stored.set(id, { ...conversation, messages });
+      }
+      return Promise.resolve(cardState);
+    },
+    conversations: () => Promise.resolve([...history]),
+    deleteConversation: (conversationId) => {
+      history = history.filter((item) => item.conversationId !== conversationId);
+      return Promise.resolve();
+    },
+    deleteAllConversations: () => {
+      history = [];
+      return Promise.resolve();
+    },
     async *send({ conversationId: asked, clientMessageId, text: request }, options): AsyncGenerator<AnswerEvent> {
       const id = (next += 1);
       const conversationId = asked ?? `conv-local-${id}`;
@@ -84,6 +184,7 @@ export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAss
       const question: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts: [text(request)] };
       let answer = '';
       const keep = (messageState: MessageState) => save(conversationId, question, { messageId, role: 'assistant', state: messageState, parts: [text(answer)] });
+      history = [{ conversationId, title: history.find((item) => item.conversationId === conversationId)?.title ?? request.slice(0, 60), updatedAt: new Date().toISOString() }, ...history.filter((item) => item.conversationId !== conversationId)];
       yield { type: 'message.started', conversationId, messageId };
       await step();
       yield { type: 'tool.started', messageId, statusKey: 'assistant.status.reading' };

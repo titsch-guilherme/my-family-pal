@@ -1,21 +1,23 @@
-// Assistente (approved prototype assistente-ia/Assistente): start and conversation. RF-IA-CONVERSA-001, -006, -008, -011
+// Assistente (approved prototype assistente-ia/Assistente): start and conversation. RF-IA-CONVERSA-001, -006, -008, -009, -011
 // to -013 and -018.
 
-import { Banner, BannerIcon, Chip, Composer, EmptyState, IconButton, Screen, TopBar, useOnlineStatus } from '@mfp/ui';
+import { Banner, BannerIcon, Chip, Composer, EmptyState, IconButton, iconButtonClass, Screen, TopBar, useOnlineStatus } from '@mfp/ui';
 import { useOptionalSession } from '@mfp/web-auth/react';
+import { routes } from '@mfp/web-navigation';
 import { newIdempotencyKey } from '@mfp/web-networking';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
 import type { AssistantStart } from '../../../domain/assistant-gateway.ts';
 import { isAnswering, MAX_MESSAGE_LENGTH, requestOf, textOf, type Message } from '../../../domain/conversation.ts';
-import { ConversationView, Glyph } from './ConversationView.tsx';
+import { ConversationView } from './ConversationView.tsx';
+import { Glyph, HISTORY, PLUS } from './Glyph.tsx';
 import { count, longDay, shortDay, suggestionText } from './labels.ts';
 import { t } from './texts.ts';
 import { useAssistantStart, useTalk } from './use-talk.ts';
 import './assistant.css';
 
 const SPARK = 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z';
-const PLUS = 'M12 5v14M5 12h14';
 const OFFLINE = 'M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18';
 /** Distance from the end that still counts as "reading the end". */
 const NEAR_END_PX = 80;
@@ -63,6 +65,7 @@ export function AssistantPage() {
   const blocked = start?.availability === 'paused' || start?.availability === 'limit_reached';
   const lockedOffline = useLockedOffline(online, () => text.trim() !== '' || conversation.messages.at(-1)?.state === 'not_sent');
   const disabled = blocked || lockedOffline;
+  const busy = answering || conversation.deciding !== undefined;
   const name = start?.actingAs.displayName ?? session.session?.user.name?.split(' ')[0] ?? '';
   const length = [...text.trim()].length;
 
@@ -113,7 +116,7 @@ export function AssistantPage() {
     if (ended && text.trim() === '' && focused instanceof HTMLButtonElement && field.current?.form?.contains(focused)) field.current.focus();
   }, [answering, text]);
 
-  const suggestions = empty && !disabled ? (start?.suggestions ?? []).flatMap((id) => [{ id, label: suggestionText(id) }]).filter((item) => item.label !== undefined) : [];
+  const suggestions = empty && text === '' && !disabled ? (start?.suggestions ?? []).flatMap((id) => [{ id, label: suggestionText(id) }]).filter((item) => item.label !== undefined) : [];
 
   return (
     <Screen
@@ -124,15 +127,20 @@ export function AssistantPage() {
           large
           title={t.nav.assistant}
           actions={
-            <IconButton
-              label={t.assistant.newConversation}
-              onClick={() => {
-                talk.restart();
-                field.current?.focus();
-              }}
-            >
-              <Glyph d={PLUS} />
-            </IconButton>
+            <>
+              <IconButton
+                label={t.assistant.newConversation}
+                onClick={() => {
+                  talk.restart();
+                  field.current?.focus();
+                }}
+              >
+                <Glyph d={PLUS} />
+              </IconButton>
+              <Link className={iconButtonClass()} to={routes.assistant.conversations()} aria-label={t.assistant.history.title}>
+                <Glyph d={HISTORY} />
+              </Link>
+            </>
           }
         />
       }
@@ -142,6 +150,7 @@ export function AssistantPage() {
           value={text}
           onChange={setText}
           onSend={(request) => {
+            if (busy) return;
             ask(request);
             setText('');
           }}
@@ -168,7 +177,12 @@ export function AssistantPage() {
       {empty ? (
         <EmptyState className="ast-greeting" tone="assistente" illustration={<Glyph d={SPARK} />} title={t.assistant.greeting} />
       ) : (
-        <ConversationView conversation={conversation} onRetry={answering || disabled ? undefined : retry} />
+        <ConversationView
+          conversation={conversation}
+          onRetry={busy || disabled ? undefined : retry}
+          // A card already shown can still be decided when the limit or a pause begins: it calls no model.
+          onDecide={answering || !online ? undefined : (pendingActionId, decision) => void talk.decide(pendingActionId, decision)}
+        />
       )}
       <div ref={end} hidden />
     </Screen>

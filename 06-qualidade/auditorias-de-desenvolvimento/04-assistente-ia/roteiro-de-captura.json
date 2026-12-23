@@ -20,7 +20,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=inicio",
     "tamanhos": [
      "compact",
      "medium",
@@ -47,7 +47,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=inicio-membro",
     "tamanhos": [
      "compact",
      "medium",
@@ -74,7 +74,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=inicio-dependente",
     "tamanhos": [
      "compact",
      "medium",
@@ -101,7 +101,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=pensando",
     "tamanhos": [
      "compact",
      "medium",
@@ -130,7 +130,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=respondendo",
     "tamanhos": [
      "compact",
      "medium",
@@ -160,7 +160,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=interrompida",
     "tamanhos": [
      "compact",
      "medium",
@@ -280,7 +280,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=confirmacao",
     "tamanhos": [
      "compact",
      "medium",
@@ -307,7 +307,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=reforcada",
     "tamanhos": [
      "compact",
      "medium",
@@ -334,7 +334,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=confirmada",
     "tamanhos": [
      "compact",
      "medium",
@@ -361,7 +361,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=cancelada",
     "tamanhos": [
      "compact",
      "medium",
@@ -388,7 +388,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=expirada",
     "tamanhos": [
      "compact",
      "medium",
@@ -415,7 +415,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=lote",
     "tamanhos": [
      "compact",
      "medium",
@@ -469,7 +469,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=sem-permissao",
     "tamanhos": [
      "compact",
      "medium",
@@ -550,7 +550,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=erro",
     "tamanhos": [
      "compact",
      "medium",
@@ -579,7 +579,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=falha-parcial",
     "tamanhos": [
      "compact",
      "medium",
@@ -606,12 +606,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=nao-enviada",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Em nome de Guilherme"
+     },
+     {
+      "offline": true
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `nao-enviada` dos dados de exemplo (04-assistente-ia.json): Mensagem não enviada"
@@ -633,12 +644,23 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=sem-conexao",
     "tamanhos": [
      "compact",
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "esperar": "Em nome de Guilherme"
+     },
+     {
+      "offline": true
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Aba Assistente, com a conversa gravada `sem-conexao` dos dados de exemplo (04-assistente-ia.json): Sem conexão"
@@ -660,7 +682,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=limite",
     "tamanhos": [
      "compact",
      "medium",
@@ -687,7 +709,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=pausado",
     "tamanhos": [
      "compact",
      "medium",
@@ -714,7 +736,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=pausado-sem-data",
     "tamanhos": [
      "compact",
      "medium",
@@ -741,7 +763,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=muitos-pedidos",
     "tamanhos": [
      "compact",
      "medium",
@@ -768,7 +790,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=indisponivel",
     "tamanhos": [
      "compact",
      "medium",
@@ -795,7 +817,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=longa",
     "tamanhos": [
      "compact",
      "medium",
@@ -1531,7 +1553,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant",
+    "rota": "assistant?state=retomada",
     "tamanhos": [
      "compact",
      "medium",
@@ -2694,6 +2716,14 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "clicar": "Apagar conversa"
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Assistente → Conversas, estado \"apagar\" do protótipo: Apagar uma conversa"
@@ -2721,6 +2751,17 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "clicar": "Apagar conversa"
+     },
+     {
+      "clicar": "Apagar"
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Assistente → Conversas, estado \"apagada\" do protótipo: Conversa apagada"
@@ -2748,6 +2789,14 @@
      "medium",
      "expanded",
      "large"
+    ],
+    "passos": [
+     {
+      "clicar": "Apagar todas as conversas"
+     },
+     {
+      "pausa": 300
+     }
     ]
    },
    "como_chegar": "Assistente → Conversas, estado \"apagar-tudo\" do protótipo: Apagar todas as conversas"
@@ -2769,7 +2818,7 @@
     "ios"
    ],
    "web": {
-    "rota": "assistant/conversations",
+    "rota": "assistant/conversations?state=vazia",
     "tamanhos": [
      "compact",
      "medium",
