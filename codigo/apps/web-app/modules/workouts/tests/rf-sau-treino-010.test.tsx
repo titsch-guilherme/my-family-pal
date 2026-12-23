@@ -184,6 +184,32 @@ describe('RF-SAU-TREINO-010', () => {
     expect(active(fake)!.cycle).toEqual([{ workoutId: mine[0]!.workoutId }]);
   });
 
+  it('[RF-SAU-TREINO-010] C09 depois de o plano falhar, o que muda no treino é salvo no mesmo treino', async () => {
+    // Review of PR 432: the second save kept the first version, and passing by the library made a second workout.
+    const fake = await renderWorkouts('/workouts', { variant: 'vazio', protoStates: false });
+    const d = await openCreate();
+    fireEvent.change(d.getByRole('textbox', { name: 'Nome' }), { target: { value: 'ABC' } });
+    fireEvent.click(d.getByRole('button', { name: 'Salvar' }));
+    const setPlan = fake.library.setWorkoutPlan.bind(fake.library);
+    let fails = 1;
+    fake.library.setWorkoutPlan = async (...a) => {
+      if (fails-- > 0) throw Object.assign(new Error('unavailable'), { status: 503 });
+      return setPlan(...a);
+    };
+    await makeFirst();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+    fireEvent.change(screen.getByRole('textbox', { name: 'Nome do treino' }), { target: { value: 'Peito' } });
+    fireEvent.click(screen.getByRole('link', { name: 'Adicionar exercício' }));
+    fireEvent.change(await screen.findByRole('searchbox', { name: 'Buscar exercício' }), { target: { value: 'supino reto com barra' } });
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Escolher Supino reto com barra' }));
+    fireEvent.click(await button(/^Adicionar 1/));
+    fireEvent.click(await button('Salvar'));
+    await waitFor(() => expect(active(fake)).toMatchObject({ name: 'ABC', model: 'cycle' }));
+    const mine = [...fake.state.library.workouts.values()].filter((w) => w.memberId === 'm-guilherme');
+    expect(mine.map((w) => [w.name, w.exercises.length])).toEqual([['Peito', 2]]);
+    expect(active(fake)!.cycle).toEqual([{ workoutId: mine[0]!.workoutId }]);
+  });
+
   it('[RF-SAU-TREINO-010] C09 sem nenhum treino, o plano semanal começa no dia escolhido', async () => {
     const fake = await renderWorkouts('/workouts', { variant: 'vazio', protoStates: false });
     const d = await openCreate();

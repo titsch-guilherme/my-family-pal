@@ -16063,10 +16063,17 @@
       "pt-BR": "Por estrutura",
       "destinos": [
         "android:workouts",
-        "ios:workouts",
-        "web:workouts"
+        "ios:workouts"
       ],
       "nota": "Modelo de plano por ciclo de treinos e folgas (RF-SAU-TREINO-010)."
+    },
+    "workouts.workoutPlanByStructure": {
+      "en-US": "By structure",
+      "pt-BR": "Por estrutura",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "Web, TRE-08 e TRE-09: o termo \"rotation\" não é usado (RN-SAU-TREINO-010)."
     },
     "workouts.planByWeekday": {
       "en-US": "Weekly",

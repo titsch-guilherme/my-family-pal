@@ -15,7 +15,7 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-r
 import type { PlanOverview } from '../../../application/library-use-cases.ts';
 import { useLibraryUseCases, useProtoState, useProtoTyped, useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
 import { cycleAfterLog, type QuickLog } from '../../../domain/quick-log.ts';
-import { blocksOf, cycleCount, editedMinutes, estimateMinutes, makeSuperset, moveCyclePosition, moveExercise, moveExerciseBeside, newWorkoutExercise, nextInWeek, removeExercise, supersetRestSeconds, swapExercise, undoSuperset, weekOf, WEEKDAYS, workoutMuscles } from '../../../domain/plan.ts';
+import { blocksOf, cycleCount, editedMinutes, estimateMinutes, makeSuperset, moveCyclePosition, moveExercise, moveExerciseBeside, newWorkoutExercise, nextInWeek, removeExercise, supersetRestSeconds, swapExercise, undoSuperset, weekOf, WEEKDAYS, workoutInput, workoutMuscles } from '../../../domain/plan.ts';
 import { MAX_CYCLE_DAYS, firstPlan, placementOf, placementParam } from '../../../domain/new-workout.ts';
 import { doneExerciseCount, type ActiveSession } from '../../../domain/session.ts';
 import type { ExerciseSummary, Household, Member, Plan, PlanDay, Weekday, Workout, WorkoutExercise } from '../../../domain/workouts.ts';
@@ -71,8 +71,8 @@ function planMeta(plan: Plan, view: PlanOverview, household: Household, member: 
     const rests = countText(c.rests, t.workouts.countRestsOne, t.workouts.countRests);
     const next = view.view.next;
     const nextRef = next && next.position != null ? t.workouts.nextRef(t.workouts.dayWithName(next.position + 1, next.workoutName)) : null;
-    if (builtBy) return dot(t.workouts.planByStructure, t.workouts.workoutsAndRests(workouts, rests), t.workouts.builtBy(builtBy.displayName), nextRef);
-    return dot(t.workouts.planByStructure, t.workouts.cycleSummary(c.days, workouts, rests), nextRef);
+    if (builtBy) return dot(t.workouts.workoutPlanByStructure, t.workouts.workoutsAndRests(workouts, rests), t.workouts.builtBy(builtBy.displayName), nextRef);
+    return dot(t.workouts.workoutPlanByStructure, t.workouts.cycleSummary(c.days, workouts, rests), nextRef);
   }
   const n = (plan.days ?? []).filter((d) => d.workoutId).length;
   return dot(t.workouts.planByWeekday, countText(n, t.workouts.countWorkoutsOne, t.workouts.countWorkouts), builtBy ? t.workouts.builtBy(builtBy.displayName) : null, weeklyNext ? t.workouts.nextRef(weeklyWhen(weeklyNext)) : null);
@@ -614,7 +614,7 @@ export function PlanPage() {
                 className={listItemClass(false, 'mfp-list-item--interactive')}
                 onClick={() => (plan.model === 'cycle' ? setOverlay({ kind: 'weekly' }) : (close(), void savePlan({ name: plan.name, model: 'cycle', cycle: weekOf(plan.days).map((d) => ({ workoutId: d.workoutId })) })))}
               >
-                <ListItemContent leading={<ListItemIcon><PlanIcon /></ListItemIcon>} title={plan.model === 'cycle' ? t.workouts.planByWeekday : t.workouts.planByStructure} />
+                <ListItemContent leading={<ListItemIcon><PlanIcon /></ListItemIcon>} title={plan.model === 'cycle' ? t.workouts.planByWeekday : t.workouts.workoutPlanByStructure} />
               </button>
             </li>
             <li>
@@ -1113,7 +1113,7 @@ function CreatePlanDialog(props: { readonly open: boolean; readonly onClose: () 
         <p className="mfp-field__label" aria-hidden="true" style={{ margin: '0 0 8px' }}>
           {t.workouts.workoutPlanModel}
         </p>
-        <SegmentedControl mode="radio" label={t.workouts.workoutPlanModel} value={model} onChange={setModel} items={[{ id: 'cycle', label: t.workouts.planByStructure }, { id: 'weekly', label: t.workouts.planByWeekday }]} />
+        <SegmentedControl mode="radio" label={t.workouts.workoutPlanModel} value={model} onChange={setModel} items={[{ id: 'cycle', label: t.workouts.workoutPlanByStructure }, { id: 'weekly', label: t.workouts.planByWeekday }]} />
         <p className="mfp-field__help" aria-live="polite" style={{ margin: '8px 0 0' }}>
           {model === 'cycle' ? t.workouts.modelCycleHelp : t.workouts.modelWeeklyHelp}
         </p>
@@ -1167,8 +1167,11 @@ function CopyFromFamilySheet(props: { readonly open: boolean; readonly household
  * library and comes back with only the ids in the address; without this, the sets and supersets already set were lost
  * (E2E journey 05 against dev, 2026-12-14). In memory only: it is a draft of this visit, and of one member: it is never
  * used for another member (or another account in the same tab), whose new workout starts clean.
+ *
+ * `createdId`: the workout was saved, but the plan being created with it was not. Saving again changes that workout,
+ * also after a visit to the library, instead of making a second one.
  */
-let newWorkoutDraft: { readonly memberId: string; readonly exercises: ReadonlyArray<WorkoutExercise> } | null = null;
+let newWorkoutDraft: { readonly memberId: string; readonly exercises: ReadonlyArray<WorkoutExercise>; readonly createdId?: string } | null = null;
 
 export function WorkoutEditPage() {
   // Loads in the unit of whoever uses the app; re-renders when it changes (RN-SAU-EXECUCAO-016).
@@ -1188,7 +1191,6 @@ export function WorkoutEditPage() {
   const place = params.get('place');
   // The plan being created with this workout as its first one.
   const newPlan = params.get('plan');
-  const createdId = useRef<string | null>(null);
   const [exercises, setExercises] = useState<WorkoutExercise[] | null>(null);
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [errors, setErrors] = useState<{ name?: boolean; exercises?: boolean }>({});
@@ -1220,7 +1222,9 @@ export function WorkoutEditPage() {
     }
   }, [workoutId, chosen.data, chosenIds.length, exercises, member]);
   useEffect(() => {
-    if (!workoutId && exercises !== null && member) newWorkoutDraft = { memberId: member.memberId, exercises };
+    if (workoutId || exercises === null || !member) return;
+    const createdId = newWorkoutDraft?.memberId === member.memberId ? newWorkoutDraft.createdId : undefined;
+    newWorkoutDraft = { memberId: member.memberId, exercises, ...(createdId ? { createdId } : {}) };
   }, [workoutId, exercises, member]);
   // Another member in the same editor (the address changed): his workout is built again from the address.
   const draftOf = useRef(member?.memberId);
@@ -1244,10 +1248,16 @@ export function WorkoutEditPage() {
       navigate(withParams(ROOT, { ...keep, workout: editing.data.workoutId }));
     } else {
       const placement = placementOf(place);
-      // Saving again after the plan failed does not create the workout twice.
-      createdId.current ??= (await create.mutateAsync([member.memberId, { name: name.trim(), exercises: list_.map((e) => ({ exerciseId: e.exerciseId, sets: e.sets, restSeconds: e.restSeconds, ...(e.supersetGroup != null ? { supersetGroup: e.supersetGroup } : {}) })) }, newPlan ? null : placementOf(place)])).workoutId;
-      const id = createdId.current;
+      const input = workoutInput({ ...base, name: name.trim() }, list_);
+      let id = newWorkoutDraft?.memberId === member.memberId ? newWorkoutDraft.createdId : undefined;
+      if (id) {
+        await save.mutateAsync([{ ...base, workoutId: id, name: name.trim() }, list_]);
+      } else {
+        id = (await create.mutateAsync([member.memberId, input, newPlan ? null : placement])).workoutId;
+        newWorkoutDraft = { memberId: member.memberId, exercises: list_, createdId: id };
+      }
       if (newPlan && placement) await createPlan.mutateAsync([member.memberId, firstPlan(newPlan, placement, id)]);
+      newWorkoutDraft = null;
       navigate(withParams(ROOT, { ...keep, workout: id }));
     }
   };
