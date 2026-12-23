@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-23T19:40:15",
+  "atualizado": "2026-12-23T20:48:34",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -5879,6 +5879,12 @@
         "em": "2026-12-19T22:57:22",
         "confirmado_por": "coordenador com a delegação do Guilherme (2026-12-20 02:07 UTC, 'Ok pode seguir assim'), decisão de 2026-12-20 03:54 UTC na revisão do PR 381, DEC-930"
       }
+    },
+    {
+      "rodada": "2026-12-23-r34",
+      "gerada_em": "2026-12-23T20:48:17",
+      "itens": 200,
+      "registrada_em": null
     }
   ],
   "auditorias": [

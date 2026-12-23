@@ -16,16 +16,16 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-23T19:40:16. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-23T20:48:34. Não edite à mão._
 
 ## Prontidão atual (2026-12-23)
 
-**51 de 56 RFs prontos para desenvolvimento (91.1%)**; 7 artefatos bloqueando.
+**51 de 56 RFs prontos para desenvolvimento (91.1%)**; 8 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 56 | 56 | 0 |
-| Pergunta em aberto | 29 | 6 | 0 |
+| Requisito | 56 | 55 | 0 |
+| Pergunta em aberto | 31 | 6 | 0 |
 | ADR | 12 | 12 | 0 |
 | Componente | 26 | 26 | 0 |
 | Tela | 7 | 7 | 0 |
@@ -33,13 +33,14 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-23T19:40:16. Não edite �
 
 Principais bloqueios:
 
-- Casos de teste de RF-SAU-TREINO-019 — incoerentes com os cenários (1 RF)
+- SAU-P-30 — Onde ficam os padrões de série do membro? O texto aprovado na r31 dizia "nas preferências  — a confirmar (1 RF)
+- SAU-P-31 — Onde o responsável muda os padrões do dependente? O texto aprovado dizia "nas Preferências — a confirmar (1 RF)
+- RF-SAU-TREINO-019 — Padrões de série do membro — alterado depois da aprovação (1 RF)
+- Casos de teste de RF-SAU-TREINO-019 — alterados depois da aprovação (1 RF)
 - RF-SAU-EXECUCAO-013: linha na matriz de rastreabilidade — ausente (1 RF)
 - RF-SAU-EXECUCAO-015: linha na matriz de rastreabilidade — ausente (1 RF)
 - RF-SAU-EXERCICIO-007: linha na matriz de rastreabilidade — ausente (1 RF)
 - RF-SAU-PROGRESSO-009: linha na matriz de rastreabilidade — ausente (1 RF)
-- RF-SAU-TREINO-019: linha na matriz de rastreabilidade — ausente (1 RF)
-- Telas da capacidade treinos (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
@@ -57,6 +58,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-23-r34](revisoes/2026-12-23-r34/) | 2026-12-23 | — | — | — | — | — |
 | [2026-12-19-r32](revisoes/2026-12-19-r32/) | 2026-12-19 | 2026-12-19 | Guilherme | 7 | 0 | 0 |
 | [2026-12-18-r27](revisoes/2026-12-18-r27/) | 2026-12-18 | 2026-12-18 | Guilherme | 4 | 0 | 0 |
 | [2026-12-17-r26](revisoes/2026-12-17-r26/) | 2026-12-17 | 2026-12-17 | Guilherme | 2 | 0 | 1 |
