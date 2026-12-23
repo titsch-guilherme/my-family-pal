@@ -3,7 +3,7 @@ id: DS-COMP-SNACKBAR
 status: aprovado
 deriva_de: [05-design/design-system/README, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, web-admin-app]
-atualizado: 2026-12-08
+atualizado: 2026-12-23
 aprovado_em: 2026-12-08
 ---
 
@@ -40,8 +40,10 @@ A Snackbar não usa cereja no fundo: a superfície inversa já se destaca; o err
 
 | Contexto | Posição |
 |---|---|
-| `compact` | Centrada, **acima da TabBar** (e do Fab/Composer, se houver), margens de 16 px. Host: `mfp-snackbar-host` |
-| `expanded`+ | **Canto inferior esquerdo** do conteúdo, depois da NavigationRail, a 24 px da borda |
+| Qualquer largura | **Centro da janela inteira** (conta a NavigationRail e a gaveta), margens de 16 px. Host: `mfp-snackbar-host` |
+| Tela com TabBar, seções ou Fab | A **84 px** da borda de baixo, também em `medium`+, onde não há TabBar |
+| Tela sem TabBar (tela interna, resumo, folha de compartilhar) | A **24 px** da borda de baixo. Host: + `mfp-snackbar-host--no-tabbar` |
+| Tela com ActionDock ou outra altura no protótipo | A altura do protótipo da tela, sempre acima do dock |
 | Teclado aberto | Acima do teclado |
 
 | Tipo | Duração |
@@ -50,6 +52,8 @@ A Snackbar não usa cereja no fundo: a superfície inversa já se destaca; o err
 | Com ação | 10 s |
 | Erro com "Tentar de novo" | Não fecha sozinha (tem fechar) |
 | Leitor de tela ou acessibilidade ativa | **Snackbar com ação nunca fecha sozinha**; respeite o tempo recomendado pelo sistema |
+
+O protótipo da tela decide entre 84 e 24 (`proto-snackbar` e `proto-snackbar--no-tabbar`; DEC-751).
 
 Uma por vez: a nova substitui a anterior. Não empilhe.
 
@@ -67,7 +71,7 @@ Uma por vez: a nova substitui a anterior. Não empilhe.
 
 ## Tokens usados
 
-`bg-inverse`, `text-inverse`, `action-inverse`, `shadow-raised`, `radius-md`, `size-control-md`, `size-touch-min`, `size-tabbar`, `size-nav-rail`, `space-3`, `space-4`, `space-6`.
+`bg-inverse`, `text-inverse`, `action-inverse`, `shadow-raised`, `radius-md`, `size-control-md`, `size-touch-min`, `size-tabbar`, `space-3`, `space-4`, `space-6`, `space-8`.
 
 ## Acessibilidade
 
