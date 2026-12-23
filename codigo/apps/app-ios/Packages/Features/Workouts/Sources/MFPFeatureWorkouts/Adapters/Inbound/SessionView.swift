@@ -382,7 +382,6 @@ public struct SessionView: View {
     }
 
     @ViewBuilder private func bottom(_ s: WorkoutSession, regular: Bool) -> some View {
-        let resting = s.rest.map { $0.remaining(at: model.now) > 0 } ?? false
         VStack(spacing: 0) {
             if let r = s.rest, let e = s.current, let i = e.currentSetIndex {
                 let target = setTarget(e.sets[i].value, e)
