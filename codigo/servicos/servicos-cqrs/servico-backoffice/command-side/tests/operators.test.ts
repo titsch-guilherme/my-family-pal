@@ -38,7 +38,8 @@ describe('managing operators (RF-BKO-ACESSO-006)', () => {
     const before = api.trail.records.filter((r) => r.operatorId === 'bia').length;
     expect((await api.confirm('rafa', 'AdminDeactivateOperator', { operatorId: 'bia', reason: REASON })).json().result).toEqual({ revokedClients: 0 });
     expect(api.operators.signedOut).toEqual(['bia']);
-    expect((await api.query('bia', 'AdminGetMyOperator')).statusCode).toBe(401);
+    const refused = await api.query('bia', 'AdminGetMyOperator');
+    expect([refused.statusCode, refused.json().code]).toEqual([403, 'operator_inactive']);
     expect(api.trail.records.filter((r) => r.operatorId === 'bia').length).toBeGreaterThan(before);
   });
 
@@ -120,9 +121,10 @@ describe('session (RF-BKO-ACESSO-003, -005, -007)', () => {
   it('refuses no token, an id token, an unknown client and someone who is not an operator', async () => {
     const api = await makeApi();
     expect((await api.queries.inject({ method: 'GET', url: '/api/backoffice/v1/queries/AdminGetMyOperator' })).statusCode).toBe(401);
-    for (const claims of [{ token_use: 'id' }, { client_id: 'web-app' }, { client_id: 'constructor' }, { sub: 'marina' }, { auth_time: 'x' }]) {
+    for (const claims of [{ token_use: 'id' }, { client_id: 'web-app' }, { client_id: 'constructor' }, { auth_time: 'x' }]) {
       expect((await api.query('bia', 'AdminGetMyOperator', { claims })).statusCode, JSON.stringify(claims)).toBe(401);
     }
+    expect((await api.query('bia', 'AdminGetMyOperator', { claims: { sub: 'marina' } })).statusCode).toBe(403);
   });
 
   it('RF-BKO-ACESSO-003 C04 signs the operator out of every device and client', async () => {
@@ -200,7 +202,8 @@ describe('recovering access (RF-BKO-ACESSO-008)', () => {
     const answer = await api.confirm('rafa', 'AdminResetOperatorFactors', { operatorId: 'bia', reason: REASON });
     expect(answer.json().result).toEqual({ inviteExpiresAt: new Date(START.getTime() + 72 * HOUR).toISOString() });
     expect(await api.operator('bia')).toMatchObject({ status: 'invited', totp: false, roles: ['support'] });
-    expect((await api.query('bia', 'AdminGetMyOperator')).statusCode).toBe(401);
+    const refused = await api.query('bia', 'AdminGetMyOperator');
+    expect([refused.statusCode, refused.json().code]).toEqual([403, 'operator_inactive']);
   });
 
   it('does not bring back a deactivated operator', async () => {
