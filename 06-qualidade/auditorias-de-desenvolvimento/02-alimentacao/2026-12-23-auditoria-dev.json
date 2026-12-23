@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
   "titulo": "02-alimentacao",
-  "gerado_em": "2026-12-23T14:29:47",
-  "sha": "e558488e9",
+  "gerado_em": "2026-12-23T14:34:07",
+  "sha": "91587cff9",
   "rfs": [
     {
       "id": "RF-ALI-ALIMENTO-001",
@@ -76332,8 +76332,8 @@
       "descricao": "Busca com recentes e consumo do dia",
       "roteiro": "adicionar-alimento-busca",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:24",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:29",
       "origem": "playwright"
     },
     {
@@ -76360,8 +76360,8 @@
       "descricao": "Busca com recentes e consumo do dia",
       "roteiro": "adicionar-alimento-busca",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:43:29",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:29:59",
       "origem": "playwright"
     },
     {
@@ -76388,8 +76388,8 @@
       "descricao": "Busca com recentes e consumo do dia",
       "roteiro": "adicionar-alimento-busca",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:29",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:34",
       "origem": "playwright"
     },
     {
@@ -76416,8 +76416,8 @@
       "descricao": "Busca com recentes e consumo do dia",
       "roteiro": "adicionar-alimento-busca",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:43:33",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:04",
       "origem": "playwright"
     },
     {
@@ -76444,8 +76444,8 @@
       "descricao": "Busca com recentes e consumo do dia",
       "roteiro": "adicionar-alimento-busca",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:31",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:36",
       "origem": "playwright"
     },
     {
@@ -76472,8 +76472,8 @@
       "descricao": "Busca com recentes e consumo do dia",
       "roteiro": "adicionar-alimento-busca",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:43:36",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:06",
       "origem": "playwright"
     },
     {
@@ -76500,8 +76500,8 @@
       "descricao": "Busca com recentes e consumo do dia",
       "roteiro": "adicionar-alimento-busca",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:27",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:31",
       "origem": "playwright"
     },
     {
@@ -76528,8 +76528,8 @@
       "descricao": "Busca com recentes e consumo do dia",
       "roteiro": "adicionar-alimento-busca",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:43:31",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:01",
       "origem": "playwright"
     },
     {
@@ -77666,8 +77666,8 @@
       "descricao": "Resultados: família e catálogo base, com selo verificado",
       "roteiro": "adicionar-alimento-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:35",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:40",
       "origem": "playwright"
     },
     {
@@ -77691,8 +77691,8 @@
       "descricao": "Resultados: família e catálogo base, com selo verificado",
       "roteiro": "adicionar-alimento-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:43:39",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:10",
       "origem": "playwright"
     },
     {
@@ -77716,8 +77716,8 @@
       "descricao": "Resultados: família e catálogo base, com selo verificado",
       "roteiro": "adicionar-alimento-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:42",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:48",
       "origem": "playwright"
     },
     {
@@ -77741,8 +77741,8 @@
       "descricao": "Resultados: família e catálogo base, com selo verificado",
       "roteiro": "adicionar-alimento-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:43:47",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:18",
       "origem": "playwright"
     },
     {
@@ -77766,8 +77766,8 @@
       "descricao": "Resultados: família e catálogo base, com selo verificado",
       "roteiro": "adicionar-alimento-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:46",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:52",
       "origem": "playwright"
     },
     {
@@ -77791,8 +77791,8 @@
       "descricao": "Resultados: família e catálogo base, com selo verificado",
       "roteiro": "adicionar-alimento-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:43:50",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:21",
       "origem": "playwright"
     },
     {
@@ -77816,8 +77816,8 @@
       "descricao": "Resultados: família e catálogo base, com selo verificado",
       "roteiro": "adicionar-alimento-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:38",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:44",
       "origem": "playwright"
     },
     {
@@ -77841,8 +77841,8 @@
       "descricao": "Resultados: família e catálogo base, com selo verificado",
       "roteiro": "adicionar-alimento-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:43:43",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:14",
       "origem": "playwright"
     },
     {
@@ -77863,8 +77863,8 @@
       "descricao": "Nada encontrado: cadastrar",
       "roteiro": "adicionar-alimento-sem-resultado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:49",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:55",
       "origem": "playwright"
     },
     {
@@ -77885,8 +77885,8 @@
       "descricao": "Nada encontrado: cadastrar",
       "roteiro": "adicionar-alimento-sem-resultado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:43:54",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:25",
       "origem": "playwright"
     },
     {
@@ -77907,8 +77907,8 @@
       "descricao": "Nada encontrado: cadastrar",
       "roteiro": "adicionar-alimento-sem-resultado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:57",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:03",
       "origem": "playwright"
     },
     {
@@ -77929,8 +77929,8 @@
       "descricao": "Nada encontrado: cadastrar",
       "roteiro": "adicionar-alimento-sem-resultado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:01",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:33",
       "origem": "playwright"
     },
     {
@@ -77951,8 +77951,8 @@
       "descricao": "Nada encontrado: cadastrar",
       "roteiro": "adicionar-alimento-sem-resultado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:45:00",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:06",
       "origem": "playwright"
     },
     {
@@ -77973,8 +77973,8 @@
       "descricao": "Nada encontrado: cadastrar",
       "roteiro": "adicionar-alimento-sem-resultado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:05",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:37",
       "origem": "playwright"
     },
     {
@@ -77995,8 +77995,8 @@
       "descricao": "Nada encontrado: cadastrar",
       "roteiro": "adicionar-alimento-sem-resultado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:53",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:59",
       "origem": "playwright"
     },
     {
@@ -78017,8 +78017,8 @@
       "descricao": "Nada encontrado: cadastrar",
       "roteiro": "adicionar-alimento-sem-resultado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:43:58",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:29",
       "origem": "playwright"
     },
     {
@@ -78978,8 +78978,8 @@
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:45:02",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:08",
       "origem": "playwright"
     },
     {
@@ -79003,8 +79003,8 @@
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:07",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:39",
       "origem": "playwright"
     },
     {
@@ -79028,8 +79028,8 @@
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:45:07",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:14",
       "origem": "playwright"
     },
     {
@@ -79053,8 +79053,8 @@
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:11",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:44",
       "origem": "playwright"
     },
     {
@@ -79078,8 +79078,8 @@
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:45:09",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:17",
       "origem": "playwright"
     },
     {
@@ -79103,8 +79103,8 @@
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:13",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:46",
       "origem": "playwright"
     },
     {
@@ -79128,8 +79128,8 @@
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:45:04",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:11",
       "origem": "playwright"
     },
     {
@@ -79153,8 +79153,8 @@
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:09",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:41",
       "origem": "playwright"
     },
     {
@@ -79256,8 +79256,8 @@
       "descricao": "Sem alimentos da família",
       "roteiro": "alimentos-vazio-familia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:45:11",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:19",
       "origem": "playwright"
     },
     {
@@ -79275,8 +79275,8 @@
       "descricao": "Sem alimentos da família",
       "roteiro": "alimentos-vazio-familia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:16",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:48",
       "origem": "playwright"
     },
     {
@@ -79294,8 +79294,8 @@
       "descricao": "Sem alimentos da família",
       "roteiro": "alimentos-vazio-familia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:45:15",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:24",
       "origem": "playwright"
     },
     {
@@ -79313,8 +79313,8 @@
       "descricao": "Sem alimentos da família",
       "roteiro": "alimentos-vazio-familia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:20",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:58",
       "origem": "playwright"
     },
     {
@@ -79332,8 +79332,8 @@
       "descricao": "Sem alimentos da família",
       "roteiro": "alimentos-vazio-familia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:45:17",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:27",
       "origem": "playwright"
     },
     {
@@ -79351,8 +79351,8 @@
       "descricao": "Sem alimentos da família",
       "roteiro": "alimentos-vazio-familia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:22",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:03",
       "origem": "playwright"
     },
     {
@@ -79370,8 +79370,8 @@
       "descricao": "Sem alimentos da família",
       "roteiro": "alimentos-vazio-familia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:45:13",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:22",
       "origem": "playwright"
     },
     {
@@ -79389,8 +79389,8 @@
       "descricao": "Sem alimentos da família",
       "roteiro": "alimentos-vazio-familia",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "fa2909682",
-      "capturado_em": "2026-12-23T13:44:18",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:30:52",
       "origem": "playwright"
     },
     {
@@ -80384,8 +80384,8 @@
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:37:39",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:29",
       "origem": "playwright"
     },
     {
@@ -80411,8 +80411,8 @@
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:36:27",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:07",
       "origem": "playwright"
     },
     {
@@ -80438,8 +80438,8 @@
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:37:44",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:34",
       "origem": "playwright"
     },
     {
@@ -80465,8 +80465,8 @@
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:36:31",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:12",
       "origem": "playwright"
     },
     {
@@ -80492,8 +80492,8 @@
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:37:46",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:37",
       "origem": "playwright"
     },
     {
@@ -80519,8 +80519,8 @@
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:36:33",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:15",
       "origem": "playwright"
     },
     {
@@ -80546,8 +80546,8 @@
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:37:42",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:32",
       "origem": "playwright"
     },
     {
@@ -80573,8 +80573,8 @@
       "descricao": "Semana aprovada com a cobertura das metas",
       "roteiro": "cardapio-semana",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:36:29",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:10",
       "origem": "playwright"
     },
     {
@@ -80680,8 +80680,8 @@
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:37:48",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:39",
       "origem": "playwright"
     },
     {
@@ -80703,8 +80703,8 @@
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:36:35",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:18",
       "origem": "playwright"
     },
     {
@@ -80726,8 +80726,8 @@
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:37:52",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:43",
       "origem": "playwright"
     },
     {
@@ -80749,8 +80749,8 @@
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:36:40",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:23",
       "origem": "playwright"
     },
     {
@@ -80772,8 +80772,8 @@
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:37:54",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:46",
       "origem": "playwright"
     },
     {
@@ -80795,8 +80795,8 @@
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:36:42",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:25",
       "origem": "playwright"
     },
     {
@@ -80818,8 +80818,8 @@
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:37:50",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:32:41",
       "origem": "playwright"
     },
     {
@@ -80841,8 +80841,8 @@
       "descricao": "Semana sem cardápio",
       "roteiro": "cardapio-vazio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 26812)",
-      "sha": "76c443bbd",
-      "capturado_em": "2026-12-23T13:36:38",
+      "sha": "e558488e9",
+      "capturado_em": "2026-12-23T14:31:20",
       "origem": "playwright"
     },
     {
@@ -84935,7 +84935,7 @@
     "modulo": "02-alimentacao",
     "limiar": 0.95,
     "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-    "atualizado": "2026-12-23T18:46:06",
+    "atualizado": "2026-12-23T19:33:54",
     "comparacoes": [
       {
         "arquivo": "and-adicionar-alimento-aviso-compact-escuro-nativo.png",
@@ -125404,8 +125404,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:19"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:32:48"
       },
       {
         "arquivo": "web-adicionar-alimento-busca-compact.png",
@@ -125427,8 +125427,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:20"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:32:49"
       },
       {
         "arquivo": "web-adicionar-alimento-busca-expanded-escuro.png",
@@ -125450,8 +125450,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:22"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:32:50"
       },
       {
         "arquivo": "web-adicionar-alimento-busca-expanded.png",
@@ -125473,8 +125473,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:23"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:32:52"
       },
       {
         "arquivo": "web-adicionar-alimento-busca-large-escuro.png",
@@ -125496,8 +125496,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:24"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:32:53"
       },
       {
         "arquivo": "web-adicionar-alimento-busca-large.png",
@@ -125519,8 +125519,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:25"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:32:54"
       },
       {
         "arquivo": "web-adicionar-alimento-busca-medium-escuro.png",
@@ -125542,8 +125542,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:26"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:32:55"
       },
       {
         "arquivo": "web-adicionar-alimento-busca-medium.png",
@@ -125565,8 +125565,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:28"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:32:56"
       },
       {
         "arquivo": "web-adicionar-alimento-cadastrar-compact.png",
@@ -126692,8 +126692,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:29"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:32:58"
       },
       {
         "arquivo": "web-adicionar-alimento-resultados-compact.png",
@@ -126715,8 +126715,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:30"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:32:59"
       },
       {
         "arquivo": "web-adicionar-alimento-resultados-expanded-escuro.png",
@@ -126738,8 +126738,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:31"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:00"
       },
       {
         "arquivo": "web-adicionar-alimento-resultados-expanded.png",
@@ -126761,8 +126761,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:32"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:01"
       },
       {
         "arquivo": "web-adicionar-alimento-resultados-large-escuro.png",
@@ -126784,8 +126784,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:33"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:02"
       },
       {
         "arquivo": "web-adicionar-alimento-resultados-large.png",
@@ -126807,8 +126807,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:35"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:04"
       },
       {
         "arquivo": "web-adicionar-alimento-resultados-medium-escuro.png",
@@ -126830,8 +126830,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:36"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:05"
       },
       {
         "arquivo": "web-adicionar-alimento-resultados-medium.png",
@@ -126853,8 +126853,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:37"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:06"
       },
       {
         "arquivo": "web-adicionar-alimento-sem-resultado-compact-escuro.png",
@@ -126876,8 +126876,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:38"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:07"
       },
       {
         "arquivo": "web-adicionar-alimento-sem-resultado-compact.png",
@@ -126899,8 +126899,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:39"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:09"
       },
       {
         "arquivo": "web-adicionar-alimento-sem-resultado-expanded-escuro.png",
@@ -126922,8 +126922,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:41"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:10"
       },
       {
         "arquivo": "web-adicionar-alimento-sem-resultado-expanded.png",
@@ -126945,8 +126945,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:42"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:11"
       },
       {
         "arquivo": "web-adicionar-alimento-sem-resultado-large-escuro.png",
@@ -126968,8 +126968,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:43"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:12"
       },
       {
         "arquivo": "web-adicionar-alimento-sem-resultado-large.png",
@@ -126991,8 +126991,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:44"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:13"
       },
       {
         "arquivo": "web-adicionar-alimento-sem-resultado-medium-escuro.png",
@@ -127014,8 +127014,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:45"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:15"
       },
       {
         "arquivo": "web-adicionar-alimento-sem-resultado-medium.png",
@@ -127037,8 +127037,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:47"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:16"
       },
       {
         "arquivo": "web-alimentos-acoes-compact.png",
@@ -128071,8 +128071,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:48"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:17"
       },
       {
         "arquivo": "web-alimentos-lista-compact.png",
@@ -128094,8 +128094,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:49"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:18"
       },
       {
         "arquivo": "web-alimentos-lista-expanded-escuro.png",
@@ -128117,8 +128117,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:50"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:19"
       },
       {
         "arquivo": "web-alimentos-lista-expanded.png",
@@ -128140,8 +128140,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:51"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:21"
       },
       {
         "arquivo": "web-alimentos-lista-large-escuro.png",
@@ -128163,8 +128163,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:53"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:22"
       },
       {
         "arquivo": "web-alimentos-lista-large.png",
@@ -128186,8 +128186,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:54"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:23"
       },
       {
         "arquivo": "web-alimentos-lista-medium-escuro.png",
@@ -128209,8 +128209,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:55"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:24"
       },
       {
         "arquivo": "web-alimentos-lista-medium.png",
@@ -128232,8 +128232,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:56"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:25"
       },
       {
         "arquivo": "web-alimentos-medidas-compact.png",
@@ -128347,8 +128347,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:57"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:27"
       },
       {
         "arquivo": "web-alimentos-vazio-familia-compact.png",
@@ -128370,8 +128370,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:45:59"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:28"
       },
       {
         "arquivo": "web-alimentos-vazio-familia-expanded-escuro.png",
@@ -128393,8 +128393,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:46:00"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:29"
       },
       {
         "arquivo": "web-alimentos-vazio-familia-expanded.png",
@@ -128416,8 +128416,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:46:01"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:30"
       },
       {
         "arquivo": "web-alimentos-vazio-familia-large-escuro.png",
@@ -128439,8 +128439,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:46:02"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:31"
       },
       {
         "arquivo": "web-alimentos-vazio-familia-large.png",
@@ -128462,8 +128462,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:46:03"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:32"
       },
       {
         "arquivo": "web-alimentos-vazio-familia-medium-escuro.png",
@@ -128485,8 +128485,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:46:05"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:34"
       },
       {
         "arquivo": "web-alimentos-vazio-familia-medium.png",
@@ -128508,8 +128508,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "fa2909682",
-        "comparado_em": "2026-12-23T18:46:06"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:35"
       },
       {
         "arquivo": "web-cardapio-aprovado-compact.png",
@@ -129631,8 +129631,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:38:52"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:36"
       },
       {
         "arquivo": "web-cardapio-semana-compact.png",
@@ -129654,8 +129654,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:38:53"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:37"
       },
       {
         "arquivo": "web-cardapio-semana-expanded-escuro.png",
@@ -129677,8 +129677,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:38:54"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:38"
       },
       {
         "arquivo": "web-cardapio-semana-expanded.png",
@@ -129700,8 +129700,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:38:55"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:40"
       },
       {
         "arquivo": "web-cardapio-semana-large-escuro.png",
@@ -129723,8 +129723,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:38:57"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:41"
       },
       {
         "arquivo": "web-cardapio-semana-large.png",
@@ -129746,8 +129746,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:38:58"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:42"
       },
       {
         "arquivo": "web-cardapio-semana-medium-escuro.png",
@@ -129769,8 +129769,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:38:59"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:43"
       },
       {
         "arquivo": "web-cardapio-semana-medium.png",
@@ -129792,8 +129792,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:39:00"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:44"
       },
       {
         "arquivo": "web-cardapio-semana-passada-compact.png",
@@ -129907,8 +129907,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:39:01"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:45"
       },
       {
         "arquivo": "web-cardapio-vazio-compact.png",
@@ -129930,8 +129930,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:39:02"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:47"
       },
       {
         "arquivo": "web-cardapio-vazio-expanded-escuro.png",
@@ -129953,8 +129953,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:39:04"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:48"
       },
       {
         "arquivo": "web-cardapio-vazio-expanded.png",
@@ -129976,8 +129976,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:39:05"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:49"
       },
       {
         "arquivo": "web-cardapio-vazio-large-escuro.png",
@@ -129999,8 +129999,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:39:06"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:50"
       },
       {
         "arquivo": "web-cardapio-vazio-large.png",
@@ -130022,8 +130022,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:39:07"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:51"
       },
       {
         "arquivo": "web-cardapio-vazio-medium-escuro.png",
@@ -130045,8 +130045,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:39:08"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:53"
       },
       {
         "arquivo": "web-cardapio-vazio-medium.png",
@@ -130068,8 +130068,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "76c443bbd",
-        "comparado_em": "2026-12-23T18:39:10"
+        "sha": "e558488e9",
+        "comparado_em": "2026-12-23T19:33:54"
       },
       {
         "arquivo": "web-diario-acima-compact.png",
@@ -134338,7 +134338,7 @@
       "id": "02/catalogo-de-alimentos",
       "completos": 0,
       "total": 19,
-      "faltam": 1508
+      "faltam": 1499
     },
     {
       "id": "02/catalogo-de-receitas",
@@ -134362,13 +134362,13 @@
       "id": "02/diario-alimentar",
       "completos": 0,
       "total": 17,
-      "faltam": 1560
+      "faltam": 1556
     },
     {
       "id": "02/cardapio-semanal",
       "completos": 0,
       "total": 13,
-      "faltam": 332
+      "faltam": 326
     }
   ]
 }
