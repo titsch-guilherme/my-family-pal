@@ -2,6 +2,7 @@
 // weekday) with the next workout, the day's exercises with their targets and supersets, the exercise actions (sets,
 // swap, superset, move, remove), copies to another member, the session in progress and the empty state; and the
 // workout form (RF-SAU-TREINO-003, -004) at /workouts/new and /workouts/:workoutId/edit.
+// Logging a workout as done without the guided session (RF-SAU-TREINO-007) opens LogDoneSheet.
 // Taking a workout out of the plan (RF-SAU-TREINO-017), archiving the plan and the state without a plan
 // (RF-SAU-TREINO-018) are here; the plans screen is PlansPage.
 
@@ -13,27 +14,32 @@ import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } 
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import type { PlanOverview } from '../../../application/library-use-cases.ts';
 import { useLibraryUseCases, useProtoState, useProtoTyped, useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
+import { cycleAfterLog, type QuickLog } from '../../../domain/quick-log.ts';
 import { blocksOf, cycleCount, editedMinutes, estimateMinutes, makeSuperset, moveCyclePosition, moveExercise, moveExerciseBeside, newWorkoutExercise, nextInWeek, removeExercise, supersetRestSeconds, swapExercise, undoSuperset, weekOf, WEEKDAYS, workoutMuscles } from '../../../domain/plan.ts';
 import { doneExerciseCount, type ActiveSession } from '../../../domain/session.ts';
 import type { ExerciseSummary, Household, Member, Plan, PlanDay, Weekday, Workout, WorkoutExercise } from '../../../domain/workouts.ts';
-import { BodyMapIcon, ClockIcon, ExerciseArt, HandleIcon, LinkIcon, LoadState, MembersHeader, MoreIcon, PlanIcon, PlusIcon, SearchIcon, TrashIcon, EditIcon, CopyIcon, ArchiveIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
+import { BodyMapIcon, ClockIcon, ExerciseArt, HandleIcon, LinkIcon, LoadState, MembersHeader, MoreIcon, PlanIcon, PlusIcon, SearchIcon, TrashIcon, EditIcon, CopyIcon, ArchiveIcon, DoneIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { clock, dot, duration, lastDone, list, target, weekdayName, workoutGroups } from './library-format.ts';
 import { CopyDialog, ExerciseActionsSheet, MusclesSheet, SetsSheet, SupersetSheet, SwapSheet } from './plan-sheets.tsx';
 import { useLoadUnit } from './load-unit.ts';
+import { LogDoneSheet } from './LogDoneSheet.tsx';
 import { FreeWorkouts } from './PlansPage.tsx';
 import { t } from './texts.ts';
 
 const ROOT = routes.workouts.root();
-const DAY_STATES = ['dia', 'arrastar', 'acoes', 'series', 'trocar', 'removido', 'sessaoAberta', 'acoesTreino', 'tirarDoPlano'];
+const DAY_STATES = ['dia', 'arrastar', 'acoes', 'series', 'trocar', 'removido', 'sessaoAberta', 'acoesTreino', 'registrarFeito', 'tirarDoPlano'];
 /** The day the prototype's day states show: Dia 3, Pernas 1 (TreinosPlano r09). */
 const PROTO_DAY = 3;
 /** Prototype state `arrastar`: "Mesa flexora", the fourth exercise of the day, dragged above "Leg press 45°". */
 const PROTO_DRAG: Drag = { from: 3, beside: 1, side: 'before' };
 
+/** The time prototype state `registrarFeito` shows. */
+const PROTO_LOG_TIME = '08:14';
+
 type Overlay =
   | { readonly kind: 'actions' | 'sets' | 'swap' | 'superset'; readonly index: number }
   | { readonly kind: 'copy'; readonly scope: 'plan' | 'workout'; readonly id: string; readonly name: string }
-  | { readonly kind: 'planActions' | 'workoutActions' | 'conflict' | 'muscles' | 'createPlan' | 'weekly' | 'addToPlan' | 'deleteWorkout' | 'copyFrom' | 'removeFromPlan' | 'needsWorkout' | 'archive' }
+  | { readonly kind: 'planActions' | 'workoutActions' | 'conflict' | 'muscles' | 'createPlan' | 'weekly' | 'addToPlan' | 'deleteWorkout' | 'copyFrom' | 'removeFromPlan' | 'needsWorkout' | 'archive' | 'logDone' }
   | null;
 
 const countText = (n: number, one: (n: number) => string, many: (n: number) => string) => (n === 1 ? one(n) : many(n));
@@ -114,6 +120,7 @@ export function PlanPage() {
   const remove = useCommand(uc.deleteWorkout);
   const takeOut = useCommand(uc.removeFromPlan);
   const archive = useCommand(uc.archivePlan);
+  const logDone = useCommand(uc.logDone);
   const seeded = useRef(false);
 
   const data = overview.data;
@@ -184,6 +191,8 @@ export function PlanPage() {
     seeded.current = true;
     if (proto === 'acoes') setOverlay({ kind: 'actions', index: 1 });
     if (proto === 'acoesTreino') setOverlay({ kind: 'workoutActions' });
+    if (proto === 'registrarFeito') setOverlay({ kind: 'logDone' });
+    if (proto === 'registrado') snackbar({ text: t.workouts.loggedNext('Pernas 1', t.workouts.lastDoneToday, t.workouts.dayN(5)), duration: 0 });
     if (proto === 'tirarDoPlano') setOverlay({ kind: 'removeFromPlan' });
     if (proto === 'acoesPlano') setOverlay({ kind: 'planActions' });
     // TreinosPlano `semPlano`: the plan was just archived (fake adapters only).
@@ -230,6 +239,21 @@ export function PlanPage() {
     snackbar({ text: t.workouts.removedFromPlan(workout.name) });
     setParams(keep);
   };
+  // The guided session of this workout is open: it goes on from there, and there is no quick log (RF-SAU-TREINO-007 C06).
+  const ongoingHere = !!session && !!workout && session.workoutId === workout.workoutId;
+  const logWorkout = async (log: QuickLog) => {
+    if (!workout) return;
+    const after = cycleAfterLog(plan, nextPosition, workout.workoutId);
+    try {
+      await logDone.mutateAsync([log]);
+    } catch {
+      snackbar({ text: t.workouts.logDoneFailed, tone: 'error' });
+      return;
+    }
+    close();
+    const when = lastDone(log.performedAt, today) ?? '';
+    snackbar({ text: after ? t.workouts.loggedNext(workout.name, when, t.workouts.dayN(after.next + 1)) : t.workouts.logged(workout.name, when) });
+  };
   const archivePlan = async () => {
     if (!plan) return;
     close();
@@ -259,7 +283,15 @@ export function PlanPage() {
   };
 
   const dock =
-    overlay || empty || !data || (session && !proto) || proto === 'emAndamento' || !startWorkoutId ? undefined : (
+    ongoingHere && dayLike && !overlay && !proto ? (
+      <ActionDock aria-label={t.common.mainAction} role="group" withTabBar>
+        <div className="tp-dock">
+          <Link to={sessionHref()} className="mfp-button mfp-button--primary mfp-button--lg">
+            {t.workouts.continueWorkout}
+          </Link>
+        </div>
+      </ActionDock>
+    ) : overlay || empty || !data || (session && !proto) || proto === 'emAndamento' || !startWorkoutId ? undefined : (
       <ActionDock aria-label={t.common.mainAction} role="group" withTabBar>
         <div className="tp-dock">
           <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => start(startWorkoutId)}>
@@ -599,6 +631,13 @@ export function PlanPage() {
       <Sheet open={overlay?.kind === 'workoutActions'} title={workout?.name ?? ''} onClose={close} closeLabel={t.common.close}>
         {workout ? (
           <ul className="mfp-list tp-sheet-list">
+            {ongoingHere ? null : (
+              <li>
+                <button type="button" className={listItemClass(false, 'mfp-list-item--interactive')} onClick={() => setOverlay({ kind: 'logDone' })}>
+                  <ListItemContent leading={<ListItemIcon><DoneIcon /></ListItemIcon>} title={t.workouts.logDone} meta={t.workouts.logDoneMeta} />
+                </button>
+              </li>
+            )}
             <li>
               <Link to={withParams(`${ROOT}/${workout.workoutId}/edit`, keep)} className={listItemClass(false, 'mfp-list-item--interactive')}>
                 <ListItemContent leading={<ListItemIcon><EditIcon /></ListItemIcon>} title={t.workouts.editWorkout} />
@@ -606,7 +645,7 @@ export function PlanPage() {
             </li>
             <li>
               <button type="button" className={listItemClass(false, 'mfp-list-item--interactive')} onClick={() => setOverlay({ kind: 'copy', scope: 'workout', id: workout.workoutId, name: workout.name })}>
-                <ListItemContent title={t.workouts.copyTo} />
+                <ListItemContent leading={<ListItemIcon><CopyIcon /></ListItemIcon>} title={t.workouts.copyTo} />
               </button>
             </li>
             {inPlanAt ? (
@@ -624,6 +663,17 @@ export function PlanPage() {
           </ul>
         ) : null}
       </Sheet>
+      {overlay?.kind === 'logDone' && workout ? (
+        <LogDoneSheet
+          workout={workout}
+          plan={plan}
+          nextPosition={nextPosition}
+          time={proto === 'registrarFeito' ? PROTO_LOG_TIME : undefined}
+          saving={logDone.isPending}
+          onLog={(log) => void logWorkout(log)}
+          onClose={close}
+        />
+      ) : null}
       <Dialog
         open={overlay?.kind === 'deleteWorkout'}
         title={t.workouts.deleteTitle(workout?.name ?? '')}

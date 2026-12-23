@@ -3,7 +3,7 @@ id: REV-IA-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/04-assistente-ia/estado.json]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Correções mecânicas — 04-assistente-ia
@@ -29,3 +29,5 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-22 | Tela assistente-ia/ConexaoMcp | DIV-366 | DEC-948: os cenários novos não aparecem nessas telas | telas conferidas contra o RF-IA-MCP-002 da r11, sem mudar o desenho | `554e6741` → `554e6741` |
 | 2026-12-22 | Tela assistente-ia/HistoricoConversas | DIV-366 | DEC-948: os cenários novos não aparecem nessas telas | telas conferidas contra o RF-IA-MCP-002 da r11, sem mudar o desenho | `bc492838` → `bc492838` |
 | 2026-12-22 | Pergunta em aberto IA-P-35 | DIV-367 | DEC-054: a linha passou a registrar a decisão já aprovada na rodada | sugestão trocada pela decisão da r12 | `dad2fb88` → `cccd7015` |
+| 2026-12-23 | Artefato ART-DADOS-EXEMPLO | DIV-500 | DEC-1000: o administrador vê 4 sugestões (RN-IA-CONVERSA-007) | "Registrar meu peso" sai das sugestões iniciais do administrador | `aa1e453f` → `0e5f6a9e` |
+| 2026-12-23 | Tela assistente-ia/Assistente | DIV-500 | DEC-1000: o administrador vê 4 sugestões (RN-IA-CONVERSA-007) | "Registrar meu peso" sai das sugestões iniciais do administrador | `4eeb0ef7` → `4291e92c` |
