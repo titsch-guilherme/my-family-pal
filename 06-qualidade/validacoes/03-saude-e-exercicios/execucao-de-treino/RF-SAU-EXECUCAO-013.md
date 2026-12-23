@@ -61,34 +61,34 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Carga sugerida em libras | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao013Test.kt` | Local (JVM, Gradle) | E1 | passou |
+| C01 Carga sugerida em libras | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao013Test.kt` | Local (JVM, Gradle) | E6 | passou |
 | C01 Carga sugerida em libras | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C01 Carga sugerida em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Registrar em libras | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao013Test.kt` | Local (JVM, Gradle) | E1 | passou |
+| C01 Carga sugerida em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E5 | passou |
+| C02 Registrar em libras | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao013Test.kt` | Local (JVM, Gradle) | E6 | passou |
 | C02 Registrar em libras | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C02 Registrar em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E1 | passou |
-| C03 Botões de passo em libras | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao013Test.kt` | Local (JVM, Gradle) | E1 | passou |
+| C02 Registrar em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E5 | passou |
+| C03 Botões de passo em libras | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao013Test.kt` | Local (JVM, Gradle) | E6 | passou |
 | C03 Botões de passo em libras | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C03 Botões de passo em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E1 | passou |
-| C04 Alvo do treino em libras | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao013Test.kt` | Local (JVM, Gradle) | E1 | passou |
+| C03 Botões de passo em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E5 | passou |
+| C04 Alvo do treino em libras | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao013Test.kt` | Local (JVM, Gradle) | E6 | passou |
 | C04 Alvo do treino em libras | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C04 Alvo do treino em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E1 | passou |
-| C05 Volume e recordes em libras | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao013Test.kt` | Local (JVM, Gradle) | E1 | passou |
+| C04 Alvo do treino em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E5 | passou |
+| C05 Volume e recordes em libras | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExecucao013Test.kt` | Local (JVM, Gradle) | E6 | passou |
 | C05 Volume e recordes em libras | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C05 Volume e recordes em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E1 | passou |
-| C06 Treino de outro membro na unidade de quem vê | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao013ScreenTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C05 Volume e recordes em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E5 | passou |
+| C06 Treino de outro membro na unidade de quem vê | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao013ScreenTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C06 Treino de outro membro na unidade de quem vê | ios | mockado | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C06 Treino de outro membro na unidade de quem vê | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E1 | passou |
-| C01 Carga sugerida em libras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao013ScreenTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C02 Registrar em libras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao013ScreenTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C03 Botões de passo em libras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao013ScreenTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C04 Alvo do treino em libras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao013ScreenTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C05 Volume e recordes em libras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao013ScreenTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Carga sugerida em libras | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013-unidades.test.ts` | Local (Vitest) | E2 | passou |
-| C02 Registrar em libras | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013-unidades.test.ts` | Local (Vitest) | E2 | passou |
-| C03 Botões de passo em libras | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013-unidades.test.ts` | Local (Vitest) | E2 | passou |
-| C04 Alvo do treino em libras | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013-unidades.test.ts` | Local (Vitest) | E2 | passou |
-| C05 Volume e recordes em libras | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013-unidades.test.ts` | Local (Vitest) | E2 | passou |
+| C06 Treino de outro membro na unidade de quem vê | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013.test.tsx` | Local (Vitest) | E5 | passou |
+| C01 Carga sugerida em libras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao013ScreenTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C02 Registrar em libras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao013ScreenTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C03 Botões de passo em libras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao013ScreenTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C04 Alvo do treino em libras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao013ScreenTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C05 Volume e recordes em libras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao013ScreenTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C01 Carga sugerida em libras | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013-unidades.test.ts` | Local (Vitest) | E5 | passou |
+| C02 Registrar em libras | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013-unidades.test.ts` | Local (Vitest) | E5 | passou |
+| C03 Botões de passo em libras | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013-unidades.test.ts` | Local (Vitest) | E5 | passou |
+| C04 Alvo do treino em libras | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013-unidades.test.ts` | Local (Vitest) | E5 | passou |
+| C05 Volume e recordes em libras | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-013-unidades.test.ts` | Local (Vitest) | E5 | passou |
 | C04 Alvo do treino em libras | ios | mockado (casos de uso + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C01 Carga sugerida em libras | ios | mockado (SessionModel e SummaryModel + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C02 Registrar em libras | ios | mockado (SessionModel e SummaryModel + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao013Tests.swift` | Local (swift test, macOS) | E4 | passou |
@@ -105,6 +105,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-19 | `39aa33f38` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#375 |
 | E3 | 2026-12-20 | `4878eda03` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E4 | 2026-12-23 | `51b781613` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
+| E5 | 2026-12-23 | `1cd9593a3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#444 |
+| E6 | 2026-12-23 | `1cd9593a3` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#444 |
 
 ## 3. RNF verificados junto
 
