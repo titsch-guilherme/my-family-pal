@@ -200,3 +200,11 @@ Podem ser removidas, exceto a branch do visual, que fica no GitHub.
 9. E2E da seção 5.
 10. CAR-02 parte 2 (Open Food Facts).
 11. Arquivar a DEC-745.
+
+## 7. Andamento de 23/12
+
+- Android visual (`claude/visual-02-android-u09xzi`, 80e957103): ícones e linhas da lista de refeições como no protótipo, ação da refeição na altura do protótipo, 12 dp entre refeições, captura do Diário largo rolada ao topo sem fechar folhas. 713 de 1.598 capturas aprovadas.
+- PR 315: catálogo de textos recarimbado (DIV-337), roteiro classificado (DIV-338), rodada r21 do CAP-ALI-ALIMENTO aberta (espera o Guilherme).
+- PR 421 (DIV-186 no web): ver `retomada-2026-12-23.md`. DIV-384 (C04 do RF-ALI-ALIMENTO-001 no roteiro) e DEC-750 (exceção do E2E) usadas; próxima DEC livre da faixa: 751.
+- Jornadas web 06 e 07 atualizadas para o guia do cardápio, o Diário primeiro e a folha do "Comi o planejado"; passam contra dev.
+
