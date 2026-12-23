@@ -3,7 +3,7 @@ id: REV-IDF-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/01-identidade-e-familia/estado.json]
-atualizado: 2026-12-18
+atualizado: 2026-12-23
 ---
 
 # Correções mecânicas — 01-identidade-e-familia
@@ -24,3 +24,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-14 | Artefato ART-TEXTOS | DIV-152 | DEC-334: só destinos novos em chaves já aprovadas | — | `0952bf9d` → `e9017f9c` |
 | 2026-12-14 | Artefato ART-TEXTOS | DIV-152 | DEC-334: só destinos novos em chaves já aprovadas | menu.rangeSameMonth e menu.rangeTwoMonths ganham os destinos de receitas depois da aprovação da r26; textos iguais | `7aec572f` → `451a91a9` |
 | 2026-12-18 | Componente Sheet (CSS dos protótipos) | DIV-333 | DEC-003: vale o componente aprovado | A alça da folha não encolhe quando o conteúdo bate no teto de 90% (`flex-shrink: 0`); muda só a renderização dos protótipos com folha cheia, como Preferencias · unidadesGranular | — |
+| 2026-12-23 | Componente Snackbar | DIV-554 | DEC-1050: o aviso fica no centro da janela, na altura que cada protótipo pede | Posição do aviso na ficha e no mfp-snackbar-host alinhada aos protótipos | `40edabe7` → `4043294f` |
