@@ -2406,8 +2406,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:55:22",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:42",
       "origem": "roborazzi"
     },
     {
@@ -2427,8 +2427,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:55:23",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:42",
       "origem": "roborazzi"
     },
     {
@@ -2469,8 +2469,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:55:23",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:42",
       "origem": "roborazzi"
     },
     {
@@ -2490,8 +2490,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:55:23",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "roborazzi"
     },
     {
@@ -2511,8 +2511,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:55:23",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "roborazzi"
     },
     {
@@ -2532,8 +2532,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:55:23",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "roborazzi"
     },
     {
@@ -2844,8 +2844,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:55:25",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "roborazzi"
     },
     {
@@ -2870,8 +2870,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:55:25",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "roborazzi"
     },
     {
@@ -2921,8 +2921,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:55:25",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "roborazzi"
     },
     {
@@ -2947,8 +2947,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:55:26",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "roborazzi"
     },
     {
@@ -2973,8 +2973,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:55:26",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "roborazzi"
     },
     {
@@ -2999,8 +2999,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:55:26",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "roborazzi"
     },
     {
@@ -6979,8 +6979,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:45",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7000,8 +7000,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:45",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7291,8 +7291,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:46",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7317,8 +7317,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:46",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7368,8 +7368,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:46",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7394,8 +7394,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:46",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7420,8 +7420,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:47",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -7446,8 +7446,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "ba90bf0a2",
-      "capturado_em": "2026-12-20T01:59:47",
+      "sha": "9c833efb1",
+      "capturado_em": "2026-12-23T16:59:43",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -11784,5 +11784,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-23T21:48:36"
+  "atualizado": "2026-12-23T16:59:43"
 }

@@ -10,7 +10,7 @@ atualizado: 2026-12-23
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 56 de 65 RFs; a revalidar: 45.
+Registros: 56 de 65 RFs; a revalidar: 44.
 
 ### `autenticacao-email-senha`
 
@@ -39,7 +39,7 @@ Registros: 56 de 65 RFs; a revalidar: 45.
 | RF-IDF-AUTH-007 | Login cancelado ou com falha | automatizado ⚠ revalidar (2 artefato(s)) | 4/4 | E2 2026-12-12 `623c7d3` Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS: passou | [RF-IDF-AUTH-007.md](autenticacao-google/RF-IDF-AUTH-007.md) |
 | RF-IDF-AUTH-008 | Sair da conta | automatizado ⚠ revalidar (5 artefato(s)) | 6/6 | E3 2026-12-13 `94167b3` Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-AUTH-008.md](autenticacao-google/RF-IDF-AUTH-008.md) |
 | RF-IDF-AUTH-009 | Login no web-app | automatizado ⚠ revalidar (2 artefato(s)) | 3/3 | E3 2026-12-13 `279e414` Local macOS: Vitest (serviço command-side 94 e query-side 44; web-app family 121, account 17, shell 65, ui-web 49), Gradle JVM e Roborazzi (Android), swift test (iOS core 57, family 116, account 23) e snapshots (106); capturas do módulo refeitas no web, Android e iOS: passou | [RF-IDF-AUTH-009.md](autenticacao-google/RF-IDF-AUTH-009.md) |
-| RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | automatizado ⚠ revalidar (5 artefato(s)) | 19/19 | E5 2026-12-17 `1b6c0ce` Local macOS: swift test (iOS): passou | [RF-IDF-AUTH-010.md](autenticacao-google/RF-IDF-AUTH-010.md) |
+| RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | automatizado | 20/20 | E7 2026-12-23 `9c833ef` Local macOS: Gradle JVM e Roborazzi (Android), swift test e capturas no simulador iPhone 18 Pro Max (iOS): passou | [RF-IDF-AUTH-010.md](autenticacao-google/RF-IDF-AUTH-010.md) |
 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | automatizado ⚠ revalidar (1 artefato(s)) | 15/15 | E4 2026-12-13 `279e414` Local macOS: Vitest (serviço command-side 94 e query-side 44; web-app family 121, account 17, shell 65, ui-web 49), Gradle JVM e Roborazzi (Android), swift test (iOS core 57, family 116, account 23) e snapshots (106); capturas do módulo refeitas no web, Android e iOS: passou | [RF-IDF-AUTH-011.md](autenticacao-google/RF-IDF-AUTH-011.md) |
 
 ### `cadastro-de-membros`
