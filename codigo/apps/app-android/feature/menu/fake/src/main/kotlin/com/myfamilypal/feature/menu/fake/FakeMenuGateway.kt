@@ -151,6 +151,9 @@ class FakeMenuState(val persona: FakeMenuPersona = FakeMenuPersona.Adult) {
         else -> FAKE_MENU_RECIPES
     }
 
+    /** Foods the family marked for the menu, by id (RF-ALI-ALIMENTO-019); a meal of the menu can hold one. */
+    var foods: Map<String, RecipeInfo> = mapOf(FAKE_MENU_FOOD.recipeId to FAKE_MENU_FOOD)
+
     /** Adults with a macro target (the guide's first step). */
     var withTargets: Set<String> = if (persona == FakeMenuPersona.FirstMenu) setOf("guilherme") else setOf("guilherme", "marina")
 
@@ -292,6 +295,8 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
         RecipeInfo(r.recipeId, r.name, r.meals, r.allergens, r.notForDiets, r.allergenSources)
     }
 
+    override suspend fun getFood(familyId: String, foodId: String) = call { state.foods[foodId] ?: refuse("food-not-found") }
+
     override suspend fun getRestrictions(familyId: String, memberId: String) = call<MemberRestrictions?> { FAKE_MENU_RESTRICTIONS[memberId] }
 
     /** RN-ALI-CARDAPIO-014, as the service reads it (servico-alimentacao, menu-queries.ts). */
@@ -317,3 +322,6 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
         state.guideDismissed = state.guideDismissed + "guilherme"
     }
 }
+
+/** The family's "Pão de queijo da vó", marked for breakfast and snacks (as the foods fake). */
+val FAKE_MENU_FOOD = RecipeInfo("alimento-pao-de-queijo-da-vo", "Pão de queijo da vó", listOf(Meal.Breakfast, Meal.AfternoonSnack, Meal.LateSnack), listOf("milk", "egg"), listOf("vegan", "lactose-free"))

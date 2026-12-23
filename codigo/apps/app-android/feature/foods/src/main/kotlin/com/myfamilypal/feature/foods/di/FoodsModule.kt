@@ -3,6 +3,7 @@ package com.myfamilypal.feature.foods.di
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.feature.foods.adapters.inbound.FoodAllergensRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodMenuMealsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodDetailRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodFormRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodMeasuresRoute
@@ -52,6 +53,7 @@ object FoodsModule {
         scope.entry<MfpRoute.FoodEdit> { FoodFormRoute(it.foodId) }
         scope.entry<MfpRoute.FoodMeasures> { FoodMeasuresRoute(it.foodId) }
         scope.entry<MfpRoute.FoodAllergens> { FoodAllergensRoute(it.foodId) }
+        scope.entry<MfpRoute.FoodMenuMeals> { FoodMenuMealsRoute(it.foodId) }
         scope.entry<MfpRoute.Diary> { DiaryRoute(it.memberId, it.date) }
         scope.entry<MfpRoute.DiaryAdd> { AddFoodRoute(it.memberId, it.date, it.meal, it.recipeId) }
         scope.entry<MfpRoute.DiaryMeal> { MealDetailRoute(it.memberId, it.date, it.meal) }

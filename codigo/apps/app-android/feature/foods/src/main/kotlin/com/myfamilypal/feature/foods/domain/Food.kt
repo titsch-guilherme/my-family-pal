@@ -58,7 +58,12 @@ data class FoodDetail(
     val barcode: String? = null,
     val createdBy: String? = null,
     val createdAt: String? = null,
+    /** Meals where the generated menu may use the food, marked by the family (RF-ALI-ALIMENTO-019); empty: not used. */
+    val menuMeals: List<Meal> = emptyList(),
 ) {
+    /** The groups of the screen that [menuMeals] touches (RN-ALI-ALIMENTO-021). */
+    val menuGroups: Set<MenuMealGroup> get() = MenuMealGroup.of(menuMeals)
+
     /** The default measure (QRY-GetFood); older answers without it fall back to the first measure. */
     val defaultMeasure: Measure? get() = defaultMeasureId?.let { id -> measures.firstOrNull { it.measureId == id } } ?: measures.firstOrNull()
 }
@@ -237,4 +242,22 @@ fun FoodForm.validate(): FormValidation {
             measures = if (perServing && servingValue != null) listOf(NewMeasure("serving", servingValue, servingClean.ifEmpty { null })) else emptyList(),
         ),
     )
+}
+
+/**
+ * The meal groups of "Usar ao gerar o cardápio" (RN-ALI-ALIMENTO-021): the same as the recipes'
+ * (RN-ALI-RECEITA-002). "Almoço e jantar" is lunch and dinner, "Lanches" both snacks.
+ */
+enum class MenuMealGroup(val meals: List<Meal>) {
+    Breakfast(listOf(Meal.Breakfast)),
+    LunchAndDinner(listOf(Meal.Lunch, Meal.Dinner)),
+    Snacks(listOf(Meal.AfternoonSnack, Meal.LateSnack)),
+    ;
+
+    companion object {
+        fun of(meals: Collection<Meal>): Set<MenuMealGroup> = entries.filter { g -> g.meals.any { it in meals } }.toSet()
+
+        /** The meals sent to CMD-SetFoodMenuMeals, in the day's order; none takes the food out of the generated menu. */
+        fun meals(groups: Set<MenuMealGroup>): List<Meal> = Meal.entries.filter { m -> groups.any { m in it.meals } }
+    }
 }

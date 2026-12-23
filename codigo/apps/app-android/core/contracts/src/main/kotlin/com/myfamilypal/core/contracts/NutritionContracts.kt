@@ -50,6 +50,8 @@ data class FoodDetailDto(
     val barcode: String? = null,
     val createdBy: String? = null,
     val createdAt: String? = null,
+    /** Meals where the generated menu may use the food (RF-ALI-ALIMENTO-019), in the day's order. */
+    val menuMeals: List<String> = emptyList(),
 )
 
 @Serializable data class FoodBasisDto(val kind: String, val servingAmount: Double? = null)
@@ -77,6 +79,7 @@ data class CreateFoodBody(
 @Serializable data class UpdateFoodBody(val familyId: String, val foodId: String, val name: String? = null, val category: String? = null, val values: MacrosDto? = null, val nutrients: Map<String, Double>? = null)
 @Serializable data class FoodRefBody(val familyId: String, val foodId: String)
 @Serializable data class AddFoodMeasureBody(val familyId: String, val foodId: String, val measure: NewMeasureDto)
+@Serializable data class SetFoodMenuMealsBody(val familyId: String, val foodId: String, val meals: List<String>)
 @Serializable data class SetFoodAllergensBody(val familyId: String, val foodId: String, val allergens: List<String>, val notForDiets: List<String>)
 
 // ------------------------------------------------------------------------------------------------ diary
@@ -117,7 +120,11 @@ data class TargetsDto(
 
 @Serializable data class KcalRangeDto(val minKcal: Double, val maxKcal: Double)
 @Serializable data class MealSummaryDto(val meal: String, val totalKcal: Double = 0.0, val range: KcalRangeDto? = null, val status: String? = null)
-@Serializable data class PlannedMealDto(val meal: String, val recipeId: String, val recipeName: String, val portion: Double, val kcal: Double)
+/** One serving of a food of the menu: its default measure when it entered the menu (RF-ALI-ALIMENTO-019). */
+@Serializable data class FoodServingDto(val quantity: Double, val measureId: String, val measureName: String, val baseAmount: Double, val baseUnit: String)
+
+/** `itemKind` `food`: [recipeId] is the food's id and [serving] what one serving is (RF-ALI-ALIMENTO-019). */
+@Serializable data class PlannedMealDto(val meal: String, val recipeId: String, val recipeName: String, val portion: Double, val kcal: Double, val itemKind: String? = null, val serving: FoodServingDto? = null)
 
 @Serializable
 data class FoodDiaryDto(
@@ -234,7 +241,8 @@ data class UpdateRecipeBody(
 // ------------------------------------------------------------------------------------------------- menu
 
 @Serializable data class MenuServingDto(val memberId: String, val servings: Double, val manual: Boolean? = null)
-@Serializable data class MenuMealDto(val date: String, val meal: String, val recipeId: String, val recipeName: String, val servings: List<MenuServingDto> = emptyList(), val perServing: MacrosDto)
+/** `itemKind` `food`: [recipeId] is the food's id and [serving] what one serving is (RF-ALI-ALIMENTO-019). */
+@Serializable data class MenuMealDto(val date: String, val meal: String, val recipeId: String, val recipeName: String, val servings: List<MenuServingDto> = emptyList(), val perServing: MacrosDto, val itemKind: String? = null, val serving: FoodServingDto? = null)
 @Serializable data class CoveragePercentDto(val kcal: Double = 0.0, val protein: Double? = null, val carbs: Double? = null, val fat: Double? = null)
 @Serializable data class CoverageDto(val memberId: String, val date: String, val percent: CoveragePercentDto)
 
@@ -282,6 +290,7 @@ object NutritionContracts {
     val deleteFood = c("DeleteFood")
     val addFoodMeasure = c("AddFoodMeasure")
     val setFoodAllergens = c("SetFoodAllergens")
+    val setFoodMenuMeals = c("SetFoodMenuMeals")
 
     val getFoodDiary = q("GetFoodDiary")
     val listRecentAndFavoriteItems = q("ListRecentAndFavoriteItems")

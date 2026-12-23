@@ -4,6 +4,9 @@ import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.core.common.nutrition.nameOf
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.Measure
+import com.myfamilypal.feature.foods.domain.MenuMealGroup
+import com.myfamilypal.feature.foods.R
+import android.content.res.Resources
 import java.text.NumberFormat
 import java.time.Instant
 import java.time.ZoneOffset
@@ -16,6 +19,15 @@ import kotlin.math.abs
 
 internal object FoodsFormat {
     private fun locale() = Locale.getDefault()
+
+    /** "Café da manhã", "Almoço e jantar", "Lanches": the groups of the recipes (RN-ALI-ALIMENTO-021). */
+    fun menuGroupName(res: Resources, group: MenuMealGroup): String = res.getString(
+        when (group) {
+            MenuMealGroup.Breakfast -> R.string.nutrition_breakfast
+            MenuMealGroup.LunchAndDinner -> R.string.recipes_lunch_and_dinner
+            MenuMealGroup.Snacks -> R.string.recipes_snacks
+        },
+    )
 
     /** Up to [digits] decimals, no trailing zeros ("2,5", "28", "0,3"). */
     fun num(value: Double, digits: Int = 1): String = NumberFormat.getNumberInstance(locale()).apply {

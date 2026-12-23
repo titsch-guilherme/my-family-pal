@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -127,7 +128,7 @@ internal fun FoodDetailScreen(
             } else {
                 FoodsLoadError(onRetry)
             }
-            is Load.Ready -> DetailBody(state.value, error, onChoose)
+            is Load.Ready -> DetailBody(state.value, error, onChoose, onMenuMeals = { onNavigate(MfpRoute.FoodMenuMeals(state.value.food.foodId)) })
         }
     }
     if (c == null) return
@@ -174,7 +175,7 @@ private fun SheetAction(icon: androidx.compose.ui.graphics.vector.ImageVector, t
 }
 
 @Composable
-private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: ActionError?, onChoose: (String) -> Unit) {
+private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: ActionError?, onChoose: (String) -> Unit, onMenuMeals: () -> Unit) {
     val f = c.food
     if (c.family) {
         val createdBy = f.createdBy?.let { stringResource(R.string.foods_created_by, c.context.memberNames[it] ?: it, FoodsFormat.shortDate(f.createdAt.orEmpty())) }
@@ -219,6 +220,8 @@ private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: Action
             }
         }
     }
+    // A base item the family already copied is changed in the family's copy (409 already-in-family).
+    MenuMealsPanel(f, onOpen = if (c.canEdit && !c.alreadyInFamily) onMenuMeals else null)
     val note = when {
         c.family -> if (f.nutrientsPer100.isEmpty()) stringResource(R.string.foods_other_nutrients_missing) else null
         f.verified -> stringResource(R.string.foods_source_base_verified)
@@ -227,6 +230,17 @@ private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: Action
     Panel {
         PanelHeading(stringResource(R.string.nutrition_facts_per, FoodsFormat.amount(100.0, FoodsFormat.unit(f.liquid))))
         MfpNutritionFacts(factsRows(f), note = note)
+    }
+}
+
+/** "No cardápio" (RF-ALI-ALIMENTO-019): the meals the generated menu can use the food in; a dependent only reads them. */
+@Composable
+private fun MenuMealsPanel(food: FoodDetail, onOpen: (() -> Unit)?) {
+    val res = LocalContext.current.resources
+    val meta = food.menuGroups.sortedBy { it.ordinal }.joinToString(" · ") { FoodsFormat.menuGroupName(res, it) }.ifEmpty { stringResource(R.string.foods_menu_meals_none) }
+    Panel {
+        PanelHeading(stringResource(R.string.diary_on_the_menu))
+        MfpListItem(title = stringResource(R.string.foods_menu_meals), meta = meta, onClick = onOpen)
     }
 }
 

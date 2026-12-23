@@ -33,7 +33,14 @@ data class MenuMeal(
     val recipeName: String,
     val servings: List<MenuServing>,
     val perServing: Macros,
-)
+    /** A food the family marked for the meal instead of a recipe: [recipeId] is its id (RF-ALI-ALIMENTO-019). */
+    val serving: FoodServing? = null,
+) {
+    val isFood get() = serving != null
+}
+
+/** One serving of a food of the menu: its default measure when it entered the menu ("1 xícara", "100 g"). */
+data class FoodServing(val quantity: Double, val measureId: String, val measureName: String, val baseAmount: Double, val liquid: Boolean)
 
 /** % of the day's target a member's planned day covers; macros absent when the target has no grams for them. */
 data class Coverage(val memberId: String, val date: LocalDate, val kcal: Double, val protein: Double? = null, val carbs: Double? = null, val fat: Double? = null)

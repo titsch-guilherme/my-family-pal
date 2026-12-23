@@ -84,7 +84,11 @@ data class KcalRange(val minKcal: Double, val maxKcal: Double)
 data class MealSummary(val meal: Meal, val totalKcal: Double, val range: KcalRange?, val status: MealStatus?)
 
 /** Meal of the approved menu, with the member's portion (not an entry). */
-data class PlannedMeal(val meal: Meal, val recipeId: String, val recipeName: String, val portion: Double, val kcal: Double)
+/** What one serving of a food of the menu is: its default measure ("1 xícara", "100 g"; RF-ALI-ALIMENTO-019). */
+data class FoodServing(val quantity: Double, val measureId: String, val measureName: String, val baseAmount: Double, val liquid: Boolean)
+
+/** [serving] set: the menu planned a food the family marked for the meal, and [recipeId] is its id (RF-ALI-ALIMENTO-019). */
+data class PlannedMeal(val meal: Meal, val recipeId: String, val recipeName: String, val portion: Double, val kcal: Double, val serving: FoodServing? = null)
 
 data class FoodDiary(
     val date: LocalDate,

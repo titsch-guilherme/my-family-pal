@@ -17,6 +17,7 @@ import com.myfamilypal.feature.foods.domain.FoodSummary
 import com.myfamilypal.feature.foods.domain.FoodsContext
 import com.myfamilypal.feature.foods.domain.FormField
 import com.myfamilypal.feature.foods.domain.Measure
+import com.myfamilypal.feature.foods.domain.MenuMealGroup
 import com.myfamilypal.feature.foods.domain.NewMeasure
 import com.myfamilypal.feature.foods.domain.validate
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -49,9 +50,10 @@ sealed interface FoodsNotice {
     data object Deleted : FoodsNotice
     data object MeasureAdded : FoodsNotice
     data object AllergensSaved : FoodsNotice
+    data object MenuMealsSaved : FoodsNotice
     data object ItemRemoved : FoodsNotice
     data object EntryRestored : FoodsNotice
-    data class PlannedLogged(val meal: com.myfamilypal.feature.foods.domain.Meal, val recipeName: String, val portion: Double) : FoodsNotice
+    data class PlannedLogged(val meal: com.myfamilypal.feature.foods.domain.Meal, val recipeName: String, val portion: Double, val serving: com.myfamilypal.feature.foods.domain.FoodServing? = null) : FoodsNotice
     data class Copied(val count: Int, val meal: com.myfamilypal.feature.foods.domain.Meal) : FoodsNotice
 
     /** A food registered from "Cadastrar com este código" (RF-ALI-ALIMENTO-008); "Adicionar alimento" takes it. */
@@ -395,7 +397,7 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
 
 // ------------------------------------------------------------------------------- measures and allergens
 
-/** RF-ALI-ALIMENTO-010 C03 (measures) and RF-ALI-RESTRICAO-006 (allergens and diets) of a family food. */
+/** RF-ALI-ALIMENTO-010 C03 (measures), RF-ALI-RESTRICAO-006 (allergens and diets) of a family food; RF-ALI-ALIMENTO-019 (menu meals) of any food. */
 @HiltViewModel
 class FamilyFoodViewModel @Inject constructor(useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
     data class Content(val context: FoodsContext, val food: FoodDetail)
@@ -403,10 +405,13 @@ class FamilyFoodViewModel @Inject constructor(useCases: FoodsUseCases, changes: 
     private val _state = MutableStateFlow<Load<Content>>(Load.Loading)
     val state: StateFlow<Load<Content>> = _state.asStateFlow()
     private var foodId: String? = null
+    private var baseAllowed = false
 
-    fun load(foodId: String) {
+    /** [baseAllowed]: the page also works on a base item ("Usar no cardápio", RF-ALI-ALIMENTO-019). */
+    fun load(foodId: String, baseAllowed: Boolean = false) {
         if (this.foodId == foodId) return
         this.foodId = foodId
+        this.baseAllowed = baseAllowed
         refresh(quiet = false)
     }
 
@@ -421,7 +426,7 @@ class FamilyFoodViewModel @Inject constructor(useCases: FoodsUseCases, changes: 
             when (val r = useCases.food(context, id)) {
                 is MfpResult.Failure -> if (!quiet) _state.value = Load.Failed(r.error)
                 is MfpResult.Success -> _state.value =
-                    if (r.value.source == FoodSource.Family) Load.Ready(Content(context, r.value)) else Load.Failed(MfpError.NotFound("food-not-found"))
+                    if (r.value.source == FoodSource.Family || baseAllowed) Load.Ready(Content(context, r.value)) else Load.Failed(MfpError.NotFound("food-not-found"))
             }
         }
     }
@@ -447,6 +452,15 @@ class FamilyFoodViewModel @Inject constructor(useCases: FoodsUseCases, changes: 
         val notFor = NutritionNames.diets.map { it.id }.filter { it !in fits }
         run({ useCases.setAllergens(c.context, c.food.foodId, ordered, notFor) }) {
             changes.changed(FoodsNotice.AllergensSaved)
+            emit(FoodsEffect.Back)
+        }
+    }
+
+    /** RF-ALI-ALIMENTO-019: the meals of the generated menu; a base item stays in the base. */
+    fun setMenuMeals(groups: Set<MenuMealGroup>) {
+        val c = (state.value as? Load.Ready)?.value ?: return
+        run({ useCases.setMenuMeals(c.context, c.food.foodId, groups) }) {
+            changes.changed(FoodsNotice.MenuMealsSaved)
             emit(FoodsEffect.Back)
         }
     }

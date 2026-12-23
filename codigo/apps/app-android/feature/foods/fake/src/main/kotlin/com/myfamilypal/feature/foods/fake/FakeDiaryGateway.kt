@@ -381,4 +381,5 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
     override suspend fun deleteFood(familyId: String, foodId: String): MfpResult<Unit> = catalog
     override suspend fun addFoodMeasure(familyId: String, foodId: String, measure: NewMeasure): MfpResult<Unit> = catalog
     override suspend fun setFoodAllergens(familyId: String, foodId: String, allergens: List<String>, notForDiets: List<String>): MfpResult<Unit> = catalog
+    override suspend fun setFoodMenuMeals(familyId: String, foodId: String, meals: List<com.myfamilypal.feature.foods.domain.Meal>): MfpResult<Unit> = catalog
 }
