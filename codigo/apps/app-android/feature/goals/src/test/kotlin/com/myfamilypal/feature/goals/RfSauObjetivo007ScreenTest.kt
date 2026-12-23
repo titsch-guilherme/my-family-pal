@@ -23,7 +23,7 @@ class RfSauObjetivo007ScreenTest {
     @Test
     fun `(RF-SAU-OBJETIVO-007) C01 Responsável cria o objetivo - created for Theo, without his approval`() {
         val app = HealthScreens(compose)
-        app.goals("m-theo")
+        app.goals("theo")
         app.tap("Novo objetivo para o Theo")
         app.tap("Entendi")
         app.tap("Peso corporal")
@@ -33,16 +33,16 @@ class RfSauObjetivo007ScreenTest {
         app.type("Nome do objetivo", "Ganhar massa: 56 kg")
         app.tap("Criar objetivo")
         val goal = app.state.goals.single { it.title == "Ganhar massa: 56 kg" }
-        assertEquals("m-theo", goal.memberId)
+        assertEquals("theo", goal.memberId)
         assertEquals(GoalStatus.Active, goal.status)
-        assertEquals("m-guilherme", app.state.entries.single { it.memberId == "m-theo" && it.value == 50.0 }.authorId)
+        assertEquals("guilherme", app.state.entries.single { it.memberId == "theo" && it.value == 50.0 }.authorId)
         app.sees("Ganhar massa: 56 kg")
     }
 
     @Test
     fun `(RF-SAU-OBJETIVO-007) C02 Aviso de saúde - before creating, the app does not replace a professional`() {
         val app = HealthScreens(compose)
-        app.goals("m-theo")
+        app.goals("theo")
         app.seesPart("Você é responsável por ele")
         app.tap("Novo objetivo para o Theo")
         app.sees("Antes de criar um objetivo para o Theo")
@@ -51,7 +51,7 @@ class RfSauObjetivo007ScreenTest {
 
     @Test
     fun `(RF-SAU-OBJETIVO-007) C03 Dependente com conta vinculada - Theo sees and changes his goals`() {
-        val app = HealthScreens(compose, World(viewer = "m-theo"))
+        val app = HealthScreens(compose, World(viewer = "theo"))
         app.goals()
         app.sees("Nadar 50 m contínuos")
         app.goal("g-theo-swim")
@@ -67,7 +67,7 @@ class RfSauObjetivo007ScreenTest {
 
     @Test
     fun `(RF-SAU-OBJETIVO-007) C03 Dependente com conta vinculada - Theo creates a goal without the guardian's warning`() {
-        val app = HealthScreens(compose, World(viewer = "m-theo"))
+        val app = HealthScreens(compose, World(viewer = "theo"))
         app.goals()
         app.tap("Novo objetivo")
         app.doesNotSee("Antes de criar um objetivo", "Entendi")

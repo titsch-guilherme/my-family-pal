@@ -33,7 +33,7 @@ class RfSauObjetivo002Test {
     @Test
     fun `(RF-SAU-OBJETIVO-002) C01 Objetivo de peso`() = runTest(main.dispatcher) {
         val w = World { goals.removeAll { it.metric == FakeState.WEIGHT }; entries.removeAll { it.metric == FakeState.WEIGHT } }
-        val id = w.useCases.createGoal(CreateGoalCommand("m-guilherme", GoalType.BodyWeight, FakeState.WEIGHT, "Chegar a 78 kg", 86.0, 78.0, LocalDate.of(2027, 6, 30))).ok()
+        val id = w.useCases.createGoal(CreateGoalCommand("guilherme", GoalType.BodyWeight, FakeState.WEIGHT, "Chegar a 78 kg", 86.0, 78.0, LocalDate.of(2027, 6, 30))).ok()
         val goal = w.goal(id)
         assertEquals("Chegar a 78 kg", goal.title)
         assertEquals(GoalStatus.Active, goal.status)
@@ -66,7 +66,7 @@ class RfSauObjetivo002Test {
     fun `(RF-SAU-OBJETIVO-002) C03 Desempenho`() = runTest(main.dispatcher) {
         val w = World()
         val metric = PerformanceMetric("Corrida 5 km", "min")
-        val id = w.useCases.createGoal(CreateGoalCommand("m-guilherme", GoalType.Performance, metric, "Corrida 5 km em 28 min", 36.0, 28.0, null)).ok()
+        val id = w.useCases.createGoal(CreateGoalCommand("guilherme", GoalType.Performance, metric, "Corrida 5 km em 28 min", 36.0, 28.0, null)).ok()
         assertEquals(metric, w.goal(id).metric)
         assertEquals(GoalStatus.Active, w.goal(id).status)
     }
@@ -75,19 +75,19 @@ class RfSauObjetivo002Test {
     fun `(RF-SAU-OBJETIVO-002) C04 Alvo igual ao valor atual`() = runTest(main.dispatcher) {
         val w = World()
         val before = w.state.goals.size
-        val error = w.useCases.createGoal(CreateGoalCommand("m-guilherme", GoalType.BodyWeight, FakeState.WEIGHT, "Manter 81,4 kg", 81.4, 81.4, null)).error()
+        val error = w.useCases.createGoal(CreateGoalCommand("guilherme", GoalType.BodyWeight, FakeState.WEIGHT, "Manter 81,4 kg", 81.4, 81.4, null)).error()
         assertEquals(HealthErrors.TARGET_EQUALS_INITIAL, error.code)
         assertEquals(before, w.state.goals.size)
     }
 
     @Test
     fun `(RF-SAU-OBJETIVO-002) C05 Dependente com conta vinculada`() = runTest(main.dispatcher) {
-        val w = World(viewer = "m-theo")
+        val w = World(viewer = "theo")
         val s = w.snapshot()
-        assertEquals(listOf("m-theo"), HealthAccess.visibleMembers(s).map { it.id })
-        val own = w.useCases.createGoal(CreateGoalCommand("m-theo", GoalType.Performance, FakeState.SWIM_CONTINUOUS, "Nadar 100 m", 35.0, 100.0, null))
+        assertEquals(listOf("theo"), HealthAccess.visibleMembers(s).map { it.id })
+        val own = w.useCases.createGoal(CreateGoalCommand("theo", GoalType.Performance, FakeState.SWIM_CONTINUOUS, "Nadar 100 m", 35.0, 100.0, null))
         assertIs<com.myfamilypal.core.common.MfpResult.Success<String>>(own)
-        val other = w.useCases.createGoal(CreateGoalCommand("m-guilherme", GoalType.BodyWeight, FakeState.WEIGHT, "Chegar a 75 kg", 81.4, 75.0, null))
+        val other = w.useCases.createGoal(CreateGoalCommand("guilherme", GoalType.BodyWeight, FakeState.WEIGHT, "Chegar a 75 kg", 81.4, 75.0, null))
         assertIs<com.myfamilypal.core.common.MfpError.Forbidden>(other.error())
     }
 }

@@ -80,7 +80,7 @@ class Caso(
     val abas: Boolean = false,
     val tamanhos: List<Tamanho> = listOf(Tamanho.compact),
     val preparar: (FakeState) -> Unit = {},
-    val viewer: String = "m-guilherme",
+    val viewer: String = "guilherme",
 ) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
 }
@@ -197,7 +197,7 @@ class GoalsScreenshotTest(private val v: Variante) {
         val casos = listOf(
             // ------------------------------------------------------------------ Objetivos
             Caso(listOf("RF-SAU-OBJETIVO-001"), "objetivos-lista", objetivos(), abas = true, tamanhos = todos),
-            Caso(listOf("RF-SAU-OBJETIVO-001"), "objetivos-vazio", objetivos { selectMember("m-marina1") }, abas = true),
+            Caso(listOf("RF-SAU-OBJETIVO-001"), "objetivos-vazio", objetivos { selectMember("marina") }, abas = true),
             Caso(listOf("RF-SAU-OBJETIVO-002"), "objetivos-criar-tipo", objetivos { startCreate() }),
             Caso(listOf("RF-SAU-OBJETIVO-002"), "objetivos-criar-medida", objetivos {
                 startCreate()
@@ -229,11 +229,11 @@ class GoalsScreenshotTest(private val v: Variante) {
                 // Only the starting entry of the waist (the prototype's "Reduzir a cintura para 86 cm" with one entry).
                 s.entries.removeAll { it.metric.key == "circumference-waist" && it.id != "e-waist-start" }
             }),
-            Caso(listOf("RF-SAU-OBJETIVO-007"), "objetivos-dependente", objetivos("m-theo"), abas = true),
-            Caso(listOf("RF-SAU-OBJETIVO-007"), "objetivos-aviso-dependente", objetivos("m-theo") { startCreate() }, abas = true),
+            Caso(listOf("RF-SAU-OBJETIVO-007"), "objetivos-dependente", objetivos("theo"), abas = true),
+            Caso(listOf("RF-SAU-OBJETIVO-007"), "objetivos-aviso-dependente", objetivos("theo") { startCreate() }, abas = true),
             // DEC-643: Marina sees Guilherme's goals; Theo, with an account of his own, sees only his.
-            Caso(listOf("RF-SAU-OBJETIVO-001"), "objetivos-outro-adulto", objetivos("m-guilherme"), abas = true, viewer = "m-marina1"),
-            Caso(listOf("RF-SAU-OBJETIVO-007"), "objetivos-dependente-proprio", objetivos(), abas = true, viewer = "m-theo"),
+            Caso(listOf("RF-SAU-OBJETIVO-001"), "objetivos-outro-adulto", objetivos("guilherme"), abas = true, viewer = "marina"),
+            Caso(listOf("RF-SAU-OBJETIVO-007"), "objetivos-dependente-proprio", objetivos(), abas = true, viewer = "theo"),
             // ------------------------------------------------------------------ Progresso
             Caso(listOf("RF-SAU-PROGRESSO-002", "RF-SAU-PROGRESSO-005"), "progresso-medidas", medidas, abas = true, tamanhos = todos),
             Caso(listOf("RF-SAU-OBJETIVO-003", "RF-SAU-PROGRESSO-002"), "progresso-objetivo", objetivo("g-weight")),
@@ -268,9 +268,9 @@ class GoalsScreenshotTest(private val v: Variante) {
                 requestDeleteEntry()
             }),
             Caso(listOf("RF-SAU-PROGRESSO-005"), "progresso-sem-objetivo", medida("circumference-waist"), preparar = semCintura),
-            Caso(listOf("RF-SAU-PROGRESSO-006"), "progresso-dependente", objetivo("g-theo-swim", "m-theo")),
-            Caso(listOf("RF-SAU-PROGRESSO-006"), "progresso-dependente-conta", objetivo("g-theo-swim"), viewer = "m-theo"),
-            Caso(listOf("RF-SAU-OBJETIVO-007"), "progresso-acoes-dependente", objetivo("g-theo-swim", "m-theo") { openActions("g-theo-swim") }),
+            Caso(listOf("RF-SAU-PROGRESSO-006"), "progresso-dependente", objetivo("g-theo-swim", "theo")),
+            Caso(listOf("RF-SAU-PROGRESSO-006"), "progresso-dependente-conta", objetivo("g-theo-swim"), viewer = "theo"),
+            Caso(listOf("RF-SAU-OBJETIVO-007"), "progresso-acoes-dependente", objetivo("g-theo-swim", "theo") { openActions("g-theo-swim") }),
             // ------------------------------------------------------------------ AvaliacaoCorporal
             Caso(listOf("RF-SAU-PROGRESSO-007"), "avaliacao-corporal-protocolo", avaliacao(), tamanhos = todos),
             Caso(listOf("RF-SAU-PROGRESSO-007"), "avaliacao-corporal-dobras3", avaliacao(agir = dobras3)),
@@ -303,7 +303,7 @@ class GoalsScreenshotTest(private val v: Variante) {
                 }
                 next()
             }),
-            Caso(listOf("RF-SAU-PROGRESSO-007", "RF-SAU-PROGRESSO-008"), "avaliacao-corporal-dependente", avaliacao("m-theo") {
+            Caso(listOf("RF-SAU-PROGRESSO-007", "RF-SAU-PROGRESSO-008"), "avaliacao-corporal-dependente", avaliacao("theo") {
                 update {
                     it.copy(
                         choice = AssessmentChoice.Custom,

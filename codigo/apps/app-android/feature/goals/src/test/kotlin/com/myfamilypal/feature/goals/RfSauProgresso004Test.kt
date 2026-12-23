@@ -50,7 +50,7 @@ class RfSauProgresso004Test {
         advanceUntilIdle()
         val s = vm.snapshotNow()
         assertNull(s.entry(latest.id))
-        assertEquals(s.history("m-guilherme", FakeState.WEIGHT).first().value, GoalRules.progress(s.goal("g-weight")!!, s).current)
+        assertEquals(s.history("guilherme", FakeState.WEIGHT).first().value, GoalRules.progress(s.goal("g-weight")!!, s).current)
     }
 
     @Test

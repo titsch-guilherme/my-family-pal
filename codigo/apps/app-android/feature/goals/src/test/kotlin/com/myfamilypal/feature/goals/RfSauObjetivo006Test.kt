@@ -63,6 +63,6 @@ class RfSauObjetivo006Test {
         vm.confirmDelete()
         advanceUntilIdle()
         assertFalse(w.state.goals.any { it.id == "g-weight" })
-        assertTrue(w.state.entries.none { it.metric == FakeState.WEIGHT && it.memberId == "m-guilherme" })
+        assertTrue(w.state.entries.none { it.metric == FakeState.WEIGHT && it.memberId == "guilherme" })
     }
 }

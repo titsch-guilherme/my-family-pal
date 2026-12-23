@@ -56,7 +56,7 @@ class RfSauProgresso001Test {
     @Test
     fun `(RF-SAU-PROGRESSO-001) C02 Data futura`() = runTest(main.dispatcher) {
         val w = World()
-        val error = w.useCases.recordProgress(RecordProgressCommand("m-guilherme", FakeState.WEIGHT, 80.9, w.state.today.plusDays(1))).error()
+        val error = w.useCases.recordProgress(RecordProgressCommand("guilherme", FakeState.WEIGHT, 80.9, w.state.today.plusDays(1))).error()
         assertEquals(HealthErrors.FUTURE_DATE, error.code)
     }
 
@@ -66,15 +66,15 @@ class RfSauProgresso001Test {
         listOf(null, 0.0, -1.0).forEach { v ->
             assertEquals(listOf(HealthErrors.VALUE_NOT_POSITIVE), w.useCases.validateEntry(v, w.state.today))
         }
-        assertEquals(HealthErrors.VALUE_NOT_POSITIVE, w.useCases.recordProgress(RecordProgressCommand("m-guilherme", FakeState.WEIGHT, 0.0, w.state.today)).error().code)
+        assertEquals(HealthErrors.VALUE_NOT_POSITIVE, w.useCases.recordProgress(RecordProgressCommand("guilherme", FakeState.WEIGHT, 0.0, w.state.today)).error().code)
     }
 
     @Test
     fun `(RF-SAU-PROGRESSO-001) C04 Registro em data anterior`() = runTest(main.dispatcher) {
         val w = World()
-        val id = w.useCases.recordProgress(RecordProgressCommand("m-guilherme", FakeState.WEIGHT, 83.0, w.state.today.minusWeeks(2))).ok()
+        val id = w.useCases.recordProgress(RecordProgressCommand("guilherme", FakeState.WEIGHT, 83.0, w.state.today.minusWeeks(2))).ok()
         val s = w.snapshot()
-        val history = s.history("m-guilherme", FakeState.WEIGHT)
+        val history = s.history("guilherme", FakeState.WEIGHT)
         assertEquals(history.sortedByDescending { it.date }, history)
         assertTrue(history.any { it.id == id })
         assertEquals(81.4, GoalRules.progress(s.goal("g-weight")!!, s).current)

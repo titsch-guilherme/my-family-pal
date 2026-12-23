@@ -39,7 +39,7 @@ class RfSauProgresso003Test {
     @Test
     fun `(RF-SAU-PROGRESSO-003) C01 Correção`() = runTest(main.dispatcher) {
         val w = World()
-        val id = w.useCases.recordProgress(RecordProgressCommand("m-guilherme", FakeState.WEIGHT, 28.4, w.state.today)).ok()
+        val id = w.useCases.recordProgress(RecordProgressCommand("guilherme", FakeState.WEIGHT, 28.4, w.state.today)).ok()
         val vm = ProgressViewModel(w.useCases)
         vm.startGoal("g-weight", null)
         advanceUntilIdle()
@@ -55,12 +55,12 @@ class RfSauProgresso003Test {
 
     @Test
     fun `(RF-SAU-PROGRESSO-003) C02 Dependente com conta vinculada`() = runTest(main.dispatcher) {
-        val w = World(viewer = "m-theo")
-        val entry = w.state.entries.first { it.memberId == "m-theo" }
+        val w = World(viewer = "theo")
+        val entry = w.state.entries.first { it.memberId == "theo" }
         val vm = ProgressViewModel(w.useCases)
         vm.startGoal("g-theo-swim", null)
         advanceUntilIdle()
-        assertFalse(vm.canEditEntries("m-theo"))
+        assertFalse(vm.canEditEntries("theo"))
         vm.openEntry(entry.id)
         assertNull(vm.sheet.value)
         assertIs<MfpError.Forbidden>(w.useCases.updateEntry(entry.id, 40.0, entry.date, null).error())

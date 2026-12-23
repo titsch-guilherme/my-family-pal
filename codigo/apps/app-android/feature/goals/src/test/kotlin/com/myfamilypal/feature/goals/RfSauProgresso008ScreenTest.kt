@@ -45,18 +45,18 @@ class RfSauProgresso008ScreenTest {
         val app = assess()
         app.tap("Calcular e salvar")
         app.sees("GORDURA CORPORAL · ESTIMADO", "14,9%", "estimado pelas dobras")
-        assertEquals(listOf(14.9, 14.9), app.estimates("m-guilherme").map { it.value })
+        assertEquals(listOf(14.9, 14.9), app.estimates("guilherme").map { it.value })
     }
 
     @Test
     fun `(RF-SAU-PROGRESSO-008) C02 Falta sexo ou data de nascimento - asks, says what for and keeps them in the profile`() {
-        val app = assess("m-marina1")
+        val app = assess("marina")
         app.seesPart(banner)
         app.tap("Masculino")
         app.date("Data de nascimento", LocalDate.of(1990, 5, 2))
         app.tap("Calcular e salvar")
         app.sees("GORDURA CORPORAL · ESTIMADO")
-        assertEquals(Sex.Male to LocalDate.of(1990, 5, 2), app.state.profiles.getValue("m-marina1").let { it.sex to it.birthDate })
+        assertEquals(Sex.Male to LocalDate.of(1990, 5, 2), app.state.profiles.getValue("marina").let { it.sex to it.birthDate })
     }
 
     @Test
@@ -68,15 +68,15 @@ class RfSauProgresso008ScreenTest {
         app.date("Data de nascimento", LocalDate.of(1996, 4, 20))
         app.tap("Calcular e salvar")
         app.sees("GORDURA CORPORAL · ESTIMADO")
-        assertEquals(LocalDate.of(1996, 4, 20), app.state.profiles.getValue("m-guilherme").birthDate)
+        assertEquals(LocalDate.of(1996, 4, 20), app.state.profiles.getValue("guilherme").birthDate)
     }
 
     @Test
     fun `(RF-SAU-PROGRESSO-008) C04 Dependente - the skinfolds are recorded and nothing is estimated`() {
-        val app = assess("m-theo", choose = true)
+        val app = assess("theo", choose = true)
         app.doesNotSee(banner, "ESTIMADO", "estimado")
-        assertEquals(3, app.state.entries.count { it.memberId == "m-theo" && it.metric.key.startsWith("skinfold") })
-        assertTrue(app.estimates("m-theo").isEmpty())
+        assertEquals(3, app.state.entries.count { it.memberId == "theo" && it.metric.key.startsWith("skinfold") })
+        assertTrue(app.estimates("theo").isEmpty())
         app.tap("Ver medidas")
         app.follow()
         app.sees("Medidas", "Saúde · Theo", "12,0 mm")

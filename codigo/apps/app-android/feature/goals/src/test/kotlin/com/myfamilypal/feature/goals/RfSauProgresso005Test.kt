@@ -56,8 +56,8 @@ class RfSauProgresso005Test {
     @Test
     fun `(RF-SAU-PROGRESSO-005) C02 Objetivo criado depois`() = runTest(main.dispatcher) {
         val w = World { goals.removeAll { it.metric == FakeState.WEIGHT } }
-        w.useCases.recordProgress(RecordProgressCommand("m-guilherme", FakeState.WEIGHT, 77.4, w.state.today)).ok()
-        val before = w.snapshot().history("m-guilherme", FakeState.WEIGHT).size
+        w.useCases.recordProgress(RecordProgressCommand("guilherme", FakeState.WEIGHT, 77.4, w.state.today)).ok()
+        val before = w.snapshot().history("guilherme", FakeState.WEIGHT).size
         val vm = GoalsViewModel(w.useCases)
         vm.start(null)
         advanceUntilIdle()
@@ -76,8 +76,8 @@ class RfSauProgresso005Test {
     @Test
     fun `(RF-SAU-PROGRESSO-005) C03 Com objetivo ativo da mesma medida`() = runTest(main.dispatcher) {
         val w = World()
-        val second = w.useCases.createGoal(CreateGoalCommand("m-guilherme", GoalType.BodyWeight, FakeState.WEIGHT, "Chegar a 80 kg", 81.4, 80.0, null)).ok()
-        w.useCases.recordProgress(RecordProgressCommand("m-guilherme", FakeState.WEIGHT, 77.4, w.state.today)).ok()
+        val second = w.useCases.createGoal(CreateGoalCommand("guilherme", GoalType.BodyWeight, FakeState.WEIGHT, "Chegar a 80 kg", 81.4, 80.0, null)).ok()
+        w.useCases.recordProgress(RecordProgressCommand("guilherme", FakeState.WEIGHT, 77.4, w.state.today)).ok()
         val s = w.snapshot()
         assertEquals(77.4, GoalRules.progress(s.goal("g-weight")!!, s).current)
         assertEquals(77.4, GoalRules.progress(s.goal(second)!!, s).current)

@@ -39,36 +39,36 @@ class RfSauProgresso006Test {
     @Test
     fun `(RF-SAU-PROGRESSO-006) C01 Responsável registra`() = runTest(main.dispatcher) {
         val w = World()
-        val id = w.useCases.recordProgress(RecordProgressCommand("m-theo", FakeState.SWIM_CONTINUOUS, 40.0, w.state.today)).ok()
-        assertEquals("m-guilherme", w.state.entries.single { it.id == id }.authorId)
+        val id = w.useCases.recordProgress(RecordProgressCommand("theo", FakeState.SWIM_CONTINUOUS, 40.0, w.state.today)).ok()
+        assertEquals("guilherme", w.state.entries.single { it.id == id }.authorId)
     }
 
     @Test
     fun `(RF-SAU-PROGRESSO-006) C02 Dependente com conta registra o próprio`() = runTest(main.dispatcher) {
-        val w = World(viewer = "m-theo")
-        val id = w.useCases.recordProgress(RecordProgressCommand("m-theo", FakeState.SWIM_CONTINUOUS, 40.0, w.state.today)).ok()
-        assertEquals("m-theo", w.state.entries.single { it.id == id }.authorId)
+        val w = World(viewer = "theo")
+        val id = w.useCases.recordProgress(RecordProgressCommand("theo", FakeState.SWIM_CONTINUOUS, 40.0, w.state.today)).ok()
+        assertEquals("theo", w.state.entries.single { it.id == id }.authorId)
     }
 
     @Test
     fun `(RF-SAU-PROGRESSO-006) C03 Dependente não registra de outro`() = runTest(main.dispatcher) {
-        val w = World(viewer = "m-theo")
-        assertIs<MfpError.Forbidden>(w.useCases.recordProgress(RecordProgressCommand("m-guilherme", FakeState.WEIGHT, 80.0, w.state.today)).error())
+        val w = World(viewer = "theo")
+        assertIs<MfpError.Forbidden>(w.useCases.recordProgress(RecordProgressCommand("guilherme", FakeState.WEIGHT, 80.0, w.state.today)).error())
     }
 
     @Test
     fun `(RF-SAU-PROGRESSO-006) C04 Quem não é da família`() = runTest(main.dispatcher) {
         // DIV-015: every active adult of the family is Theo's guardian, so an adult without a relation is one outside
         // his family: Theo is not among Marina's members and the record is refused.
-        val w = World(viewer = "m-marina1") { members.removeAll { it.id == "m-theo" } }
-        val error = w.useCases.recordProgress(RecordProgressCommand("m-theo", FakeState.SWIM_CONTINUOUS, 40.0, w.state.today)).error()
+        val w = World(viewer = "marina") { members.removeAll { it.id == "theo" } }
+        val error = w.useCases.recordProgress(RecordProgressCommand("theo", FakeState.SWIM_CONTINUOUS, 40.0, w.state.today)).error()
         assertTrue(error is MfpError.NotFound || error is MfpError.Forbidden)
     }
 
     @Test
     fun `DIV-015 any active adult records for a dependent, not only the admin`() = runTest(main.dispatcher) {
-        val w = World(viewer = "m-marina1")
-        w.useCases.recordProgress(RecordProgressCommand("m-theo", FakeState.SWIM_CONTINUOUS, 40.0, w.state.today)).ok()
-        assertTrue(w.snapshot().goals.any { it.memberId == "m-theo" })
+        val w = World(viewer = "marina")
+        w.useCases.recordProgress(RecordProgressCommand("theo", FakeState.SWIM_CONTINUOUS, 40.0, w.state.today)).ok()
+        assertTrue(w.snapshot().goals.any { it.memberId == "theo" })
     }
 }

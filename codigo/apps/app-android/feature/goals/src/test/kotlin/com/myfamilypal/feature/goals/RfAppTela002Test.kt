@@ -88,7 +88,7 @@ class RfAppTela002Test {
     @Test
     fun `(RF-APP-TELA-002) C05 Enviando o registro corrigido`() {
         // The latest entry of the goal, not the initial one: it can also be deleted.
-        val entry = world.state.entries.last { it.memberId == "m-guilherme" && it.metric == world.goal("g-weight").metric && it.id != world.goal("g-weight").initialEntryId }
+        val entry = world.state.entries.last { it.memberId == "guilherme" && it.metric == world.goal("g-weight").metric && it.id != world.goal("g-weight").initialEntryId }
         open { vm.openEntry(entry.id); vm.updateForm { it.copy(value = "82,4") } }
         compose.runOnIdle { vm.saveEntry(); vm.saveEntry() }
         compose.waitForIdle()

@@ -50,8 +50,8 @@ class RfSauObjetivo001Test {
 
     @Test
     fun `(RF-SAU-OBJETIVO-001) C02 Sem objetivos`() = runTest(main.dispatcher) {
-        val vm = GoalsViewModel(World { goals.removeAll { it.memberId == "m-marina1" } }.useCases)
-        vm.start("m-marina1")
+        val vm = GoalsViewModel(World { goals.removeAll { it.memberId == "marina" } }.useCases)
+        vm.start("marina")
         advanceUntilIdle()
         assertTrue(vm.goals(vm.snapshotNow()).isEmpty())
         vm.startCreate()
@@ -60,12 +60,12 @@ class RfSauObjetivo001Test {
 
     @Test
     fun `(RF-SAU-OBJETIVO-001) C03 Outro adulto`() = runTest(main.dispatcher) {
-        val world = World(viewer = "m-marina1")
+        val world = World(viewer = "marina")
         val vm = GoalsViewModel(world.useCases)
-        vm.start("m-guilherme")
+        vm.start("guilherme")
         advanceUntilIdle()
         val s = vm.snapshotNow()
-        assertTrue(HealthAccess.canView(s.viewer, s.member("m-guilherme")!!))
-        assertEquals(world.state.goals.filter { it.memberId == "m-guilherme" && it.status == GoalStatus.Active }.map { it.id }, vm.goals(s).map { it.goal.id })
+        assertTrue(HealthAccess.canView(s.viewer, s.member("guilherme")!!))
+        assertEquals(world.state.goals.filter { it.memberId == "guilherme" && it.status == GoalStatus.Active }.map { it.id }, vm.goals(s).map { it.goal.id })
     }
 }

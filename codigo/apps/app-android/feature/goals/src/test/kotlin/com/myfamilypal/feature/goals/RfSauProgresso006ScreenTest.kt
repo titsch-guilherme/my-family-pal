@@ -36,37 +36,37 @@ class RfSauProgresso006ScreenTest {
     fun `(RF-SAU-PROGRESSO-006) C01 Responsável registra - with Guilherme as the author`() {
         val app = HealthScreens(compose)
         record(app)
-        assertEquals("m-guilherme", app.state.entries.single { it.memberId == "m-theo" && it.value == 40.0 }.authorId)
+        assertEquals("guilherme", app.state.entries.single { it.memberId == "theo" && it.value == 40.0 }.authorId)
         app.seesPart("Você é responsável por ele")
         app.sees("Hoje, 8 dez · registrado por você")
     }
 
     @Test
     fun `(RF-SAU-PROGRESSO-006) C02 Dependente com conta registra o próprio - with Theo as the author`() {
-        val app = HealthScreens(compose, World(viewer = "m-theo"))
+        val app = HealthScreens(compose, World(viewer = "theo"))
         record(app)
-        assertEquals("m-theo", app.state.entries.single { it.memberId == "m-theo" && it.value == 40.0 }.authorId)
+        assertEquals("theo", app.state.entries.single { it.memberId == "theo" && it.value == 40.0 }.authorId)
         app.sees("40 m", "Hoje, 8 dez")
     }
 
     @Test
     fun `(RF-SAU-PROGRESSO-006) C03 Dependente não registra de outro - no one else is offered and the service refuses`() {
-        val app = HealthScreens(compose, World(viewer = "m-theo"))
-        app.measures("m-guilherme")
+        val app = HealthScreens(compose, World(viewer = "theo"))
+        app.measures("guilherme")
         assertFalse(app.hasControl("Guilherme"))
         assertFalse(app.hasControl("Marina"))
-        val refused = runBlocking { app.world.gateway.recordProgress(RecordProgressCommand("m-guilherme", FakeState.WEIGHT, 80.0, app.state.today, null)) }
+        val refused = runBlocking { app.world.gateway.recordProgress(RecordProgressCommand("guilherme", FakeState.WEIGHT, 80.0, app.state.today, null)) }
         assertIs<MfpError.Forbidden>(refused.error())
     }
 
     @Test
     fun `(RF-SAU-PROGRESSO-006) C04 Quem não é da família - the dependent is not offered and nothing is recorded`() {
-        val app = HealthScreens(compose, World { members.removeAll { it.id == "m-theo" } })
+        val app = HealthScreens(compose, World { members.removeAll { it.id == "theo" } })
         val before = app.state.entries.size
         app.goals()
         app.sees("Chegar a 78 kg")
         assertFalse(app.hasControl("Theo"))
-        val refused = runBlocking { app.world.gateway.recordProgress(RecordProgressCommand("m-theo", FakeState.SWIM_CONTINUOUS, 40.0, app.state.today, null)) }
+        val refused = runBlocking { app.world.gateway.recordProgress(RecordProgressCommand("theo", FakeState.SWIM_CONTINUOUS, 40.0, app.state.today, null)) }
         refused.error()
         assertEquals(before, app.state.entries.size)
     }

@@ -34,18 +34,18 @@ class RfSauObjetivo007Test {
     @Test
     fun `(RF-SAU-OBJETIVO-007) C01 Responsável cria o objetivo`() = runTest(main.dispatcher) {
         val w = World()
-        val id = w.useCases.createGoal(CreateGoalCommand("m-theo", GoalType.BodyWeight, FakeState.WEIGHT, "Ganhar massa: 56 kg", 52.0, 56.0, null)).ok()
-        assertEquals("m-theo", w.goal(id).memberId)
+        val id = w.useCases.createGoal(CreateGoalCommand("theo", GoalType.BodyWeight, FakeState.WEIGHT, "Ganhar massa: 56 kg", 52.0, 56.0, null)).ok()
+        assertEquals("theo", w.goal(id).memberId)
         assertEquals(GoalStatus.Active, w.goal(id).status)
     }
 
     @Test
     fun `(RF-SAU-OBJETIVO-007) C02 Aviso de saúde`() = runTest(main.dispatcher) {
         val vm = GoalsViewModel(World().useCases)
-        vm.start("m-theo")
+        vm.start("theo")
         advanceUntilIdle()
         vm.startCreate()
-        assertEquals(GoalDialog.DependentWarning("m-theo"), vm.dialog.value)
+        assertEquals(GoalDialog.DependentWarning("theo"), vm.dialog.value)
         assertNull(vm.create.value)
         vm.acceptWarning()
         assertEquals(1, vm.create.value?.step)
@@ -53,12 +53,12 @@ class RfSauObjetivo007Test {
 
     @Test
     fun `(RF-SAU-OBJETIVO-007) C03 Dependente com conta vinculada`() = runTest(main.dispatcher) {
-        val w = World(viewer = "m-theo")
+        val w = World(viewer = "theo")
         val vm = GoalsViewModel(w.useCases)
         vm.start(null)
         advanceUntilIdle()
         assertEquals(listOf("g-theo-swim"), vm.goals(vm.snapshotNow()).map { it.goal.id })
-        assertTrue(vm.canManage("m-theo"))
+        assertTrue(vm.canManage("theo"))
         w.useCases.updateGoal(UpdateGoalCommand("g-theo-swim", target = 60.0), 25.0).ok()
         assertEquals(60.0, w.goal("g-theo-swim").target)
     }
@@ -67,10 +67,10 @@ class RfSauObjetivo007Test {
     fun `(RF-SAU-OBJETIVO-007) C01 Responsável edita, conclui, arquiva e exclui o objetivo do dependente`() = runTest(main.dispatcher) {
         val w = World()
         val vm = ProgressViewModel(w.useCases)
-        vm.startGoal("g-theo-swim", "m-theo")
+        vm.startGoal("g-theo-swim", "theo")
         advanceUntilIdle()
         // "Mais ações" on Theo's goal opens the same actions as the guardian's own goals (acoesDependente).
-        assertTrue(vm.canManage("m-theo"))
+        assertTrue(vm.canManage("theo"))
         vm.openActions("g-theo-swim")
         assertEquals("g-theo-swim", vm.sheetGoal.value)
         vm.archive("g-theo-swim")
@@ -78,7 +78,7 @@ class RfSauObjetivo007Test {
         assertEquals(GoalStatus.Archived, w.goal("g-theo-swim").status)
         w.useCases.updateGoal(UpdateGoalCommand("g-theo-swim", status = GoalStatus.Completed), 35.0).ok()
         assertEquals(GoalStatus.Completed, w.goal("g-theo-swim").status)
-        assertTrue(HealthAccess.canDeleteGoal(w.state.members.first { it.id == "m-guilherme" }, w.state.members.first { it.id == "m-theo" }))
+        assertTrue(HealthAccess.canDeleteGoal(w.state.members.first { it.id == "guilherme" }, w.state.members.first { it.id == "theo" }))
         advanceUntilIdle()
         vm.requestDelete("g-theo-swim")
         // Theo's goal has 4 records: the reinforced confirmation needs "Entendi" (RF-SAU-OBJETIVO-005).
@@ -90,8 +90,8 @@ class RfSauObjetivo007Test {
 
     @Test
     fun `(RF-SAU-OBJETIVO-007) C03 Dependente com conta não exclui o próprio objetivo`() = runTest(main.dispatcher) {
-        val w = World(viewer = "m-theo")
-        val theo = w.state.members.first { it.id == "m-theo" }
+        val w = World(viewer = "theo")
+        val theo = w.state.members.first { it.id == "theo" }
         assertTrue(HealthAccess.canManageGoals(theo, theo))
         assertFalse(HealthAccess.canDeleteGoal(theo, theo))
     }

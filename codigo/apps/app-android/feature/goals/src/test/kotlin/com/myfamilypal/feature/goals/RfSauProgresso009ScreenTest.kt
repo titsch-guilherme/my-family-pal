@@ -59,7 +59,7 @@ class RfSauProgresso009ScreenTest {
 
     @Test
     fun `(RF-SAU-PROGRESSO-009) C05 Criar objetivo em libras - title in lb, target kept in kg`() {
-        val app = HealthScreens(compose, World(viewer = "m-marina1"))
+        val app = HealthScreens(compose, World(viewer = "marina"))
         app.goals()
         app.tap("Criar o primeiro objetivo")
         app.tap("Peso corporal")
@@ -68,9 +68,9 @@ class RfSauProgresso009ScreenTest {
         app.type("Alvo", "170")
         app.field("Nome do objetivo").assertTextContains("Chegar a 170 lb")
         app.tap("Criar objetivo")
-        val goal = app.state.goals.single { it.memberId == "m-marina1" }
+        val goal = app.state.goals.single { it.memberId == "marina" }
         assertEquals("Chegar a 170 lb", goal.title)
         assertEquals(77.11, goal.target)
-        assertEquals(listOf(86.18), app.state.entries.filter { it.memberId == "m-marina1" }.map { it.value })
+        assertEquals(listOf(86.18), app.state.entries.filter { it.memberId == "marina" }.map { it.value })
     }
 }

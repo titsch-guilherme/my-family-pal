@@ -58,7 +58,7 @@ class RfAppDados006Test {
     }
 
     private var now = 1_000_000L
-    private val state = FakeState.seed().apply { goals.removeAll { it.memberId == "m-guilherme" } }
+    private val state = FakeState.seed().apply { goals.removeAll { it.memberId == "guilherme" } }
     private val gateway = Lagging(FakeHealthGateway(state))
     private val useCases = HealthUseCases(gateway, clock = { now }) { state.today }
 
@@ -73,7 +73,7 @@ class RfAppDados006Test {
         MfpDestinationMember.select(null)
     }
 
-    private val command = CreateGoalCommand("m-guilherme", GoalType.Performance, PerformanceMetric("Corrida", "km"), "Correr 5 km", 2.0, 5.0, null)
+    private val command = CreateGoalCommand("guilherme", GoalType.Performance, PerformanceMetric("Corrida", "km"), "Correr 5 km", 2.0, 5.0, null)
 
     /** Fills the three steps of "Novo objetivo" and creates "Correr 5 km". */
     private fun GoalsViewModel.createRun() {
@@ -105,9 +105,9 @@ class RfAppDados006Test {
     @Test
     fun `(RF-APP-DADOS-006) C01 Criar e voltar - the list read after the creation brings the goal`() = runBlocking {
         gateway.lag = true
-        assertTrue(useCases.snapshot().ok().goalsOf("m-guilherme").isEmpty())
+        assertTrue(useCases.snapshot().ok().goalsOf("guilherme").isEmpty())
         val id = useCases.createGoal(command).ok()
-        val goals = useCases.snapshot().ok().goalsOf("m-guilherme")
+        val goals = useCases.snapshot().ok().goalsOf("guilherme")
         assertEquals(listOf(id), goals.map { it.id })
         assertEquals("Correr 5 km", goals.single().title)
         assertEquals(2.0, goals.single().initialValue)
@@ -153,14 +153,14 @@ class RfAppDados006Test {
     fun `(RF-APP-DADOS-006) C04 O servico ainda nao mostra o item novo - the saved goal until the read brings it, then once`() = runBlocking {
         gateway.lag = true
         val id = useCases.createGoal(command).ok()
-        assertEquals(listOf(id), useCases.snapshot().ok().goalsOf("m-guilherme").map { it.id }, "shown from what was saved")
+        assertEquals(listOf(id), useCases.snapshot().ok().goalsOf("guilherme").map { it.id }, "shown from what was saved")
         gateway.lag = false
-        val caughtUp = useCases.snapshot().ok().goalsOf("m-guilherme")
+        val caughtUp = useCases.snapshot().ok().goalsOf("guilherme")
         assertEquals(listOf(id), caughtUp.map { it.id }, "the read's own goal, not twice")
         // The read brought it: what was saved is forgotten, and a later read that loses it (deleted elsewhere) shows none.
         gateway.lag = true
         gateway.hidden += id
-        assertTrue(useCases.snapshot().ok().goalsOf("m-guilherme").isEmpty())
+        assertTrue(useCases.snapshot().ok().goalsOf("guilherme").isEmpty())
     }
 
     @Test
@@ -168,9 +168,9 @@ class RfAppDados006Test {
         gateway.lag = true
         useCases.createGoal(command).ok()
         now += HealthUseCases.SAVED_GOAL_MS - 1
-        assertEquals(1, useCases.snapshot().ok().goalsOf("m-guilherme").size)
+        assertEquals(1, useCases.snapshot().ok().goalsOf("guilherme").size)
         now += 2
-        assertTrue(useCases.snapshot().ok().goalsOf("m-guilherme").isEmpty())
+        assertTrue(useCases.snapshot().ok().goalsOf("guilherme").isEmpty())
     }
 
     @Test
@@ -178,7 +178,7 @@ class RfAppDados006Test {
         gateway.lag = true
         useCases.createGoal(command).ok()
         useCases.forgetSaved()
-        assertTrue(useCases.snapshot().ok().goalsOf("m-guilherme").isEmpty(), "whoever signs in next sees none")
+        assertTrue(useCases.snapshot().ok().goalsOf("guilherme").isEmpty(), "whoever signs in next sees none")
     }
 
     @Test

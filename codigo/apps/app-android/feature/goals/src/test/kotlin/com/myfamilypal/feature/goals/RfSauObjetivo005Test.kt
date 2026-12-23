@@ -51,13 +51,13 @@ class RfSauObjetivo005Test {
         val vm = GoalsViewModel(World().useCases)
         vm.start(null)
         advanceUntilIdle()
-        val entries = vm.snapshotNow().history("m-guilherme", FakeState.WAIST)
+        val entries = vm.snapshotNow().history("guilherme", FakeState.WAIST)
         vm.archive("g-waist")
         advanceUntilIdle()
         assertFalse(vm.goals(vm.snapshotNow()).any { it.goal.id == "g-waist" })
         vm.selectTab(GoalStatus.Archived)
         assertTrue(vm.goals(vm.snapshotNow()).any { it.goal.id == "g-waist" })
-        assertEquals(entries, vm.snapshotNow().history("m-guilherme", FakeState.WAIST))
+        assertEquals(entries, vm.snapshotNow().history("guilherme", FakeState.WAIST))
     }
 
     @Test

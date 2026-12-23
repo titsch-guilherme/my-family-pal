@@ -46,7 +46,7 @@ class RfSauProgresso008Test {
     fun `(RF-SAU-PROGRESSO-008) C01 Estimativa a partir de 3 dobras`() = runTest(main.dispatcher) {
         val w = World()
         // A man of 30: born 14 Mar 1996, assessment on 8 Dec 2026.
-        val id = w.useCases.recordAssessment(RecordAssessmentCommand("m-guilherme", "jackson-pollock-3-male", w.state.today, male3, Sex.Male, LocalDate.of(1996, 3, 14))).ok()
+        val id = w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", "jackson-pollock-3-male", w.state.today, male3, Sex.Male, LocalDate.of(1996, 3, 14))).ok()
         val fat = w.state.entries.single { it.assessmentId == id && it.source == EntrySource.EstimatedFromSkinfolds }
         assertEquals(14.9, w.state.assessments.single { it.id == id }.estimatedBodyFatPercent)
         assertEquals(14.9, fat.value)
@@ -55,7 +55,7 @@ class RfSauProgresso008Test {
 
     @Test
     fun `(RF-SAU-PROGRESSO-008) C02 Falta sexo ou data de nascimento - asks both and keeps them in the profile`() = runTest(main.dispatcher) {
-        val w = World(viewer = "m-marina1")
+        val w = World(viewer = "marina")
         val vm = skinfoldsTyped(w)
         // Marina's profile is empty: the step "Antes de calcular" asks for the two, nothing filled.
         assertEquals(AssessmentStep.Profile, vm.form.value.step)
@@ -65,7 +65,7 @@ class RfSauProgresso008Test {
         vm.save()
         advanceUntilIdle()
         assertEquals(AssessmentStep.Result, vm.form.value.step)
-        val profile = w.state.profiles.getValue("m-marina1")
+        val profile = w.state.profiles.getValue("marina")
         assertEquals(Sex.Male, profile.sex)
         assertEquals(LocalDate.of(1990, 1, 20), profile.birthDate)
         assertNotNull(w.state.assessments.single { it.id == vm.form.value.resultId }.estimatedBodyFatPercent)
@@ -73,7 +73,7 @@ class RfSauProgresso008Test {
 
     @Test
     fun `(RF-SAU-PROGRESSO-008) C02 Falta sexo ou data de nascimento - without them the skinfolds are saved without the estimate`() = runTest(main.dispatcher) {
-        val w = World(viewer = "m-marina1")
+        val w = World(viewer = "marina")
         val vm = skinfoldsTyped(w)
         assertEquals(AssessmentStep.Profile, vm.form.value.step)
         // Only the sex is informed: it goes to the profile; the date of birth stays missing, so no estimate.
@@ -82,8 +82,8 @@ class RfSauProgresso008Test {
         val a = w.state.assessments.single { it.id == vm.form.value.resultId }
         assertNull(a.estimatedBodyFatPercent)
         assertEquals(3, a.measureCount)
-        assertEquals(Sex.Male, w.state.profiles.getValue("m-marina1").sex)
-        assertNull(w.state.profiles.getValue("m-marina1").birthDate)
+        assertEquals(Sex.Male, w.state.profiles.getValue("marina").sex)
+        assertNull(w.state.profiles.getValue("marina").birthDate)
     }
 
     @Test
@@ -96,7 +96,7 @@ class RfSauProgresso008Test {
         vm.update { it.copy(birthDate = LocalDate.of(1996, 3, 4)) }
         vm.save()
         advanceUntilIdle()
-        assertEquals(LocalDate.of(1996, 3, 4), w.state.profiles.getValue("m-guilherme").birthDate)
+        assertEquals(LocalDate.of(1996, 3, 4), w.state.profiles.getValue("guilherme").birthDate)
         assertEquals(14.9, w.state.assessments.single { it.id == vm.form.value.resultId }.estimatedBodyFatPercent)
     }
 
@@ -114,22 +114,22 @@ class RfSauProgresso008Test {
         vm.update { it.copy(birthDate = LocalDate.of(2026, 12, 9)) }
         assertEquals(HealthErrors.FUTURE_DATE, vm.birthDateError(s))
         // The use case refuses it too, before the service.
-        val refused = w.useCases.recordAssessment(RecordAssessmentCommand("m-guilherme", "jackson-pollock-3-male", w.state.today, male3, Sex.Male, LocalDate.of(2010, 1, 1)))
+        val refused = w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", "jackson-pollock-3-male", w.state.today, male3, Sex.Male, LocalDate.of(2010, 1, 1)))
         assertEquals(HealthErrors.ESTIMATE_ADULT_ONLY, assertIs<MfpError.Validation>(refused.error()).code)
     }
 
     @Test
     fun `(RF-SAU-PROGRESSO-008) C04 Dependente`() = runTest(main.dispatcher) {
         val w = World()
-        val id = w.useCases.recordAssessment(RecordAssessmentCommand("m-theo", "jackson-pollock-3-male", w.state.today, male3)).ok()
+        val id = w.useCases.recordAssessment(RecordAssessmentCommand("theo", "jackson-pollock-3-male", w.state.today, male3)).ok()
         val a = w.state.assessments.single { it.id == id }
         assertNull(a.estimatedBodyFatPercent)
         assertEquals(3, w.state.entries.count { it.assessmentId == id })
         assertNull(BodyAssessmentRules.estimate("jackson-pollock-3-male", male3, Sex.Male, 30, dependent = true))
         // No profile step and no profile for a dependent (RN-SAU-PROGRESSO-011).
-        assertEquals(HealthErrors.DEPENDENT_NO_PROFILE, assertIs<MfpError.Validation>(w.useCases.healthProfile("m-theo").error()).code)
+        assertEquals(HealthErrors.DEPENDENT_NO_PROFILE, assertIs<MfpError.Validation>(w.useCases.healthProfile("theo").error()).code)
         val vm = AssessmentViewModel(w.useCases)
-        vm.start("m-theo")
+        vm.start("theo")
         advanceUntilIdle()
         vm.update { it.copy(choice = AssessmentChoice.Skinfold3) }
         assertTrue(!vm.showsProfileStep(w.snapshot()))
@@ -138,7 +138,7 @@ class RfSauProgresso008Test {
     @Test
     fun `(RF-SAU-PROGRESSO-008) C05 Sempre estimado`() = runTest(main.dispatcher) {
         val w = World()
-        val id = w.useCases.recordAssessment(RecordAssessmentCommand("m-guilherme", "jackson-pollock-3-male", w.state.today, male3)).ok()
+        val id = w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", "jackson-pollock-3-male", w.state.today, male3)).ok()
         val calculated = w.state.entries.filter { it.assessmentId == id && it.metric == CatalogMetric(BodyAssessmentRules.BODY_FAT_MEASURE) }
         assertTrue(calculated.isNotEmpty())
         assertTrue(calculated.all { it.source == EntrySource.EstimatedFromSkinfolds })
@@ -147,11 +147,11 @@ class RfSauProgresso008Test {
     @Test
     fun `health profile update leaves out what was not sent and refuses a future date of birth`() = runTest(main.dispatcher) {
         val w = World()
-        w.useCases.updateHealthProfile(com.myfamilypal.feature.goals.domain.UpdateHealthProfileCommand("m-guilherme", heightCm = 178.0)).ok()
-        val p = w.state.profiles.getValue("m-guilherme")
+        w.useCases.updateHealthProfile(com.myfamilypal.feature.goals.domain.UpdateHealthProfileCommand("guilherme", heightCm = 178.0)).ok()
+        val p = w.state.profiles.getValue("guilherme")
         assertEquals(FakeState.GUILHERME_PROFILE.birthDate, p.birthDate)
         assertEquals(178.0, p.heightCm)
-        val future = w.useCases.updateHealthProfile(com.myfamilypal.feature.goals.domain.UpdateHealthProfileCommand("m-guilherme", birthDate = LocalDate.of(2027, 1, 1)))
+        val future = w.useCases.updateHealthProfile(com.myfamilypal.feature.goals.domain.UpdateHealthProfileCommand("guilherme", birthDate = LocalDate.of(2027, 1, 1)))
         assertEquals(HealthErrors.FUTURE_DATE, assertIs<MfpError.Validation>(future.error()).code)
     }
 }

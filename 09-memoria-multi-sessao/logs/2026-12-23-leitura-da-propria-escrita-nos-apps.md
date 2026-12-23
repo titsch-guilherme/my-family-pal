@@ -22,7 +22,7 @@ Levar aos apps nativos as correções da leitura depois de um comando (ADR-0078)
 | DIV-373 | Início, Objetivos e Medidas, Treinos, Alimentos e Diário, Cardápio e Receitas mandam `minVersion` ao ler os membros da família |
 | DIV-540 | Link de convite com token fora de 22 a 128 caracteres mostra o convite indisponível, sem chamar a API |
 | DIV-1180 | iPhone: sai na hora depois de excluir a conta, sem reler a família |
-| DIV-1181 | Android mock: Objetivos e Medidas com os mesmos ids de membro de Treinos |
+| DIV-1181 | Registrada e aberta: no Android mock, Objetivos e Medidas usam ids de membro diferentes dos de Treinos |
 
 ## Decisões
 
@@ -36,4 +36,5 @@ Nenhuma nova. A faixa DEC-1180 a 1184 ficou sem uso; livres DIV-1182 a 1184.
 
 ## Próximos passos
 
+- DIV-1181 com o próximo PR do módulo 03 no Android; a troca pronta está no commit `9a063c8bc`.
 - Jornadas nativas (Maestro) contra dev: sem elas os itens não contam como implementados (DEC-673).

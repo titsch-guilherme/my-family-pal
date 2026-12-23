@@ -42,7 +42,7 @@ class RfSauObjetivo003Test {
         assertEquals(100, GoalRules.percent(86.0, 78.0, 77.5))
         assertTrue(GoalRules.reached(86.0, 78.0, 77.5))
         val w = World()
-        w.useCases.recordProgress(com.myfamilypal.feature.goals.domain.RecordProgressCommand("m-guilherme", FakeState.WEIGHT, 77.5, w.state.today)).ok()
+        w.useCases.recordProgress(com.myfamilypal.feature.goals.domain.RecordProgressCommand("guilherme", FakeState.WEIGHT, 77.5, w.state.today)).ok()
         val vm = GoalsViewModel(w.useCases)
         vm.start(null)
         advanceUntilIdle()

@@ -29,7 +29,7 @@ class RfSauObjetivo001ScreenTest {
 
     @Test
     fun `(RF-SAU-OBJETIVO-001) C02 Sem objetivos - the empty state and the way to create the first`() {
-        val app = HealthScreens(compose, World(viewer = "m-marina1"))
+        val app = HealthScreens(compose, World(viewer = "marina"))
         app.goals()
         app.sees("Nenhum objetivo ainda")
         app.tap("Criar o primeiro objetivo")
@@ -38,7 +38,7 @@ class RfSauObjetivo001ScreenTest {
 
     @Test
     fun `(RF-SAU-OBJETIVO-001) C03 Outro adulto - Marina sees the goals of Guilherme`() {
-        val app = HealthScreens(compose, World(viewer = "m-marina1"))
+        val app = HealthScreens(compose, World(viewer = "marina"))
         app.goals()
         app.tap("Guilherme")
         app.sees("Chegar a 78 kg", "Saúde · Guilherme")

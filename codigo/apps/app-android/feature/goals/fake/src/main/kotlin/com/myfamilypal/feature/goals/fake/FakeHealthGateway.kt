@@ -71,25 +71,25 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
             val BENCH = PerformanceMetric("Supino", "kg")
 
             fun members() = mutableListOf(
-                HealthMember("m-guilherme", "Guilherme", "G", 1, MemberKind.Adult),
-                HealthMember("m-marina1", "Marina", "M", 2, MemberKind.Adult),
+                HealthMember("guilherme", "Guilherme", "G", 1, MemberKind.Adult),
+                HealthMember("marina", "Marina", "M", 2, MemberKind.Adult),
                 // Every active adult is Theo's guardian (DIV-015).
-                HealthMember("m-theo", "Theo", "T", 3, MemberKind.Dependent, hasAccount = true, guardianIds = setOf("m-guilherme", "m-marina1")),
+                HealthMember("theo", "Theo", "T", 3, MemberKind.Dependent, hasAccount = true, guardianIds = setOf("guilherme", "marina")),
             )
 
             /** Guilherme's health profile as in AvaliacaoCorporal · perfil: male, born 14 Mar 1996 (RF-SAU-PROGRESSO-008 C03). Marina has none (C02). */
-            val GUILHERME_PROFILE = HealthProfile("m-guilherme", Sex.Male, LocalDate.of(1996, 3, 14), updatedAt = Instant.parse("2026-11-03T10:00:00Z"))
+            val GUILHERME_PROFILE = HealthProfile("guilherme", Sex.Male, LocalDate.of(1996, 3, 14), updatedAt = Instant.parse("2026-11-03T10:00:00Z"))
 
             /** Same data as the approved prototypes (Objetivos "lista", Progresso "medidas" and "objetivo"). */
-            fun seed(today: LocalDate = TODAY, viewerId: String = "m-guilherme"): FakeState = FakeState(viewerId, today, members()).apply {
-                val me = "m-guilherme"
+            fun seed(today: LocalDate = TODAY, viewerId: String = "guilherme"): FakeState = FakeState(viewerId, today, members()).apply {
+                val me = "guilherme"
                 profiles[me] = GUILHERME_PROFILE
                 // Weight: "Chegar a 78 kg", 86,0 on 6 Oct to 81,4 on 8 Dec (10 entries; 1 Dec by Marina at 7:42).
                 val weightStart = entry(me, WEIGHT, 86.0, "2026-10-06", id = "e-weight-start")
                 listOf("2026-10-13" to 85.4, "2026-10-20" to 85.1, "2026-10-27" to 84.3, "2026-11-03" to 84.0, "2026-11-10" to 83.2).forEach { (d, v) -> entry(me, WEIGHT, v, d) }
                 entry(me, WEIGHT, 82.9, "2026-11-17", note = "depois do feriado")
                 entry(me, WEIGHT, 82.1, "2026-11-24")
-                entry(me, WEIGHT, 81.6, "2026-12-01", author = "m-marina1", time = "07:42", id = "e-weight-dec1")
+                entry(me, WEIGHT, 81.6, "2026-12-01", author = "marina", time = "07:42", id = "e-weight-dec1")
                 entry(me, WEIGHT, 81.4, "2026-12-08")
                 goals += Goal("g-weight", me, GoalType.BodyWeight, WEIGHT, "Chegar a 78 kg", 86.0, weightStart.date, weightStart.id, 78.0, LocalDate.of(2027, 3, 31), createdAt = weightStart.createdAt)
 
@@ -126,11 +126,11 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
                 assessments += BodyAssessment(a, me, LocalDate.of(2026, 12, 8), "jackson-pollock-3-male", folds.size, fat.value)
 
                 // Theo (dependent, guardian Guilherme): "Nadar 50 m contínuos", 25 → 35 m (40 %), recorded by Guilherme.
-                val theoStart = entry("m-theo", SWIM_CONTINUOUS, 25.0, "2026-10-18", author = me)
-                entry("m-theo", SWIM_CONTINUOUS, 30.0, "2026-11-08", author = me)
-                entry("m-theo", SWIM_CONTINUOUS, 30.0, "2026-11-29", author = me)
-                entry("m-theo", SWIM_CONTINUOUS, 35.0, "2026-12-06", author = me)
-                goals += Goal("g-theo-swim", "m-theo", GoalType.Performance, SWIM_CONTINUOUS, "Nadar 50 m contínuos", 25.0, theoStart.date, theoStart.id, 50.0, createdAt = theoStart.createdAt)
+                val theoStart = entry("theo", SWIM_CONTINUOUS, 25.0, "2026-10-18", author = me)
+                entry("theo", SWIM_CONTINUOUS, 30.0, "2026-11-08", author = me)
+                entry("theo", SWIM_CONTINUOUS, 30.0, "2026-11-29", author = me)
+                entry("theo", SWIM_CONTINUOUS, 35.0, "2026-12-06", author = me)
+                goals += Goal("g-theo-swim", "theo", GoalType.Performance, SWIM_CONTINUOUS, "Nadar 50 m contínuos", 25.0, theoStart.date, theoStart.id, 50.0, createdAt = theoStart.createdAt)
             }
         }
     }
