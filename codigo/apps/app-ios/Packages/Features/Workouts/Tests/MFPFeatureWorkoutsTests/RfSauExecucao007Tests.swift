@@ -94,6 +94,40 @@ import Testing
 }
 
 extension RfSauExecucao007ScreenTests {
+    @Test("[RF-SAU-EXECUCAO-007] C05 \"Concluir treino\" no rodapé do último exercício leva ao resumo")
+    @MainActor func finishFromFooter() async throws {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.g)
+        f.stack = [.session]
+        f.session = try await w.start("w-pull1")
+        let m = SessionModel(useCases: w.uc, flow: f)
+        #expect(m.mainAction == .logSet)
+        let last = try #require(f.session?.exercises.count) - 1
+        m.go(to: last)
+        for _ in 0..<3 { m.logCurrentSet(); m.skipRest() }
+        // Feito o último, a sessão vai ao que falta; de volta a ele, o rodapé conclui.
+        m.go(to: last)
+        #expect(m.mainAction == .finish)
+        m.finish()
+        #expect(f.screen == .summary)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-007] C05 Num exercício feito no meio do treino, o rodapé leva ao que falta")
+    @MainActor func nextFromFooter() async throws {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.g)
+        f.stack = [.session]
+        f.session = try await w.start("w-pull1")
+        let m = SessionModel(useCases: w.uc, flow: f)
+        for _ in 0..<3 { m.logCurrentSet(); m.skipRest() }
+        m.go(to: 0)
+        #expect(m.mainAction == .nextExercise)
+        m.goToPending()
+        #expect(f.session?.currentIndex == 1 && m.mainAction == .logSet)
+    }
+}
+
+extension RfSauExecucao007ScreenTests {
     @Test("[RF-SAU-EXECUCAO-007] C01 Resumo na tela")
     @MainActor func lastSetOpensSummary() async throws {
         let w = await World()
@@ -151,3 +185,61 @@ extension RfSauExecucao007ScreenTests {
     }
 }
 
+/// Corrigir uma série no resumo (RF-SAU-EXECUCAO-007 C06).
+@Suite struct RfSauExecucao007EditTests {
+    @Test("[RF-SAU-EXECUCAO-007] C06 Corrigir uma série no resumo")
+    func correctRules() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        let e = s.index(of: "dumbbell-pullover")
+        for i in 0..<3 { _ = SessionRules.logSet(&s, exercise: e, set: i, value: LoggedSet(loadKg: 14, reps: 12), at: w.clock.now) }
+        let before = SessionSummary(s, endedAt: w.clock.now)
+        #expect(before.volumeKg == 1_008 && before.records == 0)
+        SessionRules.correct(&s, exercise: e, set: 0, value: LoggedSet(loadKg: 16, reps: 12))
+        let after = SessionSummary(s, endedAt: w.clock.now)
+        // Halter em par: 2 × 12 × (16 + 14 + 14).
+        #expect(after.volumeKg == 1_056)
+        #expect(after.records == 1 && after.exercises[0].rows[0].set.record)
+    }
+
+    @MainActor func open() async throws -> (World, WorkoutsFlow, SummaryModel, String) {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.g)
+        f.stack = [.session, .summary]
+        var s = try await w.start("w-pull1")
+        let e = s.index(of: "dumbbell-pullover")
+        for i in 0..<3 { _ = SessionRules.logSet(&s, exercise: e, set: i, value: LoggedSet(loadKg: 14, reps: 12), at: w.clock.now) }
+        f.session = s
+        return (w, f, SummaryModel(useCases: w.uc, flow: f), s.exercises[e].id)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-007] C06 Corrigir uma série no resumo na tela")
+    @MainActor func correctScreen() async throws {
+        let (w, f, m, id) = try await open()
+        m.editSet(id, 0)
+        #expect(m.edit == SummaryModel.Edit(exerciseId: id, set: 0, load: "14", reps: "12"))
+        m.edit?.load = "16"
+        m.finishEdit()
+        #expect(m.edit == nil)
+        let sum = try #require(m.summary)
+        #expect(sum.volumeKg == 1_056 && sum.records == 1)
+        // A correção fica guardada no aparelho e vai com o treino salvo.
+        try await f.close {}
+        let kept = try #require(await w.store.load(memberId: World.g))
+        #expect(kept.exercises.first { $0.id == id }?.sets[0].value.loadKg == 16)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-007] C06 Campo vazio não grava, e tocar de novo na série fecha a correção")
+    @MainActor func incompleteEdit() async throws {
+        let (_, f, m, id) = try await open()
+        m.editSet(id, 1)
+        m.edit?.load = ""
+        #expect(m.editedValue == nil)
+        m.finishEdit()
+        #expect(m.edit != nil && f.session?.exercises.first { $0.id == id }?.sets[1].value.loadKg == 14)
+        m.edit?.load = "14"; m.edit?.reps = "0"
+        #expect(m.editedValue == nil)
+        m.editSet(id, 1)
+        #expect(m.edit == nil)
+    }
+}

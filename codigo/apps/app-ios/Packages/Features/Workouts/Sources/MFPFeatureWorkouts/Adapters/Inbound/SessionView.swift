@@ -408,11 +408,12 @@ public struct SessionView: View {
                     .frame(width: 56, height: 56)
                     .accessibilityLabel(T.exercisesSwapTitle)
                 Group {
-                    if resting {
-                        MfpButton(T.sessionSkipRest, variant: .secondary, large: true) { model.skipRest() }
-                    } else if s.current == nil {
-                        MfpButton(T.workoutsAddExercise, large: true) { onLibrary(.addToSession) }
-                    } else {
+                    switch model.mainAction {
+                    case .skipRest: MfpButton(T.sessionSkipRest, variant: .secondary, large: true) { model.skipRest() }
+                    case .addExercise: MfpButton(T.workoutsAddExercise, large: true) { onLibrary(.addToSession) }
+                    case .finish: MfpButton(T.sessionFinish, large: true) { model.finish() }
+                    case .nextExercise: MfpButton(T.sessionNextExercise, large: true) { model.goToPending() }
+                    case .logSet:
                         MfpButton(T.sessionLogSet, large: true) {
                             if s.current?.exercise.logType.hasDuration == true {
                                 model.logCurrentSet()

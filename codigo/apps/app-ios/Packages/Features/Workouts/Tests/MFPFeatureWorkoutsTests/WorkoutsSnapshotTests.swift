@@ -357,6 +357,21 @@ import UIKit
         return f
     }
 
+    /// Último exercício com as séries feitas: "Concluir treino" no rodapé.
+    @Test("[RF-SAU-EXECUCAO-007] execucao-treino-ultimo")
+    func execucaoUltimo() async throws {
+        let w = await World()
+        let f = try await sessaoPullover(w, current: 6)
+        var s = try #require(f.session)
+        for i in s.exercises[6].sets.indices {
+            _ = SessionRules.logSet(&s, exercise: 6, set: i, value: LoggedSet(loadKg: 20, reps: 12), at: w.clock.now)
+        }
+        s.rest = nil
+        s.currentIndex = 6
+        f.session = s
+        try await gravarSessao("execucao-treino-ultimo", w, f)
+    }
+
     @Test("[RF-SAU-EXECUCAO-011] execucao-treino-pausado")
     func execucaoPausado() async throws {
         let w = await World()
@@ -569,6 +584,22 @@ import UIKit
     func resumoResumo() async throws {
         let w = await World()
         try await gravarResumo("resumo-treino-resumo", try await resumo(w))
+    }
+
+    @Test("[RF-SAU-EXECUCAO-007] resumo-treino-por-fazer")
+    func resumoPorFazer() async throws {
+        let w = await World()
+        try await gravarResumo("resumo-treino-por-fazer", try await resumo(w, done: 6))
+    }
+
+    @Test("[RF-SAU-EXECUCAO-007] resumo-treino-corrigir")
+    func resumoCorrigir() async throws {
+        let w = await World()
+        let m = try await resumo(w)
+        // Série 1 do pullover com 16 já digitado, como o protótipo.
+        m.editSet(try #require(m.flow.session?.exercises[3].id), 0)
+        m.edit?.load = "16"
+        try await gravarResumo("resumo-treino-corrigir", m)
     }
 
     @Test("[RF-SAU-EXECUCAO-007] resumo-treino-incompleto")

@@ -199,18 +199,10 @@ public struct SummaryView: View {
                 }
                 .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
                 .mfpLineHeight(1.3, size: 12).padding(.vertical, 4)  // .rs-sets th: 500 12/1.3, 4 de respiro
-                ForEach(Array(row.rows.enumerated()), id: \.offset) { i, r in
+                ForEach(row.rows, id: \.index) { r in
                     HStack(spacing: 0) {
-                        Text("\(i + 1)").frame(width: 44, alignment: .leading)
-                        HStack(spacing: 6) {
-                            Text(value(r.set.value, e.exercise))
-                            if r.set.record {
-                                HStack(spacing: 4) { MfpStrokeIcon(HealthGlyph.star, size: 12); Text(T.healthRecordBadge) }
-                                    .font(MfpFont.sans(11, .caption2, .bold)).foregroundStyle(MfpColor.accentFg)
-                                    .padding(.horizontal, 8).padding(.vertical, 2).background(MfpColor.accentBg, in: .capsule)
-                            }
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                        Text("\(r.index + 1)").frame(width: 44, alignment: .leading)
+                        setValue(r, e)
                         Text(oneRm(r, e.exercise)).frame(width: 112, alignment: .trailing)
                     }
                     .font(MfpFont.sans(14, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
@@ -220,10 +212,58 @@ public struct SummaryView: View {
                 }
             }
             .padding(.top, 8)
+            if let x = model.edit, x.exerciseId == e.id { editRow(x, e) }
         }
         .padding(MfpSpace.s4)
         .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
         .overlay(RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault, lineWidth: 1))
+    }
+
+    /// Carga × repetições; tocar abre a correção da série, e o sublinhado diz que dá para tocar (RF-SAU-EXECUCAO-007 C06).
+    @ViewBuilder private func setValue(_ r: SessionSummary.Row, _ e: SessionExercise) -> some View {
+        let text = value(r.set.value, e.exercise)
+        if model.canCorrect {
+            Button { model.editSet(e.id, r.index) } label: {
+                HStack(spacing: 8) {
+                    Text(text).underline(true, color: MfpColor.borderStrong)
+                    recordBadge(r)
+                }
+                // .rs-sets td a: 44 de altura mínima.
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel([T.summaryEditSet(r.index + 1), text, r.set.record ? T.healthRecordBadge : ""].filter { !$0.isEmpty }.joined(separator: ", "))
+        } else {
+            HStack(spacing: 8) { Text(text); recordBadge(r) }.frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    @ViewBuilder private func recordBadge(_ r: SessionSummary.Row) -> some View {
+        if r.set.record {
+            HStack(spacing: 4) { MfpStrokeIcon(HealthGlyph.star, size: 12); Text(T.healthRecordBadge) }
+                .font(MfpFont.sans(11, .caption2, .bold)).foregroundStyle(MfpColor.accentFg)
+                .padding(.horizontal, 8).padding(.vertical, 2).background(MfpColor.accentBg, in: .capsule)
+        }
+    }
+
+    /// `.rs-edit`: carga, repetições e "Pronto", com 8 entre eles e 8 em cima e embaixo.
+    private func editRow(_ x: SummaryModel.Edit, _ e: SessionExercise) -> some View {
+        HStack(alignment: .bottom, spacing: 8) {
+            if e.exercise.logType.hasLoad {
+                // A unidade é a de quem usa o app (RF-SAU-EXECUCAO-013).
+                MfpField(T.healthJoinDot(T.healthSetN(x.set + 1), Fmt.loadUnit),
+                         text: Binding(get: { model.edit?.load ?? "" }, set: { model.edit?.load = $0 }), kind: .decimal, maxLength: 7, onSubmit: model.finishEdit)
+            }
+            MfpField(e.exercise.logType.hasDuration ? T.summaryDuration : T.healthColReps,
+                     text: Binding(get: { model.edit?.reps ?? "" }, set: { model.edit?.reps = $0 }), kind: .integer, maxLength: 4, onSubmit: model.finishEdit)
+            MfpButton(T.summaryEditDone) { model.finishEdit() }
+                .disabled(model.editedValue == nil)
+                .fixedSize()
+        }
+        .padding(.vertical, 8)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(T.summaryEditSet(x.set + 1))
     }
 
     private func value(_ v: LoggedSet, _ e: Exercise) -> String {

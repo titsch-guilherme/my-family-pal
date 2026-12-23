@@ -63,3 +63,24 @@ import Testing
         #expect(await w.gateway.finished.isEmpty)
     }
 }
+
+/// Voltar depois de salvar (mockado: modelos sobre os repositórios em memória).
+@Suite struct RfSauExecucao008ScreenTests {
+    @Test("[RF-SAU-EXECUCAO-008] C06 Voltar depois de salvar")
+    @MainActor func backAfterSaving() async throws {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.g)
+        f.session = try await w.start("w-legs1")
+        f.stack = [.session]
+        let m = SessionModel(useCases: w.uc, flow: f)
+        m.logCurrentSet()
+        m.finish()
+        #expect(f.screen == .summary)
+        #expect(await SummaryModel(useCases: w.uc, flow: f).save())
+        // Nem a execução nem o resumo ficam na pilha: "voltar" não os reabre, e não há sessão em andamento.
+        #expect(f.stack.isEmpty && f.session == nil)
+        f.pop()
+        #expect(f.screen != .session && f.screen != .summary)
+        #expect(await w.uc.ongoing(memberId: World.g) == nil)
+    }
+}
