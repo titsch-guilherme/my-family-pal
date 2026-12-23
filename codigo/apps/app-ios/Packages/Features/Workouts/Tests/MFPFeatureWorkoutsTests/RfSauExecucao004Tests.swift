@@ -94,6 +94,8 @@ import Testing
     @Test("[RF-SAU-EXECUCAO-004] C07 Som nos últimos 3 segundos")
     func sound() {
         #expect((0...10).filter(RestCues.pulse) == [1, 2, 3])
+        // O arquivo do som já traz os três pulsos e o sinal final: começa uma vez, a 3 s do fim.
+        #expect((0...10).filter { RestCues.plays(remaining: $0, soundOn: true) } == [3])
     }
 
     @Test("[RF-SAU-EXECUCAO-004] C08 Movimento reduzido")
@@ -228,6 +230,22 @@ import Testing
         #expect(m.session?.rest?.isPaused == true && m.session?.rest?.remaining(at: w.clock.now) == 40 && !m.isPaused)
         m.toggleRest()
         #expect(m.session?.rest?.isPaused == false)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C12 Som desligado: o menu desliga, o aparelho guarda e nada toca")
+    @MainActor func soundOffScreen() async throws {
+        let (_, m) = try await screen()
+        #expect(m.restSound)
+        await m.toggleRestSound()
+        #expect(!m.restSound)
+        #expect(await m.useCases.alerts.soundOn() == false)
+        #expect(!(0...10).contains { RestCues.plays(remaining: $0, soundOn: m.restSound) })
+        // A vibração do fim continua.
+        #expect(RestCues.finished(from: 1, to: 0))
+        // Outra abertura da tela lê o que ficou no aparelho.
+        let again = SessionModel(useCases: m.useCases, flow: m.flow)
+        await again.loadMembers()
+        #expect(!again.restSound)
     }
 
     @Test("[RF-SAU-EXECUCAO-004] C10 Guardar o novo descanso na tela")

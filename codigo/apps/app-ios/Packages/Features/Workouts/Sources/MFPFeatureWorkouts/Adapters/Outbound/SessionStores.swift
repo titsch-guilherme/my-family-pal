@@ -32,6 +32,8 @@ public struct SilentRestAlerts: RestAlerts {
     public func notificationsDecided() async -> Bool { true }
     public func requestNotifications() async -> Bool { false }
     public func declineNotifications() async {}
+    public func soundOn() async -> Bool { true }
+    public func setSound(_ on: Bool) async {}
     public func sessionChanged(_ s: WorkoutSession, language: AppLanguage) async {}
     public func sessionEnded() async {}
 }

@@ -397,7 +397,7 @@ public struct SessionView: View {
                              paused: held, actions: restActions(held))
                     // Contagem sonora dos últimos 3 s com o app aberto (ADR-0039; fora do app, o aviso local toca o som).
                     .onChange(of: remaining) { old, v in
-                        if v == 3 { RestSoundPlayer.play() }
+                        if RestCues.plays(remaining: v, soundOn: model.restSound) { RestSoundPlayer.play() }
                         if RestCues.finished(from: old, to: v) { RestSoundPlayer.vibrate() }
                     }
             }
@@ -457,7 +457,7 @@ public struct SessionView: View {
 
     private func menu(_ e: SessionExercise) -> some View {
         // Como o menu da etapa B (DEC-528, DEC-560): "Pular exercício" fica na tela e o treino se conclui pelo resumo,
-        // a última página; o som do fim do descanso entra com o PR do som (DEC-653).
+        // a última página.
         MfpContainedSheet(e.exercise.name(Fmt.language), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
                 HealthActionRow(glyph: HealthGlyph.swap, title: T.sessionSwapToday, meta: T.sessionSwapTodayHelp) { Task { await model.openSwap() } }
@@ -468,6 +468,7 @@ public struct SessionView: View {
                     HealthActionRow(glyph: HealthGlyph.superset, title: T.sessionSupersetWithNext, meta: T.sessionSupersetHint) { model.toggleSuperset() }
                 }
                 HealthActionRow(glyph: HealthGlyph.chart, title: T.sessionViewHistory) { model.sheet = .history }
+                HealthActionRow(glyph: HealthGlyph.sound, title: model.restSound ? T.sessionRestSoundOn : T.sessionRestSoundOff, meta: T.sessionRestSoundHint) { Task { await model.toggleRestSound() } }
             }
             // Alinhada ao cabeçalho da folha (20 pt), 7,5 abaixo dele como no protótipo (r12).
             .padding(.horizontal, MfpSpace.s5).padding(.top, 7.5)

@@ -18,6 +18,8 @@ public actor LiveActivityRestAlerts: RestAlerts {
     public static let restAlertId = "workouts.rest-end"
     /// Som do fim do descanso da conta (05-design/design-system/sons, copiados para o app; RF-SAU-EXECUCAO-014).
     public static var sound: String { RestSoundInUse.shared.sound.fileName }
+    /// Aviso com o som desligado: um arquivo mudo. Sem som, o iOS não vibra; com o som do sistema, tocaria.
+    static let silent = "rest-silent.wav"
     /// Antecedência do aviso: os três pulsos dos últimos 3 s (RN-SAU-EXECUCAO-005).
     public static let lead: TimeInterval = 3
 
@@ -26,10 +28,13 @@ public actor LiveActivityRestAlerts: RestAlerts {
     let now: @Sendable () -> Date
     /// Onde fica o "Agora não" (UserDefaults do app; os testes passam uma chave própria).
     let declinedKey: String
+    /// Onde fica "Som do fim do descanso: desligado", só deste aparelho.
+    let soundOffKey: String
 
     public init(notifier: any LocalNotifier, presenter: any SessionActivityPresenting, now: @escaping @Sendable () -> Date = { Date() },
-                declinedKey: String = "workouts.notifications.declined") {
+                declinedKey: String = "workouts.notifications.declined", soundOffKey: String = "workouts.rest-sound.off") {
         self.notifier = notifier; self.presenter = presenter; self.now = now; self.declinedKey = declinedKey
+        self.soundOffKey = soundOffKey
     }
 
     public func notificationsDecided() async -> Bool {
@@ -37,6 +42,8 @@ public actor LiveActivityRestAlerts: RestAlerts {
         return await notifier.authorizationDecided()
     }
     public func declineNotifications() async { UserDefaults.standard.set(true, forKey: declinedKey) }
+    public func soundOn() async -> Bool { !UserDefaults.standard.bool(forKey: soundOffKey) }
+    public func setSound(_ on: Bool) async { UserDefaults.standard.set(!on, forKey: soundOffKey) }
     public func requestNotifications() async -> Bool { await notifier.requestAuthorization() }
 
     public func sessionChanged(_ s: WorkoutSession, language: AppLanguage) async {
@@ -49,7 +56,7 @@ public actor LiveActivityRestAlerts: RestAlerts {
         if let ends = glance.restEndsAt, ends.timeIntervalSinceNow > Self.lead {
             await notifier.schedule(LocalAlert(id: Self.restAlertId, title: glance.workoutName,
                                                body: Self.restDoneText(glance, language: language),
-                                               fireAt: ends.addingTimeInterval(-Self.lead), sound: Self.sound))
+                                               fireAt: ends.addingTimeInterval(-Self.lead), sound: await soundOn() ? Self.sound : Self.silent))
         } else {
             await notifier.cancel(id: Self.restAlertId)
         }

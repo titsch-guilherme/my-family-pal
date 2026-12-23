@@ -193,6 +193,9 @@ targets:
         buildPhase: resources
       - path: ../../../05-design/design-system/sons/rest-countdown-grave.wav
         buildPhase: resources
+      # Silence for the local notice with the rest end sound off: without a sound file iOS does not vibrate.
+      - path: Resources/rest-silent.wav
+        buildPhase: resources
     dependencies:
       - { package: Firebase, product: FirebaseCrashlytics }
       # Lido só no Dev (condição MFP_TEST_SIGN_IN): o toggle que mostra o login de teste (ADR-0066).
@@ -268,6 +271,9 @@ targets:
       - path: ../../../05-design/design-system/sons/rest-countdown.wav
         buildPhase: resources
       - path: ../../../05-design/design-system/sons/rest-countdown-grave.wav
+        buildPhase: resources
+      # Silence for the local notice with the rest end sound off: without a sound file iOS does not vibrate.
+      - path: Resources/rest-silent.wav
         buildPhase: resources
     preBuildScripts:
       # Bundle id and environment come from the configuration, not the target: `-scheme MyFamilyPal-Mock -configuration Prod`

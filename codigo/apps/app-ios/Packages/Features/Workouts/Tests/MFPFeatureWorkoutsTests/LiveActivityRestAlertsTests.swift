@@ -55,6 +55,25 @@ import MFPTesting
         }
     }
 
+    @Test("[RF-SAU-EXECUCAO-014] C04 Som desligado na execução: com o Grave escolhido, o aviso fica mudo e vibra")
+    func soundOff() async throws {
+        let (w, s) = try await resting()
+        let clock = w.clock, key = "test.rest-sound.\(UUID().uuidString)"
+        defer { RestSoundInUse.shared.set(.classic); UserDefaults.standard.removeObject(forKey: key) }
+        RestSoundInUse.shared.set(.low)
+        let notifier = RecordingNotifier()
+        let alerts = LiveActivityRestAlerts(notifier: notifier, presenter: RecordingActivityPresenter(), now: { clock.now }, soundOffKey: key)
+        #expect(await alerts.soundOn())
+        await alerts.setSound(false)
+        await alerts.sessionChanged(s, language: .ptBR)
+        // Um arquivo mudo, e não "sem som": sem som o iOS não vibra.
+        #expect(await notifier.scheduled.last?.sound == LiveActivityRestAlerts.silent)
+        #expect(!RestCues.plays(remaining: 3, soundOn: await alerts.soundOn()))
+        await alerts.setSound(true)
+        await alerts.sessionChanged(s, language: .ptBR)
+        #expect(await notifier.scheduled.last?.sound == "rest-countdown-grave.wav")
+    }
+
     @Test("[RF-SAU-EXECUCAO-004] C02 Pular o descanso cancela o aviso")
     func skipCancels() async throws {
         var (w, s) = try await resting()

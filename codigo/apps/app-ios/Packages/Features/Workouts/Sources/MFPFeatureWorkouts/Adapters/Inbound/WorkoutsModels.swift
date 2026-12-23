@@ -649,12 +649,16 @@ public final class SessionModel {
     /// Família (nome de quem treina quando o responsável registra pelo dependente).
     public private(set) var members: [HealthMember] = []
 
+    /// "Som do fim do descanso" deste aparelho (menu da execução).
+    public private(set) var restSound = true
+
     public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow) { self.useCases = useCases; self.flow = flow }
 
     private var reading = false
 
     /// O que vem da rede chega com a sessão já na tela: a família, o histórico e os supersets do treino.
     public func loadMembers() async {
+        restSound = await useCases.alerts.soundOn()
         async let histories: Void = readHistories()
         async let supersets: Void = followWorkout()
         members = (try? await useCases.gateway.members()) ?? members
@@ -687,6 +691,13 @@ public final class SessionModel {
         let uc = useCases, lang = flow.language
         flow.write { await uc.persist(s, language: lang) }
         await followWorkout()
+    }
+
+    /// "Som do fim do descanso: ligado/desligado": vale já para o descanso que está correndo (o aviso é reagendado).
+    public func toggleRestSound() async {
+        restSound.toggle()
+        await useCases.alerts.setSound(restSound)
+        if let s = session, !closed { await useCases.alerts.sessionChanged(s, language: flow.language) }
     }
 
     public var session: WorkoutSession? { flow.session }

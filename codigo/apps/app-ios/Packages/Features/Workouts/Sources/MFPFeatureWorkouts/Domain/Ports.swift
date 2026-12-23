@@ -102,6 +102,9 @@ public protocol RestAlerts: Sendable {
     func requestNotifications() async -> Bool
     /// "Agora não": a pergunta não volta (só o ajuste muda isso depois).
     func declineNotifications() async
+    /// "Som do fim do descanso", no menu da execução: guardado no aparelho; desligado, só vibra (RN-SAU-EXECUCAO-013).
+    func soundOn() async -> Bool
+    func setSound(_ on: Bool) async
     func sessionChanged(_ s: WorkoutSession, language: AppLanguage) async
     func sessionEnded() async
 }
