@@ -20,7 +20,7 @@ export function mealDay(date: string, planned: ReadonlyArray<Meal>, entries: Rea
   return { date, plannedMeals, loggedMeals, mealsComplete };
 }
 
-/** Today against the member's targets (RF-ALI-DIARIO-014); null where there is no target. */
+/** Today against the member's targets (RN-INI-PAINEL-003 and -013); null where there is no target. */
 export function todayIntake(entries: ReadonlyArray<DiaryEntryRecord>, targets: Targets | null) {
   const total = sumMacros(entries);
   return {
