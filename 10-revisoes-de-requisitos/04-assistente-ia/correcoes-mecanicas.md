@@ -28,3 +28,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-22 | Pergunta em aberto IA-P-34 | DIV-365 | DEC-054: a linha passou a registrar a decisão já aprovada na rodada | sugestão trocada pela decisão da r11 | `88dd50ce` → `9d1f86f1` |
 | 2026-12-22 | Tela assistente-ia/ConexaoMcp | DIV-366 | DEC-948: os cenários novos não aparecem nessas telas | telas conferidas contra o RF-IA-MCP-002 da r11, sem mudar o desenho | `554e6741` → `554e6741` |
 | 2026-12-22 | Tela assistente-ia/HistoricoConversas | DIV-366 | DEC-948: os cenários novos não aparecem nessas telas | telas conferidas contra o RF-IA-MCP-002 da r11, sem mudar o desenho | `bc492838` → `bc492838` |
+| 2026-12-22 | Pergunta em aberto IA-P-35 | DIV-367 | DEC-054: a linha passou a registrar a decisão já aprovada na rodada | sugestão trocada pela decisão da r12 | `dad2fb88` → `cccd7015` |

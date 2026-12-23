@@ -166,8 +166,8 @@ Cenário: Desfazer um registro simples
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Cartão de resultado | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C02 Desfazer um registro simples | agente | and, ios, web | and, ios, web | and, ios, web | — |
+| C01 Cartão de resultado | — | — | — | — | observado em uso por telemetria (ADR-0053); roteiro com modelo real em dev: ROT-IA-02 |
+| C02 Desfazer um registro simples | agente | and, ios, web, agente | and, ios, web | and, ios, web | roteiro com modelo real em dev: ROT-IA-02 |
 
 ### RF-IA-CONVERSA-006 — Sugestões iniciais conforme permissões
 
@@ -230,7 +230,7 @@ Cenário: Assunto fora do app
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
 | C01 Funcionalidade inexistente | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C02 Sem permissão | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Sem permissão | agente | agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053); roteiro com modelo real em dev: ROT-IA-06 |
 | C03 Assunto fora do app | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-CONVERSA-008 — Falha ao executar
@@ -260,7 +260,7 @@ Cenário: O assistente não afirma o que não aconteceu
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Erro do serviço | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C01 Erro do serviço | agente | and, ios, web, agente | and, ios, web | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 | C02 Pedido com várias ações e falha parcial | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C03 O assistente não afirma o que não aconteceu | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
@@ -446,8 +446,8 @@ Cenário: Mensagem longa demais
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Limite do mês atingido | agente | and, ios, web | and, ios, web | and, ios, web |
-| C02 Limite atingido no meio de uma conversa | agente | and, ios, web | and, ios, web | and, ios, web |
+| C01 Limite do mês atingido | agente | and, ios, web, agente | and, ios, web | and, ios, web |
+| C02 Limite atingido no meio de uma conversa | agente | and, ios, web, agente | and, ios, web | and, ios, web |
 | C03 Muitos pedidos em pouco tempo | — | and, ios, web | and, ios, web | and, ios, web |
 | C04 Assistente indisponível | — | and, ios, web | and, ios, web | — |
 | C05 Mensagem longa demais | — | and, ios, web | and, ios, web | and, ios, web |
@@ -663,7 +663,7 @@ Cenário: Consulta sem cartão próprio
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
 | C01 Resumo do dia alimentar | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C02 Cardápio da semana | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Cardápio da semana | — | — | — | — | observado em uso por telemetria (ADR-0053); roteiro com modelo real em dev: ROT-IA-01 |
 | C03 Treino de hoje | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C04 Evolução de uma medida | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C05 Números vêm do serviço | — | and, ios, web | and, ios, web | and, ios, web | — |
@@ -751,9 +751,9 @@ Cenário: Fim da pausa
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Pausado com data para voltar | agente | and, ios, web | and, ios, web | — |
-| C02 Pausado sem data | agente | and, ios, web | and, ios, web | — |
-| C03 Pausa só de uma pessoa | agente | — | — | — |
-| C04 Pausa no meio de uma conversa | agente | and, ios, web | — | — |
-| C05 Fim da pausa | agente | and, ios, web | — | — |
+| C01 Pausado com data para voltar | agente | and, ios, web, agente | and, ios, web | — |
+| C02 Pausado sem data | agente | and, ios, web, agente | and, ios, web | — |
+| C03 Pausa só de uma pessoa | agente | agente | — | — |
+| C04 Pausa no meio de uma conversa | agente | and, ios, web, agente | — | — |
+| C05 Fim da pausa | agente | and, ios, web, agente | — | — |
 

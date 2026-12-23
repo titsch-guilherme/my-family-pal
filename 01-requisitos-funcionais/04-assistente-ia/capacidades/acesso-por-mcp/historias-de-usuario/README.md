@@ -53,15 +53,15 @@ Cenário: Assistente pausado
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Nasce desligado | mcp-mem, id-fam | mcp-mem | — | — |
-| C02 Liberar um membro não libera a família | id-fam | mcp-mem | — | — |
-| C03 O administrador da família não libera | id-fam | and, ios, web | — | — |
-| C04 Acesso retirado | mcp-mem, id-fam | mcp-mem | — | — |
-| C05 Dependente não entra | id-fam | mcp-mem | — | — |
-| C06 Saída da família | id-fam | — | — | — |
-| C07 Assistente pausado | mcp-mem | mcp-mem | — | — |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Nasce desligado | mcp-mem, id-fam | mcp-mem | — | mcp-mem | — |
+| C02 Liberar um membro não libera a família | id-fam | mcp-mem | — | mcp-mem | — |
+| C03 O administrador da família não libera | id-fam | and, ios, web | — | — | — |
+| C04 Acesso retirado | mcp-mem, id-fam | mcp-mem | — | mcp-mem | — |
+| C05 Dependente não entra | id-fam | mcp-mem | — | mcp-mem | — |
+| C06 Saída da família | id-fam | — | — | mcp-mem | — |
+| C07 Assistente pausado | mcp-mem | mcp-mem | — | — | fora do E2E: a pausa é do operador, no backoffice |
 
 ### RF-IA-MCP-002 — Conectar um cliente de IA com a conta do app
 
@@ -117,15 +117,15 @@ Cenário: Conta de e-mail e senha
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Conectar | — | mcp-mem | — | — | o cliente de IA real fica fora do E2E; conferência manual em dev |
+| C01 Conectar | — | mcp-mem | — | mcp-mem | E2E com o cliente e a conta de teste (`RF-IA-MCP-009`); Claude e login com Google na conexão manual em dev |
 | C02 Endereço à mão no app | — | and, ios, web | and, ios, web | — | — |
 | C03 Quem não foi liberado não vê a opção | — | and, ios, web | — | and, ios, web | — |
-| C04 Sem login | — | mcp-mem | — | — | — |
-| C05 Cliente fora da lista | mcp-mem | mcp-mem | — | — | — |
-| C06 Token de outro lugar | mcp-mem | mcp-mem | — | — | — |
-| C07 O token do cliente não abre o resto | — | id-fam | — | — | teste negativo de autorização |
-| C08 O token não leva dados pessoais | id-fam | — | — | — | gatilho de geração do token; conferência com token real em dev |
-| C09 Conta de e-mail e senha | id-fam | mcp-mem | — | — | sugestão IA-P-33 |
+| C04 Sem login | — | mcp-mem | — | mcp-mem | — |
+| C05 Cliente fora da lista | mcp-mem | mcp-mem | — | mcp-mem | — |
+| C06 Token de outro lugar | mcp-mem | mcp-mem | — | mcp-mem | — |
+| C07 O token do cliente não abre o resto | — | id-fam | — | mcp-mem | teste negativo de autorização, também em dev |
+| C08 O token não leva dados pessoais | id-fam | — | — | mcp-mem | token do cliente de teste, na conexão e depois de renovado |
+| C09 Conta de e-mail e senha | id-fam | mcp-mem | — | — | fora do E2E: login com Google (IA-P-33, DEC-948) |
 
 ### RF-IA-MCP-003 — Aviso e aceite antes de conectar
 
@@ -163,9 +163,9 @@ Cenário: Texto novo
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Aviso | — | and, ios, web | and, ios, web | — |
-| C02 Sem aceite não funciona | mcp-mem | mcp-mem | — | — |
+| C02 Sem aceite não funciona | mcp-mem | mcp-mem | — | mcp-mem |
 | C03 Aceite registrado | id-fam | and, ios, web | — | and, ios, web |
-| C04 Voltar atrás | id-fam, mcp-mem | and, ios, web | — | and, ios, web |
+| C04 Voltar atrás | id-fam, mcp-mem | and, ios, web | — | and, ios, web, mcp-mem |
 | C05 Texto novo | id-fam | and, ios, web | — | — |
 
 ### RF-IA-MCP-004 — As mesmas ferramentas do assistente, com as permissões da pessoa
@@ -210,13 +210,13 @@ Cenário: Ação que depende do aparelho
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Consultar | — | mcp-mem | — | — |
-| C02 Alterar | — | mcp-mem | — | — |
-| C03 Lista conforme o papel | mcp-mem | mcp-mem | — | — |
-| C04 O serviço dá a palavra final | id-fam | mcp-mem | — | — |
-| C05 Outra família | id-fam | mcp-mem | — | — |
-| C06 Ferramentas de proposta ficam de fora | mcp-mem | — | — | — |
-| C07 Ação que depende do aparelho | mcp-mem | mcp-mem | — | — |
+| C01 Consultar | — | mcp-mem | — | mcp-mem |
+| C02 Alterar | — | mcp-mem | — | mcp-mem |
+| C03 Lista conforme o papel | mcp-mem | mcp-mem | — | mcp-mem |
+| C04 O serviço dá a palavra final | id-fam | mcp-mem | — | mcp-mem |
+| C05 Outra família | id-fam | mcp-mem | — | mcp-mem |
+| C06 Ferramentas de proposta ficam de fora | mcp-mem | — | — | mcp-mem |
+| C07 Ação que depende do aparelho | mcp-mem | mcp-mem | — | mcp-mem |
 
 ### RF-IA-MCP-005 — Prévia e confirmação, e ações que ficam só no app
 
@@ -260,15 +260,15 @@ Cenário: Muitas alterações seguidas
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Prévia primeiro | mcp-mem | mcp-mem | — | — |
-| C02 Confirmar | mcp-mem | mcp-mem | — | — |
-| C03 Confirmação que não vale | mcp-mem | mcp-mem | — | — |
-| C04 Só no app | mcp-mem | mcp-mem | — | — |
-| C05 Sem confirmação | — | mcp-mem | — | — |
-| C06 Exigência a mais da equipe | mcp-mem | mcp-mem | — | — |
-| C07 Muitas alterações seguidas | mcp-mem | mcp-mem | — | — |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Prévia primeiro | mcp-mem | mcp-mem | — | mcp-mem | — |
+| C02 Confirmar | mcp-mem | mcp-mem | — | mcp-mem | — |
+| C03 Confirmação que não vale | mcp-mem | mcp-mem | — | mcp-mem | no E2E, id já usado e dados mudados; o vencimento fica no teste de unidade |
+| C04 Só no app | mcp-mem | mcp-mem | — | mcp-mem | — |
+| C05 Sem confirmação | — | mcp-mem | — | mcp-mem | — |
+| C06 Exigência a mais da equipe | mcp-mem | mcp-mem | — | — | fora do E2E: a exigência é do operador, no backoffice |
+| C07 Muitas alterações seguidas | mcp-mem | mcp-mem | — | mcp-mem | — |
 
 ### RF-IA-MCP-006 — O que foi feito por MCP aparece em "Ações do assistente"
 
@@ -297,12 +297,12 @@ Cenário: Tentativa recusada
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Ação com o nome do cliente | agente, mcp-mem | and, ios, web | and, ios, web | — |
-| C02 Ação sobre um dependente | agente | and, ios, web | — | — |
-| C03 Sem valores de saúde | agente, mcp-mem | and, ios, web | — | — |
-| C04 Tentativa recusada | agente, mcp-mem | and, ios, web | — | — |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Ação com o nome do cliente | agente, mcp-mem | and, ios, web | and, ios, web | mcp-mem | no E2E, o registro lido pela API; a tela fica nos apps |
+| C02 Ação sobre um dependente | agente | and, ios, web | — | — | — |
+| C03 Sem valores de saúde | agente, mcp-mem | and, ios, web | — | mcp-mem | — |
+| C04 Tentativa recusada | agente, mcp-mem | and, ios, web | — | mcp-mem | — |
 
 ### RF-IA-MCP-007 — Ver e desconectar os clientes conectados
 
@@ -336,7 +336,7 @@ Cenário: Acesso retirado pela equipe
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Lista | — | and, ios, web | and, ios, web | — |
-| C02 Desconectar | mcp-mem, id-fam | and, ios, web | and, ios, web | — |
+| C02 Desconectar | mcp-mem, id-fam | and, ios, web | and, ios, web | mcp-mem |
 | C03 Nenhum cliente | — | and, ios, web | and, ios, web | and, ios, web |
 | C04 Acesso retirado pela equipe | — | and, ios, web | and, ios, web | — |
 
@@ -372,10 +372,47 @@ Cenário: Não gasta o teto do assistente
 
 **Casos de teste**
 
-| Caso de teste | Unitário | Mockado | Screenshot | E2E |
-|---|---|---|---|---|
-| C01 Regra do app | mcp-mem | mcp-mem | — | — |
-| C02 Limite de chamadas | mcp-mem | mcp-mem | — | — |
-| C03 Texto dos dados não é instrução | mcp-mem | mcp-mem | — | — |
-| C04 Resposta longa | mcp-mem | mcp-mem | — | — |
-| C05 Não gasta o teto do assistente | — | mcp-mem | — | — |
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Regra do app | mcp-mem | mcp-mem | — | mcp-mem | — |
+| C02 Limite de chamadas | mcp-mem | mcp-mem | — | mcp-mem | — |
+| C03 Texto dos dados não é instrução | mcp-mem | mcp-mem | — | mcp-mem | — |
+| C04 Resposta longa | mcp-mem | mcp-mem | — | mcp-mem | — |
+| C05 Não gasta o teto do assistente | — | mcp-mem | — | — | fora do E2E: não há como levar a família ao teto só para o teste |
+
+### RF-IA-MCP-009 — Entrada de teste do MCP, só em dev
+
+**Como** teste automatizado, **quero** conectar no MCP com uma conta de teste já liberada, **para** provar o servidor de ponta a ponta sem abrir nenhum caminho novo para os membros.
+
+- Origem: pedido (2026-12-23): "definir como executar os E2E"; DEC-949; ADR-0085, itens 2 e 5. Regras: `RN-IA-MCP-012`, `RN-IDF-TESTE-003`. Contas de teste: `RF-IDF-TESTE-001`.
+- Tela: nenhuma.
+
+```gherkin
+Cenário: Liberar uma conta de teste
+  Dado que o ambiente é dev e a chamada traz a chave de teste válida
+  Quando o teste pede a liberação do MCP para uma conta de teste adulta, com família
+  Então só essa conta fica liberada, e a trilha diz que foi o teste
+  E ela ainda precisa aceitar o aviso antes de usar uma ferramenta
+
+Cenário: Só conta de teste
+  Quando alguém pede essa liberação para uma conta fora do domínio de teste
+  Então o pedido é recusado e nada é alterado
+
+Cenário: Pessoa de verdade não entra pelo cliente de teste
+  Quando uma conta que não é de teste tenta conectar pelo cliente de teste
+  Então o login é recusado e nenhum token é emitido
+
+Cenário: Prod não tem a entrada de teste
+  Dado que o ambiente é prod
+  Então o cliente de teste e a liberação por chave de teste não existem
+  E a publicação falha se alguém tentar ligá-los
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Liberar uma conta de teste | id-fam | id-fam | — | mcp-mem | — |
+| C02 Só conta de teste | id-fam | id-fam | — | mcp-mem | — |
+| C03 Pessoa de verdade não entra pelo cliente de teste | id-fam, mcp-mem | mcp-mem | — | — | fora do E2E: precisaria de uma conta real |
+| C04 Prod não tem a entrada de teste | infra | id-fam | — | — | conferido no `synth` e na fumaça de prod |

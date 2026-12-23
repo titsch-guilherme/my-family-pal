@@ -10,7 +10,7 @@ atualizado: 2026-12-22
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 0 de 59 RFs; a revalidar: 0.
+Registros: 0 de 60 RFs; a revalidar: 0.
 
 ### `acesso-por-mcp`
 
@@ -24,6 +24,7 @@ Registros: 0 de 59 RFs; a revalidar: 0.
 | RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | não iniciado | — | — | — |
 | RF-IA-MCP-007 | Ver e desconectar os clientes conectados | não iniciado | — | — | — |
 | RF-IA-MCP-008 | Erros, limites e conteúdo para o cliente | não iniciado | — | — | — |
+| RF-IA-MCP-009 | Entrada de teste do MCP, só em dev | não iniciado | — | — | — |
 
 ### `acompanhamento-de-treino`
 
