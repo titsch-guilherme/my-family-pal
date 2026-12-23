@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EX, PEOPLE, makeHarness, type Harness, type Persona } from './helpers.ts';
+import { EX, FAMILY, PEOPLE, START, makeHarness, type Harness, type Persona } from './helpers.ts';
 
 const BOX_STEP = {
   name: 'Subida no caixote com mochila',
@@ -128,5 +128,74 @@ describe('RF-SAU-EXERCICIO-004 Editar e excluir exercício personalizado', () =>
     const exerciseId = await createBoxStep(h);
     await h.simpleWorkout('guilherme', 'Só caixote', exerciseId);
     expect(await h.refused(PEOPLE.guilherme, 'DeleteCustomExercise', { exerciseId }, 409)).toBe('exercise-is-only-exercise-of-workout');
+  });
+});
+
+describe('RF-SAU-EXERCICIO-007 Vídeo de execução do exercício', () => {
+  const LINK = 'https://youtu.be/abc123XYZ_0';
+  const video = (h: Harness, exerciseId: string) => h.doc<{ video: { url: string; addedBy: string; addedAt: string } | null }>('VIDEO', exerciseId)?.video;
+
+  it('[RF-SAU-EXERCICIO-007] C01 Adicionar o vídeo', async () => {
+    const h = await makeHarness();
+    // Num exercício da base, com o link do jeito que o YouTube compartilha: fica o normalizado, com quem o adicionou.
+    await h.ok(PEOPLE.guilherme, 'SetExerciseVideo', { exerciseId: EX.pullover, url: 'https://www.youtube.com/watch?v=abc123XYZ_0&si=origem' });
+    expect(h.doc('VIDEO', EX.pullover)).toMatchObject({ memberId: null, video: { url: LINK, addedBy: 'guilherme', addedAt: START.toISOString() } });
+    // O evento leva só a referência do exercício.
+    expect(h.lastEvent()).toMatchObject({ type: 'mfp.health.ExerciseVideoSet.v1', subject: 'family/familia-guilherme', data: { exerciseId: EX.pullover } });
+    expect(JSON.stringify(h.lastEvent())).not.toContain('youtu');
+    // E num exercício da família.
+    const own = await createBoxStep(h);
+    await h.ok(PEOPLE.marina, 'SetExerciseVideo', { exerciseId: own, url: LINK });
+    expect(video(h, own)).toMatchObject({ url: LINK, addedBy: 'marina' });
+    expect(await h.refused(PEOPLE.guilherme, 'SetExerciseVideo', { exerciseId: 'nao-existe', url: LINK }, 404)).toBe('exercise-not-found');
+  });
+
+  it('[RF-SAU-EXERCICIO-007] C02 Só a família vê', async () => {
+    const h = await makeHarness();
+    await h.ok(PEOPLE.guilherme, 'SetExerciseVideo', { exerciseId: EX.pullover, url: LINK });
+    // O vídeo é guardado na família, mesmo num exercício da base, e quem é de outra não o muda.
+    expect([...h.repo.docs.keys()]).toEqual([`${FAMILY}|VIDEO|${EX.pullover}`]);
+    expect((await h.send(PEOPLE.outsider, 'SetExerciseVideo', { exerciseId: EX.pullover, url: null })).status).toBe(403);
+    expect(video(h, EX.pullover)?.url).toBe(LINK);
+  });
+
+  it('[RF-SAU-EXERCICIO-007] C03 Link que não é do YouTube', async () => {
+    const h = await makeHarness();
+    for (const url of ['https://example.com/video', 'http://youtu.be/abc123XYZ_0', 'https://www.youtube.com/@canal']) {
+      expect(await h.refused(PEOPLE.guilherme, 'SetExerciseVideo', { exerciseId: EX.pullover, url })).toBe('invalid-video-link');
+    }
+    expect((await h.send(PEOPLE.guilherme, 'SetExerciseVideo', { exerciseId: EX.pullover, url: `${LINK}?x=${'a'.repeat(200)}` })).status).toBe(400);
+    expect(h.repo.docs.size).toBe(0);
+    expect(h.repo.outbox).toHaveLength(0);
+  });
+
+  it('[RF-SAU-EXERCICIO-007] C05 Trocar ou tirar o vídeo', async () => {
+    const h = await makeHarness();
+    const exerciseId = EX.pullover;
+    await h.ok(PEOPLE.guilherme, 'SetExerciseVideo', { exerciseId, url: LINK });
+    // Outro adulto troca: vale um link por exercício, e quem trocou passa a ser quem o adicionou.
+    await h.ok(PEOPLE.marina, 'SetExerciseVideo', { exerciseId, url: 'https://m.youtube.com/shorts/outro_VID-1' });
+    expect(video(h, exerciseId)).toMatchObject({ url: 'https://youtu.be/outro_VID-1', addedBy: 'marina' });
+    // O mesmo link de novo não muda quem o adicionou.
+    await h.ok(PEOPLE.guilherme, 'SetExerciseVideo', { exerciseId, url: 'https://youtu.be/outro_VID-1' });
+    expect(video(h, exerciseId)?.addedBy).toBe('marina');
+    // Dependente com conta só vê.
+    expect(await h.refused(PEOPLE.lia, 'SetExerciseVideo', { exerciseId, url: null }, 403)).toBe('dependent-not-allowed');
+    await h.ok(PEOPLE.guilherme, 'SetExerciseVideo', { exerciseId, url: null });
+    expect(video(h, exerciseId)).toBeNull();
+    const events = h.events().length;
+    await h.ok(PEOPLE.guilherme, 'SetExerciseVideo', { exerciseId, url: null });
+    expect(h.events()).toHaveLength(events);
+    // Depois de tirado, a família pode adicionar outro.
+    await h.ok(PEOPLE.guilherme, 'SetExerciseVideo', { exerciseId, url: LINK });
+    expect(h.doc('VIDEO', exerciseId)).toMatchObject({ version: 4, video: { url: LINK, addedBy: 'guilherme' } });
+  });
+
+  it('[RF-SAU-EXERCICIO-007] excluir o exercício da família leva o vídeo', async () => {
+    const h = await makeHarness();
+    const exerciseId = await createBoxStep(h);
+    await h.ok(PEOPLE.marina, 'SetExerciseVideo', { exerciseId, url: LINK });
+    await h.ok(PEOPLE.marina, 'DeleteCustomExercise', { exerciseId });
+    expect(h.doc('VIDEO', exerciseId)).toBeUndefined();
   });
 });

@@ -49,12 +49,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Detalhe de um exercício base | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E12 | passou |
+| C01 Detalhe de um exercício base | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E13 | passou |
 | C01 Detalhe de um exercício base | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio002Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C01 Detalhe de um exercício base | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-002.test.tsx` | Local (Vitest) | E12 | passou |
-| C02 Atalho para o histórico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E12 | passou |
+| C01 Detalhe de um exercício base | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-002.test.tsx` | Local (Vitest) | E13 | passou |
+| C02 Atalho para o histórico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E13 | passou |
 | C02 Atalho para o histórico | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio002Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C02 Atalho para o histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-002.test.tsx` | Local (Vitest) | E12 | passou |
+| C02 Atalho para o histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-002.test.tsx` | Local (Vitest) | E13 | passou |
 | C01 Detalhe de um exercício base | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio002Tests.swift` | Local (swift test, macOS) | E12 | passou |
 | C02 Atalho para o histórico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio002Tests.swift` | Local (swift test, macOS) | E12 | passou |
 | C01 Detalhe de um exercício base | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
@@ -80,6 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E11 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E12 | 2026-12-19 | `2ef660256` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e snapshots no simulador (iOS), Maestro e E2E contra dev (Android e iOS) | passou | PR titsch-guilherme/my-family-pal#356 |
+| E13 | 2026-12-23 | `PENDENTE` | Local Linux (nuvem): Vitest (contratos 500; serviço: command-side 246, query-side 103; web-app: workouts, goals, ui-web), teclado e capturas no Chromium | passou | branch `claude/video-do-exercicio` (TRE-14, vídeo do exercício no serviço e no web); PR a abrir |
 
 ## 3. RNF verificados junto
 

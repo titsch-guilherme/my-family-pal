@@ -178,7 +178,7 @@ const handlersOf = (deps: QueryDeps) => {
     getExercise: async ({ actor, locale }: Caller, q: { familyId: string; exerciseId: string; locale?: Locale }) => {
       await membership(deps, actor, q.familyId);
       const lang = q.locale ?? locale;
-      const custom = await read.get(q.familyId, 'EXERCISE', q.exerciseId);
+      const [custom, saved] = await Promise.all([read.get(q.familyId, 'EXERCISE', q.exerciseId), read.get(q.familyId, 'VIDEO', q.exerciseId)]);
       const e = fromBase(q.exerciseId, lang) ?? (custom ? fromCustom(custom) : undefined);
       if (!e) throw new NotFoundError('Exercício não encontrado.', 'exercise-not-found');
       return {
@@ -193,6 +193,7 @@ const handlersOf = (deps: QueryDeps) => {
         illustration: e.illustration,
         status: e.status,
         createdBy: e.createdBy,
+        video: saved?.video ?? null,
       };
     },
 

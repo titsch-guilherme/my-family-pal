@@ -2,21 +2,22 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/health/queries/GetExercise.v1.json",
   "title": "GetExercise",
-  "description": "Exercício com músculos, equipamento, tipo de registro e passos.",
+  "description": "Exercício com músculos, equipamento, tipo de registro, passos e o vídeo da família.",
   "x-contract": {
     "id": "QRY-GetExercise",
     "service": "health",
     "route": "GET /api/health/v1/queries/GetExercise",
     "authorization": "qualquer membro da família",
     "requirements": [
-      "RF-SAU-EXERCICIO-002"
+      "RF-SAU-EXERCICIO-002",
+      "RF-SAU-EXERCICIO-007"
     ]
   },
   "x-assistant": {
     "exposed": true,
     "tool": "get_exercise",
     "confirmation": "none",
-    "description": "Exercício com músculos, equipamento, tipo de registro e passos."
+    "description": "Exercício com músculos, equipamento, tipo de registro, passos e o vídeo da família."
   },
   "type": "object",
   "properties": {
@@ -184,6 +185,37 @@
           "type": [
             "string",
             "null"
+          ]
+        },
+        "video": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "description": "Vídeo de execução guardado pela família de quem pergunta (RN-SAU-EXERCICIO-009); `null` sem vídeo.",
+          "properties": {
+            "url": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Link normalizado do YouTube (`https://youtu.be/<id>`)."
+            },
+            "addedBy": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Membro que guardou ou trocou o link."
+            },
+            "addedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Instante UTC em que o link foi guardado ou trocado."
+            }
+          },
+          "required": [
+            "url",
+            "addedBy",
+            "addedAt"
           ]
         }
       },

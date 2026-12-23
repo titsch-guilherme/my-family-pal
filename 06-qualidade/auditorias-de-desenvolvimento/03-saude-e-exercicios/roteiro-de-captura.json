@@ -207,6 +207,74 @@
       "como_chegar": "Saúde → BibliotecaExercicios, estado \"detalhe\" do protótipo: Detalhe do exercício; base pode ser duplicado como exercício da família"
     },
     {
+      "id": "biblioteca-exercicios-detalhe-video",
+      "tela": "BibliotecaExercicios",
+      "estado": "detalheVideo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-007:C01",
+        "RF-SAU-EXERCICIO-007:C04",
+        "RF-SAU-EXERCICIO-007:C05"
+      ],
+      "descricao": "Detalhe do exercício com o vídeo da família",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts/exercises/dumbbell-pullover?state=detalheVideo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"detalheVideo\" do protótipo: Detalhe do exercício com o vídeo da família"
+    },
+    {
+      "id": "biblioteca-exercicios-adicionar-video",
+      "tela": "BibliotecaExercicios",
+      "estado": "adicionarVideo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-007:C01"
+      ],
+      "descricao": "Adicionar o vídeo de execução",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts/exercises/dumbbell-pullover?state=adicionarVideo",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"adicionarVideo\" do protótipo: Adicionar o vídeo de execução"
+    },
+    {
+      "id": "biblioteca-exercicios-video-invalido",
+      "tela": "BibliotecaExercicios",
+      "estado": "videoInvalido",
+      "rfs": [
+        "RF-SAU-EXERCICIO-007"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-007:C03"
+      ],
+      "descricao": "Link que não é do YouTube",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts/exercises/dumbbell-pullover?state=videoInvalido",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"videoInvalido\" do protótipo: Link que não é do YouTube"
+    },
+    {
       "id": "biblioteca-exercicios-historico",
       "tela": "BibliotecaExercicios",
       "estado": "historico",

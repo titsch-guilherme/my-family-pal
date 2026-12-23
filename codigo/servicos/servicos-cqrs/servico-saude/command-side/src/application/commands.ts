@@ -1,3 +1,4 @@
+import { normalizeVideoLink } from '@mfp/contracts/health/video-link.ts';
 import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
 import { ConflictError, DomainError, ForbiddenError } from '@mfp/service-kit/errors';
 import { actingMember } from '../domain/access.ts';
@@ -239,11 +240,20 @@ export const createCommandHandlers = (deps: CommandDeps) => {
     deleteCustomExercise: (env: CommandEnvelope, body: Fam & { exerciseId: string }) =>
       run(deps, env, {
         familyId: body.familyId,
-        load: async (r) => [...(await customs(r, body.familyId)), ...(await r.list(body.familyId, 'WORKOUT'))],
+        load: async (r) => [...(await customs(r, body.familyId)), ...(await r.list(body.familyId, 'WORKOUT')), await r.get(body.familyId, 'VIDEO', body.exerciseId)],
         apply: (work, _dir, actor) => exercises.deleteCustomExercise(work, actor, body.exerciseId),
         aggregateId: (r) => r.exerciseId,
         result: none,
         batchable: 'EXERCISE',
+      }),
+
+    setExerciseVideo: (env: CommandEnvelope, body: Fam & { exerciseId: string; url: string | null }) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: (r) => Promise.all([r.get(body.familyId, 'EXERCISE', body.exerciseId), r.get(body.familyId, 'VIDEO', body.exerciseId)]),
+        apply: (work, _dir, actor) => exercises.setExerciseVideo(work, actor, body.exerciseId, body.url, normalizeVideoLink),
+        aggregateId: (r) => r.exerciseId,
+        result: none,
       }),
 
     // --- treinos e plano --------------------------------------------------------------------------------------

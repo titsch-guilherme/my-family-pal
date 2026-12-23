@@ -19,6 +19,7 @@ import LogWorkoutSet from '@mfp/contracts/health/commands/LogWorkoutSet.v1.json'
 import RecordBodyAssessment from '@mfp/contracts/health/commands/RecordBodyAssessment.v1.json' with { type: 'json' };
 import RecordProgress from '@mfp/contracts/health/commands/RecordProgress.v1.json' with { type: 'json' };
 import RemoveWorkoutFromPlan from '@mfp/contracts/health/commands/RemoveWorkoutFromPlan.v1.json' with { type: 'json' };
+import SetExerciseVideo from '@mfp/contracts/health/commands/SetExerciseVideo.v1.json' with { type: 'json' };
 import SetWorkoutPlan from '@mfp/contracts/health/commands/SetWorkoutPlan.v1.json' with { type: 'json' };
 import StartWorkoutSession from '@mfp/contracts/health/commands/StartWorkoutSession.v1.json' with { type: 'json' };
 import UpdateCustomExercise from '@mfp/contracts/health/commands/UpdateCustomExercise.v1.json' with { type: 'json' };
@@ -58,6 +59,7 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
     ['CreateCustomExercise', CreateCustomExercise, handlers.createCustomExercise],
     ['UpdateCustomExercise', UpdateCustomExercise, handlers.updateCustomExercise],
     ['DeleteCustomExercise', DeleteCustomExercise, handlers.deleteCustomExercise],
+    ['SetExerciseVideo', SetExerciseVideo, handlers.setExerciseVideo],
     ['CreateWorkout', CreateWorkout, handlers.createWorkout],
     ['UpdateWorkout', UpdateWorkout, handlers.updateWorkout],
     ['DeleteWorkout', DeleteWorkout, handlers.deleteWorkout],

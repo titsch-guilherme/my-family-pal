@@ -6,9 +6,10 @@
 import type { CopyResult, LibraryGateway, PlanInput, WorkoutInput } from '../../domain/library-gateway.ts';
 import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
 import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
+import { normalizeVideoLink } from '@mfp/contracts/health/video-link.ts';
 import { catalogExercises, personalRecords, searchLibrary, sessionOneRepMax, sessionVolume, type Locale } from '../../domain/exercises.ts';
 import { blankLoads, estimateMinutes, nextInCycle, nextInWeek, weekdayOf } from '../../domain/plan.ts';
-import type { DoneSet, Exercise, ExerciseHistoryItem, ExerciseSummary, Plan, PlanSummary, PlansView, PlanView, Workout, WorkoutExercise, WorkoutSummary } from '../../domain/workouts.ts';
+import type { DoneSet, Exercise, ExerciseHistoryItem, ExerciseSummary, ExerciseVideo, Plan, PlanSummary, PlansView, PlanView, Workout, WorkoutExercise, WorkoutSummary } from '../../domain/workouts.ts';
 import { GUILHERME, MARINA, NOW, THEO } from './fake-household.ts';
 
 /** A session done (what the session service keeps): the names of when it was done (RN-SAU-TREINO-006). */
@@ -39,6 +40,8 @@ export interface FakeLibraryState {
   variant: string | null;
   locale: Locale;
   family: Exercise[];
+  /** The family's video of each exercise (RF-SAU-EXERCICIO-007). */
+  videos: Map<string, ExerciseVideo>;
   lastUsed: Map<string, Map<string, string>>;
   workouts: Map<string, Workout>;
   plans: StoredPlan[];
@@ -216,12 +219,13 @@ function seedSessions(state: FakeLibraryState): void {
 const documentLocale = (): Locale => (globalThis.document?.documentElement.lang === 'en-US' ? 'en-US' : 'pt-BR');
 
 export function createFakeLibraryState(variant: string | null = null, locale: Locale = documentLocale()): FakeLibraryState {
-  const state: FakeLibraryState = { variant, locale, family: [], lastUsed: new Map(), workouts: new Map(), plans: [], sessions: [], failNext: false, seq: 1 };
+  const state: FakeLibraryState = { variant, locale, family: [], videos: new Map(), lastUsed: new Map(), workouts: new Map(), plans: [], sessions: [], failNext: false, seq: 1 };
   state.family.push(
     family('fx-remada-invertida', 'Remada invertida na mesa', ['back'], 'bodyweight', 'reps'),
   );
   // "Subida no caixote com mochila" is the one the person creates in the library (estados vazio e criar).
   if (variant !== 'vazio' && variant !== 'criar') state.family.push(family('fx-subida-caixote', 'Subida no caixote com mochila', ['quadriceps', 'glutes'], 'other', 'weight_reps'));
+  if (variant === 'detalheVideo') state.videos.set('dumbbell-pullover', { url: 'https://youtu.be/abc123XYZ_0', addedBy: GUILHERME, addedAt: dec(15) });
   const used = new Map<string, string>([
     ['one-arm-dumbbell-row', dec(7, 8)],
     ['dumbbell-pullover', dec(7, 7)],
@@ -428,7 +432,7 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
       const x = exerciseOf(state, exerciseId);
       if (!x) throw Object.assign(new Error('not_found'), { status: 404 });
       const { synonyms: _s, ...rest } = x as Exercise & { synonyms?: unknown };
-      return rest;
+      return { ...rest, video: state.videos.get(exerciseId) ?? null };
     },
     async createCustomExercise(input) {
       await wait();
@@ -446,12 +450,21 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
       // Workouts show the new name; done sessions keep theirs (RN-SAU-TREINO-006).
       for (const [wid, w] of state.workouts) state.workouts.set(wid, { ...w, exercises: w.exercises.map((e) => (e.exerciseId === exerciseId ? { ...e, exerciseName: input.name.trim() } : e)) });
     },
+    async setExerciseVideo(exerciseId, url) {
+      await wait();
+      fail();
+      if (url === null) return void state.videos.delete(exerciseId);
+      const link = normalizeVideoLink(url);
+      if (!link) throw Object.assign(new Error('invalid-video-link'), { status: 422 });
+      state.videos.set(exerciseId, { url: link, addedBy: GUILHERME, addedAt: new Date(now()).toISOString() });
+    },
     async deleteCustomExercise(exerciseId) {
       await wait();
       fail();
       const i = state.family.findIndex((e) => e.exerciseId === exerciseId);
       if (i < 0) throw Object.assign(new Error('not_custom'), { status: 403 });
       state.family.splice(i, 1);
+      state.videos.delete(exerciseId);
       for (const [wid, w] of state.workouts) state.workouts.set(wid, { ...w, exercises: w.exercises.filter((e) => e.exerciseId !== exerciseId) });
     },
     async countWorkoutsUsing(exerciseId) {
@@ -692,4 +705,6 @@ export const PROTO_TYPED: Readonly<Record<string, string>> = {
   // The same list on a device in English (RF-SAU-EXERCICIO-001 C03).
   ingles: 'row',
   vazio: 'subida no caixote com mochila',
+  adicionarVideo: 'https://youtu.be/abc123XYZ_0',
+  videoInvalido: 'https://example.com/video',
 };

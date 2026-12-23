@@ -1,6 +1,6 @@
 // Outbound port of the exercise library and of workouts and plans (health service: QRY-SearchExercises, QRY-GetExercise,
 // QRY-GetExerciseHistory, QRY-ListPersonalRecords, QRY-ListWorkouts, QRY-GetWorkout, QRY-GetWorkoutPlan,
-// CMD-CreateCustomExercise, CMD-UpdateCustomExercise, CMD-DeleteCustomExercise, CMD-CreateWorkout, CMD-UpdateWorkout,
+// CMD-CreateCustomExercise, CMD-UpdateCustomExercise, CMD-DeleteCustomExercise, CMD-SetExerciseVideo, CMD-CreateWorkout, CMD-UpdateWorkout,
 // CMD-DeleteWorkout, CMD-CopyWorkout, CMD-SetWorkoutPlan, QRY-ListWorkoutPlans, CMD-RemoveWorkoutFromPlan,
 // CMD-ArchiveWorkoutPlan, CMD-ChooseWorkoutPlan, CMD-DeleteWorkoutPlan, CMD-LogWorkoutSession). Pure (R2).
 
@@ -52,6 +52,8 @@ export interface LibraryGateway {
   createCustomExercise(exercise: NewCustomExercise): Promise<{ readonly exerciseId: string }>;
   updateCustomExercise(exerciseId: string, exercise: NewCustomExercise): Promise<void>;
   deleteCustomExercise(exerciseId: string): Promise<void>;
+  /** RF-SAU-EXERCICIO-007: adds or changes the family's video of the exercise; `null` takes it out. */
+  setExerciseVideo(exerciseId: string, url: string | null): Promise<void>;
   /** Workouts of the family that use the exercise (the delete dialog says how many). */
   countWorkoutsUsing(exerciseId: string, call?: Call): Promise<number>;
   getExerciseHistory(memberId: string, exerciseId: string, call?: Call): Promise<ReadonlyArray<ExerciseHistoryItem>>;

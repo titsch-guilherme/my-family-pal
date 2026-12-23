@@ -23,7 +23,9 @@ const touched = (name: string, data: Data): { refs: Ref[]; memberKinds: DocKind[
     case 'CustomExerciseUpdated':
       return { refs: ids('EXERCISE', str(data, 'exerciseId')), memberKinds: [] };
     case 'CustomExerciseDeleted':
-      return { refs: [...ids('EXERCISE', str(data, 'exerciseId')), ...strs(data, 'removedFromWorkoutIds').map((id) => ['WORKOUT', id] as Ref)], memberKinds: [] };
+      return { refs: [...ids('EXERCISE', str(data, 'exerciseId')), ...ids('VIDEO', str(data, 'exerciseId')), ...strs(data, 'removedFromWorkoutIds').map((id) => ['WORKOUT', id] as Ref)], memberKinds: [] };
+    case 'ExerciseVideoSet':
+      return { refs: ids('VIDEO', str(data, 'exerciseId')), memberKinds: [] };
     case 'WorkoutCreated':
     case 'WorkoutUpdated':
       return { refs: ids('WORKOUT', str(data, 'workoutId')), memberKinds: [] };

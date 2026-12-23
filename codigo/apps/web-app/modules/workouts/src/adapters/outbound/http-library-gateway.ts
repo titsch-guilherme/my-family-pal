@@ -83,6 +83,10 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
       await send('DeleteCustomExercise', { exerciseId });
       libraryChanged();
     },
+    // The list has no video, so the downloaded library stays.
+    setExerciseVideo: async (exerciseId, url) => {
+      await send('SetExerciseVideo', { exerciseId, url });
+    },
     // The delete dialog counts the family's workouts that use the exercise (no query of its own in v1).
     countWorkoutsUsing: async (exerciseId, call) => {
       const hh = await household.getHousehold(call);

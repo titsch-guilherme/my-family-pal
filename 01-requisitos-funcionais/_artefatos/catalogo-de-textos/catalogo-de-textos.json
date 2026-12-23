@@ -15814,6 +15814,133 @@
       ],
       "nota": "RF-SAU-EXERCICIO-003, C02."
     },
+    "exercises.familyVideo": {
+      "en-US": "Family video",
+      "pt-BR": "Vídeo da família",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-007."
+    },
+    "exercises.videoIntro": {
+      "en-US": "Save the link to a YouTube video that shows how to do it. Only your family sees it.",
+      "pt-BR": "Guarde o link de um vídeo do YouTube que mostra a execução. Só a sua família vê.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-007."
+    },
+    "exercises.addVideo": {
+      "en-US": "Add video",
+      "pt-BR": "Adicionar vídeo",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-007."
+    },
+    "exercises.videoAddedBy": {
+      "en-US": "added by {name} on {date}",
+      "pt-BR": "adicionado por {name} em {date}",
+      "parametros": [
+        "name",
+        "date"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-007. Depois do link do vídeo; data curta (\"15 de dez.\")."
+    },
+    "exercises.videoAddedOn": {
+      "en-US": "added on {date}",
+      "pt-BR": "adicionado em {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-007. Quem adicionou o vídeo saiu da família."
+    },
+    "exercises.watchVideo": {
+      "en-US": "Watch video",
+      "pt-BR": "Ver vídeo",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-007."
+    },
+    "exercises.changeVideo": {
+      "en-US": "Change video",
+      "pt-BR": "Trocar vídeo",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-007."
+    },
+    "exercises.removeVideo": {
+      "en-US": "Remove video",
+      "pt-BR": "Tirar vídeo",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-007."
+    },
+    "exercises.videoOutside": {
+      "en-US": "Opens on YouTube, outside the app. Only your family sees this link.",
+      "pt-BR": "Abre no YouTube, fora do app. Só a sua família vê este link.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-007."
+    },
+    "exercises.videoTitle": {
+      "en-US": "Exercise video",
+      "pt-BR": "Vídeo de execução",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-007. Título da folha que adiciona ou troca o vídeo."
+    },
+    "exercises.videoLink": {
+      "en-US": "YouTube link",
+      "pt-BR": "Link do YouTube",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-007."
+    },
+    "exercises.videoLinkPlaceholder": {
+      "en-US": "https://youtu.be/…",
+      "pt-BR": "https://youtu.be/…",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-007."
+    },
+    "exercises.videoLinkHelp": {
+      "en-US": "Only your family sees it. The video opens on YouTube, outside the app.",
+      "pt-BR": "Só a sua família vê. O vídeo abre no YouTube, fora do app.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-007."
+    },
+    "exercises.videoLinkInvalid": {
+      "en-US": "Use a YouTube link.",
+      "pt-BR": "Use um link do YouTube.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-007."
+    },
+    "exercises.videoFailed": {
+      "en-US": "Couldn't change the video. Try again.",
+      "pt-BR": "Não foi possível mudar o vídeo. Tente de novo.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-007. O serviço recusou ou não respondeu; a folha continua aberta."
+    },
     "workouts.libraryLabel": {
       "en-US": "Exercise library",
       "pt-BR": "Biblioteca de exercícios",

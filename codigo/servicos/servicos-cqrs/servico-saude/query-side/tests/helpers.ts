@@ -5,6 +5,7 @@ import type {
   AnyDoc,
   BodyAssessment,
   CustomExercise,
+  ExerciseVideo,
   FamilyDirectory,
   Goal,
   HealthProfile,
@@ -232,6 +233,14 @@ export const healthProfile = (memberId: string, extra: Partial<HealthProfile> = 
   ...extra,
 });
 
+/** The family's video of an exercise (`null`: it was taken out). */
+export const exerciseVideo = (exerciseId: string, video: ExerciseVideo['video']): ExerciseVideo => ({
+  ...base('VIDEO', exerciseId, null),
+  video,
+  updatedBy: video?.addedBy ?? 'guilherme',
+  updatedAt: '2026-12-08T10:00:00.000Z',
+});
+
 /** Event that makes the projector re-read a document of the given kind. */
 const eventFor = (doc: AnyDoc): [string, Record<string, unknown>] => {
   switch (doc.kind) {
@@ -242,6 +251,7 @@ const eventFor = (doc: AnyDoc): [string, Record<string, unknown>] => {
     case 'GOAL': return ['GoalCreated', { goalId: doc.id, memberId: doc.memberId }];
     case 'ENTRY': return ['ProgressRecorded', { entryId: doc.id, memberId: doc.memberId }];
     case 'ASSESSMENT': return ['BodyAssessmentRecorded', { assessmentId: doc.id, memberId: doc.memberId, entryIds: doc.entryIds }];
+    case 'VIDEO': return ['ExerciseVideoSet', { exerciseId: doc.id }];
     case 'PROFILE': return ['HealthProfileUpdated', { memberId: doc.memberId, updatedBy: doc.updatedBy, updatedAt: doc.updatedAt }];
   }
 };

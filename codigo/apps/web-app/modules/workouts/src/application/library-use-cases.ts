@@ -30,6 +30,7 @@ export function createLibraryUseCases(library: LibraryGateway, household: Househ
     createExercise: (exercise: NewCustomExercise) => library.createCustomExercise(exercise),
     updateExercise: (exerciseId: string, exercise: NewCustomExercise) => library.updateCustomExercise(exerciseId, exercise),
     deleteExercise: (exerciseId: string) => library.deleteCustomExercise(exerciseId),
+    setExerciseVideo: (exerciseId: string, url: string | null) => library.setExerciseVideo(exerciseId, url),
     countWorkoutsUsing: (exerciseId: string, call?: Call) => library.countWorkoutsUsing(exerciseId, call),
 
     /** RF-SAU-EXERCICIO-002 C02, -005, -006: the member's sessions of the exercise, the last one up to now and the records. */

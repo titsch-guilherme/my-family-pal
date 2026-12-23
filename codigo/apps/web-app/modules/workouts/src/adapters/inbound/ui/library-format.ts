@@ -98,6 +98,8 @@ export function lastDone(lastSessionAt: string | null, today: string): string | 
 
 /** "2 de dezembro" / "December 2". */
 export const longDate = (iso: string): string => new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'long' }).format(new Date(iso));
+/** "15 de dez." / "Dec 15". */
+export const mediumDate = (iso: string): string => new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'short' }).format(new Date(iso));
 /** "2/12" / "12/2". */
 export const shortDate = (iso: string): string =>
   new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'numeric' })

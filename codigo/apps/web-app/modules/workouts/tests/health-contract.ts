@@ -21,6 +21,7 @@ import LogWorkoutSession from '@mfp/contracts/health/commands/LogWorkoutSession.
 import LogWorkoutSet from '@mfp/contracts/health/commands/LogWorkoutSet.v1.json' with { type: 'json' };
 import RecordBodyAssessment from '@mfp/contracts/health/commands/RecordBodyAssessment.v1.json' with { type: 'json' };
 import RecordProgress from '@mfp/contracts/health/commands/RecordProgress.v1.json' with { type: 'json' };
+import SetExerciseVideo from '@mfp/contracts/health/commands/SetExerciseVideo.v1.json' with { type: 'json' };
 import SetWorkoutPlan from '@mfp/contracts/health/commands/SetWorkoutPlan.v1.json' with { type: 'json' };
 import StartWorkoutSession from '@mfp/contracts/health/commands/StartWorkoutSession.v1.json' with { type: 'json' };
 import UpdateCustomExercise from '@mfp/contracts/health/commands/UpdateCustomExercise.v1.json' with { type: 'json' };
@@ -31,7 +32,7 @@ import UpdateWorkout from '@mfp/contracts/health/commands/UpdateWorkout.v1.json'
 import UpdateWorkoutSession from '@mfp/contracts/health/commands/UpdateWorkoutSession.v1.json' with { type: 'json' };
 import UpdateWorkoutSessionDraft from '@mfp/contracts/health/commands/UpdateWorkoutSessionDraft.v1.json' with { type: 'json' };
 
-const CONTRACTS: Readonly<Record<string, object>> = { CopyWorkout, CreateCustomExercise, CreateGoal, CreateWorkout, DeleteBodyAssessment, DeleteCustomExercise, DeleteGoal, DeleteProgressEntry, DeleteWorkout, DeleteWorkoutSession, DiscardWorkoutSession, FinishWorkoutSession, LogWorkoutSession, LogWorkoutSet, RecordBodyAssessment, RecordProgress, SetWorkoutPlan, StartWorkoutSession, UpdateCustomExercise, UpdateGoal, UpdateHealthProfile, UpdateProgressEntry, UpdateWorkout, UpdateWorkoutSession, UpdateWorkoutSessionDraft };
+const CONTRACTS: Readonly<Record<string, object>> = { CopyWorkout, CreateCustomExercise, CreateGoal, CreateWorkout, DeleteBodyAssessment, DeleteCustomExercise, DeleteGoal, DeleteProgressEntry, DeleteWorkout, DeleteWorkoutSession, DiscardWorkoutSession, FinishWorkoutSession, LogWorkoutSession, LogWorkoutSet, RecordBodyAssessment, RecordProgress, SetExerciseVideo, SetWorkoutPlan, StartWorkoutSession, UpdateCustomExercise, UpdateGoal, UpdateHealthProfile, UpdateProgressEntry, UpdateWorkout, UpdateWorkoutSession, UpdateWorkoutSessionDraft };
 
 // `multipleOfPrecision`: 22.5 is a multiple of 0.01 even though 22.5 / 0.01 is not exact in floating point.
 const ajv = new Ajv2020({ strict: false, allErrors: true, multipleOfPrecision: 6 });

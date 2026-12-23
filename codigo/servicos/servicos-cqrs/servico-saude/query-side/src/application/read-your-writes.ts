@@ -8,7 +8,7 @@ import { ProjectionBehindError, ValidationError } from '@mfp/service-kit/errors'
 import type { DocKind } from '../domain/model.ts';
 import type { ReadModelRepository } from '../ports/read-model.ts';
 
-const KINDS: ReadonlySet<string> = new Set<DocKind>(['EXERCISE', 'WORKOUT', 'PLAN', 'SESSION', 'GOAL', 'ENTRY', 'ASSESSMENT', 'PROFILE']);
+const KINDS: ReadonlySet<string> = new Set<DocKind>(['EXERCISE', 'WORKOUT', 'PLAN', 'SESSION', 'GOAL', 'ENTRY', 'ASSESSMENT', 'PROFILE', 'VIDEO']);
 
 /** At most this many pairs in one read (the contracts cap `versions` at 2,000 characters). */
 export const MAX_VERSION_PAIRS = 50;

@@ -1,0 +1,116 @@
+---
+id: VAL-RF-SAU-EXERCICIO-007
+status: rascunho
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario]
+afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
+rf: RF-SAU-EXERCICIO-007
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-23
+---
+
+# Validação — RF-SAU-EXERCICIO-007 Vídeo de execução do exercício (link do YouTube da família)
+
+Requisito: [RF-SAU-EXERCICIO-007](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario/README.md#rf-sau-exercicio-007--vídeo-de-execução-do-exercício) · capacidade `exercicios` · matriz: [RF-SAU-EXERCICIO-007](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXERCICIO-007` | `684dd675e3cb594a` | — |
+| Cenário | `Adicionar o vídeo` | `716d502dfde5ab36` | — |
+| Cenário | `Só a família vê` | `8671eae7709faed8` | — |
+| Cenário | `Link que não é do YouTube` | `b9a683db9a58cda1` | — |
+| Cenário | `Abrir o vídeo` | `3b052c88d368df90` | — |
+| Cenário | `Trocar ou tirar o vídeo` | `162b7eb08a2ef015` | — |
+| Cenário | `Na execução` | `cf2808fed919a093` | — |
+| RN | `RN-SAU-EXERCICIO-009` | `5558b2a077f233a0` | — |
+| Contrato | `codigo/contratos/health/events/ExerciseVideoSet.v1.json` | `d2bd049d7b64ffc8` | — |
+| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `198b3c5792f921dd` | — |
+| Contrato | `codigo/contratos/health/commands/SetExerciseVideo.v1.json` | `53b7ce2c6af98d08` | — |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `4daa60d8c0a5234d` | — |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `Card` | `45548f5420e11dbb` | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | — |
+| Componente | `MuscleMap` | `e811b723aa42df93` | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-SAU-EXERCICIO-007` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Adicionar o vídeo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Adicionar o vídeo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Adicionar o vídeo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-007.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Adicionar o vídeo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C01 Adicionar o vídeo | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Adicionar o vídeo | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Adicionar o vídeo | agente | N/A | N/A — a ferramenta `set_exercise_video` entra com a api-agente, a partir dos RFs do módulo 04 | — | — | — |
+| C02 Só a família vê | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Só a família vê | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Só a família vê | web | N/A | N/A — sem camada do web na tabela de casos: quem separa as famílias é o serviço | — | — | — |
+| C02 Só a família vê | and | N/A | N/A — sem camada do app na tabela de casos: quem separa as famílias é o serviço | — | — | — |
+| C02 Só a família vê | ios | N/A | N/A — sem camada do app na tabela de casos: quem separa as famílias é o serviço | — | — | — |
+| C03 Link que não é do YouTube | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Link que não é do YouTube | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-007.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Link que não é do YouTube | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Link que não é do YouTube | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Abrir o vídeo | sau | N/A | N/A — sem camada do serviço na tabela de casos: é só da tela | — | — | — |
+| C04 Abrir o vídeo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-007.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Abrir o vídeo | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Abrir o vídeo | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Trocar ou tirar o vídeo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Trocar ou tirar o vídeo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Trocar ou tirar o vídeo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-007.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Trocar ou tirar o vídeo | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Trocar ou tirar o vídeo | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Na execução | sau | N/A | N/A — sem camada do serviço na tabela de casos: é só da tela | — | — | — |
+| C06 Na execução | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-007.test.tsx` | Local (Vitest) | E1 | passou |
+| C06 Na execução | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Na execução | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-23 | `PENDENTE` | Local Linux (nuvem): Vitest (contratos 500; serviço: command-side 246, query-side 103; web-app: workouts, goals, ui-web), teclado e capturas no Chromium | passou | branch `claude/video-do-exercicio` (TRE-14, vídeo do exercício no serviço e no web); PR a abrir |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.
