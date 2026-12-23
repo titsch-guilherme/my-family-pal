@@ -18,7 +18,7 @@ Operadores: **Rafa** (administrador da plataforma) e **Bia** (suporte). Família
 
 ```gherkin
 Cenário: Tela de parâmetros
-  Quando "Bia" abre "Uso do assistente" > "Parâmetros"
+  Quando "Bia" abre "Uso do assistente" > "Teto e limites"
   Então vê o teto mensal padrão por família "USD 3,00"
   E vê os limites por pedido: 8 chamadas de ferramenta, 6 chamadas ao modelo, 60 segundos, 40 mil tokens de entrada, 1 repetição em erro temporário e 2 correções de proposta
   E vê, em cada valor, a faixa permitida, quem mudou por último e quando
@@ -149,7 +149,7 @@ Cenário: Na ficha da família
   E vê os pedidos do mês encerrados por limite de passos, por limite
 
 Cenário: Famílias perto do teto
-  Quando "Bia" abre "Uso do assistente" > "Consumo"
+  Quando "Bia" abre "Uso do assistente" > "Visão do mês"
   Então vê as famílias ordenadas pelo percentual do teto, com filtro "no limite" e "acima de 80%"
   E vê o custo total do mês e a média por família ativa, comparados com a meta de USD 1,00 do RNF-CUSTOS-006
 
