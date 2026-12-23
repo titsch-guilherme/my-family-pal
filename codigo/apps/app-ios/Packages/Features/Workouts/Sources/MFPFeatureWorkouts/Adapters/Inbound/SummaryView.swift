@@ -61,6 +61,14 @@ public struct SummaryView: View {
     }
 
     @ViewBuilder private func content(_ s: WorkoutSession, _ sum: SessionSummary, wide: Bool, regular: Bool) -> some View {
+        // O resumo é a última página da sessão: a mesma barra de passos leva de volta a um exercício (RF-SAU-EXECUCAO-007 C05).
+        if !s.isFree {
+            MfpStepProgress(steps: SessionView.steps(s, page: nil), label: T.summaryPageLabel,
+                            summary: .init(label: T.sessionSummaryPage, current: true, enabled: true)) { i in
+                if s.exercises.indices.contains(i) { model.backToExercise(i) }
+            }
+            .accessibilityElement(children: .contain).accessibilityLabel(T.sessionExercises)
+        }
         if model.savedOffline || !s.synced && s.pendingOptions != nil {
             MfpBanner(T.summaryOffline(T.sessionNotSynced), tone: .warning, glyph: HealthGlyph.wifiOff)
         }

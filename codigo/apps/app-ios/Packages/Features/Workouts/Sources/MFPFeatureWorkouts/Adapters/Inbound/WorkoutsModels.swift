@@ -1098,6 +1098,16 @@ public final class SummaryModel {
         flow.pop()
     }
 
+    /// Toque num segmento da barra de passos: volta à sessão nesse exercício, sem perder nada.
+    public func backToExercise(_ index: Int) {
+        guard canCorrect, var s = flow.session, s.exercises.indices.contains(index) else { return }
+        SessionRules.go(&s, to: index)
+        flow.session = s
+        let uc = useCases, lang = flow.language, next = s
+        flow.write { await uc.persist(next, language: lang) }
+        backToWorkout()
+    }
+
     /// Nome digitado sem os espaços das pontas; vazio fica o nome da sessão.
     static func workoutName(_ typed: String, fallback: String) -> String {
         let t = typed.trimmingCharacters(in: .whitespacesAndNewlines)

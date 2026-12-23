@@ -90,6 +90,10 @@ import Testing
         #expect(f.screen == .summary)
         SummaryModel(useCases: w.uc, flow: f).backToWorkout()
         #expect(f.screen == .session && f.session?.currentIndex == last && f.session?.exercises[0].doneCount == 1)
+        // A barra de passos do resumo volta direto a um exercício.
+        m.goNext()
+        SummaryModel(useCases: w.uc, flow: f).backToExercise(2)
+        #expect(f.screen == .session && f.session?.currentIndex == 2 && f.session?.exercises[0].doneCount == 1)
     }
 }
 
