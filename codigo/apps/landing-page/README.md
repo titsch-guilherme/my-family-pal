@@ -61,7 +61,7 @@ Pacotes usados: `@mfp/ui` (tema, componentes e peças do site público), `@mfp/w
 ## `/invite/:token` (ADR-0023)
 
 1. O shell é pré-renderizado em `/invite/index.html` (estado "Verificando o convite…", igual para qualquer token; a CDN reescreve `/invite/<token>` para ele).
-2. Após a hidratação a página lê o token, valida o **formato** (`parseInviteToken`) e chama `GET /api/family/v1/queries/GetInvitePreview?inviteToken=…` (`QRY-GetInvitePreview`, pública, sem `Authorization`).
+2. Após a hidratação a página lê o token, valida o **formato** (`parseInviteToken`: 22 a 128 caracteres `[A-Za-z0-9_-]`, o mínimo de 128 bits do `RNF-SEG-014`, PQ-191) e chama `GET /api/family/v1/queries/GetInvitePreview?inviteToken=…` (`QRY-GetInvitePreview`, pública, sem `Authorization`).
 3. `valid`: mostra família e quem convidou e oferece Android (Play Store com `referrer=invite_token%3D…`, Play Install Referrer), iOS (App Store), "Já instalei, abrir convite no app" (link canônico) e "Aceitar pela web" (`/app/invite/<token>`). `unavailable` (mesma resposta para expirado/usado/cancelado/inexistente) e `error` têm mensagens próprias.
 4. O token nunca vai para telemetria: `pageView` usa `toRouteTemplate` (`/invite/:token`) e o evento `invite.preview` leva só o estado. Sem scripts de terceiros; `<meta name="referrer" content="no-referrer">` no HTML (e o cabeçalho `Referrer-Policy: no-referrer` deve ser aplicado pela CDN, ver runbook).
 
@@ -75,7 +75,7 @@ Pacotes usados: `@mfp/ui` (tema, componentes e peças do site público), `@mfp/w
 
 ## Perguntas em aberto
 
-1. Formato real do token de convite (aqui: 16 a 128 caracteres `[A-Za-z0-9_-]`) e se `GetInvitePreview` recebe o token por query string (usado aqui, via `@mfp/web-networking`) ou por outro formato; token em URL pode aparecer em logs de acesso.
+1. Se `GetInvitePreview` recebe o token por query string (usado aqui, via `@mfp/web-networking`) ou por outro formato; token em URL pode aparecer em logs de acesso.
 2. Ids reais da Play Store e da App Store (`src/modules/invite-fallback/adapters/inbound/ui/store-links.ts` tem placeholders).
 3. A arquitetura (ADR-0023/doc de componente) dizia que a página de convite "não chama a API"; o pedido da iteração 06 manda carregar a prévia no cliente via `QRY-GetInvitePreview`. Implementado assim; o doc de arquitetura foi alinhado.
 4. Textos jurídicos de privacidade e termos são provisórios (marcados na página com o aviso "Texto provisório"); o texto do aviso de cookies espera aprovação (PQ-051).
