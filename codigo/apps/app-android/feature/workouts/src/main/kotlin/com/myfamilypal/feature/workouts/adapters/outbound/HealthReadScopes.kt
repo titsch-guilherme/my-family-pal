@@ -22,6 +22,7 @@ internal object HealthReadScopes {
         "GetProgressHistory" to listOf("goal", "entry", "assessment"),
         "ListBodyAssessments" to listOf("assessment", "entry"),
         "GetHealthProfile" to listOf("profile"),
+        "GetHomeHealthSummary" to listOf("plan", "workout", "session", "goal", "entry", "assessment"),
     )
 
     fun kindsOf(query: String): List<String> = kinds[query].orEmpty()
