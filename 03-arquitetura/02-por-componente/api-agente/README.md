@@ -14,7 +14,7 @@ Assistente AI Native: conversa com o usuário e opera as funcionalidades **exclu
 |---|---|
 | Endereço | `my-family-pal.com/agent/*` (dev: `dev.`) |
 | Compute | Alvo **Amazon Bedrock AgentCore Runtime** (sessão isolada por conversa); plano B **Lambda com response streaming** atrás de API Gateway REST — sujeito a PoC ([ADR-0007](../../01-sistema/02-decisoes-adr/0007-compute-api-agente.md); análise em `03-arquitetura/01-sistema/07-infraestrutura/analise-compute-microsservicos.md`) |
-| Empacotamento | Servidor HTTP **Fastify** em container com o contrato do AgentCore (`POST /invocations`, `GET /ping`, porta **8080**), executável em Lambda via Lambda Web Adapter (ADR-0007) — não usa `@fastify/aws-lambda`, para manter o mesmo servidor e o streaming |
+| Empacotamento | Servidor HTTP **Fastify** em container com o contrato do AgentCore (`POST /invocations`, `GET /ping`, porta **8080**), ou pacote Lambda do mesmo app, com `@fastify/aws-lambda` em modo de stream (`main/lambda.ts`, ADR-0007) |
 | Linguagem e framework | TypeScript 7.0.2 em Node 26.14.0 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR-0033](../../01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), seção "api-agente"; ADR-0016). Camadas: [`09-modulos-e-camadas`](../../01-sistema/09-modulos-e-camadas/README.md) |
 | LLM | Amazon Bedrock (ConverseStream com uso de ferramentas) + Guardrails ([ADR-0024](../../01-sistema/02-decisoes-adr/0024-provedor-llm-amazon-bedrock.md)). O modelo é configuração, sempre num perfil de inferência dos Estados Unidos (`us.`, `DEC-1001`); a versão é escolhida com a infraestrutura. Metas de custo aceitas: US$ 1/família/mês, teto US$ 3 (PQ-038, `RNF-CUSTOS-006`) |
 | Dados próprios | DynamoDB `mfp-<env>-agente`: conversas, `PendingAction`, auditoria, cotas (CMK; TTL) |
@@ -99,7 +99,7 @@ Nesta versão o assistente só consulta. Ainda não entram: ações, foto, respo
 ## Autenticação e autorização
 
 - JWT validado **em código** em toda chamada, além do autorizador de entrada do runtime (defesa em profundidade), com `aws-jwt-verify`. Falha ao buscar as chaves responde `503`, e não `401`, para não desconectar a pessoa.
-- O escopo `mfp-agent/chat` (ADR-0015) ainda não é emitido pelo pool: a cobrança liga por configuração (`REQUIRED_SCOPE`), junto com a infraestrutura do agente. Até lá valem emissor, tipo do token, cliente e validade.
+- O escopo `mfp-agent/chat` (ADR-0015) é posto no token pelo gatilho de geração de token do Cognito, e não pedido pelos apps: o login por senha não pede escopos, e as sessões abertas o recebem na próxima renovação. A API e o serviço (`REQUIRED_SCOPE`) o cobram.
 - Ver e apagar o histórico pede sessão, mas não família: quem saiu da família ou está com o assistente pausado continua podendo apagar as próprias conversas (`RN-IA-CONVERSA-010`, `RN-IA-CONVERSA-023`).
 - Para os serviços, o agente **repassa o access token do usuário** (ADR-0017); não tem credencial própria para `/api` nem permissão IAM em tabelas de domínio. Permissões IAM do agente: Bedrock (modelos/guardrail permitidos), tabela própria, KMS da própria chave, logs/traces.
 - Obtenção do token de saída centralizada em `getDownstreamToken(context)` para permitir a evolução para token derivado (opção B).

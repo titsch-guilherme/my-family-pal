@@ -63,6 +63,15 @@ export interface EnvConfig {
    */
   readonly webApp?: { readonly hiddenModules: readonly WebAppModule[] };
   /**
+   * The assistant (api-agente). Left out, the environment has none of its resources. The model comes with the guardrail
+   * and with the regions of its inference profile allowed in the organization; until then the assistant answers that it
+   * is unavailable.
+   */
+  readonly assistant?: {
+    /** Requests per second of the whole environment, before the quota per person of the service. */
+    readonly throttle: { readonly rate: number; readonly burst: number };
+  };
+  /**
    * Apex zone of `mfp-shared` where prod writes its records (ADR-0003: prod lives on the apex) through the role
    * `mfp-dns-prod-writer`. The account id comes from `MFP_AWS_ACCOUNT_SHARED`.
    */

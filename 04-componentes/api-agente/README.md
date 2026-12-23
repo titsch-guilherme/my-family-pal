@@ -18,7 +18,7 @@ Orquestra o assistente de IA: recebe o chat do usuário, usa apenas as ferrament
 | Stack | TypeScript 7 em Node 26.14.0 com **Fastify 5**, hexagonal, servidor HTTP em container (`/invocations`, `/ping`, porta 8080) ([ADR-0033](../../03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md), ADR-0016); compute: Bedrock AgentCore Runtime condicionado a PoC, plano B Lambda com response streaming atrás de API Gateway REST API (ADR-0007, proposto); LLM: Amazon Bedrock (ADR-0024). Versões exatas: [`09-modulos-e-camadas` §7](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#7-versões-de-toolchain-por-plataforma) |
 | Módulos | Camadas `domain` / `application` / `ports` / `adapters` / `main` (mesmo modelo dos serviços, [`09-modulos-e-camadas` §3.2](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#32-serviços-command-side-e-query-side-e-api-agente)); reutiliza só as partes genéricas do `@mfp/service-kit` e `@mfp/contracts` |
 | Dono | A definir |
-| Status | rascunho — código iniciado em 2026-12-23 (início, histórico e conversa em tempo real, só com consultas); sem infraestrutura e sem deploy |
+| Status | rascunho — código iniciado em 2026-12-23 (início, histórico e conversa em tempo real, só com consultas); infraestrutura em `dev`, ainda sem o modelo |
 
 ## Requisitos de origem
 
@@ -54,7 +54,7 @@ Decisões de 2026-12-07 ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-
 | Ambiente | Acesso |
 |---|---|
 | prod | `https://my-family-pal.com/agent` |
-| dev | `https://dev.my-family-pal.com/agent` |
+| dev | `https://dev.my-family-pal.com/agent`; enquanto não há CloudFront, a própria API (`agentBaseUrl` do `config.json`) |
 
 Novos ambientes (`test.`, `performance-test.`) seguem o mesmo padrão; ambiente é parâmetro (ver `03-arquitetura/01-sistema/07-infraestrutura`).
 
