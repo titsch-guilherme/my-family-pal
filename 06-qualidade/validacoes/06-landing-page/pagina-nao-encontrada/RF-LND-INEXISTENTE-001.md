@@ -78,4 +78,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+Telas de C01 e C02 capturadas em 2026-12-23 (`137019ebd`), em `compact` e `large`: `/pt-br/pagina-que-nao-existe/` em pt-BR e `/page-that-does-not-exist` em en-US, 100% iguais ao protótipo `Landing404` (`pagina-nao-encontrada` e `pagina-nao-encontrada-en-us` do roteiro). O código 404 da resposta depende da hospedagem e falta conferir em dev (DIV-175).

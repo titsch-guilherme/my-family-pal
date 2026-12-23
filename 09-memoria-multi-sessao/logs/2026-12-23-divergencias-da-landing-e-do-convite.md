@@ -34,9 +34,11 @@ Fechar as divergências da landing e do convite que o responsável pôs antes da
 
 ## Próximos passos sugeridos
 
-- Depois do deploy em dev: conferir o código 404, inclusive se `/features` sem a barra final continua abrindo a página, e escrever os casos nas jornadas E2E 01 da landing e 03 do módulo 01 (DEC-673).
+- Depois do deploy em dev: conferir o código 404 e se `/features`, `/terms`, `/privacy`, `/delete-account` e `/pt-br` sem a barra final continuam abrindo a página (a entrada do web-app liga para `/terms` e `/privacy` sem a barra; relato na issue `aws-amplify/amplify-hosting#725`). Se algum responder 404, corrigir ou reverter a regra antes de qualquer deploy em prod; e escrever os casos nas jornadas E2E 01 da landing e 03 do módulo 01 (DEC-673).
 - DIV-540 numa thread que compile os apps no Mac.
 
 ## Observações para a próxima sessão
+
+O portão de código acha os RFs pelos IDs citados no diff de `codigo/`. Mudança só em `codigo/infra` sem o ID fica de fora sem aviso: cite o RF no comentário ou declare com `--rfs`.
 
 A regra `404` do Amplify manda um 302 para a página 404, que responde 200. O comportamento do `404-200` vem da documentação e do relato de outros projetos; falta a prova em dev.
