@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-23T19:40:15",
+  "atualizado": "2026-12-23T20:40:06",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -3559,6 +3559,20 @@
           "hash": "ef6feba960dd9924",
           "hash_anterior": "3e59e6f383644cc0",
           "feedback": "correção mecânica (DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na r31 (Treinos); o merge só as junta); DIV-345"
+        },
+        {
+          "rodada": "2026-12-19-r28",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o componente SessionBar aprovado na r31 (cartão acima da ActionDock)",
+          "divergencias": [
+            "DIV-539"
+          ],
+          "hash": "d41b5bf0cb2d1786",
+          "hash_anterior": "ef6feba960dd9924",
+          "feedback": "correção mecânica (DEC-054: vale o componente SessionBar aprovado na r31 (cartão acima da ActionDock)); DIV-539"
         }
       ],
       "decisao": "aprovado",
@@ -3566,7 +3580,7 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ef6feba960dd9924",
+      "hash": "d41b5bf0cb2d1786",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-015": "aaf8f35bc5159e07",

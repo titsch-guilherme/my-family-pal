@@ -23082,6 +23082,71 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-objetivos-treino-descanso-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "treinoDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-015"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-015:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cartão Continuar com o descanso correndo",
+      "roteiro": "objetivos-treino-descanso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
+      "sha": "9174a76ca",
+      "capturado_em": "2026-12-23T20:39:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-treino-em-andamento-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-SAU-EXECUCAO-015"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-015:C01",
+        "RF-SAU-EXECUCAO-015:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cartão Continuar do treino em andamento, acima da navegação",
+      "roteiro": "objetivos-treino-em-andamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
+      "sha": "9174a76ca",
+      "capturado_em": "2026-12-23T20:39:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-objetivos-treino-em-andamento-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Objetivos",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-SAU-EXECUCAO-015"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-015:C01",
+        "RF-SAU-EXECUCAO-015:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Cartão Continuar do treino em andamento, acima da navegação",
+      "roteiro": "objetivos-treino-em-andamento",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 17301)",
+      "sha": "9174a76ca",
+      "capturado_em": "2026-12-23T20:39:21",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-objetivos-vazio-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -25805,5 +25870,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-23T19:47:33"
+  "atualizado": "2026-12-23T20:39:25"
 }

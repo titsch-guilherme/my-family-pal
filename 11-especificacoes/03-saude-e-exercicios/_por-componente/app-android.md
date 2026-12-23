@@ -83,18 +83,19 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 33 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-010/app-android.md) | a atualizar | pronta |  |
 | 34 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-011/app-android.md) | a fazer | pronta |  |
 | 35 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-012/app-android.md) | a fazer | pronta |  |
-| 36 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | [spec](../objetivos/RF-SAU-OBJETIVO-001/app-android.md) | a atualizar | pronta |  |
-| 37 | RF-SAU-OBJETIVO-002 | Criar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-002/app-android.md) | a atualizar | pronta |  |
-| 38 | RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-003/app-android.md) | a atualizar | pronta |  |
-| 39 | RF-SAU-OBJETIVO-004 | Editar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-004/app-android.md) | a atualizar | pronta |  |
-| 40 | RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-005/app-android.md) | a atualizar | pronta |  |
-| 41 | RF-SAU-OBJETIVO-006 | Excluir objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-006/app-android.md) | a atualizar | pronta |  |
-| 42 | RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | [spec](../objetivos/RF-SAU-OBJETIVO-007/app-android.md) | a atualizar | pronta |  |
-| 43 | RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | [spec](../progresso/RF-SAU-PROGRESSO-001/app-android.md) | a atualizar | pronta |  |
-| 44 | RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | [spec](../progresso/RF-SAU-PROGRESSO-002/app-android.md) | a atualizar | pronta |  |
-| 45 | RF-SAU-PROGRESSO-003 | Editar registro | [spec](../progresso/RF-SAU-PROGRESSO-003/app-android.md) | a atualizar | pronta |  |
-| 46 | RF-SAU-PROGRESSO-004 | Excluir registro | [spec](../progresso/RF-SAU-PROGRESSO-004/app-android.md) | a atualizar | pronta |  |
-| 47 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | [spec](../progresso/RF-SAU-PROGRESSO-005/app-android.md) | a atualizar | pronta |  |
-| 48 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | [spec](../progresso/RF-SAU-PROGRESSO-006/app-android.md) | a atualizar | pronta |  |
-| 49 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [spec](../progresso/RF-SAU-PROGRESSO-007/app-android.md) | a atualizar | pronta |  |
-| 50 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | [spec](../progresso/RF-SAU-PROGRESSO-008/app-android.md) | a atualizar | pronta |  |
+| 36 | RF-SAU-EXECUCAO-015 | Treino em andamento à vista nas telas principais | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-015/app-android.md) | a fazer | pronta |  |
+| 37 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | [spec](../objetivos/RF-SAU-OBJETIVO-001/app-android.md) | a atualizar | pronta |  |
+| 38 | RF-SAU-OBJETIVO-002 | Criar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-002/app-android.md) | a atualizar | pronta |  |
+| 39 | RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-003/app-android.md) | a atualizar | pronta |  |
+| 40 | RF-SAU-OBJETIVO-004 | Editar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-004/app-android.md) | a atualizar | pronta |  |
+| 41 | RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-005/app-android.md) | a atualizar | pronta |  |
+| 42 | RF-SAU-OBJETIVO-006 | Excluir objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-006/app-android.md) | a atualizar | pronta |  |
+| 43 | RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | [spec](../objetivos/RF-SAU-OBJETIVO-007/app-android.md) | a atualizar | pronta |  |
+| 44 | RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | [spec](../progresso/RF-SAU-PROGRESSO-001/app-android.md) | a atualizar | pronta |  |
+| 45 | RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | [spec](../progresso/RF-SAU-PROGRESSO-002/app-android.md) | a atualizar | pronta |  |
+| 46 | RF-SAU-PROGRESSO-003 | Editar registro | [spec](../progresso/RF-SAU-PROGRESSO-003/app-android.md) | a atualizar | pronta |  |
+| 47 | RF-SAU-PROGRESSO-004 | Excluir registro | [spec](../progresso/RF-SAU-PROGRESSO-004/app-android.md) | a atualizar | pronta |  |
+| 48 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | [spec](../progresso/RF-SAU-PROGRESSO-005/app-android.md) | a atualizar | pronta |  |
+| 49 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | [spec](../progresso/RF-SAU-PROGRESSO-006/app-android.md) | a atualizar | pronta |  |
+| 50 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [spec](../progresso/RF-SAU-PROGRESSO-007/app-android.md) | a atualizar | pronta |  |
+| 51 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | [spec](../progresso/RF-SAU-PROGRESSO-008/app-android.md) | a atualizar | pronta |  |

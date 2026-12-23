@@ -7,8 +7,8 @@ rf: RF-SAU-OBJETIVO-006
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: bc9bc3bfd7c708ed
-atualizado: 2026-12-19
+base: a4c52c1a96956f4d
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-OBJETIVO-006 · app-ios — Excluir objetivo
@@ -62,6 +62,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Objetivos | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Objetivos | expanded | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Objetivos | large | rail expandido (gaveta) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+
+- Objetivos: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -212,7 +214,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-OBJETIVO-007` | `df66ffad67ffdace` |
 | Contrato | `codigo/contratos/health/commands/DeleteGoal.v1.json` | `d8f64bc35057d504` |
 | Contrato | `codigo/contratos/health/events/GoalDeleted.v1.json` | `40180858f7331941` |
-| Tela | `saude-e-exercicios/Objetivos` | `ef6feba960dd9924` |
+| Tela | `saude-e-exercicios/Objetivos` | `d41b5bf0cb2d1786` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -252,3 +254,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/Objetivos` (2e5e69d4→3e59e6f3) |
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Componente `SessionBar` (novo); Tela `saude-e-exercicios/Objetivos` (3e59e6f3→ef6feba9) |
+| 2026-12-23 | base alterada | Tela `saude-e-exercicios/Objetivos` (ef6feba9→d41b5bf0) |

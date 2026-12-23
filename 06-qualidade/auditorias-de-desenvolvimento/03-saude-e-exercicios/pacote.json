@@ -6,7 +6,7 @@
     "TELA:AvaliacaoCorporal": "4d0d00242650475b",
     "TELA:BibliotecaExercicios": "d4cddfd9d8214427",
     "TELA:ExecucaoTreino": "1f3f9a955f99efe2",
-    "TELA:Objetivos": "de2b06046e7f60ff",
+    "TELA:Objetivos": "e4afdde17756968e",
     "TELA:Progresso": "35fa431d143251b0",
     "TELA:ResumoTreino": "5777270d5e74a682",
     "TELA:TreinosPlano": "17e3ff6063a73260",
@@ -572,7 +572,7 @@
     "TEXTO:workouts.otherWorkouts": "417744fb92a9f713",
     "TEXTO:workouts.placeholderBody": "1a47038e4919a71e",
     "TEXTO:workouts.planActions": "37ce68ffe3cd8524",
-    "TEXTO:workouts.planByStructure": "a080b87ca7555aa0",
+    "TEXTO:workouts.planByStructure": "ce11423df423f45e",
     "TEXTO:workouts.planByWeekday": "b5c5c33374a4e747",
     "TEXTO:workouts.planDays": "84958cdc84613a26",
     "TEXTO:workouts.planHint": "8acbfb3661054949",
@@ -613,7 +613,7 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "c420dab0c2a9a072",
+    "ROTEIRO": "1b34876b6d5e869c",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "022e3cd40c86d443",
     "TEXTO:common.network": "9e078fad64284c9e",
@@ -701,7 +701,14 @@
     "TEXTO:workouts.workoutPlanDays": "9463e0e5c6cd907a",
     "TEXTO:workouts.workoutPlanModel": "3f691d032b8e2781",
     "TEXTO:workouts.workoutPlanView": "a5fd5ad497be4c8e",
-    "TEXTO:workouts.workoutWord": "6bd4f215aea50031"
+    "TEXTO:workouts.workoutWord": "6bd4f215aea50031",
+    "TEXTO:workouts.workoutPlanByStructure": "bcda92b2db867fa1",
+    "TEXTO:workouts.sessionBarLabel": "bdff7a482fd249b3",
+    "TEXTO:workouts.sessionBarMinute": "2f3bc132268142d8",
+    "TEXTO:workouts.sessionBarMinutes": "fde8ca0f09f94576",
+    "TEXTO:workouts.sessionBarPaused": "a1ae72544cd1877d",
+    "TEXTO:workouts.sessionBarPausedLabel": "a405211ea4157e07",
+    "TEXTO:workouts.sessionBarRestSpoken": "f436c33e68a4267a"
   },
   "mudancas": [
     {
@@ -2125,6 +2132,96 @@
       "sha": "6f9ef7918",
       "de": "",
       "para": "6bd4f215aea50031"
+    },
+    {
+      "item": "TEXTO:workouts.planByStructure",
+      "classe": "mecanica",
+      "ref": "DIV-536",
+      "em": "2026-12-23T20:41:04",
+      "sha": "9174a76ca",
+      "de": "a080b87ca7555aa0",
+      "para": "ce11423df423f45e"
+    },
+    {
+      "item": "TEXTO:workouts.workoutPlanByStructure",
+      "classe": "mecanica",
+      "ref": "DIV-536",
+      "em": "2026-12-23T20:41:05",
+      "sha": "9174a76ca",
+      "de": "",
+      "para": "bcda92b2db867fa1"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:07",
+      "sha": "9174a76ca",
+      "de": "c420dab0c2a9a072",
+      "para": "1b34876b6d5e869c"
+    },
+    {
+      "item": "TELA:Objetivos",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:08",
+      "sha": "9174a76ca",
+      "de": "de2b06046e7f60ff",
+      "para": "e4afdde17756968e"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarLabel",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:09",
+      "sha": "9174a76ca",
+      "de": "",
+      "para": "bdff7a482fd249b3"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarMinute",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:09",
+      "sha": "9174a76ca",
+      "de": "",
+      "para": "2f3bc132268142d8"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarMinutes",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:09",
+      "sha": "9174a76ca",
+      "de": "",
+      "para": "fde8ca0f09f94576"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarPaused",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:09",
+      "sha": "9174a76ca",
+      "de": "",
+      "para": "a1ae72544cd1877d"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarPausedLabel",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:09",
+      "sha": "9174a76ca",
+      "de": "",
+      "para": "a405211ea4157e07"
+    },
+    {
+      "item": "TEXTO:workouts.sessionBarRestSpoken",
+      "classe": "mecanica",
+      "ref": "DIV-539",
+      "em": "2026-12-23T20:41:09",
+      "sha": "9174a76ca",
+      "de": "",
+      "para": "f436c33e68a4267a"
     }
   ]
 }

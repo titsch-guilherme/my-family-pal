@@ -2212,6 +2212,52 @@
       "como_chegar": "Saúde → Objetivos, estado \"dependenteProprio\" do protótipo: Theo, com conta vinculada, nos próprios objetivos"
     },
     {
+      "id": "objetivos-treino-em-andamento",
+      "tela": "Objetivos",
+      "estado": "treinoEmAndamento",
+      "rfs": [
+        "RF-SAU-EXECUCAO-015"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-015:C01",
+        "RF-SAU-EXECUCAO-015:C05"
+      ],
+      "descricao": "Cartão Continuar do treino em andamento, acima da navegação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "goals?state=treinoEmAndamento",
+        "tamanhos": [
+          "compact",
+          "expanded"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"treinoEmAndamento\" do protótipo: Cartão Continuar do treino em andamento, acima da navegação"
+    },
+    {
+      "id": "objetivos-treino-descanso",
+      "tela": "Objetivos",
+      "estado": "treinoDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-015"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-015:C03"
+      ],
+      "descricao": "Cartão Continuar com o descanso correndo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "goals?state=treinoDescanso",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"treinoDescanso\" do protótipo: Cartão Continuar com o descanso correndo"
+    },
+    {
       "id": "progresso-medidas",
       "tela": "Progresso",
       "estado": "medidas",
