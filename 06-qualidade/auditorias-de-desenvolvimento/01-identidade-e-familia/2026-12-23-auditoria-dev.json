@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-23T23:45:34",
-  "sha": "8d1a6acd1",
+  "gerado_em": "2026-12-23T23:47:10",
+  "sha": "d647e21f4",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -27520,8 +27520,8 @@
         "ios-sobre-inicio-compact-nativo.png",
         "ios-sobre-inicio-medium-nativo.png",
         "web-sobre-inicio-medium.png",
-        "and-familia-carregando-medium-nativo.png",
         "and-sobre-inicio-medium-nativo.png",
+        "and-familia-carregando-medium-nativo.png",
         "and-sobre-inicio-compact-nativo.png",
         "ios-sobre-inicio-compact-escuro-nativo.png",
         "web-sobre-inicio-medium-escuro.png",
@@ -40562,8 +40562,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -40587,8 +40587,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -40637,8 +40637,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -40662,8 +40662,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -40684,8 +40684,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -40706,8 +40706,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -40772,8 +40772,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -40794,8 +40794,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -40816,8 +40816,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -40838,8 +40838,8 @@
       "descricao": "Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê \"Você já faz parte desta família\")",
       "roteiro": "aceitar-convite-fluxo",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -40863,8 +40863,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -40888,8 +40888,8 @@
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -40912,8 +40912,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -40936,8 +40936,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -40984,8 +40984,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41008,8 +41008,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41032,8 +41032,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41056,8 +41056,8 @@
       "descricao": "Convite expirado, usado, cancelado ou inexistente",
       "roteiro": "convite-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41123,8 +41123,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -41148,8 +41148,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -41198,8 +41198,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -41223,8 +41223,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -41248,8 +41248,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -41273,8 +41273,8 @@
       "descricao": "Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)",
       "roteiro": "adicionar-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41296,8 +41296,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41319,8 +41319,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41365,8 +41365,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41388,8 +41388,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41411,8 +41411,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41434,8 +41434,8 @@
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "roteiro": "adicionar-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41459,8 +41459,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41484,8 +41484,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41534,8 +41534,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41559,8 +41559,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41584,8 +41584,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41609,8 +41609,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41640,8 +41640,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41671,8 +41671,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41733,8 +41733,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41764,8 +41764,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41795,8 +41795,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41826,8 +41826,8 @@
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -41853,8 +41853,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -41880,8 +41880,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -41934,8 +41934,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -41961,8 +41961,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -41988,8 +41988,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -42015,8 +42015,8 @@
       "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -42036,8 +42036,8 @@
       "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
       "roteiro": "familia-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -42057,8 +42057,8 @@
       "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
       "roteiro": "familia-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -42078,8 +42078,8 @@
       "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
       "roteiro": "familia-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -42099,8 +42099,8 @@
       "descricao": "Família atualizando a lista: indicador de carregamento e o item \"Sobre o app\" visível no fim",
       "roteiro": "familia-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -42120,8 +42120,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -42141,8 +42141,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:32",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -42183,8 +42183,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -42204,8 +42204,8 @@
       "descricao": "Diálogo para renomear a família",
       "roteiro": "familia-renomear",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -42233,8 +42233,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:56",
       "origem": "roborazzi"
     },
     {
@@ -42262,8 +42262,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:56",
       "origem": "roborazzi"
     },
     {
@@ -42320,8 +42320,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:56",
       "origem": "roborazzi"
     },
     {
@@ -42349,8 +42349,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:56",
       "origem": "roborazzi"
     },
     {
@@ -42378,8 +42378,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:56",
       "origem": "roborazzi"
     },
     {
@@ -42407,8 +42407,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:56",
       "origem": "roborazzi"
     },
     {
@@ -42428,8 +42428,8 @@
       "descricao": "Confirmação de cancelar convite pendente",
       "roteiro": "pendente-cancelar",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42449,8 +42449,8 @@
       "descricao": "Confirmação de cancelar convite pendente",
       "roteiro": "pendente-cancelar",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42491,8 +42491,8 @@
       "descricao": "Confirmação de cancelar convite pendente",
       "roteiro": "pendente-cancelar",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42512,8 +42512,8 @@
       "descricao": "Confirmação de cancelar convite pendente",
       "roteiro": "pendente-cancelar",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42533,8 +42533,8 @@
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42554,8 +42554,8 @@
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42596,8 +42596,8 @@
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42617,8 +42617,8 @@
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42639,8 +42639,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42661,8 +42661,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42705,8 +42705,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42727,8 +42727,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42749,8 +42749,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42771,8 +42771,8 @@
       "descricao": "Convite expirado: gerar novo convite sem recadastrar",
       "roteiro": "pendente-expirado",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42793,8 +42793,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42815,8 +42815,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42859,8 +42859,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42881,8 +42881,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42903,8 +42903,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42925,8 +42925,8 @@
       "descricao": "Membro pendente com convite válido: validade, compartilhar de novo, cancelar",
       "roteiro": "pendente-valido",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -42946,8 +42946,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "9c833efb1",
-      "capturado_em": "2026-12-23T16:59:42",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:58",
       "origem": "roborazzi"
     },
     {
@@ -42967,8 +42967,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "9c833efb1",
-      "capturado_em": "2026-12-23T16:59:42",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -43009,8 +43009,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "9c833efb1",
-      "capturado_em": "2026-12-23T16:59:42",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -43030,8 +43030,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "9c833efb1",
-      "capturado_em": "2026-12-23T16:59:43",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -43051,8 +43051,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "9c833efb1",
-      "capturado_em": "2026-12-23T16:59:43",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -43072,8 +43072,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "9c833efb1",
-      "capturado_em": "2026-12-23T16:59:43",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -43101,8 +43101,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -43130,8 +43130,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -43187,8 +43187,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -43216,8 +43216,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -43245,8 +43245,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -43274,8 +43274,8 @@
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -43295,8 +43295,8 @@
       "descricao": "Quem não é administrador abre o perfil de outro adulto: sem ações e sem zona de perigo (no web, a Marina abre o perfil do Guilherme)",
       "roteiro": "membro-ve-outro",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:59",
       "origem": "roborazzi"
     },
     {
@@ -43316,8 +43316,8 @@
       "descricao": "Quem não é administrador abre o perfil de outro adulto: sem ações e sem zona de perigo (no web, a Marina abre o perfil do Guilherme)",
       "roteiro": "membro-ve-outro",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -43337,8 +43337,8 @@
       "descricao": "Quem não é administrador abre o perfil de outro adulto: sem ações e sem zona de perigo (no web, a Marina abre o perfil do Guilherme)",
       "roteiro": "membro-ve-outro",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -43358,8 +43358,8 @@
       "descricao": "Quem não é administrador abre o perfil de outro adulto: sem ações e sem zona de perigo (no web, a Marina abre o perfil do Guilherme)",
       "roteiro": "membro-ve-outro",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:33",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:00",
       "origem": "roborazzi"
     },
     {
@@ -43384,8 +43384,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "9c833efb1",
-      "capturado_em": "2026-12-23T16:59:43",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -43410,8 +43410,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "9c833efb1",
-      "capturado_em": "2026-12-23T16:59:43",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -43461,8 +43461,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "9c833efb1",
-      "capturado_em": "2026-12-23T16:59:43",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -43487,8 +43487,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "9c833efb1",
-      "capturado_em": "2026-12-23T16:59:43",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -43513,8 +43513,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "9c833efb1",
-      "capturado_em": "2026-12-23T16:59:43",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -43539,8 +43539,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "9c833efb1",
-      "capturado_em": "2026-12-23T16:59:43",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -43560,8 +43560,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -43581,8 +43581,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -43644,8 +43644,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -43665,8 +43665,8 @@
       "descricao": "Fluxo: tornar um membro administrador",
       "roteiro": "promover-admin",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -43686,8 +43686,8 @@
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:35",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -43707,8 +43707,8 @@
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:36",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -43749,8 +43749,8 @@
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:36",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -43770,8 +43770,8 @@
       "descricao": "Confirmação de remover membro adulto",
       "roteiro": "remover-membro",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:36",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -43791,8 +43791,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:36",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -43812,8 +43812,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:36",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -43854,8 +43854,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:36",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -43875,8 +43875,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:36",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -43896,8 +43896,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:36",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -43917,8 +43917,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:36",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -43942,8 +43942,8 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -43967,8 +43967,8 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -43989,8 +43989,8 @@
       "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
       "roteiro": "preferencias-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -44011,8 +44011,8 @@
       "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
       "roteiro": "preferencias-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -44033,8 +44033,8 @@
       "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
       "roteiro": "preferencias-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -44055,8 +44055,8 @@
       "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
       "roteiro": "preferencias-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -44076,8 +44076,8 @@
       "descricao": "Folha de idioma: do sistema, English (US) ou Português (Brasil)",
       "roteiro": "preferencias-idioma",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -44097,8 +44097,8 @@
       "descricao": "Folha de idioma: do sistema, English (US) ou Português (Brasil)",
       "roteiro": "preferencias-idioma",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -44118,8 +44118,8 @@
       "descricao": "Folha de idioma: do sistema, English (US) ou Português (Brasil)",
       "roteiro": "preferencias-idioma",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -44139,8 +44139,8 @@
       "descricao": "Folha de idioma: do sistema, English (US) ou Português (Brasil)",
       "roteiro": "preferencias-idioma",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -44164,8 +44164,8 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -44189,8 +44189,8 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -44210,8 +44210,8 @@
       "descricao": "Folha de unidades no modo simples",
       "roteiro": "preferencias-unidades",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -44231,8 +44231,8 @@
       "descricao": "Folha de unidades no modo simples",
       "roteiro": "preferencias-unidades",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:01",
       "origem": "roborazzi"
     },
     {
@@ -44252,8 +44252,8 @@
       "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
       "roteiro": "preferencias-unidades-granular",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -44273,8 +44273,8 @@
       "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
       "roteiro": "preferencias-unidades-granular",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -44294,8 +44294,8 @@
       "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
       "roteiro": "preferencias-unidades-granular",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -44315,8 +44315,8 @@
       "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
       "roteiro": "preferencias-unidades-granular",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -44336,8 +44336,8 @@
       "descricao": "Folha de unidades no modo simples",
       "roteiro": "preferencias-unidades",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -44357,8 +44357,8 @@
       "descricao": "Folha de unidades no modo simples",
       "roteiro": "preferencias-unidades",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:34",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -44378,8 +44378,8 @@
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -44399,8 +44399,8 @@
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -44420,8 +44420,8 @@
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -44441,8 +44441,8 @@
       "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
       "roteiro": "sobre-faq-aberta",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:02",
       "origem": "roborazzi"
     },
     {
@@ -44463,8 +44463,8 @@
       "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
       "roteiro": "sobre-faq",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44485,8 +44485,8 @@
       "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
       "roteiro": "sobre-faq",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44507,8 +44507,8 @@
       "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
       "roteiro": "sobre-faq",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44529,8 +44529,8 @@
       "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
       "roteiro": "sobre-faq",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44555,8 +44555,8 @@
       "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
       "roteiro": "sobre-inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44581,8 +44581,8 @@
       "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
       "roteiro": "sobre-inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44607,8 +44607,8 @@
       "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
       "roteiro": "sobre-inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44633,8 +44633,8 @@
       "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
       "roteiro": "sobre-inicio",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44654,8 +44654,8 @@
       "descricao": "Texto completo da licença do Lucide (ISC)",
       "roteiro": "sobre-licenca-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44675,8 +44675,8 @@
       "descricao": "Texto completo da licença do Lucide (ISC)",
       "roteiro": "sobre-licenca-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44696,8 +44696,8 @@
       "descricao": "Texto completo da licença do Lucide (ISC)",
       "roteiro": "sobre-licenca-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44717,8 +44717,8 @@
       "descricao": "Texto completo da licença do Lucide (ISC)",
       "roteiro": "sobre-licenca-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44743,8 +44743,8 @@
       "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
       "roteiro": "sobre-licencas",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44769,8 +44769,8 @@
       "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
       "roteiro": "sobre-licencas",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44795,8 +44795,8 @@
       "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
       "roteiro": "sobre-licencas",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:37",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44821,8 +44821,8 @@
       "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
       "roteiro": "sobre-licencas",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:38",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44842,8 +44842,8 @@
       "descricao": "Licenças e atribuições sem conexão: a lista abre normalmente, porque vem com o app",
       "roteiro": "sobre-licencas-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:38",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44863,8 +44863,8 @@
       "descricao": "Licenças e atribuições sem conexão: a lista abre normalmente, porque vem com o app",
       "roteiro": "sobre-licencas-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:38",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44884,8 +44884,8 @@
       "descricao": "Licenças e atribuições sem conexão: a lista abre normalmente, porque vem com o app",
       "roteiro": "sobre-licencas-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:38",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44905,8 +44905,8 @@
       "descricao": "Licenças e atribuições sem conexão: a lista abre normalmente, porque vem com o app",
       "roteiro": "sobre-licencas-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:38",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44930,8 +44930,8 @@
       "descricao": "Sem conexão: a tela abre normalmente; tocou em Termos de Uso e vê o aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:38",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44955,8 +44955,8 @@
       "descricao": "Sem conexão: a tela abre normalmente; tocou em Termos de Uso e vê o aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:38",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -44980,8 +44980,8 @@
       "descricao": "Sem conexão: a tela abre normalmente; tocou em Termos de Uso e vê o aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:38",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -45005,8 +45005,8 @@
       "descricao": "Sem conexão: a tela abre normalmente; tocou em Termos de Uso e vê o aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:38",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:21:03",
       "origem": "roborazzi"
     },
     {
@@ -45026,8 +45026,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -45047,8 +45047,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -45089,8 +45089,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -45110,8 +45110,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -45131,8 +45131,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -45152,8 +45152,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "f02d435d0",
-      "capturado_em": "2026-12-23T17:29:31",
+      "sha": "8fe62d1b9",
+      "capturado_em": "2026-12-23T18:20:57",
       "origem": "roborazzi"
     },
     {
@@ -52351,8 +52351,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:21"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:22:56"
       },
       {
         "arquivo": "and-aceitar-convite-compact-nativo.png",
@@ -52374,8 +52374,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:22"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:22:57"
       },
       {
         "arquivo": "and-aceitar-convite-expanded-escuro-nativo.png",
@@ -52397,8 +52397,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:23"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:22:58"
       },
       {
         "arquivo": "and-aceitar-convite-expanded-nativo.png",
@@ -52420,8 +52420,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:25"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:22:59"
       },
       {
         "arquivo": "and-aceitar-convite-fluxo-compact-escuro-nativo.png",
@@ -52443,8 +52443,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:26"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:00"
       },
       {
         "arquivo": "and-aceitar-convite-fluxo-compact-nativo.png",
@@ -52466,8 +52466,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:27"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:02"
       },
       {
         "arquivo": "and-aceitar-convite-fluxo-expanded-escuro-nativo.png",
@@ -52489,8 +52489,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:28"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:03"
       },
       {
         "arquivo": "and-aceitar-convite-fluxo-expanded-nativo.png",
@@ -52512,8 +52512,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:29"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:04"
       },
       {
         "arquivo": "and-aceitar-convite-fluxo-medium-escuro-nativo.png",
@@ -52535,8 +52535,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:31"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:05"
       },
       {
         "arquivo": "and-aceitar-convite-fluxo-medium-nativo.png",
@@ -52558,8 +52558,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:32"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:07"
       },
       {
         "arquivo": "and-aceitar-convite-medium-escuro-nativo.png",
@@ -52581,8 +52581,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:33"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:08"
       },
       {
         "arquivo": "and-aceitar-convite-medium-nativo.png",
@@ -52604,8 +52604,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:34",
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:09",
         "excecao": "DEC-018"
       },
       {
@@ -52628,8 +52628,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:42"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:18"
       },
       {
         "arquivo": "and-adicionar-dependente-compact-nativo.png",
@@ -52651,8 +52651,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:44"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:19"
       },
       {
         "arquivo": "and-adicionar-dependente-expanded-escuro-nativo.png",
@@ -52674,8 +52674,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:45"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:20"
       },
       {
         "arquivo": "and-adicionar-dependente-expanded-nativo.png",
@@ -52697,8 +52697,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:46"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:21"
       },
       {
         "arquivo": "and-adicionar-dependente-medium-escuro-nativo.png",
@@ -52720,8 +52720,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:47"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:23"
       },
       {
         "arquivo": "and-adicionar-dependente-medium-nativo.png",
@@ -52743,8 +52743,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:49"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:24"
       },
       {
         "arquivo": "and-adicionar-membro-compact-escuro-nativo.png",
@@ -52766,8 +52766,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:50"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:25"
       },
       {
         "arquivo": "and-adicionar-membro-compact-nativo.png",
@@ -52789,8 +52789,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:51"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:26"
       },
       {
         "arquivo": "and-adicionar-membro-expanded-escuro-nativo.png",
@@ -52812,8 +52812,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:52"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:27"
       },
       {
         "arquivo": "and-adicionar-membro-expanded-nativo.png",
@@ -52835,8 +52835,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:53"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:29"
       },
       {
         "arquivo": "and-adicionar-membro-medium-escuro-nativo.png",
@@ -52858,8 +52858,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:55"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:30"
       },
       {
         "arquivo": "and-adicionar-membro-medium-nativo.png",
@@ -52881,8 +52881,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:56"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:32"
       },
       {
         "arquivo": "and-convite-indisponivel-compact-escuro-nativo.png",
@@ -52904,8 +52904,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:35"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:10"
       },
       {
         "arquivo": "and-convite-indisponivel-compact-nativo.png",
@@ -52927,8 +52927,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:36"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:11"
       },
       {
         "arquivo": "and-convite-indisponivel-expanded-escuro-nativo.png",
@@ -52950,8 +52950,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:38"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:13"
       },
       {
         "arquivo": "and-convite-indisponivel-expanded-nativo.png",
@@ -52973,8 +52973,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:39"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:14"
       },
       {
         "arquivo": "and-convite-indisponivel-medium-escuro-nativo.png",
@@ -52996,8 +52996,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:40"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:15"
       },
       {
         "arquivo": "and-convite-indisponivel-medium-nativo.png",
@@ -53019,8 +53019,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:41"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:16"
       },
       {
         "arquivo": "and-criar-familia-compact-escuro-nativo.png",
@@ -53042,8 +53042,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:57"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:33"
       },
       {
         "arquivo": "and-criar-familia-compact-nativo.png",
@@ -53065,8 +53065,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:40:58"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:34"
       },
       {
         "arquivo": "and-criar-familia-expanded-escuro-nativo.png",
@@ -53088,8 +53088,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:00"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:35"
       },
       {
         "arquivo": "and-criar-familia-expanded-nativo.png",
@@ -53111,8 +53111,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:01"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:37"
       },
       {
         "arquivo": "and-criar-familia-medium-escuro-nativo.png",
@@ -53134,8 +53134,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:02"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:38"
       },
       {
         "arquivo": "and-criar-familia-medium-nativo.png",
@@ -53157,8 +53157,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:03"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:39"
       },
       {
         "arquivo": "and-dependente-compact-escuro-nativo.png",
@@ -53180,8 +53180,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:04"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:41"
       },
       {
         "arquivo": "and-dependente-compact-nativo.png",
@@ -53203,8 +53203,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:06"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:42"
       },
       {
         "arquivo": "and-dependente-expanded-escuro-nativo.png",
@@ -53226,8 +53226,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:07"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:43"
       },
       {
         "arquivo": "and-dependente-expanded-nativo.png",
@@ -53249,8 +53249,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:08"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:45"
       },
       {
         "arquivo": "and-dependente-medium-escuro-nativo.png",
@@ -53272,8 +53272,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:09"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:46"
       },
       {
         "arquivo": "and-dependente-medium-nativo.png",
@@ -53295,8 +53295,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:10"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:47"
       },
       {
         "arquivo": "and-excluir-conta-compact-escuro-nativo.png",
@@ -53318,8 +53318,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9c833efb1",
-        "comparado_em": "2026-12-23T21:59:45"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:39"
       },
       {
         "arquivo": "and-excluir-conta-compact-nativo.png",
@@ -53341,8 +53341,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9c833efb1",
-        "comparado_em": "2026-12-23T21:59:46"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:40"
       },
       {
         "arquivo": "and-excluir-conta-expanded-escuro-nativo.png",
@@ -53364,8 +53364,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9c833efb1",
-        "comparado_em": "2026-12-23T21:59:47"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:41"
       },
       {
         "arquivo": "and-excluir-conta-expanded-nativo.png",
@@ -53387,8 +53387,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9c833efb1",
-        "comparado_em": "2026-12-23T21:59:48"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:42"
       },
       {
         "arquivo": "and-excluir-conta-medium-escuro-nativo.png",
@@ -53410,8 +53410,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9c833efb1",
-        "comparado_em": "2026-12-23T21:59:50"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:43"
       },
       {
         "arquivo": "and-excluir-conta-medium-nativo.png",
@@ -53433,8 +53433,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9c833efb1",
-        "comparado_em": "2026-12-23T21:59:51"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:45"
       },
       {
         "arquivo": "and-familia-admin-compact-escuro-nativo.png",
@@ -53456,8 +53456,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:12"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:49"
       },
       {
         "arquivo": "and-familia-admin-compact-nativo.png",
@@ -53479,8 +53479,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:13"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:50"
       },
       {
         "arquivo": "and-familia-admin-expanded-escuro-nativo.png",
@@ -53502,8 +53502,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:14"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:51"
       },
       {
         "arquivo": "and-familia-admin-expanded-nativo.png",
@@ -53525,8 +53525,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:15"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:53"
       },
       {
         "arquivo": "and-familia-admin-medium-escuro-nativo.png",
@@ -53548,8 +53548,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:16"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:54"
       },
       {
         "arquivo": "and-familia-admin-medium-nativo.png",
@@ -53571,8 +53571,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:18"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:56"
       },
       {
         "arquivo": "and-familia-carregando-compact-escuro-nativo.png",
@@ -53585,17 +53585,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Familia/Familia.dc.html",
         "prototipo_img": "proto-Familia-carregando-compact-dark-and.png",
         "diff_img": "diff-and-familia-carregando-compact-escuro-nativo.png",
-        "ssim": 0.9437,
+        "ssim": 0.9439,
         "layout": 1,
-        "cor": 0.9902,
+        "cor": 0.99,
         "conteudo": 0.725,
-        "aderencia": 0.9699,
+        "aderencia": 0.97,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:19"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:57"
       },
       {
         "arquivo": "and-familia-carregando-compact-nativo.png",
@@ -53617,8 +53617,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:20"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:23:58"
       },
       {
         "arquivo": "and-familia-carregando-medium-escuro-nativo.png",
@@ -53631,17 +53631,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Familia/Familia.dc.html",
         "prototipo_img": "proto-Familia-carregando-medium-dark-and.png",
         "diff_img": "diff-and-familia-carregando-medium-escuro-nativo.png",
-        "ssim": 0.9659,
+        "ssim": 0.9661,
         "layout": 0.9998,
-        "cor": 0.9955,
+        "cor": 0.9956,
         "conteudo": 0.4979,
-        "aderencia": 0.982,
+        "aderencia": 0.9821,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:21"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:00"
       },
       {
         "arquivo": "and-familia-carregando-medium-nativo.png",
@@ -53654,17 +53654,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Familia/Familia.dc.html",
         "prototipo_img": "proto-Familia-carregando-medium-light-and.png",
         "diff_img": "diff-and-familia-carregando-medium-nativo.png",
-        "ssim": 0.9766,
+        "ssim": 0.9769,
         "layout": 0.9998,
-        "cor": 0.9965,
-        "conteudo": 0.4946,
-        "aderencia": 0.9875,
+        "cor": 0.9966,
+        "conteudo": 0.4944,
+        "aderencia": 0.9877,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:22"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:01"
       },
       {
         "arquivo": "and-familia-renomear-compact-escuro-nativo.png",
@@ -53686,8 +53686,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:24"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:02"
       },
       {
         "arquivo": "and-familia-renomear-compact-nativo.png",
@@ -53709,8 +53709,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:25"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:04"
       },
       {
         "arquivo": "and-familia-renomear-medium-escuro-nativo.png",
@@ -53732,8 +53732,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:26"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:05"
       },
       {
         "arquivo": "and-familia-renomear-medium-nativo.png",
@@ -53755,8 +53755,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:27"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:06"
       },
       {
         "arquivo": "and-login-compact-escuro-nativo.png",
@@ -53778,8 +53778,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:28"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:08"
       },
       {
         "arquivo": "and-login-compact-nativo.png",
@@ -53801,8 +53801,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:30"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:09"
       },
       {
         "arquivo": "and-login-expanded-escuro-nativo.png",
@@ -53824,8 +53824,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:31"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:10"
       },
       {
         "arquivo": "and-login-expanded-nativo.png",
@@ -53847,8 +53847,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:32"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:12"
       },
       {
         "arquivo": "and-login-medium-escuro-nativo.png",
@@ -53870,8 +53870,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:33"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:13"
       },
       {
         "arquivo": "and-login-medium-nativo.png",
@@ -53893,8 +53893,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:34"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:14"
       },
       {
         "arquivo": "and-membro-adulto-compact-escuro-nativo.png",
@@ -53916,8 +53916,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:07"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:46"
       },
       {
         "arquivo": "and-membro-adulto-compact-nativo.png",
@@ -53939,8 +53939,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:08"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:47"
       },
       {
         "arquivo": "and-membro-adulto-expanded-escuro-nativo.png",
@@ -53962,8 +53962,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:09"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:48"
       },
       {
         "arquivo": "and-membro-adulto-expanded-nativo.png",
@@ -53985,8 +53985,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:10"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:50"
       },
       {
         "arquivo": "and-membro-adulto-medium-escuro-nativo.png",
@@ -54008,8 +54008,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:11"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:51"
       },
       {
         "arquivo": "and-membro-adulto-medium-nativo.png",
@@ -54031,8 +54031,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:13"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:52"
       },
       {
         "arquivo": "and-membro-ve-outro-compact-escuro-nativo.png",
@@ -54054,8 +54054,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:14"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:53"
       },
       {
         "arquivo": "and-membro-ve-outro-compact-nativo.png",
@@ -54077,8 +54077,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:15"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:55"
       },
       {
         "arquivo": "and-membro-ve-outro-medium-escuro-nativo.png",
@@ -54100,8 +54100,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:16"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:56"
       },
       {
         "arquivo": "and-membro-ve-outro-medium-nativo.png",
@@ -54123,8 +54123,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:17"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:57"
       },
       {
         "arquivo": "and-pendente-cancelar-compact-escuro-nativo.png",
@@ -54146,8 +54146,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:36"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:15"
       },
       {
         "arquivo": "and-pendente-cancelar-compact-nativo.png",
@@ -54169,8 +54169,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:37"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:16"
       },
       {
         "arquivo": "and-pendente-cancelar-medium-escuro-nativo.png",
@@ -54192,8 +54192,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:38"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:18"
       },
       {
         "arquivo": "and-pendente-cancelar-medium-nativo.png",
@@ -54215,8 +54215,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:39"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:19"
       },
       {
         "arquivo": "and-pendente-corrigir-nome-compact-escuro-nativo.png",
@@ -54238,8 +54238,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:40"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:20"
       },
       {
         "arquivo": "and-pendente-corrigir-nome-compact-nativo.png",
@@ -54261,8 +54261,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:42"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:21"
       },
       {
         "arquivo": "and-pendente-corrigir-nome-medium-escuro-nativo.png",
@@ -54284,8 +54284,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:43"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:22"
       },
       {
         "arquivo": "and-pendente-corrigir-nome-medium-nativo.png",
@@ -54307,8 +54307,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:44"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:23"
       },
       {
         "arquivo": "and-pendente-expirado-compact-escuro-nativo.png",
@@ -54330,8 +54330,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:45"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:25"
       },
       {
         "arquivo": "and-pendente-expirado-compact-nativo.png",
@@ -54353,8 +54353,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:46"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:26"
       },
       {
         "arquivo": "and-pendente-expirado-expanded-escuro-nativo.png",
@@ -54376,8 +54376,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:48"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:27"
       },
       {
         "arquivo": "and-pendente-expirado-expanded-nativo.png",
@@ -54399,8 +54399,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:49"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:28"
       },
       {
         "arquivo": "and-pendente-expirado-medium-escuro-nativo.png",
@@ -54422,8 +54422,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:50"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:29"
       },
       {
         "arquivo": "and-pendente-expirado-medium-nativo.png",
@@ -54445,8 +54445,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:51"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:30"
       },
       {
         "arquivo": "and-pendente-valido-compact-escuro-nativo.png",
@@ -54468,8 +54468,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:52"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:32"
       },
       {
         "arquivo": "and-pendente-valido-compact-nativo.png",
@@ -54491,8 +54491,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:53"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:33"
       },
       {
         "arquivo": "and-pendente-valido-expanded-escuro-nativo.png",
@@ -54514,8 +54514,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:55"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:34"
       },
       {
         "arquivo": "and-pendente-valido-expanded-nativo.png",
@@ -54537,8 +54537,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:56"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:35"
       },
       {
         "arquivo": "and-pendente-valido-medium-escuro-nativo.png",
@@ -54560,8 +54560,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:57",
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:36",
         "excecao": "DEC-018"
       },
       {
@@ -54584,8 +54584,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:41:58",
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:37",
         "excecao": "DEC-018"
       },
       {
@@ -54608,8 +54608,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9c833efb1",
-        "comparado_em": "2026-12-23T21:59:52"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:58"
       },
       {
         "arquivo": "and-perfil-proprio-compact-nativo.png",
@@ -54631,8 +54631,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9c833efb1",
-        "comparado_em": "2026-12-23T21:59:53"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:24:59"
       },
       {
         "arquivo": "and-perfil-proprio-expanded-escuro-nativo.png",
@@ -54654,8 +54654,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9c833efb1",
-        "comparado_em": "2026-12-23T21:59:54"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:01"
       },
       {
         "arquivo": "and-perfil-proprio-expanded-nativo.png",
@@ -54677,8 +54677,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9c833efb1",
-        "comparado_em": "2026-12-23T21:59:55"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:02"
       },
       {
         "arquivo": "and-perfil-proprio-medium-escuro-nativo.png",
@@ -54700,8 +54700,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9c833efb1",
-        "comparado_em": "2026-12-23T21:59:56"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:03"
       },
       {
         "arquivo": "and-perfil-proprio-medium-nativo.png",
@@ -54723,8 +54723,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "9c833efb1",
-        "comparado_em": "2026-12-23T21:59:58"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:04"
       },
       {
         "arquivo": "and-preferencias-compact-escuro-nativo.png",
@@ -54746,8 +54746,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:07"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:23"
       },
       {
         "arquivo": "and-preferencias-compact-nativo.png",
@@ -54769,8 +54769,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:08"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:24"
       },
       {
         "arquivo": "and-preferencias-dependente-compact-escuro-nativo.png",
@@ -54792,8 +54792,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:09"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:26"
       },
       {
         "arquivo": "and-preferencias-dependente-compact-nativo.png",
@@ -54815,8 +54815,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:11"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:27"
       },
       {
         "arquivo": "and-preferencias-dependente-medium-escuro-nativo.png",
@@ -54838,8 +54838,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:12"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:28"
       },
       {
         "arquivo": "and-preferencias-dependente-medium-nativo.png",
@@ -54861,8 +54861,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:13"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:29"
       },
       {
         "arquivo": "and-preferencias-idioma-compact-escuro-nativo.png",
@@ -54884,8 +54884,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:50"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:30"
       },
       {
         "arquivo": "and-preferencias-idioma-compact-nativo.png",
@@ -54907,8 +54907,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:51"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:32"
       },
       {
         "arquivo": "and-preferencias-idioma-medium-escuro-nativo.png",
@@ -54930,8 +54930,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:52"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:33"
       },
       {
         "arquivo": "and-preferencias-idioma-medium-nativo.png",
@@ -54953,8 +54953,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:53"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:35"
       },
       {
         "arquivo": "and-preferencias-medium-escuro-nativo.png",
@@ -54976,8 +54976,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:14"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:36"
       },
       {
         "arquivo": "and-preferencias-medium-nativo.png",
@@ -54999,8 +54999,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:15"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:37"
       },
       {
         "arquivo": "and-preferencias-unidades-compact-escuro-nativo.png",
@@ -55022,8 +55022,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:17"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:38"
       },
       {
         "arquivo": "and-preferencias-unidades-compact-nativo.png",
@@ -55045,8 +55045,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:18"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:40"
       },
       {
         "arquivo": "and-preferencias-unidades-granular-compact-escuro-nativo.png",
@@ -55068,8 +55068,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:19"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:41"
       },
       {
         "arquivo": "and-preferencias-unidades-granular-compact-nativo.png",
@@ -55091,8 +55091,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:20"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:43"
       },
       {
         "arquivo": "and-preferencias-unidades-granular-medium-escuro-nativo.png",
@@ -55114,8 +55114,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:21"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:44"
       },
       {
         "arquivo": "and-preferencias-unidades-granular-medium-nativo.png",
@@ -55137,8 +55137,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:22"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:45"
       },
       {
         "arquivo": "and-preferencias-unidades-medium-escuro-nativo.png",
@@ -55160,8 +55160,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:24"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:47"
       },
       {
         "arquivo": "and-preferencias-unidades-medium-nativo.png",
@@ -55183,8 +55183,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "ba90bf0a2",
-        "comparado_em": "2026-12-20T07:02:25"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:48"
       },
       {
         "arquivo": "and-promover-admin-compact-escuro-nativo.png",
@@ -55206,8 +55206,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:26"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:05"
       },
       {
         "arquivo": "and-promover-admin-compact-nativo.png",
@@ -55229,8 +55229,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:27"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:07"
       },
       {
         "arquivo": "and-promover-admin-medium-escuro-nativo.png",
@@ -55252,8 +55252,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:28"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:08"
       },
       {
         "arquivo": "and-promover-admin-medium-nativo.png",
@@ -55275,8 +55275,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:29"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:09"
       },
       {
         "arquivo": "and-remover-membro-compact-escuro-nativo.png",
@@ -55298,8 +55298,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:30"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:10"
       },
       {
         "arquivo": "and-remover-membro-compact-nativo.png",
@@ -55321,8 +55321,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:32"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:11"
       },
       {
         "arquivo": "and-remover-membro-medium-escuro-nativo.png",
@@ -55344,8 +55344,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:33"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:13"
       },
       {
         "arquivo": "and-remover-membro-medium-nativo.png",
@@ -55367,8 +55367,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:34"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:14"
       },
       {
         "arquivo": "and-sair-conta-compact-escuro-nativo.png",
@@ -55390,8 +55390,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:35"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:15"
       },
       {
         "arquivo": "and-sair-conta-compact-nativo.png",
@@ -55413,8 +55413,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:36"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:16"
       },
       {
         "arquivo": "and-sair-conta-expanded-escuro-nativo.png",
@@ -55436,8 +55436,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:38"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:18"
       },
       {
         "arquivo": "and-sair-conta-expanded-nativo.png",
@@ -55459,8 +55459,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:39"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:19"
       },
       {
         "arquivo": "and-sair-conta-medium-escuro-nativo.png",
@@ -55482,8 +55482,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:40"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:20"
       },
       {
         "arquivo": "and-sair-conta-medium-nativo.png",
@@ -55505,8 +55505,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:42:41"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:22"
       },
       {
         "arquivo": "and-sobre-faq-aberta-compact-escuro-nativo.png",
@@ -55528,8 +55528,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:07",
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:50",
         "excecao": "DEC-219"
       },
       {
@@ -55552,8 +55552,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:08"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:51"
       },
       {
         "arquivo": "and-sobre-faq-aberta-medium-escuro-nativo.png",
@@ -55575,8 +55575,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:09"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:53"
       },
       {
         "arquivo": "and-sobre-faq-aberta-medium-nativo.png",
@@ -55598,8 +55598,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:10"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:54"
       },
       {
         "arquivo": "and-sobre-faq-compact-escuro-nativo.png",
@@ -55621,8 +55621,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:11"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:56"
       },
       {
         "arquivo": "and-sobre-faq-compact-nativo.png",
@@ -55644,8 +55644,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:12"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:57"
       },
       {
         "arquivo": "and-sobre-faq-medium-escuro-nativo.png",
@@ -55667,8 +55667,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:14"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:58"
       },
       {
         "arquivo": "and-sobre-faq-medium-nativo.png",
@@ -55690,8 +55690,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:15"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:25:59"
       },
       {
         "arquivo": "and-sobre-inicio-compact-escuro-nativo.png",
@@ -55713,8 +55713,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:16"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:00"
       },
       {
         "arquivo": "and-sobre-inicio-compact-nativo.png",
@@ -55736,8 +55736,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:17"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:02"
       },
       {
         "arquivo": "and-sobre-inicio-medium-escuro-nativo.png",
@@ -55759,8 +55759,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:18"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:03"
       },
       {
         "arquivo": "and-sobre-inicio-medium-nativo.png",
@@ -55782,8 +55782,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:20"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:04"
       },
       {
         "arquivo": "and-sobre-licenca-detalhe-compact-escuro-nativo.png",
@@ -55805,8 +55805,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:21"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:05"
       },
       {
         "arquivo": "and-sobre-licenca-detalhe-compact-nativo.png",
@@ -55828,8 +55828,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:22"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:07"
       },
       {
         "arquivo": "and-sobre-licenca-detalhe-medium-escuro-nativo.png",
@@ -55851,8 +55851,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:23"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:08"
       },
       {
         "arquivo": "and-sobre-licenca-detalhe-medium-nativo.png",
@@ -55874,8 +55874,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:24"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:09"
       },
       {
         "arquivo": "and-sobre-licencas-compact-escuro-nativo.png",
@@ -55897,8 +55897,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:26"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:11"
       },
       {
         "arquivo": "and-sobre-licencas-compact-nativo.png",
@@ -55920,8 +55920,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:27"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:12"
       },
       {
         "arquivo": "and-sobre-licencas-medium-escuro-nativo.png",
@@ -55943,8 +55943,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:28"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:13"
       },
       {
         "arquivo": "and-sobre-licencas-medium-nativo.png",
@@ -55966,8 +55966,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:29"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:15"
       },
       {
         "arquivo": "and-sobre-licencas-sem-conexao-compact-escuro-nativo.png",
@@ -55989,8 +55989,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:29"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:15"
       },
       {
         "arquivo": "and-sobre-licencas-sem-conexao-compact-nativo.png",
@@ -56012,8 +56012,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:29"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:15"
       },
       {
         "arquivo": "and-sobre-licencas-sem-conexao-medium-escuro-nativo.png",
@@ -56035,8 +56035,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:29"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:15"
       },
       {
         "arquivo": "and-sobre-licencas-sem-conexao-medium-nativo.png",
@@ -56058,8 +56058,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:29"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:15"
       },
       {
         "arquivo": "and-sobre-sem-conexao-compact-escuro-nativo.png",
@@ -56081,8 +56081,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f02d435d0",
-        "comparado_em": "2026-12-23T22:32:03"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:16"
       },
       {
         "arquivo": "and-sobre-sem-conexao-compact-nativo.png",
@@ -56104,8 +56104,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f02d435d0",
-        "comparado_em": "2026-12-23T22:32:05"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:18"
       },
       {
         "arquivo": "and-sobre-sem-conexao-medium-escuro-nativo.png",
@@ -56127,8 +56127,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f02d435d0",
-        "comparado_em": "2026-12-23T22:32:06"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:19"
       },
       {
         "arquivo": "and-sobre-sem-conexao-medium-nativo.png",
@@ -56150,8 +56150,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f02d435d0",
-        "comparado_em": "2026-12-23T22:32:07"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:20"
       },
       {
         "arquivo": "and-termos-compact-escuro-nativo.png",
@@ -56173,8 +56173,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:35"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:21"
       },
       {
         "arquivo": "and-termos-compact-nativo.png",
@@ -56196,8 +56196,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:36"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:23"
       },
       {
         "arquivo": "and-termos-expanded-escuro-nativo.png",
@@ -56219,8 +56219,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:38"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:24"
       },
       {
         "arquivo": "and-termos-expanded-nativo.png",
@@ -56242,8 +56242,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:39"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:26"
       },
       {
         "arquivo": "and-termos-medium-escuro-nativo.png",
@@ -56265,8 +56265,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:40"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:27"
       },
       {
         "arquivo": "and-termos-medium-nativo.png",
@@ -56288,8 +56288,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0e533c2b6",
-        "comparado_em": "2026-12-19T01:43:41"
+        "sha": "8fe62d1b9",
+        "comparado_em": "2026-12-23T23:26:28"
       },
       {
         "arquivo": "ios-aceitar-convite-compact-escuro-nativo.png",
