@@ -22,4 +22,16 @@ class RfAliCardapio012Test : MenuScreenTest() {
         assertEquals(28, menu.meals.size)
         s.exists("Semana repetida em 7 a 13 dez.")
     }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-012) DIV-206 Na próxima semana, a semana atual também pode ser repetida`() {
+        val s = screens()
+        s.week(NEXT_WEEK)
+        s.click("Repetir uma semana")
+        s.exists("7 a 13 dez")
+        s.exists("aprovado · 25 refeições")
+        s.click("7 a 13 dez")
+        s.exists("14 a 20 de dezembro · rascunho")
+        assertEquals(MenuStatus.Draft, s.world.menu(NEXT_WEEK)!!.status)
+    }
 }
