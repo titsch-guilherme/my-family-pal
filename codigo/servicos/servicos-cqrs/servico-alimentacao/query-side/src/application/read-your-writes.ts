@@ -10,7 +10,7 @@ import { NUTRITION_READ_SCOPES, type NutritionDocKind, type NutritionQueryName, 
 import { memberOf } from '../domain/access.ts';
 import type { DirectoryStore, ProgressSource } from '../ports/read-model.ts';
 
-const KINDS: ReadonlySet<string> = new Set<NutritionDocKind>(['food', 'entry', 'targets', 'restrictions', 'favorite', 'recipe', 'menu', 'guide']);
+const KINDS: ReadonlySet<string> = new Set<NutritionDocKind>(['food', 'entry', 'targets', 'restrictions', 'favorite', 'recipe', 'menu', 'guide', 'foodmeals']);
 
 /** At most this many pairs in one read (the contracts cap `versions` at 4,000 characters). */
 export const MAX_VERSION_PAIRS = 50;
