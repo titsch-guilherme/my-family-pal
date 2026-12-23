@@ -1,0 +1,185 @@
+import { describe, expect, it } from 'vitest';
+import { DynamoConversationRepository } from '../src/adapters/outbound/dynamodb/dynamo-conversation-repository.ts';
+import { DynamoUsageRepository } from '../src/adapters/outbound/dynamodb/dynamo-usage-repository.ts';
+import type { Message } from '../src/domain/conversation.ts';
+import type { NewTurn } from '../src/ports/conversation-repository.ts';
+import { FakeTable, type Item } from './fake-table.ts';
+
+const head = (user: string, id: string, updatedAt: string): Item => ({ PK: `USER#${user}`, SK: `CONV#${id}`, conversationId: id, title: id, updatedAt, expiresAt: 1 });
+const messages = (user: string, id: string, count: number): Item[] =>
+  Array.from({ length: count }, (_, i) => ({
+    PK: `USER#${user}#CONV#${id}`,
+    SK: `MSG#${String(i).padStart(3, '0')}`,
+    messageId: String(i).padStart(3, '0'),
+    role: 'user',
+    createdAt: '2026-12-08T12:00:00.000Z',
+    state: 'complete',
+    parts: [],
+  }));
+
+const setup = (pageSize?: number) => {
+  const table = new FakeTable(
+    [
+      head('g', 'a', '2026-12-05T00:00:00.000Z'),
+      head('g', 'b', '2026-12-08T00:00:00.000Z'),
+      head('g', 'old', '2026-01-01T00:00:00.000Z'),
+      head('m', 'c', '2026-12-07T00:00:00.000Z'),
+      ...messages('g', 'b', 60),
+      ...messages('m', 'c', 2),
+    ],
+    pageSize,
+  );
+  return { table, repository: new DynamoConversationRepository(table, 'agente') };
+};
+const updatedAfter = '2026-09-09T00:00:00.000Z';
+
+describe('DynamoConversationRepository', () => {
+  it('lists newest first, only the owner and the retention window, without storage fields', async () => {
+    const { repository } = setup();
+    expect(await repository.list('g', { updatedAfter, limit: 10 })).toEqual({
+      items: [
+        { conversationId: 'b', title: 'b', updatedAt: '2026-12-08T00:00:00.000Z' },
+        { conversationId: 'a', title: 'a', updatedAt: '2026-12-05T00:00:00.000Z' },
+      ],
+    });
+  });
+
+  it('continues from the cursor, which fits the contract and never changes the owner', async () => {
+    const { repository } = setup();
+    const { nextCursor = '' } = await repository.list('g', { updatedAfter, limit: 1 });
+    expect(nextCursor.length).toBeGreaterThan(0);
+    expect(nextCursor.length).toBeLessThanOrEqual(200);
+    expect((await repository.list('g', { updatedAfter, limit: 1, cursor: nextCursor })).items[0]?.conversationId).toBe('a');
+    expect((await repository.list('m', { updatedAfter, limit: 5, cursor: nextCursor })).items.map((c) => c.conversationId)).toEqual(['c']);
+    await expect(repository.list('g', { updatedAfter, limit: 1, cursor: 'x' })).rejects.toMatchObject({ status: 400 });
+  });
+
+  it('ends the list when the retention window passed the cursor between two pages', async () => {
+    const { repository } = setup();
+    const { nextCursor = '' } = await repository.list('g', { updatedAfter, limit: 1 });
+    expect(await repository.list('g', { updatedAfter: '2026-12-08T00:00:00.000Z', limit: 1, cursor: nextCursor })).toEqual({ items: [] });
+  });
+
+  it('reads every page of messages in order, and nothing for someone else', async () => {
+    const { repository } = setup(25);
+    const found = await repository.find('g', 'b');
+    expect(found?.messages.map((m) => m.messageId)).toEqual(messages('g', 'b', 60).map((m) => m.messageId));
+    expect(found?.messages[0]).not.toHaveProperty('PK');
+    expect(await repository.find('m', 'b')).toBeUndefined();
+  });
+
+  it('deletes the conversation and all its messages, repeating what the batch refused', async () => {
+    const { table, repository } = setup();
+    table.refuseNext = 3;
+    await repository.delete('g', 'b');
+    expect(table.items.filter((item) => item.PK.includes('#CONV#b') || item.SK === 'CONV#b')).toEqual([]);
+    expect(await repository.find('m', 'c')).toBeDefined();
+  });
+
+  it('keeps the conversation listed when the messages could not be deleted, so a retry finishes it', async () => {
+    const { table, repository } = setup();
+    table.failMessagesDelete = true;
+    await expect(repository.deleteAll('g')).rejects.toThrow();
+    table.failMessagesDelete = false;
+    expect((await repository.list('g', { updatedAfter, limit: 10 })).items).toHaveLength(2);
+    await repository.deleteAll('g');
+    expect(table.items.every((item) => item.PK.startsWith('USER#m'))).toBe(true);
+  });
+
+  it('reads only the newest messages when asked to, oldest first', async () => {
+    const { repository } = setup(25);
+    expect((await repository.find('g', 'b', 30))?.messages.map((m) => m.messageId)).toEqual(messages('g', 'b', 60).slice(30).map((m) => m.messageId));
+  });
+});
+
+describe('one request of a conversation', () => {
+  const at = (minute: number) => `2026-12-08T12:${String(minute).padStart(2, '0')}:00.000Z`;
+  const request = (messageId: string): Message => ({ messageId, role: 'user', createdAt: at(0), state: 'complete', parts: [{ type: 'text', text: 'oi' }] });
+  const answer = (messageId: string, state: Message['state'] = 'streaming'): Message => ({ messageId, role: 'assistant', createdAt: at(0), state, parts: [] });
+  const turn = (conversationId: string, n: number, minute: number, title?: string): NewTurn => ({
+    conversationId,
+    ...(title ? { title } : {}),
+    clientMessageId: `client-${n}`,
+    messages: [request(`m${n}-1`), answer(`m${n}-2`)],
+    now: at(minute),
+    retainedAfter: updatedAfter,
+    busyUntil: at(minute + 2),
+  });
+
+  it('starts a conversation, refuses another request meanwhile, and frees it at the end', async () => {
+    const { repository } = setup();
+    expect(await repository.startTurn('g', turn('new', 1, 0, 'oi'))).toEqual({ state: 'started' });
+    expect(await repository.startTurn('g', turn('new', 2, 1))).toEqual({ state: 'busy' });
+    expect(await repository.startTurn('g', turn('new', 1, 1))).toEqual({ state: 'duplicate', conversationId: 'new', messageId: 'm1-2' });
+
+    await repository.finishTurn('g', 'new', answer('m1-2', 'complete'), { updatedAt: at(1), preview: 'Oi!' });
+    const found = await repository.find('g', 'new');
+    expect(found).toMatchObject({ title: 'oi', updatedAt: at(1), messages: [{ messageId: 'm1-1' }, { messageId: 'm1-2', state: 'complete' }] });
+    expect((await repository.list('g', { updatedAfter, limit: 1 })).items).toEqual([{ conversationId: 'new', title: 'oi', updatedAt: at(1), preview: 'Oi!' }]);
+    expect(await repository.startTurn('g', turn('new', 2, 1))).toEqual({ state: 'started' });
+  });
+
+  it('a request that never finished holds the conversation only until its deadline', async () => {
+    const { repository } = setup();
+    await repository.startTurn('g', turn('b', 1, 0));
+    expect(await repository.startTurn('g', turn('b', 2, 2))).toEqual({ state: 'started' });
+    // The first one wakes up late: its answer is not written over the second.
+    await repository.finishTurn('g', 'b', answer('m1-2', 'complete'), { updatedAt: at(3) });
+    expect((await repository.find('g', 'b'))?.messages.find((m) => m.messageId === 'm1-2')?.state).toBe('streaming');
+  });
+
+  it("does not start in a conversation of someone else, deleted or out of the history, and writes nothing", async () => {
+    const { table, repository } = setup();
+    const before = table.items.length;
+    for (const id of ['c', 'gone', 'old']) expect(await repository.startTurn('g', turn(id, 1, 0))).toEqual({ state: 'missing' });
+    expect(table.items).toHaveLength(before);
+  });
+
+  it('the answer and "Parar" written at the same instant are both kept', async () => {
+    const { table, repository } = setup();
+    await repository.startTurn('g', turn('b', 1, 0));
+    table.conflicts = 2;
+    await repository.requestStop('g', 'b', 'm1-2');
+    expect(await repository.stopRequested('g', 'b', 'm1-2')).toBe(true);
+    table.conflicts = 2;
+    await repository.finishTurn('g', 'b', answer('m1-2', 'interrupted'), { updatedAt: at(1) });
+    expect((await repository.find('g', 'b'))?.messages.at(-1)).toMatchObject({ messageId: 'm1-2', state: 'interrupted' });
+  });
+
+  it('a first request sent twice at once is being answered, and not missing', async () => {
+    const { table, repository } = setup();
+    table.conflicts = 1;
+    expect(await repository.startTurn('g', turn('new', 1, 0, 'oi'))).toEqual({ state: 'busy' });
+  });
+
+  it('is stopped by its owner, or by deleting the conversation', async () => {
+    const { table, repository } = setup();
+    await repository.startTurn('g', turn('b', 1, 0));
+    await repository.requestStop('m', 'b', 'm1-2');
+    await repository.requestStop('g', 'b', 'another');
+    expect(await repository.stopRequested('g', 'b', 'm1-2')).toBe(false);
+    await repository.requestStop('g', 'b', 'm1-2');
+    expect(await repository.stopRequested('g', 'b', 'm1-2')).toBe(true);
+
+    await repository.delete('g', 'b');
+    expect(await repository.stopRequested('g', 'b', 'm1-2')).toBe(true);
+    await repository.finishTurn('g', 'b', answer('m1-2', 'complete'), { updatedAt: at(1) });
+    expect(table.items.filter((item) => item.PK === 'USER#g#CONV#b')).toEqual([]);
+  });
+
+  it('counts requests and cost', async () => {
+    const usage = new DynamoUsageRepository(setup().table, 'agente');
+    const now = new Date(at(0));
+    const quota = { perMinute: 2, perDay: 3 };
+    expect([await usage.takeRequest('g', now, quota), await usage.takeRequest('g', now, quota), await usage.takeRequest('g', now, quota)]).toEqual([true, true, false]);
+    expect(await usage.takeRequest('m', now, quota)).toBe(true);
+    const nextMinute = new Date(at(1));
+    expect([await usage.takeRequest('g', nextMinute, quota), await usage.takeRequest('g', nextMinute, quota)]).toEqual([true, false]);
+
+    expect(await usage.familyCost('f', '2026-12')).toBe(0);
+    await usage.addFamilyCost('f', '2026-12', 100);
+    await usage.addFamilyCost('f', '2026-12', 50);
+    expect(await usage.familyCost('f', '2026-12')).toBe(150);
+    expect(await usage.familyCost('f', '2027-01')).toBe(0);
+  });
+});

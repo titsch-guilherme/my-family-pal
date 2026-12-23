@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-SAU
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-20
+atualizado: 2026-12-23
 ---
 
 # Fila de `web-app` — 03-saude-e-exercicios
@@ -48,21 +48,21 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | [spec](../exercicios/RF-SAU-EXERCICIO-001/web-app.md) | a atualizar | pronta |  |
+| 1 | RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | [spec](../exercicios/RF-SAU-EXERCICIO-001/web-app.md) | implementada | pronta |  |
 | 2 | RF-SAU-EXERCICIO-002 | Ver exercício | [spec](../exercicios/RF-SAU-EXERCICIO-002/web-app.md) | a atualizar | pronta |  |
-| 3 | RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | [spec](../exercicios/RF-SAU-EXERCICIO-003/web-app.md) | a atualizar | pronta |  |
+| 3 | RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | [spec](../exercicios/RF-SAU-EXERCICIO-003/web-app.md) | implementada | pronta |  |
 | 4 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | [spec](../exercicios/RF-SAU-EXERCICIO-004/web-app.md) | a atualizar | pronta |  |
 | 5 | RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | [spec](../exercicios/RF-SAU-EXERCICIO-005/web-app.md) | a atualizar | pronta |  |
 | 6 | RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | [spec](../exercicios/RF-SAU-EXERCICIO-006/web-app.md) | a atualizar | pronta |  |
 | 7 | RF-SAU-TREINO-001 | Listar os treinos do membro | [spec](../treinos/RF-SAU-TREINO-001/web-app.md) | a atualizar | pronta |  |
 | 8 | RF-SAU-TREINO-002 | Ver treino | [spec](../treinos/RF-SAU-TREINO-002/web-app.md) | a atualizar | pronta |  |
-| 9 | RF-SAU-TREINO-003 | Criar treino | [spec](../treinos/RF-SAU-TREINO-003/web-app.md) | a atualizar | pronta |  |
+| 9 | RF-SAU-TREINO-003 | Criar treino | [spec](../treinos/RF-SAU-TREINO-003/web-app.md) | implementada | pronta |  |
 | 10 | RF-SAU-TREINO-004 | Editar treino | [spec](../treinos/RF-SAU-TREINO-004/web-app.md) | a atualizar | pronta |  |
 | 11 | RF-SAU-TREINO-005 | Excluir treino | [spec](../treinos/RF-SAU-TREINO-005/web-app.md) | a atualizar | pronta |  |
 | 12 | RF-SAU-TREINO-006 | Plano semanal de treinos | [spec](../treinos/RF-SAU-TREINO-006/web-app.md) | a atualizar | pronta |  |
 | 13 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | [spec](../treinos/RF-SAU-TREINO-007/web-app.md) | a atualizar | pronta |  |
 | 14 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | [spec](../treinos/RF-SAU-TREINO-008/web-app.md) | a atualizar | pronta |  |
-| 15 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | [spec](../treinos/RF-SAU-TREINO-010/web-app.md) | a atualizar | pronta |  |
+| 15 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | [spec](../treinos/RF-SAU-TREINO-010/web-app.md) | implementada | pronta |  |
 | 16 | RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | [spec](../treinos/RF-SAU-TREINO-011/web-app.md) | a atualizar | pronta |  |
 | 17 | RF-SAU-TREINO-012 | Reordenar exercícios do treino | [spec](../treinos/RF-SAU-TREINO-012/web-app.md) | a atualizar | pronta |  |
 | 18 | RF-SAU-TREINO-013 | Agrupar exercícios em superset | [spec](../treinos/RF-SAU-TREINO-013/web-app.md) | a atualizar | pronta |  |

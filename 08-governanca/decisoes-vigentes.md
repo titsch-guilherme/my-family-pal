@@ -3,7 +3,7 @@ id: GOV-DECISOES-VIGENTES
 status: ativo
 deriva_de: [08-governanca/atas-e-decisoes/decisoes-de-implementacao.md, 03-arquitetura/01-sistema/02-decisoes-adr]
 afeta: [AGENTS.md, .claude/skills]
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Decisões vigentes
@@ -12,7 +12,7 @@ atualizado: 2026-12-22
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (259)
+## Decisões de implementação perenes (268)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -138,6 +138,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-311 | Preferências do próprio membro que valem em todos os aparelhos (dispensa de aviso, dispensa dos primeiros passos, atalhos do Início e ordem da navegação) ficam no servidor, num… | ADR-0070; `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md`;… |
 | DEC-314 | A auditoria de prontidão (`revisao_requisitos.py auditar`) aceita como "Tela desenhada" uma tela aprovada de outro módulo (`05-design/telas/3-aprovado/<outro>/`) cuja linha… | `10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py` |
 | DEC-317 | ADR-0078 na alimentação: o que fica fora de `versions` e como a exclusão conta (detalhe da DEC-900). | ADR-0078; DEC-900, DEC-338; `servico-alimentacao`; `codigo/contratos/nutrition/read-scopes.json` |
+| DEC-318 | Como o serviço guarda e usa o plano em vigor em cada dia (detalhe da INI-P-19). | Rodada r11 do 07 (INI-P-19, INI-P-20); RN-INI-PAINEL-005, -007 e -009; RN-INI-PASSOS-005; ADR-0078; `servico-saude` |
 | DEC-332 | Receitas no Android sem a captura `large`. | `codigo/apps/app-android/feature/recipes/src/test/.../capturas/Moldura.kt`,… |
 | DEC-333 | "Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal). | `codigo/servicos/servicos-cqrs/servico-alimentacao/*/src/domain/local-date.ts`, clientes HTTP de alimentação do web,… |
 | DEC-335 | `TransactionConflict` do DynamoDB é alteração concorrente nos outros serviços | `codigo/servicos/servicos-cqrs/{servico-alimentacao,servico-lista-de-espera,_template-servico}/command-side` |
@@ -237,6 +238,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-648 | As unidades do 03 entram como dois RFs novos, não como cenários em cada RF. | RF-SAU-EXECUCAO-013; RF-SAU-PROGRESSO-009 |
 | DEC-649 | Sem estados novos nos protótipos para as unidades. | RF-SAU-EXECUCAO-013; RF-SAU-PROGRESSO-009 |
 | DEC-650 | O título padrão de um objetivo novo é gerado na unidade de quem cria e guardado como texto | RN-SAU-OBJETIVO-001; RN-SAU-PROGRESSO-012; RF-SAU-PROGRESSO-009 C05 |
+| DEC-657 | A captura do peso corporal no compact do iPhone entra com 94,9% de aderência. | RF-SAU-EXECUCAO-002 (app-ios), DEC-067, PR 384 |
 | DEC-660 | As validações de código e de qualidade são por capacidade; a auditoria de requisito continua por módulo. Palavras dele: "as threads continuam trabalhando por modulo, mas as… | ADR-0081; `auditoria_dev.py gate`; `AGENTS.md`, regras 18 e 22 |
 | DEC-661 | No portão de código, só os RFs que o PR toca bloqueiam | ADR-0081, itens 3 e 4; `auditoria_dev.py gate` |
 | DEC-662 | A dívida antiga do RF tocado bloqueia o PR nos componentes que ele muda, e a thread do PR resolve; o caso planejado para E2E que ainda não tem jornada só bloqueia o portão de… | ADR-0081, item 4; `auditoria_dev.py gate` |
@@ -251,12 +253,13 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-731 | Capturas só no fim e só das telas tocadas. | `auditoria_dev.py` (`captura_velha`, `capturas_a_refazer` no `gate.json`); `08-governanca/ways-of-working.md` §3;… |
 | DEC-732 | PRs menores: um por RF ou por capacidade e plataforma, com teto de cerca de 1.500 linhas de código de produto escrito à mão | `08-governanca/ways-of-working.md` §3; `AGENTS.md`, seção 7, regra 28; skills `/implementar-rf` e `/revisar-pr`;… |
 | DEC-780 | Limpeza de worktrees. (1) A thread remove a própria worktree quando o trabalho acaba (PR mergeado ou fechado, nada sem commit, nada fora do remoto), sem pedir ok. (2) A limpeza… | `08-governanca/ways-of-working.md` §6, regra 7; `AGENTS.md`, seção 7, regra 27; skill `/iniciar-trabalho` |
-| DEC-790 | Dois Macs de desenvolvimento, cada um com o seu clone principal. Substitui a `DEC-009`, que vale com estas mudanças. (1) O trabalho roda nos Macs do responsável, e a nuvem o… | `AGENTS.md`, seção 7, regras 14 e 27; `08-governanca/ways-of-working.md` §2 e §6;… |
 | DEC-791 | Merge de PR não pede mais ok do responsável. | `AGENTS.md`, seção 7, regras 15, 18 e 25; `08-governanca/ways-of-working.md` §3 |
+| DEC-792 | Onde cada thread roda: nuvem ou Mac. | `AGENTS.md`, seção 1 e seção 7, regras 14, 25 e 27; `08-governanca/ways-of-working.md` §1 a §3, §6 e §7;… |
 | DEC-740 | Protótipos do 02 ajustados no lugar da exceção do portão (r16). Palavras dele: "Vamos ajustar os protótipo e os screenshots" e "r16 aprovado". Quatro escolhas: (1) o detalhe do… | `05-design/telas/3-aprovado/alimentacao` (AdicionarAlimento, Alimentos, Diario); dados de exemplo do 02; web, Android e… |
 | DEC-741 | Leitor de código de barras no web: digitar o código. | Tabelas de casos dos três RFs; specs web-app; roteiro de captura do 02; web-app (foods) |
 | DEC-742 | Busca do Adicionar alimento: favoritos do membro primeiro. | `RF-ALI-ALIMENTO-001` (texto do cenário na rodada do 02, DIV-321); web-app (foods); Android e iPhone quando a tela for… |
 | DEC-744 | Meta sugerida: os eventos da Saúde levam os valores que a conta usa. | `RN-ALI-MACRO-014`, `RN-ALI-MACRO-015`, `RF-ALI-MACRO-010`, `-012`; servico-saude (eventos), servico-alimentacao… |
+| DEC-751 | Aviso (snackbar) do Android na posição dos protótipos nas janelas largas. | Android, `core/designsystem` (`MfpSnackbarHost`), todos os módulos; `wideBottom` nas telas de alimentação |
 | DEC-761 | As telas do 01 aprovadas na r27 e na r28 valem nos protótipos de outros módulos que as repetem. | protótipos do 00 e do 01; RF-APP-NAV-010 C04 |
 | DEC-801 | A leitura da própria escrita pela versão do agregado começa agora (ADR-0078), sem esperar outra medida. | ADR-0078; PQ-343; RF-APP-DADOS-006 |
 | DEC-810 | Tela de treinos: a rodada r31 do 03 vale para o pacote de implementação. | pacote do 03; TreinosPlano, BibliotecaExercicios, Objetivos |
@@ -275,8 +278,14 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-949 | MCP para membros só com o Google, e E2E próprio para o MCP e para o assistente. | ADR-0085 (proposto); `06-qualidade`; módulo 04 |
 | DEC-950 | Ingrediente flexível no cardápio. O ajuste de cada ingrediente flexível fica entre metade e o dobro da quantidade da receita. Um adulto pode mudar a quantidade à mão em "Ajustar… | Rodada r20 do 02; ALI-P-38 a ALI-P-41; PQ-436 a PQ-439; RF-ALI-RECEITA-012, RF-ALI-CARDAPIO-014 |
 | DEC-960 | E2E do MCP e do assistente sem o app: como executar. | Rodada r12 do 04; ADR-0085; IA-P-35; RF-IA-MCP-009; `RNF-MCPMEM-QUAL-001`, `RNF-AGENTE-QUAL-007`, `RNF-AGENTE-QUAL-008` |
+| DEC-1000 | O administrador vê no máximo 4 sugestões iniciais no assistente, como os outros papéis. Vale a `RN-IA-CONVERSA-007`. O protótipo, que mostrava 5, perde "Registrar meu peso" para o… | `RN-IA-CONVERSA-007`; tela `Assistente` e dados de exemplo do 04; `api-agente`; DIV-500 |
+| DEC-1001 | O modelo do assistente só roda dentro dos Estados Unidos: Virgínia, Ohio e Oregon. | PQ-053; ADR-0002, ADR-0024; `RNF-PRIV-009`; `api-agente` (`MODEL_ID`) |
+| DEC-1010 | Na auditoria de desenvolvimento, o `web-admin-app` é a plataforma `web`. Os casos `admin` da coluna E2E contam como `web`, como os `land`. RF que só tem interface no backoffice… | `auditoria_dev.py`, `cobertura_e2e.py` |
+| DEC-1011 | Cenário do backoffice cita o rótulo da tela aprovada. | histórias de `acoes-de-familia`, `visao-do-usuario-e-da-familia` e `uso-do-assistente`; DIV-515 |
+| DEC-1040 | O aviso de cookies da landing não cobre a chamada principal. No computador (janela a partir de 840 px), vai para o canto inferior direito, sobre a ilustração. No celular e em… | DIV-176; RF-LND-COOKIES-001 C02; `ConsentBanner`; telas da landing com o estado `consentimento`; fluxo… |
+| DEC-1041 | O aviso de cookies fica no canto direito também nas páginas com a ação principal à direita. | DEC-1040; RF-LND-COOKIES-001; `Landing404`, `LandingExcluirConta`, `LandingListaDeEspera`, `ConviteWeb`;… |
 
-## Decisões de implementação temporárias abertas (62)
+## Decisões de implementação temporárias abertas (65)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -307,7 +316,6 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-310 | módulo 07 fechado | Módulo 07: não há tela aprovada do Início do adulto. Desenhar o protótipo `Inicio` em `05-design/telas/1-rascunho/inicio/` a partir do… |
 | DEC-312 | dev com o destino Mais | `RF-INI-ATALHO-003` C01 ("Destinos em 'Mais' viram atalhos") sai do E2E: o dev tem cinco destinos, sem "Mais" não há atalho padrão. A… |
 | DEC-313 | módulo 07 fechado | A InicioDependente (`RF-IDF-MEMBRO-005`, adiada pela `DEC-020`) é construída e capturada no fim da implementação do 07, depois do Início do… |
-| DEC-315 | DIV-210 corrigida | O código do painel do Início começa com a DIV-210 ainda sem correção. |
 | DEC-330 | módulo 02 fechado | (A faixa DEC-100 a DEC-119 do PR 67 está cheia; DEC-330 a DEC-349 ficam para o módulo 02.) O módulo 02 entra na `main` sem passar no G0,… |
 | DEC-336 | módulo 02 fechado | Alimentação visível em dev, mesmo parcial. |
 | DEC-338 | code review cr01 encerrado | Correções do code review cr01 no servico-alimentacao (ALI-001, -003, -004, -006, -007, -011). |
@@ -331,19 +339,23 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-615 | a jornada 03 do iOS religar | No iPhone, 23 casos da jornada 03 desativada ficam provados pelos testes do próprio app enquanto ela não volta. |
 | DEC-617 | `PR 281 mergeado` | O PR 281 entra com o caso RF-IDF-FAMILIA-006 C01 marcado como falho. |
 | DEC-640 | etapa B do módulo 03 fechada | Exceção à DEC-481 para o PR 262 (documentos das rodadas r22 a r25 do módulo 03). O PR entra na `main` com o portão bloqueado nos módulos… |
-| DEC-651 | etapa B da execução no iPhone | O adiamento da DEC-652 vale também para o RF-SAU-EXECUCAO-002 no iPhone. |
-| DEC-652 | etapa B da execução no iPhone | A carga na unidade de quem usa o app (RF-SAU-EXECUCAO-013) chega ao iPhone junto com a etapa B da execução. |
+| DEC-651 | etapa B da execução no iPhone na main | O adiamento da DEC-652 vale também para o RF-SAU-EXECUCAO-002 no iPhone. |
+| DEC-652 | unidades no treino do iPhone na main | A carga na unidade de quem usa o app (RF-SAU-EXECUCAO-013) chega ao iPhone junto com a etapa B da execução. |
+| DEC-653 | PR do som do descanso na main | O som do descanso no iPhone (RF-SAU-EXECUCAO-004 C07, C11 e C12) fica para o PR do som do fim do descanso. |
 | DEC-654 | etapa B da execução e histórico no iPhone na main | As capturas do iPhone do histórico de outro membro na biblioteca e da primeira vez de um exercício na execução ficam para a etapa B da… |
+| DEC-655 | PR do resumo no iPhone na main | O resumo do treino no iPhone que falta (RF-SAU-EXECUCAO-007) fica para um PR próprio, depois do PR 384. |
+| DEC-656 | PR do som do fim do descanso na main | A comparação visual do menu do exercício no iPhone (RF-SAU-EXECUCAO-005) espera o PR do som do fim do descanso. |
 | DEC-743 | meta sugerida no web, Android e iPhone | Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido). |
 | DEC-745 | o PR do web da meta sugerida entrar na main | Meta sugerida: o caso "Meta manual" do web fica para o PR do web. |
 | DEC-746 | o PR do Diário primeiro no web entrar na main | Guia do cardápio no web: exceção do portão para o Cardápio vazio no web largo. |
 | DEC-747 | o código da r19 no web entrar na main | Detalhe de alimento do catálogo base no web largo: exceção renovada para o protótipo da r19. |
 | DEC-748 | a meta sugerida no Android e no iPhone | Meta sugerida adiada só nos apps. |
-| DEC-811 | a próxima rodada do 03 aprovar o protótipo TreinosPlano | Três diferenças do protótipo r31 aceitas na tela de planos do web (PR 386). |
 | DEC-812 | o PR da biblioteca da r31 | Adiamento do C07 do RF-SAU-EXERCICIO-001 (filtros recolhidos) no iPhone e no web até o PR da biblioteca da r31. |
 | DEC-931 | as jornadas 12 do 03 e 01 do 00 passarem contra dev depois do deploy do PR 392 | O PR 392 entra com o portão bloqueado só pela suíte E2E do 03 no web. |
 | DEC-932 | a jornada 12 do 03 passar contra dev depois do deploy do PR 396 | O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web. |
 | DEC-946 | o código dos RFs citados entrar com as provas | Exceção do portão de código só para o PR 405 (telas, contratos e specs do MCP para membros). |
+| DEC-1002 | o PR das confirmações do assistente entrar na main | Dois casos de confirmação do assistente ficam para o PR seguinte. |
+| DEC-1019 | o código dos RFs citados entrar com as provas | Exceção do portão de código só para o PR 437 (pacote do módulo 05). |
 
 ## ADRs aprovados e propostos (80)
 

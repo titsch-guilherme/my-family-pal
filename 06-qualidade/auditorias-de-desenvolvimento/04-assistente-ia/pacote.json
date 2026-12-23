@@ -4,7 +4,7 @@
   "sha": "778fb019",
   "itens": {
     "TELA:AcoesDoAssistente": "7a5e94a36e5bbb96",
-    "TELA:Assistente": "a97dea23450c8b55",
+    "TELA:Assistente": "76b3f56292c1f1cf",
     "TELA:HistoricoConversas": "98373f9e239a0d53",
     "TEXTO:assistant.actingAs": "b661757fc8ced9ca",
     "TEXTO:assistant.actions.cancelled": "8b16017aa97cfeff",
@@ -228,7 +228,7 @@
     "TEXTO:common.loadErrorRetry": "9fb430cbcb517a1d",
     "TEXTO:common.loading": "6f9e9f57fbee5ad3",
     "TEXTO:nav.assistant": "47853929214006cd",
-    "DADOS": "45e5f126131ef761",
+    "DADOS": "58c8766a273a44cb",
     "ROTEIRO": "b27a4a147180404f",
     "TEXTO:assistant.mcp.accept": "4522dc515f3948e6",
     "TEXTO:assistant.mcp.acceptedOn": "5cfaf9449d819def",
@@ -711,6 +711,24 @@
       "sha": "1fd8c6a02",
       "de": "7b3c2d60f7d9f4ea",
       "para": "47853929214006cd"
+    },
+    {
+      "item": "DADOS",
+      "classe": "mecanica",
+      "ref": "DIV-500",
+      "em": "2026-12-23T18:52:22",
+      "sha": "958e0627",
+      "de": "45e5f126131ef761",
+      "para": "58c8766a273a44cb"
+    },
+    {
+      "item": "TELA:Assistente",
+      "classe": "mecanica",
+      "ref": "DIV-500",
+      "em": "2026-12-23T18:52:23",
+      "sha": "958e0627",
+      "de": "a97dea23450c8b55",
+      "para": "76b3f56292c1f1cf"
     }
   ]
 }

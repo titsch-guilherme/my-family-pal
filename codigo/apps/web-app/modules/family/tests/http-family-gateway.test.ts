@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createFamilyUseCases } from '../src/application/family-use-cases.ts';
 import { createHttpFamilyGateway } from '../src/adapters/outbound/http-family-gateway.ts';
 
 const VALID = { state: 'valid', type: 'join', familyName: 'Silva', inviterFirstName: 'Ana', invitedName: 'Rui' };
@@ -27,6 +28,14 @@ describe('HTTP adapter: invite preview read before the projection catches up', (
     await vi.advanceTimersByTimeAsync(2000);
     expect(await result).toEqual({ state: 'unavailable' });
     expect(request).toHaveBeenCalledTimes(3);
+  });
+
+  it('[RF-IDF-CONVITE-011] C01 a token outside the contract format is unavailable without calling the API (DIV-183)', async () => {
+    const { request, gateway } = gatewayAnswering([VALID]);
+    const { invitePreview } = createFamilyUseCases(gateway).queries;
+    for (const bad of ['', 'nao-existe-e2e-01', 'a'.repeat(21), 'a'.repeat(129), 'com espaço 000000000000000']) expect(await invitePreview(bad)).toEqual({ state: 'unavailable' });
+    expect(request).not.toHaveBeenCalled();
+    expect(await invitePreview('a'.repeat(22))).toEqual(VALID);
   });
 
   it('a valid invite is read only once', async () => {

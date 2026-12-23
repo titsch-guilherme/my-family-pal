@@ -106,7 +106,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 
@@ -736,22 +736,31 @@ data class MfpSnackbarVisuals(
  * ícone de alerta; com "Tentar de novo" não some sozinha e ganha o fechar.
  */
 @Composable
-fun MfpSnackbarHost(state: SnackbarHostState, modifier: Modifier = Modifier) {
-    // The prototypes (`proto-snackbar`: left 16, right 16, bottom 84) centre the snackbar on the window, not on the
-    // pane beside the rail or the sidebar, and keep it 84 above the bottom edge also where there is no tab bar
-    // (DEC-751): the host shifts by the distance between its centre and the window's, and up when it is lower.
-    val config = LocalConfiguration.current
+fun MfpSnackbarHost(
+    state: SnackbarHostState,
+    modifier: Modifier = Modifier,
+    /**
+     * In windows from 600 dp, how far above the window's bottom edge the snackbar stays at least: the prototypes'
+     * `proto-snackbar` keeps 84 (above where the tab bar would be) in Alimentação, as the web (`ui-web` styles); the
+     * screens with `proto-snackbar--no-tabbar` keep their own 24, so the default is not to move it (DEC-751).
+     */
+    wideBottom: Dp? = null,
+) {
+    // The prototypes centre the snackbar on the window, not on the pane beside the rail or the sidebar (DEC-751): the
+    // host shifts by the distance between its centre and the window's. The window comes from LocalWindowInfo, which
+    // counts the system bars, as positionInWindow does (screenWidthDp does not, up to Android 14).
+    val window = LocalWindowInfo.current.containerSize
     val density = LocalDensity.current
-    val windowCentre = with(density) { config.screenWidthDp.dp.toPx() } / 2f
-    val lowest = with(density) { (config.screenHeightDp.dp - 84.dp).toPx() }
-    val wide = mfpCompactWindow().not()
+    val lift = if (wideBottom != null && with(density) { window.width.toDp() } >= 600.dp) with(density) { wideBottom.toPx() } else null
     var shift by remember { mutableStateOf(Offset.Zero) }
     SnackbarHost(
         state,
         modifier
             .onGloballyPositioned {
-                val b = it.boundsInWindow()
-                shift = Offset(windowCentre - b.center.x, if (wide) minOf(0f, lowest - b.bottom) else 0f)
+                val at = it.positionInWindow()
+                val x = window.width / 2f - (at.x + it.size.width / 2f)
+                val y = if (lift != null) minOf(0f, window.height - lift - (at.y + it.size.height)) else 0f
+                shift = Offset(x, y)
             }
             .graphicsLayer { translationX = shift.x; translationY = shift.y }
             .padding(horizontal = 16.dp),

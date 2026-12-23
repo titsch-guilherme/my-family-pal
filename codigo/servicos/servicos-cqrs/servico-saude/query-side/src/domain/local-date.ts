@@ -71,3 +71,14 @@ export const ageOn = (birthDate: string, date: string): number => {
   const [y, m, d] = date.split('-').map(Number) as [number, number, number];
   return y - by - (m < bm || (m === bm && d < bd) ? 1 : 0);
 };
+
+const NOON_UTC = (date: string): Date => new Date(`${date}T12:00:00Z`);
+
+/** Weekday of a calendar date (0 = monday), whatever the time zone. */
+export const weekdayOf = (date: string): number => (NOON_UTC(date).getUTCDay() + 6) % 7;
+
+/** Whole days from one calendar date to another (negative when `to` comes first). */
+export const daysBetween = (from: string, to: string): number => Math.round((NOON_UTC(to).getTime() - NOON_UTC(from).getTime()) / 86_400_000);
+
+/** The calendar date `days` after `date` (YYYY-MM-DD). */
+export const addDays = (date: string, days: number): string => new Date(NOON_UTC(date).getTime() + days * 86_400_000).toISOString().slice(0, 10);
