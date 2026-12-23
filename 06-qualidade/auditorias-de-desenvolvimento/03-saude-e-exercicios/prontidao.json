@@ -1,7 +1,7 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "d72f6fade",
-  "data": "2026-12-23T20:37:42",
+  "sha": "486b2a97a",
+  "data": "2026-12-23T21:01:51",
   "pronto": false,
   "bloqueios": 16,
   "secoes": [
@@ -66,6 +66,7 @@
       "avisos": [
         "RF-SAU-TREINO-008: cita regras ou requisitos de IDF (telas: TreinosPlano); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-SAU-EXECUCAO-010: cita regras ou requisitos de IDF (telas: ExecucaoTreino); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-SAU-EXECUCAO-013: cita regras ou requisitos de IDF (telas: BibliotecaExercicios, ExecucaoTreino, ResumoTreino, TreinosPlano); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-SAU-OBJETIVO-007: cita regras ou requisitos de IDF (telas: Objetivos, Progresso); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-SAU-PROGRESSO-006: cita regras ou requisitos de IDF (telas: Progresso); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-SAU-PROGRESSO-009: cita regras ou requisitos de IDF (telas: AvaliacaoCorporal, Objetivos, Progresso); se a tela só fecha com esse módulo, registre um adiamento"

@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-23T20:37:06",
+  "atualizado": "2026-12-23T21:01:45",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -890,6 +890,21 @@
           "hash": "87efe6714dd024ba",
           "hash_anterior": "85ea55f4f8533f07",
           "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-532, DIV-535, DIV-536"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-565: o iPhone mostra a mesma indicação do Android e do web, com o texto já aprovado",
+          "divergencias": [
+            "DIV-340",
+            "DIV-341"
+          ],
+          "hash": "8b4e2a680ec38296",
+          "hash_anterior": "87efe6714dd024ba",
+          "feedback": "correção mecânica (DEC-565: o iPhone mostra a mesma indicação do Android e do web, com o texto já aprovado); DIV-340, DIV-341"
         }
       ],
       "decisao": "aprovado",
@@ -897,7 +912,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "87efe6714dd024ba"
+      "hash": "8b4e2a680ec38296"
     },
     "CT:RF-INI-ATALHO-001": {
       "tipo": "CT",
