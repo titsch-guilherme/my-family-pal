@@ -49,6 +49,19 @@ describe('RF-INI-PAINEL-001 Painel de widgets', () => {
   });
 });
 
+describe('What the panel replaced on the web (INI-P-25, DEC-319)', () => {
+  it.each(['vazio', 'andamento'])('[RF-INI-PASSOS-001] [RF-INI-PASSOS-002] [RF-INI-RESUMO-004] [RF-INI-RESUMO-008] os cartões do Início antigo não aparecem no estado %s, e a ordem de leitura é a do painel', async (state) => {
+    await renderHome({ state });
+    const diary = await screen.findByText('Diário da família');
+    const workout = await screen.findByText('Treino de hoje');
+    // The old cards: one list of steps for the whole app, and the next meal and next workout side by side.
+    for (const old of [/^Próxima refeição/, /^Próximo treino/, 'Cadastrar a primeira receita']) expect(screen.queryByText(old)).toBeNull();
+    expect(screen.queryAllByText('Primeiros passos')).toHaveLength(state === 'vazio' ? 1 : 0);
+    expect(diary.compareDocumentPosition(workout) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.querySelectorAll('.mfp-widget-grid')).toHaveLength(1);
+  });
+});
+
 describe('RF-INI-PAINEL-002 Diário da família', () => {
   it('[RF-INI-PAINEL-002] C01 Um anel por membro, C03 tocar abre o diário dele e C04 o leitor de tela lê o estado', async () => {
     await renderHome();

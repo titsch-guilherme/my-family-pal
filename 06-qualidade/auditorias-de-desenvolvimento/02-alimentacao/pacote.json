@@ -5,10 +5,10 @@
   "itens": {
     "TELA:AdicionarAlimento": "4ce5f7249a118321",
     "TELA:Alimentos": "e036798145932847",
-    "TELA:Cardapio": "06842cddaf072527",
+    "TELA:Cardapio": "8facc8686c78b1fd",
     "TELA:Diario": "04b9e991ec94c159",
     "TELA:MetaNutricional": "439d4fec58239aa7",
-    "TELA:Receitas": "195d524c36f3a2f6",
+    "TELA:Receitas": "41cb05fc534336ca",
     "TELA:Restricoes": "291913cf9d8d80a7",
     "TEXTO:addFood.barcode": "68e56d91bd871124",
     "TEXTO:addFood.choose": "6613f5fd7ba709d4",
@@ -3906,6 +3906,24 @@
       "sha": "14578863a",
       "de": "acd0387d0f23e909",
       "para": "7fc2e4926ec23384"
+    },
+    {
+      "item": "TELA:Cardapio",
+      "classe": "decisao",
+      "ref": "DEC-950",
+      "em": "2026-12-23T18:25:16",
+      "sha": "c8edb28b7",
+      "de": "06842cddaf072527",
+      "para": "8facc8686c78b1fd"
+    },
+    {
+      "item": "TELA:Receitas",
+      "classe": "decisao",
+      "ref": "DEC-950",
+      "em": "2026-12-23T18:25:18",
+      "sha": "c8edb28b7",
+      "de": "195d524c36f3a2f6",
+      "para": "41cb05fc534336ca"
     }
   ]
 }
