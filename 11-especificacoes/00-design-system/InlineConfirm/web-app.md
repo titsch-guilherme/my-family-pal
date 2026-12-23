@@ -1,0 +1,68 @@
+---
+id: ESP-DS-InlineConfirm-web-app
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+componente_ds: InlineConfirm
+componente: web-app
+deriva_de: [05-design/design-system/componentes/3-aprovado/InlineConfirm]
+afeta: [web-app]
+base: 0537d4429a665a16
+atualizado: 2026-12-23
+---
+
+# InlineConfirm · web-app
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas; escreva só em "Notas de implementação"._
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| Componente em `3-aprovado` | ✅ | etapa atual: 3-aprovado |
+| Já existe no código | — | não |
+
+## 2. O que implementar
+
+- **Alvo:** `InlineConfirm` exportado por `@mfp/ui` ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/InlineConfirm/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/InlineConfirm/preview.html)).
+- **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
+- **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-inline-confirm__panel`: width min(340px, 90vw) · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px · gap 12px
+- `.mfp-inline-confirm__title`: margin 0 · font 700 17px/1.3 "DM Sans"
+- `.mfp-inline-confirm__body`: margin 0 · font 400 14px/1.45 "DM Sans"
+- `.mfp-inline-confirm__actions`: gap 8px
+- `.mfp-inline-confirm__passkey`: gap 8px · font 500 12px/1.3 "DM Sans"
+
+## 3. Quem depende
+
+- **Telas:** FichaFamilia, FichaUsuario, Lotes, Operadores.
+- **RFs:** RF-BKO-ACAO-001, RF-BKO-ACAO-002, RF-BKO-ACAO-003, RF-BKO-ACAO-004, RF-BKO-ACAO-005, RF-BKO-ACAO-006, RF-BKO-ACAO-007, RF-BKO-ACAO-008, RF-BKO-ACAO-009, RF-BKO-ACESSO-004, RF-BKO-ACESSO-006, RF-BKO-ACESSO-007, RF-BKO-CATBASE-002, RF-BKO-CATBASE-003, RF-BKO-CATBASE-004, RF-BKO-CATBASE-007, RF-BKO-CATBASE-008, RF-BKO-MCP-007, RF-BKO-MCPMEM-001, RF-BKO-MCPMEM-002, RF-BKO-USOIA-003, RF-BKO-USOIA-005, RF-BKO-USOIA-007, RF-BKO-VISAO-002, RF-BKO-VISAO-003, RF-BKO-VISAO-004, RF-BKO-VISAO-005, RF-BKO-VISAO-006. As specs de tela desses RFs em `web-app` esperam este componente pronto (ou fazem um stub local temporário, registrado nas notas).
+
+## 4. Verificação
+
+- Todas as variantes, estados (padrão, foco, desabilitado, erro quando houver) e temas claro e escuro do README; alvo de toque e contraste (RNF-USAB-001, RNF-USAB-003).
+- Teste de componente ou preview com captura no PR (unidade e componente (Vitest + Testing Library) em `tests/`).
+- `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint)$/"` (em `codigo/`).
+
+## 5. Base desta spec
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| Componente | `InlineConfirm` | `77a0f4211b0b008b` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-23 | criada | gerada a partir do componente do design system |

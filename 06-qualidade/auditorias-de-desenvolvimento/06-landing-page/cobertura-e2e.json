@@ -29,7 +29,8 @@
       "cenario": "C02",
       "titulo": "Aviso não bloqueia a página",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
     },
     {
       "rf": "RF-LND-COOKIES-001",
@@ -68,7 +69,8 @@
       "cenario": "C04",
       "titulo": "Fechar sem escolher",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
     },
     {
       "rf": "RF-LND-COOKIES-003",
@@ -687,7 +689,8 @@
       "cenario": "C01",
       "titulo": "Endereço inexistente",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-visitar-a-landing"
     },
     {
       "rf": "RF-LND-INEXISTENTE-001",

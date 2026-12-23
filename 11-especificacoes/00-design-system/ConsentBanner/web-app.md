@@ -1,14 +1,14 @@
 ---
 id: ESP-DS-ConsentBanner-web-app
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Claude (thread Guilherme)
 componente_ds: ConsentBanner
 componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/ConsentBanner]
 afeta: [web-app]
-base: 5a9aef25e51363c2
-atualizado: 2026-12-08
+base: 548e7aae4c799e67
+atualizado: 2026-12-23
 ---
 
 # ConsentBanner · web-app
@@ -48,7 +48,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `ConsentBanner` | `96b2177a2d454a24` |
+| Componente | `ConsentBanner` | `c85a1a1f676141c0` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -63,3 +63,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
 | 2026-12-08 | status a fazer → em implementação | Claude (thread Guilherme) |
+| 2026-12-23 | base alterada; status em implementação → a atualizar | Componente `ConsentBanner` (96b2177a→c85a1a1f) |
