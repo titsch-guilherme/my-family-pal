@@ -1,8 +1,8 @@
 {
   "modulo": "04-assistente-ia",
   "titulo": "04-assistente-ia",
-  "gerado_em": "2026-12-23T18:15:27",
-  "sha": "c00056dc",
+  "gerado_em": "2026-12-23T18:35:15",
+  "sha": "699c4a28",
   "rfs": [
     {
       "id": "RF-IA-MCP-001",
@@ -16483,62 +16483,62 @@
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > [RF-IA-CONVERSA-001] C02 Sem sessão ou sem família",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.073306206",
+            "tempo": "0.098875133",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > says on whose behalf the assistant acts, as the contract defines",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.023491781",
+            "tempo": "0.022648664",
             "criterios": [],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > is unavailable while there is no conversation loop",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.020759085",
+            "tempo": "0.019678607",
             "criterios": [],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > { state: 'limit_reached', …(1) }: no suggestions, and the date when there is one",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.018322952",
+            "tempo": "0.021744842",
             "criterios": [],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > { state: 'paused', until: '2026-12-20' }: no suggestions, and the date when there is one",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.028821012",
+            "tempo": "0.029046055",
             "criterios": [],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-001 Acesso ao assistente > { state: 'paused' }: no suggestions, and the date when there is one",
             "classe": "tests/tools/rf-ia-conversa-001.test.ts",
             "status": "passou",
-            "tempo": "0.017914532",
+            "tempo": "0.017789373",
             "criterios": [],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           }
         ]
@@ -17900,44 +17900,44 @@
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > [RF-IA-CONVERSA-006] C01 Sugestões para administrador",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.087469551",
+            "tempo": "0.091799061",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > [RF-IA-CONVERSA-006] C02 Sugestões para membro",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.018948229",
+            "tempo": "0.017030971",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > a dependent only gets actions on their own data",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.018408791",
+            "tempo": "0.015793013",
             "criterios": [],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões > every suggestion has a text in the catalog, and there are at most 4",
             "classe": "tests/tools/rf-ia-conversa-006.test.ts",
             "status": "passou",
-            "tempo": "0.025560959",
+            "tempo": "0.02471012",
             "criterios": [],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           }
         ]
@@ -19004,92 +19004,92 @@
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C01 Lista de conversas",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.073167587",
+            "tempo": "0.095890918",
             "criterios": [
               "C01"
             ],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > pages with the cursor and refuses a limit outside the contract",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.029278783",
+            "tempo": "0.030697285",
             "criterios": [],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C02 Histórico privado",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.026688943",
+            "tempo": "0.03300978",
             "criterios": [
               "C02"
             ],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C03 Retomar uma conversa",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.027044175",
+            "tempo": "0.028351376",
             "criterios": [
               "C03"
             ],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C05 Apagar uma conversa",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.034610812",
+            "tempo": "0.024686101",
             "criterios": [
               "C05"
             ],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C06 Apagar todas as conversas",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.019386213",
+            "tempo": "0.015834925",
             "criterios": [
               "C06"
             ],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > [RF-IA-CONVERSA-009] C07 Retenção",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.021541581",
+            "tempo": "0.014309346",
             "criterios": [
               "C07"
             ],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IA-CONVERSA-009 Histórico de conversas > commands need an Idempotency-Key and a body of the contract",
             "classe": "tests/tools/rf-ia-conversa-009.test.ts",
             "status": "passou",
-            "tempo": "0.031153566",
+            "tempo": "0.029981149",
             "criterios": [],
             "suite": "unit",
-            "sha": "c00056dc",
+            "sha": "699c4a28",
             "sha_publicado": ""
           }
         ]
@@ -27989,12 +27989,12 @@
       "componente": "api-agente",
       "nome": "unit",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/api-agente__unit.xml",
-      "passou": 56,
+      "passou": 59,
       "falhou": 0,
       "pulou": 0,
-      "total": 56,
-      "sha": "c00056dc",
-      "data": "2026-12-23T18:15:13",
+      "total": 59,
+      "sha": "699c4a28",
+      "data": "2026-12-23T18:34:17",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/myfamilypal/06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/testes/api-agente__unit.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
