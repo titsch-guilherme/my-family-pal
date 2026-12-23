@@ -128,7 +128,7 @@ internal fun FoodsFrame(
         },
         bottomBar = { dock?.invoke() },
         floatingActionButton = { fab?.invoke() },
-        snackbarHost = { MfpSnackbarHost(snackbar) },
+        snackbarHost = { MfpSnackbarHost(snackbar, wideBottom = 84.dp) },
     ) { padding ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
             val margin = if (mfpCompactWindow()) 16.dp else 24.dp

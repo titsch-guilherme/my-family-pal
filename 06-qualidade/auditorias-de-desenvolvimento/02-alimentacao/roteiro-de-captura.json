@@ -45,6 +45,7 @@
    ],
    "criterios": [
     "RF-ALI-ALIMENTO-001:C01",
+    "RF-ALI-ALIMENTO-001:C04",
     "RF-ALI-ALIMENTO-015:C01",
     "RF-ALI-ALIMENTO-015:C02"
    ],
