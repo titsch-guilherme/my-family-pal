@@ -109,8 +109,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E9 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E10 | 2026-12-18 | `5b2a4bbf7` | Local macOS: JVM (Gradle), Maestro e jornadas do Android contra dev, Vitest | passou | PR titsch-guilherme/my-family-pal#342; suítes inteiras de and e web do 03 depois da mudança do `Card` na main |
-| E11 | 2026-12-23 | `1742fe70` | Local Linux (Vitest) | passou | PR_LINK; suítes do serviço: command-side 241 e query-side 100, todas passaram, com a recusa de data de mais de 30 dias |
-| E12 | 2026-12-23 | `7b18ad13` | Local Linux (Vitest; capturas no Chromium) | passou | PR_LINK; web-app: workouts 281 testes e as capturas da tela de planos |
+| E11 | 2026-12-23 | `1742fe70` | Local Linux (Vitest) | passou | PR titsch-guilherme/my-family-pal#424; suítes do serviço: command-side 241 e query-side 100, todas passaram, com a recusa de data de mais de 30 dias |
+| E12 | 2026-12-23 | `7b18ad13` | Local Linux (Vitest; capturas no Chromium) | passou | PR titsch-guilherme/my-family-pal#424; web-app: workouts 281 testes e as capturas da tela de planos |
 
 ## 3. RNF verificados junto
 

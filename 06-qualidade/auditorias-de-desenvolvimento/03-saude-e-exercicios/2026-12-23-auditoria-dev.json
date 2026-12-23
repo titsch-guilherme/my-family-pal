@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
   "titulo": "03-saude-e-exercicios",
-  "gerado_em": "2026-12-23T18:58:43",
-  "sha": "214900c8",
+  "gerado_em": "2026-12-23T18:59:57",
+  "sha": "587af9b7",
   "rfs": [
     {
       "id": "RF-SAU-EXERCICIO-001",
@@ -78624,8 +78624,8 @@
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 14812)",
-      "sha": "7b18ad13",
-      "capturado_em": "2026-12-23T18:56:37",
+      "sha": "214900c8",
+      "capturado_em": "2026-12-23T18:59:19",
       "origem": "playwright"
     },
     {
@@ -78682,8 +78682,8 @@
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 14812)",
-      "sha": "7b18ad13",
-      "capturado_em": "2026-12-23T18:56:43",
+      "sha": "214900c8",
+      "capturado_em": "2026-12-23T18:59:25",
       "origem": "playwright"
     },
     {
@@ -78740,8 +78740,8 @@
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 14812)",
-      "sha": "7b18ad13",
-      "capturado_em": "2026-12-23T18:56:47",
+      "sha": "214900c8",
+      "capturado_em": "2026-12-23T18:59:28",
       "origem": "playwright"
     },
     {
@@ -78798,8 +78798,8 @@
       "descricao": "Resumo com recordes e mapa muscular",
       "roteiro": "resumo-treino-resumo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 14812)",
-      "sha": "7b18ad13",
-      "capturado_em": "2026-12-23T18:56:40",
+      "sha": "214900c8",
+      "capturado_em": "2026-12-23T18:59:22",
       "origem": "playwright"
     },
     {
@@ -78846,8 +78846,8 @@
       "descricao": "Treino salvo",
       "roteiro": "resumo-treino-salvo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 14812)",
-      "sha": "7b18ad13",
-      "capturado_em": "2026-12-23T18:56:50",
+      "sha": "214900c8",
+      "capturado_em": "2026-12-23T18:59:31",
       "origem": "playwright"
     },
     {
@@ -79703,8 +79703,8 @@
       "descricao": "Treino registrado, com o próximo dia no aviso",
       "roteiro": "treinos-plano-registrado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 14812)",
-      "sha": "7b18ad13",
-      "capturado_em": "2026-12-23T18:47:28",
+      "sha": "214900c8",
+      "capturado_em": "2026-12-23T18:59:16",
       "origem": "playwright"
     },
     {
@@ -79724,8 +79724,8 @@
       "descricao": "Registrar como feito, sem a execução",
       "roteiro": "treinos-plano-registrar-feito",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 14812)",
-      "sha": "7b18ad13",
-      "capturado_em": "2026-12-23T18:47:25",
+      "sha": "214900c8",
+      "capturado_em": "2026-12-23T18:59:13",
       "origem": "playwright"
     },
     {
@@ -80238,7 +80238,7 @@
     "modulo": "03-saude-e-exercicios",
     "limiar": 0.95,
     "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-    "atualizado": "2026-12-23T18:56:58",
+    "atualizado": "2026-12-23T18:59:41",
     "comparacoes": [
       {
         "arquivo": "and-avaliacao-corporal-circunferencias-compact-escuro-nativo.png",
@@ -106860,8 +106860,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7b18ad13",
-        "comparado_em": "2026-12-23T18:56:53"
+        "sha": "214900c8",
+        "comparado_em": "2026-12-23T18:59:34"
       },
       {
         "arquivo": "web-resumo-treino-resumo-expanded-escuro.png",
@@ -106906,8 +106906,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7b18ad13",
-        "comparado_em": "2026-12-23T18:56:54"
+        "sha": "214900c8",
+        "comparado_em": "2026-12-23T18:59:35"
       },
       {
         "arquivo": "web-resumo-treino-resumo-large-escuro.png",
@@ -106952,8 +106952,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7b18ad13",
-        "comparado_em": "2026-12-23T18:56:55"
+        "sha": "214900c8",
+        "comparado_em": "2026-12-23T18:59:36"
       },
       {
         "arquivo": "web-resumo-treino-resumo-medium-escuro.png",
@@ -106998,8 +106998,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7b18ad13",
-        "comparado_em": "2026-12-23T18:56:57"
+        "sha": "214900c8",
+        "comparado_em": "2026-12-23T18:59:38"
       },
       {
         "arquivo": "web-resumo-treino-salvo-compact-escuro.png",
@@ -107044,8 +107044,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7b18ad13",
-        "comparado_em": "2026-12-23T18:56:58"
+        "sha": "214900c8",
+        "comparado_em": "2026-12-23T18:59:39"
       },
       {
         "arquivo": "web-resumo-treino-sem-recorde-compact-escuro.png",
@@ -107964,8 +107964,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7b18ad13",
-        "comparado_em": "2026-12-23T18:48:29"
+        "sha": "214900c8",
+        "comparado_em": "2026-12-23T18:59:40"
       },
       {
         "arquivo": "web-treinos-plano-registrar-feito-compact.png",
@@ -107987,8 +107987,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "7b18ad13",
-        "comparado_em": "2026-12-23T18:48:30"
+        "sha": "214900c8",
+        "comparado_em": "2026-12-23T18:59:41"
       },
       {
         "arquivo": "web-treinos-plano-removido-compact-escuro.png",
@@ -108458,19 +108458,19 @@
       "id": "03/exercicios",
       "completos": 0,
       "total": 7,
-      "faltam": 293
+      "faltam": 292
     },
     {
       "id": "03/treinos",
       "completos": 0,
       "total": 19,
-      "faltam": 686
+      "faltam": 682
     },
     {
       "id": "03/execucao-de-treino",
       "completos": 0,
       "total": 14,
-      "faltam": 702
+      "faltam": 697
     },
     {
       "id": "03/objetivos",
