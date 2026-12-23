@@ -4,7 +4,7 @@
 // showed "Não foi possível carregar" (SearchFoods with an empty familyId, 400) until the page was reloaded.
 //
 // Covers (requirement · case), as the coverage matrix of the module records after the run against dev:
-//   RF-ALI-CARDAPIO-001 · C02 Semana sem cardápio
+//   RF-ALI-CARDAPIO-013 · C01 Família sem cardápio vê o guia
 //   RF-ALI-ALIMENTO-001 · C01 Busca encontra itens do catálogo base (only the base: a new family has no foods)
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
@@ -12,7 +12,7 @@ const nav = (page) => page.getByRole('navigation', { name: 'Navegação principa
 const dest = (page, name) => nav(page).getByRole('link', { name, exact: true });
 const loadError = (page) => page.getByText('Não foi possível carregar');
 
-test('[RF-ALI-CARDAPIO-001][RF-ALI-ALIMENTO-001] 01 família nova abre Alimentação sem recarregar', async ({ page, accounts, env }) => {
+test('[RF-ALI-CARDAPIO-013][RF-ALI-ALIMENTO-001] 01 família nova abre Alimentação sem recarregar', async ({ page, accounts, env }) => {
   test.setTimeout(240_000);
   page.setDefaultTimeout(30_000);
   const admin = await accounts.create('Ana Teste');
@@ -27,10 +27,17 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-ALIMENTO-001] 01 família nova abre Alimenta�
   });
 
   // No reload from here on: every screen is reached by the navigation of the page where the family was created.
-  await test.step('Cardápio abre na semana sem cardápio, sem "Não foi possível carregar"', async () => {
+  await test.step('Alimentação abre no Diário, sem "Não foi possível carregar"', async () => {
     await dest(page, 'Alimentação').click();
+    await expect(page).toHaveURL(/\/diary$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Diário' })).toBeVisible();
+    await expect(loadError(page)).toHaveCount(0);
+  });
+
+  await test.step('Cardápio abre com o guia do primeiro cardápio, sem "Não foi possível carregar"', async () => {
+    await dest(page, 'Cardápio').click();
     await expect(page).toHaveURL(/\/menu$/);
-    await expect(page.getByText('Ainda não há cardápio para esta semana')).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Prepare o primeiro cardápio' })).toBeVisible();
     await expect(loadError(page)).toHaveCount(0);
   });
 
