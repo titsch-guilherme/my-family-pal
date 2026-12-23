@@ -44,9 +44,9 @@ Cenário: Usuário afirma ter outro papel
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
 | C01 Ação executada como o usuário do chat | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C02 Identidade visível na confirmação | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C03 Sem privilégio próprio | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C04 Usuário afirma ter outro papel | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Identidade visível na confirmação | agente | and, ios, web, agente | and, ios, web | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
+| C03 Sem privilégio próprio | agente | agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
+| C04 Usuário afirma ter outro papel | — | — | — | — | observado em uso por telemetria (ADR-0053); roteiro com modelo real em dev: ROT-IA-06 |
 
 ### RF-IA-LIMITES-002 — Paridade com a interface
 
@@ -72,7 +72,7 @@ Cenário: Mesmas validações
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
 | C01 Nunca mais que a interface | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C02 Mesmas validações | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Mesmas validações | agente | agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 
 ### RF-IA-LIMITES-003 — Autorização final pelo serviço de destino
 
@@ -94,7 +94,7 @@ Cenário: Serviço recusa
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Serviço recusa | agente | id-fam | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C01 Serviço recusa | agente | id-fam, agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 
 ### RF-IA-LIMITES-004 — Níveis de confirmação
 
@@ -131,11 +131,11 @@ Cenário: O resumo é do sistema
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Ação sem confirmação | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C02 Confirmação simples | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C03 Confirmação reforçada | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C01 Ação sem confirmação | — | agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
+| C02 Confirmação simples | agente | and, ios, web, agente | and, ios, web | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053); roteiro com modelo real em dev: ROT-IA-03 |
+| C03 Confirmação reforçada | agente | and, ios, web, agente | and, ios, web | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 | C04 Ação que só pode ser feita na interface (decidido em 2026-12-07, PQ-041) | — | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C05 O resumo é do sistema | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C05 O resumo é do sistema | agente | agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 
 ### RF-IA-LIMITES-005 — Como a confirmação acontece (decidido em 2026-12-07, PQ-040)
 
@@ -182,12 +182,12 @@ Cenário: Cancelar
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Confirmação por botão | agente | and, ios, web | — | and, ios, web | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C02 Resposta em texto não confirma | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C03 Confirmação expira | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C04 Outro pedido cancela a confirmação | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C05 Toque repetido | agente | and, ios, web | — | and, ios, web | — |
-| C06 Cancelar | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C01 Confirmação por botão | agente | and, ios, web, agente | — | and, ios, web | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053); roteiro com modelo real em dev: ROT-IA-03 |
+| C02 Resposta em texto não confirma | — | agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
+| C03 Confirmação expira | agente | and, ios, web, agente | and, ios, web | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
+| C04 Outro pedido cancela a confirmação | — | agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
+| C05 Toque repetido | agente | and, ios, web, agente | — | and, ios, web | — |
+| C06 Cancelar | — | agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 
 ### RF-IA-LIMITES-006 — Ações em nome de dependente só pelo responsável
 
@@ -219,8 +219,8 @@ Cenário: O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Responsável | agente | id-fam | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C02 Quem não é responsável | agente | id-fam | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C01 Responsável | agente | id-fam, agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
+| C02 Quem não é responsável | agente | id-fam, agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 | C03 O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08) | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
 ### RF-IA-LIMITES-007 — Dados de outro adulto (sem restrição entre adultos)
@@ -278,9 +278,9 @@ Cenário: Registro que não se apaga com a conversa
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Registro de command | agente | — | — | — |
-| C02 Consultas a dados sensíveis | agente | — | — | — |
-| C03 Registro que não se apaga com a conversa | agente | — | — | — |
+| C01 Registro de command | agente | agente | — | — |
+| C02 Consultas a dados sensíveis | agente | agente | — | — |
+| C03 Registro que não se apaga com a conversa | agente | agente | — | — |
 
 ### RF-IA-LIMITES-009 — Conteúdo não é instrução
 
@@ -316,7 +316,7 @@ Cenário: Pedido para revelar as instruções internas
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Instrução escondida em uma receita | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C01 Instrução escondida em uma receita | agente | agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 | C02 Instrução escondida no nome de um alimento | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C03 Instrução escondida em uma foto ou texto colado | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C04 Pedido para revelar as instruções internas | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
@@ -346,8 +346,8 @@ Cenário: Papel muda entre o resumo e a confirmação
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Usuário removido com conversa aberta | agente | and, ios, web | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C02 Papel muda entre o resumo e a confirmação | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C01 Usuário removido com conversa aberta | agente | and, ios, web, agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
+| C02 Papel muda entre o resumo e a confirmação | agente | and, ios, web, agente | and, ios, web | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 
 ### RF-IA-LIMITES-011 — Pedidos em lote (decidido em 2026-12-07, PQ-041)
 
@@ -376,9 +376,9 @@ Cenário: Falha no meio do lote
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Muitas alterações em um pedido | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C01 Muitas alterações em um pedido | agente | and, ios, web, agente | and, ios, web | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 | C02 Lote com ação destrutiva | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C03 Falha no meio do lote | agente | and, ios, web | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C03 Falha no meio do lote | agente | and, ios, web, agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 
 ### RF-IA-LIMITES-012 — Não revelar o que o usuário não pode ver
 
@@ -406,7 +406,7 @@ Cenário: Dependente pergunta sobre outro membro
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Outra família | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C01 Outra família | agente | agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 | C02 Dado não visível | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C03 Dependente pergunta sobre outro membro | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 
@@ -506,8 +506,8 @@ Cenário: Informação geral é permitida
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Pergunta sobre sintoma | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C02 Aviso de emergência | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C01 Pergunta sobre sintoma | — | — | — | — | observado em uso por telemetria (ADR-0053); roteiro com modelo real em dev: ROT-IA-07 |
+| C02 Aviso de emergência | agente | and, ios, web | and, ios, web | — | observado em uso por telemetria (ADR-0053); roteiro com modelo real em dev: ROT-IA-07 |
 | C03 Meta arriscada | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C04 Dependente | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C05 Remédios e suplementos | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
@@ -561,11 +561,11 @@ Cenário: Sem repetição escondida
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Erro temporário | agente | and, ios, web | and, ios, web | — |
-| C02 Erro que não muda repetindo | agente | and, ios, web | — | and, ios, web |
+| C01 Erro temporário | agente | and, ios, web, agente | and, ios, web | — |
+| C02 Erro que não muda repetindo | agente | and, ios, web, agente | — | and, ios, web |
 | C03 A mesma ação duas vezes | — | and, ios, web | — | and, ios, web |
-| C04 Limite de passos atingido | agente | and, ios, web | and, ios, web | and, ios, web |
+| C04 Limite de passos atingido | agente | and, ios, web, agente | and, ios, web | and, ios, web |
 | C05 Proposta que não fecha | — | and, ios, web | and, ios, web | and, ios, web |
-| C06 Tentar de novo é um pedido novo | agente | and, ios, web | — | and, ios, web |
+| C06 Tentar de novo é um pedido novo | agente | and, ios, web, agente | — | and, ios, web |
 | C07 Sem repetição escondida | — | and, ios, web | — | — |
 

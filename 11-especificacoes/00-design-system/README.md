@@ -3,7 +3,7 @@ id: ESP-DS
 status: gerado
 deriva_de: [05-design/design-system/componentes]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-20
+atualizado: 2026-12-22
 ---
 
 # Specs de implementação — design system
@@ -64,4 +64,5 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | TabBar | [EI](TabBar/app-android.md) | [EI](TabBar/app-ios.md) | [EI](TabBar/web-app.md) |
 | TopBar | [EI](TopBar/app-android.md) | [EI](TopBar/app-ios.md) | [EI](TopBar/web-app.md) |
 | ViewCard | [AF](ViewCard/app-android.md) | [AF](ViewCard/app-ios.md) | [AF](ViewCard/web-app.md) |
+| Widget | [AF](Widget/app-android.md) | [AF](Widget/app-ios.md) | [AF](Widget/web-app.md) |
 | WorkoutCoach | [AF](WorkoutCoach/app-android.md) | [AF](WorkoutCoach/app-ios.md) | [AF](WorkoutCoach/web-app.md) |

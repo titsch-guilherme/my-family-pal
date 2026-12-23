@@ -425,6 +425,49 @@
    "como_chegar": "AdicionarAlimento, estado `liquido` do protótipo: Alimento líquido em mL"
   },
   {
+   "id": "adicionar-alimento-liquido-imperial",
+   "tela": "AdicionarAlimento",
+   "estado": "liquido",
+   "rfs": [
+    "RF-ALI-ALIMENTO-011"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-011:C02"
+   ],
+   "descricao": "Alimento líquido em fl oz, com o app em inglês sem escolha de unidades (sistema dos EUA, RN-IDF-MEMBRO-018)",
+   "plataformas": [
+    "web"
+   ],
+   "so_evidencia": [
+    "web"
+   ],
+   "web": {
+    "rota": "diary/add?meal=afternoon_snack",
+    "idioma": "en-US",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Search food or recipe",
+       "valor": "suco"
+      }
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": {
+       "texto": "Suco de laranja",
+       "exato": true
+      }
+     }
+    ],
+    "tamanhos": [
+     "compact"
+    ]
+   },
+   "como_chegar": "Aparelho em inglês, AdicionarAlimento com o suco: a medida e a quantidade em fl oz. O protótipo só desenha g e mL, então a captura é evidência, sem nota de aderência"
+  },
+  {
    "id": "adicionar-alimento-receita",
    "tela": "AdicionarAlimento",
    "estado": "receita",

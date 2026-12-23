@@ -3,7 +3,7 @@ id: HU-INI-PASSOS
 status: proposto
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-22
 ---
 
 # historias-de-usuario
@@ -111,3 +111,53 @@ Cenário: Dispensar vale só para quem dispensou
 | C01 Dispensar | — | and, ios, web | and, ios, web | and, ios, web |
 | C02 Dispensar vale só para quem dispensou | — | and, ios, web | and, ios, web | and, ios, web |
 
+
+### RF-INI-PASSOS-004 — Guia por módulo no Início
+
+**Como** administrador de uma família nova, **quero** ver, para cada módulo, os passos que deixam a área pronta e quanto falta em cada um, **para** sair do Início vazio e começar a usar a família inteira do app.
+
+- Origem: feedback INI-01 (`BL-INI-GUIA-01`) da primeira rodada de feedbacks; reaproveita o guia do cardápio (`RF-ALI-CARDAPIO-013`, componente `SetupGuide`, PR 394); pedido do responsável em 2026-12-20 ("guias igual o incorporado do PR 394"). Substitui a lista de `RF-INI-PASSOS-001` (decidido em 2026-12-20, INI-P-16).
+- Regras: `RN-INI-PASSOS-004`, `RN-INI-PASSOS-005`; `RN-INI-PASSOS-003` (dispensar).
+- Componentes: app-android, app-ios, web-app.
+
+**Critérios de aceite**
+
+```gherkin
+Cenário: Um guia por módulo na família nova
+  Dado que "Guilherme" acabou de criar a família
+  Quando ele abre o Início
+  Então ele vê o guia com as abas "Família", "Alimentação" e "Saúde"
+  E a aba "Família" mostra "Adicionar membros" (0 de 1) e "Falar com o assistente"
+
+Cenário: Guia de Alimentação
+  Quando "Guilherme" abre a aba "Alimentação" do guia
+  Então ele vê os passos "Meta de cada adulto", "Receitas por refeição", "Gerar o primeiro cardápio" e "Registrar a primeira refeição no diário", cada um com a sua contagem
+
+Cenário: Guia de Saúde
+  Quando "Guilherme" abre a aba "Saúde" do guia
+  Então ele vê os passos "Cadastrar o primeiro treino", "Montar o plano de treino", "Criar um objetivo" e "Registrar o primeiro progresso"
+
+Cenário: Cada passo leva à tela certa
+  Quando "Guilherme" toca em "Criar" no passo "Criar um objetivo"
+  Então o app abre a criação de objetivo em Saúde
+
+Cenário: Módulo pronto sai do guia
+  Dado que todos os passos de Alimentação foram feitos
+  Então a aba "Alimentação" sai do guia e o widget do módulo mostra os dados
+  E com todas as abas feitas, o guia some
+
+Cenário: Mesmo guia do cardápio
+  Dado que o guia do cardápio (RF-ALI-CARDAPIO-013) mostra café da manhã em 1 de 2, almoço e jantar em 2 de 3 e lanche em 1 de 2
+  Então o passo "Receitas por refeição" do Início mostra "4 de 7 receitas"
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Um guia por módulo na família nova | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
+| C02 Guia de Alimentação | and, ios, web | — | and, ios, web | — |
+| C03 Guia de Saúde | and, ios, web | — | and, ios, web | — |
+| C04 Cada passo leva à tela certa | — | — | — | and, ios, web |
+| C05 Módulo pronto sai do guia | and, ios, web | — | and, ios, web | — |
+| C06 Mesmo guia do cardápio | and, ios, web | — | — | — |

@@ -109,7 +109,7 @@ public enum WorkoutRules {
     /// Descanso de um superset: a soma dos descansos do grupo (RN-SAU-TREINO-013).
     public static func supersetRest(_ group: [WorkoutItem]) -> Int { group.map(\.restSeconds).reduce(0, +) }
 
-    /// Novo exercício no treino: 3 séries e descanso padrão (RF-SAU-EXERCICIO-001 C05, RF-SAU-TREINO-015 C01).
+    /// Novo exercício no treino: 3 séries de 12 repetições (ou 60 s) e descanso padrão (RN-SAU-TREINO-015, DEC-645).
     public static func newItem(id: String, exercise: Exercise, sets: Int = defaultNewSets) -> WorkoutItem {
         let target = exercise.logType.hasDuration ? SetTarget(durationSeconds: 60) : SetTarget(reps: 12)
         return WorkoutItem(id: id, exercise: exercise, sets: Array(repeating: target, count: sets))
@@ -144,6 +144,15 @@ public enum WorkoutRules {
         guard let from = index(itemId), let to = index(targetId), from != to else { return items }
         let b = blocks.remove(at: from)
         blocks.insert(b, at: from < to ? to - 1 : to)
+        return flatten(blocks)
+    }
+
+    /// Arrastar pela alça (RF-SAU-TREINO-012 C01, C03): o bloco da posição `from` (o exercício ou o superset inteiro) vai
+    /// para a posição `to` da lista de blocos, como no Android.
+    public static func moveBlock(_ items: [WorkoutItem], from: Int, to: Int) -> [WorkoutItem] {
+        var blocks = blocks(items)
+        guard blocks.indices.contains(from), blocks.indices.contains(to), from != to else { return items }
+        blocks.insert(blocks.remove(at: from), at: to)
         return flatten(blocks)
     }
 

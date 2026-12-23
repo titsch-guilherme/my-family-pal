@@ -17,9 +17,9 @@ class HomeShortcutsTest {
     @Test
     fun `RF-INI-ATALHO-002 C01 escolher atalhos - secoes e destinos com os ids do servico`() {
         val ids = HomeShortcuts.options(ordered).map { it.id }
-        assertEquals(listOf("nutrition/menu", "nutrition/diary", "nutrition/recipes", "nutrition/foods", "health/workouts", "health/goals", "health/measurements", "assistant", "family"), ids)
+        assertEquals(listOf("nutrition/diary", "nutrition/menu", "nutrition/recipes", "nutrition/foods", "health/workouts", "health/goals", "health/measurements", "assistant", "family"), ids)
         val chosen = HomeShortcuts.resolve(listOf("nutrition/recipes", "health/measurements"), ordered)
-        assertEquals(listOf(MfpRoute.Recipes, MfpRoute.Measurements), chosen.map { it.route })
+        assertEquals(listOf(MfpRoute.Recipes(), MfpRoute.Measurements), chosen.map { it.route })
     }
 
     @Test

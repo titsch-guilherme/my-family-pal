@@ -9,6 +9,8 @@ import com.myfamilypal.feature.menu.domain.Member
 import com.myfamilypal.feature.menu.domain.MemberRestrictions
 import com.myfamilypal.feature.menu.domain.MenuContext
 import com.myfamilypal.feature.menu.domain.MenuGateway
+import com.myfamilypal.feature.menu.domain.MenuGuide
+import com.myfamilypal.feature.menu.domain.MenuGuideStep
 import com.myfamilypal.feature.menu.domain.MenuMeal
 import com.myfamilypal.feature.menu.domain.MenuRules
 import com.myfamilypal.feature.menu.domain.MenuServing
@@ -26,7 +28,8 @@ import java.time.temporal.ChronoUnit
 // December, the past weeks and an empty next week. Generating plans the week from the family's recipes, as a draft,
 // with the coverage warnings of the prototype's `avisos` state; the commands follow the service's rules (DEC-104).
 
-enum class FakeMenuPersona { Adult, Dependent, EmptyFamily }
+/** `FirstMenu`: the family that never planned a menu, with the guide's example (prototype Cardapio, `guia`). */
+enum class FakeMenuPersona { Adult, Dependent, EmptyFamily, FirstMenu }
 
 val FAKE_MENU_TODAY: LocalDate = LocalDate.of(2026, 12, 12)
 private const val FAMILY = "familia-exemplo"
@@ -137,9 +140,24 @@ private fun planWeek(recipes: List<FakeMenuRecipe>, days: List<LocalDate>, lateS
     return meals to warnings.toList()
 }
 
+// The guide's example (prototype Cardapio, `guia`): Guilherme has a target and Marina not; 1 breakfast recipe, 3 for
+// lunch and dinner and none for a snack.
+val FAKE_FIRST_MENU_RECIPES = setOf("receita-pao-com-ovos-mexidos", "receita-frango-ao-curry-com-arroz", "receita-arroz-com-frango-grelhado", "receita-salada-de-grao-de-bico")
+
 class FakeMenuState(val persona: FakeMenuPersona = FakeMenuPersona.Adult) {
-    var recipes: List<FakeMenuRecipe> = if (persona == FakeMenuPersona.EmptyFamily) emptyList() else FAKE_MENU_RECIPES
-    var menus: Map<LocalDate, WeeklyMenu> = if (persona == FakeMenuPersona.EmptyFamily) {
+    var recipes: List<FakeMenuRecipe> = when (persona) {
+        FakeMenuPersona.EmptyFamily -> emptyList()
+        FakeMenuPersona.FirstMenu -> FAKE_MENU_RECIPES.filter { it.recipeId in FAKE_FIRST_MENU_RECIPES }
+        else -> FAKE_MENU_RECIPES
+    }
+
+    /** Adults with a macro target (the guide's first step). */
+    var withTargets: Set<String> = if (persona == FakeMenuPersona.FirstMenu) setOf("guilherme") else setOf("guilherme", "marina")
+
+    /** Members who dismissed the guide; the empty family's screens are the week without a menu (`vazio`). */
+    var guideDismissed: Set<String> = if (persona == FakeMenuPersona.EmptyFamily) setOf("guilherme") else emptySet()
+
+    var menus: Map<LocalDate, WeeklyMenu> = if (persona == FakeMenuPersona.EmptyFamily || persona == FakeMenuPersona.FirstMenu) {
         emptyMap()
     } else {
         listOf(
@@ -275,4 +293,27 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
     }
 
     override suspend fun getRestrictions(familyId: String, memberId: String) = call<MemberRestrictions?> { FAKE_MENU_RESTRICTIONS[memberId] }
+
+    /** RN-ALI-CARDAPIO-014, as the service reads it (servico-alimentacao, menu-queries.ts). */
+    override suspend fun getSetupGuide(familyId: String) = call {
+        val me = if (state.persona == FakeMenuPersona.Dependent) "lia" else "guilherme"
+        val adults = FAKE_MENU_MEMBERS.filterNot { it.dependent }.map { it.memberId }
+        val withTargets = adults.count { it in state.withTargets }
+        fun recipeStep(kind: MenuGuideStep.Kind, meals: Set<Meal>, required: Int): MenuGuideStep {
+            val count = state.recipes.count { r -> r.meals.any { it in meals } }
+            return MenuGuideStep(kind, count >= required, count, required)
+        }
+        val steps = listOf(
+            MenuGuideStep(MenuGuideStep.Kind.Targets, withTargets == adults.size, withTargets, adults.size, adults.firstOrNull { it !in state.withTargets }),
+            recipeStep(MenuGuideStep.Kind.Breakfast, setOf(Meal.Breakfast), 2),
+            recipeStep(MenuGuideStep.Kind.LunchDinner, setOf(Meal.Lunch, Meal.Dinner), 3),
+            recipeStep(MenuGuideStep.Kind.Snack, setOf(Meal.AfternoonSnack, Meal.LateSnack), 2),
+        )
+        MenuGuide(me != "lia" && state.menus.isEmpty() && me !in state.guideDismissed, steps)
+    }
+
+    override suspend fun dismissSetupGuide(familyId: String) = call {
+        adult()
+        state.guideDismissed = state.guideDismissed + "guilherme"
+    }
 }

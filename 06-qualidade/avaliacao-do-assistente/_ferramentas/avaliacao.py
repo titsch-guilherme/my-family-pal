@@ -139,6 +139,49 @@ def cobertos_por_avaliacao() -> dict[str, set[str]]:
     return out
 
 
+def roteiro() -> list[dict]:
+    """Itens do roteiro com modelo real em dev (suíte C do ADR-0085)."""
+    return (ler_json(f"{PASTA}/roteiro-e2e.json", {}) or {}).get("itens", [])
+
+
+def citados_na_tabela() -> dict[str, set[str]]:
+    """`RF-…:C01` → {ROT-IA-NN} escritos na linha do caso, na tabela **Casos de teste**."""
+    out: dict[str, set[str]] = {}
+    for p in sorted(glob.glob(os.path.join(R, MODULO, "capacidades", "*", "historias-de-usuario", "README.md"))):
+        partes = re.split(r"^### (RF-[A-Z]+-[A-Z]+-\d{3})\b.*$", ler(os.path.relpath(p, R)), flags=re.M)
+        for i in range(1, len(partes), 2):
+            for m in re.finditer(r"^\| (C\d{2}) .*$", partes[i + 1], re.M):
+                if ids := set(re.findall(r"ROT-IA-\d{2}", m.group(0))):
+                    out[f"{partes[i]}:{m.group(1)}"] = ids
+    return out
+
+
+def verificar_roteiro(itens: list[dict], citados: dict[str, set[str]], req: dict[str, dict]) -> list[str]:
+    """O roteiro e as tabelas de casos dizem a mesma coisa, nos dois sentidos."""
+    erros, esperados = [], {}
+    if not itens:
+        return [f"{PASTA}/roteiro-e2e.json: nenhum item"]
+    for k, it in enumerate(itens, 1):
+        onde = f"roteiro-e2e.json::{it.get('id', '?')}"
+        if it.get("id") != f"ROT-IA-{k:02d}":
+            erros.append(f"{onde}: id fora da ordem (esperado ROT-IA-{k:02d})")
+        for campo in ("titulo", "pedido", "preparo", "garantias", "expectativas", "rf"):
+            if not it.get(campo):
+                erros.append(f"{onde}: falta `{campo}`")
+        for ref in it.get("rf", []):
+            rid, _, cn = ref.partition(":")
+            if rid not in req or not re.fullmatch(r"C\d{2}", cn) or not 1 <= int(cn[1:]) <= len(req[rid]["cenarios"]):
+                erros.append(f"{onde}: {ref} não é um cenário do módulo 04")
+            esperados.setdefault(ref, set()).add(it.get("id"))
+    for ref in sorted(set(esperados) | set(citados)):
+        falta, sobra = esperados.get(ref, set()) - citados.get(ref, set()), citados.get(ref, set()) - esperados.get(ref, set())
+        if falta:
+            erros.append(f"{ref}: a tabela de casos não cita {', '.join(sorted(falta))}")
+        if sobra:
+            erros.append(f"{ref}: a tabela de casos cita {', '.join(sorted(sobra))}, que não exercita o caso no roteiro")
+    return erros
+
+
 LINHA = "- Comportamento do modelo, observado em uso: "
 
 
@@ -193,7 +236,7 @@ def verificar() -> list[str]:
     for rel, txt in historias_marcadas().items():
         if txt != ler(rel):
             erros.append(f"{rel}: a linha \"Comportamento do modelo, observado em uso\" não bate com os sinais (rode `avaliacao.py marcar`)")
-    return erros
+    return erros + verificar_roteiro(roteiro(), citados_na_tabela(), req)
 
 
 # ------------------------------------------------------------------ comandos

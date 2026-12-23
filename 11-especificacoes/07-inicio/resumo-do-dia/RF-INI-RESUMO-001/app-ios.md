@@ -7,8 +7,8 @@ rf: RF-INI-RESUMO-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-ios]
-base: 62b66d7df6c133f4
-atualizado: 2026-12-17
+base: c9950c49ac2292b2
+atualizado: 2026-12-22
 ---
 
 # RF-INI-RESUMO-001 · app-ios — Saudação com o nome e a data
@@ -26,8 +26,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-11-r04 (2026-12-11) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
-| Telas em `3-aprovado` | ✅ | Inicio |
-| Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
+| Telas em `3-aprovado` | ✅ | Inicio, InicioPainel |
+| Componentes do design system em `3-aprovado` | ✅ | 16 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: INI-P-06 |
 
@@ -53,6 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [Inicio](../../../../05-design/telas/3-aprovado/inicio/Inicio/README.md) | `inicio`, `avisoDispensado`, `nadaPendente`, `familiaNova`, `passoFeito`, `lancheDaNoite`, `comAtalhos`, `erroTreino`, `semConexao`, `acaoSemConexao`, `carregando` | compact, medium, expanded, large | [Inicio.dc.html](../../../../05-design/telas/3-aprovado/inicio/Inicio/Inicio.dc.html) | 3-aprovado |
+| [InicioPainel](../../../../05-design/telas/3-aprovado/inicio/InicioPainel/README.md) | `vazio`, `guiaAlimentacao`, `guiaSaude`, `andamento`, `acimaDaMeta`, `treinoEmAndamento`, `feito`, `sequenciaZerada`, `erroSaude`, `semConexao`, `carregando` | compact, medium, expanded, large | [InicioPainel.dc.html](../../../../05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -62,6 +63,10 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Inicio | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
 | Inicio | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
 | Inicio | large | rail expandido (gaveta) | 1 | 2 colunas | — | o próprio |
+| InicioPainel | compact | TabBar (inferior) | 1 | 2 colunas | — | o próprio |
+| InicioPainel | medium | NavigationRail (2 estado(s) diferem) | 1 | 4 colunas | — | o próprio |
+| InicioPainel | expanded | NavigationRail (2 estado(s) diferem) | 1 | 3 colunas | — | o próprio |
+| InicioPainel | large | rail expandido (gaveta) | 1 | 3 colunas | — | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -73,12 +78,16 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
 | Card | [Card/app-ios.md](../../../00-design-system/Card/app-ios.md) | 3-aprovado |
 | Composer | [Composer/app-ios.md](../../../00-design-system/Composer/app-ios.md) | 3-aprovado |
+| EnergySummaryCompact | [EnergySummaryCompact/app-ios.md](../../../00-design-system/EnergySummaryCompact/app-ios.md) | 3-aprovado |
 | IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
 | ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
 | NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/app-ios.md](../../../00-design-system/SegmentedControl/app-ios.md) | 3-aprovado |
+| SetupGuide | [SetupGuide/app-ios.md](../../../00-design-system/SetupGuide/app-ios.md) | 3-aprovado |
 | Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
 | TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
 | TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+| Widget | [Widget/app-ios.md](../../../00-design-system/Widget/app-ios.md) | 3-aprovado |
 
 **Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
 
@@ -96,6 +105,33 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Inicio | `mfp-snackbar` | — | `MfpSnackbar` | falta |
 | Inicio | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
 | Inicio | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+| InicioPainel | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-3` | `MfpAvatar` | ✓ |
+| InicioPainel | `mfp-badge` | `warning` | `MfpBadge` | ✓ |
+| InicioPainel | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
+| InicioPainel | `mfp-button` | `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
+| InicioPainel | `mfp-card` | `brand` | `MfpCard` | ✓ |
+| InicioPainel | `mfp-composer` | `entry` | `MfpComposer` | falta |
+| InicioPainel | `mfp-energy-summary-compact` | — | `MfpEnergySummaryCompact` | ✓ |
+| InicioPainel | `mfp-icon-button` | `filled` | `MfpIconButton` | ✓ |
+| InicioPainel | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| InicioPainel | `mfp-progress` | — | `MfpProgressBar` | ✓ |
+| InicioPainel | `mfp-progress-label` | — | `MfpProgressLabel` | falta |
+| InicioPainel | `mfp-segmented` | — | `MfpSegmented` | falta |
+| InicioPainel | `mfp-setup-guide` | — | `MfpSetupGuide` | ✓ |
+| InicioPainel | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| InicioPainel | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| InicioPainel | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+| InicioPainel | `mfp-widget` | `alimentacao`, `circle`, `done`, `empty`, `off`, `rect`, `saude`, `square`, `streak` | `MfpWidget` | falta |
+| InicioPainel | `mfp-widget-area` | — | `MfpWidgetArea` | falta |
+| InicioPainel | `mfp-widget-celebrate` | — | `MfpWidgetCelebrate` | falta |
+| InicioPainel | `mfp-widget-grid` | — | `MfpWidgetGrid` | falta |
+| InicioPainel | `mfp-widget-list` | — | `MfpWidgetList` | falta |
+| InicioPainel | `mfp-widget-meal` | `next`, `past` | `MfpWidgetMeal` | falta |
+| InicioPainel | `mfp-widget-meals` | — | `MfpWidgetMeals` | falta |
+| InicioPainel | `mfp-widget-member` | — | `MfpWidgetMember` | falta |
+| InicioPainel | `mfp-widget-members` | — | `MfpWidgetMembers` | falta |
+| InicioPainel | `mfp-widget-plan` | — | `MfpWidgetPlan` | falta |
+| InicioPainel | `mfp-widget-week` | — | `MfpWidgetWeek` | falta |
 
 Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
 
@@ -110,11 +146,17 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - Inicio: `.ini-skeleton--stack`: height 168px
 - Inicio: `.ini-skeleton--row`: height 76px
 - Inicio: `.ini-skeleton--entry`: height 52px
+- InicioPainel: `.pnl-composer`: padding-inline 0
+- InicioPainel: `.pnl-skel`: border-radius 28px
+- InicioPainel: `.pnl-skel--rect`: height 168px
+- InicioPainel: `.pnl-skel--energy`: height 72px
+- InicioPainel: `.pnl-energy`: border-radius 28px
 
 **Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/roteiro-de-captura.json`):
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `painel-andamento` | InicioPainel `andamento` | compact | — |
 | `inicio` | Inicio `inicio` | compact | — |
 | `inicio-nada-pendente` | Inicio `nadaPendente` | compact | — |
 | `inicio-familia-nova` | Inicio `familiaNova` | compact | — |
@@ -185,20 +227,25 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Madrugada ainda é noite` | `987ff06f8efd6d93` |
 | Cenário | `Vale o horário de onde o membro está` | `7146cf8ce86dc7ea` |
 | RN | `RN-INI-RESUMO-001` | `636430a29788a3d5` |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `90ef468514bccf94` |
-| Tela | `inicio/Inicio` | `86b205edbcf5097f` |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `c674cea51bdbff49` |
+| Tela | `inicio/Inicio` | `73ea735fbe5dbe7b` |
+| Tela | `inicio/InicioPainel` | `8e4e20738f0c5071` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `Composer` | `87b07821f778a31d` |
+| Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `SetupGuide` | `90d8ae17502a4a3c` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
+| Componente | `Widget` | `322dbe14ab5ce256` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -215,3 +262,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `Card` (novo); Componente `Composer` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (d9f9324f→22df786f); Tela `inicio/Inicio` (novo) |
 | 2026-12-14 | base alterada | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (22df786f→90ef4685) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
+| 2026-12-22 | base alterada | Componente `Card` (b0220584→45548f54); Componente `EnergySummaryCompact` (novo); Componente `SegmentedControl` (novo); Componente `SetupGuide` (novo); Componente `Widget` (novo); Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` (90ef4685→c674cea5); Tela `inicio/InicioPainel` (novo) |
+| 2026-12-22 | base alterada | Tela `inicio/Inicio` (86b205ed→73ea735f) |
+| 2026-12-22 | base alterada | Tela `inicio/InicioPainel` (90dcdd98→8e4e2073) |

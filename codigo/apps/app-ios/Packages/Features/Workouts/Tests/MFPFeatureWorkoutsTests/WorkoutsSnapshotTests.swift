@@ -101,6 +101,16 @@ import UIKit
         try await gravarPlano("treinos-plano-acoes", m)
     }
 
+    @Test("[RF-SAU-TREINO-012] treinos-plano-arrastar")
+    func planoArrastar() async throws {
+        let w = await World()
+        let m = await plano(w, tab: .day(2))
+        // Como no protótipo: a Mesa flexora (4º bloco do Pernas 1) solta da lista sobre o lugar do Leg press 45° (2º).
+        let order = DragOrder()
+        order.pose(3, over: 1)
+        try await Captura.gravar("treinos-plano-arrastar", moldura: .destino) { TrainingView(model: m, sectionNav: secoes(), dragOrder: order) }
+    }
+
     @Test("[RF-SAU-TREINO-011][RF-SAU-TREINO-015] treinos-plano-series")
     func planoSeries() async throws {
         let w = await World()
@@ -238,6 +248,22 @@ import UIKit
         try await gravarBiblioteca("biblioteca-exercicios-lista", m, t)
     }
 
+    @Test("[RF-SAU-EXERCICIO-001] C03 biblioteca-exercicios-ingles")
+    func bibliotecaIngles() async throws {
+        // O aparelho em inglês (C03): a mesma busca, "row", com os nomes e os textos em en-US.
+        T.portuguese = false
+        defer { T.portuguese = true }
+        let w = await World()
+        let training = await plano(w, tab: .day(2))
+        training.flow.language = .enUS
+        let m = LibraryModel(purpose: .addToDay(position: 2), useCases: w.uc, flow: training.flow)
+        m.query = "row"
+        await m.refresh()
+        m.toggle("one-arm-dumbbell-row"); m.toggle("barbell-bent-over-row")
+        await m.refresh()
+        try await gravarBiblioteca("biblioteca-exercicios-ingles", m, training)
+    }
+
     @Test("[RF-SAU-EXERCICIO-001] biblioteca-exercicios-filtro")
     func bibliotecaFiltro() async throws {
         let w = await World()
@@ -247,24 +273,6 @@ import UIKit
             await m.toggle(equipment: .dumbbellPair)
         }
         try await gravarBiblioteca("biblioteca-exercicios-filtro", m, t)
-    }
-
-    @Test("[RF-SAU-EXERCICIO-001] C03 biblioteca-exercicios-ingles")
-    func bibliotecaIngles() async throws {
-        T.portuguese = false
-        defer { T.portuguese = true }
-        let w = await World()
-        let training = await plano(w, tab: .day(2))
-        training.flow.language = .enUS
-        // Como o estado "ingles" do protótipo: a lista do Dia 3 com a busca "row" e as duas remadas escolhidas.
-        let m = LibraryModel(purpose: .addToDay(position: 2), useCases: w.uc, flow: training.flow)
-        m.query = "row"
-        await m.refresh()
-        m.toggle("one-arm-dumbbell-row"); m.toggle("barbell-bent-over-row")
-        await m.refresh()
-        try await Captura.gravar("biblioteca-exercicios-ingles", tamanhos: [.compact]) {
-            LibraryView(model: m, training: training, onBack: {}, onOpen: { _ in }, onDone: {})
-        }
     }
 
     @Test("[RF-SAU-TREINO-014] biblioteca-exercicios-trocar")

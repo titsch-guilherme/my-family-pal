@@ -15,6 +15,7 @@ import { FoodBar, Loading } from '../FoodBar.tsx';
 import { num, percent, shortDate } from '../format.ts';
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
+import { shownWeight, useFoodUnits, weightUnitLabel } from '../food-units.ts';
 import { RestoreIcon, TargetIcon } from '../icons.tsx';
 import { kcal } from './diary-format.ts';
 import { MemberChips } from './MemberChips.tsx';
@@ -57,6 +58,7 @@ function useTargetsScreen(history = false) {
 const KEPT_STALE = new Set<string>();
 
 export function TargetsPage() {
+  useFoodUnits();
   const { params, query, banner, q } = useTargetsScreen(true);
   const gateway = useFoodsGateway();
   const snackbar = useSnackbar();
@@ -171,7 +173,7 @@ export function TargetsPage() {
             </>
           }
         >
-          {t.targets.staleBanner(last ? shortDate(last.changedAt) : '', num(query.data.suggestionWeightKg ?? 0, 1), num(query.data.currentWeightKg ?? 0, 1))}
+          {t.targets.staleBanner(last ? shortDate(last.changedAt) : '', num(shownWeight(query.data.suggestionWeightKg ?? 0), 1), num(shownWeight(query.data.currentWeightKg ?? 0), 1), weightUnitLabel())}
         </Banner>
       ) : null}
       {/* Prototype MetaNutricional `ver`: the target on the left and, from expanded, who sees it and the actions on the
@@ -187,7 +189,7 @@ export function TargetsPage() {
           ) : null}
           <TargetsSplit targets={targets} />
           {targets.origin === 'suggested' && last && query.data.weightGoalTargetKg != null ? (
-            <p className="mfp-nutri-note">{t.targets.definedByPercentSuggested(shortDate(last.changedAt), t.goals.defaultNameReach(`${num(query.data.weightGoalTargetKg, 1)} kg`))}</p>
+            <p className="mfp-nutri-note">{t.targets.definedByPercentSuggested(shortDate(last.changedAt), t.goals.defaultNameReach(`${num(shownWeight(query.data.weightGoalTargetKg), 1)} ${weightUnitLabel()}`))}</p>
           ) : params.self && last ? <p className="mfp-nutri-note">{t.targets.lastChange(shortDate(last.changedAt), last.changedBy === params.context.memberId ? t.diary.youLower : (params.context.memberNames[last.changedBy] ?? last.changedBy))}</p> : null}
         </section>
         {params.self ? (

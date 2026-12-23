@@ -4,7 +4,7 @@ status: gerado
 rf: RF-INI-RESUMO-001
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-17
+atualizado: 2026-12-22
 ---
 
 # RF-INI-RESUMO-001 — Saudação com o nome e a data
@@ -32,4 +32,4 @@ Requisito: [RF-INI-RESUMO-001](../../../../01-requisitos-funcionais/07-inicio/ca
 
 ## Design
 
-[Inicio](../../../../05-design/telas/3-aprovado/inicio/Inicio/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Composer, IconButton, ListItem, NavigationRail, Snackbar, TabBar, TopBar
+[Inicio](../../../../05-design/telas/3-aprovado/inicio/Inicio/README.md), [InicioPainel](../../../../05-design/telas/3-aprovado/inicio/InicioPainel/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Composer, EnergySummaryCompact, IconButton, ListItem, NavigationRail, SegmentedControl, SetupGuide, Snackbar, TabBar, TopBar, Widget

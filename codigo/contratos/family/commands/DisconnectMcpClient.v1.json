@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/DisconnectMcpClient.v1.json",
+  "title": "DisconnectMcpClient",
+  "description": "Desconecta um cliente de IA da pessoa. A liberação e o aceite continuam (RN-IA-MCP-009).",
+  "x-contract": {
+    "id": "CMD-DisconnectMcpClient",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/DisconnectMcpClient",
+    "authorization": "self",
+    "events": [
+      "EVT-McpClientDisconnected"
+    ],
+    "requirements": [
+      "RF-IA-MCP-007"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "connectionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "connectionId"
+  ]
+}

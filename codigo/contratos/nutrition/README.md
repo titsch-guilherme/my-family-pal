@@ -1,9 +1,9 @@
 ---
 id: CODIGO-CONTRATOS-NUTRITION
 status: proposto
-deriva_de: [03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md, ADR-0018, ADR-0046, ADR-0047]
+deriva_de: [03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md, ADR-0018, ADR-0046, ADR-0047, ADR-0078]
 afeta: [servico-alimentacao, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-22
 ---
 
 # contratos/nutrition
@@ -12,6 +12,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 
 - **Commands** (`commands/<Nome>.v1.json`): corpo do `POST`, `additionalProperties: false`; `x-contract` (rota, autorização, eventos, requisitos), `x-assistant` (`exposed`, `tool`, `confirmation`, `description`) e, quando o command devolve dados, `x-result`.
 - **Queries** (`queries/<Nome>.v1.json`): `params` (query string) e `result`.
+- **Ler a própria escrita** (ADR-0078, DEC-900): `read-scopes.json` diz os tipos de documento que cada query lê; toda query aceita `versions` e a de um item aceita `minVersion`.
 - **Eventos** (`events/<Nome>.v1.json`): campo `data` do envelope CloudEvents 1.0 (`type` = `mfp.nutrition.<Nome>.v1`), **sem** valores nutricionais, nomes de alimentos, metas nem restrições (dado de saúde, `RNF-PRIV-004`).
 - Unidades: valores por 100 g (sólido) ou 100 mL (líquido); quantidades na medida escolhida, convertidas pelo serviço (ADR-0047).
 - Validação: os 50 schemas passam no `check_schema` do draft 2020-12 (jsonschema, Python); compilar no Ajv 2020 do `@mfp/service-kit` quando o serviço for criado.
@@ -44,6 +45,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 | [`CMD-SetDietaryRestrictions`](commands/SetDietaryRestrictions.v1.json) | Define a dieta e as alergias e intolerâncias do membro (substitui o conjunto). | set_dietary_restrictions | RF-ALI-RESTRICAO-001, RF-ALI-RESTRICAO-002, RF-ALI-RESTRICAO-003 |
 | [`QRY-GetWeeklyMenu`](queries/GetWeeklyMenu.v1.json) | Cardápio da semana (ou de um dia) com estado, refeições, porções por membro e cobertura das metas. | get_weekly_menu | RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-003, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-011, RF-ALI-MACRO-007 |
 | [`QRY-GetMenuSetupGuide`](queries/GetMenuSetupGuide.v1.json) | Guia de primeiro uso do cardápio: se aparece para o membro e o progresso de cada passo, lido dos dados da família. | não exposto | RF-ALI-CARDAPIO-013 |
+| [`QRY-GetHomeNutritionSummary`](queries/GetHomeNutritionSummary.v1.json) | Alimentação do Início: consumo de hoje, refeições do cardápio e registradas por dia do período, de cada membro que o usuário pode ver, e os passos do guia. Aprovada na rodada r11 do módulo 07 (INI-P-20); sem implementação ainda. | não exposto | RF-INI-PAINEL-002, RF-INI-PAINEL-007, RF-INI-PAINEL-008, RF-INI-PAINEL-010, RF-INI-PAINEL-011, RF-INI-PAINEL-012, RF-INI-PASSOS-004 |
 | [`QRY-SearchRecipes`](queries/SearchRecipes.v1.json) | Receitas da família por nome e refeição. | search_recipes | RF-ALI-RECEITA-001 |
 | [`QRY-GetRecipe`](queries/GetRecipe.v1.json) | Receita com ingredientes nas medidas do alimento, valores por ingrediente e por porção, nutrientes por porção. | get_recipe | RF-ALI-RECEITA-002, RF-ALI-RECEITA-006, RF-ALI-RECEITA-009 |
 | [`QRY-SearchFoods`](queries/SearchFoods.v1.json) | Busca nos catálogos base e da família por nome ou marca, com filtro de categoria; mostra o selo de verificado. | search_foods | RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-015 |

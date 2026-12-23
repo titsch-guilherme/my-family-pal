@@ -3,7 +3,7 @@ id: REV-ALI
 status: ativo
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/02-alimentacao, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-19
+atualizado: 2026-12-22
 ---
 
 # Revisões — 02-alimentacao (`02-alimentacao`)
@@ -16,16 +16,16 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-19T23:27:12. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:50:39. Não edite à mão._
 
-## Prontidão atual (2026-12-19)
+## Prontidão atual (2026-12-22)
 
-**71 de 77 RFs prontos para desenvolvimento (92.2%)**; 7 artefatos bloqueando.
+**73 de 79 RFs prontos para desenvolvimento (92.4%)**; 7 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 77 | 77 | 0 |
-| Pergunta em aberto | 37 | 36 | 0 |
+| Requisito | 79 | 79 | 0 |
+| Pergunta em aberto | 41 | 40 | 0 |
 | ADR | 15 | 14 | 0 |
 | Componente | 30 | 30 | 0 |
 | Tela | 7 | 7 | 0 |
@@ -45,6 +45,7 @@ Principais bloqueios:
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-22 | 73 / 79 | 92.4% | 7 | [2026-12-22-auditoria.html](auditorias/2026-12-22-auditoria.html) |
 | 2026-12-19 | 71 / 77 | 92.2% | 7 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
 | 2026-12-18 | 71 / 71 | 100.0% | 0 | [2026-12-18-auditoria.html](auditorias/2026-12-18-auditoria.html) |
 | 2026-12-14 | 71 / 71 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |
@@ -54,6 +55,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-22-r20](revisoes/2026-12-22-r20/) | 2026-12-22 | 2026-12-22 | Guilherme | 13 | 0 | 0 |
 | [2026-12-19-r19](revisoes/2026-12-19-r19/) | 2026-12-19 | 2026-12-19 | Guilherme | 22 | 0 | 0 |
 | [2026-12-19-r19](revisoes/2026-12-19-r19/) | 2026-12-19 | 2026-12-19 | Guilherme | 22 | 0 | 0 |
 | [2026-12-17-r16](revisoes/2026-12-17-r16/) | 2026-12-17 | 2026-12-17 | Guilherme | 5 | 0 | 0 |

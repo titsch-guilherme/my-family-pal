@@ -7,8 +7,8 @@ rf: RF-ALI-CARDAPIO-009
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: b9efbd4435f6d1d5
-atualizado: 2026-12-14
+base: 5941107f23ebda3d
+atualizado: 2026-12-22
 ---
 
 # RF-ALI-CARDAPIO-009 · servico-alimentacao — Avisos quando não é possível atender as metas
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r19 (2026-12-19) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -49,8 +49,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-CARDAPIO-006` | O cardápio usa **apenas receitas elegíveis do catálogo da família** (`RN-ALI-RECEITA-007`). Uma receita aparece no máximo 2 vezes por semana, salvo falta de receitas. |
+| `RN-ALI-CARDAPIO-006` | O cardápio usa **apenas receitas elegíveis do catálogo da família** (`RN-ALI-RECEITA-007`) e os **alimentos com refeições marcadas pela família** (`RN-ALI-ALIMENTO-021`), cada um só nas refeições marcadas. Uma receita ou um alimento aparece no máximo 2 vezes por semana, salvo falta de opções. |
 | `RN-ALI-CARDAPIO-007` | **Melhor esforço:** o app busca a melhor cobertura possível. Se não alcança a faixa, o cardápio é gerado mesmo assim, com aviso por dia e membro. Nunca cria receitas nem inclui alimento fora do catálogo da família. Sem receitas elegíveis para um tipo de refeição, essa refeição fica vazia com aviso. Sem metas, usa porção padrão. |
+| `RN-ALI-CARDAPIO-015` | **Avisos dispensáveis e empilhados:** os avisos de atenção do cardápio (metas não atendidas, ninguém com meta, refeição vazia, poucas receitas para variar e poucas receitas compatíveis com as restrições, `RN-ALI-CARDAPIO-007` e `RN-ALI-RESTRICAO-004`) podem ser **dispensados** por qualquer membro que os vê. A dispensa vale **só para quem dispensou**, em todos os aparelhos dele, e para aquele aviso daquele cardápio. O aviso dispensado **volta** quando o cardápio da semana muda (gerar de novo, ajustar uma refeição, replicar uma refeição ou aprovar) e o aviso continua valendo. Com **dois ou mais avisos**, a tela mostra um só, recolhido, com "Mais N avisos"; tocar abre a lista, e "Mostrar menos" recolhe; a tela abre sempre recolhida. Ordem: ninguém com meta, refeição vazia, meta não atendida (por dia e membro), poucas receitas compatíveis com as restrições, poucas receitas para variar. O aviso de informação "Rascunho" fica fora da pilha e não se dispensa. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/regras-de-negocio/README.md).
 
@@ -66,6 +67,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C01 Cobertura baixa | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-009.test.ts` |
 | C02 Ninguém tem meta | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-009.test.ts` |
 | C03 Poucas receitas | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-009.test.ts` |
+| C04 Vários avisos viram um | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-009.test.ts` |
+| C05 Dispensar um aviso | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-009.test.ts` |
+| C06 O aviso dispensado volta quando o cardápio muda | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-009.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-CARDAPIO-009] <título do cenário>`, para `grep -r RF-ALI-CARDAPIO-009 codigo/` achar todos.
 
@@ -81,12 +85,16 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-ALI-CARDAPIO-009` | `1cccc628773ee593` |
+| RF | `RF-ALI-CARDAPIO-009` | `93019fbe38756008` |
 | Cenário | `Cobertura baixa` | `78aa8060b80814f3` |
+| Cenário | `Dispensar um aviso` | `7031a5e6dd90fe4d` |
 | Cenário | `Ninguém tem meta` | `6bf3d85df0961b72` |
+| Cenário | `O aviso dispensado volta quando o cardápio muda` | `4a80cb3713616ffa` |
 | Cenário | `Poucas receitas` | `7df24c88f31e5aff` |
-| RN | `RN-ALI-CARDAPIO-006` | `d6389a6006fc0a1b` |
+| Cenário | `Vários avisos viram um` | `79a140c403ec9115` |
+| RN | `RN-ALI-CARDAPIO-006` | `fc5c4e68ab7c5f37` |
 | RN | `RN-ALI-CARDAPIO-007` | `1151cfc2273bfcf4` |
+| RN | `RN-ALI-CARDAPIO-015` | `89907886666a49be` |
 | Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3b1200bd9756da4f` |
 <!-- gerado:fim -->
 
@@ -103,3 +111,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ba89d172→3b1200bd) |
+| 2026-12-22 | base alterada | Cenário `Dispensar um aviso` (novo); Cenário `O aviso dispensado volta quando o cardápio muda` (novo); Cenário `Vários avisos viram um` (novo); RF `RF-ALI-CARDAPIO-009` (1cccc628→93019fbe); RN `RN-ALI-CARDAPIO-006` (d6389a60→fc5c4e68); RN `RN-ALI-CARDAPIO-015` (novo) |

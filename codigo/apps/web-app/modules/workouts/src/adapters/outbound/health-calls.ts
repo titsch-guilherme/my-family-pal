@@ -1,47 +1,43 @@
 // Calls to the health service shared by the library and the session gateways: X-Time-Zone on every call (DEC-120) and
 // read-your-writes by document version (ADR-0078, DEC-900). A command answers `versions` as `<kind>/<id>`; each query
-// sends back, in `versions`, the pairs of the kinds it reads, and the service answers 409 `projection-behind` until its
-// projection has them (`readMany` waits 1, 2, 4 and 8 s, then reads without). Both gateways get the same API client, so
-// a write of one is waited for by the reads of the other.
+// sends back, in `versions`, the pairs of the kinds it reads (`HEALTH_READ_SCOPES` of the contracts, the same table the
+// service waits by), and the service answers 409 `projection-behind` until its projection has them (`readMany` waits
+// 1, 2, 4 and 8 s, then reads without). Both gateways get the same API client, so a write of one is waited for by the
+// reads of the other.
 
 import type { CommandAccepted } from '@mfp/contracts';
+import { healthReadScope } from '@mfp/contracts/health/read-scopes.ts';
 import { command, query, readYourWritesOf, versionsParam, type AggregateVersion, type HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
 import { withTimeZone } from './health-http-client.ts';
 import type { HttpHousehold } from './http-household.ts';
 
-/**
- * The kinds of document each query reads from the projection: the same table as `READ_SCOPES` of the service's query
- * side. A query not listed sends nothing (`GetActiveWorkoutSession` reads the write side).
- */
-export const HEALTH_READ_KINDS: Readonly<Record<string, ReadonlyArray<string>>> = {
-  SearchExercises: ['exercise', 'session'],
-  GetExercise: ['exercise'],
-  GetExerciseHistory: ['session'],
-  ListPersonalRecords: ['session', 'exercise'],
-  ListWorkouts: ['workout', 'session', 'plan'],
-  GetWorkout: ['workout', 'exercise'],
-  GetWorkoutPlan: ['plan', 'workout', 'session', 'exercise'],
-  ListWorkoutPlans: ['plan', 'workout', 'session', 'exercise'],
-  GetWorkoutSessionSummary: ['session', 'exercise'],
-};
-
 export interface HealthCalls {
   get<T>(name: string, params: Record<string, string>, call?: Call): Promise<T>;
   send<T>(name: string, body: object): Promise<CommandAccepted<T>>;
-  /** Commands of this page whose answer carried `versions` (the screens skip the waits by time after them). */
+  /** Commands sent through this API client whose answer carried `versions` (the screens skip the waits by time after them). */
   versionedCommands(): number;
 }
 
-let versioned = 0;
+/** Per API client, like the versions themselves: both gateways of a page count into the same number. */
+const versionedPerClient = new WeakMap<HttpClient, { count: number }>();
+const versionedOf = (client: HttpClient) => {
+  let counter = versionedPerClient.get(client);
+  if (!counter) {
+    counter = { count: 0 };
+    versionedPerClient.set(client, counter);
+  }
+  return counter;
+};
 
 export function createHealthCalls(client: HttpClient, household: HttpHousehold): HealthCalls {
   const http = withTimeZone(client);
   const versions = readYourWritesOf(client);
+  const versioned = versionedOf(client);
   return {
     async get<T>(name: string, params: Record<string, string>, call?: Call) {
       const familyId = await household.familyId(call);
-      const kinds = HEALTH_READ_KINDS[name] ?? [];
+      const { kinds } = healthReadScope(name);
       return versions.readMany(
         (aggregateId) => kinds.some((kind) => aggregateId.startsWith(`${kind}/`)),
         (pending: ReadonlyArray<AggregateVersion>) =>
@@ -56,9 +52,9 @@ export function createHealthCalls(client: HttpClient, household: HttpHousehold):
     },
     async send<T>(name: string, body: object) {
       const accepted = await command<T>(http, { service: 'health', name, body: { familyId: await household.familyId(), ...body } });
-      if (versions.record(accepted.versions)) versioned += 1;
+      if (versions.record(accepted.versions)) versioned.count += 1;
       return accepted;
     },
-    versionedCommands: () => versioned,
+    versionedCommands: () => versioned.count,
   };
 }

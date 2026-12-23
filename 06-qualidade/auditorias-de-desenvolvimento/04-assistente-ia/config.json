@@ -289,6 +289,84 @@
     "C07"
    ],
    "motivo": "Repetição de ferramenta é regra do laço do agente (ADR-0063), invisível na tela; o que a pessoa vê quando o limite estoura está no estado `limite-tentativas`. Provados por teste do api-agente e observados pelo sinal SIN-IA-14."
+  },
+  {
+   "rf": "RF-IA-MCP-001",
+   "criterios": [
+    "C01",
+    "C02",
+    "C05",
+    "C06",
+    "C07"
+   ],
+   "motivo": "Quem pode usar o MCP é regra do servidor, sem nada a mostrar na tela. Provado por teste do servico-identidade-familia e do mcp-membros."
+  },
+  {
+   "rf": "RF-IA-MCP-001",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "A prova é a ausência: o app não tem controle para liberar outra pessoa. Provado por teste de interface nas três plataformas."
+  },
+  {
+   "rf": "RF-IA-MCP-002",
+   "criterios": [
+    "C01"
+   ],
+   "motivo": "O login acontece no navegador, aberto pelo cliente de IA, fora do app. Provado por teste do mcp-membros e conferência manual em dev."
+  },
+  {
+   "rf": "RF-IA-MCP-002",
+   "criterios": [
+    "C04",
+    "C05",
+    "C06",
+    "C07"
+   ],
+   "motivo": "Recusa de chamada ou de autorização pelo servidor, sem tela. Provado por teste do mcp-membros e teste negativo de autorização."
+  },
+  {
+   "rf": "RF-IA-MCP-002",
+   "criterios": [
+    "C08"
+   ],
+   "motivo": "Conteúdo do token, sem tela. Provado por teste do gatilho de geração do token no servico-identidade-familia e conferência de um token real em dev."
+  },
+  {
+   "rf": "RF-IA-MCP-002",
+   "criterios": [
+    "C09"
+   ],
+   "motivo": "O login acontece na página do navegador, fora do app. Provado por teste do servico-identidade-familia e do mcp-membros."
+  },
+  {
+   "rf": "RF-IA-MCP-003",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "O erro consent_required aparece no cliente de IA, não no app. Provado por teste do mcp-membros."
+  },
+  {
+   "rf": "RF-IA-MCP-003",
+   "criterios": [
+    "C03"
+   ],
+   "motivo": "Tocar em \"Entendi e quero conectar\" leva ao estado `conectar`, já capturado; a data e a versão ficam no serviço. Provado por teste de interface e do servico-identidade-familia."
+  },
+  {
+   "rf": "RF-IA-MCP-006",
+   "criterios": [
+    "C02"
+   ],
+   "motivo": "A linha é a mesma do estado `mcp` de AcoesDoAssistente, com o nome de quem pediu, que o estado `lista` já mostra. Provado por teste de interface e do api-agente."
+  },
+  {
+   "rf": "RF-IA-CONVERSA-018",
+   "criterios": [
+    "C03",
+    "C05"
+   ],
+   "motivo": "Quem não está pausado, ou deixou de estar, vê a tela de sempre (estado `inicio`). Provado por teste do api-agente e, no C05, também de interface."
   }
  ],
  "estados_sem_captura": [],

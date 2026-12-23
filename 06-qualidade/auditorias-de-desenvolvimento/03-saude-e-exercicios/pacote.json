@@ -282,7 +282,7 @@
     "TEXTO:health.setN": "3d8c7ca6978b6af2",
     "TEXTO:health.setWeightReps": "83a38879ffd4b014",
     "TEXTO:health.step": "1888a84f16a88f8c",
-    "TEXTO:health.unitKg": "7e3da4618b7426b0",
+    "TEXTO:health.unitKg": "6da4caeeba2d29bb",
     "TEXTO:health.unitMinutes": "65c53dde40b2fe1b",
     "TEXTO:health.weightOfSet": "e20f918632447688",
     "TEXTO:health.whoseData": "4f41e25aab1d686b",
@@ -654,7 +654,7 @@
     "TEXTO:workouts.useThisPlan": "5c922a2d0a21eed2",
     "TEXTO:health.unitCm": "e10482d1e48fa973",
     "TEXTO:health.unitIn": "09abe2902a8c329c",
-    "TEXTO:health.unitLb": "0e5e0bf2789faa64"
+    "TEXTO:health.unitLb": "1e0342ffd354f59b"
   },
   "mudancas": [
     {
@@ -1349,6 +1349,24 @@
       "sha": "2124ba3ed",
       "de": "",
       "para": "0e5e0bf2789faa64"
+    },
+    {
+      "item": "TEXTO:health.unitKg",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-20T08:59:13",
+      "sha": "952d5b6f6",
+      "de": "7e3da4618b7426b0",
+      "para": "6da4caeeba2d29bb"
+    },
+    {
+      "item": "TEXTO:health.unitLb",
+      "classe": "mecanica",
+      "ref": "DIV-336",
+      "em": "2026-12-20T08:59:13",
+      "sha": "952d5b6f6",
+      "de": "0e5e0bf2789faa64",
+      "para": "1e0342ffd354f59b"
     },
     {
       "item": "TEXTO:session.suggestKeepNewLoadWhy",
