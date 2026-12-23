@@ -1,9 +1,11 @@
 import { Headers } from '@mfp/contracts';
 import { NotFoundError, ValidationError, commandResponse, type JsonSchema, type ServiceApp } from '@mfp/service-kit';
-import type { FastifyRequest } from 'fastify';
+import type { FastifyReply, FastifyRequest } from 'fastify';
 import type { Authenticator } from '../../../ports/authenticator.ts';
 import type { Caller } from '../../../ports/caller.ts';
+import { eventStream } from './event-stream.ts';
 import type { Operation } from './operations.ts';
+import { timeZoneOf } from './time-zone.ts';
 
 const IDEMPOTENCY_KEY_FORMAT = /^[A-Za-z0-9._:-]{8,128}$/;
 
@@ -66,18 +68,22 @@ export const registerRoutes = (app: ServiceApp, { authenticator, operations }: R
     request.log = request.log.child({ actor_hash: app.mfp.pseudonymize(user.userId) });
     callers.set(request, {
       userId: user.userId,
+      timeZone: timeZoneOf(request.headers['x-time-zone']),
       downstreamToken: () => user.accessToken,
       correlationId: request.ctx.correlationId,
       traceparent: request.ctx.traceparent,
     });
   };
 
-  const execute = async (request: FastifyRequest, operation: Operation, rawInput: unknown, rawKey: unknown): Promise<unknown> => {
+  const execute = async (request: FastifyRequest, reply: FastifyReply, operation: Operation, rawInput: unknown, rawKey: unknown): Promise<unknown> => {
     const caller = callers.get(request);
     if (!caller) throw new Error('Route without authentication hook.');
-    // The commands of this slice are idempotent by nature: the key is required by the contract and echoed, not stored.
-    const key = operation.kind === 'command' ? requireKey(rawKey) : undefined;
-    const result = await operation.run(caller, validated(request, operation, rawInput ?? {}));
+    // These commands are idempotent by nature, or by `clientMessageId`: the key is required by the contract and echoed,
+    // not stored.
+    const key = operation.kind === 'query' ? undefined : requireKey(rawKey);
+    const input = validated(request, operation, rawInput ?? {});
+    if (operation.kind === 'stream') return eventStream(reply, await operation.open(caller, input));
+    const result = await operation.run(caller, input);
     return key === undefined ? result : commandResponse(key, { result });
   };
 
@@ -93,7 +99,7 @@ export const registerRoutes = (app: ServiceApp, { authenticator, operations }: R
           request.operation = operation.name;
           await authenticate(request);
         },
-        handler: (request) => execute(request, operation, isQuery ? request.query : request.body, request.headers[Headers.idempotencyKey]),
+        handler: (request, reply) => execute(request, reply, operation, isQuery ? request.query : request.body, request.headers[Headers.idempotencyKey]),
       });
     }
   }
@@ -107,12 +113,12 @@ export const registerRoutes = (app: ServiceApp, { authenticator, operations }: R
       request.operation = 'invocations';
       await authenticate(request);
     },
-    handler: (request) => {
+    handler: (request, reply) => {
       const { action, input, idempotencyKey } = request.body as Invocation;
       const operation = byName.get(action);
       if (!operation) throw new NotFoundError('Unknown action.', 'unknown-action');
       request.operation = operation.name;
-      return execute(request, operation, input, request.headers[Headers.idempotencyKey] ?? idempotencyKey);
+      return execute(request, reply, operation, input, request.headers[Headers.idempotencyKey] ?? idempotencyKey);
     },
   });
 };

@@ -1,0 +1,40 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import catalog from '../../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json' with { type: 'json' };
+import { OUTPUT, generate } from '../scripts/generate-tools.ts';
+import { createToolCatalog } from '../src/adapters/outbound/tools/contract-tools.ts';
+import { ServiceClient } from '../src/adapters/outbound/tools/service-client.ts';
+import { SUGGESTION_TEXTS } from '../src/domain/message-request.ts';
+import { NOTICES, refusalNotice } from '../src/domain/notices.ts';
+
+const texts = catalog.textos as unknown as Readonly<Record<string, { 'pt-BR': string; 'en-US': string }>>;
+
+describe('tools (ADR-0052 §3)', () => {
+  it('are the ones of the contracts: run `pnpm generate:tools` when this fails', () => {
+    expect(readFileSync(OUTPUT, 'utf8')).toBe(generate());
+  });
+
+  it('only look things up, and the invite link is not one of them (RN-IA-CONVERSA-011)', () => {
+    const { offeredTo } = createToolCatalog(new ServiceClient('https://api.example.com'));
+    const names = offeredTo('admin').map(({ name }) => name);
+    expect(names.every((name) => /^(get|list|search|lookup|calculate)_/.test(name))).toBe(true);
+    expect(names).not.toContain('get_invite_share_link');
+    expect(offeredTo('dependent').length).toBeLessThan(names.length);
+    expect(offeredTo('member')).toHaveLength(names.length);
+  });
+});
+
+describe('text catalog', () => {
+  it('a suggestion asks for exactly what its button says', () => {
+    for (const [id, text] of Object.entries(SUGGESTION_TEXTS)) {
+      expect(text).toEqual({ 'pt-BR': texts[`assistant.suggestion.${id}`]?.['pt-BR'], 'en-US': texts[`assistant.suggestion.${id}`]?.['en-US'] });
+    }
+  });
+
+  it('has every notice and status the agent sends', () => {
+    const refusals = [refusalNotice({ state: 'limit_reached', resetsOn: '2027-01-01' }), refusalNotice({ state: 'paused' })];
+    for (const key of ['assistant.status.reading', ...[...Object.values(NOTICES), ...refusals].map((notice) => notice?.messageKey)]) {
+      expect(texts[key as string], key).toBeDefined();
+    }
+  });
+});
