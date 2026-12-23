@@ -257,7 +257,10 @@ struct TargetsEditView: View {
             macros(MfpField(T.nutritionCarbs, text: bind(\.carbs), kind: .integer, unit: "g"),
                    MfpField(T.nutritionProtein, text: bind(\.protein), kind: .integer, unit: "g"),
                    MfpField(T.nutritionFat, text: bind(\.fat), kind: .integer, unit: "g"))
-            Note(T.targetsTotalKcal(DiaryFmt.kcal(f.gramsKcal)))
+            // RN-ALI-MACRO-002: the derived calories show only when the three macros are set (DIV-325).
+            if f.gramsOk && ![f.carbs, f.protein, f.fat].contains(where: { $0.trimmingCharacters(in: .whitespaces).isEmpty }) {
+                Note(T.targetsTotalKcal(DiaryFmt.kcal(f.gramsKcal)))
+            }
             if f.tried && !f.gramsOk { MfpBanner(T.targetsGramsInvalid, tone: .danger) }
             if f.tried && f.gramsOk && !f.anyMacro { MfpBanner(T.targetsMacroRequired, tone: .danger) }
         } else {

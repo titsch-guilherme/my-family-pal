@@ -185,6 +185,16 @@ struct DiarySplit: Layout {
     }
 }
 
+/// `mfp-nutrition-facts__note` as a line of the panel (12 pt, 8 above).
+struct FactsNote: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        Text(text).font(MfpFont.sans(12, .caption)).foregroundStyle(MfpColor.textSecondary).padding(.top, MfpSpace.s2)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 /// Whose data: one chip per member, "Você" first (prototypes Diario and MetaNutricional); none in a family of one.
 struct MemberChips: View {
     let context: FoodsContext
@@ -726,7 +736,9 @@ struct MealDetailView: View {
                     }
                     Panel {
                         PanelHeading(T.diaryMealNutrients)
-                        MfpNutritionFacts(nutrientRows(sums, sum), notes: partialNotes(sums))
+                        MfpNutritionFacts(nutrientRows(sums, sum))
+                        // The notes are the panel's own lines (`sx-panel` gap and the note's 8 pt), as the prototype.
+                        ForEach(partialNotes(sums), id: \.self) { FactsNote($0) }
                     }
                     if day.canLog {
                         MfpButton(T.diaryAddToMeal, variant: .secondary) { onNavigate(.add(meal: meal)) }
@@ -747,7 +759,9 @@ struct NutrientsView: View {
             let sums = sumNutrients(diary.entries)
             Panel {
                 PanelHeading(T.diaryNutrientsToday)
-                MfpNutritionFacts(nutrientRows(sums, diary.totals), notes: partialNotes(sums))
+                MfpNutritionFacts(nutrientRows(sums, diary.totals))
+                        // The notes are the panel's own lines (`sx-panel` gap and the note's 8 pt), as the prototype.
+                        ForEach(partialNotes(sums), id: \.self) { FactsNote($0) }
             }
             // Under the panel (prototype Diario `nutrientes`).
             Note(T.diaryValuesFrozen)

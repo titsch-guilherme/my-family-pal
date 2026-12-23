@@ -129,9 +129,11 @@ import UIKit
     @Test("[RF-ALI-DIARIO-010] diario-copiado")
     func diarioCopiado() async throws {
         let m = await FoodsWorld().diary()
-        _ = await m.copy(from: today.adding(days: -1), fromMeal: .breakfast, toMeal: .breakfast)
-        let count = m.d.entries(of: .breakfast).count
-        try await dia("diario-copiado", m, notice: .copied(count: count, meal: .breakfast), undo: true)
+        // Prototype Diario `copiado`: yesterday's afternoon snack, "2 itens copiados para o Lanche da tarde".
+        let before = m.d.entries(of: .afternoonSnack).count
+        _ = await m.copy(from: today.adding(days: -1), fromMeal: .afternoonSnack, toMeal: .afternoonSnack)
+        let count = m.d.entries(of: .afternoonSnack).count - before
+        try await dia("diario-copiado", m, notice: .copied(count: count, meal: .afternoonSnack), undo: true)
     }
 
     @Test("[RF-ALI-DIARIO-002] diario-ontem")
@@ -331,7 +333,9 @@ import UIKit
     func metaDependente() async throws {
         // Prototype MetaNutricional `dependente`: "Alterar a meta da Lia", without a suggestion (RN-ALI-MACRO-004).
         let m = await FoodsWorld().targets(member: "lia")
-        try await gravar("meta-nutricional-dependente") { TargetsEditView(model: m, onBack: {}) }
+        var f = TargetsForm(nil)
+        f.protein = "30"
+        try await gravar("meta-nutricional-dependente") { TargetsEditView(model: m, onBack: {}, form: f) }
     }
 
     @Test("[RF-ALI-MACRO-003] meta-nutricional-outro-adulto")
