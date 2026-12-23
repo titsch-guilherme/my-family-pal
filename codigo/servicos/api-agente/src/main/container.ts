@@ -3,8 +3,9 @@ import { createAvailabilityReader } from '../application/availability.ts';
 import { createConversationHandlers } from '../application/conversations.ts';
 import { getAssistantStartHandler } from '../application/get-assistant-start.ts';
 import type { Handlers } from '../application/handlers.ts';
+import { resolvePendingActionHandler } from '../application/resolve-pending-action.ts';
 import { sendMessageHandler, type Assistant } from '../application/send-message.ts';
-import { createToolCatalog } from '../adapters/outbound/tools/contract-tools.ts';
+import { createCommandSender, createToolCatalog } from '../adapters/outbound/tools/contract-tools.ts';
 import { HttpMemberContextReader } from '../adapters/outbound/tools/http-member-context-reader.ts';
 import { ServiceClient } from '../adapters/outbound/tools/service-client.ts';
 import type { Authenticator } from '../ports/authenticator.ts';
@@ -79,6 +80,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     handlers: {
       getAssistantStart: getAssistantStartHandler({ members, availability }),
       conversations: createConversationHandlers({ conversations, clock }),
+      resolvePendingAction: resolvePendingActionHandler({ members, conversations, clock, commands: createCommandSender(services) }),
       sendMessage: sendMessageHandler({
         members,
         availability,

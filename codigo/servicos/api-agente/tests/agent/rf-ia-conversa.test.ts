@@ -158,6 +158,9 @@ describe('RF-IA-CONVERSA-012 Limite de uso atingido e assistente indisponível',
     for (let i = 0; i < 10; i += 1) await chat.send('oi');
     expect((await chat.send('oi')).events).toMatchObject([{ type: 'message.failed', notice: { kind: 'limit', messageKey: 'assistant.error.rate' } }]);
     expect(chat.model.requests).toHaveLength(10);
+    // One of them sent again takes nothing from the limit, and still gets its answer.
+    expect(textOf((await chat.send({ clientMessageId: 'client-1', text: 'oi' })).events)).toBe('Oi.');
+    expect(chat.model.requests).toHaveLength(10);
   });
 
   it('a model that does not answer is tried once more, and then the assistant is unavailable', async () => {
