@@ -12,7 +12,7 @@ atualizado: 2026-12-23
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (267)
+## Decisões de implementação perenes (268)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -139,6 +139,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-314 | A auditoria de prontidão (`revisao_requisitos.py auditar`) aceita como "Tela desenhada" uma tela aprovada de outro módulo (`05-design/telas/3-aprovado/<outro>/`) cuja linha… | `10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py` |
 | DEC-317 | ADR-0078 na alimentação: o que fica fora de `versions` e como a exclusão conta (detalhe da DEC-900). | ADR-0078; DEC-900, DEC-338; `servico-alimentacao`; `codigo/contratos/nutrition/read-scopes.json` |
 | DEC-318 | Como o serviço guarda e usa o plano em vigor em cada dia (detalhe da INI-P-19). | Rodada r11 do 07 (INI-P-19, INI-P-20); RN-INI-PAINEL-005, -007 e -009; RN-INI-PASSOS-005; ADR-0078; `servico-saude` |
+| DEC-320 | Na família nova, o aviso "Ainda não há cardápio para esta semana" espera o guia. | `RN-INI-RESUMO-002`; `InicioPainel`, estado `vazio`; web, e Android e iPhone quando o painel entrar |
 | DEC-332 | Receitas no Android sem a captura `large`. | `codigo/apps/app-android/feature/recipes/src/test/.../capturas/Moldura.kt`,… |
 | DEC-333 | "Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal). | `codigo/servicos/servicos-cqrs/servico-alimentacao/*/src/domain/local-date.ts`, clientes HTTP de alimentação do web,… |
 | DEC-335 | `TransactionConflict` do DynamoDB é alteração concorrente nos outros serviços | `codigo/servicos/servicos-cqrs/{servico-alimentacao,servico-lista-de-espera,_template-servico}/command-side` |
@@ -284,7 +285,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1040 | O aviso de cookies da landing não cobre a chamada principal. No computador (janela a partir de 840 px), vai para o canto inferior direito, sobre a ilustração. No celular e em… | DIV-176; RF-LND-COOKIES-001 C02; `ConsentBanner`; telas da landing com o estado `consentimento`; fluxo… |
 | DEC-1041 | O aviso de cookies fica no canto direito também nas páginas com a ação principal à direita. | DEC-1040; RF-LND-COOKIES-001; `Landing404`, `LandingExcluirConta`, `LandingListaDeEspera`, `ConviteWeb`;… |
 
-## Decisões de implementação temporárias abertas (64)
+## Decisões de implementação temporárias abertas (65)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -315,6 +316,7 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-310 | módulo 07 fechado | Módulo 07: não há tela aprovada do Início do adulto. Desenhar o protótipo `Inicio` em `05-design/telas/1-rascunho/inicio/` a partir do… |
 | DEC-312 | dev com o destino Mais | `RF-INI-ATALHO-003` C01 ("Destinos em 'Mais' viram atalhos") sai do E2E: o dev tem cinco destinos, sem "Mais" não há atalho padrão. A… |
 | DEC-313 | módulo 07 fechado | A InicioDependente (`RF-IDF-MEMBRO-005`, adiada pela `DEC-020`) é construída e capturada no fim da implementação do 07, depois do Início do… |
+| DEC-319 | o painel do Início entrar no Android e no iPhone | O painel substitui a tela `Inicio` no web (como a INI-P-25 se registra). |
 | DEC-330 | módulo 02 fechado | (A faixa DEC-100 a DEC-119 do PR 67 está cheia; DEC-330 a DEC-349 ficam para o módulo 02.) O módulo 02 entra na `main` sem passar no G0,… |
 | DEC-336 | módulo 02 fechado | Alimentação visível em dev, mesmo parcial. |
 | DEC-338 | code review cr01 encerrado | Correções do code review cr01 no servico-alimentacao (ALI-001, -003, -004, -006, -007, -011). |
