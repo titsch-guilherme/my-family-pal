@@ -483,6 +483,9 @@ Só no backlog, sem thread:
 |---|---|---|---|
 | BL-ALI-ROTULO-01 | **Criar alimento pela foto do rótulo** (FB-ALI-05) | `02-alimentacao` (`catalogo-de-alimentos`) | o assistente existir |
 | BL-SAU-MENTAL-01 | **Saúde mental como nova capacidade** (FB-MEN-01), com exercícios de controle e integração de bem-estar digital se houver API | `03-saude-e-exercicios` (capacidade nova) | reabrir SAU-P-13 e responder a PQ-088 |
+| BL-INI-AVISO-01 | **Avisos de atividade da família no Início:** quando um membro toma uma ação, os demais veem no Início um banner dispensável dizendo o que foi feito e por quem, por exemplo cardápio gerado, nova receita adicionada, treino atualizado, plano de treino atualizado. Pedido do responsável em 2026-12-20, na thread do painel do Início. A definir na rodada: lista de eventos, quem recebe (adultos, dependentes), agrupamento de vários avisos e por quanto tempo ficam, relação com a pilha de avisos que pedem ação (`RN-INI-RESUMO-002`, `BannerStack`), e se também vira notificação do sistema | `07-inicio` (capacidade nova; eventos dos módulos 02 e 03 pelo barramento) | rodada do 07 depois do painel (`RF-INI-PAINEL-*`) |
+| BL-INI-WIDGET-SO-01 | **Widgets do Início na tela inicial do sistema** (Android e iOS), com os formatos do painel | `07-inicio`; apps | fora da primeira versão do painel (PQ-420, decidido na r10 do 07) |
+| BL-SAU-HISTORICO-01 | **Histórico de treinos:** tela e consulta com as sessões feitas por período e por membro, aberta também pelo widget Semana de treinos do Início | `03-saude-e-exercicios` (`execucao-de-treino`) | backlog, decidido na r11 do 07 (PQ-431, INI-P-23) |
 
 ## Primeiro round de melhorias (2026-12-14)
 
@@ -567,6 +570,8 @@ Depende de: pacote carimbado (`pronto 02`, DEC-053), merge do PR 68 para os dois
 | Item | Origem | Situação |
 |---|---|---|
 | `RF-INI-*` (14 RFs: primeiros passos, resumo, atalhos) e `RF-IDF-MEMBRO-005` (início do dependente) | `01-requisitos-funcionais/07-inicio`; DEC-020 | a fazer; gatilho: módulos 02 e 03 com os dados que a tela resume |
+| Painel de widgets e guia por módulo (`RF-INI-PAINEL-001` a `-012`, `RF-INI-PASSOS-004`; tela InicioPainel e componente Widget) | INI-01 e INI-02 (`BL-INI-GUIA-01`, `BL-INI-LAYOUT-01`); aprovado na r10 do 07 em 2026-12-20 | a fazer; serviço/web → Android → iOS |
+| Avisos de atividade da família (`BL-INI-AVISO-01`) | pedido do responsável em 2026-12-20 | backlog; rodada própria depois do painel |
 
 ### EP-26 — Revalidação dos módulos entregues
 
@@ -578,6 +583,7 @@ Módulos que passaram (ou quase) no gate e ficaram com registros "a revalidar" d
 | `servico-lista-de-espera`: o formulário da landing ainda não grava em lugar nenhum | ADR-0037, `RF-LND-ESPERA-*` |
 | Compartilhado (00): 10 registros "a revalidar" na `main` depois do fechamento de 2026-12-12 | `validacao.py verificar` |
 | Identidade e família (01): revalidar o que o PR 62 tocar (correções do teste manual em `dev`) | PR 62 |
+| Saúde (03): provas de `RF-SAU-OBJETIVO-003` (Android e iPhone), `RF-SAU-EXECUCAO-008` (iPhone, com teste novo do C06) e `RF-SAU-TREINO-007` (C04 a C06, com o registro rápido da r31) | DEC-316, PR 409 |
 | Teste de fonte grande no web (`RF-APP-NAV-004` C04) | DEC-035 |
 | **Teclado do simulador iOS some enquanto o Maestro digita** (Xcode 27.3; a troca do 27.2 pelo 27.3 é suspeita, não causa provada). A jornada do iOS `03-convites-com-aceite-pelo-web` voltou à suíte em 2026-12-17, depois de três rodadas seguidas, mas ainda pode falhar no login pelo Safari se a senha não entrar nas duas tentativas. Falta: medir de novo a cada versão do Xcode com `scripts/sonda-teclado.yaml` e, quando o teclado estiver estável, tirar os contornos de `salvar-dialogo.yaml` e `entrar-conta-de-teste-no-safari.yaml` | DEC-618; [relatório do defeito do teclado de 2026-12-16](../atas-e-decisoes/2026-12-16-defeito-teclado-simulador-ios.md) |
 

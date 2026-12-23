@@ -215,6 +215,20 @@
           "hash": "94493612267f8036",
           "hash_anterior": "3d0ae452f7ad0373",
           "feedback": "correção mecânica (DEC-944: telas aprovadas na r09, com os mesmos valores); DIV-363"
+        },
+        {
+          "rodada": "2026-12-22-r10",
+          "data": "2026-12-22",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-315: painel do Início aprovado na r11 do 07",
+          "divergencias": [
+            "DIV-370"
+          ],
+          "hash": "aa1e453f269bcfda",
+          "hash_anterior": "94493612267f8036",
+          "feedback": "correção mecânica (DEC-315: painel do Início aprovado na r11 do 07); DIV-370"
         }
       ],
       "decisao": "aprovado",
@@ -222,7 +236,7 @@
       "data": "2026-12-22",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "94493612267f8036"
+      "hash": "aa1e453f269bcfda"
     },
     "PQ:IA-P-07": {
       "tipo": "PQ",
