@@ -60,7 +60,8 @@ export class PreviewStack extends Stack {
         ...(props.webApp ? [{ source: '</^\\/app(\\/[^.]*)?$/>', target: '/app/index.html', status: '200' }] : []),
         // A missing page under /pt-br/ gets the pt-BR 404 page, so the client hydrates the page it renders (LND-012).
         // `404-200` is Amplify's rewrite: the address stays and the answer is a real 404. Plain `404` is a redirect
-        // (302 to the page, which then answers 200), so a missing address looked like a page that exists (DIV-175).
+        // (302 to the page, which then answers 200), so a missing address looked like a page that exists
+        // (RF-LND-INEXISTENTE-001, DIV-175).
         { source: '/pt-br/<*>', target: '/pt-br/404.html', status: '404-200' },
         { source: '/<*>', target: '/404.html', status: '404-200' },
       ],
