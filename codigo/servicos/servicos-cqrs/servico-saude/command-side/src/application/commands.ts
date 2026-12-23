@@ -258,7 +258,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
     createWorkout: (env: CommandEnvelope, body: Fam & { memberId: string; placement?: workouts.PlanPlacement } & workouts.WorkoutInput) =>
       run(deps, env, {
         familyId: body.familyId,
-        load: async (r) => [...(await customs(r, body.familyId)), ...(body.placement ? await r.list(body.familyId, 'PLAN', body.memberId) : [])],
+        load: async (r) => [...(await customs(r, body.familyId)), ...(body.placement ? await plansOf(r, body.familyId, body.memberId) : [])],
         apply: (work, dir, actor) => {
           const w = workouts.createWorkout(work, dir, actor, body.memberId, body);
           return { workoutId: w.id, memberId: w.memberId, createdBy: w.createdBy };
