@@ -1,16 +1,17 @@
 ---
 name: iniciar-trabalho
-description: Prepara o lugar de trabalho de uma thread no My Family Pal - confere que a sessão está num dos Macs do responsável e no clone principal dessa máquina (/Users/gcastro/projects/my-family-pal no MacBook Pro, o padrão, ou /Users/jessicatitschkoski/projects/my-family-pal no MacBook Air), cria ou reusa a worktree da thread em .claude/worktrees/<nome> na branch certa, confere a toolchain da área (python3.14, Node/pnpm, JDK e Android SDK, Xcode e XcodeGen, Maestro, Playwright em ~/projects/.mfp-tools) e lista worktrees para limpar. Use no começo de qualquer trabalho que mexe no repositório, quando a sessão abrir fora do clone principal, ou quando pedirem para organizar worktrees.
+description: Prepara o lugar de trabalho de uma thread no My Family Pal - confere se o trabalho está no lugar certo (nuvem do Claude para requisitos, serviços, apps React e code review; Mac para Android e iOS, DEC-792); no Mac, confere o clone principal da máquina (/Users/jessicatitschkoski/projects/my-family-pal no MacBook Air ou /Users/gcastro/projects/my-family-pal no MacBook Pro), cria ou reusa a worktree da thread em .claude/worktrees/<nome> na branch certa, confere a toolchain da área (python3.14, Node/pnpm, JDK e Android SDK, Xcode e XcodeGen, Maestro, Playwright em ~/projects/.mfp-tools) e lista worktrees para limpar. Use no começo de qualquer trabalho que mexe no repositório, quando a sessão abrir fora do clone principal, ou quando pedirem para organizar worktrees.
 ---
 
-# Iniciar trabalho (worktree no clone principal)
+# Iniciar trabalho (nuvem, ou worktree no clone principal do Mac)
 
-Regra no `AGENTS.md` (seção 7, regra 14) e decisão `DEC-009` em [`decisoes-de-implementacao.md`](../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md). Origem: atrito A8 da [análise de 2026-12-11](../../../08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md).
+Regra no `AGENTS.md` (seção 7, regra 14) e decisões `DEC-790` e `DEC-792` em [`decisoes-de-implementacao.md`](../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md). Origem: atrito A8 da [análise de 2026-12-11](../../../08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md).
 
 ## Passos
 
-1. **Onde estou:** `sh 07-devops/ci-cd/_ferramentas/verificar_ambiente.sh <área>...` (`android`, `ios`, `web`, `servicos`, `docs`). Se a sessão não está no Mac, diga ao responsável e só siga na nuvem com documento, requisito ou serviço; código de app só onde compila.
-2. **Fora do clone principal** (por exemplo, numa worktree do repositório solto em `~`, common dir `/Users/jessicatitschkoski/.git`): crie a worktree no clone principal da máquina e trabalhe nela pelo shell. `<clone>` é `/Users/gcastro/projects/my-family-pal` no MacBook Pro (padrão) ou `/Users/jessicatitschkoski/projects/my-family-pal` no MacBook Air (`DEC-790`); o `verificar_ambiente.sh` mostra qual.
+1. **Onde estou:** `sh 07-devops/ci-cd/_ferramentas/verificar_ambiente.sh <área>...` (`android`, `ios`, `web`, `servicos`, `docs`). Requisito, serviço, app React e code review rodam na nuvem; Android e iOS, no Mac (`DEC-792`). Lugar errado para o trabalho: avise o coordenador antes de começar.
+   **Na nuvem**, use o clone da sessão na branch da thread, pule os passos 2 e 5 e dê push antes de encerrar cada etapa: o contêiner é descartado.
+2. **No Mac, fora do clone principal** (por exemplo, numa worktree do repositório solto em `~`, common dir `/Users/jessicatitschkoski/.git`): crie a worktree no clone principal da máquina e trabalhe nela pelo shell. `<clone>` é `/Users/gcastro/projects/my-family-pal` no MacBook Pro ou `/Users/jessicatitschkoski/projects/my-family-pal` no MacBook Air (`DEC-790`); o `verificar_ambiente.sh` mostra qual.
    ```sh
    git -C <clone> fetch origin <base> <branch>
    git -C <clone> worktree add .claude/worktrees/<nome> -b <branch> origin/<base>   # branch nova
@@ -23,5 +24,5 @@ Regra no `AGENTS.md` (seção 7, regra 14) e decisão `DEC-009` em [`decisoes-de
 
 ## Regras
 
-- Caminho que o responsável vai abrir é sempre absoluto, a partir de `<clone>/.claude/worktrees/<nome>/`.
+- Arquivo que o responsável vai abrir é publicado como artefato (`DEC-792`). No Mac, a alternativa é informar o caminho, sempre absoluto, a partir de `<clone>/.claude/worktrees/<nome>/`.
 - Servidor local (`python3 -I -m http.server`) sobe a partir da raiz da worktree e não pede ok (regra 15). Informe a porta e o PID.
