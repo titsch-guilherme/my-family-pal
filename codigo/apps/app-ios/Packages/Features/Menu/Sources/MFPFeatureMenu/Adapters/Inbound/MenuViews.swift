@@ -232,13 +232,14 @@ struct MenuWeekView: View {
         case .generate: GenerateSheet(model: model, state: s, menu: menu, snackbar: snackbar)
         case .repeatWeek:
             MfpContainedSheet(T.menuRepeatWhichWeek, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
-                // mfp-list: only weeks that are over (DEC-333), 8 apart.
+                // mfp-list, 8 apart: the four weeks before the one on screen, the current week included, so next week
+                // repeats this one (DIV-206, as the web and the prototype Cardapio `duplicarSemana`).
                 VStack(spacing: MfpSpace.s2) {
                     switch model.pastWeeks {
                     case .loading: MenuLoading()
                     case .failed: Note(T.commonLoadError).padding(.horizontal, MfpSpace.s4)
                     case .ready(let all):
-                        let weeks = all.filter { MenuRules.isPastWeek($0.weekStart, today: s.today) }
+                        let weeks = all
                         if weeks.isEmpty { Note(T.menuNoPastWeeks).padding(.horizontal, MfpSpace.s4) }
                         ForEach(weeks, id: \.menuId) { w in
                             Button { Task { show(await model.repeatWeek(source: w.weekStart, target: s.weekStart, replaceExisting: false)) } } label: {

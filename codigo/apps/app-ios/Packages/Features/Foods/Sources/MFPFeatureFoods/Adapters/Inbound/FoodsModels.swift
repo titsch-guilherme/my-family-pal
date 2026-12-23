@@ -1,5 +1,6 @@
 import Foundation
 import MFPCommon
+import MFPNetworking
 import Observation
 
 // Screen state (UDF) of the food catalog screens (Alimentos prototype), as the Android `FoodsViewModels`. After each
@@ -85,6 +86,10 @@ public final class FoodsChanges {
     public var date: DiaryDay?
     /// "Ajustar" of a suggested target: "Alterar meta" opens with it instead of the target in force (RF-ALI-MACRO-010).
     public var draftTargets: Targets?
+    /// Is there a connection now? Without one the diary shows the stored day with "Sem conexão" and no logging
+    /// (RF-ALI-DIARIO-003, -008; RN-APP-DADOS); nil (previews, tests) counts as online.
+    public var connectivity: (any ConnectivityMonitor)?
+    public var online: Bool { connectivity?.isOnline ?? true }
     nonisolated public init() {}
 
     public func changed(_ notice: FoodsNotice? = nil) {

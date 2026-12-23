@@ -456,10 +456,22 @@ extension View {
     public func mfpSwipePages(onPrevious: (() -> Void)?, onNext: (() -> Void)?) -> some View {
         simultaneousGesture(
             DragGesture(minimumDistance: 24, coordinateSpace: .local).onEnded { v in
-                let dx = v.translation.width, dy = v.translation.height
-                guard abs(dx) >= 60, abs(dx) > abs(dy) * 1.5 else { return }
-                if dx < 0 { onNext?() } else { onPrevious?() }
+                switch MfpSwipe.page(v.translation) {
+                case .next: onNext?()
+                case .previous: onPrevious?()
+                case nil: break
+                }
             }
         )
+    }
+}
+
+/// The page a sideways drag asks for (`mfpSwipePages`): at least 60 pt across and clearly more across than down.
+public enum MfpSwipe: Equatable, Sendable {
+    case previous, next
+
+    public static func page(_ t: CGSize) -> MfpSwipe? {
+        guard abs(t.width) >= 60, abs(t.width) > abs(t.height) * 1.5 else { return nil }
+        return t.width < 0 ? .next : .previous
     }
 }

@@ -17,7 +17,7 @@ import UIKit
 
     private func semana(_ id: String, _ m: MenuWeekModel) async throws {
         try await Captura.gravar(id, moldura: .destino) {
-            MenuWeekView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, onAdjust: { _ in }, onLink: { _ in })
+            MenuWeekView(model: m, sectionNav: Captura.abas(1), snackbar: snackbar, onAdjust: { _ in }, onLink: { _ in })
         }
     }
 

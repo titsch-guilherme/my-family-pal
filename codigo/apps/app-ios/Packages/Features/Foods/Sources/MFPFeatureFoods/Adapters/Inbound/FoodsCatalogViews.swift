@@ -321,7 +321,7 @@ struct FoodFormView: View {
 
     @Environment(\.horizontalSizeClass) private var sizeClass
     var body: some View {
-        FoodsPage(title: model.foodId != nil ? T.foodsEditFood : T.foodsCreateFood, large: true, onBack: onBack, maxWidth: 560, spacing: MfpSpace.s3) {
+        FoodsPage(title: model.foodId != nil ? T.foodsEditFood : T.foodsCreateFood, large: true, onBack: onBack, spacing: MfpSpace.s3) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError()

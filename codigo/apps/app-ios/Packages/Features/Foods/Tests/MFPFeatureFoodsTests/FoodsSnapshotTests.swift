@@ -1,6 +1,8 @@
 #if canImport(UIKit)
 import Foundation
 import MFPDesignSystem
+import MFPNavigation
+import MFPNetworking
 import SnapshotTesting
 import SwiftUI
 import Testing
@@ -142,6 +144,21 @@ import UIKit
     @Test("[RF-ALI-DIARIO-002] diario-futuro")
     func diarioFuturo() async throws { try await dia("diario-futuro", await FoodsWorld().diary(date: today.adding(days: 1))) }
 
+    @Test("[RF-ALI-DIARIO-002] diario-calendario")
+    func diarioCalendario() async throws { try await dia("diario-calendario", await FoodsWorld().diary(), sheet: .date) }
+
+    @Test("[RF-ALI-DIARIO-002] diario-futuro-sem-cardapio")
+    func diarioFuturoSemCardapio() async throws { try await dia("diario-futuro-sem-cardapio", await FoodsWorld().diary(date: DiaryDay(2026, 12, 14))) }
+
+    @Test("[RF-ALI-DIARIO-008] diario-sem-conexao")
+    func diarioSemConexao() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        w.changes.connectivity = FixedConnectivity(online: false)
+        defer { w.changes.connectivity = nil }
+        try await dia("diario-sem-conexao", m)
+    }
+
     @Test("[RF-ALI-DIARIO-014] diario-acima")
     func diarioAcima() async throws { try await dia("diario-acima", await FoodsWorld(edit: { $0.aboveTarget() }).diary(member: "marina")) }
 
@@ -170,6 +187,16 @@ import UIKit
         let m = await FoodsWorld().add(meal: .afternoonSnack)
         _ = await search(m, "iogurte")
         try await adicionar("adicionar-alimento-resultados", m)
+    }
+
+    @Test("[RF-ALI-ALIMENTO-011] adicionar-alimento-liquido-imperial")
+    func adicionarLiquidoImperial() async throws {
+        // US units (RN-IDF-MEMBRO-018): the orange juice's measure and amount in fl oz.
+        try await UnitsInUse.$override.withValue(.imperial) {
+            let m = await FoodsWorld().add(meal: .afternoonSnack)
+            let c = try await open(m, "suco", "Suco de laranja")
+            try await adicionar("adicionar-alimento-liquido-imperial", m, sheet: .detail(c, confirm: false))
+        }
     }
 
     @Test("[RF-ALI-DIARIO-009] adicionar-alimento-favoritos")
@@ -338,6 +365,15 @@ import UIKit
         try await gravar("meta-nutricional-dependente") { TargetsEditView(model: m, onBack: {}, form: f) }
     }
 
+    @Test("[RF-ALI-MACRO-002] meta-nutricional-dependente-propria")
+    func metaDependentePropria() async throws {
+        // A dependent with a linked account changes their own target (RF-ALI-MACRO-002 C03).
+        let m = await FoodsWorld(persona: .dependent).targets()
+        var f = TargetsForm(nil)
+        f.carbs = "250"
+        try await gravar("meta-nutricional-dependente-propria") { TargetsEditView(model: m, onBack: {}, form: f) }
+    }
+
     @Test("[RF-ALI-MACRO-003] meta-nutricional-outro-adulto")
     func metaOutroAdulto() async throws { try await metas("meta-nutricional-outro-adulto", FoodsWorld(), member: "marina") }
 
@@ -438,6 +474,15 @@ import UIKit
             $0.name = "Bolo de fubá da tia"; $0.category = "bread-and-bakery"; $0.kcal = "340"; $0.carbsG = "52"; $0.proteinG = "5"; $0.fatG = "12"
         }
         try await gravar("alimentos-criar", secao: 3) { FoodFormView(model: m, onBack: {}) }
+    }
+
+    @Test("[RF-ALI-ALIMENTO-005] alimentos-criar-erro")
+    func alimentosCriarErro() async throws {
+        let m = await FoodsWorld().form()
+        // Prototype Alimentos `criarErro`: the protein left blank.
+        m.edit { $0.name = "Bolo de fubá da tia"; $0.category = "bread-and-bakery"; $0.kcal = "340"; $0.carbsG = "52"; $0.fatG = "12" }
+        _ = await m.save()
+        try await gravar("alimentos-criar-erro", secao: 3) { FoodFormView(model: m, onBack: {}) }
     }
 
     @Test("[RF-ALI-ALIMENTO-016] alimentos-criar-porcao")

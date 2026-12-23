@@ -42,7 +42,8 @@ struct DiaryDayView: View {
         // Prototype Diario `marina` and `lia`: another member's diary names them in the overline, as the web.
         let other = model.day.flatMap { d in d.isSelf ? nil : d.member?.displayName }
         FoodsPage(title: T.navDiary, overline: other.map { "\(T.navNutrition) · \($0)" }, large: true, onMore: day == nil ? nil : { moreOpen = true }, sectionNav: sectionNav,
-                  fab: day?.canLog == true && day?.diary.value != nil ? (T.nutritionAdd, { addOpen = true }) : nil, snackbar: snackbar) {
+                  fab: day?.canLog == true && day?.diary.value != nil && model.changes.online ? (T.nutritionAdd, { addOpen = true }) : nil,
+                  snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading(shape: .diary)
             case .failed: FoodsLoadError { Task { await model.retry() } }
@@ -234,6 +235,8 @@ private struct DiaryDayContent: View {
 
     var body: some View {
         MemberChips(context: day.context, memberId: day.memberId) { m in Task { await model.go(memberId: m) } }
+        // Prototype Diario `semConexao`: the stored day, read only, under the member chips (the web's offline banner).
+        if !model.changes.online { MfpBanner(T.diaryOfflineBanner, tone: .warning, glyph: MfpGlyph.wifiOff) }
         if !day.isSelf, let member = day.member {
             MfpBanner(member.dependent ? T.diaryDependentBanner(member.displayName) : T.diaryOtherAdultBanner(member.displayName))
         }

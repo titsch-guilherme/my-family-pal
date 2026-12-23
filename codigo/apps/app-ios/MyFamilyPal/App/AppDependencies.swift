@@ -115,6 +115,7 @@ final class AppDependencies {
         family = built.family
         home = built.home
         foods = built.foods
+        built.foods.use(connectivity: connectivity)
         recipes = built.recipes
         menu = built.menu
         workouts = built.workouts

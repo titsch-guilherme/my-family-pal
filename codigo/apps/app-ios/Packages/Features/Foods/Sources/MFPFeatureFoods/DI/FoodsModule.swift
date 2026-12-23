@@ -17,6 +17,8 @@ public final class FoodsModule: Sendable {
 
     /// Real service: HTTP over the `nutrition` contracts.
     public convenience init(client: APIClient) { self.init(gateway: HTTPFoodsGateway(client: client)) }
+    /// The app's connection: the diary shows "Sem conexão" and does not log while it is off.
+    @MainActor public func use(connectivity: any ConnectivityMonitor) { changes.connectivity = connectivity }
 
     /// Food → Alimentos (the catalog); `initial` opens screens over the list (Cadastrar alimento from a recipe).
     @MainActor public func makeRootView(sectionNav: AnyView? = nil, initial: [FoodsScreen] = [],
