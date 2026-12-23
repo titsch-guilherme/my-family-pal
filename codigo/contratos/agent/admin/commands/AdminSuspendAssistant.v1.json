@@ -158,11 +158,28 @@
               }
             ]
           },
+          "userName": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "familyId": {
             "type": "string",
             "minLength": 1,
             "maxLength": 64,
             "description": "Identificador opaco (ULID)."
+          },
+          "familyName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
           },
           "until": {
             "oneOf": [
@@ -186,6 +203,11 @@
             ],
             "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
           },
+          "reasonText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
           "setBy": {
             "type": "string",
             "minLength": 1,
@@ -199,8 +221,12 @@
         "required": [
           "scope",
           "userId",
+          "userName",
           "familyId",
+          "familyName",
           "until",
+          "reasonCategory",
+          "reasonText",
           "setBy",
           "setAt"
         ]

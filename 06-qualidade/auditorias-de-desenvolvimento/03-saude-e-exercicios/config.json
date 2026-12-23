@@ -208,41 +208,22 @@
       "aderencia": 0.9498,
       "regioes": [],
       "regra": "métrica da fonte DM Sans no iOS (texto 1 a 1,5 pt mais baixo ou mais alto que no protótipo), sem correção local"
+    },
+    {
+      "arquivo": "ios-execucao-treino-peso-corporal-compact-nativo.png",
+      "tela": "ExecucaoTreino",
+      "estado": "pesoCorporal",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-657",
+      "prototipo_hash": null,
+      "aderencia": 0.9487,
+      "regioes": [],
+      "regra": "métrica da fonte DM Sans no iOS: a linha \"Costas, bíceps · peso corporal · 1RM não se aplica\" quebra uma palavra antes do protótipo, sem correção local"
     }
   ],
   "telas_por_plataforma": [],
   "adiamentos": [
-    {
-      "rf": "RF-SAU-EXECUCAO-013",
-      "componentes": [
-        "app-ios"
-      ],
-      "verificacoes": [
-        "casos",
-        "criterios",
-        "design",
-        "visual"
-      ],
-      "decisao": "DEC-652",
-      "gatilho": "etapa B da execução no iPhone",
-      "motivo": "A sessão do iPhone ainda não tem a carga digitada nem a sugerida; a conversão para lb entra com a etapa B (branch claude/modulo-03-unidades-ios-treino). Escolha do Guilherme em 2026-12-19."
-    },
-    {
-      "rf": "RF-SAU-EXECUCAO-002",
-      "componentes": [
-        "app-ios"
-      ],
-      "verificacoes": [
-        "casos",
-        "criterios",
-        "design",
-        "visual",
-        "base"
-      ],
-      "decisao": "DEC-651",
-      "gatilho": "etapa B da execução no iPhone",
-      "motivo": "A série atual do iPhone ainda não tem os campos digitados (carga e repetições), o envio pela barra do teclado nem o registro ao fechar o teclado; entram com a etapa B da execução no iPhone (aprovado pelo Guilherme em 2026-12-19 21:36 UTC, \"Pode seguir com A\")."
-    },
     {
       "rf": "RF-SAU-EXERCICIO-005",
       "componentes": [
@@ -288,8 +269,7 @@
         "C07"
       ],
       "componentes": [
-        "app-ios",
-        "web-app"
+        "app-ios"
       ],
       "decisao": "DEC-812",
       "gatilho": "PR da biblioteca da r31",
@@ -309,6 +289,74 @@
       "decisao": "DEC-812",
       "gatilho": "PR da biblioteca da r31",
       "motivo": "A r31 redesenhou a BibliotecaExercicios (filtros recolhidos); o iPhone ainda mostra a versão anterior até o PR da biblioteca da r31, e as capturas ficam entre 62% e 76% de aderência. As capturas continuam sendo feitas. Extensão aprovada pelo Guilherme em 2026-12-20."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-004",
+      "componentes": [
+        "app-ios"
+      ],
+      "casos": [
+        "C07",
+        "C11",
+        "C12"
+      ],
+      "verificacoes": [
+        "casos",
+        "criterios",
+        "base"
+      ],
+      "decisao": "DEC-653",
+      "gatilho": "PR do som do fim do descanso (RF-SAU-EXECUCAO-014)",
+      "motivo": "O som dos últimos segundos do descanso no iPhone (C07), com o aparelho no silencioso (C11) e desligado (C12) entra com o PR do som do fim do descanso, que muda esse som nas três plataformas (aprovado pelo Guilherme em 2026-12-20 00:31 UTC, \"Pode seguir com A\")."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-007",
+      "componentes": [
+        "app-ios"
+      ],
+      "casos": [
+        "C06"
+      ],
+      "verificacoes": [
+        "casos",
+        "criterios"
+      ],
+      "decisao": "DEC-655",
+      "gatilho": "PR do resumo do treino no iPhone, logo depois do PR 384",
+      "motivo": "Corrigir uma série no resumo do iPhone, com o recálculo de volume e recordes, entra no PR próprio do resumo no iPhone, que abre na main depois do merge do PR 384 (aprovado pelo Guilherme em 2026-12-20 02:06 UTC, \"A\")."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-007",
+      "componentes": [
+        "app-ios"
+      ],
+      "telas": [
+        "ResumoTreino",
+        "ExecucaoTreino"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-655",
+      "gatilho": "PR do resumo do treino no iPhone, logo depois do PR 384",
+      "motivo": "As capturas do iPhone do último exercício (execucao-treino-ultimo), do resumo com séries por fazer (resumo-treino-por-fazer) e da correção no resumo (resumo-treino-corrigir) entram com o PR do resumo no iPhone (aprovado pelo Guilherme em 2026-12-20 02:06 UTC, \"A\")."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "componentes": [
+        "app-ios"
+      ],
+      "telas": [
+        "ExecucaoTreino"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-656",
+      "gatilho": "PR do som do fim do descanso (RF-SAU-EXECUCAO-014)",
+      "motivo": "O menu do exercício no iPhone ainda não tem a linha \"Som do fim do descanso\", que entra com o PR do som (DEC-653); as capturas do menu voltam a ser cobradas nele."
     }
   ],
   "contrato": "health",
@@ -428,6 +476,14 @@
         "C03"
       ],
       "motivo": "Muda quem vê ou pode fazer a ação, não o desenho: a tela é a mesma dos outros cenários do RF, sem estado próprio no protótipo. Provada em teste unitário ou mockado."
+    },
+    {
+      "rf": "RF-SAU-TREINO-007",
+      "criterios": [
+        "C05",
+        "C06"
+      ],
+      "motivo": "Regra de data e de sessão aberta sem desenho próprio: a folha é a do C04 e a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
     },
     {
       "rf": "RF-SAU-TREINO-008",

@@ -101,7 +101,7 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
 
     listWorkouts: (memberId, call) => pages<WorkoutSummary>('ListWorkouts', { memberId }, call),
     getWorkout: (workoutId, call) => get<Workout>('GetWorkout', { workoutId }, call),
-    createWorkout: async (memberId, workout) => ({ workoutId: (await send('CreateWorkout', { memberId, ...workout })).aggregateId ?? '' }),
+    createWorkout: async (memberId, workout, placement) => ({ workoutId: (await send('CreateWorkout', { memberId, ...workout, ...(placement ? { placement } : {}) })).aggregateId ?? '' }),
     updateWorkout: async (workoutId, workout) => {
       await send('UpdateWorkout', { workoutId, ...workout });
     },
@@ -112,6 +112,10 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
       const r = await send('CopyWorkout', { scope, sourceId, targetMemberId });
       const result = (r.result ?? {}) as { workoutIds?: string[]; planId?: string | null };
       return { workoutIds: result.workoutIds ?? [], planId: result.planId ?? null };
+    },
+    logWorkoutSession: async (log) => {
+      await send('LogWorkoutSession', { ...log });
+      // The exercises of the workout do not get a new "last used" (no sets), so the library stays.
     },
     getWorkoutPlan: (memberId, call) => get<PlanView>('GetWorkoutPlan', { memberId }, call),
     setWorkoutPlan: async (memberId, plan, planId) => {
