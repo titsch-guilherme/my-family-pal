@@ -205,6 +205,7 @@ export const PT_BR = {
     modelCycleHelp: 'Treinos e folgas numa sequência que você segue no seu ritmo, sem dia fixo.',
     modelWeeklyHelp: 'Cada treino num dia fixo da semana, com horário se quiser.',
     saveFailed: 'Não foi possível salvar. Tente de novo.',
+    placeRefused: 'O plano de treino mudou e o lugar escolhido não existe mais. Salve de novo para guardar como treino livre.',
   },
   navigation: {
     healthSections: 'Seções de saúde',
@@ -693,6 +694,7 @@ export const EN_US: Texts = {
     modelCycleHelp: 'Workouts and rest days in a sequence you follow at your own pace, with no fixed weekday.',
     modelWeeklyHelp: 'Each workout on a fixed weekday, with a time if you want.',
     saveFailed: "Couldn't save. Try again.",
+    placeRefused: 'The plan changed and the place you chose is gone. Save again to keep this as a free workout.',
   },
   navigation: {
     healthSections: 'Health sections',
