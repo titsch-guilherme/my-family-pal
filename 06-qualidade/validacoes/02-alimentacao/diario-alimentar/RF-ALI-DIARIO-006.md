@@ -76,6 +76,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | ali, and, ios, web |  |  |  |  |  |
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-006.test.ts` | Local (Vitest) | E3 | passou |
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-006.test.tsx` | Local (Vitest) | E4 | passou |
+| C05 Trocar um item (decidido em 2026-12-16, DEC-526) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario006Tests.swift` | Local (swift test, macOS) | E5 | passou |
 
 ## 2. Execuções
 
@@ -87,6 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-20 | `973c498bf` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#388; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2026-12-20 | `3e810839c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#388; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E5 | 2026-12-23 | `f66b9ae04` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

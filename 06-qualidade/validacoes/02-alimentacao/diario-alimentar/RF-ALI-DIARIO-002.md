@@ -78,6 +78,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Dia futuro sem cardápio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario002Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C05 Dia futuro sem cardápio | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-002.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526) | and, ios |  |  |  |  |  |
+| C06 Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario002Tests.swift` | Local (swift test, macOS) | E3 | passou |
 
 ## 2. Execuções
 
@@ -87,6 +88,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-23 | `f66b9ae04` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
