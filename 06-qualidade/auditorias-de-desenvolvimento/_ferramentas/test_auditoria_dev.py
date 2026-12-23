@@ -466,6 +466,26 @@ class ProvaE2ETest(unittest.TestCase):
             self.assertEqual(ad.pastas_do_rf("06-landing-page", "RF-LAND-X-001", "x", "web", ["landing-page"]), (["codigo/apps/landing-page", "codigo/pacotes/ui-web"], []))
             self.assertEqual(ad.pastas_do_rf("01-x", RF_A, "x", "web", ["web-app", "landing-page"])[0], ad.RAIZ_PLAT["web"])
 
+    def test_a_backoffice_case_is_web_and_ages_with_the_admin_app(self):
+        """The backoffice (web-admin-app) is captured in the browser, but web-app changes do not touch it."""
+        comps = ["web-admin-app", "servico-identidade-familia"]
+        self.assertEqual((ad.PLATAFORMAS_UI["web-admin-app"], ad.PLAT_DE_ABREV["admin"]), ("web", "web"))
+        with mock.patch.object(ad, "ler_json", return_value={}):
+            self.assertEqual(ad.pastas_do_rf("05-backoffice", "RF-BKO-X-001", "x", "web", comps), (["codigo/apps/web-admin-app", "codigo/pacotes/ui-web"], []))
+            self.assertEqual(ad.pastas_do_rf("01-x", RF_A, "x", "web", ["web-app", "web-admin-app"])[0], ad.RAIZ_PLAT["web"])
+        self.assertNotIn("codigo/apps/web-admin-app", ad.RAIZ_PLAT["web"])
+
+    def test_a_backoffice_capture_is_charged_against_the_admin_app(self):
+        r = {"id": "RF-BKO-X-001", "checks": [{"chave": "registro", "status": ad.OK, "detalhe": ""}], "testes": {"web-admin-app": []},
+             "componentes": ["web-admin-app"], "sem_linha": [], "cenarios": [], "plataformas_ui": ["web"]}
+        d = {"modulo": "05-backoffice", "aderencia": {"comparacoes": [], "limiar": 0.95}, "rfs": [],
+             "roteiro": [{"id": "busca", "tela": "Busca", "rfs": ["RF-BKO-X-001"], "plataformas": ["web"]}],
+             "capturas": [{"roteiro": "busca", "plataforma": "web", "sha": "abc", "arquivo": "web-busca-large.png"}]}
+        with mock.patch.object(ad, "captura_velha", return_value=True) as velha:
+            bloqueios, _ = ad.cobrar_rf(r, d, [], {"web"}, com_e2e=False)
+        self.assertEqual(velha.call_args.args[1:], (["codigo/apps/web-admin-app", "codigo/pacotes/ui-web"], []))
+        self.assertTrue(any("captura `busca`" in b for b in bloqueios))
+
     def test_a_journey_without_file_is_named(self):
         self.assertIn("`01-x` não existe", self.falta([], existe=False))
 
@@ -975,6 +995,17 @@ class OutroServicoTest(unittest.TestCase):
 
     def test_an_answer_outside_the_contract_is_an_error(self):
         self.assertTrue(self.dados({})["erros"])
+
+    def test_a_backoffice_query_is_checked_against_the_admin_contract(self):
+        schema = {"properties": {"result": {"type": "object", "required": ["role"]}}}
+        fixture = {"contrato": "backoffice", "data_de_referencia": "2026-12-08",
+                   "respostas": {"AdminGetMyOperator": [{"caso": "a", "result": {}}]}}
+        ctx = {"rfs": [{"telas": ["T"], "contratos": ["QRY-AdminGetMyOperator"]}]}
+        with mock.patch.object(ad, "ler_json", side_effect=lambda p, d=None: schema if "/backoffice/admin/queries/" in p else fixture if p.endswith("05-x.json") else d), \
+                mock.patch.object(ad, "config", return_value={}), mock.patch.object(ad, "_telas_do_modulo", return_value={}):
+            erros = ad.dados_do_modulo("05-x", ctx)["erros"]
+        self.assertEqual(len(erros), 1)
+        self.assertIn("role", erros[0])
 
 
 if __name__ == "__main__":

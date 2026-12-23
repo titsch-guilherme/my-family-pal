@@ -414,14 +414,16 @@
       "rfs": [
         "RF-INI-RESUMO-001",
         "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-003"
+        "RF-INI-RESUMO-003",
+        "RF-INI-PASSOS-002"
       ],
       "criterios": [
         "RF-INI-RESUMO-001:C02",
         "RF-INI-RESUMO-002:C06",
-        "RF-INI-RESUMO-003:C01"
+        "RF-INI-RESUMO-003:C01",
+        "RF-INI-PASSOS-002:C03"
       ],
-      "descricao": "12:30: sem avisos, almoço do cardápio aprovado",
+      "descricao": "12:30: sem avisos, almoço do cardápio aprovado; todos os primeiros passos feitos, sem a área",
       "plataformas": [
         "web",
         "and",
@@ -492,6 +494,31 @@
         ]
       },
       "como_chegar": "Família nova → cadastrar uma receita → voltar ao Início"
+    },
+    {
+      "id": "inicio-treino-feito",
+      "tela": "Inicio",
+      "estado": "passoFeito",
+      "rfs": [
+        "RF-INI-PASSOS-002"
+      ],
+      "criterios": [
+        "RF-INI-PASSOS-002:C02"
+      ],
+      "descricao": "O primeiro treino foi cadastrado: o passo sai da lista (o protótipo só desenha o caso da receita)",
+      "plataformas": [
+        "web"
+      ],
+      "so_evidencia": [
+        "web"
+      ],
+      "web": {
+        "rota": "home?state=treinoFeito",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família nova → cadastrar um treino → voltar ao Início"
     },
     {
       "id": "inicio-lanche-da-noite",
