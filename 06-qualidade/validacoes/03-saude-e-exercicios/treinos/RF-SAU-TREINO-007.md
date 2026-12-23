@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/h
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-TREINO-007
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-18
+atualizado: 2026-12-23
 ---
 
 # Validação — RF-SAU-TREINO-007 Registrar sessão de treino realizada
@@ -19,31 +19,43 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por | Falta revalidar |
 |---|---|---|---|---|
-| RF | `RF-SAU-TREINO-007` | `72bc46379e04772b` | E2 | — |
+| RF | `RF-SAU-TREINO-007` | `e07939191d83b36b` | E12 | and, ios |
 | Cenário | `Registrar sessão` | `801775200c7e9e38` | E2 | — |
 | Cenário | `Sessão com ajustes` | `071259ad5b9ca3c4` | E2 | — |
 | Cenário | `Dependente com conta vinculada` | `84641f626d453c8d` | E2 | — |
-| RN | `RN-SAU-TREINO-006` | `057fb60592f31d1b` | E2 | — |
+| Cenário | `Registro rápido sem a execução (pedido de 2026-12-15, TRE-02)` | `e082f8218f2f2e1a` | E12 | and, ios |
+| Cenário | `Registro rápido de um dia anterior` | `8cf67d1be75dc5ae` | E12 | and, ios |
+| Cenário | `Treino em andamento` | `46962bf8e984f59d` | E12 | and, ios |
+| RN | `RN-SAU-TREINO-006` | `5361cd5673bacc10` | E12 | and, ios |
 | Contrato | `codigo/contratos/health/commands/DeleteWorkoutSession.v1.json` | `fb318efc16e94d88` | E2 | — |
-| Contrato | `codigo/contratos/health/commands/LogWorkoutSession.v1.json` | `bbbe8c0f90365315` | E8 | ios, sau |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` | `c45b44340c17990e` | E8 | ios, sau |
+| Contrato | `codigo/contratos/health/commands/LogWorkoutSession.v1.json` | `66a3096b949adb03` | E12 | and, ios |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` | `c45b44340c17990e` | E11 | ios |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` | E2 | — |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionDeleted.v1.json` | `37fb3402e792b0b3` | E2 | — |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionUpdated.v1.json` | `c4d23a7fcf1f6865` | E2 | — |
-| Tela | `saude-e-exercicios/ResumoTreino` | `2da0fd57333fdc76` | E8 | ios |
+| Tela | `saude-e-exercicios/ResumoTreino` | `caf2074fbc05d718` | E12 | and, ios |
+| Tela | `saude-e-exercicios/TreinosPlano` | `61fc5d7fb02259a8` | E12 | and, ios |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E3 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E12 | and, ios |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E12 | and, ios |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
 | Componente | `Card` | `45548f5420e11dbb` | E10 | ios |
 | Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E12 | and, ios |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E12 | and, ios |
 | Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E12 | and, ios |
 | Componente | `MuscleMap` | `e811b723aa42df93` | E2 | — |
 | Componente | `NavigationRail` | `6018bfc482d1154d` | E8 | ios |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E12 | and, ios |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E12 | and, ios |
 | Componente | `Sheet` | `3bc0c698c67722db` | E3 | — |
 | Componente | `Snackbar` | `40edabe787a2d1cc` | E2 | — |
 | Componente | `StatGroup` | `cc5cce7564c42049` | E2 | — |
 | Componente | `StepProgress` | `31f512198ce7e7a4` | E8 | ios |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E12 | and, ios |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
 
 ## 1. Critérios de aceite → testes
@@ -52,32 +64,33 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Registrar sessão | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
+| C01 Registrar sessão | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E11 | passou |
 | C01 Registrar sessão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E10 | passou |
-| C01 Registrar sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E10 | passou |
-| C02 Sessão com ajustes | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
+| C01 Registrar sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
+| C02 Sessão com ajustes | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E11 | passou |
 | C02 Sessão com ajustes | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E10 | passou |
-| C02 Sessão com ajustes | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E10 | passou |
-| C03 Dependente com conta vinculada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
+| C02 Sessão com ajustes | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
+| C03 Dependente com conta vinculada | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E11 | passou |
 | C03 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauTreino007Test.kt` | Local (JVM, Gradle) | E10 | passou |
-| C03 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E10 | passou |
+| C03 Dependente com conta vinculada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
 | C01 Registrar sessão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C02 Sessão com ajustes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C03 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino007Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C01 Registrar sessão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C02 Sessão com ajustes | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
 | C03 Dependente com conta vinculada | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionHistoryScreenTest.kt` | Local (JVM, Gradle) | E10 | passou |
-| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | sau | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E11 | passou |
 | C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | and | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | web | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
+| C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E12 | passou |
 | C04 Registro rápido sem a execução (pedido de 2026-12-15, TRE-02) | ios | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C05 Registro rápido de um dia anterior | sau | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Registro rápido de um dia anterior | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E11 | passou |
 | C05 Registro rápido de um dia anterior | and | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C05 Registro rápido de um dia anterior | web | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Registro rápido de um dia anterior | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
 | C05 Registro rápido de um dia anterior | ios | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C06 Treino em andamento | sau | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Treino em andamento | sau | N/A | N/A — sem camada do serviço na tabela de casos: a tela esconde a ação | — | — | — |
 | C06 Treino em andamento | and | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C06 Treino em andamento | web | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Treino em andamento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-007.test.tsx` | Local (Vitest) | E12 | passou |
 | C06 Treino em andamento | ios | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 
 ## 2. Execuções
@@ -96,6 +109,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E9 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E10 | 2026-12-18 | `5b2a4bbf7` | Local macOS: JVM (Gradle), Maestro e jornadas do Android contra dev, Vitest | passou | PR titsch-guilherme/my-family-pal#342; suítes inteiras de and e web do 03 depois da mudança do `Card` na main |
+| E11 | 2026-12-23 | `1742fe70` | Local Linux (Vitest) | passou | PR_LINK; suítes do serviço: command-side 241 e query-side 100, todas passaram, com a recusa de data de mais de 30 dias |
+| E12 | 2026-12-23 | `1742fe70` | Local Linux (Vitest; capturas no Chromium) | passou | PR_LINK; web-app: workouts 281 testes e as capturas da tela de planos |
 
 ## 3. RNF verificados junto
 
@@ -114,6 +129,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-17 | só web: Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `NavigationRail` 4feab192→6018bfc4; Componente `StepProgress` falta em and, ios | C01, C02, C03 | — | E5 |
 | V5 | 2026-12-17 | só and: Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `StepProgress` falta em and, ios | C01, C02, C03 | — | E8 |
 | V6 | 2026-12-18 | só and, web: Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` falta em ios, sau; Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` falta em ios, sau; Tela `saude-e-exercicios/ResumoTreino` falta em ios; Componente `Card` b0220584→45548f54; Componente `NavigationRail` falta em ios; Componente `StepProgress` falta em ios | C01, C02, C03 | — | E10 |
+| V7 | 2026-12-23 | só sau: RF `RF-SAU-TREINO-007` 72bc4637→e0793919; Cenário `Registro rápido sem a execução (pedido de 2026-12-15, TRE-02)` novo; Cenário `Registro rápido de um dia anterior` novo; Cenário `Treino em andamento` novo; RN `RN-SAU-TREINO-006` 057fb605→5361cd56; Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` bbbe8c0f→66a3096b; Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` falta em ios, sau; Tela `saude-e-exercicios/ResumoTreino` 2da0fd57→caf2074f; Tela `saude-e-exercicios/TreinosPlano` novo; Componente `Avatar` novo; Componente `Badge` novo; Componente `Card` falta em ios; Componente `Chip` novo; Componente `EmptyState` novo; Componente `ListItem` novo; Componente `NavigationRail` falta em ios; Componente `SegmentedControl` novo; Componente `SetRow` novo; Componente `StepProgress` falta em ios; Componente `TabBar` novo | C01, C02, C03, C04, C05, C06 | — | E11 |
+| V8 | 2026-12-23 | só web: RF `RF-SAU-TREINO-007` falta em and, ios, web; Cenário `Registro rápido sem a execução (pedido de 2026-12-15, TRE-02)` falta em and, ios, web; Cenário `Registro rápido de um dia anterior` falta em and, ios, web; Cenário `Treino em andamento` falta em and, ios, web; RN `RN-SAU-TREINO-006` falta em and, ios, web; Contrato `codigo/contratos/health/commands/LogWorkoutSession.v1.json` falta em and, ios, web; Contrato `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` falta em ios; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios, web; Tela `saude-e-exercicios/TreinosPlano` falta em and, ios, web; Componente `Avatar` falta em and, ios, web; Componente `Badge` falta em and, ios, web; Componente `Card` falta em ios; Componente `Chip` falta em and, ios, web; Componente `EmptyState` falta em and, ios, web; Componente `ListItem` falta em and, ios, web; Componente `NavigationRail` falta em ios; Componente `SegmentedControl` falta em and, ios, web; Componente `SetRow` falta em and, ios, web; Componente `StepProgress` falta em ios; Componente `TabBar` falta em and, ios, web | C01, C02, C03, C04, C05, C06 | — | E12 |
 
 ## 5. Critérios retirados
 
