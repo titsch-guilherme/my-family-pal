@@ -40,4 +40,4 @@ Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-n
 - Componente novo: `mcp-membros` ([ficha](../../../../04-componentes/mcp-membros/README.md), [arquitetura](../../../../03-arquitetura/02-por-componente/mcp-membros/README.md), [RNF](../../../../02-requisitos-nao-funcionais/02-por-componente/mcp-membros/README.md)).
 - Ferramentas: [`catalogo-de-ferramentas`](../catalogo-de-ferramentas/README.md), sem lista própria. Níveis de confirmação: [`confirmacoes-e-limites`](../confirmacoes-e-limites/README.md).
 - Privacidade: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`. A validação jurídica do envio a um cliente de terceiros está em aberto (`PQ-421`).
-- Design: a tela do membro (aviso, como conectar e clientes conectados) ainda será desenhada.
+- Design: telas `ConexaoMcp` (aviso, como conectar e clientes conectados) e `HistoricoConversas` (entrada).

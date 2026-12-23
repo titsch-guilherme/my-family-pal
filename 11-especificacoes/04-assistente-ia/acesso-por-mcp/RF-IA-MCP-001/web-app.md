@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-IA-MCP-001-web-app
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-IA-MCP-001
 componente: web-app
@@ -29,9 +29,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Telas em `3-aprovado` | ✅ | ConexaoMcp |
 | Componentes do design system em `3-aprovado` | ✅ | 10 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-26, IA-P-29, IA-P-31 |
+| Perguntas em aberto ligadas ao RF | ⛔ | abertas: IA-P-34 |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 

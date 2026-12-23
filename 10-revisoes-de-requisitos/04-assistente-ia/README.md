@@ -16,22 +16,27 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:03:07. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-22T21:06:32. Não edite à mão._
 
 ## Prontidão atual (2026-12-22)
 
-**59 de 59 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**57 de 59 RFs prontos para desenvolvimento (96.6%)**; 5 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 59 | 59 | 0 |
-| Pergunta em aberto | 32 | 32 | 0 |
+| Requisito | 59 | 58 | 0 |
+| Pergunta em aberto | 34 | 32 | 0 |
 | ADR | 25 | 25 | 0 |
 | Componente | 25 | 25 | 0 |
 | Tela | 4 | 4 | 0 |
 
 Principais bloqueios:
 
+- IA-P-33 — Quem usa só e-mail e senha pode conectar um cliente ao MCP? A página de login das famílias — a confirmar (1 RF)
+- IA-P-34 — As 12 metas de segurança, privacidade, desempenho e custo do servidor MCP (`RNF-MCPMEM-*`) — a confirmar (1 RF)
+- RF-IA-MCP-002 — Conectar um cliente de IA com a conta do app — alterado depois da aprovação (1 RF)
+- Casos de teste de RF-IA-MCP-002 — alterados depois da aprovação (1 RF)
+- Casos de teste de RF-IA-MCP-007 — alterados depois da aprovação (1 RF)
 
 ## Auditorias
 
@@ -45,6 +50,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-22-r11](revisoes/2026-12-22-r11/) | 2026-12-22 | — | — | — | — | — |
 | [2026-12-22-r10](revisoes/2026-12-22-r10/) | 2026-12-22 | 2026-12-22 | Guilherme | 3 | 0 | 0 |
 | [2026-12-22-r09](revisoes/2026-12-22-r09/) | 2026-12-22 | 2026-12-22 | Guilherme | 14 | 0 | 0 |
 | [2026-12-22-r08](revisoes/2026-12-22-r08/) | 2026-12-22 | 2026-12-22 | Guilherme | 24 | 0 | 0 |

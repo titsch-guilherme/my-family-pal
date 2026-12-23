@@ -17,6 +17,7 @@ Servidor MCP para membros liberados, em `my-family-pal.com/mcp` (`dev.my-family-
 | RNF-MCPMEM-SEG-004 | Ação sensível nunca executa direto | Escritas de confirmação simples sem prévia; reforçadas executadas | 0 e 0; id de uso único, 5 minutos, preso a pessoa, cliente, ferramenta e dados | Testes de contrato de todas as ferramentas de escrita | RNF-AGENTE-SEG-007 | proposto |
 | RNF-MCPMEM-SEG-005 | Conteúdo da família tratado como dado, e uso limitado | Comportamento e chamadas | Texto da família volta como conteúdo estruturado; 60 chamadas por minuto e 1.000 por dia por pessoa (a calibrar) | Casos de injeção sem modelo; teste de limite | RNF-AGENTE-SEG-006 | proposto |
 | RNF-MCPMEM-PRIV-001 | Aceite informado antes de qualquer dado sair | Chamadas atendidas sem aceite da versão vigente | 0; aceite com data e versão; retirada desconecta os clientes na hora | Teste funcional | RNF-PRIV-002 | proposto |
+| RNF-MCPMEM-PRIV-002 | O token do cliente de IA não leva dado pessoal | Campos do token | 0 campos de e-mail, nome, foto, família ou papel, também depois de renovado; só o identificador da pessoa, o cliente, o escopo e a audiência | Teste do gatilho de geração do token na CI; conferência de um token real em `dev`, com evidência no PR | RNF-PRIV-002 | proposto |
 | RNF-MCPMEM-MANUT-001 | Mesmas ferramentas do assistente | Diferença entre o catálogo e as ferramentas servidas | 0, fora as exclusões da `RN-IA-MCP-005`; ferramentas geradas dos contratos | Teste de paridade na CI | RNF-MANUT-006 | proposto |
 | RNF-MCPMEM-DESEMP-001 | Pouco tempo a mais sobre o serviço | Tempo extra | p95 <= 400 ms acima da operação, com a conferência e a troca de token; partida a frio <= 1,5 s | Métricas do Lambda em `dev` | RNF-DESEMP-006 | proposto |
 | RNF-MCPMEM-COMPAT-001 | Protocolo e clientes | Compatibilidade | Streamable HTTP e autorização da especificação MCP 2025-11-25 ou mais nova; claude.ai, Claude Desktop, Claude no celular e Claude Code testados a cada versão | Conexão manual em `dev`, com evidência no PR | — | proposto |
@@ -25,7 +26,8 @@ Servidor MCP para membros liberados, em `my-family-pal.com/mcp` (`dev.my-family-
 
 ## Perguntas em aberto
 
-- `PQ-421` (jurídico) e `PQ-424` (prova de conceito do login), no ADR-0084.
+- `PQ-421` (jurídico): a validação ainda está por fazer. `PQ-425` (conta só com e-mail e senha): sugestão IA-P-33.
+- `PQ-424` (prova do login) respondida em 2026-12-22 (`DEC-947`).
 
 ## Estratégia de verificação
 

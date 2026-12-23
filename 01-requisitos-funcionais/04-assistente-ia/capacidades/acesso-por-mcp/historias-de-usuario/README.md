@@ -100,6 +100,17 @@ Cenário: Token de outro lugar
 Cenário: O token do cliente não abre o resto
   Quando alguém usa o token do cliente de IA direto em /api ou em /agent
   Então a chamada é recusada
+
+Cenário: O token não leva dados pessoais
+  Quando o cliente de "Guilherme" recebe o token, ou o renova
+  Então o token traz só o identificador da pessoa e o acesso a este servidor
+  E não traz e-mail, nome, foto, famílias nem papel
+
+Cenário: Conta de e-mail e senha
+  Dado que uma pessoa liberada entra no app só com e-mail e senha
+  Quando ela conecta o cliente e entra com o Google do mesmo e-mail
+  Então o Google fica ligado à conta dela e o cliente é conectado a essa conta
+  E se entrar com o Google de outro e-mail, o cliente recebe que o acesso não está liberado
 ```
 
 **Casos de teste**
@@ -113,6 +124,8 @@ Cenário: O token do cliente não abre o resto
 | C05 Cliente fora da lista | mcp-mem | mcp-mem | — | — | — |
 | C06 Token de outro lugar | mcp-mem | mcp-mem | — | — | — |
 | C07 O token do cliente não abre o resto | — | id-fam | — | — | teste negativo de autorização |
+| C08 O token não leva dados pessoais | id-fam | — | — | — | gatilho de geração do token; conferência com token real em dev |
+| C09 Conta de e-mail e senha | id-fam | mcp-mem | — | — | sugestão IA-P-33 |
 
 ### RF-IA-MCP-003 — Aviso e aceite antes de conectar
 
@@ -323,7 +336,7 @@ Cenário: Acesso retirado pela equipe
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Lista | — | and, ios, web | and, ios, web | — |
-| C02 Desconectar | mcp-mem | and, ios, web | and, ios, web | — |
+| C02 Desconectar | mcp-mem, id-fam | and, ios, web | and, ios, web | — |
 | C03 Nenhum cliente | — | and, ios, web | and, ios, web | and, ios, web |
 | C04 Acesso retirado pela equipe | — | and, ios, web | and, ios, web | — |
 
