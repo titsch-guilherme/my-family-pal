@@ -54,7 +54,11 @@ export function createHttpMenuGateway(client: HttpClient): MenuGateway {
       const { familyId, memberId, kind, role } = me.family;
       let members: Member[] = [];
       try {
-        const page = await get<{ items: MemberItem[] }>('family', 'ListFamilyMembers', { familyId, limit: '100' }, call);
+        const page = await versions.read(
+          familyId,
+          (minVersion) => get<{ items: MemberItem[] }>('family', 'ListFamilyMembers', { familyId, limit: '100', ...(minVersion === undefined ? {} : { minVersion: String(minVersion) }) }, call),
+          call?.signal,
+        );
         members = page.items.filter((m) => (m.status ?? 'active') === 'active').map((m) => ({ memberId: m.memberId, displayName: m.displayName, kind: m.kind }));
       } catch {
         // Names decorate the servings and the coverage; the menu works without them.

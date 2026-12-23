@@ -1,6 +1,7 @@
 import { ConflictError, DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { assertAccess, type Access } from './access.ts';
 import { findExercise, requireExercise, type ExerciseInfo } from './exercises.ts';
+import { daysBefore, localDateOf } from './local-date.ts';
 import type { DirectoryMember, FamilyDirectory, Session, SessionExercise, SessionSet, TargetSet, Workout, WorkoutExercise } from './model.ts';
 import { cyclePositionFor, normalizeSupersets } from './workouts.ts';
 import type { Work } from './work.ts';
@@ -123,6 +124,16 @@ export const managedSession = (
 const notFuture = (work: Work, iso: string, pointer: string): void => {
   if (new Date(iso).getTime() > work.ctx.now.getTime() + CLOCK_SKEW_MS) {
     throw invalid('future-date', 'Informe uma data até agora.', pointer);
+  }
+};
+
+/** Days back a quick log may go, today excluded (RF-SAU-TREINO-007 C05). */
+const QUICK_LOG_MAX_DAYS = 30;
+
+/** Counted in the client's calendar (DEC-120): the whole day 30 days ago is still accepted, whatever the hour. */
+const notTooOld = (work: Work, iso: string, pointer: string): void => {
+  if (localDateOf(iso, work.ctx.timeZone) < daysBefore(work.today, QUICK_LOG_MAX_DAYS)) {
+    throw invalid('date-too-old', `Informe uma data dos últimos ${QUICK_LOG_MAX_DAYS} dias.`, pointer);
   }
 };
 
@@ -633,6 +644,7 @@ export const logQuickSession = (work: Work, directory: FamilyDirectory, actor: D
     throw new ConflictError('A sessão está em andamento.', 'session-in-progress');
   }
   notFuture(work, input.performedAt, '/performedAt');
+  notTooOld(work, input.performedAt, '/performedAt');
   let workout: Workout | undefined;
   if (input.workoutId !== null) {
     workout = work.get('WORKOUT', input.workoutId);

@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-23T18:25:26",
+  "atualizado": "2026-12-23T18:45:07",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -1180,7 +1180,7 @@
       "data": "2026-12-19",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f4f18a3892779e05",
+      "hash": "caa361d93bcd7176",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-001": "61a8b4ba9670e32f",
@@ -1378,6 +1378,20 @@
           "hash": "f4f18a3892779e05",
           "hash_anterior": "6f5c63e830a0f215",
           "feedback": "correção mecânica (DEC-054: rodada r33 do 03 (2026-12-20), 3 de 3 decididos pelo responsável; o protótipo segue o RF aprovado); DIV-530"
+        },
+        {
+          "rodada": "2026-12-19-r28",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: valem a regra (RN-SAU-TREINO-010) e o componente aprovados",
+          "divergencias": [
+            "DIV-531"
+          ],
+          "hash": "caa361d93bcd7176",
+          "hash_anterior": "f4f18a3892779e05",
+          "feedback": "correção mecânica (DEC-003: valem a regra (RN-SAU-TREINO-010) e o componente aprovados); DIV-531"
         }
       ]
     },

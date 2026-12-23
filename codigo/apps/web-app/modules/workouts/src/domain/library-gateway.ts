@@ -2,9 +2,10 @@
 // QRY-GetExerciseHistory, QRY-ListPersonalRecords, QRY-ListWorkouts, QRY-GetWorkout, QRY-GetWorkoutPlan,
 // CMD-CreateCustomExercise, CMD-UpdateCustomExercise, CMD-DeleteCustomExercise, CMD-CreateWorkout, CMD-UpdateWorkout,
 // CMD-DeleteWorkout, CMD-CopyWorkout, CMD-SetWorkoutPlan, QRY-ListWorkoutPlans, CMD-RemoveWorkoutFromPlan,
-// CMD-ArchiveWorkoutPlan, CMD-ChooseWorkoutPlan, CMD-DeleteWorkoutPlan). Pure (R2).
+// CMD-ArchiveWorkoutPlan, CMD-ChooseWorkoutPlan, CMD-DeleteWorkoutPlan, CMD-LogWorkoutSession). Pure (R2).
 
 import type { Call } from './household-gateway.ts';
+import type { QuickLog } from './quick-log.ts';
 import type {
   Exercise,
   ExerciseHistoryItem,
@@ -63,6 +64,8 @@ export interface LibraryGateway {
   updateWorkout(workoutId: string, workout: WorkoutInput): Promise<void>;
   deleteWorkout(workoutId: string): Promise<void>;
   copyWorkout(scope: 'workout' | 'plan', sourceId: string, targetMemberId: string): Promise<CopyResult>;
+  /** RF-SAU-TREINO-007 C04: a finished session without sets; the workout does not change and the plan moves on. */
+  logWorkoutSession(log: QuickLog): Promise<void>;
 
   /* plans */
   getWorkoutPlan(memberId: string, call?: Call): Promise<PlanView>;
