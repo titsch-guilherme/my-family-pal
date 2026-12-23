@@ -713,6 +713,50 @@
       "como_chegar": "Saúde → TreinosPlano, estado \"copiarDe\" do protótipo: Copiar o plano de alguém da família"
     },
     {
+      "id": "treinos-plano-registrar-feito",
+      "tela": "TreinosPlano",
+      "estado": "registrarFeito",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "descricao": "Registrar como feito, sem a execução",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts?state=registrarFeito",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"registrarFeito\" do protótipo: Registrar como feito, sem a execução"
+    },
+    {
+      "id": "treinos-plano-registrado",
+      "tela": "TreinosPlano",
+      "estado": "registrado",
+      "rfs": [
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-007:C04"
+      ],
+      "descricao": "Treino registrado, com o próximo dia no aviso",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "workouts?state=registrado",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"registrado\" do protótipo: Treino registrado, com o próximo dia no aviso"
+    },
+    {
       "id": "treinos-plano-tirar-do-plano",
       "tela": "TreinosPlano",
       "estado": "tirarDoPlano",
