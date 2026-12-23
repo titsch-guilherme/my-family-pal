@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { Actor } from '@mfp/service-kit';
-import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
+import { ConflictError, ForbiddenError, NotFoundError, ProjectionBehindError, ValidationError } from '@mfp/service-kit/errors';
 import {
   inviteState,
   isAdmin,
@@ -33,11 +33,21 @@ interface Viewing {
  * The viewer's active member in the family, from the read model (the authority for reads; the token claims are only
  * hints). Removed members are refused on the next request (RN-IDF-FAMILIA-007).
  */
-const viewing = async (views: ReadModelRepository, actor: Actor, familyId: string): Promise<Viewing> => {
+const viewing = async (views: ReadModelRepository, actor: Actor, familyId: string, minVersion?: number): Promise<Viewing> => {
   const family = await views.getFamily(familyId);
+  reached(family, minVersion);
   const viewer = family?.members.find((m) => m.userId === actor.userId && m.status === 'active');
   if (!family || !viewer) throw new ForbiddenError('The user does not belong to this family.', 'not-a-family-member');
   return { family, viewer };
+};
+
+/**
+ * Read-your-writes (ADR-0078): with `minVersion`, a projection that has not reached it answers 409 `projection-behind`
+ * (with `Retry-After`), also when the document does not exist yet. Checked before who may see it: right after joining
+ * a family the projection may not list the new member yet.
+ */
+const reached = (view: { readonly version: number } | undefined, minVersion: number | undefined): void => {
+  if (minVersion !== undefined && (!view || view.version < minVersion)) throw new ProjectionBehindError();
 };
 
 /** Who sees whom (RN-IDF-FAMILIA-010, RN-IDF-MEMBRO-007/-012): pending only for admins; a dependent sees adults and dependents, not pending. */
@@ -95,8 +105,9 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
    * QRY-GetMyContext (RF-IDF-AUTH-005): account, family, role and the dependents under the user's care. The client
    * routes from it: family -> Início; none -> "Criar sua família"; 404 -> first access (terms, RF-IDF-AUTH-011).
    */
-  getMyContext: async (actor: Actor): Promise<MyContext> => {
+  getMyContext: async (actor: Actor, params: { minVersion?: number | undefined } = {}): Promise<MyContext> => {
     const user = await views.getUser(actor.userId);
+    reached(user, params.minVersion);
     if (!user) throw new NotFoundError('The account has not been created yet.', 'account-not-registered');
     const family = user.familyId ? await views.getFamily(user.familyId) : undefined;
     const member = family?.members.find((m) => m.memberId === user.memberId && m.status === 'active');
@@ -122,15 +133,16 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
    * QRY-GetMyPreferences (ADR-0070; RF-INI-PASSOS-003, RF-INI-RESUMO-002, RF-INI-ATALHO-002, RF-APP-NAV-010): the
    * account owner's own preferences, with the time of each, so the device applies the latest per field.
    */
-  getMyPreferences: async (actor: Actor) => {
+  getMyPreferences: async (actor: Actor, params: { minVersion?: number | undefined } = {}) => {
     const user = await views.getUser(actor.userId);
+    reached(user, params.minVersion);
     if (!user) throw new NotFoundError('The account has not been created yet.', 'account-not-registered');
     return myPreferences(user.preferences);
   },
 
   /** QRY-GetFamily (RF-IDF-FAMILIA-002). */
-  getFamily: async (actor: Actor, params: { familyId: string }) => {
-    const { family } = await viewing(views, actor, params.familyId);
+  getFamily: async (actor: Actor, params: { familyId: string; minVersion?: number | undefined }) => {
+    const { family } = await viewing(views, actor, params.familyId, params.minVersion);
     return {
       familyId: family.familyId,
       name: family.name,
@@ -143,8 +155,11 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
    * QRY-ListFamilyMembers (RF-IDF-FAMILIA-002, RF-IDF-CONVITE-003): the viewer first ("(você)"), then in order of
    * arrival; pending members only for admins. Opaque cursor bound to the family.
    */
-  listFamilyMembers: async (actor: Actor, params: { familyId: string; limit?: number | undefined; nextToken?: string | undefined }) => {
-    const { family, viewer } = await viewing(views, actor, params.familyId);
+  listFamilyMembers: async (
+    actor: Actor,
+    params: { familyId: string; limit?: number | undefined; nextToken?: string | undefined; minVersion?: number | undefined },
+  ) => {
+    const { family, viewer } = await viewing(views, actor, params.familyId, params.minVersion);
     const ordered = [viewer, ...family.members.filter((m) => m.memberId !== viewer.memberId && visibleTo(viewer, m))];
     let offset = 0;
     if (params.nextToken) {
@@ -164,8 +179,8 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
    * QRY-GetMemberProfile (RF-IDF-MEMBRO-002/-004/-008, RN-IDF-MEMBRO-012): no health data. The e-mail is shown to the
    * account owner and to the guardian of a linked dependent; a dependent sees only their own profile.
    */
-  getMemberProfile: async (actor: Actor, params: { familyId: string; memberId: string }) => {
-    const { family, viewer } = await viewing(views, actor, params.familyId);
+  getMemberProfile: async (actor: Actor, params: { familyId: string; memberId: string; minVersion?: number | undefined }) => {
+    const { family, viewer } = await viewing(views, actor, params.familyId, params.minVersion);
     const target = family.members.find((m) => m.memberId === params.memberId);
     const allowed =
       !!target && visibleTo(viewer, target) && (viewer.kind === 'adult' || target.memberId === viewer.memberId);
@@ -187,8 +202,8 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
    * One invite per pending member, the latest (RN-IDF-CONVITE-009): after the expiry sweep, an expired link invite stays
    * `expired` when a new one is created, and listing both would show the old one over a valid link (DEC-483).
    */
-  listPendingInvites: async (actor: Actor, params: { familyId: string }) => {
-    const { family, viewer } = await viewing(views, actor, params.familyId);
+  listPendingInvites: async (actor: Actor, params: { familyId: string; minVersion?: number | undefined }) => {
+    const { family, viewer } = await viewing(views, actor, params.familyId, params.minVersion);
     if (!isActiveAdult(viewer)) throw new ForbiddenError('Operation restricted to the adults of the family.', 'adult-required');
     const onlyLinks = !isAdmin(viewer);
     const now = clock.now();
@@ -220,8 +235,8 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
    * (link) can share it again without changing its validity (RN-IDF-CONVITE-010). The token is decrypted only here
    * (ADR-0041), checked against its hash and never logged.
    */
-  getInviteShareLink: async (actor: Actor, params: { familyId: string; inviteId: string }) => {
-    const { family, viewer } = await viewing(views, actor, params.familyId);
+  getInviteShareLink: async (actor: Actor, params: { familyId: string; inviteId: string; minVersion?: number | undefined }) => {
+    const { family, viewer } = await viewing(views, actor, params.familyId, params.minVersion);
     const invite = family.invites.find((i) => i.inviteId === params.inviteId);
     if (!invite) throw new NotFoundError('Invite not found.', 'invite-not-found');
     const target = family.members.find((m) => m.memberId === invite.targetMemberId);

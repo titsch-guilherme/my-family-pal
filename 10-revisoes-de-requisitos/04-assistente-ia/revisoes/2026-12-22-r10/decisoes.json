@@ -1,0 +1,35 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "04-assistente-ia",
+ "rodada": "2026-12-22-r10",
+ "gerado_em": "2026-12-22T16:05:34",
+ "exportado_em": "2026-12-22T21:08:14Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado na thread \"Liberar MCP do assistente para membros\" em 2026-12-22 21:08 UTC (\"r10 aprovado\").",
+ "itens": {
+  "ART:catalogo-de-textos": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "a6b17d06e3d11d10",
+   "tipo": "ART",
+   "id": "ART-TEXTOS",
+   "titulo": "Catálogo de textos dos apps"
+  },
+  "ART:dados-de-exemplo": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "3d0ae452f7ad0373",
+   "tipo": "ART",
+   "id": "ART-DADOS-EXEMPLO",
+   "titulo": "Dados de exemplo canônicos"
+  },
+  "TELA:assistente-ia/Assistente": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "4eeb0ef75f061d51",
+   "tipo": "TELA",
+   "id": "assistente-ia/Assistente",
+   "titulo": "Assistente"
+  }
+ }
+}

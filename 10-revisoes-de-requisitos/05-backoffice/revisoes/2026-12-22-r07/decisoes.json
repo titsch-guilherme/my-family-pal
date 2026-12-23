@@ -1,0 +1,75 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "05-backoffice",
+ "rodada": "2026-12-22-r07",
+ "gerado_em": "2026-12-22T14:10:54",
+ "exportado_em": "2026-12-22T20:55:56Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado na thread \"Liberar MCP do assistente para membros\" em 2026-12-22 20:55 UTC (\"ambos as revisoes aprovadas\", em resposta às rodadas 04 r09 e 05 r07).",
+ "itens": {
+  "RF:RF-BKO-MCPMEM-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "be8e9ded165474b2",
+   "tipo": "RF",
+   "id": "RF-BKO-MCPMEM-001",
+   "titulo": "Liberar o MCP para um membro"
+  },
+  "RF:RF-BKO-MCPMEM-002": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "92acec4f93c903a6",
+   "tipo": "RF",
+   "id": "RF-BKO-MCPMEM-002",
+   "titulo": "Retirar o MCP de um membro"
+  },
+  "RF:RF-BKO-MCPMEM-003": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "1753531332810713",
+   "tipo": "RF",
+   "id": "RF-BKO-MCPMEM-003",
+   "titulo": "Ver quem tem acesso ao MCP"
+  },
+  "CAP:uso-do-assistente": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "021b3f27c80029f9",
+   "tipo": "CAP",
+   "id": "CAP-BKO-USOIA",
+   "titulo": "uso-do-assistente"
+  },
+  "ART:catalogo-de-textos": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "585e871cb8ea5773",
+   "tipo": "ART",
+   "id": "ART-TEXTOS",
+   "titulo": "Catálogo de textos dos apps"
+  },
+  "ART:dados-de-exemplo": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "28f70454ab3afdb9",
+   "tipo": "ART",
+   "id": "ART-DADOS-EXEMPLO",
+   "titulo": "Dados de exemplo canônicos"
+  },
+  "TELA:backoffice/FichaUsuario": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "34996b39d27aad57",
+   "tipo": "TELA",
+   "id": "backoffice/FichaUsuario",
+   "titulo": "3. Ficha do usuário"
+  },
+  "TELA:backoffice/UsoDoAssistente": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "5bccb43a54ccebd3",
+   "tipo": "TELA",
+   "id": "backoffice/UsoDoAssistente",
+   "titulo": "7. Uso do assistente"
+  }
+ }
+}

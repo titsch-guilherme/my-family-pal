@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-OBJETIVO-001
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-19
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-OBJETIVO-001 — Listar e ver os objetivos do membro
@@ -17,7 +17,7 @@ Requisito: [RF-SAU-OBJETIVO-001](../../../../01-requisitos-funcionais/03-saude-e
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
+| `servico-saude` | [servico-saude.md](servico-saude.md) | a atualizar | pronta |
 | `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 | `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
@@ -34,4 +34,4 @@ Requisito: [RF-SAU-OBJETIVO-001](../../../../01-requisitos-funcionais/03-saude-e
 
 ## Design
 
-[Objetivos](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, NavigationRail, ProgressBar, SegmentedControl, Sheet, Snackbar, TabBar, TopBar
+[Objetivos](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, NavigationRail, ProgressBar, SegmentedControl, SessionBar, Sheet, Snackbar, TabBar, TopBar

@@ -80,9 +80,9 @@ Cenário: Tudo ou nada
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
-| C01 Descrição com medidas | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C02 Nada registrado sem o toque | — | and, ios, web | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C03 Registrar | agente, ali | and, ios, web | and, ios, web | and, ios, web | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C01 Descrição com medidas | — | — | — | — | observado em uso por telemetria (ADR-0053); roteiro com modelo real em dev: ROT-IA-05 |
+| C02 Nada registrado sem o toque | — | and, ios, web, agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
+| C03 Registrar | agente, ali | and, ios, web, agente | and, ios, web | and, ios, web | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053); roteiro com modelo real em dev: ROT-IA-05 |
 | C04 Valores vêm do catálogo | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C05 Quantidade não dita | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C06 Alimento não encontrado | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
@@ -92,5 +92,5 @@ Cenário: Tudo ou nada
 | C10 Aviso de restrição | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C11 Dia futuro | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C12 Dependente com conta | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C13 Tudo ou nada | agente | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C13 Tudo ou nada | agente | agente | — | — | o que o sistema garante, em conversa roteirizada (ADR-0085); o comportamento do modelo, observado em uso (ADR-0053) |
 

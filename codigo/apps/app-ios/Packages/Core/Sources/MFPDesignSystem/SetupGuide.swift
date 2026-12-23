@@ -1,0 +1,95 @@
+import SwiftUI
+
+// SetupGuide (05-design/design-system/componentes/3-aprovado/SetupGuide).
+
+/// A step of the SetupGuide: its title, its own count ("1 de 2 adultos") and the action that solves it.
+public struct MfpSetupGuideStep: Identifiable {
+    public let id: String
+    public let title: String
+    public let meta: String
+    public let done: Bool
+    /// Action that leads to the screen that solves the step (Button secondary, small); a done step shows none.
+    public let actionTitle: String?
+    public let action: (() -> Void)?
+    /// What the action says to VoiceOver ("Calcular a meta de Marina"); the short title is not enough alone.
+    public let actionLabel: String?
+    public init(_ id: String, title: String, meta: String, done: Bool, actionTitle: String? = nil, actionLabel: String? = nil,
+                action: (() -> Void)? = nil) {
+        self.id = id; self.title = title; self.meta = meta; self.done = done; self.actionTitle = actionTitle
+        self.actionLabel = actionLabel; self.action = action
+    }
+}
+
+/// The steps that make an area ready for use, each with its own count. Steps to do keep their order and the done ones
+/// go to the end, so the next action stays on top; the first step to do is the current one. `dismissTitle` is the
+/// Button text, small at the right of the header; `footer` holds the area's main action, still available with steps to do.
+public struct MfpSetupGuide<Footer: View>: View {
+    let overline: String
+    let title: String
+    let body_: String?
+    let steps: [MfpSetupGuideStep]
+    let progressText: (Int, Int) -> String
+    let doneText: String
+    let dismissTitle: String?
+    let onDismiss: (() -> Void)?
+    let footer: Footer
+
+    public init(overline: String, title: String, body: String? = nil, steps: [MfpSetupGuideStep],
+                progressText: @escaping (Int, Int) -> String, doneText: String,
+                dismissTitle: String? = nil, onDismiss: (() -> Void)? = nil, @ViewBuilder footer: () -> Footer) {
+        self.overline = overline; self.title = title; self.body_ = body; self.steps = steps; self.progressText = progressText
+        self.doneText = doneText; self.dismissTitle = dismissTitle; self.onDismiss = onDismiss; self.footer = footer()
+    }
+
+    public var body: some View {
+        let done = steps.filter(\.done).count
+        let ordered = steps.filter { !$0.done } + steps.filter(\.done)
+        MfpCard {
+            VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                HStack(alignment: .top, spacing: MfpSpace.s3) {
+                    MfpCardHeader(title, overline: overline).frame(maxWidth: .infinity, alignment: .leading)
+                    if let dismissTitle, let onDismiss {
+                        MfpButton(dismissTitle, variant: .text, size: .small, fullWidth: false, action: onDismiss)
+                    }
+                }
+                if let body_ { Text(body_).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary) }
+                MfpProgressBar(progressText(done, steps.count), value: steps.isEmpty ? 0 : Double(done) / Double(steps.count))
+                VStack(spacing: 0) {
+                    ForEach(Array(ordered.enumerated()), id: \.element.id) { i, step in
+                        if i > 0 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+                        row(step, current: !step.done && i == 0)
+                    }
+                }
+                footer
+            }
+        }
+    }
+
+    private func row(_ step: MfpSetupGuideStep, current: Bool) -> some View {
+        HStack(spacing: MfpSpace.s3) {
+            ZStack {
+                if step.done {
+                    Circle().fill(MfpColor.successFg)
+                    StrokeGlyph(MfpGlyph.check, lineWidth: 3).foregroundStyle(MfpColor.bgSurface).frame(width: 16, height: 16)
+                } else {
+                    Circle().strokeBorder(current ? MfpColor.actionPrimaryBg : MfpColor.borderStrong, lineWidth: 2)
+                }
+            }
+            .frame(width: 24, height: 24)
+            .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(step.title).font(MfpFont.sans(15, .subheadline, .medium))
+                    .foregroundStyle(step.done ? MfpColor.textSecondary : MfpColor.textPrimary)
+                Text(step.meta).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary)
+                    .accessibilityLabel(step.done ? doneText + step.meta : step.meta)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if !step.done, let actionTitle = step.actionTitle, let action = step.action {
+                MfpButton(actionTitle, variant: .secondary, size: .small, fullWidth: false, action: action)
+                    .accessibilityLabel(step.actionLabel ?? actionTitle)
+            }
+        }
+        .padding(.vertical, MfpSpace.s3)
+        .frame(minHeight: 48)
+    }
+}

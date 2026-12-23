@@ -3,7 +3,7 @@ id: CAP-SAU-TREINO
 status: aprovado
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-saude]
-atualizado: 2026-12-10
+atualizado: 2026-12-19
 aprovado_em: 2026-12-10   # revisão r02 do módulo 03
 ---
 
@@ -37,6 +37,9 @@ Membro adulto e administrador (os próprios treinos), responsável (treinos do d
 | RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | pedido (2026-12-09, referência: ação "Swap"); (decidido em 2026-12-09, SAU-P-17) | aprovado |
 | RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | pedido (2026-12-09, referência: "Est. 58m", "Rest timer 01:30") | aprovado |
 | RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | derivado (contexto familiar); (decidido em 2026-12-09, SAU-P-22) | aprovado |
+| RF-SAU-TREINO-017 | Tirar um treino do plano de treino | pedido de 2026-12-15 (primeira rodada de feedbacks, TRE-10) | aprovado |
+| RF-SAU-TREINO-018 | Planos de treino da família: arquivar, escolher e excluir | pedido de 2026-12-15 (TRE-05, TRE-11) | aprovado |
+| RF-SAU-TREINO-019 | Padrões de série do membro | pedido de 2026-12-15 (TRE-13); decidido: por membro | aprovado |
 
 ## Documentos
 

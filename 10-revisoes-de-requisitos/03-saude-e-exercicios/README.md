@@ -3,7 +3,7 @@ id: REV-SAU
 status: ativo
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-19
+atualizado: 2026-12-23
 ---
 
 # Revisões — 03-saude-e-exercicios (`03-saude-e-exercicios`)
@@ -16,29 +16,39 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-19T12:06:35. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-23T13:08:00. Não edite à mão._
 
-## Prontidão atual (2026-12-19)
+## Prontidão atual (2026-12-23)
 
-**52 de 52 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**51 de 57 RFs prontos para desenvolvimento (89.5%)**; 8 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 52 | 52 | 0 |
+| Requisito | 57 | 57 | 0 |
 | Pergunta em aberto | 29 | 6 | 0 |
 | ADR | 12 | 12 | 0 |
-| Componente | 25 | 25 | 0 |
+| Componente | 26 | 26 | 0 |
 | Tela | 7 | 7 | 0 |
 | Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
+- Casos de teste de RF-SAU-TREINO-019 — incoerentes com os cenários (1 RF)
+- RF-SAU-EXECUCAO-013: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-SAU-EXECUCAO-014: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-SAU-EXECUCAO-015: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-SAU-EXERCICIO-007: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-SAU-PROGRESSO-009: linha na matriz de rastreabilidade — ausente (1 RF)
+- RF-SAU-TREINO-019: linha na matriz de rastreabilidade — ausente (1 RF)
+- Telas da capacidade treinos (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-19 | 51 / 51 | 100.0% | 0 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
+| 2026-12-23 | 51 / 57 | 89.5% | 8 | [2026-12-23-auditoria.html](auditorias/2026-12-23-auditoria.html) |
+| 2026-12-20 | 51 / 56 | 91.1% | 7 | [2026-12-20-auditoria.html](auditorias/2026-12-20-auditoria.html) |
+| 2026-12-19 | 11 / 56 | 19.6% | 13 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
 | 2026-12-13 | 47 / 47 | 100.0% | 0 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-12 | 47 / 47 | 100.0% | 0 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
 | 2026-12-11 | 47 / 47 | 100.0% | 0 | [2026-12-11-auditoria.html](auditorias/2026-12-11-auditoria.html) |
@@ -49,9 +59,10 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-19-r32](revisoes/2026-12-19-r32/) | 2026-12-19 | 2026-12-19 | Guilherme | 7 | 0 | 0 |
 | [2026-12-19-r30](revisoes/2026-12-19-r30/) | 2026-12-19 | 2026-12-19 | Guilherme | 1 | 0 | 0 |
 | [2026-12-19-r29](revisoes/2026-12-19-r29/) | 2026-12-19 | 2026-12-19 | Guilherme | 5 | 0 | 0 |
-| [2026-12-19-r28](revisoes/2026-12-19-r28/) | 2026-12-19 | 2026-12-19 | Guilherme | 15 | 0 | 0 |
+| [2026-12-18-r27](revisoes/2026-12-18-r27/) | 2026-12-18 | 2026-12-18 | Guilherme | 4 | 0 | 0 |
 | [2026-12-17-r26](revisoes/2026-12-17-r26/) | 2026-12-17 | 2026-12-17 | Guilherme | 2 | 0 | 1 |
 | [2026-12-16-r25](revisoes/2026-12-16-r25/) | 2026-12-16 | 2026-12-16 | Guilherme | 1 | 0 | -1 |
 | [2026-12-16-r24](revisoes/2026-12-16-r24/) | 2026-12-16 | 2026-12-16 | Guilherme | 2 | 0 | -2 |

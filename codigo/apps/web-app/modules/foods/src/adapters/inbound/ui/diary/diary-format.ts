@@ -5,7 +5,8 @@ import { uiLocale } from '@mfp/web-navigation';
 import { effectiveKcal, type DiaryEntry, type FoodDiary, type Meal, type Targets } from '../../../../domain/diary.ts';
 import type { Macros } from '../../../../domain/food.ts';
 import { MEASURE_KINDS, UNIVERSAL_MEASURES } from '../../../../domain/reference-names.generated.ts';
-import { allergenName, dietName, lower, num } from '../format.ts';
+import { allergenName, amount, dietName, lower, num } from '../format.ts';
+import { foodUnitLabel, plainMeasureBase, shownAmount } from '../food-units.ts';
 import { t } from '../texts.ts';
 
 const lang = () => uiLocale();
@@ -62,21 +63,36 @@ export function measureLabel(measureName: string | undefined, quantity: number |
     return many ? plural(name) : name;
   }
   const universal = UNIVERSAL_MEASURES.find((m) => m.id === measureName);
-  if (universal) return universal.id === 'gram' ? 'g' : universal.id === 'milliliter' ? 'mL' : lower(universal[lang()]);
+  const plain = plainMeasureBase(universal?.id);
+  if (plain) return foodUnitLabel(plain);
+  if (universal) return lower(universal[lang()]);
   return measureName;
 }
 
 /** "2 fatias · 100 g", "1 porção · do cardápio", "80 g"; nothing for quick calories. */
-export function entryMeta(entry: Pick<DiaryEntry, 'kind' | 'quantity' | 'measureName' | 'baseAmount' | 'baseUnit'>): string {
+export function entryMeta(entry: Pick<DiaryEntry, 'kind' | 'quantity' | 'measureName' | 'baseAmount' | 'baseUnit' | 'fromMenu'>): string {
   if (entry.kind === 'quick') return '';
   const q = entry.quantity ?? 1;
-  const unit = measureLabel(entry.measureName, q);
-  const main = unit === 'g' || unit === 'mL' ? `${num(q, 2)} ${unit}` : `${num(q, 2)} ${unit}`.trim();
+  // An amount in grams or millilitres shows in the unit of the preferences ("80 g", "2,8 oz"; RN-ALI-ALIMENTO-011).
+  const plain = plainMeasureBase(entry.measureName);
+  const main = quantityText(q, entry.measureName);
   const parts = [main];
-  if (entry.kind === 'planned') parts.push(t.diary.fromMenu);
-  else if (entry.baseAmount !== undefined && unit !== 'g' && unit !== 'mL') parts.push(`${num(entry.baseAmount, 0)} ${entry.baseUnit ?? 'g'}`);
+  if (entry.kind === 'planned' || entry.fromMenu) parts.push(t.diary.fromMenu);
+  else if (entry.baseAmount !== undefined && !plain) parts.push(baseAmountText(entry.baseAmount, entry.baseUnit ?? 'g'));
   return parts.join(' · ');
 }
+
+/** "2 fatias", "80 g" or "2,8 oz": a quantity in its measure, grams and millilitres in the unit of the preferences. */
+export function quantityText(q: number, measureName: string | undefined): string {
+  const plain = plainMeasureBase(measureName);
+  return plain ? amount(q, plain) : `${num(q, 2)} ${measureLabel(measureName, q)}`.trim();
+}
+
+/** The weight of a measure in a line, whole in g or mL, one decimal in oz or fl oz ("100 g", "3,5 oz"). */
+export const baseAmountText = (value: number, base: 'g' | 'mL') => {
+  const shown = shownAmount(value, base);
+  return `${num(shown, foodUnitLabel(base) === base ? 0 : 1)} ${foodUnitLabel(base)}`;
+};
 
 /** Restriction warning of an entry, in words (codes `allergen:<id>` and `diet:<id>` from the service). */
 export function warningText(code: string, memberName: string): string {

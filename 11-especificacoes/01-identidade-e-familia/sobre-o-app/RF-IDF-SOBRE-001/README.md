@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-SOBRE-001
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-18
+atualizado: 2026-12-23
 ---
 
 # RF-IDF-SOBRE-001 — Link "Sobre o app" na tela Família

@@ -183,7 +183,22 @@ op(kind="C", svc="family", name="AdminRemoveMember", desc="Remove um membro da f
    rfs=["RF-BKO-ACAO-006", "RF-BKO-API-006", "RF-BKO-ACESSO-004"])
 op(kind="C", svc="family", name="AdminDeleteUserAccount", desc="Pedido do titular: exclui a conta com as regras do módulo 01 (`RN-IDF-AUTH-010`); os dados pessoais são apagados em todos os serviços.", roles=R_A, reason=True, cls="irreversible", tool="delete_user_account", mirrors="CMD-DeleteUserAccount",
    mirror_extra={"userId": ID, "privacyRequest": d("privacyRequest")}, rfs=["RF-BKO-ACAO-008", "RF-BKO-API-006", "RF-BKO-ACESSO-004"])
+# Member MCP access (ADR-0084): one member per call, never a family or a list (RN-BKO-MCPMEM-001).
+MCP_CHANGE = obj({"at": DT, "change": enum("granted", "revoked"), "cause": enum("operator", "member-left", "member-removed", "account-deleted", "user-blocked"),
+                  "by": nullable(s(120)), "reason": nullable(d("reason")), "channel": nullable(d("channel"))})
+op(kind="Q", svc="family", name="AdminListMemberMcpAccess", desc="Membros com o MCP liberado: família, quem liberou, quando e o último uso, sem o que cada um pediu. Com `memberId`, só aquele membro, liberado ou não, com o histórico de liberações e retiradas.",
+   roles=R_SAL, reason=False, cls="read", tool="list_member_mcp_access",
+   params=obj({"memberId": ID, "cursor": d("cursor")}, []),
+   result=obj({"items": arr(obj({"familyId": ID, "familyName": s(120), "memberId": ID, "userId": ID, "memberName": s(120), "status": enum("granted", "not_granted"), "grantedBy": nullable(s(120)), "grantedAt": nullable(DT), "lastUsedAt": nullable(DT), "connectedClients": INT0,
+                                "history": arr(MCP_CHANGE, 100)}, ["familyId", "familyName", "memberId", "userId", "memberName", "status", "grantedBy", "grantedAt", "lastUsedAt", "connectedClients"])), "nextCursor": nullable(d("cursor"))}),
+   rfs=["RF-BKO-MCPMEM-001", "RF-BKO-MCPMEM-003"])
+op(kind="C", svc="family", name="AdminGrantMemberMcpAccess", desc="Libera o MCP para um único membro: adulto ativo com conta. Dependente, membro pendente e conta bloqueada são recusados (ADR-0084).", roles=R_A, reason=True, cls="config", tool="grant_member_mcp_access",
+   body=obj(dict(MEMBER_TARGET)), result=obj({"grantedAt": DT}), events=["EVT-MemberMcpAccessGranted"], rfs=["RF-BKO-MCPMEM-001", "RF-BKO-MCPMEM-002"])
+op(kind="C", svc="family", name="AdminRevokeMemberMcpAccess", desc="Retira o MCP de um membro e desconecta todos os clientes dele; vale na chamada seguinte. Liberar de novo exige conectar outra vez.", roles=R_A, reason=True, cls="no-undo", tool="revoke_member_mcp_access",
+   body=obj(dict(MEMBER_TARGET)), result=obj({"disconnectedClients": INT0}), events=["EVT-MemberMcpAccessRevoked"], rfs=["RF-BKO-MCPMEM-002"])
 for n, dsc, data, rfs in [
+    ("MemberMcpAccessGranted", "MCP liberado para um membro.", dict(MEMBER_TARGET, userId=ID), ["RF-BKO-MCPMEM-001"]),
+    ("MemberMcpAccessRevoked", "MCP retirado de um membro, por um operador ou pelo sistema (saída, remoção, exclusão ou bloqueio da conta; nesse caso `actor.type = system`).", dict(MEMBER_TARGET, userId=ID, cause=enum("operator", "member-left", "member-removed", "account-deleted", "user-blocked")), ["RF-BKO-MCPMEM-002"]),
     ("UserBlocked", "Usuário bloqueado por um operador: os serviços recusam o token dele e o app mostra a conta bloqueada.", {"userId": ID}, ["RF-BKO-ACAO-001"]),
     ("UserUnblocked", "Usuário desbloqueado.", {"userId": ID}, ["RF-BKO-ACAO-001"]),
     ("FamilyBlocked", "Família bloqueada por um operador.", {"familyId": ID}, ["RF-BKO-ACAO-002"]),
@@ -361,6 +376,8 @@ EVENT_CONSUMERS = {
     "FamilyBlocked": ["servico-alimentacao", "servico-saude", "api-agente"],
     "FamilyUnblocked": ["servico-alimentacao", "servico-saude", "api-agente"],
     "SensitiveDataRevealed": ["servico-alimentacao", "servico-saude"],
+    "MemberMcpAccessGranted": ["projeções"],
+    "MemberMcpAccessRevoked": ["projeções"],
     "UserDataExportRequested": ["servico-alimentacao", "servico-saude", "api-agente"],
     "BaseFoodChanged": ["servico-alimentacao (busca e recálculo de receitas)"],
     "CatalogBatchApplied": ["servico-alimentacao (relatório do lote)"],

@@ -7,7 +7,7 @@ rf: RF-SAU-OBJETIVO-004
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 39ee443d96f8959f
+base: 99ae0b60e92f2cbb
 atualizado: 2026-12-19
 ---
 
@@ -27,7 +27,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Objetivos |
-| Componentes do design system em `3-aprovado` | ✅ | 18 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 19 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
 **Pronta.**
@@ -51,7 +51,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Objetivos](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/README.md) | `lista`, `vazio`, `criarTipo`, `criarMedida`, `criarValores`, `criado`, `alvoAtingido`, `acoes`, `editar`, `concluidos`, `arquivados`, `excluir`, `excluirSimples`, `dependente`, `avisoDependente`, `outroAdulto`, `dependenteProprio` | compact, medium, expanded, large | [Objetivos.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/Objetivos.dc.html) | 3-aprovado |
+| [Objetivos](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/README.md) | `lista`, `vazio`, `criarTipo`, `criarMedida`, `criarValores`, `criado`, `alvoAtingido`, `acoes`, `editar`, `concluidos`, `arquivados`, `excluir`, `excluirSimples`, `dependente`, `avisoDependente`, `outroAdulto`, `dependenteProprio`, `treinoEmAndamento`, `treinoDescanso`, `treinoPausado`, `treinoDoTheo` | compact, medium, expanded, large | [Objetivos.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/Objetivos.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -61,8 +61,6 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Objetivos | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Objetivos | expanded | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Objetivos | large | rail expandido (gaveta) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-
-- Objetivos: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -82,6 +80,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | NavigationRail | [NavigationRail/app-android.md](../../../00-design-system/NavigationRail/app-android.md) | 3-aprovado |
 | ProgressBar | [ProgressBar/app-android.md](../../../00-design-system/ProgressBar/app-android.md) | 3-aprovado |
 | SegmentedControl | [SegmentedControl/app-android.md](../../../00-design-system/SegmentedControl/app-android.md) | 3-aprovado |
+| SessionBar | [SessionBar/app-android.md](../../../00-design-system/SessionBar/app-android.md) | 3-aprovado |
 | Sheet | [Sheet/app-android.md](../../../00-design-system/Sheet/app-android.md) | 3-aprovado |
 | Snackbar | [Snackbar/app-android.md](../../../00-design-system/Snackbar/app-android.md) | 3-aprovado |
 | TabBar | [TabBar/app-android.md](../../../00-design-system/TabBar/app-android.md) | 3-aprovado |
@@ -95,7 +94,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Objetivos | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-3` | `MfpAvatar` | ✓ |
 | Objetivos | `mfp-badge` | `success` | `MfpBadge` | ✓ |
 | Objetivos | `mfp-banner` | `info` | `MfpBanner` | ✓ |
-| Objetivos | `mfp-button` | `danger`, `lg`, `primary`, `text` | `MfpButton` | ✓ |
+| Objetivos | `mfp-button` | `danger`, `lg`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
 | Objetivos | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
 | Objetivos | `mfp-chip` | — | `MfpChip` | ✓ |
 | Objetivos | `mfp-date-field` | — | `MfpDateField` | ✓ |
@@ -108,6 +107,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Objetivos | `mfp-progress` | `saude` | `MfpProgressBar` | ✓ |
 | Objetivos | `mfp-progress-label` | — | `MfpProgressLabel` | falta |
 | Objetivos | `mfp-segmented` | — | `MfpSegmented` | ✓ |
+| Objetivos | `mfp-session-bar` | `paused`, `rest` | `MfpSessionBar` | falta |
 | Objetivos | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | Objetivos | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
 | Objetivos | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
@@ -167,9 +167,11 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-637** (2026-12-17): **O ícone do app Android também muda com o tema,** com os recursos `-night` do sistema. Corrige a linha do Android na tabela do ADR-0080, que dizia que ele não fazia isso; o texto do ADR muda na próxima rodada de revisão. Visto no emulador (API 37), na lista de apps
 - **DEC-619** (2026-12-17): **O serviço diz ao app de qual família a pessoa foi removida.** `GetMyContext` ganha o campo opcional `removedFromFamilyName`, com o nome que a família tinha na hora. Ele só vem para quem foi removido por outra pessoa e está sem família, e some quando ela cria ou entra em outra. Quem sai por conta própria não o rece…
 - **DEC-643** (2026-12-17): **Dois desenhos de Objetivos aprovados.** `Objetivos` ganha `outroAdulto`: a Marina vê os objetivos do Guilherme, com "Saúde · Guilherme" na linha de cima e "Você" no chip dela (RF-SAU-OBJETIVO-001 C03). Ganha também `dependenteProprio`: o Theo, com conta vinculada, vê só o próprio perfil, sem chips de outros membro…
+- **DEC-652** (2026-12-19): **A carga na unidade de quem usa o app (RF-SAU-EXECUCAO-013) chega ao iPhone junto com a etapa B da execução.** O PR das unidades leva o web, o Android e, no iPhone, Objetivos, Medidas e Avaliação (RF-SAU-PROGRESSO-009). A sessão do iPhone ainda não tem a carga digitada nem a sugerida, e mexer nela puxaria o RF-SAU-…
 - **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
 - **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
 - **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
+- **DEC-810** (2026-12-19): **Tela de treinos: a rodada r31 do 03 vale para o pacote de implementação.** Os protótipos `TreinosPlano`, `BibliotecaExercicios` e `Objetivos` mudaram depois do carimbo do pacote do 03 para os itens da tela de treinos (novo treino, registrar treino feito, tirar do plano, ações e lista de planos, sem plano, filtros…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -216,14 +218,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-OBJETIVO-006` | `0964cbb296bf884d` |
 | Contrato | `codigo/contratos/health/commands/UpdateGoal.v1.json` | `a708c794582bf815` |
 | Contrato | `codigo/contratos/health/events/GoalUpdated.v1.json` | `d702f34616478f4c` |
-| Tela | `saude-e-exercicios/Objetivos` | `3e59e6f383644cc0` |
+| Tela | `saude-e-exercicios/Objetivos` | `ef6feba960dd9924` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
@@ -231,6 +233,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `SessionBar` | `ec1771b240ca363b` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
@@ -257,3 +260,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Contrato `codigo/contratos/health/events/GoalUpdated.v1.json` (7c24eb80→d702f346); Tela `saude-e-exercicios/Objetivos` (2e5e69d4→3f3266cf) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/Objetivos` (3f3266cf→3e59e6f3) |
+| 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Componente `SessionBar` (novo); Tela `saude-e-exercicios/Objetivos` (3e59e6f3→ef6feba9) |

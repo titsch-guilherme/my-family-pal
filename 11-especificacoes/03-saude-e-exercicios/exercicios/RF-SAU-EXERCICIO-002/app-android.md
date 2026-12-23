@@ -7,8 +7,8 @@ rf: RF-SAU-EXERCICIO-002
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 86713c2bc98cf58c
-atualizado: 2026-12-19
+base: f15406d1b0c9bdb1
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-EXERCICIO-002 · app-android — Ver exercício
@@ -27,7 +27,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | BibliotecaExercicios |
-| Componentes do design system em `3-aprovado` | ✅ | 15 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 16 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-montar-plano |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
@@ -52,7 +52,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [BibliotecaExercicios](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) | `lista`, `ingles`, `filtro`, `trocar`, `vazio`, `criar`, `detalhe`, `historico`, `historicoMembro` | compact, medium, expanded, large | [BibliotecaExercicios.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html) | 3-aprovado |
+| [BibliotecaExercicios](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) | `lista`, `ingles`, `filtro`, `filtros`, `trocar`, `vazio`, `criar`, `detalhe`, `detalheVideo`, `adicionarVideo`, `videoInvalido`, `historico`, `historicoMembro` | compact, medium, expanded, large | [BibliotecaExercicios.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -60,8 +60,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|---|---|
 | BibliotecaExercicios | compact | sem navegação | 1 | 2 colunas | botão de largura total | o próprio |
 | BibliotecaExercicios | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| BibliotecaExercicios | expanded | NavigationRail (1 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| BibliotecaExercicios | large | rail expandido (gaveta) (1 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| BibliotecaExercicios | expanded | NavigationRail (4 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| BibliotecaExercicios | large | rail expandido (gaveta) (4 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -81,6 +81,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | MuscleMap | [MuscleMap/app-android.md](../../../00-design-system/MuscleMap/app-android.md) | 3-aprovado |
 | NavigationRail | [NavigationRail/app-android.md](../../../00-design-system/NavigationRail/app-android.md) | 3-aprovado |
 | SegmentedControl | [SegmentedControl/app-android.md](../../../00-design-system/SegmentedControl/app-android.md) | 3-aprovado |
+| Sheet | [Sheet/app-android.md](../../../00-design-system/Sheet/app-android.md) | 3-aprovado |
 | TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
 
 **Mapa da tela para Jetpack Compose** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; dp = px do protótipo; texto em sp):
@@ -90,18 +91,19 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | BibliotecaExercicios | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | BibliotecaExercicios | `mfp-badge` | `module-saude` | `MfpBadge` | ✓ |
 | BibliotecaExercicios | `mfp-banner` | `info` | `MfpBanner` | ✓ |
-| BibliotecaExercicios | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `MfpButton` | ✓ |
+| BibliotecaExercicios | `mfp-button` | `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
 | BibliotecaExercicios | `mfp-card` | — | `MfpCard` | ✓ |
 | BibliotecaExercicios | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
-| BibliotecaExercicios | `mfp-chip` | — | `MfpChip` | ✓ |
+| BibliotecaExercicios | `mfp-chip` | `removable` | `MfpChip` | ✓ |
 | BibliotecaExercicios | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| BibliotecaExercicios | `mfp-field` | `leading` | `MfpField` | ✓ |
+| BibliotecaExercicios | `mfp-field` | `error`, `leading` | `MfpField` | ✓ |
 | BibliotecaExercicios | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | BibliotecaExercicios | `mfp-list-item` | — | `MfpListItem` | ✓ |
 | BibliotecaExercicios | `mfp-muscle-legend` | — | `MfpMuscleLegend` | ✓ |
 | BibliotecaExercicios | `mfp-muscle-map` | — | `MfpMuscleMap` | ✓ |
 | BibliotecaExercicios | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | BibliotecaExercicios | `mfp-segmented` | — | `MfpSegmented` | ✓ |
+| BibliotecaExercicios | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | BibliotecaExercicios | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
 | BibliotecaExercicios | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
 
@@ -127,6 +129,13 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - BibliotecaExercicios: `.bl-rec`: padding 10px 12px · border-radius 12px
 - BibliotecaExercicios: `.bl-rec dt`: font 500 12px/1.3 "DM Sans"
 - BibliotecaExercicios: `.bl-rec dd`: margin 2px 0 0 · font 600 18px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- BibliotecaExercicios: `.bl-tools`: gap 8px
+- BibliotecaExercicios: `.bl-tools__hint`: margin 0 · font 400 13px/1.4 "DM Sans"
+- BibliotecaExercicios: `.bl-count`: min-width 22px
+- BibliotecaExercicios: `.bl-panel`: gap 16px · padding-bottom 8px
+- BibliotecaExercicios: `.bl-video`: gap 8px
+- BibliotecaExercicios: `.bl-video__link`: margin 0 · font 400 13px/1.4 "DM Sans"
+- BibliotecaExercicios: `.bl-video__row`: gap 8px
 - BibliotecaExercicios: `.bl-rec small`: font 400 12px/1.3 "DM Sans"
 
 **Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json`):
@@ -155,9 +164,13 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-619** (2026-12-17): **O serviço diz ao app de qual família a pessoa foi removida.** `GetMyContext` ganha o campo opcional `removedFromFamilyName`, com o nome que a família tinha na hora. Ele só vem para quem foi removido por outra pessoa e está sem família, e some quando ela cria ou entra em outra. Quem sai por conta própria não o rece…
 - **DEC-641** (2026-12-17): **A tela em inglês da busca de exercícios está aprovada.** O protótipo `BibliotecaExercicios` ganha o estado `ingles`, com os textos en-US do catálogo, e a captura dele prova o RF-SAU-EXERCICIO-001 C03 (Busca no idioma do app). Os outros estados do protótipo não mudam. A exceção para esse caso no PR 264 deixa de ser…
 - **DEC-642** (2026-12-17): **Três desenhos de treino aprovados.** `TreinosPlano` ganha o estado `arrastar`: o exercício solto da lista, com borda verde e sombra, sobre o tracejado do lugar onde vai ficar. `BibliotecaExercicios` ganha `historicoMembro`: o histórico de outro membro, com o nome dele na linha de cima. `ExecucaoTreino` ganha `prim…
+- **DEC-646** (2026-12-19): **Catálogo de exercícios com o CSV e "por lado" (r27 do 03).** O catálogo passa a 1.414 exercícios com os 527 novos do `per-side-catalogo.csv` (única fonte, pedido de 2026-12-19), e `perSide` marca 484 unilaterais, que terminam a linha da biblioteca com "por lado". Das cópias com o mesmo nome, a nova fica inativa (9…
+- **DEC-654** (2026-12-20): **As capturas do iPhone do histórico de outro membro na biblioteca e da primeira vez de um exercício na execução ficam para a etapa B da execução e o histórico no iPhone.** O iPhone ainda não tem esses estados (`biblioteca-exercicios-historico-membro`, RF-SAU-EXERCICIO-005:C03, e `execucao-treino-primeira-vez`, RF-S…
 - **DEC-720** (2026-12-18): (Faixa DEC-720 a DEC-729 da thread do aviso a quem é removido.) **A recusa do serviço por falta de permissão continua com o erro genérico nos três apps.** Quando uma ação volta com 403 (por exemplo, a pessoa deixou de ser administradora com a tela aberta), o app mostra o mesmo texto de erro de hoje; não há texto pró…
 - **DEC-721** (2026-12-18): **A mensagem do convite traz o nome da família.** O texto `share.message` do catálogo passa a ser "{inviter} convidou você para a família {family} no My Family Pal. Toque para entrar: {link}" (en-US: "{inviter} invited you to join {family} on My Family Pal. Tap to join: {link}"), como pede o RF-IDF-CONVITE-002 C01.…
 - **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
+- **DEC-810** (2026-12-19): **Tela de treinos: a rodada r31 do 03 vale para o pacote de implementação.** Os protótipos `TreinosPlano`, `BibliotecaExercicios` e `Objetivos` mudaram depois do carimbo do pacote do 03 para os itens da tela de treinos (novo treino, registrar treino feito, tirar do plano, ações e lista de planos, sem plano, filtros…
+- **DEC-812** (2026-12-20): **Adiamento do C07 do RF-SAU-EXERCICIO-001 (filtros recolhidos) no iPhone e no web até o PR da biblioteca da r31.** O cenário entrou com a rodada r31, aprovada depois que o PR 383 (tela de treinos do iPhone) estava pronto. O 383 toca o RF, e o portão cobrava o C07 em mockado e screenshot. O C07 é da capacidade "bibl…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -166,7 +179,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 | Regra | Texto |
 |---|---|
 | `RN-SAU-EXERCICIO-001` | **Origem do exercício:** **base** (catálogo do produto, definido nos requisitos em [`_artefatos/catalogo-de-exercicios`](../../../../_artefatos/catalogo-de-exercicios/README.md), igual para todas as famílias, com nome e passos traduzidos em en-US e pt-BR, ilustração estática própria, estados Ativo e Inativo) ou **personalizado** (da família, num só idioma, sem ilustração nesta fase). A busca e as sugestões trazem os dois; exercício base Inativo some da busca, mas continua nos treinos e no histórico que já o usam. |
-| `RN-SAU-EXERCICIO-002` | **Atributos:** nome (1 a 80); grupos musculares **primários** (0 a 3) e **secundários** (0 a 5) de uma lista fechada (peito, costas, ombros, bíceps, tríceps, antebraços, abdômen, lombar, glúteos, quadríceps, posteriores de coxa, panturrilhas, corpo todo, cardio); equipamento (barra, halteres em par, halter único, máquina, cabo, kettlebell, elástico, peso corporal, outro); **tipo de registro**: carga e repetições, só repetições (peso corporal), duração, ou distância e duração (cardio). O tipo de registro define as colunas da série. |
+| `RN-SAU-EXERCICIO-002` | **Atributos:** nome (1 a 80); grupos musculares **primários** (0 a 3) e **secundários** (0 a 5) de uma lista fechada (peito, costas, ombros, bíceps, tríceps, antebraços, abdômen, lombar, glúteos, quadríceps, posteriores de coxa, panturrilhas, corpo todo, cardio); equipamento (barra, halteres em par, halter único, máquina, cabo, kettlebell, elástico, peso corporal, outro); **tipo de registro**: carga e repetições, só repetições (peso corporal), duração, ou distância e duração (cardio). O tipo de registro define as colunas da série. **Por lado:** o exercício que trabalha um lado de cada vez (unilateral), com ou sem halter, leva o rótulo "por lado" no fim da linha da biblioteca ("Costas · bíceps · halter único · por lado"); no catálogo base vem do campo `perSide`. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/regras-de-negocio/README.md).
 
@@ -201,16 +214,16 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Atalho para o histórico` | `8702600e53e8ef90` |
 | Cenário | `Detalhe de um exercício base` | `0530697ad14ed288` |
 | RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` |
-| RN | `RN-SAU-EXERCICIO-002` | `a800938f5ae47af7` |
-| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `62013224dc6c8cbb` |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `4c52150e45369014` |
+| RN | `RN-SAU-EXERCICIO-002` | `c626d49ca06cf8b7` |
+| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `ce8dce4affde9854` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `ce079c512e58db4d` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `45548f5420e11dbb` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
@@ -218,6 +231,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `MuscleMap` | `e811b723aa42df93` |
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` |
 <!-- gerado:fim -->
@@ -243,3 +257,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (17035746→6186bb39) |
 | 2026-12-18 | base alterada | Componente `Card` (b0220584→45548f54) |
 | 2026-12-19 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (6186bb39→4c52150e) |
+| 2026-12-19 | base alterada | RN `RN-SAU-EXERCICIO-002` (a800938f→c626d49c); Tela `saude-e-exercicios/BibliotecaExercicios` (4c52150e→c618764c) |
+| 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Componente `Sheet` (novo); Tela `saude-e-exercicios/BibliotecaExercicios` (c618764c→ce079c51) |
+| 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetExercise.v1.json` (62013224→ce8dce4a) |

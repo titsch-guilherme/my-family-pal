@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-CARDAPIO-006
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-18
+atualizado: 2026-12-22
 ---
 
 # RF-ALI-CARDAPIO-006 — Gerar de novo, substituindo o cardápio existente
@@ -34,4 +34,4 @@ Requisito: [RF-ALI-CARDAPIO-006](../../../../01-requisitos-funcionais/02-aliment
 
 ## Design
 
-[Cardapio](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/README.md) · fluxos: [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, Card, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, MealCard, NavigationRail, ProgressBar, SegmentedControl, Sheet, Snackbar, TabBar, TopBar
+[Cardapio](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/README.md) · fluxos: [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, BannerStack, Button, Card, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, MealCard, NavigationRail, ProgressBar, SegmentedControl, SetupGuide, Sheet, Snackbar, TabBar, TopBar

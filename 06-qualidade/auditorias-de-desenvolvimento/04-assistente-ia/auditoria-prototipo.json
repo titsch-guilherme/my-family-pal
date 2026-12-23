@@ -1,7 +1,7 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "778fb019",
-  "gerado_em": "2026-12-13T14:42:58",
+  "sha": "c811985e6",
+  "gerado_em": "2026-12-22T21:02:23",
   "tamanhos": [
     "compact",
     "medium",
@@ -12,19 +12,20 @@
     "AcoesDoAssistente": {
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/AcoesDoAssistente/AcoesDoAssistente.dc.html",
       "etapa": "3-aprovado",
-      "hash": "e329f89d7c2cb382",
+      "hash": "7a5e94a36e5bbb96",
       "estados": [
         "lista",
         "membro",
-        "vazia"
+        "vazia",
+        "mcp"
       ],
-      "renderizacoes": 12,
+      "renderizacoes": 16,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 22,
-        "dado": 15,
+        "catalogo": 44,
+        "dado": 0,
         "fora": 0
       },
       "bloqueios": 0
@@ -32,7 +33,7 @@
     "Assistente": {
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html",
       "etapa": "3-aprovado",
-      "hash": "f26b65382459d97c",
+      "hash": "a97dea23450c8b55",
       "estados": [
         "inicio",
         "inicio-membro",
@@ -58,6 +59,8 @@
         "nao-enviada",
         "sem-conexao",
         "limite",
+        "pausado",
+        "pausado-sem-data",
         "muitos-pedidos",
         "indisponivel",
         "longa",
@@ -129,13 +132,40 @@
         "treino-recolhido-saida",
         "treino-dependente"
       ],
-      "renderizacoes": 376,
+      "renderizacoes": 384,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 219,
-        "dado": 289,
+        "catalogo": 499,
+        "dado": 12,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "ConexaoMcp": {
+      "prototipo": "05-design/telas/3-aprovado/assistente-ia/ConexaoMcp/ConexaoMcp.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "671895500404b013",
+      "estados": [
+        "aviso",
+        "avisoNovo",
+        "conectar",
+        "copiado",
+        "conectado",
+        "desconectar",
+        "desconectado",
+        "retirarAceite",
+        "aceiteRetirado",
+        "semAcesso"
+      ],
+      "renderizacoes": 40,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 44,
+        "dado": 1,
         "fora": 0
       },
       "bloqueios": 0
@@ -143,30 +173,32 @@
     "HistoricoConversas": {
       "prototipo": "05-design/telas/3-aprovado/assistente-ia/HistoricoConversas/HistoricoConversas.dc.html",
       "etapa": "3-aprovado",
-      "hash": "5acddb7a9ea44bc4",
+      "hash": "98373f9e239a0d53",
       "estados": [
         "lista",
         "apagar",
         "apagada",
         "apagar-tudo",
-        "vazia"
+        "vazia",
+        "comMcp",
+        "vaziaComMcp"
       ],
-      "renderizacoes": 20,
+      "renderizacoes": 28,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 24,
-        "dado": 9,
+        "catalogo": 34,
+        "dado": 0,
         "fora": 0
       },
       "bloqueios": 0
     }
   },
   "resumo": {
-    "telas": 3,
-    "estados": 102,
-    "renderizacoes": 408,
+    "telas": 4,
+    "estados": 117,
+    "renderizacoes": 468,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -177,8 +209,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 265,
-      "dado": 313,
+      "catalogo": 621,
+      "dado": 13,
       "fora": 0
     }
   }

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-PROGRESSO-007
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-19
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-PROGRESSO-007 — Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências)
@@ -17,7 +17,7 @@ Requisito: [RF-SAU-PROGRESSO-007](../../../../01-requisitos-funcionais/03-saude-
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
+| `servico-saude` | [servico-saude.md](servico-saude.md) | a atualizar | pronta |
 | `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 | `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |

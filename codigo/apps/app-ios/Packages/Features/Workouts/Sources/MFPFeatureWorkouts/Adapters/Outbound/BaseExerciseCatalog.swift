@@ -51,6 +51,14 @@ public enum BaseExerciseCatalog {
         return exercises
     }()
 
+    /// Ids of the unilateral base exercises (`perSide` in ART-EXERCICIOS): the library row ends with "por lado".
+    public static let perSide: Set<String> = {
+        guard let url = Bundle.module.url(forResource: "exercise-catalog", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let file = try? JSONDecoder().decode(CatalogFile.self, from: data) else { return [] }
+        return Set(file.exercises.filter { $0.perSide == true }.map(\.id))
+    }()
+
     static func parse(_ data: Data) throws -> [Exercise] {
         let file = try JSONDecoder().decode(CatalogFile.self, from: data)
         return file.exercises.compactMap { e in
@@ -70,6 +78,8 @@ public enum BaseExerciseCatalog {
             let id: String, status: String, equipment: String, logType: String
             /// Where an imported exercise comes from; the curated ones have none.
             let source: String?
+            /// Unilateral: shows "por lado" (FB-EXR-03).
+            let perSide: Bool?
             let name: [String: String]
             let synonyms: [String: [String]], steps: [String: [String]]
             let primaryMuscles: [String], secondaryMuscles: [String]

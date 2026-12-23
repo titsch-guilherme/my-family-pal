@@ -7,8 +7,8 @@ rf: RF-IDF-FAMILIA-002
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: cf2d276ffacd4651
-atualizado: 2026-12-17
+base: 5a32a01c0ccea833
+atualizado: 2026-12-19
 ---
 
 # RF-IDF-FAMILIA-002 · app-android — Tela Família (gerenciar membros)
@@ -69,8 +69,6 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | FamiliaAdaptativa | medium | NavigationRail | 1 | — | botão alinhado ao fim | o próprio |
 | FamiliaAdaptativa | expanded | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
 | FamiliaAdaptativa | large | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | o próprio |
-
-- FamiliaAdaptativa: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -215,9 +213,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Lista vista por um administrador` | `b382db48e88d0ef1` |
 | Cenário | `Lista vista por um membro sem papel de administrador` | `a78092a8e8231b94` |
 | RN | `RN-IDF-FAMILIA-010` | `7b97a7ee482d8d00` |
-| Contrato | `codigo/contratos/family/queries/GetFamily.v1.json` | `0cb02caa6deee1dc` |
-| Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `0f942220e7b67379` |
-| Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `6aa6900c4ade182c` |
+| Contrato | `codigo/contratos/family/queries/GetFamily.v1.json` | `c078b11a577883e9` |
+| Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `e84e018c307ba105` |
+| Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `013acaf2c66fa9e1` |
 | Tela | `identidade-e-familia/Familia` | `c992c05b7a94ade2` |
 | Tela | `identidade-e-familia/FamiliaAdaptativa` | `0ebde563f3e3291b` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -265,3 +263,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | base alterada; status implementada → a atualizar | Componente `ActionDock` (8b6041c4→d67f7589); Componente `Sheet` (d93df143→3bc0c698) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-17 | base alterada | Componente `Card` (b0220584→45548f54); Contrato `codigo/contratos/family/queries/ListPendingInvites.v1.json` (f70e0f03→6aa6900c); Tela `identidade-e-familia/FamiliaAdaptativa` (f29d7d81→0ebde563) |
+| 2026-12-19 | base alterada | Contrato `codigo/contratos/family/queries/GetFamily.v1.json` (0cb02caa→c078b11a); Contrato `codigo/contratos/family/queries/ListFamilyMembers.v1.json` (0f942220→e84e018c); Contrato `codigo/contratos/family/queries/ListPendingInvites.v1.json` (6aa6900c→013acaf2) |

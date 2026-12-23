@@ -3,14 +3,28 @@ id: VAL-MOD-IA
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-17
+atualizado: 2026-12-22
 ---
 
 # Validações — 04-assistente-ia
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 0 de 51 RFs; a revalidar: 0.
+Registros: 0 de 60 RFs; a revalidar: 0.
+
+### `acesso-por-mcp`
+
+| RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
+|---|---|---|---|---|---|
+| RF-IA-MCP-001 | Só o membro liberado usa o MCP | não iniciado | — | — | — |
+| RF-IA-MCP-002 | Conectar um cliente de IA com a conta do app | não iniciado | — | — | — |
+| RF-IA-MCP-003 | Aviso e aceite antes de conectar | não iniciado | — | — | — |
+| RF-IA-MCP-004 | As mesmas ferramentas do assistente, com as permissões da pessoa | não iniciado | — | — | — |
+| RF-IA-MCP-005 | Prévia e confirmação, e ações que ficam só no app | não iniciado | — | — | — |
+| RF-IA-MCP-006 | O que foi feito por MCP aparece em "Ações do assistente" | não iniciado | — | — | — |
+| RF-IA-MCP-007 | Ver e desconectar os clientes conectados | não iniciado | — | — | — |
+| RF-IA-MCP-008 | Erros, limites e conteúdo para o cliente | não iniciado | — | — | — |
+| RF-IA-MCP-009 | Entrada de teste do MCP, só em dev | não iniciado | — | — | — |
 
 ### `acompanhamento-de-treino`
 

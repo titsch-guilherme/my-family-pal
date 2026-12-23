@@ -23,7 +23,9 @@ export type RecordKind =
   /** Favorite of a member, id `<memberId>#<itemKind>#<itemId>`. */
   | 'favorite'
   | 'recipe'
-  | 'menu';
+  | 'menu'
+  /** A setup guide a member dismissed, id `<memberId>#<guide>` (RN-ALI-CARDAPIO-014: `menu`). */
+  | 'guide';
 
 export interface DomainEvent {
   /** Contract name, e.g. `FoodCreated` (`mfp.nutrition.FoodCreated.v1`). */

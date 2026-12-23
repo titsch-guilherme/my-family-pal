@@ -183,7 +183,7 @@ private fun LibraryBody(s: LibraryUi, vm: ExerciseLibraryViewModel) {
         {
             MfpListItem(
                 title = e.name,
-                meta = exerciseMeta(e, vocabulary),
+                meta = exerciseMeta(e, vocabulary, perSide = true),
                 divided = true,
                 leading = { ExerciseArt(exerciseGlyph(e.equipment)) },
                 onClick = { vm.open(e) },

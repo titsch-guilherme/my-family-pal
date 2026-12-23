@@ -3,14 +3,14 @@ id: VAL-MOD-ALI
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-19
+atualizado: 2026-12-20
 ---
 
 # Validações — 02-alimentacao
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 71 de 72 RFs; a revalidar: 0.
+Registros: 72 de 77 RFs; a revalidar: 0.
 
 ### `cardapio-semanal`
 
@@ -23,11 +23,11 @@ Registros: 71 de 72 RFs; a revalidar: 0.
 | RF-ALI-CARDAPIO-005 | Aprovar o cardápio | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-CARDAPIO-005.md](cardapio-semanal/RF-ALI-CARDAPIO-005.md) |
 | RF-ALI-CARDAPIO-006 | Gerar de novo, substituindo o cardápio existente | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-CARDAPIO-006.md](cardapio-semanal/RF-ALI-CARDAPIO-006.md) |
 | RF-ALI-CARDAPIO-008 | Navegar entre semanas e consultar semanas passadas | em andamento | 8/9 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-CARDAPIO-008.md](cardapio-semanal/RF-ALI-CARDAPIO-008.md) |
-| RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-CARDAPIO-009.md](cardapio-semanal/RF-ALI-CARDAPIO-009.md) |
+| RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | em andamento | 23/23 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-CARDAPIO-009.md](cardapio-semanal/RF-ALI-CARDAPIO-009.md) |
 | RF-ALI-CARDAPIO-010 | Replicar (duplicar) uma refeição de outro dia ou refeição | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-CARDAPIO-010.md](cardapio-semanal/RF-ALI-CARDAPIO-010.md) |
 | RF-ALI-CARDAPIO-012 | Replicar (duplicar) um cardápio semanal anterior | em andamento | 4/4 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-CARDAPIO-012.md](cardapio-semanal/RF-ALI-CARDAPIO-012.md) |
 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-CARDAPIO-011.md](cardapio-semanal/RF-ALI-CARDAPIO-011.md) |
-| RF-ALI-CARDAPIO-013 | Guia de primeiro uso do cardápio | não iniciado | — | — | — |
+| RF-ALI-CARDAPIO-013 | Guia de primeiro uso do cardápio | em andamento | 21/21 | E2 2026-12-19 `9ca7b94` Local (Chromium): passou | [RF-ALI-CARDAPIO-013.md](cardapio-semanal/RF-ALI-CARDAPIO-013.md) |
 
 ### `catalogo-de-alimentos`
 
@@ -43,13 +43,15 @@ Registros: 71 de 72 RFs; a revalidar: 0.
 | RF-ALI-ALIMENTO-008 | Código de barras não encontrado | em andamento | 4/4 | E3 2026-12-18 `7f3eb48` Local (Vitest): passou | [RF-ALI-ALIMENTO-008.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-008.md) |
 | RF-ALI-ALIMENTO-009 | Catálogo base somente leitura para a família | em andamento | 2/2 | E1 2026-12-13 `5ce50c1` Local (Vitest): passou | [RF-ALI-ALIMENTO-009.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-009.md) |
 | RF-ALI-ALIMENTO-010 | Medidas do alimento ("Quanto?") | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-010.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-010.md) |
-| RF-ALI-ALIMENTO-011 | Alimento líquido em mililitros | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-011.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-011.md) |
+| RF-ALI-ALIMENTO-011 | Alimento líquido em mililitros | em andamento | 9/9 | E3 2026-12-20 `ccbd480` Local (Vitest e Chromium): passou | [RF-ALI-ALIMENTO-011.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-011.md) |
 | RF-ALI-ALIMENTO-012 | Categoria do alimento | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-012.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-012.md) |
 | RF-ALI-ALIMENTO-013 | Informação nutricional completa | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-013.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-013.md) |
 | RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-014.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-014.md) |
 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-015.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-015.md) |
 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-ALIMENTO-016.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-016.md) |
 | RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos e aplicá-lo no deploy | em andamento | 7/7 | E5 2026-12-15 `7264bfb` prod: passou | [RF-ALI-ALIMENTO-017.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-017.md) |
+| RF-ALI-ALIMENTO-018 | Cadastrar alimento composto | não iniciado | — | — | — |
+| RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | não iniciado | — | — | — |
 
 ### `catalogo-de-receitas`
 
@@ -63,6 +65,8 @@ Registros: 71 de 72 RFs; a revalidar: 0.
 | RF-ALI-RECEITA-006 | Macros calculados da receita | em andamento | 2/2 | E1 2026-12-13 `5ce50c1` Local (Vitest): passou | [RF-ALI-RECEITA-006.md](catalogo-de-receitas/RF-ALI-RECEITA-006.md) |
 | RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-RECEITA-008.md](catalogo-de-receitas/RF-ALI-RECEITA-008.md) |
 | RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-RECEITA-009.md](catalogo-de-receitas/RF-ALI-RECEITA-009.md) |
+| RF-ALI-RECEITA-010 | Ver as receitas do app e adicionar à família | não iniciado | — | — | — |
+| RF-ALI-RECEITA-011 | Gerar o catálogo base de receitas e aplicá-lo no deploy | não iniciado | — | — | — |
 
 ### `diario-alimentar`
 
@@ -73,7 +77,7 @@ Registros: 71 de 72 RFs; a revalidar: 0.
 | RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | em andamento | 24/24 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-DIARIO-003.md](diario-alimentar/RF-ALI-DIARIO-003.md) |
 | RF-ALI-DIARIO-004 | Registrar pelo leitor de código de barras | em andamento | 20/20 | E3 2026-12-18 `7f3eb48` Local (Vitest): passou | [RF-ALI-DIARIO-004.md](diario-alimentar/RF-ALI-DIARIO-004.md) |
 | RF-ALI-DIARIO-005 | Registrar uma receita da família | em andamento | 12/12 | E2 2026-12-13 `d1d4c9c` Local (Vitest): passou | [RF-ALI-DIARIO-005.md](diario-alimentar/RF-ALI-DIARIO-005.md) |
-| RF-ALI-DIARIO-006 | Registrar a refeição planejada no cardápio ("Comi o planejado") | em andamento | 16/17 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-DIARIO-006.md](diario-alimentar/RF-ALI-DIARIO-006.md) |
+| RF-ALI-DIARIO-006 | Registrar a refeição planejada no cardápio ("Comi o planejado") | em andamento | 18/19 | E4 2026-12-20 `3e81083` Local (Vitest): passou | [RF-ALI-DIARIO-006.md](diario-alimentar/RF-ALI-DIARIO-006.md) |
 | RF-ALI-DIARIO-007 | Registrar calorias rápidas | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-DIARIO-007.md](diario-alimentar/RF-ALI-DIARIO-007.md) |
 | RF-ALI-DIARIO-008 | Editar e remover um registro | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-DIARIO-008.md](diario-alimentar/RF-ALI-DIARIO-008.md) |
 | RF-ALI-DIARIO-009 | Favoritos e recentes | em andamento | 12/12 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-DIARIO-009.md](diario-alimentar/RF-ALI-DIARIO-009.md) |
@@ -102,6 +106,7 @@ Registros: 71 de 72 RFs; a revalidar: 0.
 | RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | em andamento | 18/27 | E2 2026-12-18 `45f721c` Local (Vitest e capturas do web): passou | [RF-ALI-MACRO-010.md](macros-por-membro/RF-ALI-MACRO-010.md) |
 | RF-ALI-MACRO-011 | Restaurar a distribuição padrão | em andamento | 8/8 | E2 2026-12-13 `f9f47d5` Local (JVM, Gradle): passou | [RF-ALI-MACRO-011.md](macros-por-membro/RF-ALI-MACRO-011.md) |
 | RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | em andamento | 4/6 | E2 2026-12-18 `45f721c` Local (Vitest e capturas do web): passou | [RF-ALI-MACRO-012.md](macros-por-membro/RF-ALI-MACRO-012.md) |
+| RF-ALI-MACRO-013 | Alimentos do dia a dia, descontados da meta no cardápio | não iniciado | — | — | — |
 
 ### `preferencias-e-restricoes`
 

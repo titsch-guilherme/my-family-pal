@@ -3,7 +3,7 @@ id: ESP-DS
 status: gerado
 deriva_de: [05-design/design-system/componentes]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-19
+atualizado: 2026-12-23
 ---
 
 # Specs de implementação — design system
@@ -21,6 +21,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | Avatar | [EI](Avatar/app-android.md) | [EI](Avatar/app-ios.md) | [EI](Avatar/web-app.md) |
 | Badge | [EI](Badge/app-android.md) | [EI](Badge/app-ios.md) | [EI](Badge/web-app.md) |
 | Banner | [EI](Banner/app-android.md) | [EI](Banner/app-ios.md) | [EI](Banner/web-app.md) |
+| BannerStack | [AF](BannerStack/app-android.md) | [AF](BannerStack/app-ios.md) | [AF](BannerStack/web-app.md) |
 | Button | [EI](Button/app-android.md) | [EI](Button/app-ios.md) | [EI](Button/web-app.md) |
 | Card | [AT](Card/app-android.md) | [AT](Card/app-ios.md) | [AT](Card/web-app.md) |
 | ChatBubble | [AF](ChatBubble/app-android.md) | [AF](ChatBubble/app-ios.md) | [AF](ChatBubble/web-app.md) |
@@ -49,6 +50,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | RestTimer | [AF](RestTimer/app-android.md) | [AF](RestTimer/app-ios.md) | [AF](RestTimer/web-app.md) |
 | ScannerFrame | [EI](ScannerFrame/app-android.md) | [EI](ScannerFrame/app-ios.md) | [AF](ScannerFrame/web-app.md) |
 | SegmentedControl | [AF](SegmentedControl/app-android.md) | [AF](SegmentedControl/app-ios.md) | [AF](SegmentedControl/web-app.md) |
+| SessionBar | [AF](SessionBar/app-android.md) | [AF](SessionBar/app-ios.md) | [AF](SessionBar/web-app.md) |
 | SetRow | [AF](SetRow/app-android.md) | [AF](SetRow/app-ios.md) | [AF](SetRow/web-app.md) |
 | SetupGuide | [AF](SetupGuide/app-android.md) | [AF](SetupGuide/app-ios.md) | [AF](SetupGuide/web-app.md) |
 | Sheet | [AT](Sheet/app-android.md) | [AT](Sheet/app-ios.md) | [AT](Sheet/web-app.md) |
@@ -62,4 +64,5 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | TabBar | [EI](TabBar/app-android.md) | [EI](TabBar/app-ios.md) | [EI](TabBar/web-app.md) |
 | TopBar | [EI](TopBar/app-android.md) | [EI](TopBar/app-ios.md) | [EI](TopBar/web-app.md) |
 | ViewCard | [AF](ViewCard/app-android.md) | [AF](ViewCard/app-ios.md) | [AF](ViewCard/web-app.md) |
+| Widget | [AF](Widget/app-android.md) | [AF](Widget/app-ios.md) | [AF](Widget/web-app.md) |
 | WorkoutCoach | [AF](WorkoutCoach/app-android.md) | [AF](WorkoutCoach/app-ios.md) | [AF](WorkoutCoach/web-app.md) |

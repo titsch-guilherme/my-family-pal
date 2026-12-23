@@ -1,0 +1,123 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "04-assistente-ia",
+ "rodada": "2026-12-22-r09",
+ "gerado_em": "2026-12-22T14:10:54",
+ "exportado_em": "2026-12-22T20:55:56Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado na thread \"Liberar MCP do assistente para membros\" em 2026-12-22 20:55 UTC (\"ambos as revisoes aprovadas\", em resposta às rodadas 04 r09 e 05 r07).",
+ "itens": {
+  "RF:RF-IA-MCP-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "fe871fab7f48b13c",
+   "tipo": "RF",
+   "id": "RF-IA-MCP-001",
+   "titulo": "Só o membro liberado usa o MCP"
+  },
+  "RF:RF-IA-MCP-002": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "f9ab05a9d61da24b",
+   "tipo": "RF",
+   "id": "RF-IA-MCP-002",
+   "titulo": "Conectar um cliente de IA com a conta do app"
+  },
+  "RF:RF-IA-MCP-003": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "0113cc5b3647cd1b",
+   "tipo": "RF",
+   "id": "RF-IA-MCP-003",
+   "titulo": "Aviso e aceite antes de conectar"
+  },
+  "RF:RF-IA-MCP-005": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "18c28549391d5df2",
+   "tipo": "RF",
+   "id": "RF-IA-MCP-005",
+   "titulo": "Prévia e confirmação, e ações que ficam só no app"
+  },
+  "RF:RF-IA-MCP-006": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "c83a53d70728bdb9",
+   "tipo": "RF",
+   "id": "RF-IA-MCP-006",
+   "titulo": "O que foi feito por MCP aparece em \"Ações do assistente\""
+  },
+  "RF:RF-IA-MCP-007": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "648b61244c18e6c6",
+   "tipo": "RF",
+   "id": "RF-IA-MCP-007",
+   "titulo": "Ver e desconectar os clientes conectados"
+  },
+  "CAP:acesso-por-mcp": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "78d12e418ff40d75",
+   "tipo": "CAP",
+   "id": "CAP-IA-MCP",
+   "titulo": "acesso-por-mcp"
+  },
+  "ART:catalogo-de-textos": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "585e871cb8ea5773",
+   "tipo": "ART",
+   "id": "ART-TEXTOS",
+   "titulo": "Catálogo de textos dos apps"
+  },
+  "ART:dados-de-exemplo": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "28f70454ab3afdb9",
+   "tipo": "ART",
+   "id": "ART-DADOS-EXEMPLO",
+   "titulo": "Dados de exemplo canônicos"
+  },
+  "CT:RF-IA-MCP-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "c180243044df67ee",
+   "tipo": "CT",
+   "id": "RF-IA-MCP-001 · casos de teste",
+   "titulo": "Só o membro liberado usa o MCP"
+  },
+  "CT:RF-IA-MCP-005": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "90194ded21dbaffb",
+   "tipo": "CT",
+   "id": "RF-IA-MCP-005 · casos de teste",
+   "titulo": "Prévia e confirmação, e ações que ficam só no app"
+  },
+  "TELA:assistente-ia/ConexaoMcp": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "610d2aa2e244d1ed",
+   "tipo": "TELA",
+   "id": "assistente-ia/ConexaoMcp",
+   "titulo": "Conectar outra IA"
+  },
+  "TELA:assistente-ia/AcoesDoAssistente": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "78ea27b0aeeaa4f2",
+   "tipo": "TELA",
+   "id": "assistente-ia/AcoesDoAssistente",
+   "titulo": "Ações do assistente"
+  },
+  "TELA:assistente-ia/HistoricoConversas": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "ab8f85663bb1cd3f",
+   "tipo": "TELA",
+   "id": "assistente-ia/HistoricoConversas",
+   "titulo": "Conversas"
+  }
+ }
+}

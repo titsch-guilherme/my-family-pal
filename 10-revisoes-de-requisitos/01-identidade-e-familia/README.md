@@ -3,7 +3,7 @@ id: REV-IDF
 status: ativo
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/01-identidade-e-familia, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-19
+atualizado: 2026-12-23
 ---
 
 # Revisões — 01-identidade-e-familia (`01-identidade-e-familia`)
@@ -16,9 +16,9 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-19T11:18:35. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-23T13:07:41. Não edite à mão._
 
-## Prontidão atual (2026-12-19)
+## Prontidão atual (2026-12-23)
 
 **65 de 65 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
@@ -38,6 +38,8 @@ Principais bloqueios:
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
+| 2026-12-23 | 65 / 65 | 100.0% | 0 | [2026-12-23-auditoria.html](auditorias/2026-12-23-auditoria.html) |
+| 2026-12-22 | 65 / 65 | 100.0% | 0 | [2026-12-22-auditoria.html](auditorias/2026-12-22-auditoria.html) |
 | 2026-12-19 | 65 / 65 | 100.0% | 0 | [2026-12-19-auditoria.html](auditorias/2026-12-19-auditoria.html) |
 | 2026-12-17 | 65 / 65 | 100.0% | 0 | [2026-12-17-auditoria.html](auditorias/2026-12-17-auditoria.html) |
 | 2026-12-14 | 63 / 63 | 100.0% | 0 | [2026-12-14-auditoria.html](auditorias/2026-12-14-auditoria.html) |

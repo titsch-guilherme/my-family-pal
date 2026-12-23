@@ -6,6 +6,7 @@ import android.icu.text.NumberFormat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -48,6 +49,7 @@ import com.myfamilypal.core.navigation.rememberDestinationScrollState
 import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.Exercise
+import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
 import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.Muscles
@@ -157,12 +159,16 @@ internal fun daysAgo(date: LocalDate, today: LocalDate): String {
     }
 }
 
-/** "Costas · bíceps, lombar · barra": the primary groups, the secondary ones and the equipment (r11 library rows). */
+/**
+ * "Costas · bíceps, lombar · barra": the primary groups, the secondary ones and the equipment (r11 library rows). In the
+ * library (`perSide`), a unilateral base exercise ends with "por lado" (RN-SAU-EXERCICIO-002, BibliotecaExercicios).
+ */
 @Composable
-internal fun exerciseMeta(exercise: Exercise, vocabulary: ExerciseVocabulary): String {
+internal fun exerciseMeta(exercise: Exercise, vocabulary: ExerciseVocabulary, perSide: Boolean = false): String {
     val primary = exercise.primaryMuscles.mapIndexed { i, m -> if (i == 0) vocabulary.muscle(m) else lower(vocabulary.muscle(m)) }.joinToString(", ")
     val secondary = (exercise.secondaryMuscles - exercise.primaryMuscles.toSet()).map { lower(vocabulary.muscle(it)) }.joinToString(", ")
-    return listOfNotNull(primary.ifEmpty { null }, secondary.ifEmpty { null }, lower(vocabulary.equipment(exercise.equipment))).joinToString(DOT)
+    val side = if (perSide && exercise.perSide && exercise.origin == ExerciseOrigin.Base) stringResource(R.string.health_per_side) else null
+    return listOfNotNull(primary.ifEmpty { null }, secondary.ifEmpty { null }, lower(vocabulary.equipment(exercise.equipment)), side).joinToString(DOT)
 }
 
 /** "Quadríceps, glúteos · posteriores de coxa · halteres em par" (swap suggestions, r11): primaries, secondaries, equipment. */
@@ -289,7 +295,8 @@ internal fun MemberChip(name: String, initial: String, tone: Int, selected: Bool
             .heightIn(min = 40.dp)
             .background(if (selected) c.actionSecondaryBg else c.bgSurface, shape)
             .border(1.5.dp, if (selected) c.actionPrimaryBg else c.borderStrong, shape)
-            .clickable(role = Role.Tab, onClick = onClick)
+            // Selected for a screen reader too: whose data the screen shows (RN-APP-NAV-008).
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,

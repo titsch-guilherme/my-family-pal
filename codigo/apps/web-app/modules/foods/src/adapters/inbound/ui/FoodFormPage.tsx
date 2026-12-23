@@ -13,6 +13,7 @@ import { foodPaths } from './FoodDetailPage.tsx';
 import { diaryAddFrom } from './BarcodePage.tsx';
 import { FoodBar, Loading } from './FoodBar.tsx';
 import { amount, categoryOptions, nutrientName, nutrientUnit, num } from './format.ts';
+import { foodUnitLabel, storedAmount, useFoodUnits } from './food-units.ts';
 import { t } from './texts.ts';
 import { commandErrorText } from './error-text.ts';
 import { useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
@@ -78,11 +79,15 @@ function FoodFormView(props: { readonly familyId: string; readonly initial: Food
   const [submitted, setSubmitted] = useState(false);
   const editing = !!props.foodId;
   const set = <K extends keyof FoodForm>(key: K) => (value: FoodForm[K]) => setForm((f) => ({ ...f, [key]: value }));
-  const { errors, input } = validateFoodForm(form);
+  useFoodUnits();
+  const unit = form.state === 'liquid' ? 'mL' : 'g';
+  // The label serving is typed in oz or fl oz in US and kept in g or mL (RN-ALI-ALIMENTO-011).
+  const typedServing = parseDecimal(form.servingAmount);
+  const servingSi = typedServing !== undefined && Number.isFinite(typedServing) && typedServing > 0 ? storedAmount(typedServing, unit) : undefined;
+  const { errors, input } = validateFoodForm(servingSi === undefined ? form : { ...form, servingAmount: String(servingSi) });
   const shown = submitted ? errors : {};
   const barcodeTaken = action.error === 'barcode-in-family';
   const perServing = form.basis === 'perServing';
-  const unit = form.state === 'liquid' ? 'mL' : 'g';
 
   useEffect(() => {
     if (barcodeTaken) document.getElementById(`${formId}-barcode`)?.focus();
@@ -165,7 +170,7 @@ function FoodFormView(props: { readonly familyId: string; readonly initial: Food
 
   let body;
   if (perServing) {
-    const serving = parseDecimal(form.servingAmount);
+    const serving = servingSi;
     const preview =
       serving && serving > 0 && !errors.carbsG && !errors.proteinG && !errors.fatG && !errors.servingAmount
         ? (() => {
@@ -185,7 +190,7 @@ function FoodFormView(props: { readonly familyId: string; readonly initial: Food
           <Field
             id={`${formId}-servingAmount`}
             label={t.foods.labelServing}
-            unit={unit}
+            unit={foodUnitLabel(unit)}
             inputMode="decimal"
             value={form.servingAmount}
             error={errorText(shown.servingAmount)}

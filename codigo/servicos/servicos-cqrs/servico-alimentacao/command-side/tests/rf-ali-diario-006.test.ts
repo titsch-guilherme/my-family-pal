@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TODAY, entryById } from './diary-helpers.ts';
+import { ARROZ, TODAY, entryById } from './diary-helpers.ts';
 import { FAMILY, MEMBERS, PEOPLE, makeHarness } from './helpers.ts';
 import { exampleTargets, generate, mealOf, seedRecipes } from './menu-helpers.ts';
 
@@ -55,5 +55,28 @@ describe('RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi
     const { h } = await setup();
     const { entryIds } = await h.ok<{ entryIds: string[] }>(PEOPLE.lia, 'LogPlannedMeal', plan(MEMBERS.lia));
     expect(entryById(h, entryIds[0]!)).toMatchObject({ kind: 'planned', quantity: 1, recordedBy: MEMBERS.lia });
+  });
+
+  it('[RF-ALI-DIARIO-006] C05 Trocar um item (decidido em 2026-12-16, DEC-526)', async () => {
+    const { h, menuId } = await setup();
+    // A food in place of the planned recipe: still linked to the menu meal, with the food's own measure.
+    const food = await h.ok<{ entryIds: string[] }>(
+      PEOPLE.guilherme,
+      'LogPlannedMeal',
+      plan(MEMBERS.guilherme, 'dinner', { replacement: { kind: 'food', foodId: ARROZ, measureId: 'gram', quantity: 300 } }),
+    );
+    expect(entryById(h, food.entryIds[0]!)).toMatchObject({ kind: 'food', sourceId: ARROZ, quantity: 300, menuRef: { menuId, meal: 'dinner' } });
+    // A recipe in place of it keeps the recipe kind of the menu ("planned") with the chosen servings.
+    const ids = await seedRecipes(h, [{ name: 'Omelete de legumes', meals: ['dinner'], kcal: 400 }]);
+    const other = await h.ok<{ entryIds: string[] }>(
+      PEOPLE.marina,
+      'LogPlannedMeal',
+      plan(MEMBERS.marina, 'dinner', { replacement: { kind: 'recipe', recipeId: ids['Omelete de legumes'], quantity: 1.5 } }),
+    );
+    expect(entryById(h, other.entryIds[0]!)).toMatchObject({ kind: 'planned', name: 'Omelete de legumes', quantity: 1.5, menuRef: { menuId, meal: 'dinner' } });
+    // An unknown food is refused.
+    const reply = await h.send(PEOPLE.guilherme, 'LogPlannedMeal', plan(MEMBERS.guilherme, 'dinner', { replacement: { kind: 'food', foodId: 'nao-existe', quantity: 1 } }));
+    expect(reply.status).toBe(404);
+    expect(reply.body.code).toBe('food-not-found');
   });
 });

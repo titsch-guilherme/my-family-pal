@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alim
 afeta: []
 rf: RF-ALI-ALIMENTO-011
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-20
 ---
 
 # Validação — RF-ALI-ALIMENTO-011 Alimento líquido em mililitros
@@ -64,7 +64,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Unidade imperial | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-011.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Unidade imperial | and | — | N/A — o app ainda não tem a configuração de unidades (DEC-114) | — | — | — |
 | C02 Unidade imperial | ios | — | N/A — o app ainda não tem a configuração de unidades (DEC-114) | — | — | — |
-| C02 Unidade imperial | web | — | N/A — o app ainda não tem a configuração de unidades (DEC-114) | — | — | — |
+| C02 Unidade imperial | web | componente | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-011-unidades.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Unidade imperial | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 
 ## 2. Execuções
 
@@ -74,6 +75,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `eba8eb4e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-20 | `ccbd4807` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#395; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

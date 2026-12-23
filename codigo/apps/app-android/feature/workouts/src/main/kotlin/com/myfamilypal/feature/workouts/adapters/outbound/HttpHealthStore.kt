@@ -8,7 +8,9 @@ import com.myfamilypal.core.contracts.FamilyContracts
 import com.myfamilypal.core.contracts.ListFamilyMembersResponse
 import com.myfamilypal.core.contracts.MyContextDto
 import com.myfamilypal.core.contracts.ServiceSlug
+import com.myfamilypal.core.contracts.AggregateVersion
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.feature.workouts.domain.CopyResult
 import com.myfamilypal.feature.workouts.domain.CopyScope
 import com.myfamilypal.feature.workouts.domain.Exercise
@@ -56,14 +58,20 @@ import javax.inject.Singleton
  * library, workouts and plans, and the identity service for who is looking and the family. The base catalog
  * (ART-EXERCICIOS, shipped with the app) completes what the search does not bring (secondary muscles, steps, synonyms).
  * Every health call carries `X-Time-Zone` (networking plugin, DEC-120). One instance backs the three ports.
+ *
+ * Read your own write by document version (ADR-0078, DEC-900, DEC-901): a command answers `versions` as
+ * `<kind>/<id>:<version>`, and each health query sends back, in `versions`, the pairs of the kinds it reads
+ * ([HealthReadScopes], the table of `codigo/contratos/health/read-scopes.json`); while the projection is behind them the
+ * service answers 409 `projection-behind` and the read is asked again after 1, 2, 4 and 8 s, then without.
  */
 @Singleton
 class HttpHealthStore(
     private val api: ApiClient,
     private val clock: Clock,
+    private val versions: ReadYourWrites = ReadYourWrites(),
     private val baseCatalog: () -> ExerciseCatalog,
 ) {
-    @Inject constructor(api: ApiClient) : this(api, Clock.systemDefaultZone(), { ExerciseCatalogSource.load() })
+    @Inject constructor(api: ApiClient, versions: ReadYourWrites) : this(api, Clock.systemDefaultZone(), versions, { ExerciseCatalogSource.load() })
 
     private val mutex = Mutex()
     private var context: Context? = null
@@ -119,11 +127,17 @@ class HttpHealthStore(
 
     // ------------------------------------------------------------------------------------------- transport
 
-    private suspend inline fun <reified T> query(name: String, params: Map<String, String>): MfpResult<T> =
-        api.query<T>(ApiPaths.query(ServiceSlug.Health, 1, name), params)
+    private suspend inline fun <reified T> query(name: String, params: Map<String, String>): MfpResult<T> {
+        val kinds = HealthReadScopes.kindsOf(name)
+        return versions.readMany({ id -> kinds.any { id.startsWith("$it/") } }) { pending ->
+            api.query<T>(ApiPaths.query(ServiceSlug.Health, 1, name), if (pending.isEmpty()) params else params + ("versions" to ReadYourWrites.versionsParam(pending)))
+        }
+    }
 
     internal suspend fun send(name: String, body: JsonObject, key: String? = null): MfpResult<AcceptedDto> =
-        api.command<JsonObject, AcceptedDto>(ApiPaths.command(ServiceSlug.Health, 1, name), body, key)
+        api.command<JsonObject, AcceptedDto>(ApiPaths.command(ServiceSlug.Health, 1, name), body, key).also {
+            if (it is MfpResult.Success) versions.record(it.value.versions)
+        }
 
     private suspend inline fun <reified T : Paged<I>, I> pages(name: String, params: Map<String, String>): MfpResult<List<I>> {
         val out = mutableListOf<I>()
@@ -164,6 +178,7 @@ class HttpHealthStore(
             active = status != "inactive",
             createdBy = createdBy,
             curated = local?.curated ?: false,
+            perSide = local?.perSide ?: false,
         )
     }
 
@@ -484,7 +499,13 @@ internal interface Paged<I> {
 
 /** CommandAccepted: `aggregateId` is the id a creating command made (DEC-050); `result` is the command's `x-result`. */
 @Serializable
-internal data class AcceptedDto(val commandId: String? = null, val aggregateId: String? = null, val result: JsonObject? = null)
+internal data class AcceptedDto(
+    val commandId: String? = null,
+    val aggregateId: String? = null,
+    val result: JsonObject? = null,
+    /** The documents the command wrote, as `<kind>/<id>` with their version (ADR-0078, DEC-900). */
+    val versions: List<AggregateVersion> = emptyList(),
+)
 
 @Serializable
 internal data class ExerciseListItemDto(

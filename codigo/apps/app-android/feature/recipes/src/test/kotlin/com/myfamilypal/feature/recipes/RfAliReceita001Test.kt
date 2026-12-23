@@ -38,4 +38,11 @@ class RfAliReceita001Test : RecipesScreenTest() {
         s.exists("Criar receita")
         s.absent("Buscar receita")
     }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-013) C02 O guia do cardápio abre a lista no grupo da refeição`() {
+        s.list(meal = "breakfast")
+        s.exists("Omelete de legumes")
+        s.absent("Frango ao curry com arroz")
+    }
 }

@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-010-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-010
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 05ea7a31f0c27126
-atualizado: 2026-12-16
+base: 70899f2e9c4b2001
+atualizado: 2026-12-20
 ---
 
 # RF-SAU-TREINO-010 · servico-saude — Plano de treino por estrutura (ciclo com folgas)
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r31 (2026-12-19) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -51,7 +51,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-TREINO-010` | **Plano de treino:** cada membro tem no máximo **um plano ativo**, com nome (1 a 60) e um de dois modelos: **semanal** (`RN-SAU-TREINO-005`) ou **por estrutura**. No modelo por estrutura, o **ciclo** é uma lista ordenada de 1 a 28 posições, cada uma um treino do membro ou uma **folga**, com ao menos um treino; o mesmo treino pode aparecer mais de uma vez (ex.: "A B C folga A B C folga", ciclo de 8; "A B C D folga"; "A B C D E"). Os dias são livres: o **próximo** treino é o da primeira posição de treino depois da última posição feita, e as folgas no caminho aparecem como "Folga sugerida", sem bloquear nada; depois da última posição, volta ao início; sem sessão, é o primeiro treino do ciclo. O tempo passado não pula posições. Treinos fora do plano continuam em "Outros treinos". Planos inativos ficam guardados e podem ser reativados. |
+| `RN-SAU-TREINO-010` | **Plano de treino:** cada membro tem no máximo **um plano ativo**, com nome (1 a 60) e um de dois modelos: **semanal** (`RN-SAU-TREINO-005`) ou **por estrutura**. No modelo por estrutura, o **ciclo** é uma lista ordenada de 1 a 28 posições, cada uma um treino do membro ou uma **folga**, com ao menos um treino; o mesmo treino pode aparecer mais de uma vez (ex.: "A B C folga A B C folga", ciclo de 8; "A B C D folga"; "A B C D E"). Os dias são livres: o **próximo** treino é o da primeira posição de treino depois da última posição feita, e as folgas no caminho aparecem como "Folga sugerida", sem bloquear nada; depois da última posição, volta ao início; sem sessão, é o primeiro treino do ciclo. O tempo passado não pula posições. **Por estrutura é o modelo padrão** ao criar um plano de treino, e cada modelo tem um texto que o explica (pedido de 2026-12-15, TRE-08 e TRE-09; o termo "rotation" não é usado). **Treinos livres:** o treino fora do plano ativo é um treino livre; a visão geral de Treinos não tem mais a seção "Outros treinos", e os treinos livres ficam na tela Planos de treino (pedido de 2026-12-15, TRE-06); sem plano ativo, a visão geral mostra "Sem plano de treino" e, abaixo, os treinos livres. **Planos guardados:** arquivar o plano ativo o guarda nos planos da família e deixa o membro sem plano ativo; os treinos dele viram treinos livres. Os planos guardados da família são vistos por quem pode ver os treinos do dono (`RN-SAU-TREINO-002`). Escolher um plano guardado **próprio** o reativa com os mesmos treinos e a mesma última posição feita, e o plano que estava ativo é arquivado; escolher o de **outro membro** cria uma cópia independente (`RN-SAU-TREINO-016`) que vira o plano ativo. Excluir um plano de treino pede confirmação, vale só para o plano guardado e não apaga os treinos nem as sessões: os treinos viram livres (pedido de 2026-12-15, TRE-05 e TRE-11). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/regras-de-negocio/README.md).
 
@@ -59,7 +59,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **RNF:** [RNF-CQRS-SEG-001](../../../../02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
 - **ADRs:** [ADR-0018](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) (aprovado).
-- **Decisões adiadas a conferir antes de começar** (AGENTS.md §7.2): `ADI-006` Revisão do módulo 03: saúde e exercícios (RFs).
+- **Decisões adiadas a conferir antes de começar** (AGENTS.md §7.2): `ADI-006` Revisão do módulo 03: saúde e exercícios (RFs); `REV-011` Devolver a troca de modelo ("Por dia da semana" / "Por estrutura") ao menu do plano no pro.
 
 ## 6. Critérios de aceite → testes
 
@@ -73,6 +73,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C06 Volta ao início | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-010.test.ts` |
 | C07 Reordenar o ciclo | provável N/A | Unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-010.test.ts` |
 | C08 Trocar o modelo do plano | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-010.test.ts` |
+| C09 Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09) | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-010.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-TREINO-010] <título do cenário>`, para `grep -r RF-SAU-TREINO-010 codigo/` achar todos.
 
@@ -88,7 +89,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-TREINO-010` | `b0300037493ad690` |
+| RF | `RF-SAU-TREINO-010` | `3039c01115092cdc` |
+| Cenário | `Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09)` | `9ba6596d0e845883` |
 | Cenário | `Dias livres` | `17d110675b524806` |
 | Cenário | `Exemplos de estrutura` | `f7bf94df235a0954` |
 | Cenário | `Plano por estrutura com folgas` | `273bbd79b950c641` |
@@ -97,10 +99,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Trocar o modelo do plano` | `8114cf2d72fff74f` |
 | Cenário | `Volta ao início` | `e511797cab4ee147` |
 | Cenário | `ciclo de <tamanho> dias` | `b8d3ee96e3a887c7` |
-| RN | `RN-SAU-TREINO-010` | `063a33190a695ff3` |
+| RN | `RN-SAU-TREINO-010` | `1642deefcbd2beff` |
 | Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `0c20c35c5508d8c7` |
 | Contrato | `codigo/contratos/health/events/WorkoutPlanSet.v1.json` | `6a494985392176fd` |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `605ca1d84624fc02` |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `47967893383123f2` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -118,3 +120,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-14 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` (ea72f65b→0c20c35c); Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` (10db1056→605ca1d8) |
 | 2026-12-16 | status a atualizar → implementada |  |
+| 2026-12-19 | base alterada; status implementada → a atualizar | Cenário `Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09)` (novo); RF `RF-SAU-TREINO-010` (b0300037→3039c011); RN `RN-SAU-TREINO-010` (063a3319→1642deef) |
+| 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` (605ca1d8→47967893) |

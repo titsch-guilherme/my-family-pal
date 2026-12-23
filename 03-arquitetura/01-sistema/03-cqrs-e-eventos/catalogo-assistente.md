@@ -38,7 +38,7 @@ Slug no path: `/agent/v1/...` (fora de `/api`, invariante 4: o agente é isolado
 
 | ID | Quem pode | Parâmetros | Resultado | Requisitos |
 |---|---|---|---|---|
-| `QRY-GetAssistantStart` | self | — | `availability`, `limitResetsOn?`, `actingAs`, `suggestions`, `photoInput`, `activeWorkoutSession?` (só no web-app) | RF-IA-CONVERSA-001, -006, -012, -014; RF-IA-TREINO-001 |
+| `QRY-GetAssistantStart` | self | — | `availability`, `limitResetsOn?`, `pausedUntil?`, `actingAs`, `suggestions`, `photoInput`, `activeWorkoutSession?` (só no web-app) | RF-IA-CONVERSA-001, -006, -012, -014, -018; RF-IA-TREINO-001 |
 | `QRY-ListConversations` | self | `cursor?`, `limit?` | `items` (`conversationId`, `title`, `updatedAt`, `preview?`) | RF-IA-CONVERSA-009 |
 | `QRY-GetConversation` | self | `conversationId` | `messages` em partes tipadas | RF-IA-CONVERSA-002, -004, -005, -007 a -011, -014, -016, -017; RF-IA-LIMITES-004, -005, -011, -014, -015; RF-IA-TREINO-001, -003, -005, -006, -007; RF-IA-PLANOS-001; RF-IA-REGISTRO-001; RF-IA-RECEITA-001; RF-IA-CARDAPIO-001 |
 | `QRY-ListMyAssistantActions` | self | `cursor?`, `limit?` | `items` (`occurredAt`, `tool`, `summary`, `target?`, `outcome`, `confirmation`, `undone?`) | RF-IA-LIMITES-008, RF-IA-LIMITES-013 |

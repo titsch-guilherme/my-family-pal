@@ -149,15 +149,15 @@ public struct ProgressDetailView: View {
             HealthPage(title: title, overline: overline, onBack: onBack,
                        onMore: model.goal.flatMap { g in
                            guard data?.canManage == true else { return nil }
-                           // Adulto: a folha de ações da lista; dependente: a folha sobre o próprio progresso.
-                           return data?.member.kind == .adult ? { onMore(g) } : { model.actionsFor = g }
+                           // A folha de ações abre sobre o próprio detalhe, para adulto e dependente (DIV-212).
+                           return { model.actionsFor = g }
                        },
                        sectionNav: sectionNav, data: data, select: { id in Task { await model.select(member: id) } },
                        largeTitle: data?.member.kind != .dependent, snackbar: snackbar) {
                 if let d = data { content(d, wide: geo.size.width >= 840) }
             } dock: {
                 // Com uma folha ou diálogo aberto a tela não mostra o dock (como no protótipo).
-                if data?.canManage ?? false, model.deleting == nil, model.form == nil, model.actionsFor == nil {
+                if data?.canManage ?? false, model.deleting == nil, model.form == nil, model.actionsFor == nil, model.reachedPrompt == nil {
                     GoalsDock(recordTitle) { model.openNew() }
                 }
             }
@@ -170,6 +170,15 @@ public struct ProgressDetailView: View {
         .mfpDialog(item: Binding(get: { model.form == nil ? model.deleting : nil }, set: { model.deleting = $0 })) { e in deleteDialog(e) }
         .mfpSheet(item: model.actionsFor) { g in
             GoalActionsSheet(goal: g, onClose: { model.actionsFor = nil }) { action in model.actionsFor = nil; onGoalAction(action, g) }
+        }
+        .mfpDialog(item: $model.reachedPrompt) { g in
+            // O mesmo aviso da lista (RF-SAU-OBJETIVO-005 C01), logo depois de salvar o valor que atingiu o alvo.
+            MfpDialog(T.goalsReachedTitle(GFmt.plain(g.targetValue, g.unit)), actions: [
+                MfpDialogAction(T.commonNotNow) { model.skipReachedPrompt() },
+                MfpDialogAction(T.goalsCompleteGoal, variant: .primary) { model.skipReachedPrompt(); onGoalAction(.complete, g) },
+            ], onDismiss: { model.skipReachedPrompt() }) {
+                MfpDialogBody(T.goalsReachedBody(g.title))
+            }
         }
     }
 

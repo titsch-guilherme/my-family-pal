@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-AUTH-002
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
 afeta: [app-android, app-ios]
-atualizado: 2026-12-18
+atualizado: 2026-12-23
 ---
 
 # RF-IDF-AUTH-002 — Tela de introdução

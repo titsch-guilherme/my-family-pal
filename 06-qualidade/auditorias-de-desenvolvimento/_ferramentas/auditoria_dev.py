@@ -128,7 +128,8 @@ TELAS_DIR = "05-design/telas"
 RF_ID = re.compile(r"RF-[A-Z]+-[A-Z]+-\d{3}")
 
 JORNADAS_MOBILE, JORNADAS_WEB = "codigo/e2e-mobile", "codigo/e2e-web"
-JORNADAS = (f"{JORNADAS_MOBILE}/", f"{JORNADAS_WEB}/")
+JORNADAS_CANAIS = "codigo/e2e-channels"   # MCP e assistente, sem app (ADR-0085)
+JORNADAS = (f"{JORNADAS_MOBILE}/", f"{JORNADAS_WEB}/", f"{JORNADAS_CANAIS}/")
 COBERTURA_E2E_PY = f"{PASTA}/_ferramentas/cobertura_e2e.py"
 
 R = ""
@@ -220,6 +221,11 @@ def suites_de_jornada(mod: str, declaradas: list[dict]) -> list[dict]:
                     "fontes": [f"{JORNADAS_WEB}/{x}" for x in (f"journeys/{mod}", "support", "playwright.config.mjs")],
                     "comando": 'MFP_E2E_OUTPUT_DIR="{saida_dir}" MFP_E2E_JUNIT="{saida}" node_modules/.bin/playwright test --trace off '
                                f"journeys/{mod}/"})
+    if glob.glob(os.path.join(R, JORNADAS_CANAIS, "journeys", mod, "*.spec.mjs")):
+        out.append({"componente": "mcp-membros", "nome": "e2e", "pasta": JORNADAS_CANAIS, "requer": ["$MFP_E2E_TEST_KEY"],
+                    "fontes": [f"{JORNADAS_CANAIS}/{x}" for x in (f"journeys/{mod}", "support", "playwright.config.mjs")],
+                    "comando": 'MFP_E2E_OUTPUT_DIR="{saida_dir}" MFP_E2E_JUNIT="{saida}" node_modules/.bin/playwright test --trace off '
+                               f"journeys/{mod}/"})
     fluxos = [rr.ler(os.path.relpath(p, R)).split("\n---", 1)[0] for p in glob.glob(os.path.join(R, JORNADAS_MOBILE, "flows", mod, "*.yaml"))]
     for comp, ab in (("app-android", "and"), ("app-ios", "ios")):
         if any(f"rodar.sh {ab} {mod}" in s["comando"] for s in declaradas) or not any(re.search(rf"^\s*-\s*{ab}\s*$", f, re.M) for f in fluxos):
@@ -258,7 +264,7 @@ def cmd_testes(a) -> None:
                 shutil.rmtree(pasta_saida)
             os.makedirs(pasta_saida, exist_ok=True)
             cmd = s["comando"].replace("{saida_dir}", pasta_saida).replace("{saida}", arq)
-            publicado = sha_em_dev() if na_pasta(s["pasta"], JORNADAS_WEB) else None   # antes da rodada: o que ela abre
+            publicado = sha_em_dev() if na_pasta(s["pasta"], JORNADAS_WEB) or na_pasta(s["pasta"], JORNADAS_CANAIS) else None   # antes da rodada: o que ela abre
             print(f"▶ {s['componente']}/{s['nome']}: {cmd}")
             r = subprocess.run(cmd, shell=True, cwd=os.path.join(R, s["pasta"]), capture_output=True, text=True)
             if s.get("resultados"):   # Gradle: vários XML; junta num só
@@ -684,7 +690,8 @@ COBERTURA_E2E = "cobertura-e2e.json"
 PLAT_DE_ABREV = {"and": "and", "ios": "ios", "web": "web", "land": "web", "admin": "admin"}
 
 
-COMP_DA_JORNADA = {"and": ("app-android",), "ios": ("app-ios",), "web": ("web-app", "landing-page")}
+COMP_DA_JORNADA = {"and": ("app-android",), "ios": ("app-ios",), "web": ("web-app", "landing-page"), "mcp-mem": ("mcp-membros",)}
+NO_PUBLICADO = ("web", "mcp-mem")   # a jornada abre o que está em dev, e não a worktree
 SEM_JORNADA = "sem jornada"
 
 
@@ -729,10 +736,10 @@ def falta_da_jornada(rid: str, plat: str, arquivo: str, testes: dict, codigo: tu
         return f"jornada `{nome}` não passou"
     if any(mudou_desde(c["sha"], [arquivo]) for c in casos):
         return f"jornada `{nome}` rodou antes da última mudança nela"
-    if plat == "web" and not all(c.get("sha_publicado") for c in casos):
+    if plat in NO_PUBLICADO and not all(c.get("sha_publicado") for c in casos):
         return f"jornada `{nome}` sem o SHA publicado em dev na rodada (rode pelo `testes`, com o `gh` autenticado)"
-    if any(mudou_desde(c["sha_publicado"] if plat == "web" else c["sha"], *codigo) for c in casos):
-        return f"jornada `{nome}` rodou contra uma versão da tela anterior à atual" + (" (publique em dev e rode de novo)" if plat == "web" else "")
+    if any(mudou_desde(c["sha_publicado"] if plat in NO_PUBLICADO else c["sha"], *codigo) for c in casos):
+        return f"jornada `{nome}` rodou contra uma versão da tela anterior à atual" + (" (publique em dev e rode de novo)" if plat in NO_PUBLICADO else "")
     return ""
 
 
@@ -741,6 +748,8 @@ def pastas_do_rf(mod: str, rid: str, cap: str, plat: str, comps: list[str] = ())
     (ex.: a navegação), o app sem os módulos de cliente. RF da landing, no web, mora na landing."""
     if plat == "web" and "landing-page" in comps and "web-app" not in comps:
         return [RAIZ_COMP["landing-page"], "codigo/pacotes/ui-web"], []
+    if plat == "mcp-mem":
+        return [RAIZ_COMP["mcp-membros"]], []
     modelo = MODULOS_PLAT.get(plat)
     if not modelo:
         return [], []
@@ -1648,7 +1657,7 @@ def cmd_auditar(a) -> None:
 
 RAIZ_COMP = {"app-android": "codigo/apps/app-android", "app-ios": "codigo/apps/app-ios", "web-app": "codigo/apps/web-app",
              "landing-page": "codigo/apps/landing-page", "web-admin-app": "codigo/apps/web-admin-app",
-             "api-agente": "codigo/servicos/api-agente"}
+             "api-agente": "codigo/servicos/api-agente", "mcp-membros": "codigo/servicos/mcp-membros"}
 RAIZ_PLAT = {"web": ["codigo/apps/web-app", "codigo/pacotes/ui-web"], "and": ["codigo/apps/app-android"],
              "ios": ["codigo/apps/app-ios"]}
 # Onde ficam os módulos de cliente de cada plataforma. Um módulo não importa outro (03-arquitetura/01-sistema/09-modulos-e-camadas, R1 a R7).
@@ -1987,7 +1996,8 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
             if (s["componente"] not in afetados and not muda) or (jornada and not com_jornada(mod)):
                 continue
             probs, falhou = estado(mod, s)
-            cobrada = mod in modulos_tocados and s["componente"] in afetados and not na_pasta(s["pasta"], JORNADAS_WEB)
+            cobrada = mod in modulos_tocados and s["componente"] in afetados and not na_pasta(s["pasta"], JORNADAS_WEB) \
+                and not na_pasta(s["pasta"], JORNADAS_CANAIS)
             if jornada and not cobrada:
                 nomes = {mod, re.sub(r"^\d+-", "", mod)}
                 cobrada = any(na_pasta(f, s["pasta"]) and nomes & set(f.split("/")) for f in alterados)
@@ -2049,8 +2059,8 @@ def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tupl
             avisos.append(f"{rid}: ainda a revalidar em {', '.join(ROTULO_COMP.get(c, c) for c in sorted(comps))}, que este PR não muda")
     for c, ts in r["testes"].items():
         for t in (t for t in ts if t["status"] == "falhou"):
-            if not com_e2e and (c, t.get("suite")) == ("web-app", "e2e"):   # abriu o app publicado, sem o PR; quem muda a jornada responde em `suites_do_pr`
-                avisos.append(f"{rid}: jornada do web falhou contra dev, que ainda não tem o PR — {t['nome'][:80]}")
+            if not com_e2e and (c, t.get("suite")) in (("web-app", "e2e"), ("mcp-membros", "e2e")):   # abriu o app publicado, sem o PR; quem muda a jornada responde em `suites_do_pr`
+                avisos.append(f"{rid}: jornada do {'web' if c == 'web-app' else 'MCP'} falhou contra dev, que ainda não tem o PR — {t['nome'][:80]}")
             else:
                 bloqueios.append(f"{rid}: teste falhando em {ROTULO_COMP.get(c, c)} — {t['nome'][:80]}")
     # Verificação adiada com decisão (`adiamentos` da config.json) não bloqueia: o adiamento fica nos avisos.
@@ -2290,6 +2300,11 @@ def portao_de_codigo(a) -> None:
     plats = {p for p, raizes in RAIZ_PLAT.items() if any(na_pasta(f, x) for f in alterados for x in raizes)}
     mods_tocados = sorted({c.split("/")[0] for c in caps})
     bloqueios += suites_do_pr(cfgs, afetados, set(mods_tocados), alterados)
+    # DEC-933: o RF que o próprio PR muda (história, regra ou registro) não entra com a validação a revalidar,
+    # mesmo sem código no PR; a dívida dos RFs que o PR não muda segue as regras acima (DEC-662)
+    for rid in sorted(val.rfs_mudados(base)):
+        if (o_que := val.a_revalidar(rid)):
+            bloqueios.append(f"{rid}: o PR muda o RF e a validação ficou a revalidar — {o_que} (`validacao.py revalidar {rid}`, DEC-933)")
 
     resumo_caps = []
     cat_base = None
@@ -2822,7 +2837,8 @@ def _valida_schema(v, sch: dict, onde: str, erros: list[str]) -> None:
 def dados_do_modulo(mod: str, ctx: dict) -> dict:
     """Dados de exemplo do módulo (`dados-de-exemplo/<modulo>.json`), no formato das respostas do contrato:
     `{"data_de_referencia", "respostas": {"<Query>": [{"caso", "params"?, "result"}]}}`. Cada `result` é validado contra
-    `codigo/contratos/<contrato>/queries/<Query>.v1.json`. Toda consulta citada por um RF com tela precisa de exemplo."""
+    `codigo/contratos/<contrato>/queries/<Query>.v1.json`. Consulta de outro serviço usada por uma tela do módulo fica em
+    `respostas_de_outros_servicos` (`{"<contrato>": {"<Query>": […]}}`), com a mesma validação. Toda consulta citada por um RF com tela precisa de exemplo."""
     cfg = config(mod)
     rel = cfg.get("dados_de_exemplo") or f"{DADOS_EXEMPLO_DIR}/{mod}.json"
     dados = ler_json(rel, None)
@@ -2834,8 +2850,11 @@ def dados_do_modulo(mod: str, ctx: dict) -> dict:
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(dados.get("data_de_referencia", ""))):
         erros.append(f"{rel}: falta `data_de_referencia` (o \"hoje\" dos protótipos, AAAA-MM-DD)")
     respostas = dados.get("respostas") or {}
-    for nome, casos in respostas.items():
-        arq = f"{CONTRATOS_DIR}/{contrato}/queries/{nome}.v1.json"
+    todas = [(contrato, n, c) for n, c in respostas.items()]
+    todas += [(s, n, c) for s, qs in (dados.get("respostas_de_outros_servicos") or {}).items() for n, c in qs.items()]
+    respostas = {n: c for _, n, c in todas}
+    for servico, nome, casos in todas:
+        arq = f"{CONTRATOS_DIR}/{servico}/queries/{nome}.v1.json"
         sch = ler_json(arq, None)
         if sch is None:
             erros.append(f"{nome}: não existe {arq}")

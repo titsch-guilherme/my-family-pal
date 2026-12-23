@@ -45,6 +45,7 @@
     <string name="health_muscle_secondary">Auxiliar</string>
     <string name="health_record_badge">Recorde</string>
     <string name="health_per_dumbbell">por halter</string>
+    <string name="health_per_side">por lado</string>
     <string name="health_per_dumbbell_value">%1$s por halter</string>
     <string name="health_unit_kg">kg</string>
     <string name="health_unit_lb">lb</string>

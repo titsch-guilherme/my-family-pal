@@ -4,14 +4,14 @@ status: gerado
 rf: RF-SAU-EXECUCAO-004
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-19
+atualizado: 2026-12-23
 ---
 
 # RF-SAU-EXECUCAO-004 — Timer de descanso
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-SAU-EXECUCAO-004](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario/README.md#rf-sau-execucao-004--timer-de-descanso) · capacidade `execucao-de-treino` · revisão: aprovado em 2026-12-16-r23 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-004.md`
+Requisito: [RF-SAU-EXECUCAO-004](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario/README.md#rf-sau-execucao-004--timer-de-descanso) · capacidade `execucao-de-treino` · revisão: aprovado em 2026-12-19-r29 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-004.md`
 
 ## Specs por componente
 

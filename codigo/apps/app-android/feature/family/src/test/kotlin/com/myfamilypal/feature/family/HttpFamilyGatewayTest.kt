@@ -5,6 +5,7 @@ import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
+import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.family.adapters.outbound.HttpFamilyGateway
 import com.myfamilypal.feature.family.domain.InvitePreview
@@ -51,6 +52,7 @@ class HttpFamilyGatewayTest {
                 },
             ),
         ),
+        ReadYourWrites(),
     ) }
 
     private fun <T> MfpResult<T>.ok(): T = assertIs<MfpResult.Success<T>>(this).value
@@ -91,5 +93,94 @@ class HttpFamilyGatewayTest {
         assertEquals(InvitePreview.Unavailable, gateway(listOf(unavailable, unavailable, unavailable)).getInvitePreview("t").ok())
         assertEquals(3, previewReads)
         assertEquals(2_000, testScheduler.currentTime)
+    }
+
+    // ADR-0078 (DEC-801): the reads after a command wait for the version it wrote.
+    private val minVersions = mutableListOf<String?>()
+    private val contextMinVersions = mutableListOf<String?>()
+    private var contextUser = "u-a"
+    private val behind = """{"type":"https://my-family-pal.com/errors/projection-behind","title":"Conflict","status":409,"code":"projection-behind"}"""
+
+    /** A family service that has projected [projected] of the family F1: older reads with `minVersion` get 409. */
+    private fun versioned(projected: () -> Int) = HttpFamilyGateway(
+        ApiClient(
+            MfpHttpClient.create(
+                AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true),
+                FakeSessionProvider(),
+                MockEngine { request ->
+                    val minVersion = request.url.parameters["minVersion"]
+                    when (request.url.encodedPath.substringAfterLast('/')) {
+                        "RenameFamily" -> respond("""{"commandId":"c-1","status":"completed","aggregateId":"f-1","versions":[{"aggregateId":"f-1","version":7}]}""", HttpStatusCode.OK, json)
+                        "RemoveMember" -> respond("""{"commandId":"c-2","status":"completed","aggregateId":"f-1"}""", HttpStatusCode.OK, json)
+                        "AcceptInvite" -> respond("""{"commandId":"c-4","status":"completed","aggregateId":"f-1","result":{"familyId":"f-1","memberId":"m-2"},"versions":[{"aggregateId":"f-1","version":4},{"aggregateId":"u-a","version":2}]}""", HttpStatusCode.OK, json)
+                        "DeleteUserAccount" -> respond("""{"commandId":"c-3","status":"completed","aggregateId":"u-a","versions":[{"aggregateId":"u-a","version":9}]}""", HttpStatusCode.OK, json)
+                        "GetMyContext" -> {
+                            contextMinVersions += minVersion
+                            respond("""{"userId":"$contextUser","displayName":"Pessoa"}""", HttpStatusCode.OK, json)
+                        }
+                        "GetFamily" -> {
+                            minVersions += minVersion
+                            if (minVersion != null && minVersion.toInt() > projected()) {
+                                respond(behind, HttpStatusCode.Conflict, headersOf(HttpHeaders.ContentType, "application/problem+json"))
+                            } else {
+                                respond("""{"familyId":"f-1","name":"Casa Silva","adminMemberIds":[],"activeMemberCount":1}""", HttpStatusCode.OK, json)
+                            }
+                        }
+                        else -> respond("""{"title":"Not found","status":404}""", HttpStatusCode.NotFound, headersOf(HttpHeaders.ContentType, "application/problem+json"))
+                    }
+                },
+            ),
+        ),
+        ReadYourWrites(),
+    )
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 the family is read with the version the rename wrote, again after 1 s while behind, then as before`() = runTest {
+        // The projection reaches version 7 once the first read has found it behind.
+        val gateway = versioned { if (minVersions.size > 1) 7 else 6 }
+        gateway.renameFamily("f-1", "Casa Silva").ok()
+        assertEquals(1, gateway.versionedCommands())
+        assertEquals("Casa Silva", gateway.getFamily("f-1").ok().name)
+        assertEquals(listOf<String?>("7", "7"), minVersions)
+        assertEquals(1_000, testScheduler.currentTime)
+        gateway.getFamily("f-1").ok()
+        assertEquals(null, minVersions.last())
+    }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 never holds the screen - after 1, 2, 4 and 8 s it reads without minVersion`() = runTest {
+        val gateway = versioned { 0 }
+        gateway.renameFamily("f-1", "Casa Silva").ok()
+        assertEquals("Casa Silva", gateway.getFamily("f-1").ok().name)
+        assertEquals(listOf<String?>("7", "7", "7", "7", "7", null), minVersions)
+        assertEquals(15_000, testScheduler.currentTime)
+    }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 after deleting the account the next account reads its own context without the deleted account's version`() = runTest {
+        val gateway = versioned { 0 }
+        gateway.getMyContext().ok()
+        gateway.deleteUserAccount().ok()
+        contextUser = "u-b"
+        assertEquals("u-b", gateway.getMyContext().ok()?.userId)
+        assertEquals(listOf<String?>(null, null), contextMinVersions)
+        assertEquals(0, testScheduler.currentTime)
+    }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 after accepting an invite, the context of an account registered elsewhere waits for its version`() = runTest {
+        val gateway = versioned { 0 }
+        gateway.acceptInvite("token", leaveCurrentFamily = false).ok()
+        gateway.getMyContext().ok()
+        assertEquals("2", contextMinVersions.first())
+    }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 a service without versions is read as before`() = runTest {
+        val gateway = versioned { 0 }
+        gateway.removeMember("f-1", "m-2").ok()
+        assertEquals(0, gateway.versionedCommands())
+        gateway.getFamily("f-1").ok()
+        assertEquals(listOf<String?>(null), minVersions)
     }
 }

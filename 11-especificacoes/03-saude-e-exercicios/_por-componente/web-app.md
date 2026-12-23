@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-SAU
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-19
+atualizado: 2026-12-23
 ---
 
 # Fila de `web-app` — 03-saude-e-exercicios
@@ -35,6 +35,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | ProgressChart | [ProgressChart/web-app.md](../../00-design-system/ProgressChart/web-app.md) | a fazer | pronta |
 | RestTimer | [RestTimer/web-app.md](../../00-design-system/RestTimer/web-app.md) | a fazer | pronta |
 | SegmentedControl | [SegmentedControl/web-app.md](../../00-design-system/SegmentedControl/web-app.md) | a fazer | pronta |
+| SessionBar | [SessionBar/web-app.md](../../00-design-system/SessionBar/web-app.md) | a fazer | pronta |
 | SetRow | [SetRow/web-app.md](../../00-design-system/SetRow/web-app.md) | a fazer | pronta |
 | Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | a atualizar | pronta |
 | Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | em implementação | pronta |
@@ -68,20 +69,20 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 19 | RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | [spec](../treinos/RF-SAU-TREINO-014/web-app.md) | a atualizar | pronta |  |
 | 20 | RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | [spec](../treinos/RF-SAU-TREINO-015/web-app.md) | a atualizar | pronta |  |
 | 21 | RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | [spec](../treinos/RF-SAU-TREINO-016/web-app.md) | a atualizar | pronta |  |
-| 22 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-001/web-app.md) | a atualizar | pronta |  |
-| 23 | RF-SAU-EXECUCAO-002 | Registrar série | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-002/web-app.md) | a atualizar | pronta |  |
-| 24 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-003/web-app.md) | a atualizar | pronta |  |
-| 25 | RF-SAU-EXECUCAO-004 | Timer de descanso | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-004/web-app.md) | a atualizar | pronta |  |
-| 26 | RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-005/web-app.md) | a atualizar | pronta |  |
-| 27 | RF-SAU-EXECUCAO-006 | Anotações da sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-006/web-app.md) | a atualizar | pronta |  |
-| 28 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-007/web-app.md) | a atualizar | pronta |  |
-| 29 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-008/web-app.md) | a atualizar | pronta |  |
-| 30 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-009/web-app.md) | a atualizar | pronta |  |
-| 31 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-010/web-app.md) | a atualizar | pronta |  |
-| 32 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-011/web-app.md) | a fazer | pronta |  |
-| 33 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-012/web-app.md) | a fazer | pronta |  |
-| 34 | RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-013/web-app.md) | a fazer | pronta |  |
-| 35 | RF-SAU-EXECUCAO-014 | Escolher o som do fim do descanso | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-014/web-app.md) | a fazer | bloqueada |  |
+| 22 | RF-SAU-TREINO-017 | Tirar um treino do plano de treino | [spec](../treinos/RF-SAU-TREINO-017/web-app.md) | a atualizar | pronta |  |
+| 23 | RF-SAU-TREINO-018 | Planos de treino da família: arquivar, escolher e excluir | [spec](../treinos/RF-SAU-TREINO-018/web-app.md) | a atualizar | pronta |  |
+| 24 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-001/web-app.md) | a atualizar | pronta |  |
+| 25 | RF-SAU-EXECUCAO-002 | Registrar série | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-002/web-app.md) | a atualizar | pronta |  |
+| 26 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-003/web-app.md) | a atualizar | pronta |  |
+| 27 | RF-SAU-EXECUCAO-004 | Timer de descanso | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-004/web-app.md) | a atualizar | pronta |  |
+| 28 | RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-005/web-app.md) | a atualizar | pronta |  |
+| 29 | RF-SAU-EXECUCAO-006 | Anotações da sessão | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-006/web-app.md) | a atualizar | pronta |  |
+| 30 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-007/web-app.md) | a atualizar | pronta |  |
+| 31 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-008/web-app.md) | a atualizar | pronta |  |
+| 32 | RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-009/web-app.md) | a atualizar | pronta |  |
+| 33 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-010/web-app.md) | a atualizar | pronta |  |
+| 34 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-011/web-app.md) | a fazer | pronta |  |
+| 35 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | [spec](../execucao-de-treino/RF-SAU-EXECUCAO-012/web-app.md) | a fazer | pronta |  |
 | 36 | RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | [spec](../objetivos/RF-SAU-OBJETIVO-001/web-app.md) | a atualizar | pronta |  |
 | 37 | RF-SAU-OBJETIVO-002 | Criar objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-002/web-app.md) | a atualizar | pronta |  |
 | 38 | RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | [spec](../objetivos/RF-SAU-OBJETIVO-003/web-app.md) | a atualizar | pronta |  |
@@ -97,4 +98,3 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 48 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | [spec](../progresso/RF-SAU-PROGRESSO-006/web-app.md) | a atualizar | pronta |  |
 | 49 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [spec](../progresso/RF-SAU-PROGRESSO-007/web-app.md) | a atualizar | pronta |  |
 | 50 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | [spec](../progresso/RF-SAU-PROGRESSO-008/web-app.md) | a atualizar | pronta |  |
-| 51 | RF-SAU-PROGRESSO-009 | Peso e medidas na unidade do usuário | [spec](../progresso/RF-SAU-PROGRESSO-009/web-app.md) | a fazer | pronta |  |

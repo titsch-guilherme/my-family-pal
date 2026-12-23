@@ -50,7 +50,8 @@ export const routes = {
     food: (foodId: string) => `/foods/${seg(foodId)}`,
   },
   recipes: {
-    root: () => '/recipes',
+    /** `?meal=` opens the list on a meal group (`breakfast`, `lunchAndDinner`, `snacks`): the menu guide's steps (RF-ALI-CARDAPIO-013 C02). */
+    root: (mealGroup?: 'breakfast' | 'lunchAndDinner' | 'snacks') => (mealGroup ? `/recipes?meal=${mealGroup}` : '/recipes'),
     recipe: (recipeId: string) => `/recipes/${seg(recipeId)}`,
     /** New recipe form (RF-ALI-RECEITA-003); the Home's first step opens it (RN-INI-PASSOS-001). */
     create: () => '/recipes/new',

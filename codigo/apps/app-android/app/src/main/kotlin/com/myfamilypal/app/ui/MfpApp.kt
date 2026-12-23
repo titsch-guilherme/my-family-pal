@@ -154,7 +154,7 @@ fun MfpApp(
     val top: NavKey? = nav.top
     val current = nav.current
     val sections = current.sections.takeIf { it.size > 1 }?.let { routes ->
-        val selectedSection = nav.stackOf(current).lastOrNull { it in routes }
+        val selectedSection = nav.stackOf(current).map { MfpDestination.sectionOf(it) }.lastOrNull { it in routes }
         DestinationSections(
             label = stringResource(if (current == MfpDestination.Health) R.string.navigation_health_sections else R.string.navigation_nutrition_sections),
             items = routes.map { DestinationSections.Item(stringResource(TopLevelDestination.sectionLabel(it)), it, it == selectedSection) },

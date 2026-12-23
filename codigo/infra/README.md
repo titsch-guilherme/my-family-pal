@@ -26,6 +26,7 @@ Pilhas: `mfp-dev-dns` (zona do subdomínio), `-data` (chave KMS), `-messaging` (
 |---|---|
 | Região | **`us-east-1`**, única para todos os ambientes, inclusive o edge (CloudFront, ACM, WAF) ([ADR-0002](../../03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md), PQ-067); o schema de `envs/` rejeita outra região |
 | Orçamento (AWS Budgets) | `dev` **US$ 20/mês**, `prod` **US$ 50/mês** (PQ-068, RNF-CUSTOS-009), valor em `envs/<ambiente>.ts` (`budget.monthlyUsd`); o Budget de cada conta é criado pela app `org` na `mfp-management`, com alertas em 50%, 80% e 100% do real e 100% do previsto (RNF-CUSTOS-003) |
+| Tela de login | `auth.loginPages` em `envs/*.ts`: `managed` em `dev`, `classic` em `prod` até o responsável aprovar a troca (`DEC-947`) |
 | `dev` restrito | `auth.restrictToAllowlist: true` em `envs/dev.ts` (gatilho Pre sign-up + allowlist no SSM, PQ-073); WAF com allowlist de IP opcional |
 
 A documentação completa (princípios, configuração por ambiente, bootstrap, ordem de deploy, nomes e tags) está em [`07-devops/infra-como-codigo`](../../07-devops/infra-como-codigo/README.md). A arquitetura que este código implementa está em [`03-arquitetura/01-sistema/07-infraestrutura`](../../03-arquitetura/01-sistema/07-infraestrutura/README.md).
