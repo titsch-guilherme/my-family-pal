@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-23T21:49:22",
-  "sha": "33af26d98",
+  "gerado_em": "2026-12-23T21:50:30",
+  "sha": "f2276752a",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -3617,31 +3617,26 @@
           "onde": "Local macOS: swift test (iOS)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#281; iOS família 213. Cada caso somado aqui foi visto falhar com a regra quebrada no app"
+        },
+        {
+          "id": "E6",
+          "data": "2026-12-23",
+          "sha": "8878fcf22",
+          "onde": "Local Linux (nuvem): Vitest, suíte de teclado e capturas do web",
+          "resultado": "passou",
+          "evidencia": "PR da DIV-553 (branch `claude/excluir-conta-sai-na-hora`); família 185, conta 20, web-auth 20, shell 135, ui-web 92 e teclado 16; capturas `perfil-proprio` e `excluir-conta` de 99,8% a 100%"
         }
       ],
       "a_revalidar": [
         "app-android",
-        "app-ios",
-        "web-app"
+        "app-ios"
       ],
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
-      "erros_registro": [
-        "C01 Itens no perfil: execução E6 não está na tabela de execuções",
-        "C02 Excluir conta: execução E6 não está na tabela de execuções",
-        "C02 Excluir conta: execução E6 não está na tabela de execuções",
-        "E6: teste não encontrado: Local Linux (nuvem): Vitest, suíte de teclado e capturas do web",
-        "E6: 'Onde roda' deve começar por CI, Local, dev, prod",
-        "E6: execução PR da DIV-553 (branch `claude/excluir-conta-sai-na-hora`); família 185, conta 20, web-auth 20, shell 135, ui-web 92 e teclado 16; capturas `perfil-proprio` e `excluir-conta` de 99,8% a 100% não está na tabela de execuções",
-        "C03 Único administrador ou único adulto ativo: execução E6 não está na tabela de execuções",
-        "C04 Dependente com conta vinculada: execução E6 não está na tabela de execuções",
-        "status_teste 'automatizado' exige todos os critérios cobertos e passando (15/21)"
-      ],
+      "erros_registro": [],
       "avisos_registro": [
-        "critério que não existe mais na história: 'E6' (revalidar o retira)",
-        "a revalidar: Tela `identidade-e-familia/PerfilAdulto` cef4b6dc→b56b3a43; Componente `Card` b0220584→45548f54; Componente `ListItem` novo; Componente `NavigationRail` falta em and; Componente `Sheet` falta em and → critérios C01, C02, C03, C04",
-        "E6: nível '`8878fcf22`' não diz a camada (comece por unitário, mockado, screenshot ou E2E)"
+        "a revalidar: Tela `identidade-e-familia/PerfilAdulto` falta em and, ios; Componente `Card` falta em and, ios; Componente `ListItem` falta em and, ios; Componente `NavigationRail` falta em and; Componente `Sheet` falta em and → critérios C01, C02, C03, C04"
       ],
       "testes": {
         "web-app": [
@@ -4055,14 +4050,14 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "C01 Itens no perfil: execução E6 não está na tabela de execuções; C02 Excluir conta: execução E6 não está na tabela de execuções; C02 Excluir conta: execução E6 não está na tabela de execuções; E6: teste não encontrado: Local Linux (nuvem): Vitest, suíte de teclado e capturas do web"
+          "status": "aviso",
+          "detalhe": "a revalidar: Tela `identidade-e-familia/PerfilAdulto` falta em and, ios; Componente `Card` falta em and, ios; Componente `ListItem` falta em and, ios; Componente `NavigationRail` falta em and; Componente `Sheet` falta em and → critérios C01, C02, C03, C04"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "20/21 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "20/20 linhas critério × componente"
         },
         {
           "chave": "status_teste",
@@ -4074,7 +4069,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Tela `identidade-e-familia/PerfilAdulto` cef4b6dc→b56b3a43; Componente `Card` b0220584→45548f54; Componente `ListItem` novo"
+          "detalhe": "a revalidar: Tela `identidade-e-familia/PerfilAdulto` falta em and, ios; Componente `Card` falta em and, ios; Componente `ListItem` falta em and, ios"
         },
         {
           "chave": "execucao",
@@ -37200,15 +37195,15 @@
       "registro": {
         "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
         "ok": 11,
-        "aviso": 44,
-        "falha": 10,
+        "aviso": 45,
+        "falha": 9,
         "na": 0,
         "adiado": 0
       },
       "criterios": {
         "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-        "ok": 53,
-        "aviso": 3,
+        "ok": 54,
+        "aviso": 2,
         "falha": 0,
         "na": 9,
         "adiado": 0
@@ -59328,7 +59323,7 @@
       "id": "01/autenticacao-google",
       "completos": 0,
       "total": 11,
-      "faltam": 128
+      "faltam": 126
     },
     {
       "id": "01/gestao-de-familia",
