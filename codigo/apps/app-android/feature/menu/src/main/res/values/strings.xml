@@ -131,6 +131,8 @@
     <string name="menu_target_not_met_body">%2$s\'s %1$s target was at %3$s%% on %4$s.</string>
     <string name="menu_target_not_met_hint">Add more recipes or adjust the target.</string>
     <string name="menu_more_days_not_met">%1$s more days with a target out of range.</string>
+    <string name="menu_warnings_more">%1$s more notices</string>
+    <string name="menu_warnings_less">Show less</string>
     <string name="menu_no_targets_title">Nobody in the family has a target</string>
     <string name="menu_no_targets_body">The menu uses 1 serving for everyone and there is no coverage to compute.</string>
     <string name="menu_set_targets">Daily macro targets</string>

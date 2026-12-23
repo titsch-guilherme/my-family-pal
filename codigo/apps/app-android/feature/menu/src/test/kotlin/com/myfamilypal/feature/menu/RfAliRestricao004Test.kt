@@ -25,6 +25,7 @@ class RfAliRestricao004Test : MenuScreenTest() {
     fun `(RF-ALI-RESTRICAO-004) C03 Poucas receitas compatíveis - avisa e lista as restrições que mais limitaram`() {
         val s = screens(MenuWorld().withDraft())
         s.week(NEXT_WEEK)
+        s.click("Mais 2 avisos")
         s.exists("Poucas receitas compatíveis com as restrições da família")
         s.exists("Mais limitaram: ", substring = true)
         s.exists("vegetariana", substring = true)

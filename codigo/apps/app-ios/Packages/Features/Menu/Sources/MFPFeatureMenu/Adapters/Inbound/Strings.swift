@@ -129,6 +129,8 @@ enum T {
     static func menuTargetNotMetBody(_ macro: String, _ name: String, _ percent: String, _ day: String) -> String { pick("A meta de \(macro) de \(name) ficou em \(percent)% em \(day).", "\(name)'s \(macro) target was at \(percent)% on \(day).") }
     static var menuTargetNotMetHint: String { pick("Cadastre mais receitas ou ajuste a meta.", "Add more recipes or adjust the target.") }
     static func menuMoreDaysNotMet(_ count: String) -> String { pick("Mais \(count) dias com meta fora da faixa.", "\(count) more days with a target out of range.") }
+    static func menuWarningsMore(_ count: String) -> String { pick("Mais \(count) avisos", "\(count) more notices") }
+    static var menuWarningsLess: String { pick("Mostrar menos", "Show less") }
     static var menuNoTargetsTitle: String { pick("Ninguém da família tem meta", "Nobody in the family has a target") }
     static var menuNoTargetsBody: String { pick("O cardápio usa 1 porção para cada um e não há cobertura a calcular.", "The menu uses 1 serving for everyone and there is no coverage to compute.") }
     static var menuSetTargets: String { pick("Metas diárias de macros", "Daily macro targets") }

@@ -13719,6 +13719,29 @@
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
+    "menu.warningsMore": {
+      "en-US": "{count} more notices",
+      "pt-BR": "Mais {count} avisos",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "RN-ALI-CARDAPIO-015, BannerStack recolhido (o botão aparece com dois ou mais avisos)."
+    },
+    "menu.warningsLess": {
+      "en-US": "Show less",
+      "pt-BR": "Mostrar menos",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "RN-ALI-CARDAPIO-015, BannerStack aberto."
+    },
     "menu.noTargetsTitle": {
       "en-US": "Nobody in the family has a target",
       "pt-BR": "Ninguém da família tem meta",

@@ -17,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -71,7 +72,7 @@ fun MfpSetupGuide(
                     MfpCardTitle(title, Modifier.semantics { heading() })
                 }
                 if (dismissText != null && onDismiss != null) {
-                    MfpButton(dismissText, onDismiss, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                    MfpButton(dismissText, onDismiss, Modifier.visual40(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
                 }
             }
             if (body != null) MfpCardBody(body)
@@ -121,10 +122,20 @@ private fun SetupGuideStepRow(step: MfpSetupGuideStep, current: Boolean, doneTex
             MfpButton(
                 step.actionText,
                 step.onAction,
-                modifier = if (step.actionLabel != null) Modifier.semantics { contentDescription = step.actionLabel } else Modifier,
+                modifier = (if (step.actionLabel != null) Modifier.semantics { contentDescription = step.actionLabel } else Modifier).visual40(),
                 style = MfpButtonStyle.Secondary,
                 size = MfpButtonSize.Small,
             )
         }
     }
+}
+
+/**
+ * The small button takes 40 of height in the layout, as on the web (`mfp-button--sm`), while its 48 touch target
+ * overflows it: the head and the steps keep the prototype's heights (padding 12 around a 40 button).
+ */
+private fun Modifier.visual40(): Modifier = layout { measurable, constraints ->
+    val p = measurable.measure(constraints.copy(minHeight = 0))
+    val h = minOf(p.height, 40.dp.roundToPx())
+    layout(p.width, h) { p.placeRelative(0, (h - p.height) / 2) }
 }

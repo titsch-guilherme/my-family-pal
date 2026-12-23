@@ -131,6 +131,8 @@
     <string name="menu_target_not_met_body">A meta de %1$s de %2$s ficou em %3$s%% em %4$s.</string>
     <string name="menu_target_not_met_hint">Cadastre mais receitas ou ajuste a meta.</string>
     <string name="menu_more_days_not_met">Mais %1$s dias com meta fora da faixa.</string>
+    <string name="menu_warnings_more">Mais %1$s avisos</string>
+    <string name="menu_warnings_less">Mostrar menos</string>
     <string name="menu_no_targets_title">Ninguém da família tem meta</string>
     <string name="menu_no_targets_body">O cardápio usa 1 porção para cada um e não há cobertura a calcular.</string>
     <string name="menu_set_targets">Metas diárias de macros</string>

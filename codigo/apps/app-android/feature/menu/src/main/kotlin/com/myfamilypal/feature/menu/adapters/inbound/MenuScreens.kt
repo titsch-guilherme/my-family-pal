@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpBadge
-import com.myfamilypal.core.designsystem.components.MfpBanner
+import com.myfamilypal.core.designsystem.components.MfpBanner import com.myfamilypal.core.designsystem.components.MfpBannerStack
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCheckbox
@@ -125,7 +125,14 @@ private fun WeekScreen(s: MenuWeekViewModel.State, vm: MenuWeekViewModel, snackb
         }
         if (!generating && menu != null && !s.past && ctx.canEdit) {
             val warnings = menu.warnings.mapNotNull(MenuRules::parseWarning)
-            MenuFormat.warningViews(res, warnings, ctx.members, ctx.memberId).forEach { v ->
+            // RN-ALI-CARDAPIO-015: two or more warnings stack, collapsed when the screen opens (BannerStack).
+            val views = MenuFormat.warningViews(res, warnings, ctx.members, ctx.memberId)
+            MfpBannerStack(
+                count = views.size,
+                moreText = stringResource(R.string.menu_warnings_more, (views.size - 1).toString()),
+                lessText = stringResource(R.string.menu_warnings_less),
+            ) { i ->
+                val v = views[i]
                 MfpBanner(
                     v.body,
                     tone = MfpTone.Warning,

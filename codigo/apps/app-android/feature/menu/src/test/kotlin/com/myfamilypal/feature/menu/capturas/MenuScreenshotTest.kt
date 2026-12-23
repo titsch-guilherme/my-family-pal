@@ -84,6 +84,8 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
             semana("RF-ALI-CARDAPIO-009", "cardapio-avisos") {
                 world.withDraft()
                 week(NEXT_WEEK)
+                // Prototype `avisos`: the stack open (RN-ALI-CARDAPIO-015).
+                click("Mais 2 avisos")
             },
             semana("RF-ALI-CARDAPIO-005", "cardapio-aprovar") {
                 world.withDraft()

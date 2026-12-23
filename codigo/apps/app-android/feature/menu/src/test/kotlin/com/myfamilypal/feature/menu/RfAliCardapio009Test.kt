@@ -33,7 +33,21 @@ class RfAliCardapio009Test : MenuScreenTest() {
     fun `(RF-ALI-CARDAPIO-009) C03 Poucas receitas - repete receitas acima do limite de variedade e avisa`() {
         val s = screens(MenuWorld().withDraft())
         s.week(NEXT_WEEK)
+        s.click("Mais 2 avisos")
         s.exists("Há poucas receitas para variar: algumas se repetem mais de duas vezes na semana.")
         assertTrue(s.world.menu(NEXT_WEEK)!!.meals.count { it.recipeId == "receita-salada-de-grao-de-bico" } > 2)
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-009) RN-ALI-CARDAPIO-015 - com dois ou mais avisos a tela mostra um só e "Mais N avisos" abre a lista`() {
+        val s = screens(MenuWorld().withDraft())
+        s.week(NEXT_WEEK)
+        s.exists("Meta de proteína de Marina não atendida")
+        s.absent("Há poucas receitas para variar: algumas se repetem mais de duas vezes na semana.")
+        s.click("Mais 2 avisos")
+        s.exists("Há poucas receitas para variar: algumas se repetem mais de duas vezes na semana.")
+        s.click("Mostrar menos")
+        s.absent("Há poucas receitas para variar: algumas se repetem mais de duas vezes na semana.")
+        s.exists("Mais 2 avisos")
     }
 }
