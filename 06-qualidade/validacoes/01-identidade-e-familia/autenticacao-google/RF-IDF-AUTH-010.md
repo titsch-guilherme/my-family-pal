@@ -55,11 +55,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Excluir conta | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Excluir conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E6 | passou |
 | C02 Excluir conta | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E6 | passou |
-| C02 Excluir conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E7 | passou |
-| C02 Excluir conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E7 | passou |
-| C02 Excluir conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C02 Excluir conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C02 Excluir conta | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C02 Excluir conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C02 Excluir conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C02 Excluir conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E8 | passou |
+| C02 Excluir conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E8 | passou |
+| C02 Excluir conta | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C03 Único administrador ou único adulto ativo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Único administrador ou único adulto ativo | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E6 | passou |
 | C03 Único administrador ou único adulto ativo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E7 | passou |
@@ -82,6 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-17 | `1b6c0ce78` | Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS família 213. Cada caso somado aqui foi visto falhar com a regra quebrada no app |
 | E6 | 2026-12-23 | `8878fcf22` | Local Linux (nuvem): Vitest, suíte de teclado e capturas do web | passou | PR da DIV-553 (branch `claude/excluir-conta-sai-na-hora`); família 185, conta 20, web-auth 20, shell 135, ui-web 92 e teclado 16; capturas `perfil-proprio` e `excluir-conta` de 99,8% a 100% |
 | E7 | 2026-12-23 | `9c833efb1` | Local macOS: Gradle JVM e Roborazzi (Android), swift test e capturas no simulador iPhone 18 Pro Max (iOS) | passou | [PR 451](https://github.com/titsch-guilherme/my-family-pal/pull/451) (branch `claude/excluir-conta-sai-na-hora`), sem mudança no código dos apps; Android: família 356 e conta 39; iOS: família 232 e conta 30; capturas `perfil-proprio` e `excluir-conta`: Android de 96,5% a 98,7%, iPhone de 96,4% a 98,8% |
+| E8 | 2026-12-23 | `5fe1f2a23` | Local macOS: Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-qw2pdi`; DIV-1180: o iPhone sai na hora depois de excluir a conta, sem reler a família; Android família 357 e conta 39; iOS família 234 e conta 30 |
 
 ## 3. RNF verificados junto
 

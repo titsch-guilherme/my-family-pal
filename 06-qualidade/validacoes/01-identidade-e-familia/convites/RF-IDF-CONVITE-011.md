@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convite
 afeta: [web-app, app-android, app-ios, landing-page]
 rf: RF-IDF-CONVITE-011
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-16
+atualizado: 2026-12-23
 ---
 
 # Validação — RF-IDF-CONVITE-011 Convite indisponível (expirado, usado, cancelado ou inexistente)
@@ -42,12 +42,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Convite expirado, usado, cancelado ou inexistente | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E8 | passou |
-| C01 Convite expirado, usado, cancelado ou inexistente | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C01 Convite expirado, usado, cancelado ou inexistente | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E8 | passou |
+| C01 Convite expirado, usado, cancelado ou inexistente | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E11 | passou |
+| C01 Convite expirado, usado, cancelado ou inexistente | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E11 | passou |
 | C01 Convite expirado, usado, cancelado ou inexistente | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/invite-fallback.test.tsx` | Local (Vitest) | E8 | passou |
 | C02 Token inexistente não revela nada | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-aceite.test.tsx` | Local (Vitest) | E8 | passou |
-| C02 Token inexistente não revela nada | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C02 Token inexistente não revela nada | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E8 | passou |
+| C02 Token inexistente não revela nada | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E11 | passou |
+| C02 Token inexistente não revela nada | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E11 | passou |
 | C02 Token inexistente não revela nada | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/invite-fallback.test.tsx` | Local (Vitest) | E8 | passou |
 
 ## 2. Execuções
@@ -66,6 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, ios, land, web, depois da mudança do Sheet e do ActionDock |
 | E9 | 2026-12-23 | `228b1136b` | Nuvem (Linux), Vitest | passou (web, land) | branch `claude/project-thread-u1c1oo`; DIV-183 e PQ-191: web-app family 184, landing-page 177; capturas do convite refeitas. Android e iOS não reexecutados (DIV-540) |
 | E10 | 2026-12-23 | `2ade6a272` | dev, Playwright (Chromium), jornada `06-landing-page/01-visitar-a-landing` | passou (land, web) | branch `claude/project-thread-u1c1oo`; C01: link curto e inexistente mostra o convite indisponível em `/invite/` e em `/app/invite/`, sem consultar o convite (DIV-183) |
+| E11 | 2026-12-23 | `5fe1f2a23` | Local macOS: Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-qw2pdi`; DIV-540: token fora do formato mostra o convite indisponível sem chamar a API; Android família 357 e navegação 67; iOS família 234 |
 
 ## 3. RNF verificados junto
 
