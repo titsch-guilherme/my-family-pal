@@ -19,6 +19,8 @@ enum FoodGlyph {
     static let search = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"
     static let copy = "M9 9h11v11H9zM5 15H4V4h11v1"
     static let calendar = "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"
+    /// "Trocar" of "Registrar <refeição>" (two opposite arrows, as the web).
+    static let swap = "M4 7h13l-3-3M20 17H7l3 3"
     static let target = "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"
 }
 
@@ -266,7 +268,7 @@ func noticeText(_ notice: FoodsNotice) -> String {
     case .allergensSaved: T.foodsAllergensSaved
     case .itemRemoved: T.diaryItemRemoved
     case .entryRestored: T.diaryEntryRestored
-    case .plannedLogged(let meal, let recipe, let portion): T.diaryPlannedLogged(DiaryFmt.mealName(meal), recipe, DiaryFmt.plannedPortion(portion))
+    case .plannedLogged(let meal, let recipe, let amount): T.diaryPlannedLogged(DiaryFmt.mealName(meal), recipe, amount)
     case .targetsSaved: T.targetsSaved
     case .targetsRemoved: T.targetsRemoved
     case .restrictionsSaved: T.restrictionsSaved

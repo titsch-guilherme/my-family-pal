@@ -358,13 +358,27 @@ public actor FakeFoodsGateway: FoodsGateway {
         return LogResult(entryIds: created.map(\.entry.entryId), warnings: w)
     }
 
-    public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal) async throws -> LogResult {
+    public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal, servings: Double?, replacement: PlannedReplacement?) async throws -> LogResult {
         let me = try access(memberId)
         try assertNotFuture(date)
         guard let plan = state.planned[memberId]?[date]?.first(where: { $0.meal == meal }) else { throw refused("planned-meal-not-found") }
+        // "Trocar" (RN-ALI-DIARIO-020): the food or recipe eaten in its place, still from the menu.
+        if let replacement {
+            let item: LogItem = switch replacement {
+            case .food(let foodId, let measureId, let quantity): .food(foodId: foodId, measureId: measureId, quantity: quantity)
+            case .recipe(let recipeId, let servings): .recipe(recipeId: recipeId, quantity: servings)
+            }
+            var swapped = try entry(item, member: memberId, date: date, meal: meal, by: me.memberId)
+            if swapped.entry.kind == .recipe { swapped.entry.kind = .planned }
+            swapped.entry.fromMenu = true
+            state.entries.append(swapped)
+            return LogResult(entryIds: [swapped.entry.entryId])
+        }
+        if let servings, !PlannedSwap.validServings(servings) { throw refused("invalid-servings") }
+        let quantity = servings ?? plan.portion
         let per = state.recipes.first { $0.recipeId == plan.recipeId }?.perServing ?? Macros(plan.kcal / plan.portion, 0, 0, 0)
-        let e = DiaryEntry(entryId: newId("entry"), meal: meal, kind: .planned, name: plan.recipeName, values: scale(per, plan.portion), recordedBy: me.memberId,
-                           recordedAt: recordedAt, sourceId: plan.recipeId, quantity: plan.portion, measureName: "serving")
+        let e = DiaryEntry(entryId: newId("entry"), meal: meal, kind: .planned, name: plan.recipeName, values: scale(per, quantity), recordedBy: me.memberId,
+                           recordedAt: recordedAt, sourceId: plan.recipeId, quantity: quantity, measureName: "serving")
         state.entries.append(FakeEntry(memberId: memberId, date: date, entry: e))
         return LogResult(entryIds: [e.entryId])
     }

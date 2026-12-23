@@ -156,6 +156,13 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         public func isChosen(_ key: String) -> Bool { chosen.contains { $0.id == key } }
         public func current(_ c: Chosen) -> Chosen { chosen.first { $0.id == c.id } ?? c }
         public func isFavorite(_ key: String) -> Bool { quick.favorites.contains { $0.id == key } }
+        /// DEC-742: in each group of the search, the member's favorites come first, then the order of the search (by name).
+        public func favoritesFirst(_ foods: [FoodSummary]) -> [FoodSummary] {
+            foods.filter { isFavorite(current(.of($0)).id) } + foods.filter { !isFavorite(current(.of($0)).id) }
+        }
+        public func favoritesFirst(_ recipes: [RecipeHit]) -> [RecipeHit] {
+            recipes.filter { isFavorite(current(.of($0)).id) } + recipes.filter { !isFavorite(current(.of($0)).id) }
+        }
 
         public static func == (a: State, b: State) -> Bool {
             a.context == b.context && a.memberId == b.memberId && a.date == b.date && a.meal == b.meal && a.diary == b.diary && a.quick == b.quick

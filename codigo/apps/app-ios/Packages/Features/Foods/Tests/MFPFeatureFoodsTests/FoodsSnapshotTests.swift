@@ -96,7 +96,25 @@ import UIKit
         let m = await FoodsWorld().diary()
         let plan = try #require(m.d.plannedMeals.first)
         await m.atePlanned(plan)
-        try await dia("diario-comi-planejado", m, notice: .plannedLogged(meal: plan.meal, recipe: plan.recipeName, portion: plan.portion))
+        try await dia("diario-comi-planejado", m, notice: .plannedLogged(meal: plan.meal, recipe: plan.recipeName, amount: DiaryFmt.plannedPortion(plan.portion)))
+    }
+
+    @Test("[RF-ALI-DIARIO-006] diario-registrar-planejado")
+    func diarioRegistrarPlanejado() async throws {
+        let m = await FoodsWorld().diary()
+        let plan = try #require(m.d.plannedMeals.first)
+        try await dia("diario-registrar-planejado", m, sheet: .planned(PlannedLog(diary: m, meal: plan.meal, plans: m.d.plannedMeals.filter { $0.meal == plan.meal })))
+    }
+
+    @Test("[RF-ALI-DIARIO-006] diario-trocar-item")
+    func diarioTrocarItem() async throws {
+        let m = await FoodsWorld().diary()
+        let plan = try #require(m.d.plannedMeals.first)
+        let log = PlannedLog(diary: m, meal: plan.meal, plans: m.d.plannedMeals.filter { $0.meal == plan.meal })
+        let ctx = try #require(m.day).context
+        let rice = try #require(try await m.useCases.search(ctx, text: "arroz branco", category: nil).items.first)
+        await log.pickFood(0, rice)
+        try await dia("diario-trocar-item", m, sheet: .planned(log))
     }
 
     @Test("[RF-ALI-DIARIO-010] diario-copiar-refeicao")

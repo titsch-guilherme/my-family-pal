@@ -213,10 +213,12 @@ private struct AddFoodContent: View {
                     } else {
                         // The family's foods and recipes first, then the base catalog, each under its title (prototype
                         // AdicionarAlimento `resultados`).
-                        let family = r.foods.filter { $0.source != .base }, base = r.foods.filter { $0.source == .base }
+                        // DEC-742: in each group, the member's favorites come first, then the order of the search (by name).
+                        let foods = s.favoritesFirst(r.foods)
+                        let family = foods.filter { $0.source != .base }, base = foods.filter { $0.source == .base }
                         if !family.isEmpty || !r.recipes.isEmpty {
                             GroupHeading(T.foodsFromFamily).padding(.bottom, MfpSpace.s1)
-                            ForEach(r.recipes) { item in
+                            ForEach(s.favoritesFirst(r.recipes)) { item in
                                 let c = s.current(.of(item))
                                 MfpFoodItem(item.name, meta: "\(Fmt.num(1)) \(T.nutritionServing) · \(DiaryFmt.kcal(item.perServing.kcal)) kcal",
                                             macros: macrosOf(item.perServing), badges: [(.recipe, T.nutritionRecipe)], selected: s.isChosen(c.id),

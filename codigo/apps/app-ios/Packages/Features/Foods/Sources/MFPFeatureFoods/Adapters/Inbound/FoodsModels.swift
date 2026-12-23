@@ -22,7 +22,7 @@ public enum FoodsNotice: Equatable, Sendable {
     case allergensSaved
     case itemRemoved
     case entryRestored
-    case plannedLogged(meal: Meal, recipe: String, portion: Double)
+    case plannedLogged(meal: Meal, recipe: String, amount: String)
     case copied(count: Int, meal: Meal)
     /// A food registered from "Cadastrar com este código" (RF-ALI-ALIMENTO-008); "Adicionar alimento" takes it.
     case createdWithCode(String)

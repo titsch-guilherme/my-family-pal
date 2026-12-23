@@ -6683,6 +6683,7 @@
         "meal"
       ],
       "destinos": [
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
@@ -6691,6 +6692,7 @@
       "en-US": "Log all",
       "pt-BR": "Registrar tudo",
       "destinos": [
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
@@ -6702,6 +6704,7 @@
         "kcal"
       ],
       "destinos": [
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
@@ -6714,6 +6717,7 @@
         "kcal"
       ],
       "destinos": [
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
@@ -6722,6 +6726,7 @@
       "en-US": "Enter 0.25 to 3 servings, in steps of 0.25.",
       "pt-BR": "Informe de 0,25 a 3 porções, de 0,25 em 0,25.",
       "destinos": [
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
@@ -6730,6 +6735,7 @@
       "en-US": "Swap",
       "pt-BR": "Trocar",
       "destinos": [
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
@@ -6741,6 +6747,7 @@
         "name"
       ],
       "destinos": [
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
@@ -6749,6 +6756,7 @@
       "en-US": "Suggested quantity to keep the calories. You can change it.",
       "pt-BR": "Quantidade sugerida para manter as calorias. Você pode mudar.",
       "destinos": [
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."

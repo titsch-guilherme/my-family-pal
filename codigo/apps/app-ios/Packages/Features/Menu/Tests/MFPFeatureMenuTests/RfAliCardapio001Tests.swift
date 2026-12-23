@@ -19,8 +19,8 @@ import Testing
         let snack = try #require(MenuRules.mealsOf(m.menu, s.day).first { $0.meal == .afternoonSnack })
         #expect(T.nutritionKcalPerServing(MFmt.kcal(snack.perServing.kcal)) == "234 kcal por porção")
         let labels = servingChips(snack, s.context).compactMap(\.label)
-        #expect(labels.contains("Marina, 1,75 porções"))
-        #expect(labels.contains("Guilherme, 1,5 porções"))
+        #expect(labels.contains("Marina, 1,75 porção"))
+        #expect(labels.contains("Guilherme, 1,5 porção"))
     }
 
     @Test("[RF-ALI-CARDAPIO-001] C02 Semana sem cardápio - Ainda não há cardápio para esta semana e Gerar cardápio para adultos")

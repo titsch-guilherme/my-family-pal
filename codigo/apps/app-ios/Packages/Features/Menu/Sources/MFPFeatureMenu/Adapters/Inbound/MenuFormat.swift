@@ -83,7 +83,8 @@ enum MFmt {
     }
 
     static func servingText(_ servings: Double) -> String { num(servings) }
-    static func servingUnit(_ servings: Double) -> String { servings == 1 ? T.nutritionServing : T.nutritionServings }
+    /// The language decides where the plural starts: 2 in pt-BR ("1,5 porção"; DIV-215), anything but 1 in en-US.
+    static func servingUnit(_ servings: Double) -> String { (T.portuguese ? servings < 2 : servings == 1) ? T.nutritionServing : T.nutritionServings }
 
     /// Share of the calories of protein, carbs and fat (the meal card's bar).
     struct Shares: Equatable { let protein: Int, carbs: Int, fat: Int }

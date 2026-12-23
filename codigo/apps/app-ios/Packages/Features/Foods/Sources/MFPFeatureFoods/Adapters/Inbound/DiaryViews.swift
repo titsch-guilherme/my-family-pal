@@ -18,9 +18,10 @@ struct DiaryDayView: View {
     @State private var itemOpen: DiaryEntry?
     @State private var copyTo: Meal?
     @State private var pickDate = false
+    @State private var planned: PlannedLog?
 
     /// A sheet of the day, open from the start (the capture tests of the roteiro show each one).
-    enum Sheet { case date, add, more, item(DiaryEntry), copy(Meal) }
+    enum Sheet { case date, add, more, item(DiaryEntry), copy(Meal), planned(PlannedLog) }
 
     init(model: DiaryModel, sectionNav: AnyView?, snackbar: MfpSnackbarCenter, navigator: (any Navigator)?,
          onNavigate: @escaping (FoodsScreen) -> Void, sheet: Sheet? = nil) {
@@ -31,6 +32,7 @@ struct DiaryDayView: View {
         case .more: _moreOpen = State(initialValue: true)
         case .item(let e): _itemOpen = State(initialValue: e)
         case .copy(let m): _copyTo = State(initialValue: m)
+        case .planned(let log): _planned = State(initialValue: log)
         case nil: break
         }
     }
@@ -43,7 +45,11 @@ struct DiaryDayView: View {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError { Task { await model.retry() } }
             case .ready(let d): DiaryDayContent(model: model, day: d, navigator: navigator, onNavigate: onNavigate,
-                                                onOpen: { itemOpen = $0 }, onCopy: { copy($0) }, onPickDate: { pickDate = true })
+                                                onOpen: { itemOpen = $0 }, onCopy: { copy($0) }, onPickDate: { pickDate = true },
+                                                onPlanned: { meal in
+                                                    let plans = model.day?.diary.value?.plannedMeals.filter { $0.meal == meal } ?? []
+                                                    planned = PlannedLog(diary: model, meal: meal, plans: plans)
+                                                })
             }
         }
         .mfpSheet(item: openSheet) { kind in if let day { sheet(kind, day) } }
@@ -62,6 +68,7 @@ struct DiaryDayView: View {
         if moreOpen { return .more }
         if let itemOpen { return .item(itemOpen) }
         if let copyTo, day.diary.value != nil { return .copy(copyTo) }
+        if let planned { return .planned(planned) }
         return nil
     }
 
@@ -104,6 +111,8 @@ struct DiaryDayView: View {
             itemSheet(day, entry)
         case .copy(let meal):
             CopyMealSheet(model: model, day: day, toMeal: meal, close: { copyTo = nil; model.clearError() })
+        case .planned(let log):
+            PlannedMealSheet(log: log, close: { planned = nil; model.clearError() })
         }
     }
 
@@ -182,6 +191,7 @@ private struct DiaryDayContent: View {
     let onOpen: (DiaryEntry) -> Void
     let onCopy: (Meal) -> Void
     let onPickDate: () -> Void
+    let onPlanned: (Meal) -> Void
 
     var body: some View {
         let members = day.context.members
@@ -232,7 +242,7 @@ private struct DiaryDayContent: View {
                 }
                 VStack(alignment: .leading, spacing: MfpSpace.s4) {
                     ForEach(Meal.allCases, id: \.self) { meal in
-                        MealBlock(model: model, day: day, diary: d, meal: meal, onNavigate: onNavigate, onOpen: onOpen, onCopy: onCopy)
+                        MealBlock(model: model, day: day, diary: d, meal: meal, onNavigate: onNavigate, onOpen: onOpen, onCopy: onCopy, onPlanned: onPlanned)
                     }
                     // Restriction notes of the day's items come after the meals (prototype Diario).
                     ForEach(d.entries) { e in
@@ -240,6 +250,9 @@ private struct DiaryDayContent: View {
                     }
                 }
             }
+            // RF-ALI-DIARIO-002 C06: swiping the day changes it, as the arrows (the member chips above keep their own scroll).
+            .mfpSwipePages(onPrevious: { Task { await model.go(date: day.date.adding(days: -1)) } },
+                           onNext: { Task { await model.go(date: day.date.adding(days: 1)) } })
         }
     }
 }
@@ -328,6 +341,7 @@ private struct MealBlock: View {
     let onNavigate: (FoodsScreen) -> Void
     let onOpen: (DiaryEntry) -> Void
     let onCopy: (Meal) -> Void
+    let onPlanned: (Meal) -> Void
 
     var body: some View {
         let summary = diary.meals.first { $0.meal == meal }
@@ -343,11 +357,11 @@ private struct MealBlock: View {
                 return MfpMealLogItem(id: e.entryId, name: e.name, kcal: "\(DiaryFmt.kcal(e.values.kcal)) kcal", meta: meta.isEmpty ? nil : meta) { onOpen(e) }
             }
         // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).
-        let plan = !day.future && day.canLog && !entries.contains { $0.kind == .planned } ? planned.first : nil
+        let plan = !day.future && day.canLog && !entries.contains(where: \.fromMenu) ? planned.first : nil
         MfpMealLog(name: DiaryFmt.mealName(meal), total: DiaryFmt.kcal(summary?.totalKcal ?? 0), unit: "kcal", items: items, range: range, status: status,
                    onHead: day.future ? nil : { onNavigate(.meal(meal)) }, planned: plan.map(plannedText), hasActions: day.canLog) {
             if let plan {
-                MfpButton(T.diaryAtePlanned, variant: .secondary, size: .small, fullWidth: false) { Task { await model.atePlanned(plan) } }
+                MfpButton(T.diaryAtePlanned, variant: .secondary, size: .small, fullWidth: false) { onPlanned(plan.meal) }
                     .disabled(model.busy)
             }
         } actions: {

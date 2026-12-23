@@ -447,3 +447,19 @@ private struct ScrollsToTopOnReselect: ViewModifier {
             .onChange(of: reselections) { _, _ in withAnimation { position.scrollTo(edge: .top) } }
     }
 }
+
+extension View {
+    /// Swiping the content sideways moves to the next or the previous page of a sequence (the diary's day, the menu's
+    /// week; RF-ALI-DIARIO-002 C06, RF-ALI-CARDAPIO-008 C03, DEC-526): right to left is `onNext`, left to right
+    /// `onPrevious`. Only a clearly horizontal drag counts, so vertical scrolling and the rows' taps stay as they were;
+    /// the arrows remain for who does not swipe.
+    public func mfpSwipePages(onPrevious: (() -> Void)?, onNext: (() -> Void)?) -> some View {
+        simultaneousGesture(
+            DragGesture(minimumDistance: 24, coordinateSpace: .local).onEnded { v in
+                let dx = v.translation.width, dy = v.translation.height
+                guard abs(dx) >= 60, abs(dx) > abs(dy) * 1.5 else { return }
+                if dx < 0 { onNext?() } else { onPrevious?() }
+            }
+        )
+    }
+}

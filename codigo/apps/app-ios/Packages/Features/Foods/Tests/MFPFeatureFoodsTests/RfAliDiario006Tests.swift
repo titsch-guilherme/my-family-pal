@@ -14,12 +14,12 @@ import Testing
         var notices: [String] = []
         m.onNotice = { n, _ in notices.append(noticeText(n)) }
         let plan = try #require(m.d.plannedMeals.first { $0.meal == .dinner })
-        #expect(DiaryFmt.plannedPortion(plan.portion) == "1,25 porções")
+        #expect(DiaryFmt.plannedPortion(plan.portion) == "1,25 porção")
         await m.atePlanned(plan)
-        #expect(notices == ["Jantar registrado: Omelete de legumes, 1,25 porções."])
+        #expect(notices == ["Jantar registrado: Omelete de legumes, 1,25 porção."])
         #expect(await planned(w, "guilherme").count == 1)
         let entry = try #require(m.d.entries.first { $0.kind == .planned && $0.meal == .dinner })
-        #expect(DiaryFmt.entryMeta(entry) == "1,25 porções · do cardápio")
+        #expect(DiaryFmt.entryMeta(entry) == "1,25 porção · do cardápio")
     }
 
     @Test("[RF-ALI-DIARIO-006] C02 Comi diferente") func rfAliDiario006C02() async throws {
@@ -50,5 +50,47 @@ import Testing
         await m.atePlanned(try #require(m.d.plannedMeals.first { $0.meal == .dinner }))
         #expect(notices == ["Jantar registrado: Omelete de legumes, 1 porção."])
         #expect(await planned(w, "lia").first?.entry.quantity == 1)
+    }
+
+    @Test("[RF-ALI-DIARIO-006] C05 Trocar um item") func rfAliDiario006C05() async throws {
+        // The example of the scenario: 1 serving of 350 kcal for a food of 115 kcal per escumadeira gives 3 escumadeiras.
+        #expect(PlannedSwap.quantity(previousKcal: 350, kcalPerUnit: 115, step: PlannedSwap.step("escumadeira"), fallback: 1) == 3)
+        let w = FoodsWorld()
+        let m = await w.diary()
+        var notices: [String] = []
+        m.onNotice = { n, _ in notices.append(noticeText(n)) }
+        let plan = try #require(m.d.plannedMeals.first { $0.meal == .dinner })
+        let log = PlannedLog(diary: m, meal: .dinner, plans: [plan])
+        #expect(log.lines.map(\.quantity) == ["1,25"])
+        let ctx = try #require(m.day).context
+        let rice = try #require(try await m.useCases.search(ctx, text: "arroz branco", category: nil).items.first)
+        await log.pickFood(0, rice)
+        let line = try #require(log.lines.first)
+        #expect(line.swap?.name == "Arroz branco cozido")
+        // The quantity that comes closest to the planned calories, in steps of the measure (RN-ALI-DIARIO-020).
+        let step = PlannedSwap.step(line.measureId) * log.kcalPerUnit(line)
+        #expect(abs(log.lineKcal(line) - plan.kcal) <= step / 2 + 0.01)
+        // The member can change it before logging.
+        log.lines[0].quantity = "2"
+        #expect(await log.logAll())
+        let entry = try #require(m.d.entries.first { $0.meal == .dinner && $0.name == "Arroz branco cozido" })
+        #expect(entry.fromMenu && entry.quantity == 2 && entry.kind == .food)
+        #expect(DiaryFmt.entryMeta(entry).hasSuffix("· do cardápio"))
+        #expect(notices.count == 1 && notices[0].hasPrefix("Jantar registrado: Arroz branco cozido, 2 "))
+    }
+
+    @Test("[RF-ALI-DIARIO-006] C01 Registrar tudo sem um item e com outra porção") func rfAliDiario006C01Lines() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        let plan = try #require(m.d.plannedMeals.first { $0.meal == .dinner })
+        let log = PlannedLog(diary: m, meal: .dinner, plans: [plan])
+        log.lines[0].quantity = "3,5"
+        #expect(await log.logAll() == false)
+        #expect(log.error(log.lines[0]) == "Informe de 0,25 a 3 porções, de 0,25 em 0,25.")
+        log.lines[0].quantity = "1"
+        #expect(await log.logAll())
+        #expect(await planned(w, "guilherme").first?.entry.quantity == 1)
+        log.lines[0].checked = false
+        #expect(log.chosen.isEmpty)
     }
 }

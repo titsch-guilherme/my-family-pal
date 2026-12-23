@@ -126,6 +126,7 @@ struct MenuWeekView: View {
                 Note(generatingBody(s, menu: menu, extras: model.extras))
             }
         } else {
+            Group {
             switch s.menu {
             case .loading: MenuLoading()
             case .failed: MenuLoadError { Task { await model.retryWeek() } }
@@ -140,6 +141,10 @@ struct MenuWeekView: View {
                 }
             case .ready(.some(let menu)): body(s, menu)
             }
+            }
+            // RF-ALI-CARDAPIO-008 C03: swiping the week changes it, as the arrows of the header.
+            .mfpSwipePages(onPrevious: { Task { await model.goWeek(s.weekStart.adding(weeks: -1)) } },
+                           onNext: { Task { await model.goWeek(s.weekStart.adding(weeks: 1)) } })
         }
     }
 

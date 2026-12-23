@@ -41,7 +41,8 @@ public protocol FoodsGateway: Sendable {
     func updateEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?) async throws
     func deleteEntry(familyId: String, entryId: String) async throws
     /// "Comi o planejado": the meal of the approved menu with the member's serving (RF-ALI-DIARIO-006).
-    func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal) async throws -> LogResult
+    /// RF-ALI-DIARIO-006: one item of the planned meal, with `servings` of the planned recipe or the `replacement` eaten in its place.
+    func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal, servings: Double?, replacement: PlannedReplacement?) async throws -> LogResult
     func copyMeal(familyId: String, memberId: String, fromDate: DiaryDay, fromMeal: Meal, toDate: DiaryDay, toMeal: Meal) async throws -> LogResult
     /// Family recipes in the search of "Adicionar alimento" (RF-ALI-DIARIO-005 C02).
     func searchRecipes(familyId: String, text: String) async throws -> [RecipeHit]

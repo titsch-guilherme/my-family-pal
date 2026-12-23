@@ -173,6 +173,14 @@ enum T {
     static var diaryCopyFromOtherDay: String { pick("Copiar de outro dia", "Copy from another day") }
     static var diaryFromMenu: String { pick("do cardápio", "from the menu") }
     static var diaryOnTheMenu: String { pick("No cardápio", "On the menu") }
+    static func diaryPlannedSheetTitle(_ meal: String) -> String { pick("Registrar \(meal)", "Log \(meal)") }
+    static var diaryLogAll: String { pick("Registrar tudo", "Log all") }
+    static func diaryFromMenuItem(_ kcal: String) -> String { pick("Do cardápio · \(kcal) kcal", "From the menu · \(kcal) kcal") }
+    static func diaryInsteadOf(_ name: String, _ kcal: String) -> String { pick("No lugar de \(name) · \(kcal) kcal", "Instead of \(name) · \(kcal) kcal") }
+    static var diaryServingsInvalid: String { pick("Informe de 0,25 a 3 porções, de 0,25 em 0,25.", "Enter 0.25 to 3 servings, in steps of 0.25.") }
+    static var diarySwap: String { pick("Trocar", "Swap") }
+    static func diarySwapFor(_ name: String) -> String { pick("Trocar \(name)", "Swap \(name)") }
+    static var diarySwapSuggested: String { pick("Quantidade sugerida para manter as calorias. Você pode mudar.", "Suggested quantity to keep the calories. You can change it.") }
     static var diaryAtePlanned: String { pick("Comi o planejado", "I ate what was planned") }
     static var diaryPreviousDay: String { pick("Dia anterior", "Previous day") }
     static var diaryNextDay: String { pick("Próximo dia", "Next day") }

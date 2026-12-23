@@ -145,6 +145,8 @@ public struct DiaryEntryDTO: Codable, Equatable, Sendable {
     public let kind: String
     public let name: String, values: MacrosDTO, recordedBy: String?, recordedAt: String?, sourceId: String?, quantity: Double?
     public let measureName: String?, measureId: String?, nutrients: [String: Double]?, warnings: [String]?, baseAmount: Double?, baseUnit: String?
+    /// Logged by "Comi o planejado", also a swapped item of kind food or recipe (RN-ALI-DIARIO-007, -020).
+    public let fromMenu: Bool?
 }
 
 public struct PercentDTO: Codable, Equatable, Sendable {
@@ -210,7 +212,22 @@ public struct DiaryEntryRefBody: Codable, Equatable, Sendable {
 
 public struct LogPlannedMealBody: Codable, Equatable, Sendable {
     public let familyId: String, memberId: String, date: String, meal: String
-    public init(familyId: String, memberId: String, date: String, meal: String) { self.familyId = familyId; self.memberId = memberId; self.date = date; self.meal = meal }
+    /// 0.25 to 3 servings of the planned recipe; absent keeps the member's portion. Not with `replacement`.
+    public let servings: Double?
+    /// "Trocar" (RN-ALI-DIARIO-020): the food or recipe eaten in place of the planned one.
+    public let replacement: PlannedReplacementDTO?
+    public init(familyId: String, memberId: String, date: String, meal: String, servings: Double? = nil, replacement: PlannedReplacementDTO? = nil) {
+        self.familyId = familyId; self.memberId = memberId; self.date = date; self.meal = meal; self.servings = servings; self.replacement = replacement
+    }
+}
+
+public struct PlannedReplacementDTO: Codable, Equatable, Sendable {
+    /// `food` | `recipe`
+    public let kind: String
+    public let foodId: String?, recipeId: String?, measureId: String?, quantity: Double
+    public init(kind: String, foodId: String? = nil, recipeId: String? = nil, measureId: String? = nil, quantity: Double) {
+        self.kind = kind; self.foodId = foodId; self.recipeId = recipeId; self.measureId = measureId; self.quantity = quantity
+    }
 }
 
 public struct CopyDiaryMealBody: Codable, Equatable, Sendable {

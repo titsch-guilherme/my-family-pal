@@ -80,10 +80,14 @@ enum DiaryFmt {
         return name + "s"
     }
 
+    /// The language decides where the plural starts: 2 in pt-BR ("1,5 porção", RF-ALI-DIARIO-005 C01; DIV-215), anything
+    /// but 1 in en-US ("1.5 servings"), as the CLDR rules the web reads with `Intl.PluralRules`.
+    static func isPlural(_ quantity: Double) -> Bool { Fmt.pt ? quantity >= 2 : quantity != 1 }
+
     /// Name of the measure of an entry: the custom name, a kind ("fatia") or a universal one ("g", "xícara").
     static func measureLabel(_ measureName: String?, _ quantity: Double?) -> String {
         guard let measureName, !measureName.isEmpty else { return "" }
-        let many = quantity != nil && quantity != 1
+        let many = quantity.map(Self.isPlural) ?? false
         if measureName == "serving" { return many ? Fmt.lower(T.nutritionServings) : T.nutritionServing }
         if let kind = NutritionNames.measureKinds.first(where: { $0.id == measureName }) {
             let name = Fmt.lower(kind.name(Fmt.pt))
@@ -105,7 +109,7 @@ enum DiaryFmt {
         let q = e.quantity ?? 1
         let unit = measureLabel(e.measureName, q)
         var parts = ["\(Fmt.num(q, 2)) \(unit)".trimmingCharacters(in: .whitespaces)]
-        if e.kind == .planned {
+        if e.fromMenu {
             parts.append(T.diaryFromMenu)
         } else if let base = e.baseAmount, unit != "g", unit != "mL" {
             parts.append("\(Fmt.num(base, 0)) \(Fmt.unit(e.liquid))")

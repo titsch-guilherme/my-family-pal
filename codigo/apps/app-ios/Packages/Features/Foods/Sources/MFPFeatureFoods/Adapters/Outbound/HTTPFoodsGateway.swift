@@ -150,8 +150,15 @@ public actor HTTPFoodsGateway: FoodsGateway {
         try await command(NutritionContracts.deleteDiaryEntry, DiaryEntryRefBody(familyId: familyId, entryId: entryId))
     }
 
-    public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal) async throws -> LogResult {
-        let r = try await command(NutritionContracts.logPlannedMeal, LogPlannedMealBody(familyId: familyId, memberId: memberId, date: date.iso, meal: meal.rawValue),
+    public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal, servings: Double?, replacement: PlannedReplacement?) async throws -> LogResult {
+        let swap: PlannedReplacementDTO? = switch replacement {
+        case .food(let foodId, let measureId, let quantity): PlannedReplacementDTO(kind: "food", foodId: foodId, measureId: measureId, quantity: quantity)
+        case .recipe(let recipeId, let servings): PlannedReplacementDTO(kind: "recipe", recipeId: recipeId, quantity: servings)
+        case nil: nil
+        }
+        let r = try await command(NutritionContracts.logPlannedMeal,
+                                  LogPlannedMealBody(familyId: familyId, memberId: memberId, date: date.iso, meal: meal.rawValue,
+                                                     servings: swap == nil ? servings : nil, replacement: swap),
                                   as: EntryIdsResult.self)
         return LogResult(entryIds: r.entryIds ?? [])
     }
@@ -241,7 +248,8 @@ public actor HTTPFoodsGateway: FoodsGateway {
     static func entry(_ d: DiaryEntryDTO) -> DiaryEntry {
         DiaryEntry(entryId: d.entryId, meal: Meal(rawValue: d.meal) ?? .breakfast, kind: EntryKind(rawValue: d.kind) ?? .food, name: d.name, values: macros(d.values),
                    recordedBy: d.recordedBy ?? "", recordedAt: d.recordedAt ?? "", sourceId: d.sourceId, quantity: d.quantity, measureName: d.measureName,
-                   measureId: d.measureId, nutrients: d.nutrients ?? [:], warnings: d.warnings ?? [], baseAmount: d.baseAmount, liquid: d.baseUnit == "mL")
+                   measureId: d.measureId, nutrients: d.nutrients ?? [:], warnings: d.warnings ?? [], baseAmount: d.baseAmount, liquid: d.baseUnit == "mL",
+                   fromMenu: d.fromMenu == true)
     }
 
     static func diary(_ d: FoodDiaryDTO) -> FoodDiary {
