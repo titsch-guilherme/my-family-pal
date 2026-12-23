@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/ways-of-working.md, 08-governanca/decisoes-vigentes.md, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 ---
 
 # Resumo do estado do projeto
@@ -13,7 +13,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 ## Onde estamos (2026-12-20)
 
 - **Fase:** produto em construção e já no ar. Dev (`dev.my-family-pal.com`) recebe deploy automático a cada merge na `main` que muda o que vai para a AWS; prod (`my-family-pal.com`) tem a landing, a lista de espera e o web-app, com deploy manual só com o "sim" do responsável. Os apps Android e iOS de dev e de prod vão pelo Firebase App Distribution (PR 192, DEC-455). Contas AWS da ADR-0001, IaC da organização e das plataformas, Cognito real (Google e, atrás de flag, e-mail e senha) e observabilidade estão implantados.
-- **Módulos:** 00 (base e navegação), 01 (identidade e família), 02 (alimentação), 03 (saúde e exercícios), 06 (landing) e 07 (Início) têm código no serviço, no web, no Android e no iOS. O 02 está em prod no web desde o PR 328 (DEC-344). O 04 (assistente) tem os requisitos aprovados, mas não tem código de produto: o esqueleto fica escondido no web de dev (PR 174). O 05 (backoffice v1) tem login por passkey, API de gestão em lotes e servidor MCP (PR 71). O 07 teve o painel de widgets aprovado na r10 em 20/12, ainda sem PR (veja "Abertos").
+- **Módulos:** 00 (base e navegação), 01 (identidade e família), 02 (alimentação), 03 (saúde e exercícios), 06 (landing) e 07 (Início) têm código no serviço, no web, no Android e no iOS. O 02 está em prod no web desde o PR 328 (DEC-344). O 04 (assistente) tem os requisitos aprovados, mas não tem código de produto: o esqueleto fica escondido no web de dev (PR 174). O 05 (backoffice) tem os requisitos aprovados (PR 71) e só a base do `web-admin-app`: login, API de gestão e servidor MCP ainda não têm código; a implementação começou em 2026-12-23 ([log](logs/2026-12-23-backoffice-implementacao.md)). O 07 teve o painel de widgets aprovado na r10 em 20/12, ainda sem PR (veja "Abertos").
 - **Semana de 14 a 20/12:** cerca de 300 PRs mergeados. Os temas estão em "O que mudou na semana" abaixo.
 - **Congelamento de 2026-12-20:** a pedido do responsável (cota semanal a 95%), as threads pararam por volta das 17 h UTC. Todo o código com commit fora da `main` foi para o GitHub. O estado de cada thread está na branch `claude/open-items-2026-12-20`, em `09-memoria-multi-sessao/open-items-2026-12-20/`, com um arquivo por thread e o índice `00-indice-rodada-de-feedbacks.md`. **Comece por ele ao retomar.**
 - **Máquinas (DEC-790):** o MacBook Pro (`/Users/gcastro/projects/my-family-pal`) é a máquina padrão e o MacBook Air (`/Users/jessicatitschkoski/projects/my-family-pal`) é a segunda. Cada thread usa uma worktree em `.claude/worktrees/<nome>` do clone da máquina. Há um emulador e um simulador por máquina, com revezamento.
