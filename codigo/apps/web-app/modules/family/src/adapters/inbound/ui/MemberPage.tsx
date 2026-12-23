@@ -164,7 +164,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
     forgetFamily(client, family.name);
     navigate(routes.family.create(), { replace: true });
   });
-  const deleteAccount = useAction(useCases.deleteAccount);
+  const deleteAccount = useAction(useCases.deleteAccount, undefined, { endsAccount: true });
   const [failure, setFailure] = useState<string | undefined>();
   const rename = useRename(family.familyId, profile, t.adult.editName, () => t.adult.editNameHelp);
 
