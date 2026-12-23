@@ -1,6 +1,6 @@
 import { AnswerText } from '../domain/answer-text.ts';
 import type { MessagePart } from '../domain/conversation.ts';
-import type { ActionDraft } from '../domain/pending-action.ts';
+import { MAX_CHANGES, MAX_DIRECT_CHANGES, type ActionDraft } from '../domain/pending-action.ts';
 import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
 import { NOTICES, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
@@ -35,8 +35,10 @@ export interface TurnDeps {
 }
 
 export interface TurnResult {
-  readonly outcome: { readonly state: 'complete'; readonly draft?: ActionDraft } | { readonly state: 'interrupted' } | { readonly state: 'failed'; readonly notice: NoticePart };
+  readonly outcome: { readonly state: 'complete'; readonly drafts?: readonly ActionDraft[] } | { readonly state: 'interrupted' } | { readonly state: 'failed'; readonly notice: NoticePart };
   readonly parts: readonly MessagePart[];
+  /** What was changed without confirmation; still without `actionId`. */
+  readonly cards: readonly MessagePart[];
   readonly usage: TokenUsage;
   readonly modelCalls: number;
   readonly toolCalls: number;
@@ -60,7 +62,7 @@ const canonical = (value: unknown): string =>
     inner && typeof inner === 'object' && !Array.isArray(inner) ? Object.fromEntries(Object.entries(inner).toSorted(([a], [b]) => (a < b ? -1 : 1))) : inner,
   ) ?? '';
 
-const PROBLEMS: Readonly<Record<Exclude<ToolOutcome['state'], 'ok' | 'failed' | 'to_confirm'>, string>> = {
+const PROBLEMS: Readonly<Record<Exclude<ToolOutcome['state'], 'ok' | 'done' | 'failed' | 'to_confirm'>, string>> = {
   denied: 'The person has no permission for this. Tell them; do not try another way.',
   rejected: 'The service refused these values. Explain, or ask for what is missing.',
   not_found: 'Not found. Tell the person, or ask which one they mean.',
@@ -72,9 +74,10 @@ const answerOf = (callId: string, outcome: ToolOutcome): ToolAnswer => {
     const content = data.length > MAX_RESULT_CHARS ? JSON.stringify({ truncated: true, data: data.slice(0, MAX_RESULT_CHARS) }) : `{"data":${data}}`;
     return { callId, failed: false, content };
   }
-  // Only when the round proposed more than one: a single one ends the request, for the person to decide.
-  if (outcome.state === 'to_confirm') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'One change at a time. Propose only the first one.' }) };
-  const problem = outcome.state === 'failed' ? 'The service did not answer.' : PROBLEMS[outcome.state];
+  if (outcome.state === 'done') return { callId, failed: false, content: '{"done":true,"message":"Made. The app shows a card with it."}' };
+  // Only when something else in the round failed: otherwise the card ends the request, for the person to decide.
+  if (outcome.state === 'to_confirm') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'No card yet, because another call failed. Solve that one with the person, or propose the others again together.' }) };
+  const problem = outcome.state === 'failed' ? 'The service did not answer.' : [outcome.reason, PROBLEMS[outcome.state]].filter(Boolean).join(' ');
   return { callId, failed: true, content: JSON.stringify({ error: outcome.state, message: problem }) };
 };
 
@@ -82,20 +85,27 @@ const answerOf = (callId: string, outcome: ToolOutcome): ToolAnswer => {
 class ToolGate {
   readonly #tools: ReadonlyMap<string, AssistantTool>;
   readonly #context: ToolContext;
+  readonly #messageId: string;
   readonly #log: TurnLog;
   readonly #answered = new Map<string, Promise<ToolOutcome>>();
   readonly #closed = new Set<string>();
   #repeats = 0;
   #invalidRounds = 0;
+  /** Changes that need no confirmation, asked for so far. */
+  #direct = 0;
+  #sent = 0;
+  /** What was changed, in order. */
+  readonly cards: MessagePart[] = [];
 
-  constructor(tools: readonly AssistantTool[], context: ToolContext, log: TurnLog) {
+  constructor(tools: readonly AssistantTool[], context: ToolContext, messageId: string, log: TurnLog) {
+    this.#messageId = messageId;
     this.#tools = new Map(tools.map((tool) => [tool.name, tool]));
     this.#context = context;
     this.#log = log;
   }
 
   /** Answers to one round of calls, in order, or the limit that ends the request. Queries of a round run together. */
-  async run(calls: readonly ToolCall[]): Promise<{ readonly answers: readonly ToolAnswer[]; readonly unavailable: boolean; readonly drafts: readonly ActionDraft[] } | { readonly cut: TurnLimit; readonly tool: string }> {
+  async run(calls: readonly ToolCall[]): Promise<{ readonly answers: readonly ToolAnswer[]; readonly unavailable: boolean; readonly broken: boolean; readonly drafts: readonly ActionDraft[] } | { readonly cut: TurnLimit; readonly tool: string }> {
     const pending: Array<Promise<ToolOutcome> | string> = [];
     let invalid: string | undefined;
     // The whole round is decided before anything goes out: a round that ends the request calls no service.
@@ -111,7 +121,8 @@ class ToolGate {
         pending.push(`Not executed. ${problems.join(' ')}`);
       } else if (previous) {
         this.#log.record('tool.blocked', { tool: tool.name, reason: 'repeated' });
-        this.#repeats += 1;
+        // A change proposed again was not executed before: it goes in the card of this round.
+        if (tool.change !== 'confirmed') this.#repeats += 1;
         if (this.#repeats > 1) return { cut: 'repeatedCall', tool: tool.name };
         pending.push(previous);
       } else if (this.#closed.has(tool.name)) {
@@ -120,6 +131,7 @@ class ToolGate {
       } else {
         const { promise, resolve } = Promise.withResolvers<ToolOutcome>();
         this.#answered.set(key, promise);
+        if (tool.change === 'direct') this.#direct += 1;
         accepted.push(() => resolve(this.#execute(tool, call.input as Record<string, unknown>)));
         pending.push(promise);
       }
@@ -132,7 +144,9 @@ class ToolGate {
 
     const outcomes = await Promise.all(pending);
     return {
-      drafts: outcomes.flatMap((outcome) => (typeof outcome !== 'string' && outcome.state === 'to_confirm' ? [outcome.draft] : [])),
+      // The same change twice in a round is one.
+      drafts: [...new Set(outcomes)].flatMap((outcome) => (typeof outcome !== 'string' && outcome.state === 'to_confirm' ? [outcome.draft] : [])),
+      broken: outcomes.some((outcome) => typeof outcome === 'string' || !['ok', 'done', 'to_confirm'].includes(outcome.state)),
       unavailable: outcomes.some((outcome) => typeof outcome !== 'string' && outcome.state === 'failed'),
       answers: outcomes.map((outcome, index) => {
         const callId = (calls[index] as ToolCall).id;
@@ -143,8 +157,11 @@ class ToolGate {
 
   async #execute(tool: AssistantTool, args: Readonly<Record<string, unknown>>): Promise<ToolOutcome> {
     const startedAt = Date.now();
-    const outcome = await tool.run(this.#context, args);
-    if (outcome.state !== 'ok' && outcome.state !== 'to_confirm') this.#closed.add(tool.name);
+    this.#sent += 1;
+    const key = `agent-${this.#messageId}-${this.#sent}`;
+    const outcome = await (tool.propose && this.#direct > MAX_DIRECT_CHANGES ? tool.propose(this.#context, args) : tool.run(this.#context, args, key));
+    if (outcome.state === 'done') this.cards.push(outcome.card);
+    else if (outcome.state !== 'ok' && outcome.state !== 'to_confirm') this.#closed.add(tool.name);
     this.#log.record('tool.finished', { tool: tool.name, outcome: outcome.state, duration_ms: Date.now() - startedAt });
     return outcome;
   }
@@ -159,7 +176,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
   const { messageId, stopped } = input;
   const deadline = AbortSignal.timeout(limits.durationMs);
   const signal = AbortSignal.any([stopped, deadline]);
-  const gate = new ToolGate(input.tools, input.toolContext, log);
+  const gate = new ToolGate(input.tools, input.toolContext, messageId, log);
+  const changing = new Set(input.tools.filter(({ change }) => change).map(({ name }) => name));
   const text = new AnswerText();
   const messages: ModelMessage[] = [...input.history];
   const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
@@ -222,16 +240,20 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     }
   };
 
-  /** The action to confirm, when the round proposed exactly one. */
-  const useTools = async (calls: readonly ToolCall[]): Promise<ActionDraft | undefined> => {
-    if (toolCalls + calls.length > limits.toolCalls) throw cut('toolCalls');
+  /** The changes to confirm, when the round proposed some and nothing in it failed. */
+  const useTools = async (calls: readonly ToolCall[]): Promise<readonly ActionDraft[] | undefined> => {
+    // A list of changes counts as one call: it becomes one card, or has at most 5 that need none.
+    const isBatch = calls.length <= MAX_CHANGES && calls.every(({ name }) => changing.has(name));
+    const counted = isBatch ? 1 : calls.length;
+    if (toolCalls + counted > limits.toolCalls) throw cut('toolCalls');
     if (modelCalls >= limits.modelCalls) throw cut('modelCalls');
     if (usage.input + usage.cacheWrite >= limits.inputTokens) throw cut('inputTokens');
-    toolCalls += calls.length;
+    toolCalls += counted;
     emit({ type: 'tool.started', messageId, statusKey: 'assistant.status.reading' });
     const round = await gate.run(calls);
-    const draft = 'drafts' in round && round.drafts.length === 1 ? round.drafts[0] : undefined;
-    const wrong = 'cut' in round || (!draft && round.answers.some((answer) => answer.failed));
+    const drafts = 'cut' in round ? [] : round.drafts;
+    const toConfirm = 'cut' in round || drafts.length === 0 || drafts.length > MAX_CHANGES || round.broken ? undefined : drafts;
+    const wrong = 'cut' in round || (!toConfirm && round.answers.some((answer) => answer.failed));
     emit({ type: 'tool.finished', messageId, state: wrong ? 'failed' : 'done' });
     if ('cut' in round) throw cut(round.cut, round.tool);
     checkSignals();
@@ -239,8 +261,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       log.record('turn.failed', { reason: 'service_unavailable' });
       throw failed(NOTICES.failed);
     }
-    if (!draft) messages.push({ role: 'tools', answers: round.answers });
-    return draft;
+    if (!toConfirm) messages.push({ role: 'tools', answers: round.answers });
+    return toConfirm;
   };
 
   const converse = async (): Promise<TurnResult['outcome']> => {
@@ -250,9 +272,9 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       const calls = answer.blocks.filter((block) => block.type === 'tool_call');
       if (answer.stop === 'tools' && calls.length > 0) {
         messages.push({ role: 'assistant', blocks: answer.blocks });
-        const draft = await useTools(calls);
+        const drafts = await useTools(calls);
         // The card says it all: asking the model for more would only cost.
-        if (draft) return { state: 'complete', draft };
+        if (drafts) return { state: 'complete', drafts };
       } else if (answer.stop === 'end' && !text.isEmpty) {
         return { state: 'complete' };
       } else if (answer.stop === 'max_tokens') {
@@ -264,7 +286,10 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     }
   };
 
-  const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome, parts: text.parts(), usage, modelCalls, toolCalls });
+  /** The notice of failure says that nothing was changed: not true after a change. */
+  const truthful = (outcome: TurnResult['outcome']): TurnResult['outcome'] =>
+    outcome.state === 'failed' && outcome.notice === NOTICES.failed && gate.cards.length > 0 ? { ...outcome, notice: NOTICES.attempts } : outcome;
+  const finish = (outcome: TurnResult['outcome']): TurnResult => ({ outcome: truthful(outcome), parts: text.parts(), cards: gate.cards, usage, modelCalls, toolCalls });
   try {
     return finish(await converse());
   } catch (error) {

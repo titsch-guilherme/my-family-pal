@@ -12,6 +12,9 @@ export const NOTICES = {
   rate: { type: 'notice', kind: 'limit', messageKey: 'assistant.error.rate' },
 } as const satisfies Record<string, NoticePart>;
 
+/** One change of a confirmed list that was not made. */
+export const notSaved = (item: string): NoticePart => ({ type: 'notice', kind: 'error', messageKey: 'assistant.error.partial', params: { item } });
+
 /** Why a request is refused before reaching the model, or `undefined` when it can go on. */
 export const refusalNotice = (availability: Availability): NoticePart | undefined => {
   switch (availability.state) {

@@ -8,12 +8,30 @@ export interface TranscriptEntry {
   readonly text: string;
 }
 
-/** What became of a proposed action, so that "yes, do it" is not taken for a touch. The names in it are data. */
-const cardText = ({ titleKey, titleParams, state }: MessagePart): string => `[card ${JSON.stringify({ action: titleKey, ...(titleParams as object), state })}]`;
+/** What became of the proposed actions, so that "yes, do it" is not taken for a touch. The names in it are data. */
+const cardText = (part: MessagePart): string | undefined => {
+  switch (part.type) {
+    case 'confirmation': {
+      const { titleKey, titleParams, details, state } = part;
+      const changes = (details as ReadonlyArray<{ labelKey: string; value: string }>).filter(({ labelKey }) => labelKey === 'assistant.confirm.label.change').map(({ value }) => value);
+      return JSON.stringify({ action: titleKey, ...(titleParams as object | undefined), ...(changes.length > 0 ? { changes } : {}), state });
+    }
+    case 'result_card':
+      return JSON.stringify({ done: part.title, ...(part.meta ? { what: part.meta } : {}) });
+    case 'notice':
+      return part.messageKey === 'assistant.error.partial' ? JSON.stringify({ notDone: (part.params as { item: string }).item }) : undefined;
+    default:
+      return undefined;
+  }
+};
 
 const textOf = (message: Message): string =>
   message.parts
-    .flatMap((part) => (part.type === 'text' ? [String(part.text)] : part.type === 'confirmation' ? [cardText(part)] : []))
+    .flatMap((part) => {
+      if (part.type === 'text') return [String(part.text)];
+      const card = cardText(part);
+      return card ? [`[card ${card}]`] : [];
+    })
     .join('\n')
     .trim();
 

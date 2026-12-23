@@ -13,10 +13,29 @@ const SERVICES = ['family', 'health', 'nutrition'] as const;
 const NOT_FOR_THE_MODEL = new Set(['GetInviteShareLink']);
 
 /**
- * Commands the assistant can propose. Each one needs its confirmation card in `confirmations.ts`, with approved texts of
+ * Commands the assistant can use. Each one needs its card in `confirmations.ts` or `results.ts`, with approved texts of
  * the catalog: the others wait for theirs.
  */
-const COMMANDS = new Set(['RevokeInvite', 'RemoveMember']);
+const COMMANDS = new Set([
+  'AddDependent',
+  'ChangeMemberRole',
+  'ConvertDependentToAdult',
+  'DeleteFood',
+  'DeleteRecipe',
+  'DeleteWorkout',
+  'LeaveFamily',
+  'RemoveMember',
+  'RenameFamily',
+  'RevokeInvite',
+  'UnlinkAccountFromMember',
+  'UpdateMemberProfile',
+]);
+
+/** Contracts that name two tools for one command, and what each of them decides. */
+const FIXED_PARAMS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  promote_member_to_admin: { role: 'admin' },
+  revoke_admin_role: { role: 'member' },
+};
 
 /** The context comes from the system, never from the model (ADR-0052 §2); `versions` is a detail of the clients. */
 const SYSTEM_PARAMS = new Set(['familyId', 'locale', 'versions', 'minVersion']);
@@ -38,29 +57,33 @@ type CommandContract = Omit<Contract, 'properties'> & Schema;
 /** Members with a dependent account are named in the authorization of what they can use. Extra layer: the service decides. */
 const adultsOnly = (authorization: string): boolean => !/^self$|dependent com conta|qualquer membro|^membro da família/.test(authorization);
 
-const toolOf = (service: string, kind: 'query' | 'command', contract: Omit<Contract, 'properties'>, params: Schema) => {
+const toolsOf = (service: string, kind: 'query' | 'command', contract: Omit<Contract, 'properties'>, params: Schema) => {
   const { tool, confirmation, description } = contract['x-assistant'] as NonNullable<Contract['x-assistant']>;
   if (kind === 'query' && confirmation !== 'none') throw new Error(`${contract.title}: a query never asks for confirmation.`);
-  if (kind === 'command' && confirmation !== 'simple' && confirmation !== 'reinforced') throw new Error(`${contract.title}: only commands with a fixed confirmation are ready.`);
+  if (confirmation === 'conditional') throw new Error(`${contract.title}: only commands with a fixed level are ready.`);
   const names = Object.keys(params.properties);
-  const properties = Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name)));
-  if (kind === 'query' && properties.memberId) properties.memberId = { ...properties.memberId, description: 'Target member. Leave out for the person of the chat.' };
-  return {
-    name: tool,
-    service,
-    kind,
-    operation: contract.title,
-    description,
-    ...(kind === 'command' ? { confirmation } : {}),
-    adultsOnly: adultsOnly(contract['x-contract'].authorization),
-    systemParams: names.filter((name) => name === 'familyId' || name === 'locale'),
-    inputSchema: {
-      type: 'object',
-      additionalProperties: false,
-      properties,
-      required: (params.required ?? []).filter((name) => name in properties && (kind === 'command' || name !== 'memberId')),
-    },
-  };
+  return tool.split(' | ').map((toolName) => {
+    const fixedParams = FIXED_PARAMS[toolName];
+    const properties = Object.fromEntries(Object.entries(params.properties).filter(([name]) => !SYSTEM_PARAMS.has(name) && !(fixedParams && name in fixedParams)));
+    if (kind === 'query' && properties.memberId) properties.memberId = { ...properties.memberId, description: 'Target member. Leave out for the person of the chat.' };
+    return {
+      name: toolName,
+      service,
+      kind,
+      operation: contract.title,
+      description,
+      ...(confirmation === 'none' ? {} : { confirmation }),
+      adultsOnly: adultsOnly(contract['x-contract'].authorization),
+      systemParams: names.filter((name) => name === 'familyId' || name === 'locale'),
+      ...(fixedParams ? { fixedParams } : {}),
+      inputSchema: {
+        type: 'object',
+        additionalProperties: false,
+        properties,
+        required: (params.required ?? []).filter((name) => name in properties && (kind === 'command' || name !== 'memberId')),
+      },
+    };
+  });
 };
 
 const contractsIn = <T>(folder: string): T[] =>
@@ -72,10 +95,10 @@ export const generate = (): string => {
   const tools = SERVICES.flatMap((service) => [
     ...contractsIn<Contract>(`${service}/queries/`)
       .filter((contract) => contract['x-assistant']?.exposed && !NOT_FOR_THE_MODEL.has(contract.title))
-      .map((contract) => toolOf(service, 'query', contract, contract.properties.params)),
+      .flatMap((contract) => toolsOf(service, 'query', contract, contract.properties.params)),
     ...contractsIn<CommandContract>(`${service}/commands/`)
       .filter((contract) => contract['x-assistant']?.exposed && COMMANDS.has(contract.title))
-      .map((contract) => toolOf(service, 'command', contract, contract)),
+      .flatMap((contract) => toolsOf(service, 'command', contract, contract)),
   ]).toSorted((a, b) => (a.name < b.name ? -1 : 1));
   const body = JSON.stringify(tools, null, 2);
   const version = createHash('sha256').update(body).digest('hex').slice(0, 12);

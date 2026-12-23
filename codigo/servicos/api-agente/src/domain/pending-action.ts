@@ -21,20 +21,48 @@ export interface ConfirmationSummary {
   readonly target?: { readonly memberId: string; readonly displayName: string };
 }
 
-/** An action the model proposed and only a touch of the person sends out. */
-export interface ActionDraft {
+/** At most this many changes in one card (RN-IA-LIMITES-013). */
+export const MAX_CHANGES = 20;
+
+/** With more than this in one request, even what needs no confirmation is confirmed as a list (RN-IA-LIMITES-013). */
+export const MAX_DIRECT_CHANGES = 5;
+
+/** One change of the card. */
+export interface ActionStep {
   readonly tool: string;
   readonly command: PendingCommand;
+  /** The change in one line, in the language of the person. */
+  readonly line: string;
+}
+
+/** An action the model proposed and only a touch of the person sends out. */
+export interface ActionDraft {
+  readonly step: ActionStep;
   readonly summary: ConfirmationSummary;
 }
+
+/** One change has its own card. Several become a list, with the highest level among them (RF-IA-LIMITES-011). */
+export const summaryOf = (drafts: readonly ActionDraft[]): ConfirmationSummary => {
+  const [first] = drafts;
+  if (first && drafts.length === 1) return first.summary;
+  const consequenceKey = drafts.find(({ summary }) => summary.consequenceKey)?.summary.consequenceKey;
+  return {
+    level: drafts.some(({ summary }) => summary.level === 'reinforced') ? 'reinforced' : 'simple',
+    titleKey: 'assistant.confirm.title.batch',
+    titleParams: { count: String(drafts.length) },
+    details: drafts.map(({ step }) => ({ labelKey: 'assistant.confirm.label.change', value: step.line })),
+    ...(consequenceKey ? { consequenceKey } : {}),
+    confirmLabelKey: 'assistant.confirm.confirm',
+  };
+};
 
 export interface PendingAction {
   readonly pendingActionId: string;
   readonly conversationId: string;
   readonly messageId: string;
   readonly familyId: string;
-  readonly tool: string;
-  readonly command: PendingCommand;
+  /** Sent out in this order, until the first that fails. */
+  readonly steps: readonly ActionStep[];
   readonly expiresAt: string;
   /** `confirmed`: the person touched the button and the command is going out; `done` and `failed`: it has an outcome. */
   readonly state: 'pending' | 'cancelled' | 'confirmed' | 'done' | 'failed';

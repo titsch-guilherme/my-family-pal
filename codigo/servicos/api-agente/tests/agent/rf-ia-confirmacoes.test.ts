@@ -4,9 +4,17 @@ import { streamErrors, contractErrors } from '../contract.ts';
 import { NOW } from '../helpers.ts';
 import { ScriptedModel, call, say } from '../scripted-model.ts';
 
-const family: Service = ({ query }) => {
+const MEMBERS = [
+  { memberId: 'guilherme', displayName: 'Guilherme', kind: 'adult', role: 'admin', status: 'active' },
+  { memberId: 'marina', displayName: 'Marina', kind: 'adult', role: 'member', status: 'active' },
+  { memberId: 'lia', displayName: 'Lia', kind: 'dependent', role: null, status: 'active', hasLinkedAccount: true },
+];
+
+const family: Service = ({ query, params }) => {
+  if (query === 'GetFamily') return Response.json({ name: 'Família Silva' });
+  if (query === 'GetRecipe') return Response.json({ name: `Receita ${params.recipeId}` });
   if (query === 'ListPendingInvites') return Response.json({ items: [{ inviteId: 'inv-1', invitedName: 'Pedro' }] });
-  if (query === 'ListFamilyMembers') return Response.json({ items: [{ memberId: 'marina', displayName: 'Marina', status: 'active' }] });
+  if (query === 'ListFamilyMembers') return Response.json({ items: MEMBERS });
   return Response.json({ commandId: 'c', status: 'completed' });
 };
 
@@ -30,6 +38,31 @@ describe('RF-IA-LIMITES-001 Agir com as capacidades do usuário autenticado', ()
 });
 
 describe('RF-IA-LIMITES-004 Níveis de confirmação', () => {
+  it('[RF-IA-LIMITES-004] C01 Ação sem confirmação', async () => {
+    const chat = await setup(new ScriptedModel({ ...call('add_dependent_member', { displayName: 'Theo' }), deltas: ['Um momento.'] }, say('Pronto.')));
+    const { events } = await chat.send('adiciona o theo, meu filho');
+    expect(events.flatMap(streamErrors)).toEqual([]);
+    expect(chat.commands()).toMatchObject([{ query: 'AddDependent', body: { familyId: 'fam-1', displayName: 'Theo' }, headers: { 'idempotency-key': expect.stringMatching(/^agent-/) } }]);
+    expect(events.at(-2)).toMatchObject({ type: 'part.added', partIndex: 2, part: { type: 'result_card', domain: 'family', title: 'Theo', meta: 'Dependente', link: { destination: 'family' } } });
+    const read = await chat.read(conversationOf(events));
+    expect(contractErrors('GetConversation', read)).toEqual([]);
+    expect(read.messages[1].parts.map(({ type }: { type: string }) => type)).toEqual(['text', 'text', 'result_card']);
+  });
+
+  it('the same change asked twice in a request is made once', async () => {
+    const add = call('add_dependent_member', { displayName: 'Theo' });
+    const chat = await setup(new ScriptedModel(add, add, say('Pronto.')));
+    await chat.send('adiciona o theo');
+    expect(chat.commands()).toHaveLength(1);
+  });
+
+  it('after a change, a failure does not say that nothing was changed', async () => {
+    const chat = await setup(new ScriptedModel(call('add_dependent_member', { displayName: 'Theo' }), call('get_family')), (made) => (made.query === 'GetFamily' ? new Response(null, { status: 503 }) : family(made)));
+    const { events } = await chat.send('adiciona o theo e me diz o nome da família');
+    expect(events.at(-1)).toMatchObject({ type: 'message.failed', notice: { messageKey: 'assistant.attempts.title' } });
+    expect((await chat.read(conversationOf(events))).messages[1].parts).toMatchObject([{ type: 'result_card' }, { type: 'notice' }]);
+  });
+
   it('[RF-IA-LIMITES-004] C02 Confirmação simples', async () => {
     const chat = await setup(new ScriptedModel(cancelInvite));
     const { events } = await chat.send('cancela o convite do pedro');
@@ -57,7 +90,12 @@ describe('RF-IA-LIMITES-004 Níveis de confirmação', () => {
     expect(cardOf(events)).toMatchObject({
       titleKey: 'assistant.confirm.title.removeMember',
       titleParams: { name: 'Marina' },
-      details: [{ labelKey: 'assistant.confirm.label.who', value: 'Marina' }],
+      details: [
+        { labelKey: 'assistant.confirm.label.who', value: 'Marina' },
+        { labelKey: 'assistant.confirm.label.effect', value: 'Marina perde o acesso agora, em todos os dispositivos e no assistente.' },
+        { labelKey: 'assistant.confirm.label.data', value: 'Os dados pessoais de Marina (metas, objetivos, progresso, treinos) deixam a família.' },
+        { labelKey: 'assistant.confirm.label.data', value: 'As receitas que Marina criou continuam na família.' },
+      ],
     });
   });
 
@@ -66,15 +104,6 @@ describe('RF-IA-LIMITES-004 Níveis de confirmação', () => {
     const { events } = await chat.send('remove o fulano');
     expect(events.some(({ type }) => type === 'part.added')).toBe(false);
     expect(chat.model.requests[1]?.messages.at(-1)).toMatchObject({ answers: [{ failed: true, content: expect.stringContaining('not_found') }] });
-  });
-
-  it('two changes in one round become none, and the model proposes one', async () => {
-    const both = { calls: [['cancel_invite', { inviteId: 'inv-1' }] as const, ['remove_member', { memberId: 'marina' }] as const] };
-    const chat = await setup(new ScriptedModel(both, call('cancel_invite', { inviteId: 'inv-1' })));
-    const { events } = await chat.send('cancela o convite e remove a marina');
-    expect(events.filter(({ type }) => type === 'part.added')).toHaveLength(1);
-    expect(cardOf(events)).toMatchObject({ titleKey: 'assistant.confirm.title.cancelInvite' });
-    expect(chat.commands()).toEqual([]);
   });
 });
 
@@ -155,5 +184,123 @@ describe('RF-IA-LIMITES-010 Permissões atuais a cada pedido', () => {
     expect(await chat.touch(cardOf(events).pendingActionId)).toBe('failed');
     expect(chat.commands()).toHaveLength(1);
     expect((await chat.read(conversationOf(events))).messages[1].parts.at(-1)).toMatchObject({ type: 'notice', messageKey: 'assistant.error.permission' });
+  });
+});
+
+describe('cards of the other actions', () => {
+  const proposed = async (tool: string, args: object, service: Service = family) => {
+    const chat = await setup(new ScriptedModel(call(tool, args), say('Entendi.')), service);
+    const { events } = await chat.send('faz isso');
+    expect(events.flatMap(streamErrors)).toEqual([]);
+    const refused = JSON.stringify(chat.model.requests[1]?.messages.at(-1) ?? '');
+    return { chat, refused, card: events.some(({ type }) => type === 'part.added') ? cardOf(events) : undefined };
+  };
+
+  it.each([
+    ['promote_member_to_admin', { memberId: 'marina' }, 'simple', 'adult.promoteTitle', 'poderá convidar e remover adultos'],
+    ['unlink_dependent_account', { memberId: 'lia' }, 'simple', 'dependent.unlinkTitle', 'deixa de entrar no app com a própria conta'],
+    ['convert_dependent_to_adult', { memberId: 'lia' }, 'reinforced', 'dependent.convertTitle', 'controla os próprios dados'],
+    ['remove_member', { memberId: 'lia' }, 'reinforced', 'dependent.removeTitle', 'serão apagados'],
+    ['rename_family', { name: 'Os Silva' }, 'simple', 'family.rename', 'Família Silva → Os Silva'],
+    ['delete_recipe', { recipeId: '7' }, 'simple', 'nutrition.deleteNamed', 'Os cardápios já planejados não mudam'],
+  ])('%s says what changes', async (tool, args, level, titleKey, impact) => {
+    const { card } = await proposed(tool, args);
+    expect(card).toMatchObject({ level, titleKey });
+    expect(JSON.stringify(card?.details)).toContain(impact);
+  });
+
+  it('the role goes with the tool, and the model cannot choose another', async () => {
+    const { chat, card } = await proposed('promote_member_to_admin', { memberId: 'marina' });
+    expect(await chat.touch(card?.pendingActionId ?? '')).toBe('confirmed');
+    expect(chat.commands()).toMatchObject([{ query: 'ChangeMemberRole', body: { familyId: 'fam-1', memberId: 'marina', role: 'admin' } }]);
+    expect((await proposed('promote_member_to_admin', { memberId: 'marina', role: 'member' })).card).toBeUndefined();
+  });
+
+  it('what would change nothing, or something else, has no card and the model knows why', async () => {
+    expect((await proposed('revoke_admin_role', { memberId: 'marina' })).refused).toContain('already has this role');
+    expect((await proposed('convert_dependent_to_adult', { memberId: 'marina' })).refused).toContain('Only a dependent');
+  });
+
+  it('leaving is not offered when it would delete the family, or leave it without an administrator (RN-IA-LIMITES-006)', async () => {
+    const withMembers = (members: readonly object[]): Service => (made) => (made.query === 'ListFamilyMembers' ? Response.json({ items: members }) : family(made));
+    expect((await proposed('leave_family', {}, withMembers(MEMBERS.filter(({ memberId }) => memberId !== 'marina')))).refused).toContain('deletes the family');
+    expect((await proposed('leave_family', {})).refused).toContain('only administrator');
+    const admins = MEMBERS.map((member) => (member.memberId === 'marina' ? { ...member, role: 'admin' } : member));
+    let members = admins;
+    const { chat, card } = await proposed('leave_family', {}, (made) => withMembers(members)(made));
+    expect(card).toMatchObject({ level: 'reinforced', titleParams: { family: 'Família Silva' }, confirmLabelKey: 'adult.leave' });
+    // Everyone else left between the card and the touch.
+    members = admins.slice(0, 1);
+    expect(await chat.touch(card?.pendingActionId ?? '')).toBe('failed');
+    expect(chat.commands()).toEqual([]);
+  });
+});
+
+describe('RF-IA-LIMITES-011 Pedidos em lote', () => {
+  const recipes = (count: number, first = 1) => ({ calls: Array.from({ length: count }, (_, index) => ['delete_recipe', { recipeId: String(first + index) }] as const) });
+
+  it('[RF-IA-LIMITES-011] C01 Muitas alterações em um pedido', async () => {
+    const chat = await setup(new ScriptedModel(recipes(12)));
+    const { events } = await chat.send('apaga essas receitas');
+    const card = cardOf(events);
+    expect(events.flatMap(streamErrors)).toEqual([]);
+    expect(card).toMatchObject({ level: 'simple', titleKey: 'assistant.confirm.title.batch', titleParams: { count: '12' } });
+    expect(card.details).toHaveLength(12);
+    expect(card.details).toContainEqual({ labelKey: 'assistant.confirm.label.change', value: 'Excluir “Receita 3”' });
+    expect(chat.commands()).toEqual([]);
+    expect(await chat.touch(card.pendingActionId)).toBe('confirmed');
+    expect(chat.commands().map(({ body }) => (body as { recipeId: string }).recipeId)).toEqual(Array.from({ length: 12 }, (_, index) => String(index + 1)));
+    expect(new Set(chat.commands().map(({ headers }) => headers['idempotency-key'])).size).toBe(12);
+  });
+
+  it('more than 5 changes are confirmed as a list, even the ones that need no confirmation alone', async () => {
+    const add = (count: number) => ({ calls: Array.from({ length: count }, (_, index) => ['add_dependent_member', { displayName: `Filho ${index + 1}` }] as const) });
+    const few = await setup(new ScriptedModel(add(5), say('Pronto.')));
+    await few.send('adiciona os cinco');
+    expect(few.commands()).toHaveLength(5);
+    const many = await setup(new ScriptedModel(add(6)));
+    const card = cardOf((await many.send('adiciona os seis')).events);
+    expect(many.commands()).toEqual([]);
+    expect(card).toMatchObject({ level: 'simple', titleParams: { count: '6' } });
+    expect(card.details).toContainEqual({ labelKey: 'assistant.confirm.label.change', value: 'Adicionar dependente: Filho 6' });
+    expect(await many.touch(card.pendingActionId)).toBe('confirmed');
+    expect(many.commands()).toHaveLength(6);
+  });
+
+  it('a list with one reinforced action is reinforced, and the same change twice is one', async () => {
+    const chat = await setup(new ScriptedModel({ calls: [['cancel_invite', { inviteId: 'inv-1' }], ['remove_member', { memberId: 'marina' }], ['cancel_invite', { inviteId: 'inv-1' }]] }));
+    const card = cardOf((await chat.send('cancela o convite e remove a marina')).events);
+    expect(card).toMatchObject({ level: 'reinforced', titleParams: { count: '2' }, consequenceKey: 'assistant.confirm.irreversible' });
+  });
+
+  it('[RF-IA-LIMITES-011] C03 Falha no meio do lote', async () => {
+    const chat = await setup(new ScriptedModel(recipes(6), say('Faltaram quatro.')), (made) =>
+      made.body && (made.body as { recipeId: string }).recipeId === '3' ? Response.json({}, { status: 422 }) : family(made),
+    );
+    const { events } = await chat.send('apaga essas receitas');
+    expect(await chat.touch(cardOf(events).pendingActionId)).toBe('failed');
+    expect(chat.commands()).toHaveLength(3);
+    const read = await chat.read(conversationOf(events));
+    expect(contractErrors('GetConversation', read)).toEqual([]);
+    const [, ...outcome] = read.messages[1].parts;
+    expect(outcome.map((part: { type: string; title?: string; params?: { item: string } }) => part.title ?? part.params?.item)).toEqual([1, 2, 3, 4, 5, 6].map((n) => `Excluir “Receita ${n}”`));
+    expect(outcome.map(({ type }: { type: string }) => type)).toEqual(['result_card', 'result_card', 'notice', 'notice', 'notice', 'notice']);
+    // The model does not say that everything was done.
+    await chat.send({ conversationId: conversationOf(events), text: 'deu certo?' });
+    expect(JSON.stringify(chat.model.requests.at(-1)?.messages)).toContain('notDone');
+  });
+
+  it('no card while one of the changes cannot be made: the model solves it first', async () => {
+    const good = ['cancel_invite', { inviteId: 'inv-1' }] as const;
+    const chat = await setup(new ScriptedModel({ calls: [good, ['remove_member', { memberId: 'ghost' }]] }, { calls: [good] }));
+    const { events } = await chat.send('cancela o convite e remove o fulano');
+    expect(cardOf(events)).toMatchObject({ titleKey: 'assistant.confirm.title.cancelInvite' });
+    expect(chat.model.requests[1]?.messages.at(-1)).toMatchObject({ answers: [{ failed: true, content: expect.stringContaining('not_executed') }, { failed: true, content: expect.stringContaining('not_found') }] });
+  });
+
+  it('more than 20 changes end the request', async () => {
+    const chat = await setup(new ScriptedModel(recipes(21)));
+    expect((await chat.send('apaga tudo')).events.at(-1)).toMatchObject({ type: 'message.failed', notice: { messageKey: 'assistant.attempts.title' } });
+    expect(chat.calls.filter(({ query }) => query === 'GetRecipe')).toEqual([]);
   });
 });

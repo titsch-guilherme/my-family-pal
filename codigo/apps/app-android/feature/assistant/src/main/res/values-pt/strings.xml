@@ -5,6 +5,23 @@
 
     <string name="assistant_title">Assistente</string>
 
+    <string name="family_rename">Renomear a família</string>
+
+    <string name="adult_edit_name">Editar nome</string>
+    <string name="adult_leave">Sair da família</string>
+    <string name="adult_promote_title">Tornar %1$s administrador?</string>
+    <string name="adult_demote_title">Remover o papel de administrador de %1$s?</string>
+    <string name="adult_demote_self_title">Deixar de ser administrador?</string>
+    <string name="adult_leave_title">Sair da %1$s?</string>
+
+    <string name="dependent_unlink_title">Desvincular a conta de %1$s?</string>
+    <string name="dependent_convert_title">Converter %1$s em perfil adulto?</string>
+    <string name="dependent_convert_confirm">Converter em adulto</string>
+    <string name="dependent_remove_title">Remover %1$s e excluir o perfil?</string>
+    <string name="dependent_remove_confirm">Remover e excluir</string>
+
+    <string name="nutrition_delete_named">Excluir “%1$s”?</string>
+
     <string name="assistant_greeting">Como posso ajudar hoje?</string>
     <string name="assistant_input_label">Mensagem para o assistente</string>
     <string name="assistant_acting_as">Em nome de %1$s</string>
@@ -258,4 +275,8 @@
     <string name="assistant_voice_dictated">Ditado</string>
     <string name="assistant_view_pending">Não registrado</string>
     <string name="assistant_input_short">Mensagem</string>
+
+    <string name="family_add_dependent">Adicionar dependente</string>
+
+    <string name="workouts_delete_title">Excluir “%1$s”?</string>
 </resources>

@@ -1,12 +1,12 @@
 import { ValidationError } from '@mfp/service-kit/errors';
 import type { Conversation, Message } from '../../../domain/conversation.ts';
 import type { PendingAction } from '../../../domain/pending-action.ts';
-import type { ConversationPage, ConversationRepository, NewTurn, TurnHead, TurnStart } from '../../../ports/conversation-repository.ts';
+import type { ConversationPage, ConversationRepository, NewTurn, SentRequest, TurnHead, TurnStart } from '../../../ports/conversation-repository.ts';
 
 /** Local runs and tests only (ADR-0067). The cursor is the position in the list. */
 export class MemoryConversationRepository implements ConversationRepository {
   readonly #byUser = new Map<string, Map<string, Conversation>>();
-  readonly #sent = new Map<string, { conversationId: string; messageId: string }>();
+  readonly #sent = new Map<string, SentRequest>();
   /** By conversation: the answer being written. */
   readonly #active = new Map<string, { messageId: string; until: string; stop: boolean }>();
 
@@ -44,6 +44,10 @@ export class MemoryConversationRepository implements ConversationRepository {
   deleteAll(userId: string): Promise<void> {
     this.#byUser.delete(userId);
     return Promise.resolve();
+  }
+
+  findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined> {
+    return Promise.resolve(this.#sent.get(`${userId} ${clientMessageId}`));
   }
 
   startTurn(userId: string, turn: NewTurn): Promise<TurnStart> {

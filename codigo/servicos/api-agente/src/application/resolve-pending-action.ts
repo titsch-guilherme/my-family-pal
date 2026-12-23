@@ -1,11 +1,11 @@
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
-import type { Message } from '../domain/conversation.ts';
-import { NOTICES } from '../domain/notices.ts';
+import type { Message, MessagePart } from '../domain/conversation.ts';
+import { NOTICES, notSaved } from '../domain/notices.ts';
 import { isExpired, withCard, type PendingAction } from '../domain/pending-action.ts';
 import type { Caller } from '../ports/caller.ts';
 import type { Clock, ConversationRepository } from '../ports/conversation-repository.ts';
-import type { MemberContextReader } from '../ports/member-context.ts';
-import type { CommandSender } from '../ports/tools.ts';
+import type { MemberContext, MemberContextReader } from '../ports/member-context.ts';
+import type { CommandSender, ToolOutcome } from '../ports/tools.ts';
 
 /** Longer than a command can take: whoever was executing it is gone, and the same key makes it safe to send again. */
 const ABANDONED_AFTER_MS = 60_000;
@@ -21,19 +21,47 @@ export interface Resolution {
   readonly state: 'confirmed' | 'cancelled' | 'expired' | 'failed';
 }
 
+/** What was made and what was not, one by one. */
+const unfinished = ({ pendingActionId, steps }: PendingAction, made: number, failure: ToolOutcome['state']): MessagePart[] => {
+  const reason = failure === 'denied' ? [NOTICES.permission] : [];
+  if (made === 0) return failure === 'denied' ? reason : [NOTICES.failed];
+  return [
+    ...steps.slice(0, made).map(({ command, line }, index) => ({ type: 'result_card' as const, actionId: `${pendingActionId}-${index + 1}`, domain: command.service, title: line })),
+    ...steps.slice(made).map(({ line }) => notSaved(line)),
+    ...reason,
+  ];
+};
+
 /** CMD-ResolvePendingAction: a touch on the card, the only way an action is confirmed (RF-IA-LIMITES-005). */
 export const resolvePendingActionHandler = ({ members, conversations, commands, clock }: ResolvePendingActionDeps) => {
   const cardMessage = async (userId: string, { conversationId, messageId }: PendingAction): Promise<Message | undefined> =>
     (await conversations.find(userId, conversationId))?.messages.find((each) => each.messageId === messageId);
 
+  /** Whoever left that family meanwhile confirms nothing in it. */
+  const memberOf = async (caller: Caller, action: PendingAction): Promise<MemberContext> => {
+    const member = await members.read(caller);
+    if (member?.familyId !== action.familyId) throw new ForbiddenError('The assistant needs a family.', 'not-a-family-member');
+    return member;
+  };
+
   /** The service checks again who may do this, with the token of now (RN-IA-LIMITES-007, -012). */
-  const execute = async (caller: Caller, action: PendingAction, message: Message): Promise<Resolution> => {
-    const { conversationId, pendingActionId, command } = action;
-    const { state } = await commands.send(command, { caller, conversationId, idempotencyKey: `agent-${pendingActionId}` });
-    const done = state === 'ok';
-    const notice = state === 'denied' ? NOTICES.permission : NOTICES.failed;
-    await conversations.finishAction(caller.userId, { ...action, state: done ? 'done' : 'failed' }, done ? message : { ...message, parts: [...message.parts, notice] });
-    return { state: done ? 'confirmed' : 'failed' };
+  const execute = async (caller: Caller, action: PendingAction, message: Message, member: MemberContext): Promise<Resolution> => {
+    const { conversationId, pendingActionId, steps } = action;
+    const keyOf = (index: number): string => (steps.length === 1 ? `agent-${pendingActionId}` : `agent-${pendingActionId}-${index + 1}`);
+    let made = 0;
+    let failure: ToolOutcome['state'] | undefined;
+    for (const [index, { command }] of steps.entries()) {
+      const { state } = await commands.send(command, { caller, member, conversationId, idempotencyKey: keyOf(index) });
+      // What was made stays, and nothing after the first failure goes out (RN-IA-LIMITES-013).
+      if (state !== 'ok') {
+        failure = state;
+        break;
+      }
+      made += 1;
+    }
+    const outcome = failure ? unfinished(action, made, failure) : [];
+    await conversations.finishAction(caller.userId, { ...action, state: failure ? 'failed' : 'done' }, { ...message, parts: [...message.parts, ...outcome] });
+    return { state: failure ? 'failed' : 'confirmed' };
   };
 
   /** The touch came after another one: the answer is what already happened. */
@@ -49,9 +77,9 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
         return { state: 'failed' };
       case 'confirmed': {
         const message = await cardMessage(caller.userId, action);
-        const abandoned = clock.now().getTime() - Date.parse(action.confirmedAt ?? '') > ABANDONED_AFTER_MS;
+        const abandoned = clock.now().getTime() - Date.parse(action.confirmedAt ?? '') > ABANDONED_AFTER_MS * action.steps.length;
         if (!message || !abandoned) throw new ConflictError('This action is being executed.', 'request-in-progress');
-        return execute(caller, action, message);
+        return execute(caller, action, message, await memberOf(caller, action));
       }
     }
   };
@@ -66,12 +94,12 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     if (isExpired(action.expiresAt, now)) return { state: 'expired' };
 
     const confirmed = decision === 'confirm';
-    if (confirmed && (await members.read(caller))?.familyId !== action.familyId) throw new ForbiddenError('The assistant needs a family.', 'not-a-family-member');
+    const member = confirmed ? await memberOf(caller, action) : undefined;
     const before = await cardMessage(userId, action);
     if (!before) return { state: 'cancelled' };
     const decided: PendingAction = confirmed ? { ...action, state: 'confirmed', confirmedAt: now.toISOString() } : { ...action, state: 'cancelled' };
     const message = withCard(before, pendingActionId, confirmed ? 'confirmed' : 'cancelled');
     if (!(await conversations.decideAction(userId, decided, message))) return alreadyDecided(caller, (await conversations.findAction(userId, pendingActionId)) ?? action);
-    return confirmed ? execute(caller, decided, message) : { state: 'cancelled' };
+    return member ? execute(caller, decided, message, member) : { state: 'cancelled' };
   };
 };

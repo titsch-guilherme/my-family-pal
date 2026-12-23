@@ -20,10 +20,15 @@ export interface NewTurn {
   readonly busyUntil: string;
 }
 
+export interface SentRequest {
+  readonly conversationId: string;
+  readonly messageId: string;
+}
+
 export type TurnStart =
   | { readonly state: 'started' | 'busy' | 'missing' }
   /** This `clientMessageId` was already received: where its answer is. */
-  | { readonly state: 'duplicate'; readonly conversationId: string; readonly messageId: string };
+  | ({ readonly state: 'duplicate' } & SentRequest);
 
 export interface TurnHead {
   readonly updatedAt: string;
@@ -44,6 +49,8 @@ export interface ConversationRepository {
   /** Removes the conversation and its messages; does nothing when it does not exist. */
   delete(userId: string, conversationId: string): Promise<void>;
   deleteAll(userId: string): Promise<void>;
+  /** Where the answer to this `clientMessageId` is, when it was already received. */
+  findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined>;
   /** All or nothing: takes the conversation (one request at a time, RN-IA-CONVERSA-013) and writes both messages. */
   startTurn(userId: string, turn: NewTurn): Promise<TurnStart>;
   /** Writes the answer and frees the conversation; does nothing when it was deleted meanwhile. */

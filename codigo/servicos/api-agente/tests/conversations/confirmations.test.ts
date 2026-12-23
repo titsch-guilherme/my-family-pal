@@ -25,6 +25,15 @@ describe('actions confirmed by touch, with the real services', () => {
     expect(cardOf(await world.propose())).toMatchObject({ actor: 'Guilherme Silva', titleParams: { name: 'Pedro' } });
   });
 
+  it('[RF-IA-LIMITES-004] C01 Ação sem confirmação', async () => {
+    const world = await invited();
+    world.model.add(call('add_dependent_member', { displayName: 'Theo' }), say('Pronto.'));
+    const { events } = await world.send('adiciona o theo, meu filho', marina);
+    expect(cardOf(events)).toMatchObject({ type: 'result_card', title: 'Theo' });
+    const { items } = await world.identity.read<{ items: Array<{ displayName: string; kind: string }> }>(PEOPLE.guilherme, 'ListFamilyMembers', { familyId: world.family.familyId });
+    expect(items).toContainEqual(expect.objectContaining({ displayName: 'Theo', kind: 'dependent' }));
+  });
+
   it('[RF-IA-LIMITES-004] C02 Confirmação simples', async () => {
     const world = await invited();
     const card = cardOf(await world.propose());
@@ -116,5 +125,58 @@ describe('actions confirmed by touch, with the real services', () => {
     expect(await world.touch(cardOf(events).pendingActionId, 'confirm', marina)).toBe('failed');
     expect(await world.pending()).toBe(1);
     expect((await world.read(conversationOf(events), marina)).messages[1].parts.at(-1)).toMatchObject({ messageKey: 'assistant.error.permission' });
+  });
+
+  it('[RF-IA-LIMITES-011] C01 Muitas alterações em um pedido', async () => {
+    const world = await invited();
+    const { family, identity } = world;
+    const inviteIds = [world.inviteId];
+    for (const invitedName of ['Ana', 'Bia', 'Caio', 'Davi', 'Eva']) {
+      inviteIds.push((await identity.commands.ok<{ inviteId: string }>(PEOPLE.guilherme, 'CreateInvite', { familyId: family.familyId, invitedName })).inviteId);
+    }
+    await identity.sync();
+    world.model.add({ calls: inviteIds.map((inviteId) => ['cancel_invite', { inviteId }] as const) });
+    const card = cardOf((await world.send('cancela todos os convites', guilherme)).events);
+    expect(card.details).toHaveLength(6);
+    expect(card.details).toContainEqual({ labelKey: 'assistant.confirm.label.change', value: 'Cancelar o convite de Davi' });
+    expect(await world.pending()).toBe(6);
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+    expect(await world.pending()).toBe(0);
+  });
+
+  it('[RF-IA-LIMITES-011] C03 Falha no meio do lote', async () => {
+    const world = await invited();
+    const { familyId, marinaId } = world.family;
+    world.model.add({ calls: [['cancel_invite', { inviteId: world.inviteId }], ['promote_member_to_admin', { memberId: marinaId }], ['rename_family', { name: 'Os Silva' }]] });
+    const { events } = await world.send('cancela o convite, promove a marina e muda o nome da família', guilherme);
+    // Marina leaves between the card and the touch: the second change is refused.
+    await world.identity.commands.ok(PEOPLE.guilherme, 'RemoveMember', { familyId, memberId: marinaId });
+    await world.identity.sync();
+    expect(await world.touch(cardOf(events).pendingActionId, 'confirm', guilherme)).toBe('failed');
+    expect(await world.pending()).toBe(0);
+    expect((await world.identity.read<{ name: string }>(PEOPLE.guilherme, 'GetFamily', { familyId })).name).not.toBe('Os Silva');
+    expect((await world.read(conversationOf(events), guilherme)).messages[1].parts).toMatchObject([
+      { state: 'confirmed' },
+      { type: 'result_card', title: 'Cancelar o convite de Pedro' },
+      { type: 'notice', params: { item: 'Tornar Marina administrador' } },
+      { type: 'notice', params: { item: 'Renomear a família' } },
+    ]);
+  });
+
+  it('the other actions of the family go through the real service after the touch', async () => {
+    const world = await invited();
+    const { familyId, marinaId, liaId } = world.family;
+    const confirm = async (tool: string, args: object) => {
+      world.model.add(call(tool, args));
+      return world.touch(cardOf((await world.send('faz isso', guilherme)).events).pendingActionId, 'confirm', guilherme);
+    };
+    expect(await confirm('rename_family', { name: 'Os Silva' })).toBe('confirmed');
+    expect(await confirm('promote_member_to_admin', { memberId: marinaId })).toBe('confirmed');
+    expect(await confirm('convert_dependent_to_adult', { memberId: liaId })).toBe('confirmed');
+    expect(await confirm('leave_family', {})).toBe('confirmed');
+    const { items } = await world.identity.read<{ items: Array<{ memberId: string; kind: string; role: string }> }>(PEOPLE.marina, 'ListFamilyMembers', { familyId });
+    expect(items.find(({ memberId }) => memberId === marinaId)).toMatchObject({ role: 'admin' });
+    expect(items.find(({ memberId }) => memberId === liaId)).toMatchObject({ kind: 'adult' });
+    expect((await world.identity.read<{ name: string }>(PEOPLE.marina, 'GetFamily', { familyId })).name).toBe('Os Silva');
   });
 });

@@ -5,6 +5,23 @@
 
     <string name="assistant_title">Assistant</string>
 
+    <string name="family_rename">Rename the family</string>
+
+    <string name="adult_edit_name">Edit name</string>
+    <string name="adult_leave">Leave family</string>
+    <string name="adult_promote_title">Make %1$s an admin?</string>
+    <string name="adult_demote_title">Remove %1$s\'s admin role?</string>
+    <string name="adult_demote_self_title">Stop being an admin?</string>
+    <string name="adult_leave_title">Leave %1$s?</string>
+
+    <string name="dependent_unlink_title">Unlink %1$s\'s account?</string>
+    <string name="dependent_convert_title">Convert %1$s to an adult profile?</string>
+    <string name="dependent_convert_confirm">Convert to adult</string>
+    <string name="dependent_remove_title">Remove %1$s and delete the profile?</string>
+    <string name="dependent_remove_confirm">Remove and delete</string>
+
+    <string name="nutrition_delete_named">Delete “%1$s”?</string>
+
     <string name="assistant_greeting">How can I help today?</string>
     <string name="assistant_input_label">Message to the assistant</string>
     <string name="assistant_acting_as">On behalf of %1$s</string>
@@ -258,4 +275,8 @@
     <string name="assistant_voice_dictated">Dictated</string>
     <string name="assistant_view_pending">Not logged</string>
     <string name="assistant_input_short">Message</string>
+
+    <string name="family_add_dependent">Add dependent</string>
+
+    <string name="workouts_delete_title">Delete “%1$s”?</string>
 </resources>

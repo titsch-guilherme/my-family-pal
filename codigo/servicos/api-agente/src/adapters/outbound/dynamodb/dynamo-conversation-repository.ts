@@ -2,7 +2,7 @@ import { BatchWriteCommand, GetCommand, QueryCommand, TransactWriteCommand, Upda
 import { ValidationError } from '@mfp/service-kit/errors';
 import type { Conversation, ConversationSummary, Message } from '../../../domain/conversation.ts';
 import type { PendingAction } from '../../../domain/pending-action.ts';
-import type { ConversationPage, ConversationRepository, NewTurn, TurnHead, TurnStart } from '../../../ports/conversation-repository.ts';
+import type { ConversationPage, ConversationRepository, NewTurn, SentRequest, TurnHead, TurnStart } from '../../../ports/conversation-repository.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
 /** Local index `PK` + `updatedAt`: strongly consistent, so a deleted conversation is gone from the next list. */
@@ -175,6 +175,11 @@ export class DynamoConversationRepository implements ConversationRepository {
     for (const { SK } of await this.#keys(userKey(userId), 'CONV#')) await this.delete(userId, SK.slice('CONV#'.length));
   }
 
+  async findSent(userId: string, clientMessageId: string): Promise<SentRequest | undefined> {
+    const sent = await this.#get<SentRequest>({ PK: userKey(userId), SK: sentKey(clientMessageId) });
+    return sent && { conversationId: sent.conversationId, messageId: sent.messageId };
+  }
+
   async startTurn(userId: string, turn: NewTurn): Promise<TurnStart> {
     const { conversationId, title, now, busyUntil } = turn;
     const PK = userKey(userId);
@@ -220,8 +225,8 @@ export class DynamoConversationRepository implements ConversationRepository {
       if (!isCancelled(error)) throw error;
     }
     // Refused: the reasons tell which condition failed, but not what to answer.
-    const [before, conversation] = await Promise.all([this.#get<{ conversationId: string; messageId: string }>(sent), this.#get<ConversationSummary>(head)]);
-    if (before) return { state: 'duplicate', conversationId: before.conversationId, messageId: before.messageId };
+    const [before, conversation] = await Promise.all([this.findSent(userId, turn.clientMessageId), this.#get<ConversationSummary>(head)]);
+    if (before) return { state: 'duplicate', ...before };
     // A new conversation is only refused by the same request arriving twice at once.
     if (title !== undefined) return { state: 'busy' };
     return { state: conversation && conversation.updatedAt > turn.retainedAfter ? 'busy' : 'missing' };
