@@ -20,6 +20,13 @@ class RfAliAlimento003Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-ALIMENTO-003) C01 Detalhes - os 100 g de um item do catálogo base aparecem uma vez só (DIV-1161)`() {
+        s.detail("alimento-arroz-branco-cozido")
+        s.click("100 g")
+        s.absent("1 100 g", substring = true)
+    }
+
+    @Test
     fun `(RF-ALI-ALIMENTO-003) C02 Dependente com conta vinculada`() {
         val screens = FoodsScreens(compose, FoodsWorld(FakePersona.Dependent))
         screens.detail("alimento-pao-de-queijo-da-vo")
