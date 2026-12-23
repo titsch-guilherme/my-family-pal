@@ -88,6 +88,23 @@ describe('readYourWrites (ADR-0078)', () => {
     expect(tracker.minVersion('F1')).toBeUndefined();
   });
 
+  it('[RF-APP-DADOS-006] the answer is old too when another read already waited for the new version and forgot it (DIV-551)', async () => {
+    const tracker = createReadYourWrites();
+    tracker.record([{ aggregateId: 'F1', version: 1 }]);
+    const answers: Array<(value: string) => void> = [];
+    const slow = vi.fn(() => new Promise<string>((resolve) => answers.push(resolve)));
+    const one = tracker.read('F1', slow);
+    const many = tracker.readMany(() => true, slow);
+    tracker.record([{ aggregateId: 'F1', version: 2 }]);
+    expect(await tracker.read('F1', async () => 'members')).toBe('members');
+    expect(tracker.minVersion('F1')).toBeUndefined();
+    answers.splice(0).forEach((answer) => answer('old'));
+    await vi.advanceTimersByTimeAsync(0);
+    answers.splice(0).forEach((answer) => answer('new'));
+    expect(await Promise.all([one, many])).toEqual(['new', 'new']);
+    expect(slow).toHaveBeenCalledTimes(4);
+  });
+
   it('[RF-APP-DADOS-006] any other error is not waited on', async () => {
     const tracker = createReadYourWrites();
     tracker.record([{ aggregateId: 'F1', version: 2 }]);

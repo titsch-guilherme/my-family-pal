@@ -61,6 +61,9 @@ const wait = (ms: number, signal?: AbortSignal) =>
 
 export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHIND_DELAYS_MS): ReadYourWrites {
   const written = new Map<string, number>();
+  // The highest version ever written, never forgotten: when it moves while a read travels, that answer is old, even if
+  // another read has already waited for the new version and forgotten it.
+  const latest = new Map<string, number>();
   const forget = (aggregateId: string, version: number) => {
     // A command that wrote a newer version meanwhile keeps its own wait.
     if (written.get(aggregateId) === version) written.delete(aggregateId);
@@ -91,6 +94,7 @@ export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHI
           // Re-inserted, so the map keeps the newest writes last (`readMany` takes those).
           written.delete(aggregateId);
           written.set(aggregateId, version);
+          latest.set(aggregateId, Math.max(version, latest.get(aggregateId) ?? 0));
         }
       }
       return true;
@@ -101,9 +105,10 @@ export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHI
       let asked: number | undefined;
       const attempt = async () => {
         for (;;) {
+          const before = latest.get(aggregateId);
           asked = written.get(aggregateId);
           const answer = await read(asked);
-          if ((written.get(aggregateId) ?? 0) <= (asked ?? 0)) return answer;
+          if (latest.get(aggregateId) === before) return answer;
         }
       };
       return waiting(
@@ -119,10 +124,10 @@ export function createReadYourWrites(delays: readonly number[] = PROJECTION_BEHI
       let asked: AggregateVersion[] = [];
       const attempt = async () => {
         for (;;) {
+          const before = new Map(latest);
           asked = newest();
-          const known = new Map(asked.map((v) => [v.aggregateId, v.version]));
           const answer = await read(asked);
-          if (newest().every((v) => v.version <= (known.get(v.aggregateId) ?? 0))) return answer;
+          if ([...latest].every(([aggregateId, version]) => !select(aggregateId) || before.get(aggregateId) === version)) return answer;
         }
       };
       return waiting(
