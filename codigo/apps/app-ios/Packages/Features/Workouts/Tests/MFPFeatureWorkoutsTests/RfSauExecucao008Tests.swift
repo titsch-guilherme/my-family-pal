@@ -66,6 +66,85 @@ import Testing
 
 /// Voltar depois de salvar (mockado: modelos sobre os repositórios em memória).
 @Suite struct RfSauExecucao008ScreenTests {
+    /// Resumo de um treino do plano, com o que a pessoa fez na execução.
+    @MainActor private func summary(_ w: World, _ id: String, _ change: (inout WorkoutSession) -> Void) async throws -> SummaryModel {
+        let f = WorkoutsFlow(memberId: World.g)
+        var s = try await w.start(id)
+        change(&s)
+        f.session = s
+        f.sessionWorkout = await w.workout(id)
+        f.stack = [.session, .summary]
+        return SummaryModel(useCases: w.uc, flow: f)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C01 Salvar na tela")
+    @MainActor func saveScreen() async throws {
+        let w = await World()
+        let m = try await summary(w, "w-legs1") { SessionRules.logCurrentSet(&$0, at: w.clock.now) }
+        // Faltam séries: pergunta antes, e "Concluir" salva.
+        #expect(!(await m.requestSave()))
+        guard case .incomplete(let done, let total)? = m.dialog else { Issue.record("sem a pergunta"); return }
+        #expect(done == 1 && total > 1)
+        #expect(await m.save())
+        #expect(await w.gateway.finished.first?.state == .completed)
+        // O aviso traz o próximo treino do plano, e o treino salvo já não está em andamento.
+        guard case .saved(_, let next)? = m.flow.flash else { Issue.record("sem o aviso"); return }
+        #expect(next == "Empurrar 2")
+        #expect(await w.uc.ongoing(memberId: World.g) == nil)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças na tela")
+    @MainActor func updateWorkoutScreen() async throws {
+        let w = await World()
+        let m = try await summary(w, "w-pull1") { SessionRules.logCurrentSet(&$0, at: w.clock.now) }
+        // Sem mudança na estrutura, a opção não aparece.
+        #expect(!m.structureChanged)
+        var s = try #require(m.flow.session)
+        SessionRules.addSet(&s, exercise: 0)
+        m.flow.session = s
+        #expect(m.structureChanged)
+        m.updateWorkout = true
+        #expect(await m.save())
+        #expect(await w.workout("w-pull1").items[0].sets.count == 4)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C03 Atualizar as cargas alvo na tela")
+    @MainActor func updateLoadsScreen() async throws {
+        let w = await World()
+        let m = try await summary(w, "w-legs1") {
+            SessionRules.go(&$0, to: 1)
+            SessionRules.logCurrentSet(&$0, value: LoggedSet(loadKg: 160, reps: 12), at: w.clock.now)
+        }
+        m.useTodayLoads = true
+        #expect(await m.save())
+        #expect(await w.workout("w-legs1").items[1].sets.map(\.loadKg) == [160, 150, 150])
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C04 Descartar na tela")
+    @MainActor func discardScreen() async throws {
+        let w = await World()
+        let m = try await summary(w, "w-legs1") { SessionRules.logCurrentSet(&$0, at: w.clock.now) }
+        await m.load()
+        #expect(m.discardDay != nil, "o diálogo diz o dia em que o plano continua")
+        m.dialog = .discard
+        await m.discard()
+        #expect(m.dialog == nil && m.flow.session == nil && m.flow.stack.isEmpty)
+        #expect(await w.gateway.finished.isEmpty)
+        #expect(await w.uc.ongoing(memberId: World.g) == nil)
+        // O plano não avança.
+        #expect(try await w.uc.overview(memberId: nil).next?.position == m.discardDay.map { $0 - 1 })
+    }
+
+    @Test("[RF-SAU-EXECUCAO-008] C05 Sem séries na tela")
+    @MainActor func noSetsScreen() async throws {
+        let w = await World()
+        let m = try await summary(w, "w-legs1") { _ in }
+        #expect(m.flow.session?.canSave == false)
+        #expect(!(await m.requestSave()))
+        #expect(m.dialog == nil && m.flow.session != nil, "não pergunta nem fecha: só dá para voltar ou descartar")
+        #expect(await w.gateway.finished.isEmpty)
+    }
+
     @Test("[RF-SAU-EXECUCAO-008] C06 Voltar depois de salvar")
     @MainActor func backAfterSaving() async throws {
         let w = await World()
