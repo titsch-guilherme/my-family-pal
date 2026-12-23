@@ -212,7 +212,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0081](0081-portoes-por-capacidade.md) | Portões de código e de qualidade por capacidade; a auditoria de requisito continua por módulo. Complementa a ADR-0077 | aprovado |
 | [ADR-0082](0082-idioma-e-unidades-nas-preferencias-do-membro.md) | Idioma e unidades nas preferências do membro (campos `language` e `units`), idioma por plataforma e conversão só nos apps. Complementa o ADR-0070 | proposto |
 | [ADR-0084](0084-servidor-mcp-para-membros.md) | Servidor MCP para membros: componente próprio, acesso liberado membro a membro e token derivado. Complementa o ADR-0062 | aprovado |
-| [ADR-0085](0085-e2e-do-mcp-e-do-assistente-sem-o-app.md) | E2E do MCP para membros e do assistente, isolados do app: três suítes, como e quando executar. Complementa o ADR-0066 e ajusta o ADR-0053 | proposto |
+| [ADR-0085](0085-e2e-do-mcp-e-do-assistente-sem-o-app.md) | E2E do MCP para membros e do assistente, isolados do app: três suítes, como e quando executar. Complementa o ADR-0066 e ajusta o ADR-0053 | aprovado |
 
 ## Relações importantes entre ADRs
 
