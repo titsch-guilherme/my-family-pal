@@ -1,0 +1,39 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-23-r32",
+  "gerado_em": "2026-12-23T20:48:34",
+  "exportado_em": "2026-12-23T20:53:00Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação dada por escrito na thread do projeto em 2026-12-23 20:53 UTC (\"ambos aprovados\"), sem exportação da página; arquivo montado pelo agente com os hashes da rodada.",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ab27610d2cc9cea0"
+    },
+    "TELA:identidade-e-familia/Dependente": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Dependente",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5f5d500e766ab616"
+    },
+    "TELA:identidade-e-familia/FamiliaAdaptativa": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/FamiliaAdaptativa",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e75006b08aa89a2d"
+    },
+    "TELA:identidade-e-familia/Preferencias": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Preferencias",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6c7f89bbcd96bd05"
+    }
+  }
+}

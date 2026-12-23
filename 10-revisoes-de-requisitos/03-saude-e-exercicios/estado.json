@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-23T20:48:34",
+  "atualizado": "2026-12-23T20:54:46",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -2867,11 +2867,11 @@
       "id": "CAP-SAU-TREINO",
       "titulo": "treinos",
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r31",
-      "data": "2026-12-19",
+      "rodada": "2026-12-23-r34",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c7b2734b027ac6c0",
+      "hash": "4e6fc09e38c259c7",
       "historico": [
         {
           "rodada": "2026-12-09-r02",
@@ -2912,6 +2912,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c7b2734b027ac6c0"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4e6fc09e38c259c7"
         }
       ]
     },
@@ -3685,11 +3693,11 @@
       "id": "ART-TEXTOS",
       "titulo": "Catálogo de textos dos apps",
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r28",
-      "data": "2026-12-19",
+      "rodada": "2026-12-23-r34",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2d7e00fd05f62295",
+      "hash": "ab27610d2cc9cea0",
       "historico": [
         {
           "rodada": "2026-12-12-r09",
@@ -3800,6 +3808,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2d7e00fd05f62295"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ab27610d2cc9cea0"
         }
       ]
     },
@@ -5292,14 +5308,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bb2a4e6f4c329358"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "10a5fb41ce32d0b3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r31",
-      "data": "2026-12-19",
+      "rodada": "2026-12-23-r34",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "bb2a4e6f4c329358"
+      "hash": "10a5fb41ce32d0b3"
     },
     "CT:RF-SAU-EXECUCAO-015": {
       "tipo": "CT",
@@ -5397,14 +5421,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b9af9940f52f88e4"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3c8cb3c68255ea2d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-19-r31",
-      "data": "2026-12-19",
+      "rodada": "2026-12-23-r34",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b9af9940f52f88e4"
+      "hash": "3c8cb3c68255ea2d"
     },
     "COMP:Chip": {
       "tipo": "COMP",
@@ -5531,6 +5563,48 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "9aecb4b18744cab8"
+    },
+    "PQ:SAU-P-30": {
+      "tipo": "PQ",
+      "id": "SAU-P-30",
+      "titulo": "Onde ficam os padrões de série do membro? O texto aprovado na r31 dizia \"nas preferências (ADR-0070)\", mas elas são só da própria conta: ninguém lê as de outra pessoa, e o dependente sem conta não tem nenhuma (PQ-1150)",
+      "historico": [
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "72f587022a06e655"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-23-r34",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "72f587022a06e655"
+    },
+    "PQ:SAU-P-31": {
+      "tipo": "PQ",
+      "id": "SAU-P-31",
+      "titulo": "Onde o responsável muda os padrões do dependente? O texto aprovado dizia \"nas Preferências do Theo\", que não existem para quem não tem conta (PQ-1151)",
+      "historico": [
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b58a04c0af70bc92"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-23-r34",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b58a04c0af70bc92"
     }
   },
   "rodadas": [
@@ -5884,7 +5958,15 @@
       "rodada": "2026-12-23-r34",
       "gerada_em": "2026-12-23T20:48:17",
       "itens": 200,
-      "registrada_em": null
+      "registrada_em": "2026-12-23T20:54:46",
+      "revisor": "Guilherme",
+      "aprovados": 6,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-23T20:54:46",
+        "confirmado_por": "Guilherme, na thread \"Definir os padrões de série do treino\", 2026-12-23 20:53 UTC (\"ambos aprovados\")"
+      }
     }
   ],
   "auditorias": [
