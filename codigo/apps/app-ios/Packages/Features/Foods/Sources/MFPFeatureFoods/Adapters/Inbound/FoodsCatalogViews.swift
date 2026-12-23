@@ -158,7 +158,6 @@ struct FoodDetailView: View {
                 ActionCard(glyph: FoodGlyph.trash, title: T.nutritionDelete, danger: true) { model.sheet = false; model.clearError(); model.confirmDelete = true }
             }
             .padding(.horizontal, MfpSpace.s5)
-            .padding(.bottom, MfpSpace.s4)
         }
     }
 
@@ -227,7 +226,7 @@ struct CaloriePanel: View {
         Panel {
             HStack(alignment: .lastTextBaseline) {
                 HStack(alignment: .lastTextBaseline, spacing: 4) {
-                    Text(Fmt.num(values.kcal, 0)).font(MfpFont.sans(34, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    Text(Fmt.num(values.kcal, 0)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
                     Text("kcal").font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
                 }
                 Spacer(minLength: MfpSpace.s2)
@@ -564,8 +563,8 @@ struct ActionCard: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: MfpSpace.s3) {
-                MfpStrokeIcon(glyph, size: 22, lineWidth: 2)
-                Text(title).font(MfpFont.sans(16, .body, .bold)).lineLimit(1)
+                MfpStrokeIcon(glyph, size: 20, lineWidth: 2)
+                Text(title).font(MfpFont.sans(15, .body, .semibold)).lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary)

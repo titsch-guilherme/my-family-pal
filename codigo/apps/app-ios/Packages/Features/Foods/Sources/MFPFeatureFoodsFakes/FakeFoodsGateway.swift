@@ -299,6 +299,9 @@ public actor FakeFoodsGateway: FoodsGateway {
         return FakeEntry(memberId: member, date: date, entry: e)
     }
 
+    /// Planned totals of 13 December (`PLANNED_TOMORROW_TOTALS` of the web fake).
+    static let plannedTomorrowTotals = Macros(2165, 136, 244, 68)
+
     public func diary(familyId: String, memberId: String, date: DiaryDay) async throws -> FoodDiary {
         try access(memberId)
         let targets = state.targets[memberId]?.targets
@@ -308,7 +311,11 @@ public actor FakeFoodsGateway: FoodsGateway {
             let kcal = planned.reduce(0) { $0 + $1.kcal }
             var byMeal: [Meal: Double] = [:]
             for p in planned { byMeal[p.meal, default: 0] += p.kcal }
-            return FoodDiary(date: date, entries: [], totals: Macros(kcal, 0, 0, 0), targets: targets, remainingKcal: target.map { ($0 - kcal).rounded() },
+            // The estimate's macros, as the web fake: those of the planned 13 December, scaled to the day's calories.
+            let k = Self.plannedTomorrowTotals.kcal > 0 ? kcal / Self.plannedTomorrowTotals.kcal : 0
+            let estimate = Macros(kcal, round1(Self.plannedTomorrowTotals.proteinG * k), round1(Self.plannedTomorrowTotals.carbsG * k),
+                                  round1(Self.plannedTomorrowTotals.fatG * k))
+            return FoodDiary(date: date, entries: [], totals: kcal > 0 ? estimate : Macros(kcal, 0, 0, 0), targets: targets, remainingKcal: target.map { ($0 - kcal).rounded() },
                              meals: mealSummaries(byMeal, target: target, estimated: true), estimated: true, plannedMeals: planned)
         }
         let day = state.entries.filter { $0.memberId == memberId && $0.date == date }

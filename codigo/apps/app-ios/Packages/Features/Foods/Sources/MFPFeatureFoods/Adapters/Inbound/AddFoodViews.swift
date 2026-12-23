@@ -78,7 +78,7 @@ struct AddFoodView: View {
         // "Diário · Lanche da tarde" (prototype AdicionarAlimento; web mfp-top-bar__overline).
         // The reader keeps the meal above its title (prototype `leitor`, `digitarCodigo`).
         let overline = s.map { scan == nil ? T.addFoodOverline(DiaryFmt.mealName($0.meal)) : DiaryFmt.mealName($0.meal) }
-        return FoodsPage(title: title(scan), overline: overline, large: scan != nil, onBack: { back(scan, chosenCount) }, maxWidth: 720, snackbar: snackbar) {
+        return FoodsPage(title: title(scan), overline: overline, large: true, onBack: { back(scan, chosenCount) }, maxWidth: 720, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError { Task { await model.retry() } }
@@ -128,13 +128,13 @@ struct AddFoodView: View {
     @ViewBuilder private func sheet(_ kind: Sheet) -> some View {
         if case .create = kind {
             MfpContainedSheet(T.addFoodCreateWhat, closeLabel: T.commonClose, onDismiss: { createOpen = false }) {
-                VStack(spacing: 4) {
+                VStack(spacing: MfpSpace.s2) {
                     TapRow(title: T.addFoodNewFood, meta: T.addFoodNewFoodHint) { createOpen = false; onNavigate(.create(barcode: nil)) }
                     if navigator?.allows(.recipes) != false {
                         TapRow(title: T.addFoodNewRecipe, meta: T.addFoodNewRecipeHint) { createOpen = false; navigator?.go(to: .recipes) }
                     }
                 }
-                .padding(.horizontal, MfpSpace.s4)
+                .padding(.horizontal, MfpSpace.s5)  // mfp-list in the sheet: 20 pt from the edges, 8 apart (as Alimentos `acoes`)
             }
         }
     }

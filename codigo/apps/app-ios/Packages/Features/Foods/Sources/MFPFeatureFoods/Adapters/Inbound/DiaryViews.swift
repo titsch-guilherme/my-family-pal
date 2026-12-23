@@ -41,7 +41,7 @@ struct DiaryDayView: View {
         let day = model.day
         // Prototype Diario `marina` and `lia`: another member's diary names them in the overline, as the web.
         let other = model.day.flatMap { d in d.isSelf ? nil : d.member?.displayName }
-        FoodsPage(title: T.navDiary, overline: other.map { "\(T.navNutrition) · \($0)" }, large: true, onMore: day == nil ? nil : { moreOpen = true }, sectionNav: sectionNav,
+        FoodsPage(title: T.navDiary, overline: other.map { "\(T.navNutrition) · \($0)" }, large: true, onMore: day == nil || day?.future == true ? nil : { moreOpen = true }, sectionNav: sectionNav,
                   fab: day?.canLog == true && day?.diary.value != nil && model.changes.online ? (T.nutritionAdd, { addOpen = true }) : nil,
                   snackbar: snackbar) {
             switch model.state {
@@ -246,7 +246,7 @@ private struct DiaryDayContent: View {
         case .failed: FoodsLoadError { Task { await model.retry() } }
         case .ready(let d):
             if day.future && d.plannedMeals.isEmpty {
-                MfpBanner(T.diaryNoMenuForDay) {
+                MfpBanner(T.diaryNoMenuForDay, onDismiss: nil) {
                     if navigator?.allows(.menu) != false {
                         MfpButton(T.diaryViewMenu, variant: .text, size: .small, fullWidth: false) { navigator?.go(to: .menu) }
                     }
@@ -256,16 +256,16 @@ private struct DiaryDayContent: View {
             DiarySplit {
                 VStack(alignment: .leading, spacing: MfpSpace.s4) {
                     DaySummary(diary: d, day: day) { onNavigate(.targets) }
-                    // A planned day says so under the summary, with "Ver o cardápio" (prototype Diario `futuro`).
+                }
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    // A planned day says so above the meals, with "Ver o cardápio" (prototype Diario `futuro`).
                     if day.future && !d.plannedMeals.isEmpty {
-                        MfpBanner(T.diaryPlannedBanner, glyph: FoodGlyph.calendar) {
+                        MfpBanner(T.diaryPlannedBanner, glyph: FoodGlyph.calendar, onDismiss: nil) {
                             if navigator?.allows(.menu) != false {
-                                MfpButton(T.diaryViewMenu, variant: .secondary, size: .small, fullWidth: false) { navigator?.go(to: .menu) }
+                                MfpButton(T.diaryViewMenu, variant: .secondary, fullWidth: false) { navigator?.go(to: .menu) }
                             }
                         }
                     }
-                }
-                VStack(alignment: .leading, spacing: MfpSpace.s4) {
                     ForEach(Meal.allCases, id: \.self) { meal in
                         MealBlock(model: model, day: day, diary: d, meal: meal, onNavigate: onNavigate, onOpen: onOpen, onCopy: onCopy, onPlanned: onPlanned)
                     }

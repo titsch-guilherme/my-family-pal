@@ -225,7 +225,7 @@ import UIKit
     func adicionarRegistrado() async throws {
         let w = FoodsWorld()
         let m = await w.add(meal: .afternoonSnack)
-        await m.log([try quick(m, "Maçã"), try quick(m, "Granola")])
+        await m.log([try quick(m, "Iogurte natural integral"), try quick(m, "Granola")])
         // Stays on Adicionar alimento with "2 itens registrados no Lanche da tarde." and "Ver diário".
         let notice = try #require(w.changes.take())
         try await Captura.gravar("adicionar-alimento-registrado", secao: 0) {

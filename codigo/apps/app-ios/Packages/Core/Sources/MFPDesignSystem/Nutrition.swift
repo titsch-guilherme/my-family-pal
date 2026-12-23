@@ -410,6 +410,9 @@ public struct MfpEnergySummaryCompact: View {
         self.label = label; self.progress = progress; self.main = main; self.ringLabel = ringLabel; self.sub = sub; self.over = over; self.macros = macros
     }
 
+    /// Width of the grid (the content box), for the macros' `minmax(88px, 34%)`.
+    @State private var gridWidth: CGFloat = 324
+
     /// The strong part of the main line ("Restam **953** kcal"): Fraunces 20.
     public static func strong(_ text: String) -> AttributedString {
         var a = AttributedString(text)
@@ -439,10 +442,11 @@ public struct MfpEnergySummaryCompact: View {
                         }
                     }
                 }
-                // `minmax(88px, 34%)` of the 324 pt grid on the phone.
-                .frame(width: 110)
+                // `minmax(88px, 34%)` of the grid: 110 pt on the phone, wider on the iPad.
+                .frame(width: max(88, (gridWidth * 0.34).rounded()))
             }
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { gridWidth = $0 }
         .padding(.horizontal, MfpSpace.s3).padding(.vertical, 10)
         .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
         .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
