@@ -916,6 +916,31 @@
    "como_chegar": "Alimentos, estado `detalheFamilia` do protótipo: Alimento da família, com alérgenos"
   },
   {
+   "id": "alimentos-detalhe-dependente",
+   "tela": "Alimentos",
+   "estado": "detalheDependente",
+   "rfs": [
+    "RF-ALI-ALIMENTO-003"
+   ],
+   "criterios": [
+    "RF-ALI-ALIMENTO-003:C02"
+   ],
+   "descricao": "Alimento da família visto pelo dependente com conta: os mesmos dados, sem as ações de editar, excluir e marcar refeições",
+   "plataformas": [
+    "web"
+   ],
+   "web": {
+    "rota": "foods/alimento-pao-de-queijo-da-vo?persona=dependente",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `detalheDependente` do protótipo, com a conta do dependente"
+  },
+  {
    "id": "alimentos-detalhe-sem-alergenos",
    "tela": "Alimentos",
    "estado": "detalheSemAlergenos",

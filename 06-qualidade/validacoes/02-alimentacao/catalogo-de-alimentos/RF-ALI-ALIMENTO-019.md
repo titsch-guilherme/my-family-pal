@@ -70,6 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 O cardápio usa o alimento nas refeições marcadas | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 O cardápio usa o alimento nas refeições marcadas | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Alimento sem refeição marcada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Alimento sem refeição marcada | web | N/A | N/A — quem decide o que entra no cardápio é o gerador do serviço; o web só mostra o cardápio pronto | — | — | — |
 | C05 Alimento com restrição de um membro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-019.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Alimento com restrição de um membro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-alimento-019.test.tsx` | Local (Vitest) | E2 | passou |
 
@@ -80,7 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `833e08b9` | Local (Vitest) | passou | branch `claude/project-thread-l8lig3` (PR do serviço e do contrato); command-side e query-side do `servico-alimentacao` |
-| E2 | 2026-12-23 | `__SHA__` | Local (Vitest) | passou | branch `claude/project-thread-l8lig3` (PR do web); módulos `foods` e `menu` do web-app |
+| E2 | 2026-12-23 | `7fdb5751` | Local (Vitest) | passou | branch `claude/project-thread-l8lig3` (PR do web); módulos `foods` e `menu` do web-app |
 
 ## 3. RNF verificados junto
 
