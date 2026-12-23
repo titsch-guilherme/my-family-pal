@@ -12,7 +12,7 @@ atualizado: 2026-12-23
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (264)
+## Decisões de implementação perenes (266)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -280,6 +280,8 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1010 | Na auditoria de desenvolvimento, o `web-admin-app` é a plataforma `web`. Os casos `admin` da coluna E2E contam como `web`, como os `land`. RF que só tem interface no backoffice… | `auditoria_dev.py`, `cobertura_e2e.py` |
 | DEC-1040 | O aviso de cookies da landing não cobre a chamada principal. No computador (janela a partir de 840 px), vai para o canto inferior direito, sobre a ilustração. No celular e em… | DIV-176; RF-LND-COOKIES-001 C02; `ConsentBanner`; telas da landing com o estado `consentimento`; fluxo… |
 | DEC-1041 | O aviso de cookies fica no canto direito também nas páginas com a ação principal à direita. | DEC-1040; RF-LND-COOKIES-001; `Landing404`, `LandingExcluirConta`, `LandingListaDeEspera`, `ConviteWeb`;… |
+| DEC-1150 | Os padrões de série ficam no serviço de saúde, por membro. Não vão para as preferências da conta (ADR-0070, ADR-0082), que só a própria pessoa lê e que o dependente sem conta não… | Rodada r34 do 03; SAU-P-30, PQ-1150; RF-SAU-TREINO-019, RN-SAU-TREINO-019; `CMD-SetTrainingDefaults`,… |
+| DEC-1151 | O responsável muda os padrões do dependente no perfil dele | Rodadas r34 do 03 e r32 do 01; SAU-P-31, PQ-1151; telas Dependente, FamiliaAdaptativa e Preferencias |
 
 ## Decisões de implementação temporárias abertas (60)
 

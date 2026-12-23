@@ -410,7 +410,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | and, ios, web, sau, agente | CMD-CopyWorkout, EVT-WorkoutCopied, EVT-WorkoutCreated | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0017 | R1 TreinosPlano | AUT 21/21 ⚠ revalidar (6) ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-016.md)) |
 | RF-SAU-TREINO-017 | Tirar um treino do plano de treino | and, ios, web, sau, agente | CMD-RemoveWorkoutFromPlan, EVT-WorkoutPlanSet | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano `tirarDoPlano` | EA 9/9 ⚠ revalidar (1) ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-017.md)) |
 | RF-SAU-TREINO-018 | Planos de treino da família: arquivar, escolher e excluir | and, ios, web, sau, agente | QRY-ListWorkoutPlans, CMD-ArchiveWorkoutPlan, CMD-ChooseWorkoutPlan, CMD-DeleteWorkoutPlan, EVT-WorkoutPlanArchived, EVT-WorkoutPlanDeleted, EVT-WorkoutCopied | RNF-CQRS-SEG-001, RNF-PRIV-003 | ADR-0018 | R1 TreinosPlano `planos`, `arquivarPlano`, `semPlano`, `escolherPlano`, `escolherPlanoOutro`, `excluirPlano` | EA 19/19 ⚠ revalidar (2) ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-018.md)) |
-| RF-SAU-TREINO-019 | Padrões de série do membro | and, ios, web, sau, agente | — | RNF-CQRS-SEG-001, RNF-PRIV-003 | — | R1 Preferencias `treinos`, `treinosErro`; Dependente `padroesTreino` | — |
+| RF-SAU-TREINO-019 | Padrões de série do membro | and, ios, web, sau, agente | CMD-SetTrainingDefaults, QRY-GetTrainingDefaults, EVT-TrainingDefaultsSet | RNF-CQRS-SEG-001, RNF-PRIV-003 | — | R1 Preferencias `treinos`, `treinosErro`; Dependente `padroesTreino` | — |
 
 #### Exercícios (`exercicios`)
 

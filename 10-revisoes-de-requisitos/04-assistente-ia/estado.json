@@ -1,6 +1,6 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-23T18:52:16",
+  "atualizado": "2026-12-23T20:56:50",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -4763,6 +4763,26 @@
         "TELA": 4,
         "COMP": 25,
         "ADR": 25
+      }
+    },
+    {
+      "data": "2026-12-23",
+      "gerado_em": "2026-12-23T20:56:50",
+      "total_rf": 60,
+      "prontos": 60,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-23-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 35,
+        "RF": 60,
+        "CAP": 8,
+        "ART": 3,
+        "CT": 60,
+        "TELA": 4,
+        "COMP": 25,
+        "ADR": 27
       }
     }
   ]

@@ -628,7 +628,7 @@ Cenário: Dependente
 
 **Como** membro adulto, **quero** definir quantas séries, repetições e quanto descanso um exercício novo recebe, **para** não ajustar cada exercício que adiciono.
 
-- Origem: pedido de 2026-12-15 (primeira rodada de feedbacks, TRE-13; decidido: a preferência é por membro). Regras: `RN-SAU-TREINO-015`, `-019`. Telas (módulo 01): Preferências, item "Padrões de treino", para os próprios; perfil do dependente, item "Padrões de treino", para os dele [sugestão SAU-P-31].
+- Origem: pedido de 2026-12-15 (primeira rodada de feedbacks, TRE-13; decidido: a preferência é por membro). Regras: `RN-SAU-TREINO-015`, `-019`. Telas (módulo 01): Preferências, item "Padrões de treino", para os próprios; perfil do dependente, item "Padrões de treino", para os dele (decidido em 2026-12-23, SAU-P-31).
 
 ```gherkin
 Cenário: Mudar os padrões

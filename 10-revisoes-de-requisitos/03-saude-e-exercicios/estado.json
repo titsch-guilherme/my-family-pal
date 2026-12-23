@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-23T20:54:46",
+  "atualizado": "2026-12-23T20:57:31",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -5576,6 +5576,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "72f587022a06e655"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada (DEC-1150 e DEC-1151)",
+          "divergencias": [
+            "DIV-1150"
+          ],
+          "hash": "3503d516a9e2373a",
+          "hash_anterior": "72f587022a06e655",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada (DEC-1150 e DEC-1151)); DIV-1150"
         }
       ],
       "decisao": "aprovado",
@@ -5583,7 +5597,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "72f587022a06e655"
+      "hash": "3503d516a9e2373a"
     },
     "PQ:SAU-P-31": {
       "tipo": "PQ",
@@ -5597,6 +5611,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b58a04c0af70bc92"
+        },
+        {
+          "rodada": "2026-12-23-r34",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada (DEC-1150 e DEC-1151)",
+          "divergencias": [
+            "DIV-1150"
+          ],
+          "hash": "88d752d411a657ac",
+          "hash_anterior": "b58a04c0af70bc92",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada (DEC-1150 e DEC-1151)); DIV-1150"
         }
       ],
       "decisao": "aprovado",
@@ -5604,7 +5632,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b58a04c0af70bc92"
+      "hash": "88d752d411a657ac"
     }
   },
   "rodadas": [
@@ -6105,6 +6133,27 @@
         "RF": 56,
         "CAP": 5,
         "ART": 3,
+        "CT": 56,
+        "TELA": 7,
+        "FLUXO": 2,
+        "COMP": 26,
+        "ADR": 12
+      }
+    },
+    {
+      "data": "2026-12-23",
+      "gerado_em": "2026-12-23T20:57:01",
+      "total_rf": 56,
+      "prontos": 52,
+      "percentual": 92.9,
+      "bloqueios": 4,
+      "arquivo": "2026-12-23-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 6,
+        "RF": 56,
+        "CAP": 5,
+        "ART": 4,
         "CT": 56,
         "TELA": 7,
         "FLUXO": 2,
