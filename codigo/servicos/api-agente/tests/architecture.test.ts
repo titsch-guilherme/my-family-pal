@@ -50,9 +50,9 @@ describe('dependency rules (hexagonal, RNF-AGENTE-MANUT-001)', () => {
     }
   });
 
-  it('only adapters/outbound/dynamodb imports the AWS SDK', () => {
+  it('only adapters/outbound/dynamodb and adapters/outbound/llm import the AWS SDK', () => {
     for (const file of files(SRC)) {
-      expect(imports(file).some((s) => s.includes('@aws-sdk/')), file).toBe(file.includes('adapters/outbound/dynamodb/'));
+      expect(imports(file).some((s) => s.includes('@aws-sdk/')), file).toBe(/adapters\/outbound\/(dynamodb|llm)\//.test(file));
     }
   });
 

@@ -45,11 +45,17 @@
 .lp-consent__prefs { display: flex; flex-direction: column; gap: var(--mfp-space-2); margin-top: var(--mfp-space-3); }
 .lp-consent__prefs .mfp-checkbox { align-items: flex-start; }
 @media (min-width: 600px) { .lp-consent { right: auto; left: 24px; bottom: 24px; width: min(var(--mfp-size-form-max), calc(100% - 48px)); } }
+/* O aviso não cobre a chamada principal (DEC-1040): abaixo de 840 px abre o fluxo da página, acima do cabeçalho; a partir daí, canto direito */
+@media (min-width: 840px) { .lp-consent--notice { left: auto; right: 24px; width: min(var(--mfp-size-form-max), 38vw); } }
+@media (max-width: 839px) {
+  .lp-consent--notice { position: static; width: auto; max-height: none; margin: 12px 12px 0; }
+  .lp-consent--notice .mfp-banner { box-shadow: none; }
+}
 
 /* Barra do protótipo (fora da página) */
 .lp-root .proto-dock--floating { width: min(340px, calc(100% - 32px)); }
 .lp-dock-pill { position: fixed; right: 16px; bottom: 16px; z-index: 50; }
-.lp-root:has(.lp-consent) .proto-dock--floating, .lp-root:has(.lp-consent) .lp-dock-pill { bottom: auto; top: 76px; }
+@media (min-width: 840px) { .lp-root:has(.lp-consent) .proto-dock--floating, .lp-root:has(.lp-consent) .lp-dock-pill { bottom: auto; top: 76px; } }
 .lp-dock-notes { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; margin: 0; padding-top: 6px; border-top: 1px dashed var(--mfp-border-control); font: 500 11.5px/1.35 var(--mfp-font-sans); }
 .lp-dock-notes dt { font-weight: 700; color: var(--mfp-text-primary); }
 .lp-dock-notes dd { margin: 0; overflow-wrap: anywhere; }
@@ -196,6 +202,29 @@
 </helmet>
 <div class="proto lp-root mfp-app" data-theme="{{theme}}" lang="{{htmlLang}}">
   <div class="lp-page">
+  <sc-if value="{{c.consentOpen}}">
+    <div class="lp-consent lp-consent--notice">
+      <section class="mfp-banner mfp-banner--info" role="region" aria-label="{{c.k.aria}}">
+        <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5zM8.5 13.5h.01M12 16.5h.01M15.5 14h.01M9 9h.01"></path></svg>
+        <div class="mfp-banner__content">
+          <p class="mfp-banner__title">{{c.k.title}}</p>
+          <p class="mfp-banner__body">{{c.k.body}} <a class="mfp-link" href="../LandingPrivacidade/LandingPrivacidade.dc.html">{{c.k.policy}}</a>.</p>
+          <sc-if value="{{c.consentPrefs}}">
+            <div class="lp-consent__prefs" role="group" aria-label="{{c.k.prefsAria}}">
+              <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" checked disabled><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{c.k.necTitle}}</span><span class="mfp-checkbox__description">{{c.k.necBody}}</span></span></label>
+              <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" checked="{{c.anOn}}" onChange="{{c.toggleAn}}"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{c.k.anTitle}}</span><span class="mfp-checkbox__description">{{c.k.anBody}}</span></span></label>
+            </div>
+          </sc-if>
+          <div class="mfp-banner__actions">
+            <button type="button" class="mfp-button mfp-button--secondary mfp-button--sm" onClick="{{c.decline}}">{{c.k.decline}}</button>
+            <sc-if value="{{c.consentNoPrefs}}"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" aria-expanded="false" onClick="{{c.showPrefs}}">{{c.k.prefs}}</button></sc-if>
+            <sc-if value="{{c.consentPrefs}}"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{c.saveFirst}}">{{c.k.save}}</button></sc-if>
+            <button type="button" class="mfp-button mfp-button--secondary mfp-button--sm" onClick="{{c.accept}}">{{c.k.accept}}</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </sc-if>
   <a class="mfp-site-header__skip" href="#main-content">{{c.skip}}</a>
   <header class="mfp-site-header">
     <div class="mfp-site-header__inner">
@@ -492,29 +521,6 @@
     </div>
   </footer>
   </div>
-  <sc-if value="{{c.consentOpen}}">
-    <div class="lp-consent">
-      <section class="mfp-banner mfp-banner--info" role="region" aria-label="{{c.k.aria}}">
-        <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5zM8.5 13.5h.01M12 16.5h.01M15.5 14h.01M9 9h.01"></path></svg>
-        <div class="mfp-banner__content">
-          <p class="mfp-banner__title">{{c.k.title}}</p>
-          <p class="mfp-banner__body">{{c.k.body}} <a class="mfp-link" href="../LandingPrivacidade/LandingPrivacidade.dc.html">{{c.k.policy}}</a>.</p>
-          <sc-if value="{{c.consentPrefs}}">
-            <div class="lp-consent__prefs" role="group" aria-label="{{c.k.prefsAria}}">
-              <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" checked disabled><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{c.k.necTitle}}</span><span class="mfp-checkbox__description">{{c.k.necBody}}</span></span></label>
-              <label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" checked="{{c.anOn}}" onChange="{{c.toggleAn}}"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{{c.k.anTitle}}</span><span class="mfp-checkbox__description">{{c.k.anBody}}</span></span></label>
-            </div>
-          </sc-if>
-          <div class="mfp-banner__actions">
-            <button type="button" class="mfp-button mfp-button--secondary mfp-button--sm" onClick="{{c.decline}}">{{c.k.decline}}</button>
-            <sc-if value="{{c.consentNoPrefs}}"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" aria-expanded="false" onClick="{{c.showPrefs}}">{{c.k.prefs}}</button></sc-if>
-            <sc-if value="{{c.consentPrefs}}"><button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{c.saveFirst}}">{{c.k.save}}</button></sc-if>
-            <button type="button" class="mfp-button mfp-button--secondary mfp-button--sm" onClick="{{c.accept}}">{{c.k.accept}}</button>
-          </div>
-        </div>
-      </section>
-    </div>
-  </sc-if>
   <sc-if value="{{c.panelOpen}}">
     <div class="lp-consent">
       <section class="mfp-banner mfp-banner--info" role="dialog" aria-modal="false" aria-labelledby="cp-t">

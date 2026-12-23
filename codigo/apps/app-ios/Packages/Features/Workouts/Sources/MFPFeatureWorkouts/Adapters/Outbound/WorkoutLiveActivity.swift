@@ -13,10 +13,15 @@ public struct WorkoutActivityAttributes: ActivityAttributes {
         public var setTarget: String
         public var restEndsAt: Date?
         public var restTotalSeconds: Int?
+        /// "Em pausa" fora do app, sem aviso de fim do descanso (RF-SAU-EXECUCAO-011 C03).
+        public var paused: Bool?
+        public var restPausedLeft: Int?
 
-        public init(exerciseName: String, setNumber: Int, setCount: Int, setTarget: String, restEndsAt: Date?, restTotalSeconds: Int?) {
+        public init(exerciseName: String, setNumber: Int, setCount: Int, setTarget: String, restEndsAt: Date?, restTotalSeconds: Int?,
+                    paused: Bool? = nil, restPausedLeft: Int? = nil) {
             self.exerciseName = exerciseName; self.setNumber = setNumber; self.setCount = setCount; self.setTarget = setTarget
             self.restEndsAt = restEndsAt; self.restTotalSeconds = restTotalSeconds
+            self.paused = paused; self.restPausedLeft = restPausedLeft
         }
 
         public init(_ g: SessionGlance) {
@@ -25,7 +30,8 @@ public struct WorkoutActivityAttributes: ActivityAttributes {
             else if let reps = g.reps { target = "\(reps)" }
             else { target = "" }
             self.init(exerciseName: g.exerciseName, setNumber: g.setNumber, setCount: g.setCount, setTarget: target,
-                      restEndsAt: g.restEndsAt, restTotalSeconds: g.restTotalSeconds)
+                      restEndsAt: g.restEndsAt, restTotalSeconds: g.restTotalSeconds,
+                      paused: g.paused ? true : nil, restPausedLeft: g.restPausedLeft)
         }
     }
 

@@ -29,7 +29,8 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | Chip | [AF](Chip/app-android.md) | [AF](Chip/app-ios.md) | [AF](Chip/web-app.md) |
 | Composer | [AF](Composer/app-android.md) | [AF](Composer/app-ios.md) | [AF](Composer/web-app.md) |
 | ConfirmCard | [AF](ConfirmCard/app-android.md) | [AF](ConfirmCard/app-ios.md) | [AF](ConfirmCard/web-app.md) |
-| ConsentBanner | [OB](ConsentBanner/app-android.md) | [OB](ConsentBanner/app-ios.md) | [EI](ConsentBanner/web-app.md) |
+| ConsentBanner | [OB](ConsentBanner/app-android.md) | [OB](ConsentBanner/app-ios.md) | [AT](ConsentBanner/web-app.md) |
+| DataTable |  |  | [AF](DataTable/web-app.md) |
 | EmptyState | [EI](EmptyState/app-android.md) | [EI](EmptyState/app-ios.md) | [EI](EmptyState/web-app.md) |
 | EnergySummary | [AF](EnergySummary/app-android.md) | [AF](EnergySummary/app-ios.md) | [AF](EnergySummary/web-app.md) |
 | EnergySummaryCompact | [AF](EnergySummaryCompact/app-android.md) | [AF](EnergySummaryCompact/app-ios.md) | [AF](EnergySummaryCompact/web-app.md) |
@@ -37,6 +38,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | Field | [EI](Field/app-android.md) | [EI](Field/app-ios.md) | [EI](Field/web-app.md) |
 | FoodItem | [AF](FoodItem/app-android.md) | [AF](FoodItem/app-ios.md) | [AF](FoodItem/web-app.md) |
 | IconButton | [EI](IconButton/app-android.md) | [EI](IconButton/app-ios.md) | [EI](IconButton/web-app.md) |
+| InlineConfirm |  |  | [AF](InlineConfirm/web-app.md) |
 | ListItem | [EI](ListItem/app-android.md) | [EI](ListItem/app-ios.md) | [EI](ListItem/web-app.md) |
 | MacroSplit | [AF](MacroSplit/app-android.md) | [AF](MacroSplit/app-ios.md) | [AF](MacroSplit/web-app.md) |
 | MealCard | [AF](MealCard/app-android.md) | [AF](MealCard/app-ios.md) | [AF](MealCard/web-app.md) |

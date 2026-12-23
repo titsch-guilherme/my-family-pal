@@ -423,7 +423,7 @@
     "TEXTO:session.resumeTitle": "ce03a3a3d8aa9fa8",
     "TEXTO:session.resumeWorkout": "e0b68f5f9553392d",
     "TEXTO:session.setOfTotal": "22fe479999309891",
-    "TEXTO:session.setRemoved": "408799fd788fc829",
+    "TEXTO:session.setRemoved": "2bb348bf406364d4",
     "TEXTO:session.setsDone": "d65c93c651911fd2",
     "TEXTO:session.setsOf": "40146655d70cbf8b",
     "TEXTO:session.sideSkipped": "e29da70269583258",
@@ -615,7 +615,7 @@
     "DADOS": "21671eafd0ce329e",
     "ROTEIRO": "c420dab0c2a9a072",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
-    "TEXTO:session.suggestKeepNewLoadWhy": "022e3cd40c86d443",
+    "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
     "TEXTO:common.network": "9e078fad64284c9e",
     "TEXTO:health.perSide": "d87c6b2f399f1aa5",
     "TEXTO:workouts.aboutDuration": "711527fbaf059f7a",
@@ -702,8 +702,8 @@
     "TEXTO:workouts.workoutPlanModel": "3f691d032b8e2781",
     "TEXTO:workouts.workoutPlanView": "a5fd5ad497be4c8e",
     "TEXTO:workouts.workoutWord": "6bd4f215aea50031",
-    "TEXTO:workouts.placeRefused": "b5e27828969c7838",
-    "TEXTO:workouts.workoutPlanByStructure": "bcda92b2db867fa1"
+    "TEXTO:workouts.workoutPlanByStructure": "bcda92b2db867fa1",
+    "TEXTO:workouts.placeRefused": "b5e27828969c7838"
   },
   "mudancas": [
     {
@@ -2129,31 +2129,49 @@
       "para": "6bd4f215aea50031"
     },
     {
-      "item": "TEXTO:workouts.placeRefused",
+      "item": "TEXTO:session.suggestKeepNewLoadWhy",
       "classe": "mecanica",
-      "ref": "DIV-538",
-      "em": "2026-12-23T20:18:43",
-      "sha": "7fa8c5bdf",
-      "de": "",
-      "para": "b5e27828969c7838"
+      "ref": "DIV-340",
+      "em": "2026-12-20T02:48:05",
+      "sha": "4b0b3ffa8",
+      "de": "022e3cd40c86d443",
+      "para": "0e46e9a0ad3c11ec"
+    },
+    {
+      "item": "TEXTO:session.setRemoved",
+      "classe": "mecanica",
+      "ref": "DIV-341",
+      "em": "2026-12-20T02:48:05",
+      "sha": "4b0b3ffa8",
+      "de": "408799fd788fc829",
+      "para": "2bb348bf406364d4"
     },
     {
       "item": "TEXTO:workouts.planByStructure",
       "classe": "mecanica",
-      "ref": "DIV-538",
-      "em": "2026-12-23T20:18:43",
-      "sha": "7fa8c5bdf",
+      "ref": "DIV-536",
+      "em": "2026-12-23T15:38:21",
+      "sha": "ce7c1bb6e",
       "de": "a080b87ca7555aa0",
       "para": "ce11423df423f45e"
     },
     {
       "item": "TEXTO:workouts.workoutPlanByStructure",
       "classe": "mecanica",
-      "ref": "DIV-538",
-      "em": "2026-12-23T20:18:43",
-      "sha": "7fa8c5bdf",
+      "ref": "DIV-536",
+      "em": "2026-12-23T15:38:22",
+      "sha": "ce7c1bb6e",
       "de": "",
       "para": "bcda92b2db867fa1"
+    },
+    {
+      "item": "TEXTO:workouts.placeRefused",
+      "classe": "mecanica",
+      "ref": "DIV-538",
+      "em": "2026-12-23T21:28:50",
+      "sha": "ca2268df4",
+      "de": "",
+      "para": "b5e27828969c7838"
     }
   ]
 }

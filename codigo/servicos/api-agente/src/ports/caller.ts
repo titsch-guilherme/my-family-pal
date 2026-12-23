@@ -6,6 +6,8 @@ export interface Caller {
    * serialized object (log, prompt, table).
    */
   readonly downstreamToken: () => string;
+  /** IANA time zone of the device (`X-Time-Zone`, DEC-120): what "today" means for the person. */
+  readonly timeZone: string;
   readonly correlationId: string;
   readonly traceparent: string;
 }
