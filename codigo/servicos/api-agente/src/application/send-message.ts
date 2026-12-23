@@ -2,6 +2,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { previewOf, retentionCutoff, titleOf, type Message, type MessagePart } from '../domain/conversation.ts';
 import { costOf, monthOf, type ModelPrices, type TurnLimits } from '../domain/limits.ts';
+import { CONFIRMATION_MS, confirmationCard, currentCards, type PendingAction } from '../domain/pending-action.ts';
 import { requestText, type MessageRequest } from '../domain/message-request.ts';
 import { NOTICES, refusalNotice, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
@@ -64,6 +65,9 @@ const replay =
       const text = part.type === 'text' ? String(part.text) : '';
       for (let i = 0; i < text.length; i += 2_000) emit({ type: 'text.delta', messageId, partIndex, delta: text.slice(i, i + 2_000) });
     });
+    message.parts.forEach((part, partIndex) => {
+      if (part.type !== 'text' && part.type !== 'notice') emit({ type: 'part.added', messageId, partIndex, part });
+    });
     if (message.state === 'failed') emit({ type: 'message.failed', messageId, notice: message.parts.find(isNotice) ?? NOTICES.failed });
     // Still being written: the stream ends without a final event, and the app reads the conversation (ADR-0056 §5).
     else if (message.state !== 'streaming') emit({ type: 'message.completed', messageId, state: message.state === 'interrupted' ? 'interrupted' : 'complete' });
@@ -99,6 +103,19 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     return { stopped: stop.signal, end: () => done.abort() };
   };
 
+  /** The action waiting for the touch, and its card as the last part of the answer. */
+  const pendingFrom = ({ member, conversationId, message }: Started, { outcome }: TurnResult): { action: PendingAction; card: MessagePart } | undefined => {
+    if (outcome.state !== 'complete' || !outcome.draft) return undefined;
+    const { tool, command, summary } = outcome.draft;
+    const now = clock.now().getTime();
+    const pendingActionId = newId(now);
+    const expiresAt = new Date(now + CONFIRMATION_MS).toISOString();
+    return {
+      action: { pendingActionId, conversationId, messageId: message.messageId, familyId: member.familyId, tool, command, expiresAt, state: 'pending' },
+      card: confirmationCard(pendingActionId, summary, member.displayName, expiresAt),
+    };
+  };
+
   interface Started {
     readonly caller: Caller;
     readonly member: MemberContext;
@@ -109,8 +126,9 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
   }
 
   const answer =
-    ({ caller, member, request, assistant, conversationId, message }: Started): Answer =>
+    (started: Started): Answer =>
     async (emit, log) => {
+      const { caller, member, request, assistant, conversationId, message } = started;
       const { messageId } = message;
       const { userId } = caller;
       const startedAt = clock.now();
@@ -120,7 +138,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       try {
         // The person's message and the answer being written are already there.
         const found = await conversations.find(userId, conversationId, HISTORY_FOR_MODEL + 1);
-        const history = (found?.messages ?? []).filter((each) => each.messageId !== messageId);
+        const history = (found ? currentCards(found, startedAt) : []).filter((each) => each.messageId !== messageId);
         result = await runTurn(
           { model: assistant.model, limits, emit, log },
           {
@@ -133,11 +151,15 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             stopped: watcher.stopped,
           },
         );
-        const finished = messageFrom(message, result);
+        const pending = pendingFrom(started, result);
+        const answered = messageFrom(message, result);
+        const finished = pending ? { ...answered, parts: [...answered.parts, pending.card] } : answered;
         const cost = costOf(result.usage, assistant.prices);
         if (cost > 0) await usage.addFamilyCost(member.familyId, monthOf(startedAt), cost).catch(log.error);
         const preview = previewOf(finished);
-        await conversations.finishTurn(userId, conversationId, finished, { updatedAt: clock.now().toISOString(), ...(preview ? { preview } : {}) });
+        await conversations.finishTurn(userId, conversationId, finished, { updatedAt: clock.now().toISOString(), ...(preview ? { preview } : {}), ...(pending ? { pendingAction: pending.action } : {}) });
+        // Only now: a card the person sees is one they can touch.
+        if (pending) emit({ type: 'part.added', messageId, partIndex: finished.parts.length - 1, part: pending.card });
       } catch (error) {
         log.error(error);
         emit({ type: 'message.failed', messageId, notice: NOTICES.failed });
@@ -205,8 +227,8 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
       case 'duplicate': {
         const found = await conversations.find(caller.userId, started.conversationId);
         const existing = found?.messages.find((each) => each.messageId === started.messageId);
-        if (!existing) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
-        return replay(started.conversationId, existing);
+        if (!found || !existing) throw new NotFoundError('Conversation not found.', 'conversation-not-found');
+        return replay(started.conversationId, currentCards({ ...found, messages: [existing] }, now)[0] ?? existing);
       }
     }
   };

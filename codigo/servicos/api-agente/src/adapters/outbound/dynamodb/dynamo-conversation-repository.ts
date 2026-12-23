@@ -1,7 +1,8 @@
 import { BatchWriteCommand, GetCommand, QueryCommand, TransactWriteCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import { ValidationError } from '@mfp/service-kit/errors';
 import type { Conversation, ConversationSummary, Message } from '../../../domain/conversation.ts';
-import type { ConversationPage, ConversationRepository, NewTurn, TurnStart } from '../../../ports/conversation-repository.ts';
+import type { PendingAction } from '../../../domain/pending-action.ts';
+import type { ConversationPage, ConversationRepository, NewTurn, TurnHead, TurnStart } from '../../../ports/conversation-repository.ts';
 import type { DocumentClientLike } from './document-client.ts';
 
 /** Local index `PK` + `updatedAt`: strongly consistent, so a deleted conversation is gone from the next list. */
@@ -17,9 +18,13 @@ export const messagesKey = (userId: string, conversationId: string) => `USER#${u
 
 const messageKey = (messageId: string) => `MSG#${messageId}`;
 const sentKey = (clientMessageId: string) => `SENT#${clientMessageId}`;
+const actionKey = (pendingActionId: string) => `ACTION#${pendingActionId}`;
 
 /** An app only sends the same message again shortly after the first attempt. */
 const SENT_TTL_SECONDS = 24 * 60 * 60;
+
+/** A touch only matters for minutes; the card in the message keeps what was decided. */
+const ACTION_TTL_SECONDS = 24 * 60 * 60;
 
 interface Key {
   readonly PK: string;
@@ -78,8 +83,10 @@ const isConditionFailed = (error: unknown): boolean =>
 /**
  * Table `mfp-<env>-agente` (own table of the agent, CMK and TTL):
  * - conversation: `PK=USER#<userId>`, `SK=CONV#<conversationId>`, `updatedAt` (index `byUpdatedAt`);
- *   While an answer is being written it also has `activeMessageId`, `activeUntil` and, after "Parar", `stopMessageId`;
+ *   `pendingActionId` while it waits for a touch;
+ *   while an answer is being written it also has `activeMessageId`, `activeUntil` and, after "Parar", `stopMessageId`;
  * - message sent: `PK=USER#<userId>`, `SK=SENT#<clientMessageId>` (`ttl`), so that sending it again is not a new request;
+ * - action waiting for a touch, or decided: `PK=USER#<userId>`, `SK=ACTION#<pendingActionId>` (`ttl`);
  * - message: `PK=USER#<userId>#CONV#<conversationId>`, `SK=MSG#<messageId>` (ULID: time order).
  */
 export class DynamoConversationRepository implements ConversationRepository {
@@ -123,12 +130,14 @@ export class DynamoConversationRepository implements ConversationRepository {
           Key: { PK: userKey(userId), SK: conversationKey(conversationId) },
           ConsistentRead: true,
         }),
-      ) as Promise<{ Item?: ConversationSummary }>,
+      ) as Promise<{ Item?: ConversationSummary & { pendingActionId?: string } }>,
       lastMessages === undefined
         ? this.#queryAll<Message>(messagesKey(userId, conversationId), 'MSG#')
         : this.#queryNewest<Message>(messagesKey(userId, conversationId), 'MSG#', lastMessages),
     ]);
-    return head.Item ? { ...summaryOf(head.Item), messages: messages.map(messageOf) } : undefined;
+    if (!head.Item) return undefined;
+    const { pendingActionId } = head.Item;
+    return { ...summaryOf(head.Item), ...(pendingActionId ? { pendingActionId } : {}), messages: messages.map(messageOf) };
   }
 
   /**
@@ -157,7 +166,7 @@ export class DynamoConversationRepository implements ConversationRepository {
             Update: {
               TableName: this.#tableName,
               Key: head,
-              UpdateExpression: 'SET updatedAt = :now, activeMessageId = :id, activeUntil = :until REMOVE stopMessageId',
+              UpdateExpression: 'SET updatedAt = :now, activeMessageId = :id, activeUntil = :until REMOVE stopMessageId, pendingActionId',
               ConditionExpression: 'attribute_exists(PK) AND updatedAt > :after AND (attribute_not_exists(activeUntil) OR activeUntil <= :now)',
               ExpressionAttributeValues: { ':now': now, ':id': answer.messageId, ':until': busyUntil, ':after': turn.retainedAfter },
             },
@@ -195,7 +204,7 @@ export class DynamoConversationRepository implements ConversationRepository {
     return { state: conversation && conversation.updatedAt > turn.retainedAfter ? 'busy' : 'missing' };
   }
 
-  async finishTurn(userId: string, conversationId: string, answer: Message, head: { updatedAt: string; preview?: string }): Promise<void> {
+  async finishTurn(userId: string, conversationId: string, answer: Message, { updatedAt, preview, pendingAction }: TurnHead): Promise<void> {
     try {
       await this.#client.send(
         new TransactWriteCommand({
@@ -204,14 +213,74 @@ export class DynamoConversationRepository implements ConversationRepository {
               Update: {
                 TableName: this.#tableName,
                 Key: { PK: userKey(userId), SK: conversationKey(conversationId) },
-                UpdateExpression: `SET updatedAt = :now${head.preview ? ', preview = :preview' : ''} REMOVE activeMessageId, activeUntil, stopMessageId`,
+                UpdateExpression: `SET updatedAt = :now${preview ? ', preview = :preview' : ''}${pendingAction ? ', pendingActionId = :action' : ''} REMOVE activeMessageId, activeUntil, stopMessageId`,
                 ConditionExpression: 'activeMessageId = :id',
-                ExpressionAttributeValues: { ':now': head.updatedAt, ':id': answer.messageId, ...(head.preview ? { ':preview': head.preview } : {}) },
+                ExpressionAttributeValues: {
+                  ':now': updatedAt,
+                  ':id': answer.messageId,
+                  ...(preview ? { ':preview': preview } : {}),
+                  ...(pendingAction ? { ':action': pendingAction.pendingActionId } : {}),
+                },
               },
             },
             { Put: { TableName: this.#tableName, Item: this.#messageItem(userId, conversationId, answer) } },
+            ...(pendingAction ? [{ Put: { TableName: this.#tableName, Item: this.#actionItem(userId, pendingAction) } }] : []),
           ],
         }),
+      );
+    } catch (error) {
+      if (!isConditionFailed(error)) throw error;
+    }
+  }
+
+  async findAction(userId: string, pendingActionId: string): Promise<PendingAction | undefined> {
+    const item = await this.#get<PendingAction & Key & { ttl: number }>({ PK: userKey(userId), SK: actionKey(pendingActionId) });
+    if (!item) return undefined;
+    const { PK: _pk, SK: _sk, ttl: _ttl, ...action } = item;
+    return action;
+  }
+
+  async decideAction(userId: string, action: PendingAction, answer: Message): Promise<boolean> {
+    try {
+      await this.#client.send(
+        new TransactWriteCommand({
+          TransactItems: [
+            {
+              Update: {
+                TableName: this.#tableName,
+                Key: { PK: userKey(userId), SK: conversationKey(action.conversationId) },
+                UpdateExpression: 'REMOVE pendingActionId',
+                ConditionExpression: 'pendingActionId = :action',
+                ExpressionAttributeValues: { ':action': action.pendingActionId },
+              },
+            },
+            { Put: { TableName: this.#tableName, Item: this.#actionItem(userId, action) } },
+            { Put: { TableName: this.#tableName, Item: this.#messageItem(userId, action.conversationId, answer) } },
+          ],
+        }),
+      );
+      return true;
+    } catch (error) {
+      if (isConditionFailed(error)) return false;
+      throw error;
+    }
+  }
+
+  async finishAction(userId: string, action: PendingAction, answer: Message): Promise<void> {
+    const message = this.#messageItem(userId, action.conversationId, answer);
+    const outcome = {
+      Put: {
+        TableName: this.#tableName,
+        Item: this.#actionItem(userId, action),
+        ConditionExpression: '#state = :confirmed',
+        ExpressionAttributeNames: { '#state': 'state' },
+        ExpressionAttributeValues: { ':confirmed': 'confirmed' },
+      },
+    };
+    try {
+      // A conversation deleted meanwhile must not get its message back.
+      await this.#client.send(
+        new TransactWriteCommand({ TransactItems: [outcome, { Put: { TableName: this.#tableName, Item: message, ConditionExpression: 'attribute_exists(PK)' } }] }),
       );
     } catch (error) {
       if (!isConditionFailed(error)) throw error;
@@ -237,6 +306,11 @@ export class DynamoConversationRepository implements ConversationRepository {
   async stopRequested(userId: string, conversationId: string, messageId: string): Promise<boolean> {
     const head = await this.#get<{ stopMessageId?: string }>({ PK: userKey(userId), SK: conversationKey(conversationId) });
     return !head || head.stopMessageId === messageId;
+  }
+
+  #actionItem(userId: string, action: PendingAction) {
+    const ttl = Math.floor(Date.parse(action.expiresAt) / 1000) + ACTION_TTL_SECONDS;
+    return { PK: userKey(userId), SK: actionKey(action.pendingActionId), ...action, ttl };
   }
 
   #messageItem(userId: string, conversationId: string, message: Message) {

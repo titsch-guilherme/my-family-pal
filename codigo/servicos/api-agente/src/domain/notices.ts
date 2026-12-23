@@ -7,6 +7,7 @@ export type NoticePart = MessagePart & { readonly type: 'notice'; readonly kind:
 export const NOTICES = {
   failed: { type: 'notice', kind: 'error', messageKey: 'assistant.error.failed', retry: true },
   attempts: { type: 'notice', kind: 'attempts', messageKey: 'assistant.attempts.title', retry: true },
+  permission: { type: 'notice', kind: 'error', messageKey: 'assistant.error.permission' },
   unavailable: { type: 'notice', kind: 'unavailable', messageKey: 'assistant.unavailable.title', retry: true },
   rate: { type: 'notice', kind: 'limit', messageKey: 'assistant.error.rate' },
 } as const satisfies Record<string, NoticePart>;

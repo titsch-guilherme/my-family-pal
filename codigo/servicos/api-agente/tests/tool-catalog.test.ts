@@ -14,10 +14,10 @@ describe('tools (ADR-0052 §3)', () => {
     expect(readFileSync(OUTPUT, 'utf8')).toBe(generate());
   });
 
-  it('only look things up, and the invite link is not one of them (RN-IA-CONVERSA-011)', () => {
+  it('only look things up or have a confirmation card, and the invite link is not one of them (RN-IA-CONVERSA-011)', () => {
     const { offeredTo } = createToolCatalog(new ServiceClient('https://api.example.com'));
     const names = offeredTo('admin').map(({ name }) => name);
-    expect(names.every((name) => /^(get|list|search|lookup|calculate)_/.test(name))).toBe(true);
+    expect(names.filter((name) => !/^(get|list|search|lookup|calculate)_/.test(name))).toEqual(['cancel_invite', 'remove_member']);
     expect(names).not.toContain('get_invite_share_link');
     expect(offeredTo('dependent').length).toBeLessThan(names.length);
     expect(offeredTo('member')).toHaveLength(names.length);

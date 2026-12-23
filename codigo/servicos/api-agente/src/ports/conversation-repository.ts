@@ -1,4 +1,5 @@
 import type { Conversation, ConversationSummary, Message } from '../domain/conversation.ts';
+import type { PendingAction } from '../domain/pending-action.ts';
 
 export interface ConversationPage {
   readonly items: readonly ConversationSummary[];
@@ -24,6 +25,13 @@ export type TurnStart =
   /** This `clientMessageId` was already received: where its answer is. */
   | { readonly state: 'duplicate'; readonly conversationId: string; readonly messageId: string };
 
+export interface TurnHead {
+  readonly updatedAt: string;
+  readonly preview?: string;
+  /** What the conversation waits for from now on; its card is in the answer. */
+  readonly pendingAction?: PendingAction;
+}
+
 /**
  * Conversations of one person. Every operation takes the owner, so nobody reaches someone else's history
  * (RN-IA-CONVERSA-010).
@@ -39,7 +47,15 @@ export interface ConversationRepository {
   /** All or nothing: takes the conversation (one request at a time, RN-IA-CONVERSA-013) and writes both messages. */
   startTurn(userId: string, turn: NewTurn): Promise<TurnStart>;
   /** Writes the answer and frees the conversation; does nothing when it was deleted meanwhile. */
-  finishTurn(userId: string, conversationId: string, answer: Message, head: { readonly updatedAt: string; readonly preview?: string }): Promise<void>;
+  finishTurn(userId: string, conversationId: string, answer: Message, head: TurnHead): Promise<void>;
+  findAction(userId: string, pendingActionId: string): Promise<PendingAction | undefined>;
+  /**
+   * The touch of the person, all or nothing: writes `action` and `answer` as decided and clears the wait. `false` when the
+   * conversation no longer waits for this action: decided before, replaced by another request, or deleted.
+   */
+  decideAction(userId: string, action: PendingAction, answer: Message): Promise<boolean>;
+  /** Outcome of a confirmed action. Does nothing when it already has one. */
+  finishAction(userId: string, action: PendingAction, answer: Message): Promise<void>;
   /** Does nothing when that answer is not being written. */
   requestStop(userId: string, conversationId: string, messageId: string): Promise<void>;
   /** Also `true` when the conversation was deleted. */

@@ -1,4 +1,4 @@
-import type { Message } from './conversation.ts';
+import type { Message, MessagePart } from './conversation.ts';
 
 /** Messages of the conversation sent to the model (RNF-AGENTE-CUSTOS-002). */
 export const HISTORY_FOR_MODEL = 20;
@@ -8,14 +8,16 @@ export interface TranscriptEntry {
   readonly text: string;
 }
 
+/** What became of a proposed action, so that "yes, do it" is not taken for a touch. The names in it are data. */
+const cardText = ({ titleKey, titleParams, state }: MessagePart): string => `[card ${JSON.stringify({ action: titleKey, ...(titleParams as object), state })}]`;
+
 const textOf = (message: Message): string =>
   message.parts
-    .filter((part) => part.type === 'text')
-    .map((part) => String(part.text))
+    .flatMap((part) => (part.type === 'text' ? [String(part.text)] : part.type === 'confirmation' ? [cardText(part)] : []))
     .join('\n')
     .trim();
 
-/** Only text, starting with the person and with the roles taking turns: an answer that failed leaves two in a row. */
+/** Only text and what became of the cards, starting with the person and with the roles taking turns: an answer that failed leaves two in a row. */
 export const transcriptOf = (messages: readonly Message[]): TranscriptEntry[] => {
   const entries: TranscriptEntry[] = [];
   for (const message of messages.slice(-HISTORY_FOR_MODEL)) {

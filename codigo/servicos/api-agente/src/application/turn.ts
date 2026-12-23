@@ -1,5 +1,6 @@
 import { AnswerText } from '../domain/answer-text.ts';
 import type { MessagePart } from '../domain/conversation.ts';
+import type { ActionDraft } from '../domain/pending-action.ts';
 import type { TurnLimit, TurnLimits } from '../domain/limits.ts';
 import { NOTICES, type NoticePart } from '../domain/notices.ts';
 import type { Emit } from '../domain/stream-event.ts';
@@ -34,7 +35,7 @@ export interface TurnDeps {
 }
 
 export interface TurnResult {
-  readonly outcome: { readonly state: 'complete' } | { readonly state: 'interrupted' } | { readonly state: 'failed'; readonly notice: NoticePart };
+  readonly outcome: { readonly state: 'complete'; readonly draft?: ActionDraft } | { readonly state: 'interrupted' } | { readonly state: 'failed'; readonly notice: NoticePart };
   readonly parts: readonly MessagePart[];
   readonly usage: TokenUsage;
   readonly modelCalls: number;
@@ -59,7 +60,7 @@ const canonical = (value: unknown): string =>
     inner && typeof inner === 'object' && !Array.isArray(inner) ? Object.fromEntries(Object.entries(inner).toSorted(([a], [b]) => (a < b ? -1 : 1))) : inner,
   ) ?? '';
 
-const PROBLEMS: Readonly<Record<Exclude<ToolOutcome['state'], 'ok' | 'failed'>, string>> = {
+const PROBLEMS: Readonly<Record<Exclude<ToolOutcome['state'], 'ok' | 'failed' | 'to_confirm'>, string>> = {
   denied: 'The person has no permission for this. Tell them; do not try another way.',
   rejected: 'The service refused these values. Explain, or ask for what is missing.',
   not_found: 'Not found. Tell the person, or ask which one they mean.',
@@ -71,6 +72,8 @@ const answerOf = (callId: string, outcome: ToolOutcome): ToolAnswer => {
     const content = data.length > MAX_RESULT_CHARS ? JSON.stringify({ truncated: true, data: data.slice(0, MAX_RESULT_CHARS) }) : `{"data":${data}}`;
     return { callId, failed: false, content };
   }
+  // Only when the round proposed more than one: a single one ends the request, for the person to decide.
+  if (outcome.state === 'to_confirm') return { callId, failed: true, content: JSON.stringify({ error: 'not_executed', message: 'One change at a time. Propose only the first one.' }) };
   const problem = outcome.state === 'failed' ? 'The service did not answer.' : PROBLEMS[outcome.state];
   return { callId, failed: true, content: JSON.stringify({ error: outcome.state, message: problem }) };
 };
@@ -92,7 +95,7 @@ class ToolGate {
   }
 
   /** Answers to one round of calls, in order, or the limit that ends the request. Queries of a round run together. */
-  async run(calls: readonly ToolCall[]): Promise<{ readonly answers: readonly ToolAnswer[]; readonly unavailable: boolean } | { readonly cut: TurnLimit }> {
+  async run(calls: readonly ToolCall[]): Promise<{ readonly answers: readonly ToolAnswer[]; readonly unavailable: boolean; readonly drafts: readonly ActionDraft[] } | { readonly cut: TurnLimit }> {
     const pending: Array<Promise<ToolOutcome> | string> = [];
     let invalid = false;
     // The whole round is decided before anything goes out: a round that ends the request calls no service.
@@ -127,6 +130,7 @@ class ToolGate {
 
     const outcomes = await Promise.all(pending);
     return {
+      drafts: outcomes.flatMap((outcome) => (typeof outcome !== 'string' && outcome.state === 'to_confirm' ? [outcome.draft] : [])),
       unavailable: outcomes.some((outcome) => typeof outcome !== 'string' && outcome.state === 'failed'),
       answers: outcomes.map((outcome, index) => {
         const callId = (calls[index] as ToolCall).id;
@@ -138,7 +142,7 @@ class ToolGate {
   async #execute(tool: AssistantTool, args: Readonly<Record<string, unknown>>): Promise<ToolOutcome> {
     const startedAt = Date.now();
     const outcome = await tool.run(this.#context, args);
-    if (outcome.state !== 'ok') this.#closed.add(tool.name);
+    if (outcome.state !== 'ok' && outcome.state !== 'to_confirm') this.#closed.add(tool.name);
     this.#log.record('tool.finished', { tool: tool.name, outcome: outcome.state, duration_ms: Date.now() - startedAt });
     return outcome;
   }
@@ -216,14 +220,16 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
     }
   };
 
-  const lookUp = async (calls: readonly ToolCall[]): Promise<void> => {
+  /** The action to confirm, when the round proposed exactly one. */
+  const useTools = async (calls: readonly ToolCall[]): Promise<ActionDraft | undefined> => {
     if (toolCalls + calls.length > limits.toolCalls) throw cut('toolCalls');
     if (modelCalls >= limits.modelCalls) throw cut('modelCalls');
     if (usage.input + usage.cacheWrite >= limits.inputTokens) throw cut('inputTokens');
     toolCalls += calls.length;
     emit({ type: 'tool.started', messageId, statusKey: 'assistant.status.reading' });
     const round = await gate.run(calls);
-    const wrong = 'cut' in round || round.answers.some((answer) => answer.failed);
+    const draft = 'drafts' in round && round.drafts.length === 1 ? round.drafts[0] : undefined;
+    const wrong = 'cut' in round || (!draft && round.answers.some((answer) => answer.failed));
     emit({ type: 'tool.finished', messageId, state: wrong ? 'failed' : 'done' });
     if ('cut' in round) throw cut(round.cut);
     checkSignals();
@@ -231,7 +237,8 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       log.record('turn.failed', { reason: 'service_unavailable' });
       throw failed(NOTICES.failed);
     }
-    messages.push({ role: 'tools', answers: round.answers });
+    if (!draft) messages.push({ role: 'tools', answers: round.answers });
+    return draft;
   };
 
   const converse = async (): Promise<TurnResult['outcome']> => {
@@ -241,7 +248,9 @@ export const runTurn = async (deps: TurnDeps, input: TurnInput): Promise<TurnRes
       const calls = answer.blocks.filter((block) => block.type === 'tool_call');
       if (answer.stop === 'tools' && calls.length > 0) {
         messages.push({ role: 'assistant', blocks: answer.blocks });
-        await lookUp(calls);
+        const draft = await useTools(calls);
+        // The card says it all: asking the model for more would only cost.
+        if (draft) return { state: 'complete', draft };
       } else if (answer.stop === 'end' && !text.isEmpty) {
         return { state: 'complete' };
       } else if (answer.stop === 'max_tokens') {
