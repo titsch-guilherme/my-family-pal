@@ -214,4 +214,32 @@ import Testing
         let set = try #require(m.session?.exercises[i].sets[0])
         #expect(set.done && set.value == LoggedSet(loadKg: 16, reps: 12) && set.record)
     }
+
+    @Test("[RF-SAU-EXECUCAO-002] C01 Valores sugeridos quando o histórico chega depois da tela")
+    @MainActor func lateHistory() async throws {
+        let (_, m, i) = try await screen()
+        // Sem alvo de carga e com o histórico ainda por ler, o campo abre em branco.
+        var s = try #require(m.session)
+        s.exercises[i].historyRead = false
+        for k in s.exercises[i].sets.indices { s.exercises[i].sets[k].value.loadKg = nil }
+        m.flow.session = s
+        m.syncFields()
+        #expect(m.loadText == "" && !m.typed)
+        // Repetições já digitadas ficam; a carga da última vez aparece no campo.
+        m.repsText = "10"
+        SessionRules.withHistory(&s, exerciseId: s.exercises[i].exercise.id, [RfSauExecucao012Tests.session(1, 20, [12, 12, 12])])
+        m.flow.session = s
+        m.syncFields()
+        #expect(m.loadText == "20" && m.repsText == "10")
+        #expect(m.logTyped())
+        #expect(m.session?.exercises[i].sets[0].value == LoggedSet(loadKg: 20, reps: 10))
+    }
+
+    @Test("[RF-SAU-EXECUCAO-002] C03 Valores que o serviço não aceita não são registrados", arguments: [("14", "0"), ("14", "201"), ("1000", "12")])
+    @MainActor func outOfRange(_ load: String, _ reps: String) async throws {
+        let (_, m, i) = try await screen()
+        m.loadText = load; m.repsText = reps
+        #expect(!m.logTyped())
+        #expect(m.session?.exercises[i].sets[0].done == false)
+    }
 }

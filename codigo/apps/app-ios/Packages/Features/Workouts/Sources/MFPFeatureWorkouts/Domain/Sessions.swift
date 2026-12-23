@@ -79,7 +79,9 @@ public struct WorkoutSession: Sendable, Equatable, Identifiable, Codable {
     /// session of a dependent still has to say whose it is (RN-SAU-EXECUCAO-010, RN-SAU-EXECUCAO-011).
     public struct Member: Sendable, Equatable, Codable {
         public let name: String
-        public init(name: String) { self.name = name }
+        /// A dependent gets no load suggestion (RN-SAU-EXECUCAO-015); `nil` in a session started by an older build.
+        public let dependent: Bool?
+        public init(name: String, dependent: Bool? = nil) { self.name = name; self.dependent = dependent }
     }
 
     public let id: String

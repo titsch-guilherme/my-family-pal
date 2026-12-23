@@ -91,4 +91,21 @@ import Testing
         // Depois da primeira série, a indicação não volta.
         #expect(m.logTyped() && m.loadSuggestion == nil)
     }
+
+    @Test("[RF-SAU-EXECUCAO-012] C01 Sem indicação para dependente")
+    @MainActor func noneForDependent() async throws {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.t)
+        var s = try await w.start("w-theo-a", member: World.t)
+        // Três sessões com todas as séries no alvo: para um adulto, a indicação seria aumentar.
+        s.exercises[0].history = [1, 3, 5].map { RfSauExecucao012Tests.session($0, 8, [12, 12, 12]) }
+        s.exercises[0].historyRead = true
+        #expect(LoadSuggestion.of(s.exercises[0])?.change == .raise)
+        f.session = s
+        let m = SessionModel(useCases: w.uc, flow: f)
+        // Antes de ler a família vale o que ficou com a sessão; depois, a família.
+        #expect(m.loadSuggestion == nil)
+        await m.loadMembers()
+        #expect(m.loadSuggestion == nil)
+    }
 }

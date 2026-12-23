@@ -736,16 +736,18 @@ public final class SessionModel {
     /// A pessoa mudou algum campo desde que a série ficou atual.
     public var typed: Bool { (loadText, repsText) != shown }
 
-    /// Os campos acompanham a série atual; chamado a cada mudança da sessão.
+    /// Os campos acompanham a série atual; chamado a cada mudança da sessão. Na mesma série, o campo em que ninguém
+    /// digitou segue o valor dela (o histórico chega depois da tela, RN-SAU-EXECUCAO-003); o digitado fica.
     public func syncFields() {
         guard let e = session?.current, let i = e.currentSetIndex else { fieldsOf = nil; return }
-        let key = "\(e.id)#\(i)"
-        guard key != fieldsOf else { return }
-        fieldsOf = key
+        // Trocar o exercício mantém o id dele na sessão, então a chave leva também o exercício da biblioteca.
+        let key = "\(e.id)#\(e.exercise.id)#\(i)"
         let v = e.sets[i].value
-        loadText = v.loadKg.map(Fmt.load) ?? ""
-        repsText = v.reps.map(String.init) ?? ""
-        shown = (loadText, repsText)
+        let load = v.loadKg.map(Fmt.loadField) ?? "", reps = v.reps.map(String.init) ?? ""
+        let same = key == fieldsOf
+        fieldsOf = key
+        if !same || loadText == shown.0 { loadText = load; shown.0 = load }
+        if !same || repsText == shown.1 { repsText = reps; shown.1 = reps }
     }
 
     /// A carga digitada, com vírgula ou ponto e até duas casas (o valor digitado é o guardado, RN-SAU-EXECUCAO-004).
@@ -755,17 +757,26 @@ public final class SessionModel {
         return (v * 100).rounded() / 100
     }
 
-    /// Os valores dos campos da série atual; nil com um campo vazio ou que não é número.
+    /// O que o serviço aceita numa série (FinishWorkoutSession): fora disso, o treino inteiro seria recusado ao salvar.
+    private static let repsAccepted = 1...200
+    private static let loadAccepted = 0.0...999.0
+
+    /// Os valores dos campos da série atual; nil com um campo vazio, que não é número ou que o serviço não aceita.
     public var typedValue: LoggedSet? {
         guard let e = session?.current, let i = e.currentSetIndex else { return nil }
         var v = e.sets[i].value
         if e.exercise.logType.hasDuration { return v }
         if e.exercise.logType.hasLoad {
-            guard let typed = Self.load(loadText) else { return nil }
-            // Digitada na unidade de quem usa o app, guardada em kg (RF-SAU-EXECUCAO-013 C02).
-            v.loadKg = Fmt.storedLoad(typed)
+            // Sem digitar, fica a carga guardada: em lb, reler o texto mudaria 14 kg para 14,02 e daria um recorde falso.
+            if v.loadKg == nil || loadText != shown.0 {
+                guard let typed = Self.load(loadText) else { return nil }
+                // Digitada na unidade de quem usa o app, guardada em kg (RF-SAU-EXECUCAO-013 C02).
+                let kg = Fmt.storedLoad(typed)
+                guard Self.loadAccepted.contains(kg) else { return nil }
+                v.loadKg = kg
+            }
         }
-        guard let reps = Int(repsText.trimmingCharacters(in: .whitespaces)), reps >= 0 else { return nil }
+        guard let reps = Int(repsText.trimmingCharacters(in: .whitespaces)), Self.repsAccepted.contains(reps) else { return nil }
         v.reps = reps
         return v
     }
@@ -775,8 +786,14 @@ public final class SessionModel {
     /// A sugestão do exercício atual, antes da primeira série dele. Aparece quando "Usar" muda alguma carga, ou para
     /// manter; nunca muda a carga sozinha (C05).
     public var loadSuggestion: LoadSuggestion? {
-        guard let e = session?.current, !e.skipped, e.doneCount == 0, let g = LoadSuggestion.of(e, inPounds: Fmt.inPounds) else { return nil }
+        guard !forDependent, let e = session?.current, !e.skipped, e.doneCount == 0, let g = LoadSuggestion.of(e, inPounds: Fmt.inPounds) else { return nil }
         return Self.usable(g, e) || g.change == .keep ? g : nil
+    }
+
+    /// Para dependente não há indicação (RN-SAU-EXECUCAO-015); sem a família lida, vale o que ficou com a sessão.
+    private var forDependent: Bool {
+        guard let s = session else { return false }
+        return members.first { $0.id == s.memberId }?.isDependent ?? s.member?.dependent ?? false
     }
 
     /// "Usar" só aparece quando alguma série que falta tem outra carga.

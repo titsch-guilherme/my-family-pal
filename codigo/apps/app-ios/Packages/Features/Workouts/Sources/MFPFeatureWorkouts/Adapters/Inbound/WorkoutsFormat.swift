@@ -35,6 +35,12 @@ enum Fmt {
     /// The number of a load in the unit in use, without the unit ("14", "30,9").
     static func load(_ kg: Double) -> String { number(shownLoad(kg)) }
 
+    /// The same number for a field the person edits: without the thousands separator, which would be read back as a
+    /// decimal point ("1,000" lb is not 1).
+    static func loadField(_ kg: Double) -> String {
+        shownLoad(kg).formatted(.number.precision(.fractionLength(0...2)).grouping(.never).locale(locale))
+    }
+
     /// "1:30", "0:58"; com `pad`, "00:58".
     static func clock(_ seconds: Int, pad: Bool = false) -> String {
         let m = max(0, seconds) / 60, s = max(0, seconds) % 60

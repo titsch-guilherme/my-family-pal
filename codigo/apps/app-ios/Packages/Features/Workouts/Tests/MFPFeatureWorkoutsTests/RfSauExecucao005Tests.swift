@@ -209,4 +209,23 @@ import Testing
         let inSession = Set(s.exercises.map(\.exercise.id))
         #expect(!list.isEmpty && list.allSatisfy { !inSession.contains($0.id) })
     }
+
+    @Test("[RF-SAU-EXECUCAO-005] C02 Trocar na hora leva os campos ao exercício novo")
+    @MainActor func swapMovesFields() async throws {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.g)
+        var s = try await w.start("w-pull1")
+        let i = s.index(of: "dumbbell-pullover")
+        SessionRules.go(&s, to: i)
+        f.session = s
+        let m = SessionModel(useCases: w.uc, flow: f)
+        m.syncFields()
+        #expect(m.loadText == "14")
+        // Outro equipamento: a carga alvo fica em branco (RN-SAU-TREINO-014), e os 14 kg do halter não podem ficar no campo.
+        SessionRules.swap(&s, to: ex("seated-cable-row"), history: [])
+        f.session = s
+        m.syncFields()
+        #expect(m.session?.exercises[i].sets[0].value.loadKg == nil && m.loadText == "")
+        #expect(!m.logTyped())
+    }
 }

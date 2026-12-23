@@ -142,4 +142,29 @@ import Testing
             #expect(m.loadText == Fmt.number(Fmt.shownLoad(kg)) && Fmt.loadUnit == "lb")
         }
     }
+
+    @Test("[RF-SAU-EXECUCAO-013] C01 A carga sugerida registrada sem digitar não muda")
+    @MainActor func untouchedLoadStays() async throws {
+        try await inPounds {
+            // 14 kg aparecem como 30,9 lb; reler o texto daria 14,02 kg e um recorde que não houve.
+            let (m, i) = try await RfSauExecucao012ScreenTests().screen(RfSauExecucao012ScreenTests.three)
+            m.repsText = "11"
+            #expect(m.logTyped())
+            let set = try #require(m.session?.exercises[i].sets[0])
+            #expect(set.value == LoggedSet(loadKg: 14, reps: 11) && !set.record)
+        }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-013] C02 Carga de mil libras ou mais nos campos")
+    @MainActor func thousandPounds() async throws {
+        try await inPounds {
+            let (m, i) = try await RfSauExecucao012ScreenTests().screen([])
+            var s = try #require(m.session)
+            // 1.000 lb: com o separador de milhar no campo, a leitura daria 1 lb.
+            SessionRules.applyLoad(&s, exercise: i, kg: 453.59)
+            m.flow.session = s
+            m.syncFields()
+            #expect(m.loadText == "1000" && SessionModel.load(m.loadText) == 1_000)
+        }
+    }
 }
