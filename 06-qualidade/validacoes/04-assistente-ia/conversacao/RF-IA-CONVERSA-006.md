@@ -54,10 +54,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Sugestões para administrador | agente, and, ios, web |  |  |  |  |  |
-| C02 Sugestões para membro | agente, and, ios, web |  |  |  |  |  |
-| C03 Sugestões para dependente com conta | agente, and, ios, web |  |  |  |  |  |
-| C04 Tocar em uma sugestão | agente, and, ios, web |  |  |  |  |  |
+| C01 Sugestões para administrador | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-006.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Sugestões para administrador | and, ios, web |  |  |  |  |  |
+| C02 Sugestões para membro | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-006.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Sugestões para membro | and, ios, web |  |  |  |  |  |
+| C03 Sugestões para dependente com conta | agente | — | N/A — observado em uso por telemetria (ADR-0053), sem caso neste componente | — | — | — |
+| C03 Sugestões para dependente com conta | and, ios, web |  |  |  |  |  |
+| C04 Tocar em uma sugestão | agente | — | N/A — o toque é dos apps; o envio do pedido é do RF-IA-CONVERSA-002 | — | — | — |
+| C04 Tocar em uma sugestão | and, ios, web |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -65,6 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-23 | `7a37778b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#415; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -64,13 +64,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Lista de conversas | agente, and, ios, web |  |  |  |  |  |
-| C02 Histórico privado | agente, and, ios, web |  |  |  |  |  |
-| C03 Retomar uma conversa | agente, and, ios, web |  |  |  |  |  |
-| C04 Nova conversa | agente, and, ios, web |  |  |  |  |  |
-| C05 Apagar uma conversa | agente, and, ios, web |  |  |  |  |  |
-| C06 Apagar todas as conversas | agente, and, ios, web |  |  |  |  |  |
-| C07 Retenção | agente, and, ios, web |  |  |  |  |  |
+| C01 Lista de conversas | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Lista de conversas | and, ios, web |  |  |  |  |  |
+| C02 Histórico privado | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Histórico privado | and, ios, web |  |  |  |  |  |
+| C03 Retomar uma conversa | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Retomar uma conversa | and, ios, web |  |  |  |  |  |
+| C04 Nova conversa | agente | — | N/A — começar uma conversa vazia é estado da tela; o serviço só cria a conversa no primeiro pedido | — | — | — |
+| C04 Nova conversa | and, ios, web |  |  |  |  |  |
+| C05 Apagar uma conversa | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Apagar uma conversa | and, ios, web |  |  |  |  |  |
+| C06 Apagar todas as conversas | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Apagar todas as conversas | and, ios, web |  |  |  |  |  |
+| C07 Retenção | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-009.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Retenção | and, ios, web |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -78,6 +85,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-23 | `7a37778b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#415; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

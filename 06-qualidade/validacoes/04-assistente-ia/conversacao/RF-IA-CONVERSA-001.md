@@ -52,8 +52,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Abrir o assistente | agente, and, ios, web |  |  |  |  |  |
-| C02 Sem sessão ou sem família | agente, and, ios, web |  |  |  |  |  |
+| C01 Abrir o assistente | agente | — | N/A — a tela e a linha "Em nome de" são dos apps; o serviço só entrega os dados | — | — | — |
+| C01 Abrir o assistente | and, ios, web |  |  |  |  |  |
+| C02 Sem sessão ou sem família | agente | unitário | `codigo/servicos/api-agente/tests/tools/rf-ia-conversa-001.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Sem sessão ou sem família | and, ios, web |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -61,6 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-23 | `7a37778b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#415; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
