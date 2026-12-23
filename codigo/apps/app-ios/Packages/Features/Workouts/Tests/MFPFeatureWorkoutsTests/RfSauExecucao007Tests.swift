@@ -103,8 +103,8 @@ extension RfSauExecucao007ScreenTests {
         let m = SessionModel(useCases: w.uc, flow: f)
         #expect(m.mainAction == .logSet)
         let last = try #require(f.session?.exercises.count) - 1
-        m.go(to: last)
-        for _ in 0..<3 { m.logCurrentSet(); m.skipRest() }
+        // O último está em superset com o anterior: a sessão alterna entre os dois, e o teste volta a ele a cada série.
+        for _ in 0..<3 { m.go(to: last); m.logCurrentSet(); m.skipRest() }
         // Feito o último, a sessão vai ao que falta; de volta a ele, o rodapé conclui.
         m.go(to: last)
         #expect(m.mainAction == .finish)
