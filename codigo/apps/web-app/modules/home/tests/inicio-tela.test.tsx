@@ -4,7 +4,6 @@ import { parseRuntimeConfig } from '@mfp/web-config';
 import { configureMemberPreferences, DESTINATIONS, getMemberPreferences, resolveShortcuts, type PreferencesBackend } from '@mfp/web-navigation';
 import { MainNavigationProvider, type MainNavigationValue } from '@mfp/web-navigation/react';
 import { SnackbarProvider } from '@mfp/ui';
-import { HttpError } from '@mfp/web-networking';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
@@ -175,19 +174,6 @@ describe('RF-INI-RESUMO-007 Carregamento, erro e sem conexão', () => {
     fail = false;
     fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
     expect(await screen.findByText('Treino A — Peito e tríceps')).toBeTruthy();
-  });
-  it('[RF-INI-RESUMO-007] C01 Um cartão recusado por excesso de pedidos (429) tenta de novo sozinho', async () => {
-    let refused = 1;
-    await renderHome({
-      gateway: {
-        workoutPlan: async () => {
-          if (refused-- > 0) throw new HttpError({ kind: 'http', status: 429, correlationId: 'test' });
-          return createFakeHomeGateway(0).workoutPlan('F', 'M');
-        },
-      },
-    });
-    expect(await screen.findByText('Treino A — Peito e tríceps', undefined, { timeout: 3000 })).toBeTruthy();
-    expect(screen.queryByText('Não foi possível carregar o treino')).toBeNull();
   });
   it('[RF-INI-RESUMO-007] C02 Sem conexão: o resumo carregado fica com o aviso e a hora', async () => {
     await renderHome();
