@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-23T21:01:45",
+  "atualizado": "2026-12-23T20:58:13",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -881,15 +881,13 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade",
+          "regra": "DEC-054: correção mecânica; textos e dados vêm dos protótipos aprovados do 05",
           "divergencias": [
-            "DIV-532",
-            "DIV-535",
-            "DIV-536"
+            "DIV-513"
           ],
-          "hash": "87efe6714dd024ba",
+          "hash": "55d1ecf8f852a452",
           "hash_anterior": "85ea55f4f8533f07",
-          "feedback": "correção mecânica (DEC-810: os textos novos da r31 do 03 entram no catálogo nos PRs de código de cada capacidade); DIV-532, DIV-535, DIV-536"
+          "feedback": "correção mecânica (DEC-054: correção mecânica; textos e dados vêm dos protótipos aprovados do 05); DIV-513"
         },
         {
           "rodada": "2026-12-22-r11",
@@ -897,14 +895,27 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-565: o iPhone mostra a mesma indicação do Android e do web, com o texto já aprovado",
+          "regra": "DEC-054: correção mecânica; textos e dados vêm dos protótipos aprovados do 05",
           "divergencias": [
-            "DIV-340",
-            "DIV-341"
+            "DIV-513"
           ],
-          "hash": "8b4e2a680ec38296",
-          "hash_anterior": "87efe6714dd024ba",
-          "feedback": "correção mecânica (DEC-565: o iPhone mostra a mesma indicação do Android e do web, com o texto já aprovado); DIV-340, DIV-341"
+          "hash": "ba41e217484b7d29",
+          "hash_anterior": "55d1ecf8f852a452",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; textos e dados vêm dos protótipos aprovados do 05); DIV-513"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica; nenhum texto mudou",
+          "divergencias": [
+            "DIV-513"
+          ],
+          "hash": "1ebc4632f3c3592a",
+          "hash_anterior": "ba41e217484b7d29",
+          "feedback": "correção mecânica (DEC-054: correção mecânica; nenhum texto mudou); DIV-513"
         }
       ],
       "decisao": "aprovado",
@@ -912,7 +923,7 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8b4e2a680ec38296"
+      "hash": "1ebc4632f3c3592a"
     },
     "CT:RF-INI-ATALHO-001": {
       "tipo": "CT",

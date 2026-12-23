@@ -1,0 +1,68 @@
+/** Block of a model answer. `opaque` is content of the provider (reasoning) sent back unchanged, and never shown. */
+export type ModelBlock =
+  | { readonly type: 'text'; readonly text: string }
+  | { readonly type: 'tool_call'; readonly id: string; readonly name: string; readonly input: unknown }
+  | { readonly type: 'opaque'; readonly value: unknown };
+
+export type ToolCall = Extract<ModelBlock, { type: 'tool_call' }>;
+
+/** `content` is data for the model to read, already serialized. */
+export interface ToolAnswer {
+  readonly callId: string;
+  readonly failed: boolean;
+  readonly content: string;
+}
+
+export type ModelMessage =
+  | { readonly role: 'user'; readonly text: string }
+  | { readonly role: 'assistant'; readonly blocks: readonly ModelBlock[] }
+  | { readonly role: 'tools'; readonly answers: readonly ToolAnswer[] };
+
+export interface ToolSpec {
+  readonly name: string;
+  readonly description: string;
+  readonly inputSchema: object;
+}
+
+export interface ModelRequest {
+  /** Same for everyone, so the provider can cache it together with the tools. */
+  readonly instructions: string;
+  /** Who is asking, and when. */
+  readonly context: string;
+  readonly tools: readonly ToolSpec[];
+  readonly messages: readonly ModelMessage[];
+  readonly maxOutputTokens: number;
+}
+
+export interface TokenUsage {
+  readonly input: number;
+  readonly output: number;
+  readonly cacheRead: number;
+  readonly cacheWrite: number;
+}
+
+/** `filtered`: the provider or its content filter stopped the answer. `invalid`: nothing usable came. */
+export type StopReason = 'end' | 'tools' | 'max_tokens' | 'filtered' | 'invalid';
+
+export type ModelEvent =
+  | { readonly type: 'text'; readonly delta: string }
+  | { readonly type: 'end'; readonly stop: StopReason; readonly blocks: readonly ModelBlock[]; readonly usage: TokenUsage };
+
+/** The provider did not answer. `temporary`: worth one more attempt. */
+export class ModelError extends Error {
+  readonly temporary: boolean;
+
+  constructor(temporary: boolean, cause?: unknown) {
+    super('The language model did not answer.', { cause });
+    this.name = 'ModelError';
+    this.temporary = temporary;
+  }
+}
+
+/** The model proposes; the loop in `application/` decides (ADR-0052). One provider per adapter (ADR-0024). */
+export interface LanguageModel {
+  /** Goes to the record of the request (RNF-AGENTE-QUAL-003). */
+  readonly modelId: string;
+  /** Ends with one `end` event, or throws `ModelError`. Aborting `signal` stops the generation. */
+  stream(request: ModelRequest, signal: AbortSignal): AsyncIterable<ModelEvent>;
+}
