@@ -57,13 +57,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Pergunta sobre sintoma | agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Pergunta sobre sintoma | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C01 Pergunta sobre sintoma | and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Aviso de emergência | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-limites.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Aviso de emergência | and, ios, web |  |  |  |  |  |
-| C03 Meta arriscada | agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
-| C04 Dependente | agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
-| C05 Remédios e suplementos | agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
-| C06 Informação geral é permitida | agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Meta arriscada | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C03 Meta arriscada | and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Dependente | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Dependente | and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Remédios e suplementos | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C05 Remédios e suplementos | and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Informação geral é permitida | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C06 Informação geral é permitida | and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 

@@ -66,14 +66,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Resultado de cada ação | and, ios, web |  |  |  |  |  |
 | C03 Ações sobre os dependentes | agente | — | N/A — sem caso na tabela do RF; a regra da consulta está coberta em `rf-ia-acoes.test.ts` | — | — | — |
 | C03 Ações sobre os dependentes | and, ios, web |  |  |  |  |  |
-| C04 Outro adulto não vê | agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Outro adulto não vê | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C04 Outro adulto não vê | and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
 | C05 Sem valores de saúde | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-acoes.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Sem valores de saúde | and, ios, web |  |  |  |  |  |
 | C06 Nenhuma ação | agente | — | N/A — sem caso na tabela do RF; a regra da consulta está coberta em `rf-ia-acoes.test.ts` | — | — | — |
 | C06 Nenhuma ação | and, ios, web |  |  |  |  |  |
 | C07 Período | agente | — | N/A — sem caso na tabela do RF; a regra da consulta está coberta em `rf-ia-acoes.test.ts` | — | — | — |
 | C07 Período | and, ios, web |  |  |  |  |  |
-| C08 Pergunta por conversa | agente, and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Pergunta por conversa | agente | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
+| C08 Pergunta por conversa | and, ios, web | — | N/A — comportamento do modelo, observado em uso por telemetria (ADR-0053) | — | — | — |
 
 ## 2. Execuções
 
