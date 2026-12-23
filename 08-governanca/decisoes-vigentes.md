@@ -12,7 +12,7 @@ atualizado: 2026-12-22
 O texto completo de cada DEC está no [registro](atas-e-decisoes/decisoes-de-implementacao.md); as que deixaram de valer, no [arquivo](atas-e-decisoes/arquivo/decisoes-arquivadas.md).
 Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/decisoes-adiadas.md`](../09-memoria-multi-sessao/decisoes-adiadas.md) e perguntas em [`backlog/perguntas-em-aberto.md`](backlog/perguntas-em-aberto.md).
 
-## Decisões de implementação perenes (258)
+## Decisões de implementação perenes (259)
 
 | ID | Decisão | Onde vale |
 |---|---|---|
@@ -137,6 +137,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-305 | O login web não depende do token handler: se `/api/auth/v1/token` não existe, falha (5xx) ou não responde, o callback troca o código direto no Cognito e essa sessão renova com o… | `@mfp/web-auth` (`cognito-session-provider.ts`), RF-IDF-AUTH-009 |
 | DEC-311 | Preferências do próprio membro que valem em todos os aparelhos (dispensa de aviso, dispensa dos primeiros passos, atalhos do Início e ordem da navegação) ficam no servidor, num… | ADR-0070; `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md`;… |
 | DEC-314 | A auditoria de prontidão (`revisao_requisitos.py auditar`) aceita como "Tela desenhada" uma tela aprovada de outro módulo (`05-design/telas/3-aprovado/<outro>/`) cuja linha… | `10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py` |
+| DEC-317 | ADR-0078 na alimentação: o que fica fora de `versions` e como a exclusão conta (detalhe da DEC-900). | ADR-0078; DEC-900, DEC-338; `servico-alimentacao`; `codigo/contratos/nutrition/read-scopes.json` |
 | DEC-332 | Receitas no Android sem a captura `large`. | `codigo/apps/app-android/feature/recipes/src/test/.../capturas/Moldura.kt`,… |
 | DEC-333 | "Hoje" do diário e do cardápio é o dia do aparelho de quem chama (módulo 02, cardápio semanal). | `codigo/servicos/servicos-cqrs/servico-alimentacao/*/src/domain/local-date.ts`, clientes HTTP de alimentação do web,… |
 | DEC-335 | `TransactionConflict` do DynamoDB é alteração concorrente nos outros serviços | `codigo/servicos/servicos-cqrs/{servico-alimentacao,servico-lista-de-espera,_template-servico}/command-side` |
@@ -275,7 +276,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-950 | Ingrediente flexível no cardápio. O ajuste de cada ingrediente flexível fica entre metade e o dobro da quantidade da receita. Um adulto pode mudar a quantidade à mão em "Ajustar… | Rodada r20 do 02; ALI-P-38 a ALI-P-41; PQ-436 a PQ-439; RF-ALI-RECEITA-012, RF-ALI-CARDAPIO-014 |
 | DEC-960 | E2E do MCP e do assistente sem o app: como executar. | Rodada r12 do 04; ADR-0085; IA-P-35; RF-IA-MCP-009; `RNF-MCPMEM-QUAL-001`, `RNF-AGENTE-QUAL-007`, `RNF-AGENTE-QUAL-008` |
 
-## Decisões de implementação temporárias abertas (64)
+## Decisões de implementação temporárias abertas (62)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -307,7 +308,6 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-312 | dev com o destino Mais | `RF-INI-ATALHO-003` C01 ("Destinos em 'Mais' viram atalhos") sai do E2E: o dev tem cinco destinos, sem "Mais" não há atalho padrão. A… |
 | DEC-313 | módulo 07 fechado | A InicioDependente (`RF-IDF-MEMBRO-005`, adiada pela `DEC-020`) é construída e capturada no fim da implementação do 07, depois do Início do… |
 | DEC-315 | DIV-210 corrigida | O código do painel do Início começa com a DIV-210 ainda sem correção. |
-| DEC-316 | PR 409 mergeado | Exceção à DEC-933 para o PR 409 (documentos do painel do Início, rodadas r09 a r11 do 07). |
 | DEC-330 | módulo 02 fechado | (A faixa DEC-100 a DEC-119 do PR 67 está cheia; DEC-330 a DEC-349 ficam para o módulo 02.) O módulo 02 entra na `main` sem passar no G0,… |
 | DEC-336 | módulo 02 fechado | Alimentação visível em dev, mesmo parcial. |
 | DEC-338 | code review cr01 encerrado | Correções do code review cr01 no servico-alimentacao (ALI-001, -003, -004, -006, -007, -011). |
@@ -341,7 +341,6 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-748 | a meta sugerida no Android e no iPhone | Meta sugerida adiada só nos apps. |
 | DEC-811 | a próxima rodada do 03 aprovar o protótipo TreinosPlano | Três diferenças do protótipo r31 aceitas na tela de planos do web (PR 386). |
 | DEC-812 | o PR da biblioteca da r31 | Adiamento do C07 do RF-SAU-EXERCICIO-001 (filtros recolhidos) no iPhone e no web até o PR da biblioteca da r31. |
-| DEC-902 | PR 382 mergeado | ADR-0078 na saúde e na alimentação espera a família entrar. |
 | DEC-931 | as jornadas 12 do 03 e 01 do 00 passarem contra dev depois do deploy do PR 392 | O PR 392 entra com o portão bloqueado só pela suíte E2E do 03 no web. |
 | DEC-932 | a jornada 12 do 03 passar contra dev depois do deploy do PR 396 | O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web. |
 | DEC-946 | o código dos RFs citados entrar com as provas | Exceção do portão de código só para o PR 405 (telas, contratos e specs do MCP para membros). |
