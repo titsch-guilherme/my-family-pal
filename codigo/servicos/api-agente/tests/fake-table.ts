@@ -1,0 +1,124 @@
+import { BatchWriteCommand, GetCommand, QueryCommand, TransactWriteCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
+import { expect } from 'vitest';
+
+export type Item = Record<string, unknown> & { PK: string; SK: string };
+
+interface Names {
+  readonly ExpressionAttributeNames?: Readonly<Record<string, string>>;
+  readonly ExpressionAttributeValues?: Readonly<Record<string, unknown>>;
+}
+interface Update extends Names {
+  readonly Key: Item;
+  readonly UpdateExpression: string;
+  readonly ConditionExpression?: string;
+}
+interface Write {
+  readonly Put?: Names & { readonly Item: Item; readonly ConditionExpression?: string };
+  readonly Update?: Update;
+}
+
+const nameOf = (token: string, { ExpressionAttributeNames }: Names): string => ExpressionAttributeNames?.[token] ?? token;
+
+/** `a AND (b OR c)`, where each term is `attribute_exists(x)`, `attribute_not_exists(x)` or a comparison with a value. */
+const holds = (expression: string, item: Record<string, unknown>, names: Names): boolean => {
+  const term = (text: string): boolean => {
+    const exists = /^attribute_(not_)?exists\((\S+)\)$/.exec(text);
+    if (exists) return (item[nameOf(exists[2] as string, names)] !== undefined) !== Boolean(exists[1]);
+    const [field = '', operator, value = ''] = text.split(' ');
+    const left = item[nameOf(field, names)] as string | number | undefined;
+    const right = names.ExpressionAttributeValues?.[value] as string | number;
+    if (left === undefined) return false;
+    if (operator === '=') return left === right;
+    if (operator === '>') return left > right;
+    if (operator === '<') return left < right;
+    if (operator === '<=') return left <= right;
+    throw new Error(`Unknown condition: ${text}`);
+  };
+  return expression
+    .split(/ AND (?![^(]*\)\s*$)/)
+    .every((part) => part.replace(/^\((.*)\)$/, '$1').split(' OR ').some((each) => term(each.trim())));
+};
+
+const updated = (item: Item, { UpdateExpression, ...names }: Update): Item => {
+  const next: Item = { ...item };
+  const value = (token: string) => names.ExpressionAttributeValues?.[token];
+  for (const [, action, body = ''] of UpdateExpression.matchAll(/(SET|REMOVE|ADD) (.*?)(?= (?:SET|REMOVE|ADD) |$)/g)) {
+    for (const change of body.split(', ')) {
+      const [field = '', ...rest] = change.split(' ');
+      const name = nameOf(field, names);
+      if (action === 'REMOVE') delete next[name];
+      else if (action === 'SET') next[name] = value(rest[1] as string);
+      else next[name] = ((next[name] as number | undefined) ?? 0) + (value(rest[0] as string) as number);
+    }
+  }
+  return next;
+};
+
+/** Just enough DynamoDB for the adapters of the agent: keys, conditions, updates, transactions, pages and refused batches. */
+export class FakeTable {
+  items: Item[];
+  readonly pageSize: number;
+  refuseNext = 0;
+  failMessagesDelete = false;
+
+  constructor(items: Item[], pageSize = 100) {
+    this.items = items;
+    this.pageSize = pageSize;
+  }
+
+  async send(command: unknown): Promise<unknown> {
+    if (command instanceof GetCommand) {
+      const { PK, SK } = command.input.Key as Item;
+      return { Item: this.items.find((item) => item.PK === PK && item.SK === SK) };
+    }
+    if (command instanceof QueryCommand) return this.#query(command.input);
+    if (command instanceof BatchWriteCommand) {
+      const requests = command.input.RequestItems?.agente as Array<{ DeleteRequest: { Key: Item } }>;
+      expect(requests.length).toBeLessThanOrEqual(25);
+      if (this.failMessagesDelete) throw new Error('throttled');
+      const refused = requests.splice(0, this.refuseNext);
+      this.refuseNext = 0;
+      for (const { DeleteRequest: { Key } } of requests) this.items = this.items.filter((item) => item.PK !== Key.PK || item.SK !== Key.SK);
+      return { UnprocessedItems: refused.length > 0 ? { agente: refused } : {} };
+    }
+    if (command instanceof UpdateCommand) return this.#write([{ Update: command.input as unknown as Update }], 'ConditionalCheckFailedException');
+    if (command instanceof TransactWriteCommand) return this.#write(command.input.TransactItems as unknown as Write[], 'TransactionCanceledException');
+    throw new Error('unexpected command');
+  }
+
+  /** All or nothing, as in DynamoDB. */
+  #write(writes: Write[], errorName: string): unknown {
+    const keyOf = ({ Put, Update }: Write): Item => (Put?.Item ?? Update?.Key) as Item;
+    const current = (write: Write) => this.items.find((item) => item.PK === keyOf(write).PK && item.SK === keyOf(write).SK);
+    const reasons = writes.map((write) => {
+      const { ConditionExpression, ...names } = (write.Put ?? write.Update) as Update;
+      return { Code: !ConditionExpression || holds(ConditionExpression, current(write) ?? {}, names) ? 'None' : 'ConditionalCheckFailed' };
+    });
+    if (reasons.some(({ Code }) => Code !== 'None')) throw Object.assign(new Error('refused'), { name: errorName, CancellationReasons: reasons });
+    for (const write of writes) {
+      const before = current(write);
+      const { PK, SK } = keyOf(write);
+      const after = write.Put ? write.Put.Item : updated({ ...before, PK, SK }, write.Update as Update);
+      this.items = [...this.items.filter((item) => item !== before), after];
+    }
+    return {};
+  }
+
+  #query(input: QueryCommand['input']): unknown {
+    expect(input.ConsistentRead).toBe(true);
+    const values = input.ExpressionAttributeValues as Record<string, string>;
+    const byDate = input.IndexName === 'byUpdatedAt';
+    if (byDate && input.ExclusiveStartKey && String(input.ExclusiveStartKey.updatedAt) <= (values[':after'] as string)) {
+      throw new Error('ValidationException: The provided starting key is outside the range of the key condition');
+    }
+    const field = byDate ? 'updatedAt' : 'SK';
+    const found = this.items
+      .filter((item) => item.PK === values[':pk'])
+      .filter((item) => (byDate ? item.updatedAt !== undefined && String(item.updatedAt) > (values[':after'] as string) : item.SK.startsWith(values[':prefix'] as string)))
+      .sort((a, b) => (String(a[field]) < String(b[field]) ? -1 : 1) * (input.ScanIndexForward === false ? -1 : 1));
+    const start = input.ExclusiveStartKey ? found.findIndex((item) => item.SK === input.ExclusiveStartKey?.SK) + 1 : 0;
+    const end = start + (input.Limit ?? this.pageSize);
+    const last = found[end - 1];
+    return { Items: found.slice(start, end), ...(last && end < found.length ? { LastEvaluatedKey: { PK: last.PK, SK: last.SK, updatedAt: last.updatedAt } } : {}) };
+  }
+}

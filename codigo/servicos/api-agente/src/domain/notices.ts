@@ -1,0 +1,26 @@
+import type { Availability } from './availability.ts';
+import type { MessagePart } from './conversation.ts';
+
+export type NoticePart = MessagePart & { readonly type: 'notice'; readonly kind: string; readonly messageKey: string };
+
+/** Notices are of the system: keys of the text catalog, never text of the model (ADR-0056 §3). */
+export const NOTICES = {
+  failed: { type: 'notice', kind: 'error', messageKey: 'assistant.error.failed', retry: true },
+  attempts: { type: 'notice', kind: 'attempts', messageKey: 'assistant.attempts.title', retry: true },
+  unavailable: { type: 'notice', kind: 'unavailable', messageKey: 'assistant.unavailable.title', retry: true },
+  rate: { type: 'notice', kind: 'limit', messageKey: 'assistant.error.rate' },
+} as const satisfies Record<string, NoticePart>;
+
+/** Why a request is refused before reaching the model, or `undefined` when it can go on. */
+export const refusalNotice = (availability: Availability): NoticePart | undefined => {
+  switch (availability.state) {
+    case 'available':
+      return undefined;
+    case 'limit_reached':
+      return { type: 'notice', kind: 'limit', messageKey: 'assistant.limit.title', params: { date: availability.resetsOn } };
+    case 'paused':
+      return { type: 'notice', kind: 'unavailable', messageKey: 'assistant.paused.title', ...(availability.until ? { params: { date: availability.until } } : {}) };
+    case 'unavailable':
+      return NOTICES.unavailable;
+  }
+};

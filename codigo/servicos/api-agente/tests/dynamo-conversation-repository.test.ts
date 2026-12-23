@@ -1,57 +1,9 @@
-import { BatchWriteCommand, GetCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
 import { describe, expect, it } from 'vitest';
 import { DynamoConversationRepository } from '../src/adapters/outbound/dynamodb/dynamo-conversation-repository.ts';
-
-type Item = Record<string, unknown> & { PK: string; SK: string };
-
-/** Just enough DynamoDB for this adapter: key conditions, pages of `pageSize` and batches that refuse items once. */
-class FakeTable {
-  items: Item[];
-  readonly pageSize: number;
-  refuseNext = 0;
-  failMessagesDelete = false;
-
-  constructor(items: Item[], pageSize = 100) {
-    this.items = items;
-    this.pageSize = pageSize;
-  }
-
-  async send(command: unknown): Promise<unknown> {
-    if (command instanceof GetCommand) {
-      const { PK, SK } = command.input.Key as Item;
-      return { Item: this.items.find((item) => item.PK === PK && item.SK === SK) };
-    }
-    if (command instanceof QueryCommand) return this.#query(command.input);
-    if (command instanceof BatchWriteCommand) {
-      const requests = command.input.RequestItems?.agente as Array<{ DeleteRequest: { Key: Item } }>;
-      expect(requests.length).toBeLessThanOrEqual(25);
-      if (this.failMessagesDelete) throw new Error('throttled');
-      const refused = requests.splice(0, this.refuseNext);
-      this.refuseNext = 0;
-      for (const { DeleteRequest: { Key } } of requests) this.items = this.items.filter((item) => item.PK !== Key.PK || item.SK !== Key.SK);
-      return { UnprocessedItems: refused.length > 0 ? { agente: refused } : {} };
-    }
-    throw new Error('unexpected command');
-  }
-
-  #query(input: QueryCommand['input']): unknown {
-    expect(input.ConsistentRead).toBe(true);
-    const values = input.ExpressionAttributeValues as Record<string, string>;
-    const byDate = input.IndexName === 'byUpdatedAt';
-    if (byDate && input.ExclusiveStartKey && String(input.ExclusiveStartKey.updatedAt) <= (values[':after'] as string)) {
-      throw new Error('ValidationException: The provided starting key is outside the range of the key condition');
-    }
-    const field = byDate ? 'updatedAt' : 'SK';
-    const found = this.items
-      .filter((item) => item.PK === values[':pk'])
-      .filter((item) => (byDate ? String(item.updatedAt) > (values[':after'] as string) : item.SK.startsWith(values[':prefix'] as string)))
-      .sort((a, b) => (String(a[field]) < String(b[field]) ? -1 : 1) * (input.ScanIndexForward === false ? -1 : 1));
-    const start = input.ExclusiveStartKey ? found.findIndex((item) => item.SK === input.ExclusiveStartKey?.SK) + 1 : 0;
-    const end = start + (input.Limit ?? this.pageSize);
-    const last = found[end - 1];
-    return { Items: found.slice(start, end), ...(last && end < found.length ? { LastEvaluatedKey: { PK: last.PK, SK: last.SK, updatedAt: last.updatedAt } } : {}) };
-  }
-}
+import { DynamoUsageRepository } from '../src/adapters/outbound/dynamodb/dynamo-usage-repository.ts';
+import type { Message } from '../src/domain/conversation.ts';
+import type { NewTurn } from '../src/ports/conversation-repository.ts';
+import { FakeTable, type Item } from './fake-table.ts';
 
 const head = (user: string, id: string, updatedAt: string): Item => ({ PK: `USER#${user}`, SK: `CONV#${id}`, conversationId: id, title: id, updatedAt, expiresAt: 1 });
 const messages = (user: string, id: string, count: number): Item[] =>
@@ -132,5 +84,85 @@ describe('DynamoConversationRepository', () => {
     expect((await repository.list('g', { updatedAfter, limit: 10 })).items).toHaveLength(2);
     await repository.deleteAll('g');
     expect(table.items.every((item) => item.PK.startsWith('USER#m'))).toBe(true);
+  });
+
+  it('reads only the newest messages when asked to, oldest first', async () => {
+    const { repository } = setup(25);
+    expect((await repository.find('g', 'b', 30))?.messages.map((m) => m.messageId)).toEqual(messages('g', 'b', 60).slice(30).map((m) => m.messageId));
+  });
+});
+
+describe('one request of a conversation', () => {
+  const at = (minute: number) => `2026-12-08T12:${String(minute).padStart(2, '0')}:00.000Z`;
+  const request = (messageId: string): Message => ({ messageId, role: 'user', createdAt: at(0), state: 'complete', parts: [{ type: 'text', text: 'oi' }] });
+  const answer = (messageId: string, state: Message['state'] = 'streaming'): Message => ({ messageId, role: 'assistant', createdAt: at(0), state, parts: [] });
+  const turn = (conversationId: string, n: number, minute: number, title?: string): NewTurn => ({
+    conversationId,
+    ...(title ? { title } : {}),
+    clientMessageId: `client-${n}`,
+    messages: [request(`m${n}-1`), answer(`m${n}-2`)],
+    now: at(minute),
+    retainedAfter: updatedAfter,
+    busyUntil: at(minute + 2),
+  });
+
+  it('starts a conversation, refuses another request meanwhile, and frees it at the end', async () => {
+    const { repository } = setup();
+    expect(await repository.startTurn('g', turn('new', 1, 0, 'oi'))).toEqual({ state: 'started' });
+    expect(await repository.startTurn('g', turn('new', 2, 1))).toEqual({ state: 'busy' });
+    expect(await repository.startTurn('g', turn('new', 1, 1))).toEqual({ state: 'duplicate', conversationId: 'new', messageId: 'm1-2' });
+
+    await repository.finishTurn('g', 'new', answer('m1-2', 'complete'), { updatedAt: at(1), preview: 'Oi!' });
+    const found = await repository.find('g', 'new');
+    expect(found).toMatchObject({ title: 'oi', updatedAt: at(1), messages: [{ messageId: 'm1-1' }, { messageId: 'm1-2', state: 'complete' }] });
+    expect((await repository.list('g', { updatedAfter, limit: 1 })).items).toEqual([{ conversationId: 'new', title: 'oi', updatedAt: at(1), preview: 'Oi!' }]);
+    expect(await repository.startTurn('g', turn('new', 2, 1))).toEqual({ state: 'started' });
+  });
+
+  it('a request that never finished holds the conversation only until its deadline', async () => {
+    const { repository } = setup();
+    await repository.startTurn('g', turn('b', 1, 0));
+    expect(await repository.startTurn('g', turn('b', 2, 2))).toEqual({ state: 'started' });
+    // The first one wakes up late: its answer is not written over the second.
+    await repository.finishTurn('g', 'b', answer('m1-2', 'complete'), { updatedAt: at(3) });
+    expect((await repository.find('g', 'b'))?.messages.find((m) => m.messageId === 'm1-2')?.state).toBe('streaming');
+  });
+
+  it("does not start in a conversation of someone else, deleted or out of the history, and writes nothing", async () => {
+    const { table, repository } = setup();
+    const before = table.items.length;
+    for (const id of ['c', 'gone', 'old']) expect(await repository.startTurn('g', turn(id, 1, 0))).toEqual({ state: 'missing' });
+    expect(table.items).toHaveLength(before);
+  });
+
+  it('is stopped by its owner, or by deleting the conversation', async () => {
+    const { table, repository } = setup();
+    await repository.startTurn('g', turn('b', 1, 0));
+    await repository.requestStop('m', 'b', 'm1-2');
+    await repository.requestStop('g', 'b', 'another');
+    expect(await repository.stopRequested('g', 'b', 'm1-2')).toBe(false);
+    await repository.requestStop('g', 'b', 'm1-2');
+    expect(await repository.stopRequested('g', 'b', 'm1-2')).toBe(true);
+
+    await repository.delete('g', 'b');
+    expect(await repository.stopRequested('g', 'b', 'm1-2')).toBe(true);
+    await repository.finishTurn('g', 'b', answer('m1-2', 'complete'), { updatedAt: at(1) });
+    expect(table.items.filter((item) => item.PK === 'USER#g#CONV#b')).toEqual([]);
+  });
+
+  it('counts requests and cost', async () => {
+    const usage = new DynamoUsageRepository(setup().table, 'agente');
+    const now = new Date(at(0));
+    const quota = { perMinute: 2, perDay: 3 };
+    expect([await usage.takeRequest('g', now, quota), await usage.takeRequest('g', now, quota), await usage.takeRequest('g', now, quota)]).toEqual([true, true, false]);
+    expect(await usage.takeRequest('m', now, quota)).toBe(true);
+    const nextMinute = new Date(at(1));
+    expect([await usage.takeRequest('g', nextMinute, quota), await usage.takeRequest('g', nextMinute, quota)]).toEqual([true, false]);
+
+    expect(await usage.familyCost('f', '2026-12')).toBe(0);
+    await usage.addFamilyCost('f', '2026-12', 100);
+    await usage.addFamilyCost('f', '2026-12', 50);
+    expect(await usage.familyCost('f', '2026-12')).toBe(150);
+    expect(await usage.familyCost('f', '2027-01')).toBe(0);
   });
 });
