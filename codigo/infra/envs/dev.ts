@@ -32,6 +32,14 @@ export const dev: EnvConfig = {
       ios: ['com.myfamilypal.app.dev:/signout'],
     },
   },
+  // Dev only until the acceptance test of ADR-0060 §8 (passkey as MFA, authenticator as backup) passes. The web-admin-app has
+  // no address in dev yet: only the local one.
+  backoffice: {
+    cognitoPrefix: 'mfp-dev-backoffice',
+    callbacks: ['http://localhost:3200/auth/callback'],
+    logouts: ['http://localhost:3200/'],
+    firstAdminEmail: process.env.MFP_BACKOFFICE_ADMIN_EMAIL_DEV ?? '',
+  },
   api: { corsOrigins: [origin, preview, 'http://localhost:4000'] },
   // SES sandbox in dev: only verified recipients receive the confirmation email.
   mail: { domain: 'dev.my-family-pal.com', from: 'My Family Pal (dev) <no-reply@dev.my-family-pal.com>' },

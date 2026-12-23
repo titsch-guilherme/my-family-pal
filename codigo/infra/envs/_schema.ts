@@ -40,6 +40,15 @@ export interface EnvConfig {
      */
     readonly loginPages: 'classic' | 'managed';
   };
+  /** Operators' pool of the backoffice (ADR-0060). Absent = the environment has no backoffice yet. */
+  readonly backoffice?: {
+    /** Cognito managed-login prefix; also the relying party of the passkeys. */
+    readonly cognitoPrefix: string;
+    readonly callbacks: readonly string[];
+    readonly logouts: readonly string[];
+    /** First platform administrator (personal data: from `MFP_BACKOFFICE_ADMIN_EMAIL_<ENV>`, never committed). Empty = none. */
+    readonly firstAdminEmail: string;
+  };
   readonly api: { readonly corsOrigins: readonly string[] };
   /** Transactional e-mail of the waitlist (ADR-0037 §2): SES domain identity with Easy DKIM and the sender. */
   readonly mail: {

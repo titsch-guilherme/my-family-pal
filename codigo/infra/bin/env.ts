@@ -11,6 +11,7 @@ import { ObservabilityGuard } from '../aspects/observability-guard.ts';
 import { RequiredTags } from '../aspects/required-tags.ts';
 import { launchedWebAppModules, validate, type EnvConfig } from '../envs/_schema.ts';
 import { ApiStack } from '../lib/api-stack.ts';
+import { BackofficeIdentityStack } from '../lib/backoffice-identity-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { DnsStack } from '../lib/dns-stack.ts';
 import { EdgeStack } from '../lib/edge-stack.ts';
@@ -81,6 +82,10 @@ const flags = stack('flags', 'service', 'platform', 'internal', (id) => new Flag
 const identity = stack('identity', 'identity', 'platform', 'personal', (id) =>
   new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable, flags }),
 );
+if (config.backoffice) {
+  const { backoffice } = config;
+  stack('backoffice-identity', 'identity', 'web-admin-app', 'personal', (id) => new BackofficeIdentityStack(app, id, config, backoffice, { env }));
+}
 const api = stack('api', 'api', 'platform', 'internal', (id) =>
   new ApiStack(app, id, config, { env, userPool: identity.userPool, clients: Object.values(identity.clients) }),
 );
