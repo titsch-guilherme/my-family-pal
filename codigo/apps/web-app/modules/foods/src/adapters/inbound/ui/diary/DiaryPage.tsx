@@ -238,7 +238,7 @@ export function DiaryPage() {
           // MealLog's planned item (3-aprovado): the portion, then "Planejado" in semibold.
           meta: (
             <>
-              {plannedPortion(p.portion)} · <span className="mfp-nutri-planned">{t.diary.planned}</span>
+              {plannedPortion(p, p.portion)} · <span className="mfp-nutri-planned">{t.diary.planned}</span>
             </>
           ),
           kcal: `${kcal(p.kcal)} kcal`,
@@ -257,7 +257,7 @@ export function DiaryPage() {
                   <>
                     {`${t.diary.onTheMenu}: `}
                     <strong>{plan.recipeName}</strong>
-                    {` · ${plannedPortion(plan.portion)} · ${kcal(plan.kcal)} kcal`}
+                    {` · ${plannedPortion(plan, plan.portion)} · ${kcal(plan.kcal)} kcal`}
                   </>
                 ),
                 action: (

@@ -35,4 +35,4 @@ Alimento composto (feedback ALI-06, rodada r19, `RF-ALI-ALIMENTO-018`): o cadast
 - Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos de tela.
 - As decisões que a tela desenha (`ALI-P-12`, `-26`, `-27`, `-28`, `-32`) foram tomadas na revisão r01 do módulo 02 (2026-12-12).
 
-Refeições no cardápio (rodada r19, `RF-ALI-ALIMENTO-019`): `detalheBase` e `detalheFamilia` ganham o painel "No cardápio", com as refeições marcadas pela família; `refeicoes` marca Café da manhã, Almoço e jantar e Lanches; `criarComposto` já pede as refeições no cadastro (o "Café com leite" vem com café da manhã e lanches).
+Refeições no cardápio (rodada r19, `RF-ALI-ALIMENTO-019`): `detalheBase`, `detalheFamilia` e `detalheSemAlergenos` ganham o painel "No cardápio", com as refeições marcadas pela família; `refeicoes` marca Café da manhã, Almoço e jantar e Lanches; `criarComposto` já pede as refeições no cadastro (o "Café com leite" vem com café da manhã e lanches).

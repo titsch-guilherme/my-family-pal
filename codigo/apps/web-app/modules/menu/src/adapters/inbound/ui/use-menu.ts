@@ -15,6 +15,7 @@ export const menuKeys = {
   week: (familyId: string, weekStart: string) => ['menu', familyId, 'week', weekStart] as const,
   recipes: (familyId: string) => ['menu', familyId, 'recipes'] as const,
   recipe: (familyId: string, recipeId: string) => ['menu', familyId, 'recipe', recipeId] as const,
+  food: (familyId: string, foodId: string) => ['menu', familyId, 'food', foodId] as const,
   restrictions: (familyId: string, memberId: string) => ['menu', familyId, 'restrictions', memberId] as const,
   guide: (familyId: string) => ['menu', familyId, 'guide'] as const,
 };
@@ -144,10 +145,15 @@ export function useRecipeOptions(context: MenuContext | null | undefined, enable
   return useQuery({ queryKey: menuKeys.recipes(familyId), queryFn: ({ signal }) => gateway.listRecipes(familyId, { signal }), enabled: !!familyId && enabled, staleTime: 60_000 });
 }
 
-export function useRecipeInfo(context: MenuContext | null | undefined, recipeId: string | undefined) {
+/** Allergens and diets of the dish: a recipe, or a food of the menu (RF-ALI-ALIMENTO-019 C05). */
+export function useDishInfo(context: MenuContext | null | undefined, id: string, isFood: boolean) {
   const gateway = useMenuGateway();
   const familyId = context?.familyId ?? '';
-  return useQuery({ queryKey: menuKeys.recipe(familyId, recipeId ?? ''), queryFn: ({ signal }) => gateway.getRecipe(familyId, recipeId!, { signal }), enabled: !!familyId && !!recipeId });
+  return useQuery({
+    queryKey: isFood ? menuKeys.food(familyId, id) : menuKeys.recipe(familyId, id),
+    queryFn: ({ signal }) => (isFood ? gateway.getFood(familyId, id, { signal }) : gateway.getRecipe(familyId, id, { signal })),
+    enabled: !!familyId,
+  });
 }
 
 export function useRestrictions(context: MenuContext | null | undefined, memberIds: ReadonlyArray<string>) {
