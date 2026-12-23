@@ -54,11 +54,16 @@
     {
       "componente": "web-app",
       "nome": "teclado",
-      "pasta": "codigo",
+      "pasta": "codigo/apps/web-app",
+      "fontes": [
+        "codigo/apps/web-app",
+        "codigo/pacotes/ui-web",
+        "codigo/pacotes/web-navigation"
+      ],
       "requer": [
         "$MFP_WEB_BASE"
       ],
-      "comando": "node apps/web-app/tooling/check-keyboard.mjs --junit {saida}"
+      "comando": "node tooling/check-keyboard.mjs --junit {saida}"
     },
     {
       "componente": "app-android",

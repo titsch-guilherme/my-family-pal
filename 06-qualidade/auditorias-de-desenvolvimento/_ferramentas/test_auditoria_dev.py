@@ -2,6 +2,7 @@
 
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/test_auditoria_dev.py
 """
+import glob
 import os
 import subprocess
 import sys
@@ -349,6 +350,14 @@ class AreasDaSuiteTest(unittest.TestCase):
         self.assertEqual(self.areas(self.IOS, "MFP_SNAPSHOT_PACKAGES=Home" + fim), {f"{self.IOS}/Packages/Features/Home"})
         self.assertIn(f"{self.IOS}/MyFamilyPalMockTests", self.areas(self.IOS, "MFP_SNAPSHOT_PACKAGES=App" + fim))
         self.assertIn(f"{self.IOS}/Packages/Features/Family", self.areas(self.IOS, fim.strip()))
+
+    def test_no_declared_suite_lives_in_a_folder_that_holds_another_component(self):
+        """The folder of a suite says which component a PR changes: `codigo` would make every PR a change of the web-app."""
+        for arq in sorted(glob.glob(os.path.join(ad.R, ad.pasta_mod("*"), "config.json"))):
+            mod = os.path.basename(os.path.dirname(arq))
+            for s in ad.config(mod)["suites"]:
+                outros = [c for c, raiz in ad.RAIZ_COMP.items() if c != s["componente"] and ad.na_pasta(raiz, s["pasta"])]
+                self.assertEqual(outros, [], f"{mod}: {s['componente']}/{s['nome']} in {s['pasta']}")
 
     def test_a_suite_of_another_kind_runs_its_whole_folder(self):
         self.assertIsNone(self.areas("codigo/apps/web-app", "pnpm vitest run"))
