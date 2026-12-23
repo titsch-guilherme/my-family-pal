@@ -94,7 +94,7 @@ test('[RF-INI-RESUMO-001][RF-INI-PASSOS-001][RF-INI-PASSOS-002][RF-INI-PASSOS-00
     await expect(page.getByRole('heading', { level: 1, name: 'Novo treino' })).toBeVisible();
     await page.getByRole('link', { name: 'Adicionar exercício' }).click();
     await page.getByRole('searchbox', { name: 'Buscar exercício' }).fill('supino reto');
-    await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }));
+    await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra', exact: true }));
     await page.getByRole('button', { name: /^Adicionar 1/ }).click();
     await page.getByRole('textbox', { name: 'Nome do treino' }).fill('Treino A');
     await page.getByRole('button', { name: 'Salvar' }).click();

@@ -71,14 +71,14 @@ Detalhe e próximo passo de cada um no arquivo da thread dona, na branch `claude
 | Nomes dos alimentos em pt-BR (CAR-02) | PR 315 (rascunho); visual do Android em `claude/visual-02-android-u09xzi` | Atender os feedbacks da alimentação | Terminar o visual do Android, portão e merge |
 | Alimentação nos apps: Trocar, Comi o planejado, unidades e meta sugerida | Web na `main` | Atender os feedbacks da alimentação | Android e iPhone |
 | ALI-02, ALI-04 e ALI-06, e receitas do app (CAR-04) | Requisitos r18 e r19 na `main` | Atender os feedbacks da alimentação | Código. A planilha do CAR-04 não está no repositório e vai ser pedida de novo |
-| Início em widgets e guia por módulo (INI-01, INI-02) | r11 aprovada em 2026-12-23 (DEC-315); documentos no PR 409, `claude/project-thread-nsuuc3` | Redesenhar o Início em widgets | Merge do PR 409; depois o código, começando por serviço e web, com a correção da DIV-210 no primeiro PR |
+| Início em widgets e guia por módulo (INI-01, INI-02) | r11 aprovada (DEC-315) e serviço da alimentação com versões (PR 412) na `main`; correção da DIV-210 no web em `claude/project-thread-nsuuc3` | Redesenhar o Início em widgets | Jornada web 07/01 no app publicado; depois as consultas de Saúde e de Alimentação do Início e o painel no web |
 | Esqueleto nas telas que faltam (DAD-01) | Base na `main` (PR 256) | Cada módulo | Aplicar ao mexer em cada tela |
 
 **Números livres no congelamento:** ADR-0085 (o 0083 foi recusado e o 0084 está em uso). A DEC mais alta na `main` é a DEC-932, mas as faixas são por thread; peça a sua ao coordenador (DEC-672). PQ até PQ-414 na `main` (a r10 do 07 usa PQ-415 a PQ-420 na branch dela).
 
 **Faixa reservada em 2026-12-22 (MCP para membros, módulo 04):** ADR-0084, DEC-940 a DEC-949, PQ-421 a PQ-425 e a rodada r08 do 04. O ADR-0083 foi recusado (DEC-933) e não se reaproveita.
 
-**Faixa reservada em 2026-12-22 (Início em widgets, módulo 07):** DEC-315 a DEC-329 (usada a DEC-315), PQ-426 a PQ-435 (usadas até PQ-434), DIV-370 a DIV-379 e a rodada r11 do 07.
+**Faixa reservada em 2026-12-22 (Início em widgets, módulo 07):** DEC-315 a DEC-329 (usadas até a DEC-317; a DEC-318 está reservada para o plano em vigor), PQ-426 a PQ-435 (usadas até PQ-434), DIV-370 a DIV-379 (usada a DIV-370) e a rodada r11 do 07.
 
 ## Decisões vigentes do responsável
 
