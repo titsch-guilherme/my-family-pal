@@ -19,7 +19,8 @@ describe('RF-SAU-EXECUCAO-009 Retomar sessão interrompida', () => {
     // The page opens again (same device): same exercise, the sets logged and the rest that was left.
     await open('/workouts/session', { fake });
     expect(await heading('Pullover com halter')).toBeTruthy();
-    expect(await screen.findByRole('timer', { name: 'Descanso: faltam 60 segundos' })).toBeTruthy();
+    // The rest runs in real time: a slow machine may already show 59.
+    expect(await screen.findByRole('timer', { name: /^Descanso: faltam (60|5\d) segundos$/ })).toBeTruthy();
     expect(screen.getByRole('textbox', { name: 'Carga da série 2' })).toBeTruthy();
     expect(screen.getAllByRole('button', { name: /^Corrigir série/ })).toHaveLength(1);
     expect(doneSetCount(sessionOf(fake))).toBe(10);
@@ -68,6 +69,27 @@ describe('RF-SAU-EXECUCAO-009 Retomar sessão interrompida', () => {
     expect(within(dialog).getByRole('button', { name: 'Descartar' })).toBeTruthy();
     await click('Concluir com o que foi registrado');
     expect(await heading('Resumo do treino')).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-009] C01 sair no instante em que a execução aparece: a pessoa fica na lista', async () => {
+    // The address loses `?workout=` once the session is on screen. Done after the paint, it undid a tap on the exit.
+    const exit = 'a[aria-label="Sair da execução (o treino continua em andamento)"]';
+    let left = false;
+    const watcher = new MutationObserver(() => {
+      const link = document.querySelector<HTMLAnchorElement>(exit);
+      if (!link || left) return;
+      left = true;
+      link.click();
+    });
+    watcher.observe(document.body, { childList: true, subtree: true });
+    await open('/workouts');
+    await click(/^Iniciar treino · Dia/);
+    await heading('Treinos');
+    await waitFor(() => expect(left).toBe(true));
+    await new Promise((done) => setTimeout(done, 50));
+    watcher.disconnect();
+    expect(await heading('Treinos')).toBeTruthy();
+    expect(document.querySelector(exit)).toBeNull();
   });
 
   it('[RF-SAU-EXECUCAO-009] C01 sair logo depois de começar: a lista mostra o treino em andamento mesmo com a leitura atrasada', async () => {

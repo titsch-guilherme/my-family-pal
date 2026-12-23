@@ -15,7 +15,7 @@
 
 import { Banner, Button, Chip, Dialog, EmptyState, Field, ListItem, ListItemIcon, RestTimer, Screen, SetRow, SetTable, Sheet, Spinner, StepProgress, iconButtonClass, useCountdown, useFooterPanelFits, useKeyboardOpen, useSnackbar, type SetCell } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useProtoState, useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
 import {
@@ -153,7 +153,8 @@ function SessionStart({ household, member, session, setSession, reload }: ViewPr
     if (!session && wanted !== null && !preview && !starting) void start();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session, wanted, preview]);
-  useEffect(() => {
+  // Before the paint: after it, a tap on the exit could come first, and this would bring the person back to the session.
+  useLayoutEffect(() => {
     if (here) dropWanted();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session, wanted]);
