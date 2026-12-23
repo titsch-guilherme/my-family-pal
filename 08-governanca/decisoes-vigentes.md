@@ -251,8 +251,8 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-731 | Capturas só no fim e só das telas tocadas. | `auditoria_dev.py` (`captura_velha`, `capturas_a_refazer` no `gate.json`); `08-governanca/ways-of-working.md` §3;… |
 | DEC-732 | PRs menores: um por RF ou por capacidade e plataforma, com teto de cerca de 1.500 linhas de código de produto escrito à mão | `08-governanca/ways-of-working.md` §3; `AGENTS.md`, seção 7, regra 28; skills `/implementar-rf` e `/revisar-pr`;… |
 | DEC-780 | Limpeza de worktrees. (1) A thread remove a própria worktree quando o trabalho acaba (PR mergeado ou fechado, nada sem commit, nada fora do remoto), sem pedir ok. (2) A limpeza… | `08-governanca/ways-of-working.md` §6, regra 7; `AGENTS.md`, seção 7, regra 27; skill `/iniciar-trabalho` |
-| DEC-790 | Dois Macs de desenvolvimento, cada um com o seu clone principal. Substitui a `DEC-009`, que vale com estas mudanças. (1) O trabalho roda nos Macs do responsável, e a nuvem o… | `AGENTS.md`, seção 7, regras 14 e 27; `08-governanca/ways-of-working.md` §2 e §6;… |
 | DEC-791 | Merge de PR não pede mais ok do responsável. | `AGENTS.md`, seção 7, regras 15, 18 e 25; `08-governanca/ways-of-working.md` §3 |
+| DEC-792 | Onde cada thread roda: nuvem ou Mac. | `AGENTS.md`, seção 1 e seção 7, regras 14, 25 e 27; `08-governanca/ways-of-working.md` §1 a §3, §6 e §7;… |
 | DEC-740 | Protótipos do 02 ajustados no lugar da exceção do portão (r16). Palavras dele: "Vamos ajustar os protótipo e os screenshots" e "r16 aprovado". Quatro escolhas: (1) o detalhe do… | `05-design/telas/3-aprovado/alimentacao` (AdicionarAlimento, Alimentos, Diario); dados de exemplo do 02; web, Android e… |
 | DEC-741 | Leitor de código de barras no web: digitar o código. | Tabelas de casos dos três RFs; specs web-app; roteiro de captura do 02; web-app (foods) |
 | DEC-742 | Busca do Adicionar alimento: favoritos do membro primeiro. | `RF-ALI-ALIMENTO-001` (texto do cenário na rodada do 02, DIV-321); web-app (foods); Android e iPhone quando a tela for… |
@@ -278,7 +278,7 @@ Decisões adiadas (ainda sem decisão) ficam em [`09-memoria-multi-sessao/deciso
 | DEC-1000 | O administrador vê no máximo 4 sugestões iniciais no assistente, como os outros papéis. Vale a `RN-IA-CONVERSA-007`. O protótipo, que mostra 5, perde "Registrar meu peso" para o… | `RN-IA-CONVERSA-007`; tela `Assistente` e dados de exemplo do 04; `api-agente`; DIV-500 |
 | DEC-1010 | Na auditoria de desenvolvimento, o `web-admin-app` é a plataforma `web`. Os casos `admin` da coluna E2E contam como `web`, como os `land`. RF que só tem interface no backoffice… | `auditoria_dev.py`, `cobertura_e2e.py` |
 
-## Decisões de implementação temporárias abertas (62)
+## Decisões de implementação temporárias abertas (61)
 
 Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 
@@ -341,7 +341,6 @@ Saem para o arquivo quando o gatilho é atingido (`decisoes.py arquivar`).
 | DEC-746 | o PR do Diário primeiro no web entrar na main | Guia do cardápio no web: exceção do portão para o Cardápio vazio no web largo. |
 | DEC-747 | o código da r19 no web entrar na main | Detalhe de alimento do catálogo base no web largo: exceção renovada para o protótipo da r19. |
 | DEC-748 | a meta sugerida no Android e no iPhone | Meta sugerida adiada só nos apps. |
-| DEC-811 | a próxima rodada do 03 aprovar o protótipo TreinosPlano | Três diferenças do protótipo r31 aceitas na tela de planos do web (PR 386). |
 | DEC-812 | o PR da biblioteca da r31 | Adiamento do C07 do RF-SAU-EXERCICIO-001 (filtros recolhidos) no iPhone e no web até o PR da biblioteca da r31. |
 | DEC-931 | as jornadas 12 do 03 e 01 do 00 passarem contra dev depois do deploy do PR 392 | O PR 392 entra com o portão bloqueado só pela suíte E2E do 03 no web. |
 | DEC-932 | a jornada 12 do 03 passar contra dev depois do deploy do PR 396 | O PR 396 entra com o portão bloqueado só pela jornada 12 do 03 no web. |

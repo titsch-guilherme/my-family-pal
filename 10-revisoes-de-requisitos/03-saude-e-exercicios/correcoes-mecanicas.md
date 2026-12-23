@@ -3,7 +3,7 @@ id: REV-SAU-CORRECOES-MECANICAS
 status: registro
 deriva_de: [08-governanca/backlog/divergencias.md, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md]
 afeta: [10-revisoes-de-requisitos/03-saude-e-exercicios/estado.json]
-atualizado: 2026-12-20
+atualizado: 2026-12-23
 ---
 
 # Correções mecânicas — 03-saude-e-exercicios
@@ -29,3 +29,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 | 2026-12-20 | Tela saude-e-exercicios/Objetivos | DIV-345 | DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na r31 (Treinos); o merge só as junta | Merge da main no PR 375: a linha de requisitos das unidades (r28) junto com as mudanças da r31; nenhum estado muda | `3e59e6f3` → `ef6feba9` |
 | 2026-12-20 | Tela saude-e-exercicios/TreinosPlano | DIV-345 | DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na r31 (Treinos); o merge só as junta | Merge da main no PR 375: a linha de requisitos das unidades (r28) junto com as mudanças da r31; nenhum estado muda | `02fe7525` → `6f5c63e8` |
 | 2026-12-20 | Tela saude-e-exercicios/ExecucaoTreino | DIV-345 | DEC-054: as duas mudanças já foram aprovadas, na r28 (unidades) e na correção DIV-235 (DEC-646); o merge só as junta | Merge da main no PR 375: as unidades da r28 junto com as linhas do catálogo novo (DIV-235); nenhum estado muda | `a5a528c3` → `287139c1` |
+| 2026-12-23 | Tela saude-e-exercicios/TreinosPlano | DIV-530 | DEC-054: rodada r33 do 03 (2026-12-20), 3 de 3 decididos pelo responsável; o protótipo segue o RF aprovado | Troca de modelo de volta em acoesPlano, treinos dos planos guardados em Treinos livres e aviso de semPlano acima da TabBar; os outros estados não mudam | `6f5c63e8` → `f4f18a38` |
