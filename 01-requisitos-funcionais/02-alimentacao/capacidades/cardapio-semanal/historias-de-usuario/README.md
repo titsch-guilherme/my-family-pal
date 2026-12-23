@@ -3,7 +3,7 @@ id: HU-ALI-CARDAPIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-12
+atualizado: 2026-12-22
 ---
 
 # historias-de-usuario — cardapio-semanal
@@ -384,3 +384,89 @@ Cenário: Dispensar o guia
 | C04 Gerar sem terminar o guia | — | — | — | and, ios, web |
 | C05 O guia some com o primeiro cardápio | ali | — | — | and, ios, web |
 | C06 Dispensar o guia | ali | — | — | and, ios, web |
+
+### RF-ALI-CARDAPIO-014 — Ajustar os ingredientes flexíveis à meta de cada membro
+
+**Como** membro adulto, **quero** que o cardápio aumente ou diminua os ingredientes flexíveis de cada pessoa, **para** a mesma refeição atender a família inteira sem sobrecarregar uma refeição só.
+
+- Origem: feedback ALI-09 (pedido do responsável em 2026-12-22): "sempre tentando mexer o minimo possivel de uma receita" e "aumenta o pão do cafe da manha, o arroz no almoco, o macarrao na janta, para não sobrecarregar uma refeição só". Regras: `RN-ALI-CARDAPIO-017`, `RN-ALI-CARDAPIO-018`; `RN-ALI-CARDAPIO-004`, `-005`, `-007`. Cálculo no serviço (ADR-0050). Tela: `Cardapio` (estados `semanaFlexivel`, `refeicaoFlexivel` e `hojeFlexivel`).
+
+```gherkin
+Cenário: Ajuste distribuído no dia
+  Dado que o pão de "Pão com ovos mexidos" e o arroz de "Frango ao curry com arroz" são flexíveis
+  E que, com as porções calculadas, "Guilherme" chega a 79% do carboidrato no sábado
+  Quando a família gera o cardápio
+  Então o pão dele no café da manhã passa de 120 g para 150 g e o arroz no almoço passa de 46 g para 60 g
+  E o carboidrato dele no sábado chega a 90%
+
+Cenário: Dia que já atende a meta
+  Dado que as calorias e os macros de "Guilherme" na segunda já estão entre 90% e 110%
+  Quando a família gera o cardápio
+  Então os ingredientes flexíveis da segunda ficam na quantidade da receita
+
+Cenário: Só o que precisa muda
+  Dado que o frango e o arroz de "Frango ao curry com arroz" são flexíveis
+  E que falta só carboidrato no dia de "Marina"
+  Quando a família gera o cardápio
+  Então só o arroz dela aumenta
+  E o frango, o leite de coco e os outros ingredientes ficam na quantidade da receita
+
+Cenário: Diminuir quando passa da meta
+  Dado que, com as porções calculadas, "Marina" chega a 125% do carboidrato no dia
+  Quando a família gera o cardápio
+  Então os ingredientes flexíveis com carboidrato diminuem para ela, na mesma proporção em cada refeição, até o dia entrar na faixa
+
+Cenário: Limite do ajuste
+  Dado que a meta de carboidrato de "Guilherme" pede mais que o dobro do pão e do arroz das receitas
+  Quando a família gera o cardápio
+  Então o pão e o arroz dele param no dobro da quantidade da receita
+  E o dia mostra o aviso "Meta de carboidrato de Guilherme não atendida" (RF-ALI-CARDAPIO-009)
+
+Cenário: Membro sem meta
+  Dado que "Lia" não tem meta
+  Quando a família gera o cardápio
+  Então "Lia" fica com a quantidade da receita em todos os ingredientes
+
+Cenário: Ver as próprias quantidades
+  Dado o cardápio com o arroz de "Guilherme" ajustado para 60 g no almoço
+  Quando "Guilherme" abre o dia no Cardápio
+  Então o cartão do almoço mostra "Para você: 60 g de arroz branco cru"
+  E as refeições sem ajuste ficam como antes
+
+Cenário: Ver as quantidades de todos e o total a preparar
+  Quando "Guilherme" abre "Ajustar refeição" nesse almoço
+  Então vê, em "Ingredientes flexíveis", o arroz com 46 g por porção na receita, 60 g para ele, 60 g para "Marina" e 46 g para "Lia"
+  E vê "Preparar 166 g no total"
+
+Cenário: Mudar uma quantidade à mão
+  Dado "Ajustar refeição" aberto nesse almoço
+  Quando "Guilherme" muda o arroz de "Marina" para 50 g e salva
+  Então a quantidade fica como manual, o total a preparar passa a 156 g e a cobertura do dia é recalculada
+  E gerar o cardápio de novo descarta a mudança
+
+Cenário: Registrar o que estava no cardápio
+  Dado o almoço com o arroz de "Guilherme" ajustado para 60 g
+  Quando "Guilherme" registra "Comi o planejado" no almoço
+  Então o registro usa as calorias e os macros com 60 g de arroz
+
+Cenário: Receita sem ingrediente flexível
+  Dado que nenhuma receita da família tem ingrediente flexível
+  Quando a família gera o cardápio
+  Então o app muda só as porções inteiras, como antes (RN-ALI-CARDAPIO-004)
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ajuste distribuído no dia | ali | — | and, ios, web | and, ios, web |
+| C02 Dia que já atende a meta | ali | — | — | — |
+| C03 Só o que precisa muda | ali | — | — | — |
+| C04 Diminuir quando passa da meta | ali | — | — | — |
+| C05 Limite do ajuste | ali | — | — | — |
+| C06 Membro sem meta | ali | — | — | — |
+| C07 Ver as próprias quantidades | — | — | and, ios, web | and, ios, web |
+| C08 Ver as quantidades de todos e o total a preparar | ali | — | and, ios, web | and, ios, web |
+| C09 Mudar uma quantidade à mão | ali | — | — | and, ios, web |
+| C10 Registrar o que estava no cardápio | ali | — | — | and, ios, web |
+| C11 Receita sem ingrediente flexível | ali | — | — | — |

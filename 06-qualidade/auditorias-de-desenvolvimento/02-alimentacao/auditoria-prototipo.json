@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "95be456dc",
-  "gerado_em": "2026-12-19T18:59:46",
+  "sha": "a80f0ede4",
+  "gerado_em": "2026-12-23T02:41:31",
   "tamanhos": [
     "compact",
     "medium",
@@ -83,9 +83,10 @@
     "Cardapio": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "etapa": "3-aprovado",
-      "hash": "06842cddaf072527",
+      "hash": "8facc8686c78b1fd",
       "estados": [
         "semana",
+        "semanaFlexivel",
         "guia",
         "vazio",
         "gerar",
@@ -95,29 +96,22 @@
         "aprovar",
         "aprovado",
         "refeicao",
+        "refeicaoFlexivel",
         "trocarReceita",
         "duplicarRefeicao",
         "duplicarSemana",
         "semanaPassada",
-        "hoje"
+        "hoje",
+        "hojeFlexivel"
       ],
-      "renderizacoes": 60,
+      "renderizacoes": 72,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Calcular",
-          "estado": "guia"
-        },
-        {
-          "texto": "Feito.",
-          "estado": "guia"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
-        "catalogo": 171,
+        "catalogo": 196,
         "dado": 2,
-        "fora": 2
+        "fora": 0
       },
       "bloqueios": 0
     },
@@ -190,28 +184,35 @@
     "Receitas": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "etapa": "3-aprovado",
-      "hash": "195d524c36f3a2f6",
+      "hash": "41cb05fc534336ca",
       "estados": [
         "lista",
         "vazio",
         "catalogoBase",
         "detalheBase",
         "detalhe",
+        "detalheFlexivel",
         "acoes",
         "criar",
         "ingrediente",
+        "ingredienteFlexivel",
         "editar",
         "excluir",
         "excluida"
       ],
-      "renderizacoes": 44,
+      "renderizacoes": 52,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [],
+      "textos_fora": [
+        {
+          "texto": "Flexível",
+          "estado": "detalheFlexivel"
+        }
+      ],
       "textos": {
-        "catalogo": 136,
+        "catalogo": 141,
         "dado": 7,
-        "fora": 0
+        "fora": 1
       },
       "bloqueios": 0
     },
@@ -240,8 +241,8 @@
   },
   "resumo": {
     "telas": 7,
-    "estados": 95,
-    "renderizacoes": 380,
+    "estados": 100,
+    "renderizacoes": 400,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -252,9 +253,9 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 945,
+      "catalogo": 975,
       "dado": 71,
-      "fora": 3
+      "fora": 2
     }
   }
 }
