@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-INI-PAINEL-005-web-app
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-INI-PAINEL-005
 componente: web-app
@@ -24,14 +24,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Casos de teste com camada: aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 2, Mockado 1, Screenshot 2, E2E 2); Telas aprovadas: InicioPainel (alterada depois da aprovação) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r11 (2026-12-23) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | InicioPainel |
 | Componentes do design system em `3-aprovado` | ✅ | 14 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: INI-P-23 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: INI-P-23 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -63,8 +63,6 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | InicioPainel | medium | NavigationRail (2 estado(s) diferem) | 1 | 4 colunas | — | o próprio |
 | InicioPainel | expanded | NavigationRail (2 estado(s) diferem) | 1 | 3 colunas | — | o próprio |
 | InicioPainel | large | rail expandido (gaveta) | 1 | 3 colunas | — | o próprio |
-
-- InicioPainel: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -184,7 +182,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-INI-PAINEL-006` | **Semana de treinos:** sessões concluídas e salvas (`RF-SAU-EXECUCAO-008`) e sessões registradas (`RF-SAU-TREINO-007`) da semana atual, de segunda a domingo no horário local; o total e uma fileira de 7 dias, com um ponto da cor do avatar de cada membro que treinou no dia. Sessão descartada não conta. Tocar abre Treinos, em Saúde; uma tela só com o histórico de treinos fica no backlog (`BL-SAU-HISTORICO-01`) [sugestão INI-P-23]. |
+| `RN-INI-PAINEL-006` | **Semana de treinos:** sessões concluídas e salvas (`RF-SAU-EXECUCAO-008`) e sessões registradas (`RF-SAU-TREINO-007`) da semana atual, de segunda a domingo no horário local; o total e uma fileira de 7 dias, com um ponto da cor do avatar de cada membro que treinou no dia. Sessão descartada não conta. Tocar abre Treinos, em Saúde; uma tela só com o histórico de treinos fica no backlog (`BL-SAU-HISTORICO-01`) (decidido em 2026-12-23, INI-P-23). |
 | `RN-INI-PAINEL-010` | **Membros no painel:** quem está usando e os membros ativos cujos dados ele pode ver no módulo dono: adultos veem os dados uns dos outros (PQ-028, PQ-144); dependentes aparecem para os adultos. Membros convidados que ainda não entraram não aparecem. Ordem: quem está usando primeiro, depois a ordem da tela Família. Esta regra substitui a última frase de `RN-INI-RESUMO-004`. (decidido em 2026-12-20, INI-P-12) |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/regras-de-negocio/README.md).

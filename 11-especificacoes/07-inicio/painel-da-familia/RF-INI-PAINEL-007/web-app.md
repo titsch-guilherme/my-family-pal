@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-INI-PAINEL-007-web-app
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-INI-PAINEL-007
 componente: web-app
@@ -24,14 +24,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Casos de teste com camada: aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 6, Mockado 3, Screenshot 4, E2E 1); Telas aprovadas: InicioPainel (alterada depois da aprovação) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r11 (2026-12-23) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | InicioPainel |
 | Componentes do design system em `3-aprovado` | ✅ | 14 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: INI-P-24 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: INI-P-13, INI-P-14, INI-P-24 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -63,8 +63,6 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | InicioPainel | medium | NavigationRail (2 estado(s) diferem) | 1 | 4 colunas | — | o próprio |
 | InicioPainel | expanded | NavigationRail (2 estado(s) diferem) | 1 | 3 colunas | — | o próprio |
 | InicioPainel | large | rail expandido (gaveta) | 1 | 3 colunas | — | o próprio |
-
-- InicioPainel: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -185,7 +183,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-INI-PAINEL-008` | **Dia completo** de um membro, no horário local de quem está usando: registrou no diário pelo menos as refeições do cardápio do dia (sem cardápio, pelo menos 3 refeições) **e** concluiu o treino do plano de hoje, quando há treino no plano (folga e membro sem plano contam só o diário). O widget **Dia completo** (circular) mostra, para quem está usando, os itens feitos sobre os itens do dia (refeições do cardápio mais o treino, quando há) e o que falta ("Falta o jantar e o treino"); com tudo feito, "Completo" e o visto. A comemoração "Dia completo!" aparece uma vez por dia para quem está usando, no Início, e respeita "reduzir movimento" do sistema; que ela já apareceu hoje fica guardado no aparelho. No plano por estrutura, há treino no dia segundo `RN-INI-PAINEL-005`. Com a consulta de Alimentação ou de Saúde fora do ar, o widget mostra o erro, nunca um número parcial; com Saúde escondida no ambiente, conta só o diário [sugestão INI-P-24]. (decidido em 2026-12-20, INI-P-13) |
+| `RN-INI-PAINEL-008` | **Dia completo** de um membro, no horário local de quem está usando: registrou no diário pelo menos as refeições do cardápio do dia (sem cardápio, pelo menos 3 refeições) **e** concluiu o treino do plano de hoje, quando há treino no plano (folga e membro sem plano contam só o diário). O widget **Dia completo** (circular) mostra, para quem está usando, os itens feitos sobre os itens do dia (refeições do cardápio mais o treino, quando há) e o que falta ("Falta o jantar e o treino"); com tudo feito, "Completo" e o visto. A comemoração "Dia completo!" aparece uma vez por dia para quem está usando, no Início, e respeita "reduzir movimento" do sistema; que ela já apareceu hoje fica guardado no aparelho. No plano por estrutura, há treino no dia segundo `RN-INI-PAINEL-005`. Com a consulta de Alimentação ou de Saúde fora do ar, o widget mostra o erro, nunca um número parcial; com Saúde escondida no ambiente, conta só o diário (decidido em 2026-12-23, INI-P-24). (decidido em 2026-12-20, INI-P-13) |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/regras-de-negocio/README.md).
 

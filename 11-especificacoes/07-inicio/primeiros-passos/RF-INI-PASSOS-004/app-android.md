@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-INI-PASSOS-004-app-android
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-INI-PASSOS-004
 componente: app-android
@@ -24,14 +24,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Telas aprovadas: InicioPainel (alterada depois da aprovação) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r11 (2026-12-23) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | InicioPainel |
 | Componentes do design system em `3-aprovado` | ✅ | 14 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: INI-P-26 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: INI-P-16, INI-P-26 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -65,8 +65,6 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | InicioPainel | medium | NavigationRail (2 estado(s) diferem) | 1 | 4 colunas | — | o próprio |
 | InicioPainel | expanded | NavigationRail (2 estado(s) diferem) | 1 | 3 colunas | — | o próprio |
 | InicioPainel | large | rail expandido (gaveta) | 1 | 3 colunas | — | o próprio |
-
-- InicioPainel: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -162,7 +160,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 | Regra | Texto |
 |---|---|
 | `RN-INI-PASSOS-004` | **Guia por módulo:** o Início mostra o componente `SetupGuide` com uma aba por módulo, nesta ordem: **Família** ("Adicionar membros", só para administradores, e "Falar com o assistente"), **Alimentação** ("Meta de cada adulto", "Receitas por refeição", "Gerar o primeiro cardápio", "Registrar a primeira refeição no diário") e **Saúde** ("Cadastrar o primeiro treino", "Montar o plano de treino", "Criar um objetivo", "Registrar o primeiro progresso"). Cada passo tem a contagem e uma ação que abre a tela que o resolve. Os passos de Alimentação usam as mesmas contagens do guia do cardápio (`RN-ALI-CARDAPIO-014`). Abre na primeira aba com passos por fazer. Uma aba some quando todos os passos dela estão feitos; o guia some quando não sobra aba. Substitui a lista de `RN-INI-PASSOS-001`. (decidido em 2026-12-20, INI-P-16) |
-| `RN-INI-PASSOS-005` | **Passo feito** no guia por módulo: "Adicionar membros" com outro membro na família; "Falar com o assistente" como em `RN-INI-PASSOS-002`; "Meta de cada adulto" como no guia do cardápio; "Receitas por refeição" quando os três passos de receita daquele guia estão feitos, com a contagem somada, cada passo até o mínimo dele (café da manhã 2, almoço e jantar 3, lanche 2: "4 de 7 receitas") [sugestão INI-P-26]; "Gerar o primeiro cardápio" com algum cardápio na família, atual ou removido, mesmo que o guia do cardápio tenha sido dispensado; "Registrar a primeira refeição no diário" com um registro de quem está usando; "Cadastrar o primeiro treino" com um treino de quem está usando; "Montar o plano de treino" com um plano de quem está usando; "Criar um objetivo" com um objetivo de quem está usando; "Registrar o primeiro progresso" com um registro de progresso ou medida de quem está usando. Dispensar segue `RN-INI-PASSOS-003` e esconde o guia inteiro. |
+| `RN-INI-PASSOS-005` | **Passo feito** no guia por módulo: "Adicionar membros" com outro membro na família; "Falar com o assistente" como em `RN-INI-PASSOS-002`; "Meta de cada adulto" como no guia do cardápio; "Receitas por refeição" quando os três passos de receita daquele guia estão feitos, com a contagem somada, cada passo até o mínimo dele (café da manhã 2, almoço e jantar 3, lanche 2: "4 de 7 receitas") (decidido em 2026-12-23, INI-P-26); "Gerar o primeiro cardápio" com algum cardápio na família, atual ou removido, mesmo que o guia do cardápio tenha sido dispensado; "Registrar a primeira refeição no diário" com um registro de quem está usando; "Cadastrar o primeiro treino" com um treino de quem está usando; "Montar o plano de treino" com um plano de quem está usando; "Criar um objetivo" com um objetivo de quem está usando; "Registrar o primeiro progresso" com um registro de progresso ou medida de quem está usando. Dispensar segue `RN-INI-PASSOS-003` e esconde o guia inteiro. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/regras-de-negocio/README.md).
 

@@ -11,15 +11,15 @@ atualizado: 2026-12-22
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-INI-PASSOS-004](../../../../01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/historias-de-usuario/README.md#rf-ini-passos-004--guia-por-módulo-no-início) · capacidade `primeiros-passos` · revisão: aprovado em 2026-12-20-r10 · registro de validação: `06-qualidade/validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-004.md`
+Requisito: [RF-INI-PASSOS-004](../../../../01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/historias-de-usuario/README.md#rf-ini-passos-004--guia-por-módulo-no-início) · capacidade `primeiros-passos` · revisão: aprovado em 2026-12-22-r11 · registro de validação: `06-qualidade/validacoes/07-inicio/primeiros-passos/RF-INI-PASSOS-004.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
-| `web-app` | [web-app.md](web-app.md) | a fazer | bloqueada |
+| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 

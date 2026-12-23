@@ -1,19 +1,16 @@
 {
   "modulo": "07-inicio",
-  "sha": "8058bc92c",
-  "data": "2026-12-22T21:35:02",
-  "pronto": false,
-  "bloqueios": 3,
+  "sha": "f02675b5d",
+  "data": "2026-12-22T21:43:48",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "26 RF(s) não prontos: RF-INI-ATALHO-001, RF-INI-ATALHO-003, RF-INI-PAINEL-001, RF-INI-PAINEL-002, RF-INI-PAINEL-003, RF-INI-PAINEL-004, RF-INI-PAINEL-005, RF-INI-PAINEL-006…",
-        "15 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): MOD-INI, RF-INI-PAINEL-004, RF-INI-PAINEL-005, RF-INI-PAINEL-007, RF-INI-PAINEL-008, CAP-INI-PAINEL, RF-INI-PASSOS-004, CAP-INI-PASSOS…"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "1 de 27 RFs prontos"
+      "resumo": "27 de 27 RFs prontos"
     },
     {
       "chave": "prototipo",
@@ -83,9 +80,7 @@
     {
       "chave": "divergencias",
       "titulo": "Nenhuma divergência aberta",
-      "bloqueios": [
-        "divergência DIV-210 (aberta): `RF-INI-PASSOS-002` C01 e C02: depois de cadastrar a primeira receita ou o primeiro treino"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": ""
     }

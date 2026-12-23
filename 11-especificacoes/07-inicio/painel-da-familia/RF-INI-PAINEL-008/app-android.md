@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-INI-PAINEL-008-app-android
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-INI-PAINEL-008
 componente: app-android
@@ -24,14 +24,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Casos de teste com camada: aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 8, Mockado 1, Screenshot 5, E2E 1); Telas aprovadas: InicioPainel (alterada depois da aprovação) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r11 (2026-12-23) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | InicioPainel |
 | Componentes do design system em `3-aprovado` | ✅ | 14 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: INI-P-19, INI-P-21 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: INI-P-19, INI-P-21 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -65,8 +65,6 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | InicioPainel | medium | NavigationRail (2 estado(s) diferem) | 1 | 4 colunas | — | o próprio |
 | InicioPainel | expanded | NavigationRail (2 estado(s) diferem) | 1 | 3 colunas | — | o próprio |
 | InicioPainel | large | rail expandido (gaveta) | 1 | 3 colunas | — | o próprio |
-
-- InicioPainel: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -162,7 +160,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 | Regra | Texto |
 |---|---|
-| `RN-INI-PAINEL-009` | **Sequência:** número de dias completos seguidos de quem está usando, até ontem, mais hoje quando hoje já está completo. Um dia não completo zera a sequência no dia seguinte. **Dias passados:** cada dia vale pelo cardápio e pelo plano de treino que estavam em vigor nele; a saúde guarda a vigência do plano a partir do lançamento do painel e, para os dias anteriores, usa o plano atual; um registro feito com atraso conta para o dia registrado e pode refazer a sequência [sugestão INI-P-19]. **Recorde:** fica nas preferências do membro e vale em todos os aparelhos; entre dois valores fica o maior, não o mais recente [sugestão INI-P-21]. Com Alimentação ou Saúde fora do ar, mostra o erro, nunca "0 dias" [sugestão INI-P-24]. **Semana da família:** quantos dias da semana atual **todos os adultos** completaram. Sem pontos, ranking ou comparação entre membros. A sequência é calculada a partir dos dados dos módulos donos: o Início não guarda dados próprios além do recorde. (decidido em 2026-12-20, INI-P-14) |
+| `RN-INI-PAINEL-009` | **Sequência:** número de dias completos seguidos de quem está usando, até ontem, mais hoje quando hoje já está completo. Um dia não completo zera a sequência no dia seguinte. **Dias passados:** cada dia vale pelo cardápio e pelo plano de treino que estavam em vigor nele; a saúde guarda a vigência do plano a partir do lançamento do painel e, para os dias anteriores, usa o plano atual; um registro feito com atraso conta para o dia registrado e pode refazer a sequência (decidido em 2026-12-23, INI-P-19). **Recorde:** fica nas preferências do membro e vale em todos os aparelhos; entre dois valores fica o maior, não o mais recente (decidido em 2026-12-23, INI-P-21). Com Alimentação ou Saúde fora do ar, mostra o erro, nunca "0 dias" (decidido em 2026-12-23, INI-P-24). **Semana da família:** quantos dias da semana atual **todos os adultos** completaram. Sem pontos, ranking ou comparação entre membros. A sequência é calculada a partir dos dados dos módulos donos: o Início não guarda dados próprios além do recorde. (decidido em 2026-12-20, INI-P-14) |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/regras-de-negocio/README.md).
 

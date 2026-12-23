@@ -2,7 +2,7 @@
   "modulo": "07-inicio",
   "contrato": "family",
   "data_de_referencia": "2026-12-08",
-  "observacao": "Dados sintéticos do painel do Início, na forma dos contratos. O nome do caso é o estado do protótipo InicioPainel. As consultas agregadas (`GetHomeNutritionSummary`, `GetHomeHealthSummary`) são a proposta da rodada r11 (INI-P-20). Os casos das consultas que o Início atual usa vêm dos dados dos módulos 02, 03 e 04.",
+  "observacao": "Dados sintéticos do painel do Início, na forma dos contratos. O nome do caso é o estado do protótipo InicioPainel. As consultas agregadas (`GetHomeNutritionSummary`, `GetHomeHealthSummary`) foram aprovadas na rodada r11 (INI-P-20). Os casos das consultas que o Início atual usa vêm dos dados dos módulos 02, 03 e 04.",
   "respostas": {
     "ListFamilyMembers": [
       {

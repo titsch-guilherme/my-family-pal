@@ -1,6 +1,6 @@
 {
   "modulo": "07-inicio",
-  "atualizado": "2026-12-22T21:34:43",
+  "atualizado": "2026-12-22T21:43:36",
   "itens": {
     "MOD:07-inicio": {
       "tipo": "MOD",
@@ -30,14 +30,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "08202bc55315577a"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "863b56e1a8277ba5"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "08202bc55315577a"
+      "hash": "863b56e1a8277ba5"
     },
     "CAP:primeiros-passos": {
       "tipo": "CAP",
@@ -67,14 +75,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "075a5daaf0802f2f"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9000a51ccce64e39"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "075a5daaf0802f2f"
+      "hash": "9000a51ccce64e39"
     },
     "RF:RF-INI-PASSOS-001": {
       "tipo": "RF",
@@ -850,14 +866,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c8b83c107d0763de"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "85ea55f4f8533f07"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c8b83c107d0763de"
+      "hash": "85ea55f4f8533f07"
     },
     "CT:RF-INI-ATALHO-001": {
       "tipo": "CT",
@@ -1182,14 +1206,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "86b205edbcf5097f"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "73ea735fbe5dbe7b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r06",
-      "data": "2026-12-14",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "86b205edbcf5097f",
+      "hash": "73ea735fbe5dbe7b",
       "rfs_hash": {
         "RF-INI-ATALHO-001": "b24b6ddd5deac92e",
         "RF-INI-ATALHO-003": "3bc456c0d3b84fb1",
@@ -1198,7 +1230,7 @@
         "RF-INI-PASSOS-003": "78e465dd5c3fa040",
         "RF-INI-RESUMO-001": "8e07b5107af6658e",
         "RF-INI-RESUMO-002": "c6d4549d7f163680",
-        "RF-INI-RESUMO-003": "a76d31d6775fb94c",
+        "RF-INI-RESUMO-003": "dc9b39cc28b5dca6",
         "RF-INI-RESUMO-004": "f038961f08ab00cc",
         "RF-INI-RESUMO-005": "8f37f3db671c321e",
         "RF-INI-RESUMO-006": "c6b17790a523ebe3",
@@ -1470,14 +1502,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "72216fc900e5fff6"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "19eafee82008072d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "72216fc900e5fff6"
+      "hash": "19eafee82008072d"
     },
     "RF:RF-INI-PAINEL-005": {
       "tipo": "RF",
@@ -1491,14 +1531,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4c07e0a1fbe76150"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0cef6230fe12ce57"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4c07e0a1fbe76150"
+      "hash": "0cef6230fe12ce57"
     },
     "RF:RF-INI-PAINEL-006": {
       "tipo": "RF",
@@ -1533,14 +1581,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "67f62dedde47f272"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f8ccd9c8a82e324a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "67f62dedde47f272"
+      "hash": "f8ccd9c8a82e324a"
     },
     "RF:RF-INI-PAINEL-008": {
       "tipo": "RF",
@@ -1554,14 +1610,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7702f3e7884552a5"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "301c039019b39843"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7702f3e7884552a5"
+      "hash": "301c039019b39843"
     },
     "RF:RF-INI-PAINEL-009": {
       "tipo": "RF",
@@ -1659,14 +1723,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6cf94b2a9eac2c0e"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "214e809a6271d267"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6cf94b2a9eac2c0e"
+      "hash": "214e809a6271d267"
     },
     "RF:RF-INI-PASSOS-004": {
       "tipo": "RF",
@@ -1680,14 +1752,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "91025bcbf7dee936"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0d3a584174c015df"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "91025bcbf7dee936"
+      "hash": "0d3a584174c015df"
     },
     "CT:RF-INI-PAINEL-001": {
       "tipo": "CT",
@@ -1764,14 +1844,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bcc2caf44914f3fc"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ff9bfb1c68e5b923"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "bcc2caf44914f3fc"
+      "hash": "ff9bfb1c68e5b923"
     },
     "CT:RF-INI-PAINEL-005": {
       "tipo": "CT",
@@ -1785,14 +1873,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "3156095bfc142496"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7a9d9c7591b7d198"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3156095bfc142496"
+      "hash": "7a9d9c7591b7d198"
     },
     "CT:RF-INI-PAINEL-006": {
       "tipo": "CT",
@@ -1827,14 +1923,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f0ace7f9b7a72917"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4d1a355d6df4a09d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f0ace7f9b7a72917"
+      "hash": "4d1a355d6df4a09d"
     },
     "CT:RF-INI-PAINEL-008": {
       "tipo": "CT",
@@ -1848,14 +1952,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "57363303831c8157"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4bba53fa5d173d94"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "57363303831c8157"
+      "hash": "4bba53fa5d173d94"
     },
     "CT:RF-INI-PAINEL-009": {
       "tipo": "CT",
@@ -1974,28 +2086,36 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ab15a7c367ddd2b5"
+        },
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8e4e20738f0c5071"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "data": "2026-12-20",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ab15a7c367ddd2b5",
+      "hash": "8e4e20738f0c5071",
       "rfs_hash": {
         "RF-INI-PAINEL-001": "ce03594b196fe58e",
         "RF-INI-PAINEL-002": "8d1493da0b77ac60",
         "RF-INI-PAINEL-003": "8bb17050c4f00394",
-        "RF-INI-PAINEL-004": "72216fc900e5fff6",
-        "RF-INI-PAINEL-005": "4c07e0a1fbe76150",
+        "RF-INI-PAINEL-004": "19eafee82008072d",
+        "RF-INI-PAINEL-005": "0cef6230fe12ce57",
         "RF-INI-PAINEL-006": "86c6f5ce2735cdbe",
-        "RF-INI-PAINEL-007": "67f62dedde47f272",
-        "RF-INI-PAINEL-008": "7702f3e7884552a5",
+        "RF-INI-PAINEL-007": "f8ccd9c8a82e324a",
+        "RF-INI-PAINEL-008": "301c039019b39843",
         "RF-INI-PAINEL-009": "c5fbedd14772c460",
         "RF-INI-PAINEL-010": "100ee8fc7d29989a",
         "RF-INI-PAINEL-011": "cafe2b13ab430302",
         "RF-INI-PAINEL-012": "ebd8ad563c6d715c",
-        "RF-INI-PASSOS-004": "91025bcbf7dee936",
+        "RF-INI-PASSOS-004": "0d3a584174c015df",
         "RF-INI-RESUMO-001": "8e07b5107af6658e",
         "RF-INI-RESUMO-002": "c6d4549d7f163680",
         "RF-INI-RESUMO-005": "8f37f3db671c321e",
@@ -2023,6 +2143,195 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "322dbe14ab5ce256"
+    },
+    "PQ:INI-P-18": {
+      "tipo": "PQ",
+      "id": "INI-P-18",
+      "titulo": "O plano **por estrutura** (o modelo padrão) tem dias livres. Quando \"hoje\" é dia de treino nele? (PQ-426)",
+      "historico": [
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4346aec37ef25610"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4346aec37ef25610"
+    },
+    "PQ:INI-P-19": {
+      "tipo": "PQ",
+      "id": "INI-P-19",
+      "titulo": "A sequência olha dias passados. O que vale quando o plano mudou depois, ou quando o registro é feito com atraso? (PQ-427)",
+      "historico": [
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "faff6f07e8d9045e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "faff6f07e8d9045e"
+    },
+    "PQ:INI-P-20": {
+      "tipo": "PQ",
+      "id": "INI-P-20",
+      "titulo": "Com as consultas de hoje, abrir o Início faria dezenas de chamadas (por membro e por dia). Criamos consultas próprias? (PQ-428)",
+      "historico": [
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "69ffa1a0acc0eb90"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "69ffa1a0acc0eb90"
+    },
+    "PQ:INI-P-21": {
+      "tipo": "PQ",
+      "id": "INI-P-21",
+      "titulo": "Onde fica guardado o **recorde** da sequência? (PQ-429)",
+      "historico": [
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8516d96ad0adc3d2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8516d96ad0adc3d2"
+    },
+    "PQ:INI-P-22": {
+      "tipo": "PQ",
+      "id": "INI-P-22",
+      "titulo": "O treino que outro membro está fazendo agora aparece como \"Em andamento\"? (PQ-430)",
+      "historico": [
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "80697bd57bcb265e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "80697bd57bcb265e"
+    },
+    "PQ:INI-P-23": {
+      "tipo": "PQ",
+      "id": "INI-P-23",
+      "titulo": "Tocar em \"Semana de treinos\" abriria um histórico de treinos, tela que não existe. Para onde leva? (PQ-431)",
+      "historico": [
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0f3e6c13d1b05a38"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "0f3e6c13d1b05a38"
+    },
+    "PQ:INI-P-24": {
+      "tipo": "PQ",
+      "id": "INI-P-24",
+      "titulo": "Dia completo e Sequência dependem de Alimentação e de Saúde. O que mostram quando uma falha ou está escondida? (PQ-432)",
+      "historico": [
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8c1f1ae33ba205d3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8c1f1ae33ba205d3"
+    },
+    "PQ:INI-P-25": {
+      "tipo": "PQ",
+      "id": "INI-P-25",
+      "titulo": "O que acontece com os requisitos do Início atual que o painel contradiz (`RF-INI-PASSOS-001` e `-002`, `RF-INI-RESUMO-003`, `-004` e `-008`)? (PQ-433)",
+      "historico": [
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "32b747f4d20294de"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "32b747f4d20294de"
+    },
+    "PQ:INI-P-26": {
+      "tipo": "PQ",
+      "id": "INI-P-26",
+      "titulo": "A tela de exemplo mostrava \"4 de 9 receitas\", mas o guia do cardápio pede 2 + 3 + 2. Qual é o total? (PQ-434)",
+      "historico": [
+        {
+          "rodada": "2026-12-22-r11",
+          "data": "2026-12-23",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c6d5a767c5b7d715"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-22-r11",
+      "data": "2026-12-23",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "c6d5a767c5b7d715"
     }
   },
   "rodadas": [
@@ -2138,7 +2447,15 @@
       "rodada": "2026-12-22-r11",
       "gerada_em": "2026-12-22T21:34:41",
       "itens": 110,
-      "registrada_em": null
+      "registrada_em": "2026-12-22T21:42:52",
+      "revisor": "Guilherme",
+      "aprovados": 24,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-22T21:42:52",
+        "confirmado_por": "Guilherme, thread do projeto, 2026-12-23 02:41 UTC (\"aprovado\")"
+      }
     }
   ],
   "auditorias": [
@@ -2220,20 +2537,20 @@
     },
     {
       "data": "2026-12-22",
-      "gerado_em": "2026-12-22T21:32:12",
+      "gerado_em": "2026-12-22T21:43:36",
       "total_rf": 27,
-      "prontos": 9,
-      "percentual": 33.3,
-      "bloqueios": 19,
+      "prontos": 27,
+      "percentual": 100.0,
+      "bloqueios": 0,
       "arquivo": "2026-12-22-auditoria.html",
       "aprovados": {
-        "MOD": 0,
-        "PQ": 11,
-        "RF": 22,
-        "CAP": 2,
-        "ART": 0,
-        "CT": 23,
-        "TELA": 1,
+        "MOD": 1,
+        "PQ": 20,
+        "RF": 27,
+        "CAP": 4,
+        "ART": 1,
+        "CT": 27,
+        "TELA": 2,
         "COMP": 16,
         "ADR": 6
       }

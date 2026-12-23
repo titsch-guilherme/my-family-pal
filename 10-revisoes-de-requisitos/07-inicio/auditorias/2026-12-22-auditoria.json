@@ -3,10 +3,10 @@
   "titulo": "07-inicio",
   "sigla": "INI",
   "data": "2026-12-22",
-  "gerado_em": "2026-12-22T21:32:12",
+  "gerado_em": "2026-12-22T21:43:36",
   "total_rf": 27,
-  "prontos": 9,
-  "percentual": 33.3,
+  "prontos": 27,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-INI-ATALHO-001",
@@ -495,8 +495,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -520,9 +520,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-002",
@@ -624,8 +624,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -649,9 +649,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-003",
@@ -753,8 +753,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -778,9 +778,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-004",
@@ -798,8 +798,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -819,8 +819,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 6, Mockado 1, Screenshot 3, E2E 2)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-22-r11; cenários por camada: Unitário 6, Mockado 1, Screenshot 3, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -882,8 +882,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -907,9 +907,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-005",
@@ -927,8 +927,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -948,8 +948,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 2, Mockado 1, Screenshot 2, E2E 2)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-22-r11; cenários por camada: Unitário 2, Mockado 1, Screenshot 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -1011,8 +1011,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1036,9 +1036,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-006",
@@ -1140,8 +1140,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1165,9 +1165,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-007",
@@ -1185,8 +1185,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1206,8 +1206,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 6, Mockado 3, Screenshot 4, E2E 1)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-22-r11; cenários por camada: Unitário 6, Mockado 3, Screenshot 4, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1269,8 +1269,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1294,9 +1294,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-008",
@@ -1314,8 +1314,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1335,8 +1335,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 8, Mockado 1, Screenshot 5, E2E 1)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-22-r11; cenários por camada: Unitário 8, Mockado 1, Screenshot 5, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -1398,8 +1398,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1423,9 +1423,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-009",
@@ -1527,8 +1527,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1552,9 +1552,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-010",
@@ -1656,8 +1656,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1681,9 +1681,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-011",
@@ -1785,8 +1785,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1810,9 +1810,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PAINEL-012",
@@ -1914,8 +1914,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1939,9 +1939,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-PASSOS-001",
@@ -2346,8 +2346,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -2430,8 +2430,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2455,9 +2455,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-RESUMO-001",
@@ -2559,8 +2559,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2584,9 +2584,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-RESUMO-002",
@@ -2688,8 +2688,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2713,9 +2713,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-RESUMO-003",
@@ -3075,8 +3075,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3100,9 +3100,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-RESUMO-006",
@@ -3204,8 +3204,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3229,9 +3229,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-RESUMO-007",
@@ -3333,8 +3333,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "InicioPainel (alterada depois da aprovação)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3358,9 +3358,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-INI-RESUMO-008",
@@ -3492,287 +3492,64 @@
       "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "TELA:inicio/InicioPainel",
-      "tipo": "TELA",
-      "rotulo": "Tela InicioPainel",
-      "situacao": "alterada depois da aprovação",
-      "rfs": [
-        "RF-INI-PAINEL-001",
-        "RF-INI-PAINEL-002",
-        "RF-INI-PAINEL-003",
-        "RF-INI-PAINEL-004",
-        "RF-INI-PAINEL-005",
-        "RF-INI-PAINEL-006",
-        "RF-INI-PAINEL-007",
-        "RF-INI-PAINEL-008",
-        "RF-INI-PAINEL-009",
-        "RF-INI-PAINEL-010",
-        "RF-INI-PAINEL-011",
-        "RF-INI-PAINEL-012",
-        "RF-INI-PASSOS-004",
-        "RF-INI-RESUMO-001",
-        "RF-INI-RESUMO-002",
-        "RF-INI-RESUMO-005",
-        "RF-INI-RESUMO-006",
-        "RF-INI-RESUMO-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:INI-P-25",
-      "tipo": "PQ",
-      "rotulo": "INI-P-25 — O que acontece com os requisitos do Início atual que o painel contradiz (`RF-INI-PASSOS-00",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-PASSOS-001",
-        "RF-INI-RESUMO-003"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:INI-P-18",
-      "tipo": "PQ",
-      "rotulo": "INI-P-18 — O plano **por estrutura** (o modelo padrão) tem dias livres. Quando \"hoje\" é dia de treino",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-PAINEL-004"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:INI-P-19",
-      "tipo": "PQ",
-      "rotulo": "INI-P-19 — A sequência olha dias passados. O que vale quando o plano mudou depois, ou quando o regist",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-PAINEL-008"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:INI-P-21",
-      "tipo": "PQ",
-      "rotulo": "INI-P-21 — Onde fica guardado o **recorde** da sequência? (PQ-429)",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-PAINEL-008"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:INI-P-22",
-      "tipo": "PQ",
-      "rotulo": "INI-P-22 — O treino que outro membro está fazendo agora aparece como \"Em andamento\"? (PQ-430)",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-PAINEL-004"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:INI-P-23",
-      "tipo": "PQ",
-      "rotulo": "INI-P-23 — Tocar em \"Semana de treinos\" abriria um histórico de treinos, tela que não existe. Para on",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-PAINEL-005"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:INI-P-24",
-      "tipo": "PQ",
-      "rotulo": "INI-P-24 — Dia completo e Sequência dependem de Alimentação e de Saúde. O que mostram quando uma falh",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-PAINEL-007"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:INI-P-26",
-      "tipo": "PQ",
-      "rotulo": "INI-P-26 — A tela de exemplo mostrava \"4 de 9 receitas\", mas o guia do cardápio pede 2 + 3 + 2. Qual ",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-INI-PASSOS-004"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "RF:RF-INI-PAINEL-004",
-      "tipo": "RF",
-      "rotulo": "RF-INI-PAINEL-004 — Widget Treino de hoje",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-INI-PAINEL-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-INI-PAINEL-005",
-      "tipo": "RF",
-      "rotulo": "RF-INI-PAINEL-005 — Widget Semana de treinos",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-INI-PAINEL-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-INI-PAINEL-007",
-      "tipo": "RF",
-      "rotulo": "RF-INI-PAINEL-007 — Dia completo de cada membro",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-INI-PAINEL-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-INI-PAINEL-008",
-      "tipo": "RF",
-      "rotulo": "RF-INI-PAINEL-008 — Sequência de dias completos",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-INI-PAINEL-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-INI-PASSOS-004",
-      "tipo": "RF",
-      "rotulo": "RF-INI-PASSOS-004 — Guia por módulo no Início",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-INI-PASSOS-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-INI-PAINEL-004",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-INI-PAINEL-004",
-      "situacao": "alterados depois da aprovação",
-      "rfs": [
-        "RF-INI-PAINEL-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-INI-PAINEL-005",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-INI-PAINEL-005",
-      "situacao": "alterados depois da aprovação",
-      "rfs": [
-        "RF-INI-PAINEL-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-INI-PAINEL-007",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-INI-PAINEL-007",
-      "situacao": "alterados depois da aprovação",
-      "rfs": [
-        "RF-INI-PAINEL-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-INI-PAINEL-008",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-INI-PAINEL-008",
-      "situacao": "alterados depois da aprovação",
-      "rfs": [
-        "RF-INI-PAINEL-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:INI-P-20",
-      "tipo": "PQ",
-      "rotulo": "INI-P-20 — Com as consultas de hoje, abrir o Início faria dezenas de chamadas (por membro e por dia).",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 1
+      "rev_aprovado": 1
     },
     "PQ": {
       "total": 26,
-      "aprovado": 11,
-      "em_revisao": 15,
+      "aprovado": 20,
+      "em_revisao": 6,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 8,
+      "rev_aprovado": 17,
       "invalidado": 6
     },
     "RF": {
       "total": 27,
-      "aprovado": 22,
-      "em_revisao": 5,
+      "aprovado": 27,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 22,
-      "invalidado": 5
+      "rev_aprovado": 27
     },
     "CAP": {
       "total": 4,
-      "aprovado": 2,
-      "em_revisao": 2,
+      "aprovado": 4,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 2,
-      "invalidado": 2
+      "rev_aprovado": 4
     },
     "ART": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 1
+      "rev_aprovado": 1
     },
     "CT": {
       "total": 27,
-      "aprovado": 23,
-      "em_revisao": 4,
+      "aprovado": 27,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 23,
-      "invalidado": 4
+      "rev_aprovado": 27
     },
     "TELA": {
       "total": 2,
-      "aprovado": 1,
-      "em_revisao": 1,
+      "aprovado": 2,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 1,
-      "invalidado": 1
+      "rev_aprovado": 2
     },
     "COMP": {
       "total": 16,
@@ -3791,58 +3568,8 @@
       "rev_aprovado": 5
     }
   },
-  "falhas_por_check": {
-    "Telas aprovadas": 18,
-    "Requisito aprovado": 5,
-    "Casos de teste com camada": 4
-  },
-  "pqs_abertas": [
-    {
-      "id": "INI-P-18",
-      "titulo": "O plano **por estrutura** (o modelo padrão) tem dias livres. Quando \"hoje\" é dia de treino nele? (PQ-426)",
-      "sugestao": "Folgas do ciclo contam em dias: hoje pede treino quando os dias desde a última sessão passam das folgas sugeridas; sem sessão, o primeiro treino é hoje; o treino pendente continua sendo o do dia até ser feito [sugestão INI-P-18]"
-    },
-    {
-      "id": "INI-P-19",
-      "titulo": "A sequência olha dias passados. O que vale quando o plano mudou depois, ou quando o registro é feito com atraso? (PQ-427)",
-      "sugestao": "Cada dia vale pelo cardápio e pelo plano em vigor nele; a saúde passa a guardar a vigência do plano a partir do lançamento (antes disso, o plano atual); registro atrasado conta [sugestão INI-P-19]"
-    },
-    {
-      "id": "INI-P-20",
-      "titulo": "Com as consultas de hoje, abrir o Início faria dezenas de chamadas (por membro e por dia). Criamos consultas próprias? (PQ-428)",
-      "sugestao": "Sim, duas agregadas, uma por serviço dono: `QRY-GetHomeNutritionSummary` (Alimentação) e `QRY-GetHomeHealthSummary` (Saúde), com até 92 dias por chamada; o app junta as duas partes [sugestão INI-P-20]"
-    },
-    {
-      "id": "INI-P-21",
-      "titulo": "Onde fica guardado o **recorde** da sequência? (PQ-429)",
-      "sugestao": "Nas preferências do membro (`homeBestStreak`), igual em todos os aparelhos; entre dois valores fica o maior. A comemoração do dia fica só no aparelho [sugestão INI-P-21]"
-    },
-    {
-      "id": "INI-P-22",
-      "titulo": "O treino que outro membro está fazendo agora aparece como \"Em andamento\"? (PQ-430)",
-      "sugestao": "Só se foi aberto no web ou pelo assistente. No celular a sessão vive no aparelho (ADR-0038): para os outros, aparece quando é concluída [sugestão INI-P-22]"
-    },
-    {
-      "id": "INI-P-23",
-      "titulo": "Tocar em \"Semana de treinos\" abriria um histórico de treinos, tela que não existe. Para onde leva? (PQ-431)",
-      "sugestao": "Abre Treinos em Saúde; a tela de histórico entra no backlog (`BL-SAU-HISTORICO-01`) [sugestão INI-P-23]"
-    },
-    {
-      "id": "INI-P-24",
-      "titulo": "Dia completo e Sequência dependem de Alimentação e de Saúde. O que mostram quando uma falha ou está escondida? (PQ-432)",
-      "sugestao": "Se uma falha, mostram erro com \"Tentar de novo\", nunca zero; com Saúde escondida no ambiente, contam só o diário [sugestão INI-P-24]"
-    },
-    {
-      "id": "INI-P-25",
-      "titulo": "O que acontece com os requisitos do Início atual que o painel contradiz (`RF-INI-PASSOS-001` e `-002`, `RF-INI-RESUMO-003`, `-004` e `-008`)? (PQ-433)",
-      "sugestao": "Valem até o painel entrar em cada plataforma e ficam obsoletos nela a partir daí; as janelas de refeição de `RN-INI-RESUMO-003` continuam valendo dentro do painel [sugestão INI-P-25]"
-    },
-    {
-      "id": "INI-P-26",
-      "titulo": "A tela de exemplo mostrava \"4 de 9 receitas\", mas o guia do cardápio pede 2 + 3 + 2. Qual é o total? (PQ-434)",
-      "sugestao": "7, a soma dos mínimos do guia do cardápio: \"4 de 7 receitas\" [sugestão INI-P-26]"
-    }
-  ],
+  "falhas_por_check": {},
+  "pqs_abertas": [],
   "adiadas": [
     {
       "id": "ADI-008",
@@ -3862,15 +3589,6 @@
   "avisos": [],
   "revisao_adiada": false,
   "alterados_desde_decisao": [
-    {
-      "chave": "MOD:07-inicio",
-      "tipo": "MOD",
-      "id": "MOD-INI",
-      "titulo": "07-inicio",
-      "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "invalida_aprovacao": true
-    },
     {
       "chave": "PQ:INI-P-01",
       "tipo": "PQ",
@@ -3906,135 +3624,11 @@
       "decisao": "invalidado",
       "rodada": "2026-12-10-r02",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "RF:RF-INI-PAINEL-004",
-      "tipo": "RF",
-      "id": "RF-INI-PAINEL-004",
-      "titulo": "Widget Treino de hoje",
-      "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-INI-PAINEL-005",
-      "tipo": "RF",
-      "id": "RF-INI-PAINEL-005",
-      "titulo": "Widget Semana de treinos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-INI-PAINEL-007",
-      "tipo": "RF",
-      "id": "RF-INI-PAINEL-007",
-      "titulo": "Dia completo de cada membro",
-      "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-INI-PAINEL-008",
-      "tipo": "RF",
-      "id": "RF-INI-PAINEL-008",
-      "titulo": "Sequência de dias completos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CAP:painel-da-familia",
-      "tipo": "CAP",
-      "id": "CAP-INI-PAINEL",
-      "titulo": "painel-da-familia",
-      "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-INI-PASSOS-004",
-      "tipo": "RF",
-      "id": "RF-INI-PASSOS-004",
-      "titulo": "Guia por módulo no Início",
-      "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CAP:primeiros-passos",
-      "tipo": "CAP",
-      "id": "CAP-INI-PASSOS",
-      "titulo": "primeiros-passos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ART:catalogo-de-textos",
-      "tipo": "ART",
-      "id": "ART-TEXTOS",
-      "titulo": "Catálogo de textos dos apps",
-      "decisao": "aprovado",
-      "rodada": "2026-12-22-r10",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CT:RF-INI-PAINEL-004",
-      "tipo": "CT",
-      "id": "RF-INI-PAINEL-004 · casos de teste",
-      "titulo": "Widget Treino de hoje",
-      "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CT:RF-INI-PAINEL-005",
-      "tipo": "CT",
-      "id": "RF-INI-PAINEL-005 · casos de teste",
-      "titulo": "Widget Semana de treinos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CT:RF-INI-PAINEL-007",
-      "tipo": "CT",
-      "id": "RF-INI-PAINEL-007 · casos de teste",
-      "titulo": "Dia completo de cada membro",
-      "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CT:RF-INI-PAINEL-008",
-      "tipo": "CT",
-      "id": "RF-INI-PAINEL-008 · casos de teste",
-      "titulo": "Sequência de dias completos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "TELA:inicio/InicioPainel",
-      "tipo": "TELA",
-      "id": "inicio/InicioPainel",
-      "titulo": "Início (painel da família)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-20-r10",
-      "invalida_aprovacao": true
     }
   ],
-  "telas_a_atualizar": [
-    {
-      "chave": "TELA:inicio/Inicio",
-      "tipo": "TELA",
-      "id": "inicio/Inicio",
-      "rf": "RF-INI-RESUMO-003",
-      "motivo": "RF alterado depois da aprovação da tela (a76d31d6 → dc9b39cc)"
-    }
-  ],
+  "telas_a_atualizar": [],
   "resolvidos": {
+    "MOD:07-inicio": "aprovado na rodada 2026-12-22-r11",
     "PQ:INI-P-01": "decidida (registrada no módulo)",
     "PQ:INI-P-02": "decidida (registrada no módulo)",
     "PQ:INI-P-03": "decidida (registrada no módulo)",
@@ -4052,6 +3646,15 @@
     "PQ:INI-P-15": "decidida (registrada no módulo)",
     "PQ:INI-P-16": "decidida (registrada no módulo)",
     "PQ:INI-P-17": "decidida (registrada no módulo)",
+    "PQ:INI-P-18": "decidida (registrada no módulo)",
+    "PQ:INI-P-19": "decidida (registrada no módulo)",
+    "PQ:INI-P-20": "decidida (registrada no módulo)",
+    "PQ:INI-P-21": "decidida (registrada no módulo)",
+    "PQ:INI-P-22": "decidida (registrada no módulo)",
+    "PQ:INI-P-23": "decidida (registrada no módulo)",
+    "PQ:INI-P-24": "decidida (registrada no módulo)",
+    "PQ:INI-P-25": "decidida (registrada no módulo)",
+    "PQ:INI-P-26": "decidida (registrada no módulo)",
     "RF:RF-INI-ATALHO-001": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-ATALHO-002": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-ATALHO-003": "aprovado na rodada 2026-12-10-r02",
@@ -4059,14 +3662,21 @@
     "RF:RF-INI-PAINEL-001": "aprovado na rodada 2026-12-20-r10",
     "RF:RF-INI-PAINEL-002": "aprovado na rodada 2026-12-20-r10",
     "RF:RF-INI-PAINEL-003": "aprovado na rodada 2026-12-20-r10",
+    "RF:RF-INI-PAINEL-004": "aprovado na rodada 2026-12-22-r11",
+    "RF:RF-INI-PAINEL-005": "aprovado na rodada 2026-12-22-r11",
     "RF:RF-INI-PAINEL-006": "aprovado na rodada 2026-12-20-r10",
+    "RF:RF-INI-PAINEL-007": "aprovado na rodada 2026-12-22-r11",
+    "RF:RF-INI-PAINEL-008": "aprovado na rodada 2026-12-22-r11",
     "RF:RF-INI-PAINEL-009": "aprovado na rodada 2026-12-20-r10",
     "RF:RF-INI-PAINEL-010": "aprovado na rodada 2026-12-20-r10",
     "RF:RF-INI-PAINEL-011": "aprovado na rodada 2026-12-20-r10",
     "RF:RF-INI-PAINEL-012": "aprovado na rodada 2026-12-20-r10",
+    "CAP:painel-da-familia": "aprovado na rodada 2026-12-22-r11",
     "RF:RF-INI-PASSOS-001": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-PASSOS-002": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-PASSOS-003": "aprovado na rodada 2026-12-10-r02",
+    "RF:RF-INI-PASSOS-004": "aprovado na rodada 2026-12-22-r11",
+    "CAP:primeiros-passos": "aprovado na rodada 2026-12-22-r11",
     "RF:RF-INI-RESUMO-001": "aprovado na rodada 2026-12-11-r04",
     "RF:RF-INI-RESUMO-002": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-RESUMO-003": "aprovado na rodada 2026-12-14-r08",
@@ -4076,13 +3686,18 @@
     "RF:RF-INI-RESUMO-007": "aprovado na rodada 2026-12-10-r02",
     "RF:RF-INI-RESUMO-008": "aprovado na rodada 2026-12-10-r02",
     "CAP:resumo-do-dia": "aprovado na rodada 2026-12-14-r08",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-22-r11",
     "CT:RF-INI-ATALHO-001": "aprovado na rodada 2026-12-13-r05",
     "CT:RF-INI-ATALHO-002": "aprovado na rodada 2026-12-13-r05",
     "CT:RF-INI-ATALHO-003": "aprovado na rodada 2026-12-13-r06",
     "CT:RF-INI-PAINEL-001": "aprovado na rodada 2026-12-20-r10",
     "CT:RF-INI-PAINEL-002": "aprovado na rodada 2026-12-20-r10",
     "CT:RF-INI-PAINEL-003": "aprovado na rodada 2026-12-20-r10",
+    "CT:RF-INI-PAINEL-004": "aprovado na rodada 2026-12-22-r11",
+    "CT:RF-INI-PAINEL-005": "aprovado na rodada 2026-12-22-r11",
     "CT:RF-INI-PAINEL-006": "aprovado na rodada 2026-12-20-r10",
+    "CT:RF-INI-PAINEL-007": "aprovado na rodada 2026-12-22-r11",
+    "CT:RF-INI-PAINEL-008": "aprovado na rodada 2026-12-22-r11",
     "CT:RF-INI-PAINEL-009": "aprovado na rodada 2026-12-20-r10",
     "CT:RF-INI-PAINEL-010": "aprovado na rodada 2026-12-20-r10",
     "CT:RF-INI-PAINEL-011": "aprovado na rodada 2026-12-20-r10",
@@ -4099,7 +3714,8 @@
     "CT:RF-INI-RESUMO-006": "aprovado na rodada 2026-12-13-r05",
     "CT:RF-INI-RESUMO-007": "aprovado na rodada 2026-12-13-r05",
     "CT:RF-INI-RESUMO-008": "aprovado na rodada 2026-12-13-r05",
-    "TELA:inicio/Inicio": "aprovado na rodada 2026-12-13-r06",
+    "TELA:inicio/Inicio": "aprovado na rodada 2026-12-22-r11",
+    "TELA:inicio/InicioPainel": "aprovado na rodada 2026-12-22-r11",
     "COMP:Avatar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Banner": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",

@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-INI-PAINEL-009-app-android
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-INI-PAINEL-009
 componente: app-android
@@ -25,11 +25,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-20-r10 (2026-12-20) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: InicioPainel (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | InicioPainel |
 | Componentes do design system em `3-aprovado` | ✅ | 14 componentes |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -56,8 +56,6 @@ Sem contrato próprio. Matriz: —.
 | InicioPainel | medium | NavigationRail (2 estado(s) diferem) | 1 | 4 colunas | — | o próprio |
 | InicioPainel | expanded | NavigationRail (2 estado(s) diferem) | 1 | 3 colunas | — | o próprio |
 | InicioPainel | large | rail expandido (gaveta) | 1 | 3 colunas | — | o próprio |
-
-- InicioPainel: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -152,7 +150,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 | Regra | Texto |
 |---|---|
-| `RN-INI-PAINEL-011` | **Estados de cada widget:** **vazio** (o módulo ainda não tem dados: a arte da marca em blocos, um texto curto e uma ação que leva ao primeiro passo do módulo), **em andamento** (progresso parcial: anel ou contagem e a próxima ação) e **feito** (meta do widget atingida no dia: visto e cor de sucesso). Carregamento, erro e sem conexão seguem `RN-INI-RESUMO-007`, por widget: o widget que depende de dois módulos (Dia completo e Sequência) dá erro quando um deles falha [sugestão INI-P-24]. O painel lê duas consultas agregadas por abertura, uma de Alimentação (`QRY-GetHomeNutritionSummary`) e uma de Saúde (`QRY-GetHomeHealthSummary`), além do cardápio da semana, dos membros e das preferências; não faz uma chamada por membro nem por dia [sugestão INI-P-20]. |
+| `RN-INI-PAINEL-011` | **Estados de cada widget:** **vazio** (o módulo ainda não tem dados: a arte da marca em blocos, um texto curto e uma ação que leva ao primeiro passo do módulo), **em andamento** (progresso parcial: anel ou contagem e a próxima ação) e **feito** (meta do widget atingida no dia: visto e cor de sucesso). Carregamento, erro e sem conexão seguem `RN-INI-RESUMO-007`, por widget: o widget que depende de dois módulos (Dia completo e Sequência) dá erro quando um deles falha (decidido em 2026-12-23, INI-P-24). O painel lê duas consultas agregadas por abertura, uma de Alimentação (`QRY-GetHomeNutritionSummary`) e uma de Saúde (`QRY-GetHomeHealthSummary`), além do cardápio da semana, dos membros e das preferências; não faz uma chamada por membro nem por dia (decidido em 2026-12-23, INI-P-20). |
 | `RN-INI-PAINEL-012` | **Visual:** os widgets usam as cores e as formas dos blocos da marca (sálvia, rosé, abeto e nogueira; retângulo de cantos grandes e círculo, ADR-0080): o fundo do estado vazio é um recorte da `mfp-brand-art`, e o anel usa a cor do módulo (Alimentação, Saúde) ou do avatar do membro. A cor nunca é a única pista: cada estado tem texto. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/regras-de-negocio/README.md).

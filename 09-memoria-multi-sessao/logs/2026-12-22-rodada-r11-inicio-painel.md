@@ -9,4 +9,5 @@ status: ativo
 - Tela `InicioPainel`: estado novo `acimaDaMeta`, erro também no Dia completo e na Sequência, "4 de 7 receitas". A tela `Inicio` só ganhou o aviso de que vale até o painel entrar em cada plataforma.
 - Prontos: 114 textos novos no catálogo, dados de exemplo do módulo (`07-inicio.json`), roteiro com os 11 estados do painel e as specs das três plataformas.
 - DIV-209 aceita (o Assistente está escondido de propósito). DIV-210 continua aberta e será corrigida no primeiro PR de código do painel; o `pronto` acusa essa divergência até lá.
-- Próximo: registrar as decisões da r11, propagar com o sim do Guilherme, rodar `pronto --carimbar` e começar pelo serviço e pelo web.
+- 2026-12-23 02:41 UTC: Guilherme aprovou a r11 inteira e a exceção da DIV-210 (DEC-315). Decisões registradas e propagadas.
+- Próximo: merge do PR 409 e o código, começando por serviço e web, com a DIV-210 corrigida no primeiro PR.

@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-INI-PAINEL-004-web-app
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-INI-PAINEL-004
 componente: web-app
@@ -24,14 +24,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Casos de teste com camada: aprovado em 2026-12-20-r10 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 6, Mockado 1, Screenshot 3, E2E 2); Telas aprovadas: InicioPainel (alterada depois da aprovação) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-22-r11 (2026-12-23) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | InicioPainel |
 | Componentes do design system em `3-aprovado` | ✅ | 14 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: INI-P-18, INI-P-22 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: INI-P-18, INI-P-22 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -64,8 +64,6 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | InicioPainel | medium | NavigationRail (2 estado(s) diferem) | 1 | 4 colunas | — | o próprio |
 | InicioPainel | expanded | NavigationRail (2 estado(s) diferem) | 1 | 3 colunas | — | o próprio |
 | InicioPainel | large | rail expandido (gaveta) | 1 | 3 colunas | — | o próprio |
-
-- InicioPainel: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -186,7 +184,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-INI-PAINEL-005` | **Treino de hoje** (retangular): para cada membro com plano, o treino de hoje pelo cálculo do módulo 03 (`RN-SAU-TREINO-005`), com horário se o plano tiver (sem horário, "hoje"); a situação é "feito" (sessão concluída hoje), "em andamento" (`RF-SAU-EXECUCAO-015`), o horário, ou "folga". **Plano por estrutura** (`RN-SAU-TREINO-010`, dias livres): as folgas do ciclo contam em dias; hoje é dia do próximo treino quando os dias desde a última sessão do plano passam das folgas sugeridas antes dele; antes disso é "folga"; sem nenhuma sessão, o primeiro treino do ciclo é de hoje; o treino que não foi feito continua sendo o de hoje até ser feito [sugestão INI-P-18]. **Em andamento** vale para a sessão aberta neste aparelho e para a sessão aberta no web ou pelo assistente; a sessão que outro membro faz no celular dele só aparece ao ser concluída, porque vive no aparelho (ADR-0038); até lá o treino dele continua com o horário ou "hoje" [sugestão INI-P-22]. O título conta os treinos feitos sobre os treinos do dia ("1 de 2 feitos"); folga não conta. Membro sem plano não aparece. Nenhum membro com plano: estado vazio com "Criar plano". |
+| `RN-INI-PAINEL-005` | **Treino de hoje** (retangular): para cada membro com plano, o treino de hoje pelo cálculo do módulo 03 (`RN-SAU-TREINO-005`), com horário se o plano tiver (sem horário, "hoje"); a situação é "feito" (sessão concluída hoje), "em andamento" (`RF-SAU-EXECUCAO-015`), o horário, ou "folga". **Plano por estrutura** (`RN-SAU-TREINO-010`, dias livres): as folgas do ciclo contam em dias; hoje é dia do próximo treino quando os dias desde a última sessão do plano passam das folgas sugeridas antes dele; antes disso é "folga"; sem nenhuma sessão, o primeiro treino do ciclo é de hoje; o treino que não foi feito continua sendo o de hoje até ser feito (decidido em 2026-12-23, INI-P-18). **Em andamento** vale para a sessão aberta neste aparelho e para a sessão aberta no web ou pelo assistente; a sessão que outro membro faz no celular dele só aparece ao ser concluída, porque vive no aparelho (ADR-0038); até lá o treino dele continua com o horário ou "hoje" (decidido em 2026-12-23, INI-P-22). O título conta os treinos feitos sobre os treinos do dia ("1 de 2 feitos"); folga não conta. Membro sem plano não aparece. Nenhum membro com plano: estado vazio com "Criar plano". |
 | `RN-INI-PAINEL-010` | **Membros no painel:** quem está usando e os membros ativos cujos dados ele pode ver no módulo dono: adultos veem os dados uns dos outros (PQ-028, PQ-144); dependentes aparecem para os adultos. Membros convidados que ainda não entraram não aparecem. Ordem: quem está usando primeiro, depois a ordem da tela Família. Esta regra substitui a última frase de `RN-INI-RESUMO-004`. (decidido em 2026-12-20, INI-P-12) |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/regras-de-negocio/README.md).
