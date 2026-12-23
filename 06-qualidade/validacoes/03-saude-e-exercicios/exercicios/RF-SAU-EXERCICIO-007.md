@@ -19,34 +19,34 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-SAU-EXERCICIO-007` | `684dd675e3cb594a` | — |
-| Cenário | `Adicionar o vídeo` | `716d502dfde5ab36` | — |
-| Cenário | `Só a família vê` | `8671eae7709faed8` | — |
-| Cenário | `Link que não é do YouTube` | `b9a683db9a58cda1` | — |
-| Cenário | `Abrir o vídeo` | `3b052c88d368df90` | — |
-| Cenário | `Trocar ou tirar o vídeo` | `162b7eb08a2ef015` | — |
-| Cenário | `Na execução` | `cf2808fed919a093` | — |
-| RN | `RN-SAU-EXERCICIO-009` | `5558b2a077f233a0` | — |
-| Contrato | `codigo/contratos/health/events/ExerciseVideoSet.v1.json` | `d2bd049d7b64ffc8` | — |
-| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `198b3c5792f921dd` | — |
-| Contrato | `codigo/contratos/health/commands/SetExerciseVideo.v1.json` | `53b7ce2c6af98d08` | — |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `4daa60d8c0a5234d` | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Card` | `45548f5420e11dbb` | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `MuscleMap` | `e811b723aa42df93` | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| RF | `RF-SAU-EXERCICIO-007` | `684dd675e3cb594a` | E1 |
+| Cenário | `Adicionar o vídeo` | `716d502dfde5ab36` | E1 |
+| Cenário | `Só a família vê` | `8671eae7709faed8` | E1 |
+| Cenário | `Link que não é do YouTube` | `b9a683db9a58cda1` | E1 |
+| Cenário | `Abrir o vídeo` | `3b052c88d368df90` | E1 |
+| Cenário | `Trocar ou tirar o vídeo` | `162b7eb08a2ef015` | E1 |
+| Cenário | `Na execução` | `cf2808fed919a093` | E1 |
+| RN | `RN-SAU-EXERCICIO-009` | `5558b2a077f233a0` | E1 |
+| Contrato | `codigo/contratos/health/events/ExerciseVideoSet.v1.json` | `d2bd049d7b64ffc8` | E1 |
+| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `198b3c5792f921dd` | E1 |
+| Contrato | `codigo/contratos/health/commands/SetExerciseVideo.v1.json` | `53b7ce2c6af98d08` | E1 |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `4daa60d8c0a5234d` | E1 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Card` | `45548f5420e11dbb` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MuscleMap` | `e811b723aa42df93` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -90,7 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-23 | `PENDENTE` | Local Linux (nuvem): Vitest (contratos 500; serviço: command-side 246, query-side 103; web-app: workouts, goals, ui-web), teclado e capturas no Chromium | passou | branch `claude/video-do-exercicio` (TRE-14, vídeo do exercício no serviço e no web); PR a abrir |
+| E1 | 2026-12-23 | `8134625b4` | Local Linux (nuvem): Vitest (contratos 500; serviço: command-side 246, query-side 103; web-app: workouts, goals, ui-web), teclado e capturas no Chromium | passou | branch `claude/video-do-exercicio` (TRE-14, vídeo do exercício no serviço e no web); PR a abrir |
 
 ## 3. RNF verificados junto
 
@@ -103,6 +103,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-23 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
 
 ## 5. Critérios retirados
 

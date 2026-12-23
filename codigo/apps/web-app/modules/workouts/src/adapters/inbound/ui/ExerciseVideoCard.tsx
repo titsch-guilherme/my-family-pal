@@ -104,7 +104,7 @@ function VideoSheet(props: { readonly saving: boolean; readonly onSave: (url: st
   return (
     <Sheet open title={t.exercises.videoTitle} onClose={props.onClose} closeLabel={t.common.close} unsaved={link !== initial}>
       <form
-        className="bl-form"
+        className="bl-panel"
         noValidate
         onSubmit={(e) => {
           e.preventDefault();
