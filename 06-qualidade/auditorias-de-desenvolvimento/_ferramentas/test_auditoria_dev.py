@@ -379,6 +379,7 @@ class ProvaE2ETest(unittest.TestCase):
     """DEC-663: a `coberto` line of the matrix names the journey; only its run against dev proves the case."""
 
     MOD, WEB, AND = "03-a", "codigo/e2e-web/journeys/03-a/01-x.spec.mjs", "codigo/e2e-mobile/flows/03-a/01-x.yaml"
+    MCP = "codigo/e2e-channels/journeys/03-a/01-x.spec.mjs"
     TITULO = f"[{RF_A}][{RF_B}] 01 the journey"
 
     def setUp(self):
@@ -388,10 +389,10 @@ class ProvaE2ETest(unittest.TestCase):
     def falta(self, casos, plat="web", comp="web-app", mudou=(), existe=True, publicado="def"):
         mudou = mudou if isinstance(mudou, dict) else {"abc": mudou, "def": mudou}
         with tempfile.TemporaryDirectory() as raiz, mock.patch.object(ad, "R", raiz):
-            arq = self.WEB if plat == "web" else self.AND
+            arq = {"web": self.WEB, "mcp-mem": self.MCP}.get(plat, self.AND)
             if existe:
                 Path(raiz, arq).parent.mkdir(parents=True)
-                Path(raiz, arq).write_text(f"test('{self.TITULO}', async () => {{}});" if plat == "web" else f'appId: x\nname: "{self.TITULO}"\n---\n',
+                Path(raiz, arq).write_text(f"test('{self.TITULO}', async () => {{}});" if plat != "and" else f'appId: x\nname: "{self.TITULO}"\n---\n',
                                            encoding="utf-8")
             testes = {"por_rf": {RF_A: {comp: [{"nome": n, "status": s, "sha": "abc", "sha_publicado": publicado} for n, s in casos]}}}
             with mock.patch.object(ad, "mudou_desde", lambda sha, pastas, fora=(): bool(set(pastas) & set(mudou.get(sha, ())))):
@@ -422,6 +423,22 @@ class ProvaE2ETest(unittest.TestCase):
         self.assertIn("publique em dev", self.falta([(self.TITULO, "passou")], mudou=antes_do_deploy))
         self.assertEqual(self.falta([(self.TITULO, "passou")], plat="and", comp="app-android", mudou=antes_do_deploy), "")
         self.assertIn("sem o SHA publicado", self.falta([(self.TITULO, "passou")], publicado=""))
+
+    def test_the_mcp_journey_is_compared_with_what_dev_published_too(self):
+        """ADR-0085: the MCP client calls the published server, so a run before the deploy proves nothing."""
+        passou = [(self.TITULO, "passou")]
+        self.assertEqual(self.falta(passou, plat="mcp-mem", comp="mcp-membros"), "")
+        self.assertIn("publique em dev", self.falta(passou, plat="mcp-mem", comp="mcp-membros", mudou={"abc": [], "def": ["app/module"]}))
+        self.assertIn("sem o SHA publicado", self.falta(passou, plat="mcp-mem", comp="mcp-membros", publicado=""))
+        self.assertIn("sem resultado", self.falta(passou, plat="mcp-mem", comp="web-app"))
+        self.assertEqual(ad.pastas_do_rf("04-x", RF_A, "x", "mcp-mem"), (["codigo/servicos/mcp-membros"], []))
+
+    def test_the_test_case_table_accepts_e2e_without_a_screen_only_for_the_mcp_server(self):
+        def erros(comp):
+            bloco = f"**Casos de teste**\n\n| Caso de teste | Unitário | Mockado | Screenshot | E2E |\n|---|---|---|---|---|\n| C01 Ver | — | — | — | {comp} |\n"
+            return ad.rr.checar_casos(RF_A, "Cenário: Ver\n  Dado a\n", bloco, {comp})["erros"]
+        self.assertEqual(erros("mcp-mem"), [])
+        self.assertTrue(any("não tem interface" in e for e in erros("agente")))
 
     def test_a_deploy_run_with_the_deploy_job_skipped_is_not_what_dev_serves(self):
         """Review of PR 290: a run with every job skipped also ends `success`."""
@@ -490,7 +507,9 @@ class SuitesDeJornadaTest(unittest.TestCase):
     def test_each_platform_with_a_journey_gets_one(self):
         fluxo = {"codigo/e2e-mobile/flows/03-a/01-x.yaml": "name: x\ntags:\n  - and\n---\n- tapOn: ios\n"}
         web = {"codigo/e2e-web/journeys/03-a/01-x.spec.mjs": ""}
+        mcp = {"codigo/e2e-channels/journeys/03-a/01-x.spec.mjs": ""}
         self.assertEqual(self.suites({}), [])
+        self.assertEqual([s["componente"] for s in self.suites(mcp)], ["mcp-membros"])
         self.assertEqual([s["componente"] for s in self.suites({**fluxo, **web})], ["web-app", "app-android"])
 
     def test_a_declared_suite_whose_flows_do_not_exist_is_ignored(self):
@@ -927,6 +946,26 @@ class PastaImagensTest(unittest.TestCase):
     def test_the_environment_variable_wins(self):
         with mock.patch.dict(os.environ, {"MFP_AUDIT_IMAGES": str(self.base / "other")}):
             self.assertEqual(Path(ad.pasta_imagens("01-x", "design")), self.base / "other" / "thread-a" / "01-x" / "design")
+
+
+class OutroServicoTest(unittest.TestCase):
+    """A screen may read a query of another service: its sample answer is checked against that service's contract."""
+
+    def dados(self, result):
+        schema = {"properties": {"result": {"type": "object", "properties": {"access": {"enum": ["granted"]}}, "required": ["access"]}}}
+        fixture = {"contrato": "agent", "data_de_referencia": "2026-12-08", "respostas": {},
+                   "respostas_de_outros_servicos": {"family": {"GetMyMcpAccess": [{"caso": "a", "result": result}]}}}
+        ctx = {"rfs": [{"telas": ["T"], "contratos": ["QRY-GetMyMcpAccess"]}]}
+        with mock.patch.object(ad, "ler_json", side_effect=lambda p, d=None: schema if "/family/queries/" in p else fixture if p.endswith("04-x.json") else d), \
+                mock.patch.object(ad, "config", return_value={}), mock.patch.object(ad, "_telas_do_modulo", return_value={}):
+            return ad.dados_do_modulo("04-x", ctx)
+
+    def test_a_valid_answer_counts_as_the_example(self):
+        d = self.dados({"access": "granted"})
+        self.assertEqual((d["erros"], d["com_exemplo"]), ([], ["GetMyMcpAccess"]))
+
+    def test_an_answer_outside_the_contract_is_an_error(self):
+        self.assertTrue(self.dados({})["erros"])
 
 
 if __name__ == "__main__":

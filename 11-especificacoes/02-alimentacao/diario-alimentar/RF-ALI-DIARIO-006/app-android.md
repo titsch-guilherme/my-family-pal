@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-006
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 86f0711aebb54be2
-atualizado: 2026-12-18
+base: e7d827bae5c0800f
+atualizado: 2026-12-22
 ---
 
 # RF-ALI-DIARIO-006 · app-android — Registrar a refeição planejada no cardápio ("Comi o planejado")
@@ -18,13 +18,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 **Requisito:** [RF-ALI-DIARIO-006](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario/README.md#rf-ali-diario-006--registrar-a-refeição-planejada-no-cardápio-comi-o-planejado) · capacidade `diario-alimentar` · visão do RF: [README](README.md) · fila: [_por-componente/app-android.md](../../_por-componente/app-android.md)
 
-> Como membro, quero confirmar com um toque que comi o que estava no cardápio, para registrar a refeição da família sem procurar cada receita.
+> Como membro, quero registrar o que estava no cardápio conferindo item por item, para registrar a refeição da família sem procurar cada receita e sem levar o que não comi.
 
 ## 1. Pronta para implementar?
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r18 (2026-12-19) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Diario |
 | Componentes do design system em `3-aprovado` | ✅ | 21 componentes |
@@ -52,7 +52,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Diario](../../../../05-design/telas/3-aprovado/alimentacao/Diario/README.md) | `hoje`, `menuAdd`, `refeicao`, `itemAcoes`, `editar`, `removido`, `comiPlanejado`, `copiarRefeicao`, `copiado`, `ontem`, `futuro`, `acima`, `nutrientes`, `marina`, `lia`, `liaPropria`, `semConexao`, `maisAcoes`, `vazio` | compact, medium, expanded, large | [Diario.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html) | 3-aprovado |
+| [Diario](../../../../05-design/telas/3-aprovado/alimentacao/Diario/README.md) | `hoje`, `menuAdd`, `refeicao`, `itemAcoes`, `editar`, `removido`, `registrarPlanejado`, `trocarItem`, `comiPlanejado`, `copiarRefeicao`, `copiado`, `ontem`, `futuro`, `acima`, `nutrientes`, `marina`, `lia`, `liaPropria`, `semConexao`, `maisAcoes`, `vazio` | compact, medium, expanded, large | [Diario.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -98,6 +98,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Diario | `mfp-badge` | `success` | `MfpBadge` | ✓ |
 | Diario | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | Diario | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
+| Diario | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
 | Diario | `mfp-chip` | — | `MfpChip` | ✓ |
 | Diario | `mfp-energy-summary` | `over` | `MfpEnergySummary` | ✓ |
 | Diario | `mfp-fab` | `floating` | `MfpFab` | ✓ |
@@ -150,6 +151,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `diario-hoje` | Diario `hoje` | compact | — |
+| `diario-registrar-planejado` | Diario `registrarPlanejado` | compact | — |
+| `diario-trocar-item` | Diario `trocarItem` | compact | — |
 | `diario-comi-planejado` | Diario `comiPlanejado` | compact | — |
 
 **Fluxos:** [01-registrar-no-diario](../../../../05-design/fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md).
@@ -180,7 +183,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-DIARIO-007` | **"Comi o planejado":** disponível em uma refeição do diário quando o cardápio da semana (rascunho ou aprovado) tem aquela refeição no dia. Registra cada receita da refeição com a **porção do membro** calculada no cardápio (`RN-ALI-CARDAPIO-004`), ou 1 porção para quem não tem meta. O registro guarda a ligação com a refeição do cardápio ("do cardápio") e continua editável. Aprovar ou mudar o cardápio depois não altera o diário. |
+| `RN-ALI-DIARIO-007` | **"Comi o planejado":** disponível em uma refeição do diário quando o cardápio da semana (rascunho ou aprovado) tem aquela refeição no dia. Abre a folha "Registrar <refeição>" com **cada item** da refeição planejada, marcado, com a **porção do membro** calculada no cardápio (`RN-ALI-CARDAPIO-004`), ou 1 porção para quem não tem meta. O membro desmarca o que não comeu, muda a quantidade ou troca um item (`RN-ALI-DIARIO-020`) e toca em **"Registrar tudo"**: o diário ganha **um registro por item** marcado, cada um com a ligação com a refeição do cardápio ("do cardápio"), editável e removível como qualquer registro. Aprovar ou mudar o cardápio depois não altera o diário. (folha e um registro por item decididos em 2026-12-16, DEC-526) |
+| `RN-ALI-DIARIO-020` | **Trocar um item:** ao trocar um item da refeição planejada por outro alimento ou receita, o app **sugere a quantidade que mantém as calorias** do item trocado (calorias do item ÷ calorias por unidade da medida padrão do novo item), arredondada ao passo da medida (0,25 porção numa receita; 5 g ou 5 ml, ou 0,25 unidade, num alimento). O membro pode mudar a quantidade antes de registrar. Sem calorias no item trocado, o novo item vem com a medida padrão. (decidido em 2026-12-16, DEC-526) |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/regras-de-negocio/README.md).
 
@@ -197,6 +201,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 Comi diferente | cobre | E2E | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario006Test.kt` |
 | C03 Sem cardápio para a refeição | cobre | Screenshot, E2E | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario006Test.kt` |
 | C04 Membro sem meta | cobre | E2E | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario006Test.kt` |
+| C05 Trocar um item (decidido em 2026-12-16, DEC-526) | cobre | Screenshot, E2E | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario006Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-DIARIO-006] <título do cenário>`, para `grep -r RF-ALI-DIARIO-006 codigo/` achar todos.
 
@@ -212,21 +217,23 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-ALI-DIARIO-006` | `5b5e6914bc764b8c` |
-| Cenário | `Comi diferente` | `c6a0cf0c1eb44900` |
-| Cenário | `Comi o planejado` | `1a2bb64b7cb69a1f` |
-| Cenário | `Membro sem meta` | `24a70cd98ed6af3a` |
+| RF | `RF-ALI-DIARIO-006` | `dcb40a31af65e6aa` |
+| Cenário | `Comi diferente` | `839cd5463b7b5ff3` |
+| Cenário | `Comi o planejado` | `95cebf0ef33ce05c` |
+| Cenário | `Membro sem meta` | `3716532504d8e7ef` |
 | Cenário | `Sem cardápio para a refeição` | `22323fb03c688db0` |
-| RN | `RN-ALI-DIARIO-007` | `222a23a6b75f66c1` |
-| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `1e5d8a306cb5c3dd` |
+| Cenário | `Trocar um item (decidido em 2026-12-16, DEC-526)` | `662e0289d7234d69` |
+| RN | `RN-ALI-DIARIO-007` | `1ca0c1e93e8055a6` |
+| RN | `RN-ALI-DIARIO-020` | `51fafcee1133268c` |
+| Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `9112ddfd34b7ff75` |
 | Contrato | `codigo/contratos/nutrition/events/DiaryEntriesLogged.v1.json` | `8438bf70eb8ab719` |
-| Tela | `alimentacao/Diario` | `4f03bd4aa9b6c710` |
+| Tela | `alimentacao/Diario` | `430e9b6386d6096d` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `EnergySummary` | `78a26a322201cfa5` |
 | Componente | `Fab` | `721c3d9673ee8979` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
@@ -242,7 +249,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `alimentacao/01-registrar-no-diario` | `13ded2057ccde397` |
+| Fluxo | `alimentacao/01-registrar-no-diario` | `c4a3e8c30653c7fc` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -265,3 +272,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Tela `alimentacao/Diario` (2a95ceda→9ec41da8) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Diario` (9ec41da8→09765486) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Diario` (09765486→4f03bd4a) |
+| 2026-12-22 | base alterada | Cenário `Comi diferente` (c6a0cf0c→839cd546); Cenário `Comi o planejado` (1a2bb64b→95cebf0e); Cenário `Membro sem meta` (24a70cd9→37165325); Cenário `Trocar um item (decidido em 2026-12-16, DEC-526)` (novo); Componente `Chip` (e8dd6477→7b4bc821); Contrato `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` (1e5d8a30→9112ddfd); Fluxo `alimentacao/01-registrar-no-diario` (13ded205→c4a3e8c3); RF `RF-ALI-DIARIO-006` (5b5e6914→dcb40a31); RN `RN-ALI-DIARIO-007` (222a23a6→1ca0c1e9); RN `RN-ALI-DIARIO-020` (novo); Tela `alimentacao/Diario` (4f03bd4a→430e9b63) |

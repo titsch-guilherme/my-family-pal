@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/ways-of-working.md, 08-governanca/decisoes-vigentes.md, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-20
+atualizado: 2026-12-22
 ---
 
 # Resumo do estado do projeto
@@ -64,14 +64,21 @@ Detalhe e próximo passo de cada um no arquivo da thread dona, na branch `claude
 | Som do fim do descanso (PLT-03, RF-SAU-EXECUCAO-014) | `claude/modulo-03-som-descanso`, sem PR | Terminar a execução de treino | Depois do 384: trazer a `main`, portão e PR |
 | Série padrão de 3 × 12 no iPhone (DIV-217) | `claude/modulo-03-div217-serie-padrao`, sem PR | Terminar a execução de treino | Depois do 384 |
 | Telas da r31 (TRE-02, 04 a 14, EXR-01 e 02) | Requisitos na `main` (PR 381), serviço no PR 386 | Ajustar a tela de treinos | Implementar por capacidade no web, Android e iPhone, com E2E |
+| Prova do `RF-SAU-TREINO-007` (DEC-316): registro rápido, C04 a C06 | Não construído nos apps; o serviço ainda não recusa data de mais de 30 dias atrás; textos fora do catálogo | Ajustar a tela de treinos | Construir com as telas da r31 (TRE-02), com teste e E2E nas três plataformas; depois rodar C01 a C03 de novo e `validacao.py revalidar` |
+| Prova do `RF-SAU-EXECUCAO-008` no iPhone (DEC-316) | C06 "Voltar depois de salvar" sem teste; C01 a C05 a rodar de novo | Terminar a execução de treino | Incluir no PR 384; por causa do `Card`, web e Android também rodam as telas de novo |
+| Prova do `RF-SAU-OBJETIVO-003` (DEC-316) | Serviço e web passaram em 2026-12-22, sem registro; Android e iPhone a rodar | Sem thread | Rodar Android e iPhone e registrar com `validacao.py revalidar` |
 | ADR-0078 no iPhone da saúde | `claude/project-thread-iudonp` (commit `9b548288a`) | ADR-0078 na saúde e na alimentação | Suítes do iOS, E2E e PR; depois a alimentação (DEC-901) |
 | Nomes dos alimentos em pt-BR (CAR-02) | PR 315 (rascunho); visual do Android em `claude/visual-02-android-u09xzi` | Atender os feedbacks da alimentação | Terminar o visual do Android, portão e merge |
 | Alimentação nos apps: Trocar, Comi o planejado, unidades e meta sugerida | Web na `main` | Atender os feedbacks da alimentação | Android e iPhone |
 | ALI-02, ALI-04 e ALI-06, e receitas do app (CAR-04) | Requisitos r18 e r19 na `main` | Atender os feedbacks da alimentação | Código. A planilha do CAR-04 não está no repositório e vai ser pedida de novo |
-| Início em widgets e guia por módulo (INI-01, INI-02) | r10 aprovada em `claude/project-thread-0jnzqe`, sem PR | Redesenhar o Início em widgets | PR dos documentos; depois o código nas três plataformas |
+| Início em widgets e guia por módulo (INI-01, INI-02) | r11 aprovada em 2026-12-23 (DEC-315); documentos no PR 409, `claude/project-thread-nsuuc3` | Redesenhar o Início em widgets | Merge do PR 409; depois o código, começando por serviço e web, com a correção da DIV-210 no primeiro PR |
 | Esqueleto nas telas que faltam (DAD-01) | Base na `main` (PR 256) | Cada módulo | Aplicar ao mexer em cada tela |
 
-**Números livres no congelamento:** ADR-0083. A DEC mais alta na `main` é a DEC-932, mas as faixas são por thread; peça a sua ao coordenador (DEC-672). PQ até PQ-414 na `main` (a r10 do 07 usa PQ-415 a PQ-420 na branch dela).
+**Números livres no congelamento:** ADR-0085 (o 0083 foi recusado e o 0084 está em uso). A DEC mais alta na `main` é a DEC-932, mas as faixas são por thread; peça a sua ao coordenador (DEC-672). PQ até PQ-414 na `main` (a r10 do 07 usa PQ-415 a PQ-420 na branch dela).
+
+**Faixa reservada em 2026-12-22 (MCP para membros, módulo 04):** ADR-0084, DEC-940 a DEC-949, PQ-421 a PQ-425 e a rodada r08 do 04. O ADR-0083 foi recusado (DEC-933) e não se reaproveita.
+
+**Faixa reservada em 2026-12-22 (Início em widgets, módulo 07):** DEC-315 a DEC-329 (usada a DEC-315), PQ-426 a PQ-435 (usadas até PQ-434), DIV-370 a DIV-379 e a rodada r11 do 07.
 
 ## Decisões vigentes do responsável
 
@@ -206,3 +213,6 @@ O índice completo de DECs e ADRs está em [`08-governanca/decisoes-vigentes.md`
 | — | 2026-12-19 | Rodada r19 do 02 (feedbacks da alimentação, parte 2) | [log](logs/2026-12-19-rodada-r19-alimentacao.md) | ativo |
 | — | 2026-12-19 | Rodada r31 do 03 (tela de treinos) | [log](logs/2026-12-19-rodada-r31-tela-de-treinos.md) | ativo |
 | — | 2026-12-20 | Congelamento: estado de cada thread e índice dos 69 itens da rodada de feedbacks, na branch `claude/open-items-2026-12-20` | `09-memoria-multi-sessao/open-items-2026-12-20/` | ativo |
+| — | 2026-12-21 | Arquitetura do CQRS: desenho draw.io e narrativa elo por elo, com as divergências entre documento e código | [log](logs/2026-12-21-arquitetura-cqrs.md) | ativo |
+| — | 2026-12-22 | MCP para membros, liberado membro a membro: ADR-0084, 8 RFs no 04 e 3 no 05, aprovados nas rodadas r08 e r06 (DEC-940 a DEC-943); telas aprovadas nas rodadas r09 do 04 e r07 do 05 (DEC-944); contratos do acesso escritos; assistente pausado aprovado na r10 do 04 (DEC-945); falta a prova do login em dev | [log](logs/2026-12-22-mcp-para-membros.md) | ativo |
+| — | 2026-12-22 | Rodada r11 do 07: o painel do Início pronto para o código (regras que faltavam, duas consultas propostas, textos, dados de exemplo e roteiro de captura) | [log](logs/2026-12-22-rodada-r11-inicio-painel.md) | ativo |

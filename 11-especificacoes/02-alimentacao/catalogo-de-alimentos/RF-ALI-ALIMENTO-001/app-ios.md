@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 05dd3843893c98f2
-atualizado: 2026-12-18
+base: bac1e7efbb27753f
+atualizado: 2026-12-22
 ---
 
 # RF-ALI-ALIMENTO-001 · app-ios — Buscar alimento por nome
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r07 (2026-12-13) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r18 (2026-12-19) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | AdicionarAlimento, Alimentos |
 | Componentes do design system em `3-aprovado` | ✅ | 22 componentes |
@@ -54,7 +54,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [AdicionarAlimento](../../../../05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/README.md) | `busca`, `resultados`, `favoritos`, `escolhidos`, `descartar`, `registrado`, `cadastrar`, `semResultado`, `detalhe`, `liquido`, `receita`, `aviso`, `leitor`, `digitarCodigo`, `codigoInvalido`, `naoEncontrado`, `caloriasRapidas` | compact, medium, expanded, large | [AdicionarAlimento.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/AdicionarAlimento.dc.html) | 3-aprovado |
-| [Alimentos](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/README.md) | `lista`, `vazioFamilia`, `detalheBase`, `adicionado`, `detalheFamilia`, `detalheSemAlergenos`, `acoes`, `criar`, `criarErro`, `criarPorcao`, `medidas`, `alergenos`, `excluir` | compact, medium, expanded, large | [Alimentos.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html) | 3-aprovado |
+| [Alimentos](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/README.md) | `lista`, `vazioFamilia`, `detalheBase`, `adicionado`, `detalheFamilia`, `detalheSemAlergenos`, `acoes`, `criar`, `criarErro`, `criarPorcao`, `criarComposto`, `medidas`, `alergenos`, `refeicoes`, `excluir` | compact, medium, expanded, large | [Alimentos.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -127,7 +127,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
 | Alimentos | `mfp-badge` | `success`, `warning` | `MfpBadge` | ✓ |
 | Alimentos | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
-| Alimentos | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
+| Alimentos | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
 | Alimentos | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
 | Alimentos | `mfp-chip` | — | `MfpChip` | ✓ |
 | Alimentos | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
@@ -225,6 +225,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 - **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+- **DEC-747** (2026-12-20): **Detalhe de alimento do catálogo base no web largo: exceção renovada para o protótipo da r19.** A captura `web-alimentos-detalhe-base-large.png` tinha a exceção DEC-071, que caiu porque o protótipo Alimentos mudou na r19 (alimento composto e refeições do cardápio) e o web ainda não tem o código da r19. A nota é 94,…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -250,6 +251,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C01 Busca encontra itens do catálogo base e da família | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento001Tests.swift` |
 | C02 Busca sem resultado | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento001Tests.swift` |
 | C03 Busca curta demais | provável N/A | E2E | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento001Tests.swift` |
+| C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento001Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-ALIMENTO-001] <título do cenário>`, para `grep -r RF-ALI-ALIMENTO-001 codigo/` achar todos.
 
@@ -265,22 +267,23 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-ALI-ALIMENTO-001` | `9922dc281abb55a1` |
+| RF | `RF-ALI-ALIMENTO-001` | `a3b393f6f190d25c` |
 | Cenário | `Busca curta demais` | `651d5ab7c64f10f7` |
 | Cenário | `Busca encontra itens do catálogo base e da família` | `e5df137646406fdc` |
 | Cenário | `Busca sem resultado` | `60afebe51f0e1275` |
+| Cenário | `Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)` | `b903ba2a7ec2a1f2` |
 | RN | `RN-ALI-ALIMENTO-001` | `7eb8e5bff4fed9cd` |
 | RN | `RN-ALI-ALIMENTO-007` | `98c21af4c7189b33` |
 | RN | `RN-ALI-ALIMENTO-012` | `e28eee5fdee080a2` |
 | Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `4e5891209fac20b1` |
-| Tela | `alimentacao/AdicionarAlimento` | `20a8dae28b756153` |
-| Tela | `alimentacao/Alimentos` | `63c41b70891f46c6` |
+| Tela | `alimentacao/AdicionarAlimento` | `e9bbd91c51d50c47` |
+| Tela | `alimentacao/Alimentos` | `10d638328d76f057` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `EnergySummaryCompact` | `b9fbf30b430c0ebe` |
 | Componente | `Fab` | `721c3d9673ee8979` |
@@ -297,7 +300,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `alimentacao/01-registrar-no-diario` | `13ded2057ccde397` |
+| Fluxo | `alimentacao/01-registrar-no-diario` | `c4a3e8c30653c7fc` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -321,3 +324,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Tela `alimentacao/AdicionarAlimento` (b75fabfb→20a8dae2); Tela `alimentacao/Alimentos` (72ef174f→97108a75) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (97108a75→3b040308) |
 | 2026-12-18 | base alterada | Tela `alimentacao/Alimentos` (3b040308→63c41b70) |
+| 2026-12-22 | base alterada | Cenário `Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)` (novo); Componente `Chip` (e8dd6477→7b4bc821); Fluxo `alimentacao/01-registrar-no-diario` (13ded205→c4a3e8c3); RF `RF-ALI-ALIMENTO-001` (9922dc28→a3b393f6); Tela `alimentacao/AdicionarAlimento` (20a8dae2→e9bbd91c); Tela `alimentacao/Alimentos` (63c41b70→10d63832) |

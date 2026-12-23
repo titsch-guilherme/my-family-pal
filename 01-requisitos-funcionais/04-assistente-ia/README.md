@@ -1,9 +1,9 @@
 ---
 id: MOD-IA
 status: aprovado
-deriva_de: [00-visao/proposta-de-valor, 98-prompt/2026-12-07-001-initial-review.md, 98-prompt/2026-12-13-008-modulo-04-assistente.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios]
-afeta: [api-agente, app-android, app-ios, web-app, servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-14
+deriva_de: [00-visao/proposta-de-valor, 98-prompt/2026-12-07-001-initial-review.md, 98-prompt/2026-12-13-008-modulo-04-assistente.md, 98-prompt/2026-12-22-001-mcp-para-membros.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios]
+afeta: [api-agente, mcp-membros, app-android, app-ios, web-app, servico-identidade-familia, servico-alimentacao, servico-saude]
+atualizado: 2026-12-22
 ---
 
 # 04-assistente-ia
@@ -41,6 +41,7 @@ Ponto de acesso: a aba **Assistente** nos apps e no web-app. O serviço do assis
 | **Foto na conversa** e **ditado por voz**, com a fala transformada em texto no aparelho (`IA-P-08`) | Guardar fotos ou áudio no servidor |
 | **Modo treino:** painel do treino em andamento, registro de série por toque, fala ou texto, dúvidas do exercício e conclusão | Trocar ou acrescentar exercício pela conversa (`IA-P-24`); recomendação de carga |
 | Limite de tentativas e de passos por pedido (ADR-0063); avaliação da resposta pela pessoa | Avaliação automatizada do modelo com casos e juiz (`BKL-036`) |
+| **MCP para membros:** um adulto liberado, um a um, usa as mesmas ferramentas a partir do cliente de IA dele (DEC-940, ADR-0084) | MCP aberto a qualquer membro; liberação pelo administrador da família; dependente no MCP (DEC-943) |
 | Histórico privado por usuário, com exclusão | Estimar calorias pela imagem do prato |
 
 ## Atores
@@ -68,6 +69,7 @@ Nos exemplos, as pessoas são as dos [dados de exemplo](../_artefatos/dados-de-e
 | [cardapio-por-pedido](capacidades/cardapio-por-pedido/README.md) | Gerar o cardápio da semana com pedidos pontuais (volta do backlog `BL-ALI-CARDAPIO-01`, `IA-P-15`) | `RF-IA-CARDAPIO-001` |
 | [acompanhamento-de-treino](capacidades/acompanhamento-de-treino/README.md) | Modo treino: painel do treino em andamento, registro de série por toque, fala ou texto, descanso, dúvidas do exercício, conclusão (pedido na rodada r01, 2026-12-13) | `RF-IA-TREINO-001` a `RF-IA-TREINO-008` |
 | [receita-por-foto-ou-texto](capacidades/receita-por-foto-ou-texto/README.md) | Criar uma receita a partir de uma foto ou de um texto colado, com revisão antes de salvar (volta do backlog `BL-ALI-RECEITA-01`, `IA-P-16`) | `RF-IA-RECEITA-001` |
+| [acesso-por-mcp](capacidades/acesso-por-mcp/README.md) | MCP para membros liberados um a um: conexão com a conta do app, aviso e aceite, ferramentas do assistente, prévia e confirmação, registro (pedido de 2026-12-22, DEC-940) | `RF-IA-MCP-001` a `RF-IA-MCP-009` |
 
 ## Dependências
 
@@ -111,3 +113,13 @@ O assistente lê e escreve **dados de saúde** (peso, medidas, metas, treinos, d
 | IA-P-23 | Quais cartões de visualização entram agora? (PQ-319) | Seis: resumo do dia alimentar, cardápio da semana, treino de hoje, guia do exercício, treino concluído, evolução de uma medida. Depois: receita, alimento, objetivos e recordes (decidido em 2026-12-13, IA-P-23) | `RF-IA-CONVERSA-016` |
 | IA-P-24 | O assistente troca, acrescenta ou pula exercício pela conversa? (PQ-320) | Não agora: exige ferramenta nova no módulo 03. Pular e navegar pelo painel; troca na tela de execução (decidido em 2026-12-13, IA-P-24) | `RF-IA-TREINO-006` |
 | IA-P-25 | Quais os limites de tentativas e de passos por pedido? (PQ-321) | 8 chamadas de ferramenta, 6 chamadas ao modelo, 60 s, 40 mil tokens de entrada; 1 repetição em erro temporário; nenhuma em erro de permissão ou validação; 2 correções de proposta (decidido em 2026-12-13, IA-P-25) | `RF-IA-LIMITES-015`, ADR-0063 |
+| IA-P-26 | O MCP é só do backoffice ou também dos membros? Quem libera? | **Decidido em 2026-12-22 (DEC-940):** também dos membros, liberado membro a membro por um operador, no backoffice. O acesso nasce desligado | `RF-IA-MCP-001`, `RF-BKO-MCPMEM-001` |
+| IA-P-27 | O que o membro liberado pode fazer pelo MCP? | **Decidido em 2026-12-22 (DEC-941):** o mesmo que o assistente alcança, para consultar e alterar, com as permissões da pessoa | `RF-IA-MCP-004` |
+| IA-P-28 | Como confirmar ações sensíveis num cliente sem o botão do app? | **Decidido em 2026-12-22 (DEC-942):** simples com prévia e confirmação; reforçada só no app. Exceção à PQ-040 só neste canal | `RF-IA-MCP-005` |
+| IA-P-29 | Dependente com conta pode ser liberado para o MCP? | **Decidido em 2026-12-22 (DEC-943):** não, só adultos | `RF-IA-MCP-001` |
+| IA-P-30 | O envio de dados de saúde e de dependentes a um cliente de terceiros precisa de validação jurídica antes de liberar alguém? (PQ-421) | **Decidido em 2026-12-22 (r08):** sim, antes de liberar qualquer pessoa de fora da equipe em `prod`, junto com a PQ-050. Em `dev`, liberar só a equipe não espera | `RF-IA-MCP-003` |
+| IA-P-31 | Pausar o assistente de uma pessoa ou família também para o MCP dela? (PQ-422) | **Decidido em 2026-12-22 (r08):** sim: a pausa serve para conter abuso e incidente, e o MCP seria uma saída. Retirar só o MCP continua possível | `RF-IA-MCP-001`, `RF-BKO-USOIA-007` |
+| IA-P-32 | Muitas alterações seguidas sem confirmação pedem prévia, como o lote do assistente (`RF-IA-LIMITES-011`)? (PQ-423) | **Decidido em 2026-12-22 (r08):** sim: a partir da 6ª alteração em 5 minutos, a ferramenta de confirmação "nenhuma" passa a exigir prévia | `RF-IA-MCP-005` |
+| IA-P-33 | Quem usa só e-mail e senha pode conectar um cliente ao MCP? A página de login das famílias mostra só o Google (PQ-425) | **Decidido em 2026-12-23 (r11):** na primeira versão, só com o Google. Quem usa e-mail e senha conecta ao entrar com o Google do mesmo e-mail, que fica ligado à conta. O operador pode liberar qualquer adulto com conta, sem regra nova no backoffice. Rever quando o login por senha for ligado em `prod` | `RF-IA-MCP-002` |
+| IA-P-34 | As 12 metas de segurança, privacidade, desempenho e custo do servidor MCP (`RNF-MCPMEM-*`) valem para o código? | **Decidido em 2026-12-23 (r11):** sim, como estão em `02-requisitos-nao-funcionais/02-por-componente/mcp-membros`. As de segurança e privacidade são condição para liberar alguém; os números de limite de uso e de tempo de resposta são calibrados em `dev` | `RF-IA-MCP-001` a `-008` |
+| IA-P-35 | No roteiro com modelo real (suíte C do ADR-0085), uma **garantia** do sistema que falha, como gravar antes da confirmação, segura a promoção a `prod`? | **Decidido em 2026-12-23 (r12):** sim, até a falha ser explicada: é defeito do sistema, não do modelo. **Expectativa** que falha, como o modelo não montar a proposta, só avisa | ADR-0085, `RNF-AGENTE-QUAL-008` |

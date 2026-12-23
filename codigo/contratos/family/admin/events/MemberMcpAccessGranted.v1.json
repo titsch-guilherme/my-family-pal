@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/admin/events/MemberMcpAccessGranted.v1.json",
+  "title": "MemberMcpAccessGranted",
+  "description": "MCP liberado para um membro. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-MemberMcpAccessGranted",
+    "service": "family",
+    "type": "mfp.family.MemberMcpAccessGranted.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4), com `actor.type = operator`",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-BKO-MCPMEM-001"
+    ],
+    "status": "proposto"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "userId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "userId"
+  ]
+}

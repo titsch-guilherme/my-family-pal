@@ -1,6 +1,11 @@
 {
   "descricao": "Suítes que provam o módulo 07 (Início). Mesmo formato do config.json do módulo 01. Começa pelo web-app e pelas preferências do membro no servico-identidade-familia (ADR-0070); Android e iOS: testes unitários das preferências, dos atalhos e do Início, e as capturas nativas. Sem adiamentos: os cartões leem as consultas que os módulos 01, 02 e 03 já servem.",
   "aderencia_minima": 0.95,
+  "contrato": "family",
+  "catalogo_destinos": [
+    "home"
+  ],
+  "dados_de_exemplo": "01-requisitos-funcionais/_artefatos/dados-de-exemplo/07-inicio.json",
   "suites": [
     {
       "componente": "servico-identidade-familia",
@@ -79,5 +84,246 @@
   ],
   "excecoes_aderencia": [],
   "telas_por_plataforma": {},
-  "adiamentos": []
+  "adiamentos": [],
+  "nativos": [
+    {
+      "componente": "Barras do sistema (status e navegação)",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "comparacao": "mascara",
+      "motivo": "O sistema desenha relógio, bateria e a barra de gestos; o protótipo não as desenha. Mesma classe das exceções com `regra` (DEC-056). Todo o resto do painel segue o design system. Proposta ao responsável na r11 (2026-12-22)."
+    }
+  ],
+  "cenarios_sem_estado": [
+    {
+      "rf": "RF-INI-PAINEL-001",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Navegação: tocar abre a tela do módulo dono, sem desenho novo no Início; provado por teste de interface e pela jornada E2E."
+    },
+    {
+      "rf": "RF-INI-PAINEL-002",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Navegação: tocar abre a tela do módulo dono, sem desenho novo no Início; provado por teste de interface e pela jornada E2E."
+    },
+    {
+      "rf": "RF-INI-PAINEL-002",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Texto do leitor de tela, sem desenho; provado por teste de interface."
+    },
+    {
+      "rf": "RF-INI-PAINEL-004",
+      "criterios": [
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "motivo": "Regra de cálculo ou de dados: o desenho é o mesmo do estado capturado, com outro valor; provado por teste de unidade."
+    },
+    {
+      "rf": "RF-INI-PAINEL-005",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Navegação: tocar abre a tela do módulo dono, sem desenho novo no Início; provado por teste de interface e pela jornada E2E."
+    },
+    {
+      "rf": "RF-INI-PAINEL-007",
+      "criterios": [
+        "C02",
+        "C06"
+      ],
+      "motivo": "Regra de cálculo ou de dados: o desenho é o mesmo do estado capturado, com outro valor; provado por teste de unidade."
+    },
+    {
+      "rf": "RF-INI-PAINEL-008",
+      "criterios": [
+        "C05",
+        "C06",
+        "C07"
+      ],
+      "motivo": "Regra de cálculo ou de dados: o desenho é o mesmo do estado capturado, com outro valor; provado por teste de unidade."
+    },
+    {
+      "rf": "RF-INI-PAINEL-010",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "Regra de cálculo ou de dados: o desenho é o mesmo do estado capturado, com outro valor; provado por teste de unidade."
+    },
+    {
+      "rf": "RF-INI-PAINEL-011",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Regra de cálculo ou de dados: o desenho é o mesmo do estado capturado, com outro valor; provado por teste de unidade."
+    },
+    {
+      "rf": "RF-INI-PAINEL-011",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "Navegação: tocar abre a tela do módulo dono, sem desenho novo no Início; provado por teste de interface e pela jornada E2E."
+    },
+    {
+      "rf": "RF-INI-PAINEL-012",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "Navegação: tocar abre a tela do módulo dono, sem desenho novo no Início; provado por teste de interface e pela jornada E2E."
+    },
+    {
+      "rf": "RF-INI-PASSOS-004",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Navegação: tocar abre a tela do módulo dono, sem desenho novo no Início; provado por teste de interface e pela jornada E2E."
+    },
+    {
+      "rf": "RF-INI-PASSOS-004",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "Ausência de elemento (a área ou o item não aparece): não há desenho a comparar; provado por teste de interface."
+    },
+    {
+      "rf": "RF-INI-ATALHO-001",
+      "criterios": [
+        "C01"
+      ],
+      "motivo": "Navegação: tocar abre a tela do módulo dono, sem desenho novo no Início; provado por teste de interface e pela jornada E2E."
+    },
+    {
+      "rf": "RF-INI-ATALHO-001",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Ausência de elemento (a área ou o item não aparece): não há desenho a comparar; provado por teste de interface."
+    },
+    {
+      "rf": "RF-INI-ATALHO-002",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Sincronização entre aparelhos (ADR-0070), sem desenho novo; provado por teste do serviço e pela jornada E2E."
+    },
+    {
+      "rf": "RF-INI-ATALHO-003",
+      "criterios": [
+        "C01"
+      ],
+      "motivo": "Os atalhos padrão usam o mesmo desenho do estado `comAtalhos`; hoje nenhum ambiente tem destinos em \"Mais\" (DEC-312). Provado por teste de interface."
+    },
+    {
+      "rf": "RF-INI-ATALHO-003",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Volta ao estado inicial de `personalizarAtalhos`; provado por teste de interface."
+    },
+    {
+      "rf": "RF-INI-RESUMO-001",
+      "criterios": [
+        "C05",
+        "C06"
+      ],
+      "motivo": "Regra de cálculo ou de dados: o desenho é o mesmo do estado capturado, com outro valor; provado por teste de unidade."
+    },
+    {
+      "rf": "RF-INI-RESUMO-001",
+      "criterios": [
+        "C08"
+      ],
+      "motivo": "Navegação: tocar abre a tela do módulo dono, sem desenho novo no Início; provado por teste de interface e pela jornada E2E."
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Variação de dados do cartão já capturado na tela atual (`Inicio`), sem estado próprio no protótipo; provada por teste de unidade e de interface, com as capturas dos testes de tela."
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "Ausência de elemento (a área ou o item não aparece): não há desenho a comparar; provado por teste de interface."
+    },
+    {
+      "rf": "RF-INI-RESUMO-003",
+      "criterios": [
+        "C02",
+        "C04",
+        "C05"
+      ],
+      "motivo": "Variação de dados do cartão já capturado na tela atual (`Inicio`), sem estado próprio no protótipo; provada por teste de unidade e de interface, com as capturas dos testes de tela."
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Variação de dados do cartão já capturado na tela atual (`Inicio`), sem estado próprio no protótipo; provada por teste de unidade e de interface, com as capturas dos testes de tela."
+    },
+    {
+      "rf": "RF-INI-RESUMO-005",
+      "criterios": [
+        "C01"
+      ],
+      "motivo": "Navegação: tocar abre a tela do módulo dono, sem desenho novo no Início; provado por teste de interface e pela jornada E2E."
+    },
+    {
+      "rf": "RF-INI-RESUMO-006",
+      "criterios": [
+        "C01"
+      ],
+      "motivo": "Ausência de elemento (a área ou o item não aparece): não há desenho a comparar; provado por teste de interface."
+    },
+    {
+      "rf": "RF-INI-PASSOS-001",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Navegação: tocar abre a tela do módulo dono, sem desenho novo no Início; provado por teste de interface e pela jornada E2E."
+    },
+    {
+      "rf": "RF-INI-PASSOS-001",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Variação de dados do cartão já capturado na tela atual (`Inicio`), sem estado próprio no protótipo; provada por teste de unidade e de interface, com as capturas dos testes de tela."
+    },
+    {
+      "rf": "RF-INI-PASSOS-002",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Variação de dados do cartão já capturado na tela atual (`Inicio`), sem estado próprio no protótipo; provada por teste de unidade e de interface, com as capturas dos testes de tela."
+    },
+    {
+      "rf": "RF-INI-PASSOS-002",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Ausência de elemento (a área ou o item não aparece): não há desenho a comparar; provado por teste de interface."
+    },
+    {
+      "rf": "RF-INI-PASSOS-003",
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "motivo": "Ausência de elemento (a área ou o item não aparece): não há desenho a comparar; provado por teste de interface."
+    }
+  ],
+  "estados_sem_captura": []
 }

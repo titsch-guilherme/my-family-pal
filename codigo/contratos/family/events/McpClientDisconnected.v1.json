@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/events/McpClientDisconnected.v1.json",
+  "title": "McpClientDisconnected",
+  "description": "Cliente de IA desconectado, sem o token nem o conteúdo pedido. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-McpClientDisconnected",
+    "service": "family",
+    "type": "mfp.family.McpClientDisconnected.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-IA-MCP-003",
+      "RF-IA-MCP-007"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "userId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "connectionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "cause": {
+      "type": "string",
+      "enum": [
+        "member",
+        "notice_withdrawn",
+        "access_revoked"
+      ],
+      "description": "Quem ou o que desconectou: a própria pessoa, a retirada do aceite ou o fim da liberação."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "userId",
+    "connectionId",
+    "cause"
+  ]
+}

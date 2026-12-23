@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/queries/GetHomeNutritionSummary.v1.json",
+  "title": "GetHomeNutritionSummary",
+  "description": "Alimentação do Início: consumo de hoje, refeições do cardápio e registradas por dia do período, de cada membro que o usuário pode ver, e os passos do guia. Proposta da rodada r11 do módulo 07 (INI-P-20); sem implementação até a aprovação.",
+  "x-contract": {
+    "id": "QRY-GetHomeNutritionSummary",
+    "status": "proposed",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/GetHomeNutritionSummary",
+    "authorization": "adult da família (os membros ativos que ele pode ver, RN-INI-PAINEL-010); dependent recebe 403 (o Início dele é o do módulo 01)",
+    "requirements": [
+      "RF-INI-PAINEL-002",
+      "RF-INI-PAINEL-007",
+      "RF-INI-PAINEL-008",
+      "RF-INI-PAINEL-010",
+      "RF-INI-PAINEL-011",
+      "RF-INI-PAINEL-012",
+      "RF-INI-PASSOS-004"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Alimentação do Início: consumo de hoje, refeições do cardápio e registradas por dia do período, de cada membro que o usuário pode ver, e os passos do guia. Proposta da rodada r11 do módulo 07 (INI-P-20); sem implementação até a aprovação."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Hoje, no horário local de quem está usando (AAAA-MM-DD)."
+        },
+        "from": {
+          "type": "string",
+          "format": "date",
+          "description": "Primeiro dia do período (para a sequência e a semana), até 91 dias antes de `date`. Sequência maior que o período: o app pede o período anterior."
+        }
+      },
+      "required": [
+        "familyId",
+        "date",
+        "from"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "O `date` pedido."
+        },
+        "from": {
+          "type": "string",
+          "format": "date",
+          "description": "O `from` pedido."
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "memberId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Membro (ULID). Quem pergunta vem primeiro."
+              },
+              "today": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "consumedKcal": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100000,
+                    "multipleOf": 0.1,
+                    "description": "Calorias registradas hoje."
+                  },
+                  "targetKcal": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100000,
+                    "description": "Meta de calorias do dia; null sem meta."
+                  },
+                  "carbs": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "consumedG": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 10000,
+                        "multipleOf": 0.1,
+                        "description": "Carboidrato já registrado hoje, em gramas."
+                      },
+                      "targetG": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 10000,
+                        "multipleOf": 0.1,
+                        "description": "Meta do dia; null sem meta."
+                      }
+                    },
+                    "required": [
+                      "consumedG",
+                      "targetG"
+                    ],
+                    "description": "Carboidrato."
+                  },
+                  "protein": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "consumedG": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 10000,
+                        "multipleOf": 0.1,
+                        "description": "Proteína já registrado hoje, em gramas."
+                      },
+                      "targetG": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 10000,
+                        "multipleOf": 0.1,
+                        "description": "Meta do dia; null sem meta."
+                      }
+                    },
+                    "required": [
+                      "consumedG",
+                      "targetG"
+                    ],
+                    "description": "Proteína."
+                  },
+                  "fat": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "consumedG": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 10000,
+                        "multipleOf": 0.1,
+                        "description": "Gordura já registrado hoje, em gramas."
+                      },
+                      "targetG": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 10000,
+                        "multipleOf": 0.1,
+                        "description": "Meta do dia; null sem meta."
+                      }
+                    },
+                    "required": [
+                      "consumedG",
+                      "targetG"
+                    ],
+                    "description": "Gordura."
+                  }
+                },
+                "required": [
+                  "consumedKcal",
+                  "targetKcal",
+                  "carbs",
+                  "protein",
+                  "fat"
+                ],
+                "description": "Consumo de hoje contra a meta (RF-ALI-DIARIO-014)."
+              },
+              "days": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "date": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Data local."
+                    },
+                    "plannedMeals": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "breakfast",
+                          "lunch",
+                          "afternoon_snack",
+                          "dinner",
+                          "late_snack"
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 5,
+                      "description": "Refeições do cardápio desse dia para o membro; vazio sem cardápio.",
+                      "uniqueItems": true
+                    },
+                    "loggedMeals": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "breakfast",
+                          "lunch",
+                          "afternoon_snack",
+                          "dinner",
+                          "late_snack"
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 5,
+                      "description": "Refeições com ao menos um registro no diário.",
+                      "uniqueItems": true
+                    },
+                    "mealsComplete": {
+                      "type": "boolean",
+                      "description": "Parte alimentar do dia completo (RN-INI-PAINEL-008): todas as refeições do cardápio registradas; sem cardápio, ao menos 3."
+                    }
+                  },
+                  "required": [
+                    "date",
+                    "plannedMeals",
+                    "loggedMeals",
+                    "mealsComplete"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 92,
+                "description": "Um item por dia, de `from` a `date`."
+              }
+            },
+            "required": [
+              "memberId",
+              "today",
+              "days"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 50,
+          "description": "Membros ativos visíveis."
+        },
+        "setup": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "adultsWithTargets": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000,
+              "description": "Adultos ativos com meta."
+            },
+            "adults": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000,
+              "description": "Adultos ativos."
+            },
+            "recipesReady": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7,
+              "description": "Soma das receitas prontas de cada passo do guia do cardápio, cada passo até o mínimo dele (RN-INI-PASSOS-005)."
+            },
+            "recipesRequired": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7,
+              "description": "Soma dos mínimos do guia do cardápio (2 + 3 + 2)."
+            },
+            "everHadMenu": {
+              "type": "boolean",
+              "description": "A família já teve algum cardápio, atual ou removido, mesmo com o guia do cardápio dispensado."
+            },
+            "loggedAnyMeal": {
+              "type": "boolean",
+              "description": "Quem pergunta já tem algum registro no diário."
+            }
+          },
+          "required": [
+            "adultsWithTargets",
+            "adults",
+            "recipesReady",
+            "recipesRequired",
+            "everHadMenu",
+            "loggedAnyMeal"
+          ],
+          "description": "Passos de Alimentação do guia por módulo (RN-INI-PASSOS-005)."
+        }
+      },
+      "required": [
+        "date",
+        "from",
+        "members",
+        "setup"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

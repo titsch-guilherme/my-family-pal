@@ -209,9 +209,10 @@ DIAGRAMS = [
         S("chat", 0, 0.5, "Assistente", "conversa e cartões", f"{IA}/Assistente"),
         S("history", 1, 0, "Conversas", "abrir, apagar", f"{IA}/HistoricoConversas"),
         S("actions", 2, 0, "Ações do assistente", "últimos 90 dias", f"{IA}/AcoesDoAssistente"),
+        S("mcp", 2, 1, "Conectar outra IA", "só para quem foi liberado", f"{IA}/ConexaoMcp"),
         X("app", 1, 1.5, "Telas do app", "“Abrir”, leitor, convite"),
     ], [
-        ("chat", "history", "histórico"), ("history", "actions", "ações"), ("history", "chat", "abrir"), ("chat", "app", "cartão"),
+        ("chat", "history", "histórico"), ("history", "actions", "ações"), ("history", "mcp", "conectar"), ("history", "chat", "abrir"), ("chat", "app", "cartão"),
     ]),
     ("Backoffice", "Visão geral", "Painel web de operação, separado do app da família. A navegação lateral mostra os destinos que o papel permite.", [
         S("signin", 0, 3, "Entrar", "passkey", f"{BKO}/Entrar"),
@@ -227,7 +228,7 @@ DIAGRAMS = [
         S("family", 1, 0, "Ficha da família", "membros, linha do tempo", f"{BKO}/FichaFamilia"),
         S("reveal", 2, 0, "Revelar dados", "motivo, por 30 min", f"{BKO}/FichaFamilia"),
         S("actions", 2, 1, "Ações na família", "promover, remover, bloquear", f"{BKO}/FichaFamilia"),
-        S("user", 2, 2, "Ficha do usuário", "bloquear, excluir", f"{BKO}/FichaUsuario"),
+        S("user", 2, 2, "Ficha do usuário", "bloquear, excluir, MCP", f"{BKO}/FichaUsuario"),
         S("trail", 3, 1, "Trilha", "o que foi feito no caso", f"{BKO}/Trilha"),
     ], [
         ("search", "family", "abrir"), ("family", "reveal", "membro"), ("family", "actions", ""), ("family", "user", "conta"),
@@ -257,6 +258,11 @@ DIAGRAMS = [
 
 def esc(text):
     return html.escape(text, quote=True)
+
+
+def stage(screen):
+    """Folder the screen lives in today: a new screen is linked while it is still under review."""
+    return next((s for s in ("3-aprovado", "2-em-revisao") if (DESIGN / "telas" / s / screen).is_dir()), "3-aprovado")
 
 
 def draw(nodes, edges, linked):
@@ -297,7 +303,7 @@ def draw(nodes, edges, linked):
                 + (f'<text class="detail" x="{x + NODE_W / 2:.0f}" y="{y + 40}">{esc(detail)}</text>' if detail else ""))
         if screen and linked:
             name = screen.split("/")[1]
-            body = f'<a href="../telas/3-aprovado/{screen}/{name}.dc.html" aria-label="Protótipo {esc(title)}">{body}</a>'
+            body = f'<a href="../telas/{stage(screen)}/{screen}/{name}.dc.html" aria-label="Protótipo {esc(title)}">{body}</a>'
         boxes.append(body)
     return (f'<svg viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img">'
             '<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">'
@@ -371,8 +377,8 @@ def check():
         elif screen not in mapped:
             errors.append(f"fluxo {flow}: a tela {screen} não aparece em nenhum nó do mapa")
     for screen in sorted(mapped):
-        if not (SCREENS / screen / f"{screen.split('/')[-1]}.dc.html").is_file():
-            errors.append(f"nó do mapa aponta para uma tela que não existe em telas/3-aprovado: {screen}")
+        if not (DESIGN / "telas" / stage(screen) / screen / f"{screen.split('/')[-1]}.dc.html").is_file():
+            errors.append(f"nó do mapa aponta para uma tela que não existe em telas/3-aprovado nem em telas/2-em-revisao: {screen}")
     if not PAGE.is_file() or PAGE.read_bytes() != render().encode("utf-8"):
         errors.append("fluxos/mapa-geral.html difere do que o script gera: rode navigation_map.py e faça o commit")
     return errors

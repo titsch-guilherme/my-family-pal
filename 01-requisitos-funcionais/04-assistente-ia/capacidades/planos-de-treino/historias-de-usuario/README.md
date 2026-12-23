@@ -89,14 +89,14 @@ Cenário: Só a pedido
 | Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
 |---|---|---|---|---|---|
 | C01 Pedido com o que falta perguntado | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C02 Cartão de proposta | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C02 Cartão de proposta | — | — | — | — | observado em uso por telemetria (ADR-0053); roteiro com modelo real em dev: ROT-IA-04 |
 | C03 Só exercícios da biblioteca | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C04 Ajustar por conversa | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C05 Ajustar pelo botão | — | and, ios, web | and, ios, web | and, ios, web | — |
-| C06 Salvar | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
+| C06 Salvar | — | — | — | — | observado em uso por telemetria (ADR-0053); roteiro com modelo real em dev: ROT-IA-04 |
 | C07 Tudo ou nada | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C08 Descartar | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
-| C09 Proposta expira | agente, sau | and, ios, web | and, ios, web | and, ios, web | — |
+| C09 Proposta expira | agente, sau | and, ios, web, agente | and, ios, web | and, ios, web | — |
 | C10 Cargas | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C11 Dor ou lesão | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C12 Para o dependente | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
