@@ -60,6 +60,15 @@ const byStack: Record<string, Ack[]> = {
   data: [SECRET],
   'svc-lista-de-espera-data': [SECRET],
   'svc-identidade-familia': [...SERVICE_STACK, SECRET],
+  'svc-agente': [
+    {
+      id: 'AwsSolutions-IAM4[Policy::arn:<AWS::Partition>:iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs]',
+      reason: 'Account role API Gateway requires to write the access logs of any REST API; it only writes logs.',
+    },
+    { id: 'AwsSolutions-APIG2', reason: 'The service validates every request against its contract, as the HTTP API of the other services does.' },
+    { id: 'AwsSolutions-APIG3', reason: 'The web ACL comes with CloudFront, still blocked in the account; until then, throttling of the stage and quota per person.' },
+    { id: 'AwsSolutions-APIG6', reason: 'Execution logs may carry headers and bodies (conversations); the access logs and the logs of the function cover it.' },
+  ],
   'svc-saude': SERVICE_STACK,
   'svc-alimentacao': SERVICE_STACK,
   'svc-lista-de-espera': [...SERVICE_STACK, ...CDK_CUSTOM_RESOURCES],
@@ -79,6 +88,9 @@ const byStack: Record<string, Ack[]> = {
     },
     { id: 'AwsSolutions-COG2', reason: 'No MFA in the sign-in of ADR-0015 and ADR-0071 (Google federated, or e-mail and password).' },
     { id: 'AwsSolutions-COG8', reason: 'Essentials feature plan (PQ-061): Plus threat protection is a product and cost decision, not made yet.' },
+  ],
+  'backoffice-identity': [
+    { id: 'AwsSolutions-COG8', reason: 'Essentials feature plan: Plus threat protection is open question 2 of ADR-0060, a cost decision not made yet.' },
   ],
   preview: [
     ...CDK_CUSTOM_RESOURCES,
