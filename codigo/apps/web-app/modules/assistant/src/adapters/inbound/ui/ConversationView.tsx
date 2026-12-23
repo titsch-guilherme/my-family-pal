@@ -1,0 +1,151 @@
+// The messages of one conversation. Everything that is not text of the assistant is drawn by the system from typed parts
+// (ADR-0056): result cards, notices and what it is doing now.
+
+import { Banner, Button, Chat, ChatBubble, ChatResult, ChatStatus, ChatText } from '@mfp/ui';
+import type { ReactNode } from 'react';
+import { Link } from 'react-router';
+import { textOf, type Conversation, type Message, type NoticePart, type ResultCardPart } from '../../../domain/conversation.ts';
+import { noticeText, pathOf, statusText } from './labels.ts';
+import { t } from './texts.ts';
+
+const DOMAIN_ICON: Readonly<Record<ResultCardPart['domain'], string>> = {
+  health: 'M3 12h4l2-6 4 12 2-6h6',
+  nutrition: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5',
+  family: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7',
+};
+
+export function Glyph({ d }: { readonly d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
+function ResultCard({ part }: { readonly part: ResultCardPart }) {
+  const path = part.link && pathOf(part.link);
+  return (
+    <ChatResult
+      title={part.title}
+      meta={part.meta}
+      tone={part.domain === 'family' ? 'neutral' : part.domain}
+      icon={<Glyph d={DOMAIN_ICON[part.domain]} />}
+      actions={
+        path ? (
+          <Link className="mfp-button mfp-button--text mfp-button--sm" to={path}>
+            {t.assistant.card.open}
+          </Link>
+        ) : undefined
+      }
+    />
+  );
+}
+
+function RetryButton({ onRetry }: { readonly onRetry: () => void }) {
+  return (
+    <Button variant="outline" size="sm" onClick={onRetry}>
+      {t.assistant.retry}
+    </Button>
+  );
+}
+
+function Notice({ part, onRetry }: { readonly part: NoticePart; readonly onRetry: (() => void) | undefined }) {
+  const { title, body } = noticeText(part);
+  if (part.kind === 'safety') return <Banner tone="warning">{title}</Banner>;
+  return (
+    <ChatBubble from="error">
+      <p>{body ? <strong>{title}</strong> : title}</p>
+      {body ? <p>{body}</p> : null}
+      {onRetry ? (
+        <div className="mfp-chat-actions">
+          <RetryButton onRetry={onRetry} />
+        </div>
+      ) : null}
+    </ChatBubble>
+  );
+}
+
+function UserMessage({ message, onRetry }: { readonly message: Message; readonly onRetry: (() => void) | undefined }) {
+  const notSent = message.state === 'not_sent';
+  return (
+    <>
+      <ChatBubble from="user" authorLabel={t.assistant.said.you} meta={notSent ? t.assistant.notSent : undefined}>
+        {/* What the person wrote is shown as written: no Markdown. */}
+        <p className="mfp-chat-bubble__text">{textOf(message)}</p>
+      </ChatBubble>
+      {notSent && onRetry ? (
+        <div className="mfp-chat-actions ast-actions-end">
+          <RetryButton onRetry={onRetry} />
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+/** Text and result cards share a bubble; a notice or a status stands between bubbles. */
+function AssistantMessage({ message, onRetry }: { readonly message: Message; readonly onRetry: (() => void) | undefined }) {
+  const blocks: ReactNode[] = [];
+  let inside: ReactNode[] = [];
+  const close = (last = false) => {
+    const interrupted = last && message.state === 'interrupted';
+    if (inside.length > 0 || interrupted) {
+      blocks.push(
+        <ChatBubble
+          key={blocks.length}
+          from="assistant"
+          authorLabel={t.assistant.said.assistant}
+          streaming={last && message.state === 'streaming'}
+          meta={interrupted ? t.assistant.interrupted : undefined}
+        >
+          {inside}
+        </ChatBubble>,
+      );
+    }
+    inside = [];
+  };
+  message.parts.forEach((part, index) => {
+    switch (part.type) {
+      case 'text':
+        if (part.text) inside.push(<ChatText key={index}>{part.text}</ChatText>);
+        break;
+      case 'result_card':
+        inside.push(<ResultCard key={index} part={part} />);
+        break;
+      case 'tool_status':
+        if (part.state !== 'running') break;
+        close();
+        blocks.push(<ChatStatus key={`status-${index}`}>{statusText(part.statusKey)}</ChatStatus>);
+        break;
+      case 'notice':
+        close();
+        blocks.push(<Notice key={`notice-${index}`} part={part} onRetry={part.retry && message.state === 'failed' ? onRetry : undefined} />);
+        break;
+      case 'unknown':
+        break;
+    }
+  });
+  close(true);
+  return blocks;
+}
+
+export interface ConversationViewProps {
+  readonly conversation: Conversation;
+  /** Asks again what this message says, or answers. `undefined` while nothing can be sent. */
+  readonly onRetry: ((message: Message) => void) | undefined;
+}
+
+export function ConversationView({ conversation, onRetry }: ConversationViewProps) {
+  return (
+    <Chat label={t.nav.assistant}>
+      {conversation.messages.map((message) => {
+        const retry = onRetry && (() => onRetry(message));
+        return message.role === 'user' ? (
+          <UserMessage key={message.messageId} message={message} onRetry={retry} />
+        ) : (
+          <AssistantMessage key={message.messageId} message={message} onRetry={retry} />
+        );
+      })}
+      {conversation.activity ? <ChatStatus>{statusText(conversation.activity)}</ChatStatus> : null}
+    </Chat>
+  );
+}

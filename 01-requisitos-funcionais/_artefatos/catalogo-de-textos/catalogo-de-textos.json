@@ -9963,6 +9963,22 @@
         "web:assistant"
       ]
     },
+    "assistant.said.you": {
+      "en-US": "You said",
+      "pt-BR": "Você disse",
+      "nota": "Só para leitor de tela: quem disse a mensagem (ChatBubble, Acessibilidade).",
+      "destinos": [
+        "web:assistant"
+      ]
+    },
+    "assistant.said.assistant": {
+      "en-US": "Assistant said",
+      "pt-BR": "Assistente disse",
+      "nota": "Só para leitor de tela: quem disse a mensagem (ChatBubble, Acessibilidade).",
+      "destinos": [
+        "web:assistant"
+      ]
+    },
     "assistant.suggestion.invite": {
       "en-US": "Invite someone",
       "pt-BR": "Convidar alguém",

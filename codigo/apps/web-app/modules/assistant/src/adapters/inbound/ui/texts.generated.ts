@@ -29,6 +29,10 @@ export const PT_BR = {
     },
     interrupted: 'Resposta interrompida',
     notSent: 'Não enviada',
+    said: {
+      you: 'Você disse',
+      assistant: 'Assistente disse',
+    },
     suggestion: {
       invite: 'Convidar alguém',
       todayWorkout: 'Ver meu treino de hoje',
@@ -360,6 +364,10 @@ export const EN_US: Texts = {
     },
     interrupted: 'Response stopped',
     notSent: 'Not sent',
+    said: {
+      you: 'You said',
+      assistant: 'Assistant said',
+    },
     suggestion: {
       invite: 'Invite someone',
       todayWorkout: "See today's workout",

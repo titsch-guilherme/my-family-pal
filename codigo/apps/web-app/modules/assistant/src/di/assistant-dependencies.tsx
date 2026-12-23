@@ -1,28 +1,48 @@
-// Composition of the assistant module. While there is no HTTP contract: the fake adapter in the local build, an empty
-// repository in the dev and prod artifacts (ADR-0067).
+// Composition of the assistant module: the HTTP gateway, or the fake of the local build with the `dev.fakeAdapters` flag
+// (ADR-0067). Only this layer knows adapters and application at the same time.
 
+import { useQueryClient } from '@tanstack/react-query';
+import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { createListAssistantSuggestions, type ListAssistantSuggestions } from '../application/list-assistant-suggestions.ts';
-import type { AssistantSuggestionRepository } from '../domain/assistant-suggestion-repository.ts';
-import { localRepository } from './local-adapters.local.ts';
+import { createHttpAssistantGateway } from '../adapters/outbound/http-assistant-gateway.ts';
+import { createTalk, type Talk } from '../application/talk.ts';
+import type { AssistantGateway } from '../domain/assistant-gateway.ts';
+import type { Conversation } from '../domain/conversation.ts';
+import { useLocalAdapters } from './local-adapters.local.ts';
 
-/** No HTTP contract yet: outside the local build the module shows its empty state (ADR-0067). */
-const EMPTY: AssistantSuggestionRepository = { list: async () => [] };
-
-export interface AssistantUseCases {
-  readonly listAssistantSuggestions: ListAssistantSuggestions;
+interface AssistantDependencies {
+  readonly gateway: AssistantGateway;
+  readonly talk: Talk;
+  /** Text already in the field (only the local build's fake uses it). */
+  readonly draft: string;
 }
 
-const AssistantContext = createContext<AssistantUseCases | null>(null);
+const TALK_KEY = ['assistant', 'talk'] as const;
+const AssistantContext = createContext<AssistantDependencies | null>(null);
 
-export function AssistantDependenciesProvider(props: { readonly repository?: AssistantSuggestionRepository; readonly children?: ReactNode }) {
-  const { repository } = props;
-  const useCases = useMemo(() => ({ listAssistantSuggestions: createListAssistantSuggestions({ repository: repository ?? localRepository?.() ?? EMPTY }) }), [repository]);
-  return <AssistantContext.Provider value={useCases}>{props.children}</AssistantContext.Provider>;
+/** `gateway` and `conversation` let tests start from a known state. */
+export function AssistantDependenciesProvider(props: { readonly gateway?: AssistantGateway; readonly conversation?: Conversation; readonly children?: ReactNode }) {
+  const http = useHttpClient('agent');
+  const cache = useQueryClient();
+  const fakes = useLocalAdapters();
+  const { gateway: given, conversation } = props;
+  const value = useMemo(() => {
+    const gateway = given ?? fakes?.gateway() ?? createHttpAssistantGateway(http);
+    // The conversation goes on when the person visits another tab and comes back. It lives with the other data of the
+    // session, so it goes away with them.
+    let talk = cache.getQueryData<Talk>(TALK_KEY);
+    if (!talk) {
+      talk = createTalk(gateway, conversation ?? fakes?.conversation());
+      cache.setQueryDefaults(TALK_KEY, { gcTime: Number.POSITIVE_INFINITY });
+      cache.setQueryData(TALK_KEY, talk);
+    }
+    return { gateway, talk, draft: fakes?.draft() ?? '' };
+  }, [given, conversation, fakes, http, cache]);
+  return <AssistantContext.Provider value={value}>{props.children}</AssistantContext.Provider>;
 }
 
-export function useAssistantUseCases(): AssistantUseCases {
+export function useAssistantDependencies(): AssistantDependencies {
   const value = useContext(AssistantContext);
-  if (!value) throw new Error('AssistantDependenciesProvider ausente');
+  if (!value) throw new Error('AssistantDependenciesProvider is missing');
   return value;
 }
