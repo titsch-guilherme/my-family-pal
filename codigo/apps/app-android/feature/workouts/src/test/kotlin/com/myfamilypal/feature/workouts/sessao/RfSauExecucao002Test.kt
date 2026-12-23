@@ -49,6 +49,19 @@ class RfSauExecucao002Test {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-002) C03 Valores que o serviço não aceita não são registrados`() = runTest {
+        for ((load, reps) in listOf("14" to "0", "14" to "201", "1000" to "12")) {
+            val w = SessionWorld()
+            val vm = SessionVmHarness(w)
+            vm.open(w.sessions.goTo(w.start(PULL1), pullover))
+            vm.vm.setLoad(load)
+            vm.vm.setReps(reps)
+            vm.vm.logCurrent()
+            assertTrue(!vm.session().exercises[pullover].sets[0].done)
+        }
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-002) C04 Registrar pela tecla de envio do teclado`() = runTest {
         // The keyboard send key of the rep field calls the same action as the button (MfpSetCell.onSubmit = logCurrent).
         val w = SessionWorld()

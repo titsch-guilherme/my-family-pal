@@ -344,6 +344,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         val u = ui?.takeIf { !it.preview } ?: return
         val e = u.session.currentExercise ?: return
         val set = e.pendingSet ?: return
+        if (!accepted(e, u.load, u.reps)) return
         if (!sessions.alerts.permissionAsked()) {
             edit { it.copy(overlay = SessionOverlay.Permission(u.session.current, set)) }
             return
@@ -367,7 +368,9 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     fun logSet(exercise: Int, set: Int) {
         val u = ui ?: return
         val reps = u.reps.toIntOrNull()
-        val load = parse(u.load)
+        val current = u.session.exercises[exercise]
+        if (u.session.current == exercise && !accepted(current, u.load, u.reps)) return
+        val load = parse(u.load, kept = current.shownLoad(set))
         // The last set of the workout: the summary is the next page (RF-SAU-EXECUCAO-007 C01).
         apply(then = { if (it.allDone) openSummary() }) {
             forgetTyped(it.exercises[exercise].item.id)
@@ -404,10 +407,14 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
 
     /** Saves the correction of a logged set (volume and records recalculated). */
     fun saveSet() {
-        val o = ui?.overlay as? SessionOverlay.EditSet ?: return
+        val u = ui ?: return
+        val o = u.overlay as? SessionOverlay.EditSet ?: return
+        if (!accepted(u.session.exercises[o.exercise], o.load, o.reps)) return
         apply { s ->
-            if (s.exercises[o.exercise].sets[o.set].done) sessions.correct(s, o.exercise, o.set, o.reps.toIntOrNull(), parse(o.load))
-            else sessions.edit(s, o.exercise, o.set, o.reps.toIntOrNull(), parse(o.load))
+            val set = s.exercises[o.exercise].sets[o.set]
+            val load = parse(o.load, kept = set.loadKg)
+            if (set.done) sessions.correct(s, o.exercise, o.set, o.reps.toIntOrNull(), load)
+            else sessions.edit(s, o.exercise, o.set, o.reps.toIntOrNull(), load)
         }
     }
 
@@ -608,6 +615,19 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
          * RN-SAU-EXECUCAO-016): 135 (lb) → 61,23.
          */
         fun parse(text: String): Double? = text.replace(',', '.').toDoubleOrNull()?.let { storedLoad(it) }
+
+        /**
+         * The load of a field that opened with [kept]: with the text as it came, the load stays the one stored. Reading it
+         * back from lb would turn 14 kg into 14,02 and give a false record.
+         */
+        fun parse(text: String, kept: Double?): Double? = if (kept != null && text == plain(kept)) kept else parse(text)
+
+        /** What the service takes in a set (FinishWorkoutSession): outside it, saving would refuse the whole workout. */
+        fun accepted(e: SessionExercise, load: String, reps: String): Boolean {
+            val count = reps.toIntOrNull()
+            val kg = if (e.weighted) parse(load) else null
+            return (count == null || count in (if (e.timed) 1..7200 else 1..200)) && (kg == null || kg in 0.0..999.0)
+        }
 
         /** 14, 12.5, or 135 for 61,23 kg in lb (the field text; the screen shows it in the app locale). */
         fun plain(kg: Double): String = shownLoad(kg).let { v -> if (v % 1.0 == 0.0) v.toLong().toString() else v.toString() }

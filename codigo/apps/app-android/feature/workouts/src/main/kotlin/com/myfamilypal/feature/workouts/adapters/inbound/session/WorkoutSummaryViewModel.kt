@@ -159,7 +159,9 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
         val u = ui ?: return
         val e = u.editing ?: return
         val reps = e.reps.toIntOrNull()?.takeIf { it > 0 } ?: return
-        val load = WorkoutSessionViewModel.parse(e.load)
+        val exercise = u.session.exercises[e.exercise]
+        if (!WorkoutSessionViewModel.accepted(exercise, e.load, e.reps)) return
+        val load = WorkoutSessionViewModel.parse(e.load, kept = exercise.sets[e.set].loadKg)
         if (load == null && u.session.exercises[e.exercise].sets[e.set].loadKg != null) return
         viewModelScope.launch {
             val next = sessions.correctInSummary(u.session, e.exercise, e.set, reps, load)
