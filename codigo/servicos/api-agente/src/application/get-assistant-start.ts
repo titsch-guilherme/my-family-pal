@@ -37,7 +37,7 @@ export const getAssistantStartHandler =
       ...dates(current),
       actingAs: { memberId: member.memberId, displayName: member.displayName },
       suggestions: acceptsSuggestions(current) ? suggestionsFor(member.role) : [],
-      // Photos enter with RF-IA-CONVERSA-014.
+      // No photo upload yet (CMD-CreateAttachmentUpload).
       photoInput: false,
     };
   };

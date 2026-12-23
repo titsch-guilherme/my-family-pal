@@ -31,7 +31,8 @@ Ainda não há infraestrutura (tabela, runtime, rota `/agent`) em nenhuma conta 
 
 ```sh
 pnpm --filter @mfp/api-agente run "/^(typecheck|test|build)$/"
-pnpm local:up --only api-agente,servico-identidade-familia   # http://localhost:4000/agent/v1/...
+pnpm local:up --only servico-identidade-familia   # serviços e borda local, num terminal
+pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/v1/..., noutro (a borda já aponta para a 8080)
 ```
 
 `main/runtime.ts` é a entrada do container que vai para a AWS. `main/server.ts` e `main/local.ts` são só da máquina local: o `build` falha se algo deles chegar ao pacote (ADR-0067).
