@@ -17,7 +17,7 @@ Requisito: [RF-IA-LIMITES-008](../../../../01-requisitos-funcionais/04-assistent
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
+| `api-agente` | [api-agente.md](api-agente.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 
