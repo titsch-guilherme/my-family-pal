@@ -36,9 +36,38 @@ export const errorCode = (error: unknown): string | undefined => {
   return undefined;
 };
 
+/** Waits between reads of a context that has no family yet (the projection catching up with CMD-CreateFamily). */
+export const NO_FAMILY_WAITS_MS: readonly number[] = [400, 800, 1_600, 3_200];
+
+/** Reads the context again while it has no family, up to `waits.length` times; then the last answer stands. */
+export async function untilFamily<T>(read: () => Promise<T | null>, signal?: AbortSignal, waits: readonly number[] = NO_FAMILY_WAITS_MS): Promise<T | null> {
+  let context = await read();
+  for (const wait of waits) {
+    if (context || signal?.aborted) return context;
+    await new Promise((resolve) => setTimeout(resolve, wait));
+    context = await read();
+  }
+  return context;
+}
+
+/**
+ * The viewer's family. "No family yet" is never kept: the family can be created while this remote is loaded (a new
+ * account creates it on the shell's screen and opens the module without reloading), so a missing family is asked again
+ * on every mount and the screen waits for that answer instead of showing the stale one. Right after CMD-CreateFamily
+ * the context projection may still say "no family" for a moment: the read is tried again a few times before that
+ * answer is taken (E2E against dev, 2026-12-18: "Não foi possível carregar" and SearchFoods with an empty familyId).
+ */
 export function useMenuContext() {
   const gateway = useMenuGateway();
-  return useQuery({ queryKey: menuKeys.context, queryFn: ({ signal }) => gateway.getContext({ signal }), staleTime: 60_000 });
+  const context = useQuery({
+    queryKey: menuKeys.context,
+    queryFn: ({ signal }) => untilFamily(() => gateway.getContext({ signal }), signal),
+    staleTime: (query) => (query.state.data ? 60_000 : 0),
+    // `meta.household`: the context holds the members, so the family module reads it again after a change in the family
+    // (its `settle`); a dependent created in Família shows here without waiting for the 60 s (review of PR 427).
+    meta: { household: true },
+  });
+  return !context.data && context.isFetching ? ({ ...context, isPending: true } as typeof context) : context;
 }
 
 /** Today (client's local date), the week in the URL (`?week=`, a Monday) and the day (`?day=`). */

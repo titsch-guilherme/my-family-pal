@@ -180,7 +180,7 @@ export function DiaryPage() {
   if (contextQuery.isError || diary.isError || !context || !diary.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void (contextQuery.isError ? contextQuery.refetch() : diary.refetch())}>{t.common.retry}</Button>} />
+        <EmptyState role="alert" tone="danger" title={t.common.loadError} actions={<Button variant="outline" onClick={() => void (contextQuery.isError || !context ? contextQuery.refetch() : diary.refetch())}>{t.common.retry}</Button>} />
       </Screen>
     );
   }
