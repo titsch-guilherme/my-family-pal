@@ -25,7 +25,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.unit.sp
+import com.myfamilypal.core.designsystem.theme.CssLineHeight
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 
 /** A step of the SetupGuide: its title, its own count ("1 de 2 adultos") and the action that solves it. */
@@ -75,8 +77,10 @@ fun MfpSetupGuide(
                     MfpButton(dismissText, onDismiss, Modifier.visual40(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
                 }
             }
-            if (body != null) MfpCardBody(body)
-            MfpProgressBar(progressText(done, total), value = if (total == 0) 0f else done.toFloat() / total)
+            // The prototype's body has `margin: 0` (no 2 dp of mfp-card__body), and the progress label is a <p> whose
+            // 13 px bottom margin stays inside the block: 12 + 13 above the steps.
+            if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
+            MfpProgressBar(progressText(done, total), Modifier.padding(bottom = 13.dp), value = if (total == 0) 0f else done.toFloat() / total)
             Column {
                 ordered.forEachIndexed { i, step ->
                     if (i > 0) HorizontalDivider(color = c.borderDefault, thickness = 1.dp)
@@ -107,12 +111,12 @@ private fun SetupGuideStepRow(step: MfpSetupGuideStep, current: Boolean, doneTex
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 step.title,
-                style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Medium, lineHeight = 20.sp),
+                style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Medium, lineHeight = 20.25.sp, lineHeightStyle = CssLineHeight),
                 color = if (step.done) c.textSecondary else c.textPrimary,
             )
             Text(
                 step.meta,
-                style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp),
+                style = TextStyle(fontSize = 13.sp, lineHeight = 18.2.sp, lineHeightStyle = CssLineHeight),
                 color = c.textSecondary,
                 // Android resources drop the trailing space of "Feito. ": put it back between the two.
                 modifier = if (step.done) Modifier.semantics { contentDescription = doneText.trimEnd() + " " + step.meta } else Modifier,
