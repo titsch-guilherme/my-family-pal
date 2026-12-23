@@ -147,7 +147,6 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | `biblioteca-exercicios-lista` | BibliotecaExercicios `lista` | compact | — |
 | `biblioteca-exercicios-ingles` | BibliotecaExercicios `ingles` | compact | — |
 | `biblioteca-exercicios-filtro` | BibliotecaExercicios `filtro` | compact | — |
-| `biblioteca-exercicios-filtros` | BibliotecaExercicios `filtros` | compact | — |
 | `biblioteca-exercicios-vazio` | BibliotecaExercicios `vazio` | compact | — |
 
 **Fluxos:** [01-montar-plano](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/01-montar-plano/README.md).

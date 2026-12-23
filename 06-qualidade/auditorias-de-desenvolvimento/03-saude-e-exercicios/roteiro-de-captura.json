@@ -95,9 +95,7 @@
       ],
       "descricao": "Filtros abertos: grupos musculares e equipamentos",
       "plataformas": [
-        "web",
-        "and",
-        "ios"
+        "web"
       ],
       "web": {
         "rota": "workouts/exercises?state=filtros",
